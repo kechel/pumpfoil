@@ -392,6 +392,17 @@ Ein hoher Wert heißt deshalb primär: *hier wurden Pumps nicht erkannt*.
 
 ---
 
+### 6.0 Laufstart = Losfahren (laufstart-1, 28.11.2026)
+
+Nach v2/v3/Empfindlichkeit zieht `analysis/laufstart.py` jeden Laufstart rueckwaerts bis zum letzten Stillstand: solange
+das 3-s-Median-Tempo >= 3,5 km/h, hoechstens 10 s, keine GPS-Luecke > 2 s, nie in den Vorlauf, einen aussortierten
+Bereich oder vor den Zuschnitt; nur wenn der Weg an einem Stillstand endet (sonst unveraendert), mit Sprung-Schutz.
+Geeicht an der Beschleunigung (Ende der Handgelenk-Ruhe vor dem Lauf, ~500 Sessions/~380 Fahrer): vorher lag der Start
+im Median 3 s / 9 m zu spaet, die Regel trifft im Median auf 1 s. Nicht bei Wind/Paddeln/Handy am Brett. Die
+Laufzahl aendert sich nie. Der Anlauf zaehlt nicht als Gleitphase (`laufstart_s` je Lauf). Bestand am 28.11. neu
+gerechnet (9322 Sessions, Sicherung manuell-20261128-laufstart). Bekannt: die Accel-Achse der Garmin-App (ab 1.0.71)
+liegt ~1-1,5 s zu spaet (Stempel beim Rueckruf, ganze Sekunden) — offen, s. Memory laufstart-accel-eichung.
+
 ### 6.1 Wann der Beschleunigungssensor überhaupt benutzt wird
 
 `analysis/__init__.py`: `accel_usable = accel.shape[0] > 0 and accel_hz >= MODEL_MIN_ACCEL_HZ`
