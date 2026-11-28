@@ -1007,6 +1007,8 @@ const nl: Record<string, string> = {
   "sd.saveReanalyze": "Opslaan & opnieuw analyseren",
   "sd.discussion": "Discussie",
   "chat.spotChat": "Spot-chat",
+  "spot.anfahrt": "Route",
+  "spot.anfahrtTab": "Opent in een nieuw tabblad",
   "phome.homespotSessions": "Sessies",
   "chat.hide": "Verbergen",
   "chat.unhide": "Weer vrijgeven",

@@ -1117,6 +1117,8 @@ const en: Record<string, string> = {
   "sd.saveReanalyze": "Save & re-analyze",
   "sd.discussion": "Discussion",
   "chat.spotChat": "Spot chat",
+  "spot.anfahrt": "Directions",
+  "spot.anfahrtTab": "Opens in a new tab",
   "phome.homespotSessions": "Sessions",
   "chat.hide": "Hide",
   "chat.unhide": "Unhide",

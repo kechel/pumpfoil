@@ -983,6 +983,8 @@ const ru: Record<string, string> = {
   "sd.saveReanalyze": "Сохранить и переанализировать",
   "sd.discussion": "Обсуждение",
   "chat.spotChat": "Чат спота",
+  "spot.anfahrt": "Маршрут",
+  "spot.anfahrtTab": "Откроется в новой вкладке",
   "phome.homespotSessions": "Сессии",
   "chat.hide": "Скрыть",
   "chat.unhide": "Показать",

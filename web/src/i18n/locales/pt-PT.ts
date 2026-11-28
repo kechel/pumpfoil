@@ -990,6 +990,8 @@ const ptPT: Record<string, string> = {
   "sd.saveReanalyze": "Guardar e reanalisar",
   "sd.discussion": "Discussão",
   "chat.spotChat": "Chat do spot",
+  "spot.anfahrt": "Como chegar",
+  "spot.anfahrtTab": "Abre num novo separador",
   "phome.homespotSessions": "Sessões",
   "chat.hide": "Ocultar",
   "chat.unhide": "Reexibir",

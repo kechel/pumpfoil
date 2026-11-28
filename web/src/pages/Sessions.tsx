@@ -271,7 +271,7 @@ export default function Sessions() {
   // sollte alles an dem spot zusammen zaehlen") — vorher stand dort still Pumpfoil bzw. die erste Sportart des Spots.
   const rekordSport: string | null = spot ? sport
     : (sport !== "all" ? sport : (spotSports.includes("pumpfoil") ? "pumpfoil" : (spotSports[0] ?? null)));
-  const [spots, setSpots] = useState<{ id: number; name: string; water?: string | null }[]>([]);
+  const [spots, setSpots] = useState<{ id: number; name: string; water?: string | null; lat?: number; lon?: number }[]>([]);
   const nameById = useMemo(() => Object.fromEntries(spots.map((s) => [String(s.id), s.name])), [spots]);
   const spotName = spot ? (nameById[spot] ?? spot) : "";
   // Spot per NAME in der URL (Link aus einer Session ohne spot_id, z. B. Parawing ohne Foil-Zeit:
@@ -306,7 +306,7 @@ export default function Sessions() {
     api.spotMap(false).then((m) => setSpots(   // alle Spots (auch GPS) als {id,name}
       // Gewaesser mitnehmen: „Berlin 3" und „Berlin 4" sind sonst im Auswahlfeld nicht
       // auseinanderzuhalten (Jan, 24.08.).
-      m.filter((x) => x.spot_id != null).map((x) => ({ id: x.spot_id as number, name: x.spot, water: x.water }))
+      m.filter((x) => x.spot_id != null).map((x) => ({ id: x.spot_id as number, name: x.spot, water: x.water, lat: x.lat, lon: x.lon }))
        .sort((a, b) => a.name.localeCompare(b.name)))).catch(() => {});
     api.getProfile().then((p) => setMyName(p.display_name)).catch(() => {});
     api.communitySports().then(setSports).catch(() => {});
@@ -431,6 +431,8 @@ export default function Sessions() {
           </select>
         )}
         {spot && <SpotChatToggle spot={spotName} t={t} />}
+        {(() => { const sp = spots.find((x) => String(x.id) === spot);
+          return sp && sp.lat != null && sp.lon != null ? <SpotAnfahrt lat={sp.lat} lon={sp.lon} t={t} /> : null; })()}
         {/* Anderen Spot-Namen VORSCHLAGEN (nicht selbst setzen) — nur bei einem echten Spot mit
             numerischer id; Namens-Gruppen aus dem Altbestand haben keine Spot-Zeile, die man
             umbenennen koennte. Begruendung fuers Vorschlagen statt Aendern steht in der
@@ -518,6 +520,36 @@ function SpotChatToggle({ spot, t }: { spot: string; t: (k: string) => string })
     >
       <ChatBubbleIcon className="h-4 w-4 text-brand-400" /> {t("chat.spotChat")}
     </button>
+  );
+}
+
+// Anfahrt (Jan, 28.11.2026: „bei den spots … link zu google maps oder einem freien kartendienst … fuer z.b.
+// auto-routeplanung … in einem neuen tab"): Ziel = Mittelpunkt des Spots wie auf der Spot-Karte. Freier Dienst zuerst;
+// keine Einbettung, nur Links (nichts geht an Dritte, bevor man klickt).
+function SpotAnfahrt({ lat, lon, t }: { lat: number; lon: number; t: (k: string) => string }) {
+  const [offen, setOffen] = useState(false);
+  const ziel = `${lat.toFixed(5)},${lon.toFixed(5)}`;
+  const links: [string, string][] = [
+    ["OpenStreetMap", `https://www.openstreetmap.org/directions?to=${ziel}#map=14/${ziel.replace(",", "/")}`],
+    ["Google Maps", `https://www.google.com/maps/dir/?api=1&destination=${ziel}`],
+    ["Apple Maps", `https://maps.apple.com/?daddr=${ziel}`],
+  ];
+  return (
+    <div className="relative">
+      <button onClick={() => setOffen(!offen)} aria-expanded={offen}
+        className="inline-flex items-center gap-1 rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-100 hover:bg-slate-800">
+        {t("spot.anfahrt")} ↗
+      </button>
+      {offen && (
+        <div className="absolute left-0 z-20 mt-1 min-w-[12rem] rounded-xl border border-slate-700 bg-slate-900 p-1 shadow-lg">
+          <p className="px-3 py-1 text-xs text-slate-400">{t("spot.anfahrtTab")}</p>
+          {links.map(([name, url]) => (
+            <a key={name} href={url} target="_blank" rel="noopener noreferrer" onClick={() => setOffen(false)}
+              className="block rounded-lg px-3 py-2 text-sm text-slate-100 hover:bg-slate-800">{name}</a>
+          ))}
+        </div>
+      )}
+    </div>
   );
 }
 

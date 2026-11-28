@@ -760,6 +760,8 @@ const deAT: Record<string, string> = {
   "sd.saveReanalyze": "Speichern & neu auswerten",
   "sd.discussion": "Diskussion",
   "chat.spotChat": "Spot-Chat",
+  "spot.anfahrt": "Anfahrt",
+  "spot.anfahrtTab": "Öffnet in einem neuen Tab",
   "phome.homespotSessions": "Sessions",
   "chat.hide": "Ausblendn",
   "chat.unhide": "Wieder freigebn",

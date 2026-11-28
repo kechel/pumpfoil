@@ -1098,6 +1098,8 @@ const hu: Record<string, string> = {
   "sd.saveReanalyze": "Mentés és újraelemzés",
   "sd.discussion": "Hozzászólások",
   "chat.spotChat": "Spot chat",
+  "spot.anfahrt": "Útvonal",
+  "spot.anfahrtTab": "Új lapon nyílik meg",
   "phome.homespotSessions": "Edzések",
   "chat.hide": "Elrejtés",
   "chat.unhide": "Megjelenítés",

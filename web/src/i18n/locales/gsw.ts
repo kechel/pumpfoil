@@ -799,6 +799,8 @@ const gsw: Record<string, string> = {
   "sd.saveReanalyze": "Spichere & nöi uswerte",
   "sd.discussion": "Diskussion",
   "chat.spotChat": "Spot-Chat",
+  "spot.anfahrt": "Aafahrt",
+  "spot.anfahrtTab": "Gaht imene neue Tab uf",
   "phome.homespotSessions": "Sessions",
   "chat.hide": "Uusblände",
   "chat.unhide": "Wieder freigä",

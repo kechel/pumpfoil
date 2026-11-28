@@ -1007,6 +1007,8 @@ const cs: Record<string, string> = {
   "sd.saveReanalyze": "Uložit a znovu vyhodnotit",
   "sd.discussion": "Diskuze",
   "chat.spotChat": "Chat spotu",
+  "spot.anfahrt": "Trasa",
+  "spot.anfahrtTab": "Otevře se na nové kartě",
   "phome.homespotSessions": "Vyjížďky",
   "chat.hide": "Skrýt",
   "chat.unhide": "Znovu zobrazit",

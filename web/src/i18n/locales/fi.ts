@@ -989,6 +989,8 @@ const fi: Record<string, string> = {
   "sd.saveReanalyze": "Tallenna ja analysoi uudelleen",
   "sd.discussion": "Keskustelu",
   "chat.spotChat": "Spot-chat",
+  "spot.anfahrt": "Reittiohjeet",
+  "spot.anfahrtTab": "Avautuu uuteen välilehteen",
   "phome.homespotSessions": "Sessiot",
   "chat.hide": "Piilota",
   "chat.unhide": "Palauta näkyviin",

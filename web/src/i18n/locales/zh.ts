@@ -983,6 +983,8 @@ const zh: Record<string, string> = {
   "sd.saveReanalyze": "保存并重新分析",
   "sd.discussion": "讨论",
   "chat.spotChat": "地点聊天",
+  "spot.anfahrt": "路线",
+  "spot.anfahrtTab": "在新标签页中打开",
   "phome.homespotSessions": "记录",
   "chat.hide": "隐藏",
   "chat.unhide": "取消隐藏",

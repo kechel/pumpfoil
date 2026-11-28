@@ -1098,6 +1098,8 @@ const da: Record<string, string> = {
   "sd.saveReanalyze": "Gem & analysér igen",
   "sd.discussion": "Diskussion",
   "chat.spotChat": "Spotchat",
+  "spot.anfahrt": "Rutevejledning",
+  "spot.anfahrtTab": "Åbner i en ny fane",
   "phome.homespotSessions": "Sessioner",
   "chat.hide": "Skjul",
   "chat.unhide": "Vis igen",

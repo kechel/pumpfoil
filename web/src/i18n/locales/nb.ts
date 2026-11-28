@@ -999,6 +999,8 @@ const nb: Record<string, string> = {
   "sd.saveReanalyze": "Lagre og analyser på nytt",
   "sd.discussion": "Diskusjon",
   "chat.spotChat": "Spot-chat",
+  "spot.anfahrt": "Veibeskrivelse",
+  "spot.anfahrtTab": "Åpnes i en ny fane",
   "phome.homespotSessions": "Økter",
   "chat.hide": "Skjul",
   "chat.unhide": "Vis igjen",

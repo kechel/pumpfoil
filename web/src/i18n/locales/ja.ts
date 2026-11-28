@@ -983,6 +983,8 @@ const ja: Record<string, string> = {
   "sd.saveReanalyze": "保存して再解析",
   "sd.discussion": "ディスカッション",
   "chat.spotChat": "スポットチャット",
+  "spot.anfahrt": "経路",
+  "spot.anfahrtTab": "新しいタブで開きます",
   "phome.homespotSessions": "セッション",
   "chat.hide": "非表示",
   "chat.unhide": "再表示",

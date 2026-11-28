@@ -1098,6 +1098,8 @@ const hr: Record<string, string> = {
   "sd.saveReanalyze": "Spremi i ponovno analiziraj",
   "sd.discussion": "Rasprava",
   "chat.spotChat": "Chat spota",
+  "spot.anfahrt": "Upute za put",
+  "spot.anfahrtTab": "Otvara se u novoj kartici",
   "phome.homespotSessions": "Sesije",
   "chat.hide": "Sakrij",
   "chat.unhide": "Prikaži",

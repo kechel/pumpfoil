@@ -1098,6 +1098,8 @@ const sv: Record<string, string> = {
   "sd.saveReanalyze": "Spara & analysera om",
   "sd.discussion": "Diskussion",
   "chat.spotChat": "Spotchatt",
+  "spot.anfahrt": "Vägbeskrivning",
+  "spot.anfahrtTab": "Öppnas i en ny flik",
   "phome.homespotSessions": "Pass",
   "chat.hide": "Dölj",
   "chat.unhide": "Visa igen",

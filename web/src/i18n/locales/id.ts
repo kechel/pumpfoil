@@ -983,6 +983,8 @@ const id: Record<string, string> = {
   "sd.saveReanalyze": "Simpan & analisis ulang",
   "sd.discussion": "Diskusi",
   "chat.spotChat": "Chat spot",
+  "spot.anfahrt": "Petunjuk arah",
+  "spot.anfahrtTab": "Terbuka di tab baru",
   "phome.homespotSessions": "Sesi",
   "chat.hide": "Sembunyikan",
   "chat.unhide": "Tampilkan",
