@@ -2644,7 +2644,10 @@ export default function SessionDetail() {
               <ModeButton active={ganzeFahrt} onClick={() => setGanzeFahrt(true)}>{t("sd.mapWhole")}</ModeButton>
             </>
           )}
-          {(pumpzahlen || schlagSport) && (
+          {/* Nur wenn es wirklich Pumps/Schlaege zu zeichnen gibt (Jan, 28.11.2026) — ohne Bewegungsdaten (GPS only)
+              erkennen wir keine, der Knopf haette nichts geschaltet. Bedingung = genau das, was unten gezeichnet wird. */}
+          {(schlagSport ? !!paddel?.schlag_pkt?.length
+            : pumpzahlen && (session?.analysis?.segments ?? []).some((g: any) => g.pump_idx?.length)) && (
           <button
             onClick={() => setShowPumps((v) => !v)}
             className={`ml-2 rounded-lg px-2.5 py-1 text-xs ${showPumps ? "bg-brand-500 text-slate-950 font-semibold" : "bg-slate-800 text-slate-200"}`}
