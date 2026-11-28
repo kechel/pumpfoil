@@ -1581,6 +1581,10 @@ kleinere Nummer im Store und muesste mit einer weiteren Version geheilt werden.
   - *Mischen:* wie Aquarell (Farben werden dunkler), wie Licht/Neon (heller, auf Schwarz), oder deckend wie Oel.
   - *Pinsel aus den Daten:* Breite aus Tempo, jeder Pump ein Klecks/Tupfer, Gleiten duenner Strich, Puls laesst die
     Breite pulsieren, Carve spritzt Farbe nach aussen (Fliehkraft), Sprint dicker Strich oder Funken, 360° ein Wirbel.
+    Jan: „ggf. auch pumptakt mit zusaetzlicher andruckstaerke" — Pumptakt = Rhythmus der Tupfer, Andruck = Groesse/
+    Deckkraft des Kleckses. Achtung: die Media-Ansicht kennt je Pump bisher nur die ZEIT (`clip.pumps`, sekundengenau
+    aus pump_idx); eine Staerke je Pump muesste der Server aus dem Roh-Accel liefern (Ausschlag um den Pump, Einheit je
+    Plattform verschieden, s. Memory accel-einheit-garmin-app -> je Session normieren). Ohne Accel (GPS only) entfaellt es.
   - *Physik:* Laufrichtung einstellbar (nach unten, in Wellen- oder Windrichtung), Wind verweht, leichte Wellen auf
     dem Bild (es liegt „auf dem Wasser").
   - *Stile:* Aquarell, Oel mit Relief (Pinselkanten werfen Schatten), Tusche schwarz-weiss, Spruehdose, Punkte
