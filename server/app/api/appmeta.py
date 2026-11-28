@@ -1341,6 +1341,12 @@ IDEEN: list[str] = [
     # Spot-Statistik. Jan: „benoetigt den gleichen Umbau wie Foil je Lauf".
     "Pick the sport per run as well, so one session can hold both pumpfoil and wake-thief "
     "runs, each counted in its own statistics.",
+    # Feedback eines Nutzers (Formular, 28.11.2026): Surffoil bzw. Dockstart Richtung Wellen — hin pumpen, Welle
+    # zurueck surfen; auf der Welle zaehlen heute Pumps, obwohl nur das Board nachgesteuert wird. Jan: „gehoert unter
+    # future ideas … die sportart innerhalb einer session oder sogar innerhalb eines runs unterscheiden … noch kein
+    # ausgereiftes konzept". Gleicher Umbau wie Sportart je Lauf, plus Erkennung der Wellenphase im Lauf.
+    "Tell pumping and wave riding apart within one run, so a surf foil or dock start session out to the swell counts "
+    "pumps only where you really pump.",
     "See who is out on the water right now, for anyone who chooses to show it.",
     "Translate a comment into your language at the tap of a button.",
     # Vorschlag eines Nutzers (Feedback 22.11.2026); Jan: „nur erstmal unter ideas". Ginge gegen die harte Grenze
