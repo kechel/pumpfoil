@@ -12,7 +12,7 @@
 
 // "glides" (12.11.2026, Jan: „glides wie carves eine der optionen … entweder puls oder carves oder glides"):
 // vorher ein eigener Schalter `showGlides`, der sich mit jeder Faerbung kombinierte.
-export type ColorMode = "speed" | "hr" | "pump" | "optimal" | "turns" | "glides";
+export type ColorMode = "speed" | "hr" | "pump" | "optimal" | "turns" | "glides" | "welle";   // welle: Surffoil (28.11.2026)
 export type SmoothWin = "1" | "3" | "5";
 
 export type SessionView = {

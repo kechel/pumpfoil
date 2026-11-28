@@ -1232,7 +1232,9 @@ export const api = {
                 hoehe_m: number | null; vmg_max_kmh: number | null; wind_kmh: number | null }[];
   }>(`/api/sessions/${id}/manoever`),
   // Wake thief: Welle gegen gepumpt, Pumps nur im gepumpten Teil (nur Anzeige; server/app/welle_pumpen.py), 20.10.2026.
-  sessionWelleOzean: (id: number) => req<null | { linien: [number, number][][] }>(`/api/sessions/${id}/welle-ozean`),
+  sessionWelleOzean: (id: number) => req<null | { linien: [number, number][][];
+    wellen: { lauf: number; t0_ms: number; dauer_s: number; strecke_m: number; vmax_kmh: number; tempo_kmh: number; kurven: number }[];
+    kurven_liste?: { typ: "bottom" | "cutback" | "kurve"; lat: number; lon: number; t_ms: number; winkel: number }[] }>(`/api/sessions/${id}/welle-ozean`),
   sessionWellePumpen: (id: number) => req<null | {
     welle_s: number; welle_m: number; gepumpt_s: number; gepumpt_m: number; pumps: number;
     pumps_pro_min: number | null; laengste_welle_s: number; abschnitte: [number, number][]; linien: [number, number][][];

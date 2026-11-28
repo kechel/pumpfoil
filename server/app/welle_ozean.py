@@ -32,7 +32,7 @@ import math
 import numpy as np
 
 # Hochzaehlen, wenn sich hier etwas aendert -> alle Cache-Eintraege (data/welle_ozean/) ungueltig.
-VERSION = "o2"   # o2: Hoechsttempo aus 3-Punkt-Median, GPS-Spruenge > V_GLITCH raus (Rekord 155,8 km/h, 28.11.2026)
+VERSION = "o3"   # o3: Kurven mit Lage/Art/Winkel (Marker auf der Karte, Jan 28.11.2026); o2: o2: Hoechsttempo aus 3-Punkt-Median, GPS-Spruenge > V_GLITCH raus (Rekord 155,8 km/h, 28.11.2026)
 
 SV_MIN = 1.5          # m/s in Wellenrichtung, damit ein Stueck als Welle zaehlt
 MIN_S = 4.0
@@ -206,6 +206,7 @@ def auswerten(gps: list, laeufe: list[dict]) -> dict | None:
     je_lauf: dict[int, int] = {}
     turns = {"kurven": 0, "bottom": 0, "cutback": 0}
     liste, linien = [], []
+    kurven_liste: list[dict] = []
     tempo_in_richtung = []
     richtung_m = entlang_m = 0.0
     vmax = 0.0
@@ -232,6 +233,9 @@ def auswerten(gps: list, laeufe: list[dict]) -> dict | None:
         k = _kurven(r["vx"][i:j], r["vy"][i:j], tt, quer)
         for key in turns:
             turns[key] += k[key]
+        for typ, q, winkel in k["liste"]:          # Lage fuer die Karte (wie Wenden/Halsen beim Wind)
+            g = pkt[r["m"][i + q]]
+            kurven_liste.append({"typ": typ, "lat": g[1], "lon": g[2], "t_ms": int(g[0]), "winkel": round(winkel)})
         liste.append({"lauf": r["lauf"], "t0_ms": int(round(tt[0] * 1000)), "dauer_s": round(p["dauer"]),
                       "strecke_m": round(p["meter"]), "vmax_kmh": round(v_max * 3.6, 1),
                       "tempo_kmh": round(float(np.median(sv)) * 3.6, 1), "kurven": k["kurven"]})
@@ -258,13 +262,14 @@ def auswerten(gps: list, laeufe: list[dict]) -> dict | None:
         "kurven": turns["kurven"], "bottom_turns": turns["bottom"], "cutbacks": turns["cutback"],
         "richtung_grad": round(grad), "quelle": quelle, "trennung": round(axe, 3),
         "wellen": liste,
+        "kurven_liste": kurven_liste,
         "linien": [ln for ln in linien if len(ln) >= 2],
     }
 
 
 def _kurven(vx: np.ndarray, vy: np.ndarray, t: np.ndarray, quer: np.ndarray) -> dict:
     """Kurven in einer Welle (Beta): Drehrate >= KURVE_RATE startet, laeuft bis < KURVE_WEITER, zaehlt ab KURVE_GRAD."""
-    out = {"kurven": 0, "bottom": 0, "cutback": 0}
+    out = {"kurven": 0, "bottom": 0, "cutback": 0, "liste": []}
     v = np.hypot(vx, vy)
     if len(v) < 3:
         return out
@@ -283,10 +288,14 @@ def _kurven(vx: np.ndarray, vy: np.ndarray, t: np.ndarray, quer: np.ndarray) -> 
             winkel = abs(math.degrees(kurs[j] - kurs[max(i - 1, 0)]))
             if winkel >= KURVE_GRAD:
                 out["kurven"] += 1
+                typ = "kurve"
                 if (t[i] - t[0]) / dauer <= BOTTOM_ANTEIL:
                     out["bottom"] += 1
+                    typ = "bottom"
                 elif winkel >= 90 and seite[max(i - 1, 0)] != seite[min(j + 1, n - 1)]:
                     out["cutback"] += 1
+                    typ = "cutback"
+                out["liste"].append((typ, (i + j) // 2, winkel))
             i = j + 1
         else:
             i += 1

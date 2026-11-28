@@ -43,6 +43,9 @@ import { ZeitSkizze } from "../components/ZeitSkizze";
 
 // Wake thief: Farbe der Wellenstuecke auf der Karte und im Kasten (20.10.2026).
 const WELLE_FARBE = "#e879f9";
+// Surffoil (Welle, 28.11.2026): Farbmodus „Welle / Pumpen" und Kurven-Marker (server/app/welle_ozean.py)
+const PUMP_RAUS_FARBE = "#f59e0b";
+const WELLEN_KURVE_FARBE: Record<string, string> = { bottom: "#a855f7", cutback: "#f43f5e", kurve: "#94a3b8" };
 
 function fmtMMSS(s: number | null | undefined) {
   if (s == null) return "–";
@@ -693,6 +696,8 @@ export default function SessionDetail() {
     if (session?.sport_class !== "surf_wave" || !session?.id) return;
     api.sessionWelleOzean(session.id).then(setWelleOzean).catch(() => {});
   }, [session?.id, session?.sport_class]);
+  const wellenFenster = useMemo<[number, number][]>(
+    () => (welleOzean?.wellen ?? []).map((w) => [w.t0_ms, w.t0_ms + w.dauer_s * 1000]), [welleOzean]);
   // Paddelschlaege + Paddle-up-Versuche (SUP, 20.10.2026; server/app/paddel.py).
   const [paddel, setPaddel] = useState<Awaited<ReturnType<typeof api.sessionPaddel>>>(null);
   useEffect(() => {
@@ -1602,6 +1607,10 @@ export default function SessionDetail() {
         } else if (colorMode === "turns") {
           // Basis-Track dezent grau — die Carves kommen als feine 25-Hz-Bögen darüber (unten).
           color = "#334155";
+        } else if (colorMode === "welle") {
+          // Surffoil: auf der Welle magenta, Rauspumpen orange (Zeitfenster der erkannten Wellen)
+          const ms = indexZuSessionMs(i);
+          color = wellenFenster.some(([a, b]) => ms >= a && ms <= b) ? WELLE_FARBE : PUMP_RAUS_FARBE;
         } else {
           const v = hr[i + 1];
           const [lo, hi] = hrRange;
@@ -1662,7 +1671,7 @@ export default function SessionDetail() {
         if (selectedRun != null) color = "#64748b";
         else if (colorMode === "optimal") color = optimalColor((speeds[i + 1] ?? 0) * 3.6, optimalKmh ?? 0);
         else if (colorMode === "hr") color = hrColor(hr[i + 1], hrRange);
-        else if (colorMode === "turns" || colorMode === "glides") color = "#334155";
+        else if (colorMode === "turns" || colorMode === "glides" || colorMode === "welle") color = "#334155";
         else color = speedColor((speeds[i + 1] ?? 0) * 3.6, speedMin, speedMax);
         if (color !== farbe || !linie.length) {
           zeichnen();
@@ -1696,7 +1705,7 @@ export default function SessionDetail() {
               const j = idx[k + 1];
               const color = colorMode === "optimal" ? optimalColor((speeds[j] ?? 0) * 3.6, optimalKmh ?? 0)
                 : colorMode === "hr" ? hrColor(hr[j], hrRange)
-                : colorMode === "turns" || colorMode === "glides" ? "#334155"
+                : colorMode === "turns" || colorMode === "glides" || colorMode === "welle" ? "#334155"
                 : speedColor((speeds[j] ?? 0) * 3.6, speedMin, speedMax);
               L.polyline([ln[k], ln[k + 1]], { color, weight: 6, opacity: 0.95, interactive: false }).addTo(lg);
             }
@@ -1711,7 +1720,7 @@ export default function SessionDetail() {
     }
     // Wake thief (20.10.2026): Wellenstuecke als breites, halbdurchsichtiges Band ueber dem Track.
     const wellenLinien = wellePumpen?.linien ?? welleOzean?.linien;   // Surffoil (Welle) wie Wake thief
-    if (wellenLinien?.length && selectedRun == null) {
+    if (wellenLinien?.length && selectedRun == null && colorMode !== "welle") {
       wellenLinien.forEach((ln) => {
         L.polyline(ln, { color: WELLE_FARBE, weight: 10, opacity: 0.45, interactive: false }).addTo(lg);
       });
@@ -1723,6 +1732,15 @@ export default function SessionDetail() {
         if (!p) return;
         const farbe = mv.typ === "wende" ? "#a855f7" : "#f97316";
         L.circleMarker(p, { radius: 5, color: farbe, weight: 2, fillColor: farbe, fillOpacity: mv.durch ? 0.95 : 0, interactive: false }).addTo(lg);
+      });
+    }
+    // Surffoil: Kurven auf der Welle wie Wenden/Halsen beim Wind (Bottom-Turn violett, Cutback rot, sonst grau)
+    if (welleOzean?.kurven_liste?.length && selectedRun == null) {
+      welleOzean.kurven_liste.forEach((k) => {
+        const farbe = WELLEN_KURVE_FARBE[k.typ] ?? "#94a3b8";
+        const name = k.typ === "bottom" ? t("sd.legBottom") : k.typ === "cutback" ? t("sd.legCutback") : t("sd.legTurn");
+        L.circleMarker([k.lat, k.lon], { radius: 5, color: farbe, weight: 2, fillColor: farbe, fillOpacity: 0.95 })
+          .bindTooltip(`${name} · ${k.winkel}°`).addTo(lg);
       });
     }
     // Sprint-Ebene: Endpunkte ueber der Spur (Wert im Tooltip), Schild mit dem Wert nur fuer den gewaehlten Lauf.
@@ -1856,7 +1874,7 @@ export default function SessionDetail() {
       map.fitBounds(L.latLngBounds(coords.slice(seg.i_start, seg.i_end + 1)), { padding: [40, 40] });
     }
     lastFitRun.current = selectedRun;
-  }, [session, colorMode, selectedRun, hrRange, pumpRange, speedMin, speedMax, win, showPumps, showAttempts, showGlides, attemptSegs, fullscreen, optimalKmh, playMode, autoScaleOn, carveData, zeigeGanz, pumpzahlen, gleitenMoeglich, manoever, wellePumpen, welleOzean, paddel, sprintHL, indexZuSessionMs, sprintEbene, sprintEbeneDaten]);
+  }, [session, colorMode, selectedRun, hrRange, pumpRange, speedMin, speedMax, win, showPumps, showAttempts, showGlides, attemptSegs, fullscreen, optimalKmh, playMode, autoScaleOn, carveData, zeigeGanz, pumpzahlen, gleitenMoeglich, manoever, wellePumpen, welleOzean, wellenFenster, paddel, sprintHL, indexZuSessionMs, sprintEbene, sprintEbeneDaten]);
 
   // Play-Animation: zeichnet die Timeline progressiv (wie beim Fahren). Beim (Wieder-)
   // Eintritt komplett bis zum aktuellen Kopf neu zeichnen (mit aktuellen Farben), dann —
@@ -2572,6 +2590,17 @@ export default function SessionDetail() {
           )}
           {gleitenMoeglich && (
             <ModeButton active={colorMode === "glides"} onClick={() => setColorMode("glides")}>{t("sd.glides")}</ModeButton>
+          )}
+          {!!welleOzean?.wellen?.length && (
+            <ModeButton active={colorMode === "welle"} onClick={() => setColorMode("welle")}>{t("sd.colorWave")}</ModeButton>
+          )}
+          {colorMode === "welle" && !!welleOzean?.wellen?.length && (
+            <span className="flex flex-wrap items-center gap-3 text-xs text-slate-400">
+              {([[WELLE_FARBE, "sd.legWave"], [PUMP_RAUS_FARBE, "sd.legPumpOut"], [WELLEN_KURVE_FARBE.bottom, "sd.legBottom"],
+                 [WELLEN_KURVE_FARBE.cutback, "sd.legCutback"], [WELLEN_KURVE_FARBE.kurve, "sd.legTurn"]] as const).map(([f, k]) => (
+                <span key={k} className="inline-flex items-center gap-1"><span className="inline-block h-2.5 w-2.5 rounded-full" style={{ background: f }} />{t(k)}</span>
+              ))}
+            </span>
           )}
           {(colorMode === "speed" || colorMode === "optimal" || colorMode === "glides") && (
             <>
