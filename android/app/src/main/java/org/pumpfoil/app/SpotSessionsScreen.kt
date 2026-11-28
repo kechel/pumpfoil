@@ -204,6 +204,9 @@ fun SpotReiterBereich(spot: String, onOpen: (Int) -> Unit, sport0: String = "all
     Column(Modifier.fillMaxWidth()) {
         Reiterleiste(reiter, tab, { tab = it })
         kopf?.invoke()
+        // Anfahrt (Web f58a83fc, 28.11.2026): Links zu OpenStreetMap, Google Maps, Apple Maps — nur mit Spot-Zeile und Lage.
+        val ort = spotOrt
+        if (spotId != null && ort != null) SpotAnfahrt(ort.first, ort.second, Modifier.padding(horizontal = rand, vertical = 4.dp))
         Spacer(Modifier.height(4.dp))
         // Sportart-Knoepfe = Filter fuer Rekorde, Sessions und Heatmap (Jan, 28.10.2026); bei Wetter und
         // Beschreibungen haetten sie keine Wirkung und fallen weg.
@@ -325,6 +328,33 @@ private fun SpotWindfensterKarte(spotId: Int) {
                         style = MaterialTheme.typography.bodyMedium)
                 }
                 Text(I18n.t("spot.windNote"), style = MaterialTheme.typography.bodySmall, color = leise, modifier = Modifier.padding(top = 4.dp))
+            }
+        }
+    }
+}
+
+/**
+ * Anfahrt (Web `SpotAnfahrt` in Sessions.tsx, 28.11.2026): Ziel = Mittelpunkt des Spots wie auf der Spot-Karte. Freier Dienst
+ * zuerst; keine Einbettung, nur Links (nichts geht an Dritte, bevor man tippt). Oeffnet extern (Browser bzw. Karten-App).
+ */
+@Composable
+private fun SpotAnfahrt(lat: Double, lon: Double, modifier: Modifier = Modifier) {
+    var offen by remember { mutableStateOf(false) }
+    val uri = androidx.compose.ui.platform.LocalUriHandler.current
+    val ziel = String.format(java.util.Locale.US, "%.5f,%.5f", lat, lon)
+    val links = listOf(
+        "OpenStreetMap" to "https://www.openstreetmap.org/directions?to=$ziel#map=14/${ziel.replace(",", "/")}",
+        "Google Maps" to "https://www.google.com/maps/dir/?api=1&destination=$ziel",
+        "Apple Maps" to "https://maps.apple.com/?daddr=$ziel",
+    )
+    Box(modifier) {
+        androidx.compose.material3.OutlinedButton(onClick = { offen = true }) { Text("${I18n.t("spot.anfahrt")} ↗") }
+        androidx.compose.material3.DropdownMenu(expanded = offen, onDismissRequest = { offen = false }) {
+            links.forEach { (name, url) ->
+                androidx.compose.material3.DropdownMenuItem(text = { Text(name) }, onClick = {
+                    offen = false
+                    runCatching { uri.openUri(url) }
+                })
             }
         }
     }

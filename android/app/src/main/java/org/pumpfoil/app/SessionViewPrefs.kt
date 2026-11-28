@@ -16,6 +16,10 @@ internal object SessionViewPrefs {
     private const val K_PUMPS = "sd_show_pumps"
     private const val K_VERSUCHE = "sd_show_attempts"
     private const val K_GLEIT = "sd_show_glides"
+    // Ebenen ein/aus wie die Pumps (Web faf3261c, 28.11.2026): Wellen-Band, Kurven auf der Welle, Wenden/Halsen — Standard AN.
+    private const val K_WELLEN = "sd_show_wellen"
+    private const val K_KURVEN = "sd_show_kurven"
+    private const val K_MANOEVER = "sd_show_manoever"
 
     private fun p(ctx: Context) = ctx.getSharedPreferences(DATEI, Context.MODE_PRIVATE)
 
@@ -34,6 +38,14 @@ internal object SessionViewPrefs {
 
     /** Startversuche: standardmaessig AN (wie im Web, Jans Vorgabe). */
     fun zeigeVersuche(ctx: Context): Boolean = p(ctx).getBoolean(K_VERSUCHE, true)
+
+    fun zeigeWellen(ctx: Context): Boolean = p(ctx).getBoolean(K_WELLEN, true)
+    fun zeigeKurven(ctx: Context): Boolean = p(ctx).getBoolean(K_KURVEN, true)
+    fun zeigeManoever(ctx: Context): Boolean = p(ctx).getBoolean(K_MANOEVER, true)
+
+    internal fun merkeEbenen(ctx: Context, wellen: Boolean, kurven: Boolean, manoever: Boolean) {
+        p(ctx).edit().putBoolean(K_WELLEN, wellen).putBoolean(K_KURVEN, kurven).putBoolean(K_MANOEVER, manoever).apply()
+    }
 
     internal fun merke(ctx: Context, modus: ColorMode, glaettung: Int, pumps: Boolean, versuche: Boolean) {
         p(ctx).edit()

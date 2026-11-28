@@ -524,6 +524,24 @@ private fun DetailContent(s: SessionDetail, neighbors: Neighbors? = null, onOpen
     LaunchedEffect(s.id, s.sportClass) {
         wellePumpen = if (s.sportClass == "wakethief") try { Api.sessionWellePumpen(s.id) } catch (_: Exception) { null } else null
     }
+    // Surffoil (Welle, Web 6e92ddd1/b98a2783, 28.11.2026; server/app/welle_ozean.py): erkannte Wellen innerhalb der Laeufe
+    // (Zeitfenster in Session-ms) und Kurven auf der Welle (Bottom-Turn, Cutback).
+    var welleOzean by remember(s.id) { mutableStateOf<WelleOzean?>(null) }
+    LaunchedEffect(s.id, s.sportClass) {
+        welleOzean = if (s.sportClass == "surf_wave") try { Api.sessionWelleOzean(s.id) } catch (_: Exception) { null } else null
+    }
+    val wellenFenster = remember(welleOzean) { welleOzean?.wellen.orEmpty().map { it.t0Ms to it.t0Ms + it.dauerS * 1000.0 } }
+    // Ebenen ein/aus wie die Pumps (Web faf3261c): Wellen-Band, Kurven, Wenden/Halsen — Standard an, Ausschalten gemerkt.
+    var showWellen by remember(s.id) { mutableStateOf(SessionViewPrefs.zeigeWellen(ctxPrefs)) }
+    var showKurven by remember(s.id) { mutableStateOf(SessionViewPrefs.zeigeKurven(ctxPrefs)) }
+    var showManoever by remember(s.id) { mutableStateOf(SessionViewPrefs.zeigeManoever(ctxPrefs)) }
+    LaunchedEffect(showWellen, showKurven, showManoever) {
+        SessionViewPrefs.merkeEbenen(ctxPrefs, showWellen, showKurven, showManoever)
+    }
+    // Farbmodus Welle nur bei Surffoil (Welle) — sonst zurueck auf Tempo (gemerkt, wie im Web).
+    LaunchedEffect(colorMode, s.sportClass) {
+        if (colorMode == ColorMode.WELLE && s.sportClass != "surf_wave") colorMode = ColorMode.SPEED
+    }
     // Paddelschlaege + Paddle-up-Versuche (SUP, 20.10.2026).
     var paddel by remember(s.id) { mutableStateOf<PaddelAntwort?>(null) }
     LaunchedEffect(s.id, s.sportClass) {
@@ -1026,6 +1044,8 @@ private fun DetailContent(s: SessionDetail, neighbors: Neighbors? = null, onOpen
                 }.filter { it.size >= 2 }
             }
             val ebeneSchild = selectedRun?.let { sprintEbeneDaten?.get(it) }?.let { kennzahlWert(it.kz, it.wert) }
+            // Spurindex -> Session-ms fuer Wellen-Fenster und Kurven (Surffoil), wie Web indexZuSessionMs.
+            val idxMs = remember(track, segs, zeitenFuerLaeufe) { indexZuSessionMs(track.points.size, segs, zeitenFuerLaeufe) }
             // Karte auch OHNE erkannte Laeufe zeigen: die PWA macht das laengst (dort wird dann
             // die komplette Spur gezeichnet), Android und iOS blendeten sie ganz aus. Fuer wen das
             // wichtig ist: wer prueft, ob seine Uhr ueberhaupt ortet, sieht sonst NICHTS und haelt
@@ -1059,7 +1079,8 @@ private fun DetailContent(s: SessionDetail, neighbors: Neighbors? = null, onOpen
                 Kompakt {
                     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         // Farbmodus (Speed/Puls/Pump) + Marker-Umschalter in DERSELBEN Zeile (rechts).
-                        if (hasHr || hasPump || hasCarves || gleitMoeglich) {
+                        val hatWellen = wellenFenster.isNotEmpty()
+                        if (hasHr || hasPump || hasCarves || gleitMoeglich || hatWellen) {
                             Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                 FilterChip(selected = colorMode == ColorMode.SPEED, onClick = { colorMode = ColorMode.SPEED }, label = { Text(I18n.t("sd.colorSpeed")) }, colors = cyanChipColors())
@@ -1067,6 +1088,8 @@ private fun DetailContent(s: SessionDetail, neighbors: Neighbors? = null, onOpen
                                 if (hasPump && pumpzahlen) FilterChip(selected = colorMode == ColorMode.PUMP, onClick = { colorMode = ColorMode.PUMP }, label = { Text(I18n.t("sd.colorPump")) }, colors = cyanChipColors())
                                 if (hasCarves) FilterChip(selected = colorMode == ColorMode.TURNS, onClick = { colorMode = ColorMode.TURNS }, label = { Text("Carves") }, colors = cyanChipColors())
                                 if (gleitMoeglich) FilterChip(selected = colorMode == ColorMode.GLIDES, onClick = { colorMode = ColorMode.GLIDES }, label = { Text(I18n.t("sd.glides")) }, colors = cyanChipColors())
+                                // Surffoil: auf der Welle magenta, Rauspumpen orange (Web b98a2783)
+                                if (hatWellen) FilterChip(selected = colorMode == ColorMode.WELLE, onClick = { colorMode = ColorMode.WELLE }, label = { Text(I18n.t("sd.colorWave")) }, colors = cyanChipColors())
                             }
                         }
                         // Zweite Zeile: links die Glättung (nur im Speed-Modus), rechts die
@@ -1079,10 +1102,21 @@ private fun DetailContent(s: SessionDetail, neighbors: Neighbors? = null, onOpen
                         // Glaettung (nur Speed, links) und die zwei Schalter (rechts) in EINER Zeile —
                         // vorher drei Zeilen (Jan, 07.10.2026: „Platz sparen"). FlowRow bricht nur um,
                         // wenn es wirklich nicht passt.
-                        val pumpAnzahl = a?.pumpCount
-                        // SUP ohne Foil (25.10.2026): keine Pump-Zahlen, aber Paddelschlaege -> Schalter trotzdem anbieten.
-                        val zeigeMarker = (pumpzahlen && pumpAnzahl != null && pumpAnzahl > 0) ||
-                            (s.sportClass == "sup" && !paddel?.schlagPkt.isNullOrEmpty())
+                        // Nur wenn es wirklich Pumps bzw. Schlaege zu zeichnen gibt (Web 44db57d8, 28.11.2026) — ohne
+                        // Bewegungsdaten (GPS only) erkennen wir keine, der Schalter haette nichts geschaltet. Bedingung = das, was
+                        // die Karte zeichnet (Schlaege bei SUP, sonst pump_idx der Laeufe).
+                        val schlagSport = s.sportClass == "sup_paddle" || s.sportClass == "sup"
+                        val zeigeMarker = if (schlagSport) !paddel?.schlagPkt.isNullOrEmpty()
+                                          else pumpzahlen && segs.any { it.pumpIdx.isNotEmpty() }
+                        // Ebenen-Schalter (Web faf3261c): nur, wenn es die Ebene gibt. Das Wellen-Band entfaellt im Farbmodus Welle.
+                        val ebenenSchalter = buildList {
+                            if ((wellePumpen?.linien.orEmpty().isNotEmpty() || wellenFenster.isNotEmpty()) && colorMode != ColorMode.WELLE)
+                                add(Triple(I18n.t("sd.waves"), showWellen) { v: Boolean -> showWellen = v })
+                            if (welleOzean?.kurvenListe.orEmpty().isNotEmpty())
+                                add(Triple(I18n.t("sd.waveTurns"), showKurven) { v: Boolean -> showKurven = v })
+                            if (manoever?.items.orEmpty().isNotEmpty())
+                                add(Triple("${I18n.t("sd.tacks")}/${I18n.t("sd.jibes")}", showManoever) { v: Boolean -> showManoever = v })
+                        }
                         // Startversuche nur anbieten, wenn es welche gibt (oder noch geladen wird).
                         // Bewusst NICHT an der Kachel-Zahl festmachen: die gilt nur fuer den ausgewerteten
                         // Bereich, Versuche vor dem Zuschnitt kommen dort nicht vor.
@@ -1096,7 +1130,7 @@ private fun DetailContent(s: SessionDetail, neighbors: Neighbors? = null, onOpen
                             }
                         }
                         val ebenenKz = listOf("sprint_60s" to "1 min", "sprint_100m" to "100 m").filter { sprintJeLauf[it.first].orEmpty().isNotEmpty() }
-                        if (colorMode == ColorMode.SPEED || colorMode == ColorMode.GLIDES || zeigeMarker || zeigeVersuchsSchalter || ebenenKz.isNotEmpty()) {
+                        if (colorMode == ColorMode.SPEED || colorMode == ColorMode.GLIDES || zeigeMarker || zeigeVersuchsSchalter || ebenenKz.isNotEmpty() || ebenenSchalter.isNotEmpty()) {
                             FlowRow(
                                 Modifier.fillMaxWidth(),
                                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -1114,11 +1148,21 @@ private fun DetailContent(s: SessionDetail, neighbors: Neighbors? = null, onOpen
                                 FlowRow(verticalArrangement = Arrangement.Center) {
                                     if (zeigeMarker) Row(verticalAlignment = Alignment.CenterVertically) {
                                         // SUP: dort sind es Paddelschlaege (Schlag-Erkennung), keine Pumps (20.10.2026).
-                                        Text(I18n.t(if (s.sportClass == "sup_paddle" || s.sportClass == "sup") "sd.strokes" else "sd.markerShort"), style = MaterialTheme.typography.bodyMedium,
+                                        Text(I18n.t(if (schlagSport) "sd.strokes" else "sd.markerShort"), style = MaterialTheme.typography.bodyMedium,
                                             color = MaterialTheme.colorScheme.onSurfaceVariant)
                                         Spacer(Modifier.width(4.dp))
                                         Switch(checked = showPumps, onCheckedChange = { showPumps = it })
                                         Spacer(Modifier.width(12.dp))
+                                    }
+                                    // Wellen / Kurven / Wenden-Halsen ein/aus wie die Pumps (gemerkt, s. SessionViewPrefs).
+                                    ebenenSchalter.forEach { (label, an, setze) ->
+                                        Row(verticalAlignment = Alignment.CenterVertically) {
+                                            Text(label, style = MaterialTheme.typography.bodyMedium,
+                                                color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                            Spacer(Modifier.width(4.dp))
+                                            Switch(checked = an, onCheckedChange = setze)
+                                            Spacer(Modifier.width(12.dp))
+                                        }
                                     }
                                     // Sprint-Ebene (s. sprintEbene): je Kategorie ein Schalter wie bei den Pumps, an = fuchsia; nur eine
                                     // Kategorie zugleich, nur wenn die Session Werte je Lauf dafuer hat.
@@ -1149,7 +1193,7 @@ private fun DetailContent(s: SessionDetail, neighbors: Neighbors? = null, onOpen
                         if (showAttempts && pumpzahlen) attempts.orEmpty() else emptyList(),
                             selectedRun, { selectedRun = if (selectedRun == it) null else it },
                             if (colorMode == ColorMode.TURNS) carve else null, carveGMax,
-                            Modifier.fillMaxWidth().height(kartenHoehe()), ganzeFahrt = zeigeGanz, tempoSkala = tempoSkala, manoever = manoever?.items.orEmpty(), sprints = paddel?.versuche?.map { it.linie }.orEmpty(), schlaege = (if (zeigeGanz) paddel?.schlagPkt else paddel?.versuche?.flatMap { it.schlagPkt }).orEmpty(), wellen = wellePumpen?.linien.orEmpty(), sprintIdx = sprintIdx, sprintSchild = sprintSchild, ebeneIdx = ebeneIdx, ebeneSchild = ebeneSchild)
+                            Modifier.fillMaxWidth().height(kartenHoehe()), ganzeFahrt = zeigeGanz, tempoSkala = tempoSkala, manoever = manoever?.items.orEmpty(), sprints = paddel?.versuche?.map { it.linie }.orEmpty(), schlaege = (if (zeigeGanz) paddel?.schlagPkt else paddel?.versuche?.flatMap { it.schlagPkt }).orEmpty(), wellen = wellePumpen?.linien.orEmpty(), wellenFenster = wellenFenster, wellenKurven = welleOzean?.kurvenListe.orEmpty(), zeigeWellen = showWellen, zeigeKurven = showKurven, zeigeManoever = showManoever, idxMs = idxMs, sprintIdx = sprintIdx, sprintSchild = sprintSchild, ebeneIdx = ebeneIdx, ebeneSchild = ebeneSchild)
                         // Vollbild-Karte (PWA-Paritaet: dort ein Knopf "Vollbild" ueber der Karte
                         // bzw. die Taste F). Hier ein Knopf IN der Kartenecke — dasselbe Muster,
                         // das die Vergleichskarte dieser App schon nutzt.
@@ -1173,7 +1217,7 @@ private fun DetailContent(s: SessionDetail, neighbors: Neighbors? = null, onOpen
                                 if (showAttempts && pumpzahlen) attempts.orEmpty() else emptyList(),
                                 selectedRun, { selectedRun = if (selectedRun == it) null else it },
                                 if (colorMode == ColorMode.TURNS) carve else null, carveGMax,
-                                Modifier.fillMaxSize(), ganzeFahrt = zeigeGanz, tempoSkala = tempoSkala, manoever = manoever?.items.orEmpty(), sprints = paddel?.versuche?.map { it.linie }.orEmpty(), schlaege = (if (zeigeGanz) paddel?.schlagPkt else paddel?.versuche?.flatMap { it.schlagPkt }).orEmpty(), wellen = wellePumpen?.linien.orEmpty(), sprintIdx = sprintIdx, sprintSchild = sprintSchild, ebeneIdx = ebeneIdx, ebeneSchild = ebeneSchild)
+                                Modifier.fillMaxSize(), ganzeFahrt = zeigeGanz, tempoSkala = tempoSkala, manoever = manoever?.items.orEmpty(), sprints = paddel?.versuche?.map { it.linie }.orEmpty(), schlaege = (if (zeigeGanz) paddel?.schlagPkt else paddel?.versuche?.flatMap { it.schlagPkt }).orEmpty(), wellen = wellePumpen?.linien.orEmpty(), wellenFenster = wellenFenster, wellenKurven = welleOzean?.kurvenListe.orEmpty(), zeigeWellen = showWellen, zeigeKurven = showKurven, zeigeManoever = showManoever, idxMs = idxMs, sprintIdx = sprintIdx, sprintSchild = sprintSchild, ebeneIdx = ebeneIdx, ebeneSchild = ebeneSchild)
                             IconButton(
                                 onClick = { mapFull = false },
                                 // Karte bleibt randlos, das X nicht — sonst liegt es unter der Statusleiste.
@@ -1264,6 +1308,7 @@ private fun DetailContent(s: SessionDetail, neighbors: Neighbors? = null, onOpen
                 }
                 // Farb-Legende (min→max) für den gewählten Modus — wie PWA.
                 if (colorMode == ColorMode.TURNS) CarveLegend(carve?.counts, carveGMax)
+                else if (colorMode == ColorMode.WELLE) WelleLegende()
                 // Glides: Gleitphasen in der Tempo-Farbe -> Tempo-Legende.
                 else ColorLegend(if (colorMode == ColorMode.GLIDES) ColorMode.SPEED else colorMode, hrRange, pumpRange, tempoSkala)
             }
@@ -1305,6 +1350,17 @@ private fun DetailContent(s: SessionDetail, neighbors: Neighbors? = null, onOpen
                         add(StatItem(I18n.t("sd.waves"), "${w.anzahl}"))
                         add(StatItem(I18n.t("sd.longestWave"), "${mmssD(w.laengsteS)} · ${w.laengsteM.toInt()} m"))
                         w.paddelnS?.let { add(StatItem(I18n.t("sd.paddleTime"), mmssD(it))) }
+                        // Surffoil (Welle, Web 6e92ddd1, 28.11.2026): Wellen innerhalb der Laeufe (server/app/welle_ozean.py).
+                        if (w.quelle == "wellen") {
+                            w.wellentempoKmh?.let { add(StatItem(I18n.t("sd.waveSpeed"), "%.1f km/h".format(it))) }
+                            w.vmaxKmh?.let { add(StatItem(I18n.t("sd.waveMaxSpeed"), "%.1f km/h".format(it))) }
+                            w.verbundenMax?.takeIf { it > 1 }?.let { add(StatItem(I18n.t("sd.wavesInRow"), "$it")) }
+                            add(StatItem(I18n.t("sd.waveTime"), mmssD(w.reitenS),
+                                sub = w.anteil?.let { "${kotlin.math.round(it * 100).toInt()} %" }))
+                            w.rauspumpenS?.let { add(StatItem(I18n.t("sd.pumpOutTime"), mmssD(it))) }
+                            w.kurven?.takeIf { it > 0 }?.let { add(StatItem(I18n.t("sd.waveTurns"), "$it",
+                                sub = I18n.t("sd.waveTurnsSub").replace("{b}", "${w.bottomTurns ?: 0}").replace("{c}", "${w.cutbacks ?: 0}"))) }
+                        }
                     }
                 }
                 // Ohne Foil keine On-Foil-Strecke/-Zeit (04.11.2026, wie Web); Strecke, Fahrzeit und Tempo stehen oben.
@@ -1329,7 +1385,8 @@ private fun DetailContent(s: SessionDetail, neighbors: Neighbors? = null, onOpen
                 (m?.avgSpeedMps)?.let { add(StatItem(I18n.t("sd.avgSpeed"), "%.1f km/h".format(it * 3.6))) }
                 a.maxSpeedMps?.let { add(StatItem(I18n.t("home.topSpeed"), "%.1f km/h".format(it * 3.6), bestSpeedIdx)) }
                 // Wake thief: nur die Pumps im gepumpten Teil (20.10.2026).
-                if (pumpzahlen) (wellePumpen?.pumps ?: a.pumpCount)?.let { pc ->
+                // Surffoil (Welle): nur die Pumps beim Rauspumpen (Web 6e92ddd1).
+                if (pumpzahlen) (wellePumpen?.pumps ?: a.sportZahlen?.wellen?.pumpsRaus ?: a.pumpCount)?.let { pc ->
                     add(StatItem(I18n.t("home.pumps"), pc.toString()))
                     if (pc > 0 && a.foilingDistanceM != null) add(StatItem(I18n.t("sd.avgDistPerPump"), "%.1f m".format(a.foilingDistanceM / pc)))
                 }
@@ -1465,7 +1522,7 @@ class Track(
 }
 
 // internal statt private: die gemerkte Karten-Ansicht (SessionViewPrefs) speichert den Modus.
-internal enum class ColorMode { SPEED, HR, PUMP, TURNS, GLIDES }
+internal enum class ColorMode { SPEED, HR, PUMP, TURNS, GLIDES, WELLE }   // WELLE: Surffoil (28.11.2026)
 
 // Kurvenlage-g -> Farbe (wie Web/turns.ts). Untere Hälfte an ABSOLUTE g gebunden (grün 0,1 →
 // gelb 0,35 → rot 0,6); oberhalb 0,6 g bis zum Lauf-Max (gMax, gedeckelt 1,0) rot → magenta → weiß.
@@ -1494,7 +1551,7 @@ private fun ColorLegend(mode: ColorMode, hrRange: Pair<Int, Int>, pumpRange: Pai
         ColorMode.SPEED -> "${tempoSkala.first.toInt()} km/h" to "${tempoSkala.second.toInt()} km/h"   // wie speedColor
         ColorMode.HR -> "${hrRange.first}" to "${hrRange.second} bpm"
         ColorMode.PUMP -> PumpUnit.fmtLegend(pumpRange.first, false) to PumpUnit.fmtLegend(pumpRange.second, true)
-        ColorMode.TURNS, ColorMode.GLIDES -> "" to ""   // eigene Legenden (CarveLegend bzw. Glides-Zeile)
+        ColorMode.TURNS, ColorMode.GLIDES, ColorMode.WELLE -> "" to ""   // eigene Legenden (CarveLegend, Glides-Zeile, WelleLegende)
     }
     val ramp = remember { (0..12).map { rampColor(it / 12.0) } }
     Column(Modifier.fillMaxWidth().padding(top = 2.dp)) {
@@ -1566,6 +1623,26 @@ val GRAY = Color(0xFF64748B)
 // Bernstein wie in der PWA (#f59e0b) fuer die Startversuche — klar unterscheidbar von den
 // Lauf-Farbskalen (gruen/gelb/rot bzw. cyan) und von grau.
 val ATTEMPT_COLOR = Color(0xFFF59E0B)
+// Wake thief / Surffoil: Wellen (wie Web WELLE_FARBE), Rauspumpen und Kurven auf der Welle (Web b98a2783, 28.11.2026).
+private val WELLE_FARBE = Color(0xFFE879F9)
+private val PUMP_RAUS_FARBE = Color(0xFFF59E0B)
+private val WELLEN_KURVE_FARBE = mapOf("bottom" to Color(0xFFA855F7), "cutback" to Color(0xFFF43F5E), "kurve" to Color(0xFF94A3B8))
+
+/** Legende des Farbmodus Welle / Pumpen: Welle, Rauspumpen, Bottom-Turn, Cutback, Kurve (Web b98a2783). */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun WelleLegende() {
+    FlowRow(Modifier.fillMaxWidth().padding(top = 2.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        listOf(WELLE_FARBE to "sd.legWave", PUMP_RAUS_FARBE to "sd.legPumpOut", WELLEN_KURVE_FARBE.getValue("bottom") to "sd.legBottom",
+            WELLEN_KURVE_FARBE.getValue("cutback") to "sd.legCutback", WELLEN_KURVE_FARBE.getValue("kurve") to "sd.legTurn").forEach { (f, k) ->
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Box(Modifier.size(10.dp).background(f, CircleShape))
+                Spacer(Modifier.width(4.dp))
+                Text(I18n.t(k), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+        }
+    }
+}
 
 // Track auf OSM-Karte (osmdroid, FLOSS — wie Spots/Web). Nur die Foiling-Läufe
 // (segments[].iStart..iEnd), je Punktpaar nach Modus gefärbt; Nicht-Foiling unsichtbar.
@@ -1663,6 +1740,14 @@ private fun TrackMap(
     schlaege: List<List<Double>> = emptyList(),
     /** Wake thief: Wellenstuecke als breites, halbdurchsichtiges Band. */
     wellen: List<List<List<Double>>> = emptyList(),
+    /** Surffoil (Welle, 28.11.2026): Zeitfenster der erkannten Wellen in Session-ms [t0, t0 + dauer]. */
+    wellenFenster: List<Pair<Double, Double>> = emptyList(),
+    /** Surffoil: Kurven auf der Welle (Bottom-Turn, Cutback, sonst Kurve). */
+    wellenKurven: List<WelleOzeanKurve> = emptyList(),
+    /** Ebenen ein/aus (Web faf3261c): Wellen-Band, Kurven, Wenden/Halsen. */
+    zeigeWellen: Boolean = true, zeigeKurven: Boolean = true, zeigeManoever: Boolean = true,
+    /** Spurindex -> Session-ms (indexZuSessionMs); noetig fuer Wellen-Fenster und Kurven. */
+    idxMs: (Int) -> Double = { it * 1000.0 },
     /** Gewerteter Sprint-Abschnitt aus einer Sprint-Bestenliste (11.11.2026): Indizes der Spurpunkte; leer = keiner. */
     sprintIdx: List<Int> = emptyList(),
     /** Schild in der Mitte des Sprint-Abschnitts („100 m", „60 s"). */
@@ -1674,6 +1759,13 @@ private fun TrackMap(
 ) {
     val pts = track.points
     val speeds = track.speedsFor(win)
+    // Session-ms -> naechster Spurindex (Binaersuche wie Web msZuIdx; die Zeiten steigen mit dem Index).
+    fun msZuIdx(ms: Double): Int {
+        if (pts.isEmpty()) return 0
+        var lo = 0; var hi = pts.size - 1
+        while (lo < hi) { val m = (lo + hi) ushr 1; if (idxMs(m) < ms) lo = m + 1 else hi = m }
+        return if (lo > 0 && ms - idxMs(lo - 1) < idxMs(lo) - ms) lo - 1 else lo
+    }
     fun colorAt(i: Int): Color = when (mode) {
         ColorMode.SPEED -> speedColor((speeds.getOrNull(i) ?: 0.0) * 3.6, tempoSkala)
         ColorMode.HR -> {
@@ -1690,6 +1782,8 @@ private fun TrackMap(
         }
         ColorMode.TURNS -> GRAY   // Basis-Track grau; die Carve-Bögen kommen farbig darüber
         ColorMode.GLIDES -> GRAY  // wie im Web: Track grau, nur die Gleitphasen cyan darueber
+        // Surffoil: auf der Welle magenta, Rauspumpen orange (Zeitfenster der erkannten Wellen, Web b98a2783)
+        ColorMode.WELLE -> { val ms = idxMs(i); if (wellenFenster.any { ms >= it.first && ms <= it.second }) WELLE_FARBE else PUMP_RAUS_FARBE }
     }
     MapTiles.MitUmschalter(modifier) { ebene ->
         AndroidView(
@@ -1761,6 +1855,33 @@ private fun TrackMap(
                         infoWindow = null
                     })
                 }
+                // Wellen-Band HINTER der Tempo-/Puls-Faerbung (Web 63fdd188/e958a7b4): vor den Laeufen eingehaengt, breiter als
+                // die Spur, damit nur der Rand hervorschaut. Wake thief: Linien ohne Zeit, nur bei allen Laeufen. Surffoil: ueber
+                // die ZEIT an die gezeichnete Spur gehaengt und auf den gewaehlten Lauf beschnitten (die Roh-GPS-Linien liegen
+                // neben der geglaetteten Spur). Im Farbmodus Welle entfaellt es (die Spur zeigt die Wellen selbst).
+                val laufSeg = selectedRun?.let { segments.getOrNull(it) }
+                val laufMs = laufSeg?.let { idxMs(it.iStart) to idxMs(it.iEnd) }
+                if (mode != ColorMode.WELLE && zeigeWellen) {
+                    val baender: List<List<GeoPoint>> = if (wellen.isNotEmpty()) {
+                        if (selectedRun == null) wellen.map { ln -> ln.mapNotNull { if (it.size >= 2) GeoPoint(it[0], it[1]) else null } }
+                        else emptyList()
+                    } else if (pts.isNotEmpty()) wellenFenster.mapNotNull { (a0, b0) ->
+                        val a2 = maxOf(a0, laufMs?.first ?: Double.NEGATIVE_INFINITY)
+                        val b2 = minOf(b0, laufMs?.second ?: Double.POSITIVE_INFINITY)
+                        if (b2 <= a2) null else (msZuIdx(a2)..msZuIdx(b2)).map { GeoPoint(pts[it].second, pts[it].first) }
+                    } else emptyList()
+                    for (gp in baender) {
+                        if (gp.size < 2) continue
+                        map.overlays.add(Polyline(map).apply {
+                            setPoints(gp)
+                            outlinePaint.color = WELLE_FARBE.copy(alpha = 0.6f).toArgb()
+                            outlinePaint.strokeWidth = 12f * dens
+                            outlinePaint.strokeCap = android.graphics.Paint.Cap.ROUND
+                            outlinePaint.strokeJoin = android.graphics.Paint.Join.ROUND
+                            infoWindow = null
+                        })
+                    }
+                }
                 segments.forEachIndexed { runIdx, seg ->
                     val dim = selectedRun != null && runIdx != selectedRun   // anderer Lauf -> ausgegraut
                     val start = seg.iStart.coerceIn(0, pts.size - 1)
@@ -1829,6 +1950,7 @@ private fun TrackMap(
                         map.overlays.add(Polyline(map).apply {
                             setPoints(listOf(pa, pb))
                             outlinePaint.color = if (selectedRun != null) android.graphics.Color.argb(110, 0x64, 0x74, 0x8B)
+                                                 else if (mode == ColorMode.WELLE) Color(0xFF334155).toArgb()   // ausserhalb der Laeufe grau
                                                  else colorAt(i + 1).toArgb()
                             outlinePaint.strokeWidth = 4f * dens
                             infoWindow = null
@@ -1836,18 +1958,7 @@ private fun TrackMap(
                         allPts.add(pa); allPts.add(pb)
                     }
                 }
-                // Wake thief (20.10.2026, wie PWA): Wellenstuecke als breites fuchsia Band.
-                if (selectedRun == null) for (ln in wellen) {
-                    val gp = ln.mapNotNull { if (it.size >= 2) GeoPoint(it[0], it[1]) else null }
-                    if (gp.size < 2) continue
-                    map.overlays.add(Polyline(map).apply {
-                        setPoints(gp)
-                        outlinePaint.color = Color(0xFFE879F9).copy(alpha = 0.45f).toArgb()
-                        outlinePaint.strokeWidth = 10f * dens
-                        outlinePaint.strokeCap = android.graphics.Paint.Cap.ROUND
-                        infoWindow = null
-                    })
-                }
+                // Wake thief / Surffoil: Wellen-Band steht jetzt VOR den Laeufen (darunter), s. oben.
                 // SUP (20.10.2026, wie PWA): Sprints bernsteinfarben (ganze Fahrt) bzw. in der gewaehlten
                 // Faerbung (nur Foil, Farbe vom naechsten Track-Punkt), Versuchsnummer am Anfang.
                 if (selectedRun == null) sprints.forEachIndexed { nr, ln ->
@@ -1895,10 +2006,23 @@ private fun TrackMap(
                     }
                 }
                 // Wenden/Halsen (nur Wind, nur ohne ausgewaehlten Lauf): violett/orange, hohl = abgesetzt.
-                if (selectedRun == null) manoever.forEach { mv ->
+                if (selectedRun == null && zeigeManoever) manoever.forEach { mv ->
                     val p = pts.getOrNull(mv.i) ?: return@forEach
                     map.overlays.add(punktMarker(map, GeoPoint(p.second, p.first),
                         if (mv.typ == "wende") Color(0xFFA855F7) else Color(0xFFF97316), dens, hohl = !mv.durch))
+                }
+                // Surffoil: Kurven auf der Welle wie Wenden/Halsen (Bottom-Turn violett, Cutback rot, sonst grau), auf dem
+                // Spurpunkt zur selben Zeit; beim gewaehlten Lauf nur die in dessen Zeitfenster (Web e958a7b4). Antippen -> Art · Winkel.
+                if (zeigeKurven) wellenKurven.filter { k -> laufMs == null || (k.tMs >= laufMs.first && k.tMs <= laufMs.second) }.forEach { k ->
+                    val farbe = WELLEN_KURVE_FARBE[k.typ] ?: WELLEN_KURVE_FARBE.getValue("kurve")
+                    val ort = if (pts.isNotEmpty()) pts[msZuIdx(k.tMs)].let { GeoPoint(it.second, it.first) } else GeoPoint(k.lat, k.lon)
+                    val name = I18n.t(when (k.typ) { "bottom" -> "sd.legBottom"; "cutback" -> "sd.legCutback"; else -> "sd.legTurn" })
+                    map.overlays.add(punktMarker(map, ort, farbe, dens * 0.75f, hohl = false).apply {
+                        setOnMarkerClickListener { _, mv ->
+                            android.widget.Toast.makeText(mv.context, "$name · ${kotlin.math.round(k.winkel).toInt()}°", android.widget.Toast.LENGTH_SHORT).show()
+                            true
+                        }
+                    })
                 }
                 // Carve-Bögen (feine 25-Hz-Polylinie je Carve) über dem grauen Basis-Track,
                 // Startversuche ZULETZT in die Overlay-Liste: osmdroid zeichnet in dieser

@@ -40,7 +40,8 @@ let REK_SAETZE: [String: [String]] = [
     "downwind": ["dw_ab", "dw_ab_speed"],
 ]
 func sportRek(_ sport: String?) -> [String] {
-    if sport == "surf_wave" { return ["waves", "wave_longest"] }
+    // Surffoil (Welle, 28.11.2026, web 6e92ddd1): dazu weiteste Welle, Hoechsttempo auf der Welle, Wellen am Stueck.
+    if sport == "surf_wave" { return ["waves", "wave_longest", "wave_farthest", "wave_top_speed", "waves_in_row"] }
     // Fliegende Sprints (17.11.2026, web SPORT_REC): nur Pumpfoil, Foil Scoot und deren Mischung.
     if sport == "pumpfoil" || sport == "foil_scoot" || sport == "pumpfoil+foil_scoot" { return ["sprint_100m", "sprint_60s"] }
     guard let satz = Sportarten.eintrag(sport)?.rekorde else { return [] }
@@ -74,6 +75,9 @@ func sportRekordZeile(_ key: String, _ r: PeriodRecords, lang: String) -> RecRow
     case "dw_ab_speed": e = r.dw_ab_speed; label = "rec.dwAbSpeed"; fmt = kmh
     case "waves": e = r.waves; label = "rec.waves"; fmt = anz
     case "wave_longest": e = r.wave_longest; label = "rec.waveLongest"; fmt = dauer
+    case "wave_farthest": e = r.wave_farthest; label = "rec.waveFarthest"; fmt = { "\(Int($0.rounded())) m" }
+    case "wave_top_speed": e = r.wave_top_speed; label = "rec.waveTopSpeed"; fmt = kmh
+    case "waves_in_row": e = r.waves_in_row; label = "rec.wavesInRow"; fmt = anz
     // Anzeige wie in der Event-Wertung (TeamKennzahlen.swift): 100 m = Zeit + Tempo, Minute = Tempo + Strecke.
     case "sprint_100m", "sprint_60s":
         e = key == "sprint_100m" ? r.sprint_100m : r.sprint_60s
@@ -156,6 +160,7 @@ struct SportRekordeZeilenView: View {
         p.ride_farthest = m["ride_farthest"]; p.paddle_success = m["paddle_success"]; p.paddle_quote = m["paddle_quote"]
         p.paddle_foil_longest = m["paddle_foil_longest"]; p.wake_longest = m["wake_longest"]; p.wake_time = m["wake_time"]
         p.dw_ab = m["dw_ab"]; p.dw_ab_speed = m["dw_ab_speed"]; p.waves = m["waves"]; p.wave_longest = m["wave_longest"]
+        p.wave_farthest = m["wave_farthest"]; p.wave_top_speed = m["wave_top_speed"]; p.waves_in_row = m["waves_in_row"]
         p.sprint_100m = m["sprint_100m"]; p.sprint_60s = m["sprint_60s"]
         return p
     }

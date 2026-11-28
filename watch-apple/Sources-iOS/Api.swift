@@ -267,6 +267,11 @@ enum Api {
         try await request("/api/sessions/\(id)/welle-pumpen", method: "GET", body: nil, auth: true)
     }
 
+    /// Surffoil (Welle, nur surf_wave, 28.11.2026): erkannte Wellen + Kurven fuer die Karte; nil = nichts erkannt.
+    static func sessionWelleOzean(_ id: Int) async throws -> WelleOzean? {
+        try await request("/api/sessions/\(id)/welle-ozean", method: "GET", body: nil, auth: true)
+    }
+
     /// nil = nichts auszuwerten (keine SUP-Session oder kein Accel; der Server antwortet `null`).
     static func sessionPaddel(_ id: Int) async throws -> PaddelAntwort? {
         try await request("/api/sessions/\(id)/paddel", method: "GET", body: nil, auth: true)

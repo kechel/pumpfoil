@@ -120,6 +120,7 @@ struct SpotSessionsView: View {
                     // Name statt einer eigenen Sektion, die zu viel Abstand brachte (Jan, 28.10.2026).
                     SpotSportKnoepfe(spotSports: spotSports, sport: aktSport, lang: lang) { sportWaehlen($0) }
                         .padding(.top, 6)
+                    if let ort = spotOrt { SpotAnfahrtMenu(lat: ort.0, lon: ort.1, lang: lang).padding(.top, 6) }
                 }
             }
             Reiterleiste(reiter: spotReiter, aktiv: tabBindung)
@@ -311,6 +312,46 @@ struct SpotSessionsView: View {
                                                   accelOnly: only && !showAll)
             error = nil
         } catch { self.error = error.localizedDescription }
+    }
+}
+
+// MARK: - Anfahrt
+
+/// Anfahrt (web f58a83fc, 28.11.2026): Ziel = Mittelpunkt des Spots wie auf der Spot-Karte, freier Dienst zuerst. Nur
+/// Links, keine Einbettung — an Dritte geht nichts, bevor man tippt. Oeffnet extern (Browser bzw. Karten-App).
+struct SpotAnfahrtMenu: View {
+    let lat: Double
+    let lon: Double
+    let lang: String
+
+    private var ziel: String { String(format: "%.5f,%.5f", lat, lon) }
+
+    private struct Ziel: Identifiable {
+        let id: String
+        let url: URL
+    }
+
+    private var links: [Ziel] {
+        let z: String = ziel
+        let zs: String = z.replacingOccurrences(of: ",", with: "/")
+        let osm: String = "https://www.openstreetmap.org/directions?to=" + z + "#map=14/" + zs
+        let google: String = "https://www.google.com/maps/dir/?api=1&destination=" + z
+        let apple: String = "https://maps.apple.com/?daddr=" + z
+        var out: [Ziel] = []
+        if let u = URL(string: osm) { out.append(Ziel(id: "OpenStreetMap", url: u)) }
+        if let u = URL(string: google) { out.append(Ziel(id: "Google Maps", url: u)) }
+        if let u = URL(string: apple) { out.append(Ziel(id: "Apple Maps", url: u)) }
+        return out
+    }
+
+    var body: some View {
+        Menu {
+            ForEach(links) { l in Link(l.id, destination: l.url) }
+        } label: {
+            Text(Loc.t("spot.anfahrt", lang) + " ↗").font(.subheadline)
+                .padding(.horizontal, 10).padding(.vertical, 5)
+                .overlay(RoundedRectangle(cornerRadius: 8).stroke(Color.secondary.opacity(0.4)))
+        }
     }
 }
 

@@ -175,6 +175,8 @@ struct SessionsView: View {
     // Beschreibungen, dann die Sessions (Jan, 07.09.: „die 3 muessen nach oben wie in der pwa").
     @ViewBuilder private var spotRecordsSection: some View {
         if scope == .spot, !spot.isEmpty {
+            // Anfahrt (web f58a83fc): nur mit bekannter Lage des Spots.
+            if let ort = spotOrte[spot] { SpotAnfahrtMenu(lat: ort.0, lon: ort.1, lang: lang) }
             // Rekorde folgen dem Sportarten-Filter; bei „alle" ein Kasten je Sportart (PWA a9725cb9).
             if let rs = rekordSport {
                 SpotRecordsView(spot: spot, lang: lang, accelOnly: accelOnly, sport: rs, sports: [rs])

@@ -326,7 +326,18 @@ data class Fahrt(val laeufe: Int = 0, @SerialName("dauer_s") val dauerS: Double 
 @Serializable
 data class Wellen(val anzahl: Int = 0, @SerialName("laengste_s") val laengsteS: Double = 0.0,
                   @SerialName("laengste_m") val laengsteM: Double = 0.0, @SerialName("reiten_s") val reitenS: Double = 0.0,
-                  @SerialName("paddeln_s") val paddelnS: Double? = null)
+                  @SerialName("paddeln_s") val paddelnS: Double? = null,
+                  // Surffoil (Welle, 28.11.2026, server/app/welle_ozean.py): Wellen innerhalb der Laeufe, nur mit quelle="wellen"
+                  val quelle: String? = null,
+                  @SerialName("verbunden_max") val verbundenMax: Int? = null,
+                  @SerialName("vmax_kmh") val vmaxKmh: Double? = null,
+                  @SerialName("wellentempo_kmh") val wellentempoKmh: Double? = null,
+                  @SerialName("rauspumpen_s") val rauspumpenS: Double? = null,
+                  val anteil: Double? = null,
+                  @SerialName("pumps_raus") val pumpsRaus: Int? = null,
+                  val kurven: Int? = null,
+                  @SerialName("bottom_turns") val bottomTurns: Int? = null,
+                  val cutbacks: Int? = null)
 
 @Serializable
 data class SportZahlen(
@@ -866,6 +877,10 @@ data class PeriodRecords(
     @SerialName("dw_ab_speed") val dwAbSpeed: CommunityRecordEntry? = null,
     @SerialName("waves") val waves: CommunityRecordEntry? = null,
     @SerialName("wave_longest") val waveLongest: CommunityRecordEntry? = null,
+    // Surffoil (Welle, 28.11.2026): aus den erkannten Wellen (server/app/welle_ozean.py)
+    @SerialName("wave_farthest") val waveFarthest: CommunityRecordEntry? = null,
+    @SerialName("wave_top_speed") val waveTopSpeed: CommunityRecordEntry? = null,
+    @SerialName("waves_in_row") val wavesInRow: CommunityRecordEntry? = null,
     // Fliegende Sprints (17.11.2026): Wert in m/s, nur bei Pumpfoil/Foil Scoot gefuellt.
     @SerialName("sprint_100m") val sprint100m: CommunityRecordEntry? = null,
     @SerialName("sprint_60s") val sprint60s: CommunityRecordEntry? = null,
@@ -1251,6 +1266,21 @@ data class WellePumpen(@SerialName("welle_s") val welleS: Int = 0, @SerialName("
                        val pumps: Int = 0, @SerialName("pumps_pro_min") val pumpsProMin: Int? = null,
                        @SerialName("laengste_welle_s") val laengsteWelleS: Int = 0,
                        val linien: List<List<List<Double>>> = emptyList())
+
+// Surffoil (Welle): erkannte Wellen innerhalb der Laeufe (GET /api/sessions/{id}/welle-ozean, nur surf_wave, 28.11.2026;
+// server/app/welle_ozean.py). Zeiten in Session-ms wie die Spur-Zeiten (t_start_session_ms der Segmente).
+@Serializable
+data class WelleOzeanWelle(val lauf: Int = 0, @SerialName("t0_ms") val t0Ms: Double = 0.0,
+                           @SerialName("dauer_s") val dauerS: Double = 0.0)
+
+@Serializable
+data class WelleOzeanKurve(val typ: String = "kurve", val lat: Double = 0.0, val lon: Double = 0.0,
+                           @SerialName("t_ms") val tMs: Double = 0.0, val winkel: Double = 0.0)
+
+@Serializable
+data class WelleOzean(val linien: List<List<List<Double>>> = emptyList(),
+                      val wellen: List<WelleOzeanWelle> = emptyList(),
+                      @SerialName("kurven_liste") val kurvenListe: List<WelleOzeanKurve> = emptyList())
 
 // Paddelschlaege + Paddle-up-Versuche (SUP, GET /api/sessions/{id}/paddel, 20.10.2026; server/app/paddel.py).
 @Serializable

@@ -430,6 +430,10 @@ struct PeriodRecords: Codable {
     var dw_ab_speed: CommunityRecordEntry? = nil
     var waves: CommunityRecordEntry? = nil
     var wave_longest: CommunityRecordEntry? = nil
+    // Surffoil (Welle, 28.11.2026, web 6e92ddd1): aus den erkannten Wellen.
+    var wave_farthest: CommunityRecordEntry? = nil
+    var wave_top_speed: CommunityRecordEntry? = nil
+    var waves_in_row: CommunityRecordEntry? = nil
     // Fliegende Sprints (17.11.2026): Wert in m/s, nur bei Pumpfoil/Foil Scoot gefuellt.
     var sprint_100m: CommunityRecordEntry? = nil
     var sprint_60s: CommunityRecordEntry? = nil
@@ -1268,6 +1272,27 @@ struct WellePumpen: Codable {
     let linien: [[[Double]]]?
 }
 
+// Surffoil (Welle): erkannte Wellen + Kurven fuer die Karte (GET /api/sessions/{id}/welle-ozean, nur surf_wave, 28.11.2026;
+// server/app/welle_ozean.py). Zeiten in Session-ms wie die Spur-Zeiten; `linien` [[lat,lon],…] (Roh-GPS).
+struct WelleOzean: Codable {
+    var linien: [[[Double]]]? = nil
+    var wellen: [OzeanWelle]? = nil
+    var kurven_liste: [WellenKurve]? = nil
+}
+struct OzeanWelle: Codable {
+    let lauf: Int?
+    let t0_ms: Double
+    let dauer_s: Double
+}
+/// typ: "bottom" | "cutback" | "kurve"; winkel in Grad.
+struct WellenKurve: Codable {
+    let typ: String
+    let lat: Double
+    let lon: Double
+    let t_ms: Double
+    let winkel: Double?
+}
+
 // Paddelschlaege + Paddle-up-Versuche (SUP, GET /api/sessions/{id}/paddel, 20.10.2026; server/app/paddel.py).
 struct PaddelVersuch: Codable {
     let t_ms: Int
@@ -1368,7 +1393,21 @@ struct Fahrt: Codable {
     let t_start_ms: Int?
 }
 /// nur Wave (19.10.2026): jeder Lauf ist eine Welle
-struct Wellen: Codable { let anzahl: Int; let laengste_s: Double; let laengste_m: Double; let reiten_s: Double; let paddeln_s: Double? }
+struct Wellen: Codable {
+    let anzahl: Int; let laengste_s: Double; let laengste_m: Double; let reiten_s: Double; let paddeln_s: Double?
+    // Surffoil (Welle, 28.11.2026, server/app/welle_ozean.py, web 6e92ddd1): Wellen innerhalb der Laeufe, nur mit
+    // quelle == "wellen". Alles optional — aeltere Auswertungen liefern nur die fuenf Felder oben.
+    var quelle: String? = nil
+    var verbunden_max: Int? = nil
+    var vmax_kmh: Double? = nil
+    var wellentempo_kmh: Double? = nil
+    var rauspumpen_s: Double? = nil
+    var anteil: Double? = nil
+    var pumps_raus: Int? = nil
+    var kurven: Int? = nil
+    var bottom_turns: Int? = nil
+    var cutbacks: Int? = nil
+}
 struct SportZahlen: Codable {
     let fahrzeit_s: Double?
     let tempo_kmh: Double?

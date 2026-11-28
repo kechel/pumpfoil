@@ -105,6 +105,10 @@ SCHLUESSEL = [
     # 26.11.2026: Garmin-Schalter Bewegungsdaten in der Garmin-Aktivitaet (web 0ec632c7), Uhren-Tabelle Laengste (web 7ea40a5b)
     "account.fitAccel", "account.fitAccelAuto", "account.fitAccelJetztAn", "account.fitAccelJetztAus", "account.fitAccelOn",
     "account.fitAccelOff", "account.fitAccelHint", "account.fitAccelNirgends", "account.fitAccelUpdate", "watchQuality.colLongest",
+    # 28.11.2026: Spot-Anfahrt (web f58a83fc), Surffoil-Kacheln/-Rekorde (web 6e92ddd1), Karte Welle/Kurven (web b98a2783)
+    "spot.anfahrt", "spot.anfahrtTab", "sd.waveSpeed", "sd.waveMaxSpeed", "sd.wavesInRow", "sd.waveTime", "sd.pumpOutTime",
+    "sd.waveTurns", "sd.waveTurnsSub", "rec.waveFarthest", "rec.waveTopSpeed", "rec.wavesInRow", "sd.colorWave", "sd.legWave",
+    "sd.legPumpOut", "sd.legBottom", "sd.legCutback", "sd.legTurn",
 ]
 # Doppelte raus (zwei Ports ergaenzen hier gleichzeitig): ein Schluessel zweimal im Swift-Set-/Dictionary-Literal ist ein
 # ABSTURZ beim ersten Zugriff (s. Memory ios-swift-typecheck-hang, 07.09.2026).

@@ -693,7 +693,8 @@ private val REK_SAETZE: Map<String, List<String>> = mapOf(
     "downwind" to listOf("dw_ab", "dw_ab_speed"),
 )
 private fun sportRek(sport: String?): List<String> = when {
-    sport == "surf_wave" -> listOf("waves", "wave_longest")
+    // Surffoil (Welle, 28.11.2026, Web SPORT_REC): weiteste Welle, Hoechsttempo, Wellen am Stueck dazu.
+    sport == "surf_wave" -> listOf("waves", "wave_longest", "wave_farthest", "wave_top_speed", "waves_in_row")
     // Fliegende Sprints (17.11.2026, Web SPORT_REC): nur Pumpfoil, Foil Scoot und deren Mischung.
     sport == "pumpfoil" || sport == "foil_scoot" || sport == "pumpfoil+foil_scoot" -> listOf("sprint_100m", "sprint_60s")
     else -> Sportarten.eintrag(sport)?.rekorde?.let { REK_SAETZE[it] } ?: emptyList()
@@ -717,6 +718,8 @@ private fun sportRecItems(r: PeriodRecords?, sport: String?): List<RecItem> {
         "wake_longest" to Triple("rec.wakeLongest", dur, r.wakeLongest), "wake_time" to Triple("rec.wakeTime", dur, r.wakeTime),
         "dw_ab" to Triple("rec.dwAb", km, r.dwAb), "dw_ab_speed" to Triple("rec.dwAbSpeed", kmh, r.dwAbSpeed),
         "waves" to Triple("rec.waves", n, r.waves), "wave_longest" to Triple("rec.waveLongest", dur, r.waveLongest),
+        "wave_farthest" to Triple("rec.waveFarthest", { v: Double -> "${v.roundToInt()} m" }, r.waveFarthest),
+        "wave_top_speed" to Triple("rec.waveTopSpeed", kmh, r.waveTopSpeed), "waves_in_row" to Triple("rec.wavesInRow", n, r.wavesInRow),
         // Anzeige wie in der Event-Wertung (Teams.kt kennzahlWert): 100 m = Zeit + Tempo, Minute = Tempo + Strecke.
         "sprint_100m" to Triple("team.k.sprint_100m", { v: Double -> kennzahlWert("sprint_100m", v) }, r.sprint100m),
         "sprint_60s" to Triple("team.k.sprint_60s", { v: Double -> kennzahlWert("sprint_60s", v) }, r.sprint60s),
@@ -746,7 +749,8 @@ fun SportRekordeZeilen(zeilen: List<SportRekordeZeile>, titel: String, onOpen: (
                         upwindM = m["upwind_m"], jibesFoil = m["jibes_foil"], rideLongest = m["ride_longest"], rideFarthest = m["ride_farthest"],
                         paddleSuccess = m["paddle_success"], paddleQuote = m["paddle_quote"], paddleFoilLongest = m["paddle_foil_longest"],
                         wakeLongest = m["wake_longest"], wakeTime = m["wake_time"], dwAb = m["dw_ab"], dwAbSpeed = m["dw_ab_speed"],
-                        waves = m["waves"], waveLongest = m["wave_longest"],
+                        waves = m["waves"], waveLongest = m["wave_longest"], waveFarthest = m["wave_farthest"],
+                        waveTopSpeed = m["wave_top_speed"], wavesInRow = m["waves_in_row"],
                         sprint100m = m["sprint_100m"], sprint60s = m["sprint_60s"])
                     RecordGrid(pr, showSpot = true, onOpen = onOpen, sport = z.sport, nurSport = true)
                 }

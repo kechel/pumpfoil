@@ -364,6 +364,12 @@ object Api {
         if (roh == "null" || roh.isEmpty()) null else json.decodeFromString(WellePumpen.serializer(), roh)
     }
 
+    // Surffoil (Welle, 28.11.2026): null = keine surf_wave-Session bzw. nichts erkannt.
+    suspend fun sessionWelleOzean(id: Int): WelleOzean? = withContext(Dispatchers.IO) {
+        val roh = http("GET", "/api/sessions/$id/welle-ozean", null, auth = true).trim()
+        if (roh == "null" || roh.isEmpty()) null else json.decodeFromString(WelleOzean.serializer(), roh)
+    }
+
     // null = nichts auszuwerten (keine SUP-Session oder kein Accel); der Server antwortet dann mit `null`.
     suspend fun sessionPaddel(id: Int): PaddelAntwort? = withContext(Dispatchers.IO) {
         val roh = http("GET", "/api/sessions/$id/paddel", null, auth = true).trim()

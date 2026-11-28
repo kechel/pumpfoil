@@ -105,6 +105,14 @@ struct SessionDetailView: View {
     @State private var manoever: ManoeverAntwort?
     @State private var paddel: PaddelAntwort?
     @State private var wellePumpen: WellePumpen?
+    /// Surffoil (Welle, 28.11.2026, web 6e92ddd1/b98a2783): erkannte Wellen + Kurven; `geladen` trennt „noch nicht da" von „keine".
+    @State private var welleOzean: WelleOzean?
+    @State private var welleOzeanGeladen = false
+    // Ebenen ein/aus wie die Pumps, gemerkt wie die uebrigen Kartenschalter (web faf3261c, sessionViewPrefs showWellen/
+    // showKurven/showManoever), Standard AN: Wellen-Band, Kurven auf der Welle, Wenden/Halsen.
+    @AppStorage("sd_show_wellen") private var showWellen = true
+    @AppStorage("sd_show_kurven") private var showKurven = true
+    @AppStorage("sd_show_manoever") private var showManoever = true
     @State private var allFoils: [Foil] = []
     @State private var mineIds: Set<Int> = []
     @State private var showTrim = false
@@ -1062,10 +1070,11 @@ struct SessionDetailView: View {
         // Der gemerkte Farbmodus kann in DIESER Session fehlen (Puls ohne Gurt, Carves ohne
         // Accel) — dann gibt es weder Auswahlknopf noch Farben, die Karte waere grau. Zurueck
         // auf Speed, und zwar gemerkt: die PWA macht es genauso.
-        .task(id: "\(sid)-\(v.hasHr)-\(v.hasPump)-\(v.hasCarves)-\(gleitMoeglich)-\(colorMode.rawValue)") {
+        .task(id: "\(sid)-\(v.hasHr)-\(v.hasPump)-\(v.hasCarves)-\(gleitMoeglich)-\(colorMode.rawValue)-\(welleOzeanGeladen)") {
             if altGleitSchalter { altGleitSchalter = false; colorMode = .glides }
             if (colorMode == .hr && !v.hasHr) || (colorMode == .pump && (!v.hasPump || !pumpzahlen))
                 || (colorMode == .turns && !v.hasCarves) || (colorMode == .glides && !gleitMoeglich) { colorMode = .speed }
+            if colorMode == .welle && !welleFarbeMoeglich { colorMode = .speed }
         })
     }
 
@@ -1111,7 +1120,7 @@ struct SessionDetailView: View {
     // lesbar bleiben — vorher teilten sie sich die Zeile mit zwei Schaltern und wurden zu „S… P…"
     // (Jan, 07.10.2026). Die Schalter stehen jetzt rechtsbuendig in der Zeile darunter.
     @ViewBuilder private func modeRow(_ s: SessionDetail, _ v: TrackVals) -> some View {
-        if v.hasHr || (v.hasPump && pumpzahlen) || v.hasCarves {
+        if v.hasHr || (v.hasPump && pumpzahlen) || v.hasCarves || hatWellenFenster {
             colorModePicker(v)
         }
         if karteGanzMoeglich {
@@ -1134,10 +1143,12 @@ struct SessionDetailView: View {
     private var gleitMoeglich: Bool { pumpzahlen && session?.sport_class != "sup_paddle" && hatGleitphasen }
 
     @ViewBuilder private func kartenSchalter(_ s: SessionDetail) -> some View {
-        // SUP ohne Foil (25.10.2026): keine Pump-Zahlen, aber Paddelschlaege -> Schalter trotzdem anbieten.
-        if (pumpzahlen && (s.analysis?.pump_count ?? 0) > 0) || (s.sport_class == "sup" && !(paddel?.schlag_pkt ?? []).isEmpty) {
-            Toggle(Loc.t(session?.sport_class == "sup_paddle" || session?.sport_class == "sup" ? "sd.strokes" : "sd.markerShort", lang), isOn: $showPumps).font(.caption).fixedSize()
+        // Nur wenn es wirklich Pumps/Schlaege zu zeichnen gibt (web 44db57d8, 28.11.2026): ohne Bewegungsdaten (GPS only)
+        // erkennen wir keine, der Schalter haette nichts geschaltet. SUP: Paddelschlaege statt Pumps (auch ohne Foil).
+        if pumpSchalterSinnvoll(s) {
+            Toggle(Loc.t(schlagSport ? "sd.strokes" : "sd.markerShort", lang), isOn: $showPumps).font(.caption).fixedSize()
         }
+        ebenenSchalter
         // Sprint-Ebene (s. sprintEbene): je Kategorie ein Schalter wie die Pumps, nur einer zugleich, an in Fuchsia.
         ForEach(Self.sprintEbenen, id: \.self) { kz in
             if !sprintJeLauf(s, kz).isEmpty { sprintEbeneSchalter(kz) }
@@ -1147,6 +1158,158 @@ struct SessionDetailView: View {
         // Startversuche gibt es nur beim Pumpen — bei Wind (Profil ohne Pump-Zahlen) kein Schalter, wie im Web.
         if pumpzahlen && (attempts == nil || !(attempts?.isEmpty ?? true)) {
             Toggle(Loc.t("sd.showAttempts", lang), isOn: $showAttempts).font(.caption).fixedSize()
+        }
+    }
+
+    private var schlagSport: Bool { session?.sport_class == "sup_paddle" || session?.sport_class == "sup" }
+
+    private func pumpSchalterSinnvoll(_ s: SessionDetail) -> Bool {
+        if schlagSport { return !(paddel?.schlag_pkt ?? []).isEmpty }
+        let segs: [Segment] = s.analysis?.segments ?? []
+        return pumpzahlen && segs.contains(where: { !($0.pump_idx ?? []).isEmpty })
+    }
+
+    // MARK: Surffoil (Welle) + Ebenen-Schalter (web b98a2783, faf3261c, 63fdd188, daa563cf, e958a7b4; 28.11.2026)
+
+    /// Ebenen ein/aus wie die Pumps, jeweils nur, wenn es die Ebene gibt. Das Wellen-Band entfaellt im Farbmodus Welle
+    /// (dort ist die Welle schon die Faerbung).
+    @ViewBuilder private var ebenenSchalter: some View {
+        if wellenEbeneDa && colorMode != .welle {
+            Toggle(Loc.t("sd.waves", lang), isOn: $showWellen).font(.caption).fixedSize()
+        }
+        if !(welleOzean?.kurven_liste ?? []).isEmpty {
+            Toggle(Loc.t("sd.waveTurns", lang), isOn: $showKurven).font(.caption).fixedSize()
+        }
+        if !(manoever?.items ?? []).isEmpty {
+            Toggle(manoeverLabel, isOn: $showManoever).font(.caption).fixedSize()
+        }
+    }
+
+    private var manoeverLabel: String { Loc.t("sd.tacks", lang) + "/" + Loc.t("sd.jibes", lang) }
+
+    /// Wake thief: Linien vom Server; Surffoil: Linien oder Zeitfenster der erkannten Wellen.
+    private var wellenEbeneDa: Bool {
+        !(wellePumpen?.linien ?? []).isEmpty || !(welleOzean?.linien ?? []).isEmpty || hatWellenFenster
+    }
+
+    /// Zeitfenster [t0, t0 + dauer] der erkannten Wellen in Session-ms.
+    private var wellenFenster: [(Double, Double)] {
+        let w: [OzeanWelle] = welleOzean?.wellen ?? []
+        return w.map { (x: OzeanWelle) -> (Double, Double) in (x.t0_ms, x.t0_ms + x.dauer_s * 1000) }
+    }
+
+    private var hatWellenFenster: Bool { !(welleOzean?.wellen ?? []).isEmpty }
+
+    /// Farbmodus Welle nur bei Surffoil; erst wenn feststeht, dass es keine Wellen gibt, zurueck auf Tempo (web faf3261c).
+    private var welleFarbeMoeglich: Bool {
+        guard session?.sport_class == "surf_wave" else { return false }
+        return !welleOzeanGeladen || hatWellenFenster
+    }
+
+    /// Spurindex, dessen Zeit `ms` am naechsten liegt (web msZuIdx); `zeiten` aufsteigend.
+    private static func msZuIdx(_ ms: Double, _ zeiten: [Double]) -> Int {
+        guard !zeiten.isEmpty else { return 0 }
+        var lo: Int = 0
+        var hi: Int = zeiten.count - 1
+        while lo < hi {
+            let m: Int = (lo + hi) / 2
+            if zeiten[m] < ms { lo = m + 1 } else { hi = m }
+        }
+        if lo > 0 && ms - zeiten[lo - 1] < zeiten[lo] - ms { return lo - 1 }
+        return lo
+    }
+
+    /// Zeitfenster des gewaehlten Laufs (Spurzeit am ersten/letzten Punkt), ohne Auswahl alles.
+    private func laufZeitfenster(_ s: SessionDetail, _ zeiten: [Double]) -> (Double, Double) {
+        let segs: [Segment] = s.analysis?.segments ?? []
+        guard let sel = selectedRun, segs.indices.contains(sel), !zeiten.isEmpty else {
+            return (-Double.greatestFiniteMagnitude, Double.greatestFiniteMagnitude)
+        }
+        let a: Int = min(max(segs[sel].i_start, 0), zeiten.count - 1)
+        let b: Int = min(max(segs[sel].i_end, 0), zeiten.count - 1)
+        return (zeiten[a], zeiten[b])
+    }
+
+    /// Wellen-Band [lon,lat] HINTER der Faerbung (web 63fdd188/e958a7b4): Wake thief aus den Linien (ohne Zeit, nur bei
+    /// allen Laeufen), Surffoil aus der gezeichneten Spur ueber die Zeitfenster, beim gewaehlten Lauf nur dessen Anteil.
+    private func wellenBaender(_ track: TrackGeo) -> [[[Double]]] {
+        guard showWellen, colorMode != .welle, let s = session else { return [] }
+        let wp: [[[Double]]] = wellePumpen?.linien ?? []
+        if !wp.isEmpty {
+            guard selectedRun == nil else { return [] }
+            return wp.map { (ln: [[Double]]) -> [[Double]] in ln.compactMap { $0.count >= 2 ? [$0[1], $0[0]] : nil } }
+        }
+        let fenster: [(Double, Double)] = wellenFenster
+        let pts: [[Double]] = track.geometry.coordinates
+        guard !fenster.isEmpty, !pts.isEmpty else { return [] }
+        let zeiten: [Double] = Array(punktZeiten(s, pts.count).prefix(pts.count))
+        guard !zeiten.isEmpty else { return [] }
+        let lauf: (Double, Double) = laufZeitfenster(s, zeiten)
+        var out: [[[Double]]] = []
+        for f in fenster {
+            let a: Double = max(f.0, lauf.0)
+            let b: Double = min(f.1, lauf.1)
+            guard b > a else { continue }
+            let i0: Int = Self.msZuIdx(a, zeiten)
+            let i1: Int = Self.msZuIdx(b, zeiten)
+            if i1 > i0 { out.append(Array(pts[i0...i1])) }
+        }
+        return out
+    }
+
+    /// Kurven-Marker auf dem Spurpunkt zur Zeit t_ms (web e958a7b4), beim gewaehlten Lauf nur die in seinem Zeitfenster.
+    private func wellenKurvenMarken(_ track: TrackGeo) -> [WellenKurvenMarke] {
+        guard showKurven, let s = session else { return [] }
+        let liste: [WellenKurve] = welleOzean?.kurven_liste ?? []
+        guard !liste.isEmpty else { return [] }
+        let pts: [[Double]] = track.geometry.coordinates
+        let zeiten: [Double] = Array(punktZeiten(s, pts.count).prefix(pts.count))
+        let lauf: (Double, Double) = laufZeitfenster(s, zeiten)
+        var out: [WellenKurvenMarke] = []
+        for k in liste where k.t_ms >= lauf.0 && k.t_ms <= lauf.1 {
+            var lat: Double = k.lat
+            var lon: Double = k.lon
+            if !zeiten.isEmpty {
+                let p: [Double] = pts[Self.msZuIdx(k.t_ms, zeiten)]
+                if p.count >= 2 { lon = p[0]; lat = p[1] }
+            }
+            out.append(WellenKurvenMarke(lat: lat, lon: lon, typ: k.typ, text: kurvenText(k)))
+        }
+        return out
+    }
+
+    /// „Bottom turn · 95°" (web Tooltip).
+    private func kurvenText(_ k: WellenKurve) -> String {
+        let key: String = k.typ == "bottom" ? "sd.legBottom" : (k.typ == "cutback" ? "sd.legCutback" : "sd.legTurn")
+        guard let w = k.winkel else { return Loc.t(key, lang) }
+        return Loc.t(key, lang) + " · " + String(Int(w.rounded())) + "°"
+    }
+
+    /// Farbmodus Welle: je Spurpunkt auf der Welle (magenta) oder nicht (orange, Rauspumpen). Leer in anderen Modi.
+    private func welleMaske(_ track: TrackGeo) -> [Bool] {
+        guard colorMode == .welle, let s = session else { return [] }
+        let fenster: [(Double, Double)] = wellenFenster
+        let n: Int = track.geometry.coordinates.count
+        guard !fenster.isEmpty, n > 0 else { return [] }
+        let zeiten: [Double] = punktZeiten(s, n)
+        return zeiten.map { (ms: Double) -> Bool in fenster.contains(where: { ms >= $0.0 && ms <= $0.1 }) }
+    }
+
+    /// Legende Welle / Pumpen samt Kurven-Farben (web b98a2783).
+    private var welleLegende: some View {
+        FoilerFliessReihe(abstand: 10) {
+            welleLegendePunkt(WellenFarben.welle, "sd.legWave")
+            welleLegendePunkt(WellenFarben.pumpRaus, "sd.legPumpOut")
+            welleLegendePunkt(WellenFarben.bottom, "sd.legBottom")
+            welleLegendePunkt(WellenFarben.cutback, "sd.legCutback")
+            welleLegendePunkt(WellenFarben.kurve, "sd.legTurn")
+        }
+    }
+
+    private func welleLegendePunkt(_ farbe: UIColor, _ key: String) -> some View {
+        HStack(spacing: 4) {
+            Circle().fill(Color(uiColor: farbe)).frame(width: 10, height: 10)
+            Text(Loc.t(key, lang)).font(.caption).foregroundStyle(.secondary)
         }
     }
 
@@ -1175,6 +1338,7 @@ struct SessionDetailView: View {
             if v.hasPump && pumpzahlen { Text(Loc.t("sd.colorPump", lang)).tag(TrackColorMode.pump) }
             if v.hasCarves { Text("Carves").tag(TrackColorMode.turns) }
             if gleitMoeglich { Text(Loc.t("sd.glides", lang)).tag(TrackColorMode.glides) }
+            if hatWellenFenster { Text(Loc.t("sd.colorWave", lang)).tag(TrackColorMode.welle) }
         }
         .pickerStyle(.segmented)
     }
@@ -1208,6 +1372,10 @@ struct SessionDetailView: View {
         let schild: String = sprintSchildText
         let ebene: [[[Double]]] = sprintEbeneBaender(track)
         let ebeneSchild: String = sprintEbeneSchild
+        let wellenBand: [[[Double]]] = wellenBaender(track)
+        let kurven: [WellenKurvenMarke] = wellenKurvenMarken(track)
+        let maske: [Bool] = welleMaske(track)
+        let mv: [Manoever] = showManoever ? (manoever?.items ?? []) : []
         return TrackMap(points: track.geometry.coordinates, speedsMps: v.speeds, hr: v.hr, pumpHz: v.pumpHz,
                         segments: segs, mode: colorMode, hrRange: v.hrRange, pumpRange: v.pumpRange,
                         showPumps: showPumps && (pumpzahlen || session?.sport_class == "sup"), showGlides: showGlides && gleitMoeglich, selectedRun: selectedRun,
@@ -1215,13 +1383,14 @@ struct SessionDetailView: View {
                         attempts: showAttempts && pumpzahlen ? (attempts ?? []) : [],
                         carveArcs: arcs, carveGMax: v.carveGMax,
                         ganzeFahrt: karteGanzMoeglich && ganzeFahrt, tempoSkala: tempoSkala,
-                        manoever: manoever?.items ?? [],
+                        manoever: mv,
                         sprints: (paddel?.versuche ?? []).map { $0.linie ?? [] },
                         // Nur in den gezeigten Abschnitten: ganze Fahrt alle, „nur Foil" nur die Sprintschlaege (20.10.2026).
                         schlaege: (karteGanzMoeglich && ganzeFahrt) ? (paddel?.schlag_pkt ?? []) : (paddel?.versuche ?? []).flatMap { $0.schlag_pkt ?? [] },
-                        wellen: wellePumpen?.linien ?? [],
+                        wellen: wellenBand,
                         sprintBand: band, sprintSchild: schild,
-                        ebeneBaender: ebene, ebeneSchild: ebeneSchild)
+                        ebeneBaender: ebene, ebeneSchild: ebeneSchild,
+                        welleMaske: maske, wellenKurven: kurven)
             .frame(height: hoehe).frame(maxWidth: .infinity)
             .clipShape(RoundedRectangle(cornerRadius: hoehe == nil ? 0 : 12))
             .mitKartenUmschalter()
@@ -1257,6 +1426,7 @@ struct SessionDetailView: View {
 
     @ViewBuilder private func legendRow(_ v: TrackVals) -> some View {
         if colorMode == .turns { carveLegend(counts: carve?.counts, gMax: v.carveGMax) }
+        else if colorMode == .welle { welleLegende }
         // Glides: Gleitphasen in der Tempo-Farbe -> Tempo-Legende.
         else { colorLegend(mode: colorMode == .glides ? .speed : colorMode, hrRange: v.hrRange, pumpRange: v.pumpRange) }
     }
@@ -1579,7 +1749,7 @@ struct SessionDetailView: View {
         case .hr: return ("\(hrRange.0)", "\(hrRange.1) bpm")
         case .pump: return (PumpUnit.fmtLegend(pumpRange.0, lang, withUnit: false),
                             PumpUnit.fmtLegend(pumpRange.1, lang, withUnit: true))
-        case .turns, .glides: return ("", "")   // eigene Legenden (carveLegend bzw. Glides-Zeile)
+        case .turns, .glides, .welle: return ("", "")   // eigene Legenden (carveLegend, Glides-Zeile, welleLegende)
         }
     }
 
@@ -2173,6 +2343,7 @@ struct SessionDetailView: View {
                 out.append(StatItem(Loc.t("sd.waves", lang), "\(w.anzahl)"))
                 out.append(StatItem(Loc.t("sd.longestWave", lang), mmssD(w.laengste_s) + " · \(Int(w.laengste_m)) m"))
                 if let p = w.paddeln_s { out.append(StatItem(Loc.t("sd.paddleTime", lang), mmssD(p))) }
+                if w.quelle == "wellen" { out += wellenStats(w) }
             }
         }
         // Ohne Foil keine On-Foil-Strecke/-Zeit (04.11.2026, wie PWA); Strecke, Fahrzeit und Tempo stehen oben.
@@ -2195,9 +2366,11 @@ struct SessionDetailView: View {
         }
         if let v = m?.avg_speed_mps { out.append(StatItem(Loc.t("sd.avgSpeed", lang), String(format: "%.1f km/h", v * 3.6))) }
         if let v = a.max_speed_mps { out.append(StatItem(Loc.t("home.topSpeed", lang), String(format: "%.1f km/h", v * 3.6), runIdx: bestSpeedIdx)) }
-        // Wake thief: nur die Pumps im gepumpten Teil (20.10.2026).
+        // Wake thief: nur die Pumps im gepumpten Teil (20.10.2026). Surffoil: nur beim Rauspumpen (web 6e92ddd1); die
+        // Strecke je Pump rechnet das Web weiter mit der Pumpzahl der Analyse.
         if pumpzahlen, let pc = wellePumpen?.pumps ?? a.pump_count {
-            out.append(StatItem(Loc.t("home.pumps", lang), "\(pc)"))
+            let anzeige: Int = wellePumpen?.pumps ?? a.sport_zahlen?.wellen?.pumps_raus ?? pc
+            out.append(StatItem(Loc.t("home.pumps", lang), "\(anzeige)"))
             if pc > 0, let fd = a.foiling_distance_m { out.append(StatItem(Loc.t("sd.avgDistPerPump", lang), String(format: "%.1f m", fd / Double(pc)))) }
         }
         if pumpzahlen, let v = m?.avg_pump_hz ?? a.avg_cadence_hz { out.append(StatItem(Loc.t("sd.avgPump", lang), PumpUnit.fmt(v, lang))) }
@@ -2219,10 +2392,34 @@ struct SessionDetailView: View {
         return out
     }
 
+    /// Surffoil (Welle, 28.11.2026, web 6e92ddd1): Wellen innerhalb der Laeufe — Wellentempo, Hoechsttempo auf der Welle,
+    /// Wellen am Stueck (ab 2), Zeit auf Wellen (mit Anteil), Rauspumpen, Kurven (Beta) mit Bottom-Turns/Cutbacks.
+    private func wellenStats(_ w: Wellen) -> [StatItem] {
+        var out: [StatItem] = []
+        if let v = w.wellentempo_kmh { out.append(StatItem(Loc.t("sd.waveSpeed", lang), String(format: "%.1f km/h", v))) }
+        if let v = w.vmax_kmh { out.append(StatItem(Loc.t("sd.waveMaxSpeed", lang), String(format: "%.1f km/h", v))) }
+        if let n = w.verbunden_max, n > 1 { out.append(StatItem(Loc.t("sd.wavesInRow", lang), String(n))) }
+        var zeit: String = fmtLaufDauer(w.reiten_s)
+        if let an = w.anteil { zeit += " · " + String(Int((an * 100).rounded())) + " %" }
+        out.append(StatItem(Loc.t("sd.waveTime", lang), zeit))
+        if let r = w.rauspumpen_s { out.append(StatItem(Loc.t("sd.pumpOutTime", lang), fmtLaufDauer(r))) }
+        if let k = w.kurven, k > 0 {
+            let sub: String = Loc.t("sd.waveTurnsSub", lang)
+                .replacingOccurrences(of: "{b}", with: String(w.bottom_turns ?? 0))
+                .replacingOccurrences(of: "{c}", with: String(w.cutbacks ?? 0))
+            out.append(StatItem(Loc.t("sd.waveTurns", lang), String(k), sub: sub))
+        }
+        return out
+    }
+
     /// Paddelschlaege + Paddle-up-Versuche (SUP, 20.10.2026).
     private func ladePaddel() async {
-        paddel = nil; wellePumpen = nil
+        paddel = nil; wellePumpen = nil; welleOzean = nil; welleOzeanGeladen = false
         if session?.sport_class == "wakethief" { wellePumpen = (try? await Api.sessionWellePumpen(sid)) ?? nil }
+        if session?.sport_class == "surf_wave" {
+            welleOzean = (try? await Api.sessionWelleOzean(sid)) ?? nil
+            welleOzeanGeladen = true
+        }
         guard session?.sport_class == "sup_paddle" || session?.sport_class == "sup" else { return }
         paddel = (try? await Api.sessionPaddel(sid)) ?? nil
     }
@@ -2414,7 +2611,7 @@ private struct SessionReportRow: View {
     }
 }
 
-enum TrackColorMode: String { case speed, hr, pump, turns, glides }
+enum TrackColorMode: String { case speed, hr, pump, turns, glides, welle }   // welle: Surffoil (28.11.2026)
 
 // Kurvenlage-g -> Farbe (wie Web/turns.ts). Untere Hälfte fix (grün 0,1 → gelb 0,35 → rot 0,6),
 // darüber bis gMax (gedeckelt 1,0) rot → magenta → weiß. g<=0.02 = kein Carve (grau).
@@ -2463,6 +2660,49 @@ private class ManoeverPunkt: NSObject, MKAnnotation {
     let wende: Bool
     let durch: Bool
     init(_ c: CLLocationCoordinate2D, wende: Bool, durch: Bool) { coordinate = c; self.wende = wende; self.durch = durch }
+}
+
+/// Surffoil (Welle, 28.11.2026, web b98a2783): Kurve auf der Welle fuer die Karte, Lage schon auf der Spur.
+struct WellenKurvenMarke {
+    let lat: Double
+    let lon: Double
+    let typ: String
+    let text: String
+}
+
+private class WellenKurvePunkt: NSObject, MKAnnotation {
+    let coordinate: CLLocationCoordinate2D
+    let typ: String
+    let title: String?
+    init(_ c: CLLocationCoordinate2D, typ: String, text: String) { coordinate = c; self.typ = typ; title = text }
+
+    /// Liegt der angetippte View in einer Kurven-Marke (oder ihrer Beschriftung)?
+    static func getroffen(_ v: UIView) -> Bool {
+        var cur: UIView? = v
+        while let c = cur {
+            if let av = c as? MKAnnotationView, av.annotation is WellenKurvePunkt { return true }
+            cur = c.superview
+        }
+        return false
+    }
+}
+
+/// Farben wie im Web (SessionDetail.tsx WELLE_FARBE, PUMP_RAUS_FARBE, WELLEN_KURVE_FARBE).
+enum WellenFarben {
+    static let welle: UIColor = UIColor(red: 0xe8 / 255.0, green: 0x79 / 255.0, blue: 0xf9 / 255.0, alpha: 1)      // #e879f9
+    static let pumpRaus: UIColor = UIColor(red: 0xf5 / 255.0, green: 0x9e / 255.0, blue: 0x0b / 255.0, alpha: 1)   // #f59e0b
+    static let ausserhalb: UIColor = UIColor(red: 0x33 / 255.0, green: 0x41 / 255.0, blue: 0x55 / 255.0, alpha: 1) // #334155
+    static let bottom: UIColor = UIColor(red: 0xa8 / 255.0, green: 0x55 / 255.0, blue: 0xf7 / 255.0, alpha: 1)     // #a855f7
+    static let cutback: UIColor = UIColor(red: 0xf4 / 255.0, green: 0x3f / 255.0, blue: 0x5e / 255.0, alpha: 1)    // #f43f5e
+    static let kurve: UIColor = UIColor(red: 0x94 / 255.0, green: 0xa3 / 255.0, blue: 0xb8 / 255.0, alpha: 1)      // #94a3b8
+
+    static func kurveFarbe(_ typ: String) -> UIColor {
+        switch typ {
+        case "bottom": return bottom
+        case "cutback": return cutback
+        default: return kurve
+        }
+    }
 }
 
 // Fahrten (Wind): eine Zeile je Fahrt — Dauer, Gesamtstrecke, davon auf dem Foil, Laeufe (wie Web).
@@ -2914,7 +3154,8 @@ struct TrackMap: UIViewRepresentable {
     /// SUP (20.10.2026, wie PWA): Sprints je Versuch [[lat,lon],…]; Paddelschlaege [lat,lon] (ersetzen die Pump-Marker).
     var sprints: [[[Double]]] = []
     var schlaege: [[Double]] = []
-    /// Wake thief: Wellenstuecke als breites fuchsia Band.
+    /// Wellen-Band [lon,lat] (Wake thief: Wellenstuecke; Surffoil: erkannte Wellen), breit und halbtransparent magenta
+    /// HINTER der farbigen Spur (web 63fdd188, 28.11.2026).
     var wellen: [[[Double]]] = []
     /// Gewertetes Sprint-Fenster (web 5d1f97df/7cc47a32/35833cc5): Spurpunkte [lon,lat] als weisses, halbtransparentes Band
     /// UNTER der farbigen Spur, Start/Ende als magenta Punkte, `sprintSchild` („100 m") in der Mitte. Leer = nichts.
@@ -2924,6 +3165,10 @@ struct TrackMap: UIViewRepresentable {
     /// `ebeneSchild` (Wert) nur mit gewaehltem Lauf, dann gibt es genau ein Fenster.
     var ebeneBaender: [[[Double]]] = []
     var ebeneSchild: String = ""
+    /// Farbmodus Welle (Surffoil): je Spurpunkt auf der Welle (magenta) oder Rauspumpen (orange); ausserhalb der Laeufe grau.
+    var welleMaske: [Bool] = []
+    /// Kurven auf der Welle (Bottom-Turn, Cutback, sonstige) als Marken.
+    var wellenKurven: [WellenKurvenMarke] = []
 
     func makeCoordinator() -> Coordinator { Coordinator() }
 
@@ -2953,6 +3198,8 @@ struct TrackMap: UIViewRepresentable {
             return uiRampColor((v - pumpRange.0) / max(pumpRange.1 - pumpRange.0, 1e-6))
         case .turns, .glides:
             return .systemGray   // Basis-Track grau; Carve-Bögen bzw. Gleitphasen kommen farbig darüber
+        case .welle:
+            return (welleMaske.indices.contains(i) && welleMaske[i]) ? WellenFarben.welle : WellenFarben.pumpRaus
         }
     }
 
@@ -2963,9 +3210,28 @@ struct TrackMap: UIViewRepresentable {
     private func signatur() -> String {
         let segs: String = segments.map { "\($0.i_start)-\($0.i_end)-\(($0.pump_idx ?? []).count)" }.joined(separator: ",")
         let a: [Double] = points.first ?? [], b: [Double] = points.last ?? []
-        return "\(ebene)|\(points.count)|\(a)|\(b)|\(segs)|\(mode)|\(hrRange.0)-\(hrRange.1)|\(pumpRange.0)-\(pumpRange.1)|"
-            + "\(showPumps)|\(showGlides)|\(ganzeFahrt)|\(tempoSkala.0)-\(tempoSkala.1)|\(manoever.count)|\(sprints.count)|\(schlaege.count)|\(wellen.count)|\(selectedRun ?? -1)|\(attempts.count)|\(carveArcs.count)|\(carveGMax)|\(speedsMps.count)|\(hr.count)|\(pumpHz.count)"
-            + "|\(sprintBand.count)|\(sprintSchild)|\(ebeneBaender.map { $0.count })|\(ebeneBaender.first?.first ?? [])|\(ebeneSchild)"
+        // In typisierte Teile zerlegt (Type-Checker, s. Memory ios-swift-typecheck-hang): eine +-Kette aus
+        // Interpolations-Literalen ist EIN Ausdruck fuer den Solver.
+        let t1: String = "\(ebene)|\(points.count)|\(a)|\(b)|\(segs)|\(mode)|\(hrRange.0)-\(hrRange.1)|\(pumpRange.0)-\(pumpRange.1)|"
+        let t2: String = "\(showPumps)|\(showGlides)|\(ganzeFahrt)|\(tempoSkala.0)-\(tempoSkala.1)|\(manoever.count)|\(sprints.count)|\(schlaege.count)|\(wellen.count)|\(selectedRun ?? -1)|\(attempts.count)|\(carveArcs.count)|\(carveGMax)|\(speedsMps.count)|\(hr.count)|\(pumpHz.count)"
+        let t3: String = "|\(sprintBand.count)|\(sprintSchild)|\(ebeneBaender.map { $0.count })|\(ebeneBaender.first?.first ?? [])|\(ebeneSchild)"
+        let wb: [Int] = wellen.map { $0.count }
+        let aufWelle: Int = welleMaske.filter { $0 }.count
+        let t4: String = "|\(wb)|\(welleMaske.count)-\(aufWelle)|\(wellenKurven.count)"
+        return t1 + t2 + t3 + t4
+    }
+
+    /// Wellen-Band vor den Laeufen auf die Karte = darunter, nur der Rand schaut hervor (web 63fdd188).
+    private func zeichneWellenBand(_ map: MKMapView, _ co: Coordinator) {
+        let farbe: UIColor = WellenFarben.welle.withAlphaComponent(0.6)
+        for ln in wellen {
+            let cs: [CLLocationCoordinate2D] = ln.compactMap { $0.count >= 2 ? CLLocationCoordinate2D(latitude: $0[1], longitude: $0[0]) : nil }
+            if cs.count < 2 { continue }
+            let pl = MKPolyline(coordinates: cs, count: cs.count)
+            co.colors[ObjectIdentifier(pl)] = farbe
+            co.widths[ObjectIdentifier(pl)] = 12
+            map.addOverlay(pl)
+        }
     }
 
     /// Sprint-Band vor den Laeufen auf die Karte = darunter (die gewaehlte Faerbung bleibt sichtbar).
@@ -3022,20 +3288,11 @@ struct TrackMap: UIViewRepresentable {
         }
     }
 
-    /// SUP-Sprints mit Nummer, Paddelschlaege und Wake-thief-Wellenband (20.10.2026, wie PWA/Android).
+    /// SUP-Sprints mit Nummer und Paddelschlaege (20.10.2026, wie PWA/Android); das Wellen-Band zeichnet zeichneWellenBand.
     /// Nur ohne ausgewaehlten Lauf. Sprints bernsteinfarben bei ganzer Fahrt, sonst in der gewaehlten
     /// Faerbung (Farbe vom naechsten Track-Punkt).
     private func zeichneSportMarken(_ map: MKMapView, _ co: Coordinator) {
         guard selectedRun == nil else { return }
-        let fuchsia = UIColor(red: 0.91, green: 0.47, blue: 0.98, alpha: 0.45)
-        for ln in wellen {
-            let cs: [CLLocationCoordinate2D] = ln.compactMap { $0.count >= 2 ? CLLocationCoordinate2D(latitude: $0[0], longitude: $0[1]) : nil }
-            if cs.count < 2 { continue }
-            let pl = MKPolyline(coordinates: cs, count: cs.count)
-            co.colors[ObjectIdentifier(pl)] = fuchsia
-            co.widths[ObjectIdentifier(pl)] = 10
-            map.addOverlay(pl)
-        }
         let bernstein = UIColor(red: 0.96, green: 0.62, blue: 0.04, alpha: 0.9)
         for (nr, ln) in sprints.enumerated() {
             let cs: [CLLocationCoordinate2D] = ln.compactMap { $0.count >= 2 ? CLLocationCoordinate2D(latitude: $0[0], longitude: $0[1]) : nil }
@@ -3131,7 +3388,8 @@ struct TrackMap: UIViewRepresentable {
                     let gap = CLLocation(latitude: ca.latitude, longitude: ca.longitude)
                         .distance(from: CLLocation(latitude: cb.latitude, longitude: cb.longitude))
                     if gap <= 200 {
-                        Strich.anfuegen(&basis, ca, cb, selectedRun != nil ? grau : colorAt(i + 1), 4)
+                        let f: UIColor = selectedRun != nil ? grau : (mode == .welle ? WellenFarben.ausserhalb : colorAt(i + 1))
+                        Strich.anfuegen(&basis, ca, cb, f, 4)
                         all.append(ca); all.append(cb)
                     }
                 }
@@ -3164,6 +3422,7 @@ struct TrackMap: UIViewRepresentable {
             }
         }
         striche += basis   // ganze Fahrt obendrauf, s. oben
+        zeichneWellenBand(map, co)   // vor den Laeufen = darunter
         zeichneSprintBand(map, co)   // vor den Laeufen = darunter
         zeichneSprintMarken(map)
         // Wenden/Halsen als Marken (nur ohne ausgewaehlten Lauf).
@@ -3173,6 +3432,10 @@ struct TrackMap: UIViewRepresentable {
                 map.addAnnotation(ManoeverPunkt(CLLocationCoordinate2D(latitude: p[1], longitude: p[0]),
                                                 wende: mv.typ == "wende", durch: mv.durch))
             }
+        }
+        // Kurven auf der Welle (Surffoil) — schon nach dem gewaehlten Lauf gefiltert (SessionDetailView.wellenKurvenMarken).
+        for k in wellenKurven {
+            map.addAnnotation(WellenKurvePunkt(CLLocationCoordinate2D(latitude: k.lat, longitude: k.lon), typ: k.typ, text: k.text))
         }
         var linien: [MKPolyline] = []
         for st in striche {
@@ -3300,6 +3563,7 @@ struct TrackMap: UIViewRepresentable {
                 v.isEnabled = false
                 return v
             }
+            if let k = annotation as? WellenKurvePunkt { return kurveAnsicht(mapView, k) }
             if let m = annotation as? SprintMarke { return sprintAnsicht(mapView, m) }
             if let n = annotation as? NummerPunkt {
                 let id = "nummer"
@@ -3334,6 +3598,24 @@ struct TrackMap: UIViewRepresentable {
         }
 
         /// Sprint-Start/-Ende: kleiner magenta Punkt mit weissem Rand; Schild: weisse Schrift auf magenta, ueber dem Punkt.
+        /// Kurve auf der Welle: gefuellter Punkt in der Typ-Farbe; Antippen zeigt Art und Winkel (web Tooltip).
+        private func kurveAnsicht(_ mapView: MKMapView, _ k: WellenKurvePunkt) -> MKAnnotationView {
+            let id = "wellenKurve"
+            let v = mapView.dequeueReusableAnnotationView(withIdentifier: id)
+                ?? MKAnnotationView(annotation: k, reuseIdentifier: id)
+            v.annotation = k
+            let farbe: UIColor = WellenFarben.kurveFarbe(k.typ)
+            v.frame = CGRect(x: 0, y: 0, width: 10, height: 10)
+            v.backgroundColor = farbe.withAlphaComponent(0.95)
+            v.layer.cornerRadius = 5
+            v.layer.borderColor = farbe.cgColor
+            v.layer.borderWidth = 2
+            v.canShowCallout = true
+            v.isEnabled = true
+            v.accessibilityLabel = k.title
+            return v
+        }
+
         private func sprintAnsicht(_ mapView: MKMapView, _ m: SprintMarke) -> MKAnnotationView {
             let id: String = m.schild == nil ? "sprintPunkt" : "sprintSchild"
             let v = mapView.dequeueReusableAnnotationView(withIdentifier: id)
@@ -3373,6 +3655,8 @@ struct TrackMap: UIViewRepresentable {
         @objc func handleTap(_ g: UITapGestureRecognizer) {
             guard let map = g.view as? MKMapView, let onSel = onSelectRun else { return }
             let pt = g.location(in: map)
+            // Kurven-Marke angetippt: deren Beschriftung zeigen, keinen Lauf waehlen (die Auswahl zeichnet die Karte neu).
+            if let hit = map.hitTest(pt, with: nil), WellenKurvePunkt.getroffen(hit) { return }
             let coord = map.convert(pt, toCoordinateFrom: map)
             let tapLoc = CLLocation(latitude: coord.latitude, longitude: coord.longitude)
             var best: (run: Int, d: CLLocationDistance)?
