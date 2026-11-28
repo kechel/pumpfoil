@@ -287,6 +287,10 @@ export interface LayoutMeta {
   element_types: Record<string, number>;
 }
 
+// Weitere Ausruestung (Wing, Kite, Segel …, 28.11.2026, server/app/api/ausruestung.py) — eigene Eintraege, kein Katalog.
+export type AusruestungTyp = "wing" | "kite" | "parawing" | "segel" | "paddel" | "sonstiges";
+export interface AusruestungEintrag { id: number; typ: AusruestungTyp; name: string; groesse: number | null }
+
 // Board — kein Katalog, sondern eigene Einträge des Nutzers.
 export interface Board {
   id: number; name: string; volume_l: number | null; length_cm: number | null;
@@ -483,6 +487,7 @@ export interface SessionSummary {
     mast_len_cm?: number; mast_is_default?: boolean;
     shim_deg?: number; shim_is_default?: boolean;
     board?: { id: number; name: string; volume_l: number | null; length_cm: number | null; is_default?: boolean };
+    ausruestung?: AusruestungEintrag[];
     // Fahrergewicht dieser Session (kg); fehlt bei fremden Sessions, wenn der Besitzer es verbirgt.
     weight_kg?: number; weight_is_default?: boolean;
   } | null;
@@ -1633,6 +1638,12 @@ export const api = {
   boardUpdate: (id: number, b: { name: string; volume_l?: number | null; length_cm?: number | null }) =>
     req<Board>(`/api/boards/${id}`, { method: "PUT", body: JSON.stringify(b) }),
   boardDelete: (id: number) => req<{ ok: boolean }>(`/api/boards/${id}`, { method: "DELETE" }),
+  ausruestung: () => req<{ typen: { id: AusruestungTyp; einheit: string | null }[]; eintraege: AusruestungEintrag[] }>("/api/ausruestung"),
+  ausruestungAnlegen: (a: { typ: AusruestungTyp; name: string; groesse: number | null }) =>
+    req<AusruestungEintrag>("/api/ausruestung", { method: "POST", body: JSON.stringify(a) }),
+  ausruestungAendern: (id: number, a: { typ: AusruestungTyp; name: string; groesse: number | null }) =>
+    req<AusruestungEintrag>(`/api/ausruestung/${id}`, { method: "PUT", body: JSON.stringify(a) }),
+  ausruestungLoeschen: (id: number) => req<{ ok: boolean }>(`/api/ausruestung/${id}`, { method: "DELETE" }),
   // Advanced Uhr-Layouts
   layoutMeta: () => req<LayoutMeta>("/api/layouts/meta"),
   layouts: (category?: string) =>
@@ -2048,6 +2059,7 @@ export const api = {
   updateSessionMeta: (id: number, patch: { caption?: string; youtube_url?: string; foil_id?: number | null;
     stab_id?: number | null; mast_len_cm?: number | null; shim_deg?: number | null; board_id?: number | null;
     rider_weight_kg?: number | null;
+    ausruestung_ids?: number[];
     // "board" | "phone" | "" — nur Admins, der Server weist alle anderen mit 403 ab.
     placement?: string;
     // „Ort verbergen" fuer diese Aufnahme: "" = wie im Profil, "show", "hide".
@@ -2230,7 +2242,7 @@ export const api = {
   adminBlocks: () => req<AdminBlock[]>("/api/admin/blocks"),
   newsBanner: () => req<NewsBanner>("/api/app/news"),
   // Die zentrale Sportarten-Liste (server/app/data/sportarten.json); hier nur, was das Web davon braucht.
-  appSports: () => req<{ sportarten: { id: string; foil?: boolean; land?: boolean }[] }>("/api/app/sports"),
+  appSports: () => req<{ sportarten: { id: string; foil?: boolean; land?: boolean; ausruestung?: AusruestungTyp[] }[] }>("/api/app/sports"),
   /** Einen Seitenaufruf melden. Zaehlt EINE Zahl je Tag, ohne jede Kennung — s. models.PageHit. */
   seitenAufruf: () => req<{ ok: boolean }>("/api/app/hit", { method: "POST" }),
   adminHealth: () => req<SystemHealth>("/api/admin/health"),

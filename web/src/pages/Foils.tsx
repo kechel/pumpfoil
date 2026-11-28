@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { ZurueckPfeil } from "../components/ZurueckPfeil";
 import { Reiterleiste, useReiter, type ReiterDef } from "../components/Reiter";
 import Setup from "./Setup";
+import { AusruestungListe } from "../components/AusruestungListe";
 import { api, Foil } from "../lib/api";
 import { gearMatches } from "../lib/gearSearch";
 import { Card, Spinner } from "../components/ui";
@@ -18,6 +19,7 @@ export default function Ausruestung({ eingebettet = false }: { eingebettet?: boo
     { id: "foils", label: "Foils" },
     { id: "stabs", label: t("setup.stabTitle") },
     { id: "boards", label: t("setup.boardTitle") },
+    { id: "mehr", label: t("ausr.titel") },   // Wing, Kite & mehr (28.11.2026)
     { id: "mast", label: t("gear.mastShim") },
     // „Sportarten" steht in den Einstellungen eine Ebene hoeher, zwischen Team und Ausruestung (Jan, 05.11.2026);
     // nur die eigenstaendige Seite /ausruestung behaelt den Reiter.
@@ -35,6 +37,7 @@ export default function Ausruestung({ eingebettet = false }: { eingebettet?: boo
       {tab === "foils" && <Foils />}
       {tab === "stabs" && <Setup teil="stabs" />}
       {tab === "boards" && <Setup teil="boards" />}
+      {tab === "mehr" && <AusruestungListe />}
       {tab === "mast" && <Setup teil="mast" />}
       {tab === "sport" && <><Sportarten /><Setup teil="jeSport" /></>}
     </div>

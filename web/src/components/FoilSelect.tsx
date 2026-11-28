@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { api, Board, Foil, SessionSummary, Stab } from "../lib/api";
+import { api, AusruestungEintrag, Board, Foil, SessionSummary, Stab } from "../lib/api";
+import { AusruestungChips, ausruestungLabel, useTypenJeSport } from "./AusruestungWahl";
 import { foilLabel } from "../lib/foilLabel";
 import { FoilIcon } from "./Icons";
 import { useT } from "../i18n";
@@ -20,6 +21,8 @@ export function FoilSelect({ session, owned, onMeta }: {
   const [myMasts, setMyMasts] = useState<number[]>([]);
   const [myShims, setMyShims] = useState<number[]>([]);
   const [boards, setBoards] = useState<Board[]>([]);
+  const [ausr, setAusr] = useState<AusruestungEintrag[]>([]);   // Wing, Kite & mehr (28.11.2026)
+  const typenJe = useTypenJeSport();
 
   useEffect(() => {
     if (!owned) return;
@@ -32,6 +35,7 @@ export function FoilSelect({ session, owned, onMeta }: {
     }).catch(() => {});
     api.stabs().then(setStabs).catch(() => {});
     api.boards().then(setBoards).catch(() => {});
+    api.ausruestung().then((d) => setAusr(d.eintraege)).catch(() => {});
   }, [owned]);
 
   const foil = session.foil;
@@ -55,6 +59,7 @@ export function FoilSelect({ session, owned, onMeta }: {
     if (setup?.mast_len_cm != null && !ohneFoil) out.push(chip(`${setup.mast_len_cm} cm`, "mast"));
     if (setup?.shim_deg != null && !ohneFoil) out.push(chip(fmtShim(setup.shim_deg), "shim"));
     if (setup?.board) out.push(chip(setup.board.name, "board"));
+    for (const a of setup?.ausruestung ?? []) out.push(chip(ausruestungLabel(a), `a${a.id}`));
     if (setup?.weight_kg) out.push(chip(`${setup.weight_kg} kg`, "weight"));
     return out;
   };
@@ -150,6 +155,9 @@ export function FoilSelect({ session, owned, onMeta }: {
           {boards.map((b) => <option key={b.id} value={b.id}>{b.name}</option>)}
         </select>
       )}
+
+      <AusruestungChips eintraege={ausr} typen={typenJe[session.sport_class ?? "pumpfoil"]}
+        gewaehlt={(setup?.ausruestung ?? []).map((a) => a.id)} onChange={(ids) => patch({ ausruestung_ids: ids })} />
     </>
   );
 }
