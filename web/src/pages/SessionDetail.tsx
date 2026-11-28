@@ -1726,7 +1726,8 @@ export default function SessionDetail() {
     const wellenLinien = wellePumpen?.linien ?? welleOzean?.linien;   // Surffoil (Welle) wie Wake thief
     if (wellenLinien?.length && selectedRun == null && colorMode !== "welle" && showWellen) {
       wellenLinien.forEach((ln) => {
-        L.polyline(ln, { color: WELLE_FARBE, weight: 10, opacity: 0.45, interactive: false }).addTo(lg);
+        // hinter der Tempo-/Puls-Faerbung (Jan, 28.11.2026): nur der Rand des Bands schaut hervor
+        L.polyline(ln, { color: WELLE_FARBE, weight: 12, opacity: 0.6, interactive: false }).addTo(lg).bringToBack();
       });
     }
     // Wenden (violett) und Halsen (orange); voll = auf dem Foil durchgefahren, hohl = abgesetzt/gestuerzt.
