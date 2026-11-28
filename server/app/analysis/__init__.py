@@ -876,6 +876,11 @@ def run_analysis(db: DbSession, session: "models.Session", final: bool = True,
             res = analyze_session_v2(session, judge_fremdkraft=_judge, **_v2_kw)
             if _v3_an:
                 res = _v3_anwenden(res, session, _judge, _sens)
+        # Laufstart bis zum Losfahren zurueckziehen (laufstart.py, Jans OK 28.11.2026) — NACH v2/v3/Empfindlichkeit, damit
+        # v3 die Verlaengerung nicht wieder abschneidet; nur bei Pump-Erkennung (Wind/Paddeln haben eigene Fahrten).
+        if not _wind and not _paddel and not am_brett:
+            from .laufstart import verlaengern as _laufstart
+            res = _laufstart(res, session)
         if _wind_sw is not None:
             res.setdefault("metrics", {})["paddel_erkennung" if _paddel else "wind_erkennung"] = _wind_sw
         res.pop("windows", None)
@@ -1079,7 +1084,9 @@ def run_analysis(db: DbSession, session: "models.Session", final: bool = True,
                 drin = np.flatnonzero(abgedeckt)
                 acc_start_ms = (a_lo + int(drin[0])) / fs * 1000.0
                 acc_end_ms = (a_lo + int(drin[-1]) + 1) / fs * 1000.0
-                lead = (float(ps[0]) - acc_start_ms) / 1000.0   # Accel-Start -> 1. Pump
+                # Anlauf vor dem urspruenglichen Start (laufstart.py, 28.11.2026) ist kein Gleiten: ab dort zaehlen
+                lead_ab = max(acc_start_ms, float(seg["t_start_ms"]) + 1000.0 * float(seg.get("laufstart_s") or 0))
+                lead = (float(ps[0]) - lead_ab) / 1000.0   # Accel-Start -> 1. Pump
                 tail = (acc_end_ms - float(ps[-1])) / 1000.0    # letzter Pump -> Accel-Ende
                 # Laenger als MAX_GLIDE_S gleitet niemand (Jan, 30.09.2026: „Gleitphasen > 15 s
                 # kategorisch ausschliessen") — so eine Luecke ist ein Erkennungsfehler (verpasste
