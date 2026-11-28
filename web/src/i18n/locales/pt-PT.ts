@@ -2555,7 +2555,6 @@ const ptPT: Record<string, string> = {
   "ausr.edit": "Editar",
   "ausr.jeSportHint": "Adicionado automaticamente às novas sessões deste desporto.",
   "ausr.hinzu": "Adicionar equipamento",
-  "ausr.weitere": "Outros tipos",
   "ausr.verwalten": "Editar lista …",
   "setup.boardVolPlaceholder": "litros",
   "setup.emptyList": "Ainda nada registado.",

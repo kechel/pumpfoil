@@ -2131,7 +2131,6 @@ const nb: Record<string, string> = {
   "ausr.edit": "Rediger",
   "ausr.jeSportHint": "Legges automatisk til nye økter i denne idretten.",
   "ausr.hinzu": "Legg til utstyr",
-  "ausr.weitere": "Andre typer",
   "ausr.verwalten": "Rediger liste …",
   "setup.boardDesc": "Du legger inn brettene dine selv (navn, gjerne volum og lengde) — det finnes ingen produsentkatalog for dem.",
   "setup.boardNamePlaceholder": "Brettnavn",

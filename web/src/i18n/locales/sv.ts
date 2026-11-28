@@ -2339,7 +2339,6 @@ const sv: Record<string, string> = {
   "ausr.edit": "Redigera",
   "ausr.jeSportHint": "Läggs automatiskt till i nya sessioner för den här sporten.",
   "ausr.hinzu": "Lägg till utrustning",
-  "ausr.weitere": "Andra typer",
   "ausr.verwalten": "Redigera lista …",
   "setup.boardDesc": "Du lägger till dina egna brädor (namn, valfritt volym och längd) — det finns ingen tillverkarkatalog för dessa.",
   "setup.boardNamePlaceholder": "Brädans namn",

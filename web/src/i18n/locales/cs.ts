@@ -2617,7 +2617,6 @@ const cs: Record<string, string> = {
   "ausr.edit": "Upravit",
   "ausr.jeSportHint": "Automaticky se přidá k novým sessionám tohoto sportu.",
   "ausr.hinzu": "Přidat vybavení",
-  "ausr.weitere": "Jiné typy",
   "ausr.verwalten": "Upravit seznam …",
   "setup.boardVolPlaceholder": "litrů",
   "setup.emptyList": "Zatím nic zadáno.",

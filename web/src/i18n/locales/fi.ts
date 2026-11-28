@@ -2586,7 +2586,6 @@ const fi: Record<string, string> = {
   "ausr.edit": "Muokkaa",
   "ausr.jeSportHint": "Lisätään automaattisesti tämän lajin uusiin sessioihin.",
   "ausr.hinzu": "Lisää varuste",
-  "ausr.weitere": "Muut tyypit",
   "ausr.verwalten": "Muokkaa luetteloa …",
   "setup.boardVolPlaceholder": "litraa",
   "setup.emptyList": "Ei vielä mitään syötettynä.",

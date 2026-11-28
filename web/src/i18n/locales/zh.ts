@@ -2558,7 +2558,6 @@ const zh: Record<string, string> = {
   "ausr.edit": "编辑",
   "ausr.jeSportHint": "自动添加到该运动的新训练。",
   "ausr.hinzu": "添加装备",
-  "ausr.weitere": "其他类型",
   "ausr.verwalten": "编辑列表 …",
   "setup.boardVolPlaceholder": "升",
   "setup.emptyList": "还没有录入任何内容。",

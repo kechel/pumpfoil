@@ -2411,7 +2411,6 @@ const fr: Record<string, string> = {
   "ausr.edit": "Modifier",
   "ausr.jeSportHint": "Ajouté automatiquement aux nouvelles sessions de ce sport.",
   "ausr.hinzu": "Ajouter du matériel",
-  "ausr.weitere": "Autres types",
   "ausr.verwalten": "Modifier la liste …",
   "setup.boardVolPlaceholder": "litres",
   "setup.emptyList": "Rien de saisi pour l'instant.",

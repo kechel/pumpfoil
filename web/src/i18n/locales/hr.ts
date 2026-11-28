@@ -2339,7 +2339,6 @@ const hr: Record<string, string> = {
   "ausr.edit": "Uredi",
   "ausr.jeSportHint": "Automatski se dodaje novim sesijama ovog sporta.",
   "ausr.hinzu": "Dodaj opremu",
-  "ausr.weitere": "Ostale vrste",
   "ausr.verwalten": "Uredi popis …",
   "setup.boardDesc": "Svoje daske dodaješ sam (naziv, po želji volumen i duljina) — za njih nema kataloga proizvođača.",
   "setup.boardNamePlaceholder": "Naziv daske",

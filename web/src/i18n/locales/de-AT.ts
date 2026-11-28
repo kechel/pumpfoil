@@ -2421,7 +2421,6 @@ const deAT: Record<string, string> = {
   "ausr.edit": "Bearbeiten",
   "ausr.jeSportHint": "Wird neuen Sessions dieser Sportart automatisch hinzugefügt.",
   "ausr.hinzu": "Ausrüstung",
-  "ausr.weitere": "Andere Typen",
   "ausr.verwalten": "Liste bearbeiten …",
   "setup.boardVolPlaceholder": "Liter",
   "setup.emptyList": "No nix eingetragen.",

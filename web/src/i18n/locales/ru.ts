@@ -2561,7 +2561,6 @@ const ru: Record<string, string> = {
   "ausr.edit": "Изменить",
   "ausr.jeSportHint": "Автоматически добавляется к новым сессиям этого вида спорта.",
   "ausr.hinzu": "Добавить снаряжение",
-  "ausr.weitere": "Другие типы",
   "ausr.verwalten": "Изменить список …",
   "setup.boardVolPlaceholder": "литров",
   "setup.emptyList": "Пока ничего не внесено.",

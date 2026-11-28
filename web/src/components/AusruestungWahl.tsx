@@ -5,6 +5,8 @@ import { useT } from "../i18n";
 // Weitere Ausruestung (Wing, Kite, Segel …, 28.11.2026, server/app/api/ausruestung.py): gemeinsame Bausteine fuer
 // Einstellungen, Standard je Sportart und Session. Eigene Eintraege, kein Katalog (wie die Boards).
 
+const TYP_REIHE: AusruestungTyp[] = ["wing", "kite", "parawing", "segel", "paddel", "sonstiges"];
+
 /** „Duotone Unit · 5 m²" — Groesse nur bei Typen mit Einheit (Server liefert sonst null). */
 export function ausruestungLabel(a: AusruestungEintrag): string {
   return a.groesse != null ? `${a.name} · ${String(a.groesse).replace(".", ",")} m²` : a.name;
@@ -59,7 +61,7 @@ export function AusruestungSession({ eintraege, typen, gewaehlt, onChange, onVer
   const t = useT();
   const ids = gewaehlt.map((a) => a.id);
   const frei = eintraege.filter((a) => !ids.includes(a.id));
-  const passt = (a: AusruestungEintrag) => (typen ?? ["sonstiges"]).includes(a.typ);
+  const passtTyp = (typ: AusruestungTyp) => (typen ?? ["sonstiges"]).includes(typ);
   return (
     <>
       {gewaehlt.map((a) => (
@@ -77,16 +79,15 @@ export function AusruestungSession({ eintraege, typen, gewaehlt, onChange, onVer
           else if (v) onChange([...ids, Number(v)]);
         }}>
         <option value="">+ {t("ausr.hinzu")}</option>
-        {frei.some(passt) && (
-          <optgroup label={t("ausr.titel")}>
-            {frei.filter(passt).map((a) => <option key={a.id} value={a.id}>{ausruestungLabel(a)}</option>)}
-          </optgroup>
-        )}
-        {frei.some((a) => !passt(a)) && (
-          <optgroup label={t("ausr.weitere")}>
-            {frei.filter((a) => !passt(a)).map((a) => <option key={a.id} value={a.id}>{ausruestungLabel(a)}</option>)}
-          </optgroup>
-        )}
+        {/* Je Typ eine Gruppe mit dem Typnamen (Jan 28.11.2026: „der erste ist doch sonstiges und das andere sind
+            kites?") — zur Sportart passende Typen zuerst. */}
+        {[...new Set(frei.map((a) => a.typ))]
+          .sort((x, y) => Number(!passtTyp(x)) - Number(!passtTyp(y)) || TYP_REIHE.indexOf(x) - TYP_REIHE.indexOf(y))
+          .map((typ) => (
+            <optgroup key={typ} label={t(`ausr.typ.${typ}`)}>
+              {frei.filter((a) => a.typ === typ).map((a) => <option key={a.id} value={a.id}>{ausruestungLabel(a)}</option>)}
+            </optgroup>
+          ))}
         <option value="verwalten">{t("ausr.verwalten")}</option>
       </select>
     </>

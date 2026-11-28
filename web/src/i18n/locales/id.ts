@@ -2561,7 +2561,6 @@ const id: Record<string, string> = {
   "ausr.edit": "Edit",
   "ausr.jeSportHint": "Ditambahkan otomatis ke sesi baru olahraga ini.",
   "ausr.hinzu": "Tambah perlengkapan",
-  "ausr.weitere": "Jenis lain",
   "ausr.verwalten": "Edit daftar …",
   "setup.boardVolPlaceholder": "liter",
   "setup.emptyList": "Belum ada yang dimasukkan.",

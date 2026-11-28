@@ -2555,7 +2555,6 @@ const ja: Record<string, string> = {
   "ausr.edit": "編集",
   "ausr.jeSportHint": "このスポーツの新しいセッションに自動で追加されます。",
   "ausr.hinzu": "装備を追加",
-  "ausr.weitere": "その他の種類",
   "ausr.verwalten": "リストを編集 …",
   "setup.boardVolPlaceholder": "リットル",
   "setup.emptyList": "まだ何も入力されていません。",

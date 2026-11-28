@@ -2410,7 +2410,6 @@ const es: Record<string, string> = {
   "ausr.edit": "Editar",
   "ausr.jeSportHint": "Se añade automáticamente a las sesiones nuevas de este deporte.",
   "ausr.hinzu": "Añadir equipo",
-  "ausr.weitere": "Otros tipos",
   "ausr.verwalten": "Editar lista …",
   "setup.boardVolPlaceholder": "litros",
   "setup.emptyList": "Todavía no has introducido nada.",

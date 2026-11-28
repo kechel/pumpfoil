@@ -2339,7 +2339,6 @@ const hu: Record<string, string> = {
   "ausr.edit": "Szerkesztés",
   "ausr.jeSportHint": "Automatikusan hozzáadódik ennek a sportnak az új sessionjeihez.",
   "ausr.hinzu": "Felszerelés hozzáadása",
-  "ausr.weitere": "Más típusok",
   "ausr.verwalten": "Lista szerkesztése …",
   "setup.boardDesc": "A saját deszkáidat te adod hozzá (név, opcionálisan térfogat és hossz) — ezekhez nincs gyártói katalógus.",
   "setup.boardNamePlaceholder": "Deszka neve",

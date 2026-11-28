@@ -2397,7 +2397,6 @@ const en: Record<string, string> = {
   "ausr.edit": "Edit",
   "ausr.jeSportHint": "Added automatically to new sessions of this sport.",
   "ausr.hinzu": "Add gear",
-  "ausr.weitere": "Other types",
   "ausr.verwalten": "Edit list …",
   "setup.boardDesc": "You add your own boards (name, optionally volume and length) — there's no manufacturer catalogue for these.",
   "setup.boardNamePlaceholder": "Board name",

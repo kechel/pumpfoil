@@ -2618,7 +2618,6 @@ const nl: Record<string, string> = {
   "ausr.edit": "Bewerken",
   "ausr.jeSportHint": "Wordt automatisch toegevoegd aan nieuwe sessies van deze sport.",
   "ausr.hinzu": "Uitrusting toevoegen",
-  "ausr.weitere": "Andere types",
   "ausr.verwalten": "Lijst bewerken …",
   "setup.boardVolPlaceholder": "liter",
   "setup.emptyList": "Nog niets ingevoerd.",

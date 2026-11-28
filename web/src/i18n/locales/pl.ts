@@ -2244,7 +2244,6 @@ const pl: Record<string, string> = {
   "ausr.edit": "Edytuj",
   "ausr.jeSportHint": "Dodawane automatycznie do nowych sesji tego sportu.",
   "ausr.hinzu": "Dodaj sprzęt",
-  "ausr.weitere": "Inne typy",
   "ausr.verwalten": "Edytuj listę …",
   "setup.boardDesc": "Deski dodajesz sam (nazwa, opcjonalnie objętość i długość) — nie ma na nie katalogu producentów.",
   "setup.boardNamePlaceholder": "Nazwa deski",

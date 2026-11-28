@@ -2420,7 +2420,6 @@ const gsw: Record<string, string> = {
   "ausr.edit": "Bearbeite",
   "ausr.jeSportHint": "Wird neue Sessions vo dere Sportart automatisch dezuegfüegt.",
   "ausr.hinzu": "Usrüschtig",
-  "ausr.weitere": "Anderi Type",
   "ausr.verwalten": "Lischte bearbeite …",
   "setup.boardVolPlaceholder": "Liter",
   "setup.emptyList": "No nüt iiträit.",

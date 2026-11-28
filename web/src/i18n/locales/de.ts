@@ -2508,7 +2508,6 @@ const de: Record<string, string> = {
   "ausr.edit": "Bearbeiten",
   "ausr.jeSportHint": "Wird neuen Sessions dieser Sportart automatisch hinzugefügt.",
   "ausr.hinzu": "Ausrüstung",
-  "ausr.weitere": "Andere Typen",
   "ausr.verwalten": "Liste bearbeiten …",
   "setup.boardDesc": "Deine Boards trägst du selbst ein (Name, optional Volumen und Länge) — dafür gibt es keinen Hersteller-Katalog.",
   "setup.boardNamePlaceholder": "Board-Name",
