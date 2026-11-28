@@ -1574,6 +1574,22 @@ kleinere Nummer im Store und muesste mit einer weiteren Version geheilt werden.
   (Skalen wie `trackColors`), Pinselbreite z. B. aus Tempo. Effekte einstellbar: Verlaufen/Tropfen nach unten
   (Partikel mit Schwerkraft, Spur bleibt), Verschmieren, Bloom, Papier-/Leinwand-Struktur, Hintergrundfarbe. Endbild
   als PNG, Werden als Video (gleicher Export wie Teil A). Passt zum GPS-Kunst-Event (`app/kunst.py`).
+- **Jan dazu:** „wie schnell das transparenter wird mit abstand oder zeit, wie schnell es verlaeuft, also wie waessrig
+  oder so die farbe ist". Ideensammlung (Claude, 28.11.):
+  - *Farbe:* Waessrigkeit (wie weit sie ausblutet), Zaehigkeit (wie schnell sie laeuft), Trocknungszeit (danach bleibt
+    sie stehen), Verblassen ueber Zeit oder Strecke, Deckkraft, Papier saugt (Raender dunkler wie Aquarell).
+  - *Mischen:* wie Aquarell (Farben werden dunkler), wie Licht/Neon (heller, auf Schwarz), oder deckend wie Oel.
+  - *Pinsel aus den Daten:* Breite aus Tempo, jeder Pump ein Klecks/Tupfer, Gleiten duenner Strich, Puls laesst die
+    Breite pulsieren, Carve spritzt Farbe nach aussen (Fliehkraft), Sprint dicker Strich oder Funken, 360° ein Wirbel.
+  - *Physik:* Laufrichtung einstellbar (nach unten, in Wellen- oder Windrichtung), Wind verweht, leichte Wellen auf
+    dem Bild (es liegt „auf dem Wasser").
+  - *Stile:* Aquarell, Oel mit Relief (Pinselkanten werfen Schatten), Tusche schwarz-weiss, Spruehdose, Punkte
+    (Pointillismus), Pixel/8-bit, Neon-Glow.
+  - *Form:* Spiegelung/Kaleidoskop, Drehen (Spirograph).
+  - *Untergrund:* Papier, Leinwand, Schwarz, blasse Karte.
+  - *Mehr Material:* mehrere Fahrer je eigene Farbe; alle Laeufe einer Session oder einer Saison uebereinander zu
+    einem Bild; Musik aus Reiter 2 steuert den Pinsel (Kick = Klecks).
+  - *Ausgabe:* Endbild in Druckaufloesung (Poster), Video vom Entstehen, als Einreichung fuers GPS-Kunst-Event.
 - Nicht anfangen, bis Jan es sagt.
 
 ### 28.11.2026 — Ozeanwelle: Darstellung verbessern anhand einer echten Session (Feedback eines Nutzers)
