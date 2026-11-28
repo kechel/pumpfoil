@@ -1563,6 +1563,19 @@ kleinere Nummer im Store und muesste mit einer weiteren Version geheilt werden.
 
 ## 📥 Inbox
 
+### 28.11.2026 — Idee (nur gemerkt): Media „Kunst" — Fahrer als Pinsel, Farbe verlaeuft
+
+- **Jan:** „im video-layer noch 'kunst' einbauen … oder ein 3tes tab … die fahrer sind dann sowas wie 'pinsel' und
+  speed oder puls oder was auch immer entscheidet ueber die farbe, und die kann dann so 'verschmieren' nach unten oder
+  troepfeln oder laufen und aber die ganze zeit sichtbar bleiben bis sich das ganze bild mit farbe gefuellt hat
+  entsprechend der tracks halt, auch mit ein paar effekten oder so einstellbar".
+- **Gedanke:** dritter Reiter neben Video | Musik in `pages/SessionMedia.tsx`; Spur(en) inkl. weiterer Fahrer
+  (`lib/media/mehrfach.ts`) malen auf eine Leinwand, die NICHT geloescht wird. Farbe aus Tempo/Puls/Pumpfrequenz
+  (Skalen wie `trackColors`), Pinselbreite z. B. aus Tempo. Effekte einstellbar: Verlaufen/Tropfen nach unten
+  (Partikel mit Schwerkraft, Spur bleibt), Verschmieren, Bloom, Papier-/Leinwand-Struktur, Hintergrundfarbe. Endbild
+  als PNG, Werden als Video (gleicher Export wie Teil A). Passt zum GPS-Kunst-Event (`app/kunst.py`).
+- Nicht anfangen, bis Jan es sagt.
+
 ### 28.11.2026 — Ozeanwelle: Darstellung verbessern anhand einer echten Session (Feedback eines Nutzers)
 
 - **Meldung (Feedback-Formular, 28.11. 11:04, franzoesisch):** erste Surffoil-Session, Start durch Anpaddeln in den
