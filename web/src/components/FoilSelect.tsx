@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { api, AusruestungEintrag, Board, Foil, SessionSummary, Stab } from "../lib/api";
-import { AusruestungChips, ausruestungLabel, useTypenJeSport } from "./AusruestungWahl";
+import { useNavigate } from "react-router-dom";
+import { AusruestungSession, ausruestungLabel, useTypenJeSport } from "./AusruestungWahl";
 import { foilLabel } from "../lib/foilLabel";
 import { FoilIcon } from "./Icons";
 import { useT } from "../i18n";
@@ -23,6 +24,7 @@ export function FoilSelect({ session, owned, onMeta }: {
   const [boards, setBoards] = useState<Board[]>([]);
   const [ausr, setAusr] = useState<AusruestungEintrag[]>([]);   // Wing, Kite & mehr (28.11.2026)
   const typenJe = useTypenJeSport();
+  const navigate = useNavigate();
 
   useEffect(() => {
     if (!owned) return;
@@ -156,8 +158,9 @@ export function FoilSelect({ session, owned, onMeta }: {
         </select>
       )}
 
-      <AusruestungChips eintraege={ausr} typen={typenJe[session.sport_class ?? "pumpfoil"]}
-        gewaehlt={(setup?.ausruestung ?? []).map((a) => a.id)} onChange={(ids) => patch({ ausruestung_ids: ids })} />
+      <AusruestungSession eintraege={ausr} typen={typenJe[session.sport_class ?? "pumpfoil"]}
+        gewaehlt={setup?.ausruestung ?? []} onChange={(ids) => patch({ ausruestung_ids: ids })}
+        onVerwalten={() => navigate("/foils?tab=mehr")} />
     </>
   );
 }

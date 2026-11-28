@@ -48,3 +48,47 @@ export function AusruestungChips({ eintraege, typen, gewaehlt, onChange }: {
     </span>
   );
 }
+
+/** An der Session (Besitzer): gewaehlte Teile als Chips mit ×, daneben ein Auswahlfeld „+ Ausruestung" — passende
+ *  Typen zuerst, die uebrigen darunter, und „Liste bearbeiten …" fuehrt zum Reiter (Jan 28.11.2026: „ich sehe keinen
+ *  neuen button fuer equipment" — ohne eigene Eintraege war vorher gar nichts zu sehen). */
+export function AusruestungSession({ eintraege, typen, gewaehlt, onChange, onVerwalten }: {
+  eintraege: AusruestungEintrag[]; typen: AusruestungTyp[] | undefined; gewaehlt: AusruestungEintrag[];
+  onChange: (ids: number[]) => void; onVerwalten: () => void;
+}) {
+  const t = useT();
+  const ids = gewaehlt.map((a) => a.id);
+  const frei = eintraege.filter((a) => !ids.includes(a.id));
+  const passt = (a: AusruestungEintrag) => (typen ?? ["sonstiges"]).includes(a.typ);
+  return (
+    <>
+      {gewaehlt.map((a) => (
+        <span key={a.id} className="inline-flex items-center gap-1 rounded bg-slate-800 px-2 py-1 text-xs text-slate-200"
+          title={t(`ausr.typ.${a.typ}`)}>
+          {ausruestungLabel(a)}
+          <button type="button" aria-label={t("common.deleteLower")} className="text-slate-400 hover:text-slate-100"
+            onClick={() => onChange(ids.filter((i) => i !== a.id))}>×</button>
+        </span>
+      ))}
+      <select value="" className="max-w-[14rem] rounded bg-slate-800 px-2 py-1 text-xs text-slate-200" title={t("ausr.titel")}
+        onChange={(e) => {
+          const v = e.target.value;
+          if (v === "verwalten") onVerwalten();
+          else if (v) onChange([...ids, Number(v)]);
+        }}>
+        <option value="">+ {t("ausr.hinzu")}</option>
+        {frei.some(passt) && (
+          <optgroup label={t("ausr.titel")}>
+            {frei.filter(passt).map((a) => <option key={a.id} value={a.id}>{ausruestungLabel(a)}</option>)}
+          </optgroup>
+        )}
+        {frei.some((a) => !passt(a)) && (
+          <optgroup label={t("ausr.weitere")}>
+            {frei.filter((a) => !passt(a)).map((a) => <option key={a.id} value={a.id}>{ausruestungLabel(a)}</option>)}
+          </optgroup>
+        )}
+        <option value="verwalten">{t("ausr.verwalten")}</option>
+      </select>
+    </>
+  );
+}
