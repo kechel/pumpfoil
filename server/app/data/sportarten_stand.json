@@ -12,7 +12,7 @@
     "'allgemein' + 'merkmale_allgemein' (19.10., Jan: 'die punkte die fuer alle Sportarten gelten in einen eigenen uebergeordneten punkt'): Merkmale, die fuer jede Sportart gleich gelten, stehen NUR dort, nicht je Gruppe. Oeffentlich als Abschnitt 'All sports' ueber den Sportarten.",
     "'oeffentlich': false an einem Merkmal (merkmale/merkmale_allgemein) = bleibt im Buch, wird auf /changelog nicht gezeigt (seit 20.10.2026, erstes: autofahrt)."
   ],
-  "stand": "2026-10-25",
+  "stand": "2026-11-28",
   "status_en": {
     "live": "ready",
     "teilweise": "basic",
@@ -1355,7 +1355,7 @@
     },
     {
       "id": "surf_wave",
-      "en": "Ocean wave",
+      "en": "Surf foil (wave)",
       "gruppe": "welle",
       "merkmale": {
         "wellen": {
@@ -1364,16 +1364,14 @@
           "seit": "2026-11-28",
           "wo": [
             "server",
-            "web",
-            "android",
-            "ios"
+            "web"
           ],
           "plattformen": {
             "web": "2026-11-28",
-            "android": "1.1.44",
-            "ios": "1.1.53"
+            "android": "",
+            "ios": ""
           },
-          "notiz": "app/welle_ozean.py (28.11.2026, Jan: Welle im Lauf erkennen): Wellenrichtung aus den Daten (gegenlaeufig zum Pumptakt, ohne Pumps gleichlaeufig zum Tempozuwachs; keine Kuestenlinie, Duenung oft schraeg), Wellenphase >= 1,5 m/s in Wellenrichtung, >= 4 s / 20 m. Ohne erkennbare Richtung wie bisher Lauf = Welle. Kurven: Drehrate >= 20 °/s, >= 45°, >= 10 km/h (Beta, 1-Hz-GPS ohne Vergleichsdaten). Schwellen an EINER Session mit Accel + ~290 GPS-Sessions, vorlaeufig."
+          "notiz": "app/welle_ozean.py (28.11.2026, Jan: Welle im Lauf erkennen): Wellenrichtung aus den Daten (gegenlaeufig zum Pumptakt, ohne Pumps gleichlaeufig zum Tempozuwachs; keine Kuestenlinie, Duenung oft schraeg), Wellenphase >= 1,5 m/s in Wellenrichtung, >= 4 s / 20 m. Ohne erkennbare Richtung wie bisher Lauf = Welle. Kurven: Drehrate >= 20 °/s, >= 45°, >= 10 km/h (Beta, 1-Hz-GPS ohne Vergleichsdaten). Schwellen an EINER Session mit Accel + ~290 GPS-Sessions, vorlaeufig. Apps (Android/iOS): neue Kacheln, Kartenmodus „Welle / Pumpen“ und Kurven noch nicht, nur Web."
         },
         "welle_paddeln": {
           "status": "live",
@@ -1431,7 +1429,7 @@
     },
     {
       "id": "surf_downwind",
-      "en": "Downwind",
+      "en": "Downwind (foil)",
       "gruppe": "welle",
       "merkmale": {
         "downwind_strecke": {
