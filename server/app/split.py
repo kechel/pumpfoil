@@ -36,7 +36,7 @@ _KOPIEREN = (
     "user_id", "device_id", "sport", "gps_hz", "accel_hz", "accel_scale", "placement", "placement_quelle",
     "ort_sichtbarkeit", "attitude_rot_deg", "hr_source", "messweg_json", "device_model", "app_version",
     "trim_auto", "place_name", "place_water", "place_lat", "place_lon", "foil_id", "stab_id", "mast_len_cm",
-    "shim_deg", "board_id", "rider_weight_kg", "caption", "is_pumpfoil", "pumpfoil_override", "sport_class",
+    "shim_deg", "board_id", "ausruestung_json", "rider_weight_kg", "caption", "is_pumpfoil", "pumpfoil_override", "sport_class",
     "data_quality", "sport_source", "mod_ok",
 )
 

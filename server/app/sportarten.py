@@ -49,6 +49,9 @@ REKORDE: dict[str, str] = {e["id"]: e["rekorde"] for e in EINTRAEGE if e.get("re
 # Gibt es bei der Sportart On-Foil-Fahren? (False: keine Foil-Begriffe, kein Foil-Anteil, keine Foil-Ausruestung)
 FOIL: dict[str, bool] = {e["id"]: bool(e.get("foil", True)) for e in EINTRAEGE}
 
+# Weitere Ausruestung, die die Sportart anbietet (28.11.2026, app/api/ausruestung.py); „sonstiges" gilt immer.
+AUSRUESTUNG: dict[str, list[str]] = {e["id"]: list(e.get("ausruestung") or []) + ["sonstiges"] for e in EINTRAEGE}
+
 # An Land / auf Schnee (Snowkite, Kite-ATB, Kitebuggy — Jan, 25.10.2026: „bei landsportarten … ist eine gewaessersuche nicht
 # angebracht"): Spot-Namen ohne Gewaesser/Ufer-Venue, keine Wasserflaechen fuer die Start-/End-Marker.
 LAND: frozenset[str] = frozenset(e["id"] for e in EINTRAEGE if e.get("land"))
@@ -67,7 +70,7 @@ def fuer_clients() -> dict:
     und Namen in allen Sprachen. `version` aendert sich mit dem Inhalt (Cache-Schluessel der Clients)."""
     from .sportprofil import profil
     sp = [{"id": e["id"], "gruppe": e.get("gruppe") or "pump", "foil": FOIL[e["id"]], "land": e["id"] in LAND, "uhr": e.get("uhr"),
-           "rekorde": e.get("rekorde"), "profil": profil(e["id"]), "namen": e.get("namen") or {}} for e in EINTRAEGE]
+           "rekorde": e.get("rekorde"), "ausruestung": AUSRUESTUNG[e["id"]], "profil": profil(e["id"]), "namen": e.get("namen") or {}} for e in EINTRAEGE]
     alt = [{"id": e["id"], "namen": e.get("namen") or {}} for e in _DOC.get("stillgelegt", [])]
     import hashlib
     version = hashlib.sha1(_DATEI.read_bytes()).hexdigest()[:12]

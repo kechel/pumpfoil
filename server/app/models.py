@@ -350,6 +350,23 @@ class Stab(Base):
 
 
 
+class Ausruestung(Base):
+    """Weitere Ausruestung des Nutzers (28.11.2026): Wing, Kite, Parawing, Segel, Paddel, Sonstiges — wie die Boards
+    KEIN Katalog und keine Vorschlaege, jeder pflegt seine eigene Liste (Jan: „ohne dass wir anfangen wieder alle 800
+    Kitemarken selber zu recherchieren"). Typ aus fester Liste (app/api/ausruestung.TYPEN), damit Groessen vergleichbar
+    bleiben; welche Typen eine Sportart anbietet, steht in data/sportarten.json („ausruestung")."""
+
+    __tablename__ = "ausruestung"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
+    typ: Mapped[str] = mapped_column(String(16))
+    name: Mapped[str] = mapped_column(String(80))
+    groesse: Mapped[float | None] = mapped_column(Float)      # Einheit je Typ (m² bei Wing/Kite/Parawing/Segel)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=lambda: datetime.now(timezone.utc))
+
+
 class Board(Base):
     """Board des Nutzers — KEIN Katalog (Recherche-Aufwand ≫ Nutzen), sondern eigene Einträge.
 
@@ -648,6 +665,9 @@ class Session(Base):
     # Was der Fahrer (oder ein Admin) VON HAND eingestellt hat: {gruppe: ISO-Zeit} (app/manuell.py, 13.11.2026). Beim
     # Verknuepfen zweier Aufnahmen derselben Fahrt gewinnt je Gruppe die juengere Aenderung von Hand.
     manuell_json: Mapped[str | None] = mapped_column(Text)
+    # Weitere Ausruestung dieser Session (28.11.2026): JSON-Liste von Ausruestung.id, sortiert, z. B. "[12, 15]".
+    # NULL = nichts eingetragen. Schnappschuss beim Anlegen aus dem Standard der Sportart (app/equipment_sport.py).
+    ausruestung_json: Mapped[str | None] = mapped_column(Text)
     # „Auswertung festgehalten" (Jan, 11.11.2026): von Hand gesetzter Sonderfall — z. B. Laeufe, die wir nach
     # Pruefung zurueckgeholt haben (Kind/Anfaenger, die das Modell uebersieht). `run_analysis` rechnet solche Sessions
     # NICHT neu (Empfindlichkeit, Hintergrund-Neuauswertung, Detektor-Laeufe, Nutzer-Aktionen); nur ein Admin mit

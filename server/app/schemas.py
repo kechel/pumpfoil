@@ -434,6 +434,8 @@ class SessionMetaIn(BaseModel):
     mast_len_cm: int | None = None
     shim_deg: float | None = None
     board_id: int | None = None
+    # Weitere Ausruestung dieser Session (Ausruestung.id, 28.11.2026); [] = keine. Fehlt = unveraendert.
+    ausruestung_ids: list[int] | None = None
     # Fahrergewicht dieser Session (kg); null = zurueck auf das Profilgewicht.
     rider_weight_kg: int | None = None
     # Wo das Geraet waehrend der Aufnahme war: "board" = Handy am Board befestigt, "phone" =

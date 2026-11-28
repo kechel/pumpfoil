@@ -658,6 +658,13 @@ def update_settings(
             models.Board.user_id == user.id,
             models.Board.id.in_({e["board_id"] for e in eq.values() if "board_id" in e} or {-1}))}
         stabs = _visible_stab_ids(db, user, {e.get("stab_id") for e in eq.values()})
+        # Weitere Ausruestung (28.11.2026): nur eigene Eintraege
+        eigene_ausr = {i for (i,) in db.query(models.Ausruestung.id).filter(models.Ausruestung.user_id == user.id)}
+        for e in eq.values():
+            if "ausruestung" in e:
+                e["ausruestung"] = [i for i in e["ausruestung"] if i in eigene_ausr]
+                if not e["ausruestung"]:
+                    del e["ausruestung"]
         for e in eq.values():
             if "board_id" in e and e["board_id"] not in boards:
                 del e["board_id"]

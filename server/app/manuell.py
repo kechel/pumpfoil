@@ -24,6 +24,7 @@ GRUPPEN: dict[str, tuple[str, ...]] = {
     "foil_id": ("foil_id",),
     "stab_id": ("stab_id",),
     "board_id": ("board_id",),
+    "ausruestung": ("ausruestung_json",),
     "mast_len_cm": ("mast_len_cm",),
     "shim_deg": ("shim_deg",),
     "rider_weight_kg": ("rider_weight_kg",),

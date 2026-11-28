@@ -5,7 +5,8 @@
   "Felder: id (<= 16 Zeichen, DB-Spalte), gruppe (pump|wind|welle|motor|paddel; null = wie pump), foil (gibt es On-Foil-Fahren), land (true = an Land/auf Schnee: keine Gewaessersuche fuer Spot-Namen und Start-/End-Marker; fehlt = Wassersport), uhr (Name auf der Uhr; fehlt = nicht auf der Uhr waehlbar), profil (Abweichungen vom Anzeige-Profil der Gruppe, s. standard_profil/gruppen_profil), grenzen (band_kmh = Bandgrenze der Lauferkennung, lauf_max_kmh = schnellster plausibler Lauf; fehlt = Pumpfoil-Werte), autofahrt_kmh (Spitze, ab der eine schnelle Strecke Autofahrt ist; null = keine Autofahrt-Erkennung; fehlt = Standard), rekorde (Rekord-Satz in sportrekorde.py), namen (Anzeigename je Sprache; fehlt eine Sprache, gilt en).",
   "25.10.2026: kitesurf, windsurf, snowkite, kite_atb, kitebuggy dazu (Jan: „wie wingfoil/kitefoil behandelt, aber ganz ohne on-foil erkennung … jibes/tacks/vmg interessant“). Fahrten = Wind-Erkennung ueber die Tempo-Schwelle je Session; foil=false blendet Foil-Begriffe aus. Tempogrenzen sind ANNAHMEN (Rekorde der Disziplinen mit Abstand), noch nicht am Bestand gemessen — es gibt keine Sessions.",
   "25.10.2026: sup (SUP ohne Foil) dazu, Gruppe paddel (Jan: „SUP (ohne foil) fehlt noch, das ist wie Rudern“). Fahrten = GPS-Zustandsmaschine ohne Modell ab 3 km/h (Ende unter 2 km/h nach 15 s), Schlaege aus app/paddel.py ueber die ganze Session, keine Paddle-up-Versuche. Tempogrenzen sind ANNAHMEN (SUP-Sprint ~12 km/h, Downwind ohne Foil schneller).",
-  "25.10.2026: Autofahrt-Grenze Snowkite 115 -> 70, Kite-ATB 90 -> 60 km/h (Jan, nach #197: Autofahrt mit 87 km/h Spitze lief als Snowkite-Fahrt durch); Lauf-Spitze/Band mitgezogen (65/55 bzw. 55/50)."
+  "25.10.2026: Autofahrt-Grenze Snowkite 115 -> 70, Kite-ATB 90 -> 60 km/h (Jan, nach #197: Autofahrt mit 87 km/h Spitze lief als Snowkite-Fahrt durch); Lauf-Spitze/Band mitgezogen (65/55 bzw. 55/50).",
+  "ausruestung (28.11.2026): Typen weiterer Ausruestung, die die Sportart anbietet (wing|kite|parawing|segel|paddel; app/api/ausruestung.TYPEN); „sonstiges“ gilt immer und steht nicht drin. Fehlt = nur sonstiges."
  ],
  "standard_profil": {
   "karte": "laeufe",
@@ -79,6 +80,9 @@
    "id": "wingfoil",
    "gruppe": "wind",
    "foil": true,
+   "ausruestung": [
+    "wing"
+   ],
    "uhr": "Wingfoil",
    "grenzen": {
     "band_kmh": 50.0,
@@ -115,6 +119,9 @@
    "id": "kitefoil",
    "gruppe": "wind",
    "foil": true,
+   "ausruestung": [
+    "kite"
+   ],
    "uhr": "Kitefoil",
    "grenzen": {
     "band_kmh": 60.0,
@@ -151,6 +158,9 @@
    "id": "parawing",
    "gruppe": "wind",
    "foil": true,
+   "ausruestung": [
+    "parawing"
+   ],
    "uhr": "Parawing",
    "grenzen": {
     "band_kmh": 50.0,
@@ -186,6 +196,9 @@
    "id": "kitesurf",
    "gruppe": "wind",
    "foil": false,
+   "ausruestung": [
+    "kite"
+   ],
    "uhr": "Kitesurf",
    "grenzen": {
     "band_kmh": 70.0,
@@ -222,6 +235,9 @@
    "id": "windsurf",
    "gruppe": "wind",
    "foil": false,
+   "ausruestung": [
+    "segel"
+   ],
    "uhr": "Windsurf",
    "grenzen": {
     "band_kmh": 75.0,
@@ -258,6 +274,9 @@
    "id": "snowkite",
    "gruppe": "wind",
    "foil": false,
+   "ausruestung": [
+    "kite"
+   ],
    "land": true,
    "uhr": "Snowkite",
    "grenzen": {
@@ -295,6 +314,9 @@
    "id": "kite_atb",
    "gruppe": "wind",
    "foil": false,
+   "ausruestung": [
+    "kite"
+   ],
    "land": true,
    "uhr": "Kite ATB",
    "grenzen": {
@@ -332,6 +354,9 @@
    "id": "kitebuggy",
    "gruppe": "wind",
    "foil": false,
+   "ausruestung": [
+    "kite"
+   ],
    "land": true,
    "uhr": "Kite buggy",
    "grenzen": {
@@ -369,6 +394,11 @@
    "id": "surf_downwind",
    "gruppe": "welle",
    "foil": true,
+   "ausruestung": [
+    "paddel",
+    "wing",
+    "parawing"
+   ],
    "uhr": "Downwind",
    "profil": {
     "karte": "ganz"
@@ -434,6 +464,9 @@
    "id": "sup_paddle",
    "gruppe": "pump",
    "foil": true,
+   "ausruestung": [
+    "paddel"
+   ],
    "uhr": "SUP",
    "profil": {
     "karte": "ganz"
@@ -468,6 +501,9 @@
    "id": "sup",
    "gruppe": "paddel",
    "foil": false,
+   "ausruestung": [
+    "paddel"
+   ],
    "uhr": "SUP no foil",
    "grenzen": {
     "band_kmh": 15.0,

@@ -15,6 +15,14 @@ from __future__ import annotations
 import json
 
 FELDER = ("foil_id", "board_id", "stab_id", "mast_len_cm")
+# Weitere Ausruestung (28.11.2026, api/ausruestung.py): je Sportart eine LISTE von IDs, an der Session als JSON-Text in
+# `ausruestung_json`. Kein allgemeiner Standard — Wing und Kite gehoeren nur zu ihren Sportarten.
+LISTE = "ausruestung"
+
+
+def _liste_text(ids) -> str | None:
+    ids = sorted({int(x) for x in (ids or [])})
+    return json.dumps(ids) if ids else None
 
 
 def einstellungen(user) -> dict:
@@ -45,6 +53,14 @@ def umstellen(session, user, alt: str | None, neu: str | None) -> list[str]:
     st = einstellungen(user)
     ziel = je_sport(st, neu)
     geaendert = []
+    # Liste: unberuehrt (leer oder genau der Standard der vorigen Sportart) -> Standard der neuen, sonst leer;
+    # ein Wing bleibt sonst an einer SUP-Session haengen.
+    cur = getattr(session, "ausruestung_json", None)
+    if cur is None or cur == _liste_text(je_sport(st, alt).get(LISTE)):
+        neu_txt = _liste_text(ziel.get(LISTE))
+        if cur != neu_txt:
+            session.ausruestung_json = neu_txt
+            geaendert.append("ausruestung_json")
     for f in FELDER:
         if f not in ziel:
             continue
@@ -65,6 +81,8 @@ def beim_anlegen(user, sport: str | None, werte: dict) -> dict:
     for f in FELDER:
         if f in eig and (out.get(f) is None or out.get(f) == st.get(f)):
             out[f] = eig[f]
+    if eig.get(LISTE) and not out.get("ausruestung_json"):
+        out["ausruestung_json"] = _liste_text(eig[LISTE])
     return out
 
 
@@ -90,6 +108,15 @@ def bereinigen(roh, sports) -> dict:
             if f == "mast_len_cm" and not 20 <= x <= 200:
                 continue
             e[f] = x
+        if isinstance(v.get(LISTE), list):
+            ids = []
+            for x in v[LISTE][:20]:
+                try:
+                    ids.append(int(x))
+                except (TypeError, ValueError):
+                    pass
+            if ids:
+                e[LISTE] = sorted(set(ids))
         if e:
             out[sp] = e
     return out

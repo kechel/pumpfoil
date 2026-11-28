@@ -821,6 +821,11 @@ def _resolve_setup(db: Session, s: models.Session, owned: bool = True) -> dict |
                 "id": b.id, "name": b.name, "volume_l": b.volume_l, "length_cm": b.length_cm,
                 "is_default": s.board_id is None,
             }
+    # Weitere Ausruestung (Wing, Kite, Segel …, 28.11.2026, api/ausruestung.py)
+    from .ausruestung import fuer_session
+    ausr = fuer_session(db, s)
+    if ausr:
+        out["ausruestung"] = ausr
     # Fahrergewicht (06.10.2026) — fuer andere nur, wenn der Besitzer es nicht verborgen hat.
     w = _owner_weight_kg(s, owned)
     if w:
@@ -3855,6 +3860,14 @@ def set_meta(
                 id=bid, user_id=user.id).first() is None:
             raise HTTPException(status.HTTP_400_BAD_REQUEST, "Unbekanntes Board")
         s.board_id = bid
+    if body.ausruestung_ids is not None:
+        from .ausruestung import ids_schreiben
+        ids = {int(i) for i in body.ausruestung_ids[:20]}
+        eigene = {i for (i,) in db.query(models.Ausruestung.id).filter(
+            models.Ausruestung.user_id == s.user_id, models.Ausruestung.id.in_(ids or {-1}))}
+        if ids - eigene:
+            raise HTTPException(status.HTTP_400_BAD_REQUEST, "Unbekannte Ausruestung")
+        s.ausruestung_json = ids_schreiben(ids)
     if "mast_len_cm" in body.model_fields_set:
         v = body.mast_len_cm
         s.mast_len_cm = max(30, min(130, int(v))) if v else None
@@ -3870,6 +3883,7 @@ def set_meta(
     from .. import manuell
     manuell.merken(s, *[f for f in ("foil_id", "stab_id", "board_id", "mast_len_cm", "shim_deg", "rider_weight_kg")
                         if f in body.model_fields_set],
+                   *(["ausruestung"] if body.ausruestung_ids is not None else []),
                    *(["placement"] if body.placement is not None else []),
                    *(["ort_sichtbarkeit"] if body.ort_sichtbarkeit is not None else []),
                    *(["attitude_rot_deg"] if body.attitude_rot_deg is not None else []))
