@@ -1172,13 +1172,22 @@ IN_REVIEW: list[dict] = [
 # einreicht, wandert der Eintrag unveraendert nach IN_REVIEW (Regel 1 oben).
 NAECHSTES: list[dict] = [
     # 27.11.2026: Melden in zwei Stufen (Web live, bc4ee97fe); in den Apps gebaut, kommt mit dem naechsten Release.
+    # 28.11.2026: Web-Stand Spot-Anfahrt + Surffoil (Welle) + Karten-Ebenen in beide Apps (9e0df5b12).
     {"name": "iPhone + Apple Watch", "version": "1.1.70",
      "items": [
          "Reporting a session is simpler: next to “Doesn’t look like pumpfoil” there is now one “Report” button for harmful, offensive or manipulated sessions, and “looks fake” is gone.",
+         "Spot pages have a “Directions” button that opens the spot in OpenStreetMap, Google Maps or Apple Maps.",
+         "Surf foil (wave) sessions show the waves inside each run, with wave speed, waves in a row, time on the wave, pumping back out, turns, and new records.",
+         "The session map has a “Wave / pumping” coloring and marks bottom turns and cutbacks on the track.",
+         "Waves, turns and tacks/jibes on the session map can each be switched on or off, and the pumps switch only appears when pumps were detected.",
      ]},
     {"name": "Android phone + Wear OS", "version": "1.1.51 / 1.2.51",
      "items": [
          "Reporting a session is simpler: next to “Doesn’t look like pumpfoil” there is now one “Report” button for harmful, offensive or manipulated sessions, and “looks fake” is gone.",
+         "Spot pages have a “Directions” button that opens the spot in OpenStreetMap, Google Maps or Apple Maps.",
+         "Surf foil (wave) sessions show the waves inside each run, with wave speed, waves in a row, time on the wave, pumping back out, turns, and new records.",
+         "The session map has a “Wave / pumping” coloring and marks bottom turns and cutbacks on the track.",
+         "Waves, turns and tacks/jibes on the session map can each be switched on or off, and the pumps switch only appears when pumps were detected.",
      ]},
     # Pumpfoil GT 1.0.8 am 26.11. eingereicht -> IN_REVIEW.
     # Pumpfoil GT 1.0.7 am 23.11. eingereicht -> IN_REVIEW.
