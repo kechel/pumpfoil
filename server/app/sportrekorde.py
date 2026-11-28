@@ -6,6 +6,7 @@ Die Werte stehen NICHT in der Datenbank, sondern in den Anzeige-Caches je Sessio
   data/manoever/<id>.json      Wind: Wenden/Halsen, Hoehe/VMG, Fahrten   (sessions.manoever_gecacht)
   data/paddel/<id>.json        SUP: Paddle-up-Versuche                     (sessions.paddel_gecacht)
   data/welle_pumpen/<id>.json  Wake thief: Welle gegen gepumpt             (sessions.welle_pumpen_gecacht)
+  data/welle_ozean/<id>.json   Surffoil (Welle): Wellen in den Laeufen      (sessions.welle_ozean_gecacht)
 Downwind rechnet aus sport_zahlen (wenige Sessions). Gelesen wird die Datei ohne Schluesselpruefung: ein
 veralteter Eintrag (nach Trim/Reanalyse) wird beim naechsten Ansehen der Session neu geschrieben.
 
@@ -74,6 +75,17 @@ WAKE = (
            (float(e["laengste_welle_s"]), 0.0)),
     Metrik("wake_time", "welle_pumpen", lambda e: (e.get("welle_s") or None) and (float(e["welle_s"]), 0.0)),
 )
+# Surffoil (Welle, 28.11.2026): aus den erkannten Wellen innerhalb der Laeufe (app/welle_ozean.py) statt Lauf = Welle.
+# „waves"/„wave_longest" behalten ihre Namen (Kacheln und alte Clients), die Werte kommen jetzt aus dem Cache.
+WELLE = (
+    Metrik("waves", "welle_ozean", lambda e: (e.get("anzahl") or None) and (float(e["anzahl"]), 0.0)),
+    Metrik("wave_longest", "welle_ozean", lambda e: (e.get("laengste_s") or None) and
+           (float(e["laengste_s"]), float(e.get("laengste_m") or 0))),
+    Metrik("wave_farthest", "welle_ozean", lambda e: (e.get("weiteste_m") or None) and (float(e["weiteste_m"]), 0.0)),
+    Metrik("wave_top_speed", "welle_ozean", lambda e: (e.get("vmax_kmh") or None) and (float(e["vmax_kmh"]), 0.0)),
+    Metrik("waves_in_row", "welle_ozean", lambda e: (e.get("verbunden_max") or None) and
+           (float(e["verbunden_max"]), float(e.get("anzahl") or 0))),
+)
 DOWNWIND = (
     Metrik("dw_ab", "downwind", lambda e: _max(e.get("fahrten"), "ab_m")),
     Metrik("dw_ab_speed", "downwind", lambda e: _max([f for f in e.get("fahrten") or []
@@ -88,6 +100,7 @@ PADDEL = (
     Metrik("ride_farthest", "downwind", lambda e: _max(e.get("fahrten"), "strecke_m")),
 )
 SAETZE: dict[str, tuple[Metrik, ...]] = {"wind": WIND, "wind_ohne_foil": WIND_OHNE_FOIL, "sup": SUP, "wake": WAKE,
+                                         "welle": WELLE,
                                          "downwind": DOWNWIND, "paddel": PADDEL}
 from .sportarten import REKORDE as _REKORDE  # noqa: E402
 JE_SPORT: dict[str, tuple[Metrik, ...]] = {sp: SAETZE[satz] for sp, satz in _REKORDE.items()}
@@ -127,10 +140,31 @@ def _downwind(db, sid: int) -> dict | None:
         return None
 
 
+def _welle_ozean(db, sid: int) -> dict | None:
+    """Erkannte Wellen aus dem Cache; ohne erkennbare Wellenrichtung (welle_ozean -> None) wie bisher Lauf = Welle,
+    damit die Session in den Rekorden nicht herausfaellt."""
+    e = _lies("welle_ozean", sid)
+    if e:
+        return e
+    from . import models
+    res = db.query(models.AnalysisResult).filter_by(session_id=sid).first()
+    try:
+        segs = json.loads((res.segments_json if res else None) or "[]")
+    except ValueError:
+        return None
+    if not segs:
+        return None
+    # Nur die Anzahl: ein langer Lauf ist ohne erkannte Richtung keine „laengste Welle" (Session mit 334-s-Lauf als
+    # Rekord, 28.11.2026) — Laengen und Tempo zaehlen nur aus erkannten Wellen.
+    return {"anzahl": len(segs), "laengste_s": None, "laengste_m": None, "weiteste_m": None, "verbunden_max": None,
+            "vmax_kmh": None}
+
+
 def ergebnis(db, metrik: Metrik, sid: int, merk: dict) -> dict | None:
     k = (metrik.cache, sid)
     if k not in merk:
-        merk[k] = _downwind(db, sid) if metrik.cache == "downwind" else _lies(metrik.cache, sid)
+        merk[k] = (_downwind(db, sid) if metrik.cache == "downwind"
+                   else _welle_ozean(db, sid) if metrik.cache == "welle_ozean" else _lies(metrik.cache, sid))
     return merk[k]
 
 

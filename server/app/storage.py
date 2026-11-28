@@ -33,7 +33,7 @@ _SAFE_UUID = re.compile(r"^[A-Za-z0-9_-]{1,80}$")
 SYSTEM_ORDNER = frozenset({
     "analyse-notizen", "analysis-snapshots", "cache", "feedback", "garmin-eingang", "garmin-warteschlange", "geo",
     "gesperrte-medien", "ground-truth", "heatmap", "manoever", "ml", "models", "paddel", "sicherung", "tiles", "wahrheit",
-    "welle_pumpen", "wind", "quarantaene", "export", "tmp", "backup", "media", "kunst", "schutzgebiete", "tage",
+    "welle_pumpen", "welle_ozean", "wind", "quarantaene", "export", "tmp", "backup", "media", "kunst", "schutzgebiete", "tage",
 })
 
 

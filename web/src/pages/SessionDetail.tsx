@@ -686,6 +686,13 @@ export default function SessionDetail() {
     if (session?.sport_class !== "wakethief" || !session?.id) return;
     api.sessionWellePumpen(session.id).then(setWellePumpen).catch(() => {});
   }, [session?.id, session?.sport_class]);
+  // Surffoil (Welle, 28.11.2026; server/app/welle_ozean.py): erkannte Wellen als Band auf der Karte.
+  const [welleOzean, setWelleOzean] = useState<Awaited<ReturnType<typeof api.sessionWelleOzean>>>(null);
+  useEffect(() => {
+    setWelleOzean(null);
+    if (session?.sport_class !== "surf_wave" || !session?.id) return;
+    api.sessionWelleOzean(session.id).then(setWelleOzean).catch(() => {});
+  }, [session?.id, session?.sport_class]);
   // Paddelschlaege + Paddle-up-Versuche (SUP, 20.10.2026; server/app/paddel.py).
   const [paddel, setPaddel] = useState<Awaited<ReturnType<typeof api.sessionPaddel>>>(null);
   useEffect(() => {
@@ -1703,8 +1710,9 @@ export default function SessionDetail() {
       });
     }
     // Wake thief (20.10.2026): Wellenstuecke als breites, halbdurchsichtiges Band ueber dem Track.
-    if (wellePumpen?.linien?.length && selectedRun == null) {
-      wellePumpen.linien.forEach((ln) => {
+    const wellenLinien = wellePumpen?.linien ?? welleOzean?.linien;   // Surffoil (Welle) wie Wake thief
+    if (wellenLinien?.length && selectedRun == null) {
+      wellenLinien.forEach((ln) => {
         L.polyline(ln, { color: WELLE_FARBE, weight: 10, opacity: 0.45, interactive: false }).addTo(lg);
       });
     }
@@ -1848,7 +1856,7 @@ export default function SessionDetail() {
       map.fitBounds(L.latLngBounds(coords.slice(seg.i_start, seg.i_end + 1)), { padding: [40, 40] });
     }
     lastFitRun.current = selectedRun;
-  }, [session, colorMode, selectedRun, hrRange, pumpRange, speedMin, speedMax, win, showPumps, showAttempts, showGlides, attemptSegs, fullscreen, optimalKmh, playMode, autoScaleOn, carveData, zeigeGanz, pumpzahlen, gleitenMoeglich, manoever, wellePumpen, paddel, sprintHL, indexZuSessionMs, sprintEbene, sprintEbeneDaten]);
+  }, [session, colorMode, selectedRun, hrRange, pumpRange, speedMin, speedMax, win, showPumps, showAttempts, showGlides, attemptSegs, fullscreen, optimalKmh, playMode, autoScaleOn, carveData, zeigeGanz, pumpzahlen, gleitenMoeglich, manoever, wellePumpen, welleOzean, paddel, sprintHL, indexZuSessionMs, sprintEbene, sprintEbeneDaten]);
 
   // Play-Animation: zeichnet die Timeline progressiv (wie beim Fahren). Beim (Wieder-)
   // Eintritt komplett bis zum aktuellen Kopf neu zeichnen (mit aktuellen Farben), dann —
@@ -2393,6 +2401,16 @@ export default function SessionDetail() {
         {a?.sport_zahlen?.wellen && <Stat label={t("sd.waves")} value={String(a.sport_zahlen.wellen.anzahl)} />}
         {a?.sport_zahlen?.wellen && <Stat label={t("sd.longestWave")} value={fmtMMSS(a.sport_zahlen.wellen.laengste_s)} sub={`min:s · ${a.sport_zahlen.wellen.laengste_m} m`} />}
         {a?.sport_zahlen?.wellen?.paddeln_s != null && <Stat label={t("sd.paddleTime")} value={fmtMMSS(a.sport_zahlen.wellen.paddeln_s)} sub="min:s" />}
+        {/* Surffoil (Welle, 28.11.2026): Wellen innerhalb der Laeufe (server/app/welle_ozean.py) */}
+        {a?.sport_zahlen?.wellen?.quelle === "wellen" && (() => { const w = a.sport_zahlen.wellen!; return <>
+          {w.wellentempo_kmh != null && <Stat label={t("sd.waveSpeed")} value={w.wellentempo_kmh.toFixed(1)} sub="km/h" />}
+          {w.vmax_kmh != null && <Stat label={t("sd.waveMaxSpeed")} value={w.vmax_kmh.toFixed(1)} sub="km/h" />}
+          {w.verbunden_max != null && w.verbunden_max > 1 && <Stat label={t("sd.wavesInRow")} value={String(w.verbunden_max)} />}
+          <Stat label={t("sd.waveTime")} value={fmtMMSS(w.reiten_s)} sub={w.anteil != null ? `min:s · ${Math.round(w.anteil * 100)} %` : "min:s"} />
+          {w.rauspumpen_s != null && <Stat label={t("sd.pumpOutTime")} value={fmtMMSS(w.rauspumpen_s)} sub="min:s" />}
+          {w.kurven != null && w.kurven > 0 && <Stat label={t("sd.waveTurns")} value={String(w.kurven)}
+            sub={t("sd.waveTurnsSub", { b: String(w.bottom_turns ?? 0), c: String(w.cutbacks ?? 0) })} />}
+        </>; })()}
         {/* Ohne Foil keine On-Foil-Strecke/-Zeit (Jan, 04.11.2026); Strecke, Fahrzeit und Tempo der Fahrt stehen oben. */}
         {!ohneFoil && <>
         <Stat label={t("stat.foiling")}
@@ -2425,7 +2443,9 @@ export default function SessionDetail() {
             <ClickStat label={t("sd.maxGlide")} value={maxGl.v != null ? maxGl.v.toFixed(1) : "–"} sub="s"
               runIdx={maxGl.i} selected={selectedRun} onSelect={setSelectedRun} />
             {/* Wake thief: nur die Pumps im gepumpten Teil — auf der Welle zaehlt die Analyse sonst mit (20.10.2026). */}
-            <Stat label={t("stat.pumps")} value={wellePumpen ? String(wellePumpen.pumps) : a?.pump_count != null ? String(a.pump_count) : "–"}
+            <Stat label={t("stat.pumps")} value={wellePumpen ? String(wellePumpen.pumps)
+              : a?.sport_zahlen?.wellen?.pumps_raus != null ? String(a.sport_zahlen.wellen.pumps_raus)   // Surffoil: nur beim Rauspumpen
+              : a?.pump_count != null ? String(a.pump_count) : "–"}
               sub={hasPumpStats ? undefined : t("sd.phase2")} />
           </>
         )}

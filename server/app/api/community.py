@@ -167,8 +167,8 @@ REC_COL = _RecCol({
 # zusaetzlichen Schluessel im Zeitraum-Objekt; Pumpfoil bekommt nichts Neues.
 METRICS_JE_GRUPPE = {"wind": ("session_total",)}
 # Je Sportart (20.10.2026): Spalten-Rekorde einzelner Sportarten.
-METRICS_JE_SPORT = {"surf_wave": ("waves", "wave_longest"),
-                    # Sprints NUR bei Pumpfoil und Foil Scoot (Jan, 17.11.2026)
+# Surffoil (Welle): seit 28.11.2026 aus den Anzeige-Caches (sportrekorde.WELLE, echte Wellen statt Laeufe).
+METRICS_JE_SPORT = {# Sprints NUR bei Pumpfoil und Foil Scoot (Jan, 17.11.2026)
                     "pumpfoil": ("sprint_100m", "sprint_60s"), "foil_scoot": ("sprint_100m", "sprint_60s"),
                     "pumpfoil+foil_scoot": ("sprint_100m", "sprint_60s")}
 # Zeit-Rekorde (Early Bird / Night Owl) laufen NICHT über REC_COL, sondern Python-seitig

@@ -1360,8 +1360,8 @@
       "merkmale": {
         "wellen": {
           "status": "live",
-          "en": "Number of waves ridden and the longest wave (time and distance).",
-          "seit": "2026-10-19",
+          "en": "Waves found inside each run (a run can hold several), the longest and farthest wave, waves in a row, top speed on a wave, the wave's own speed, and turns on the wave with bottom turns and cutbacks (beta).",
+          "seit": "2026-11-28",
           "wo": [
             "server",
             "web",
@@ -1369,15 +1369,15 @@
             "ios"
           ],
           "plattformen": {
-            "web": "2026-10-19",
+            "web": "2026-11-28",
             "android": "1.1.44",
             "ios": "1.1.53"
           },
-          "notiz": "sportzahlen.wellen (jeder Lauf = Welle), nur Anzeige."
+          "notiz": "app/welle_ozean.py (28.11.2026, Jan: Welle im Lauf erkennen): Wellenrichtung aus den Daten (gegenlaeufig zum Pumptakt, ohne Pumps gleichlaeufig zum Tempozuwachs; keine Kuestenlinie, Duenung oft schraeg), Wellenphase >= 1,5 m/s in Wellenrichtung, >= 4 s / 20 m. Ohne erkennbare Richtung wie bisher Lauf = Welle. Kurven: Drehrate >= 20 °/s, >= 45°, >= 10 km/h (Beta, 1-Hz-GPS ohne Vergleichsdaten). Schwellen an EINER Session mit Accel + ~290 GPS-Sessions, vorlaeufig."
         },
         "welle_paddeln": {
           "status": "live",
-          "en": "Time riding waves next to time paddling back out.",
+          "en": "Time riding waves next to time pumping back out and time paddling or swimming.",
           "seit": "2026-10-19",
           "wo": [
             "server",
@@ -1390,7 +1390,7 @@
             "android": "1.1.44",
             "ios": "1.1.53"
           },
-          "notiz": "sportzahlen.wellen.paddeln_s = Fahrzeit in Bewegung - Wellenzeit."
+          "notiz": "Seit 28.11.2026: reiten_s = erkannte Wellen, rauspumpen_s = uebrige Foil-Zeit, paddeln_s = Fahrzeit ohne Foil."
         },
         "downwind_strecke": {
           "status": "nein",
@@ -1402,8 +1402,8 @@
         },
         "sport_rekorde": {
           "status": "live",
-          "en": "Records for the most waves in a session and the longest wave.",
-          "notiz": "Claude-Vorschlag 20.10.2026. Quelle sportzahlen.wellen; nur 3 Fahrer. UMGESETZT 20.10. (Jan: alle einbauen).",
+          "en": "Records for the most waves in a session, the longest and farthest wave, top speed on a wave and most waves in a row.",
+          "notiz": "Seit 28.11.2026 aus data/welle_ozean (sportrekorde.WELLE); ohne erkannte Richtung zaehlt nur die Anzahl (Laeufe). Vorrechnen: scripts/welle-ozean-nachholen.py.",
           "seit": "2026-10-20",
           "wo": [
             "server",
@@ -1416,6 +1416,16 @@
             "android": "1.1.44",
             "ios": "1.1.53"
           }
+        },
+        "pumps": {
+          "status": "live",
+          "en": "Pumps count only while pumping back out, not the board corrections on the wave.",
+          "seit": "2026-11-28",
+          "wo": [
+            "server",
+            "web"
+          ],
+          "notiz": "Feedback eines Nutzers 28.11.2026: auf der Welle zaehlten Brettkorrekturen als Pumps. pumps_raus aus welle_ozean (nur mit Accel)."
         }
       }
     },

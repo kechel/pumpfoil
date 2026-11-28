@@ -121,7 +121,7 @@ enum LocOnb {
     ]
     private static let _b3: [String: [String: String]] = [
         "onb.x.sport.pumpfoil": ["de": "Pumpfoil", "gsw": "Pumpfoil", "de-AT": "Pumpfoil", "en": "Pumpfoil", "fr": "Pumpfoil", "it": "Pumpfoil", "es": "Pumpfoil"],
-        "onb.x.sport.surf_downwind": ["de": "Surf / Downwind (Foil)", "gsw": "Surf / Downwind (Foil)", "de-AT": "Surf / Downwind (Foil)", "en": "Surf / downwind (foil)", "fr": "Surf / downwind (foil)", "it": "Surf / downwind (foil)", "es": "Surf / downwind (foil)"],
+        "onb.x.sport.surf_downwind": ["de": "Downwind (Foil)", "gsw": "Downwind (Foil)", "de-AT": "Downwind (Foil)", "en": "Downwind (foil)", "fr": "Downwind (foil)", "it": "Downwind (foil)", "es": "Downwind (foil)"],
         "onb.x.sport.wingfoil": ["de": "Wingfoil", "gsw": "Wingfoil", "de-AT": "Wingfoil", "en": "Wingfoil", "fr": "Wingfoil", "it": "Wingfoil", "es": "Wingfoil"],
         "onb.x.suuntoConnect": ["de": "Mit Suunto verbinden", "gsw": "Mit Suunto verbinde", "de-AT": "Mit Suunto verbinden", "en": "Connect Suunto", "fr": "Connecter Suunto", "it": "Collega Suunto", "es": "Conectar Suunto"],
         "onb.x.suuntoTitle": ["de": "Suunto-Import", "gsw": "Suunto-Import", "de-AT": "Suunto-Import", "en": "Suunto import", "fr": "Import Suunto", "it": "Import Suunto", "es": "Importación Suunto"],
@@ -250,7 +250,7 @@ enum LocOnb {
     ]
     private static let _fi3: [String: String] = [
         "onb.x.sport.pumpfoil": "Pumpfoil",
-        "onb.x.sport.surf_downwind": "Surffaus / downwind (foil)",
+        "onb.x.sport.surf_downwind": "Downwind (foil)",
         "onb.x.sport.wingfoil": "Wingfoil",
         "onb.x.suuntoConnect": "Yhdistä Suuntoon",
         "onb.x.suuntoTitle": "Suunto-tuonti",
@@ -359,7 +359,7 @@ enum LocOnb {
     ]
     private static let _nl3: [String: String] = [
         "onb.x.sport.pumpfoil": "Pumpfoil",
-        "onb.x.sport.surf_downwind": "Surf / downwind (foil)",
+        "onb.x.sport.surf_downwind": "Downwind (foil)",
         "onb.x.sport.wingfoil": "Wingfoil",
         "onb.x.suuntoConnect": "Met Suunto verbinden",
         "onb.x.suuntoTitle": "Suunto-import",
@@ -468,7 +468,7 @@ enum LocOnb {
     ]
     private static let _cs3: [String: String] = [
         "onb.x.sport.pumpfoil": "Pumpfoil",
-        "onb.x.sport.surf_downwind": "Surf / downwind (foil)",
+        "onb.x.sport.surf_downwind": "Downwind (foil)",
         "onb.x.sport.wingfoil": "Wingfoil",
         "onb.x.suuntoConnect": "Propojit se Suunto",
         "onb.x.suuntoTitle": "Suunto import",
@@ -577,7 +577,7 @@ enum LocOnb {
     ]
     private static let _pt3: [String: String] = [
         "onb.x.sport.pumpfoil": "Pumpfoil",
-        "onb.x.sport.surf_downwind": "Surf / downwind (foil)",
+        "onb.x.sport.surf_downwind": "Downwind (foil)",
         "onb.x.sport.wingfoil": "Wingfoil",
         "onb.x.suuntoConnect": "Conectar Suunto",
         "onb.x.suuntoTitle": "Importação Suunto",
@@ -686,7 +686,7 @@ enum LocOnb {
     ]
     private static let _pt_PT3: [String: String] = [
         "onb.x.sport.pumpfoil": "Pumpfoil",
-        "onb.x.sport.surf_downwind": "Surf / downwind (foil)",
+        "onb.x.sport.surf_downwind": "Downwind (foil)",
         "onb.x.sport.wingfoil": "Wingfoil",
         "onb.x.suuntoConnect": "Ligar Suunto",
         "onb.x.suuntoTitle": "Importação Suunto",
@@ -795,7 +795,7 @@ enum LocOnb {
     ]
     private static let _ja3: [String: String] = [
         "onb.x.sport.pumpfoil": "パンプフォイル",
-        "onb.x.sport.surf_downwind": "サーフ／ダウンウィンド（フォイル）",
+        "onb.x.sport.surf_downwind": "ダウンウィンド（フォイル）",
         "onb.x.sport.wingfoil": "ウイングフォイル",
         "onb.x.suuntoConnect": "Suunto を連携",
         "onb.x.suuntoTitle": "Suunto インポート",
@@ -904,7 +904,7 @@ enum LocOnb {
     ]
     private static let _zh3: [String: String] = [
         "onb.x.sport.pumpfoil": "Pumpfoil",
-        "onb.x.sport.surf_downwind": "冲浪 / 顺风（水翼）",
+        "onb.x.sport.surf_downwind": "顺风（水翼）",
         "onb.x.sport.wingfoil": "Wingfoil",
         "onb.x.suuntoConnect": "连接 Suunto",
         "onb.x.suuntoTitle": "Suunto 导入",
@@ -1013,7 +1013,7 @@ enum LocOnb {
     ]
     private static let _ru3: [String: String] = [
         "onb.x.sport.pumpfoil": "Пампфойл",
-        "onb.x.sport.surf_downwind": "Сёрф / даунвинд (фойл)",
+        "onb.x.sport.surf_downwind": "Даунвинд (фойл)",
         "onb.x.sport.wingfoil": "Вингфойл",
         "onb.x.suuntoConnect": "Подключить Suunto",
         "onb.x.suuntoTitle": "Импорт Suunto",
@@ -1122,7 +1122,7 @@ enum LocOnb {
     ]
     private static let _id3: [String: String] = [
         "onb.x.sport.pumpfoil": "Pumpfoil",
-        "onb.x.sport.surf_downwind": "Surf / downwind (foil)",
+        "onb.x.sport.surf_downwind": "Downwind (foil)",
         "onb.x.sport.wingfoil": "Wingfoil",
         "onb.x.suuntoConnect": "Hubungkan Suunto",
         "onb.x.suuntoTitle": "Impor Suunto",
@@ -1231,7 +1231,7 @@ enum LocOnb {
     ]
     private static let _nb3: [String: String] = [
         "onb.x.sport.pumpfoil": "Pumpfoil",
-        "onb.x.sport.surf_downwind": "Surf / downwind (foil)",
+        "onb.x.sport.surf_downwind": "Downwind (foil)",
         "onb.x.sport.wingfoil": "Wingfoil",
         "onb.x.suuntoConnect": "Koble til Suunto",
         "onb.x.suuntoTitle": "Suunto-import",
@@ -1340,7 +1340,7 @@ enum LocOnb {
     ]
     private static let _pl3: [String: String] = [
         "onb.x.sport.pumpfoil": "Pumpfoil",
-        "onb.x.sport.surf_downwind": "Surf / downwind (foil)",
+        "onb.x.sport.surf_downwind": "Downwind (foil)",
         "onb.x.sport.wingfoil": "Wingfoil",
         "onb.x.suuntoConnect": "Połącz Suunto",
         "onb.x.suuntoTitle": "Import z Suunto",
@@ -1449,7 +1449,7 @@ enum LocOnb {
     ]
     private static let _hr3: [String: String] = [
         "onb.x.sport.pumpfoil": "Pumpfoil",
-        "onb.x.sport.surf_downwind": "Surf / downwind (foil)",
+        "onb.x.sport.surf_downwind": "Downwind (foil)",
         "onb.x.sport.wingfoil": "Wingfoil",
         "onb.x.suuntoConnect": "Poveži Suunto",
         "onb.x.suuntoTitle": "Uvoz iz Suunta",
@@ -1558,7 +1558,7 @@ enum LocOnb {
     ]
     private static let _da3: [String: String] = [
         "onb.x.sport.pumpfoil": "Pumpfoil",
-        "onb.x.sport.surf_downwind": "Surf / downwind (foil)",
+        "onb.x.sport.surf_downwind": "Downwind (foil)",
         "onb.x.sport.wingfoil": "Wingfoil",
         "onb.x.suuntoConnect": "Forbind Suunto",
         "onb.x.suuntoTitle": "Suunto-import",
@@ -1667,7 +1667,7 @@ enum LocOnb {
     ]
     private static let _sv3: [String: String] = [
         "onb.x.sport.pumpfoil": "Pumpfoil",
-        "onb.x.sport.surf_downwind": "Surf / downwind (foil)",
+        "onb.x.sport.surf_downwind": "Downwind (foil)",
         "onb.x.sport.wingfoil": "Wingfoil",
         "onb.x.suuntoConnect": "Anslut Suunto",
         "onb.x.suuntoTitle": "Suunto-import",
@@ -1776,7 +1776,7 @@ enum LocOnb {
     ]
     private static let _hu3: [String: String] = [
         "onb.x.sport.pumpfoil": "Pumpfoil",
-        "onb.x.sport.surf_downwind": "Surf / downwind (foil)",
+        "onb.x.sport.surf_downwind": "Downwind (foil)",
         "onb.x.sport.wingfoil": "Wingfoil",
         "onb.x.suuntoConnect": "Suunto összekapcsolása",
         "onb.x.suuntoTitle": "Suunto-import",

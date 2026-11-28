@@ -217,6 +217,7 @@ _VALID_LABELS = {"pump", "glide", "not_foiling"}
 #   7 = `sport_profil.karte` = "ganz" fuer SUP/Wake thief (20.10.2026). Ohne Bump fehlte der Kartenschalter:
 #       die Session selbst aendert sich dabei nicht, also antwortete der Server weiter mit 304.
 #   8 = dasselbe fuer Downwind (20.10.2026).
+#  15 = Surffoil (Welle): `sport_zahlen.wellen` aus app/welle_ozean.py (Wellen innerhalb der Laeufe, 28.11.2026).
 #   9 = `sport_zahlen.tempo_kmh` nur noch aus der Strecke IN Bewegung (24.10.2026, Session A: 43,6 statt 9,3 km/h). (Fall 2026-09-02-i)
 #       Gerechnet beim Ausliefern, die Session aendert sich nicht — ohne Bump bekamen Clients 304 mit dem alten Wert.
 #  10 = `analysis.start_attempts` aus der neuen Zaehlung startversuche-1 (25.10.2026, Front-Start Session B).
@@ -225,7 +226,7 @@ _VALID_LABELS = {"pump", "glide", "not_foiling"}
 #  12 = `uhr_takt_min` je Lauf + in metrics (Takt laut Suunto-Uhr, 16.11.2026); Bestand per Skript nachgetragen.
 #  13 = `analysis.sprints.v` (Sprint-Rechenfassung, 18.11.2026, Anzeige „V6"/„V7" neben den Sprint-Schaltern).
 #  14 = `analysis.sprints.v` nur noch 6 oder 7 (Anzeige, Jan „nur V6"); ohne Bump zeigten geladene Sessions per 304 weiter V5.
-_OUT_VERSION = 14
+_OUT_VERSION = 15
 
 
 def _ort_verborgen(s: models.Session, echt: bool = False) -> bool:
@@ -460,8 +461,25 @@ def _sport_zahlen(session, result, segments, foil_s):
         zeiten = track_zeiten(session, n) if n else None
     except Exception:   # nur Anzeige: ohne Zeiten bleibt es bei der 1-Hz-Annahme
         zeiten = None
-    return berechnen(gruppe, segments, track, result.total_distance_m, foil_s, session.sport_class,
-                     zeiten_ms=None if zeiten is None else zeiten.tolist())
+    z = berechnen(gruppe, segments, track, result.total_distance_m, foil_s, session.sport_class,
+                  zeiten_ms=None if zeiten is None else zeiten.tolist())
+    if session.sport_class == "surf_wave" and z and z.get("wellen"):
+        # Wellen innerhalb der Laeufe (app/welle_ozean.py, 28.11.2026) statt „jeder Lauf = eine Welle"
+        try:
+            from ..db import SessionLocal
+            with SessionLocal() as _db:
+                e = welle_ozean_gecacht(_db, session, res=result)
+        except Exception:   # nur Anzeige
+            e = None
+        if e:
+            foil = sum(float(g.get("duration_s") or 0) for g in segments or [])
+            fz = z.get("fahrzeit_s")
+            z["wellen"] = {**{k: e[k] for k in ("anzahl", "laeufe_mit_welle", "verbunden_max", "laengste_s", "laengste_m",
+                                                  "vmax_kmh", "wellentempo_kmh", "richtung_m", "entlang_m", "reiten_s",
+                                                  "rauspumpen_s", "anteil", "pumps_raus", "kurven", "bottom_turns",
+                                                  "cutbacks", "richtung_grad")},
+                           "paddeln_s": round(max(0.0, fz - foil)) if fz else None, "quelle": "wellen"}
+    return z
 
 
 def _attempt_count(result: models.AnalysisResult) -> int | None:
@@ -4572,6 +4590,20 @@ def session_welle_pumpen(
     return welle_pumpen_gecacht(db, s)
 
 
+@router.get("/{session_id}/welle-ozean")
+def session_welle_ozean(
+    session_id: int,
+    _user: models.User = Depends(current_user),
+    db: Session = Depends(get_db),
+) -> dict | None:
+    """Surffoil (Welle): erkannte Wellen samt Linien fuer die Karte (NUR ANZEIGE; app/welle_ozean.py). None, wenn
+    keine Wellenrichtung zu bestimmen ist — dann gilt „Lauf = Welle"."""
+    s = _readable(db, session_id, _user)
+    if (s.sport_class or "pumpfoil") != "surf_wave":
+        return None
+    return welle_ozean_gecacht(db, s)
+
+
 def welle_pumpen_gecacht(db, s, nur_cache: bool = False) -> dict | None:
     from .. import welle_pumpen
 
@@ -4590,13 +4622,32 @@ def _laeufe(res) -> list[dict]:
     return [g for g in json.loads((res.segments_json if res else None) or "[]") if g.get("t_start_ms") is not None]
 
 
-def _accel_auswertung_gecacht(db, s, name: str, version: str, rechnen, nur_cache: bool = False) -> dict | None:
+def welle_ozean_gecacht(db, s, nur_cache: bool = False, res=None) -> dict | None:
+    """Surffoil (Welle): Wellen innerhalb der Laeufe, Wellenrichtung aus den Daten (NUR ANZEIGE; app/welle_ozean.py,
+    28.11.2026). Auch ohne Accel (dann aus dem GPS allein); Pumps aus pump_idx, wenn es Accel gibt."""
+    from .. import welle_ozean
+
+    def rechnen(tb, res_, off):
+        tg = tb.t_gps_ms / 1000.0
+        laeufe = []
+        for g in _laeufe(res_):
+            idx = g.get("pump_idx")
+            laeufe.append({"lo": g["t_start_ms"] / 1000.0 + off, "hi": g["t_end_ms"] / 1000.0 + off,
+                           "pumps_t": ([float(tg[i]) for i in idx if 0 <= i < len(tg)] if (tb.has_accel and idx) else None)})
+        return welle_ozean.auswerten(tb.gps, laeufe)
+    return _accel_auswertung_gecacht(db, s, "welle_ozean", welle_ozean.VERSION, rechnen, nur_cache,
+                                     braucht_accel=False, res=res)
+
+
+def _accel_auswertung_gecacht(db, s, name: str, version: str, rechnen, nur_cache: bool = False,
+                              braucht_accel: bool = True, res=None) -> dict | None:
     """Gemeinsamer Cache fuer Anzeige-Auswertungen aus dem Accel (paddel, welle_pumpen): data/<name>/<id>.json,
     gueltig solange Version/Trim/Laeufe gleich sind. `rechnen(timebase, analysis_result, trim_offset_s)`."""
     import hashlib
 
     from ..config import get_settings
-    res = db.query(models.AnalysisResult).filter_by(session_id=s.id).first()
+    if res is None:
+        res = db.query(models.AnalysisResult).filter_by(session_id=s.id).first()
     schluessel = hashlib.md5(f"{version}|{s.trim_start_ms}|{s.trim_end_ms}|"
                              f"{(res.segments_json if res else '') or ''}".encode()).hexdigest()
     pfad = get_settings().data_dir / name / f"{s.id}.json"
@@ -4613,7 +4664,7 @@ def _accel_auswertung_gecacht(db, s, name: str, version: str, rechnen, nur_cache
         tb = build_timebase_for_session(s)
     except Exception:  # noqa: BLE001 — fehlende/kaputte Rohdaten: nichts anzeigen statt 500
         return None
-    if not tb.has_accel:
+    if braucht_accel and not tb.has_accel:
         return None
     # segments_json-Zeiten sind auf den Trim re-basiert (docs/DATA-PIPELINE.md) -> + trim_start = Session-ms.
     erg = rechnen(tb, res, (s.trim_start_ms or 0) / 1000.0)

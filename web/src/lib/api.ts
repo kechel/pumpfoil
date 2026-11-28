@@ -313,7 +313,11 @@ export interface Analysis {
     fahrzeit_s?: number; tempo_kmh?: number; foil_anteil?: number; fahrt_pause_s?: number;
     fahrten?: { laeufe: number; lauf_von: number; lauf_bis: number; t_start_ms: number; dauer_s: number; strecke_m: number; foil_m: number; foil_s: number;
       ab_m?: number; ab_kmh?: number | null; foil_anteil?: number | null }[];   // ab_*: nur Downwind
-    wellen?: { anzahl: number; laengste_s: number; laengste_m: number; reiten_s: number; paddeln_s: number | null };   // nur Wave
+    wellen?: { anzahl: number; laengste_s: number; laengste_m: number; reiten_s: number; paddeln_s: number | null;   // nur Wave
+      // Surffoil (Welle, 28.11.2026, server/app/welle_ozean.py): Wellen innerhalb der Laeufe, nur mit quelle="wellen"
+      quelle?: "wellen"; laeufe_mit_welle?: number; verbunden_max?: number; vmax_kmh?: number; wellentempo_kmh?: number;
+      richtung_m?: number; entlang_m?: number; rauspumpen_s?: number; anteil?: number | null; pumps_raus?: number | null;
+      kurven?: number; bottom_turns?: number; cutbacks?: number; richtung_grad?: number };
   };
   foiling_distance_m: number | null;
   foiling_time_s: number | null;
@@ -552,7 +556,7 @@ export interface RecordSet {
   jibes_foil?: StatRecord; ride_longest?: StatRecord; ride_farthest?: StatRecord;
   paddle_success?: StatRecord; paddle_quote?: StatRecord; paddle_foil_longest?: StatRecord;
   wake_longest?: StatRecord; wake_time?: StatRecord; dw_ab?: StatRecord; dw_ab_speed?: StatRecord;
-  waves?: StatRecord; wave_longest?: StatRecord;
+  waves?: StatRecord; wave_longest?: StatRecord; wave_farthest?: StatRecord; wave_top_speed?: StatRecord; waves_in_row?: StatRecord;
   sprint_100m?: StatRecord; sprint_60s?: StatRecord;   // nur Pumpfoil/Foil Scoot (17.11.2026)
 }
 
@@ -1228,6 +1232,7 @@ export const api = {
                 hoehe_m: number | null; vmg_max_kmh: number | null; wind_kmh: number | null }[];
   }>(`/api/sessions/${id}/manoever`),
   // Wake thief: Welle gegen gepumpt, Pumps nur im gepumpten Teil (nur Anzeige; server/app/welle_pumpen.py), 20.10.2026.
+  sessionWelleOzean: (id: number) => req<null | { linien: [number, number][][] }>(`/api/sessions/${id}/welle-ozean`),
   sessionWellePumpen: (id: number) => req<null | {
     welle_s: number; welle_m: number; gepumpt_s: number; gepumpt_m: number; pumps: number;
     pumps_pro_min: number | null; laengste_welle_s: number; abschnitte: [number, number][]; linien: [number, number][][];

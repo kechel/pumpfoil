@@ -172,6 +172,10 @@ export const REC_ITEMS: { key: keyof RecordSet; labelKey: string; fmt: (v: numbe
   { key: "dw_ab_speed", labelKey: "rec.dwAbSpeed", fmt: (v) => `${v.toFixed(1)} km/h` },
   { key: "waves", labelKey: "rec.waves", fmt: (v) => `${Math.round(v)}` },
   { key: "wave_longest", labelKey: "rec.waveLongest", fmt: (v) => fmtLaufDauer(v) },
+  // Surffoil (Welle, 28.11.2026): aus den erkannten Wellen (server/app/welle_ozean.py)
+  { key: "wave_farthest", labelKey: "rec.waveFarthest", fmt: (v) => `${Math.round(v)} m` },
+  { key: "wave_top_speed", labelKey: "rec.waveTopSpeed", fmt: (v) => `${v.toFixed(1)} km/h` },
+  { key: "waves_in_row", labelKey: "rec.wavesInRow", fmt: (v) => `${Math.round(v)}` },
   // Fliegende Sprints (Jan, 17.11.2026, Wunsch aus der Community) — nur Pumpfoil/Foil Scoot (SPORT_REC); Anzeige wie in
   // der Event-Wertung: 100 m = Zeit + Tempo, Minute = Tempo + Strecke.
   { key: "sprint_100m", labelKey: "team.k.sprint_100m", fmt: (v) => kennzahl("sprint_100m").fmt(v) },
@@ -214,7 +218,7 @@ export const SPORT_REC: Record<string, string[]> = {
   sup: ["ride_longest", "ride_farthest"],
   wakethief: ["wake_longest", "wake_time"],
   surf_downwind: ["dw_ab", "dw_ab_speed"],
-  surf_wave: ["waves", "wave_longest"],
+  surf_wave: ["waves", "wave_longest", "wave_farthest", "wave_top_speed", "waves_in_row"],
   pumpfoil: ["sprint_100m", "sprint_60s"],
   foil_scoot: ["sprint_100m", "sprint_60s"],
   "pumpfoil+foil_scoot": ["sprint_100m", "sprint_60s"],

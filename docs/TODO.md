@@ -1576,9 +1576,15 @@ kleinere Nummer im Store und muesste mit einer weiteren Version geheilt werden.
 - **Stand Ozeanwelle (sportarten_stand.json):** Wellen-Zahl, laengste Welle, Wellenzeit/Rauspaddeln, eigene Rekorde
   live; Erkennung und Pumps wie Pumpfoil (Pumps bewusst nicht ausgeblendet, „Welle pumpt teilweise"); jeder Lauf =
   eine Welle — bei Hin-und-zurueck auf dem Foil wird daraus EINE lange „Welle" inkl. Pumpphase.
-- **Zu klaeren mit Jan:** Pumps auf der Welle ausblenden oder getrennt zeigen; Welle innerhalb eines Laufs erkennen
-  (Pumpphase vs. Wellenphase, s. Idee im Changelog „Tell pumping and wave riding apart within one run");
-  Einordnungsregel Welle vs. Downwind an der Kueste pruefen (warum `surf_downwind`?). Nichts bauen ohne Jans OK.
+- **GEBAUT 28.11.2026 (Jan: „dann machen wir uns doch mal an die ocean wave erkennung … tob dich aus"):**
+  `server/app/welle_ozean.py` (nur Anzeige): Wellen innerhalb der Laeufe, Wellenrichtung aus den Daten (gegenlaeufig
+  zum Pumptakt bzw. gleichlaeufig zum Tempozuwachs — keine Kuestenlinie, Jan: Duenung oft 45° schraeg), Pumps nur beim
+  Rauspumpen, Wellentempo, Wellen am Stueck, Kurven/Bottom-Turns/Cutbacks (Beta), Linien auf der Karte; Rekorde aus
+  dem Cache (`sportrekorde.WELLE`, `scripts/welle-ozean-nachholen.py`). Umbenannt: „Surffoil (Welle)" statt
+  „Ozeanwelle", Downwind ohne „Surf". Warum die Session `surf_downwind` war: Profil-Voreinstellung des Nutzers.
+- **Offen:** Apps zeigen nur Anzahl/laengste Welle (neue Kacheln nur Web); Schwellen beruhen auf EINER Session mit
+  Accel — mehr Wellen-Sessions mit Bewegungsdaten sammeln; Gegenprobe mit dem Nutzer (Karte mit markierten Wellen,
+  nur nach Jans OK ueber Konto 230).
 
 ### 27.11.2026 — SUP ohne Foil zeigt Pumps (Feedback eines Nutzers)
 
