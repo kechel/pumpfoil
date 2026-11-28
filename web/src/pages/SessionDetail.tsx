@@ -1723,24 +1723,28 @@ export default function SessionDetail() {
       });
     }
     // Wake thief (20.10.2026): Wellenstuecke als breites, halbdurchsichtiges Band ueber dem Track.
-    const wellenLinien = wellePumpen?.linien ?? welleOzean?.linien;   // Surffoil (Welle) wie Wake thief
-    // Gewaehlter Lauf (Jan, 28.11.2026: „nur sichtbar wenn ich mir alle runs anschaue"): nur Wellen/Kurven, die auf
-    // DIESEM Lauf liegen — Abstand zur Laufspur < 25 m (die Linien kommen aus den Roh-GPS-Punkten, die Spur ist geglaettet).
-    const imLauf = (() => {
-      const sg = selectedRun != null ? segs[selectedRun] : null;
-      if (!sg) return () => true;
-      const pkte = coords.slice(sg.i_start, sg.i_end + 1);
-      const kx = Math.cos(((pkte[0]?.[0] ?? 0) * Math.PI) / 180);
-      return (p: [number, number]) => pkte.some((q) => {
-        const dy = (p[0] - q[0]) * 111320, dx = (p[1] - q[1]) * 111320 * kx;
-        return dx * dx + dy * dy < 625;
-      });
-    })();
-    if (wellenLinien?.length && colorMode !== "welle" && showWellen) {
-      wellenLinien.filter((ln) => imLauf(ln[Math.floor(ln.length / 2)])).forEach((ln) => {
-        // hinter der Tempo-/Puls-Faerbung (Jan, 28.11.2026): nur der Rand des Bands schaut hervor
-        L.polyline(ln, { color: WELLE_FARBE, weight: 12, opacity: 0.6, interactive: false }).addTo(lg).bringToBack();
-      });
+    // Wellen und Kurven ueber die ZEIT an die gezeichnete Spur haengen (Jan, 28.11.2026: „gehoeren die turns wirklich zu
+    // dem run?"): die Roh-GPS-Positionen liegen neben der geglaetteten Spur, und ein Abstandstest zog Kurven fremder
+    // Laeufe heran. Jetzt: Zeitfenster des gewaehlten Laufs filtern, Position = Spurpunkt zur selben Zeit.
+    const msZuIdx = (ms: number): number => {
+      let lo = 0, hi = coords.length - 1;
+      while (lo < hi) { const m = (lo + hi) >> 1; if (indexZuSessionMs(m) < ms) lo = m + 1; else hi = m; }
+      return lo > 0 && ms - indexZuSessionMs(lo - 1) < indexZuSessionMs(lo) - ms ? lo - 1 : lo;
+    };
+    const laufSg = selectedRun != null ? segs[selectedRun] : null;
+    const laufMs: [number, number] = laufSg ? [indexZuSessionMs(laufSg.i_start), indexZuSessionMs(laufSg.i_end)] : [-Infinity, Infinity];
+    if (colorMode !== "welle" && showWellen) {
+      // hinter der Tempo-/Puls-Faerbung (Jan, 28.11.2026): nur der Rand des Bands schaut hervor
+      const band = (ln: [number, number][]) =>
+        ln.length >= 2 && L.polyline(ln, { color: WELLE_FARBE, weight: 12, opacity: 0.6, interactive: false }).addTo(lg).bringToBack();
+      if (wellePumpen?.linien?.length) {
+        if (selectedRun == null) wellePumpen.linien.forEach(band);   // Wake thief: Linien ohne Zeit, nur bei allen Laeufen
+      } else if (wellenFenster.length && coords.length) {
+        wellenFenster.forEach(([a, b]) => {
+          const a2 = Math.max(a, laufMs[0]), b2 = Math.min(b, laufMs[1]);
+          if (b2 > a2) band(coords.slice(msZuIdx(a2), msZuIdx(b2) + 1));
+        });
+      }
     }
     // Wenden (violett) und Halsen (orange); voll = auf dem Foil durchgefahren, hohl = abgesetzt/gestuerzt.
     if (manoever?.items?.length && selectedRun == null && showManoever) {
@@ -1753,10 +1757,10 @@ export default function SessionDetail() {
     }
     // Surffoil: Kurven auf der Welle wie Wenden/Halsen beim Wind (Bottom-Turn violett, Cutback rot, sonst grau)
     if (welleOzean?.kurven_liste?.length && showKurven) {
-      welleOzean.kurven_liste.filter((k) => imLauf([k.lat, k.lon])).forEach((k) => {
+      welleOzean.kurven_liste.filter((k) => k.t_ms >= laufMs[0] && k.t_ms <= laufMs[1]).forEach((k) => {
         const farbe = WELLEN_KURVE_FARBE[k.typ] ?? "#94a3b8";
         const name = k.typ === "bottom" ? t("sd.legBottom") : k.typ === "cutback" ? t("sd.legCutback") : t("sd.legTurn");
-        L.circleMarker([k.lat, k.lon], { radius: 5, color: farbe, weight: 2, fillColor: farbe, fillOpacity: 0.95 })
+        L.circleMarker(coords[msZuIdx(k.t_ms)] ?? [k.lat, k.lon], { radius: 5, color: farbe, weight: 2, fillColor: farbe, fillOpacity: 0.95 })
           .bindTooltip(`${name} · ${k.winkel}°`).addTo(lg);
       });
     }
