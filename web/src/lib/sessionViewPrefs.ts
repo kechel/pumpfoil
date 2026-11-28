@@ -20,6 +20,9 @@ export type SessionView = {
   win: SmoothWin;
   showPumps: boolean;
   showAttempts: boolean;
+  showWellen: boolean;    // Ebenen ein/aus wie die Pumps (Jan, 28.11.2026): Wellen-Band,
+  showKurven: boolean;    // Kurven auf der Welle,
+  showManoever: boolean;  // Wenden/Halsen
   showGlides: boolean;   // veraltet (12.11.2026), immer false — s. ColorMode "glides"
 };
 
@@ -32,10 +35,13 @@ export const SESSION_VIEW_DEFAULT: SessionView = {
   win: "3",
   showPumps: false,
   showAttempts: true,
+  showWellen: true,
+  showKurven: true,
+  showManoever: true,
   showGlides: false,
 };
 
-const MODES: ColorMode[] = ["speed", "hr", "pump", "optimal", "turns", "glides"];
+const MODES: ColorMode[] = ["speed", "hr", "pump", "optimal", "turns", "glides", "welle"];
 const WINS: SmoothWin[] = ["1", "3", "5"];
 
 /** Gemerkte Ansicht lesen. Unbekannte/kaputte Werte fallen einzeln auf den Standard zurück. */
@@ -51,6 +57,9 @@ export function ladeSessionView(): SessionView {
       win: WINS.includes(v.win as SmoothWin) ? (v.win as SmoothWin) : SESSION_VIEW_DEFAULT.win,
       showPumps: typeof v.showPumps === "boolean" ? v.showPumps : SESSION_VIEW_DEFAULT.showPumps,
       showAttempts: typeof v.showAttempts === "boolean" ? v.showAttempts : SESSION_VIEW_DEFAULT.showAttempts,
+      showWellen: typeof v.showWellen === "boolean" ? v.showWellen : SESSION_VIEW_DEFAULT.showWellen,
+      showKurven: typeof v.showKurven === "boolean" ? v.showKurven : SESSION_VIEW_DEFAULT.showKurven,
+      showManoever: typeof v.showManoever === "boolean" ? v.showManoever : SESSION_VIEW_DEFAULT.showManoever,
       showGlides: typeof v.showGlides === "boolean" ? v.showGlides : SESSION_VIEW_DEFAULT.showGlides,
     };
   } catch {

@@ -629,6 +629,9 @@ export default function SessionDetail() {
   const [splitOpen, setSplitOpen] = useState(false);
   const [unsplitting, setUnsplitting] = useState(false);
   const [showPumps, setShowPumps] = useState(gemerkt.showPumps);
+  const [showWellen, setShowWellen] = useState(gemerkt.showWellen);
+  const [showKurven, setShowKurven] = useState(gemerkt.showKurven);
+  const [showManoever, setShowManoever] = useState(gemerkt.showManoever);
   // Startversuche auf der Karte (Jan, 02.09.): die Anlaeufe, aus denen KEIN Lauf wurde. Sie
   // stehen nicht in der Session-Antwort — Gespeichert sind nur ihre Distanzen; die Linien holt
   // ein eigener, rein lesender Endpunkt, und zwar erst beim ersten Einschalten.
@@ -998,8 +1001,8 @@ export default function SessionDetail() {
     // Sportarten ohne Pump-Zahlen (Wind) merken NICHTS: ihr Rueckfall von „Pump-Faerbung" auf Tempo
     // soll die Ansicht der naechsten Pumpfoil-Session nicht verstellen (19.10.2026).
     if (!pumpzahlen) return;
-    merkeSessionView({ colorMode, win, showPumps, showAttempts, showGlides: false });
-  }, [colorMode, win, showPumps, showAttempts, pumpzahlen]);
+    merkeSessionView({ colorMode, win, showPumps, showAttempts, showWellen, showKurven, showManoever, showGlides: false });
+  }, [colorMode, win, showPumps, showAttempts, showWellen, showKurven, showManoever, pumpzahlen]);
 
   // Startversuche erst holen, wenn der Schalter das erste Mal angeht (die Rechnung laeuft
   // serverseitig ueber die Roh-GPS-Punkte — nichts, was man ungefragt bei jedem Aufruf machen will).
@@ -1125,6 +1128,7 @@ export default function SessionDetail() {
   // Glides ohne Gleitphasen in dieser Session -> Tempo (wie Carves; erst wenn die Session geladen ist).
   useEffect(() => {
     if (colorMode === "glides" && session?.analysis && !gleitenMoeglich) setColorMode("speed");
+    if (colorMode === "welle" && session && session.sport_class !== "surf_wave") setColorMode("speed");
   }, [colorMode, session, gleitenMoeglich]);
 
   // Optimale Geschwindigkeit (km/h) für das Foil dieser Session beim Gewicht des Nutzers.
@@ -1720,13 +1724,13 @@ export default function SessionDetail() {
     }
     // Wake thief (20.10.2026): Wellenstuecke als breites, halbdurchsichtiges Band ueber dem Track.
     const wellenLinien = wellePumpen?.linien ?? welleOzean?.linien;   // Surffoil (Welle) wie Wake thief
-    if (wellenLinien?.length && selectedRun == null && colorMode !== "welle") {
+    if (wellenLinien?.length && selectedRun == null && colorMode !== "welle" && showWellen) {
       wellenLinien.forEach((ln) => {
         L.polyline(ln, { color: WELLE_FARBE, weight: 10, opacity: 0.45, interactive: false }).addTo(lg);
       });
     }
     // Wenden (violett) und Halsen (orange); voll = auf dem Foil durchgefahren, hohl = abgesetzt/gestuerzt.
-    if (manoever?.items?.length && selectedRun == null) {
+    if (manoever?.items?.length && selectedRun == null && showManoever) {
       manoever.items.forEach((mv) => {
         const p = coords[mv.i];
         if (!p) return;
@@ -1735,7 +1739,7 @@ export default function SessionDetail() {
       });
     }
     // Surffoil: Kurven auf der Welle wie Wenden/Halsen beim Wind (Bottom-Turn violett, Cutback rot, sonst grau)
-    if (welleOzean?.kurven_liste?.length && selectedRun == null) {
+    if (welleOzean?.kurven_liste?.length && selectedRun == null && showKurven) {
       welleOzean.kurven_liste.forEach((k) => {
         const farbe = WELLEN_KURVE_FARBE[k.typ] ?? "#94a3b8";
         const name = k.typ === "bottom" ? t("sd.legBottom") : k.typ === "cutback" ? t("sd.legCutback") : t("sd.legTurn");
@@ -1874,7 +1878,7 @@ export default function SessionDetail() {
       map.fitBounds(L.latLngBounds(coords.slice(seg.i_start, seg.i_end + 1)), { padding: [40, 40] });
     }
     lastFitRun.current = selectedRun;
-  }, [session, colorMode, selectedRun, hrRange, pumpRange, speedMin, speedMax, win, showPumps, showAttempts, showGlides, attemptSegs, fullscreen, optimalKmh, playMode, autoScaleOn, carveData, zeigeGanz, pumpzahlen, gleitenMoeglich, manoever, wellePumpen, welleOzean, wellenFenster, paddel, sprintHL, indexZuSessionMs, sprintEbene, sprintEbeneDaten]);
+  }, [session, colorMode, selectedRun, hrRange, pumpRange, speedMin, speedMax, win, showPumps, showAttempts, showGlides, attemptSegs, fullscreen, optimalKmh, playMode, autoScaleOn, carveData, zeigeGanz, pumpzahlen, gleitenMoeglich, manoever, wellePumpen, welleOzean, wellenFenster, showWellen, showKurven, showManoever, paddel, sprintHL, indexZuSessionMs, sprintEbene, sprintEbeneDaten]);
 
   // Play-Animation: zeichnet die Timeline progressiv (wie beim Fahren). Beim (Wieder-)
   // Eintritt komplett bis zum aktuellen Kopf neu zeichnen (mit aktuellen Farben), dann —
@@ -2632,6 +2636,17 @@ export default function SessionDetail() {
             <span className="inline-flex items-center gap-1">{schlagSport ? t("sd.strokes") : t("stat.pumps")} {showPumps ? <EyeIcon className="h-3.5 w-3.5" /> : <EyeOffIcon className="h-3.5 w-3.5" />}</span>
           </button>
           )}
+          {/* Ebenen ein/aus wie die Pumps (Jan, 28.11.2026: „die einfaerbungen muss man getrennt ein/ausschalten koennen") */}
+          {([
+            [!!(wellePumpen?.linien ?? welleOzean?.linien)?.length && colorMode !== "welle", showWellen, setShowWellen, t("sd.waves")],
+            [!!welleOzean?.kurven_liste?.length, showKurven, setShowKurven, t("sd.waveTurns")],
+            [!!manoever?.items?.length, showManoever, setShowManoever, `${t("sd.tacks")}/${t("sd.jibes")}`],
+          ] as const).map(([da, an, setze, label]) => da && (
+            <button key={label} onClick={() => setze((v) => !v)}
+              className={`ml-1 rounded-lg px-2.5 py-1 text-xs ${an ? "bg-brand-500 text-slate-950 font-semibold" : "bg-slate-800 text-slate-200"}`}>
+              <span className="inline-flex items-center gap-1">{label} {an ? <EyeIcon className="h-3.5 w-3.5" /> : <EyeOffIcon className="h-3.5 w-3.5" />}</span>
+            </button>
+          ))}
           {/* Sprint-Ebene (s. sprintEbene): je eine Kategorie, ein/aus wie die Pumps. */}
           {sprintSport && ([["sprint_60s", "1 min"], ["sprint_100m", "100 m"]] as const).map(([kz, label]) => sprintJeLauf[kz].size > 0 && (
             <button key={kz} onClick={() => setSprintEbene((v) => (v === kz ? "" : kz))}
