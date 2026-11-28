@@ -1724,8 +1724,20 @@ export default function SessionDetail() {
     }
     // Wake thief (20.10.2026): Wellenstuecke als breites, halbdurchsichtiges Band ueber dem Track.
     const wellenLinien = wellePumpen?.linien ?? welleOzean?.linien;   // Surffoil (Welle) wie Wake thief
-    if (wellenLinien?.length && selectedRun == null && colorMode !== "welle" && showWellen) {
-      wellenLinien.forEach((ln) => {
+    // Gewaehlter Lauf (Jan, 28.11.2026: „nur sichtbar wenn ich mir alle runs anschaue"): nur Wellen/Kurven, die auf
+    // DIESEM Lauf liegen — Abstand zur Laufspur < 25 m (die Linien kommen aus den Roh-GPS-Punkten, die Spur ist geglaettet).
+    const imLauf = (() => {
+      const sg = selectedRun != null ? segs[selectedRun] : null;
+      if (!sg) return () => true;
+      const pkte = coords.slice(sg.i_start, sg.i_end + 1);
+      const kx = Math.cos(((pkte[0]?.[0] ?? 0) * Math.PI) / 180);
+      return (p: [number, number]) => pkte.some((q) => {
+        const dy = (p[0] - q[0]) * 111320, dx = (p[1] - q[1]) * 111320 * kx;
+        return dx * dx + dy * dy < 625;
+      });
+    })();
+    if (wellenLinien?.length && colorMode !== "welle" && showWellen) {
+      wellenLinien.filter((ln) => imLauf(ln[Math.floor(ln.length / 2)])).forEach((ln) => {
         // hinter der Tempo-/Puls-Faerbung (Jan, 28.11.2026): nur der Rand des Bands schaut hervor
         L.polyline(ln, { color: WELLE_FARBE, weight: 12, opacity: 0.6, interactive: false }).addTo(lg).bringToBack();
       });
@@ -1740,8 +1752,8 @@ export default function SessionDetail() {
       });
     }
     // Surffoil: Kurven auf der Welle wie Wenden/Halsen beim Wind (Bottom-Turn violett, Cutback rot, sonst grau)
-    if (welleOzean?.kurven_liste?.length && selectedRun == null && showKurven) {
-      welleOzean.kurven_liste.forEach((k) => {
+    if (welleOzean?.kurven_liste?.length && showKurven) {
+      welleOzean.kurven_liste.filter((k) => imLauf([k.lat, k.lon])).forEach((k) => {
         const farbe = WELLEN_KURVE_FARBE[k.typ] ?? "#94a3b8";
         const name = k.typ === "bottom" ? t("sd.legBottom") : k.typ === "cutback" ? t("sd.legCutback") : t("sd.legTurn");
         L.circleMarker([k.lat, k.lon], { radius: 5, color: farbe, weight: 2, fillColor: farbe, fillOpacity: 0.95 })
