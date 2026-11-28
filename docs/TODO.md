@@ -1563,6 +1563,23 @@ kleinere Nummer im Store und muesste mit einer weiteren Version geheilt werden.
 
 ## 📥 Inbox
 
+### 28.11.2026 — Ozeanwelle: Darstellung verbessern anhand einer echten Session (Feedback eines Nutzers)
+
+- **Meldung (Feedback-Formular, 28.11. 11:04, franzoesisch):** erste Surffoil-Session, Start durch Anpaddeln in den
+  Wellen; die Laeufe werden gut erkannt, aber auf der Welle werden Pumps gezaehlt, obwohl nur das Board nachgesteuert
+  wird. Wunsch: Variante fuer Surffoil bzw. Dockstart Richtung Duenung — hin reines Pumpen, Wende auf einer Welle,
+  zurueck im Surf-Modus, wieder rauspumpen.
+- **Session:** die einzige des Nutzers (ueber das Feedback zu finden) — derzeit als `surf_downwind` eingeordnet, war
+  laut Jan aber Ozeanwelle.
+- **Jan hat geantwortet (28.11.):** er nutzt die Session, um die Darstellung fuer Ozeanwelle zu verbessern („you might
+  see some changes soon") — also eine Zusage, nicht nur Idee.
+- **Stand Ozeanwelle (sportarten_stand.json):** Wellen-Zahl, laengste Welle, Wellenzeit/Rauspaddeln, eigene Rekorde
+  live; Erkennung und Pumps wie Pumpfoil (Pumps bewusst nicht ausgeblendet, „Welle pumpt teilweise"); jeder Lauf =
+  eine Welle — bei Hin-und-zurueck auf dem Foil wird daraus EINE lange „Welle" inkl. Pumpphase.
+- **Zu klaeren mit Jan:** Pumps auf der Welle ausblenden oder getrennt zeigen; Welle innerhalb eines Laufs erkennen
+  (Pumpphase vs. Wellenphase, s. Idee im Changelog „Tell pumping and wave riding apart within one run");
+  Einordnungsregel Welle vs. Downwind an der Kueste pruefen (warum `surf_downwind`?). Nichts bauen ohne Jans OK.
+
 ### 27.11.2026 — SUP ohne Foil zeigt Pumps (Feedback eines Nutzers)
 
 - **Meldung (Feedback-Formular, 27.11. 18:15):** „Beim SUP (ohne Foil) werden Pumps angezeigt. Beim SUP
