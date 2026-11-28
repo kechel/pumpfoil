@@ -138,6 +138,22 @@ Carves: Richtung L/R, Grad zaehlen mit, danach Zaehler.
      `pumpfoil_media_musik2` (neues Format). UI: `web/src/components/MediaStimmen.tsx`. Getestet: alle Vorlagen +
      Stress mit 49 Stimmen (jedes Muster x jede Zeitquelle) werten aus und rendern.
    - Renderzeit auf der VM (headless, ohne GPU) fuer 50 s Ton: Techno ~30 s, andere 8-11 s.
+   - **Klang und Aufbau** (28.11.2026, Jan: „mehr zum rumspielen/experimentieren"; Anregung aus zwei Live-Coding-
+     Bildschirmfotos, nichts uebernommen): je Stimme aufklappbar „Klang" — Hall, Echo (punktierte Achtel), Filter-
+     Sweep (Sinus), Resonanz, Filter-Huellkurve, Auto-Pan, Verzerrung, Bitcrusher, Phaser, Zufall (Oktav-/Quintsprung
+     und Ratschen, Strudel-Zufall je Takt fest -> gleicher Lauf klingt gleich), zweite Schicht (zweites Instrument per
+     `stack` + `velocity`), Zerhacken (`chop`, nur pf_*). Neue Muster: euklidisch (3/8 … 7/16), Hi-Hat offen/zu (`cut`),
+     Klatschen auf 2 und 4. Global: Tonart, Tonleiter (Strudel-Namen mit „:" statt Leerzeichen, z. B.
+     `minor:pentatonic`), BPM 60–180, Akkordfolge (standard = bisher, pop, melancholisch, jazz, reggae, drone),
+     **Intensitaet** aus Tempo/Pumpfrequenz/Puls/Verlauf: je Stimme „setzt ein ab 25/50/75 %" (Masken D.int25/50/75) —
+     der Track baut sich mit dem Lauf auf. Neue Vorlage „Live-Coding" (124 BPM, Moll-Pentatonik). 12 weitere
+     FluidR3-Instrumente (Vibraphon, Glocken, Cello, Harfe, Blaesersatz, Synth-Blaeser, Saxophon, Panfloete, Saw-Lead,
+     Sitar, Kalimba, Steeldrum; ~31 MB gesamt, laden erst bei Nutzung). **Abwaertskompatibel:** alle neuen Felder
+     optional; die fuenf alten Vorlagen erzeugen Zeichen fuer Zeichen denselben Code (Kommentare ausgenommen, geprueft
+     gegen den alten Generator). Server `pruefe_cfg` laesst nur bekannte Werte durch (`tests/test_mixe.py`).
+     Geprueft im Headless-Chromium mit Strudel 1.3.0: alle Vorlagen + Stress (jedes Muster x alle Regler x jede
+     Akkordfolge) werten fehlerfrei aus, Rendern 20 s „Live-Coding" in 4,5 s, Spitze 0,66. Texte: en/de/de-AT/gsw/da/
+     sv/hu/hr wie der Rest der Media-Ansicht.
 4. Weitere Stile, Code-Editor in der Ansicht.
 6. **Mehrere Fahrer** (Jan 25.11.2026) — *gebaut 25.11.2026, live (Web).* Knopf „+ Fahrer" in der Video-Kachel, bis zu 3
    weitere. Popup mit Quellen: gleichzeitig an meinem Spot, gleicher Spot + Tag, Event (Top 10 einer Bestenliste mit dem

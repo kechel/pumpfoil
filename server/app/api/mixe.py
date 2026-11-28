@@ -27,8 +27,15 @@ router = APIRouter(prefix="/api/media/mixe", tags=["media"])
 
 MAX_MIXE = 50            # je Nutzer
 MAX_STIMMEN = 24
-STILE = {"techno", "klavier", "gitarre", "chiptune", "ambient"}
-MUSTER = {"treffer", "anschlag", "melodie", "arpeggio", "akkord", "bass", "beat"}
+STILE = {"techno", "klavier", "gitarre", "chiptune", "ambient", "livecoding"}
+MUSTER = {"treffer", "anschlag", "melodie", "arpeggio", "akkord", "bass", "beat", "euklid", "hihat", "klatschen"}
+# Klang und Global (28.11.2026) — alles optional; fehlt ein Wert, klingt der Mix wie vorher.
+EUKLID = {"3,8", "5,8", "3,16", "5,16", "7,16"}
+TONARTEN = {"C", "C#", "D", "Eb", "E", "F", "F#", "G", "Ab", "A", "Bb", "B"}
+SKALEN = {"major", "minor", "dorian", "mixolydian", "phrygian", "harmonic:minor", "major:pentatonic", "minor:pentatonic", "blues"}
+FOLGEN = {"standard", "pop", "melancholisch", "jazz", "reggae", "drone"}
+INTENS = {"fest", "tempo", "pumpfreq", "puls", "verlauf"}
+REGLER = ("echo", "verzerrung", "crush", "phaser", "resonanz", "sweep", "autopan", "fhuelle", "zufall")
 WANN = {"lauf", "pump", "gleiten", "sprint", "carve", "meter", "immer"}
 Q = {"fest", "tempo", "pumpfreq", "puls", "carve", "beschl", "verlauf"}
 FX = {"sprintTempo", "riser", "carveWhoosh", "topSpeed", "meter", "kampf", "start", "ende"}
@@ -72,14 +79,49 @@ def pruefe_cfg(roh: object) -> dict:
             "oktave": int(_zahl(v.get("oktave"), 1, 6, 4)),
             "lautstaerke": round(_zahl(v.get("lautstaerke"), 0, 1, 0.6), 2),
             "stumm": bool(v.get("stumm")), "solo": bool(v.get("solo")),
+            **_klang(v),
         })
     fx_roh = roh.get("fx") if isinstance(roh.get("fx"), dict) else {}
+    glob: dict = {}
+    if roh.get("bpm") is not None:
+        glob["bpm"] = int(_zahl(roh.get("bpm"), 50, 200, 120))
+    if roh.get("tonart") in TONARTEN:
+        glob["tonart"] = roh["tonart"]
+    if roh.get("skala") in SKALEN:
+        glob["skala"] = roh["skala"]
+    if roh.get("folge") in FOLGEN:
+        glob["folge"] = roh["folge"]
+    if roh.get("intensitaet") in INTENS:
+        glob["intensitaet"] = roh["intensitaet"]
     return {
+        **glob,
         "vorlage": roh.get("vorlage") if roh.get("vorlage") in STILE else "techno",
         "stimmen": stimmen,
         "fx": {k: bool(fx_roh.get(k)) for k in FX},
         "fxLaut": round(_zahl(roh.get("fxLaut"), 0, 1, 0.8), 2),
     }
+
+
+def _klang(v: dict) -> dict:
+    """Klang-Felder einer Stimme: nur bekannte, Zahlen 0..1, Auswahl aus festen Listen. Fehlt/0 -> weggelassen."""
+    out: dict = {}
+    for k in REGLER:
+        x = round(_zahl(v.get(k), 0, 1, 0), 2)
+        if x > 0:
+            out[k] = x
+    if v.get("hall") is not None:
+        out["hall"] = round(_zahl(v.get("hall"), 0, 1, 0), 2)
+    if v.get("ab") in (0.25, 0.5, 0.75):
+        out["ab"] = v["ab"]
+    schicht = str(v.get("schicht") or "")
+    if INSTRUMENT.match(schicht) and not schicht.startswith("kit:"):
+        out["schicht"] = schicht
+        out["schichtPegel"] = round(_zahl(v.get("schichtPegel"), 0, 1, 0.6), 2)
+    if v.get("zerhacken") in (2, 4):
+        out["zerhacken"] = v["zerhacken"]
+    if v.get("euklid") in EUKLID:
+        out["euklid"] = v["euklid"]
+    return out
 
 
 class MixIn(BaseModel):

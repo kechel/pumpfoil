@@ -52,6 +52,19 @@ INSTRUMENTE: dict[str, tuple[int, int, int, float, float]] = {
     "pf_trumpet": (56, 3, 5, 2.0, 0.6),
     "pf_flute": (73, 4, 6, 2.0, 0.6),
     "pf_pad_warm": (89, 2, 5, 4.0, 1.5),
+    # 28.11.2026 (Jan: „mehr / andere instrumente"): Blaeser, Lead, Mallets, Welt
+    "pf_vibraphone": (11, 3, 6, 2.0, 1.2),
+    "pf_bells": (14, 4, 6, 2.5, 2.0),
+    "pf_cello": (42, 2, 4, 2.5, 0.8),
+    "pf_harp": (46, 3, 6, 2.0, 1.2),
+    "pf_brass": (61, 2, 5, 2.0, 0.6),
+    "pf_synth_brass": (62, 1, 4, 1.6, 0.5),
+    "pf_sax": (65, 3, 5, 2.0, 0.6),
+    "pf_panflute": (75, 4, 6, 2.0, 0.6),
+    "pf_lead_saw": (81, 2, 5, 1.6, 0.5),
+    "pf_sitar": (104, 3, 5, 2.0, 1.0),
+    "pf_kalimba": (108, 3, 6, 1.2, 1.0),
+    "pf_steeldrum": (114, 3, 6, 1.2, 0.8),
 }
 # Schlagzeug (GM-Kanal 10): name -> MIDI-Note
 SCHLAGZEUG = {"pf_kick": 36, "pf_snare": 38, "pf_clap": 39, "pf_hat": 42, "pf_hat_open": 46,

@@ -18,16 +18,34 @@
 import { type Clip, sessionZuClip } from "./clip";
 import { type MediaCfg, videoDauer, zustandBei } from "./zeichnen";
 
-export type Stil = "techno" | "klavier" | "gitarre" | "chiptune" | "ambient";
-export const STILE: Stil[] = ["techno", "klavier", "gitarre", "chiptune", "ambient"];
+export type Stil = "techno" | "klavier" | "gitarre" | "chiptune" | "ambient" | "livecoding";
+export const STILE: Stil[] = ["techno", "klavier", "gitarre", "chiptune", "ambient", "livecoding"];
 
 /** Effekte, die auf einzelne Momente des Laufs reagieren (Jan 24.11.: „mehr kreativitaet erlauben bitte"). */
 export type Fx = "sprintTempo" | "riser" | "carveWhoosh" | "topSpeed" | "meter" | "kampf" | "start" | "ende";
 export const FXS: Fx[] = ["sprintTempo", "riser", "carveWhoosh", "topSpeed", "meter", "kampf", "start", "ende"];
 
 // ── Stimmen ──────────────────────────────────────────────────────────────────────────────────────────────────────
-export type Muster = "treffer" | "anschlag" | "melodie" | "arpeggio" | "akkord" | "bass" | "beat";
-export const MUSTER: Muster[] = ["treffer", "anschlag", "melodie", "arpeggio", "akkord", "bass", "beat"];
+export type Muster = "treffer" | "anschlag" | "melodie" | "arpeggio" | "akkord" | "bass" | "beat" | "euklid" | "hihat" | "klatschen";
+export const MUSTER: Muster[] = ["treffer", "anschlag", "melodie", "arpeggio", "akkord", "bass", "beat", "euklid", "hihat", "klatschen"];
+/** Nur fuer Schlagzeug sinnvoll (Treffer/Beat galten schon, 28.11. dazu Hi-Hat offen/zu und Klatschen auf 2 und 4). */
+export const KIT_MUSTER: Muster[] = ["treffer", "beat", "euklid", "hihat", "klatschen"];
+/** Euklidische Rhythmen: k Schlaege gleichmaessig auf n Schritte verteilt (3 aus 8 = „latin"). */
+export const EUKLID = ["3,8", "5,8", "3,16", "5,16", "7,16"];
+
+// ── Global (28.11.2026, Jan: „mehr zum rumspielen/experimentieren") ─────────────────────────────────────────────────
+/** Tonart: null = fest aus der Session (wie bisher). */
+export const TONARTEN = ["C", "C#", "D", "Eb", "E", "F", "F#", "G", "Ab", "A", "Bb", "B"];
+/** Tonleitern in Strudel-Schreibweise (Doppelpunkt statt Leerzeichen); null = die der Vorlage. */
+export const SKALEN = ["major", "minor", "dorian", "mixolydian", "phrygian", "harmonic:minor", "major:pentatonic", "minor:pentatonic", "blues"];
+/** Akkordfolgen als Tonleiter-Stufen je Takt (0 = Grundton). „standard" = bisheriger Klang. */
+export const FOLGEN: Record<string, number[]> = {
+  standard: [0, -2, -3, -1], pop: [0, -3, -2, -4], melancholisch: [0, -2, -5, -1], jazz: [1, -3, 0, 0],
+  reggae: [0, -4, -3, -4], drone: [0, 0, 0, 0],
+};
+/** Woraus die „Intensitaet" kommt, ab der Stimmen einsetzen (Aufbau wie ein Song). */
+export const INTENS_Q = ["fest", "tempo", "pumpfreq", "puls", "verlauf"] as const;
+export const ABS = [0, 0.25, 0.5, 0.75];
 export type Wann = "lauf" | "pump" | "gleiten" | "sprint" | "carve" | "meter" | "immer";
 export const WANN: Wann[] = ["lauf", "pump", "gleiten", "sprint", "carve", "meter", "immer"];
 /** Datenquelle fuer einen Regler. „fest" = keine. */
@@ -40,7 +58,10 @@ export const DICHTE_Q: Q[] = ["fest", "tempo", "pumpfreq", "puls"];
 export const SYNTHS = ["synth:sawtooth", "synth:supersaw", "synth:square", "synth:triangle", "synth:sine", "synth:fm", "synth:pulse"];
 export const SAMPLES = ["pf_piano", "pf_epiano", "pf_guitar_nylon", "pf_guitar_steel", "pf_guitar_electric", "pf_violin",
   "pf_trumpet", "pf_flute", "pf_marimba", "pf_organ", "pf_strings", "pf_choir", "pf_pad_warm", "pf_bass_finger",
-  "pf_bass_upright", "pf_bass_synth"];
+  "pf_bass_upright", "pf_bass_synth",
+  // 28.11.2026 (scripts/media-klaenge.py)
+  "pf_vibraphone", "pf_bells", "pf_cello", "pf_harp", "pf_brass", "pf_synth_brass", "pf_sax", "pf_panflute",
+  "pf_lead_saw", "pf_sitar", "pf_kalimba", "pf_steeldrum"];
 export const KITS = ["kit:synth", "kit:akustik"];
 
 export interface Stimme {
@@ -58,6 +79,22 @@ export interface Stimme {
   lautstaerke: number;          // 0..1
   stumm: boolean;
   solo: boolean;
+  // ── Klang (28.11.2026), alle optional: fehlt = bisheriger Klang (gespeicherte/geteilte Mixe bleiben gleich) ──
+  ab?: number;                  // setzt erst ab dieser Intensitaet ein (0 = immer)
+  hall?: number | null;         // null = wie bisher (etwas Hall bei Akkord/Melodie)
+  echo?: number;
+  verzerrung?: number;
+  crush?: number;
+  phaser?: number;
+  resonanz?: number;
+  sweep?: number;               // Filter faehrt auf und ab
+  autopan?: number;             // links/rechts pendeln
+  fhuelle?: number;             // Filter-Huellkurve (Acid-„wow")
+  zufall?: number;              // Oktav-/Quintspruenge und Ratschen, je Takt fest
+  schicht?: string | null;      // zweites Instrument unter derselben Stimme
+  schichtPegel?: number;
+  zerhacken?: number;           // 0 | 2 | 4: jede Note in Stuecke zerlegt
+  euklid?: string;              // fuer Muster „euklid"
 }
 
 export interface MusikCfg {
@@ -66,6 +103,11 @@ export interface MusikCfg {
   stimmen: Stimme[];
   fx: Record<Fx, boolean>;
   fxLaut: number;
+  bpm?: number | null;          // null = Tempo der Vorlage
+  tonart?: string | null;       // null = aus der Session
+  skala?: string | null;        // null = Tonleiter der Vorlage
+  folge?: string;               // Akkordfolge (FOLGEN), fehlt = standard
+  intensitaet?: string;         // INTENS_Q, fehlt = fest (alle Stimmen immer)
   basisMix?: number | null;     // aus welchem gespeicherten/geteilten Mix das stammt (fuer den Export-Zaehler)
 }
 
@@ -80,11 +122,11 @@ export function neueStimme(teil: Partial<Stimme> = {}): Stimme {
   };
 }
 
-const BPM: Record<Stil, number> = { techno: 128, klavier: 92, gitarre: 104, chiptune: 140, ambient: 72 };
-const SKALA: Record<Stil, string> = { techno: "minor", klavier: "major", gitarre: "major", chiptune: "major", ambient: "minor" };
-const NAME: Record<Stil, string> = { techno: "Techno", klavier: "Piano", gitarre: "Guitar", chiptune: "8-bit", ambient: "Ambient" };
+export const BPM: Record<Stil, number> = { techno: 128, klavier: 92, gitarre: 104, chiptune: 140, ambient: 72, livecoding: 124 };
+export const SKALA: Record<Stil, string> = { techno: "minor", klavier: "major", gitarre: "major", chiptune: "major", ambient: "minor", livecoding: "minor:pentatonic" };
+const NAME: Record<Stil, string> = { techno: "Techno", klavier: "Piano", gitarre: "Guitar", chiptune: "8-bit", ambient: "Ambient", livecoding: "Live coding" };
 // Gesamtpegel je Vorlage (postgain), an einem 50-s-Lauf so eingestellt, dass die Vorlagen aehnlich laut sind.
-const PEGEL: Record<Stil, number> = { techno: 0.45, klavier: 1.1, gitarre: 0.8, chiptune: 0.45, ambient: 0.85 };
+const PEGEL: Record<Stil, number> = { techno: 0.45, klavier: 1.1, gitarre: 0.8, chiptune: 0.45, ambient: 0.85, livecoding: 0.5 };
 const TOENE = ["C", "D", "E", "F", "G", "A", "B"];
 
 /** Die Stimmen einer Vorlage (die frueheren Stile). Namen sind Vorschlaege — man kann sie umbenennen. */
@@ -129,6 +171,19 @@ export function vorlage(stil: Stil): Stimme[] {
       s({ name: "Carve melody", instrument: "synth:fm", muster: "melodie", wann: "carve", ton: "carve", pan: "carve", oktave: 5, lautstaerke: 0.45 }),
       s({ name: "Heartbeat", instrument: "kit:synth", muster: "treffer", wann: "lauf", laut: "puls", lautstaerke: 0.4 }),
     ];
+    // Live coding (28.11.2026): zeigt Bewegung, Zufall, Schichten und den Aufbau ueber die Intensitaet —
+    // langsam nur Kick und Bass, mit Tempo kommen Hi-Hats, Klatschen und der Lead dazu.
+    case "livecoding": return [
+      s({ name: "Kick", instrument: "kit:synth", muster: "treffer", wann: "pump", verzerrung: 0.3, lautstaerke: 0.85 }),
+      s({ name: "Bass", instrument: "synth:sawtooth", muster: "euklid", euklid: "3,8", wann: "lauf", ton: "akkorde", oktave: 2,
+        schicht: "pf_synth_brass", schichtPegel: 0.6, fhuelle: 0.6, resonanz: 0.4, lautstaerke: 0.7 }),
+      s({ name: "Hats", instrument: "kit:akustik", muster: "hihat", wann: "lauf", ab: 0.25, autopan: 0.5, lautstaerke: 0.45 }),
+      s({ name: "Clap", instrument: "kit:akustik", muster: "klatschen", wann: "lauf", ab: 0.5, hall: 0.4, lautstaerke: 0.5 }),
+      s({ name: "Lead", instrument: "synth:sawtooth", muster: "melodie", wann: "lauf", ton: "akkorde", oktave: 4, ab: 0.5,
+        sweep: 0.7, echo: 0.4, zufall: 0.4, autopan: 0.6, lautstaerke: 0.4 }),
+      s({ name: "Pad", instrument: "pf_pad_warm", muster: "akkord", wann: "gleiten", ton: "akkorde", oktave: 3, hall: 0.6, phaser: 0.3, lautstaerke: 0.45 }),
+      s({ name: "Sprint", instrument: "synth:supersaw", muster: "arpeggio", wann: "sprint", ton: "akkorde", oktave: 5, crush: 0.4, echo: 0.3, lautstaerke: 0.35 }),
+    ];
   }
 }
 
@@ -141,6 +196,10 @@ export const MUSIK_DEFAULT: MusikCfg = {
 };
 
 export function taktSekunden(stil: Stil): number { return 240 / BPM[stil]; }
+/** Tempo des Mixes: eigener Wert oder der der Vorlage. */
+export function bpmVon(m: Pick<MusikCfg, "vorlage" | "bpm">): number {
+  return m.bpm && m.bpm >= 50 && m.bpm <= 200 ? Math.round(m.bpm) : BPM[m.vorlage] ?? 120;
+}
 
 // ── Datenbasis ───────────────────────────────────────────────────────────────────────────────────────────────────
 /** Je Takt 16 Schritte (Ereignisse) bzw. 4 Werte je Schlag. */
@@ -162,8 +221,8 @@ export function verfuegbar(clip: Clip, vcfg: MediaCfg): Verfuegbar {
   };
 }
 
-export function musikDaten(clip: Clip, vcfg: MediaCfg, stil: Stil): MusikDaten {
-  const takt = taktSekunden(stil), schritt = takt / 16, schlag = takt / 4;
+export function musikDaten(clip: Clip, vcfg: MediaCfg, bpm: number): MusikDaten {
+  const takt = 240 / bpm, schritt = takt / 16, schlag = takt / 4;
   const dauer = videoDauer(clip, vcfg);
   const takte = Math.max(1, Math.ceil(dauer / takt));
   const zuVideo = (ts: number) => vcfg.vor + sessionZuClip(clip, ts) / 1000 / vcfg.tempo;
@@ -282,7 +341,32 @@ const BESCHREIBUNG: Record<Wann, string> = {
   carve: "while carving", meter: "every 50 m", immer: "always",
 };
 
-function stimmeCode(v: Stimme, label: string, da: Verfuegbar, klaengeDa: boolean, samen: number): string {
+interface Kontext { folge: number[]; standard: boolean; bpm: number; nr: number; intensitaet: boolean }
+
+/** Stufen einer Akkordfolge als Strudel-Folge, z. B. "<0 -2 -3 -1>". */
+const folgeText = (f: number[]) => `"<${f.join(" ")}>"`;
+const akkordText = (f: number[], extra: number[]) => `"<${f.map((d) => `[${[0, 2, 4, ...extra].map((x) => d + x).join(",")}]`).join(" ")}>"`;
+
+/** Klang-Zusaetze je Stimme (28.11.2026). Jeder Wert 0/fehlt = nichts angehaengt -> bisheriger Klang bleibt. */
+function klangCode(v: Stimme, ctx: Kontext, hatFilter: boolean): { vorTon: string; nachher: string; filter: string } {
+  const z = (x: number | undefined) => (x && x > 0 ? Math.min(1, x) : 0);
+  let vorTon = "", nachher = "", filter = "";
+  // Zufall: je Takt fest (Strudel wuerfelt mit festem Samen) — der Lauf klingt bei jedem Abspielen gleich.
+  if (z(v.zufall)) vorTon += `.sometimesBy(${zahl(z(v.zufall) * 0.35)}, (x) => x.add("<7 4>"))` + `.sometimesBy(${zahl(z(v.zufall) * 0.25)}, (x) => x.ply("<2 4>"))`;
+  // Filter-Sweep: Tiefpass faehrt mit einer Sinuskurve auf und ab (ohne Daten-Klangfarbe), bzw. bewegt die Daten-Farbe.
+  if (z(v.sweep)) filter = hatFilter ? `.mul(sine.range(${zahl(1 - z(v.sweep) * 0.8)}, 1).slow(2))` : `.lpf(sine.range(300, ${Math.round(800 + 6000 * z(v.sweep))}).slow(2))`;
+  if (z(v.resonanz)) nachher += `.lpq(${zahl(z(v.resonanz) * 18)})`;
+  if (z(v.fhuelle)) nachher += `${hatFilter || z(v.sweep) ? "" : ".lpf(300)"}.lpenv(${zahl(z(v.fhuelle) * 5)}).lpdecay(.18)`;
+  if (z(v.verzerrung)) nachher += `.shape(${zahl(z(v.verzerrung) * 0.8)})`;
+  if (z(v.crush)) nachher += `.crush(${zahl(16 - z(v.crush) * 12)})`;
+  if (z(v.phaser)) nachher += `.phaser(${zahl(0.5 + z(v.phaser) * 4)}).phaserdepth(${zahl(0.3 + z(v.phaser) * 0.6)})`;
+  if (z(v.echo)) nachher += `.delay(${zahl(z(v.echo) * 0.7)}).delaytime(${zahl(60 / ctx.bpm * 0.75)}).delayfeedback(.45)`;
+  if (z(v.autopan) && v.pan !== "carve") nachher += `.pan(sine.range(${zahl(0.5 - z(v.autopan) / 2)}, ${zahl(0.5 + z(v.autopan) / 2)}).slow(2))`;
+  if (v.zerhacken === 2 || v.zerhacken === 4) nachher += `.chop(${v.zerhacken})`;
+  return { vorTon, nachher, filter };
+}
+
+function stimmeCode(v: Stimme, label: string, da: Verfuegbar, klaengeDa: boolean, samen: number, ctx: Kontext): string {
   const fehlt = (q: string) => (q === "puls" && !da.puls) || (q === "pumpfreq" && !da.pumps) || (q === "carve" && !da.carves);
   const quelle = (q: string) => (q === "fest" || fehlt(q) ? null : q);
   const instr = klaengeDa ? v.instrument : ersatz(v.instrument);
@@ -294,16 +378,24 @@ function stimmeCode(v: Stimme, label: string, da: Verfuegbar, klaengeDa: boolean
   const event = v.wann === "pump" ? "D.pump" : v.wann === "meter" ? "D.meter" : null;
   const gate = event ? null : GATE[v.wann as keyof typeof GATE];
   const rhythmus = (fest: string) => event ? `.struct(${event})` : dichteQ ? `.struct(${DICHTE[dichteQ]})` : fest ? `.struct("${fest}")` : "";
-  const maske = gate ? `.mask(${gate})` : "";
+  // Einsatz ab Intensitaet: zweite Maske aus den vorberechneten Stufen (D.int25/50/75)
+  const ab = ctx.intensitaet && v.ab && v.ab > 0 ? `.mask(D.int${Math.round(Math.min(0.75, v.ab) * 100)})` : "";
+  const maske = (gate ? `.mask(${gate})` : "") + ab;
   const gain = lautQ ? `.gain(D.${lautQ}.mul(.75).add(.25).mul(${vol}))` : `.gain(${vol})`;
-  const farbe = farbeQ ? `.lpf(D.${farbeQ}.range(500, 6000))` : "";
+  const k = klangCode(v, ctx, !!farbeQ);
+  const farbe = farbeQ ? `.lpf(D.${farbeQ}.range(500, 6000)${k.filter})` : k.filter;
   const pan = v.pan === "carve" && da.carves ? ".pan(D.pan)" : "";
   const off = tonQ ? `D.${tonQ}.mul(7).round()` : null;
+  const hallWert = v.hall == null ? (v.muster === "akkord" || v.muster === "melodie" ? 0.3 : 0) : Math.min(1, Math.max(0, v.hall));
+  const hall = v.hall == null ? (hallWert > 0 ? ".room(.3)" : "")   // wie bisher, Zeichen fuer Zeichen
+    : hallWert > 0 ? `.room(${zahl(hallWert)})${hallWert > 0.5 ? `.roomsize(${zahl(2 + hallWert * 6)})` : ""}` : "";
   // Name ohne Zeilenumbrueche/Steuerzeichen: er steht in einem Code-Kommentar, und geteilte Mixe kommen von anderen.
   const name = v.name.replace(/[\x00-\x1f\x7f\u2028\u2029]/g, " ").slice(0, 24);
   const kopf = `// ${name}: ${instr.replace(/^(synth|kit):/, "")} · ${v.muster} · ${BESCHREIBUNG[v.wann]}`
     + (tonQ ? ` · pitch from ${tonQ}` : "") + (lautQ ? ` · volume from ${lautQ}` : "")
-    + (farbeQ ? ` · brightness from ${farbeQ}` : "") + (dichteQ && !event ? ` · density from ${dichteQ}` : "");
+    + (farbeQ ? ` · brightness from ${farbeQ}` : "") + (dichteQ && !event ? ` · density from ${dichteQ}` : "")
+    + (ab ? ` · joins at intensity ${Math.round((v.ab ?? 0) * 100)} %` : "");
+  const nach = `${gain}${farbe}${pan}${k.nachher}${hall}`;
 
   if (kit) {
     const KICK = akustik ? "pf_kick" : "sbd", SNARE = akustik ? "pf_snare" : "pink", HAT = akustik ? "pf_hat" : "white";
@@ -314,29 +406,58 @@ ${label}: stack(
   s("${KICK}").struct("x ~ x ~ x ~ x ~").decay(.4),
   s("${SNARE}").struct("~ x ~ x")${akustik ? "" : ".bpf(1800)"}.decay(.15).sustain(0),
   s("${HAT}")${hats}${akustik ? "" : ".hpf(8000)"}.decay(.04).sustain(0).gain(.6)
-)${maske}${gain}${farbe}${pan}`;
+)${maske}${nach}`;
+    }
+    if (v.muster === "hihat") {
+      // Hi-Hat geschlossen, ab und zu offen; „cut" laesst die offene von der naechsten geschlossenen abschneiden
+      const hh = akustik ? `s("[pf_hat pf_hat pf_hat_open pf_hat]*2").cut(${ctx.nr + 1})` : `s("white*8").hpf(8000).decay("<.04 .04 .2 .04>*2").sustain(0)`;
+      return `${kopf}
+${label}: ${hh}${event ? `.struct(${event})` : ""}${maske}${nach}`;
+    }
+    if (v.muster === "klatschen") {
+      const cl = akustik ? `s("pf_clap")` : `s("pink").bpf(1500).decay(.12).sustain(0)`;
+      return `${kopf}
+${label}: ${cl}.struct("~ x ~ x")${maske}${nach}`;
+    }
+    if (v.muster === "euklid") {
+      return `${kopf}
+${label}: s("${KICK}").struct("x(${v.euklid ?? "3,8"})")${maske}.decay(.4)${nach}`;
     }
     // jedes andere Muster mit einem Schlagzeug: ein Kick-Schlag je Ereignis bzw. je Schlag
     return `${kopf}
-${label}: s("${KICK}")${rhythmus("x*4")}${maske}.decay(.4)${gain}${farbe}${pan}`;
+${label}: s("${KICK}")${rhythmus("x*4")}${maske}.decay(.4)${nach}`;
   }
 
-  const ton = instr.startsWith("synth:") ? instr.slice(6) : instr;
-  const klang = ton === "fm" ? `.s("sine").fm(2.5)` : `.s("${ton}")`;
+  const klangVon = (i: string) => {
+    const ton = i.startsWith("synth:") ? i.slice(6) : i;
+    return ton === "fm" ? `.s("sine").fm(2.5)` : `.s("${ton}")`;
+  };
   const add = (basis: string, ohne = "") => off ? `${basis}.add(${off})` : (ohne || basis);
+  const F = folgeText(ctx.folge);
   let noten: string, rh: string, huelle: string;
   switch (v.muster) {
-    case "treffer": noten = off ? off : `"<0 -2 -3 -1>"`; rh = rhythmus("x*4"); huelle = ".decay(.35).sustain(0)"; break;
-    case "anschlag": noten = add(`"<[0,2,4,7] [-3,0,2,4] [-2,0,3,5] [-1,1,3,5]>"`); rh = rhythmus("x ~ x ~ x ~ x ~"); huelle = ".decay(.6).sustain(0).release(.3)"; break;
-    case "melodie": noten = add(motive(samen), `${motive(samen)}.add("<0 -2 -3 -1>")`); rh = rhythmus("x*8"); huelle = ".decay(.3).sustain(.2).release(.2)"; break;
-    case "arpeggio": noten = add(`"0 2 4 7".fast(2)`, `"0 2 4 7".fast(2).add("<0 -2 -3 -1>")`); rh = rhythmus(""); huelle = ".decay(.15).sustain(0)"; break;
-    case "akkord": noten = add(`"<[0,2,4] [-2,0,2] [-3,-1,1] [-1,1,3]>"`); rh = event ? `.struct(${event})` : ""; huelle = ".attack(.4).sustain(.8).release(1.5)"; break;
-    case "bass": noten = add(`"<0 -2 -3 -1>"`); rh = rhythmus("x ~ x ~ x ~ x ~"); huelle = ".decay(.25).sustain(.1)"; break;
+    case "treffer": noten = off ? off : F; rh = rhythmus("x*4"); huelle = ".decay(.35).sustain(0)"; break;
+    case "anschlag": noten = add(ctx.standard ? `"<[0,2,4,7] [-3,0,2,4] [-2,0,3,5] [-1,1,3,5]>"` : akkordText(ctx.folge, [7])); rh = rhythmus("x ~ x ~ x ~ x ~"); huelle = ".decay(.6).sustain(0).release(.3)"; break;
+    case "melodie": noten = add(motive(samen), `${motive(samen)}.add(${F})`); rh = rhythmus("x*8"); huelle = ".decay(.3).sustain(.2).release(.2)"; break;
+    case "arpeggio": noten = add(`"0 2 4 7".fast(2)`, `"0 2 4 7".fast(2).add(${F})`); rh = rhythmus(""); huelle = ".decay(.15).sustain(0)"; break;
+    case "akkord": noten = add(ctx.standard ? `"<[0,2,4] [-2,0,2] [-3,-1,1] [-1,1,3]>"` : akkordText(ctx.folge, [])); rh = event ? `.struct(${event})` : ""; huelle = ".attack(.4).sustain(.8).release(1.5)"; break;
+    case "bass": noten = add(F); rh = rhythmus("x ~ x ~ x ~ x ~"); huelle = ".decay(.25).sustain(.1)"; break;
+    case "euklid": noten = add(F); rh = event ? `.struct(${event})` : `.struct("x(${v.euklid ?? "3,8"})")`; huelle = ".decay(.25).sustain(.1)"; break;
     default: noten = add(`"0"`); rh = rhythmus("x*4"); huelle = ".decay(.3).sustain(0)";
   }
-  const hall = v.muster === "akkord" || v.muster === "melodie" ? ".room(.3)" : "";
+  const kern = `n(${noten})${rh}${maske}${k.vorTon}.scale(key(${v.oktave}))`;
+  // Zweite Schicht: dasselbe Muster mit einem zweiten Instrument, leiser per velocity (multipliziert die gain)
+  const schicht = v.schicht && v.schicht !== v.instrument && !v.schicht.startsWith("kit:")
+    ? (klaengeDa ? v.schicht : ersatz(v.schicht)) : null;
+  if (schicht) {
+    return `${kopf} · layered with ${schicht.replace(/^synth:/, "")}
+${label}: stack(
+  ${kern}${klangVon(instr)},
+  ${kern}${klangVon(schicht)}.velocity(${zahl(v.schichtPegel ?? 0.6)})
+)${huelle}${nach}`;
+  }
   return `${kopf}
-${label}: n(${noten})${rh}${maske}.scale(key(${v.oktave}))${klang}${huelle}${gain}${farbe}${pan}${hall}`;
+${label}: ${kern}${klangVon(instr)}${huelle}${nach}`;
 }
 
 function effekte(fx: Record<Fx, boolean>, da: Verfuegbar): string {
@@ -373,13 +494,20 @@ export interface CodeInfo {
 
 /** Den kompletten Strudel-Code bauen. */
 export function strudelCode(clip: Clip, vcfg: MediaCfg, m: MusikCfg, info: CodeInfo): string {
-  const d = musikDaten(clip, vcfg, m.vorlage);
+  const bpm = bpmVon(m);
+  const d = musikDaten(clip, vcfg, bpm);
   const da = verfuegbar(clip, vcfg);
-  const ton = TOENE[Math.abs(Number(info.sessionId) || 0) % TOENE.length];
+  const ton = m.tonart && TONARTEN.includes(m.tonart) ? m.tonart : TOENE[Math.abs(Number(info.sessionId) || 0) % TOENE.length];
+  const skala = m.skala && SKALEN.includes(m.skala) ? m.skala : SKALA[m.vorlage];
+  const folgeId = m.folge && FOLGEN[m.folge] ? m.folge : "standard";
+  // Intensitaet (Aufbau wie ein Song): Stufen 25/50/75 % aus der gewaehlten Datenquelle, je Schlag 0/1
+  const intQ = (INTENS_Q as readonly string[]).includes(m.intensitaet ?? "") && m.intensitaet !== "fest"
+    && !((m.intensitaet === "puls" && !da.puls) || (m.intensitaet === "pumpfreq" && !da.pumps)) ? m.intensitaet as "tempo" | "pumpfreq" | "puls" | "verlauf" : null;
   const klaengeDa = !!info.klangUrl;
   const solo = m.stimmen.some((v) => v.solo && !v.stumm);
   const aktiv = m.stimmen.filter((v) => !v.stumm && (!solo || v.solo));
-  const braucht = klaengeDa && aktiv.some((v) => v.instrument.startsWith("pf_") || v.instrument === "kit:akustik");
+  const braucht = klaengeDa && aktiv.some((v) => v.instrument.startsWith("pf_") || v.instrument === "kit:akustik" || (v.schicht ?? "").startsWith("pf_"));
+  const intensitaet = !!intQ && aktiv.some((v) => (v.ab ?? 0) > 0);
   const labels = new Set<string>();
   const label = (name: string, i: number) => {
     let l = name.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "") || `voice${i + 1}`;
@@ -392,14 +520,15 @@ export function strudelCode(clip: Clip, vcfg: MediaCfg, m: MusikCfg, info: CodeI
     return l;
   };
   const kopf = `// Pumpfoil run as music — made on pumpfoil.org (Media view)
-// ${info.lauf} · template ${NAME[m.vorlage]} · video ${videoDauer(clip, vcfg).toFixed(1)} s
+// ${info.lauf} · template ${NAME[m.vorlage]} · video ${videoDauer(clip, vcfg).toFixed(1)} s${intensitaet ? `\n// Voices join as the intensity (from ${intQ}) rises — like a song building up.` : ""}
 // The rough settings are at the top, the data of the run is at the very bottom.
 // Change a value and press Ctrl+Enter to hear it.
 
 // ── Rough settings ───────────────────────────────────
-const BPM = ${BPM[m.vorlage]}          // tempo in beats per minute
-const ROOT = '${ton}'          // key (picked per session)
-const SCALE = '${SKALA[m.vorlage]}'
+const BPM = ${bpm}          // tempo in beats per minute
+const ROOT = '${ton}'          // key${m.tonart ? "" : " (picked per session)"}
+const SCALE = '${skala}'   // scale (":" instead of spaces)
+// chord progression: ${folgeId} (scale steps per bar: ${FOLGEN[folgeId].join(" ")})
 const MASTER = ${PEGEL[m.vorlage]}        // overall volume
 const FX = ${zahl(m.fxLaut)}            // volume of the effects
 ${braucht ? `// Instruments pf_* = notes rendered from the FluidR3 GM SoundFont (MIT), loaded from pumpfoil.org
@@ -411,7 +540,10 @@ const key = (octave) => ROOT + octave + ':' + SCALE
 `;
   // Motiv-Samen: fest je Session und Stimme (Position in der Liste) — gleiche Session klingt jedes Mal gleich.
   const sid = Math.abs(Number(info.sessionId) || 0);
-  const stimmen = aktiv.map((v, i) => stimmeCode(v, label(v.name, i), da, klaengeDa, sid * 31 + m.stimmen.indexOf(v) + 1)).join("\n\n") + "\n";
+  const stimmen = aktiv.map((v, i) => stimmeCode(v, label(v.name, i), da, klaengeDa, sid * 31 + m.stimmen.indexOf(v) + 1,
+    { folge: FOLGEN[folgeId], standard: folgeId === "standard", bpm, nr: i, intensitaet })).join("\n\n") + "\n";
+  const stufe = (g: number) => folge(d[intQ ?? "tempo"].map((z) => werte(z.map((x) => (x >= g ? 1 : 0)))));
+  const intDaten = intensitaet ? `    int25: ${stufe(0.25)},\n    int50: ${stufe(0.5)},\n    int75: ${stufe(0.75)},\n` : "";
   const daten = `
 // ── Data from the run (generated) ────────────────────
 // One cycle = one bar, bar 0 starts with the video. ${d.takte} bars.
@@ -443,7 +575,7 @@ function daten() {
     fill: ${folge(d.fill.map(werte))},
     kampf: ${folge(d.kampf.map(werte))},
     aktiv: "<${d.aktiv.join(" ")}>",
-  }
+${intDaten}  }
 }
 
 all((x) => x.postgain(MASTER))
