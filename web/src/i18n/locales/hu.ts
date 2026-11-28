@@ -785,6 +785,8 @@ const hu: Record<string, string> = {
   "sd.pumpOutTime": "Kipumpálás",
   "sd.waveTurns": "Fordulók (béta)",
   "sd.waveTurnsSub": "{b} bottom turn · {c} cutback",
+  "sd.waveNoDirection": "Ebben a sessionben nem ismerhető fel a hullámok iránya, ezért minden menet egy hullámnak számít.",
+  "sd.waveNoDirectionOwner": "Ha inkább pumpfoiloztál, mint hullámot lovagoltál, módosíthatod a sportot.",
   "sd.colorWave": "Hullám / pumpálás",
   "sd.legWave": "A hullámon",
   "sd.legPumpOut": "Kipumpálás",

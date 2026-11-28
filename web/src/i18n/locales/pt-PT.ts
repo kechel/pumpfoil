@@ -769,6 +769,8 @@ const ptPT: Record<string, string> = {
   "sd.pumpOutTime": "Sair a bombear",
   "sd.waveTurns": "Curvas (beta)",
   "sd.waveTurnsSub": "{b} bottom turns · {c} cutbacks",
+  "sd.waveNoDirection": "Não foi possível detetar a direção das ondas nesta sessão, por isso cada percurso conta como uma onda.",
+  "sd.waveNoDirectionOwner": "Se estavas mais a fazer pumpfoil do que a surfar ondas, podes mudar o desporto.",
   "sd.colorWave": "Onda / bombagem",
   "sd.legWave": "Na onda",
   "sd.legPumpOut": "Bombagem para fora",

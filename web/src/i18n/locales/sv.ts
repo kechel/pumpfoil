@@ -785,6 +785,8 @@ const sv: Record<string, string> = {
   "sd.pumpOutTime": "Pumpa ut",
   "sd.waveTurns": "Svängar (beta)",
   "sd.waveTurnsSub": "{b} bottom turns · {c} cutbacks",
+  "sd.waveNoDirection": "Ingen vågriktning kunde upptäckas i den här sessionen, så varje åk räknas som en våg.",
+  "sd.waveNoDirectionOwner": "Om du snarare pumpfoilade än red vågor kan du ändra sport.",
   "sd.colorWave": "Våg / pumpning",
   "sd.legWave": "På vågen",
   "sd.legPumpOut": "Pumpa ut",

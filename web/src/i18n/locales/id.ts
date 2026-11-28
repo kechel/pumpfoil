@@ -762,6 +762,8 @@ const id: Record<string, string> = {
   "sd.pumpOutTime": "Memompa keluar",
   "sd.waveTurns": "Belokan (beta)",
   "sd.waveTurnsSub": "{b} bottom turn · {c} cutback",
+  "sd.waveNoDirection": "Arah ombak tidak terdeteksi di sesi ini, jadi setiap run dihitung sebagai satu ombak.",
+  "sd.waveNoDirectionOwner": "Jika kamu lebih banyak pumpfoil daripada menunggang ombak, kamu bisa mengubah olahraganya.",
   "sd.colorWave": "Ombak / pumping",
   "sd.legWave": "Di ombak",
   "sd.legPumpOut": "Pumping keluar",

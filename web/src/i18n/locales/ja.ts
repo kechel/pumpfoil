@@ -762,6 +762,8 @@ const ja: Record<string, string> = {
   "sd.pumpOutTime": "沖へのパンピング",
   "sd.waveTurns": "ターン（ベータ）",
   "sd.waveTurnsSub": "ボトムターン {b} · カットバック {c}",
+  "sd.waveNoDirection": "このセッションでは波の向きを検出できなかったため、各ランを1本の波として数えています。",
+  "sd.waveNoDirectionOwner": "波乗りではなくパンプフォイルだった場合は、スポーツを変更できます。",
   "sd.colorWave": "波 / パンピング",
   "sd.legWave": "波に乗っている",
   "sd.legPumpOut": "沖へパンピング",

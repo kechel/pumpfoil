@@ -827,6 +827,8 @@ const de: Record<string, string> = {
   "sd.pumpOutTime": "Rauspumpen",
   "sd.waveTurns": "Kurven (Beta)",
   "sd.waveTurnsSub": "{b} Bottom-Turns · {c} Cutbacks",
+  "sd.waveNoDirection": "In dieser Session ist keine Wellenrichtung erkennbar, deshalb zählt jeder Lauf als eine Welle.",
+  "sd.waveNoDirectionOwner": "Warst du eher pumpfoilen als Wellen reiten, kannst du die Sportart ändern.",
   "sd.colorWave": "Welle / Pumpen",
   "sd.legWave": "Auf der Welle",
   "sd.legPumpOut": "Rauspumpen",

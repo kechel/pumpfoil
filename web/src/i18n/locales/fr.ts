@@ -665,6 +665,8 @@ const fr: Record<string, string> = {
   "sd.pumpOutTime": "Retour au large en pumping",
   "sd.waveTurns": "Virages (bêta)",
   "sd.waveTurnsSub": "{b} bottom turns · {c} cutbacks",
+  "sd.waveNoDirection": "Aucune direction de vagues n'a pu être détectée dans cette session : chaque run compte donc comme une vague.",
+  "sd.waveNoDirectionOwner": "Si tu faisais plutôt du pumpfoil que du surf de vagues, tu peux changer le sport.",
   "sd.colorWave": "Vague / pumping",
   "sd.legWave": "Sur la vague",
   "sd.legPumpOut": "Pumping vers le large",

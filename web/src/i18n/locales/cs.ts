@@ -786,6 +786,8 @@ const cs: Record<string, string> = {
   "sd.pumpOutTime": "Pumpování ven",
   "sd.waveTurns": "Zatáčky (beta)",
   "sd.waveTurnsSub": "{b} bottom turnů · {c} cutbacků",
+  "sd.waveNoDirection": "V této session se nepodařilo rozpoznat směr vln, proto se každá jízda počítá jako jedna vlna.",
+  "sd.waveNoDirectionOwner": "Pokud jsi spíš pumpfoiloval než jezdil na vlnách, můžeš sport změnit.",
   "sd.colorWave": "Vlna / pumpování",
   "sd.legWave": "Na vlně",
   "sd.legPumpOut": "Pumpování ven",

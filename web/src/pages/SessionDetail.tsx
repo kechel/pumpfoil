@@ -2414,6 +2414,14 @@ export default function SessionDetail() {
         </div>
       )}
 
+      {/* Surffoil ohne erkennbare Wellenrichtung (Jan, 28.11.2026: „nur den hinweis bitte, dann ordnet der nutzer die
+          sportart ja vielleicht um auf pumpfoil"): server/app/welle_ozean.py liefert None -> Lauf = Welle. */}
+      {session.sport_class === "surf_wave" && a?.sport_zahlen?.wellen && a.sport_zahlen.wellen.quelle !== "wellen" && (
+        <div className="mb-4 rounded-xl border border-slate-700 bg-slate-800/50 px-3 py-2 text-sm text-slate-300">
+          {t("sd.waveNoDirection")}{owned && <> {t("sd.waveNoDirectionOwner")}</>}
+        </div>
+      )}
+
       <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-7">
         {/* Wind (Profil hauptzahl="gesamt"): Gesamtstrecke und Dauer der ganzen Fahrt ZUERST, die
             On-Foil-Zahlen folgen als zweite Angabe. Dauer = aktive Zeit im Zuschnitt (duration_ms,

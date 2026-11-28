@@ -804,6 +804,8 @@ const en: Record<string, string> = {
   "sd.pumpOutTime": "Pumping out",
   "sd.waveTurns": "Turns (beta)",
   "sd.waveTurnsSub": "{b} bottom turns · {c} cutbacks",
+  "sd.waveNoDirection": "No wave direction could be detected in this session, so each run counts as one wave.",
+  "sd.waveNoDirectionOwner": "If you were pumpfoiling rather than riding waves, you can change the sport.",
   "sd.colorWave": "Wave / pumping",
   "sd.legWave": "On the wave",
   "sd.legPumpOut": "Pumping out",

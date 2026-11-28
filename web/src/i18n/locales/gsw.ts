@@ -630,6 +630,8 @@ const gsw: Record<string, string> = {
   "sd.pumpOutTime": "Ussepumpe",
   "sd.waveTurns": "Kurve (Beta)",
   "sd.waveTurnsSub": "{b} Bottom-Turns · {c} Cutbacks",
+  "sd.waveNoDirection": "I dere Session isch kei Wällerichtig z erkenne, drum zellt jede Lauf als ei Wälle.",
+  "sd.waveNoDirectionOwner": "Bisch eher go pumpfoile als Wälle rite, chasch d Sportart ändere.",
   "sd.colorWave": "Wälle / Pumpe",
   "sd.legWave": "Uf de Wälle",
   "sd.legPumpOut": "Usepumpe",

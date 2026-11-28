@@ -784,6 +784,8 @@ const pl: Record<string, string> = {
   "sd.pumpOutTime": "Wypompowanie",
   "sd.waveTurns": "Skręty (beta)",
   "sd.waveTurnsSub": "{b} bottom turnów · {c} cutbacków",
+  "sd.waveNoDirection": "W tej sesji nie udało się rozpoznać kierunku fal, dlatego każdy przejazd liczy się jako jedna fala.",
+  "sd.waveNoDirectionOwner": "Jeśli raczej pumpfoilowałeś niż pływałeś na falach, możesz zmienić sport.",
   "sd.colorWave": "Fala / pompowanie",
   "sd.legWave": "Na fali",
   "sd.legPumpOut": "Wypompowanie",

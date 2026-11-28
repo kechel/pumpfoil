@@ -768,6 +768,8 @@ const fi: Record<string, string> = {
   "sd.pumpOutTime": "Pumppaus ulos",
   "sd.waveTurns": "Käännökset (beta)",
   "sd.waveTurnsSub": "{b} bottom turnia · {c} cutbackia",
+  "sd.waveNoDirection": "Tästä sessiosta ei tunnistettu aaltojen suuntaa, joten jokainen veto lasketaan yhdeksi aalloksi.",
+  "sd.waveNoDirectionOwner": "Jos pumppasit foililla etkä ratsastanut aalloilla, voit vaihtaa lajin.",
   "sd.colorWave": "Aalto / pumppaus",
   "sd.legWave": "Aallolla",
   "sd.legPumpOut": "Ulospumppaus",

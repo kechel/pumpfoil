@@ -778,6 +778,8 @@ const nb: Record<string, string> = {
   "sd.pumpOutTime": "Pumpe ut",
   "sd.waveTurns": "Svinger (beta)",
   "sd.waveTurnsSub": "{b} bottom turns · {c} cutbacks",
+  "sd.waveNoDirection": "Ingen bølgeretning kunne gjenkjennes i denne økten, så hver tur teller som én bølge.",
+  "sd.waveNoDirectionOwner": "Hvis du heller pumpfoilet enn red bølger, kan du endre idrett.",
   "sd.colorWave": "Bølge / pumping",
   "sd.legWave": "På bølgen",
   "sd.legPumpOut": "Pumpe ut",

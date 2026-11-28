@@ -786,6 +786,8 @@ const nl: Record<string, string> = {
   "sd.pumpOutTime": "Uitpompen",
   "sd.waveTurns": "Bochten (bèta)",
   "sd.waveTurnsSub": "{b} bottom turns · {c} cutbacks",
+  "sd.waveNoDirection": "In deze sessie kon geen golfrichting worden herkend, daarom telt elke run als één golf.",
+  "sd.waveNoDirectionOwner": "Was je eerder aan het pumpfoilen dan golven aan het rijden, dan kun je de sport wijzigen.",
   "sd.colorWave": "Golf / pompen",
   "sd.legWave": "Op de golf",
   "sd.legPumpOut": "Terugpompen",

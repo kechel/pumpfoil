@@ -665,6 +665,8 @@ const it: Record<string, string> = {
   "sd.pumpOutTime": "Uscita pompando",
   "sd.waveTurns": "Curve (beta)",
   "sd.waveTurnsSub": "{b} bottom turn · {c} cutback",
+  "sd.waveNoDirection": "In questa sessione non è stato possibile rilevare la direzione delle onde, quindi ogni run conta come un'onda.",
+  "sd.waveNoDirectionOwner": "Se facevi più pumpfoil che surf sulle onde, puoi cambiare lo sport.",
   "sd.colorWave": "Onda / pompata",
   "sd.legWave": "Sull'onda",
   "sd.legPumpOut": "Pompata verso fuori",

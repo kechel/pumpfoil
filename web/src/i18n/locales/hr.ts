@@ -785,6 +785,8 @@ const hr: Record<string, string> = {
   "sd.pumpOutTime": "Pumpanje van",
   "sd.waveTurns": "Zaokreti (beta)",
   "sd.waveTurnsSub": "{b} bottom turnova · {c} cutbackova",
+  "sd.waveNoDirection": "U ovoj sesiji nije moguće prepoznati smjer valova, pa se svaka vožnja broji kao jedan val.",
+  "sd.waveNoDirectionOwner": "Ako si više pumpfoilao nego jahao valove, možeš promijeniti sport.",
   "sd.colorWave": "Val / pumpanje",
   "sd.legWave": "Na valu",
   "sd.legPumpOut": "Pumpanje van",

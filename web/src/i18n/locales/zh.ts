@@ -762,6 +762,8 @@ const zh: Record<string, string> = {
   "sd.pumpOutTime": "向外泵出",
   "sd.waveTurns": "转弯（测试版）",
   "sd.waveTurnsSub": "{b} 次底部转向 · {c} 次回切",
+  "sd.waveNoDirection": "本次训练未能识别浪的方向，因此每段滑行计为一道浪。",
+  "sd.waveNoDirectionOwner": "如果你更多是在泵板而不是冲浪，可以更改运动类型。",
   "sd.colorWave": "浪 / 泵动",
   "sd.legWave": "在浪上",
   "sd.legPumpOut": "向外泵动",

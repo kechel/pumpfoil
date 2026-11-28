@@ -785,6 +785,8 @@ const da: Record<string, string> = {
   "sd.pumpOutTime": "Pumpe ud",
   "sd.waveTurns": "Sving (beta)",
   "sd.waveTurnsSub": "{b} bottom turns · {c} cutbacks",
+  "sd.waveNoDirection": "Der kunne ikke registreres en bølgeretning i denne session, så hver tur tæller som én bølge.",
+  "sd.waveNoDirectionOwner": "Hvis du snarere pumpfoilede end red bølger, kan du ændre sportsgrenen.",
   "sd.colorWave": "Bølge / pumpning",
   "sd.legWave": "På bølgen",
   "sd.legPumpOut": "Pumpe ud",
