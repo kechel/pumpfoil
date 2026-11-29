@@ -137,6 +137,7 @@ export function MediaKunst({ kunst, setKunst, hatPuls, hatPumps, hatCarves, fahr
       <div className="space-y-2">
         <div className="text-sm font-semibold">{t("media.art.paint")}</div>
         <Regler label={t("media.art.wet")} wert={kunst.waessrig} min={0} max={1} step={0.05} onChange={(v) => set({ waessrig: v })} />
+        <Regler label={t("media.art.sheet")} wert={kunst.flaeche ?? 0} min={0} max={1} step={0.05} onChange={(v) => set({ flaeche: v })} />
         <Regler label={t("media.art.dripsTrack")} wert={kunst.tropfenSpur} min={0} max={1} step={0.05} onChange={(v) => set({ tropfenSpur: v })} />
         {kunst.tropfenSpur > 0 && (
           <Regler label={t("media.art.dripsThick")} wert={kunst.dickeSpur ?? 1} min={0.3} max={3} step={0.1}

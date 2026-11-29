@@ -3753,6 +3753,7 @@ const en: Record<string, string> = {
   "media.art.splash": "Carves splash outwards",
   "media.art.paint": "Wet paint",
   "media.art.wet": "Watery",
+  "media.art.sheet": "Whole track runs (sheet)",
   "media.art.dripsTrack": "Drips along the track",
   "media.art.dripsPump": "Drips at pumps",
   "media.art.dripsThick": "… thickness",

@@ -3441,6 +3441,7 @@ const gsw: Record<string, string> = {
   "media.art.splash": "Carves spritzed usse",
   "media.art.paint": "Nassi Farb",
   "media.art.wet": "Wässerig",
+  "media.art.sheet": "Ganzi Spur verlauft (Flächi)",
   "media.art.dripsTrack": "Tröpfli a de Spur",
   "media.art.dripsPump": "Tröpfli a de Pumps",
   "media.art.dripsThick": "… Dicki",

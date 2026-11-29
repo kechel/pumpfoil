@@ -31,6 +31,7 @@ export interface KunstCfg {
   tropfenPump: number;   // 0 … 1: dicke Tropfen an den Klecksen der Pumps
   dickeSpur: number;     // Faktor 0,3 … 3: Dicke der Tropfen an der Spur (Jan 29.11.)
   dickePump: number;     // Faktor 0,3 … 3: Dicke der Tropfen an den Pumps
+  flaeche: number;       // 0 … 1: die ganze Spur verlaeuft flaechig als Vorhang in Laufrichtung (Jan 29.11.)
   schwere: number;       // 0 … 1: je langsamer ein Tropfen, desto staerker zieht es ihn nach unten (Jan 29.11.)
   fluss: number;         // 0 … 1: wie schnell sie laeuft (0 = zaeh)
   trocknen: number;      // Video-Sekunden, bis Farbe steht
@@ -54,7 +55,7 @@ export interface KunstCfg {
 
 export const KUNST_DEFAULT: KunstCfg = {
   stil: "aquarell", grund: "papier", farbe: "speed", breite: 1, breiteTempo: true, deckkraft: 0.65,
-  waessrig: 0.55, tropfenSpur: 0.3, tropfenPump: 0.4, dickeSpur: 1, dickePump: 1, schwere: 0.4, fluss: 0.4, trocknen: 6, verblassen: 0, verblassenTropfen: 0, tropfenFade: "ursprung", klecks: true, puls: false, spritzer: true,
+  waessrig: 0.55, tropfenSpur: 0.3, tropfenPump: 0.4, dickeSpur: 1, dickePump: 1, flaeche: 0, schwere: 0.4, fluss: 0.4, trocknen: 6, verblassen: 0, verblassenTropfen: 0, tropfenFade: "ursprung", klecks: true, puls: false, spritzer: true,
   richtung: "unten", form: "normal", seed: 1, fahrerFarben: ["#0891b2", "#db2777", "#d97706", "#7c3aed"],
   verlaufQuelle: "aus", verlaufArt: "zweite", verlaufSpanne: 90, fahrerFarben2: ["#facc15", "#22d3ee", "#dc2626", "#16a34a"],
 };
@@ -78,6 +79,7 @@ const GRUND_FARBE: Record<KunstGrund, string> = { papier: "#f4efe4", leinwand: "
 const DT = 1 / 60;
 const MAX_TROPFEN = 1500;
 const MAX_NASS = 600;
+const MAX_FAHNEN = 1200;
 
 export interface KunstZeit { vor: number; tempo: number }
 
@@ -94,9 +96,14 @@ function zufall(seed: number): () => number {
 interface Station { x: number; y: number; v: number; hr: number | null; ph: number | null; d: number; span: number; ts: number }
 interface Pinsel {
   nr: number; clip: Clip; delta: number; lage: Lage; tVon: number; tBis: number;
-  letzt: Station | null; ux: number; uy: number; kruemm: number; tropfAkku: number; naechsterPump: number; naechsterCarve: number; phase: number;
+  letzt: Station | null; ux: number; uy: number; kruemm: number; tropfAkku: number; fahneVon: [number, number] | null; naechsterPump: number; naechsterCarve: number; phase: number;
 }
 interface Tropfen { x: number; y: number; dx: number; dy: number; r: number; c: string; alter: number; leben: number; wob: number }
+/** Ein Stueck Spur, das als Ganzes in Laufrichtung wandert und dabei eine Flaeche hinter sich faerbt (Vorhang). */
+interface Fahne {
+  x1: number; y1: number; x2: number; y2: number; gx1: number; gy1: number; gx2: number; gy2: number;
+  dx: number; dy: number; w: number; c: string; alter: number; leben: number; tempo: number;
+}
 interface Nass { x: number; y: number; r: number; c: string; alter: number; leben: number; stufe: number }
 
 function hexRgb(h: string): [number, number, number] {
@@ -140,6 +147,7 @@ export class KunstMaler {
   private rnd: () => number;
   private pinsel: Pinsel[] = [];
   private tropfen: Tropfen[] = [];
+  private fahnen: Fahne[] = [];
   private nass: Nass[] = [];
   private basis: number;
   private schritte = 0;
@@ -176,13 +184,13 @@ export class KunstMaler {
     this.p.clearRect(0, 0, this.W, this.H);
     this.tp.setTransform(1, 0, 0, 1, 0, 0);
     this.tp.clearRect(0, 0, this.W, this.H);
-    this.tropfen = []; this.nass = [];
+    this.tropfen = []; this.nass = []; this.fahnen = [];
     const keine: Lage = { ox: 0, oy: 0, rot: 0, dx: 0, dy: 0 };
     const quellen = this.mehr ? [this.mehr.haupt, ...this.mehr.mit]
       : [{ nr: 1, clip: this.clip, delta: 0, lage: keine, tVon: -Infinity, tBis: Infinity }];
     this.pinsel = quellen.map((q) => ({
       nr: q.nr, clip: q.clip, delta: q.delta, lage: q.lage, tVon: q.tVon, tBis: q.tBis,
-      letzt: null, ux: NaN, uy: NaN, kruemm: 0, tropfAkku: 0, naechsterPump: 0, naechsterCarve: 0, phase: 0,
+      letzt: null, ux: NaN, uy: NaN, kruemm: 0, tropfAkku: 0, fahneVon: null, naechsterPump: 0, naechsterCarve: 0, phase: 0,
     }));
   }
 
@@ -241,6 +249,7 @@ export class KunstMaler {
       for (const pi of this.pinsel) this.malePinsel(pi, ts);
     }
     this.laufen();
+    this.vorhang();
     this.ausbluten();
     // Verblassen: alle 15 Schritte ein Stueck Deckkraft weg (feiner waere unter der 8-Bit-Aufloesung), Spur und
     // Tropfen getrennt.
@@ -286,7 +295,7 @@ export class KunstMaler {
       const l = pi.letzt;
       if (s.hr != null && l) pi.phase += 2 * Math.PI * (s.hr / 60) * Math.max(0, s.ts - l.ts) / 1000;
       if (l && l.span === s.span) this.strich(pi, l, s);
-      else { pi.ux = NaN; pi.uy = NaN; pi.kruemm = 0; }   // Pinsel abgesetzt: Kruemmung neu
+      else { pi.ux = NaN; pi.uy = NaN; pi.kruemm = 0; pi.fahneVon = null; }   // Pinsel abgesetzt: Kruemmung neu
       pi.letzt = s;
     }
     // Pumps -> Kleckse
@@ -461,6 +470,25 @@ export class KunstMaler {
         this.neuerTropfen(a.x + (b.x - a.x) * f + quer, a.y + (b.y - a.y) * f, w, c, 0.45 * (cfg.dickeSpur ?? 1), 0.6, pi);
       }
     }
+    // Flaechig verlaufen (Jan 29.11.: „die gesamte Track flaechendeckend … nicht nur ueber einzelne Drops"): die Spur
+    // wird in Stuecke von etwa Pinselbreite geteilt, jedes wandert als Kante in Laufrichtung und faerbt die ueberstrichene
+    // Flaeche. Jedes Stueck hat ein eigenes Tempo -> unruhige Vorderkante wie bei echtem Ablaufen.
+    const fl = cfg.flaeche ?? 0;
+    if (fl > 0 && cfg.richtung !== "aus") {
+      if (!pi.fahneVon) pi.fahneVon = [a.x, a.y];
+      const [fx, fy] = pi.fahneVon, d = Math.hypot(b.x - fx, b.y - fy);
+      if (d >= Math.max(w * 0.9, 4 * this.basis) && this.fahnen.length < MAX_FAHNEN) {
+        const [dx, dy] = this.fliessen(pi);
+        // 8 % Ueberlappung zum Nachbarstueck, sonst blieben haarfeine Spalten zwischen den Bahnen.
+        const ex = (b.x - fx) * 0.04, ey = (b.y - fy) * 0.04;
+        const x1 = fx - ex, y1 = fy - ey, x2 = b.x + ex, y2 = b.y + ey;
+        this.fahnen.push({
+          x1, y1, x2, y2, gx1: x1, gy1: y1, gx2: x2, gy2: y2, dx, dy, w, c, alter: 0,
+          leben: cfg.trocknen * (0.3 + 0.9 * fl) * (0.7 + 0.3 * this.rnd()), tempo: 0.55 + 0.45 * this.rnd(),
+        });
+        pi.fahneVon = [b.x, b.y];
+      }
+    }
   }
 
   private klecks(x: number, y: number, w: number, c: string, pi: Pinsel) {
@@ -586,6 +614,49 @@ export class KunstMaler {
       bleiben.push(t);
     }
     this.tropfen = bleiben;
+    p.restore();
+  }
+
+  /** Vorhang: jedes Spurstueck wandert wie ein Tropfen (Richtung, Schwerkraft, Verblassen), gezeichnet wird die
+   *  ueberstrichene Flaeche als Viereck. Nur alle 6 Schritte (und am Ende) — weniger Naehte, weniger Arbeit. */
+  private vorhang() {
+    if (!this.fahnen.length) return;
+    const p = this.tp, cfg = this.cfg;
+    const zeichnen = this.schritte % 6 === 0;
+    const grund = cfg.deckkraft * (cfg.stil === "aquarell" ? 0.4 : 0.38) * (0.4 + 0.6 * (cfg.flaeche ?? 0));
+    p.save();
+    p.globalCompositeOperation = this.modus();
+    const bleiben: Fahne[] = [];
+    const sw = cfg.schwere ?? 0;
+    for (const f of this.fahnen) {
+      f.alter += DT;
+      const rest = Math.max(0, 1 - f.alter / f.leben);
+      const zug = sw * (1 - rest) ** 0.7;
+      let rx = f.dx * (1 - zug), ry = f.dy * (1 - zug) + zug;
+      const rl = Math.hypot(rx, ry) || 1; rx /= rl; ry /= rl;
+      const v = this.basis * 70 * (0.15 + cfg.fluss * 1.6) * rest * (1 + sw * (1 - rest) * 1.5) * f.tempo * (f.w / (6 * this.basis)) ** 0.3;
+      const mx = rx * v * DT, my = ry * v * DT;
+      f.x1 += mx; f.y1 += my; f.x2 += mx; f.y2 += my;
+      const fertig = rest <= 0;
+      if (zeichnen || fertig) {
+        p.fillStyle = f.c;
+        p.globalAlpha = grund * (0.35 + 0.65 * rest) * this.tropfAlpha(1 - rest);
+        p.beginPath();
+        p.moveTo(f.gx1, f.gy1); p.lineTo(f.gx2, f.gy2); p.lineTo(f.x2, f.y2); p.lineTo(f.x1, f.y1);
+        p.closePath(); p.fill();
+        f.gx1 = f.x1; f.gy1 = f.y1; f.gx2 = f.x2; f.gy2 = f.y2;
+      }
+      if (fertig) {
+        // Getrocknete Vorderkante: etwas dunklerer Rand wie beim Aquarell.
+        p.strokeStyle = f.c; p.lineCap = "round";
+        p.globalAlpha = grund * 0.9 * this.tropfAlpha(1);
+        p.lineWidth = Math.max(f.w * 0.12, 0.8 * this.basis);
+        p.beginPath(); p.moveTo(f.x1, f.y1); p.lineTo(f.x2, f.y2); p.stroke();
+        continue;
+      }
+      bleiben.push(f);
+    }
+    this.fahnen = bleiben;
     p.restore();
   }
 

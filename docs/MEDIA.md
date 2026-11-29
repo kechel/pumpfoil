@@ -85,6 +85,10 @@ localStorage `pumpfoil_media_kunst`. Lauf, Tempo, Ausschnitt, Format und weitere
   bremst weniger — Laeufer nach aussen/mit dem Wind knicken im Bogen ab; ein Teil der Carve-Spritzer fliegt als kleiner
   Laeufer nach aussen weiter. „Tropfen verblassen" wahlweise zum Ende hin (je Laeufer mit Abstand/Zeit vom Ursprung,
   gerade Strichenden, sonst deckten die ueberlappenden runden Enden nach) oder als Alterung der ganzen Tropfen-Ebene.
+  „Ganze Spur verlaeuft (Flaeche)" (`flaeche`): die Spur wird in Stuecke von ~Pinselbreite geteilt, jedes wandert als
+  Kante wie ein Tropfen (Richtung inkl. nach aussen, Schwerkraft, Tropfen-Verblassen) und faerbt die ueberstrichene
+  Flaeche als Vorhang auf der Tropfen-Ebene; eigenes Tempo je Stueck gibt die unruhige Vorderkante, getrocknet bleibt
+  ein dunklerer Rand. Gezeichnet alle 6 Schritte, max. 1200 Stuecke; kostet ~+30–90 ms je volles Bild.
 - **Offen (nicht gebaut):** Andruck je Pump (Server muesste die Staerke aus dem Roh-Accel liefern), Musik steuert den
   Pinsel, Wind/Wellen, alle Laeufe einer Saison zu einem Bild, Pixel/8-bit, blasse Karte als Grund, Einreichung
   fuers GPS-Kunst-Event.
