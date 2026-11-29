@@ -3778,6 +3778,7 @@ const de: Record<string, string> = {
   "media.art.splash": "Carves spritzen nach außen",
   "media.art.paint": "Nasse Farbe",
   "media.art.wet": "Wässrig",
+  "media.art.smear": "Verschmieren (flächig)",
   "media.art.sheet": "Ganze Spur verläuft (Fläche)",
   "media.art.dripsTrack": "Tropfen an der Spur",
   "media.art.dripsPump": "Tropfen an Pumps",

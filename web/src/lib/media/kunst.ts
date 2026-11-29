@@ -32,6 +32,7 @@ export interface KunstCfg {
   dickeSpur: number;     // Faktor 0,3 … 3: Dicke der Tropfen an der Spur (Jan 29.11.)
   dickePump: number;     // Faktor 0,3 … 3: Dicke der Tropfen an den Pumps
   flaeche: number;       // 0 … 1: die ganze Spur verlaeuft flaechig als Vorhang in Laufrichtung (Jan 29.11.)
+  schmieren: number;     // 0 … 1: nasse Farbe wird flaechig in Laufrichtung verschmiert (Jan 29.11.)
   schwere: number;       // 0 … 1: je langsamer ein Tropfen, desto staerker zieht es ihn nach unten (Jan 29.11.)
   fluss: number;         // 0 … 1: wie schnell sie laeuft (0 = zaeh)
   trocknen: number;      // Video-Sekunden, bis Farbe steht
@@ -55,7 +56,7 @@ export interface KunstCfg {
 
 export const KUNST_DEFAULT: KunstCfg = {
   stil: "aquarell", grund: "papier", farbe: "speed", breite: 1, breiteTempo: true, deckkraft: 0.65,
-  waessrig: 0.55, tropfenSpur: 0.3, tropfenPump: 0.4, dickeSpur: 1, dickePump: 1, flaeche: 0, schwere: 0.4, fluss: 0.4, trocknen: 6, verblassen: 0, verblassenTropfen: 0, tropfenFade: "ursprung", klecks: true, puls: false, spritzer: true,
+  waessrig: 0.55, tropfenSpur: 0.3, tropfenPump: 0.4, dickeSpur: 1, dickePump: 1, flaeche: 0, schmieren: 0, schwere: 0.4, fluss: 0.4, trocknen: 6, verblassen: 0, verblassenTropfen: 0, tropfenFade: "ursprung", klecks: true, puls: false, spritzer: true,
   richtung: "unten", form: "normal", seed: 1, fahrerFarben: ["#0891b2", "#db2777", "#d97706", "#7c3aed"],
   verlaufQuelle: "aus", verlaufArt: "zweite", verlaufSpanne: 90, fahrerFarben2: ["#facc15", "#22d3ee", "#dc2626", "#16a34a"],
 };
@@ -144,6 +145,14 @@ export class KunstMaler {
   // Tropfen auf eigener Ebene, damit sie getrennt von der Spur verblassen koennen.
   private tropfBild: HTMLCanvasElement;
   private tp: CanvasRenderingContext2D;
+  // Verschmieren: nasse Farbe in kleiner Aufloesung (von Natur aus weich), wird verschoben und blass abgelegt.
+  private schmierBild: HTMLCanvasElement;
+  private sp: CanvasRenderingContext2D;
+  private schmierTmp: HTMLCanvasElement;
+  private ablage: HTMLCanvasElement;
+  private mitte: [number, number] = [0, 0];
+  private nassBox: [number, number, number, number] | null = null;   // Rahmen der nassen Farbe (Pixel der nassen Ebene)
+  private sf = 2;   // Verkleinerung der nassen Ebene (~360 px kurze Seite, unabhaengig von der Ausgabegroesse)
   private rnd: () => number;
   private pinsel: Pinsel[] = [];
   private tropfen: Tropfen[] = [];
@@ -163,6 +172,11 @@ export class KunstMaler {
     this.p = this.paint.getContext("2d")!;
     this.tropfBild = neueLeinwand(W, H);
     this.tp = this.tropfBild.getContext("2d")!;
+    this.sf = Math.max(1.5, Math.min(W, H) / 360);
+    this.schmierBild = neueLeinwand(Math.ceil(W / this.sf), Math.ceil(H / this.sf));
+    this.sp = this.schmierBild.getContext("2d", { willReadFrequently: true })!;
+    this.schmierTmp = neueLeinwand(this.schmierBild.width, this.schmierBild.height);
+    this.ablage = neueLeinwand(this.schmierBild.width, this.schmierBild.height);
     this.rnd = zufall(cfg.seed);
     // Lage auf der Leinwand: normal ganz, Spiegel in der linken Haelfte, Kaleidoskop in einem Sektor ueber der Mitte.
     const [x0, y0, x1, y1] = mehr?.bbox ?? clip.bbox;
@@ -174,6 +188,7 @@ export class KunstMaler {
     else if (cfg.form === "normal") s = Math.min((W - 2 * rand) / bw, (H - 2 * rand) / bh);
     else { const R = Math.min(W, H) / 2 - rand / 2; my = H / 2 - R * 0.42; s = (R * 0.95) / Math.max(bw, bh); }
     this.proj = (x, y) => [mx + (x - cx) * s, my - (y - cy) * s];
+    this.mitte = [mx, my];
     this.reset();
   }
 
@@ -184,6 +199,8 @@ export class KunstMaler {
     this.p.clearRect(0, 0, this.W, this.H);
     this.tp.setTransform(1, 0, 0, 1, 0, 0);
     this.tp.clearRect(0, 0, this.W, this.H);
+    this.sp.clearRect(0, 0, this.schmierBild.width, this.schmierBild.height);
+    this.nassBox = null;
     this.tropfen = []; this.nass = []; this.fahnen = [];
     const keine: Lage = { ox: 0, oy: 0, rot: 0, dx: 0, dy: 0 };
     const quellen = this.mehr ? [this.mehr.haupt, ...this.mehr.mit]
@@ -250,6 +267,7 @@ export class KunstMaler {
     }
     this.laufen();
     this.vorhang();
+    this.schmieren();
     this.ausbluten();
     // Verblassen: alle 15 Schritte ein Stueck Deckkraft weg (feiner waere unter der 8-Bit-Aufloesung), Spur und
     // Tropfen getrennt.
@@ -455,6 +473,12 @@ export class KunstMaler {
       }
     }
     p.restore();
+    if ((cfg.schmieren ?? 0) > 0) {
+      const q = this.sp;
+      q.save(); q.lineCap = "round"; q.strokeStyle = c; q.globalAlpha = Math.min(1, cfg.deckkraft * 1.2); q.lineWidth = w / this.sf;
+      const k = this.sf; q.beginPath(); q.moveTo(a.x / k, a.y / k); q.lineTo(b.x / k, b.y / k); q.stroke(); q.restore();
+      this.nassDazu(Math.min(a.x, b.x) / k, Math.min(a.y, b.y) / k, Math.max(a.x, b.x) / k, Math.max(a.y, b.y) / k, w / k);
+    }
     // Nasse Farbe merken (blutet aus) und ab und zu einen Tropfen loslassen.
     if (cfg.waessrig > 0 && cfg.stil !== "punkte" && cfg.stil !== "neon" && this.nass.length < MAX_NASS
       && this.rnd() < Math.min(1, len / (w * 2))) {
@@ -503,6 +527,12 @@ export class KunstMaler {
       p.beginPath(); p.arc(x + Math.cos(wi) * d, y + Math.sin(wi) * d, r, 0, 2 * Math.PI); p.fill();
     }
     p.restore();
+    if ((cfg.schmieren ?? 0) > 0) {
+      const q = this.sp;
+      q.save(); q.fillStyle = c; q.globalAlpha = Math.min(1, cfg.deckkraft * 1.2);
+      q.beginPath(); q.arc(x / this.sf, y / this.sf, (w * 0.7) / this.sf, 0, 2 * Math.PI); q.fill(); q.restore();
+      this.nassDazu(x / this.sf, y / this.sf, x / this.sf, y / this.sf, (w * 0.7) / this.sf);
+    }
     const dp = cfg.dickePump ?? 1;
     if (this.rnd() < cfg.tropfenPump * 0.8) this.neuerTropfen(x, y, w, c, dp, 1, pi);
     if (this.rnd() < cfg.tropfenPump * 0.3) this.neuerTropfen(x, y, w, c, dp, 1, pi);
@@ -658,6 +688,91 @@ export class KunstMaler {
     }
     this.fahnen = bleiben;
     p.restore();
+  }
+
+  /** Verschmieren (Jan 29.11.: „Verschmieren, nicht nur Drops, flaechendeckend"): die nasse Ebene wandert alle 8
+   *  Schritte ein Stueck in Laufrichtung (Bruchteil-Pixel in halber Aufloesung -> weich, zweifach versetzt gezogen ->
+   *  verwischt), trocknet mit `trocknen` ab; die ueberstrichene Flaeche wird jedes Mal auf die Spur-Ebene gelegt. „Nach aussen" schmiert
+   *  strahlenfoermig von der Mitte der Spur weg; Schwerkraft zieht bei allen Richtungen ausser unten etwas nach unten. */
+  private schmieren() {
+    const st = this.cfg.schmieren ?? 0;
+    if (!(st > 0) || this.cfg.richtung === "aus" || this.schritte % 8 !== 0) return;
+    const cfg = this.cfg, q = this.sp, w2 = this.schmierBild.width, h2 = this.schmierBild.height;
+    const schritt = 8 * DT;
+    // Nass bleibt ~ein Viertel von `trocknen`; in der Zeit soll die Farbe bei voller Staerke ~die ganze kurze
+    // Bildseite weit geschmiert sein (Zielweite / Lebensdauer bis zur Abschneide-Schwelle, ~1,5 Zeitkonstanten).
+    const tau = Math.max(cfg.trocknen * 0.25, 0.4);
+    const weite = (Math.min(w2, h2) * (0.06 + 0.9 * st) * (0.5 + cfg.fluss)) / 1.5;
+    const v = (weite / tau) * schritt;   // in Pixeln der nassen Ebene
+    const sw = cfg.schwere ?? 0;
+    // Versatz um den Bruchteil `f` des Weges in diesem Takt (nach aussen: strahlenfoermig um die Mitte der Spur).
+    let [dx, dy] = this.fliessen(null);
+    if (cfg.richtung !== "unten" && cfg.richtung !== "aussen") { dx *= 1 - sw * 0.6; dy = dy * (1 - sw * 0.6) + sw * 0.6; }
+    const versetzt = (c: CanvasRenderingContext2D, f: number) => {
+      if (cfg.richtung === "aussen") {
+        const k = 1 + (v * f) / (Math.min(w2, h2) * 0.35), mx = this.mitte[0] / this.sf, my = this.mitte[1] / this.sf;
+        c.translate(mx, my + v * f * sw); c.scale(k, k); c.translate(-mx, -my);
+      } else c.translate(dx * v * f, dy * v * f);
+    };
+    // Nur im Rahmen der nassen Farbe arbeiten (alter Rahmen + wohin er in diesem Takt wandert) — sonst kostete jeder
+    // Takt Vollbild-Operationen, obwohl meist nur ein kleiner Fleck nass ist.
+    const box = this.nassBox;
+    if (!box) return;
+    const ecken = (f: number): number[] => {
+      if (cfg.richtung === "aussen") {
+        const k = 1 + (v * f) / (Math.min(w2, h2) * 0.35), mx = this.mitte[0] / this.sf, my = this.mitte[1] / this.sf;
+        return [mx + (box[0] - mx) * k, my + v * f * sw + (box[1] - my) * k, mx + (box[2] - mx) * k, my + v * f * sw + (box[3] - my) * k];
+      }
+      return [box[0] + dx * v * f, box[1] + dy * v * f, box[2] + dx * v * f, box[3] + dy * v * f];
+    };
+    const e = ecken(1);
+    const ax = Math.max(0, Math.floor(Math.min(box[0], e[0]) - 2)), ay = Math.max(0, Math.floor(Math.min(box[1], e[1]) - 2));
+    const aw = Math.min(w2, Math.ceil(Math.max(box[2], e[2]) + 2)) - ax, ah = Math.min(h2, Math.ceil(Math.max(box[3], e[3]) + 2)) - ay;
+    if (aw <= 0 || ah <= 0) { this.nassBox = null; return; }
+    const bx = Math.max(0, Math.floor(box[0])), by = Math.max(0, Math.floor(box[1]));
+    const bw = Math.min(w2, Math.ceil(box[2]) + 1) - bx, bh = Math.min(h2, Math.ceil(box[3]) + 1) - by;
+    if (bw <= 0 || bh <= 0) { this.nassBox = null; return; }
+    // Stand vor dem Takt nach tmp (nur der Rahmen; ausserhalb ist tmp veraltet und wird nie gelesen).
+    const t = this.schmierTmp.getContext("2d")!;
+    t.clearRect(bx, by, bw, bh); t.drawImage(this.schmierBild, bx, by, bw, bh, bx, by, bw, bh);
+    const kopie = (c: CanvasRenderingContext2D, f: number, al: number) => {
+      c.save(); c.globalAlpha = al; versetzt(c, f); c.drawImage(this.schmierTmp, bx, by, bw, bh, bx, by, bw, bh); c.restore();
+    };
+    // Ablage: die ganze ueberstrichene Flaeche in Teilschritten (<= 1,2 px), sonst bleiben einzelne „Echo"-Linien.
+    // Menge je Takt mit dem Weg skaliert (bezogen auf die halbe Pinselbreite) -> gleich satt bei jedem Tempo.
+    const n = Math.min(16, Math.max(1, Math.ceil(v / 1.2)));
+    const menge = (0.4 + 0.6 * st) * (cfg.stil === "aquarell" ? 0.45 : 0.55) * Math.min(1, v / Math.max((this.basis * 6) / this.sf, 0.5));
+    const ab = this.ablage.getContext("2d")!;
+    ab.clearRect(ax, ay, aw, ah);
+    for (let k = 1; k <= n; k++) kopie(ab, k / n, Math.min(1, (menge * 2) / n));
+    // Nasse Ebene weiterschieben: Zwischen- + Hauptkopie zusammen = `halt` (bei blasser Farbe addieren sich die Kopien;
+    // mehr als `halt` in Summe, und blasse Farbe trocknet nie, sondern waechst).
+    const halt = Math.exp(-schritt / tau), zw = 0.35 * halt, haupt = halt - zw;
+    q.clearRect(ax, ay, aw, ah);
+    kopie(q, 0.5, zw); kopie(q, 1, haupt);
+    // Blasse Reste hart abschneiden: in 8 Bit (vormultipliziert) verlieren fast durchsichtige Pixel ihre Farbe und
+    // wuerden als graue/schwarze Fahnen immer wieder abgelegt. Dabei den neuen Rahmen bestimmen.
+    const bild = q.getImageData(ax, ay, aw, ah), d = bild.data;
+    let x0 = Infinity, y0 = Infinity, x1 = -1, y1 = -1;
+    for (let i = 3, px = 0; i < d.length; i += 4, px++) {
+      if (d[i] < 28) { d[i] = 0; continue; }
+      const x = px % aw, y = (px / aw) | 0;
+      if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
+    }
+    q.putImageData(bild, ax, ay);
+    this.nassBox = x1 < 0 ? null : [ax + x0, ay + y0, ax + x1 + 1, ay + y1 + 1];
+    const p = this.p, k = this.sf;
+    p.save();
+    p.globalCompositeOperation = this.modus();
+    p.imageSmoothingEnabled = true;
+    p.drawImage(this.ablage, ax, ay, aw, ah, ax * k, ay * k, aw * k, ah * k);
+    p.restore();
+  }
+
+  private nassDazu(x0: number, y0: number, x1: number, y1: number, rand: number) {
+    const b = this.nassBox;
+    const n: [number, number, number, number] = [x0 - rand, y0 - rand, x1 + rand, y1 + rand];
+    this.nassBox = b ? [Math.min(b[0], n[0]), Math.min(b[1], n[1]), Math.max(b[2], n[2]), Math.max(b[3], n[3])] : n;
   }
 
   /** Nasse Stellen breiten sich in vier Stufen weich aus (Aquarell-Rand), dann bleiben sie stehen. */

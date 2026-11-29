@@ -89,6 +89,13 @@ localStorage `pumpfoil_media_kunst`. Lauf, Tempo, Ausschnitt, Format und weitere
   Kante wie ein Tropfen (Richtung inkl. nach aussen, Schwerkraft, Tropfen-Verblassen) und faerbt die ueberstrichene
   Flaeche als Vorhang auf der Tropfen-Ebene; eigenes Tempo je Stueck gibt die unruhige Vorderkante, getrocknet bleibt
   ein dunklerer Rand. Gezeichnet alle 6 Schritte, max. 1200 Stuecke; kostet ~+30–90 ms je volles Bild.
+  „Verschmieren (flaechig)" (`schmieren`, Jan: „Verschmieren, nicht nur Drops, flaechendeckend"): jeder Strich geht
+  zusaetzlich auf eine nasse Ebene in kleiner Aufloesung (~360 px kurze Seite). Alle 8 Schritte wandert sie in
+  Laufrichtung (nach aussen = strahlenfoermig um die Spurmitte; Schwerkraft zieht nach unten), trocknet mit
+  tau = trocknen/4 und legt die ueberstrichene Flaeche in Teilschritten <= 1,2 px auf die Spur-Ebene. Weite bei voller
+  Staerke ~die kurze Bildseite (mal Fluss). Fallen: (1) Zwischen- und Hauptkopie muessen sich zu `halt` addieren, sonst
+  waechst blasse Farbe statt zu trocknen; (2) Alpha < 28 wird hart abgeschnitten, sonst werden die Reste in 8 Bit grau
+  bis schwarz; (3) gearbeitet wird nur im Rahmen der nassen Farbe (1080p, 44 s: +0,3 s statt +4,2 s).
 - **Offen (nicht gebaut):** Andruck je Pump (Server muesste die Staerke aus dem Roh-Accel liefern), Musik steuert den
   Pinsel, Wind/Wellen, alle Laeufe einer Saison zu einem Bild, Pixel/8-bit, blasse Karte als Grund, Einreichung
   fuers GPS-Kunst-Event.
