@@ -24,7 +24,8 @@ export interface KunstCfg {
   breiteTempo: boolean;  // schneller = breiter
   deckkraft: number;     // 0,1 … 1
   waessrig: number;      // 0 … 1: wie weit die Farbe ausblutet
-  tropfen: number;       // 0 … 1: wie viel Farbe als Tropfen laeuft
+  tropfenSpur: number;   // 0 … 1: feine Laeufer gleichmaessig entlang der ganzen Spur (Jan 29.11.)
+  tropfenPump: number;   // 0 … 1: dicke Tropfen an den Klecksen der Pumps
   fluss: number;         // 0 … 1: wie schnell sie laeuft (0 = zaeh)
   trocknen: number;      // Video-Sekunden, bis Farbe steht
   verblassen: number;    // 0 … 1: aeltere Farbe wird durchsichtiger
@@ -38,18 +39,18 @@ export interface KunstCfg {
 
 export const KUNST_DEFAULT: KunstCfg = {
   stil: "aquarell", grund: "papier", farbe: "speed", breite: 1, breiteTempo: true, deckkraft: 0.65,
-  waessrig: 0.55, tropfen: 0.4, fluss: 0.4, trocknen: 6, verblassen: 0, klecks: true, puls: false, spritzer: true,
+  waessrig: 0.55, tropfenSpur: 0.3, tropfenPump: 0.4, fluss: 0.4, trocknen: 6, verblassen: 0, klecks: true, puls: false, spritzer: true,
   richtung: "unten", form: "normal", seed: 1,
 };
 
 /** Ein Stil setzt passende Startwerte; danach ist alles einzeln einstellbar. */
 export const KUNST_VORLAGEN: Record<KunstStil, Partial<KunstCfg>> = {
-  aquarell: { grund: "papier", deckkraft: 0.6, waessrig: 0.6, tropfen: 0.4, fluss: 0.4, breite: 1 },
-  oel: { grund: "leinwand", deckkraft: 0.95, waessrig: 0.1, tropfen: 0.1, fluss: 0.15, breite: 1.6 },
-  neon: { grund: "schwarz", deckkraft: 0.8, waessrig: 0, tropfen: 0.25, fluss: 0.6, breite: 0.8 },
-  tusche: { grund: "papier", deckkraft: 0.9, waessrig: 0.35, tropfen: 0.3, fluss: 0.5, breite: 1 },
-  punkte: { grund: "weiss", deckkraft: 0.85, waessrig: 0, tropfen: 0, fluss: 0.3, breite: 1.2 },
-  spray: { grund: "leinwand", deckkraft: 0.8, waessrig: 0.1, tropfen: 0.6, fluss: 0.7, breite: 1.4 },
+  aquarell: { grund: "papier", deckkraft: 0.6, waessrig: 0.6, tropfenSpur: 0.3, tropfenPump: 0.4, fluss: 0.4, breite: 1 },
+  oel: { grund: "leinwand", deckkraft: 0.95, waessrig: 0.1, tropfenSpur: 0.05, tropfenPump: 0.1, fluss: 0.15, breite: 1.6 },
+  neon: { grund: "schwarz", deckkraft: 0.8, waessrig: 0, tropfenSpur: 0.2, tropfenPump: 0.25, fluss: 0.6, breite: 0.8 },
+  tusche: { grund: "papier", deckkraft: 0.9, waessrig: 0.35, tropfenSpur: 0.25, tropfenPump: 0.3, fluss: 0.5, breite: 1 },
+  punkte: { grund: "weiss", deckkraft: 0.85, waessrig: 0, tropfenSpur: 0, tropfenPump: 0, fluss: 0.3, breite: 1.2 },
+  spray: { grund: "leinwand", deckkraft: 0.8, waessrig: 0.1, tropfenSpur: 0.5, tropfenPump: 0.6, fluss: 0.7, breite: 1.4 },
 };
 
 export const KUNST_STILE: KunstStil[] = ["aquarell", "oel", "neon", "tusche", "punkte", "spray"];
@@ -59,7 +60,7 @@ export const KUNST_FAHRER = ["#0891b2", "#db2777", "#d97706", "#7c3aed"];
 
 const GRUND_FARBE: Record<KunstGrund, string> = { papier: "#f4efe4", leinwand: "#ebe4d4", weiss: "#ffffff", schwarz: "#0a0a0f" };
 const DT = 1 / 60;
-const MAX_TROPFEN = 400;
+const MAX_TROPFEN = 1500;
 const MAX_NASS = 600;
 
 export interface KunstZeit { vor: number; tempo: number }
@@ -77,7 +78,7 @@ function zufall(seed: number): () => number {
 interface Station { x: number; y: number; v: number; hr: number | null; ph: number | null; span: number; ts: number }
 interface Pinsel {
   nr: number; clip: Clip; delta: number; lage: Lage; tVon: number; tBis: number;
-  letzt: Station | null; naechsterPump: number; naechsterCarve: number; phase: number;
+  letzt: Station | null; tropfAkku: number; naechsterPump: number; naechsterCarve: number; phase: number;
 }
 interface Tropfen { x: number; y: number; r: number; c: string; alter: number; leben: number; wob: number }
 interface Nass { x: number; y: number; r: number; c: string; alter: number; leben: number; stufe: number }
@@ -132,7 +133,7 @@ export class KunstMaler {
       : [{ nr: 1, clip: this.clip, delta: 0, lage: keine, tVon: -Infinity, tBis: Infinity }];
     this.pinsel = quellen.map((q) => ({
       nr: q.nr, clip: q.clip, delta: q.delta, lage: q.lage, tVon: q.tVon, tBis: q.tBis,
-      letzt: null, naechsterPump: 0, naechsterCarve: 0, phase: 0,
+      letzt: null, tropfAkku: 0, naechsterPump: 0, naechsterCarve: 0, phase: 0,
     }));
   }
 
@@ -351,7 +352,16 @@ export class KunstMaler {
       && this.rnd() < Math.min(1, len / (w * 2))) {
       this.nass.push({ x: b.x, y: b.y, r: w * 0.6, c, alter: 0, leben: cfg.trocknen * (0.6 + 0.4 * this.rnd()), stufe: 0 });
     }
-    if (this.rnd() < (len / this.basis) * cfg.tropfen * 0.01) this.neuerTropfen(b.x, b.y, w, c);
+    // Feine Laeufer entlang der ganzen Spur: gleichmaessig ueber die Strecke verteilt (Akku statt Wuerfeln je Stueck,
+    // sonst hinge die Dichte an der Schrittlaenge), duenner und kuerzer als die Pump-Tropfen, eigener Regler.
+    if (cfg.tropfenSpur > 0) {
+      pi.tropfAkku += (len / this.basis) * cfg.tropfenSpur * 0.06;
+      while (pi.tropfAkku >= 1) {
+        pi.tropfAkku -= 1;
+        const f = this.rnd(), quer = (this.rnd() - 0.5) * w * 0.6;
+        this.neuerTropfen(a.x + (b.x - a.x) * f + quer, a.y + (b.y - a.y) * f, w, c, 0.45, 0.6);
+      }
+    }
   }
 
   private klecks(x: number, y: number, w: number, c: string) {
@@ -366,7 +376,8 @@ export class KunstMaler {
       p.beginPath(); p.arc(x + Math.cos(wi) * d, y + Math.sin(wi) * d, r, 0, 2 * Math.PI); p.fill();
     }
     p.restore();
-    if (this.rnd() < cfg.tropfen * 0.5) this.neuerTropfen(x, y, w, c);
+    if (this.rnd() < cfg.tropfenPump * 0.8) this.neuerTropfen(x, y, w, c);
+    if (this.rnd() < cfg.tropfenPump * 0.3) this.neuerTropfen(x, y, w, c);
     if (cfg.waessrig > 0 && cfg.stil !== "neon" && this.nass.length < MAX_NASS)
       this.nass.push({ x, y, r: w * 0.7, c, alter: 0, leben: cfg.trocknen, stufe: 0 });
   }
@@ -399,11 +410,12 @@ export class KunstMaler {
     p.restore();
   }
 
-  private neuerTropfen(x: number, y: number, w: number, c: string) {
-    if (this.cfg.richtung === "aus" || this.cfg.tropfen <= 0 || this.tropfen.length >= MAX_TROPFEN) return;
+  /** `groesse`/`lauf`: Faktoren fuer Dicke und Laufzeit (feine Laeufer der Spur kleiner als Pump-Tropfen). */
+  private neuerTropfen(x: number, y: number, w: number, c: string, groesse = 1, lauf = 1) {
+    if (this.cfg.richtung === "aus" || this.tropfen.length >= MAX_TROPFEN) return;
     this.tropfen.push({
-      x, y, r: w * (0.15 + 0.25 * this.rnd()), c, alter: 0,
-      leben: this.cfg.trocknen * (0.4 + 0.6 * this.rnd()), wob: this.rnd() * 10,
+      x, y, r: w * (0.15 + 0.25 * this.rnd()) * groesse, c, alter: 0,
+      leben: this.cfg.trocknen * (0.4 + 0.6 * this.rnd()) * lauf, wob: this.rnd() * 10,
     });
   }
 

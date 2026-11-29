@@ -65,7 +65,7 @@ localStorage `pumpfoil_media_kunst`. Lauf, Tempo, Ausschnitt, Format und weitere
 - **Pinsel aus den Daten:** Farbe aus Tempo/Puls/Pumpfrequenz (Skalen aus `trackColors`) oder je Fahrer; Breite aus
   dem Tempo; jeder Pump (`clip.pumpPos`) ein Klecks; Carves spritzen zur Kurvenaussenseite (Menge nach g); Puls laesst
   die Breite pulsieren.
-- **Farbe:** Deckkraft, Waessrig (Ausbluten in vier Stufen), Tropfen (Menge), Laeuft schnell (Zaehigkeit), Trocken nach
+- **Farbe:** Deckkraft, Waessrig (Ausbluten in vier Stufen), Tropfen getrennt einstellbar: feine Laeufer gleichmaessig an der ganzen Spur (duenner, kuerzer) und dicke an den Pump-Klecksen (Jan 29.11.), Laeuft schnell (Zaehigkeit), Trocken nach
   (s), Verblasst, Laufrichtung unten/oben/links/rechts/aus.
 - **Stile** setzen Startwerte: Aquarell (multipliziert, wird dunkler), Oel (Relief), Neon (addiert, auf Schwarz),
   Tusche (schwarz-weiss), Punkte, Spray. **Grund:** Papier, Leinwand (Textur-Kachel), Weiss, Schwarz. **Form:** normal,

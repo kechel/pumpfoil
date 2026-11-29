@@ -90,7 +90,10 @@ export function MediaKunst({ kunst, setKunst, hatPuls, hatPumps, hatCarves, mehr
       <div className="space-y-2">
         <div className="text-sm font-semibold">{t("media.art.paint")}</div>
         <Regler label={t("media.art.wet")} wert={kunst.waessrig} min={0} max={1} step={0.05} onChange={(v) => set({ waessrig: v })} />
-        <Regler label={t("media.art.drips")} wert={kunst.tropfen} min={0} max={1} step={0.05} onChange={(v) => set({ tropfen: v })} />
+        <Regler label={t("media.art.dripsTrack")} wert={kunst.tropfenSpur} min={0} max={1} step={0.05} onChange={(v) => set({ tropfenSpur: v })} />
+        {hatPumps && kunst.klecks && (
+          <Regler label={t("media.art.dripsPump")} wert={kunst.tropfenPump} min={0} max={1} step={0.05} onChange={(v) => set({ tropfenPump: v })} />
+        )}
         <Regler label={t("media.art.flow")} wert={kunst.fluss} min={0} max={1} step={0.05} onChange={(v) => set({ fluss: v })} />
         <Regler label={t("media.art.dry")} wert={kunst.trocknen} min={1} max={20} step={0.5} onChange={(v) => set({ trocknen: v })} anzeige={`${kunst.trocknen} s`} />
         <Regler label={t("media.art.fade")} wert={kunst.verblassen} min={0} max={1} step={0.05} onChange={(v) => set({ verblassen: v })} />
