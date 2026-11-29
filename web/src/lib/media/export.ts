@@ -31,7 +31,7 @@ export async function alphaMoeglich(w: number, h: number): Promise<boolean> {
 
 /** Eigener Zeichner statt des Overlays (Reiter „Kunst", kunst.ts): Laenge und Bild je Video-Zeit. Wird der Reihe nach
  *  mit steigendem `tv` aufgerufen. */
-export interface EigenesBild { dauer: number; zeichne: (ctx: CanvasRenderingContext2D, tv: number) => void }
+export interface EigenesBild { dauer: number; zeichne: (ctx: CanvasRenderingContext2D, tv: number) => void; alpha?: boolean }
 
 /** `ton`: fertig gerenderte Musik (Teil B) — kommt als Tonspur dazu (WebM: Opus, MP4: AAC, ersatzweise Opus). */
 export async function erzeugeVideo(clip: Clip, cfg: MediaCfg, tx: Texte,
@@ -43,7 +43,7 @@ export async function erzeugeVideo(clip: Clip, cfg: MediaCfg, tx: Texte,
   canvas.width = w; canvas.height = h;
   const ctx = canvas.getContext("2d", { alpha: true })!;
 
-  const durchsichtig = cfg.hintergrund === "alpha" && !eigen;
+  const durchsichtig = cfg.hintergrund === "alpha" && (!eigen || !!eigen.alpha);
   let endung: "mp4" | "webm" = "mp4";
   let codec: "avc" | "vp9" = "avc";
   if (durchsichtig) { endung = "webm"; codec = "vp9"; }

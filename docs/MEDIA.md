@@ -72,6 +72,15 @@ localStorage `pumpfoil_media_kunst`. Lauf, Tempo, Ausschnitt, Format und weitere
   gespiegelt, Kaleidoskop 4/6 (beim Zusammensetzen, die Simulation bleibt gleich).
 - **Ausgabe:** Video vom Entstehen (gleicher Export, immer deckend), Endbild als PNG in Bildschirm- oder
   Druckaufloesung (bis 4x, gedeckelt auf 16 Mio. Pixel wegen iOS Safari; 9:16/1080p -> 2916x5184).
+- **Nachtraege 29.11. (Jan):** Laufrichtung zusaetzlich „nach aussen" (Kurvenaussenseite aus geglaetteter Kruemmung,
+  auf Geraden nach unten), „mit dem Wind" (`/sessions/{id}/wind`, Open-Meteo-Mittel der Session, „woher"+180°; bei
+  verborgenem Ort keiner) und „mit den Wellen" (`richtung_grad` aus `/welle-ozean`, nur Surffoil mit erkannten Wellen);
+  jeder Tropfen behaelt seine Richtung. Tropfen-Dicke je Spur/Pumps. Verblassen getrennt fuer Spur und Tropfen (eigene
+  Ebene). Eigene Farben je Fahrer (auch allein), zusaetzlich nach Tempo/Puls/Pumpfrequenz/Strecke veraenderbar: zur
+  zweiten Farbe (gamma-gemischt) oder als Farbspektrum (Farbton bis n°); Skala 5.–95. Perzentil. Grund „Transparent":
+  PNG mit Alpha, Video als durchsichtiges WebM. **Vorlagen** speichern/teilen/laden wie die Musik-Mixe: Tabelle
+  `kunst_vorlagen`, `server/app/api/kunstvorlagen.py` (prueft jedes Feld), `web/src/components/MediaKunstVorlagen.tsx`;
+  Laden/Export zaehlen nur bei fremden Vorlagen.
 - **Offen (nicht gebaut):** Andruck je Pump (Server muesste die Staerke aus dem Roh-Accel liefern), Musik steuert den
   Pinsel, Wind/Wellen, alle Laeufe einer Saison zu einem Bild, Pixel/8-bit, blasse Karte als Grund, Einreichung
   fuers GPS-Kunst-Event.

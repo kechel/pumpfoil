@@ -11,9 +11,12 @@ import { type Lage, type Mehrfach, lageAnwenden } from "./mehrfach";
 import { hrColor, rampColor } from "../trackColors";
 
 export type KunstStil = "aquarell" | "oel" | "neon" | "tusche" | "punkte" | "spray";
-export type KunstGrund = "papier" | "leinwand" | "weiss" | "schwarz";
+export type KunstGrund = "papier" | "leinwand" | "weiss" | "schwarz" | "transparent";
 export type KunstFarbe = "speed" | "hr" | "pump" | "fahrer";
-export type KunstRichtung = "unten" | "oben" | "links" | "rechts" | "aus";
+/** Wohin nasse Farbe laeuft. „aussen" = zur Kurvenaussenseite (auf Geraden nach unten), „wind"/„wellen" = Richtung
+ *  aus den Daten der Session (`fliessGrad` im Konstruktor; fehlt sie, nach unten). */
+export type KunstRichtung = "unten" | "oben" | "links" | "rechts" | "aussen" | "wind" | "wellen" | "aus";
+export type KunstVerlaufQuelle = "aus" | "speed" | "hr" | "pump" | "strecke";
 export type KunstForm = "normal" | "spiegel" | "kaleido4" | "kaleido6";
 
 export interface KunstCfg {
@@ -26,21 +29,32 @@ export interface KunstCfg {
   waessrig: number;      // 0 … 1: wie weit die Farbe ausblutet
   tropfenSpur: number;   // 0 … 1: feine Laeufer gleichmaessig entlang der ganzen Spur (Jan 29.11.)
   tropfenPump: number;   // 0 … 1: dicke Tropfen an den Klecksen der Pumps
+  dickeSpur: number;     // Faktor 0,3 … 3: Dicke der Tropfen an der Spur (Jan 29.11.)
+  dickePump: number;     // Faktor 0,3 … 3: Dicke der Tropfen an den Pumps
   fluss: number;         // 0 … 1: wie schnell sie laeuft (0 = zaeh)
   trocknen: number;      // Video-Sekunden, bis Farbe steht
-  verblassen: number;    // 0 … 1: aeltere Farbe wird durchsichtiger
+  verblassen: number;    // 0 … 1: aeltere Farbe der Spur wird durchsichtiger
+  verblassenTropfen: number; // 0 … 1: dasselbe fuer die Tropfen (eigene Ebene, Jan 29.11.)
   klecks: boolean;       // jeder Pump ein Klecks
   puls: boolean;         // Breite pulsiert mit dem Puls
   spritzer: boolean;     // Carves spritzen nach aussen
   richtung: KunstRichtung;
   form: KunstForm;
   seed: number;
+  fahrerFarben: string[]; // Farbe je Fahrer (1 … 4) bei farbe „fahrer", einstellbar (Jan 29.11.)
+  // Fahrerfarbe zusaetzlich aus den Daten veraendern (Jan 29.11.): Quelle -> Anteil 0 … 1, dann entweder Spektrum
+  // (Farbton ab der Fahrerfarbe um bis zu `verlaufSpanne` Grad drehen) oder Verlauf zur zweiten Farbe des Fahrers.
+  verlaufQuelle: KunstVerlaufQuelle;
+  verlaufArt: "spektrum" | "zweite";
+  verlaufSpanne: number;  // Grad, nur Spektrum
+  fahrerFarben2: string[];
 }
 
 export const KUNST_DEFAULT: KunstCfg = {
   stil: "aquarell", grund: "papier", farbe: "speed", breite: 1, breiteTempo: true, deckkraft: 0.65,
-  waessrig: 0.55, tropfenSpur: 0.3, tropfenPump: 0.4, fluss: 0.4, trocknen: 6, verblassen: 0, klecks: true, puls: false, spritzer: true,
-  richtung: "unten", form: "normal", seed: 1,
+  waessrig: 0.55, tropfenSpur: 0.3, tropfenPump: 0.4, dickeSpur: 1, dickePump: 1, fluss: 0.4, trocknen: 6, verblassen: 0, verblassenTropfen: 0, klecks: true, puls: false, spritzer: true,
+  richtung: "unten", form: "normal", seed: 1, fahrerFarben: ["#0891b2", "#db2777", "#d97706", "#7c3aed"],
+  verlaufQuelle: "aus", verlaufArt: "zweite", verlaufSpanne: 90, fahrerFarben2: ["#facc15", "#22d3ee", "#dc2626", "#16a34a"],
 };
 
 /** Ein Stil setzt passende Startwerte; danach ist alles einzeln einstellbar. */
@@ -54,11 +68,11 @@ export const KUNST_VORLAGEN: Record<KunstStil, Partial<KunstCfg>> = {
 };
 
 export const KUNST_STILE: KunstStil[] = ["aquarell", "oel", "neon", "tusche", "punkte", "spray"];
-export const KUNST_GRUENDE: KunstGrund[] = ["papier", "leinwand", "weiss", "schwarz"];
+export const KUNST_GRUENDE: KunstGrund[] = ["papier", "leinwand", "weiss", "schwarz", "transparent"];
 /** Fahrerfarben auf der Leinwand (Fahrer 1 ist im Overlay weiss — auf Papier unsichtbar). */
 export const KUNST_FAHRER = ["#0891b2", "#db2777", "#d97706", "#7c3aed"];
 
-const GRUND_FARBE: Record<KunstGrund, string> = { papier: "#f4efe4", leinwand: "#ebe4d4", weiss: "#ffffff", schwarz: "#0a0a0f" };
+const GRUND_FARBE: Record<KunstGrund, string> = { papier: "#f4efe4", leinwand: "#ebe4d4", weiss: "#ffffff", schwarz: "#0a0a0f", transparent: "" };
 const DT = 1 / 60;
 const MAX_TROPFEN = 1500;
 const MAX_NASS = 600;
@@ -75,13 +89,37 @@ function zufall(seed: number): () => number {
   };
 }
 
-interface Station { x: number; y: number; v: number; hr: number | null; ph: number | null; span: number; ts: number }
+interface Station { x: number; y: number; v: number; hr: number | null; ph: number | null; d: number; span: number; ts: number }
 interface Pinsel {
   nr: number; clip: Clip; delta: number; lage: Lage; tVon: number; tBis: number;
-  letzt: Station | null; tropfAkku: number; naechsterPump: number; naechsterCarve: number; phase: number;
+  letzt: Station | null; ux: number; uy: number; kruemm: number; tropfAkku: number; naechsterPump: number; naechsterCarve: number; phase: number;
 }
-interface Tropfen { x: number; y: number; r: number; c: string; alter: number; leben: number; wob: number }
+interface Tropfen { x: number; y: number; dx: number; dy: number; r: number; c: string; alter: number; leben: number; wob: number }
 interface Nass { x: number; y: number; r: number; c: string; alter: number; leben: number; stufe: number }
+
+function hexRgb(h: string): [number, number, number] {
+  const m = /^#?([0-9a-f]{6})$/i.exec(h.trim());
+  const n = m ? parseInt(m[1], 16) : 0x22d3ee;
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+}
+/** Zwei Farben linear mischen (im RGB-Raum, gamma-korrigiert, damit die Mitte nicht schmutzig dunkel wird). */
+function mischen(a: string, b: string, t: number): string {
+  const A = hexRgb(a), B = hexRgb(b);
+  const m = A.map((x, i) => Math.round(Math.sqrt(x * x * (1 - t) + B[i] * B[i] * t)));
+  return `rgb(${m[0]},${m[1]},${m[2]})`;
+}
+/** Farbton um `grad` drehen, Saettigung und Helligkeit bleiben. */
+function farbtonDrehen(hex: string, grad: number): string {
+  const [r, g, b] = hexRgb(hex).map((x) => x / 255);
+  const max = Math.max(r, g, b), min = Math.min(r, g, b), l = (max + min) / 2, d = max - min;
+  let h = 0, sa = 0;
+  if (d > 0) {
+    sa = d / (1 - Math.abs(2 * l - 1));
+    h = max === r ? ((g - b) / d) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
+    h *= 60;
+  }
+  return `hsl(${(((h + grad) % 360) + 360) % 360}, ${Math.round(sa * 100)}%, ${Math.round(l * 100)}%)`;
+}
 
 function neueLeinwand(w: number, h: number): HTMLCanvasElement {
   const c = document.createElement("canvas");
@@ -94,6 +132,9 @@ export class KunstMaler {
   t = 0;
   private paint: HTMLCanvasElement;
   private p: CanvasRenderingContext2D;
+  // Tropfen auf eigener Ebene, damit sie getrennt von der Spur verblassen koennen.
+  private tropfBild: HTMLCanvasElement;
+  private tp: CanvasRenderingContext2D;
   private rnd: () => number;
   private pinsel: Pinsel[] = [];
   private tropfen: Tropfen[] = [];
@@ -103,11 +144,15 @@ export class KunstMaler {
   private proj: (x: number, y: number) => [number, number];
   private textur: HTMLCanvasElement | null = null;
 
-  constructor(private clip: Clip, private mehr: Mehrfach | null, private cfg: KunstCfg, private zeit: KunstZeit, W: number, H: number) {
+  /** `fliessGrad`: Kompassrichtung (0 = Nord, 90 = Ost), WOHIN Wind/Wellen laufen — fuer `richtung` „wind"/„wellen". */
+  constructor(private clip: Clip, private mehr: Mehrfach | null, private cfg: KunstCfg, private zeit: KunstZeit, W: number, H: number,
+    private fliessGrad: number | null = null) {
     this.W = W; this.H = H;
     this.basis = Math.min(W, H) / 1080;
     this.paint = neueLeinwand(W, H);
     this.p = this.paint.getContext("2d")!;
+    this.tropfBild = neueLeinwand(W, H);
+    this.tp = this.tropfBild.getContext("2d")!;
     this.rnd = zufall(cfg.seed);
     // Lage auf der Leinwand: normal ganz, Spiegel in der linken Haelfte, Kaleidoskop in einem Sektor ueber der Mitte.
     const [x0, y0, x1, y1] = mehr?.bbox ?? clip.bbox;
@@ -127,13 +172,15 @@ export class KunstMaler {
     this.rnd = zufall(this.cfg.seed);
     this.p.setTransform(1, 0, 0, 1, 0, 0);
     this.p.clearRect(0, 0, this.W, this.H);
+    this.tp.setTransform(1, 0, 0, 1, 0, 0);
+    this.tp.clearRect(0, 0, this.W, this.H);
     this.tropfen = []; this.nass = [];
     const keine: Lage = { ox: 0, oy: 0, rot: 0, dx: 0, dy: 0 };
     const quellen = this.mehr ? [this.mehr.haupt, ...this.mehr.mit]
       : [{ nr: 1, clip: this.clip, delta: 0, lage: keine, tVon: -Infinity, tBis: Infinity }];
     this.pinsel = quellen.map((q) => ({
       nr: q.nr, clip: q.clip, delta: q.delta, lage: q.lage, tVon: q.tVon, tBis: q.tBis,
-      letzt: null, tropfAkku: 0, naechsterPump: 0, naechsterCarve: 0, phase: 0,
+      letzt: null, ux: NaN, uy: NaN, kruemm: 0, tropfAkku: 0, naechsterPump: 0, naechsterCarve: 0, phase: 0,
     }));
   }
 
@@ -151,11 +198,12 @@ export class KunstMaler {
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.globalCompositeOperation = "source-over";
     ctx.globalAlpha = 1;
-    ctx.fillStyle = GRUND_FARBE[this.cfg.grund];
-    ctx.fillRect(0, 0, W, H);
+    // Durchsichtig (29.11.2026): nur die Farbe, fuer PNG mit Alphakanal bzw. WebM zum Ueberlagern im Schnitt.
+    ctx.clearRect(0, 0, W, H);
+    if (this.cfg.grund !== "transparent") { ctx.fillStyle = GRUND_FARBE[this.cfg.grund]; ctx.fillRect(0, 0, W, H); }
     const tex = this.texturBild();
     if (tex) { const pat = ctx.createPattern(tex, "repeat"); if (pat) { ctx.fillStyle = pat; ctx.fillRect(0, 0, W, H); } }
-    ctx.globalCompositeOperation = dunkel
+    ctx.globalCompositeOperation = dunkel || this.cfg.grund === "transparent"
       ? (this.cfg.stil === "neon" ? "lighter" : "source-over")
       : (this.cfg.stil === "aquarell" || this.cfg.stil === "tusche" ? "multiply" : "source-over");
     const k = W / this.W;
@@ -166,6 +214,7 @@ export class KunstMaler {
       if (spiegel) ctx.scale(-1, 1);
       ctx.translate(-W / 2, -H / 2);
       ctx.drawImage(this.paint, 0, 0, this.W * k, this.H * k);
+      ctx.drawImage(this.tropfBild, 0, 0, this.W * k, this.H * k);
       ctx.restore();
     };
     if (this.cfg.form === "normal") kopie(0, false);
@@ -191,15 +240,18 @@ export class KunstMaler {
     }
     this.laufen();
     this.ausbluten();
-    // Verblassen: alle 15 Schritte ein Stueck Deckkraft weg (feiner waere unter der 8-Bit-Aufloesung).
-    if (this.cfg.verblassen > 0 && this.schritte % 15 === 0) {
-      const p = this.p;
-      p.save();
-      p.globalCompositeOperation = "destination-out";
-      p.globalAlpha = Math.min(0.3, this.cfg.verblassen * 0.04);
-      p.fillStyle = "#000";
-      p.fillRect(0, 0, this.W, this.H);
-      p.restore();
+    // Verblassen: alle 15 Schritte ein Stueck Deckkraft weg (feiner waere unter der 8-Bit-Aufloesung), Spur und
+    // Tropfen getrennt.
+    if (this.schritte % 15 === 0) {
+      for (const [p, wert] of [[this.p, this.cfg.verblassen], [this.tp, this.cfg.verblassenTropfen ?? 0]] as const) {
+        if (!(wert > 0)) continue;
+        p.save();
+        p.globalCompositeOperation = "destination-out";
+        p.globalAlpha = Math.min(0.3, wert * 0.04);
+        p.fillStyle = "#000";
+        p.fillRect(0, 0, this.W, this.H);
+        p.restore();
+      }
     }
   }
 
@@ -210,7 +262,7 @@ export class KunstMaler {
     if (b !== a && b.span === a.span && b.t > a.t) f = Math.min(Math.max((ts - a.t) / (b.t - a.t), 0), 1);
     const [lx, ly] = lageAnwenden(pi.lage, a.x + (b.x - a.x) * f, a.y + (b.y - a.y) * f);
     const [x, y] = this.proj(lx, ly);
-    return { x, y, v: a.v + (b.v - a.v) * f, hr: a.hr, ph: a.ph, span: a.span, ts };
+    return { x, y, v: a.v + (b.v - a.v) * f, hr: a.hr, ph: a.ph, d: a.d + (b.d - a.d) * f, span: a.span, ts };
   }
 
   private malePinsel(pi: Pinsel, tsHaupt: number) {
@@ -232,6 +284,7 @@ export class KunstMaler {
       const l = pi.letzt;
       if (s.hr != null && l) pi.phase += 2 * Math.PI * (s.hr / 60) * Math.max(0, s.ts - l.ts) / 1000;
       if (l && l.span === s.span) this.strich(pi, l, s);
+      else { pi.ux = NaN; pi.uy = NaN; pi.kruemm = 0; }   // Pinsel abgesetzt: Kruemmung neu
       pi.letzt = s;
     }
     // Pumps -> Kleckse
@@ -242,7 +295,7 @@ export class KunstMaler {
       const [lx, ly] = lageAnwenden(pi.lage, q.x, q.y);
       const [x, y] = this.proj(lx, ly);
       const s = pi.letzt!;
-      this.klecks(x, y, this.breite(s, pi) * 1.5, this.farbe(s, pi));
+      this.klecks(x, y, this.breite(s, pi) * 1.5, this.farbe(s, pi), pi);
     }
     // Carves -> Spritzer nach aussen
     const cv = pi.clip.carves;
@@ -267,11 +320,50 @@ export class KunstMaler {
     if (this.cfg.stil === "tusche") return this.cfg.grund === "schwarz" ? "#f1f5f9" : "#111827";
     const c = this.clip;
     switch (this.cfg.farbe) {
-      case "fahrer": return KUNST_FAHRER[(pi.nr - 1) % KUNST_FAHRER.length];
+      case "fahrer": {
+        const i = pi.nr - 1, cfg = this.cfg;
+        const basis = cfg.fahrerFarben?.[i] ?? KUNST_DEFAULT.fahrerFarben[i % 4];
+        const a = this.anteil(s, pi);
+        if (a == null) return basis;
+        if (cfg.verlaufArt === "spektrum") return farbtonDrehen(basis, a * (cfg.verlaufSpanne ?? 90));
+        return mischen(basis, cfg.fahrerFarben2?.[i] ?? KUNST_DEFAULT.fahrerFarben2[i % 4], a);
+      }
       case "hr": return s.hr != null ? hrColor(s.hr, [c.hrLo, c.hrHi]) : rampColor(0.5);
       case "pump": return s.ph != null && s.ph > 0 ? rampColor((s.ph - c.phLo) / Math.max(c.phHi - c.phLo, 0.01)) : rampColor(0.1);
       default: return rampColor((s.v - c.vLo) / Math.max(c.vHi - c.vLo, 1));
     }
+  }
+
+  /** Anteil 0 … 1 der Verlaufsquelle an dieser Stelle; Strecke je Fahrer bis zu seinem Ende. Tempo/Puls/Pumpfrequenz
+   *  auf das 5.–95. Perzentil des Hauptclips (min/max lagen so weit aussen, dass ein Verlauf fast nur eine Farbe zeigte). */
+  private anteil(s: Station, pi: Pinsel): number | null {
+    const k = (x: number) => Math.min(Math.max(x, 0), 1);
+    const sk = this.skalen();
+    switch (this.cfg.verlaufQuelle) {
+      case "speed": return k((s.v - sk.v[0]) / Math.max(sk.v[1] - sk.v[0], 0.5));
+      case "hr": return s.hr != null ? k((s.hr - sk.hr[0]) / Math.max(sk.hr[1] - sk.hr[0], 1)) : null;
+      case "pump": return s.ph != null && s.ph > 0 ? k((s.ph - sk.ph[0]) / Math.max(sk.ph[1] - sk.ph[0], 0.01)) : null;
+      case "strecke": { const p = pi.clip.pts; return k(s.d / Math.max(p[p.length - 1].d, 1)); }
+      default: return null;
+    }
+  }
+
+  private skalenCache: { v: [number, number]; hr: [number, number]; ph: [number, number] } | null = null;
+  private skalen() {
+    if (this.skalenCache) return this.skalenCache;
+    const p = this.clip.pts;
+    const band = (werte: number[], ersatz: [number, number]): [number, number] => {
+      const w = werte.filter((x) => Number.isFinite(x) && x > 0).sort((a, b) => a - b);
+      if (w.length < 5) return ersatz;
+      return [w[Math.floor(w.length * 0.05)], w[Math.min(w.length - 1, Math.floor(w.length * 0.95))]];
+    };
+    const c = this.clip;
+    this.skalenCache = {
+      v: band(p.map((x) => x.v), [c.vLo, c.vHi]),
+      hr: band(p.map((x) => x.hr ?? NaN), [c.hrLo, c.hrHi]),
+      ph: band(p.map((x) => x.ph ?? NaN), [c.phLo, c.phHi]),
+    };
+    return this.skalenCache;
   }
 
   private modus(): GlobalCompositeOperation {
@@ -287,6 +379,11 @@ export class KunstMaler {
     const w = this.breite(b, pi), c = this.farbe(b, pi);
     const len = Math.hypot(b.x - a.x, b.y - a.y);
     if (len < 0.01) return;
+    // Fahrtrichtung und geglaettete Kruemmung (Winkelsumme der letzten ~60 Bild-Einheiten) fuer „nach aussen".
+    const ux = (b.x - a.x) / len, uy = (b.y - a.y) / len;
+    const winkel = Number.isNaN(pi.ux) ? 0 : Math.atan2(pi.ux * uy - pi.uy * ux, pi.ux * ux + pi.uy * uy);
+    pi.kruemm = pi.kruemm * Math.exp(-len / (60 * this.basis)) + winkel;
+    pi.ux = ux; pi.uy = uy;
     p.save();
     p.globalCompositeOperation = this.modus();
     p.lineCap = "round"; p.lineJoin = "round";
@@ -359,12 +456,12 @@ export class KunstMaler {
       while (pi.tropfAkku >= 1) {
         pi.tropfAkku -= 1;
         const f = this.rnd(), quer = (this.rnd() - 0.5) * w * 0.6;
-        this.neuerTropfen(a.x + (b.x - a.x) * f + quer, a.y + (b.y - a.y) * f, w, c, 0.45, 0.6);
+        this.neuerTropfen(a.x + (b.x - a.x) * f + quer, a.y + (b.y - a.y) * f, w, c, 0.45 * (cfg.dickeSpur ?? 1), 0.6, pi);
       }
     }
   }
 
-  private klecks(x: number, y: number, w: number, c: string) {
+  private klecks(x: number, y: number, w: number, c: string, pi: Pinsel) {
     const p = this.p, cfg = this.cfg;
     p.save();
     p.globalCompositeOperation = this.modus();
@@ -376,8 +473,9 @@ export class KunstMaler {
       p.beginPath(); p.arc(x + Math.cos(wi) * d, y + Math.sin(wi) * d, r, 0, 2 * Math.PI); p.fill();
     }
     p.restore();
-    if (this.rnd() < cfg.tropfenPump * 0.8) this.neuerTropfen(x, y, w, c);
-    if (this.rnd() < cfg.tropfenPump * 0.3) this.neuerTropfen(x, y, w, c);
+    const dp = cfg.dickePump ?? 1;
+    if (this.rnd() < cfg.tropfenPump * 0.8) this.neuerTropfen(x, y, w, c, dp, 1, pi);
+    if (this.rnd() < cfg.tropfenPump * 0.3) this.neuerTropfen(x, y, w, c, dp, 1, pi);
     if (cfg.waessrig > 0 && cfg.stil !== "neon" && this.nass.length < MAX_NASS)
       this.nass.push({ x, y, r: w * 0.7, c, alter: 0, leben: cfg.trocknen, stufe: 0 });
   }
@@ -411,19 +509,36 @@ export class KunstMaler {
   }
 
   /** `groesse`/`lauf`: Faktoren fuer Dicke und Laufzeit (feine Laeufer der Spur kleiner als Pump-Tropfen). */
-  private neuerTropfen(x: number, y: number, w: number, c: string, groesse = 1, lauf = 1) {
+  private neuerTropfen(x: number, y: number, w: number, c: string, groesse = 1, lauf = 1, pi: Pinsel | null = null) {
     if (this.cfg.richtung === "aus" || this.tropfen.length >= MAX_TROPFEN) return;
+    const [dx, dy] = this.fliessen(pi);
     this.tropfen.push({
-      x, y, r: w * (0.15 + 0.25 * this.rnd()) * groesse, c, alter: 0,
+      x, y, dx, dy, r: w * (0.15 + 0.25 * this.rnd()) * groesse, c, alter: 0,
       leben: this.cfg.trocknen * (0.4 + 0.6 * this.rnd()) * lauf, wob: this.rnd() * 10,
     });
   }
 
-  /** Tropfen laufen in die eingestellte Richtung, werden langsamer und duenner, bis sie trocken sind. */
+  /** Laufrichtung eines neuen Tropfens als Einheitsvektor im Bild (y nach unten). Jeder Tropfen behaelt seine. */
+  private fliessen(pi: Pinsel | null): [number, number] {
+    switch (this.cfg.richtung) {
+      case "oben": return [0, -1];
+      case "links": return [-1, 0];
+      case "rechts": return [1, 0];
+      case "aussen":
+        // Rechtskurve im Bild (Winkel > 0) -> aussen ist links der Fahrtrichtung (uy, -ux); Linkskurve umgekehrt.
+        if (pi && Math.abs(pi.kruemm) > 0.15) return pi.kruemm > 0 ? [pi.uy, -pi.ux] : [-pi.uy, pi.ux];
+        return [0, 1];
+      case "wind": case "wellen":
+        if (this.fliessGrad == null) return [0, 1];
+        { const g = (this.fliessGrad * Math.PI) / 180; return [Math.sin(g), -Math.cos(g)]; }   // Norden ist oben
+      default: return [0, 1];
+    }
+  }
+
+  /** Tropfen laufen in ihre Richtung, werden langsamer und duenner, bis sie trocken sind. */
   private laufen() {
     if (!this.tropfen.length) return;
-    const [dx, dy] = ({ unten: [0, 1], oben: [0, -1], links: [-1, 0], rechts: [1, 0], aus: [0, 0] } as const)[this.cfg.richtung];
-    const p = this.p;
+    const p = this.tp;
     p.save();
     p.globalCompositeOperation = this.modus();
     p.lineCap = "round";
@@ -439,7 +554,7 @@ export class KunstMaler {
       }
       const v = this.basis * 70 * (0.15 + this.cfg.fluss * 1.6) * rest * (t.r / (2 * this.basis)) ** 0.5;
       const quer = Math.sin(t.alter * 3 + t.wob) * 0.15;
-      const nx = t.x + (dx - dy * quer) * v * DT, ny = t.y + (dy + dx * quer) * v * DT;
+      const nx = t.x + (t.dx - t.dy * quer) * v * DT, ny = t.y + (t.dy + t.dx * quer) * v * DT;
       p.strokeStyle = t.c;
       p.globalAlpha = this.cfg.deckkraft * (this.cfg.stil === "aquarell" ? 0.45 : 0.85);
       p.lineWidth = Math.max(t.r * 2 * (0.4 + 0.6 * rest), 0.5 * this.basis);

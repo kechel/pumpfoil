@@ -14,6 +14,7 @@ from fastapi.staticfiles import StaticFiles
 
 from .api import kunst as kunst_api
 from .api import mixe as mixe_api
+from .api import kunstvorlagen as kunstvorlagen_api
 from .api import tempo as tempo_api
 from .api import mitfahrer as mitfahrer_api
 from .api import admin, appmeta, auth, ausruestung, boards, chat, community, coros, coros_mcp, devices, feedback, foils, friends, garmin, health as health_api, ingest, layouts, mcp, mcp_dateien, mcp_oauth, ml, oauth, polar, push, sessions, settings as settings_api, social, spotnotes, stabs, strava, suunto, transfers
@@ -553,6 +554,7 @@ app.include_router(boards.router)
 app.include_router(ausruestung.router)
 app.include_router(layouts.router)
 app.include_router(mixe_api.router)   # Musik-Mixe der Media-Ansicht (24.11.2026)
+app.include_router(kunstvorlagen_api.router)   # Kunst-Vorlagen der Media-Ansicht (29.11.2026)
 app.include_router(tempo_api.router)  # Tempo-Verteilung (24.11.2026, docs/TEMPO-VERTEILUNG.md)
 app.include_router(tanz_api.router)   # Tanz-App, nur sport == "dance" (21.10.2026)
 app.include_router(bewertung_api.router)   # „Rate this analysis" (22.10.2026), nur Besitzer + Admin

@@ -1237,7 +1237,7 @@ export const api = {
                 hoehe_m: number | null; vmg_max_kmh: number | null; wind_kmh: number | null }[];
   }>(`/api/sessions/${id}/manoever`),
   // Wake thief: Welle gegen gepumpt, Pumps nur im gepumpten Teil (nur Anzeige; server/app/welle_pumpen.py), 20.10.2026.
-  sessionWelleOzean: (id: number) => req<null | { linien: [number, number][][];
+  sessionWelleOzean: (id: number) => req<null | { linien: [number, number][][]; richtung_grad?: number;
     wellen: { lauf: number; t0_ms: number; dauer_s: number; strecke_m: number; vmax_kmh: number; tempo_kmh: number; kurven: number }[];
     kurven_liste?: { typ: "bottom" | "cutback" | "kurve"; lat: number; lon: number; t_ms: number; winkel: number }[] }>(`/api/sessions/${id}/welle-ozean`),
   sessionWellePumpen: (id: number) => req<null | {
@@ -1970,6 +1970,18 @@ export const api = {
   mixGeladen: (id: number) => req<{ ok: boolean }>(`/api/media/mixe/${id}/geladen`, { method: "POST" }),
   mixExportiert: (id: number) => req<{ ok: boolean }>(`/api/media/mixe/${id}/exportiert`, { method: "POST" }),
   mixLoeschen: (id: number) => req<void>(`/api/media/mixe/${id}`, { method: "DELETE" }),
+  // Kunst-Vorlagen der Media-Ansicht (29.11.2026, server/app/api/kunstvorlagen.py) — gleiche Form wie die Mixe.
+  kunstVorlagen: () => req<MusikMixOut[]>("/api/media/kunst"),
+  kunstVorlagenCommunity: (sort: "geladen" | "new" = "geladen") => req<MusikMixOut[]>(`/api/media/kunst/community?sort=${sort}`),
+  kunstVorlageSpeichern: (name: string, cfg: unknown, published = false) =>
+    req<MusikMixOut>("/api/media/kunst", { method: "POST", body: JSON.stringify({ name, cfg, published }) }),
+  kunstVorlageAendern: (id: number, name: string, cfg: unknown) =>
+    req<MusikMixOut>(`/api/media/kunst/${id}`, { method: "PUT", body: JSON.stringify({ name, cfg }) }),
+  kunstVorlageTeilen: (id: number, published: boolean) =>
+    req<MusikMixOut>(`/api/media/kunst/${id}/publish?published=${published}`, { method: "POST" }),
+  kunstVorlageGeladen: (id: number) => req<{ ok: boolean }>(`/api/media/kunst/${id}/geladen`, { method: "POST" }),
+  kunstVorlageExportiert: (id: number) => req<{ ok: boolean }>(`/api/media/kunst/${id}/exportiert`, { method: "POST" }),
+  kunstVorlageLoeschen: (id: number) => req<void>(`/api/media/kunst/${id}`, { method: "DELETE" }),
   sessionCarves: (id: number) =>
     req<CarveData>(`/api/sessions/${id}/carves`),
   /** Media-Overlay mit mehreren Fahrern (docs/MEDIA.md Schritt 6): wen man zu diesem Lauf dazuholen kann. */
