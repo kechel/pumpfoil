@@ -157,14 +157,14 @@ def anlaeufe_session(session, gps_roh: list, accel_roh: np.ndarray) -> list[tupl
     """Anlaeufe der ganzen Aufnahme in SESSION-Sekunden, aus der ungeschnittenen Accel-Spur (eigene Achse aus
     timebase.py, auf ein gleichmaessiges Raster gelegt). None ohne brauchbare Beschleunigung."""
     from .. import storage
-    from .timebase import _accel_chunk_counts, build_timebase
+    from .timebase import _accel_chunk_counts, accel_t0, accel_t1, build_timebase
     if accel_roh is None or accel_roh.shape[0] == 0 or not gps_roh:
         return None
     tb = build_timebase(gps_roh, accel_roh, session.accel_scale, session.accel_hz,
                         chunk_counts=_accel_chunk_counts(session.session_uuid),
-                        t0_by_index=storage.load_accel_t0(session.session_uuid),
+                        t0_by_index=accel_t0(session),
                         accel_luecken=storage.accel_luecken(session.session_uuid),
-                        t1_by_index=storage.load_accel_t1(session.session_uuid), uuid=session.session_uuid)
+                        t1_by_index=accel_t1(session), uuid=session.session_uuid)
     if not (tb.has_accel and tb.accel_hz and tb.accel_hz > 0 and tb.t_accel_ms.size):
         return None
     hz = float(tb.accel_hz)

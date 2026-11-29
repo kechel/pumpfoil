@@ -657,7 +657,7 @@ def run_analysis(db: DbSession, session: "models.Session", final: bool = True,
     # Der Ausschluss (excluded_ranges) wird hier bewusst NICHT an die Achse gegeben: er wirkt
     # weiter nur auf die GPS-Punkte (s. unten), damit der Accel das Trim-Fenster lückenlos
     # abdeckt und `index = t * accel_hz` gilt. Das ist die bisherige Semantik.
-    from .timebase import _accel_chunk_counts, build_timebase
+    from .timebase import _accel_chunk_counts, accel_t0, accel_t1, build_timebase, garmin_achse_versatz_ms
 
     ts0, ts1 = session.trim_start_ms, session.trim_end_ms
     lo = ts0 if ts0 is not None else 0
@@ -670,10 +670,10 @@ def run_analysis(db: DbSession, session: "models.Session", final: bool = True,
         _tb = build_timebase(
             gps_samples, accel, session.accel_scale, session.accel_hz,
             chunk_counts=_accel_chunk_counts(session.session_uuid),
-            t0_by_index=storage.load_accel_t0(session.session_uuid),
+            t0_by_index=accel_t0(session),
             trim_start_ms=lo, trim_end_ms=hi, excluded_ranges=None,
             accel_luecken=storage.accel_luecken(session.session_uuid),
-            t1_by_index=storage.load_accel_t1(session.session_uuid),
+            t1_by_index=accel_t1(session),
             uuid=session.session_uuid,
         )
         timebase_source = _tb.source
@@ -922,6 +922,9 @@ def run_analysis(db: DbSession, session: "models.Session", final: bool = True,
         # `time_base` aus dem v2-Block hier daneben (docs/DATA-PIPELINE.md §9.2) — jetzt ist es
         # dieselbe Achse, und dieses Feld belegt es je Session.
         res["metrics"]["accel_axis"] = timebase_source
+        _ga = garmin_achse_versatz_ms(session)
+        if _ga:
+            res["metrics"]["garmin_achse_ms"] = _ga   # Accel-Achse korrigiert (Garmin 1.0.71-1.0.105, timebase.py)
     # Pumpfoil-Klassifikation:
     #  - mit Accel (model): der Pump/On-Foil-Erkennung vertrauen -> Foil-Läufe genügen.
     #  - ohne Accel (gps_only): zusätzlich Speed-Gate (<=30 km/h), da GPS allein unsicherer;

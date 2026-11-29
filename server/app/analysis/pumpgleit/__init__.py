@@ -49,7 +49,7 @@ def laden() -> dict:
 def uhr_daten(s) -> dict | None:
     """Accel auf dem Raster von Stufe 11 (Zuschnitt-Fenster, timebase.py, echte Messwerte) + GPS. Zeiten Session-ms."""
     from ... import storage
-    from ..timebase import _accel_chunk_counts, build_timebase
+    from ..timebase import _accel_chunk_counts, accel_t0, accel_t1, build_timebase
     gps = storage.load_gps(s.session_uuid)
     accel = storage.load_accel(s.session_uuid)
     if accel.shape[0] == 0 or not gps:
@@ -58,10 +58,10 @@ def uhr_daten(s) -> dict | None:
     hi = s.trim_end_ms if s.trim_end_ms is not None else gps[-1][0]
     tb = build_timebase(gps, accel, s.accel_scale, s.accel_hz,
                         chunk_counts=_accel_chunk_counts(s.session_uuid),
-                        t0_by_index=storage.load_accel_t0(s.session_uuid),
+                        t0_by_index=accel_t0(s),
                         trim_start_ms=lo, trim_end_ms=hi, excluded_ranges=None,
                         accel_luecken=storage.accel_luecken(s.session_uuid),
-                        t1_by_index=storage.load_accel_t1(s.session_uuid), uuid=s.session_uuid)
+                        t1_by_index=accel_t1(s), uuid=s.session_uuid)
     if not (tb.has_accel and tb.accel_hz and tb.accel_hz > 0):
         return None
     fs = round(float(tb.accel_hz), 3)

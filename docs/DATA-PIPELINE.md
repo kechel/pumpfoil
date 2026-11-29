@@ -406,6 +406,12 @@ an 51 Fahrten mit Garmin-FIT derselben Fahrt. **Uhr-Fix ab 1.0.106** (29.11.2026
 `System.getTimer()`, Accel-t0 = erste Probe des Pakets (Rueckrufzeit minus Paketlaenge), meta.json `zeit_v` = 2. Der
 Bestand OHNE `zeit_v` ist noch nicht korrigiert — eine Server-Korrektur (−1,45 s) erst nach lesender Regression, weil
 v3/pg-1 auf der versetzten Achse trainiert sind; sie darf nie auf Aufnahmen mit `zeit_v` greifen.
+**Server-Korrektur seit 29.11.2026** (`analysis/timebase.py`: `garmin_achse_versatz_ms`, `accel_t0`/`accel_t1`): Garmin-App
+1.0.71-1.0.105, ohne `zeit_v`, ohne FR55 (B3869), ohne `garmin-*`/`merge-*` -> Accel-Achse fuer die ANALYSE −1450 ms,
+`metrics.garmin_achse_ms`. Rohdaten, Sidecars, Teilen/Zusammenfuehren, Downloads, Lage bleiben roh (nie doppelt).
+Lesende Regression vorher: gegen Garmin-FIT Pumps +2,7 -> +1,6 %, Laufende exakt 58 -> 63 %, Brett-Pumpfehler 17,1 ->
+13,6 %, laufstart-1 mittlerer Fehler 0,97 -> 0,68 s; Bestand Laeufe −1,4 % (meist Laufende ~0,15 s frueher).
+Modelle noch auf der alten Achse trainiert — Neutraining ist ein eigener spaeterer Schritt.
 
 ### 6.1 Wann der Beschleunigungssensor überhaupt benutzt wird
 

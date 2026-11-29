@@ -285,6 +285,73 @@ def build_timebase(
     )
 
 
+# Garmin-App 1.0.71-1.0.105 stempelte Accel-Chunks beim Rueckruf (Paket = vergangene Sekunde) und in ganzen Sekunden:
+# gegen das eigene GPS lag der Accel im Median 1,44 s zu spaet (sd 0,42; 51 Fahrten gegen Garmins FIT derselben Fahrt,
+# 28.11.2026). Ab 1.0.106 stempelt die Uhr richtig (meta.json `zeit_v` = 2). Lesende Regression 29.11.2026 (FIT-Paare,
+# Brett-Wahrheit, Laufstart, 300 Bestands-Sessions): mit −1450 ms ueberall leicht besser -> mit Jans OK eingebaut.
+# NICHT fuer: FR55 (Part B3869, ~3-s-Pakete, nicht gemessen), Garmin-FIT-Importe (`garmin-*`, echte ms-Zeiten),
+# Zusammengefuehrte (`merge-*`, keine App-Version), Aufnahmen mit `zeit_v`. Nur Analyse-Leser nutzen das; Rohdaten,
+# Sidecars, Teilen/Zusammenfuehren und Downloads bleiben unveraendert, damit nie doppelt verschoben wird.
+GARMIN_ACHSE_VERSATZ_MS = -1450
+GARMIN_ACHSE_VON, GARMIN_ACHSE_BIS = (1, 0, 71), (1, 0, 105)
+
+
+def _version(v) -> tuple | None:
+    try:
+        return tuple(int(x) for x in str(v).split(".")[:3])
+    except (ValueError, TypeError):
+        return None
+
+
+def garmin_achse_versatz_ms(session) -> int:
+    """Versatz in ms, um den die Accel-Achse dieser Aufnahme zu verschieben ist (0 = keiner)."""
+    gecacht = getattr(session, "_garmin_achse_ms", None)
+    if gecacht is not None:
+        return gecacht
+    wert = 0
+    try:
+        uuid = session.session_uuid or ""
+        ver = _version(getattr(session, "app_version", None))
+        if (ver and GARMIN_ACHSE_VON <= ver <= GARMIN_ACHSE_BIS and session.device_id is not None
+                and not uuid.startswith(("garmin-", "merge-"))):
+            from sqlalchemy.orm import object_session
+            from .. import models, storage
+            db = object_session(session)
+            dev = db.get(models.DeviceToken, session.device_id) if db is not None else None
+            teil = f"{getattr(session, 'device_model', None) or ''} {getattr(dev, 'part_number', None) or ''}"
+            if dev is not None and dev.platform == "garmin" and "B3869" not in teil:
+                import json as _json
+                try:
+                    meta = _json.loads((storage.session_dir(uuid) / "meta.json").read_text())
+                except (OSError, ValueError):
+                    meta = {}
+                if not (isinstance(meta, dict) and meta.get("zeit_v")):
+                    wert = GARMIN_ACHSE_VERSATZ_MS
+    except Exception:  # noqa: BLE001 - im Zweifel unveraendert
+        wert = 0
+    try:
+        session._garmin_achse_ms = wert
+    except Exception:  # noqa: BLE001
+        pass
+    return wert
+
+
+def accel_t0(session) -> dict[int, int]:
+    """Chunk-Startzeiten fuer die ANALYSE (mit Garmin-Achsenkorrektur, s. oben)."""
+    from .. import storage
+    t0 = storage.load_accel_t0(session.session_uuid)
+    d = garmin_achse_versatz_ms(session) if t0 else 0
+    return {k: v + d for k, v in t0.items()} if d else t0
+
+
+def accel_t1(session) -> dict[int, int]:
+    """Chunk-Enden fuer die ANALYSE, gleich verschoben wie `accel_t0`."""
+    from .. import storage
+    t1 = storage.load_accel_t1(session.session_uuid)
+    d = garmin_achse_versatz_ms(session) if t1 else 0
+    return {k: v + d for k, v in t1.items()} if d else t1
+
+
 def build_timebase_for_session(session, *, gps=None, accel=None) -> TimeBase:
     """Bequemer Weg von einer DB-Session zur Achse: lädt Rohdaten + Chunk-Startzeiten und
     nimmt Trim/Ausschluss aus der Session. Liest nur, schreibt nie."""
@@ -297,11 +364,11 @@ def build_timebase_for_session(session, *, gps=None, accel=None) -> TimeBase:
     return build_timebase(
         gps, accel, session.accel_scale, session.accel_hz,
         chunk_counts=_accel_chunk_counts(uuid),
-        t0_by_index=storage.load_accel_t0(uuid),
+        t0_by_index=accel_t0(session),
         trim_start_ms=session.trim_start_ms, trim_end_ms=session.trim_end_ms,
         excluded_ranges=analyse_ausschluss(session),
         accel_luecken=storage.accel_luecken(uuid),
-        t1_by_index=storage.load_accel_t1(uuid),
+        t1_by_index=accel_t1(session),
         uuid=uuid,
     )
 
