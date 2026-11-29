@@ -52,3 +52,18 @@ def test_t0_t1_verschoben(monkeypatch, tmp_path):
     assert T.accel_t1(s) == {}
     _mit_geraet(monkeypatch, platform="apple")
     assert T.accel_t0(_s("1.0.90")) == {0: 2000, 1: 62000}
+
+
+def test_v3_ersatz_session_bekommt_versatz(monkeypatch, tmp_path):
+    """v3 rechnet auf `merkmale.ganze_aufnahme` (ohne App-Version/Geraet): der Versatz muss von aussen kommen."""
+    from app import storage
+    from app.analysis.v3 import merkmale as M
+    monkeypatch.setattr(storage, "load_accel_t0", lambda u: {0: 2000})
+    monkeypatch.setattr(storage, "load_accel_t1", lambda u: {})
+    ganz = M.ganze_aufnahme({"uuid": "x", "accel_hz": 25})
+    assert T.accel_t0(ganz) == {0: 2000}           # ohne Durchreichen: unkorrigiert
+    ganz._garmin_achse_ms = -1450
+    assert T.accel_t0(ganz) == {0: 550}
+    import inspect
+    from app.analysis.v3 import nachbearbeitung as N
+    assert "ganz._garmin_achse_ms = garmin_achse_versatz_ms(session)" in inspect.getsource(N)

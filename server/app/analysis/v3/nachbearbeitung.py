@@ -394,8 +394,13 @@ def _anwenden(res, session, judge, sens):
     except (ValueError, TypeError, IndexError):
         keep = []
     tief = analyze_session_v2(session, judge_fremdkraft=judge, **TIEF_KW)["segments"]
-    tb = build_timebase_for_session(M.ganze_aufnahme({"uuid": session.session_uuid, "accel_hz": session.accel_hz,
-                                                     "accel_scale": session.accel_scale}))
+    ganz = M.ganze_aufnahme({"uuid": session.session_uuid, "accel_hz": session.accel_hz,
+                             "accel_scale": session.accel_scale})
+    # Garmin-Achsenkorrektur (timebase.py) der ECHTEN Session mitgeben: der Ersatz hat weder App-Version noch Geraet,
+    # sonst rechneten die v3-Laeufe auf der unkorrigierten Achse (29.11.2026, beim ersten Massenlauf bemerkt).
+    from ..timebase import garmin_achse_versatz_ms
+    ganz._garmin_achse_ms = garmin_achse_versatz_ms(session)
+    tb = build_timebase_for_session(ganz)
     out = laeufe(tb, v2, tief, sens, keep)
     if out is None:
         return res
