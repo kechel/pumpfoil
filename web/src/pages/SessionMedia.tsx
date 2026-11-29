@@ -397,7 +397,12 @@ export default function SessionMedia() {
   const kunstQuelle = useMemo(() => ({}), [clip, mehr, kunst, cfg.vor, cfg.tempo, fliessGrad]);   // eslint-disable-line react-hooks/exhaustive-deps
   const malerRef = useRef<{ quelle: object; maler: KunstMaler } | null>(null);
   const nachholRef = useRef(0);
-  useEffect(() => () => { cancelAnimationFrame(nachholRef.current); malerRef.current?.maler.freigeben(); malerRef.current = null; }, []);
+  // Neu anfangen (geaenderte Einstellung, Ruecksprung im Regler) erst nach 0,5 s Ruhe: beim Ziehen eines Reglers
+  // wuerde sonst jede Zwischenstellung eine Simulation von vorn starten. Bis dahin bleibt das alte Bild stehen.
+  const RUHE_MS = 500;
+  const wunschRef = useRef<{ quelle: object; tv: number; seit: number } | null>(null);
+  const ruheRef = useRef(0);
+  useEffect(() => () => { cancelAnimationFrame(nachholRef.current); clearTimeout(ruheRef.current); malerRef.current?.maler.freigeben(); malerRef.current = null; }, []);
   const zeichneVorschau = () => {
     const c = canvasRef.current;
     if (!c || !clip) return;
@@ -408,7 +413,24 @@ export default function SessionMedia() {
     if (!ctx) return;
     if (reiter === "kunst") {
       let m = malerRef.current;
-      if (!m || m.quelle !== kunstQuelle || m.maler.W !== vw || m.maler.H !== vh) {
+      const neu = !m || m.quelle !== kunstQuelle || m.maler.W !== vw || m.maler.H !== vh;
+      const zurueck = !!m && !spielt && tvRef.current < m.maler.t - 1e-9;
+      if (m && (neu || zurueck)) {
+        const w0 = wunschRef.current;
+        if (!w0 || w0.quelle !== kunstQuelle || (zurueck && w0.tv !== tvRef.current)) wunschRef.current = { quelle: kunstQuelle, tv: tvRef.current, seit: performance.now() };
+        const rest = RUHE_MS - (performance.now() - wunschRef.current!.seit);
+        if (rest > 0) {
+          if (spielt && !zurueck) m.maler.bis(tvRef.current, 12);   // beim Abspielen malt der alte Maler weiter
+          m.maler.blit(ctx);
+          clearTimeout(ruheRef.current);
+          ruheRef.current = window.setTimeout(() => zeichneVorschau(), rest + 5);
+          if (reglerRef.current) reglerRef.current.value = String(tvRef.current);
+          if (zeitRef.current) zeitRef.current.textContent = `${tvRef.current.toFixed(1)} / ${dauer.toFixed(1)} s`;
+          return;
+        }
+      }
+      wunschRef.current = null;
+      if (neu || !m) {
         m?.maler.freigeben();
         m = { quelle: kunstQuelle, maler: new KunstMaler(clip, mehr, kunst, { vor: cfg.vor, tempo: cfg.tempo }, vw, vh, fliessGrad) };
         malerRef.current = m;
