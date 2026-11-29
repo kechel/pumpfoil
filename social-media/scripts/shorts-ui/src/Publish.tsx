@@ -331,6 +331,24 @@ function PublishCard({ exp, up, ytReady, ttReady, refresh, slot }: {
     setTtBusy(false);
   }, [exp.name, refresh, pollProgress]);
 
+  // Wird das Video auf YouTube geloescht, bleibt seine video_id hier stehen —
+  // dann zeigt die Karte "YT geplant" und der Upload-Knopf ist weg, obwohl es
+  // nichts mehr gibt (Jan, 29.11.2026). Das raeumt NUR den Eintrag im Studio
+  // weg; auf YouTube wird nichts angefasst. Die Captions der anderen
+  // Plattformen bleiben stehen, der Server loescht nur den youtube-Schluessel.
+  const ytVergessen = useCallback(async () => {
+    if (!confirm(`YouTube-Eintrag fuer "${exp.name}" im Studio zuruecksetzen?\n\n`
+                 + "Das Video auf YouTube wird dabei NICHT geloescht — nur der Vermerk hier, "
+                 + "damit der Upload-Knopf wieder erscheint.")) return;
+    try {
+      await api.post("/api/upload/manual",
+                     { name: exp.name, platform: "youtube", status: "" });
+      refresh();
+    } catch (e) {
+      setMsg(String(e));
+    }
+  }, [exp.name, refresh]);
+
   const uploadYt = useCallback(async () => {
     if (!when) {
       setMsg("Bitte erst den Veröffentlichungszeitpunkt setzen.");
@@ -406,6 +424,7 @@ function PublishCard({ exp, up, ytReady, ttReady, refresh, slot }: {
             />
           </label>
           {yt?.video_id ? (
+            <>
             <a
               className="btn"
               href={`https://studio.youtube.com/video/${yt.video_id}/edit`}
@@ -415,6 +434,14 @@ function PublishCard({ exp, up, ytReady, ttReady, refresh, slot }: {
               ✅ YT geplant
               {yt.publish_at ? ` (${new Date(yt.publish_at).toLocaleString("de-DE")})` : ""} — im Studio öffnen
             </a>
+            <button
+              className="btn"
+              title="Vermerk im Studio zurücksetzen (z. B. wenn das Video auf YouTube gelöscht wurde) — das Video selbst bleibt unberührt"
+              onClick={() => void ytVergessen()}
+            >
+              <Icon name="trash" size={13} />
+            </button>
+            </>
           ) : (
             <button
               className="btn primary"
