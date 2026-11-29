@@ -173,6 +173,10 @@ class SessionStartIn(BaseModel):
     # Die Uhr hat eigene Bloecke absichtlich weggelassen bzw. ausgeduennt (Datenwege, devices._datenwege): die volle
     # Aufnahme kommt als FIT ueber Garmin Connect, und die wird dann zur Datenquelle dieser Fahrt (api/garmin.py).
     duenn: bool = False
+    # Fassung der Zeitachse (Garmin ab 1.0.106): 2 = ms ueber System.getTimer(), Accel-t0 = erste Probe des Pakets.
+    # Fehlt = Garmin bis 1.0.105: GPS/Accel in ganzen Sekunden, Accel-t0 = Rueckrufzeit, also ~1,5 s zu spaet gegen
+    # das GPS (Messung 28.11.2026, docs/DATA-PIPELINE.md). Eine spaetere Bestandskorrektur darf nur ohne `zeit_v` greifen.
+    zeit_v: int | None = Field(default=None, ge=1, le=99)
 
 
 class SessionStartOut(BaseModel):

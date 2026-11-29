@@ -94,7 +94,7 @@ class SessionRecorder {
     // Chunk-Index -> Ende in ms (t1_ms, Ankunft des letzten Pakets; der Server erkennt daran die Luecken),
     // Zaehler fuers Ausduennen 25 -> 10 Hz (s. onAccel),
     // System.getTimer() der letzten Position (12), seit wann GPS schlecht ist (13, 0 = gut) — s. gpsPoor()]
-    hidden var _gZ = [[], [], 0, 0, 0, 0, true, false, [], 0, {}, 0, 0, 0];
+    hidden var _gZ = [[], [], 0, 0, 0, 0, true, false, [], 0, {}, 0, 0, 0, 0];
 
     // Live-Stats
     hidden var _speedRing as Lang.Array<Lang.Float or Null> = new [SPEED_AVG_SAMPLES];
@@ -1369,7 +1369,7 @@ class SessionRecorder {
         _gpsChunkIndex = 0;
         _gpsBuf = [];
         var gsp = Storage.getValue("gps_sparen");
-        _gZ = [[], [], 0, 0, 0, 0, (gsp instanceof Lang.Boolean) && gsp, false, [], 0, {}, 0, 0, 0];
+        _gZ = [[], [], 0, 0, 0, 0, (gsp instanceof Lang.Boolean) && gsp, false, [], 0, {}, 0, 0, 0, System.getTimer()];
         Wege.beiStart();
         _registerSession();
         _saveState(false);
@@ -1463,7 +1463,8 @@ class SessionRecorder {
         // Session an (#14076).
         var gsp = Storage.getValue("gps_sparen");
         // Zeit der letzten Position (12) mitnehmen: GPS laeuft seit App-Start, sie gilt weiter.
-        _gZ = [[], [], 0, 0, 0, 0, (gsp instanceof Lang.Boolean) && gsp, false, [], 0, {}, 0, _gZ[12], 0];
+        // (14) System.getTimer() beim Start = Nullpunkt der ms-Zeitachse (s. _elapsedMs).
+        _gZ = [[], [], 0, 0, 0, 0, (gsp instanceof Lang.Boolean) && gsp, false, [], 0, {}, 0, _gZ[12], 0, System.getTimer()];
         // _hasGpsFix NICHT zurücksetzen: GPS läuft seit App-Start vorgewärmt weiter. Ob er noch
         // FRISCH ist, sagt hasGpsFix() (s. gpsPoor) — sonst „GPS suchen" mitten in der Aufnahme.
         _syncTickCounter = 0;
@@ -2470,6 +2471,12 @@ class SessionRecorder {
             // Speicher-Sparen: ausserhalb eines Abschnitts nur in den Vorlauf-Ring (s. _gpsPunkt). Dafuer
             // kurz in einen eigenen ByteArray schreiben — _appendI16 schreibt immer in _accelBuf.
             var n = 0;
+            // Startzeit des ERSTEN Samples: der Rueckruf kommt erst, wenn die Proben der ganzen Periode da sind (SDK),
+            // das Paket beginnt also `roh` Sensor-Takte (immer ACCEL_HZ, auch bei 10 Hz) vor jetzt. Bis 1.0.105 galt
+            // die Rueckrufzeit (FR55 mit ~3-s-Paketen: 3 s zu spaet). Inline statt Helfer: Member-Grenze 253.
+            var jetzt = _elapsedMs();
+            var t0p = jetzt - (roh * 1000) / ACCEL_HZ;
+            if (t0p < 0) { t0p = 0; }
             // Ohne brauchbares GPS NICHT in den Ring, sondern speichern (s. _gpsPunkt, Meldung 25.10.2026).
             if (z[6] && z[2] == 0 && z[5] == 0 && !gpsPoor()) {
                 // GPS wieder gut, aber kein Abschnitt: den beim schlechten GPS angefangenen Chunk
@@ -2496,8 +2503,7 @@ class SessionRecorder {
                     n++;
                 }
                 var ring = z[8];
-                var jetzt = _elapsedMs();
-                ring.add([jetzt, _accelBuf, n]);
+                ring.add([t0p, _accelBuf, n]);
                 // 33 SEKUNDEN, nicht 33 Pakete: die FR55 liefert ein Paket nur alle ~3 s — mit einer
                 // Paketzahl wurden daraus ~96 s Vorlauf (#14075, 09.10.2026). Deckel 40 fuer den RAM.
                 var weg = 0;
@@ -2518,7 +2524,7 @@ class SessionRecorder {
                 }
                 z[8] = [];
             }
-            if (_accelCount == 0 && roh > 0) { _accelBufT0 = _elapsedMs(); }
+            if (_accelCount == 0 && roh > 0) { _accelBufT0 = t0p; }
             for (var i = 0; i < roh; i++) {
                 if (teil) {
                     var c2 = z[11]; z[11] = c2 + 1;
@@ -2863,7 +2869,8 @@ class SessionRecorder {
             "gps_hz" => 1,
             "accel_hz" => _accelHz,
             "accel_scale" => ACCEL_SCALE,
-            "foil_id" => sessionFoilId
+            "foil_id" => sessionFoilId,
+            "zeit_v" => 2   // ms-Zeitachse, Accel-t0 = erste Probe (s. _elapsedMs); fehlt = Sekunden, t0 ~1,5 s spaet
         };
         Sport.meta(m);   // + "sport_class" (nur VOLL-Build mit Sportart-Wahl, Sport.mc)
         Wege.meta(m);    // + "duenn", wenn eigene Bloecke absichtlich fehlen (Garmin-FIT wird Datenquelle)
@@ -2872,8 +2879,13 @@ class SessionRecorder {
 
     function _elapsedMs() {
         // Pausendauer abziehen -> GPS/Accel-Zeitbasis bleibt lückenlos (Server sieht keine Lücke).
-        return (Time.now().value() - _startedAt.value()) * 1000 - _pausedMs;
+        // In ms ueber System.getTimer() (Nullpunkt _gZ[14] beim Start). Bis 1.0.105 aus Time.now() in GANZEN
+        // Sekunden: GPS und Accel sekundengenau, der Accel dazu ~1,5 s zu spaet gegen das GPS (Messung 28.11.2026
+        // gegen Garmins FIT derselben Fahrt, docs/DATA-PIPELINE.md). Differenz statt Absolutwert: der Timer-
+        // Ueberlauf hebt sich auf. Meta `zeit_v` = 2 sagt dem Server, dass diese Achse stimmt.
+        return (System.getTimer() - _gZ[14]) - _pausedMs;
     }
+
 
     // Einfache UUID aus Zeit + Zufall (für Idempotenz/Resume ausreichend).
     function _genUuid() {

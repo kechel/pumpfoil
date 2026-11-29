@@ -401,7 +401,11 @@ Geeicht an der Beschleunigung (Ende der Handgelenk-Ruhe vor dem Lauf, ~500 Sessi
 im Median 3 s / 9 m zu spaet, die Regel trifft im Median auf 1 s. Nicht bei Wind/Paddeln/Handy am Brett. Die
 Laufzahl aendert sich nie. Der Anlauf zaehlt nicht als Gleitphase (`laufstart_s` je Lauf). Bestand am 28.11. neu
 gerechnet (9322 Sessions, Sicherung manuell-20261128-laufstart). Bekannt: die Accel-Achse der Garmin-App (ab 1.0.71)
-liegt ~1-1,5 s zu spaet (Stempel beim Rueckruf, ganze Sekunden) — offen, s. Memory laufstart-accel-eichung.
+liegt ~1-1,5 s zu spaet (Stempel beim Rueckruf, ganze Sekunden): gegen das eigene GPS Median +1,44 s (sd 0,42), gemessen
+an 51 Fahrten mit Garmin-FIT derselben Fahrt. **Uhr-Fix ab 1.0.106** (29.11.2026): `_elapsedMs()` in ms ueber
+`System.getTimer()`, Accel-t0 = erste Probe des Pakets (Rueckrufzeit minus Paketlaenge), meta.json `zeit_v` = 2. Der
+Bestand OHNE `zeit_v` ist noch nicht korrigiert — eine Server-Korrektur (−1,45 s) erst nach lesender Regression, weil
+v3/pg-1 auf der versetzten Achse trainiert sind; sie darf nie auf Aufnahmen mit `zeit_v` greifen.
 
 ### 6.1 Wann der Beschleunigungssensor überhaupt benutzt wird
 

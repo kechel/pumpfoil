@@ -210,6 +210,7 @@ def start_session(
             # Nur wenn gesetzt — die meta.json aller anderen Uhren bleibt Byte fuer Byte wie bisher.
             **({"accel_luecken": True} if body.accel_luecken else {}),
             **({"duenn": True} if body.duenn else {}),
+            **({"zeit_v": body.zeit_v} if body.zeit_v else {}),
         },
     )
     _altlasten_abschliessen(db, device, s, background)

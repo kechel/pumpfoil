@@ -172,3 +172,18 @@ def test_speicherbudget_median_statt_minimum(client):
         assert _storage_budget_kb(db, geraete[3]) == 178
     finally:
         db.rollback(); db.close()
+
+
+def test_ingest_zeit_v_landet_in_meta(client):
+    """Garmin ab 1.0.106 meldet `zeit_v` = 2 (ms-Zeitachse, Accel-t0 = erste Probe); alte Uhren ohne Schluessel."""
+    from app import storage
+
+    dev = _geraet(client, "zeitv@example.com")
+    r = client.post("/api/ingest/session", headers=dev, json={
+        "session_uuid": "zeitv-neu", "started_at": "2026-11-29T09:00:00Z", "zeit_v": 2})
+    assert r.status_code == 200, r.text
+    assert json.loads((storage.session_dir("zeitv-neu") / "meta.json").read_text())["zeit_v"] == 2
+    r = client.post("/api/ingest/session", headers=dev, json={
+        "session_uuid": "zeitv-alt", "started_at": "2026-11-29T10:00:00Z"})
+    assert r.status_code == 200, r.text
+    assert "zeit_v" not in json.loads((storage.session_dir("zeitv-alt") / "meta.json").read_text())
