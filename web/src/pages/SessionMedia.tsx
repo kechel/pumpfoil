@@ -775,7 +775,7 @@ export default function SessionMedia() {
                 fahrer={fahrer} setFahrer={setFahrer} sessions={Object.fromEntries(Object.entries(mitDaten).map(([k, v]) => [k, v.session]))}
                 modus={modus} setModus={setModus} echtzeitGesperrt={echtzeitGesperrt}
                 sprintKz={mitSprintKz} sprintWahl={sprintAktiv} setSprintWahl={setSprintWahl}
-                drehen={drehen} setDrehen={setDrehen} hinweis={mitHinweis} />
+                drehen={drehen} setDrehen={setDrehen} hinweis={mitHinweis} ohneKaesten={reiter === "kunst"} />
             </Card>
             )}
 

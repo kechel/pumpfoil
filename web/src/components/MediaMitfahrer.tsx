@@ -199,7 +199,7 @@ function Wahl({ sessionId, sessionStart, sessionSport, schonDa, merk, onWahl, on
 
 /** Abschnitt in der Video-Kachel: Fahrerliste, Modus, Knopf „+ Fahrer". */
 export function MediaMitfahrer({ sessionId, sessionStart, sessionSport, hauptName, hauptAnzeige, setHauptAnzeige, fahrer, setFahrer, sessions,
-  modus, setModus, echtzeitGesperrt, sprintKz, sprintWahl, setSprintWahl, drehen, setDrehen, hinweis }: {
+  modus, setModus, echtzeitGesperrt, sprintKz, sprintWahl, setSprintWahl, drehen, setDrehen, hinweis, ohneKaesten = false }: {
   sessionId: number; sessionStart: string | null; sessionSport: string | null; hauptName: string;
   hauptAnzeige: Anzeige; setHauptAnzeige: (a: Anzeige) => void;
   fahrer: Mitfahrer[]; setFahrer: (f: Mitfahrer[]) => void;
@@ -208,6 +208,8 @@ export function MediaMitfahrer({ sessionId, sessionStart, sessionSport, hauptNam
   sprintKz: string[]; sprintWahl: string | null; setSprintWahl: (k: string) => void;
   drehen: boolean; setDrehen: (d: boolean) => void;
   hinweis: string | null;
+  /** Reiter „Kunst“: keine Fahrer-Kaesten und keine Spurfarbe im Bild — deren Knoepfe ausblenden (Jan 29.11.2026). */
+  ohneKaesten?: boolean;
 }) {
   const t = useT();
   const [offen, setOffen] = useState(false);
@@ -279,7 +281,7 @@ export function MediaMitfahrer({ sessionId, sessionStart, sessionSport, hauptNam
           )}
           {hinweis && <p className="text-xs text-amber-700 dark:text-amber-300">{hinweis}</p>}
           {/* Datenfelder einmal fuer alle Fahrer (Jan 25.11.2026: nicht je Fahrer wiederholen). */}
-          <FeldKnoepfe a={hauptAnzeige} set={(a) => { setHauptAnzeige(a); setFahrer(fahrer.map((f) => ({ ...f, anzeige: a }))); }} />
+          {!ohneKaesten && <FeldKnoepfe a={hauptAnzeige} set={(a) => { setHauptAnzeige(a); setFahrer(fahrer.map((f) => ({ ...f, anzeige: a }))); }} />}
           <ul className="space-y-2">
             <li className="flex items-center gap-2 rounded-lg bg-slate-800/50 p-2 text-sm"><Punkt nr={1} /><span className="font-semibold">{hauptName}</span></li>
             {fahrer.map((f, i) => {
