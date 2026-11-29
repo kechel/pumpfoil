@@ -51,6 +51,31 @@ Carves: Richtung L/R, Grad zaehlen mit, danach Zaehler.
 - Export: Ton im Video (Opus/WebM, AAC/MP4) und einzeln als WAV. Offline-Rendern, falls superdough es hergibt (offen),
   sonst Echtzeit-Mitschnitt.
 
+## Teil C — Kunst (dritter Reiter, gebaut 29.11.2026)
+
+Idee Jan 28.11. (docs/TODO.md, Inbox): die Fahrer sind Pinsel, die Spur malt auf eine Leinwand, die stehen bleibt.
+Code: `web/src/lib/media/kunst.ts` (`KunstMaler`), Einstellungen `web/src/components/MediaKunst.tsx`, geraeteweit in
+localStorage `pumpfoil_media_kunst`. Lauf, Tempo, Ausschnitt, Format und weitere Fahrer kommen aus der Video-Karte
+(gleicher Clip, gleiche Zeitleiste); Musik aus Reiter 2 laeuft mit und kommt mit ins Video.
+
+- **Deterministisch:** feste Schritte (1/60 Video-Sekunde), eigener Zufall aus `seed` („Neuer Zufall"). Vorschau
+  (halbe Aufloesung), Video und Endbild rechnen dasselbe Bild; alle Masse relativ zu min(W,H)/1080. Rueckwaerts im
+  Regler = von vorn malen. Kein `shadowBlur` und kein `ctx.filter`: in Software-Canvas kostete Neon damit 15 s je
+  Bild, mit gestaffelten Strichen 15 ms (gemessen headless, 44-s-Lauf).
+- **Pinsel aus den Daten:** Farbe aus Tempo/Puls/Pumpfrequenz (Skalen aus `trackColors`) oder je Fahrer; Breite aus
+  dem Tempo; jeder Pump (`clip.pumpPos`) ein Klecks; Carves spritzen zur Kurvenaussenseite (Menge nach g); Puls laesst
+  die Breite pulsieren.
+- **Farbe:** Deckkraft, Waessrig (Ausbluten in vier Stufen), Tropfen (Menge), Laeuft schnell (Zaehigkeit), Trocken nach
+  (s), Verblasst, Laufrichtung unten/oben/links/rechts/aus.
+- **Stile** setzen Startwerte: Aquarell (multipliziert, wird dunkler), Oel (Relief), Neon (addiert, auf Schwarz),
+  Tusche (schwarz-weiss), Punkte, Spray. **Grund:** Papier, Leinwand (Textur-Kachel), Weiss, Schwarz. **Form:** normal,
+  gespiegelt, Kaleidoskop 4/6 (beim Zusammensetzen, die Simulation bleibt gleich).
+- **Ausgabe:** Video vom Entstehen (gleicher Export, immer deckend), Endbild als PNG in Bildschirm- oder
+  Druckaufloesung (bis 4x, gedeckelt auf 16 Mio. Pixel wegen iOS Safari; 9:16/1080p -> 2916x5184).
+- **Offen (nicht gebaut):** Andruck je Pump (Server muesste die Staerke aus dem Roh-Accel liefern), Musik steuert den
+  Pinsel, Wind/Wellen, alle Laeufe einer Saison zu einem Bild, Pixel/8-bit, blasse Karte als Grund, Einreichung
+  fuers GPS-Kunst-Event.
+
 ## Reihenfolge und Stand
 
 1. **Media-MVP** — Knopf, Ansicht, Elemente inkl. Sprints/Carves, Anker, Formate, Export. *Gebaut 24.11.2026, live

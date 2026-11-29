@@ -16,7 +16,9 @@ import {
   ANKER, CFG_DEFAULT, CFG_EVENT, EL_KEYS, type Anker, type ElKey, type EventOverlay, type Format, type MediaCfg, type Texte,
   masse, sprintName, videoDauer, zeichne,
 } from "../lib/media/zeichnen";
-import { MAX_SEKUNDEN, alphaMoeglich, erzeugeVideo, webCodecsDa } from "../lib/media/export";
+import { MAX_SEKUNDEN, alphaMoeglich, erzeugeVideo, webCodecsDa, type EigenesBild } from "../lib/media/export";
+import { KUNST_DEFAULT, KunstMaler, type KunstCfg } from "../lib/media/kunst";
+import { MediaKunst } from "../components/MediaKunst";
 import { FXS, MUSIK_DEFAULT, strudelCode, strudelLink, verfuegbar, type MusikCfg } from "../lib/media/musik";
 import { MediaStimmen } from "../components/MediaStimmen";
 import { MediaMixe } from "../components/MediaMixe";
@@ -67,12 +69,27 @@ function ladeMusik(): MusikCfg {
   return MUSIK_DEFAULT;
 }
 
+// Reiter „Kunst" (29.11.2026): Einstellungen geraeteweit, wie Darstellung und Musik.
+const LS_KUNST = "pumpfoil_media_kunst";
+function ladeKunst(): KunstCfg {
+  try {
+    const roh = JSON.parse(localStorage.getItem(LS_KUNST) ?? "null");
+    if (roh && typeof roh === "object") return { ...KUNST_DEFAULT, ...roh };
+  } catch { /* egal */ }
+  return KUNST_DEFAULT;
+}
+type Reiter = "video" | "musik" | "kunst";
+/** Druckbild: so gross wie moeglich, aber unter der Canvas-Grenze von iOS Safari (16,7 Mio. Pixel). */
+function druckFaktor(w: number, h: number): number {
+  return Math.max(1, Math.min(4, Math.floor(Math.sqrt(16e6 / (w * h)) * 10) / 10));
+}
+
 // Je Session gemerkt (Jan 25.11.2026): Lauf, weitere Fahrer, Modus … — ueberlebt Reload und PWA-Update.
 // Darstellung (cfg) und Musik gelten fuer alle Sessions und liegen in den Schluesseln oben.
 const LS_SITZUNG = "pumpfoil_media_sitzung";
 const SITZUNG_MAX = 30;
 interface SitzungsStand {
-  lauf: number | "alle"; reiter: "video" | "musik"; fahrer: Mitfahrer[]; modus: Modus;
+  lauf: number | "alle"; reiter: Reiter; fahrer: Mitfahrer[]; modus: Modus;
   sprintWahl: string | null; drehen: boolean; hauptAnzeige: Anzeige; t: number;
 }
 function alleStaende(): Record<string, SitzungsStand> {
@@ -179,7 +196,9 @@ export default function SessionMedia() {
   const [lauf, setLauf] = useState<number | "alle">(gemerkt.lauf ?? "alle");
   const [alphaOk, setAlphaOk] = useState<boolean | null>(null);
   // Rechte Spalte: Video- oder Musik-Einstellungen (Jan 24.11.2026); der Export darunter gilt fuer beides.
-  const [reiter, setReiter] = useState<"video" | "musik">(gemerkt.reiter === "musik" ? "musik" : "video");
+  const [reiter, setReiter] = useState<Reiter>(gemerkt.reiter === "musik" || gemerkt.reiter === "kunst" ? gemerkt.reiter : "video");
+  const [kunst, setKunst] = useState<KunstCfg>(ladeKunst);
+  useEffect(() => { try { localStorage.setItem(LS_KUNST, JSON.stringify(kunst)); } catch { /* egal */ } }, [kunst]);
   const [musik, setMusik] = useState<MusikCfg>(ladeMusik);
   const [musikFehler, setMusikFehler] = useState<string | null>(null);
   const [musikLaedt, setMusikLaedt] = useState(false);
@@ -336,7 +355,8 @@ export default function SessionMedia() {
       fahrer: fahrerMap, ...evSchalter,
     };
   }, [evDaten, evTafel, session, fahrer, mehr, evSchalter, evBilder, t, lang]);
-  const dauer = clip ? videoDauer(clip, cfg, evOverlay) : 0;
+  // Kunst: ohne Endtafel des Events (das Bild ist das Ende).
+  const dauer = clip ? videoDauer(clip, cfg, reiter === "kunst" ? null : evOverlay) : 0;
   const zuLang = dauer > MAX_SEKUNDEN;
   // Ein Strudel-Code fuer Vorschau, Export und den Link nach strudel.cc.
   const code = useMemo(
@@ -359,6 +379,9 @@ export default function SessionMedia() {
   const [spielt, setSpielt] = useState(false);
   const spielKnopfRef = useRef<HTMLButtonElement>(null);
 
+  // Kunst-Maler der Vorschau: malt fortlaufend weiter, neu bei geaenderten Einstellungen/Daten (Schluessel-Objekt).
+  const kunstQuelle = useMemo(() => ({}), [clip, mehr, kunst, cfg.vor, cfg.tempo]);   // eslint-disable-line react-hooks/exhaustive-deps
+  const malerRef = useRef<{ quelle: object; maler: KunstMaler } | null>(null);
   const zeichneVorschau = () => {
     const c = canvasRef.current;
     if (!c || !clip) return;
@@ -367,7 +390,15 @@ export default function SessionMedia() {
     if (c.width !== vw || c.height !== vh) { c.width = vw; c.height = vh; }
     const ctx = c.getContext("2d");
     if (!ctx) return;
-    zeichne(ctx, clip, cfg, tvRef.current, tx, cfg.hintergrund === "alpha" ? "alpha" : cfg.hintergrund, mehr, evOverlay);
+    if (reiter === "kunst") {
+      let m = malerRef.current;
+      if (!m || m.quelle !== kunstQuelle || m.maler.W !== vw || m.maler.H !== vh) {
+        m = { quelle: kunstQuelle, maler: new KunstMaler(clip, mehr, kunst, { vor: cfg.vor, tempo: cfg.tempo }, vw, vh) };
+        malerRef.current = m;
+      }
+      m.maler.bis(tvRef.current);
+      m.maler.blit(ctx);
+    } else zeichne(ctx, clip, cfg, tvRef.current, tx, cfg.hintergrund === "alpha" ? "alpha" : cfg.hintergrund, mehr, evOverlay);
     if (reglerRef.current) reglerRef.current.value = String(tvRef.current);
     if (zeitRef.current) zeitRef.current.textContent = `${tvRef.current.toFixed(1)} / ${dauer.toFixed(1)} s`;
   };
@@ -434,7 +465,7 @@ export default function SessionMedia() {
     };
     raf = requestAnimationFrame(schritt);
     return () => cancelAnimationFrame(raf);
-  }, [spielt, clip, cfg, dauer, code, mehr, evOverlay]);   // eslint-disable-line react-hooks/exhaustive-deps
+  }, [spielt, clip, cfg, dauer, code, mehr, evOverlay, reiter, kunstQuelle]);   // eslint-disable-line react-hooks/exhaustive-deps
 
   // --- Export ---
   const [fortschritt, setFortschritt] = useState<number | null>(null);
@@ -455,7 +486,8 @@ export default function SessionMedia() {
     const ab = new AbortController();
     abbruchRef.current = ab;
     setFortschritt(0);
-    const teil = (evP && evTafel ? `event${evP.id}-${evTafel.kennzahl.replace(/_/g, "")}-` : "") + (lauf === "alle" ? "alle" : `lauf${lauf + 1}`);
+    const istKunst = reiter === "kunst";
+    const teil = (istKunst ? "kunst-" : "") + (evP && evTafel && !istKunst ? `event${evP.id}-${evTafel.kennzahl.replace(/_/g, "")}-` : "") + (lauf === "alle" ? "alle" : `lauf${lauf + 1}`);
     // Zeitstempel des Exports vorn (Jan 24.11.2026: „202611241047-pumpfoil-21673-lauf2-9x16.webm") — sortiert sich im
     // Download-Ordner von selbst, mehrere Exporte desselben Laufs ueberschreiben sich nicht.
     const j = new Date(), zz = (n: number) => String(n).padStart(2, "0");
@@ -470,7 +502,13 @@ export default function SessionMedia() {
         setWav({ url: URL.createObjectURL(w), name: `${stempel}-pumpfoil-${id}-${teil}-${musik.vorlage}.wav`, mb: w.size / 1e6 });
       }
       setPhase("video");
-      const r = await erzeugeVideo(clip, cfg, tx, setFortschritt, ab.signal, ton, mehr, evOverlay);
+      let eigen: EigenesBild | null = null;
+      if (istKunst) {
+        const m = new KunstMaler(clip, mehr, kunst, { vor: cfg.vor, tempo: cfg.tempo }, w, h);
+        eigen = { dauer, zeichne: (ctx, tv) => { m.bis(tv); m.blit(ctx); } };
+      }
+      const r = await erzeugeVideo(clip, istKunst ? { ...cfg, hintergrund: "schwarz" } : cfg, tx, setFortschritt, ab.signal, ton, mehr,
+        istKunst ? null : evOverlay, eigen);
       // Export-Zaehler des geteilten Mixes, auf dem die Musik beruht (zaehlt der Server nur bei fremden Mixen).
       if (ton && musik.basisMix) api.mixExportiert(musik.basisMix).catch(() => {});
       setErgebnis({ url: URL.createObjectURL(r.blob), name: `${stempel}-pumpfoil-${id}-${teil}-${cfg.format.replace(":", "x")}.${r.endung}`, mb: r.blob.size / 1e6 });
@@ -480,6 +518,41 @@ export default function SessionMedia() {
       setFortschritt(null);
       setPhase(null);
       abbruchRef.current = null;
+    }
+  };
+
+  // Kunst: Endbild als PNG (Bildschirm oder Druck in hoeherer Aufloesung), in Stuecken gerechnet, damit die Seite lebt.
+  const [png, setPng] = useState<{ url: string; name: string; mb: number; w: number; h: number } | null>(null);
+  const [pngAnteil, setPngAnteil] = useState<number | null>(null);
+  useEffect(() => () => { if (png) URL.revokeObjectURL(png.url); }, [png]);
+  const bildSpeichern = async (faktor: number) => {
+    if (!clip || pngAnteil != null) return;
+    setSpielt(false);
+    setExportFehler(null);
+    if (png) { URL.revokeObjectURL(png.url); setPng(null); }
+    const bw = Math.round(w * faktor), bh = Math.round(h * faktor);
+    setPngAnteil(0);
+    try {
+      const m = new KunstMaler(clip, mehr, kunst, { vor: cfg.vor, tempo: cfg.tempo }, bw, bh);
+      for (let tv = 0; tv < dauer; tv += 1) {
+        m.bis(tv);
+        setPngAnteil(tv / dauer);
+        await new Promise((r) => setTimeout(r, 0));
+      }
+      m.bis(dauer);
+      const c = document.createElement("canvas");
+      c.width = bw; c.height = bh;
+      m.blit(c.getContext("2d")!);
+      const blob = await new Promise<Blob | null>((r) => c.toBlob(r, "image/png"));
+      if (!blob) throw new Error("PNG");
+      const j = new Date(), zz = (n: number) => String(n).padStart(2, "0");
+      const stempel = `${j.getFullYear()}${zz(j.getMonth() + 1)}${zz(j.getDate())}${zz(j.getHours())}${zz(j.getMinutes())}`;
+      const teil = lauf === "alle" ? "alle" : `lauf${lauf + 1}`;
+      setPng({ url: URL.createObjectURL(blob), name: `${stempel}-pumpfoil-${id}-kunst-${teil}-${bw}x${bh}.png`, mb: blob.size / 1e6, w: bw, h: bh });
+    } catch (e: any) {
+      setExportFehler(String(e?.message ?? e));
+    } finally {
+      setPngAnteil(null);
     }
   };
 
@@ -558,7 +631,7 @@ export default function SessionMedia() {
                 style={{
                   aspectRatio: `${w} / ${h}`,
                   // Schachbrett = durchsichtig (nur in der Vorschau; die Datei bleibt leer bzw. schwarz/gruen)
-                  background: cfg.hintergrund === "alpha"
+                  background: cfg.hintergrund === "alpha" && reiter !== "kunst"
                     ? "repeating-conic-gradient(#475569 0% 25%, #334155 0% 50%) 50% / 24px 24px" : undefined,
                 }} />
             </div>
@@ -599,14 +672,14 @@ export default function SessionMedia() {
           {/* Einstellungen: Reiter Video | Musik, darunter der gemeinsame Export */}
           <div className="space-y-4">
             <div className="flex gap-1 rounded-xl bg-slate-800 p-1" role="tablist">
-              {(["video", "musik"] as const).map((r) => (
+              {(["video", "musik", "kunst"] as const).map((r) => (
                 <button key={r} role="tab" aria-selected={reiter === r} onClick={() => setReiter(r)}
                   className={`flex-1 rounded-lg px-3 py-1.5 text-sm font-semibold ${reiter === r ? "bg-brand-500 text-slate-950" : "text-slate-300 hover:bg-slate-700"}`}>
-                  {t(r === "video" ? "media.tab.video" : "media.tab.music")}{r === "musik" && musik.an ? " ●" : ""}
+                  {t(r === "video" ? "media.tab.video" : r === "musik" ? "media.tab.music" : "media.tab.art")}{r === "musik" && musik.an ? " ●" : ""}
                 </button>
               ))}
             </div>
-            {reiter === "video" && <>
+            {reiter !== "musik" && (
             <Card className="space-y-3 p-4">
               <h3 className="font-semibold">{t("media.video")}</h3>
               <label className="block text-sm text-slate-300">{t("media.run")}
@@ -688,6 +761,18 @@ export default function SessionMedia() {
                 sprintKz={mitSprintKz} sprintWahl={sprintAktiv} setSprintWahl={setSprintWahl}
                 drehen={drehen} setDrehen={setDrehen} hinweis={mitHinweis} />
             </Card>
+            )}
+
+            {reiter === "kunst" && (
+              <Card className="space-y-4 p-4">
+                <h3 className="font-semibold">{t("media.art.title")}</h3>
+                <p className="text-xs text-slate-400">{t("media.art.hint")}</p>
+                <MediaKunst kunst={kunst} setKunst={setKunst} hatPuls={clip.hatPuls} hatPumps={clip.hatPumps}
+                  hatCarves={clip.carves.length > 0 || !!mehr?.mit.some((m) => m.clip.carves.length > 0)} mehrere={!!mehr?.mit.length} />
+              </Card>
+            )}
+
+            {reiter === "video" && <>
 
             {/* Event-Video (Jan 26.11.2026): nur, wenn die Ansicht vom Media-Knopf eines Events kommt. */}
             {evP && (
@@ -835,7 +920,31 @@ export default function SessionMedia() {
 
             <Card className="space-y-3 p-4">
               <h3 className="font-semibold">{t("media.output")}</h3>
-              {(["alpha", "schwarz", "gruen"] as const).map((o) => (
+              {reiter === "kunst" && (
+                <div className="space-y-2">
+                  <div className="text-sm font-semibold">{t("media.art.image")}</div>
+                  <div className="flex flex-wrap items-center gap-3">
+                    {pngAnteil == null ? (
+                      [1, druckFaktor(w, h)].filter((f, i, a) => a.indexOf(f) === i).map((f) => (
+                        <button key={f} onClick={() => bildSpeichern(f)}
+                          className="rounded-lg bg-slate-800 px-3 py-1.5 text-sm font-semibold text-slate-200 hover:bg-slate-700">
+                          {t(f === 1 ? "media.art.screen" : "media.art.print")} · {Math.round(w * f)}×{Math.round(h * f)}
+                        </button>
+                      ))
+                    ) : (
+                      <span className="text-sm tabular-nums text-slate-300">{t("media.art.painting")} {Math.round(pngAnteil * 100)} %</span>
+                    )}
+                    {png && pngAnteil == null && (
+                      <a href={png.url} download={png.name}
+                        className="rounded-lg border border-brand-500 px-4 py-2 text-sm font-semibold text-brand-600 hover:bg-brand-500/10 dark:text-brand-300">
+                        {t("media.art.download", { mb: png.mb.toFixed(1) })}
+                      </a>
+                    )}
+                  </div>
+                  <p className="text-xs text-slate-400">{t("media.art.videoHint")}</p>
+                </div>
+              )}
+              {reiter !== "kunst" && (["alpha", "schwarz", "gruen"] as const).map((o) => (
                 <label key={o} className={`flex gap-3 rounded-lg p-2 ${cfg.hintergrund === o ? "bg-slate-800" : ""}`}>
                   <input type="radio" name="ausgabe" checked={cfg.hintergrund === o} onChange={() => setCfg({ ...cfg, hintergrund: o })}
                     className="mt-1 accent-brand-400" disabled={o === "alpha" && alphaOk === false} />
@@ -849,7 +958,7 @@ export default function SessionMedia() {
               {!webCodecsDa() ? <ErrorBox message={t("media.noWebcodecs")} /> : (
                 <div className="flex flex-wrap items-center gap-3">
                   {fortschritt == null ? (
-                    <button onClick={erzeugen} disabled={zuLang || (cfg.hintergrund === "alpha" && alphaOk === false)}
+                    <button onClick={erzeugen} disabled={zuLang || (reiter !== "kunst" && cfg.hintergrund === "alpha" && alphaOk === false)}
                       className="rounded-lg bg-brand-500 px-4 py-2 text-sm font-semibold text-slate-950 hover:bg-brand-400 disabled:opacity-50">
                       {t("media.create")}
                     </button>

@@ -29,16 +29,21 @@ export async function alphaMoeglich(w: number, h: number): Promise<boolean> {
   } catch { return false; }
 }
 
+/** Eigener Zeichner statt des Overlays (Reiter „Kunst", kunst.ts): Laenge und Bild je Video-Zeit. Wird der Reihe nach
+ *  mit steigendem `tv` aufgerufen. */
+export interface EigenesBild { dauer: number; zeichne: (ctx: CanvasRenderingContext2D, tv: number) => void }
+
 /** `ton`: fertig gerenderte Musik (Teil B) — kommt als Tonspur dazu (WebM: Opus, MP4: AAC, ersatzweise Opus). */
 export async function erzeugeVideo(clip: Clip, cfg: MediaCfg, tx: Texte,
-  fortschritt: (anteil: number) => void, abbruch: AbortSignal, ton?: AudioBuffer | null, mehr: Mehrfach | null = null, ev: EventOverlay | null = null): Promise<Ergebnis> {
+  fortschritt: (anteil: number) => void, abbruch: AbortSignal, ton?: AudioBuffer | null, mehr: Mehrfach | null = null, ev: EventOverlay | null = null,
+  eigen: EigenesBild | null = null): Promise<Ergebnis> {
   const mb = await import("mediabunny");
   const { w, h } = masse(cfg);
   const canvas = document.createElement("canvas");
   canvas.width = w; canvas.height = h;
   const ctx = canvas.getContext("2d", { alpha: true })!;
 
-  const durchsichtig = cfg.hintergrund === "alpha";
+  const durchsichtig = cfg.hintergrund === "alpha" && !eigen;
   let endung: "mp4" | "webm" = "mp4";
   let codec: "avc" | "vp9" = "avc";
   if (durchsichtig) { endung = "webm"; codec = "vp9"; }
@@ -59,12 +64,13 @@ export async function erzeugeVideo(clip: Clip, cfg: MediaCfg, tx: Texte,
   await output.start();
   if (tonQuelle && ton) { await tonQuelle.add(ton); tonQuelle.close(); }
 
-  const dauer = videoDauer(clip, cfg, ev);
+  const dauer = eigen ? eigen.dauer : videoDauer(clip, cfg, ev);
   const n = Math.max(1, Math.round(dauer * cfg.fps));
   try {
     for (let f = 0; f < n; f++) {
       if (abbruch.aborted) throw new DOMException("abgebrochen", "AbortError");
-      zeichne(ctx, clip, cfg, f / cfg.fps, tx, cfg.hintergrund, mehr, ev);
+      if (eigen) eigen.zeichne(ctx, f / cfg.fps);
+      else zeichne(ctx, clip, cfg, f / cfg.fps, tx, cfg.hintergrund, mehr, ev);
       await quelle.add(f / cfg.fps, 1 / cfg.fps);
       if (f % 5 === 0) fortschritt(f / n);
     }

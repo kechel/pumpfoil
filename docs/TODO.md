@@ -1563,7 +1563,7 @@ kleinere Nummer im Store und muesste mit einer weiteren Version geheilt werden.
 
 ## 📥 Inbox
 
-### 28.11.2026 — Idee (nur gemerkt): Media „Kunst" — Fahrer als Pinsel, Farbe verlaeuft
+### 28.11.2026 — Media „Kunst" — Fahrer als Pinsel, Farbe verlaeuft — **GEBAUT 29.11.** (docs/MEDIA.md Teil C; Offenes dort)
 
 - **Jan:** „im video-layer noch 'kunst' einbauen … oder ein 3tes tab … die fahrer sind dann sowas wie 'pinsel' und
   speed oder puls oder was auch immer entscheidet ueber die farbe, und die kann dann so 'verschmieren' nach unten oder
@@ -1594,7 +1594,7 @@ kleinere Nummer im Store und muesste mit einer weiteren Version geheilt werden.
   - *Mehr Material:* mehrere Fahrer je eigene Farbe; alle Laeufe einer Session oder einer Saison uebereinander zu
     einem Bild; Musik aus Reiter 2 steuert den Pinsel (Kick = Klecks).
   - *Ausgabe:* Endbild in Druckaufloesung (Poster), Video vom Entstehen, als Einreichung fuers GPS-Kunst-Event.
-- Nicht anfangen, bis Jan es sagt.
+- 29.11. auf Jans Wort gebaut (dritter Reiter), Stand und Offenes in docs/MEDIA.md Teil C.
 
 ### 28.11.2026 — Ozeanwelle: Darstellung verbessern anhand einer echten Session (Feedback eines Nutzers)
 
