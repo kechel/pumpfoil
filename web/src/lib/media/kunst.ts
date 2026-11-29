@@ -211,10 +211,26 @@ export class KunstMaler {
     }));
   }
 
-  /** Bis zur Video-Zeit `tv` malen (rueckwaerts: von vorn). */
-  bis(tv: number) {
+  /** Bis zur Video-Zeit `tv` malen (rueckwaerts: von vorn). Mit `budgetMs` hoechstens so lange (Vorschau: ein
+   *  Sprung im Regler rechnete sonst alle Schritte am Stueck — auf dem Handy sekundenlang, Jan 29.11.: Absturz);
+   *  Rueckgabe: Ziel erreicht. */
+  bis(tv: number, budgetMs = Infinity): boolean {
     if (tv < this.t - 1e-9) this.reset();
-    while (this.t + DT <= tv + 1e-9) this.schritt();
+    const ende = budgetMs === Infinity ? Infinity : performance.now() + budgetMs;
+    let n = 0;
+    while (this.t + DT <= tv + 1e-9) {
+      this.schritt();
+      if ((++n & 3) === 0 && performance.now() > ende) return this.t + DT > tv + 1e-9;
+    }
+    return true;
+  }
+
+  /** Leinwaende sofort freigeben (iOS gibt Canvas-Speicher sonst spaet zurueck und beendet die Seite). */
+  freigeben() {
+    for (const c of [this.paint, this.tropfBild, this.schmierBild, this.schmierTmp, this.ablage, this.textur]) {
+      if (c) { c.width = 0; c.height = 0; }
+    }
+    this.tropfen = []; this.fahnen = []; this.nass = [];
   }
 
   /** Hintergrund + Farbe (mit Spiegelung/Kaleidoskop) auf `ctx` bringen; skaliert auf dessen Groesse. */

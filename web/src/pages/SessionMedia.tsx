@@ -396,6 +396,8 @@ export default function SessionMedia() {
   // Kunst-Maler der Vorschau: malt fortlaufend weiter, neu bei geaenderten Einstellungen/Daten (Schluessel-Objekt).
   const kunstQuelle = useMemo(() => ({}), [clip, mehr, kunst, cfg.vor, cfg.tempo, fliessGrad]);   // eslint-disable-line react-hooks/exhaustive-deps
   const malerRef = useRef<{ quelle: object; maler: KunstMaler } | null>(null);
+  const nachholRef = useRef(0);
+  useEffect(() => () => { cancelAnimationFrame(nachholRef.current); malerRef.current?.maler.freigeben(); malerRef.current = null; }, []);
   const zeichneVorschau = () => {
     const c = canvasRef.current;
     if (!c || !clip) return;
@@ -407,12 +409,21 @@ export default function SessionMedia() {
     if (reiter === "kunst") {
       let m = malerRef.current;
       if (!m || m.quelle !== kunstQuelle || m.maler.W !== vw || m.maler.H !== vh) {
+        m?.maler.freigeben();
         m = { quelle: kunstQuelle, maler: new KunstMaler(clip, mehr, kunst, { vor: cfg.vor, tempo: cfg.tempo }, vw, vh, fliessGrad) };
         malerRef.current = m;
       }
-      m.maler.bis(tvRef.current);
+      // Hoechstens ~12 ms je Bild malen, den Rest in den naechsten Bildern nachholen (Sprung im Regler, neue
+      // Einstellung); beim Abspielen holt die Abspiel-Schleife ohnehin jedes Bild nach.
+      const fertig = m.maler.bis(tvRef.current, 12);
       m.maler.blit(ctx);
-    } else zeichne(ctx, clip, cfg, tvRef.current, tx, cfg.hintergrund === "alpha" ? "alpha" : cfg.hintergrund, mehr, evOverlay);
+      if (!fertig && !spielt && !nachholRef.current) {
+        nachholRef.current = requestAnimationFrame(() => { nachholRef.current = 0; zeichneVorschau(); });
+      }
+    } else {
+      if (malerRef.current) { malerRef.current.maler.freigeben(); malerRef.current = null; }
+      zeichne(ctx, clip, cfg, tvRef.current, tx, cfg.hintergrund === "alpha" ? "alpha" : cfg.hintergrund, mehr, evOverlay);
+    }
     if (reglerRef.current) reglerRef.current.value = String(tvRef.current);
     if (zeitRef.current) zeitRef.current.textContent = `${tvRef.current.toFixed(1)} / ${dauer.toFixed(1)} s`;
   };
@@ -506,6 +517,7 @@ export default function SessionMedia() {
     // Download-Ordner von selbst, mehrere Exporte desselben Laufs ueberschreiben sich nicht.
     const j = new Date(), zz = (n: number) => String(n).padStart(2, "0");
     const stempel = `${j.getFullYear()}${zz(j.getMonth() + 1)}${zz(j.getDate())}${zz(j.getHours())}${zz(j.getMinutes())}`;
+    let exportMaler: KunstMaler | null = null;
     try {
       // Erst die Musik (offline, im iframe), dann das Bild mit der Tonspur.
       let ton: AudioBuffer | null = null;
@@ -519,6 +531,7 @@ export default function SessionMedia() {
       let eigen: EigenesBild | null = null;
       if (istKunst) {
         const m = new KunstMaler(clip, mehr, kunst, { vor: cfg.vor, tempo: cfg.tempo }, w, h, fliessGrad);
+        exportMaler = m;
         eigen = { dauer, zeichne: (ctx, tv) => { m.bis(tv); m.blit(ctx); }, alpha: kunstDurchsichtig };
       }
       const r = await erzeugeVideo(clip, istKunst ? { ...cfg, hintergrund: kunstDurchsichtig ? "alpha" : "schwarz" } : cfg, tx, setFortschritt, ab.signal, ton, mehr,
@@ -530,6 +543,7 @@ export default function SessionMedia() {
     } catch (e: any) {
       if (e?.name !== "AbortError") setExportFehler(String(e?.message ?? e));
     } finally {
+      exportMaler?.freigeben();
       setFortschritt(null);
       setPhase(null);
       abbruchRef.current = null;
@@ -547,8 +561,10 @@ export default function SessionMedia() {
     if (png) { URL.revokeObjectURL(png.url); setPng(null); }
     const bw = Math.round(w * faktor), bh = Math.round(h * faktor);
     setPngAnteil(0);
+    let pngMaler: KunstMaler | null = null;
     try {
       const m = new KunstMaler(clip, mehr, kunst, { vor: cfg.vor, tempo: cfg.tempo }, bw, bh, fliessGrad);
+      pngMaler = m;
       for (let tv = 0; tv < dauer; tv += 1) {
         m.bis(tv);
         setPngAnteil(tv / dauer);
@@ -568,6 +584,7 @@ export default function SessionMedia() {
     } catch (e: any) {
       setExportFehler(String(e?.message ?? e));
     } finally {
+      pngMaler?.freigeben();
       setPngAnteil(null);
     }
   };
