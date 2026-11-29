@@ -31,10 +31,12 @@ export interface KunstCfg {
   tropfenPump: number;   // 0 … 1: dicke Tropfen an den Klecksen der Pumps
   dickeSpur: number;     // Faktor 0,3 … 3: Dicke der Tropfen an der Spur (Jan 29.11.)
   dickePump: number;     // Faktor 0,3 … 3: Dicke der Tropfen an den Pumps
+  schwere: number;       // 0 … 1: je langsamer ein Tropfen, desto staerker zieht es ihn nach unten (Jan 29.11.)
   fluss: number;         // 0 … 1: wie schnell sie laeuft (0 = zaeh)
   trocknen: number;      // Video-Sekunden, bis Farbe steht
   verblassen: number;    // 0 … 1: aeltere Farbe der Spur wird durchsichtiger
-  verblassenTropfen: number; // 0 … 1: dasselbe fuer die Tropfen (eigene Ebene, Jan 29.11.)
+  verblassenTropfen: number; // 0 … 1: Tropfen verblassen (eigene Ebene, Jan 29.11.)
+  tropfenFade: "ursprung" | "alter"; // ursprung: jeder Laeufer wird mit Abstand/Zeit vom Ursprung blasser; alter: aeltere Tropfen verblassen
   klecks: boolean;       // jeder Pump ein Klecks
   puls: boolean;         // Breite pulsiert mit dem Puls
   spritzer: boolean;     // Carves spritzen nach aussen
@@ -52,7 +54,7 @@ export interface KunstCfg {
 
 export const KUNST_DEFAULT: KunstCfg = {
   stil: "aquarell", grund: "papier", farbe: "speed", breite: 1, breiteTempo: true, deckkraft: 0.65,
-  waessrig: 0.55, tropfenSpur: 0.3, tropfenPump: 0.4, dickeSpur: 1, dickePump: 1, fluss: 0.4, trocknen: 6, verblassen: 0, verblassenTropfen: 0, klecks: true, puls: false, spritzer: true,
+  waessrig: 0.55, tropfenSpur: 0.3, tropfenPump: 0.4, dickeSpur: 1, dickePump: 1, schwere: 0.4, fluss: 0.4, trocknen: 6, verblassen: 0, verblassenTropfen: 0, tropfenFade: "ursprung", klecks: true, puls: false, spritzer: true,
   richtung: "unten", form: "normal", seed: 1, fahrerFarben: ["#0891b2", "#db2777", "#d97706", "#7c3aed"],
   verlaufQuelle: "aus", verlaufArt: "zweite", verlaufSpanne: 90, fahrerFarben2: ["#facc15", "#22d3ee", "#dc2626", "#16a34a"],
 };
@@ -243,7 +245,7 @@ export class KunstMaler {
     // Verblassen: alle 15 Schritte ein Stueck Deckkraft weg (feiner waere unter der 8-Bit-Aufloesung), Spur und
     // Tropfen getrennt.
     if (this.schritte % 15 === 0) {
-      for (const [p, wert] of [[this.p, this.cfg.verblassen], [this.tp, this.cfg.verblassenTropfen ?? 0]] as const) {
+      for (const [p, wert] of [[this.p, this.cfg.verblassen], [this.tp, this.cfg.tropfenFade === "alter" ? this.cfg.verblassenTropfen ?? 0 : 0]] as const) {
         if (!(wert > 0)) continue;
         p.save();
         p.globalCompositeOperation = "destination-out";
@@ -497,21 +499,27 @@ export class KunstMaler {
     p.globalCompositeOperation = this.modus();
     p.fillStyle = c;
     const n = Math.round(6 + Math.min(g, 2) * 10);
+    const spritzLaeufer: [number, number][] = [];
     for (let i = 0; i < n; i++) {
       const d = w * (1 + 6 * this.rnd()) * (0.6 + Math.min(g, 2) * 0.5);
       const seit = (this.rnd() - 0.5) * w * 3;
       p.globalAlpha = this.cfg.deckkraft * (0.4 + 0.5 * this.rnd());
       p.beginPath();
-      p.arc(m.x + nx * d + tx * seit, m.y + ny * d + ty * seit, w * (0.08 + 0.22 * this.rnd()), 0, 2 * Math.PI);
+      const sx = m.x + nx * d + tx * seit, sy = m.y + ny * d + ty * seit;
+      p.arc(sx, sy, w * (0.08 + 0.22 * this.rnd()), 0, 2 * Math.PI);
       p.fill();
+      // Ein Teil der Spritzer fliegt als kleiner Laeufer weiter nach aussen; mit Schwerkraft knickt er nach unten ab.
+      if (this.rnd() < 0.35) spritzLaeufer.push([sx, sy]);
     }
     p.restore();
+    for (const [sx, sy] of spritzLaeufer) this.neuerTropfen(sx, sy, w, c, 0.5, 0.35, pi, [nx, ny]);
   }
 
   /** `groesse`/`lauf`: Faktoren fuer Dicke und Laufzeit (feine Laeufer der Spur kleiner als Pump-Tropfen). */
-  private neuerTropfen(x: number, y: number, w: number, c: string, groesse = 1, lauf = 1, pi: Pinsel | null = null) {
+  private neuerTropfen(x: number, y: number, w: number, c: string, groesse = 1, lauf = 1, pi: Pinsel | null = null,
+    richtung: [number, number] | null = null) {
     if (this.cfg.richtung === "aus" || this.tropfen.length >= MAX_TROPFEN) return;
-    const [dx, dy] = this.fliessen(pi);
+    const [dx, dy] = richtung ?? this.fliessen(pi);
     this.tropfen.push({
       x, y, dx, dy, r: w * (0.15 + 0.25 * this.rnd()) * groesse, c, alter: 0,
       leben: this.cfg.trocknen * (0.4 + 0.6 * this.rnd()) * lauf, wob: this.rnd() * 10,
@@ -535,6 +543,13 @@ export class KunstMaler {
     }
   }
 
+  /** Deckkraft-Faktor eines Laeufers an der Stelle `anteil` (0 = Ursprung, 1 = trocken/Ende) bei „verblasst zum Ende". */
+  private tropfAlpha(anteil: number): number {
+    if (this.cfg.tropfenFade === "alter") return 1;
+    // Wurzel: blasst frueh merklich ab (die runden Enden aufeinanderfolgender Stuecke ueberlappen und decken sonst nach).
+    return Math.max(0, 1 - (this.cfg.verblassenTropfen ?? 0) * Math.sqrt(anteil));
+  }
+
   /** Tropfen laufen in ihre Richtung, werden langsamer und duenner, bis sie trocken sind. */
   private laufen() {
     if (!this.tropfen.length) return;
@@ -543,21 +558,29 @@ export class KunstMaler {
     p.globalCompositeOperation = this.modus();
     p.lineCap = "round";
     const bleiben: Tropfen[] = [];
+    const fadeUrsprung = this.cfg.tropfenFade !== "alter" && (this.cfg.verblassenTropfen ?? 0) > 0;
     for (const t of this.tropfen) {
       t.alter += DT;
       const rest = 1 - t.alter / t.leben;
       if (rest <= 0) {
         // Perle am Ende
-        p.fillStyle = t.c; p.globalAlpha = this.cfg.deckkraft * 0.7;
+        p.fillStyle = t.c; p.globalAlpha = this.cfg.deckkraft * 0.7 * this.tropfAlpha(1);
         p.beginPath(); p.arc(t.x, t.y, t.r * 1.1, 0, 2 * Math.PI); p.fill();
         continue;
       }
-      const v = this.basis * 70 * (0.15 + this.cfg.fluss * 1.6) * rest * (t.r / (2 * this.basis)) ** 0.5;
+      // Schwerkraft (29.11.2026): je langsamer der Tropfen (rest -> 0), desto mehr dreht seine Richtung nach unten und
+      // desto weniger bremst er — Laeufer nach aussen/mit dem Wind knicken so im Bogen ab.
+      const sw = this.cfg.schwere ?? 0, zug = sw * (1 - rest) ** 0.7;
+      let rx = t.dx * (1 - zug), ry = t.dy * (1 - zug) + zug;
+      const rl = Math.hypot(rx, ry) || 1; rx /= rl; ry /= rl;
+      const v = this.basis * 70 * (0.15 + this.cfg.fluss * 1.6) * rest * (1 + sw * (1 - rest) * 1.5) * (t.r / (2 * this.basis)) ** 0.5;
       const quer = Math.sin(t.alter * 3 + t.wob) * 0.15;
-      const nx = t.x + (t.dx - t.dy * quer) * v * DT, ny = t.y + (t.dy + t.dx * quer) * v * DT;
+      const nx = t.x + (rx - ry * quer) * v * DT, ny = t.y + (ry + rx * quer) * v * DT;
       p.strokeStyle = t.c;
-      p.globalAlpha = this.cfg.deckkraft * (this.cfg.stil === "aquarell" ? 0.45 : 0.85);
+      p.globalAlpha = this.cfg.deckkraft * (this.cfg.stil === "aquarell" ? 0.45 : 0.85) * this.tropfAlpha(1 - rest);
       p.lineWidth = Math.max(t.r * 2 * (0.4 + 0.6 * rest), 0.5 * this.basis);
+      // Beim Verblassen zum Ende gerade Enden: die Stuecke sind kuerzer als breit, runde Enden ueberlappten und deckten nach.
+      p.lineCap = fadeUrsprung ? "butt" : "round";
       p.beginPath(); p.moveTo(t.x, t.y); p.lineTo(nx, ny); p.stroke();
       t.x = nx; t.y = ny;
       bleiben.push(t);

@@ -153,6 +153,13 @@ export function MediaKunst({ kunst, setKunst, hatPuls, hatPumps, hatCarves, fahr
         <Regler label={t("media.art.dry")} wert={kunst.trocknen} min={1} max={20} step={0.5} onChange={(v) => set({ trocknen: v })} anzeige={`${kunst.trocknen} s`} />
         <Regler label={t("media.art.fade")} wert={kunst.verblassen} min={0} max={1} step={0.05} onChange={(v) => set({ verblassen: v })} />
         <Regler label={t("media.art.fadeDrips")} wert={kunst.verblassenTropfen ?? 0} min={0} max={1} step={0.05} onChange={(v) => set({ verblassenTropfen: v })} />
+        {(kunst.verblassenTropfen ?? 0) > 0 && (
+          <div className={zeile}>
+            <span className="w-32" />
+            <Knopf an={kunst.tropfenFade !== "alter"} onClick={() => set({ tropfenFade: "ursprung" })}>{t("media.art.fadeDrips.origin")}</Knopf>
+            <Knopf an={kunst.tropfenFade === "alter"} onClick={() => set({ tropfenFade: "alter" })}>{t("media.art.fadeDrips.age")}</Knopf>
+          </div>
+        )}
         <div className={zeile}>
           <span className="w-32">{t("media.art.dir")}</span>
           {(["unten", "oben", "links", "rechts", "aussen", "wind", "wellen", "aus"] as KunstRichtung[])
@@ -161,6 +168,9 @@ export function MediaKunst({ kunst, setKunst, hatPuls, hatPumps, hatCarves, fahr
               <Knopf key={r} an={kunst.richtung === r} onClick={() => set({ richtung: r })}>{t(`media.art.dir.${r}`)}</Knopf>
             ))}
         </div>
+        {kunst.richtung !== "unten" && kunst.richtung !== "aus" && (
+          <Regler label={t("media.art.gravity")} wert={kunst.schwere ?? 0} min={0} max={1} step={0.05} onChange={(v) => set({ schwere: v })} />
+        )}
         {kunst.richtung === "aussen" && <p className="text-xs text-slate-400">{t("media.art.dir.aussenHint")}</p>}
         {kunst.richtung === "wind" && (
           <p className="text-xs text-slate-400">

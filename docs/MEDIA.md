@@ -81,6 +81,10 @@ localStorage `pumpfoil_media_kunst`. Lauf, Tempo, Ausschnitt, Format und weitere
   PNG mit Alpha, Video als durchsichtiges WebM. **Vorlagen** speichern/teilen/laden wie die Musik-Mixe: Tabelle
   `kunst_vorlagen`, `server/app/api/kunstvorlagen.py` (prueft jedes Feld), `web/src/components/MediaKunstVorlagen.tsx`;
   Laden/Export zaehlen nur bei fremden Vorlagen.
+  Schwerkraft (bei allen Richtungen ausser unten/aus): je langsamer ein Tropfen, desto mehr dreht er nach unten und
+  bremst weniger — Laeufer nach aussen/mit dem Wind knicken im Bogen ab; ein Teil der Carve-Spritzer fliegt als kleiner
+  Laeufer nach aussen weiter. „Tropfen verblassen" wahlweise zum Ende hin (je Laeufer mit Abstand/Zeit vom Ursprung,
+  gerade Strichenden, sonst deckten die ueberlappenden runden Enden nach) oder als Alterung der ganzen Tropfen-Ebene.
 - **Offen (nicht gebaut):** Andruck je Pump (Server muesste die Staerke aus dem Roh-Accel liefern), Musik steuert den
   Pinsel, Wind/Wellen, alle Laeufe einer Saison zu einem Bild, Pixel/8-bit, blasse Karte als Grund, Einreichung
   fuers GPS-Kunst-Event.

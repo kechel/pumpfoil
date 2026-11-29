@@ -34,10 +34,11 @@ AUSWAHL = {
     "form": {"normal", "spiegel", "kaleido4", "kaleido6"},
     "verlaufQuelle": {"aus", "speed", "hr", "pump", "strecke"},
     "verlaufArt": {"spektrum", "zweite"},
+    "tropfenFade": {"ursprung", "alter"},
 }
 ZAHLEN = {   # Feld: (min, max)
     "breite": (0.4, 3), "deckkraft": (0.1, 1), "waessrig": (0, 1), "tropfenSpur": (0, 1), "tropfenPump": (0, 1),
-    "dickeSpur": (0.3, 3), "dickePump": (0.3, 3), "fluss": (0, 1), "trocknen": (1, 20), "verblassen": (0, 1),
+    "dickeSpur": (0.3, 3), "dickePump": (0.3, 3), "schwere": (0, 1), "fluss": (0, 1), "trocknen": (1, 20), "verblassen": (0, 1),
     "verblassenTropfen": (0, 1), "verlaufSpanne": (10, 360),
 }
 SCHALTER = ("breiteTempo", "klecks", "puls", "spritzer")
