@@ -129,7 +129,9 @@ def main() -> None:
             merke(b.user_id, "bewertung", f"{b.id}:{b.created_at.date()}", b.created_at, f"#{b.session_id}")
         if a.git:
             _git(db, models, merke, intern)
-        neu[:] = [n for n in neu if n.user_id not in intern]
+        # Nur bestehende Konten: DM-Scopes und Dank-Nachrichten tragen die ID auch nach einer Kontoloeschung weiter,
+        # ein einziger solcher Eintrag liess sonst den ganzen Stapel am Fremdschluessel scheitern (29.11.2026).
+        neu[:] = [n for n in neu if n.user_id not in intern and n.user_id in uids]
     if a.add:
         at = datetime.fromisoformat(a.am).replace(tzinfo=timezone.utc) if a.am else datetime.now(timezone.utc)
         merke(a.add, a.quelle, f"{a.add}:{at.isoformat()}", at, a.notiz)
