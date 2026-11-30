@@ -197,7 +197,13 @@ export default function SessionMedia() {
   const [lauf, setLauf] = useState<number | "alle">(gemerkt.lauf ?? "alle");
   const [alphaOk, setAlphaOk] = useState<boolean | null>(null);
   // Rechte Spalte: Video- oder Musik-Einstellungen (Jan 24.11.2026); der Export darunter gilt fuer beides.
-  const [reiter, setReiter] = useState<Reiter>(gemerkt.reiter === "musik" || gemerkt.reiter === "kunst" ? gemerkt.reiter : "video");
+  // Kunst auf dem Handy vorerst nur fuer Admins (Jan 30.11.2026: Vorschau hing in der Android-PWA, Ursache offen).
+  const handy = typeof window !== "undefined" && window.matchMedia?.("(hover: none) and (pointer: coarse)").matches === true;
+  const [istAdmin, setIstAdmin] = useState(false);
+  useEffect(() => { if (handy) api.getProfile().then((p) => setIstAdmin(!!p.is_admin)).catch(() => {}); }, [handy]);
+  const kunstErlaubt = !handy || istAdmin;
+  const [reiter, setReiter] = useState<Reiter>(gemerkt.reiter === "musik" || (gemerkt.reiter === "kunst" && !handy) ? gemerkt.reiter : "video");
+  useEffect(() => { if (istAdmin && gemerkt.reiter === "kunst") setReiter("kunst"); }, [istAdmin]);   // eslint-disable-line react-hooks/exhaustive-deps
   const [kunst, setKunst] = useState<KunstCfg>(ladeKunst);
   const [kunstBasis, setKunstBasis] = useState<number | null>(null);   // geladene fremde Vorlage (Export-Zaehler)
   const kunstDurchsichtig = reiter === "kunst" && kunst.grund === "transparent";
@@ -755,7 +761,7 @@ export default function SessionMedia() {
           {/* Einstellungen: Reiter Video | Musik, darunter der gemeinsame Export */}
           <div className="space-y-4">
             <div className="flex gap-1 rounded-xl bg-slate-800 p-1" role="tablist">
-              {(["video", "musik", "kunst"] as const).map((r) => (
+              {(kunstErlaubt ? (["video", "musik", "kunst"] as const) : (["video", "musik"] as const)).map((r) => (
                 <button key={r} role="tab" aria-selected={reiter === r} onClick={() => setReiter(r)}
                   className={`flex-1 rounded-lg px-3 py-1.5 text-sm font-semibold ${reiter === r ? "bg-brand-500 text-slate-950" : "text-slate-300 hover:bg-slate-700"}`}>
                   {t(r === "video" ? "media.tab.video" : r === "musik" ? "media.tab.music" : "media.tab.art")}{r === "musik" && musik.an ? " ●" : ""}
