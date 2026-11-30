@@ -403,7 +403,34 @@ export default function SessionMedia() {
   const wunschRef = useRef<{ quelle: object; tv: number; seit: number } | null>(null);
   const ruheRef = useRef(0);
   useEffect(() => () => { cancelAnimationFrame(nachholRef.current); clearTimeout(ruheRef.current); malerRef.current?.maler.freigeben(); malerRef.current = null; }, []);
+  // Messanzeige (?perf=1, 30.11.2026: Vorschau hing auf Jans Android-Handy nach ~10 s Abspielen, im Desktop-Chromium
+  // nicht nachstellbar): Zeit je Bild, groesster Abstand zwischen zwei Bildern (faengt auch Pausen ausserhalb unseres
+  // Codes, z. B. Speicherbereinigung), Rueckstand der Simulation, Teilchen, Maler, JS-Speicher (nur Chromium).
+  const perf = searchParams.get("perf") === "1";
+  const perfDivRef = useRef<HTMLPreElement>(null);
+  const perfAcc = useRef({ seit: 0, n: 0, sum: 0, max: 0, luecke: 0, letzt: 0 });
+  const perfMessen = (dauerMs: number) => {
+    const a = perfAcc.current, jetzt = performance.now();
+    if (a.letzt) a.luecke = Math.max(a.luecke, jetzt - a.letzt);
+    a.letzt = jetzt; a.n++; a.sum += dauerMs; a.max = Math.max(a.max, dauerMs);
+    if (!a.seit) a.seit = jetzt;
+    if (jetzt - a.seit < 1000 || !perfDivRef.current) return;
+    const m = malerRef.current, st = m?.maler.stats(), mem = (performance as any).memory;
+    perfDivRef.current.textContent = [
+      `${Math.round((a.n * 1000) / (jetzt - a.seit))} fps  ${(a.sum / a.n).toFixed(1)} ms/Bild  max ${Math.round(a.max)}  Luecke ${Math.round(a.luecke)} ms`,
+      m ? `tv ${tvRef.current.toFixed(1)}  sim ${m.maler.t.toFixed(1)}  Rueckstand ${(tvRef.current - m.maler.t).toFixed(2)} s` : `tv ${tvRef.current.toFixed(1)}`,
+      st ? `Tropfen ${st.tropfen}  Nass ${st.nass}  Vorhang ${st.fahnen}` : "",
+      `Maler ${KunstMaler.zaehler.neu} neu / ${KunstMaler.zaehler.frei} frei  ${canvasRef.current?.width}x${canvasRef.current?.height}`,
+      mem ? `JS ${Math.round(mem.usedJSHeapSize / 1e6)} / ${Math.round(mem.jsHeapSizeLimit / 1e6)} MB` : "",
+      reiter === "kunst" ? `${kunst.stil} ${kunst.grund} ${kunst.form} ${cfg.tempo}x  Fl ${kunst.flaeche} Sch ${kunst.schmieren} Musik ${code ? "an" : "aus"}` : "",
+    ].filter(Boolean).join("\n");
+    perfAcc.current = { seit: jetzt, n: 0, sum: 0, max: 0, luecke: 0, letzt: jetzt };
+  };
   const zeichneVorschau = () => {
+    const perfT0 = perf ? performance.now() : 0;
+    try { zeichneVorschauInnen(); } finally { if (perf) perfMessen(performance.now() - perfT0); }
+  };
+  const zeichneVorschauInnen = () => {
     const c = canvasRef.current;
     if (!c || !clip) return;
     // Halbe Aufloesung reicht fuer die Vorschau; gezeichnet wird relativ zur Canvas-Groesse.
@@ -690,6 +717,7 @@ export default function SessionMedia() {
                     ? "repeating-conic-gradient(#475569 0% 25%, #334155 0% 50%) 50% / 24px 24px" : undefined,
                 }} />
             </div>
+            {perf && <pre ref={perfDivRef} className="mt-2 whitespace-pre-wrap rounded bg-slate-900 p-2 font-mono text-xs text-slate-100">…</pre>}
             <div className="mt-3 flex items-center gap-3">
               <button ref={spielKnopfRef} onClick={abspielen} disabled={musikLaedt}
                 className="rounded-lg bg-brand-500 px-3 py-1 text-sm font-semibold text-slate-950 hover:bg-brand-400 disabled:opacity-60">

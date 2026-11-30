@@ -138,6 +138,8 @@ function neueLeinwand(w: number, h: number): HTMLCanvasElement {
 }
 
 export class KunstMaler {
+  /** Messanzeige der Vorschau (?perf=1): angelegte/freigegebene Maler seit dem Laden der Seite. */
+  static zaehler = { neu: 0, frei: 0 };
   readonly W: number; readonly H: number;
   t = 0;
   private paint: HTMLCanvasElement;
@@ -167,6 +169,7 @@ export class KunstMaler {
   constructor(private clip: Clip, private mehr: Mehrfach | null, private cfg: KunstCfg, private zeit: KunstZeit, W: number, H: number,
     private fliessGrad: number | null = null) {
     this.W = W; this.H = H;
+    KunstMaler.zaehler.neu++;
     this.basis = Math.min(W, H) / 1080;
     this.paint = neueLeinwand(W, H);
     this.p = this.paint.getContext("2d")!;
@@ -227,11 +230,15 @@ export class KunstMaler {
 
   /** Leinwaende sofort freigeben (iOS gibt Canvas-Speicher sonst spaet zurueck und beendet die Seite). */
   freigeben() {
+    KunstMaler.zaehler.frei++;
     for (const c of [this.paint, this.tropfBild, this.schmierBild, this.schmierTmp, this.ablage, this.textur]) {
       if (c) { c.width = 0; c.height = 0; }
     }
     this.tropfen = []; this.fahnen = []; this.nass = [];
   }
+
+  /** Fuer die Messanzeige: lebende Teilchen. */
+  stats() { return { tropfen: this.tropfen.length, nass: this.nass.length, fahnen: this.fahnen.length }; }
 
   /** Hintergrund + Farbe (mit Spiegelung/Kaleidoskop) auf `ctx` bringen; skaliert auf dessen Groesse. */
   blit(ctx: CanvasRenderingContext2D) {
