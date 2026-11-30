@@ -937,6 +937,38 @@ DRIFT_LAND_MARGIN_M = 8   # Toleranz über den Start hinaus, bevor getrimmt wird
 # 16 s zu früh beendet bei 12-17 km/h und hAcc 4 m.
 DRIFT_MIN_STRAIGHTNESS = 0.97   # Luftlinie/Weg des Schwanzstücks (1,0 = perfekt gerade)
 DRIFT_MAX_SPEED_STD_MPS = 0.25  # ~0,9 km/h: darüber schwankt das Tempo -> keine Extrapolation
+# Lange Schwanzstücke (Nutzer-Meldung 29.11.2026: Lauf um 36 s zu kurz, gerade Rückfahrt zum Steg bei gleichmäßigen
+# 13-14 km/h). Gerade + gleichmäßig trennt Drift NICHT von einer ruhigen Rückfahrt. Gemessen über alle 3102 Kappungen:
+# 91 % <= 10 s; ab 15 s war echte Drift die Ausnahme (11 von 141). Drift erkennt man an einer GPS-Lücke im Schwanz,
+# an Positionen, die dem Doppler-Tempo nicht folgen, oder daran, dass die Spur danach zurückspringt.
+# Deshalb: bis DRIFT_KURZ_S wie bisher kappen, länger nur mit einer dieser Signaturen (_drift_signatur).
+DRIFT_KURZ_S = 10.0
+DRIFT_LUECKE_S = 3.0            # Lücke im Schwanz: > 3 s UND > 2,5x mittlerer Punktabstand
+DRIFT_POS_DOPPLER = 0.6         # Positions-Tempo < 0,6x Doppler-Tempo -> Position steht, Doppler läuft weiter
+DRIFT_RUECKSPRUNG = 0.5         # erste Fixe danach liegen > 50 % der Schwanzlänge zurück
+
+
+def _drift_signatur(X, Y, t_ms, v, ni: int, i1: int) -> bool:
+    """Hat das Schwanzstück ni..i1 eine Drift-Signatur (Lücke, Position folgt dem Doppler nicht, Rücksprung)?"""
+    t = t_ms[ni:i1 + 1].astype(float)
+    dt = np.diff(t) / 1000.0
+    if dt.size and float(dt.max()) > max(DRIFT_LUECKE_S, 2.5 * float(np.median(dt))):
+        return True
+    weg = float(np.sum(np.hypot(np.diff(X[ni:i1 + 1]), np.diff(Y[ni:i1 + 1]))))
+    dauer = (t[-1] - t[0]) / 1000.0
+    with np.errstate(invalid="ignore"):
+        dop = float(np.nanmean(v[ni + 1:i1 + 1])) if i1 > ni else float("nan")
+    if dauer > 0 and np.isfinite(dop) and dop > 1.0 and weg / dauer < DRIFT_POS_DOPPLER * dop:
+        return True
+    ux, uy = X[i1] - X[ni], Y[i1] - Y[ni]
+    L = float(np.hypot(ux, uy))
+    if L > 1.0:
+        nach = np.where((t_ms > t_ms[i1]) & (t_ms <= t_ms[i1] + 60000))[0][:3]
+        if nach.size:
+            rueck = -float(np.median(((X[nach] - X[i1]) * ux + (Y[nach] - Y[i1]) * uy) / L)) / L
+            if rueck > DRIFT_RUECKSPRUNG:
+                return True
+    return False
 
 
 def _looks_extrapolated(x: np.ndarray, y: np.ndarray, v: np.ndarray) -> bool:
@@ -978,7 +1010,9 @@ def _repair_deadreckoning(segments, lat, lon, t_ms, step, speeds, gps_hz) -> lis
             ni -= 1
         # Nur kappen, wenn das Schwanzstück wie Extrapolation aussieht (s. Konstanten oben) —
         # sonst ist es die Rückfahrt zum Steg und gehört zum Lauf.
-        if ni < i1 and _looks_extrapolated(X[ni + 1:i1 + 1], Y[ni + 1:i1 + 1], speeds["1"][ni + 1:i1 + 1]):
+        if ni < i1 and _looks_extrapolated(X[ni + 1:i1 + 1], Y[ni + 1:i1 + 1], speeds["1"][ni + 1:i1 + 1]) and (
+                float(t_ms[i1] - t_ms[ni]) / 1000.0 <= DRIFT_KURZ_S
+                or _drift_signatur(X, Y, t_ms, speeds["1"], ni, i1)):
             seg = _seg_fields(i0, ni + 1, t_ms, step, speeds)
             seg["drift_cut_s"] = round(float(t_ms[i1] - t_ms[ni]) / 1000.0, 1)   # mitschreiben, nicht still verwerfen
         out.append(seg)

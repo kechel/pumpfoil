@@ -12,6 +12,7 @@ Auslöser: eine Kette von Befunden, die alle dieselbe Wurzel haben — an mehrer
 | Pump-Zahlen/Gleitphasen falsch in 42 Sessions | dieselbe geschätzte Rate, Abweichung bis Faktor 4 |
 | Wasser-Kriterium tot | Overpass sperrt uns aus, Fehlschlag als „kein Wasser" gecacht |
 | Drift-Kappung traf echte Läufe | Annahme „Ende ist nie landwärtiger als Start" |
+| Drift-Kappung schnitt lange, ruhige Rückfahrten ab (30.11.2026: 283 Läufe, fast alle Suunto-Imports) | „gerade + gleichmäßig" trennt Drift nicht von echter Fahrt; jetzt über 10 s nur mit Drift-Signatur (GPS-Lücke, Position folgt Doppler nicht, Rücksprung) — `gps._drift_signatur` |
 | Autofahrt als Lauf gezählt | Ø-Grenze 25,2 km/h, Zug lag bei 23,3 |
 | Meine eigenen Fehlmessungen (Puls, Amplitude) | Fenster auf falscher Zeitachse, Metrik ohne Nachlauf |
 
