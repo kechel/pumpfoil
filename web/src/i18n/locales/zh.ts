@@ -2232,6 +2232,8 @@ const zh: Record<string, string> = {
   "cls.sport.efoil": "eFoil（板内马达）",
   "cls.sport.foildrive": "Foildrive（桅杆马达）",
   "cls.sport.foil_scoot": "Foil Scoot",
+  "cls.sport.ski_alpin": "高山滑雪",
+  "cls.sport.snowboard_alpin": "单板滑雪（高山）",
   "cls.sport.other": "其他运动",
   "cls.sport.wake": "Wake / 船（旧分类）",
   "cls.autoSetAs": "已自动归类为 {sport}。如果不对，在这里改即可。",

@@ -2080,6 +2080,8 @@ const gsw: Record<string, string> = {
   "cls.sport.efoil": "eFoil (Motor im Board)",
   "cls.sport.foildrive": "Foildrive (Motor am Mascht)",
   "cls.sport.foil_scoot": "Foil Scoot",
+  "cls.sport.ski_alpin": "Ski (alpin)",
+  "cls.sport.snowboard_alpin": "Snowboard (alpin)",
   "cls.sport.other": "Anderi Sportart",
   "cls.sport.wake": "Wake / Boot (alti Kategorie)",
   "cls.autoSetAs": "Automatisch iigordnet als {sport}. Wenn das nöd stimmt, änder s eifach da.",

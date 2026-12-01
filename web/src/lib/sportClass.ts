@@ -10,7 +10,7 @@
 // alle drei Namen im Label.
 export const SPORTS = ["pumpfoil", "wingfoil", "kitefoil", "parawing", "kitesurf", "windsurf", "snowkite", "kite_atb", "kitebuggy", "surf_downwind",
                        "surf_wave", "sup_paddle", "sup", "wakethief", "towed", "efoil",
-                       "foildrive", "foil_scoot", "other"] as const;
+                       "foildrive", "foil_scoot", "ski_alpin", "snowboard_alpin", "other"] as const;
 /** Datenqualität — Müll/Dopplung, zählt nirgends. */
 export const DATA_QUALITY = ["ok", "false_data", "duplicate", "test"] as const;
 
@@ -38,6 +38,8 @@ export const WIND_SPORTS = ["wingfoil", "kitefoil", "parawing", "kitesurf", "win
 export const MOTOR_SPORTS = ["efoil", "foildrive", "towed"];
 // Paddeln ohne Foil (SUP, 25.10.2026): Rekorde/Bestenlisten wie Wind — keine Pumps, Laeufe, Gleiten, Carves.
 export const PADDEL_SPORTS = ["sup"];
+// Schnee (Ski/Snowboard alpin, 01.12.2026): nur Tracken — Anzeige wie Paddeln (ganze Fahrt, keine Pumps/Laeufe/Gleiten).
+export const SCHNEE_SPORTS = ["ski_alpin", "snowboard_alpin"];
 
 // Sortierung aller Sportart-Listen (Jan, 25.10.2026: „die sportartenliste bitte immer alphabetisch sortieren, nur
 // pumpfoil (oder das eigene default) ganz oben"): eigene Standard-Sportart zuerst, „other" als Sammelposten zuletzt,

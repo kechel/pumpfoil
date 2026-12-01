@@ -88,7 +88,8 @@ def _gps_only_ok(sport, sport_class: str | None = None) -> bool:
     Datei nennt oft etwas Unpassendes (Snowkite als „snowboarding", Buggy als „generic"). Ebenso SUP ohne Foil (Gruppe
     paddel, 25.10.2026)."""
     from ..sportarten import FOIL, GRUPPE
-    if sport_class and GRUPPE.get(sport_class) in ("wind", "paddel") and FOIL.get(sport_class) is False:
+    # Schnee (Ski/Snowboard alpin, 01.12.2026): nur Tracken, Fahrten aus dem GPS wie beim Paddeln
+    if sport_class and GRUPPE.get(sport_class) in ("wind", "paddel", "schnee") and FOIL.get(sport_class) is False:
         return True
     return (sport or "").lower() in GPS_ONLY_SPORTS
 
@@ -849,7 +850,9 @@ def run_analysis(db: DbSession, session: "models.Session", final: bool = True,
             _v2_kw = _wind_param(_wind_sw)
         # PADDELN OHNE FOIL (SUP, 25.10.2026, Jan: „das ist wie Rudern"): eine Fahrt ist Paddeln in Bewegung — dieselbe
         # GPS-Zustandsmaschine ohne Modell mit festen, langsamen Schwellen (analysis/paddellauf.py).
-        _paddel = _GRUPPE.get(session.sport_class or "pumpfoil") == "paddel"
+        # SCHNEE (Ski/Snowboard alpin, 01.12.2026, Jan: „ohne pumperkennung, ohne wind-features … einfach nur zum
+        # tracken"): derselbe Weg wie Paddeln — Fahrten = Bewegung auf der Spur, Liftfahrten zaehlen vorerst mit.
+        _paddel = _GRUPPE.get(session.sport_class or "pumpfoil") in ("paddel", "schnee")
         if _paddel:
             from .paddellauf import SCHWELLEN as _paddel_sw, v2_parameter as _paddel_param
             _wind_sw = dict(_paddel_sw)

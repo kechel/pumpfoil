@@ -2640,6 +2640,8 @@ const en: Record<string, string> = {
   "cls.sport.efoil": "eFoil (motor in the board)",
   "cls.sport.foildrive": "Foildrive (motor on the mast)",
   "cls.sport.foil_scoot": "Foil Scoot",
+  "cls.sport.ski_alpin": "Ski (alpine)",
+  "cls.sport.snowboard_alpin": "Snowboard (alpine)",
   "cls.sport.other": "Another sport",
   "cls.dq.ok": "Data is fine",
   "cls.dq.false_data": "Faulty data",

@@ -2258,6 +2258,8 @@ const id: Record<string, string> = {
   "cls.sport.efoil": "eFoil (motor di board)",
   "cls.sport.foildrive": "Foildrive (motor di mast)",
   "cls.sport.foil_scoot": "Foil Scoot",
+  "cls.sport.ski_alpin": "Ski (alpin)",
+  "cls.sport.snowboard_alpin": "Snowboard (alpin)",
   "cls.sport.other": "Olahraga lain",
   "cls.sport.wake": "Wake / kapal (kategori lama)",
   "cls.autoSetAs": "Diklasifikasikan otomatis sebagai {sport}. Kalau tidak tepat, ubah saja di sini.",

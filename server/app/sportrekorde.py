@@ -101,7 +101,9 @@ PADDEL = (
 )
 SAETZE: dict[str, tuple[Metrik, ...]] = {"wind": WIND, "wind_ohne_foil": WIND_OHNE_FOIL, "sup": SUP, "wake": WAKE,
                                          "welle": WELLE,
-                                         "downwind": DOWNWIND, "paddel": PADDEL}
+                                         "downwind": DOWNWIND, "paddel": PADDEL,
+                                         # Ski/Snowboard alpin (01.12.2026): nur laengste/weiteste Fahrt, wie Paddeln
+                                         "fahrten": PADDEL}
 from .sportarten import REKORDE as _REKORDE  # noqa: E402
 JE_SPORT: dict[str, tuple[Metrik, ...]] = {sp: SAETZE[satz] for sp, satz in _REKORDE.items()}
 

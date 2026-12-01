@@ -2258,6 +2258,8 @@ const ru: Record<string, string> = {
   "cls.sport.efoil": "eFoil (мотор в доске)",
   "cls.sport.foildrive": "Foildrive (мотор на мачте)",
   "cls.sport.foil_scoot": "Foil Scoot",
+  "cls.sport.ski_alpin": "Горные лыжи",
+  "cls.sport.snowboard_alpin": "Сноуборд (горный)",
   "cls.sport.other": "Другой вид спорта",
   "cls.sport.wake": "Wake / катер (старая категория)",
   "cls.autoSetAs": "Автоматически отнесено к категории {sport}. Если это неверно, просто измени здесь.",

@@ -2694,6 +2694,8 @@ const de: Record<string, string> = {
   "cls.sport.efoil": "eFoil (Motor im Board)",
   "cls.sport.foildrive": "Foildrive (Motor am Mast)",
   "cls.sport.foil_scoot": "Foil Scoot",
+  "cls.sport.ski_alpin": "Ski (alpin)",
+  "cls.sport.snowboard_alpin": "Snowboard (alpin)",
   "cls.sport.other": "Andere Sportart",
   "cls.dq.ok": "Daten in Ordnung",
   "cls.dq.false_data": "Fehlerhafte Daten",

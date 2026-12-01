@@ -2574,6 +2574,8 @@ const hr: Record<string, string> = {
   "cls.sport.efoil": "eFoil (motor u dasci)",
   "cls.sport.foildrive": "Foildrive (motor na jarbolu)",
   "cls.sport.foil_scoot": "Foil Scoot",
+  "cls.sport.ski_alpin": "Skijanje (alpsko)",
+  "cls.sport.snowboard_alpin": "Snowboard (alpski)",
   "cls.sport.other": "Drugi sport",
   "cls.dq.ok": "Podaci su u redu",
   "cls.dq.false_data": "Neispravni podaci",

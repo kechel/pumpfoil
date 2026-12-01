@@ -12,7 +12,7 @@
     "'allgemein' + 'merkmale_allgemein' (19.10., Jan: 'die punkte die fuer alle Sportarten gelten in einen eigenen uebergeordneten punkt'): Merkmale, die fuer jede Sportart gleich gelten, stehen NUR dort, nicht je Gruppe. Oeffentlich als Abschnitt 'All sports' ueber den Sportarten.",
     "'oeffentlich': false an einem Merkmal (merkmale/merkmale_allgemein) = bleibt im Buch, wird auf /changelog nicht gezeigt (seit 20.10.2026, erstes: autofahrt)."
   ],
-  "stand": "2026-11-28",
+  "stand": "2026-12-01",
   "status_en": {
     "live": "ready",
     "teilweise": "basic",
@@ -1006,6 +1006,157 @@
           ]
         }
       }
+    },
+    "schnee": {
+      "en": "Snow (ski, snowboard)",
+      "merkmale": {
+        "erkennung": {
+          "status": "teilweise",
+          "en": "Rides are movement on the GPS track: from 3 km/h, ending after 15 seconds below 2 km/h, without the pumpfoil model; lift rides count too for now.",
+          "seit": "2026-12-01",
+          "wo": [
+            "server"
+          ],
+          "notiz": "analysis/paddellauf.py mitbenutzt (Gruppe schnee); nach Jans Skiurlaub an echten Daten ansehen (Lift von Abfahrt trennen?)."
+        },
+        "tempo": {
+          "status": "live",
+          "en": "Own limits for skiing and snowboarding (band 80 km/h, runs up to 130 km/h).",
+          "seit": "2026-12-01",
+          "wo": [
+            "server"
+          ],
+          "notiz": "data/sportarten.json; Annahmen."
+        },
+        "autofahrt": {
+          "status": "live",
+          "en": "Car trips are cut out above 135 km/h.",
+          "seit": "2026-12-01",
+          "wo": [
+            "server"
+          ]
+        },
+        "karte": {
+          "status": "live",
+          "en": "The whole session, coloured by speed.",
+          "seit": "2026-12-01",
+          "wo": [
+            "web",
+            "android",
+            "ios"
+          ]
+        },
+        "kartenschalter": {
+          "status": "nein",
+          "en": "Not needed, the whole session is shown."
+        },
+        "kennzahlen": {
+          "status": "live",
+          "en": "Total distance, time, moving time and speed first; no on-foil numbers.",
+          "seit": "2026-12-01",
+          "wo": [
+            "web"
+          ]
+        },
+        "pumps": {
+          "status": "nein",
+          "en": "Does not apply."
+        },
+        "startversuche": {
+          "status": "nein",
+          "en": "Pumpfoil only."
+        },
+        "rekorde": {
+          "status": "teilweise",
+          "en": "Distance, duration and top speed like every sport; no glide, pump or run-count records.",
+          "seit": "2026-12-01",
+          "wo": [
+            "web"
+          ]
+        },
+        "einordnung": {
+          "status": "nein",
+          "en": "Not offered yet; the owner picks the sport."
+        },
+        "fahrten": {
+          "status": "live",
+          "en": "Movement with breaks of up to 5 minutes counts as one ride, each with duration and distance.",
+          "seit": "2026-12-01",
+          "wo": [
+            "server",
+            "web"
+          ]
+        },
+        "wind_am_spot": {
+          "status": "nein",
+          "en": "Does not apply."
+        },
+        "wenden_halsen": {
+          "status": "nein",
+          "en": "Does not apply."
+        },
+        "spruenge": {
+          "status": "nein",
+          "en": "Does not apply."
+        },
+        "wellen": {
+          "status": "nein",
+          "en": "Does not apply."
+        },
+        "hoehe": {
+          "status": "nein",
+          "en": "Does not apply."
+        },
+        "tempo_je_wind": {
+          "status": "nein",
+          "en": "Does not apply."
+        },
+        "downwind_strecke": {
+          "status": "nein",
+          "en": "Does not apply."
+        },
+        "windfenster": {
+          "status": "nein",
+          "en": "Does not apply."
+        },
+        "quote_verlauf": {
+          "status": "nein",
+          "en": "Does not apply."
+        },
+        "welle_paddeln": {
+          "status": "nein",
+          "en": "Does not apply."
+        },
+        "downwind_verbunden": {
+          "status": "nein",
+          "en": "Does not apply."
+        },
+        "eigene_erkennung": {
+          "status": "nein",
+          "en": "Not yet; first we look at real data."
+        },
+        "welle_pumpen": {
+          "status": "nein",
+          "en": "Does not apply."
+        },
+        "paddeln_foil": {
+          "status": "nein",
+          "en": "Does not apply."
+        },
+        "paddelschlaege": {
+          "status": "nein",
+          "en": "Does not apply."
+        },
+        "sport_rekorde": {
+          "status": "live",
+          "en": "Longest and farthest ride, for the community, per spot and per time window, and your own on Home and your profile.",
+          "seit": "2026-12-01",
+          "wo": [
+            "server",
+            "web"
+          ]
+        }
+      }
     }
   },
   "sportarten": [
@@ -1641,6 +1792,16 @@
           "en": "Does not apply."
         }
       }
+    },
+    {
+      "id": "ski_alpin",
+      "en": "Ski (alpine)",
+      "gruppe": "schnee"
+    },
+    {
+      "id": "snowboard_alpin",
+      "en": "Snowboard (alpine)",
+      "gruppe": "schnee"
     }
   ],
   "stufen": [
@@ -1688,6 +1849,19 @@
     }
   ],
   "verlauf": [
+    {
+      "datum": "2026-12-01",
+      "sport": [
+        "ski_alpin",
+        "snowboard_alpin"
+      ],
+      "merkmal": "erkennung",
+      "was": "Neue Sportarten Ski (alpin) und Snowboard (alpin), Gruppe schnee: nur Tracken — Fahrten aus dem GPS wie beim Paddeln, keine Pump-Erkennung, keine Wind-Zahlen.",
+      "wo": [
+        "server",
+        "web"
+      ]
+    },
     {
       "datum": "2026-11-13",
       "sport": [

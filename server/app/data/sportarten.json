@@ -2,11 +2,12 @@
  "_lies_mich": [
   "EINE Liste der Sportarten fuer Server, Web, Apps und Uhren (Jan, 25.10.2026: „eigentlich sollte das eine einzige zentrale liste sein der sportarten fuer alle apps/uhren/web … mit flags welche detections / analysen / regeln gelten“).",
   "Gelesen von server/app/sportarten.py; ausgeliefert unter GET /api/app/sports. Reihenfolge = Anzeige-Reihenfolge, `other` bleibt letzter.",
-  "Felder: id (<= 16 Zeichen, DB-Spalte), gruppe (pump|wind|welle|motor|paddel; null = wie pump), foil (gibt es On-Foil-Fahren), land (true = an Land/auf Schnee: keine Gewaessersuche fuer Spot-Namen und Start-/End-Marker; fehlt = Wassersport), uhr (Name auf der Uhr; fehlt = nicht auf der Uhr waehlbar), profil (Abweichungen vom Anzeige-Profil der Gruppe, s. standard_profil/gruppen_profil), grenzen (band_kmh = Bandgrenze der Lauferkennung, lauf_max_kmh = schnellster plausibler Lauf; fehlt = Pumpfoil-Werte), autofahrt_kmh (Spitze, ab der eine schnelle Strecke Autofahrt ist; null = keine Autofahrt-Erkennung; fehlt = Standard), rekorde (Rekord-Satz in sportrekorde.py), namen (Anzeigename je Sprache; fehlt eine Sprache, gilt en).",
+  "Felder: id (<= 16 Zeichen, DB-Spalte), gruppe (pump|wind|welle|motor|paddel|schnee; null = wie pump), foil (gibt es On-Foil-Fahren), land (true = an Land/auf Schnee: keine Gewaessersuche fuer Spot-Namen und Start-/End-Marker; fehlt = Wassersport), uhr (Name auf der Uhr; fehlt = nicht auf der Uhr waehlbar), profil (Abweichungen vom Anzeige-Profil der Gruppe, s. standard_profil/gruppen_profil), grenzen (band_kmh = Bandgrenze der Lauferkennung, lauf_max_kmh = schnellster plausibler Lauf; fehlt = Pumpfoil-Werte), autofahrt_kmh (Spitze, ab der eine schnelle Strecke Autofahrt ist; null = keine Autofahrt-Erkennung; fehlt = Standard), rekorde (Rekord-Satz in sportrekorde.py), namen (Anzeigename je Sprache; fehlt eine Sprache, gilt en).",
   "25.10.2026: kitesurf, windsurf, snowkite, kite_atb, kitebuggy dazu (Jan: „wie wingfoil/kitefoil behandelt, aber ganz ohne on-foil erkennung … jibes/tacks/vmg interessant“). Fahrten = Wind-Erkennung ueber die Tempo-Schwelle je Session; foil=false blendet Foil-Begriffe aus. Tempogrenzen sind ANNAHMEN (Rekorde der Disziplinen mit Abstand), noch nicht am Bestand gemessen — es gibt keine Sessions.",
   "25.10.2026: sup (SUP ohne Foil) dazu, Gruppe paddel (Jan: „SUP (ohne foil) fehlt noch, das ist wie Rudern“). Fahrten = GPS-Zustandsmaschine ohne Modell ab 3 km/h (Ende unter 2 km/h nach 15 s), Schlaege aus app/paddel.py ueber die ganze Session, keine Paddle-up-Versuche. Tempogrenzen sind ANNAHMEN (SUP-Sprint ~12 km/h, Downwind ohne Foil schneller).",
   "25.10.2026: Autofahrt-Grenze Snowkite 115 -> 70, Kite-ATB 90 -> 60 km/h (Jan, nach #197: Autofahrt mit 87 km/h Spitze lief als Snowkite-Fahrt durch); Lauf-Spitze/Band mitgezogen (65/55 bzw. 55/50).",
-  "ausruestung (28.11.2026): Typen weiterer Ausruestung, die die Sportart anbietet (wing|kite|parawing|segel|paddel; app/api/ausruestung.TYPEN); „sonstiges“ gilt immer und steht nicht drin. Fehlt = nur sonstiges."
+  "ausruestung (28.11.2026): Typen weiterer Ausruestung, die die Sportart anbietet (wing|kite|parawing|segel|paddel; app/api/ausruestung.TYPEN); „sonstiges“ gilt immer und steht nicht drin. Fehlt = nur sonstiges.",
+  "01.12.2026: ski_alpin und snowboard_alpin dazu, Gruppe schnee (Jan: „ohne pumperkennung, ohne wind-features, erstmal ohne irgendwelche extras, einfach nur zum tracken, nach meinem skiurlaub koennen wir uns dann die ersten daten anschauen“). Fahrten = dieselbe GPS-Zustandsmaschine wie beim Paddeln (ab 3 km/h, Ende nach 15 s unter 2 km/h, kein Modell) — Liftfahrten zaehlen also mit; Tempogrenzen sind ANNAHMEN. Rekorde: Satz fahrten (laengste/weiteste Fahrt)."
  ],
  "standard_profil": {
   "karte": "laeufe",
@@ -41,6 +42,15 @@
    "tempo_skala": [
     2,
     12
+   ]
+  },
+  "schnee": {
+   "karte": "ganz",
+   "hauptzahl": "gesamt",
+   "pumpzahlen": false,
+   "tempo_skala": [
+    10,
+    60
    ]
   }
  },
@@ -696,6 +706,80 @@
     "ja": "Foil Scoot",
     "zh": "Foil Scoot",
     "id": "Foil Scoot"
+   }
+  },
+  {
+   "id": "ski_alpin",
+   "gruppe": "schnee",
+   "foil": false,
+   "land": true,
+   "uhr": "Ski alpine",
+   "grenzen": {
+    "band_kmh": 80.0,
+    "lauf_max_kmh": 130.0
+   },
+   "autofahrt_kmh": 135.0,
+   "rekorde": "fahrten",
+   "namen": {
+    "en": "Ski (alpine)",
+    "de": "Ski (alpin)",
+    "de-AT": "Schi (alpin)",
+    "gsw": "Ski (alpin)",
+    "fr": "Ski (alpin)",
+    "it": "Sci (alpino)",
+    "es": "Esquí (alpino)",
+    "pt": "Esqui (alpino)",
+    "pt-PT": "Esqui (alpino)",
+    "nl": "Skiën (alpine)",
+    "nb": "Ski (alpint)",
+    "fi": "Laskettelu",
+    "cs": "Lyže (sjezd)",
+    "hr": "Skijanje (alpsko)",
+    "da": "Ski (alpint)",
+    "sv": "Skidor (utför)",
+    "hu": "Síelés (alpesi)",
+    "pl": "Narty (zjazdowe)",
+    "ru": "Горные лыжи",
+    "ja": "スキー（アルペン）",
+    "zh": "高山滑雪",
+    "id": "Ski (alpin)"
+   }
+  },
+  {
+   "id": "snowboard_alpin",
+   "gruppe": "schnee",
+   "foil": false,
+   "land": true,
+   "uhr": "Snowboard",
+   "grenzen": {
+    "band_kmh": 80.0,
+    "lauf_max_kmh": 120.0
+   },
+   "autofahrt_kmh": 135.0,
+   "rekorde": "fahrten",
+   "namen": {
+    "en": "Snowboard (alpine)",
+    "de": "Snowboard (alpin)",
+    "de-AT": "Snowboard (alpin)",
+    "gsw": "Snowboard (alpin)",
+    "fr": "Snowboard (alpin)",
+    "it": "Snowboard (alpino)",
+    "es": "Snowboard (alpino)",
+    "pt": "Snowboard (alpino)",
+    "pt-PT": "Snowboard (alpino)",
+    "nl": "Snowboard (alpine)",
+    "nb": "Snowboard (alpint)",
+    "fi": "Lumilautailu",
+    "cs": "Snowboard (sjezd)",
+    "hr": "Snowboard (alpski)",
+    "da": "Snowboard (alpint)",
+    "sv": "Snowboard (utför)",
+    "hu": "Snowboard (alpesi)",
+    "pl": "Snowboard (zjazdowy)",
+    "ru": "Сноуборд (горный)",
+    "ja": "スノーボード（アルペン）",
+    "zh": "单板滑雪（高山）",
+    "id": "Snowboard (alpin)"
    }
   },
   {

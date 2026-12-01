@@ -2363,6 +2363,8 @@ const nb: Record<string, string> = {
   "cls.sport.efoil": "eFoil (motor i brettet)",
   "cls.sport.foildrive": "Foildrive (motor på masta)",
   "cls.sport.foil_scoot": "Foil Scoot",
+  "cls.sport.ski_alpin": "Ski (alpint)",
+  "cls.sport.snowboard_alpin": "Snowboard (alpint)",
   "cls.sport.other": "En annen sport",
   "cls.dq.ok": "Dataene er i orden",
   "cls.dq.false_data": "Feil i dataene",

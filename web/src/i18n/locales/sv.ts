@@ -2574,6 +2574,8 @@ const sv: Record<string, string> = {
   "cls.sport.efoil": "eFoil (motor i brädan)",
   "cls.sport.foildrive": "Foildrive (motor på masten)",
   "cls.sport.foil_scoot": "Foil Scoot",
+  "cls.sport.ski_alpin": "Skidor (utför)",
+  "cls.sport.snowboard_alpin": "Snowboard (utför)",
   "cls.sport.other": "Annan sport",
   "cls.dq.ok": "Datan är okej",
   "cls.dq.false_data": "Felaktig data",

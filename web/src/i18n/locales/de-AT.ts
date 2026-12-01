@@ -2081,6 +2081,8 @@ const deAT: Record<string, string> = {
   "cls.sport.efoil": "eFoil (Motor im Board)",
   "cls.sport.foildrive": "Foildrive (Motor am Mast)",
   "cls.sport.foil_scoot": "Foil Scoot",
+  "cls.sport.ski_alpin": "Schi (alpin)",
+  "cls.sport.snowboard_alpin": "Snowboard (alpin)",
   "cls.sport.other": "Andere Sportart",
   "cls.sport.wake": "Wake / Boot (alte Kategorie)",
   "cls.autoSetAs": "Automatisch eingeordnet als {sport}. Stimmt das nicht, änder es einfach hier.",

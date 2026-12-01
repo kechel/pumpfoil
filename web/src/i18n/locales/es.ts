@@ -2055,6 +2055,8 @@ const es: Record<string, string> = {
   "cls.sport.efoil": "eFoil (motor en la tabla)",
   "cls.sport.foildrive": "Foildrive (motor en el mástil)",
   "cls.sport.foil_scoot": "Foil Scoot",
+  "cls.sport.ski_alpin": "Esquí (alpino)",
+  "cls.sport.snowboard_alpin": "Snowboard (alpino)",
   "cls.sport.other": "Otro deporte",
   "cls.sport.wake": "Wake / barco (categoría antigua)",
   "cls.autoSetAs": "Clasificada automáticamente como {sport}. Si no es correcto, cámbialo aquí.",

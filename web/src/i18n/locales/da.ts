@@ -2574,6 +2574,8 @@ const da: Record<string, string> = {
   "cls.sport.efoil": "eFoil (motor i brættet)",
   "cls.sport.foildrive": "Foildrive (motor på masten)",
   "cls.sport.foil_scoot": "Foil Scoot",
+  "cls.sport.ski_alpin": "Ski (alpint)",
+  "cls.sport.snowboard_alpin": "Snowboard (alpint)",
   "cls.sport.other": "En anden sport",
   "cls.dq.ok": "Data er i orden",
   "cls.dq.false_data": "Fejlbehæftede data",

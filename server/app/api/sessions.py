@@ -446,7 +446,7 @@ def _sport_zahlen(session, result, segments, foil_s):
     (Laengen haengen nicht an „Ort verbergen")."""
     from ..sportzahlen import berechnen
     gruppe = sportprofil.profil(session.sport_class)["gruppe"]
-    if gruppe not in ("wind", "motor", "welle", "paddel"):
+    if gruppe not in ("wind", "motor", "welle", "paddel", "schnee"):
         return None
     try:
         track = json.loads(result.track_geojson) if isinstance(result.track_geojson, str) else result.track_geojson

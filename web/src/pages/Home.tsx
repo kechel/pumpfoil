@@ -30,7 +30,7 @@ import { useAccelDefault } from "../lib/useAccelDefault";
 import { useI18n, useT } from "../i18n";
 import { GlobalAusBadge } from "../components/GlobalAusHinweis";
 import { landName } from "../lib/laender";
-import { MOTOR_SPORTS, PADDEL_SPORTS, SPORTS, WIND_SPORTS, ranglistenSportart, sortiereNachSport, sportLabel } from "../lib/sportClass";
+import { MOTOR_SPORTS, PADDEL_SPORTS, SCHNEE_SPORTS, SPORTS, WIND_SPORTS, ranglistenSportart, sortiereNachSport, sportLabel } from "../lib/sportClass";
 import { fmtLaufDauer } from "../lib/dauer";
 
 function InstallButton() {
@@ -216,6 +216,8 @@ export const SPORT_REC: Record<string, string[]> = {
   kitebuggy: ["vmg_best", "upwind_m", "ride_longest", "ride_farthest"],
   sup_paddle: ["paddle_success", "paddle_quote", "paddle_foil_longest"],
   sup: ["ride_longest", "ride_farthest"],
+  ski_alpin: ["ride_longest", "ride_farthest"],
+  snowboard_alpin: ["ride_longest", "ride_farthest"],
   wakethief: ["wake_longest", "wake_time"],
   surf_downwind: ["dw_ab", "dw_ab_speed"],
   surf_wave: ["waves", "wave_longest", "wave_farthest", "wave_top_speed", "waves_in_row"],
@@ -234,7 +236,7 @@ function recItemsFuer(sport?: string) {
 }
 
 function recItemsBasis(sport?: string) {
-  if (sport && (WIND_SPORTS.includes(sport) || PADDEL_SPORTS.includes(sport))) {
+  if (sport && (WIND_SPORTS.includes(sport) || PADDEL_SPORTS.includes(sport) || SCHNEE_SPORTS.includes(sport))) {
     // Die ganze Fahrt zuerst — beim Wingen ist sie die Hauptzahl (wie auf der Session-Seite).
     const rest = REC_ITEMS.filter((it) => !["glide", "session_pumps", "runs", "carves180", "session_total"].includes(it.key as string));
     return [REC_ITEMS.find((it) => it.key === "session_total")!, ...rest];
@@ -604,9 +606,9 @@ export function Leaderboards({ period, accelOnly, sport = "pumpfoil", band, kopf
   // Je Sportart (19.10.2026): bei Wind zaehlen weder Pumps noch Laeufe (viele Laeufe heisst
   // dort eher viele Stuerze), bei Motor keine Pumps. Pumpfoil wie bisher.
   const arten = LEADER_KINDS.filter((k) => !(
-    ((WIND_SPORTS.includes(sport) || PADDEL_SPORTS.includes(sport)) && (k.key === "pumps" || k.key === "runs"))
+    ((WIND_SPORTS.includes(sport) || PADDEL_SPORTS.includes(sport) || SCHNEE_SPORTS.includes(sport)) && (k.key === "pumps" || k.key === "runs"))
     || (MOTOR_SPORTS.includes(sport) && k.key === "pumps")
-    || (k.key === "ride_total" && !(WIND_SPORTS.includes(sport) || PADDEL_SPORTS.includes(sport)))
+    || (k.key === "ride_total" && !(WIND_SPORTS.includes(sport) || PADDEL_SPORTS.includes(sport) || SCHNEE_SPORTS.includes(sport)))
     || (k.key.startsWith("sprint_") && !["pumpfoil", "foil_scoot", "pumpfoil+foil_scoot"].includes(sport))));
   const k = arten.find((a) => a.key === wahl) ?? arten[0];
   // Leer: Ueberschrift und Filter bleiben stehen — man soll den Zeitraum hier auch wieder weiter stellen koennen.

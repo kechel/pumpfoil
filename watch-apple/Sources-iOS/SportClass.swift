@@ -75,8 +75,8 @@ enum Sportarten {
     private static let schluessel: String = "sportarten_json"
 
     private static func e(_ id: String, _ gruppe: String = "pump", foil: Bool = true, land: Bool = false,
-                          rek: String? = nil) -> SportEintrag {
-        SportEintrag(id: id, gruppe: gruppe, foil: foil, land: land, rekorde: rek, namen: nil)
+                          rek: String? = nil, namen: [String: String]? = nil) -> SportEintrag {
+        SportEintrag(id: id, gruppe: gruppe, foil: foil, land: land, rekorde: rek, namen: namen)
     }
 
     // Rueckfall = Stand der Server-Liste vom 25.10.2026 (Reihenfolge wie dort, `other` zuletzt).
@@ -89,7 +89,12 @@ enum Sportarten {
         e("kitebuggy", "wind", foil: false, land: true, rek: "wind_ohne_foil"),
         e("surf_downwind", "welle", rek: "downwind"), e("surf_wave", "welle"), e("sup_paddle", rek: "sup"),
         e("sup", "paddel", foil: false, rek: "paddel"), e("wakethief", rek: "wake"), e("towed", "motor"),
-        e("efoil", "motor"), e("foildrive", "motor"), e("foil_scoot"), e("other", foil: false),
+        e("efoil", "motor"), e("foildrive", "motor"), e("foil_scoot"),
+        // Schnee (01.12.2026): nur Tracken; Namen hier, weil die eingebauten Uebersetzungen sie nicht kennen
+        e("ski_alpin", "schnee", foil: false, land: true, rek: "fahrten", namen: ["en": "Ski (alpine)", "de": "Ski (alpin)"]),
+        e("snowboard_alpin", "schnee", foil: false, land: true, rek: "fahrten",
+          namen: ["en": "Snowboard (alpine)", "de": "Snowboard (alpin)"]),
+        e("other", foil: false),
     ]
 
     private static var liste: [SportEintrag] = gemerkt() ?? eingebaut
@@ -102,7 +107,7 @@ enum Sportarten {
     static func gruppe(_ id: String?) -> String { eintrag(id)?.gruppe ?? "pump" }
     static func foil(_ id: String?) -> Bool { eintrag(id)?.foil ?? true }
     /// Wind und Paddeln ohne Foil: keine Pumps, keine Laufzahl, keine Gleit-/Carve-Rekorde (wie die PWA).
-    static func windArtig(_ id: String?) -> Bool { ["wind", "paddel"].contains(gruppe(id)) }
+    static func windArtig(_ id: String?) -> Bool { ["wind", "paddel", "schnee"].contains(gruppe(id)) }   // schnee: Ski/Snowboard (01.12.2026)
     static func motor(_ id: String?) -> Bool { gruppe(id) == "motor" }
 
     /// Name vom Server in der Sprache (pt-PT faellt auf pt, sonst Englisch) — fuer Sportarten, die diese App noch nicht kennt.

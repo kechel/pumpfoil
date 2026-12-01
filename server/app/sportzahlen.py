@@ -32,7 +32,7 @@ import math
 FAHRT_PAUSE_S = 300.0
 BEWEGT_KMH = 4.0
 LUECKE_S = 10.0     # laengere Schritte sind Luecken (Pause, Dropout) und zaehlen nicht als Fahrzeit
-GRUPPEN = ("wind", "motor", "welle", "paddel")
+GRUPPEN = ("wind", "motor", "welle", "paddel", "schnee")   # schnee: Ski/Snowboard alpin (01.12.2026), nur Tracken
 BEWEGT_KMH_PADDEL = 2.0   # Paddeln ohne Foil (SUP, 25.10.2026): 4 km/h waere langsames Touren schon „Pause"
 
 
@@ -94,7 +94,7 @@ def berechnen(gruppe: str, segments: list[dict] | None, track: dict | None,
         out["wellen"] = {"anzahl": len(segments), "laengste_s": round(dauer[i]), "laengste_m": round(strecke[i]),
                          "reiten_s": round(reiten),
                          "paddeln_s": round(max(0.0, fahrzeit - reiten)) if fahrzeit else None}
-    if (gruppe in ("wind", "paddel") or sport in ("surf_downwind", "efoil", "foildrive")) and segments:
+    if (gruppe in ("wind", "paddel", "schnee") or sport in ("surf_downwind", "efoil", "foildrive")) and segments:
         segs = sorted(segments, key=lambda g: g.get("t_start_ms") or 0)
         fahrten: list[list[dict]] = []
         for g in segs:

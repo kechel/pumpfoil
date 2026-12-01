@@ -2574,6 +2574,8 @@ const hu: Record<string, string> = {
   "cls.sport.efoil": "eFoil (motor a deszkában)",
   "cls.sport.foildrive": "Foildrive (motor az árbocon)",
   "cls.sport.foil_scoot": "Foil Scoot",
+  "cls.sport.ski_alpin": "Síelés (alpesi)",
+  "cls.sport.snowboard_alpin": "Snowboard (alpesi)",
   "cls.sport.other": "Más sport",
   "cls.dq.ok": "Az adatok rendben",
   "cls.dq.false_data": "Hibás adatok",

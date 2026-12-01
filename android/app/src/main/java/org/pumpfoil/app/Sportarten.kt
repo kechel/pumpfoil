@@ -43,7 +43,13 @@ object Sportarten {
         SportEintrag("surf_downwind", "welle", rekorde = "downwind"), SportEintrag("surf_wave", "welle"),
         SportEintrag("sup_paddle", rekorde = "sup"), SportEintrag("sup", "paddel", foil = false, rekorde = "paddel"),
         SportEintrag("wakethief", rekorde = "wake"), SportEintrag("towed", "motor"), SportEintrag("efoil", "motor"),
-        SportEintrag("foildrive", "motor"), SportEintrag("foil_scoot"), SportEintrag("other", foil = false),
+        SportEintrag("foildrive", "motor"), SportEintrag("foil_scoot"),
+        // Schnee (01.12.2026): nur Tracken; Namen hier, weil die eingebauten Uebersetzungen sie nicht kennen
+        SportEintrag("ski_alpin", "schnee", foil = false, land = true, rekorde = "fahrten",
+            namen = mapOf("en" to "Ski (alpine)", "de" to "Ski (alpin)")),
+        SportEintrag("snowboard_alpin", "schnee", foil = false, land = true, rekorde = "fahrten",
+            namen = mapOf("en" to "Snowboard (alpine)", "de" to "Snowboard (alpin)")),
+        SportEintrag("other", foil = false),
     )
 
     @Volatile private var liste: List<SportEintrag> = EINGEBAUT
@@ -54,7 +60,7 @@ object Sportarten {
     fun foil(id: String?): Boolean = eintrag(id)?.foil ?: true
 
     /** Wind und Paddeln ohne Foil: keine Pumps, keine Laufzahl, keine Gleit-/Carve-Rekorde (wie die PWA). */
-    fun windArtig(id: String?): Boolean = gruppe(id) in setOf("wind", "paddel")
+    fun windArtig(id: String?): Boolean = gruppe(id) in setOf("wind", "paddel", "schnee")   // schnee: Ski/Snowboard (01.12.2026)
     fun motor(id: String?): Boolean = gruppe(id) == "motor"
 
     /** Name vom Server in der Sprache (pt-PT faellt auf pt, sonst Englisch) — fuer Sportarten, die diese App noch nicht kennt. */

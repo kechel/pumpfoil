@@ -165,7 +165,7 @@ REC_COL = _RecCol({
 })
 # Zusaetzliche Rekord-Arten je Sportart-Gruppe (app/sportprofil.py). Alte Clients ignorieren den
 # zusaetzlichen Schluessel im Zeitraum-Objekt; Pumpfoil bekommt nichts Neues.
-METRICS_JE_GRUPPE = {"wind": ("session_total",)}
+METRICS_JE_GRUPPE = {"wind": ("session_total",), "schnee": ("session_total",)}
 # Je Sportart (20.10.2026): Spalten-Rekorde einzelner Sportarten.
 # Surffoil (Welle): seit 28.11.2026 aus den Anzeige-Caches (sportrekorde.WELLE, echte Wellen statt Laeufe).
 METRICS_JE_SPORT = {# Sprints NUR bei Pumpfoil und Foil Scoot (Jan, 17.11.2026)

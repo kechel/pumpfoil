@@ -689,6 +689,7 @@ private val REK_SAETZE: Map<String, List<String>> = mapOf(
     "wind_ohne_foil" to listOf("vmg_best", "upwind_m", "ride_longest", "ride_farthest"),
     "sup" to listOf("paddle_success", "paddle_quote", "paddle_foil_longest"),
     "paddel" to listOf("ride_longest", "ride_farthest"),
+    "fahrten" to listOf("ride_longest", "ride_farthest"),   // Ski/Snowboard alpin (01.12.2026)
     "wake" to listOf("wake_longest", "wake_time"),
     "downwind" to listOf("dw_ab", "dw_ab_speed"),
 )

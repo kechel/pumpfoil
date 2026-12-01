@@ -36,6 +36,7 @@ let REK_SAETZE: [String: [String]] = [
     "wind_ohne_foil": ["vmg_best", "upwind_m", "ride_longest", "ride_farthest"],
     "sup": ["paddle_success", "paddle_quote", "paddle_foil_longest"],
     "paddel": ["ride_longest", "ride_farthest"],
+    "fahrten": ["ride_longest", "ride_farthest"],   // Ski/Snowboard alpin (01.12.2026)
     "wake": ["wake_longest", "wake_time"],
     "downwind": ["dw_ab", "dw_ab_speed"],
 ]
