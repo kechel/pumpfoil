@@ -1730,8 +1730,15 @@ object Api {
     }
 
     /** Alle Fahrer auf einem Foil: Anteile in Promille (Mittel ueber die Fahrer), erst ab `min_fahrer` (`genug`). */
-    suspend fun tempoFoil(foilId: Int): TempoFoil = withContext(Dispatchers.IO) {
-        json.decodeFromString(TempoFoil.serializer(), http("GET", "/api/tempo/foil/$foilId", null, auth = true))
+    suspend fun tempoFoil(foilId: Int, sport: String = "pumpfoil"): TempoFoil = withContext(Dispatchers.IO) {
+        json.decodeFromString(TempoFoil.serializer(),
+            http("GET", "/api/tempo/foil/$foilId?sport=" + java.net.URLEncoder.encode(sport, "UTF-8"), null, auth = true))
+    }
+
+    /** Foils mit Community-Vergleich in der Sportart (ab min_fahrer Fahrern), fuer die Suche „Alle Fahrer auf …" (01.12.2026). */
+    suspend fun tempoFoils(sport: String = "pumpfoil"): List<TempoFoilEintrag> = withContext(Dispatchers.IO) {
+        json.decodeFromString(ListSerializer(TempoFoilEintrag.serializer()),
+            http("GET", "/api/tempo/foils?sport=" + java.net.URLEncoder.encode(sport, "UTF-8"), null, auth = true))
     }
 
     suspend fun performance(sport: String): PerfAntwort = withContext(Dispatchers.IO) {

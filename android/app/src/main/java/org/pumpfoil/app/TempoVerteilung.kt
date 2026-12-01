@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -88,7 +89,65 @@ data class TempoEigen(
     val unvollstaendig: Int = 0,
     val foils: List<TempoAuswahl> = emptyList(),
     val spots: List<TempoAuswahl> = emptyList(),
+    // eigene Sportarten mit Sessions (01.12.2026) — fuer den Sportart-Filter; fehlt bei aelteren Servern
+    val sportarten: List<String> = emptyList(),
 )
+
+/** GET /api/tempo/foils — Foil mit Community-Vergleich (Name + Fahrerzahl), fuer die Suche „Alle Fahrer auf …". */
+@Serializable
+data class TempoFoilEintrag(val id: Int, val label: String = "", val fahrer: Int = 0)
+
+/**
+ * Knopf „Anderes Foil suchen" (web TempoFoilSuche.tsx, 01.12.2026): Suche im Popup ueber die Foils mit genug Fahrern in der
+ * Sportart, Wortstellung egal (gearMatches). Das Popup schliesst erst mit der Wahl oder mit Abbrechen.
+ */
+@Composable
+internal fun TempoFoilSuche(sport: String, ohne: Int?, onWahl: (TempoFoilEintrag) -> Unit) {
+    var offen by remember { mutableStateOf(false) }
+    var liste by remember { mutableStateOf<List<TempoFoilEintrag>?>(null) }
+    var q by remember { mutableStateOf("") }
+    LaunchedEffect(sport, offen) {
+        if (!offen) return@LaunchedEffect
+        liste = null
+        liste = try { Api.tempoFoils(sport) } catch (_: Exception) { emptyList() }
+    }
+    androidx.compose.material3.OutlinedButton(onClick = { q = ""; offen = true }) { Text(I18n.t("tempo.searchOther")) }
+    if (!offen) return
+    val grau = MaterialTheme.colorScheme.onSurfaceVariant
+    androidx.compose.material3.AlertDialog(
+        onDismissRequest = { offen = false },
+        properties = androidx.compose.ui.window.DialogProperties(dismissOnClickOutside = false),
+        title = { Text(I18n.t("tempo.searchOther")) },
+        text = {
+            Column {
+                androidx.compose.material3.OutlinedTextField(value = q, onValueChange = { q = it }, singleLine = true,
+                    placeholder = { Text(I18n.t("tempo.searchFoil")) }, modifier = Modifier.fillMaxWidth(),
+                    keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(autoCorrect = false))
+                Spacer(Modifier.height(8.dp))
+                val l = liste
+                val passend = l.orEmpty().filter { it.id != ohne && gearMatches(it.label, q) }
+                when {
+                    l == null -> Text("…", style = MaterialTheme.typography.bodySmall, color = grau)
+                    passend.isEmpty() -> Text(I18n.t("tempo.noFoilMatch"), style = MaterialTheme.typography.bodySmall, color = grau)
+                    else -> androidx.compose.foundation.lazy.LazyColumn(Modifier.heightIn(max = 360.dp)) {
+                        items(passend.take(50).size) { i ->
+                            val f = passend[i]
+                            Row(Modifier.fillMaxWidth().clickable { onWahl(f); offen = false }.padding(vertical = 10.dp),
+                                verticalAlignment = Alignment.CenterVertically) {
+                                Text(f.label, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium, maxLines = 1,
+                                    overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+                                Spacer(Modifier.width(8.dp))
+                                Text(I18n.t("tempo.riders").replace("{n}", "${f.fahrer}"), style = MaterialTheme.typography.bodySmall, color = grau)
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        confirmButton = {},
+        dismissButton = { TextButton(onClick = { offen = false }) { Text(I18n.t("common.cancel")) } },
+    )
+}
 
 /** GET /api/tempo/foil/{id} — alle Fahrer auf einem Foil, Promille, erst ab `min_fahrer` (`genug`). */
 @Serializable
@@ -401,35 +460,55 @@ private fun Feld(label: String, modifier: Modifier, inhalt: @Composable () -> Un
 
 /**
  * Home › Stats › Tempo (web TempoBereich.tsx): die eigene Tempo-Verteilung, gefiltert nach Zeitraum, Foil und Spot; Vergleich
- * mit einem anderen eigenen Foil oder mit allen Fahrern auf dem gewaehlten Foil.
+ * mit einem anderen eigenen Foil oder mit allen Fahrern auf dem gewaehlten Foil. 01.12.2026 (Web 8b559faa/29f8f6a7/412495d0):
+ * Sportart-Filter (Vorgabe die eigene Standard-Sportart), Vergleich „Alle Fahrer auf …" mit jedem Foil mit genug Fahrern
+ * (Suche), Vergleich in eigener Zeile unter den eigenen Filtern.
  */
 @Composable
 fun TempoBereich() {
+    var sport by rememberSaveable { mutableStateOf(standardSport) }
+    var andereId by rememberSaveable { mutableStateOf<Int?>(null) }     // „Alle Fahrer auf …"
+    var andereLabel by rememberSaveable { mutableStateOf("") }
     var period by rememberSaveable { mutableStateOf("all") }
     var foilId by rememberSaveable { mutableStateOf<Int?>(null) }
     var spotId by rememberSaveable { mutableStateOf<Int?>(null) }
-    var vgl by rememberSaveable { mutableStateOf("") }          // "" | "foil:<id>" | "community"
+    var vgl by rememberSaveable { mutableStateOf("") }          // "" | "foil:<id>" | "community" | "andere"
     var d by remember { mutableStateOf<TempoEigen?>(null) }
     var vd by remember { mutableStateOf<TempoReihe?>(null) }
     var vInfo by remember { mutableStateOf<TempoFoil?>(null) }
     var fehler by remember { mutableStateOf(false) }
     val grau = MaterialTheme.colorScheme.onSurfaceVariant
 
-    LaunchedEffect(period, foilId, spotId) {
-        fehler = false
-        try { d = Api.tempoEigen(period = period, foilId = foilId, spotId = spotId) } catch (_: Exception) { fehler = true }
+    // Vorgabe = eigene Standard-Sportart. `standardSport` setzt Home beim Laden der Einstellungen; ist das beim ersten Zeigen
+    // noch nicht passiert, hier einmal nachfragen (nur solange niemand die Sportart selbst gewaehlt hat).
+    var sportGewaehlt by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(Unit) {
+        if (sportGewaehlt) return@LaunchedEffect
+        val def = try { (Api.settings()["default_sport_class"] as? JsonPrimitive)?.content?.takeIf { it.isNotBlank() } } catch (_: Exception) { null }
+        if (def != null && !sportGewaehlt && def != sport) sport = def
     }
-    LaunchedEffect(vgl, period, spotId, foilId, d?.foils?.size) {
+    LaunchedEffect(period, foilId, spotId, sport) {
+        fehler = false
+        try { d = Api.tempoEigen(period = period, foilId = foilId, spotId = spotId, sport = sport) } catch (_: Exception) { fehler = true }
+    }
+    LaunchedEffect(vgl, period, spotId, foilId, sport, andereId, d?.foils?.size) {
         vd = null; vInfo = null
         if (vgl.startsWith("foil:")) {
             val id = vgl.drop(5).toIntOrNull() ?: return@LaunchedEffect
             val label = d?.foils?.firstOrNull { it.id == id }?.label ?: ""
-            try { vd = TempoReihe(Api.tempoEigen(period = period, foilId = id, spotId = spotId).a, label = label) } catch (_: Exception) {}
+            try { vd = TempoReihe(Api.tempoEigen(period = period, foilId = id, spotId = spotId, sport = sport).a, label = label) } catch (_: Exception) {}
         } else if (vgl == "community" && foilId != null) {
             try {
-                val r = Api.tempoFoil(foilId!!)
+                val r = Api.tempoFoil(foilId!!, sport)
                 vInfo = r
                 if (r.genug && r.a != null) vd = TempoReihe(r.a, label = I18n.t("tempo.community").replace("{n}", "${r.fahrer}"))
+            } catch (_: Exception) {}
+        } else if (vgl == "andere" && andereId != null) {
+            try {
+                val r = Api.tempoFoil(andereId!!, sport)
+                vInfo = r
+                if (r.genug && r.a != null) vd = TempoReihe(r.a, label = I18n.t("tempo.communityOn")
+                    .replace("{foil}", andereLabel).replace("{n}", "${r.fahrer}"))
             } catch (_: Exception) {}
         }
     }
@@ -442,33 +521,48 @@ fun TempoBereich() {
     Column(Modifier.fillMaxWidth()) {
         Text(I18n.t("tempo.title"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
         Text(I18n.t("tempo.intro"), style = MaterialTheme.typography.bodySmall, color = grau, modifier = Modifier.padding(top = 2.dp, bottom = 8.dp))
+        val sportarten = d?.sportarten.orEmpty()
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            if (sportarten.size > 1) Feld(I18n.t("tempo.sport"), Modifier.weight(1f)) {
+                Dropdown((listOf(sport) + sportarten).distinct().map { it to I18n.t("cls.sport.$it") }, sport, {
+                    if (it != sport) {
+                        sport = it; sportGewaehlt = true; foilId = null; spotId = null; andereId = null; andereLabel = ""
+                        if (vgl == "andere") vgl = ""
+                    }
+                })
+            }
             Feld(I18n.t("tempo.period"), Modifier.weight(1f)) {
                 Dropdown(TEMPO_ZEITRAEUME.map { (k, l) -> k to I18n.t(l) }, period, { period = it })
-            }
-            Feld(I18n.t("tempo.foil"), Modifier.weight(1f)) {
-                Dropdown(listOf("" to I18n.t("tempo.allFoils")) + d?.foils.orEmpty().map { "${it.id}" to it.label },
-                    foilId?.toString() ?: "", { foilId = it.toIntOrNull() })
             }
         }
         Spacer(Modifier.height(6.dp))
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Feld(I18n.t("tempo.foil"), Modifier.weight(1f)) {
+                Dropdown(listOf("" to I18n.t("tempo.allFoils")) + d?.foils.orEmpty().map { "${it.id}" to it.label },
+                    foilId?.toString() ?: "", { foilId = it.toIntOrNull() })
+            }
             Feld(I18n.t("tempo.spot"), Modifier.weight(1f)) {
                 Dropdown(listOf("" to I18n.t("tempo.allSpots")) + d?.spots.orEmpty().map { "${it.id}" to it.label },
                     spotId?.toString() ?: "", { spotId = it.toIntOrNull() })
             }
+        }
+        // Vergleich in eigener Zeile, getrennt von den eigenen Filtern (Web 412495d0)
+        Spacer(Modifier.height(10.dp))
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.Bottom) {
             Feld(I18n.t("tempo.compare"), Modifier.weight(1f)) {
                 Dropdown(listOf("" to "—") +
                     (if (foilId != null) listOf("community" to I18n.t("tempo.compareCommunity")) else emptyList()) +
+                    (if (andereId != null) listOf("andere" to I18n.t("tempo.communityOnKurz").replace("{foil}", andereLabel)) else emptyList()) +
                     d?.foils.orEmpty().filter { it.id != foilId }.map { "foil:${it.id}" to it.label },
                     vgl, { vgl = it })
             }
+            TempoFoilSuche(sport, foilId) { f -> andereId = f.id; andereLabel = f.label; vgl = "andere" }
         }
         Spacer(Modifier.height(10.dp))
         if (fehler) Text(I18n.t("tempo.error"), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
         d?.let { e ->
             TempoVerteilung(TempoReihe(e.a, e.g, e.gBasis, label), vd, e.breiteKmh)
-            if (vgl == "community" && vInfo != null && !vInfo!!.genug) {
+            if ((vgl == "community" || vgl == "andere") && vInfo != null && !vInfo!!.genug) {
                 Text(I18n.t("tempo.communityTooFew").replace("{n}", "${vInfo!!.minFahrer}").replace("{m}", "${vInfo!!.fahrer}"),
                     style = MaterialTheme.typography.bodySmall, color = grau, modifier = Modifier.padding(top = 4.dp))
             }
@@ -484,14 +578,19 @@ private const val TEMPO_OFFEN = "pumpfoil_session_tempo_offen"
  * Session-Details › Tempo-Verteilung (web SessionTempo.tsx): aufklappbar unter der Lauftabelle. Ganze Session, oder — ist ein
  * Lauf gewaehlt — dieser Lauf mit der Session als Vergleichslinie. Der Besitzer kann stattdessen mit seinen uebrigen Sessions
  * auf demselben Foil vergleichen (nur er: das verraet etwas ueber seine anderen Sessions). Auf-/Zugeklappt wird gemerkt.
+ * 01.12.2026 (Web 8b559faa): fuer alle auch „Alle Fahrer auf diesem Foil" und „Alle Fahrer auf …" (Suche), je in der
+ * Sportart der Session.
  */
 @Composable
 fun SessionTempo(sessionId: Int, segments: List<Segment>, trackGeojson: JsonElement?, selectedRun: Int?,
-                 foilId: Int?, foilLabel: String?, eigene: Boolean) {
+                 foilId: Int?, foilLabel: String?, eigene: Boolean, sport: String = "pumpfoil") {
     val ctx = LocalContext.current
     val prefs = remember { ctx.getSharedPreferences("pumpfoil", Context.MODE_PRIVATE) }
     var offen by remember { mutableStateOf(prefs.getBoolean(TEMPO_OFFEN, false)) }
-    var vgl by remember(sessionId) { mutableStateOf("auto") }       // auto | keiner | foil
+    var vgl by remember(sessionId) { mutableStateOf("auto") }       // auto | keiner | foil | community | andere
+    var andere by remember(sessionId) { mutableStateOf<TempoFoilEintrag?>(null) }
+    var commReihe by remember(sessionId) { mutableStateOf<TempoReihe?>(null) }
+    var commZuWenig by remember(sessionId) { mutableStateOf<Pair<Int, Int>?>(null) }
     var foilReihe by remember(sessionId) { mutableStateOf<TempoReihe?>(null) }
     var foilLeer by remember(sessionId) { mutableStateOf(false) }
     val speeds1 = remember(trackGeojson) { speeds1MitLuecken(trackGeojson) }
@@ -509,12 +608,26 @@ fun SessionTempo(sessionId: Int, segments: List<Segment>, trackGeojson: JsonElem
             if (r.a.any { it > 0 }) foilReihe = TempoReihe(r.a, label = sessionsAndere) else foilLeer = true
         } catch (_: Exception) { foilLeer = true }
     }
+    // Alle Fahrer auf diesem bzw. einem gesuchten Foil (Promille, Mittel ueber die Fahrer)
+    val commId = if (vgl == "community") foilId else if (vgl == "andere") andere?.id else null
+    val commLabel = if (vgl == "community") foilLabel ?: "" else andere?.label ?: ""
+    LaunchedEffect(offen, commId, sport) {
+        commReihe = null; commZuWenig = null
+        if (!offen || commId == null) return@LaunchedEffect
+        try {
+            val r = Api.tempoFoil(commId, sport)
+            if (r.genug && r.a != null) commReihe = TempoReihe(r.a, label = I18n.t("tempo.communityOn")
+                .replace("{foil}", commLabel).replace("{n}", "${r.fahrer}"))
+            else commZuWenig = r.minFahrer to r.fahrer
+        } catch (_: Exception) {}
+    }
     if (session.a.none { it > 0 }) return
 
     val laufText = lauf?.let { I18n.t("tempo.run").replace("{n}", "${it + 1}") }
     val haupt = if (einLauf != null) einLauf.copy(label = laufText ?: "") else session.copy(label = I18n.t("tempo.thisSession"))
     val vergleich = when {
         vgl == "foil" -> foilReihe
+        vgl == "community" || vgl == "andere" -> commReihe
         vgl == "auto" && einLauf != null -> TempoReihe(session.a, label = I18n.t("tempo.thisSession"))
         else -> null
     }
@@ -528,18 +641,27 @@ fun SessionTempo(sessionId: Int, segments: List<Segment>, trackGeojson: JsonElem
                 })
             if (!offen) return@Column
             Spacer(Modifier.height(8.dp))
-            if (einLauf != null || (eigene && foilId != null)) {
-                Feld(I18n.t("tempo.compare"), Modifier.fillMaxWidth().padding(bottom = 8.dp)) {
+            Row(Modifier.fillMaxWidth().padding(bottom = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.Bottom) {
+                Feld(I18n.t("tempo.compare"), Modifier.weight(1f)) {
                     Dropdown(buildList {
                         add("auto" to (if (einLauf != null) I18n.t("tempo.wholeSession") else "—"))
                         if (einLauf != null) add("keiner" to "—")
                         if (eigene && foilId != null) add("foil" to sessionsAndere)
+                        if (foilId != null) add("community" to I18n.t("tempo.compareCommunity"))
+                        andere?.let { add("andere" to I18n.t("tempo.communityOnKurz").replace("{foil}", it.label)) }
                     }, vgl, { vgl = it })
                 }
+                TempoFoilSuche(sport, foilId) { f -> andere = f; vgl = "andere" }
             }
             TempoVerteilung(haupt, vergleich, TEMPO_BREITE_KMH)
             if (vgl == "foil" && foilLeer) Text(I18n.t("tempo.sessionOthersNone"), style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 4.dp))
+            commZuWenig?.let { (n, m) ->
+                if (vgl == "community" || vgl == "andere") Text(I18n.t("tempo.communityTooFew").replace("{n}", "$n").replace("{m}", "$m"),
+                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(top = 4.dp))
+            }
         }
     }
 }

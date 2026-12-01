@@ -267,7 +267,7 @@ fun TeamScreen(
                     if (tteil == "events") {
                         // Teamleitung: „+ Event anlegen" oben (Web TeamEventsVerwalten ohneListe)
                         if (k.verwalter) TeamVerwaltungTeil(k.slug, "events", onGeaendert = { eventsNeu() }, melden = { melden(it) })
-                        if (oben.isEmpty() && unten.isEmpty()) Text(I18n.t("team.event.keineAktuellen"),
+                        if (oben.isEmpty() && unten.isEmpty()) Text(I18n.t("team.event.nochKeine"),   // listet alle Events (Web 1c6384da)
                             style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         oben.forEach { e ->
                             EventKachel(e, k.farbe, onClick = { onOpenEvent(e.teamSlug ?: k.slug, e.id) }, Modifier.padding(bottom = 10.dp), eigenerSlug = k.slug)
