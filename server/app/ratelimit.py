@@ -32,9 +32,38 @@ def _too_many(retry_s: int, msg: str) -> HTTPException:
     )
 
 
+# Nur-Lese-Modus (app/nurlesen.py): die Datenbank ist eine Kopie, die nichts annimmt — dann im Speicher (die lesende
+# Instanz laeuft als ein Prozess). Gleiche Regeln wie unten.
+_SPEICHER: dict[str, list[datetime]] = {}
+
+
+def _speicher_pruefen(key: str, max_hits: int, window_s: int, msg: str, eintragen: bool) -> None:
+    now = _now()
+    t = [x for x in _SPEICHER.get(key, []) if x >= now - timedelta(seconds=window_s)]
+    if len(t) >= max_hits:
+        _SPEICHER[key] = t
+        raise _too_many(int((t[0] + timedelta(seconds=window_s) - now).total_seconds()) + 1, msg)
+    if eintragen:
+        t.append(now)
+    _SPEICHER[key] = t
+    if len(_SPEICHER) > 20000:
+        _SPEICHER.clear()
+
+
+def _nur_lesen() -> bool:
+    from . import nurlesen
+    return nurlesen.AKTIV
+
+
 def _check_and_hit(db: Session, keys_limits: list[tuple[str, int, int]], msg: str) -> None:
     """Prüft ALLE (key, max_hits, window_s) erst; ist eine Stufe ausgelastet -> 429 (kein
     Eintrag). Sonst pro Key genau einen Treffer eintragen. Alte Einträge je Key aufräumen."""
+    if _nur_lesen():
+        for key, max_hits, window_s in keys_limits:
+            _speicher_pruefen(key, max_hits, window_s, msg, eintragen=False)
+        for key, max_hits, window_s in keys_limits:
+            _speicher_pruefen(key, max_hits, window_s, msg, eintragen=True)
+        return
     now = _now()
     for key, max_hits, window_s in keys_limits:
         cutoff = now - timedelta(seconds=window_s)
@@ -75,6 +104,9 @@ def fehlversuche_pruefen(db: Session, key: str, max_hits: int, window_s: int, ms
     Gegenstueck `fehlversuch_merken`. Fuer Grenzen, die nur Fehlschlaege zaehlen sollen (Login je Konto),
     damit ein richtiges Passwort nicht selbst das Kontingent verbraucht. Fenster hoechstens 2 h
     (globale Aufraeumung in `_check_and_hit`)."""
+    if _nur_lesen():
+        _speicher_pruefen(key, max_hits, window_s, msg, eintragen=False)
+        return
     now = _now()
     cutoff = now - timedelta(seconds=window_s)
     cnt = db.query(func.count(RateEvent.id)).filter(RateEvent.key == key, RateEvent.created_at >= cutoff).scalar() or 0
@@ -86,5 +118,8 @@ def fehlversuche_pruefen(db: Session, key: str, max_hits: int, window_s: int, ms
 
 
 def fehlversuch_merken(db: Session, key: str) -> None:
+    if _nur_lesen():
+        _SPEICHER.setdefault(key, []).append(_now())
+        return
     db.add(RateEvent(key=key, created_at=_now()))
     db.commit()

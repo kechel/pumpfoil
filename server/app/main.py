@@ -60,6 +60,11 @@ async def lifespan(app: FastAPI):
     # lieber gar nicht starten (Security-Review 29.10.2026). Nur der Server prueft das, Skripte brauchen es nicht.
     if settings.jwt_secret == "dev-insecure-change-me":
         raise RuntimeError("JWT_SECRET fehlt (server/.env) — Start verweigert.")
+    from . import nurlesen
+    if nurlesen.AKTIV:
+        # Nur-Lese-Modus: keine Migrationen, keine nachgeholten Auswertungen — die Datenbank ist eine Kopie.
+        yield
+        return
     settings.data_dir.mkdir(parents=True, exist_ok=True)
     init_db()
     # Auswertungen nachholen, die der letzte Neustart abgebrochen hat (s. app/nach_neustart.py).
@@ -89,6 +94,19 @@ from .medienfreigabe import BetrachterKontext  # noqa: E402
 app.add_middleware(BetrachterKontext)   # wer schaut: Medien neuer Konten nur fuer den Uploader (12.11.2026)
 
 
+def _nurlesen_csp() -> str:
+    from .nurlesen import csp_herkuenfte
+    return csp_herkuenfte()
+
+
+@app.get("/api/ersatz-lesen")
+def ersatz_lesen() -> dict:
+    """Adressen lesender Kopien (app/nurlesen.py) — Web und Apps merken sie sich fuer den Fall, dass dieser Server
+    nicht erreichbar ist. Ohne Erweiterung leer."""
+    from .nurlesen import lesende_kopien
+    return {"lesen": lesende_kopien()}
+
+
 # Standard-Sicherheits-Header auf alle Antworten.
 @app.middleware("http")
 async def security_headers(request: Request, call_next):
@@ -102,7 +120,10 @@ async def security_headers(request: Request, call_next):
     h.setdefault("Permissions-Policy", "microphone=(self), camera=(), payment=()")
     h.setdefault("Strict-Transport-Security", "max-age=31536000; includeSubDomains")
     # CSP erzwingend (nach Report-Only-Verifikation der Kern-Flows, Konsole sauber, 2026-07-08).
-    h.setdefault("Content-Security-Policy", _CSP)
+    # connect-src um lesende Kopien erweitert (app/nurlesen.py): der Service Worker holt dort, wenn der Hauptserver
+    # nicht erreichbar ist — fuer seine Abrufe gilt die CSP, mit der sw.js ausgeliefert wurde.
+    _extra = _nurlesen_csp()
+    h.setdefault("Content-Security-Policy", _CSP.replace("connect-src 'self';", f"connect-src 'self' {_extra};") if _extra else _CSP)
     # Medien (Fotos/Avatare) sind inhalts-eindeutig (neuer Upload = neue Datei) -> lange cachebar.
     # Apps/Browser laden ein Bild dann nur einmal (Client-Disk-Cache), nicht bei jedem Anzeigen.
     if request.url.path.startswith("/media/"):
@@ -158,6 +179,11 @@ _CSP = (
     "base-uri 'self'; "
     "object-src 'none'"
 )
+
+# Nur-Lese-Modus (app/nurlesen.py): als aeusserste Schicht — sperrt Schreibendes, setzt X-Nur-Lesen und CORS.
+from . import nurlesen as _nurlesen  # noqa: E402
+if _nurlesen.AKTIV:
+    app.middleware("http")(_nurlesen.middleware)
 
 # Alte Domain (und www) dauerhaft auf die kanonische Domain (base_url) umleiten.
 # WICHTIG: /api ausnehmen — die Uhr postet noch auf die alte Domain (.../api/ingest),

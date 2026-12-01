@@ -15,6 +15,11 @@ settings = get_settings()
 engine = create_engine(settings.database_url, future=True)
 SessionLocal = sessionmaker(bind=engine, autoflush=False, expire_on_commit=False)
 
+# Nur-Lese-Modus (app/nurlesen.py): Sitzungen schicken keine Aenderungen ab.
+from . import nurlesen as _nurlesen  # noqa: E402
+if _nurlesen.AKTIV:
+    _nurlesen.sitzung_einrichten(SessionLocal)
+
 
 class Base(DeclarativeBase):
     pass
