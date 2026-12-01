@@ -334,7 +334,7 @@ export default function Team() {
   const { t } = useI18n();
   const nav = useNavigate();
   const gast = !getToken();
-  const [tteil, setTteil] = useReiter("team", ["rekorde", "events", "logbuch", "mitglieder", "teilen", "einladungen", "einstellungen", "regeln"], "rekorde");
+  const [tteil, setTteil] = useReiter("team", ["rekorde", "events", "logbuch", "mitglieder", "teilen", "einstellungen", "regeln"], "rekorde");
   const [kopf, setKopf] = useState<Kopf | null>(null);
   const [fehlt, setFehlt] = useState(false);
   const [period, setPeriod] = useState("30d");
@@ -457,9 +457,8 @@ export default function Team() {
         // Mitglieder und Teilen als eigene Reiter (Jan, 02.11.2026); Teilen mit QR-Code fuer jedes Mitglied.
         ...(mitglieder || verwalter ? [{ id: "mitglieder", label: t("team.mitglieder") }] : []),
         ...(kopf.mein_status === "aktiv" ? [{ id: "teilen", label: t("team.teilen") }] : []),
-        // Verwaltung als Reiter statt eigener Seite (Jan 01.12.2026): Einladungslinks + QR-Codes, Grundeinstellungen
-        ...(verwalter ? [{ id: "einladungen", label: t("team.links") }] : []),
-        ...(kopf.meine_rolle === "leiter" ? [{ id: "einstellungen", label: t("team.tab.grunddaten") }] : []),
+        // Verwaltung als Reiter statt eigener Seite (Jan 01.12.2026): Grundeinstellungen; Einladungslinks unter „Teilen"
+        ...(kopf.meine_rolle === "leiter" ? [{ id: "einstellungen", label: t("nav.settings") }] : []),
         // Regeln als eigener Reiter statt Link unten (Jan, 02.11.2026). Gaeste brauchen sie nicht (s. unten, 01.11.).
         ...(!gast ? [{ id: "regeln", label: t("tab.rules") }] : []),
       ]} aktiv={tteil} onWahl={setTteil} />
@@ -522,7 +521,6 @@ export default function Team() {
       )}
 
       {tteil === "mitglieder" && verwalter && <TeamEinstellungen teil="mitglieder" onGeaendert={laden} />}
-      {tteil === "einladungen" && verwalter && <TeamEinstellungen teil="einladungen" />}
       {tteil === "einstellungen" && kopf.meine_rolle === "leiter" && <TeamEinstellungen teil="einstellungen" onGeaendert={laden} />}
       {tteil === "mitglieder" && !verwalter && mitglieder && (
         <Card className="p-4">
@@ -547,6 +545,8 @@ export default function Team() {
         <Card className="mb-4 p-4">
           <TeamQr url={`${window.location.origin}/teams/${kopf.slug}`} dateiname={kopf.slug} />
         </Card>
+        {/* Einladungslinks der Teamleitung darunter (Jan 01.12.2026: „die invite links koennen mit in das shared-tab unten drunter") */}
+        {verwalter && <TeamEinstellungen teil="einladungen" />}
       </>}
 
       {kopf.mein_status === "aktiv" && kopf.meine_rolle !== "leiter" && (
