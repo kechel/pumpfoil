@@ -266,7 +266,7 @@ enum LocAusruestung {
         "de": "Rumpf & Heck",
         "gsw": "Rumpf & Heck",
         "de-AT": "Rumpf & Heck",
-        "en": "Fuselage & tail",
+        "en": "Fuse & tail",
         "fr": "Fuselage & queue",
         "it": "Fusoliera e coda",
         "es": "Fuselaje y cola",
