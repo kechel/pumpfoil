@@ -986,6 +986,13 @@ ABGELEHNT: list[dict] = [
 # Changelog-Tabelle (`changelog_items`) uebernommen, mit `versionen = {"garmin": "1.0.86"}` —
 # genau der Weg, den der Kommentar unter `items` beschreibt.
 IN_REVIEW: list[dict] = [
+    {"name": "Huawei Watch GT / Fit / D", "version": "1.0.9",
+     # Pumpfoil GT (Lite) 1.0.9 (1000009), Paket hochgeladen 01.12.2026 08:12:31 (AppGallery-Zeit), „Under pre-review"
+     # (Jans Meldung). Fixes zum Pruefbericht 01.12. (Krone, Start, Flackern/STOP), Bau nach 9812f973b (Heap 38 664).
+     "eingereicht": "2026-12-01",
+     "items": [
+         "New: HUAWEI WATCH GT, Fit and D record pump foiling sessions and upload them through the Pumpfoil app for Android.",
+     ]},
     {"name": "Android phone + Wear OS", "version": "1.1.50 / 1.2.50",
      # Codes 65 / 1061, am 26.11.2026 14:00 gemeldet eingereicht (Play: Vorabpruefungen laufen, dann Pruefung).
      "eingereicht": "2026-11-26",
@@ -1182,11 +1189,7 @@ NAECHSTES: list[dict] = [
          "The session map has a “Wave / pumping” coloring and marks bottom turns and cutbacks on the track.",
          "Waves, turns and tacks/jibes on the session map can each be switched on or off, and the pumps switch only appears when pumps were detected.",
      ]},
-    # Pumpfoil GT 1.0.8 am 01.12. ABGELEHNT -> ABGELEHNT; Punkt wandert mit 1.0.9 hierher (Fixes gebaut 01.12.).
-    {"name": "Huawei Watch GT / Fit / D", "version": "1.0.9",
-     "items": [
-         "New: HUAWEI WATCH GT, Fit and D record pump foiling sessions and upload them through the Pumpfoil app for Android.",
-     ]},
+    # Pumpfoil GT 1.0.9 am 01.12. eingereicht -> IN_REVIEW.
     # Pumpfoil GT 1.0.8 am 26.11. eingereicht -> IN_REVIEW.
     # Pumpfoil GT 1.0.7 am 23.11. eingereicht -> IN_REVIEW.
     # Garmin 1.0.103 am 12.11. eingereicht -> IN_REVIEW.
