@@ -451,16 +451,16 @@ export default function Team() {
       {/* Reiter wie ueberall (Jan, 02.11.2026): Rekorde | Events | Logbuch | Mitglieder | Teilen, direkt unter dem Trennstrich
           des Kopfs. Austreten und Regeln bleiben darunter fuer alle Reiter sichtbar. */}
       <Reiterleiste reiter={[
+        // Reihenfolge (Jan 01.12.2026): Rekorde, Mitglieder, Events, Einstellungen, Teilen, Regeln, Logbuch.
+        // Teilen mit QR-Code fuer jedes Mitglied, darunter die Einladungslinks der Teamleitung; Einstellungen nur Leitung;
+        // Regeln brauchen Gaeste nicht (01.11.2026).
         { id: "rekorde", label: t("side.records") },
-        { id: "events", label: t("tab.events") },
-        { id: "logbuch", label: t("tab.logbook") },
-        // Mitglieder und Teilen als eigene Reiter (Jan, 02.11.2026); Teilen mit QR-Code fuer jedes Mitglied.
         ...(mitglieder || verwalter ? [{ id: "mitglieder", label: t("team.mitglieder") }] : []),
-        ...(kopf.mein_status === "aktiv" ? [{ id: "teilen", label: t("team.teilen") }] : []),
-        // Verwaltung als Reiter statt eigener Seite (Jan 01.12.2026): Grundeinstellungen; Einladungslinks unter „Teilen"
+        { id: "events", label: t("tab.events") },
         ...(kopf.meine_rolle === "leiter" ? [{ id: "einstellungen", label: t("nav.settings") }] : []),
-        // Regeln als eigener Reiter statt Link unten (Jan, 02.11.2026). Gaeste brauchen sie nicht (s. unten, 01.11.).
+        ...(kopf.mein_status === "aktiv" ? [{ id: "teilen", label: t("team.teilen") }] : []),
         ...(!gast ? [{ id: "regeln", label: t("tab.rules") }] : []),
+        { id: "logbuch", label: t("tab.logbook") },
       ]} aktiv={tteil} onWahl={setTteil} />
       {tteil === "regeln" && !gast && <TeamRegeln eingebettet />}
 
