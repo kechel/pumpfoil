@@ -64,9 +64,9 @@ Antwortet weder Hauptserver noch Ersatz, fehlt das Netz: **nicht** umschalten, w
 |---|---|---|
 | Garmin-Uhr | `watch/source/Uploader.mc` | Garmin-Minimal (96 KB, `min=1`) bekommt `fb` nie — dort weglassen |
 | Wear-OS-Uhr | `android/wear/…/Api.kt`, `ErsatzServer.kt` | **gebaut 01.12.2026** (kompiliert, Tests grün, nicht auf Gerät getestet) |
-| Apple Watch / iPhone | `watch-apple/Sources/Api.swift`, `Sources-iOS/PhoneStore.swift` | |
+| Apple Watch / iPhone | `watch-apple/Sources/Api.swift`, `Sources-iOS/PhoneStore.swift`, je `ErsatzServer.swift` | **gebaut 01.12.2026** (nur `swiftc -parse` + Typecheck des Helfers auf Linux; Xcode-Build steht aus) |
 | Android-Handy (Recorder + Brücken Huawei Lite, Suunto) | `android/app/…/Ingest.kt`, `ErsatzServer.kt` | **gebaut 01.12.2026** (kompiliert, nicht auf Geräten getestet); deckt Huawei GT/Fit/D ohne Änderung an der Uhr ab |
-| iPhone-Brücken (Huawei, Suunto) | `watch-apple/Sources-iOS/HuaweiBruecke.swift`, `SuuntoBruecke.swift` | |
+| iPhone-Brücken (Huawei, Suunto) | `watch-apple/Sources-iOS/HuaweiBruecke.swift`, `SuuntoBruecke.swift` | **gebaut 01.12.2026** (wie oben) |
 | Amazfit (Zepp) | `watch-zepp/app-side/index.js` (Handy-Seite) | |
 | Huawei Watch 5 (ArkTS) | `watch-huawei/arkts/…/Kern.ets`, `Recorder.ets` | |
 

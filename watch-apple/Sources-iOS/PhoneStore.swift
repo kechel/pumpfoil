@@ -102,13 +102,15 @@ enum PhoneIngest {
         let v: String = Api.appVersion
         if v.isEmpty { return }
         let enc: String = v.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? v
-        let path: String = "/api/devices/config?p=ios&v=" + enc
+        let path: String = "/api/devices/config?p=ios&v=" + enc + "&fb=1"   // fb=1: Ersatz-Server-Liste
         guard let url = URL(string: Api.baseURL + path) else { return }
         var req = URLRequest(url: url)
         req.timeoutInterval = 10
         req.setValue(t, forHTTPHeaderField: "X-Device-Token")
         versionReported = true
-        _ = try? await URLSession.shared.data(for: req)
+        if let (d, r) = try? await URLSession.shared.data(for: req), (r as? HTTPURLResponse)?.statusCode == 200 {
+            ErsatzServer.merken(config: d, token: t)
+        }
     }
 
     static func startSession(_ meta: [String: Any]) async throws -> [String: Any] {
@@ -137,15 +139,35 @@ enum PhoneIngest {
 
     @discardableResult
     private static func post(_ path: String, _ body: [String: Any]) async throws -> [String: Any] {
+        let daten: Data = try JSONSerialization.data(withJSONObject: body)
+        let data: Data = try await postMitErsatz(path, daten, deviceToken)
+        return ((try? JSONSerialization.jsonObject(with: data)) as? [String: Any]) ?? [:]
+    }
+
+    /// POST an den Hauptserver; ist er wiederholt nicht erreichbar, geht ein Upload unsichtbar an einen
+    /// Ersatz-Server (ErsatzServer, docs/ERSATZ-SERVER.md) — nur wenn der Server einen genannt hat.
+    /// `token`: Handy oder Bruecken-Uhr (Huawei, Suunto) — jede hat ihre eigene Ersatz-Liste.
+    static func postMitErsatz(_ path: String, _ daten: Data, _ token: String?) async throws -> Data {
         guard let url = URL(string: Api.baseURL + path) else { throw IngestError(status: -1) }
+        return try await ErsatzServer.post(path, daten, token: token, baseURL: Api.baseURL,
+                                           zaehlt: zaehlt, direkt: { try await postDirekt(url, daten, token) })
+    }
+
+    /// Netzfehler, Zeitueberschreitung oder 5xx — nicht 4xx (der Hauptserver lebt).
+    private static func zaehlt(_ e: Error) -> Bool {
+        if let i = e as? IngestError { return i.status >= 500 }
+        return ErsatzServer.netzfehler(e)
+    }
+
+    private static func postDirekt(_ url: URL, _ daten: Data, _ token: String?) async throws -> Data {
         var req = URLRequest(url: url)
         req.httpMethod = "POST"
         req.setValue("application/json", forHTTPHeaderField: "Content-Type")
-        if let t = deviceToken { req.setValue(t, forHTTPHeaderField: "X-Device-Token") }
-        req.httpBody = try JSONSerialization.data(withJSONObject: body)
+        if let t = token { req.setValue(t, forHTTPHeaderField: "X-Device-Token") }
+        req.httpBody = daten
         let (data, resp) = try await URLSession.shared.data(for: req)
         let code = (resp as? HTTPURLResponse)?.statusCode ?? 0
         if !(200...299).contains(code) { throw IngestError(status: code) }
-        return ((try? JSONSerialization.jsonObject(with: data)) as? [String: Any]) ?? [:]
+        return data
     }
 }

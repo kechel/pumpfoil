@@ -381,15 +381,9 @@ final class HuaweiBruecke: ObservableObject {
     }
 
     private static func post(_ path: String, _ body: [String: Any], _ token: String) async throws -> [String: Any] {
-        guard let url = URL(string: Api.baseURL + path) else { throw PhoneIngest.IngestError(status: -1) }
-        var req = URLRequest(url: url)
-        req.httpMethod = "POST"
-        req.setValue("application/json", forHTTPHeaderField: "Content-Type")
-        req.setValue(token, forHTTPHeaderField: "X-Device-Token")
-        req.httpBody = try JSONSerialization.data(withJSONObject: body)
-        let (data, resp) = try await URLSession.shared.data(for: req)
-        let code = (resp as? HTTPURLResponse)?.statusCode ?? 0
-        if !(200...299).contains(code) { throw PhoneIngest.IngestError(status: code) }
+        let daten: Data = try JSONSerialization.data(withJSONObject: body)
+        // Ersatz-Server bei wiederholt unerreichbarem Hauptserver (ErsatzServer, docs/ERSATZ-SERVER.md)
+        let data: Data = try await PhoneIngest.postMitErsatz(path, daten, token)
         return ((try? JSONSerialization.jsonObject(with: data)) as? [String: Any]) ?? [:]
     }
 }

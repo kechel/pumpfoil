@@ -188,6 +188,7 @@ enum Api {
         let q = (v.isEmpty ? "?p=apple"
             : "?v=\(v.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? v)&p=apple") + lay
             + "&sp=1"   // diese Uhr kann eine Sportart waehlen -> Liste `sports` (19.10.2026)
+            + "&fb=1"   // Ersatz-Server fuer Uploads -> Feld `fb` (ErsatzServer, 01.12.2026)
         guard let url = URL(string: baseURL + "/api/devices/config" + q) else { throw err("Bad URL") }
         var req = URLRequest(url: url)
         req.timeoutInterval = 10   // nicht ewig warten — der Nutzer kann „Jetzt nicht" tippen
@@ -197,6 +198,7 @@ enum Api {
         guard (200..<300).contains(code) else { throw ApiError(status: code, body: "") }
         let c = try JSONDecoder().decode(DeviceConfig.self, from: data)
         cacheConfig(c)
+        if let t = deviceToken { ErsatzServer.merken(config: data, token: t) }
         return c
     }
 
@@ -242,19 +244,35 @@ enum Api {
         let _: Ack = try await post("/api/ingest/session/\(uuid)/analyze", [:])
     }
 
+    /// Ist der Hauptserver wiederholt nicht erreichbar, geht ein Upload unsichtbar an einen Ersatz-Server
+    /// (ErsatzServer, docs/ERSATZ-SERVER.md) — nur wenn der Server einen genannt hat.
     private static func post<T: Decodable>(_ path: String, _ body: [String: Any], auth: Bool = true) async throws -> T {
         guard let url = URL(string: baseURL + path) else { throw err("Bad URL") }
+        let daten: Data = try JSONSerialization.data(withJSONObject: body)
+        let token: String? = auth ? deviceToken : nil
+        let data: Data = try await ErsatzServer.post(path, daten, token: token, baseURL: baseURL,
+                                                     zaehlt: zaehlt, direkt: { try await postDirekt(url, daten, token) })
+        return try JSONDecoder().decode(T.self, from: data)
+    }
+
+    /// Netzfehler, Zeitueberschreitung oder 5xx — nicht 4xx (der Hauptserver lebt).
+    private static func zaehlt(_ e: Error) -> Bool {
+        if let a = e as? ApiError { return a.status >= 500 }
+        return ErsatzServer.netzfehler(e)
+    }
+
+    private static func postDirekt(_ url: URL, _ daten: Data, _ token: String?) async throws -> Data {
         var req = URLRequest(url: url)
         req.httpMethod = "POST"
         req.setValue("application/json", forHTTPHeaderField: "Content-Type")
-        if auth, let t = deviceToken { req.setValue(t, forHTTPHeaderField: "X-Device-Token") }
-        req.httpBody = try JSONSerialization.data(withJSONObject: body)
+        if let t = token { req.setValue(t, forHTTPHeaderField: "X-Device-Token") }
+        req.httpBody = daten
         let (data, resp) = try await URLSession.shared.data(for: req)
         let code = (resp as? HTTPURLResponse)?.statusCode ?? -1
         guard (200..<300).contains(code) else {
             throw ApiError(status: code, body: String(data: data, encoding: .utf8) ?? "")
         }
-        return try JSONDecoder().decode(T.self, from: data)
+        return data
     }
 
     private static func err(_ msg: String) -> NSError {

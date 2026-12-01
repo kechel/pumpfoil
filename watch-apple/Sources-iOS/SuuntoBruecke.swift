@@ -271,9 +271,11 @@ final class SuuntoBruecke: NSObject, ObservableObject, CBPeripheralManagerDelega
         if let t = UserDefaults.standard.string(forKey: key) { return t }
         guard let t = try? await Api.mintDeviceToken(label: String(label.prefix(60))) else { return nil }
         UserDefaults.standard.set(t, forKey: key)
-        if let url = URL(string: Api.baseURL + "/api/devices/config?p=suunto&v=1.00") {
+        if let url = URL(string: Api.baseURL + "/api/devices/config?p=suunto&v=1.00&fb=1") {
             var req = URLRequest(url: url); req.setValue(t, forHTTPHeaderField: "X-Device-Token")
-            _ = try? await URLSession.shared.data(for: req)
+            if let (d, r) = try? await URLSession.shared.data(for: req), (r as? HTTPURLResponse)?.statusCode == 200 {
+                ErsatzServer.merken(config: d, token: t)
+            }
         }
         return t
     }
@@ -342,15 +344,9 @@ final class SuuntoBruecke: NSObject, ObservableObject, CBPeripheralManagerDelega
     }
 
     private static func post(_ path: String, _ body: [String: Any], _ token: String) async throws -> [String: Any] {
-        guard let url = URL(string: Api.baseURL + path) else { throw PhoneIngest.IngestError(status: -1) }
-        var req = URLRequest(url: url)
-        req.httpMethod = "POST"
-        req.setValue("application/json", forHTTPHeaderField: "Content-Type")
-        req.setValue(token, forHTTPHeaderField: "X-Device-Token")
-        req.httpBody = try JSONSerialization.data(withJSONObject: body)
-        let (data, resp) = try await URLSession.shared.data(for: req)
-        let code = (resp as? HTTPURLResponse)?.statusCode ?? 0
-        if !(200...299).contains(code) { throw PhoneIngest.IngestError(status: code) }
+        let daten: Data = try JSONSerialization.data(withJSONObject: body)
+        // Ersatz-Server bei wiederholt unerreichbarem Hauptserver (ErsatzServer, docs/ERSATZ-SERVER.md)
+        let data: Data = try await PhoneIngest.postMitErsatz(path, daten, token)
         return ((try? JSONSerialization.jsonObject(with: data)) as? [String: Any]) ?? [:]
     }
 }
