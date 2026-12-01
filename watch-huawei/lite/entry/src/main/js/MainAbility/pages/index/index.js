@@ -26,7 +26,7 @@ var HALTEN_MS = 1500;
 /** Recorder aus dem app.js-Buendel: Lite gibt per getApp() nur dessen `data` heraus (Simulator 08.10.2026). */
 function holeRecorder() {
   try { var a = getApp(); return (a && a.data && a.data.R) || (a && a.R) || null; }
-  catch (e) { console.error("Pumpfoil getApp: " + e); return null; }
+  catch (e) { console.error("PF getApp: " + e); return null; }
 }
 
 function zeitText(ms) {
@@ -91,7 +91,7 @@ export default {
     // Wear Engine 1 s nach dem Aufbau (Jan, 23.11.2026: Start/Seitenwechsel zaeh): zuerst init ohne Wear Engine
     // (Dateien laden), die Uhr zeigt sofort; dann init mit Wear Engine, das setzt nur WE. Die Einstellungsseite
     // macht dasselbe — die Uebertragung laeuft auf jeder Seite, Luecke nur waehrend des Wechsels.
-    try { R.init(null); } catch (e) { console.error("Pumpfoil init: " + e); this.startFehler = "init: " + e; }
+    try { R.init(null); } catch (e) { this.startFehler = "init: " + e; }
     this.weUhr = setTimeout(function () { R.init({ P2pClient: P2pClient, Message: Message, Builder: Builder }); }, 1000);
     var that = this;
     this.takt = setInterval(function () { that.zeigen(); }, 1000);
@@ -106,7 +106,7 @@ export default {
   // Fehler beim Anzeigen sichtbar machen (Infozeile + Log), jede Sekunde neu — nie stumm.
   zeigen() {
     var vorher = this.ansicht;
-    try { this.zeigenRoh(); } catch (e) { console.error("Pumpfoil zeigen: " + e); this.info = "zeigen: " + e; }
+    try { this.zeigenRoh(); } catch (e) { this.info = "zeigen: " + e; }
     // Anzeige umgebaut: Krone sicherheitshalber neu fokussieren (sonst ging sie nach dem Umschalten evtl. verloren)
     if (this.ansicht !== vorher) this.kroneFokus();
   },
@@ -281,16 +281,15 @@ export default {
   },
   ausfuehren(aktion) {
     // Rumpeln darf die Aktion nie verhindern (im Simulator/auf manchen Uhren evtl. ohne Vibrator).
-    try { vibrator.vibrate({ mode: "short" }); } catch (e) { console.error("Pumpfoil vibrate: " + e); }
+    try { vibrator.vibrate({ mode: "short" }); } catch (e) { /* ohne Vibrator */ }
     this.aktionZeit = Date.now(); this.scharf = "";
-    try { R[aktion](); } catch (e) { console.error("Pumpfoil " + aktion + ": " + e); this.startFehler = aktion + ": " + e; }
+    try { R[aktion](); } catch (e) { this.startFehler = aktion + ": " + e; }
     if (aktion === "stopp") this.zeigeFertig = true;   // Verwerfen: keine Zusammenfassung (wie Zepp/Wear)
     this.zeigen();
   },
   // --- Krone (s. index.hml): jeder Rastschritt des picker-view; vorwaerts = hoch wischen, rueckwaerts = runter.
   onShow() { this.kroneFokus(); var t = this; setTimeout(function () { t.kroneFokus(); }, 500); },
-  kroneFokus() { try { this.$refs.krone.rotation({ focus: true }); } catch (e) { console.error("Pumpfoil Krone: " + e); } },
-  onHide() { try { this.$refs.krone.rotation({ focus: false }); } catch (e) { /* ohne */ } },
+  kroneFokus() { try { this.$refs.krone.rotation({ focus: true }); } catch (e) { /* ohne Krone */ } },
   krone(e) {
     var neu = e ? e.newSelected : 30, d = neu - this.kroneStand;
     this.kroneStand = neu <= 8 || neu >= 52 ? 30 : neu;   // nie an den Rand des Pickers

@@ -51,6 +51,9 @@ for m in release; do
     # lief hier durch, dort „Failed to convert the app.js file to a snapshot"; ohne die Kuerzung (39088) keine Warnung.
     # Darum harte Grenze 39100 je Buendel — mehr Code fuer Lite nur nach Zuschneiden (docs/TODO.md) + Jans Mac-Bau.
     [ "${H:-99999}" -le 39100 ] || { echo "FEHLER: $f Heap-Spitze $H > 39100 — auf Jans DevEco (Mac) scheiterte 39216 am Snapshot"; rm -f "$BC"; exit 1; }
+    # 01.12.2026: index.js mit 39024 scheiterte auf dem Mac („Failed to convert the index.js file to a snapshot"), 38752
+    # (26.11.) ging durch — die Grenze haengt also nicht nur an der Heap-Spitze. Fuer die Startseite darum 38760.
+    case "$f" in */index.js) [ "${H:-99999}" -le 38760 ] || { echo "FEHLER: $f Heap-Spitze $H > 38760 — index.js 39024 scheiterte auf Jans Mac"; rm -f "$BC"; exit 1; };; esac
   done
 done
 rm -f "$BC"
