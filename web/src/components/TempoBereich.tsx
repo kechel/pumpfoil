@@ -63,7 +63,7 @@ export function TempoBereich() {
       <p className="text-sm text-slate-400">{t("tempo.intro")}</p>
       <div className="flex flex-wrap items-center gap-2">
         {(d?.sportarten?.length ?? 0) > 1 && (
-          <select className={SEL} value={sport} onChange={(e) => { setSport(e.target.value); setFoilId(null); setSpotId(null); setAndere(null); }}
+          <select className={SEL} value={sport} onChange={(e) => { setSport(e.target.value); setFoilId(null); setSpotId(null); setAndere(null); if (vgl === "andere") setVgl(""); }}
             aria-label={t("tempo.sport")}>
             {Array.from(new Set([sport, ...(d?.sportarten ?? [])])).map((s) => <option key={s} value={s}>{sportLabel(s, t)}</option>)}
           </select>
@@ -84,15 +84,12 @@ export function TempoBereich() {
           <select className={SEL} value={vgl} onChange={(e) => setVgl(e.target.value)}>
             <option value="">—</option>
             {foilId != null && <option value="community">{t("tempo.compareCommunity")}</option>}
-            <option value="andere">{andere ? t("tempo.communityOnKurz", { foil: andere.label }) : t("tempo.compareOther")}</option>
+            {andere && <option value="andere">{t("tempo.communityOnKurz", { foil: andere.label })}</option>}
             {d?.foils.filter((f) => f.id !== foilId).map((f) => <option key={f.id} value={`foil:${f.id}`}>{f.label}</option>)}
           </select>
         </label>
-        {vgl === "andere" && andere && (
-          <button type="button" className="text-sm text-slate-400 underline" onClick={() => setAndere(null)}>{t("tempo.otherFoil")}</button>
-        )}
+        <TempoFoilSuche sport={sport} ohne={foilId} onWahl={(f) => { setAndere({ id: f.id, label: f.label }); setVgl("andere"); }} />
       </div>
-      {vgl === "andere" && !andere && <TempoFoilSuche sport={sport} onWahl={(f) => setAndere({ id: f.id, label: f.label })} />}
       {fehler && <p className="text-sm text-red-700 dark:text-red-300">{t("tempo.error")}</p>}
       {d && (
         <TempoVerteilung breiteKmh={d.breite_kmh}

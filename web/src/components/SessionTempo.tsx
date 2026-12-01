@@ -75,6 +75,7 @@ export function SessionTempo({ sessionId, segments, speeds1, selectedRun, foilId
       </button>
       {offen && (
         <div className="space-y-2 border-t border-slate-800 p-3">
+          <div className="flex flex-wrap items-center gap-2">
             <label className="flex flex-wrap items-center gap-2 text-sm text-slate-300">
               {t("tempo.compare")}
               <select className={SEL} value={vgl} onChange={(e) => setVgl(e.target.value as typeof vgl)}>
@@ -82,13 +83,11 @@ export function SessionTempo({ sessionId, segments, speeds1, selectedRun, foilId
                 {einLauf && <option value="keiner">—</option>}
                 {eigene && foilId != null && <option value="foil">{t("tempo.sessionOthers", { foil: foilLabel ?? "" })}</option>}
                 {foilId != null && <option value="community">{t("tempo.compareCommunity")}</option>}
-                <option value="andere">{andere ? t("tempo.communityOnKurz", { foil: andere.label }) : t("tempo.compareOther")}</option>
+                {andere && <option value="andere">{t("tempo.communityOnKurz", { foil: andere.label })}</option>}
               </select>
-              {vgl === "andere" && andere && (
-                <button type="button" className="text-sm text-slate-400 underline" onClick={() => setAndere(null)}>{t("tempo.otherFoil")}</button>
-              )}
             </label>
-          {vgl === "andere" && !andere && <TempoFoilSuche sport={sport} ohne={foilId} onWahl={(f) => setAndere({ id: f.id, label: f.label })} />}
+            <TempoFoilSuche sport={sport} ohne={foilId} onWahl={(f) => { setAndere({ id: f.id, label: f.label }); setVgl("andere"); }} />
+          </div>
           <TempoVerteilung breiteKmh={TEMPO_BREITE_KMH} haupt={haupt} vergleich={vergleich} />
           {vgl === "foil" && foilLeer && <p className="text-xs text-slate-400">{t("tempo.sessionOthersNone")}</p>}
           {(vgl === "community" || vgl === "andere") && comm?.zuWenig && (
