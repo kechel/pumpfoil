@@ -22,16 +22,24 @@ Neues. Fehlt `fb` in der Antwort, verhält sich die App genau wie heute.
 
 - Die Endungen bleiben gleich: `/session`, `/session/<uuid>/chunk`, `/session/<uuid>/chunks`, `/session/<uuid>/complete`.
   Der Ersatz antwortet wie der Hauptserver (gleiche Quittungen), die App darf danach wie gewohnt löschen.
-- `fb` bei jedem Abruf der Konfiguration neu übernehmen (Liste kann sich ändern oder wegfallen); ohne `fb` sofort
-  vergessen. Höchstens 3 Einträge.
+- `fb` **dauerhaft speichern** (über App-Starts hinweg) — ist der Hauptserver weg, kommt auch keine neue
+  Konfiguration. Ersetzt bzw. gelöscht wird es erst, wenn der Hauptserver wieder eine Konfiguration liefert (mit bzw.
+  ohne `fb`). Höchstens 3 Einträge.
 - Nicht anzeigen, nicht einstellbar, keine Meldung an den Nutzer.
 
 ## Wann ausgewichen wird
 
-Nur wenn **beides** gilt:
-1. Der Hauptserver war bei **mindestens 3 aufeinanderfolgenden Versuchen über mindestens 10 Minuten** nicht erreichbar
-   (Netzfehler, Zeitüberschreitung oder HTTP 5xx — **nicht** 4xx: die beantwortet der Hauptserver, er lebt).
-2. Ein Ersatz antwortet **gerade jetzt** auf `c` mit 200.
+Als Fehlschlag zählt: Netzfehler, Zeitüberschreitung oder HTTP 5xx — **nicht** 4xx (die beantwortet der Hauptserver,
+er lebt). Die App speichert den **Zeitpunkt des ersten Fehlschlags der laufenden Serie** dauerhaft; jeder Erfolg beim
+Hauptserver löscht ihn. Uhren-Apps sind oft nur kurz offen — die 10 Minuten zählen deshalb über App-Starts hinweg.
+
+Ausgewichen wird nur, wenn **alles** gilt:
+1. Die Fehlschlag-Serie läuft seit **mindestens 10 Minuten** (auch aus einem früheren App-Lauf).
+2. Der Hauptserver ist **in diesem App-Lauf zweimal** gescheitert, im Abstand von etwa 30 Sekunden.
+3. Ein Ersatz antwortet **gerade jetzt** auf `c` mit 200.
+
+Beispiel: Uhr nach 1 h wieder geöffnet, Hauptserver noch weg → zwei Versuche (~30 s), Ersatz antwortet → Upload dort,
+nach etwa einer Minute. Hauptserver erst seit 2 min weg → kein Ausweichen, weiter wie heute.
 
 Antwortet weder Hauptserver noch Ersatz, fehlt das Netz: **nicht** umschalten, weiter wie heute warten.
 
@@ -39,7 +47,7 @@ Antwortet weder Hauptserver noch Ersatz, fehlt das Netz: **nicht** umschalten, w
   nur für Aufnahmen, deren Start beim Hauptserver nicht durchkam, oder für den Rest, wenn der Hauptserver auch nach
   dem Start wiederholt ausfällt (dann ab `/session` beim Ersatz neu — der Ersatz liefert sie dem Hauptserver nach,
   doppelte Chunks sind dort harmlos).
-- Zurück: bei jedem neuen Upload zuerst wieder den Hauptserver versuchen. Nichts merken über den App-Start hinaus.
+- Zurück: bei jedem neuen Upload zuerst wieder den Hauptserver versuchen; sein erster Erfolg beendet die Serie.
 - Die Konfiguration selbst (`/api/devices/config`), Kopplung und alles andere gehen NUR an den Hauptserver.
 
 ## Wo es gebaut werden muss
