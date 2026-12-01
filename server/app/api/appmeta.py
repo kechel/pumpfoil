@@ -1335,6 +1335,10 @@ IDEEN: list[str] = [
     "Tell which way you started each run: running or dock start, drop start, dead start, maybe "
     "even from the knees.",
     "Pick the foil per run, not just per session — most of us swap gear during a session.",
+    # Anregung eines Fahrers im Chat (01.12.2026, Rumpflaengen); Jan: kein eigenes Feld, eigene Ausruestung gibt es
+    # schon — aber Filtern/Vergleichen danach als Idee (docs/TODO.md Backlog).
+    "Filter your sessions by any piece of your own equipment, and compare your numbers between setups — for example "
+    "two fuselage lengths over time.",
     # Wunsch eines Nutzers (Feedback #208 mit fertigem Prompt, Session A, nur GPS), 23.10.2026. Kuerzen ist (Fall 2026-10-23-v)
     # gebaut (Web, „Trim start/end", steht im Changelog). Offen: VERLAENGERN braucht feste Laufgrenzen in der
     # Auswertung (Analyse-Pipeline, Jans OK); dazu „zurueck auf erkannt" im Dialog nach dem Speichern und, nur
