@@ -23,6 +23,11 @@ object ErsatzServer {
     private const val SERIE = "ersatz_serie_seit"
     private const val MIN_SERIE_MS = 10 * 60 * 1000L
     private const val NOCHMAL_MS = 30 * 1000L
+    private const val AKTIV_MS = 10 * 60 * 1000L
+    // Hat ein Ersatz in diesem App-Lauf schon angenommen: fuer 10 min ohne erneute Pruefung/Wartezeit dorthin (eine lange
+    // Session hat viele Teile — sonst je Teil ~50 s). Der Hauptserver wird trotzdem bei jedem Aufruf zuerst versucht.
+    @Volatile private var aktivBis = 0L
+    @Volatile private var aktivIndex = -1
     private const val HOLEN_ALLE_MS = 6 * 3600 * 1000L
     private val geholt = HashMap<String, Long>()          // je Token: wann zuletzt /config?fb=1 (nur dieser Prozess)
 
@@ -34,6 +39,7 @@ object ErsatzServer {
     fun zaehlt(e: Exception): Boolean = e !is IngestException || e.status >= 500
 
     fun erfolg(ctx: Context) {
+        aktivBis = 0L
         if (prefs(ctx).contains(SERIE)) prefs(ctx).edit().remove(SERIE).apply()
     }
 
@@ -83,6 +89,17 @@ object ErsatzServer {
         val v = fb.optString("v", "")
         // Erst pruefen, ob ein Ersatz antwortet (kurz) — ohne Netz antwortet keiner, dann sofort zurueck wie heute,
         // ohne die 30 s zu warten. Nur wenn einer antwortet: Hauptserver nach ~30 s noch einmal, dann ausweichen.
+        val ai = aktivIndex
+        if (System.currentTimeMillis() < aktivBis && ai in 0 until minOf(u.length(), 3)) {
+            if (path.endsWith("/analyze")) return "{}"
+            try {
+                return senden(u.getString(ai) + path.removePrefix("/api/ingest"), body, k, v)
+                    .also { aktivBis = System.currentTimeMillis() + AKTIV_MS }
+            } catch (e: Exception) {
+                Log.w(TAG, "Ersatz ${ai + 1} antwortet nicht mehr: ${e.message}")
+                aktivBis = 0L
+            }
+        }
         val erreichbar = (0 until minOf(u.length(), 3)).filter { i ->
             val pruef = c?.optString(i, "") ?: ""
             pruef.isEmpty() || erreichbar(pruef)
@@ -99,6 +116,7 @@ object ErsatzServer {
             try {
                 val r = senden(u.getString(i) + path.removePrefix("/api/ingest"), body, k, v)
                 Log.i(TAG, "Upload ueber Ersatz ${i + 1} ($path)")
+                aktivIndex = i; aktivBis = System.currentTimeMillis() + AKTIV_MS
                 return r
             } catch (e: Exception) {
                 Log.w(TAG, "Ersatz ${i + 1} gescheitert: ${e.message}")

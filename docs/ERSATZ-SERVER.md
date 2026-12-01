@@ -53,6 +53,9 @@ Antwortet weder Hauptserver noch Ersatz, fehlt das Netz: **nicht** umschalten, w
 - Schickt eine App doch nur einen einzelnen Teil oder den Abschluss an den Ersatz (ohne Start), nimmt der Ersatz ihn
   als Fortsetzung an — Sicherheitsnetz, nicht der Normalweg.
 - Zurück: bei jedem neuen Upload zuerst wieder den Hauptserver versuchen; sein erster Erfolg beendet die Serie.
+- Hat ein Ersatz in diesem App-Lauf schon angenommen (nur im Speicher), gehen die folgenden Aufrufe 10 min lang ohne
+  erneute Prüfung und ohne die 30-s-Wartezeit direkt dorthin — nach dem üblichen ersten Versuch beim Hauptserver. Eine
+  lange Session hat viele Teile, sonst kostete jeder ~50 s. Antwortet der Ersatz nicht mehr: Abkürzung aus.
 - Die Konfiguration selbst (`/api/devices/config`), Kopplung und alles andere gehen NUR an den Hauptserver.
 
 ## Wo es gebaut werden muss
@@ -60,7 +63,7 @@ Antwortet weder Hauptserver noch Ersatz, fehlt das Netz: **nicht** umschalten, w
 | Upload läuft über | Code | Bemerkung |
 |---|---|---|
 | Garmin-Uhr | `watch/source/Uploader.mc` | Garmin-Minimal (96 KB, `min=1`) bekommt `fb` nie — dort weglassen |
-| Wear-OS-Uhr | `android/wear/…/Api.kt` | |
+| Wear-OS-Uhr | `android/wear/…/Api.kt`, `ErsatzServer.kt` | **gebaut 01.12.2026** (kompiliert, Tests grün, nicht auf Gerät getestet) |
 | Apple Watch / iPhone | `watch-apple/Sources/Api.swift`, `Sources-iOS/PhoneStore.swift` | |
 | Android-Handy (Recorder + Brücken Huawei Lite, Suunto) | `android/app/…/Ingest.kt`, `ErsatzServer.kt` | **gebaut 01.12.2026** (kompiliert, nicht auf Geräten getestet); deckt Huawei GT/Fit/D ohne Änderung an der Uhr ab |
 | iPhone-Brücken (Huawei, Suunto) | `watch-apple/Sources-iOS/HuaweiBruecke.swift`, `SuuntoBruecke.swift` | |

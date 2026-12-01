@@ -18,14 +18,19 @@ class ApiException(val status: Int, message: String) : RuntimeException(message)
 object Api {
     @Volatile var baseUrl = "https://pumpfoil.org"
     @Volatile var deviceToken: String? = null
+    // Fuer den Ersatz-Server (Fehlschlag-Serie + Liste in SharedPreferences); gesetzt in load().
+    @Volatile private var appCtx: Context? = null
 
     fun load(ctx: Context) {
+        appCtx = ctx.applicationContext
         val p = ctx.getSharedPreferences("pumpfoil", Context.MODE_PRIVATE)
         deviceToken = p.getString("deviceToken", null)
         baseUrl = p.getString("baseUrl", baseUrl) ?: baseUrl
     }
 
     fun saveToken(ctx: Context, token: String) {
+        appCtx = ctx.applicationContext
+        if (token != deviceToken) ErsatzServer.vergessen(ctx)   // Ersatz-Liste gehoerte zur alten Kopplung
         deviceToken = token
         ctx.getSharedPreferences("pumpfoil", Context.MODE_PRIVATE)
             .edit().putString("deviceToken", token)
@@ -92,7 +97,11 @@ object Api {
         val lay = if (wantLayouts) "&lay=1" else ""
         val crash = if (laufAbgebrochen) "&crash=3" else ""
         // sp=1: diese Uhr kann eine Sportart waehlen -> der Server liefert die Liste `sports` (19.10.2026).
-        get("/api/devices/config?p=wear$v$lay$crash&sp=1")
+        // fb=1: diese Uhr kennt den Ersatz-Server fuer Uploads -> ggf. Feld `fb`, dauerhaft gemerkt bzw. geloescht,
+        // wenn es fehlt (docs/ERSATZ-SERVER.md). Abgerufen bei jedem App-Start und nach jedem fertigen Upload.
+        val cfg = get("/api/devices/config?p=wear$v$lay$crash&sp=1&fb=1")
+        appCtx?.let { ErsatzServer.merken(it, cfg) }
+        cfg
     }
 
     /** Laeuft der Handy-Recorder desselben Kontos? -> {"phone_rec": {"state": 0|1|2, "ago_min": n}} */
@@ -138,11 +147,11 @@ object Api {
     }
 
     suspend fun startSession(body: JSONObject) = withContext(Dispatchers.IO) {
-        post("/api/ingest/session", body)
+        ingest("/api/ingest/session", body)
     }
 
     suspend fun uploadChunk(uuid: String, body: JSONObject) = withContext(Dispatchers.IO) {
-        post("/api/ingest/session/$uuid/chunk", body)
+        ingest("/api/ingest/session/$uuid/chunk", body)
     }
 
     /**
@@ -153,7 +162,7 @@ object Api {
      */
     suspend fun uploadChunks(uuid: String, chunks: List<JSONObject>): Set<Int> = withContext(Dispatchers.IO) {
         val arr = org.json.JSONArray(); chunks.forEach { arr.put(it) }
-        val res = post("/api/ingest/session/$uuid/chunks", JSONObject().put("chunks", arr))
+        val res = ingest("/api/ingest/session/$uuid/chunks", JSONObject().put("chunks", arr))
         val ok = HashSet<Int>()
         res.optJSONArray("received")?.let { a -> for (i in 0 until a.length()) ok.add(a.getInt(i)) }
         ok
@@ -161,7 +170,7 @@ object Api {
 
     /** Teil-Analyse waehrend die Aufnahme laeuft (Pause). Schliesst die Session NICHT ab. */
     suspend fun analyze(uuid: String) = withContext(Dispatchers.IO) {
-        post("/api/ingest/session/$uuid/analyze", JSONObject())
+        ingest("/api/ingest/session/$uuid/analyze", JSONObject())
     }
 
     suspend fun complete(uuid: String, endedAt: String, totalChunks: Int,
@@ -179,7 +188,7 @@ object Api {
         hrSource?.let { body.put("hr_source", it) }
         // Messweg (GPS-Quelle, Neuanforderungen, Accel-Modus) — s. Recorder.messwegGps.
         messweg?.let { body.put("messweg", it) }
-        post("/api/ingest/session/$uuid/complete", body)
+        ingest("/api/ingest/session/$uuid/complete", body)
     }
 
     private fun get(path: String): JSONObject {
@@ -195,7 +204,32 @@ object Api {
         return if (text.isBlank()) JSONObject() else JSONObject(text)
     }
 
-    private fun post(path: String, body: JSONObject, auth: Boolean = true): JSONObject {
+    private fun post(path: String, body: JSONObject, auth: Boolean = true): JSONObject =
+        alsJson(postDirekt(path, body.toString(), auth))
+
+    /**
+     * Alle Uploads (/api/ingest/...) laufen hierueber. Ist der Hauptserver wiederholt nicht erreichbar, geht der
+     * Aufruf unsichtbar an einen Ersatz-Server (ErsatzServer, docs/ERSATZ-SERVER.md) — nur wenn der Server einen
+     * genannt hat. Der Hauptserver bleibt erste Wahl; jeder Erfolg dort beendet die Fehlschlag-Serie.
+     */
+    private suspend fun ingest(path: String, body: JSONObject): JSONObject {
+        val text = body.toString()
+        val ctx = appCtx
+        try {
+            val r = postDirekt(path, text, true)
+            ctx?.let { ErsatzServer.erfolg(it) }
+            return alsJson(r)
+        } catch (e: Exception) {
+            if (ctx == null || deviceToken == null || !ErsatzServer.zaehlt(e)) throw e
+            ErsatzServer.fehlschlag(ctx)
+            val r = ErsatzServer.versuchen(ctx, path, text) { postDirekt(path, text, true) } ?: throw e
+            return alsJson(r)
+        }
+    }
+
+    private fun alsJson(text: String): JSONObject = if (text.isBlank()) JSONObject() else JSONObject(text)
+
+    private fun postDirekt(path: String, body: String, auth: Boolean): String {
         val conn = (URL(baseUrl + path).openConnection() as HttpURLConnection).apply {
             requestMethod = "POST"
             doOutput = true
@@ -203,11 +237,11 @@ object Api {
             if (auth) deviceToken?.let { setRequestProperty("X-Device-Token", it) }
             connectTimeout = 15000; readTimeout = 30000
         }
-        conn.outputStream.use { it.write(body.toString().toByteArray()) }
+        conn.outputStream.use { it.write(body.toByteArray()) }
         val code = conn.responseCode
         val text = (if (code in 200..299) conn.inputStream else conn.errorStream)
             ?.bufferedReader()?.readText() ?: ""
         if (code !in 200..299) throw ApiException(code, "HTTP $code: $text")
-        return if (text.isBlank()) JSONObject() else JSONObject(text)
+        return text
     }
 }
