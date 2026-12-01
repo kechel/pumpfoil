@@ -62,16 +62,25 @@ export function anfrage(methode: string, pfad: string, body: string, token: stri
   if (token !== '') {
     h['X-Device-Token'] = token;
   }
+  return anfrageUrl(methode, SERVER + pfad, body, h, 15000);
+}
+
+/**
+ * Anfrage an eine volle Adresse mit eigenen Kopfzeilen — auch fuer den Ersatz-Server (Ersatz.ets: dort nie mit
+ * Geraete-Token). `verbindenMs` = Wartezeit fuers Verbinden (Erreichbarkeits-Pruefung kurz, ~5 s).
+ */
+export function anfrageUrl(methode: string, url: string, body: string, h: Record<string, string>,
+  verbindenMs: number): Promise<Antwort> {
   const req: http.HttpRequest = http.createHttp();
   const opt: http.HttpRequestOptions = {
     method: methode === 'GET' ? http.RequestMethod.GET : http.RequestMethod.POST,
     header: h,
     extraData: methode === 'GET' ? undefined : body,
-    connectTimeout: 15000,
-    readTimeout: 30000,
+    connectTimeout: verbindenMs,
+    readTimeout: verbindenMs < 15000 ? verbindenMs : 30000,
     expectDataType: http.HttpDataType.STRING
   };
-  return req.request(SERVER + pfad, opt).then((r: http.HttpResponse) => {
+  return req.request(url, opt).then((r: http.HttpResponse) => {
     req.destroy();
     const a: Antwort = { code: r.responseCode, text: typeof r.result === 'string' ? r.result as string : '' };
     return a;

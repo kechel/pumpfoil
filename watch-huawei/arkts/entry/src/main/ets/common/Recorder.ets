@@ -27,6 +27,7 @@ import { deviceInfo, BusinessError } from '@kit.BasicServicesKit';
 import * as K from './Kern';
 import { APP_VERSION } from './Konfig';
 import * as D from './Direkt';
+import * as E from './Ersatz';
 import { Stand, Konfig, KonfigDaten, Auswahl, AuswahlDaten, Alarm } from './Seiten';
 
 /** Seiten-Konfiguration halbstuendlich neu vom Server holen (gekoppelt, /api/devices/config). */
@@ -197,6 +198,13 @@ export class Recorder {
   private direktFehler: number = 0;
   private direktNaechster: number = 0;   // frueheste Zeit fuer den naechsten Versuch (Backoff)
   private direktKonfigZuletzt: number = 0;
+  // Ersatz-Server (Ersatz.ets, docs/ERSATZ-SERVER.md): Liste aus der Konfiguration + Beginn der Fehlschlag-Serie,
+  // beides dauerhaft in ersatz.json. Unsichtbar, keine Anzeige.
+  private ersatz: E.ErsatzDatei = { fb: null, seit: 0 };
+  // Hat ein Ersatz in diesem App-Lauf schon angenommen: 10 min ohne Pruefung und 30-s-Wartezeit dorthin (nach dem
+  // ersten Versuch beim Hauptserver, der bleibt immer zuerst). Nur im Speicher, wie aktivBis in ErsatzServer.kt.
+  private ersatzAktivBis: number = 0;
+  private ersatzAktiv: number = -1;
   // Wie Garmin 1.0.93 (14.10.2026): Handy-Recorder-Stand, alle 90 s auf dem Startbildschirm erfragt.
   private phoneRec: number = 0;
   private phoneRecAgo: number = 0;
@@ -981,6 +989,8 @@ export class Recorder {
     this.koppeln = null;
     this.direktFehler = 0;
     this.loesche('direkt.json');
+    this.ersatz = { fb: null, seit: 0 };   // kommt mit der naechsten Konfiguration neu
+    this.loesche('ersatz.json');
     console.info('Pumpfoil direkt getrennt');
   }
 
@@ -1014,10 +1024,18 @@ export class Recorder {
     if (jetzt - this.direktKonfigZuletzt > KONFIG_ALLE_MS) {
       this.direktLaeuft = true;
       const tok: string = this.direktToken;
-      D.anfrage('GET', '/api/devices/config?p=huawei&sp=1&v=' + APP_VERSION, '', tok).then((a: D.Antwort) => {
+      D.anfrage('GET', '/api/devices/config?p=huawei&sp=1&fb=1&v=' + APP_VERSION, '', tok).then((a: D.Antwort) => {
         if (a.code === 401) {
           this.direktLaeuft = false;
           this.abgelehnt('config');
+          return;
+        }
+        if (a.code !== 200 && this.ersatz.fb !== null && E.zaehlt(a.code)) {
+          // Hauptserver weg, Ersatz bekannt: die Uploads nicht hinter der Konfiguration warten lassen (sonst kaeme
+          // es nie zum Ausweichen) — Konfiguration in 5 min wieder versuchen, gleich weiter mit dem Upload.
+          this.direktLaeuft = false;
+          this.direktKonfigZuletzt = Date.now() - KONFIG_ALLE_MS + 300000;
+          console.error('Pumpfoil direkt config ' + a.code + ' ' + a.text.substring(0, 80));
           return;
         }
         if (a.code !== 200) {
@@ -1027,6 +1045,7 @@ export class Recorder {
         this.direktLaeuft = false;
         this.direktKonfigZuletzt = Date.now();
         this.phoneRecLesen(a.text);
+        this.ersatzListe(E.fbAusKonfig(a.text));
         try {
           this.konfigAnwenden(new Konfig(JSON.parse(a.text) as KonfigDaten));
           this.schreibe('konfig.json', a.text);
@@ -1078,8 +1097,93 @@ export class Recorder {
     });
   }
 
-  /** Eine abgeschlossene Session: Meta, Chunks in Paketen (GPS zuerst), /complete — wie HuaweiBruecke.session. */
-  private hochladen(id: string, n: number): void {
+  // --- Ersatz-Server (Ersatz.ets) ---------------------------------------------------------
+
+  private ersatzSichern(): void {
+    if (this.ersatz.fb === null && this.ersatz.seit === 0) {
+      this.loesche('ersatz.json');
+    } else {
+      this.schreibe('ersatz.json', JSON.stringify(this.ersatz));
+    }
+  }
+
+  /** Konfiguration vom Hauptserver: Liste ersetzen bzw. loeschen (ohne `fb`). Erfolg beendet die Serie. */
+  private ersatzListe(fb: E.Fb | null): void {
+    const vorher: string = JSON.stringify(this.ersatz);
+    this.ersatz = { fb: fb, seit: 0 };
+    this.ersatzAktivBis = 0;
+    if (JSON.stringify(this.ersatz) !== vorher) {
+      this.ersatzSichern();
+    }
+  }
+
+  /** Erfolg beim Hauptserver: Serie vorbei. */
+  private ersatzErfolg(): void {
+    this.ersatzAktivBis = 0;
+    if (this.ersatz.seit !== 0) {
+      this.ersatz.seit = 0;
+      this.ersatzSichern();
+    }
+  }
+
+  /** Zaehlender Fehlschlag beim Hauptserver: Beginn der Serie merken (nur den ersten). */
+  private ersatzFehlschlag(): void {
+    if (this.ersatz.seit === 0) {
+      this.ersatz.seit = Date.now();
+      this.ersatzSichern();
+    }
+  }
+
+  /**
+   * Bedingungen 1 und 2 (docs/ERSATZ-SERVER.md): Serie >= 10 min, und welcher Ersatz antwortet GERADE auf seine
+   * Pruef-Adresse mit 200 (kurz, ~5 s, alle gleichzeitig). Leer = nicht ausweichen, sofort weiter wie bisher.
+   */
+  private ersatzPruefen(): Promise<number[]> {
+    const fb: E.Fb | null = this.ersatz.fb;
+    if (fb === null || !E.serieLangGenug(this.ersatz.seit, Date.now())) {
+      return Promise.resolve([]);
+    }
+    const proben: Promise<boolean>[] = [];
+    for (let i = 0; i < fb.u.length; i++) {
+      const url: string = E.pruefUrl(fb, i);
+      proben.push(url === '' ? Promise.resolve(true)
+        : D.anfrageUrl('GET', url, '', E.ersatzKopf(fb), E.PRUEF_MS).then((a: D.Antwort) => a.code === 200));
+    }
+    return Promise.all(proben).then((ok: boolean[]) => {
+      const da: number[] = [];
+      for (let i = 0; i < ok.length; i++) {
+        if (ok[i]) {
+          da.push(i);
+        }
+      }
+      return da;
+    });
+  }
+
+  /** Ein Ingest-Aufruf: ziel < 0 = Hauptserver (mit Token), sonst Ersatz Nr. ziel (NIE mit Token, nur k: v). */
+  private ingestSenden(ziel: number, pfad: string, body: string, tok: string): Promise<D.Antwort> {
+    if (ziel < 0) {
+      return D.anfrage('POST', pfad, body, tok);
+    }
+    const fb: E.Fb | null = this.ersatz.fb;
+    if (fb === null || ziel >= fb.u.length || !E.ausweichbar(pfad)) {
+      const weg: D.Antwort = { code: 0, text: 'kein Ersatz' };
+      return Promise.resolve(weg);
+    }
+    return D.anfrageUrl('POST', E.ersatzUrl(fb.u[ziel], pfad), body, E.ersatzKopf(fb), 15000);
+  }
+
+  /**
+   * Eine abgeschlossene Session: Meta, Chunks in Paketen (GPS zuerst), /complete — wie HuaweiBruecke.session.
+   * `ziel` < 0 = Hauptserver; sonst Ersatz Nr. ziel aus `erreichbar` (dort von vorn: Start + alle Chunks der Uhr).
+   * `zweiter` = der Hauptserver-Versuch ~30 s nach dem Fehlschlag (bzw. der Ersatz danach). Ersatz mit
+   * zweiter=false = Abkuerzung zu einem Ersatz, der in diesem App-Lauf vor < 10 min angenommen hat.
+   */
+  private hochladen(id: string, n: number, ziel: number = -1, erreichbar: number[] = [], zweiter: boolean = false): void {
+    if (this.direktToken === '') {
+      this.direktLaeuft = false;   // waehrend der 30 s getrennt
+      return;
+    }
     const meta: string | null = this.lies(K.dateiMeta(id));
     const ende: string | null = this.lies(K.dateiEnde(id));
     if (meta === null || ende === null) {
@@ -1100,7 +1204,10 @@ export class Recorder {
     const tok: string = this.direktToken;
     console.info('Pumpfoil direkt: lade ' + id + ' (' + chunks.length + ' Chunks)');
     let up: K.DirektUpload = K.direktUpload(meta, chunks, [], 30);
-    D.anfrage('POST', '/api/ingest/session', up.meta, tok).then((a: D.Antwort): Promise<D.Antwort> => {
+    if (ziel >= 0) {
+      console.info('Pumpfoil direkt: ' + id + ' ueber Ersatz ' + (ziel + 1));
+    }
+    this.ingestSenden(ziel, '/api/ingest/session', up.meta, tok).then((a: D.Antwort): Promise<D.Antwort> => {
       if (a.code === 401) {
         return Promise.resolve(a);
       }
@@ -1110,21 +1217,27 @@ export class Recorder {
       const r: D.SessionAntwort = JSON.parse(a.text) as D.SessionAntwort;
       const da: number[] = r.received_chunks !== undefined ? r.received_chunks : [];
       up = K.direktUpload(meta, chunks, da, 30);   // was schon da ist, geht nicht noch einmal
-      return this.pakete(id, up.pakete, 0, tok);
+      return this.pakete(id, up.pakete, 0, ziel, tok);
     }).then((a: D.Antwort): Promise<D.Antwort> => {
       if (a.code !== 200) {
         return Promise.resolve(a);
       }
-      return D.anfrage('POST', '/api/ingest/session/' + id + '/complete', ende, tok);
+      return this.ingestSenden(ziel, '/api/ingest/session/' + id + '/complete', ende, tok);
     }).then((a: D.Antwort) => {
-      if (a.code === 401) {
+      if (a.code === 401 && ziel < 0) {
         this.direktLaeuft = false;
         this.abgelehnt('ingest');
         return;
       }
       if (a.code !== 200) {
-        this.direktFehlschlag('upload ' + id, a);
+        this.nachFehlschlag(id, n, ziel, erreichbar, zweiter, a);
         return;
+      }
+      if (ziel < 0) {
+        this.ersatzErfolg();
+      } else {
+        this.ersatzAktiv = ziel;
+        this.ersatzAktivBis = Date.now() + E.AKTIV_MS;
       }
       // Erst NACH /complete loeschen (wie die Bruecke): bricht es vorher ab, ist alles noch da.
       const weg: string[] = this.plan.weg(id);
@@ -1135,16 +1248,78 @@ export class Recorder {
       this.direktLaeuft = false;
       this.direktFehler = 0;
       console.info('Pumpfoil direkt: ' + id + ' hochgeladen');
+    }).catch((e: Error) => {
+      // z. B. Quittung ohne JSON (auch vom Ersatz): nicht haengen bleiben (direktLaeuft), spaeter neu
+      const kaputt: D.Antwort = { code: 1, text: 'Antwort unlesbar ' + e.message };
+      this.direktFehlschlag('upload ' + id, kaputt);
+    });
+  }
+
+  /**
+   * Upload gescheitert. Beim Hauptserver mit Netzfehler/5xx (nicht 4xx): Serie merken; laeuft sie >= 10 min und
+   * antwortet gerade ein Ersatz, nach ~30 s den Hauptserver noch einmal, scheitert er wieder: zum Ersatz (von vorn).
+   * Antwortet kein Ersatz, fehlt meist das Netz: sofort weiter wie bisher (Backoff), ohne zu warten.
+   */
+  private nachFehlschlag(id: string, n: number, ziel: number, erreichbar: number[], zweiter: boolean, a: D.Antwort): void {
+    if (ziel >= 0 && !zweiter) {
+      // Abkuerzung (Ersatz hatte schon angenommen) gescheitert: aus, und den ueblichen Weg pruefen
+      console.error('Pumpfoil direkt: Ersatz ' + (ziel + 1) + ' antwortet nicht mehr ' + a.code);
+      this.ersatzAktivBis = 0;
+      this.ersatzWeg(id, n, a);
+      return;
+    }
+    if (ziel >= 0) {
+      const naechster: number = erreichbar.indexOf(ziel) + 1;
+      console.error('Pumpfoil direkt: Ersatz ' + (ziel + 1) + ' ' + a.code + ' ' + a.text.substring(0, 80));
+      if (naechster > 0 && naechster < erreichbar.length) {
+        this.hochladen(id, n, erreichbar[naechster], erreichbar, true);
+      } else {
+        this.direktFehlschlag('upload ' + id, a);
+      }
+      return;
+    }
+    if (!E.zaehlt(a.code)) {
+      this.direktFehlschlag('upload ' + id, a);
+      return;
+    }
+    this.ersatzFehlschlag();
+    if (zweiter) {
+      if (erreichbar.length > 0) {
+        this.hochladen(id, n, erreichbar[0], erreichbar, true);
+      } else {
+        this.direktFehlschlag('upload ' + id, a);
+      }
+      return;
+    }
+    const fb: E.Fb | null = this.ersatz.fb;
+    if (fb !== null && Date.now() < this.ersatzAktivBis && this.ersatzAktiv >= 0 && this.ersatzAktiv < fb.u.length &&
+      E.serieLangGenug(this.ersatz.seit, Date.now())) {
+      this.hochladen(id, n, this.ersatzAktiv, [this.ersatzAktiv], false);   // zweiter=false: Abkuerzung
+      return;
+    }
+    this.ersatzWeg(id, n, a);
+  }
+
+  /** Bedingungen 1-3: Serie lang genug + Ersatz erreichbar, dann ~30 s spaeter Hauptserver noch einmal. */
+  private ersatzWeg(id: string, n: number, a: D.Antwort): void {
+    this.ersatzPruefen().then((da: number[]) => {
+      if (da.length === 0) {
+        this.direktFehlschlag('upload ' + id, a);
+        return;
+      }
+      setTimeout(() => {
+        this.hochladen(id, n, -1, da, true);
+      }, E.NOCHMAL_MS);
     });
   }
 
   /** Pakete nacheinander; jedes muss vollstaendig quittiert sein, sonst Abbruch (Wiederaufnahme spaeter). */
-  private pakete(id: string, pakete: string[], i: number, tok: string): Promise<D.Antwort> {
+  private pakete(id: string, pakete: string[], i: number, ziel: number, tok: string): Promise<D.Antwort> {
     if (i >= pakete.length) {
       const ok: D.Antwort = { code: 200, text: '' };
       return Promise.resolve(ok);
     }
-    return D.anfrage('POST', '/api/ingest/session/' + id + '/chunks', pakete[i], tok).then((a: D.Antwort): Promise<D.Antwort> => {
+    return this.ingestSenden(ziel, '/api/ingest/session/' + id + '/chunks', pakete[i], tok).then((a: D.Antwort): Promise<D.Antwort> => {
       if (a.code !== 200) {
         return Promise.resolve(a);
       }
@@ -1152,10 +1327,11 @@ export class Recorder {
       const r: D.ChunkAntwort = JSON.parse(a.text) as D.ChunkAntwort;
       const ist: number = r.received !== undefined ? r.received.length : 0;
       if (ist < soll) {
-        const kurz: D.Antwort = { code: 500, text: 'nur ' + ist + ' von ' + soll + ' quittiert' };
+        // 207 statt 500: der Server hat geantwortet, er lebt — zaehlt nicht als Fehlschlag fuer den Ersatz
+        const kurz: D.Antwort = { code: 207, text: 'nur ' + ist + ' von ' + soll + ' quittiert' };
         return Promise.resolve(kurz);
       }
-      return this.pakete(id, pakete, i + 1, tok);
+      return this.pakete(id, pakete, i + 1, ziel, tok);
     });
   }
 
@@ -1184,6 +1360,7 @@ export class Recorder {
         this.direktToken = '';
       }
     }
+    this.ersatz = E.dateiLesen(this.lies('ersatz.json'));
     const at: string | null = this.lies('auswahl.json');
     if (at !== null) {
       try {
