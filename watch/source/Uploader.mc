@@ -285,7 +285,7 @@ module Uploader {
     }
 
     // Nächste Session der Warteschlange starten (oder fertig).
-    function _next() as Void {
+    (:lite) function _next() as Void {
         // Aufnahme laeuft wieder (Pause beendet): den ganzen Lauf beenden, nicht nur die
         // laufende Session. Waehrend einer aktiven Aktivitaet geht ohnehin keine Uebertragung.
         if (_recordingActive) { _queue = null; }
@@ -310,6 +310,23 @@ module Uploader {
         var uuid = _queue[0];
         _queue.remove(uuid);
         _job = new SessionSyncJob(uuid);
+        _job.begin();
+    }
+
+    // VOLL + ENG: gleich, nur mit Ersatz-Server (Ersatz.mc), sobald der Server eine Liste geschickt hat. LITE bleibt
+    // oben unveraendert (bekommt `fb` nie).
+    (:full) function _next() as Void {
+        if (_recordingActive) { _queue = null; }
+        if (_queue == null || _queue.size() == 0) {
+            _busy = false; _queue = null; _job = null;
+            watch().arm();
+            if (_etwasFertig) { _etwasFertig = false; _profilNachziehen(); }
+            return;
+        }
+        var uuid = _queue[0];
+        _queue.remove(uuid);
+        var fb = Storage.getValue("fb_liste");
+        _job = (fb instanceof Lang.Dictionary) ? new ErsatzJob(uuid, fb) : new SessionSyncJob(uuid);
         _job.begin();
     }
 

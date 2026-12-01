@@ -1084,6 +1084,7 @@ class SessionRecorder {
             if (_layoutsRequested()) { params["lay"] = "1"; }
             Sport.param(params);   // `sp=1` -> Sportarten-Liste; nur VOLL-Build, sonst No-Op (Sport.mc)
             Mem.param(params);     // Speicher-Spitze (mem/memtot), reine Diagnose (Mem.mc)
+            Ersatz.param(params);  // `fb=1` -> Ersatz-Server fuer Uploads (Ersatz.mc); LITE fragt nie danach
             Communications.makeWebRequest(
                 Config.baseUrl() + "/api/devices/config",
                 params,   // Version+Plattform+PartNo (+ Canary-Meldung)
@@ -1216,6 +1217,7 @@ class SessionRecorder {
             _applyScales(data);
             _applyStorageBudget(data);
             Wege.merken(data);
+            Ersatz.merken(data);   // Ersatz-Server-Liste speichern bzw. loeschen (Ersatz.mc)
             // Dynamische Layouts (nur (:layouts)-Builds; in LITE/ENG ist das ein No-Op).
             _layoutsFromConfig(data);
             // Canary-Meldung ist beim Server angekommen (wir sind im Erfolgspfad) -> erledigt.

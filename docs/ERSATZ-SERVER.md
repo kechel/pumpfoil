@@ -62,7 +62,7 @@ Antwortet weder Hauptserver noch Ersatz, fehlt das Netz: **nicht** umschalten, w
 
 | Upload läuft über | Code | Bemerkung |
 |---|---|---|
-| Garmin-Uhr | `watch/source/Uploader.mc` | Garmin-Minimal (96 KB, `min=1`) bekommt `fb` nie — dort weglassen |
+| Garmin-Uhr | `watch/source/Uploader.mc`, `Ersatz.mc`, `SessionRecorder.mc` | **gebaut 01.12.2026** (nur VOLL/ENG, kompiliert; +2,1–2,5 KB Code; Garmin-Minimal byte-gleich). Nicht im Simulator getestet. Die ~30 s liefert der vorhandene RetryWatch (3/10/30 s) |
 | Wear-OS-Uhr | `android/wear/…/Api.kt`, `ErsatzServer.kt` | **gebaut 01.12.2026** (kompiliert, Tests grün, nicht auf Gerät getestet) |
 | Apple Watch / iPhone | `watch-apple/Sources/Api.swift`, `Sources-iOS/PhoneStore.swift`, je `ErsatzServer.swift` | **gebaut 01.12.2026** (nur `swiftc -parse` + Typecheck des Helfers auf Linux; Xcode-Build steht aus) |
 | Android-Handy (Recorder + Brücken Huawei Lite, Suunto) | `android/app/…/Ingest.kt`, `ErsatzServer.kt` | **gebaut 01.12.2026** (kompiliert, nicht auf Geräten getestet); deckt Huawei GT/Fit/D ohne Änderung an der Uhr ab |
