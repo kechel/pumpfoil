@@ -2577,6 +2577,7 @@ const fi: Record<string, string> = {
   "setup.boardTitle": "Laudat",
   "ausr.titel": "Wing, leija ja muut",
   "ausr.desc": "Lisäät itse wingisi, leijasi, purjeesi ja meloasi (nimi, koko valinnainen) — valmistajaluetteloa ei ole. Valitset ne sessiokohtaisesti; Lajit-kohdassa voit lisätä ne automaattisesti uusiin sessioihin.",
+  "ausr.desc.rumpf": "Lisää rungot ja hiilikuituiset takaosat (nimi, esim. merkki, malli ja pituus). Valitset ne sessiokohtaisesti; Lajit-kohdassa voit liittää ne uusiin sessioihin automaattisesti.",
   "ausr.typ": "Tyyppi",
   "ausr.typ.wing": "Wing",
   "ausr.typ.kite": "Leija",

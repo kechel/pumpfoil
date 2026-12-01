@@ -2411,6 +2411,7 @@ const gsw: Record<string, string> = {
   "setup.boardTitle": "Boards",
   "ausr.titel": "Wing, Kite & meh",
   "ausr.desc": "Dini Wings, Kites, Segel und Paddel treisch sälber ii (Name, optional d Grössi) — en Herställer-Katalog gits defür nöd. Du wählsch sie je Session; under Sportarte chasch sie neue Sessions automatisch dezuefüege.",
+  "ausr.desc.rumpf": "Trag dini Rümpf und Carbon-Hecks ii (Name, z. B. Marke, Modell und Längi). Du wählsch si pro Session; under Sportarte chömed si automatisch a neui Sessions.",
   "ausr.typ": "Typ",
   "ausr.typ.wing": "Wing",
   "ausr.typ.kite": "Kite",

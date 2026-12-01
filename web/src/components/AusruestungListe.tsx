@@ -10,11 +10,19 @@ import { ausruestungLabel } from "./AusruestungWahl";
 type Form = { typ: AusruestungTyp; name: string; groesse: string };
 const LEER: Form = { typ: "wing", name: "", groesse: "" };
 
-export function AusruestungListe() {
+// Typen mit eigenem Reiter unter Ausruestung (Jan 01.12.2026: „fuselage & tail machen wir auch als eigenes tab oben weil
+// das auch pumpfoil spezifisch ist") — im Reiter „Wing, Kite & mehr" nicht waehlbar und nicht gelistet.
+export const EIGENER_REITER: AusruestungTyp[] = ["rumpf"];
+
+export function AusruestungListe({ nur }: { nur?: AusruestungTyp } = {}) {
   const t = useT();
-  const [typen, setTypen] = useState<{ id: AusruestungTyp; einheit: string | null }[]>([]);
-  const [liste, setListe] = useState<AusruestungEintrag[]>([]);
-  const [neu, setNeu] = useState<Form>(LEER);
+  const [alleTypen, setTypen] = useState<{ id: AusruestungTyp; einheit: string | null }[]>([]);
+  const [alleListe, setListe] = useState<AusruestungEintrag[]>([]);
+  const passt = (typ: AusruestungTyp) => (nur ? typ === nur : !EIGENER_REITER.includes(typ));
+  const typen = alleTypen.filter((x) => passt(x.id));
+  const liste = alleListe.filter((a) => passt(a.typ));
+  const leer: Form = { ...LEER, typ: nur ?? LEER.typ };
+  const [neu, setNeu] = useState<Form>(leer);
   const [edit, setEdit] = useState<(Form & { id: number }) | null>(null);
   useEffect(() => {
     api.ausruestung().then((d) => { setTypen(d.typen); setListe(d.eintraege); }).catch(() => {});
@@ -27,7 +35,7 @@ export function AusruestungListe() {
   function anlegen() {
     if (!neu.name.trim()) return;
     api.ausruestungAnlegen({ typ: neu.typ, name: neu.name.trim(), groesse: mitGroesse(neu.typ) ? zahl(neu.groesse) : null })
-      .then((a) => { setListe((l) => [...l, a]); setNeu({ ...LEER, typ: neu.typ }); }).catch(() => {});
+      .then((a) => { setListe((l) => [...l, a]); setNeu({ ...leer, typ: neu.typ }); }).catch(() => {});
   }
   function speichern() {
     if (!edit || !edit.name.trim()) return;
@@ -41,10 +49,12 @@ export function AusruestungListe() {
   const feld = "rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-100";
   const felder = (f: Form, setF: (f: Form) => void, enter: () => void) => (
     <>
-      <select value={f.typ} onChange={(e) => setF({ ...f, typ: e.target.value as AusruestungTyp })} className={feld}
-        aria-label={t("ausr.typ")}>
-        {typen.map((x) => <option key={x.id} value={x.id}>{t(`ausr.typ.${x.id}`)}</option>)}
-      </select>
+      {!nur && (
+        <select value={f.typ} onChange={(e) => setF({ ...f, typ: e.target.value as AusruestungTyp })} className={feld}
+          aria-label={t("ausr.typ")}>
+          {typen.map((x) => <option key={x.id} value={x.id}>{t(`ausr.typ.${x.id}`)}</option>)}
+        </select>
+      )}
       <input value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} placeholder={t("ausr.namePlaceholder")}
         onKeyDown={(e) => { if (e.key === "Enter") enter(); }} className={`min-w-[10rem] flex-1 ${feld}`} />
       {mitGroesse(f.typ) && (
@@ -55,8 +65,8 @@ export function AusruestungListe() {
   );
   return (
     <Card className="mb-4 p-4">
-      <h3 className="mb-1 font-semibold">{t("ausr.titel")}</h3>
-      <p className="mb-3 text-sm text-slate-400">{t("ausr.desc")}</p>
+      <h3 className="mb-1 font-semibold">{nur ? t(`ausr.typ.${nur}`) : t("ausr.titel")}</h3>
+      <p className="mb-3 text-sm text-slate-400">{nur ? t(`ausr.desc.${nur}`) : t("ausr.desc")}</p>
       <div className="mb-3 space-y-2">
         {liste.length === 0 && <span className="text-sm text-slate-500">{t("setup.emptyList")}</span>}
         {sortiert(liste).map((a) => edit?.id === a.id ? (
@@ -71,7 +81,7 @@ export function AusruestungListe() {
           <div key={a.id} className="flex items-center justify-between gap-3 rounded-xl border border-slate-700 bg-slate-900/50 px-3 py-2">
             <div className="min-w-0">
               <div className="text-sm font-medium text-slate-100">{ausruestungLabel(a)}</div>
-              <div className="text-sm text-slate-400">{t(`ausr.typ.${a.typ}`)}</div>
+              {!nur && <div className="text-sm text-slate-400">{t(`ausr.typ.${a.typ}`)}</div>}
             </div>
             <div className="flex shrink-0 items-center gap-2">
               <button onClick={() => setEdit({ id: a.id, typ: a.typ, name: a.name, groesse: a.groesse == null ? "" : String(a.groesse) })}

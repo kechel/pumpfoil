@@ -2402,6 +2402,7 @@ const fr: Record<string, string> = {
   "setup.boardTitle": "Boards",
   "ausr.titel": "Wing, kite et plus",
   "ausr.desc": "Ajoute toi-même tes wings, kites, voiles et pagaies (nom, taille en option) — il n'y a pas de catalogue de fabricants. Tu les choisis par session ; sous Sports, tu peux les ajouter automatiquement aux nouvelles sessions.",
+  "ausr.desc.rumpf": "Ajoute tes fuselages et queues carbone (nom, p. ex. marque, modèle et longueur). Tu les choisis par session ; sous Sports, tu peux les ajouter automatiquement aux nouvelles sessions.",
   "ausr.typ": "Type",
   "ausr.typ.wing": "Wing",
   "ausr.typ.kite": "Kite",

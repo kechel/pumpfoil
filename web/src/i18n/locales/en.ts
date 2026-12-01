@@ -2386,6 +2386,7 @@ const en: Record<string, string> = {
   "setup.boardTitle": "Boards",
   "ausr.titel": "Wing, kite & more",
   "ausr.desc": "Add your own wings, kites, sails and paddles (name, optionally the size) — there's no manufacturer catalogue. You pick them per session; under Sports you can add them to new sessions automatically.",
+  "ausr.desc.rumpf": "Add your fuselages and carbon tails (name, e.g. brand, model and length). You pick them per session; under Sports you can add them to new sessions automatically.",
   "ausr.typ": "Type",
   "ausr.typ.wing": "Wing",
   "ausr.typ.kite": "Kite",

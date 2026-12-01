@@ -2233,6 +2233,7 @@ const pl: Record<string, string> = {
   "setup.boardTitle": "Deski",
   "ausr.titel": "Wing, kite i więcej",
   "ausr.desc": "Sam dodajesz swoje wingi, kity, żagle i wiosła (nazwa, opcjonalnie rozmiar) — nie ma katalogu producentów. Wybierasz je dla każdej sesji; w Sportach możesz dodawać je automatycznie do nowych sesji.",
+  "ausr.desc.rumpf": "Dodaj swoje kadłuby i karbonowe ogony (nazwa, np. marka, model i długość). Wybierasz je dla każdej sesji; w Sportach możesz dodawać je automatycznie do nowych sesji.",
   "ausr.typ": "Typ",
   "ausr.typ.wing": "Wing",
   "ausr.typ.kite": "Kite",

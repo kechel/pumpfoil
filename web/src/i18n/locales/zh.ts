@@ -2549,6 +2549,7 @@ const zh: Record<string, string> = {
   "setup.boardTitle": "板",
   "ausr.titel": "翼、风筝及其他",
   "ausr.desc": "自己添加你的翼、风筝、帆和桨（名称，可选尺寸）——没有厂商目录。按训练选择；在“运动”中可以自动添加到新训练。",
+  "ausr.desc.rumpf": "添加你的机身和碳纤维尾翼（名称，例如品牌、型号和长度）。按每次训练选择；在“运动”中可自动添加到新训练。",
   "ausr.typ": "类型",
   "ausr.typ.wing": "翼",
   "ausr.typ.kite": "风筝",

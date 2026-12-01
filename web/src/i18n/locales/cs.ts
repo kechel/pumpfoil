@@ -2608,6 +2608,7 @@ const cs: Record<string, string> = {
   "setup.boardTitle": "Boardy",
   "ausr.titel": "Wing, kite a další",
   "ausr.desc": "Své wingy, kity, plachty a pádla si zadáš sám (název, volitelně velikost) — katalog výrobců není. Vybíráš je u každé session; v Sportech je můžeš automaticky přidávat k novým sessionám.",
+  "ausr.desc.rumpf": "Přidej své trupy a karbonové ocasy (název, např. značka, model a délka). Vybíráš je u každé session; v Druzích sportu je můžeš automaticky přidávat k novým sessions.",
   "ausr.typ": "Typ",
   "ausr.typ.wing": "Wing",
   "ausr.typ.kite": "Kite",

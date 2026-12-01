@@ -2120,6 +2120,7 @@ const nb: Record<string, string> = {
   "setup.boardTitle": "Brett",
   "ausr.titel": "Wing, kite og mer",
   "ausr.desc": "Du legger selv inn wingene, kitene, seilene og padlene dine (navn, valgfritt størrelse) — det finnes ingen produsentkatalog. Du velger dem per økt; under Idretter kan du legge dem automatisk til nye økter.",
+  "ausr.desc.rumpf": "Legg inn fuselage og karbonhaler (navn, f.eks. merke, modell og lengde). Du velger dem per økt; under Idretter kan de legges til nye økter automatisk.",
   "ausr.typ": "Type",
   "ausr.typ.wing": "Wing",
   "ausr.typ.kite": "Kite",

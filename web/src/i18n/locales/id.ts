@@ -2552,6 +2552,7 @@ const id: Record<string, string> = {
   "setup.boardTitle": "Papan",
   "ausr.titel": "Wing, kite & lainnya",
   "ausr.desc": "Tambahkan sendiri wing, kite, layar, dan dayungmu (nama, ukuran opsional) — tidak ada katalog produsen. Kamu memilihnya per sesi; di Olahraga kamu bisa menambahkannya otomatis ke sesi baru.",
+  "ausr.desc.rumpf": "Tambahkan fuselage dan ekor karbonmu (nama, mis. merek, model dan panjang). Kamu memilihnya per sesi; di Olahraga kamu bisa menambahkannya otomatis ke sesi baru.",
   "ausr.typ": "Jenis",
   "ausr.typ.wing": "Wing",
   "ausr.typ.kite": "Kite",

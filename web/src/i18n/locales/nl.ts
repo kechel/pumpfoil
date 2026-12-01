@@ -2609,6 +2609,7 @@ const nl: Record<string, string> = {
   "setup.boardTitle": "Boards",
   "ausr.titel": "Wing, kite en meer",
   "ausr.desc": "Voeg zelf je wings, kites, zeilen en peddels toe (naam, optioneel de maat) — er is geen fabrikantencatalogus. Je kiest ze per sessie; onder Sporten kun je ze automatisch aan nieuwe sessies toevoegen.",
+  "ausr.desc.rumpf": "Voeg je fuselages en carbon staarten toe (naam, bijv. merk, model en lengte). Je kiest ze per sessie; onder Sporten kun je ze automatisch aan nieuwe sessies toevoegen.",
   "ausr.typ": "Type",
   "ausr.typ.wing": "Wing",
   "ausr.typ.kite": "Kite",

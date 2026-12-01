@@ -2552,6 +2552,7 @@ const pt: Record<string, string> = {
   "setup.boardTitle": "Pranchas",
   "ausr.titel": "Wing, kite e mais",
   "ausr.desc": "Cadastre você mesmo seus wings, kites, velas e remos (nome, tamanho opcional) — não há catálogo de fabricantes. Você escolhe por sessão; em Esportes pode adicioná-los automaticamente às novas sessões.",
+  "ausr.desc.rumpf": "Adicione suas fuselagens e caudas de carbono (nome, p. ex. marca, modelo e comprimento). Você as escolhe por sessão; em Esportes pode adicioná-las automaticamente às novas sessões.",
   "ausr.typ": "Tipo",
   "ausr.typ.wing": "Wing",
   "ausr.typ.kite": "Kite",

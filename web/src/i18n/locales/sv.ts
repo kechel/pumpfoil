@@ -2328,6 +2328,7 @@ const sv: Record<string, string> = {
   "setup.boardTitle": "Brädor",
   "ausr.titel": "Wing, kite och mer",
   "ausr.desc": "Du lägger själv till dina wingar, kites, segel och paddlar (namn, valfritt storlek) — det finns ingen tillverkarkatalog. Du väljer dem per session; under Sporter kan du lägga till dem automatiskt i nya sessioner.",
+  "ausr.desc.rumpf": "Lägg till dina fuselage och kolfiberstjärtar (namn, t.ex. märke, modell och längd). Du väljer dem per session; under Sporter kan de läggas till nya sessioner automatiskt.",
   "ausr.typ": "Typ",
   "ausr.typ.wing": "Wing",
   "ausr.typ.kite": "Kite",

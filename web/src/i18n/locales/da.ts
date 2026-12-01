@@ -2328,6 +2328,7 @@ const da: Record<string, string> = {
   "setup.boardTitle": "Brætter",
   "ausr.titel": "Wing, kite og mere",
   "ausr.desc": "Du tilføjer selv dine wings, kites, sejl og padler (navn, valgfrit størrelse) — der er intet producentkatalog. Du vælger dem pr. session; under Sportsgrene kan du tilføje dem automatisk til nye sessioner.",
+  "ausr.desc.rumpf": "Tilføj dine fuselages og carbon-haler (navn, fx mærke, model og længde). Du vælger dem pr. session; under Sportsgrene kan de automatisk komme på nye sessioner.",
   "ausr.typ": "Type",
   "ausr.typ.wing": "Wing",
   "ausr.typ.kite": "Kite",

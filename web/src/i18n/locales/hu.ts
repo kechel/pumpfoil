@@ -2328,6 +2328,7 @@ const hu: Record<string, string> = {
   "setup.boardTitle": "Deszkák",
   "ausr.titel": "Wing, kite és más",
   "ausr.desc": "A wingjeidet, kite-jaidat, vitorláidat és lapátjaidat magad viszed fel (név, opcionálisan méret) — gyártói katalógus nincs. Sessiononként választod ki őket; a Sportoknál automatikusan hozzáadhatod őket az új sessionökhöz.",
+  "ausr.desc.rumpf": "Add meg a törzseidet és karbon farokrészeidet (név, pl. márka, modell és hossz). Sessiónként választod ki őket; a Sportágaknál automatikusan hozzáadhatod az új sessiókhoz.",
   "ausr.typ": "Típus",
   "ausr.typ.wing": "Wing",
   "ausr.typ.kite": "Kite",

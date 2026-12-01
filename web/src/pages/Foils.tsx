@@ -18,6 +18,7 @@ export default function Ausruestung({ eingebettet = false }: { eingebettet?: boo
   const reiter: ReiterDef[] = [
     { id: "foils", label: "Foils" },
     { id: "stabs", label: t("setup.stabTitle") },
+    { id: "rumpf", label: t("ausr.typ.rumpf") },   // Rumpf & Heck als eigener Reiter (01.12.2026)
     { id: "boards", label: t("setup.boardTitle") },
     { id: "mehr", label: t("ausr.titel") },   // Wing, Kite & mehr (28.11.2026)
     { id: "mast", label: t("gear.mastShim") },
@@ -37,6 +38,7 @@ export default function Ausruestung({ eingebettet = false }: { eingebettet?: boo
       {tab === "foils" && <Foils />}
       {tab === "stabs" && <Setup teil="stabs" />}
       {tab === "boards" && <Setup teil="boards" />}
+      {tab === "rumpf" && <AusruestungListe nur="rumpf" />}
       {tab === "mehr" && <AusruestungListe />}
       {tab === "mast" && <Setup teil="mast" />}
       {tab === "sport" && <><Sportarten /><Setup teil="jeSport" /></>}

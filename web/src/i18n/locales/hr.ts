@@ -2328,6 +2328,7 @@ const hr: Record<string, string> = {
   "setup.boardTitle": "Daske",
   "ausr.titel": "Wing, kite i više",
   "ausr.desc": "Svoje wingove, kiteove, jedra i vesla unosiš sam (naziv, po želji veličina) — nema kataloga proizvođača. Biraš ih po sesiji; pod Sportovima ih možeš automatski dodavati novim sesijama.",
+  "ausr.desc.rumpf": "Dodaj svoje trupove i karbonske repove (naziv, npr. marka, model i duljina). Biraš ih po sesiji; pod Sportovima ih možeš automatski dodavati novim sesijama.",
   "ausr.typ": "Vrsta",
   "ausr.typ.wing": "Wing",
   "ausr.typ.kite": "Kite",

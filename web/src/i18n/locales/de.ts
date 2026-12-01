@@ -2497,6 +2497,7 @@ const de: Record<string, string> = {
   "setup.boardTitle": "Boards",
   "ausr.titel": "Wing, Kite & mehr",
   "ausr.desc": "Deine Wings, Kites, Segel und Paddel trägst du selbst ein (Name, optional die Größe) — einen Hersteller-Katalog gibt es dafür nicht. Du wählst sie je Session; unter Sportarten kannst du sie neuen Sessions automatisch hinzufügen.",
+  "ausr.desc.rumpf": "Trag deine Rümpfe und Carbon-Hecks ein (Name, z. B. Marke, Modell und Länge). Du wählst sie je Session; unter Sportarten kommen sie automatisch an neue Sessions.",
   "ausr.typ": "Typ",
   "ausr.typ.wing": "Wing",
   "ausr.typ.kite": "Kite",
