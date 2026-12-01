@@ -17,6 +17,7 @@ enum LocAusruestung {
     private static let tabelle: [String: [String: String]] = [
         "ausr.titel": _ausr_titel,
         "ausr.desc": _ausr_desc,
+        "ausr.desc.rumpf": _ausr_desc_rumpf,
         "ausr.typ": _ausr_typ,
         "ausr.typ.wing": _ausr_typ_wing,
         "ausr.typ.kite": _ausr_typ_kite,
@@ -84,6 +85,31 @@ enum LocAusruestung {
         "da": "Du tilføjer selv dine wings, kites, sejl og padler (navn, valgfrit størrelse) — der er intet producentkatalog. Du vælger dem pr. session; under Sportsgrene kan du tilføje dem automatisk til nye sessioner.",
         "sv": "Du lägger själv till dina wingar, kites, segel och paddlar (namn, valfritt storlek) — det finns ingen tillverkarkatalog. Du väljer dem per session; under Sporter kan du lägga till dem automatiskt i nya sessioner.",
         "hu": "A wingjeidet, kite-jaidat, vitorláidat és lapátjaidat magad viszed fel (név, opcionálisan méret) — gyártói katalógus nincs. Sessiononként választod ki őket; a Sportoknál automatikusan hozzáadhatod őket az új sessionökhöz.",
+    ]
+
+    private static let _ausr_desc_rumpf: [String: String] = [
+        "de": "Trag deine Rümpfe und Carbon-Hecks ein (Name, z. B. Marke, Modell und Länge). Du wählst sie je Session; unter Sportarten kommen sie automatisch an neue Sessions.",
+        "gsw": "Trag dini Rümpf und Carbon-Hecks ii (Name, z. B. Marke, Modell und Längi). Du wählsch si pro Session; under Sportarte chömed si automatisch a neui Sessions.",
+        "de-AT": "Trag deine Rümpfe und Carbon-Hecks ein (Name, z. B. Marke, Modell und Länge). Du wählst sie je Session; unter Sportarten kommen sie automatisch an neue Sessions.",
+        "en": "Add your fuselages and carbon tails (name, e.g. brand, model and length). You pick them per session; under Sports you can add them to new sessions automatically.",
+        "fr": "Ajoute tes fuselages et queues carbone (nom, p. ex. marque, modèle et longueur). Tu les choisis par session ; sous Sports, tu peux les ajouter automatiquement aux nouvelles sessions.",
+        "it": "Aggiungi le tue fusoliere e code in carbonio (nome, ad es. marca, modello e lunghezza). Le scegli per sessione; in Sport puoi aggiungerle automaticamente alle nuove sessioni.",
+        "es": "Añade tus fuselajes y colas de carbono (nombre, p. ej. marca, modelo y longitud). Los eliges por sesión; en Deportes puedes añadirlos automáticamente a las nuevas sesiones.",
+        "fi": "Lisää rungot ja hiilikuituiset takaosat (nimi, esim. merkki, malli ja pituus). Valitset ne sessiokohtaisesti; Lajit-kohdassa voit liittää ne uusiin sessioihin automaattisesti.",
+        "nl": "Voeg je fuselages en carbon staarten toe (naam, bijv. merk, model en lengte). Je kiest ze per sessie; onder Sporten kun je ze automatisch aan nieuwe sessies toevoegen.",
+        "cs": "Přidej své trupy a karbonové ocasy (název, např. značka, model a délka). Vybíráš je u každé session; v Druzích sportu je můžeš automaticky přidávat k novým sessions.",
+        "pl": "Dodaj swoje kadłuby i karbonowe ogony (nazwa, np. marka, model i długość). Wybierasz je dla każdej sesji; w Sportach możesz dodawać je automatycznie do nowych sesji.",
+        "pt": "Adicione suas fuselagens e caudas de carbono (nome, p. ex. marca, modelo e comprimento). Você as escolhe por sessão; em Esportes pode adicioná-las automaticamente às novas sessões.",
+        "pt-PT": "Adiciona as tuas fuselagens e caudas de carbono (nome, p. ex. marca, modelo e comprimento). Escolhes por sessão; em Desportos podes adicioná-las automaticamente às novas sessões.",
+        "ja": "フューズラージとカーボンテールを登録しよう（名前：例 ブランド・モデル・長さ）。セッションごとに選択でき、「スポーツ」で新しいセッションに自動で付けられます。",
+        "zh": "添加你的机身和碳纤维尾翼（名称，例如品牌、型号和长度）。按每次训练选择；在“运动”中可自动添加到新训练。",
+        "ru": "Добавь свои фюзеляжи и карбоновые хвосты (название, например марка, модель и длина). Ты выбираешь их для каждой сессии; в разделе «Виды спорта» их можно автоматически добавлять к новым сессиям.",
+        "id": "Tambahkan fuselage dan ekor karbonmu (nama, mis. merek, model dan panjang). Kamu memilihnya per sesi; di Olahraga kamu bisa menambahkannya otomatis ke sesi baru.",
+        "nb": "Legg inn fuselage og karbonhaler (navn, f.eks. merke, modell og lengde). Du velger dem per økt; under Idretter kan de legges til nye økter automatisk.",
+        "hr": "Dodaj svoje trupove i karbonske repove (naziv, npr. marka, model i duljina). Biraš ih po sesiji; pod Sportovima ih možeš automatski dodavati novim sesijama.",
+        "da": "Tilføj dine fuselages og carbon-haler (navn, fx mærke, model og længde). Du vælger dem pr. session; under Sportsgrene kan de automatisk komme på nye sessioner.",
+        "sv": "Lägg till dina fuselage och kolfiberstjärtar (namn, t.ex. märke, modell och längd). Du väljer dem per session; under Sporter kan de läggas till nya sessioner automatiskt.",
+        "hu": "Add meg a törzseidet és karbon farokrészeidet (név, pl. márka, modell és hossz). Sessiónként választod ki őket; a Sportágaknál automatikusan hozzáadhatod az új sessiókhoz.",
     ]
 
     private static let _ausr_typ: [String: String] = [

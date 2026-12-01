@@ -26,6 +26,10 @@ struct AusruestungForm: Identifiable {
     }
 }
 
+/// Typen mit eigenem Reiter unter Ausruestung (web EIGENER_REITER, 02a3fb243): im Reiter „Wing, Kite & mehr" weder waehlbar
+/// noch gelistet. In der Session-Auswahl und beim Standard je Sportart bleiben sie dabei.
+let AUSRUESTUNG_EIGENER_REITER: [String] = ["rumpf"]
+
 /// Typen mit Einheit; ohne Server-Antwort die Reihenfolge aus dem Web (Wing/Kite/Parawing/Segel in m²).
 func ausruestungTypenOderRueckfall(_ t: [AusruestungTyp]) -> [AusruestungTyp] {
     if !t.isEmpty { return t }
@@ -38,12 +42,16 @@ struct AusruestungFelder: View {
     @Binding var form: AusruestungForm
     let typen: [AusruestungTyp]
     let lang: String
+    /// Eigener Reiter (z. B. Rumpf & Heck): Typ fest, keine Auswahl.
+    var typFest: Bool = false
 
     private var mitGroesse: Bool { typen.first { $0.id == form.typ }?.einheit != nil }
 
     var body: some View {
-        Picker(Loc.t("ausr.typ", lang), selection: $form.typ) {
-            ForEach(typen, id: \.id) { t in Text(Loc.t("ausr.typ." + t.id, lang)).tag(t.id) }
+        if !typFest {
+            Picker(Loc.t("ausr.typ", lang), selection: $form.typ) {
+                ForEach(typen, id: \.id) { t in Text(Loc.t("ausr.typ." + t.id, lang)).tag(t.id) }
+            }
         }
         TextField(Loc.t("ausr.namePlaceholder", lang), text: $form.name)
         if mitGroesse {
@@ -57,7 +65,9 @@ struct AusruestungListeView: View {
     @AppStorage("appLang") private var lang = "de"
     /// In der Ausruestung als Reiter (Titel bleibt „Ausruestung"); aus der Session heraus eigener Titel.
     var eingebettet: Bool = true
-    /// Nach jeder Aenderung die ganze Liste.
+    /// Nur dieser Typ (eigener Reiter, web `nur`, z. B. "rumpf"); nil = alle ausser AUSRUESTUNG_EIGENER_REITER.
+    var nur: String? = nil
+    /// Nach jeder Aenderung die ganze Liste (alle Typen, auch die hier nicht gezeigten).
     var geaendert: ([AusruestungEintrag]) -> Void = { _ in }
 
     @State private var typenRoh: [AusruestungTyp] = []
@@ -69,14 +79,23 @@ struct AusruestungListeView: View {
     @State private var bearbeiten: AusruestungForm?
     @State private var loeschenFrage: AusruestungEintrag?
 
-    private var typen: [AusruestungTyp] { ausruestungTypenOderRueckfall(typenRoh) }
-    private var reihe: [String] { typen.map { $0.id } }
+    private func passt(_ typ: String) -> Bool {
+        if let n = nur { return typ == n }
+        return !AUSRUESTUNG_EIGENER_REITER.contains(typ)
+    }
+    /// Alle Typen (fuer Einheit und Reihenfolge) bzw. nur die dieses Reiters (Auswahl und Liste).
+    private var alleTypen: [AusruestungTyp] { ausruestungTypenOderRueckfall(typenRoh) }
+    private var typen: [AusruestungTyp] { alleTypen.filter { passt($0.id) } }
+    private var reihe: [String] { alleTypen.map { $0.id } }
+    private var gezeigt: [AusruestungEintrag] { liste.filter { passt($0.typ) } }
+    private var ueberschrift: String { nur.map { Loc.t("ausr.typ." + $0, lang) } ?? Loc.t("ausr.titel", lang) }
+    private var beschreibung: String { nur.map { Loc.t("ausr.desc." + $0, lang) } ?? Loc.t("ausr.desc", lang) }
     private var titel: String { Loc.t(eingebettet ? "gear.title" : "ausr.titel", lang) }
 
     var body: some View {
         Form {
             Section {
-                Text(Loc.t("ausr.desc", lang)).font(.callout).foregroundStyle(.secondary)
+                Text(beschreibung).font(.callout).foregroundStyle(.secondary)
             }
             listenAbschnitt
             if !laedt && ladeFehler == nil { neuAbschnitt }
@@ -85,7 +104,7 @@ struct AusruestungListeView: View {
         .task { await laden() }
         .refreshable { await laden() }
         .sheet(item: $bearbeiten) { f in
-            AusruestungBearbeitenSheet(form: f, typen: typen, lang: lang,
+            AusruestungBearbeitenSheet(form: f, typen: typen, lang: lang, typFest: nur != nil,
                                        speichern: { g in await aendern(g) },
                                        loeschen: { id in await loeschen(id) })
         }
@@ -94,16 +113,16 @@ struct AusruestungListeView: View {
 
     // Drei Zustaende (laedt / Fehler / Liste), s. [[swiftui-leere-group-laedt-nicht]].
     @ViewBuilder private var listenAbschnitt: some View {
-        Section(Loc.t("ausr.titel", lang)) {
+        Section(ueberschrift) {
             if laedt {
                 HStack { Spacer(); ProgressView(); Spacer() }
             } else if let f = ladeFehler {
                 // Kein eigener Knopf: Neu laden per Herunterziehen (refreshable), wie in den anderen Listen.
                 Text(f).foregroundStyle(.red)
-            } else if liste.isEmpty {
+            } else if gezeigt.isEmpty {
                 Text(Loc.t("setup.emptyList", lang)).foregroundStyle(.secondary)
             } else {
-                ForEach(ausruestungSortiert(liste, reihe: reihe)) { a in zeile(a) }
+                ForEach(ausruestungSortiert(gezeigt, reihe: reihe)) { a in zeile(a) }
             }
         }
     }
@@ -113,7 +132,7 @@ struct AusruestungListeView: View {
             HStack {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(ausruestungLabel(a)).foregroundStyle(Color.primary)
-                    Text(Loc.t("ausr.typ." + a.typ, lang)).font(.caption).foregroundStyle(.secondary)
+                    if nur == nil { Text(Loc.t("ausr.typ." + a.typ, lang)).font(.caption).foregroundStyle(.secondary) }
                 }
                 Spacer(minLength: 4)
                 Image(systemName: "pencil").foregroundStyle(.secondary)
@@ -129,7 +148,7 @@ struct AusruestungListeView: View {
 
     @ViewBuilder private var neuAbschnitt: some View {
         Section {
-            AusruestungFelder(form: $neu, typen: typen, lang: lang)
+            AusruestungFelder(form: $neu, typen: typen, lang: lang, typFest: nur != nil)
             Button(Loc.t("setup.addValue", lang)) { Task { await anlegen() } }
                 .disabled(neu.nameSauber.isEmpty)
             if let f = fehler { Text(f).foregroundStyle(.red) }
@@ -163,7 +182,7 @@ struct AusruestungListeView: View {
         }
     }
 
-    private func mitGroesse(_ typ: String) -> Bool { typen.first { $0.id == typ }?.einheit != nil }
+    private func mitGroesse(_ typ: String) -> Bool { alleTypen.first { $0.id == typ }?.einheit != nil }
 
     private func anlegen() async {
         let n: String = neu.nameSauber
@@ -211,6 +230,7 @@ struct AusruestungBearbeitenSheet: View {
     @State var form: AusruestungForm
     let typen: [AusruestungTyp]
     let lang: String
+    var typFest: Bool = false
     let speichern: (AusruestungForm) async -> String?
     let loeschen: (Int) async -> String?
 
@@ -222,7 +242,7 @@ struct AusruestungBearbeitenSheet: View {
     var body: some View {
         NavigationStack {
             Form {
-                Section { AusruestungFelder(form: $form, typen: typen, lang: lang) }
+                Section { AusruestungFelder(form: $form, typen: typen, lang: lang, typFest: typFest) }
                 if let f = fehler { Section { Text(f).foregroundStyle(.red) } }
                 Section {
                     Button(Loc.t("common.delete", lang), role: .destructive) { frage = true }
