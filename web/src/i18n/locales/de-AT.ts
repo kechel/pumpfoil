@@ -3197,6 +3197,7 @@ const deAT: Record<string, string> = {
   "tempo.compareCommunity": "Alle Fahrer auf diesem Foil",
   "tempo.compareOther": "Alle Fahrer auf einem anderen Foil …",
   "tempo.searchFoil": "Foil suchen (Marke, Modell, Größe)",
+  "tempo.searchOther": "Anderes Foil suchen",
   "tempo.noFoilMatch": "Kein Foil mit genug Fahrern gefunden.",
   "tempo.riders": "{n} Fahrer",
   "tempo.communityOn": "Alle Fahrer auf {foil} ({n})",

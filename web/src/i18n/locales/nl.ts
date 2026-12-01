@@ -3474,6 +3474,7 @@ const nl: Record<string, string> = {
   "tempo.compareCommunity": "Alle riders op deze foil",
   "tempo.compareOther": "Alle riders op een ander foil …",
   "tempo.searchFoil": "Foil zoeken (merk, model, maat)",
+  "tempo.searchOther": "Ander foil zoeken",
   "tempo.noFoilMatch": "Geen foil met genoeg riders gevonden.",
   "tempo.riders": "{n} riders",
   "tempo.communityOn": "Alle riders op {foil} ({n})",

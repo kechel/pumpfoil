@@ -3420,6 +3420,7 @@ const ru: Record<string, string> = {
   "tempo.compareCommunity": "Все райдеры на этом фойле",
   "tempo.compareOther": "Все райдеры на другом фойле …",
   "tempo.searchFoil": "Поиск фойла (марка, модель, размер)",
+  "tempo.searchOther": "Найти другой фойл",
   "tempo.noFoilMatch": "Фойл с достаточным числом райдеров не найден.",
   "tempo.riders": "райдеров: {n}",
   "tempo.communityOn": "Все райдеры на {foil} ({n})",

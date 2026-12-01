@@ -3399,6 +3399,7 @@ const pl: Record<string, string> = {
   "tempo.compareCommunity": "Wszyscy zawodnicy na tym foilu",
   "tempo.compareOther": "Wszyscy riderzy na innym foilu …",
   "tempo.searchFoil": "Szukaj foila (marka, model, rozmiar)",
+  "tempo.searchOther": "Szukaj innego foila",
   "tempo.noFoilMatch": "Nie znaleziono foila z wystarczającą liczbą riderów.",
   "tempo.riders": "{n} riderów",
   "tempo.communityOn": "Wszyscy riderzy na {foil} ({n})",

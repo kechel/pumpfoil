@@ -11,7 +11,7 @@ import { TempoVerteilung } from "./TempoVerteilung";
 import { TempoFoilSuche } from "./TempoFoilSuche";
 import { sportLabel, standardSportart } from "../lib/sportClass";
 
-const SEL = "min-w-0 rounded-lg border border-slate-700 bg-slate-900 px-2 py-1 text-sm text-slate-100";
+const SEL = "min-w-0 max-w-[12rem] rounded-lg border border-slate-700 bg-slate-900 px-2 py-1 text-sm text-slate-100";
 
 export function TempoBereich() {
   const t = useT();

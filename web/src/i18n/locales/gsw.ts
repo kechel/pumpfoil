@@ -3196,6 +3196,7 @@ const gsw: Record<string, string> = {
   "tempo.compareCommunity": "Alli Fahrer uf dem Foil",
   "tempo.compareOther": "Alli Fahrer uf eme andere Foil …",
   "tempo.searchFoil": "Foil sueche (Marke, Modell, Grössi)",
+  "tempo.searchOther": "Anders Foil sueche",
   "tempo.noFoilMatch": "Kei Foil mit gnueg Fahrer gfunde.",
   "tempo.riders": "{n} Fahrer",
   "tempo.communityOn": "Alli Fahrer uf {foil} ({n})",

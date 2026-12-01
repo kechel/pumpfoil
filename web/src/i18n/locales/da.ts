@@ -3366,6 +3366,7 @@ const da: Record<string, string> = {
   "tempo.compareCommunity": "Alle ryttere på denne foil",
   "tempo.compareOther": "Alle ryttere på en anden foil …",
   "tempo.searchFoil": "Søg foil (mærke, model, størrelse)",
+  "tempo.searchOther": "Søg anden foil",
   "tempo.noFoilMatch": "Ingen foil med nok ryttere fundet.",
   "tempo.riders": "{n} ryttere",
   "tempo.communityOn": "Alle ryttere på {foil} ({n})",

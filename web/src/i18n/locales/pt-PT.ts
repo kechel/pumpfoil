@@ -3414,6 +3414,7 @@ const ptPT: Record<string, string> = {
   "tempo.compareCommunity": "Todos os riders neste foil",
   "tempo.compareOther": "Todos os riders noutro foil …",
   "tempo.searchFoil": "Procurar foil (marca, modelo, tamanho)",
+  "tempo.searchOther": "Procurar outro foil",
   "tempo.noFoilMatch": "Nenhum foil com riders suficientes encontrado.",
   "tempo.riders": "{n} riders",
   "tempo.communityOn": "Todos os riders em {foil} ({n})",

@@ -3453,6 +3453,7 @@ const fi: Record<string, string> = {
   "tempo.compareCommunity": "Kaikki ajajat tällä foililla",
   "tempo.compareOther": "Kaikki kuskit toisella foililla …",
   "tempo.searchFoil": "Hae foilia (merkki, malli, koko)",
+  "tempo.searchOther": "Hae toista foilia",
   "tempo.noFoilMatch": "Foilia, jolla on tarpeeksi kuskeja, ei löytynyt.",
   "tempo.riders": "{n} kuskia",
   "tempo.communityOn": "Kaikki kuskit: {foil} ({n})",

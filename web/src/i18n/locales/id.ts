@@ -3420,6 +3420,7 @@ const id: Record<string, string> = {
   "tempo.compareCommunity": "Semua rider dengan foil ini",
   "tempo.compareOther": "Semua rider di foil lain …",
   "tempo.searchFoil": "Cari foil (merek, model, ukuran)",
+  "tempo.searchOther": "Cari foil lain",
   "tempo.noFoilMatch": "Tidak ada foil dengan cukup rider.",
   "tempo.riders": "{n} rider",
   "tempo.communityOn": "Semua rider di {foil} ({n})",

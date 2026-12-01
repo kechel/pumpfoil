@@ -13,7 +13,7 @@ import { TempoVerteilung, type TempoReihe } from "./TempoVerteilung";
 import { TempoFoilSuche } from "./TempoFoilSuche";
 
 const SCHLUESSEL = "pumpfoil_session_tempo_offen";
-const SEL = "min-w-0 rounded-lg border border-slate-700 bg-slate-900 px-2 py-1 text-sm text-slate-100";
+const SEL = "min-w-0 max-w-[12rem] rounded-lg border border-slate-700 bg-slate-900 px-2 py-1 text-sm text-slate-100";
 
 export function SessionTempo({ sessionId, segments, speeds1, selectedRun, foilId, foilLabel, eigene, sport }: {
   sessionId: number; segments: any[]; speeds1: (number | null)[]; selectedRun: number | null;
