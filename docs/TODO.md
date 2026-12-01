@@ -1564,6 +1564,14 @@ kleinere Nummer im Store und muesste mit einer weiteren Version geheilt werden.
 
 ## 📥 Inbox
 
+### 01.12.2026 — Ausruestung: Auswerten/Vergleichen nach Setup (Rumpf/Fuselage) — Idee aus dem Chat, nicht geplant
+
+- **Ein Fahrer (Chat 6078, global):** eigenes Feld fuer den Rumpf (Fuselage) mit freiem Namen auch bei Pumpfoil — GONG hat
+  drei Carbon-Heckrumpf-Laengen, AXIS mehrere Rumpflaengen; wer Setups ausprobiert, will die Werte ueber die Zeit vergleichen.
+- **Jans Antwort:** eigene Ausruestung geht fuer Pumpfoil schon (bisher nur Web); denkbar: Sortieren/Filtern/Vergleichen
+  nach diesen Werten („nice idea").
+- Offen: ob ein eigenes Feld „Rumpf" noetig ist oder die freie Ausruestung reicht; Filter in Sessionliste/Foil-Stats.
+
 ### 28.11.2026 — Media „Kunst" — Fahrer als Pinsel, Farbe verlaeuft — **GEBAUT 29.11.** (docs/MEDIA.md Teil C; Offenes dort)
 
 - **Jan:** „im video-layer noch 'kunst' einbauen … oder ein 3tes tab … die fahrer sind dann sowas wie 'pinsel' und
