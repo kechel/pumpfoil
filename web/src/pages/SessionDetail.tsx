@@ -3297,7 +3297,7 @@ export default function SessionDetail() {
           speeds1={session.analysis?.track_geojson?.properties?.speeds?.["1"] ?? session.analysis?.track_geojson?.properties?.speeds_mps ?? []}
           selectedRun={selectedRun} foilId={session.foil_id ?? null}
           foilLabel={session.foil ? [session.foil.brand, session.foil.model, session.foil.size].filter(Boolean).join(" ") : null}
-          eigene={owned && !isPublic} />
+          eigene={owned && !isPublic} sport={session.sport_class || "pumpfoil"} />
       )}
 
       {/* Puls je Lauf — dieselbe Darstellung wie im Vergleich, hier nur fuer diese eine Session.

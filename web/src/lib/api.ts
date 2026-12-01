@@ -633,7 +633,10 @@ export interface TempoHist { breite_kmh: number; a: number[]; g: number[]; g_bas
 export interface TempoEigen extends TempoHist {
   sessions: number; unvollstaendig: number;
   foils: { id: number; label: string; s: number }[]; spots: { id: number; label: string; s: number }[];
+  sportarten?: string[];   // eigene Sportarten mit Sessions (01.12.2026)
 }
+/** Foil mit Community-Vergleich (ab min_fahrer Fahrern), fuer die Suche „Alle Fahrer auf …". */
+export interface TempoFoilEintrag { id: number; label: string; fahrer: number }
 /** Community je Foil: Anteile in Promille (Mittel ueber die Fahrer), erst ab `min_fahrer`. */
 export interface TempoFoil extends Partial<TempoHist> { breite_kmh: number; fahrer: number; sessions: number; min_fahrer: number; genug: boolean }
 
@@ -1907,7 +1910,8 @@ export const api = {
       ...(o.foilId != null ? { foil_id: String(o.foilId) } : {}), ...(o.spotId != null ? { spot_id: String(o.spotId) } : {}),
       ...(o.ohneSession != null ? { ohne_session: String(o.ohneSession) } : {}),
     })}`),
-  tempoFoil: (foilId: number) => req<TempoFoil>(`/api/tempo/foil/${foilId}`),
+  tempoFoil: (foilId: number, sport = "pumpfoil") => req<TempoFoil>(`/api/tempo/foil/${foilId}?sport=${encodeURIComponent(sport)}`),
+  tempoFoils: (sport = "pumpfoil") => req<TempoFoilEintrag[]>(`/api/tempo/foils?sport=${encodeURIComponent(sport)}`),
   statsByFoil: (accelOnly = true, period = "all", sport?: string) =>
     req<FoilStatsGroup[]>(`/api/sessions/stats-by-foil?accel_only=${accelOnly}&period=${encodeURIComponent(period)}`
       + (sport ? `&sport=${encodeURIComponent(sport)}` : "")),
