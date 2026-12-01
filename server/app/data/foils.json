@@ -4861,6 +4861,16 @@
     "is_baseline": false
   },
   {
+    "brand": "Gong",
+    "model": "Allvator Fluid",
+    "size": "L-T",
+    "span_cm": 85.0,
+    "area_cm2": 1250.0,
+    "thickness_mm": 14.0,
+    "aliases": "Fluid-T V1|Fluid-T V1 Black|Fluid LT",
+    "is_baseline": false
+  },
+  {
     "brand": "North",
     "model": "Sonar P",
     "size": "P2050",
