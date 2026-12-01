@@ -1916,18 +1916,44 @@ struct SessionDetailView: View {
         }
     }
 
+    @ViewBuilder private func statsRaster(_ a: Analysis, _ s: SessionDetail) -> some View {
+        welleOhneRichtungHinweis(a, s)
+        let stats = buildStats(a, s)
+        LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 12) {
+            ForEach(stats) { st in
+                StatTile(item: st, selected: st.runIdx != nil && st.runIdx == selectedRun) {
+                    if let r = st.runIdx { selectedRun = (selectedRun == r) ? nil : r }
+                }
+            }
+            // „Rate this analysis" (22.10.2026, wie Web): nur auf eigenen Sessions
+            if s.owned == true { BewertungKachel(sessionId: s.id, lang: lang) }
+        }
+    }
+
+    /// Surffoil ohne erkennbare Wellenrichtung (web 9d94fa8e6, 28.11.2026): server/app/welle_ozean.py fand keine Wellen in
+    /// den Laeufen -> jeder Lauf zaehlt als eine Welle. Der Besitzer bekommt dazu den Tipp, die Sportart zu aendern.
+    @ViewBuilder private func welleOhneRichtungHinweis(_ a: Analysis, _ s: SessionDetail) -> some View {
+        if s.sport_class == "surf_wave", let w = a.sport_zahlen?.wellen, w.quelle != "wellen" {
+            Text(welleOhneRichtungText(s))
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(12)
+                .background(RoundedRectangle(cornerRadius: 12).fill(Color.secondary.opacity(0.1)))
+                .overlay(RoundedRectangle(cornerRadius: 12).stroke(Color.secondary.opacity(0.3), lineWidth: 1))
+        }
+    }
+
+    private func welleOhneRichtungText(_ s: SessionDetail) -> String {
+        let satz: String = Loc.t("sd.waveNoDirection", lang)
+        guard s.owned == true else { return satz }
+        return satz + " " + Loc.t("sd.waveNoDirectionOwner", lang)
+    }
+
     @ViewBuilder private func statsSection(_ s: SessionDetail) -> some View {
         if let a = s.analysis {
-            let stats = buildStats(a, s)
-            LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 12) {
-                ForEach(stats) { st in
-                    StatTile(item: st, selected: st.runIdx != nil && st.runIdx == selectedRun) {
-                        if let r = st.runIdx { selectedRun = (selectedRun == r) ? nil : r }
-                    }
-                }
-                // „Rate this analysis" (22.10.2026, wie Web): nur auf eigenen Sessions
-                if s.owned == true { BewertungKachel(sessionId: s.id, lang: lang) }
-            }
+            // Hinweis + Kachelraster in einem Helfer: dieser Builder hat schon zehn Kinder.
+            statsRaster(a, s)
             if let f = a.sport_zahlen?.fahrten, !f.isEmpty { FahrtenKarte(fahrten: f, jeFahrt: manoever?.fahrten ?? [], sport: session?.sport_class, ohneFoil: ohneFoil, lang: lang) }
             if let p = paddel { PaddelKarte(p: p, sport: session?.sport_class, lang: lang) }
             if let w = wellePumpen { WelleKarte(w: w, sport: session?.sport_class, lang: lang) }

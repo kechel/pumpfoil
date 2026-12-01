@@ -451,7 +451,7 @@ struct HomeTeamsListe: View {
         }
         .task(id: neuLadenTick) { await teamsLaden() }
         .navigationDestination(isPresented: $zeigeNeu) {
-            if let s = neuSlug { TeamVerwaltungView(slug: s, start: "einstellungen") }
+            if let s = neuSlug { TeamView(slug: s, start: "einstellungen") }
         }
     }
 

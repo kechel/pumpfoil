@@ -5,15 +5,18 @@ import SwiftUI
 //    Team-Chat, Austreten.
 //  * Angemeldete ohne Mitgliedschaft: freigegebener Auftritt, Beitreten (wenn zugelassen), Bestenlisten nur bei
 //    oeffentlichem Team.
-// Die Regeln setzt der Server (server/app/teams.py); hier wird nur gezeigt, was er liefert. Leitung/Moderatoren kommen
-// ueber das Zahnrad und „N neue Anfragen" in die native Verwaltung (TeamVerwaltung.swift, seit 04.11.2026; vorher Browser).
+// Die Regeln setzt der Server (server/app/teams.py); hier wird nur gezeigt, was er liefert. Leitung/Moderatoren verwalten
+// seit 01.12.2026 direkt in den Reitern (web 6af56dc67/28c8aa9cd/c52dd7d8d, Bausteine in TeamVerwaltung.swift): Events mit
+// „+ Event anlegen", Mitglieder mit Anfragen/Rollen, Einladungslinks unter Teilen, „Einstellungen" (Grunddaten, nur Leitung).
+// Zahnrad und eigener Verwaltungs-Bildschirm entfallen; „N offene Anfragen" springt in den Reiter Mitglieder.
 
 let TEAM_ZEITRAEUME: [(String, String)] = [
     ("today", "period.today"), ("yesterday", "period.yesterday"), ("10d", "period.10d"), ("30d", "period.30d"), ("365d", "period.365d"), ("all", "period.all"),
 ]
 
 struct TeamView: View {
-    let slug: String
+    /// Aenderbar: die Leitung kann die Adresse im Reiter „Einstellungen" umbenennen.
+    @State private var slug: String
     @AppStorage("appLang") private var lang = "de"
     @State private var kopf: TeamInfo?
     @State private var fehlt = false
@@ -31,8 +34,15 @@ struct TeamView: View {
     /// kommen aus `teamsMine`.
     @State private var meine: [TeamKurz]?
     // Reiter der Teamseite (wie ReiterSpeicher ueberall: gilt fuer die App-Sitzung).
-    @State private var tteil: String = ReiterSpeicher.von("team", "rekorde")
+    @State private var tteil: String
     @Environment(\.dismiss) private var dismiss
+
+    /// `start`: Reiter beim Oeffnen, z. B. "einstellungen" direkt nach dem Gruenden (web Teams.tsx `?tab=einstellungen`).
+    init(slug: String, start: String? = nil) {
+        _slug = State(initialValue: slug)
+        if let s = start { ReiterSpeicher.setze("team", s) }
+        _tteil = State(initialValue: start ?? ReiterSpeicher.von("team", "rekorde"))
+    }
 
     private var feedbackPfad: String { "/teams/" + slug }
 
@@ -43,7 +53,7 @@ struct TeamView: View {
             .feedbackToolbar(feedbackPfad)
             .task { if kopf == nil { await laden() } }
             .refreshable { await laden() }
-            // Zurueck aus der Verwaltung: Kopf, Anfragen und Mitglieder neu holen.
+            // Zurueck von einer Event- oder Foiler-Seite: Kopf, Anfragen und Mitglieder neu holen.
             .onAppear { if kopf != nil { Task { await laden() } } }
             .onChange(of: period) { _ in Task { await periodeLaden() } }
             .sheet(isPresented: $dialog) { beitrittSheet }
@@ -60,7 +70,7 @@ struct TeamView: View {
         }
     }
 
-    /// Reiter direkt unter dem Kopf wie im Web (Jan, 02.11.2026): Rekorde | Events | Logbuch | Mitglieder | Teilen | Regeln.
+    /// Reiter direkt unter dem Kopf wie im Web (Reihenfolge s. `reiter`).
     /// Beitreten, Meldungen und Austreten stehen fuer alle Reiter sichtbar.
     private func seite(_ k: TeamInfo) -> some View {
         VStack(alignment: .leading, spacing: 14) {
@@ -73,9 +83,9 @@ struct TeamView: View {
     private func oberteil(_ k: TeamInfo) -> some View {
         VStack(alignment: .leading, spacing: 14) {
             if let u = Api.mediaURL(k.banner_url) { TeamBanner(url: u, fokus: k.banner_fokus).padding(.top, 8) }
-            TeamKopf(k: k, lang: lang, geloescht: { teamGeloescht() }, ich: ichImTeam(k), mehrere: teamPrimaerMehrere(meine ?? []),
-                     primaerGeaendert: { Task { await meineLaden() } })
-            Reiterleiste(reiter: reiter(k), aktiv: Binding(get: { aktiverReiter(k) }, set: { tteil = $0; ReiterSpeicher.setze("team", $0) }))
+            TeamKopf(k: k, lang: lang, zuAnfragen: { reiterWaehlen("mitglieder") }, ich: ichImTeam(k),
+                     mehrere: teamPrimaerMehrere(meine ?? []), primaerGeaendert: { Task { await meineLaden() } })
+            Reiterleiste(reiter: reiter(k), aktiv: Binding(get: { aktiverReiter(k) }, set: { reiterWaehlen($0) }))
             if let m = meldung { meldungsBox(m) }
             if k.istVerwalter {
                 // Einladungen anderer Teams zu ihren Events (web 2d30a70e): annehmen/ablehnen, danach Events neu laden.
@@ -85,14 +95,21 @@ struct TeamView: View {
         }
     }
 
-    /// Mitglieder nur, wenn der Server sie zeigt; Teilen nur fuer Mitglieder (web Team.tsx).
+    private func reiterWaehlen(_ id: String) {
+        tteil = id
+        ReiterSpeicher.setze("team", id)
+    }
+
+    /// Reihenfolge wie web Team.tsx (Jan 01.12.2026): Rekorde, Mitglieder, Events, Einstellungen, Teilen, Regeln, Logbuch.
+    /// Mitglieder, wenn der Server sie zeigt oder fuer die Teamleitung; Einstellungen nur Leitung; Teilen nur fuer Mitglieder.
     private func reiter(_ k: TeamInfo) -> [ReiterDef] {
-        var r: [ReiterDef] = [ReiterDef(id: "rekorde", label: Loc.t("side.records", lang)),
-                              ReiterDef(id: "events", label: Loc.t("tab.events", lang)),
-                              ReiterDef(id: "logbuch", label: Loc.t("tab.logbook", lang))]
-        if mitglieder != nil { r.append(ReiterDef(id: "mitglieder", label: Loc.t("team.mitglieder", lang))) }
+        var r: [ReiterDef] = [ReiterDef(id: "rekorde", label: Loc.t("side.records", lang))]
+        if mitglieder != nil || k.istVerwalter { r.append(ReiterDef(id: "mitglieder", label: Loc.t("team.mitglieder", lang))) }
+        r.append(ReiterDef(id: "events", label: Loc.t("tab.events", lang)))
+        if k.meine_rolle == "leiter" { r.append(ReiterDef(id: "einstellungen", label: Loc.t("nav.settings", lang))) }
         if k.mein_status == "aktiv" { r.append(ReiterDef(id: "teilen", label: Loc.t("team.teilen", lang))) }
         r.append(ReiterDef(id: "regeln", label: Loc.t("tab.rules", lang)))
+        r.append(ReiterDef(id: "logbuch", label: Loc.t("tab.logbook", lang)))
         return r
     }
 
@@ -106,6 +123,7 @@ struct TeamView: View {
         case "events": eventsBereich(k)
         case "logbuch": logbuchBereich; nurMitgliederHinweis(k)
         case "mitglieder": mitgliederBereich(k)
+        case "einstellungen": einstellungenBereich(k)
         case "teilen": teilenBereich(k)
         case "regeln": TeamRegelnInhalt(lang: lang)
         default: bestenlistenBereich(k)
@@ -119,7 +137,8 @@ struct TeamView: View {
         }
     }
 
-    /// Teilen: Teamadresse mit Kopieren/Teilen und der QR-Code dazu (web TeamQr, Jan 02.11.2026: fuer jedes Mitglied).
+    /// Teilen: Teamadresse mit Kopieren/Teilen und der QR-Code dazu (web TeamQr, Jan 02.11.2026: fuer jedes Mitglied);
+    /// darunter die Einladungslinks der Teamleitung (web 28c8aa9cd).
     @ViewBuilder private func teilenBereich(_ k: TeamInfo) -> some View {
         if k.mein_status == "aktiv" {
             TeamAdresseKarte(k: k, lang: lang)
@@ -129,7 +148,21 @@ struct TeamView: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .background(Color(.secondarySystemBackground), in: RoundedRectangle(cornerRadius: 16))
             }
+            if k.istVerwalter { verwaltungTeil("einladungen", k) }
         }
+    }
+
+    /// Reiter „Einstellungen" = die bisherigen Grunddaten, nur fuer die Leitung.
+    @ViewBuilder private func einstellungenBereich(_ k: TeamInfo) -> some View {
+        if k.meine_rolle == "leiter" { verwaltungTeil("einstellungen", k) }
+    }
+
+    /// Ein Teil der Verwaltung im Reiter (web TeamEinstellungen `teil`); Aenderungen laden die Teamseite neu.
+    private func verwaltungTeil(_ teil: String, _ k: TeamInfo) -> some View {
+        TeamVerwaltungTeil(teil: teil, team: k,
+                           geaendert: { Task { await laden() } },
+                           uebernehmen: { neu in teamUebernehmen(neu) },
+                           geloescht: { teamGeloescht() })
     }
 
     private func meldungsBox(_ m: String) -> some View {
@@ -195,6 +228,8 @@ struct TeamView: View {
 
     /// Reiter „Events": oben die aktuellen, darunter die vergangenen; keine -> Hinweis (web team.event.keineAktuellen).
     @ViewBuilder private func eventsBereich(_ k: TeamInfo) -> some View {
+        // Teamleitung: oben direkt „+ Event anlegen" (web ohneListe, Jan 01.12.2026); Bearbeiten ueber das Zahnrad der Event-Seite.
+        if k.istVerwalter { verwaltungTeil("events", k) }
         if eventsOben.isEmpty && eventsUnten.isEmpty {
             Text(Loc.t("team.event.keineAktuellen", lang)).font(.subheadline).foregroundStyle(.secondary)
         }
@@ -256,8 +291,11 @@ struct TeamView: View {
 
     // MARK: Mitglieder, Logbuch, Ende der Seite
 
+    /// Teamleitung: Anfragen annehmen/ablehnen, Rollen, Entfernen (TeamMitgliederVerwalten); alle anderen die Liste.
     @ViewBuilder private func mitgliederBereich(_ k: TeamInfo) -> some View {
-        if let m = mitglieder, !m.isEmpty {
+        if k.istVerwalter {
+            verwaltungTeil("mitglieder", k)
+        } else if let m = mitglieder, !m.isEmpty {
             TeamMitgliederKarte(mitglieder: m, farbe: k.farbe, lang: lang)
         }
     }
@@ -327,7 +365,16 @@ struct TeamView: View {
         stat = await s
     }
 
-    /// Team in der Verwaltung geloescht: die Seite gibt es nicht mehr.
+    /// Grunddaten gespeichert (evtl. mit neuer Adresse): Kopf sofort, der Rest unter der neuen Adresse.
+    private func teamUebernehmen(_ neu: TeamInfo) {
+        kopf = neu
+        if neu.slug != slug {
+            slug = neu.slug
+            Task { await laden() }
+        }
+    }
+
+    /// Team in den Einstellungen geloescht: die Seite gibt es nicht mehr.
     private func teamGeloescht() {
         kopf = nil
         fehlt = true
@@ -372,11 +419,12 @@ func teamEventVorOben(_ a: TeamEvent, _ b: TeamEvent) -> Bool {
 
 // MARK: - Bausteine der Teamseite
 
-/// Kopf: Wappen, Name mit Herkunft und Zahnrad, Mitglieder · oeffentlich · Sportarten, offene Anfragen, Team-Chat.
+/// Kopf: Wappen, Name mit Herkunft, Mitglieder · oeffentlich · Sportarten, offene Anfragen, Team-Chat.
 private struct TeamKopf: View {
     let k: TeamInfo
     let lang: String
-    let geloescht: () -> Void
+    /// „N offene Anfragen" -> Reiter Mitglieder (web 6af56dc67).
+    let zuAnfragen: () -> Void
     /// Eigener Eintrag aus „Meine Teams" (nur aktive Mitglieder) fuer die Primaer-Marke; nil = keine Marke.
     var ich: TeamKurz? = nil
     var mehrere: Bool = false
@@ -396,8 +444,6 @@ private struct TeamKopf: View {
     }
     private var chatTitel: String { teamText("team.chatTitel", lang, ["name": k.name]) }
 
-    private var verwaltung: some View { TeamVerwaltungView(slug: k.slug, onGeloescht: geloescht) }
-
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(alignment: .top, spacing: 12) {
@@ -410,15 +456,6 @@ private struct TeamKopf: View {
                     Text(infoZeile).font(.subheadline).foregroundStyle(.secondary)
                 }
                 Spacer(minLength: 0)
-                // Zahnrad fuer Leitung/Moderatoren (wie im Web) — in die Verwaltung.
-                if k.istVerwalter {
-                    NavigationLink { verwaltung } label: {
-                        Image(systemName: "gearshape").font(.title3).foregroundStyle(.secondary)
-                            .padding(8)
-                            .overlay(RoundedRectangle(cornerRadius: 10).strokeBorder(Color.secondary.opacity(0.4), lineWidth: 1))
-                    }
-                    .accessibilityLabel(Loc.t("team.tab.verwalten", lang))
-                }
             }
             knopfZeile
             if let b = k.beschreibung, !b.isEmpty { Text(b).font(.subheadline) }
@@ -431,12 +468,13 @@ private struct TeamKopf: View {
             // Primaeres Team im Kopf (web e91a9cc8, 11.11.2026)
             if let m = ich { TeamPrimaerMarke(tm: m, mehrere: mehrere, lang: lang, geaendert: primaerGeaendert) }
             if (k.anfragen_offen ?? 0) > 0 {
-                NavigationLink { verwaltung } label: {
+                Button(action: zuAnfragen) {
                     Text(anfragenText).font(.subheadline.weight(.semibold))
                         .foregroundStyle(Color(red: 0x02 / 255, green: 0x06 / 255, blue: 0x17 / 255))
                         .padding(.horizontal, 10).padding(.vertical, 5)
                         .background(Color.accentColor, in: RoundedRectangle(cornerRadius: 10))
                 }
+                .buttonStyle(.plain)
             }
             if let scope = k.chat_scope {
                 NavigationLink { ChatRoomView(scope: scope, title: chatTitel) } label: {

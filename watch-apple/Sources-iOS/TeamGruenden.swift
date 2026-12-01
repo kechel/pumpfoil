@@ -46,7 +46,7 @@ struct TeamGruendenKarte: View {
         .task(id: name) { await vorschlagen() }
         .task(id: slug) { await pruefen() }
         .navigationDestination(isPresented: $zeigeNeu) {
-            if let s = neuSlug { TeamVerwaltungView(slug: s, start: "einstellungen") }
+            if let s = neuSlug { TeamView(slug: s, start: "einstellungen") }
         }
     }
 

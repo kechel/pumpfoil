@@ -432,6 +432,11 @@ struct EquipmentJeSportSection: View {
     let lang: String
 
     @State private var je: [String: [String: Int]] = [:]
+    /// Wing, Kite & mehr je Sportart (`equipment_je_sport[sp].ausruestung`, Liste von IDs, 28.11.2026, web EquipmentJeSport).
+    /// Getrennt von den Zahl-Feldern gehalten und beim Speichern wieder zusammengefuehrt — vorher fiel die Liste beim
+    /// Speichern aus der App still weg.
+    @State private var ausrJe: [String: [Int]] = [:]
+    @State private var ausr: [AusruestungEintrag] = []
     @State private var myFoils: [Int] = []
     @State private var foilNamen: [Int: String] = [:]
     private static let felder: [String] = ["foil_id", "board_id", "stab_id", "mast_len_cm"]
@@ -459,7 +464,7 @@ struct EquipmentJeSportSection: View {
         HStack {
             Text(Loc.t("cls.sport.\(sp)", lang)).font(.subheadline.weight(.semibold))
             Spacer()
-            Button(role: .destructive) { var n = je; n[sp] = nil; Task { await speichern(n) } } label: {
+            Button(role: .destructive) { var n = je; n[sp] = nil; ausrJe[sp] = nil; Task { await speichern(n) } } label: {
                 Image(systemName: "xmark.circle")
             }
             .buttonStyle(.borderless)
@@ -470,6 +475,51 @@ struct EquipmentJeSportSection: View {
                 ForEach(optionen(f), id: \.0) { o in Text(o.1).tag(Int?.some(o.0)) }
             }
         }
+        ausrBlock(sp)
+    }
+
+    // MARK: Wing, Kite & mehr je Sportart
+
+    /// Nur Eintraege der Typen, die die Sportart anbietet, plus schon gewaehlte (nichts verschwindet still) — wie web
+    /// AusruestungChips. Je Eintrag eine Zeile mit Haken (iOS-Mehrfachauswahl statt Chips).
+    private func ausrZeigen(_ sp: String) -> [AusruestungEintrag] {
+        let typen: [String] = Sportarten.ausruestung(sp)
+        let gewaehlt: [Int] = ausrJe[sp] ?? []
+        return ausruestungSortiert(ausr.filter { typen.contains($0.typ) || gewaehlt.contains($0.id) })
+    }
+
+    private func ausrUeberschrift() -> String {
+        Loc.t("ausr.titel", lang) + " — " + Loc.t("ausr.jeSportHint", lang)
+    }
+
+    @ViewBuilder private func ausrBlock(_ sp: String) -> some View {
+        let zeigen: [AusruestungEintrag] = ausrZeigen(sp)
+        if !zeigen.isEmpty {
+            Text(ausrUeberschrift()).font(.caption).foregroundStyle(.secondary)
+            ForEach(zeigen) { a in ausrZeile(sp, a) }
+        }
+    }
+
+    private func ausrZeile(_ sp: String, _ a: AusruestungEintrag) -> some View {
+        let an: Bool = (ausrJe[sp] ?? []).contains(a.id)
+        return Button { ausrUmschalten(sp, a.id) } label: {
+            HStack {
+                Text(ausruestungLabel(a)).foregroundStyle(Color.primary)
+                Spacer(minLength: 4)
+                if an { Image(systemName: "checkmark").foregroundStyle(Color.accentColor) }
+            }
+        }
+        .accessibilityAddTraits(an ? .isSelected : [])
+    }
+
+    private func ausrUmschalten(_ sp: String, _ id: Int) {
+        var l: [Int] = ausrJe[sp] ?? []
+        if l.contains(id) { l.removeAll { $0 == id } } else { l.append(id) }
+        var n = ausrJe
+        n[sp] = l.isEmpty ? nil : l
+        ausrJe = n
+        if je[sp] == nil { je[sp] = [:] }
+        Task { await speichern(je) }
     }
 
     private var neuMenu: some View {
@@ -516,6 +566,7 @@ struct EquipmentJeSportSection: View {
     private func laden() async {
         guard let s = try? await Api.settings() else { return }
         uebernehmen(s)
+        if let d = try? await Api.ausruestung() { ausr = d.eintraege }
         if let fs = try? await Api.foils() {
             var m: [Int: String] = [:]
             for f in fs { m[f.id] = "\(f.brand) \(f.model) \(f.size)" }
@@ -525,21 +576,35 @@ struct EquipmentJeSportSection: View {
 
     private func uebernehmen(_ s: [String: Any]) {
         var out: [String: [String: Int]] = [:]
+        var listen: [String: [Int]] = [:]
         if let roh = s["equipment_je_sport"] as? [String: Any] {
             for (sp, v) in roh {
                 guard let d = v as? [String: Any] else { continue }
                 var e: [String: Int] = [:]
                 for (k, x) in d { if let i = x as? Int { e[k] = i } }
                 out[sp] = e
+                if let l = d["ausruestung"] as? [Any] {
+                    let ids: [Int] = l.compactMap { $0 as? Int }
+                    if !ids.isEmpty { listen[sp] = ids }
+                }
             }
         }
         je = out
+        ausrJe = listen
         myFoils = (s["my_foils"] as? [Int]) ?? []
     }
 
     private func speichern(_ n: [String: [String: Int]]) async {
         je = n
-        try? await Api.saveSettings(["equipment_je_sport": n])
+        // Zahl-Felder und die Ausruestungs-Liste wieder in EIN Objekt je Sportart (server equipment_sport.bereinigen).
+        var voll: [String: [String: Any]] = [:]
+        for (sp, e) in n {
+            var x: [String: Any] = [:]
+            for (k, v) in e { x[k] = v }
+            if let l = ausrJe[sp], !l.isEmpty { x["ausruestung"] = l }
+            voll[sp] = x
+        }
+        try? await Api.saveSettings(["equipment_je_sport": voll])
         if let s = try? await Api.settings() { uebernehmen(s) }
     }
 }

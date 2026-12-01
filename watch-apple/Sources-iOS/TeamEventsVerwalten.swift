@@ -1,7 +1,7 @@
 import SwiftUI
 
 // Events anlegen, aendern, loeschen und das Eventbild (App-Port, 04.11.2026) — wie web/src/components/TeamEventsVerwalten.tsx.
-// In der Team-Verwaltung („Verwalten", Leitung und Moderatoren) die Liste mit „+ Neues Event"; auf der Event-Seite das
+// Auf der Teamseite (Reiter Events, Leitung und Moderatoren) nur „+ Event anlegen" (seit 01.12.2026, `ohneListe`); auf der Event-Seite das
 // Zahnrad (web TeamEventSeite.tsx), das denselben Editor fuer genau dieses Event oeffnet. Vorlagen fuellen Titel, Kennzahl
 // und (Wochenende/Monat) das Zeitfenster vor; danach ist alles frei. Zeiten gelten in der Zeitzone des Geraets, die
 // mitgespeichert wird, damit „Samstag 0 Uhr" fuer alle derselbe Zeitpunkt bleibt. Zu geht der Editor nur ueber
@@ -141,27 +141,41 @@ struct TeamEventsVerwaltenKarte: View {
     let melden: (String) -> Void
     /// Offizielles Team (06.11.2026): im Editor der Haken „Globales Event" und die Teamwertung.
     var offiziell: Bool = false
+    /// Nur „+ Event anlegen" mit dem Editor, ohne Liste (Reiter Events der Teamseite, web `ohneListe`, 01.12.2026).
+    var ohneListe: Bool = false
+    /// Nach dem Schliessen des Editors (gespeichert oder geloescht): die Teamseite laedt ihre Events neu.
+    var geaendert: () -> Void = {}
     @State private var liste: [TeamEvent] = []
     @State private var offen: TeamEventEntwurf?
 
     var body: some View {
+        Group {
+            if ohneListe { neuKnopf } else { karte }
+        }
+        .sheet(item: $offen) { e in
+            TeamEventEditor(slug: slug, farbe: farbe, entwurf: e, auswahl: auswahl, lang: lang, offiziell: offiziell) { gespeichert in
+                offen = nil
+                if !ohneListe { Task { await laden() } }
+                geaendert()
+                if gespeichert { melden(Loc.t("team.gespeichert", lang)) }
+            }
+        }
+    }
+
+    private var neuKnopf: some View {
+        TeamKnopf(titel: "+ " + Loc.t("team.event.neu", lang), farbe: farbe) { offen = TeamEventEntwurf.neu() }
+    }
+
+    private var karte: some View {
         TeamKarte {
             Text(Loc.t("team.events", lang)).font(.headline)
             ForEach(Array(liste.enumerated()), id: \.element.id) { i, ev in
                 if i > 0 { Divider() }
                 zeile(ev)
             }
-            TeamKnopf(titel: "+ " + Loc.t("team.event.neu", lang), farbe: farbe) { offen = TeamEventEntwurf.neu() }
-                .padding(.top, 4)
+            neuKnopf.padding(.top, 4)
         }
         .task { await laden() }
-        .sheet(item: $offen) { e in
-            TeamEventEditor(slug: slug, farbe: farbe, entwurf: e, auswahl: auswahl, lang: lang, offiziell: offiziell) { gespeichert in
-                offen = nil
-                Task { await laden() }
-                if gespeichert { melden(Loc.t("team.gespeichert", lang)) }
-            }
-        }
     }
 
     private func zeile(_ ev: TeamEvent) -> some View {

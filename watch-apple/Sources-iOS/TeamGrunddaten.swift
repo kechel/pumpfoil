@@ -168,6 +168,7 @@ struct TeamAuftrittKarte: View {
     @State private var beschreibung = ""
     @State private var geladenFuer: Int?
     @State private var logoItem: PhotosPickerItem?
+    @State private var logoWahl = false
 
     private var adressZustand: String {
         if team.bestenlisten_oeffentlich == true { return "oeffentlich" }
@@ -236,11 +237,14 @@ struct TeamAuftrittKarte: View {
     private var logo: some View {
         HStack(spacing: 12) {
             TeamWappen(name: team.name, logo: team.logo_url, farbe: team.farbe, size: 64)
-            PhotosPicker(selection: $logoItem, matching: .images) {
+            // Knopf + .photosPicker(isPresented:) statt PhotosPicker-View: seit 01.12.2026 steht das in der Teamseite, an der
+            // ein .sheet haengt ([[swiftui-listenzeile-mehrere-knoepfe]], Falle 2).
+            Button { logoWahl = true } label: {
                 Text(Loc.t("team.logoHochladen", lang)).font(.subheadline)
             }
             .buttonStyle(.bordered)
         }
+        .photosPicker(isPresented: $logoWahl, selection: $logoItem, matching: .images)
     }
 
     private var texte: some View {
@@ -445,6 +449,7 @@ struct TeamBildBearbeiten: View {
     let fehler: (Error) -> Void
     @State private var punkt: CGPoint?
     @State private var item: PhotosPickerItem?
+    @State private var wahl = false
     @State private var laeuft = false
 
     private var titel: String { Loc.t(event ? "team.eventbild.titel" : "team.banner.titel", lang) }
@@ -460,9 +465,11 @@ struct TeamBildBearbeiten: View {
             Text(hinweis).font(.caption).foregroundStyle(.secondary)
             if let u = Api.mediaURL(url) { bildTeil(u) }
             HStack(spacing: 8) {
-                PhotosPicker(selection: $item, matching: .images) { Text(hochText).font(.subheadline) }
+                // Knopf + .photosPicker(isPresented:) (s. Logo oben)
+                Button { wahl = true } label: { Text(hochText).font(.subheadline) }
                     .buttonStyle(.bordered)
                     .disabled(laeuft)
+                    .photosPicker(isPresented: $wahl, selection: $item, matching: .images)
                 if url != nil {
                     Button(wegText) { Task { do { try await entfernen() } catch { fehler(error) } } }
                         .font(.subheadline).buttonStyle(.bordered)

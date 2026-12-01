@@ -53,6 +53,8 @@ struct SetupZeile: View {
             if let d = s.setup?.shim_deg { out.append(SetupZeile.shimText(d)) }
         }
         if let b = s.setup?.board { out.append(b.name) }
+        // Wing, Kite & mehr (web FoilSelect.tsx, 28.11.2026) — fuer alle sichtbar, nach dem Board wie im Web.
+        for a in s.setup?.ausruestung ?? [] { out.append(ausruestungLabel(a)) }
         if let kg = s.setup?.weight_kg { out.append("\(kg) kg") }
         return out
     }
@@ -90,6 +92,14 @@ struct SetupBearbeitenSheet: View {
     @State private var start: [String: String] = [:]
     @State private var busy = false
     @State private var fehler: String?
+    // Wing, Kite & mehr (web AusruestungWahl.tsx AusruestungSession, 28.11.2026): alle eigenen Eintraege, die gewaehlten IDs
+    // und der Stand beim Oeffnen. `ausrDa` = Liste geladen (aeltere Server kennen /api/ausruestung nicht).
+    @State private var ausrAlle: [AusruestungEintrag] = []
+    @State private var ausrIds: [Int] = []
+    @State private var ausrStart: [Int] = []
+    @State private var ausrDa = false
+    /// onAppear kommt auch beim Zurueck aus „Liste bearbeiten …" — dann nicht die Eingaben zuruecksetzen.
+    @State private var vorbelegt = false
 
     var body: some View {
         NavigationStack {
@@ -101,6 +111,7 @@ struct SetupBearbeitenSheet: View {
                     mastShimAbschnitt
                 }
                 boardAbschnitt
+                ausruestungAbschnitt
                 gewichtAbschnitt
                 if let fehler { Text(fehler).foregroundStyle(.red) }
             }
@@ -108,6 +119,7 @@ struct SetupBearbeitenSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { werkzeuge }
             .onAppear(perform: vorbelegen)
+            .task { await ausrLaden() }
         }
     }
 
@@ -188,6 +200,92 @@ struct SetupBearbeitenSheet: View {
         }
     }
 
+    // MARK: Wing, Kite & mehr
+
+    /// Gewaehlte Teile als eigene Zeilen mit Entfernen, darunter „+ Ausruestung" (Menue je Typ, zur Sportart passende Typen
+    /// zuerst) und „Liste bearbeiten …". Je Zeile ein tippbares Element ([[swiftui-listenzeile-mehrere-knoepfe]]).
+    @ViewBuilder private var ausruestungAbschnitt: some View {
+        if ausrDa || !ausrIds.isEmpty {
+            Section(Loc.t("ausr.titel", lang)) {
+                ForEach(ausrGewaehlt) { a in ausrZeile(a) }
+                if !ausrFrei.isEmpty { ausrMenue }
+                NavigationLink { ausrListe } label: { Text(Loc.t("ausr.verwalten", lang)) }
+            }
+        }
+    }
+
+    private func ausrZeile(_ a: AusruestungEintrag) -> some View {
+        HStack {
+            VStack(alignment: .leading, spacing: 1) {
+                Text(ausruestungLabel(a))
+                Text(Loc.t("ausr.typ." + a.typ, lang)).font(.caption).foregroundStyle(.secondary)
+            }
+            Spacer(minLength: 4)
+            Button { ausrIds.removeAll { $0 == a.id } } label: {
+                Image(systemName: "minus.circle.fill").foregroundStyle(.red)
+            }
+            .buttonStyle(.borderless)
+            .accessibilityLabel(Loc.t("common.delete", lang))
+        }
+    }
+
+    private var ausrMenue: some View {
+        Menu {
+            ForEach(ausrFreieTypen, id: \.self) { typ in
+                Section(Loc.t("ausr.typ." + typ, lang)) {
+                    ForEach(ausrFrei.filter { $0.typ == typ }) { a in
+                        Button(ausruestungLabel(a)) { ausrIds.append(a.id) }
+                    }
+                }
+            }
+        } label: {
+            Label(Loc.t("ausr.hinzu", lang), systemImage: "plus.circle")
+        }
+    }
+
+    private var ausrListe: some View {
+        AusruestungListeView(eingebettet: false) { l in
+            ausrAlle = l
+            ausrDa = true
+            // Geloeschte Eintraege fallen auch aus der Auswahl (der Server hat sie schon aus der Session entfernt).
+            ausrIds = ausrIds.filter { id in l.contains { $0.id == id } }
+        }
+    }
+
+    /// Gewaehlte in der Reihenfolge des Waehlens; noch nicht geladene aus der Session selbst.
+    private var ausrGewaehlt: [AusruestungEintrag] {
+        let ausSession: [AusruestungEintrag] = session.setup?.ausruestung ?? []
+        return ausrIds.compactMap { id in ausrAlle.first { $0.id == id } ?? ausSession.first { $0.id == id } }
+    }
+
+    private var ausrFrei: [AusruestungEintrag] {
+        ausruestungSortiert(ausrAlle.filter { !ausrIds.contains($0.id) })
+    }
+
+    /// Je Typ eine Gruppe, zur Sportart passende zuerst, sonst feste Typ-Reihenfolge (web 346d5465e).
+    private var ausrFreieTypen: [String] {
+        let passend: [String] = Sportarten.ausruestung(session.sport_class)
+        var typen: [String] = []
+        for a in ausrFrei where !typen.contains(a.typ) { typen.append(a.typ) }
+        return typen.sorted { (x: String, y: String) -> Bool in
+            let px: Bool = passend.contains(x)
+            let py: Bool = passend.contains(y)
+            if px != py { return px }
+            return (AUSRUESTUNG_TYP_REIHE.firstIndex(of: x) ?? 99) < (AUSRUESTUNG_TYP_REIHE.firstIndex(of: y) ?? 99)
+        }
+    }
+
+    private func ausrLaden() async {
+        guard !ausrDa else { return }
+        do {
+            ausrAlle = try await Api.ausruestung().eintraege
+            ausrDa = true
+        } catch {
+            // Aelterer Server oder kein Netz: nur die schon gewaehlten Teile stehen da (Entfernen geht weiter).
+            ausrDa = false
+        }
+    }
+
     private var gewichtAbschnitt: some View {
         Section(Loc.t("setup.weightTitle", lang)) {
             HStack {
@@ -236,7 +334,11 @@ struct SetupBearbeitenSheet: View {
 
     /// Nur was fuer DIESE Session ausdruecklich gesetzt ist; Geerbtes steht als „Standard".
     private func vorbelegen() {
+        guard !vorbelegt else { return }
+        vorbelegt = true
         let su: SessionSetup? = session.setup
+        ausrIds = su?.ausruestung?.map { $0.id } ?? []
+        ausrStart = ausrIds
         foilId = session.foil?.id ?? 0
         stabId = (su?.stab?.is_default == false) ? (su?.stab?.id ?? 0) : 0
         mast = (su?.mast_is_default == false) ? (su?.mast_len_cm ?? 0) : 0
@@ -264,6 +366,7 @@ struct SetupBearbeitenSheet: View {
         if jetzt["shim"] != start["shim"] { body["shim_deg"] = Double(shim).map { $0 as Any } ?? NSNull() }
         if jetzt["board"] != start["board"] { body["board_id"] = zahlOderNull(boardId) }
         if jetzt["bildtext"] != start["bildtext"] { body["caption"] = jetzt["bildtext"] ?? "" }
+        if Set(ausrIds) != Set(ausrStart) { body["ausruestung_ids"] = ausrIds }
         if jetzt["gewicht"] != start["gewicht"] {
             let roh: String = jetzt["gewicht"] ?? ""
             if roh.isEmpty {

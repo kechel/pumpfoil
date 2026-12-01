@@ -1658,6 +1658,47 @@ struct BoardBrief: Codable, Identifiable {
     let is_default: Bool?
 }
 
+/// Eigene weitere Ausruestung (Wing, Kite, Parawing, Segel, Paddel, Rumpf & Heck, Sonstiges — server/app/api/ausruestung.py,
+/// 28.11.2026). Kein Katalog wie bei den Boards: Name frei, Groesse in m² nur bei Typen mit Einheit (sonst null).
+struct AusruestungEintrag: Codable, Identifiable, Equatable {
+    let id: Int
+    let typ: String
+    let name: String
+    let groesse: Double?
+}
+
+/// Typ samt Einheit der Groesse ("m2" oder null), Reihenfolge = Anzeige-Reihenfolge des Servers.
+struct AusruestungTyp: Codable {
+    let id: String
+    let einheit: String?
+}
+
+/// `GET /api/ausruestung`
+struct AusruestungAntwort: Codable {
+    let typen: [AusruestungTyp]
+    let eintraege: [AusruestungEintrag]
+}
+
+/// Typ-Reihenfolge wie web AusruestungWahl.tsx TYP_REIHE (Rueckfall, falls der Server keine Typen liefert).
+let AUSRUESTUNG_TYP_REIHE: [String] = ["wing", "kite", "parawing", "segel", "paddel", "rumpf", "sonstiges"]
+
+/// „Duotone Unit · 5 m²" — Groesse nur bei Typen mit Einheit (wie web ausruestungLabel, dort mit Komma).
+func ausruestungLabel(_ a: AusruestungEintrag) -> String {
+    guard let g = a.groesse else { return a.name }
+    let zahl: String = (g == g.rounded() ? String(Int(g)) : String(g)).replacingOccurrences(of: ".", with: ",")
+    return a.name + " · " + zahl + " m²"
+}
+
+/// Nach Typ-Reihenfolge, dann Name (wie web AusruestungListe `sortiert`).
+func ausruestungSortiert(_ l: [AusruestungEintrag], reihe: [String] = AUSRUESTUNG_TYP_REIHE) -> [AusruestungEintrag] {
+    l.sorted { (a: AusruestungEintrag, b: AusruestungEintrag) -> Bool in
+        let ra: Int = reihe.firstIndex(of: a.typ) ?? 99
+        let rb: Int = reihe.firstIndex(of: b.typ) ?? 99
+        if ra != rb { return ra < rb }
+        return a.name.localizedCompare(b.name) == .orderedAscending
+    }
+}
+
 struct SessionSetup: Codable {
     let stab: StabBrief?
     let mast_len_cm: Int?
@@ -1665,6 +1706,9 @@ struct SessionSetup: Codable {
     let shim_deg: Double?
     let shim_is_default: Bool?
     let board: BoardBrief?
+    /// Wing, Kite & mehr dieser Session (server api/ausruestung.py fuer_session, 28.11.2026) — fuer alle sichtbar wie im Web;
+    /// fehlt bei aelteren Servern und ohne Eintraege.
+    var ausruestung: [AusruestungEintrag]? = nil
     // Fahrergewicht dieser Session (kg) — Schnappschuss/je Session gesetzt; fehlt bei fremden
     // Sessions, wenn der Besitzer es verbirgt (Server, 06.10.2026).
     let weight_kg: Int?

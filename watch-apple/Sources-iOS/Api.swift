@@ -846,6 +846,28 @@ enum Api {
         try await sendVoid("/api/boards/\(id)", method: "DELETE")
     }
 
+    // Wing, Kite & mehr (28.11.2026, server/app/api/ausruestung.py): eigene Liste, kein Katalog. `groesse` nur bei Typen
+    // mit Einheit, der Server verwirft sie sonst.
+    static func ausruestung() async throws -> AusruestungAntwort {
+        try await request("/api/ausruestung", method: "GET", body: nil, auth: true)
+    }
+
+    private static func ausruestungBody(typ: String, name: String, groesse: Double?) -> [String: Any] {
+        ["typ": typ, "name": name, "groesse": groesse.map { $0 as Any } ?? NSNull()]
+    }
+
+    static func ausruestungAnlegen(typ: String, name: String, groesse: Double?) async throws -> AusruestungEintrag {
+        try await request("/api/ausruestung", method: "POST", body: ausruestungBody(typ: typ, name: name, groesse: groesse), auth: true)
+    }
+
+    static func ausruestungAendern(_ id: Int, typ: String, name: String, groesse: Double?) async throws -> AusruestungEintrag {
+        try await request("/api/ausruestung/\(id)", method: "PUT", body: ausruestungBody(typ: typ, name: name, groesse: groesse), auth: true)
+    }
+
+    static func ausruestungLoeschen(_ id: Int) async throws {
+        try await sendVoid("/api/ausruestung/\(id)", method: "DELETE")
+    }
+
     /// Eigene Uhr-Layouts (nur lesen; gestaltet wird in der PWA).
     static func watchLayouts() async throws -> [WatchLayoutBrief] {
         try await request("/api/layouts", method: "GET", body: nil, auth: true)

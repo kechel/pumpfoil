@@ -2,11 +2,12 @@ import SwiftUI
 import PhotosUI
 import CoreImage.CIFilterBuiltins
 
-// Team-Verwaltung nativ (App-Port, 04.11.2026) — wie web/src/pages/TeamEinstellungen.tsx. Bisher fuehrten Zahnrad und
-// „N neue Anfragen" in den Browser. Zwei Reiter wie im Web:
-//  * „Verwalten" fuer Leitung UND Moderatoren: Anfragen, Mitglieder, Events, Einladungslinks (mit QR-Code).
-//  * „Grunddaten" nur fuer die Leitung (TeamGrunddaten.swift): Freigabe, Auftritt mit Teambild, Beitritt, Sichtbarkeit,
-//    Bestenlisten, Teamspots, Loeschen.
+// Team-Verwaltung nativ (App-Port, 04.11.2026) — wie web/src/pages/TeamEinstellungen.tsx. Seit 01.12.2026 (web 6af56dc67)
+// kein eigener Bildschirm mehr: die Teile stehen als Reiter der Teamseite (TeamView.swift, `TeamVerwaltungTeil`):
+//  * Leitung UND Moderatoren: Anfragen/Mitglieder (Reiter Mitglieder), „+ Event anlegen" (Reiter Events),
+//    Einladungslinks mit QR-Code (Reiter Teilen).
+//  * nur die Leitung: Reiter „Einstellungen" = Grunddaten (TeamGrunddaten.swift): Freigabe, Auftritt mit Teambild,
+//    Beitritt, Sichtbarkeit, Bestenlisten, Teamspots, Loeschen.
 // Rechte wie im Web; die verbindliche Pruefung macht der Server (server/app/api/teams.py).
 
 /// Rueckfrage vor einer Aktion (Entfernen, Leitung uebergeben, neuer Link …).
@@ -33,41 +34,37 @@ func teamFreigabeText(_ f: String, _ lang: String, satz: Bool = false) -> String
     }
 }
 
-struct TeamVerwaltungView: View {
-    @State private var slug: String
-    @State private var tab: String
-    var onGeloescht: (() -> Void)? = nil
+/// Ein Teil der Teamverwaltung, eingebettet in einen Reiter der Teamseite (wie web TeamEinstellungen `teil`, 01.12.2026):
+///  * "mitglieder"   Anfragen annehmen/ablehnen, Rollen, Entfernen (Leitung und Moderatoren)
+///  * "events"       „+ Event anlegen" mit dem Editor, ohne Liste (Bearbeiten ueber das Zahnrad der Event-Seite)
+///  * "einladungen"  Einladungslinks mit QR-Code (im Reiter Teilen unter dem Team-QR)
+///  * "einstellungen" Grunddaten (nur Leitung, TeamGrunddaten.swift)
+/// Holt selbst, was der Teil braucht; `geaendert` laedt die Teamseite neu (Kopf, Anfragen-Zahl, Events, Mitglieder).
+struct TeamVerwaltungTeil: View {
+    let teil: String
+    let team: TeamInfo
+    var geaendert: () -> Void = {}
+    /// Grunddaten gespeichert (evtl. neue Adresse).
+    var uebernehmen: (TeamInfo) -> Void = { _ in }
+    var geloescht: () -> Void = {}
     @AppStorage("appLang") private var lang = "de"
-    @Environment(\.dismiss) private var dismiss
-    @State private var team: TeamInfo?
-    @State private var fehlt = false
     @State private var meldung: String?
     @State private var mitglieder: TeamMitgliederAntwort?
     @State private var links: [String: String]?
     @State private var auswahl: TeamAuswahl?
     @State private var frage: TeamFrage?
+    @State private var ladeFehler: String?
 
-    /// `start`: "verwalten" oder "einstellungen" (Grunddaten, nur Leitung — Moderatoren landen in „Verwalten").
-    init(slug: String, start: String = "verwalten", onGeloescht: (() -> Void)? = nil) {
-        _slug = State(initialValue: slug)
-        _tab = State(initialValue: start)
-        self.onGeloescht = onGeloescht
-    }
-
-    private var leiter: Bool { team?.meine_rolle == "leiter" }
-    private var grund: Bool { leiter && tab == "einstellungen" }
-    private var titel: String {
-        guard let t = team else { return "" }
-        return leiter ? t.name : Loc.t("team.tab.verwalten", lang)
-    }
+    private var slug: String { team.slug }
+    private var leiter: Bool { team.meine_rolle == "leiter" }
 
     var body: some View {
-        inhalt
-            .navigationTitle(titel)
-            .navigationBarTitleDisplayMode(.inline)
-            .feedbackToolbar("/teams/" + slug + (grund ? "/einstellungen" : "/verwalten"))
-            .task { if team == nil { await laden() } }
-            .alert(frage?.text ?? "", isPresented: frageAktiv) { frageKnoepfe }
+        VStack(alignment: .leading, spacing: 14) {
+            if let m = meldung { meldungsBox(m) }
+            inhalt
+        }
+        .task(id: teil + "|" + slug) { await laden() }
+        .alert(frage?.text ?? "", isPresented: frageAktiv) { frageKnoepfe }
     }
 
     private var frageAktiv: Binding<Bool> {
@@ -81,47 +78,44 @@ struct TeamVerwaltungView: View {
         }
     }
 
+    // Jeder Teil rendert sofort etwas (Laden/Fehler/Daten), sonst liefe .task nicht ([[swiftui-leere-group-laedt-nicht]]).
     @ViewBuilder private var inhalt: some View {
-        if fehlt {
-            Text(Loc.t("team.nichtGefunden", lang)).foregroundStyle(.secondary).padding()
-        } else if let t = team {
-            VStack(spacing: 0) {
-                if leiter {
-                    Reiterleiste(reiter: [ReiterDef(id: "verwalten", label: Loc.t("team.tab.verwalten", lang)),
-                                          ReiterDef(id: "einstellungen", label: Loc.t("team.tab.grunddaten", lang))],
-                                 aktiv: $tab)
-                        .padding(.horizontal)
-                }
-                ScrollView { seite(t).padding(.horizontal).padding(.vertical, 12) }
-            }
-        } else {
-            ProgressView().frame(maxWidth: .infinity, maxHeight: .infinity)
+        switch teil {
+        case "mitglieder": mitgliederTeil
+        case "events":
+            TeamEventsVerwaltenKarte(slug: slug, farbe: team.farbe, auswahl: auswahl, lang: lang, melden: melden,
+                                     offiziell: team.offiziell == true, ohneListe: true, geaendert: geaendert)
+        case "einladungen": einladungenTeil
+        case "einstellungen":
+            TeamGrunddatenView(team: team, slug: slug, lang: lang, auswahl: auswahl, melden: melden, fragen: { frage = $0 },
+                               geaendert: { neu in uebernehmen(neu) }, neuLaden: geaendert, geloescht: geloescht)
+        default: EmptyView()
         }
     }
 
-    @ViewBuilder private func seite(_ t: TeamInfo) -> some View {
-        VStack(alignment: .leading, spacing: 14) {
-            if let m = meldung { meldungsBox(m) }
-            if grund {
-                TeamGrunddatenView(team: t, slug: slug, lang: lang, auswahl: auswahl, melden: melden, fragen: { frage = $0 },
-                                   geaendert: { neu in uebernehmen(neu) }, neuLaden: { Task { await kopfLaden() } },
-                                   geloescht: { geloescht() })
-            } else {
-                verwaltenSeite(t)
-            }
-        }
-    }
-
-    @ViewBuilder private func verwaltenSeite(_ t: TeamInfo) -> some View {
+    @ViewBuilder private var mitgliederTeil: some View {
         if let m = mitglieder {
-            TeamMitgliederVerwalten(daten: m, slug: slug, leiter: leiter, farbe: t.farbe, lang: lang, melden: melden,
-                                    fragen: { frage = $0 }, neuLaden: { Task { await mitgliederLaden(); await kopfLaden() } })
+            TeamMitgliederVerwalten(daten: m, slug: slug, leiter: leiter, farbe: team.farbe, lang: lang, melden: melden,
+                                    fragen: { frage = $0 }, neuLaden: { Task { await mitgliederLaden(); geaendert() } })
+        } else {
+            ladeZustand
         }
-        TeamEventsVerwaltenKarte(slug: slug, farbe: t.farbe, auswahl: auswahl, lang: lang, melden: melden,
-                                 offiziell: t.offiziell == true)
+    }
+
+    @ViewBuilder private var einladungenTeil: some View {
         if let l = links {
-            TeamEinladungenKarte(slug: slug, name: t.name, farbe: t.farbe, links: l, leiter: leiter, lang: lang,
+            TeamEinladungenKarte(slug: slug, name: team.name, farbe: team.farbe, links: l, leiter: leiter, lang: lang,
                                  fragen: { frage = $0 }, neu: { art in Task { await linkNeu(art) } })
+        } else {
+            ladeZustand
+        }
+    }
+
+    @ViewBuilder private var ladeZustand: some View {
+        if let f = ladeFehler {
+            Text(f).font(.subheadline).foregroundStyle(.red)
+        } else {
+            ProgressView().frame(maxWidth: .infinity)
         }
     }
 
@@ -145,39 +139,29 @@ struct TeamVerwaltungView: View {
         }
     }
 
-    private func uebernehmen(_ neu: TeamInfo) {
-        team = neu
-        if neu.slug != slug { slug = neu.slug }
-    }
-
-    private func geloescht() {
-        onGeloescht?()
-        dismiss()
-    }
-
     private func laden() async {
-        await kopfLaden()
-        guard team != nil else { return }
-        await mitgliederLaden()
-        links = try? await Api.teamEinladungen(slug)
-        auswahl = await TeamAuswahl.laden(lang)
-    }
-
-    private func kopfLaden() async {
-        do {
-            let d = try await Api.team(slug)
-            // Nur Leitung und Moderatoren; Grunddaten nur die Leitung (wie die Weiterleitungen im Web).
-            guard d.istVerwalter else { dismiss(); return }
-            if d.meine_rolle != "leiter" { tab = "verwalten" }
-            team = d
-            fehlt = false
-        } catch {
-            if team == nil { fehlt = true }
+        switch teil {
+        case "mitglieder": await mitgliederLaden()
+        case "einladungen":
+            do {
+                links = try await Api.teamEinladungen(slug)
+                ladeFehler = nil
+            } catch {
+                ladeFehler = Api.teamFehlerText(error, lang)
+            }
+        default:
+            // Events-Editor und Grunddaten brauchen Sportarten, Foil-Baender und Spots; ohne sie laedt der Editor selbst nach.
+            if auswahl == nil { auswahl = await TeamAuswahl.laden(lang) }
         }
     }
 
     private func mitgliederLaden() async {
-        if let m = try? await Api.teamMitglieder(slug) { mitglieder = m }
+        do {
+            mitglieder = try await Api.teamMitglieder(slug)
+            ladeFehler = nil
+        } catch {
+            if mitglieder == nil { ladeFehler = Api.teamFehlerText(error, lang) }
+        }
     }
 
     private func linkNeu(_ art: String) async {

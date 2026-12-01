@@ -1,7 +1,8 @@
 import SwiftUI
 
 // Ausruestung (App-Port Phase 7, docs/UX-IA.md, 04.11.2026) — frueher „Foils & Sportarten" + „Detailliertes Setup" als
-// zwei lange Seiten. Wie web/src/pages/Foils.tsx (`Ausruestung`): Reiter Foils · Stabilizer · Boards · Mast & Shim.
+// zwei lange Seiten. Wie web/src/pages/Foils.tsx (`Ausruestung`): Reiter Foils · Stabilizer · Boards · Wing, Kite & mehr ·
+// Mast & Shim.
 // Sportarten sind seit 06.11.2026 ein eigener Reiter der Einstellungen zwischen Team und Ausruestung (Web 05.11., Jan:
 // „verschiebe mal 'Sports' eine ebene hoeher zwischen team und equipment"). Foil- und Stab-Katalog nur ueber die Suche, Ausruestung je Sportart bei Sportarten ohne Foil nur das Board
 // (beides in FoilsView/SetupView). Eingebettet in Einstellungen › Ausruestung als zweite Reiterzeile.
@@ -14,13 +15,14 @@ struct AusruestungView: View {
         self.eingebettet = eingebettet
         // Ein gemerkter Reiter „sport" (bis 1.1.60) gibt es hier nicht mehr -> Foils.
         let gemerkt = start ?? ReiterSpeicher.von("ausruestung", "foils")
-        _tab = State(initialValue: ["foils", "stabs", "boards", "mast"].contains(gemerkt) ? gemerkt : "foils")
+        _tab = State(initialValue: ["foils", "stabs", "boards", "mehr", "mast"].contains(gemerkt) ? gemerkt : "foils")
     }
 
     private var reiter: [ReiterDef] {
         [ReiterDef(id: "foils", label: "Foils"),
          ReiterDef(id: "stabs", label: Loc.t("setup.stabTitle", lang)),
          ReiterDef(id: "boards", label: Loc.t("setup.boardTitle", lang)),
+         ReiterDef(id: "mehr", label: Loc.t("ausr.titel", lang)),   // Wing, Kite & mehr (web c58270f64, 01.12.2026)
          ReiterDef(id: "mast", label: Loc.t("gear.mastShim", lang))]
     }
 
@@ -43,6 +45,7 @@ struct AusruestungView: View {
         switch tab {
         case "stabs": SetupView(teil: "stabs", eingebettet: true).id("stabs")
         case "boards": SetupView(teil: "boards", eingebettet: true).id("boards")
+        case "mehr": AusruestungListeView(eingebettet: true).id("mehr")
         case "mast": SetupView(teil: "mast", eingebettet: true).id("mast")
         default: FoilsView(eingebettet: true)
         }

@@ -64,6 +64,9 @@ struct SportEintrag: Codable {
     let land: Bool?
     let rekorde: String?
     let namen: [String: String]?
+    /// Typen der weiteren Ausruestung, die die Sportart anbietet (28.11.2026, Server haengt „sonstiges" an); fehlt bei
+    /// aelteren Servern und in der eingebauten Liste.
+    var ausruestung: [String]? = nil
 }
 
 struct SportListe: Codable {
@@ -109,6 +112,8 @@ enum Sportarten {
     /// Wind und Paddeln ohne Foil: keine Pumps, keine Laufzahl, keine Gleit-/Carve-Rekorde (wie die PWA).
     static func windArtig(_ id: String?) -> Bool { ["wind", "paddel", "schnee"].contains(gruppe(id)) }   // schnee: Ski/Snowboard (01.12.2026)
     static func motor(_ id: String?) -> Bool { gruppe(id) == "motor" }
+    /// Ausruestungs-Typen der Sportart (web useTypenJeSport); unbekannt -> nur „sonstiges".
+    static func ausruestung(_ id: String?) -> [String] { eintrag(id)?.ausruestung ?? ["sonstiges"] }
 
     /// Name vom Server in der Sprache (pt-PT faellt auf pt, sonst Englisch) — fuer Sportarten, die diese App noch nicht kennt.
     static func name(_ id: String, _ lang: String) -> String? {
