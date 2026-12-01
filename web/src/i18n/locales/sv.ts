@@ -2334,6 +2334,7 @@ const sv: Record<string, string> = {
   "ausr.typ.parawing": "Parawing",
   "ausr.typ.segel": "Segel",
   "ausr.typ.paddel": "Paddel",
+  "ausr.typ.rumpf": "Fuselage & stjärt",
   "ausr.typ.sonstiges": "Övrigt",
   "ausr.namePlaceholder": "Namn (t.ex. märke och modell)",
   "ausr.groessePlaceholder": "Storlek i m²",

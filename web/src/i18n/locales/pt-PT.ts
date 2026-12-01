@@ -2552,6 +2552,7 @@ const ptPT: Record<string, string> = {
   "ausr.typ.parawing": "Parawing",
   "ausr.typ.segel": "Vela",
   "ausr.typ.paddel": "Remo",
+  "ausr.typ.rumpf": "Fuselagem e cauda",
   "ausr.typ.sonstiges": "Outro",
   "ausr.namePlaceholder": "Nome (p. ex. marca e modelo)",
   "ausr.groessePlaceholder": "Tamanho em m²",

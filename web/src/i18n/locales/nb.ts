@@ -2126,6 +2126,7 @@ const nb: Record<string, string> = {
   "ausr.typ.parawing": "Parawing",
   "ausr.typ.segel": "Seil",
   "ausr.typ.paddel": "Padle",
+  "ausr.typ.rumpf": "Fuselage & hale",
   "ausr.typ.sonstiges": "Annet",
   "ausr.namePlaceholder": "Navn (f.eks. merke og modell)",
   "ausr.groessePlaceholder": "Størrelse i m²",

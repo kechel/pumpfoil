@@ -2555,6 +2555,7 @@ const zh: Record<string, string> = {
   "ausr.typ.parawing": "伞翼",
   "ausr.typ.segel": "帆",
   "ausr.typ.paddel": "桨",
+  "ausr.typ.rumpf": "机身与尾翼",
   "ausr.typ.sonstiges": "其他",
   "ausr.namePlaceholder": "名称（如品牌和型号）",
   "ausr.groessePlaceholder": "尺寸（m²）",

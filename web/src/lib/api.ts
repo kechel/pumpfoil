@@ -310,7 +310,7 @@ export interface LayoutMeta {
 }
 
 // Weitere Ausruestung (Wing, Kite, Segel …, 28.11.2026, server/app/api/ausruestung.py) — eigene Eintraege, kein Katalog.
-export type AusruestungTyp = "wing" | "kite" | "parawing" | "segel" | "paddel" | "sonstiges";
+export type AusruestungTyp = "wing" | "kite" | "parawing" | "segel" | "paddel" | "rumpf" | "sonstiges";
 export interface AusruestungEintrag { id: number; typ: AusruestungTyp; name: string; groesse: number | null }
 
 // Board — kein Katalog, sondern eigene Einträge des Nutzers.

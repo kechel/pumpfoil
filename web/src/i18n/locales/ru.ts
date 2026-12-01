@@ -2558,6 +2558,7 @@ const ru: Record<string, string> = {
   "ausr.typ.parawing": "Паравинг",
   "ausr.typ.segel": "Парус",
   "ausr.typ.paddel": "Весло",
+  "ausr.typ.rumpf": "Фюзеляж и хвост",
   "ausr.typ.sonstiges": "Другое",
   "ausr.namePlaceholder": "Название (напр. марка и модель)",
   "ausr.groessePlaceholder": "Размер в м²",

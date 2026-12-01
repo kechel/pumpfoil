@@ -2334,6 +2334,7 @@ const hr: Record<string, string> = {
   "ausr.typ.parawing": "Parawing",
   "ausr.typ.segel": "Jedro",
   "ausr.typ.paddel": "Veslo",
+  "ausr.typ.rumpf": "Trup i rep",
   "ausr.typ.sonstiges": "Ostalo",
   "ausr.namePlaceholder": "Naziv (npr. marka i model)",
   "ausr.groessePlaceholder": "Veličina u m²",

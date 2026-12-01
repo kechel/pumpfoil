@@ -2503,6 +2503,7 @@ const de: Record<string, string> = {
   "ausr.typ.parawing": "Parawing",
   "ausr.typ.segel": "Segel",
   "ausr.typ.paddel": "Paddel",
+  "ausr.typ.rumpf": "Rumpf & Heck",
   "ausr.typ.sonstiges": "Sonstiges",
   "ausr.namePlaceholder": "Name (z. B. Marke und Modell)",
   "ausr.groessePlaceholder": "Größe in m²",

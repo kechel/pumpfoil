@@ -2334,6 +2334,7 @@ const hu: Record<string, string> = {
   "ausr.typ.parawing": "Parawing",
   "ausr.typ.segel": "Vitorla",
   "ausr.typ.paddel": "Lapát",
+  "ausr.typ.rumpf": "Törzs és farok",
   "ausr.typ.sonstiges": "Egyéb",
   "ausr.namePlaceholder": "Név (pl. márka és modell)",
   "ausr.groessePlaceholder": "Méret m²-ben",

@@ -2558,6 +2558,7 @@ const id: Record<string, string> = {
   "ausr.typ.parawing": "Parawing",
   "ausr.typ.segel": "Layar",
   "ausr.typ.paddel": "Dayung",
+  "ausr.typ.rumpf": "Fuselage & ekor",
   "ausr.typ.sonstiges": "Lainnya",
   "ausr.namePlaceholder": "Nama (mis. merek dan model)",
   "ausr.groessePlaceholder": "Ukuran dalam m²",

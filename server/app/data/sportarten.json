@@ -84,14 +84,18 @@
     "ja": "パンプフォイル",
     "zh": "Pumpfoil",
     "id": "Pumpfoil"
-   }
+   },
+   "ausruestung": [
+    "rumpf"
+   ]
   },
   {
    "id": "wingfoil",
    "gruppe": "wind",
    "foil": true,
    "ausruestung": [
-    "wing"
+    "wing",
+    "rumpf"
    ],
    "uhr": "Wingfoil",
    "grenzen": {
@@ -130,7 +134,8 @@
    "gruppe": "wind",
    "foil": true,
    "ausruestung": [
-    "kite"
+    "kite",
+    "rumpf"
    ],
    "uhr": "Kitefoil",
    "grenzen": {
@@ -169,7 +174,8 @@
    "gruppe": "wind",
    "foil": true,
    "ausruestung": [
-    "parawing"
+    "parawing",
+    "rumpf"
    ],
    "uhr": "Parawing",
    "grenzen": {
@@ -407,7 +413,8 @@
    "ausruestung": [
     "paddel",
     "wing",
-    "parawing"
+    "parawing",
+    "rumpf"
    ],
    "uhr": "Downwind",
    "profil": {
@@ -468,14 +475,18 @@
     "ja": "サーフフォイル（波）",
     "zh": "冲浪水翼（海浪）",
     "id": "Surf foil (ombak)"
-   }
+   },
+   "ausruestung": [
+    "rumpf"
+   ]
   },
   {
    "id": "sup_paddle",
    "gruppe": "pump",
    "foil": true,
    "ausruestung": [
-    "paddel"
+    "paddel",
+    "rumpf"
    ],
    "uhr": "SUP",
    "profil": {
@@ -578,7 +589,10 @@
     "ja": "ウェイクシーフ（フォイル、通過する船の航跡）",
     "zh": "Wake thief（水翼，借过路船的浪）",
     "id": "Wake thief (foil, ombak kapal yang lewat)"
-   }
+   },
+   "ausruestung": [
+    "rumpf"
+   ]
   },
   {
    "id": "towed",
@@ -608,7 +622,10 @@
     "ja": "曳航（フォイル、船の後ろでロープ）",
     "zh": "被拖曳（水翼，船后拖绳）",
     "id": "Ditarik (foil, tali di belakang kapal)"
-   }
+   },
+   "ausruestung": [
+    "rumpf"
+   ]
   },
   {
    "id": "efoil",
@@ -642,7 +659,10 @@
     "ja": "eFoil（ボード内モーター）",
     "zh": "eFoil（板内马达）",
     "id": "eFoil (motor di board)"
-   }
+   },
+   "ausruestung": [
+    "rumpf"
+   ]
   },
   {
    "id": "foildrive",
@@ -676,7 +696,10 @@
     "ja": "Foildrive（マストのモーター）",
     "zh": "Foildrive（桅杆马达）",
     "id": "Foildrive (motor di mast)"
-   }
+   },
+   "ausruestung": [
+    "rumpf"
+   ]
   },
   {
    "id": "foil_scoot",
@@ -706,7 +729,10 @@
     "ja": "Foil Scoot",
     "zh": "Foil Scoot",
     "id": "Foil Scoot"
-   }
+   },
+   "ausruestung": [
+    "rumpf"
+   ]
   },
   {
    "id": "ski_alpin",

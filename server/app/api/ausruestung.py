@@ -24,7 +24,9 @@ router = APIRouter(prefix="/api/ausruestung", tags=["ausruestung"])
 
 # Typ -> Einheit der Groesse (None = ohne Groesse). Reihenfolge = Anzeige-Reihenfolge.
 TYPEN: dict[str, str | None] = {
-    "wing": "m2", "kite": "m2", "parawing": "m2", "segel": "m2", "paddel": None, "sonstiges": None,
+    "wing": "m2", "kite": "m2", "parawing": "m2", "segel": "m2", "paddel": None,
+    "rumpf": None,   # Rumpf & Heck (01.12.2026, Vorschlag eines Nutzers: Rumpf-/Carbon-Tail-Laengen vergleichen)
+    "sonstiges": None,
 }
 MAX_JE_NUTZER = 200
 

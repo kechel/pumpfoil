@@ -2552,6 +2552,7 @@ const ja: Record<string, string> = {
   "ausr.typ.parawing": "パラウイング",
   "ausr.typ.segel": "セイル",
   "ausr.typ.paddel": "パドル",
+  "ausr.typ.rumpf": "フューズラージ＆テール",
   "ausr.typ.sonstiges": "その他",
   "ausr.namePlaceholder": "名前（例：ブランドとモデル）",
   "ausr.groessePlaceholder": "サイズ（m²）",

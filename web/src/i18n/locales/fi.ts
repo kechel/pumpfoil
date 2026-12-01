@@ -2583,6 +2583,7 @@ const fi: Record<string, string> = {
   "ausr.typ.parawing": "Parawing",
   "ausr.typ.segel": "Purje",
   "ausr.typ.paddel": "Mela",
+  "ausr.typ.rumpf": "Runko & takaosa",
   "ausr.typ.sonstiges": "Muu",
   "ausr.namePlaceholder": "Nimi (esim. merkki ja malli)",
   "ausr.groessePlaceholder": "Koko m²",

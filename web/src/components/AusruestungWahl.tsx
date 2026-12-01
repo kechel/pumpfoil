@@ -5,7 +5,7 @@ import { useT } from "../i18n";
 // Weitere Ausruestung (Wing, Kite, Segel …, 28.11.2026, server/app/api/ausruestung.py): gemeinsame Bausteine fuer
 // Einstellungen, Standard je Sportart und Session. Eigene Eintraege, kein Katalog (wie die Boards).
 
-const TYP_REIHE: AusruestungTyp[] = ["wing", "kite", "parawing", "segel", "paddel", "sonstiges"];
+const TYP_REIHE: AusruestungTyp[] = ["wing", "kite", "parawing", "segel", "paddel", "rumpf", "sonstiges"];
 
 /** „Duotone Unit · 5 m²" — Groesse nur bei Typen mit Einheit (Server liefert sonst null). */
 export function ausruestungLabel(a: AusruestungEintrag): string {

@@ -2614,6 +2614,7 @@ const cs: Record<string, string> = {
   "ausr.typ.parawing": "Parawing",
   "ausr.typ.segel": "Plachta",
   "ausr.typ.paddel": "Pádlo",
+  "ausr.typ.rumpf": "Trup a ocas",
   "ausr.typ.sonstiges": "Ostatní",
   "ausr.namePlaceholder": "Název (např. značka a model)",
   "ausr.groessePlaceholder": "Velikost v m²",
