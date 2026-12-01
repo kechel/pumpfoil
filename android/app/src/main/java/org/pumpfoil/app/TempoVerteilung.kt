@@ -53,7 +53,12 @@ import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import kotlinx.coroutines.launch
+import androidx.compose.material.icons.filled.Star
+import androidx.compose.material.icons.filled.StarBorder
 import kotlinx.serialization.SerialName
+import kotlinx.serialization.json.add
+import kotlinx.serialization.json.put
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
@@ -98,6 +103,49 @@ data class TempoEigen(
 data class TempoFoilEintrag(val id: Int, val label: String = "", val fahrer: Int = 0)
 
 /**
+ * Markierte Vergleichs-Foils (Web c0911883, 01.12.2026; Wunsch eines Nutzers): Stern je Foil in der Suche, markierte stehen
+ * direkt im Vergleichsmenue als „Alle Fahrer auf …". Gespeichert in den Einstellungen (`tempo_merk_foils`, max 20), damit
+ * sie auf allen Geraeten gelten; ein gemeinsamer Stand fuer Home › Stats › Tempo und Session-Tempo.
+ */
+internal object TempoMerk {
+    var stand by mutableStateOf<List<Int>?>(null)
+        private set
+
+    suspend fun laden() {
+        if (stand != null) return
+        stand = try {
+            (Api.settings()["tempo_merk_foils"] as? JsonArray)?.mapNotNull { (it as? JsonPrimitive)?.content?.toIntOrNull() } ?: emptyList()
+        } catch (_: Exception) { null }
+    }
+
+    /** Umschalten und speichern; schlaegt das Speichern fehl, gilt wieder der alte Stand. */
+    fun umschalten(scope: kotlinx.coroutines.CoroutineScope, id: Int) {
+        val alt = stand.orEmpty()
+        val neu = if (id in alt) alt - id else (alt + id).take(20)
+        stand = neu
+        scope.launch {
+            try {
+                Api.saveSettings(kotlinx.serialization.json.buildJsonObject {
+                    put("tempo_merk_foils", kotlinx.serialization.json.buildJsonArray { neu.forEach { add(JsonPrimitive(it)) } })
+                })
+            } catch (_: Exception) { stand = alt }
+        }
+    }
+}
+
+/** Markierte Foils, fuer die es in dieser Sportart den Vergleich gibt (/api/tempo/foils). */
+@Composable
+internal fun rememberTempoMerkFoils(sport: String): List<TempoFoilEintrag> {
+    LaunchedEffect(Unit) { TempoMerk.laden() }
+    val merk = TempoMerk.stand.orEmpty()
+    var liste by remember { mutableStateOf<List<TempoFoilEintrag>>(emptyList()) }
+    LaunchedEffect(sport, merk.isNotEmpty()) {
+        liste = if (merk.isEmpty()) emptyList() else try { Api.tempoFoils(sport) } catch (_: Exception) { emptyList() }
+    }
+    return liste.filter { it.id in merk }
+}
+
+/**
  * Knopf „Anderes Foil suchen" (web TempoFoilSuche.tsx, 01.12.2026): Suche im Popup ueber die Foils mit genug Fahrern in der
  * Sportart, Wortstellung egal (gearMatches). Das Popup schliesst erst mit der Wahl oder mit Abbrechen.
  */
@@ -106,6 +154,9 @@ internal fun TempoFoilSuche(sport: String, ohne: Int?, onWahl: (TempoFoilEintrag
     var offen by remember { mutableStateOf(false) }
     var liste by remember { mutableStateOf<List<TempoFoilEintrag>?>(null) }
     var q by remember { mutableStateOf("") }
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
+    LaunchedEffect(Unit) { TempoMerk.laden() }
+    val merk = TempoMerk.stand.orEmpty()
     LaunchedEffect(sport, offen) {
         if (!offen) return@LaunchedEffect
         liste = null
@@ -138,6 +189,14 @@ internal fun TempoFoilSuche(sport: String, ohne: Int?, onWahl: (TempoFoilEintrag
                                     overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
                                 Spacer(Modifier.width(8.dp))
                                 Text(I18n.t("tempo.riders").replace("{n}", "${f.fahrer}"), style = MaterialTheme.typography.bodySmall, color = grau)
+                                val an = f.id in merk
+                                androidx.compose.material3.IconButton(onClick = { TempoMerk.umschalten(scope, f.id) },
+                                    modifier = Modifier.size(36.dp)) {
+                                    androidx.compose.material3.Icon(
+                                        if (an) androidx.compose.material.icons.Icons.Filled.Star else androidx.compose.material.icons.Icons.Filled.StarBorder,
+                                        contentDescription = I18n.t(if (an) "tempo.unstar" else "tempo.star"),
+                                        tint = if (an) Color(0xFFF59E0B) else grau, modifier = Modifier.size(20.dp))
+                                }
                             }
                         }
                     }
@@ -473,6 +532,7 @@ fun TempoBereich() {
     var foilId by rememberSaveable { mutableStateOf<Int?>(null) }
     var spotId by rememberSaveable { mutableStateOf<Int?>(null) }
     var vgl by rememberSaveable { mutableStateOf("") }          // "" | "foil:<id>" | "community" | "andere"
+    val merkFoils = rememberTempoMerkFoils(sport)
     var d by remember { mutableStateOf<TempoEigen?>(null) }
     var vd by remember { mutableStateOf<TempoReihe?>(null) }
     var vInfo by remember { mutableStateOf<TempoFoil?>(null) }
@@ -553,8 +613,13 @@ fun TempoBereich() {
                 Dropdown(listOf("" to "—") +
                     (if (foilId != null) listOf("community" to I18n.t("tempo.compareCommunity")) else emptyList()) +
                     (if (andereId != null) listOf("andere" to I18n.t("tempo.communityOnKurz").replace("{foil}", andereLabel)) else emptyList()) +
+                    merkFoils.filter { it.id != foilId && it.id != andereId }
+                        .map { "merk:${it.id}" to "★ " + I18n.t("tempo.communityOnKurz").replace("{foil}", it.label) } +
                     d?.foils.orEmpty().filter { it.id != foilId }.map { "foil:${it.id}" to it.label },
-                    vgl, { vgl = it })
+                    vgl, { v ->
+                        val m = if (v.startsWith("merk:")) merkFoils.firstOrNull { "merk:${it.id}" == v } else null
+                        if (m != null) { andereId = m.id; andereLabel = m.label; vgl = "andere" } else vgl = v
+                    })
             }
             TempoFoilSuche(sport, foilId) { f -> andereId = f.id; andereLabel = f.label; vgl = "andere" }
         }
@@ -589,6 +654,7 @@ fun SessionTempo(sessionId: Int, segments: List<Segment>, trackGeojson: JsonElem
     var offen by remember { mutableStateOf(prefs.getBoolean(TEMPO_OFFEN, false)) }
     var vgl by remember(sessionId) { mutableStateOf("auto") }       // auto | keiner | foil | community | andere
     var andere by remember(sessionId) { mutableStateOf<TempoFoilEintrag?>(null) }
+    val merkFoils = rememberTempoMerkFoils(sport)
     var commReihe by remember(sessionId) { mutableStateOf<TempoReihe?>(null) }
     var commZuWenig by remember(sessionId) { mutableStateOf<Pair<Int, Int>?>(null) }
     var foilReihe by remember(sessionId) { mutableStateOf<TempoReihe?>(null) }
@@ -650,7 +716,12 @@ fun SessionTempo(sessionId: Int, segments: List<Segment>, trackGeojson: JsonElem
                         if (eigene && foilId != null) add("foil" to sessionsAndere)
                         if (foilId != null) add("community" to I18n.t("tempo.compareCommunity"))
                         andere?.let { add("andere" to I18n.t("tempo.communityOnKurz").replace("{foil}", it.label)) }
-                    }, vgl, { vgl = it })
+                        merkFoils.filter { it.id != foilId && it.id != andere?.id }
+                            .forEach { add("merk:${it.id}" to "★ " + I18n.t("tempo.communityOnKurz").replace("{foil}", it.label)) }
+                    }, vgl, { v ->
+                        val m = if (v.startsWith("merk:")) merkFoils.firstOrNull { "merk:${it.id}" == v } else null
+                        if (m != null) { andere = m; vgl = "andere" } else vgl = v
+                    })
                 }
                 TempoFoilSuche(sport, foilId) { f -> andere = f; vgl = "andere" }
             }
