@@ -8,7 +8,7 @@ import { useT } from "../i18n";
 import { api, type TempoEigen, type TempoFoil } from "../lib/api";
 import { PERIODS } from "../pages/Home";
 import { TempoVerteilung } from "./TempoVerteilung";
-import { TempoFoilSuche } from "./TempoFoilSuche";
+import { TempoFoilSuche, useTempoMerk } from "./TempoFoilSuche";
 import { sportLabel, standardSportart } from "../lib/sportClass";
 
 const SEL = "min-w-0 max-w-[12rem] rounded-lg border border-slate-700 bg-slate-900 px-2 py-1 text-sm text-slate-100";
@@ -18,6 +18,7 @@ export function TempoBereich() {
   const [sport, setSport] = useState(() => standardSportart());
   const [period, setPeriod] = useState("all");
   const [andere, setAndere] = useState<{ id: number; label: string } | null>(null);   // „Alle Fahrer auf …"
+  const { foils: merkFoils } = useTempoMerk(sport);
   const [foilId, setFoilId] = useState<number | null>(null);
   const [spotId, setSpotId] = useState<number | null>(null);
   const [vgl, setVgl] = useState<string>("");          // "" | "foil:<id>" | "community" | "andere"
@@ -84,10 +85,15 @@ export function TempoBereich() {
       <div className="flex flex-wrap items-center gap-2">
         <label className="flex items-center gap-2 text-sm text-slate-300">
           {t("tempo.compare")}
-          <select className={SEL} value={vgl} onChange={(e) => setVgl(e.target.value)}>
+          <select className={SEL} value={vgl} onChange={(e) => {
+            const v = e.target.value, m = v.startsWith("merk:") ? merkFoils.find((f) => `merk:${f.id}` === v) : null;
+            if (m) { setAndere({ id: m.id, label: m.label }); setVgl("andere"); } else setVgl(v);
+          }}>
             <option value="">—</option>
             {foilId != null && <option value="community">{t("tempo.compareCommunity")}</option>}
             {andere && <option value="andere">{t("tempo.communityOnKurz", { foil: andere.label })}</option>}
+                {merkFoils.filter((f) => f.id !== foilId && f.id !== andere?.id).map((f) => (
+                  <option key={`m${f.id}`} value={`merk:${f.id}`}>★ {t("tempo.communityOnKurz", { foil: f.label })}</option>))}
             {d?.foils.filter((f) => f.id !== foilId).map((f) => <option key={f.id} value={`foil:${f.id}`}>{f.label}</option>)}
           </select>
         </label>

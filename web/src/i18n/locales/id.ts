@@ -3421,6 +3421,8 @@ const id: Record<string, string> = {
   "tempo.compareOther": "Semua rider di foil lain …",
   "tempo.searchFoil": "Cari foil (merek, model, ukuran)",
   "tempo.searchOther": "Cari foil lain",
+  "tempo.star": "Tandai — tampilkan di menu perbandingan",
+  "tempo.unstar": "Hapus tanda",
   "tempo.noFoilMatch": "Tidak ada foil dengan cukup rider.",
   "tempo.riders": "{n} rider",
   "tempo.communityOn": "Semua rider di {foil} ({n})",

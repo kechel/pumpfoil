@@ -3367,6 +3367,8 @@ const hu: Record<string, string> = {
   "tempo.compareOther": "Minden rider egy másik foilon …",
   "tempo.searchFoil": "Foil keresése (márka, modell, méret)",
   "tempo.searchOther": "Másik foil keresése",
+  "tempo.star": "Megjelölés — megjelenik az összehasonlító menüben",
+  "tempo.unstar": "Jelölés törlése",
   "tempo.noFoilMatch": "Nincs elég riderrel rendelkező foil.",
   "tempo.riders": "{n} rider",
   "tempo.communityOn": "Minden rider ezen: {foil} ({n})",

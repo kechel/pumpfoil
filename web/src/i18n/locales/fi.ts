@@ -3454,6 +3454,8 @@ const fi: Record<string, string> = {
   "tempo.compareOther": "Kaikki kuskit toisella foililla …",
   "tempo.searchFoil": "Hae foilia (merkki, malli, koko)",
   "tempo.searchOther": "Hae toista foilia",
+  "tempo.star": "Merkitse — näytä vertailuvalikossa",
+  "tempo.unstar": "Poista merkintä",
   "tempo.noFoilMatch": "Foilia, jolla on tarpeeksi kuskeja, ei löytynyt.",
   "tempo.riders": "{n} kuskia",
   "tempo.communityOn": "Kaikki kuskit: {foil} ({n})",

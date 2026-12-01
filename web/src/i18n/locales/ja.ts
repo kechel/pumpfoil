@@ -3417,6 +3417,8 @@ const ja: Record<string, string> = {
   "tempo.compareOther": "別のフォイルの全ライダー…",
   "tempo.searchFoil": "フォイルを検索（ブランド・モデル・サイズ）",
   "tempo.searchOther": "別のフォイルを検索",
+  "tempo.star": "スター — 比較メニューに表示",
+  "tempo.unstar": "スターを外す",
   "tempo.noFoilMatch": "十分なライダーがいるフォイルは見つかりません。",
   "tempo.riders": "{n}人",
   "tempo.communityOn": "{foil}の全ライダー（{n}）",

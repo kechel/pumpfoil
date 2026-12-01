@@ -3418,6 +3418,8 @@ const zh: Record<string, string> = {
   "tempo.compareOther": "其他水翼的所有骑手…",
   "tempo.searchFoil": "搜索水翼（品牌、型号、尺寸）",
   "tempo.searchOther": "搜索其他水翼",
+  "tempo.star": "标星 — 在对比菜单中显示",
+  "tempo.unstar": "取消标星",
   "tempo.noFoilMatch": "未找到骑手足够多的水翼。",
   "tempo.riders": "{n} 位骑手",
   "tempo.communityOn": "{foil} 的所有骑手（{n}）",

@@ -10,7 +10,7 @@ import { useT } from "../i18n";
 import { api } from "../lib/api";
 import { TEMPO_BREITE_KMH, tempoHist } from "../lib/tempoHist";
 import { TempoVerteilung, type TempoReihe } from "./TempoVerteilung";
-import { TempoFoilSuche } from "./TempoFoilSuche";
+import { TempoFoilSuche, useTempoMerk } from "./TempoFoilSuche";
 
 const SCHLUESSEL = "pumpfoil_session_tempo_offen";
 const SEL = "min-w-0 max-w-[12rem] rounded-lg border border-slate-700 bg-slate-900 px-2 py-1 text-sm text-slate-100";
@@ -23,6 +23,7 @@ export function SessionTempo({ sessionId, segments, speeds1, selectedRun, foilId
   const [offen, setOffen] = useState(() => { try { return localStorage.getItem(SCHLUESSEL) === "1"; } catch { return false; } });
   const [vgl, setVgl] = useState<"auto" | "keiner" | "foil" | "community" | "andere">("auto");
   const [andere, setAndere] = useState<{ id: number; label: string } | null>(null);
+  const { foils: merkFoils } = useTempoMerk(sport);
   const [comm, setComm] = useState<{ reihe: TempoReihe | null; zuWenig: { n: number; m: number } | null } | null>(null);
   const [foilReihe, setFoilReihe] = useState<TempoReihe | null>(null);
   const [foilLeer, setFoilLeer] = useState(false);
@@ -78,12 +79,17 @@ export function SessionTempo({ sessionId, segments, speeds1, selectedRun, foilId
           <div className="flex flex-wrap items-center gap-2">
             <label className="flex flex-wrap items-center gap-2 text-sm text-slate-300">
               {t("tempo.compare")}
-              <select className={SEL} value={vgl} onChange={(e) => setVgl(e.target.value as typeof vgl)}>
+              <select className={SEL} value={vgl} onChange={(e) => {
+                const v = e.target.value, m = v.startsWith("merk:") ? merkFoils.find((f) => `merk:${f.id}` === v) : null;
+                if (m) { setAndere({ id: m.id, label: m.label }); setVgl("andere"); } else setVgl(v as typeof vgl);
+              }}>
                 {einLauf ? <option value="auto">{t("tempo.wholeSession")}</option> : <option value="auto">—</option>}
                 {einLauf && <option value="keiner">—</option>}
                 {eigene && foilId != null && <option value="foil">{t("tempo.sessionOthers", { foil: foilLabel ?? "" })}</option>}
                 {foilId != null && <option value="community">{t("tempo.compareCommunity")}</option>}
                 {andere && <option value="andere">{t("tempo.communityOnKurz", { foil: andere.label })}</option>}
+                {merkFoils.filter((f) => f.id !== foilId && f.id !== andere?.id).map((f) => (
+                  <option key={`m${f.id}`} value={`merk:${f.id}`}>★ {t("tempo.communityOnKurz", { foil: f.label })}</option>))}
               </select>
             </label>
             <TempoFoilSuche sport={sport} ohne={foilId} onWahl={(f) => { setAndere({ id: f.id, label: f.label }); setVgl("andere"); }} />

@@ -3367,6 +3367,8 @@ const sv: Record<string, string> = {
   "tempo.compareOther": "Alla åkare på en annan foil …",
   "tempo.searchFoil": "Sök foil (märke, modell, storlek)",
   "tempo.searchOther": "Sök annan foil",
+  "tempo.star": "Markera — visa i jämförelsemenyn",
+  "tempo.unstar": "Ta bort markering",
   "tempo.noFoilMatch": "Ingen foil med tillräckligt många åkare hittades.",
   "tempo.riders": "{n} åkare",
   "tempo.communityOn": "Alla åkare på {foil} ({n})",

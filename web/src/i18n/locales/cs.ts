@@ -3474,6 +3474,8 @@ const cs: Record<string, string> = {
   "tempo.compareOther": "Všichni jezdci na jiném foilu …",
   "tempo.searchFoil": "Hledat foil (značka, model, velikost)",
   "tempo.searchOther": "Hledat jiný foil",
+  "tempo.star": "Označit — zobrazit v nabídce porovnání",
+  "tempo.unstar": "Zrušit označení",
   "tempo.noFoilMatch": "Nenalezen žádný foil s dostatkem jezdců.",
   "tempo.riders": "{n} jezdců",
   "tempo.communityOn": "Všichni jezdci na {foil} ({n})",

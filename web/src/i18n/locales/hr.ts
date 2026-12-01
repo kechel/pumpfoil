@@ -3367,6 +3367,8 @@ const hr: Record<string, string> = {
   "tempo.compareOther": "Svi vozači na drugom foilu …",
   "tempo.searchFoil": "Traži foil (marka, model, veličina)",
   "tempo.searchOther": "Traži drugi foil",
+  "tempo.star": "Označi — prikaži u izborniku usporedbe",
+  "tempo.unstar": "Ukloni oznaku",
   "tempo.noFoilMatch": "Nije pronađen foil s dovoljno vozača.",
   "tempo.riders": "{n} vozača",
   "tempo.communityOn": "Svi vozači na {foil} ({n})",

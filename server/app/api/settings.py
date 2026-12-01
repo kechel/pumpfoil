@@ -128,6 +128,9 @@ DEFAULTS = {
     # Standard-Ansicht der Ranglisten (Community, Team-Vergleich, Events), 08.11.2026 (Jan): "" = Pumpfoil wie bisher,
     # sonst eine Sportart oder eine Mischung wie "pumpfoil+foil_scoot" (app/sportmix.py). Nur Anzeige, keine Daten.
     "rangliste_sport": "",
+    # Tempo-Verteilung (01.12.2026, Wunsch eines Nutzers: „a star to add it … by default"): markierte Foils, die im
+    # Vergleichs-Menue gleich als „Alle Fahrer auf …" stehen, ohne Suche. Hoechstens 20 Foil-IDs.
+    "tempo_merk_foils": [],
     # Equipment je Sportart (19.10.2026, app/equipment_sport.py): {sportart: {foil_id, board_id,
     # stab_id, mast_len_cm}}. Greift beim Anlegen und beim Umstellen der Sportart, nur fuer
     # Felder, die niemand von Hand gesetzt hat.
@@ -805,6 +808,12 @@ def update_settings(
         from .. import sportmix
         v = patch["rangliste_sport"]
         current["rangliste_sport"] = "" if not isinstance(v, str) or v in ("", "pumpfoil", "all") else sportmix.gueltig(v, "")
+    if "tempo_merk_foils" in patch:
+        v = patch["tempo_merk_foils"]
+        ids = [int(x) for x in v if isinstance(x, int) and not isinstance(x, bool)] if isinstance(v, list) else []
+        ids = list(dict.fromkeys(ids))[:20]
+        gibt = {fid for (fid,) in db.query(models.Foil.id).filter(models.Foil.id.in_(ids))} if ids else set()
+        current["tempo_merk_foils"] = [i for i in ids if i in gibt]
     if "browse_all_pages" in patch:
         current["browse_all_pages"] = bool(patch["browse_all_pages"])
     # Freie Seitenreihenfolge (3-Feld-Seiten und Layouts gemischt). `views` wird daraus
