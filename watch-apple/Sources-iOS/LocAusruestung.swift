@@ -43,6 +43,8 @@ enum LocAusruestung {
         "tempo.communityOn": _tempo_communityOn,
         "tempo.communityOnKurz": _tempo_communityOnKurz,
         "tempo.sport": _tempo_sport,
+        "tempo.star": _tempo_star,
+        "tempo.unstar": _tempo_unstar,
         "team.event.nochKeine": _team_event_nochKeine,
     ]
 
@@ -719,6 +721,56 @@ enum LocAusruestung {
         "da": "Sport",
         "sv": "Sport",
         "hu": "Sportág",
+    ]
+
+    private static let _tempo_star: [String: String] = [
+        "de": "Markieren — im Vergleichsmenü zeigen",
+        "gsw": "Markiere — im Vergliichsmenü zeige",
+        "de-AT": "Markieren — im Vergleichsmenü zeigen",
+        "en": "Star — show in the compare menu",
+        "fr": "Marquer — afficher dans le menu de comparaison",
+        "it": "Segna — mostra nel menu di confronto",
+        "es": "Marcar — mostrar en el menú de comparación",
+        "fi": "Merkitse — näytä vertailuvalikossa",
+        "nl": "Markeren — tonen in het vergelijkmenu",
+        "cs": "Označit — zobrazit v nabídce porovnání",
+        "pl": "Oznacz — pokaż w menu porównania",
+        "pt": "Marcar — mostrar no menu de comparação",
+        "pt-PT": "Marcar — mostrar no menu de comparação",
+        "ja": "スター — 比較メニューに表示",
+        "zh": "标星 — 在对比菜单中显示",
+        "ru": "Отметить — показывать в меню сравнения",
+        "id": "Tandai — tampilkan di menu perbandingan",
+        "nb": "Merk — vis i sammenligningsmenyen",
+        "hr": "Označi — prikaži u izborniku usporedbe",
+        "da": "Markér — vis i sammenligningsmenuen",
+        "sv": "Markera — visa i jämförelsemenyn",
+        "hu": "Megjelölés — megjelenik az összehasonlító menüben",
+    ]
+
+    private static let _tempo_unstar: [String: String] = [
+        "de": "Markierung entfernen",
+        "gsw": "Markierig ewägneh",
+        "de-AT": "Markierung entfernen",
+        "en": "Remove star",
+        "fr": "Retirer la marque",
+        "it": "Rimuovi segno",
+        "es": "Quitar marca",
+        "fi": "Poista merkintä",
+        "nl": "Markering verwijderen",
+        "cs": "Zrušit označení",
+        "pl": "Usuń oznaczenie",
+        "pt": "Remover marca",
+        "pt-PT": "Remover marca",
+        "ja": "スターを外す",
+        "zh": "取消标星",
+        "ru": "Снять отметку",
+        "id": "Hapus tanda",
+        "nb": "Fjern merking",
+        "hr": "Ukloni oznaku",
+        "da": "Fjern markering",
+        "sv": "Ta bort markering",
+        "hu": "Jelölés törlése",
     ]
 
     private static let _team_event_nochKeine: [String: String] = [

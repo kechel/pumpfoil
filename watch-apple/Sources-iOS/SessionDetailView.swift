@@ -4669,6 +4669,7 @@ struct SessionTempoKarte: View {
     @State private var foilLeer: Bool = false
     @State private var andere: TempoFoilEintrag? = nil
     @State private var suche: Bool = false
+    @ObservedObject private var merk = TempoMerk.shared
     /// Alle Fahrer auf diesem bzw. dem gesuchten Foil: Reihe oder „zu wenige" (min_fahrer, fahrer).
     @State private var commReihe: TempoReihe? = nil
     @State private var commZuWenig: (n: Int, m: Int)? = nil
@@ -4699,6 +4700,9 @@ struct SessionTempoKarte: View {
             .background(Color(.secondarySystemBackground), in: RoundedRectangle(cornerRadius: 12))
             .task(id: "\(offen)|\(vgl)") { await foilLaden() }
             .task(id: commSchluessel) { await commLaden() }
+            .task(id: "\(offen)|\(sport)|\(merk.ids.count)") {
+                if offen { await merk.ladenWennNoetig(); await merk.listeLaden(sport) }
+            }
             .sheet(isPresented: $suche) {
                 TempoFoilSucheSheet(sport: sport, ohne: foilId, lang: lang) { f in
                     andere = f
@@ -4764,15 +4768,31 @@ struct SessionTempoKarte: View {
     private var vglWahl: some View {
         HStack(spacing: 4) {
             Text(Loc.t("tempo.compare", lang)).font(.subheadline).foregroundStyle(.secondary)
-            Picker(Loc.t("tempo.compare", lang), selection: $vgl) {
+            Picker(Loc.t("tempo.compare", lang), selection: vglBindung) {
                 Text(lauf != nil ? Loc.t("tempo.wholeSession", lang) : "—").tag("auto")
                 if lauf != nil { Text("—").tag("keiner") }
                 if eigene && foilId != nil { Text(anderenText).tag("foil") }
                 if foilId != nil { Text(Loc.t("tempo.compareCommunity", lang)).tag("community") }
                 if let a = andere { Text(tempoCommunityOnKurz(a.label, lang)).tag("andere") }
+                ForEach(merkFoils) { f in Text(tempoMerkText(f.label, lang)).tag("merk:\(f.id)") }
             }
             .pickerStyle(.menu)
         }
+    }
+
+    /// Markierte Vergleichs-Foils (web c09118837) ausser dem Foil der Session und dem schon gesuchten.
+    private var merkFoils: [TempoFoilEintrag] { merk.foils(sport).filter { $0.id != foilId && $0.id != andere?.id } }
+
+    /// „merk:<id>" setzt den Vergleich „Alle Fahrer auf …" mit diesem Foil.
+    private var vglBindung: Binding<String> {
+        Binding(get: { vgl }, set: { v in
+            if v.hasPrefix("merk:"), let f = merk.foils(sport).first(where: { "merk:\($0.id)" == v }) {
+                andere = f
+                vgl = "andere"
+            } else {
+                vgl = v
+            }
+        })
     }
 
     private func commLaden() async {

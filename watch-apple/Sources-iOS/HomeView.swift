@@ -2135,6 +2135,7 @@ struct TempoBereich: View {
     /// „Alle Fahrer auf …" — per Suche gewaehltes Foil (TempoFoilSucheSheet).
     @State private var andere: TempoFoilEintrag? = nil
     @State private var suche: Bool = false
+    @ObservedObject private var merk = TempoMerk.shared
     @State private var d: TempoEigen? = nil
     @State private var vd: TempoReihe? = nil
     @State private var vInfo: TempoFoil? = nil
@@ -2170,6 +2171,7 @@ struct TempoBereich: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .task(id: ladeSchluessel) { await laden() }
         .task(id: vglSchluessel) { await vergleichLaden() }
+        .task(id: "\(sport)|\(merk.ids.count)") { await merk.ladenWennNoetig(); await merk.listeLaden(sport) }
         // Vergleich mit dem gerade gewaehlten Foil selbst ergibt nichts -> zuruecksetzen
         .onChange(of: foilId) { f in
             if vgl == "foil:\(f ?? -1)" || (vgl == "community" && f == nil) { vgl = "" }
@@ -2253,13 +2255,29 @@ struct TempoBereich: View {
 
     private var vglFoils: [TempoEigen.Eintrag] { (d?.foils ?? []).filter { $0.id != foilId } }
 
+    /// Markierte ausser dem gewaehlten Foil und dem schon gesuchten.
+    private var merkFoils: [TempoFoilEintrag] { merk.foils(sport).filter { $0.id != foilId && $0.id != andere?.id } }
+
+    /// „merk:<id>" setzt den Vergleich „Alle Fahrer auf …" mit diesem Foil.
+    private var vglBindung: Binding<String> {
+        Binding(get: { vgl }, set: { v in
+            if v.hasPrefix("merk:"), let f = merk.foils(sport).first(where: { "merk:\($0.id)" == v }) {
+                andere = f
+                vgl = "andere"
+            } else {
+                vgl = v
+            }
+        })
+    }
+
     private var vglWahl: some View {
         HStack(spacing: 4) {
             Text(Loc.t("tempo.compare", lang)).font(.subheadline).foregroundStyle(.secondary)
-            Picker(Loc.t("tempo.compare", lang), selection: $vgl) {
+            Picker(Loc.t("tempo.compare", lang), selection: vglBindung) {
                 Text("—").tag("")
                 if foilId != nil { Text(Loc.t("tempo.compareCommunity", lang)).tag("community") }
                 if let a = andere { Text(tempoCommunityOnKurz(a.label, lang)).tag("andere") }
+                ForEach(merkFoils) { f in Text(tempoMerkText(f.label, lang)).tag("merk:\(f.id)") }
                 ForEach(vglFoils) { f in Text(f.label).tag("foil:\(f.id)") }
             }
             .pickerStyle(.menu)
@@ -2338,6 +2356,7 @@ struct TempoFoilSucheSheet: View {
     @State private var fehler: String? = nil
     @State private var q: String = ""
     @FocusState private var fokus: Bool
+    @ObservedObject private var merk = TempoMerk.shared
 
     private var passend: [TempoFoilEintrag] {
         let t: String = q.trimmingCharacters(in: .whitespaces)
@@ -2365,7 +2384,7 @@ struct TempoFoilSucheSheet: View {
             }
         }
         .interactiveDismissDisabled(true)
-        .task(id: sport) { await laden() }
+        .task(id: sport) { await merk.ladenWennNoetig(); await laden() }
         .onAppear { fokus = true }
     }
 
@@ -2386,23 +2405,99 @@ struct TempoFoilSucheSheet: View {
         Loc.t("tempo.riders", lang).replacingOccurrences(of: "{n}", with: String(n))
     }
 
+    /// Zwei Knoepfe in einer Listenzeile (Wahl + Stern): beide `.borderless`, sonst loest ein Tipp beide aus
+    /// ([[swiftui-listenzeile-mehrere-knoepfe]], Falle 1).
     private func zeile(_ f: TempoFoilEintrag) -> some View {
-        Button { wahl(f); dismiss() } label: {
-            HStack(spacing: 8) {
-                Text(f.label).foregroundStyle(Color.primary).lineLimit(1)
-                Spacer(minLength: 8)
-                Text(fahrerText(f.fahrer)).font(.caption).foregroundStyle(.secondary)
+        HStack(spacing: 8) {
+            Button { wahl(f); dismiss() } label: {
+                HStack(spacing: 8) {
+                    Text(f.label).foregroundStyle(Color.primary).lineLimit(1)
+                    Spacer(minLength: 8)
+                    Text(fahrerText(f.fahrer)).font(.caption).foregroundStyle(.secondary)
+                }
+                .contentShape(Rectangle())
             }
+            .buttonStyle(.borderless)
+            sternKnopf(f)
         }
+    }
+
+    private func sternKnopf(_ f: TempoFoilEintrag) -> some View {
+        let an: Bool = merk.merkt(f.id)
+        return Button { merk.umschalten(f.id) } label: {
+            Image(systemName: an ? "star.fill" : "star")
+                .foregroundStyle(an ? tempoFarbeVgl : Color.secondary)   // Bernstein (amber-500) wie im Web
+                .padding(.leading, 4)
+        }
+        .buttonStyle(.borderless)
+        .accessibilityLabel(Loc.t(an ? "tempo.unstar" : "tempo.star", lang))
+        .accessibilityAddTraits(an ? .isSelected : [])
     }
 
     private func laden() async {
         liste = nil
         fehler = nil
         do {
-            liste = try await Api.tempoFoils(sport: sport)
+            let l: [TempoFoilEintrag] = try await Api.tempoFoils(sport: sport)
+            liste = l
+            merk.listeSetzen(sport, l)
         } catch {
             if !(error is CancellationError) { fehler = error.localizedDescription }
         }
     }
 }
+
+
+// MARK: - Markierte Vergleichs-Foils (01.12.2026, web c09118837 useTempoMerk)
+
+/// Stern im Suchfenster; markierte Foils stehen direkt im Vergleichsmenue (Stats › Tempo und Session-Tempo). Gespeichert in
+/// den Einstellungen (`tempo_merk_foils`, hoechstens 20), damit sie auf allen Geraeten gelten; EIN Stand fuer alle Ansichten.
+final class TempoMerk: ObservableObject {
+    static let shared = TempoMerk()
+    @Published private(set) var ids: [Int] = []
+    /// Foils mit Vergleich je Sportart (/api/tempo/foils), nur geholt, wenn etwas markiert ist.
+    @Published private(set) var listen: [String: [TempoFoilEintrag]] = [:]
+    private var geladen = false
+
+    func ladenWennNoetig() async {
+        guard !geladen else { return }
+        geladen = true
+        do {
+            let s: [String: Any] = try await Api.settings()
+            let l: [Int] = (s["tempo_merk_foils"] as? [Any])?.compactMap { $0 as? Int } ?? []
+            await MainActor.run { self.ids = l }
+        } catch {
+            geladen = false
+        }
+    }
+
+    func listeLaden(_ sport: String) async {
+        guard !ids.isEmpty, listen[sport] == nil else { return }
+        if let l = try? await Api.tempoFoils(sport: sport) { await MainActor.run { self.listen[sport] = l } }
+    }
+
+    /// Das Suchfenster hat die Liste ohnehin geholt.
+    func listeSetzen(_ sport: String, _ l: [TempoFoilEintrag]) { listen[sport] = l }
+
+    func merkt(_ id: Int) -> Bool { ids.contains(id) }
+
+    /// Markierte Foils, fuer die es in dieser Sportart den Vergleich gibt.
+    func foils(_ sport: String) -> [TempoFoilEintrag] { (listen[sport] ?? []).filter { ids.contains($0.id) } }
+
+    /// Sofort umschalten, speichern per PUT; bei Fehler zurueck auf den alten Stand.
+    func umschalten(_ id: Int) {
+        let alt: [Int] = ids
+        let neu: [Int] = alt.contains(id) ? alt.filter { $0 != id } : Array((alt + [id]).prefix(20))
+        ids = neu
+        Task {
+            do {
+                try await Api.saveSettings(["tempo_merk_foils": neu])
+            } catch {
+                await MainActor.run { self.ids = alt }
+            }
+        }
+    }
+}
+
+/// „★ Alle Fahrer auf {foil}" im Vergleichsmenue.
+func tempoMerkText(_ foil: String, _ lang: String) -> String { "★ " + tempoCommunityOnKurz(foil, lang) }
