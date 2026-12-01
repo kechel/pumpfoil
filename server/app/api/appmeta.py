@@ -1173,6 +1173,7 @@ IN_REVIEW: list[dict] = [
 NAECHSTES: list[dict] = [
     # 27.11.2026: Melden in zwei Stufen (Web live, bc4ee97fe); in den Apps gebaut, kommt mit dem naechsten Release.
     # 28.11.2026: Web-Stand Spot-Anfahrt + Surffoil (Welle) + Karten-Ebenen in beide Apps (9e0df5b12).
+    # 01.12.2026: eigene Ausruestung + Fuse & tail, Team-Verwaltung als Reiter, Surffoil-Hinweis, Ski/Snowboard (142c3dbd9, 55b0b81a5).
     {"name": "iPhone + Apple Watch", "version": "1.1.70",
      "items": [
          "Reporting a session is simpler: next to “Doesn’t look like pumpfoil” there is now one “Report” button for harmful, offensive or manipulated sessions, and “looks fake” is gone.",
@@ -1180,6 +1181,12 @@ NAECHSTES: list[dict] = [
          "Surf foil (wave) sessions show the waves inside each run, with wave speed, waves in a row, time on the wave, pumping back out, turns, and new records.",
          "The session map has a “Wave / pumping” coloring and marks bottom turns and cutbacks on the track.",
          "Waves, turns and tacks/jibes on the session map can each be switched on or off, and the pumps switch only appears when pumps were detected.",
+         "Your own equipment list for wings, kites, sails, paddles and more: pick the parts per session, or add them to new sessions of a sport automatically.",
+         "New tab “Fuse & tail” under Equipment for your fuselages and carbon tails.",
+         "Team pages: members, events, invite links (with QR codes) and settings are managed right in the team's tabs.",
+         "Surf foil sessions without a recognisable wave direction now say so, with a tip for the owner.",
+         "New sports Ski (alpine) and Snowboard (alpine) for tracking your days on the slopes.",
+         "Fixed: saving your default equipment per sport in the app no longer drops equipment you picked on the web.",
      ]},
     {"name": "Android phone + Wear OS", "version": "1.1.51 / 1.2.51",
      "items": [
@@ -1188,6 +1195,12 @@ NAECHSTES: list[dict] = [
          "Surf foil (wave) sessions show the waves inside each run, with wave speed, waves in a row, time on the wave, pumping back out, turns, and new records.",
          "The session map has a “Wave / pumping” coloring and marks bottom turns and cutbacks on the track.",
          "Waves, turns and tacks/jibes on the session map can each be switched on or off, and the pumps switch only appears when pumps were detected.",
+         "Your own equipment list for wings, kites, sails, paddles and more: pick the parts per session, or add them to new sessions of a sport automatically.",
+         "New tab “Fuse & tail” under Equipment for your fuselages and carbon tails.",
+         "Team pages: members, events, invite links (with QR codes) and settings are managed right in the team's tabs.",
+         "Surf foil sessions without a recognisable wave direction now say so, with a tip for the owner.",
+         "New sports Ski (alpine) and Snowboard (alpine) for tracking your days on the slopes.",
+         "Fixed: saving your default equipment per sport in the app no longer drops equipment you picked on the web.",
      ]},
     # Pumpfoil GT 1.0.9 am 01.12. eingereicht -> IN_REVIEW.
     # Pumpfoil GT 1.0.8 am 26.11. eingereicht -> IN_REVIEW.
