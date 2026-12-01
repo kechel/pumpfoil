@@ -1187,7 +1187,7 @@ NAECHSTES: list[dict] = [
          "Surf foil sessions without a recognisable wave direction now say so, with a tip for the owner.",
          "New sports Ski (alpine) and Snowboard (alpine) for tracking your days on the slopes.",
          "Fixed: saving your default equipment per sport in the app no longer drops equipment you picked on the web.",
-         "Speed distribution: compare with all riders on any foil (search), filter by sport, and compare on the session page too.",
+         "Speed distribution: compare with all riders on any foil (search, star your favourites for the menu), filter by sport, and compare on the session page too.",
      ]},
     {"name": "Android phone + Wear OS", "version": "1.1.51 / 1.2.51",
      "items": [
@@ -1202,7 +1202,7 @@ NAECHSTES: list[dict] = [
          "Surf foil sessions without a recognisable wave direction now say so, with a tip for the owner.",
          "New sports Ski (alpine) and Snowboard (alpine) for tracking your days on the slopes.",
          "Fixed: saving your default equipment per sport in the app no longer drops equipment you picked on the web.",
-         "Speed distribution: compare with all riders on any foil (search), filter by sport, and compare on the session page too.",
+         "Speed distribution: compare with all riders on any foil (search, star your favourites for the menu), filter by sport, and compare on the session page too.",
      ]},
     # Pumpfoil GT 1.0.9 am 01.12. eingereicht -> IN_REVIEW.
     # Pumpfoil GT 1.0.8 am 26.11. eingereicht -> IN_REVIEW.
