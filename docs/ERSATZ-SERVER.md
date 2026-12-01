@@ -20,7 +20,8 @@ Neues. Fehlt `fb` in der Antwort, verhält sich die App genau wie heute.
 }
 ```
 
-- Die Endungen bleiben gleich: `/session`, `/session/<uuid>/chunk`, `/session/<uuid>/chunks`, `/session/<uuid>/complete`.
+- Die Endungen bleiben gleich: `/session/<uuid>/status`, `/session`, `/session/<uuid>/chunk`, `/session/<uuid>/chunks`,
+  `/session/<uuid>/complete`.
   Der Ersatz antwortet wie der Hauptserver (gleiche Quittungen), die App darf danach wie gewohnt löschen.
 - `fb` **dauerhaft speichern** (über App-Starts hinweg) — ist der Hauptserver weg, kommt auch keine neue
   Konfiguration. Ersetzt bzw. gelöscht wird es erst, wenn der Hauptserver wieder eine Konfiguration liefert (mit bzw.
@@ -43,10 +44,13 @@ nach etwa einer Minute. Hauptserver erst seit 2 min weg → kein Ausweichen, wei
 
 Antwortet weder Hauptserver noch Ersatz, fehlt das Netz: **nicht** umschalten, weiter wie heute warten.
 
-- Eine angefangene Aufnahme bleibt beim Server, bei dem ihr Start (`/session`) quittiert wurde; Ausweichen gilt
-  nur für Aufnahmen, deren Start beim Hauptserver nicht durchkam, oder für den Rest, wenn der Hauptserver auch nach
-  dem Start wiederholt ausfällt (dann ab `/session` beim Ersatz neu — der Ersatz liefert sie dem Hauptserver nach,
-  doppelte Chunks sind dort harmlos).
+- **Angefangene Uploads fangen beim Ersatz von vorn an** (Jan, 01.12.2026): Stand abfragen (`/status` — beim Ersatz
+  `none`), Start (`/session` mit denselben Daten), dann **alle Teile, die die App noch hat**, dann `/complete`. Was der
+  Hauptserver schon quittiert hat und die App deshalb gelöscht hat, fehlt nicht: der Ersatz liefert seine Teile dem
+  Hauptserver nach, der fügt beides zusammen (Teile idempotent je Index, doppelte sind harmlos). So arbeitet der
+  Garmin-Uploader ohnehin (Stand -> Start -> Fehlendes).
+- Schickt eine App doch nur einen einzelnen Teil oder den Abschluss an den Ersatz (ohne Start), nimmt der Ersatz ihn
+  als Fortsetzung an — Sicherheitsnetz, nicht der Normalweg.
 - Zurück: bei jedem neuen Upload zuerst wieder den Hauptserver versuchen; sein erster Erfolg beendet die Serie.
 - Die Konfiguration selbst (`/api/devices/config`), Kopplung und alles andere gehen NUR an den Hauptserver.
 
