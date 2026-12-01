@@ -54,19 +54,36 @@ fun EquipmentJeSportKarte(stabs: List<StabBrief>?, boards: List<BoardBrief>, myS
     var myFoils by remember { mutableStateOf<List<Int>>(emptyList()) }
     var foilNamen by remember { mutableStateOf<Map<Int, String>>(emptyMap()) }
     var neuOffen by remember { mutableStateOf(false) }
+    // Wing, Kite & mehr (01.12.2026, Web 28.11.): je Sportart eine LISTE von IDs unter `ausruestung` — getrennt von den
+    // Einzelwerten gehalten. Vorher lief `jsonPrimitive` auf diese Liste, warf, und die ganze Karte blieb leer; beim
+    // naechsten Speichern waere die Liste ausserdem verloren gegangen.
+    var jeAusr by remember { mutableStateOf<Map<String, List<Int>>>(emptyMap()) }
+    var ausr by remember { mutableStateOf<List<AusruestungEintrag>>(emptyList()) }
 
     fun lesen(s: JsonObject) {
-        je = (s["equipment_je_sport"] as? JsonObject)?.mapValues { (_, v) ->
-            (v as? JsonObject)?.mapNotNull { (k, x) -> x.jsonPrimitive.intOrNull?.let { k to it } }?.toMap() ?: emptyMap()
+        val roh = s["equipment_je_sport"] as? JsonObject
+        je = roh?.mapValues { (_, v) ->
+            (v as? JsonObject)?.mapNotNull { (k, x) -> (x as? kotlinx.serialization.json.JsonPrimitive)?.intOrNull?.let { k to it } }?.toMap() ?: emptyMap()
         } ?: emptyMap()
+        jeAusr = roh?.mapNotNull { (sp, v) ->
+            ((v as? JsonObject)?.get("ausruestung") as? kotlinx.serialization.json.JsonArray)
+                ?.mapNotNull { (it as? kotlinx.serialization.json.JsonPrimitive)?.intOrNull }?.takeIf { it.isNotEmpty() }?.let { sp to it }
+        }?.toMap() ?: emptyMap()
         myFoils = (s["my_foils"] as? kotlinx.serialization.json.JsonArray)?.mapNotNull { it.jsonPrimitive.intOrNull } ?: emptyList()
     }
-    fun speichern(neu: Map<String, Map<String, Int>>) {
+    fun speichern(neu: Map<String, Map<String, Int>>, neuAusr: Map<String, List<Int>> = jeAusr.filterKeys { it in neu }) {
         scope.launch {
             try {
                 Api.saveSettings(buildJsonObject {
                     putJsonObject("equipment_je_sport") {
-                        neu.forEach { (sp, e) -> putJsonObject(sp) { e.forEach { (k, v) -> put(k, v) } } }
+                        neu.forEach { (sp, e) ->
+                            putJsonObject(sp) {
+                                e.forEach { (k, v) -> put(k, v) }
+                                neuAusr[sp]?.takeIf { it.isNotEmpty() }?.let { ids ->
+                                    put("ausruestung", kotlinx.serialization.json.buildJsonArray { ids.forEach { add(kotlinx.serialization.json.JsonPrimitive(it)) } })
+                                }
+                            }
+                        }
                     }
                 })
                 lesen(Api.settings())
@@ -76,6 +93,7 @@ fun EquipmentJeSportKarte(stabs: List<StabBrief>?, boards: List<BoardBrief>, myS
     LaunchedEffect(Unit) {
         try { lesen(Api.settings()) } catch (_: Exception) {}
         foilNamen = try { Api.foils().associate { it.id to "${it.brand} ${it.model} ${it.size}".trim() } } catch (_: Exception) { emptyMap() }
+        ausr = try { Api.ausruestung().eintraege } catch (_: Exception) { emptyList() }
     }
     val stabNamen = (stabs ?: emptyList()).associate { it.id to "${it.brand} ${it.model} ${it.size}".trim() }
 
@@ -100,6 +118,17 @@ fun EquipmentJeSportKarte(stabs: List<StabBrief>?, boards: List<BoardBrief>, myS
                         val e = (je[sp] ?: emptyMap()).toMutableMap()
                         if (wert == null) e.remove(f) else e[f] = wert
                         speichern(je + (sp to e))
+                    }
+                }
+                // Wing, Kite & mehr: nur, wenn es passende eigene Eintraege gibt (wie Web EquipmentJeSport)
+                val typen = Sportarten.ausruestung(sp)
+                if (ausr.any { it.typ in typen } || !jeAusr[sp].isNullOrEmpty()) {
+                    Text(I18n.t("ausr.titel") + " — " + I18n.t("ausr.jeSportHint"), style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    AusruestungChipsWahl(ausr, typen, jeAusr[sp].orEmpty()) { ids ->
+                        val n = if (ids.isEmpty()) jeAusr - sp else jeAusr + (sp to ids)
+                        jeAusr = n
+                        speichern(je, n)
                     }
                 }
             }

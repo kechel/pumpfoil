@@ -32,7 +32,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Delete
@@ -42,23 +41,17 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.Checkbox
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarHost
-import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -78,7 +71,6 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardCapitalization
@@ -112,7 +104,8 @@ import kotlin.math.roundToInt
  * Team-Verwaltung nativ (04.11.2026, docs/UX-IA.md „App-Port"): bis dahin oeffnete das Zahnrad der Teamseite die
  * Verwaltung im Browser. Vorlage ist das Web:
  *   - Gruenden: web/src/pages/Teams.tsx (Name, Adresse aus dem Namen vorgeschlagen, Pruefung, danach in die Verwaltung)
- *   - Verwaltung/Grunddaten: web/src/pages/TeamEinstellungen.tsx (Reiter Verwalten | Grunddaten)
+ *   - Verwaltung/Grunddaten: web/src/pages/TeamEinstellungen.tsx — seit 01.12.2026 als Reiter der Teamseite eingebettet
+ *     (TeamVerwaltungTeil: Mitglieder, Events, Einladungslinks unter Teilen, Settings); Zahnrad und eigener Bildschirm entfallen
  *   - Events: web/src/components/TeamEventsVerwalten.tsx (Popup, auch vom Zahnrad der Event-Seite)
  *   - Team-/Eventbild mit Fokuspunkt: web/src/components/TeamBanner.tsx `BannerBearbeiten`
  * Rechte wie im Web: Leitung alles, Moderatoren Mitglieder, Einladungslinks (ohne „neu erzeugen") und Events. Der Server
@@ -433,20 +426,21 @@ fun TeamGruendenKarte(onGegruendet: (String) -> Unit, modifier: Modifier = Modif
 // ----------------------------------------------------------------------------- Verwaltung ----
 
 /**
- * Verwaltung eines Teams (Web TeamEinstellungen.tsx). Zwei Ansichten: „Verwalten" fuer Leitung und Moderatoren
- * (Anfragen, Mitglieder, Events, Einladungslinks) und „Grunddaten" nur fuer die Leitung (Freigabe, Auftritt mit Logo und
- * Teambild, Beitritt, Sichtbarkeit, Bestenlisten, Teamspots, Loeschen).
- *
- * `onFertig(neuerSlug)`: zurueck; `neuerSlug` != null, wenn die Adresse geaendert wurde (dann stimmt die alte Teamseite
- * nicht mehr). `onGeloescht`: Team geloescht.
+ * Ein Teil der Team-Verwaltung, eingebettet als Reiter der Teamseite (seit 01.12.2026, Web TeamEinstellungen `teil`,
+ * Jan: Verwaltung als Reiter statt eigener Seite mit Zahnrad):
+ *  - "mitglieder": Anfragen annehmen/ablehnen, Rollen, entfernen (Leitung + Moderation; Rollen nur Leitung)
+ *  - "events": nur „+ Event anlegen" mit Popup (Leitung + Moderation); Bearbeiten ueber das Zahnrad der Event-Seite
+ *  - "einladungen": Einladungslinks mit QR, im Reiter Teilen unter dem Team-QR („neu erzeugen" nur Leitung)
+ *  - "einstellungen": Grunddaten (Freigabe, Auftritt, Beitritt, Sichtbarkeit, Bestenlisten, Teamspots, Loeschen; nur Leitung)
+ * Laedt sein Team selbst (wie das Web); der Server prueft jede Aenderung. `onGeaendert`: Teamseite neu laden (Kopf,
+ * Anfragen, Events). `onNeuerSlug`: Adresse geaendert. `onGeloescht`: Team geloescht. `melden`: Snackbar der Teamseite.
  */
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun TeamVerwaltungScreen(slug: String, grund: Boolean, onFertig: (String?) -> Unit, onGeloescht: () -> Unit) {
+fun TeamVerwaltungTeil(slug: String, teil: String, onGeaendert: () -> Unit, melden: (String) -> Unit,
+                       onNeuerSlug: (String) -> Unit = {}, onGeloescht: () -> Unit = {}) {
     var akt by remember(slug) { mutableStateOf(slug) }
     var team by remember(slug) { mutableStateOf<TeamInfo?>(null) }
-    var fehlt by remember(slug) { mutableStateOf(false) }
-    var tab by remember(slug) { mutableStateOf(if (grund) "einstellungen" else "verwalten") }
     var name by remember(slug) { mutableStateOf("") }
     var neuSlug by remember(slug) { mutableStateOf("") }
     var beschreibung by remember(slug) { mutableStateOf("") }
@@ -458,370 +452,345 @@ fun TeamVerwaltungScreen(slug: String, grund: Boolean, onFertig: (String?) -> Un
     var loeschName by remember { mutableStateOf("") }
     var frage by remember { mutableStateOf<Frage?>(null) }
     var neuLaden by remember { mutableIntStateOf(0) }
-    val snack = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
     val ctx = LocalContext.current
-    val uri = LocalUriHandler.current
 
-    fun melden(t: String) { scope.launch { snack.currentSnackbarData?.dismiss(); snack.showSnackbar(t) } }
     fun fehlerZeigen(e: Throwable) = melden(teamFehlerText(e))
     fun gespeichert() = melden(I18n.t("team.gespeichert"))
-    fun zurueck() = onFertig(if (akt != slug) akt else null)
-    androidx.activity.compose.BackHandler { zurueck() }
 
     LaunchedEffect(akt, neuLaden) {
         try {
             val d = Api.team(akt)
-            if (!d.verwalter) { zurueck(); return@LaunchedEffect }
-            if (d.meineRolle != "leiter") tab = "verwalten"
-            team = d; name = d.name; neuSlug = d.slug; beschreibung = d.beschreibung ?: ""
-        } catch (_: Exception) { if (team == null) fehlt = true }
+            team = d
+            // Eingabefelder nur beim ersten Laden fuellen — sonst ueberschriebe ein Neuladen (z. B. nach dem Logo) Getipptes.
+            if (neuLaden == 0) { name = d.name; neuSlug = d.slug; beschreibung = d.beschreibung ?: "" }
+        } catch (_: Exception) {}
+        if (neuLaden > 0) onGeaendert()   // Kopf der Teamseite (Logo, Anfragen, Rolle) mitziehen
     }
-    LaunchedEffect(akt) {
-        mitglieder = runCatching { Api.teamMitgliederVerwalten(akt) }.getOrNull() ?: mitglieder
-        links = runCatching { Api.teamEinladungen(akt) }.getOrNull() ?: links
+    LaunchedEffect(akt, teil) {
+        if (teil == "mitglieder") mitglieder = runCatching { Api.teamMitgliederVerwalten(akt) }.getOrNull() ?: mitglieder
+        if (teil == "einladungen") links = runCatching { Api.teamEinladungen(akt) }.getOrNull() ?: links
     }
     val leiter = team?.meineRolle == "leiter"
-    LaunchedEffect(leiter, team != null) {
-        if (team == null) return@LaunchedEffect
-        if (leiter) tafeln = runCatching { Api.teamBestenlisten(akt, "30d").map { it.copy(zeilen = emptyList()) } }.getOrDefault(tafeln)
+    LaunchedEffect(leiter, team != null, teil) {
+        if (team == null || (teil != "einstellungen" && teil != "events")) return@LaunchedEffect
+        if (leiter && teil == "einstellungen") tafeln = runCatching { Api.teamBestenlisten(akt, "30d").map { it.copy(zeilen = emptyList()) } }.getOrDefault(tafeln)
         listen = verwaltungsListenLaden()
     }
-    fun mitgliederLaden() { scope.launch { mitglieder = runCatching { Api.teamMitgliederVerwalten(akt) }.getOrNull() ?: mitglieder } }
+    fun mitgliederLaden() {
+        scope.launch { mitglieder = runCatching { Api.teamMitgliederVerwalten(akt) }.getOrNull() ?: mitglieder; onGeaendert() }
+    }
     fun einstellen(body: JsonObject) {
         scope.launch {
             try {
                 val d = Api.teamEinstellen(akt, body)
-                team = d; akt = d.slug; neuSlug = d.slug
+                team = d; neuSlug = d.slug
                 gespeichert()
+                if (d.slug != akt) { akt = d.slug; onNeuerSlug(d.slug) } else onGeaendert()
             } catch (e: Exception) { fehlerZeigen(e) }
         }
     }
 
-    val t = team
-    val f = teamFarbe(t?.farbe)
-    Scaffold(
-        topBar = {
-            TopAppBar(
-                title = {
-                    Text(if (t == null) "" else if (leiter) t.name else I18n.t(if (tab == "einstellungen") "team.tab.grunddaten" else "team.tab.verwalten"),
-                        maxLines = 1, overflow = TextOverflow.Ellipsis)
-                },
-                navigationIcon = {
-                    IconButton(onClick = { zurueck() }) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = I18n.t("a11y.back")) }
-                },
-                actions = { FeedbackKnopf() },
-            )
-        },
-        snackbarHost = { SnackbarHost(snack) },
-    ) { pad ->
-        Column(Modifier.padding(pad).fillMaxSize()) {
-            when {
-                fehlt -> Text(I18n.t("team.nichtGefunden"), Modifier.padding(16.dp), color = MaterialTheme.colorScheme.onSurfaceVariant)
-                t == null -> Box(Modifier.fillMaxSize()) { CircularProgressIndicator(Modifier.align(Alignment.Center)) }
-                else -> {
-                    // Dieselben Reiter wie im Web (nur die Leitung hat beide).
-                    if (leiter) Reiterleiste(listOf(ReiterDef("verwalten", I18n.t("team.tab.verwalten")),
-                        ReiterDef("einstellungen", I18n.t("team.tab.grunddaten"))), tab, { tab = it })
-                    Column(Modifier.fillMaxWidth().weight(1f).verticalScroll(rememberScrollState()).padding(16.dp)) {
-                        if (tab == "verwalten") {
-                            mitglieder?.let { ml ->
-                                VKarte(I18n.t("team.mitglieder")) {
-                                    if (ml.anfragen.isNotEmpty()) {
-                                        Text(I18n.t("team.anfragen"), style = MaterialTheme.typography.labelLarge,
-                                            modifier = Modifier.padding(bottom = 4.dp))
-                                        ml.anfragen.forEachIndexed { i, m ->
-                                            if (i > 0) HorizontalDivider()
-                                            Row(Modifier.fillMaxWidth().padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-                                                AvatarCircle(m.name, m.avatarUrl, 32.dp, m.userId)
-                                                Spacer(Modifier.width(10.dp))
-                                                Column(Modifier.weight(1f)) {
-                                                    Text(m.name, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                                                    m.profil?.let { AnfrageProfil(it) }
-                                                }
-                                            }
-                                            Row(Modifier.padding(start = 42.dp, bottom = 6.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                                TeamKnopf(I18n.t("team.annehmen"), f, onClick = {
-                                                    scope.launch { try { Api.teamAnnehmen(akt, m.userId); mitgliederLaden(); neuLaden++ } catch (e: Exception) { fehlerZeigen(e) } }
-                                                })
-                                                OutlinedButton(onClick = {
-                                                    scope.launch { try { Api.teamEntfernen(akt, m.userId); mitgliederLaden(); neuLaden++ } catch (e: Exception) { fehlerZeigen(e) } }
-                                                }) { Text(I18n.t("team.ablehnen")) }
-                                            }
-                                        }
-                                        Spacer(Modifier.height(10.dp))
-                                    }
-                                    ml.mitglieder.forEachIndexed { i, m ->
-                                        if (i > 0) HorizontalDivider()
-                                        Row(Modifier.fillMaxWidth().padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-                                            AvatarCircle(m.name, m.avatarUrl, 32.dp, m.userId)
-                                            Spacer(Modifier.width(10.dp))
-                                            Text(m.name, Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis)
-                                            if (leiter && m.rolle != "leiter") {
-                                                AuswahlFeld(m.rolle, listOf(
-                                                    Option("mitglied", I18n.t("team.rolle.mitglied")),
-                                                    Option("moderator", I18n.t("team.rolle.moderator")),
-                                                    Option("leiter", I18n.t("team.rolleUebergeben")),
-                                                ), onWahl = { r ->
-                                                    if (r == m.rolle) return@AuswahlFeld
-                                                    val tun = {
-                                                        scope.launch {
-                                                            try { Api.teamRolle(akt, m.userId, r); mitgliederLaden(); if (r == "leiter") neuLaden++ }
-                                                            catch (e: Exception) { fehlerZeigen(e) }
-                                                        }
-                                                        Unit
-                                                    }
-                                                    if (r == "leiter") frage = Frage(I18n.t("team.uebergebenFrage").replace("{name}", m.name), I18n.t("team.rolleUebergeben"), tun) else tun()
-                                                }, modifier = Modifier.width(150.dp))
-                                            } else {
-                                                Text(I18n.t("team.rolle.${m.rolle}"), style = MaterialTheme.typography.labelMedium, color = f.akzent)
-                                            }
-                                            if (m.rolle != "leiter" && (leiter || m.rolle == "mitglied")) {
-                                                IconButton(onClick = {
-                                                    frage = Frage(I18n.t("team.entfernenFrage").replace("{name}", m.name), I18n.t("team.entfernen")) {
-                                                        scope.launch { try { Api.teamEntfernen(akt, m.userId); mitgliederLaden() } catch (e: Exception) { fehlerZeigen(e) } }
-                                                    }
-                                                }) { Icon(Icons.Filled.Delete, contentDescription = I18n.t("team.entfernen")) }
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-
-                            TeamEventsVerwaltenKarte(akt, t.farbe, listen, onMeldung = { melden(it) }, offiziell = t.offiziell)
-
-                            links?.let { l ->
-                                VKarte(I18n.t("team.links"), I18n.t("team.linksHinweis")) {
-                                    listOf("join", "apply").forEachIndexed { i, art ->
-                                        if (i > 0) HorizontalDivider(Modifier.padding(vertical = 8.dp))
-                                        val url = teamWebUrl("/teams/${t.slug}/$art-${l[art] ?: ""}")
-                                        Text(I18n.t("team.link.$art"), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium)
-                                        Text(I18n.t("team.link.${art}Text"), style = MaterialTheme.typography.bodySmall,
-                                            color = MaterialTheme.colorScheme.onSurfaceVariant)
-                                        Text(url, fontFamily = FontFamily.Monospace, style = MaterialTheme.typography.bodySmall,
-                                            modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp).clip(RoundedCornerShape(8.dp))
-                                                .background(MaterialTheme.colorScheme.surfaceVariant).padding(8.dp))
-                                        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                            OutlinedButton(onClick = {
-                                                val cm = ctx.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager
-                                                cm.setPrimaryClip(android.content.ClipData.newPlainText(t.name, url))
-                                                melden(I18n.t("team.kopiert"))
-                                            }) { Text(I18n.t("team.kopieren")) }
-                                            OutlinedButton(onClick = { teilenUrl(ctx, url, t.name) }) { Text(I18n.t("team.teilen")) }
-                                            if (leiter) OutlinedButton(onClick = {
-                                                frage = Frage(I18n.t("team.linkNeuFrage"), I18n.t("team.linkNeu")) {
-                                                    scope.launch {
-                                                        try { val r = Api.teamEinladungNeu(akt, art); links = (links ?: emptyMap()) + r }
-                                                        catch (e: Exception) { fehlerZeigen(e) }
-                                                    }
-                                                }
-                                            }) { Text(I18n.t("team.linkNeu")) }
-                                        }
-                                    }
-                                }
+    val t = team ?: return
+    if (!t.verwalter) return
+    val f = teamFarbe(t.farbe)
+    Column(Modifier.fillMaxWidth()) {
+        if (teil == "mitglieder") {
+        mitglieder?.let { ml ->
+            VKarte(I18n.t("team.mitglieder")) {
+                if (ml.anfragen.isNotEmpty()) {
+                    Text(I18n.t("team.anfragen"), style = MaterialTheme.typography.labelLarge,
+                        modifier = Modifier.padding(bottom = 4.dp))
+                    ml.anfragen.forEachIndexed { i, m ->
+                        if (i > 0) HorizontalDivider()
+                        Row(Modifier.fillMaxWidth().padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+                            AvatarCircle(m.name, m.avatarUrl, 32.dp, m.userId)
+                            Spacer(Modifier.width(10.dp))
+                            Column(Modifier.weight(1f)) {
+                                Text(m.name, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                m.profil?.let { AnfrageProfil(it) }
                             }
                         }
-
-                        if (tab == "einstellungen" && leiter) {
-                            VKarte(I18n.t("team.freigabe.titel")) {
-                                Text(I18n.t("team.freigabe.text.${t.freigabe ?: "keine"}"), style = MaterialTheme.typography.bodyMedium)
-                                if (t.freigabe == "abgelehnt" && !t.freigabeNotiz.isNullOrBlank()) {
-                                    Text(t.freigabeNotiz, style = MaterialTheme.typography.bodyMedium, color = Color(0xFFD97706),
-                                        modifier = Modifier.padding(top = 6.dp))
-                                }
-                                if (t.freigabe == "frei" && t.auftrittGeaendert) Text(I18n.t("team.freigabe.geaendert"),
-                                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    modifier = Modifier.padding(top = 6.dp))
-                                if (t.freigabe == null || t.freigabe == "keine" || t.freigabe == "abgelehnt") {
-                                    Spacer(Modifier.height(8.dp))
-                                    TeamKnopf(I18n.t("team.freigabe.beantragen"), f, onClick = {
-                                        scope.launch { try { Api.teamFreigabe(akt); neuLaden++ } catch (e: Exception) { fehlerZeigen(e) } }
-                                    })
-                                }
-                            }
-
-                            VKarte(I18n.t("team.auftritt"), I18n.t("team.auftrittHinweis")) {
-                                // Herkunft gilt sofort, ohne Freigabe (feste Liste) — deshalb ganz oben, nicht ueber „Speichern".
-                                Text(I18n.t("team.herkunft"), style = MaterialTheme.typography.bodyMedium)
-                                Row(Modifier.padding(top = 4.dp, bottom = 10.dp), verticalAlignment = Alignment.CenterVertically) {
-                                    val opt = remember(I18n.lang) {
-                                        listOf(Option("", I18n.t("profile.landNone"))) + KONTINENTE.map { Option(it, herkunftName(it)) } +
-                                            Option("-", "", trenner = true) +
-                                            LAENDER.map { Option(it, landName(it)) }.sortedWith(compareBy(java.text.Collator.getInstance(verwaltungLocale())) { it.label })
-                                    }
-                                    AuswahlFeld(t.land ?: "", opt, onWahl = { einstellen(buildJsonObject { put("land", it) }) },
-                                        modifier = Modifier.weight(1f), leer = I18n.t("profile.landNone"))
-                                    Spacer(Modifier.width(10.dp))
-                                    TeamHerkunftZeichen(t.land, gross = true)
-                                }
-                                val logoWahl = rememberBildWahl { b, m ->
-                                    scope.launch { try { Api.teamLogo(akt, b, m); neuLaden++; gespeichert() } catch (e: Exception) { fehlerZeigen(e) } }
-                                }
-                                Row(Modifier.padding(bottom = 10.dp), verticalAlignment = Alignment.CenterVertically) {
-                                    TeamWappen(t.name, t.logoUrl, t.farbe, 64.dp)
-                                    Spacer(Modifier.width(12.dp))
-                                    OutlinedButton(onClick = logoWahl) { Text(I18n.t("team.logoHochladen")) }
-                                }
-                                BannerBearbeiten(t.bannerUrl, t.bannerFokus, "team.banner",
-                                    hochladen = { b, m -> Api.teamBanner(akt, b, m); neuLaden++; gespeichert() },
-                                    fokusSetzen = { fk -> Api.teamEinstellen(akt, buildJsonObject { put("banner_fokus", fk) }); neuLaden++ },
-                                    entfernen = { Api.teamBannerEntfernen(akt); neuLaden++; gespeichert() },
-                                    onFehler = { fehlerZeigen(it) })
-                                OutlinedTextField(value = name, onValueChange = { name = it.take(60) }, singleLine = true,
-                                    label = { Text(I18n.t("team.name")) }, modifier = Modifier.fillMaxWidth())
-                                Spacer(Modifier.height(6.dp))
-                                OutlinedTextField(value = neuSlug, singleLine = true, label = { Text(I18n.t("team.adresse")) },
-                                    prefix = { Text("pumpfoil.org/teams/", color = MaterialTheme.colorScheme.onSurfaceVariant) },
-                                    onValueChange = { v -> neuSlug = v.lowercase().filter { it in 'a'..'z' || it in '0'..'9' || it == '-' }.take(40) },
-                                    modifier = Modifier.fillMaxWidth())
-                                Text(teamWebUrl("/teams/${t.slug}"), fontFamily = FontFamily.Monospace, style = MaterialTheme.typography.bodySmall,
-                                    modifier = Modifier.padding(top = 4.dp))
-                                Text(I18n.t("team.adresseAendernHinweis") + " " + I18n.t("team.adresseTeilen." +
-                                        if (t.bestenlistenOeffentlich) "oeffentlich" else if (t.oeffentlich) "wartet" else "intern"),
-                                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    modifier = Modifier.padding(top = 2.dp, bottom = 8.dp))
-                                OutlinedTextField(value = beschreibung, onValueChange = { beschreibung = it.take(1000) }, minLines = 3,
-                                    label = { Text(I18n.t("team.beschreibung")) }, modifier = Modifier.fillMaxWidth())
-                                Text(I18n.t("team.farbe"), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 10.dp, bottom = 4.dp))
-                                // Je Farbton eine Spalte: oben hell, Mitte, unten dunkel (wie im Web); schmal: seitlich wischen.
-                                Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(4.dp),
-                                    horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                    TEAM_FARB_SCHLUESSEL.chunked(3).forEach { spalte ->
-                                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                                            spalte.forEach { fk ->
-                                                val tf = teamFarbe(fk)
-                                                val an = (t.farbe ?: "cyan") == fk
-                                                Box(Modifier.size(32.dp).clip(CircleShape).background(tf.flaeche)
-                                                    .then(if (an) Modifier.border(BorderStroke(3.dp, MaterialTheme.colorScheme.onBackground), CircleShape) else Modifier)
-                                                    .clickable { einstellen(buildJsonObject { put("farbe", fk) }) })
-                                            }
-                                        }
-                                    }
-                                }
-                                Spacer(Modifier.height(8.dp))
-                                TeamKnopf(I18n.t("common.save"), f, onClick = {
-                                    einstellen(buildJsonObject { put("name", name); put("slug", neuSlug); put("beschreibung", beschreibung) })
-                                })
-                            }
-
-                            VKarte(I18n.t("team.beitritt")) {
-                                VSchalter(t.anmeldungenZulassen, { einstellen(buildJsonObject { put("anmeldungen_zulassen", it) }) },
-                                    I18n.t("team.anmeldungenZulassen"), I18n.t("team.anmeldungenZulassenText"))
-                                VSchalter(t.automatischAkzeptieren, { einstellen(buildJsonObject { put("automatisch_akzeptieren", it) }) },
-                                    I18n.t("team.automatischAkzeptieren"), I18n.t("team.automatischAkzeptierenText"))
-                            }
-
-                            VKarte(I18n.t("team.sichtbarkeit")) {
-                                VSchalter(t.oeffentlich, { einstellen(buildJsonObject { put("oeffentlich", it) }) },
-                                    I18n.t("team.oeffentlich"), I18n.t("team.oeffentlichText"))
-                                if (t.oeffentlich && t.frei == null) Text(I18n.t("team.oeffentlichErstNachFreigabe"),
-                                    style = MaterialTheme.typography.bodyMedium, color = Color(0xFFD97706), modifier = Modifier.padding(bottom = 6.dp))
-                                Text(I18n.t("team.mitgliederSichtbar"), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 6.dp, bottom = 4.dp))
-                                AuswahlFeld(t.mitgliederSichtbar, listOf(Option("mitglieder", I18n.t("team.sichtbar.mitglieder")),
-                                    Option("angemeldete", I18n.t("team.sichtbar.angemeldete"))),
-                                    onWahl = { einstellen(buildJsonObject { put("mitglieder_sichtbar", it) }) })
-                            }
-
-                            VKarte(I18n.t("team.bestenlisten"), I18n.t("team.bestenlistenHinweis")) {
-                                val kennzahlOpt = listOf(Option("#b", I18n.t("team.k.best"), kopf = true)) +
-                                    KENNZAHLEN_BEST.map { Option(it, kennzahlLabel(it)) } +
-                                    Option("#s", I18n.t("team.k.summe"), kopf = true) + KENNZAHLEN_SUMME.map { Option(it, kennzahlLabel(it)) }
-                                // Sprint-Bestenlisten nur bei Pumpfoil/Foil Scoot (17.11.2026, Server teams.SPRINT_SPORTARTEN).
-                                val sprintOpt = listOf(Option("#p", "Sprints", kopf = true)) + KENNZAHLEN_SPRINT.map { Option(it, kennzahlLabel(it)) }
-                                tafeln.forEachIndexed { i, tf ->
-                                    // Wechselt die Sportart weg von Pumpfoil/Foil Scoot, faellt eine Sprint-Kennzahl auf
-                                    // „weitester Lauf" zurueck (Web tafelAendern; sonst lehnte der Server das Speichern ab).
-                                    fun aendern(neu: TeamTafel) {
-                                        val ok = if (istSprint(neu.kennzahl) && neu.sportart !in SPRINT_SPORTARTEN) neu.copy(kennzahl = "distance") else neu
-                                        tafeln = tafeln.mapIndexed { j, x -> if (j == i) ok else x }
-                                    }
-                                    Column(Modifier.fillMaxWidth().padding(bottom = 10.dp).clip(RoundedCornerShape(12.dp))
-                                        .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(12.dp)).padding(8.dp)) {
-                                        Row(verticalAlignment = Alignment.CenterVertically) {
-                                            AuswahlFeld(tf.kennzahl, kennzahlOpt + if (tf.sportart in SPRINT_SPORTARTEN) sprintOpt else emptyList(),
-                                                { aendern(tf.copy(kennzahl = it)) }, Modifier.weight(1f))
-                                            IconButton(onClick = {
-                                                if (i > 0) tafeln = tafeln.toMutableList().also { l -> val x = l[i]; l[i] = l[i - 1]; l[i - 1] = x }
-                                            }) { Text("↑") }
-                                            IconButton(onClick = {
-                                                if (i < tafeln.size - 1) tafeln = tafeln.toMutableList().also { l -> val x = l[i]; l[i] = l[i + 1]; l[i + 1] = x }
-                                            }) { Text("↓") }
-                                            IconButton(onClick = { tafeln = tafeln.filterIndexed { j, _ -> j != i } }) {
-                                                Icon(Icons.Filled.Delete, contentDescription = I18n.t("common.delete"))
-                                            }
-                                        }
-                                        Row(Modifier.padding(top = 4.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                            AuswahlFeld(tf.sportart, sportOptionen(listen.sports), { aendern(tf.copy(sportart = it)) }, Modifier.weight(1f))
-                                            AuswahlFeld(tf.foilBand, bandOptionen(listen.bands), { aendern(tf.copy(foilBand = it)) }, Modifier.weight(1f))
-                                        }
-                                        FlowRow {
-                                            Haken(tf.accelOnly, I18n.t("team.tafel.nurBewegung"), { aendern(tf.copy(accelOnly = it)) })
-                                            Haken(tf.nurBrett, I18n.t("team.tafel.nurBrett"), { aendern(tf.copy(nurBrett = it)) })
-                                            Haken(tf.nurTeamspots, I18n.t("team.tafel.nurTeamspots"), { aendern(tf.copy(nurTeamspots = it)) })
-                                        }
-                                    }
-                                }
-                                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                    OutlinedButton(enabled = tafeln.size < 20, onClick = { tafeln = tafeln + TeamTafel(kennzahl = "session_pumps") }) {
-                                        Text("+ " + I18n.t("team.tafel.neu"))
-                                    }
-                                    TeamKnopf(I18n.t("common.save"), f, onClick = {
-                                        scope.launch {
-                                            try { tafeln = Api.teamTafelnSetzen(akt, tafeln).map { it.copy(zeilen = emptyList()) }; gespeichert() }
-                                            catch (e: Exception) { fehlerZeigen(e) }
-                                        }
-                                    })
-                                }
-                            }
-
-                            VKarte(I18n.t("team.spots"), I18n.t("team.spotsHinweis")) {
-                                FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                                    t.spots.forEach { s ->
-                                        Row(Modifier.clip(RoundedCornerShape(50)).background(f.leicht).padding(start = 12.dp, end = 4.dp),
-                                            verticalAlignment = Alignment.CenterVertically) {
-                                            Text(s.name ?: "#${s.id}", style = MaterialTheme.typography.bodyMedium)
-                                            IconButton(onClick = {
-                                                scope.launch {
-                                                    try { Api.teamSpotsSetzen(akt, t.spots.filter { it.id != s.id }.map { it.id }); neuLaden++ }
-                                                    catch (e: Exception) { fehlerZeigen(e) }
-                                                }
-                                            }, modifier = Modifier.size(32.dp)) { Icon(Icons.Filled.Close, I18n.t("common.delete"), Modifier.size(16.dp)) }
-                                        }
-                                    }
-                                    if (t.spots.isEmpty()) Text("—", color = MaterialTheme.colorScheme.onSurfaceVariant)
-                                }
-                                Row(Modifier.padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                                    AuswahlFeld(spotWahl, listen.spots.filter { (id, _) -> t.spots.none { it.id == id } }.map { (id, n) -> Option(id.toString(), n) },
-                                        { spotWahl = it }, Modifier.weight(1f), leer = I18n.t("team.spotWaehlen"))
-                                    Spacer(Modifier.width(8.dp))
-                                    OutlinedButton(enabled = spotWahl.isNotEmpty(), onClick = {
-                                        scope.launch {
-                                            try { Api.teamSpotsSetzen(akt, t.spots.map { it.id } + spotWahl.toInt()); spotWahl = ""; neuLaden++ }
-                                            catch (e: Exception) { fehlerZeigen(e) }
-                                        }
-                                    }) { Text("+ " + I18n.t("team.spotHinzu")) }
-                                }
-                            }
-
-                            VKarte(I18n.t("team.loeschen"), titelFarbe = MaterialTheme.colorScheme.error) {
-                                Text(I18n.t("team.loeschenText").replace("{name}", t.name), style = MaterialTheme.typography.bodyMedium)
-                                OutlinedTextField(value = loeschName, onValueChange = { loeschName = it }, singleLine = true,
-                                    placeholder = { Text(t.name) }, modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp))
-                                Button(enabled = loeschName.trim().lowercase() == t.name.lowercase(),
-                                    colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),
-                                    onClick = {
-                                        scope.launch { try { Api.teamLoeschen(akt, loeschName); onGeloescht() } catch (e: Exception) { fehlerZeigen(e) } }
-                                    }) { Text(I18n.t("team.loeschenKnopf")) }
-                            }
+                        Row(Modifier.padding(start = 42.dp, bottom = 6.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            TeamKnopf(I18n.t("team.annehmen"), f, onClick = {
+                                scope.launch { try { Api.teamAnnehmen(akt, m.userId); mitgliederLaden(); neuLaden++ } catch (e: Exception) { fehlerZeigen(e) } }
+                            })
+                            OutlinedButton(onClick = {
+                                scope.launch { try { Api.teamEntfernen(akt, m.userId); mitgliederLaden(); neuLaden++ } catch (e: Exception) { fehlerZeigen(e) } }
+                            }) { Text(I18n.t("team.ablehnen")) }
                         }
-
-                        TextButton(onClick = { runCatching { uri.openUri(teamWebUrl("/teams/regeln")) } }) {
-                            Text(I18n.t("team.regeln.link") + " ↗")
+                    }
+                    Spacer(Modifier.height(10.dp))
+                }
+                ml.mitglieder.forEachIndexed { i, m ->
+                    if (i > 0) HorizontalDivider()
+                    Row(Modifier.fillMaxWidth().padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+                        AvatarCircle(m.name, m.avatarUrl, 32.dp, m.userId)
+                        Spacer(Modifier.width(10.dp))
+                        Text(m.name, Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        if (leiter && m.rolle != "leiter") {
+                            AuswahlFeld(m.rolle, listOf(
+                                Option("mitglied", I18n.t("team.rolle.mitglied")),
+                                Option("moderator", I18n.t("team.rolle.moderator")),
+                                Option("leiter", I18n.t("team.rolleUebergeben")),
+                            ), onWahl = { r ->
+                                if (r == m.rolle) return@AuswahlFeld
+                                val tun = {
+                                    scope.launch {
+                                        try { Api.teamRolle(akt, m.userId, r); mitgliederLaden(); if (r == "leiter") neuLaden++ }
+                                        catch (e: Exception) { fehlerZeigen(e) }
+                                    }
+                                    Unit
+                                }
+                                if (r == "leiter") frage = Frage(I18n.t("team.uebergebenFrage").replace("{name}", m.name), I18n.t("team.rolleUebergeben"), tun) else tun()
+                            }, modifier = Modifier.width(150.dp))
+                        } else {
+                            Text(I18n.t("team.rolle.${m.rolle}"), style = MaterialTheme.typography.labelMedium, color = f.akzent)
                         }
-                        Spacer(Modifier.height(24.dp))
+                        if (m.rolle != "leiter" && (leiter || m.rolle == "mitglied")) {
+                            IconButton(onClick = {
+                                frage = Frage(I18n.t("team.entfernenFrage").replace("{name}", m.name), I18n.t("team.entfernen")) {
+                                    scope.launch { try { Api.teamEntfernen(akt, m.userId); mitgliederLaden() } catch (e: Exception) { fehlerZeigen(e) } }
+                                }
+                            }) { Icon(Icons.Filled.Delete, contentDescription = I18n.t("team.entfernen")) }
+                        }
                     }
                 }
             }
+        }
+        }
+
+        if (teil == "events") {
+            Box(Modifier.padding(bottom = 12.dp)) {
+                TeamEventAnlegenKnopf(akt, t.farbe, listen, onMeldung = { melden(it) }, offiziell = t.offiziell, onGeaendert = onGeaendert)
+            }
+        }
+
+        if (teil == "einladungen") {
+        links?.let { l ->
+            VKarte(I18n.t("team.links"), I18n.t("team.linksHinweis")) {
+                listOf("join", "apply").forEachIndexed { i, art ->
+                    if (i > 0) HorizontalDivider(Modifier.padding(vertical = 8.dp))
+                    val url = teamWebUrl("/teams/${t.slug}/$art-${l[art] ?: ""}")
+                    Text(I18n.t("team.link.$art"), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium)
+                    Text(I18n.t("team.link.${art}Text"), style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(url, fontFamily = FontFamily.Monospace, style = MaterialTheme.typography.bodySmall,
+                        modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp).clip(RoundedCornerShape(8.dp))
+                            .background(MaterialTheme.colorScheme.surfaceVariant).padding(8.dp))
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        OutlinedButton(onClick = {
+                            val cm = ctx.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager
+                            cm.setPrimaryClip(android.content.ClipData.newPlainText(t.name, url))
+                            melden(I18n.t("team.kopiert"))
+                        }) { Text(I18n.t("team.kopieren")) }
+                        OutlinedButton(onClick = { teilenUrl(ctx, url, t.name) }) { Text(I18n.t("team.teilen")) }
+                        if (leiter) OutlinedButton(onClick = {
+                            frage = Frage(I18n.t("team.linkNeuFrage"), I18n.t("team.linkNeu")) {
+                                scope.launch {
+                                    try { val r = Api.teamEinladungNeu(akt, art); links = (links ?: emptyMap()) + r }
+                                    catch (e: Exception) { fehlerZeigen(e) }
+                                }
+                            }
+                        }) { Text(I18n.t("team.linkNeu")) }
+                    }
+                    TeamQr(url, "${t.slug}-$art", Modifier.padding(top = 8.dp))
+                }
+            }
+        }
+        }
+
+        if (teil == "einstellungen" && leiter) {
+        VKarte(I18n.t("team.freigabe.titel")) {
+            Text(I18n.t("team.freigabe.text.${t.freigabe ?: "keine"}"), style = MaterialTheme.typography.bodyMedium)
+            if (t.freigabe == "abgelehnt" && !t.freigabeNotiz.isNullOrBlank()) {
+                Text(t.freigabeNotiz, style = MaterialTheme.typography.bodyMedium, color = Color(0xFFD97706),
+                    modifier = Modifier.padding(top = 6.dp))
+            }
+            if (t.freigabe == "frei" && t.auftrittGeaendert) Text(I18n.t("team.freigabe.geaendert"),
+                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(top = 6.dp))
+            if (t.freigabe == null || t.freigabe == "keine" || t.freigabe == "abgelehnt") {
+                Spacer(Modifier.height(8.dp))
+                TeamKnopf(I18n.t("team.freigabe.beantragen"), f, onClick = {
+                    scope.launch { try { Api.teamFreigabe(akt); neuLaden++ } catch (e: Exception) { fehlerZeigen(e) } }
+                })
+            }
+        }
+
+        VKarte(I18n.t("team.auftritt"), I18n.t("team.auftrittHinweis")) {
+            // Herkunft gilt sofort, ohne Freigabe (feste Liste) — deshalb ganz oben, nicht ueber „Speichern".
+            Text(I18n.t("team.herkunft"), style = MaterialTheme.typography.bodyMedium)
+            Row(Modifier.padding(top = 4.dp, bottom = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+                val opt = remember(I18n.lang) {
+                    listOf(Option("", I18n.t("profile.landNone"))) + KONTINENTE.map { Option(it, herkunftName(it)) } +
+                        Option("-", "", trenner = true) +
+                        LAENDER.map { Option(it, landName(it)) }.sortedWith(compareBy(java.text.Collator.getInstance(verwaltungLocale())) { it.label })
+                }
+                AuswahlFeld(t.land ?: "", opt, onWahl = { einstellen(buildJsonObject { put("land", it) }) },
+                    modifier = Modifier.weight(1f), leer = I18n.t("profile.landNone"))
+                Spacer(Modifier.width(10.dp))
+                TeamHerkunftZeichen(t.land, gross = true)
+            }
+            val logoWahl = rememberBildWahl { b, m ->
+                scope.launch { try { Api.teamLogo(akt, b, m); neuLaden++; gespeichert() } catch (e: Exception) { fehlerZeigen(e) } }
+            }
+            Row(Modifier.padding(bottom = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+                TeamWappen(t.name, t.logoUrl, t.farbe, 64.dp)
+                Spacer(Modifier.width(12.dp))
+                OutlinedButton(onClick = logoWahl) { Text(I18n.t("team.logoHochladen")) }
+            }
+            BannerBearbeiten(t.bannerUrl, t.bannerFokus, "team.banner",
+                hochladen = { b, m -> Api.teamBanner(akt, b, m); neuLaden++; gespeichert() },
+                fokusSetzen = { fk -> Api.teamEinstellen(akt, buildJsonObject { put("banner_fokus", fk) }); neuLaden++ },
+                entfernen = { Api.teamBannerEntfernen(akt); neuLaden++; gespeichert() },
+                onFehler = { fehlerZeigen(it) })
+            OutlinedTextField(value = name, onValueChange = { name = it.take(60) }, singleLine = true,
+                label = { Text(I18n.t("team.name")) }, modifier = Modifier.fillMaxWidth())
+            Spacer(Modifier.height(6.dp))
+            OutlinedTextField(value = neuSlug, singleLine = true, label = { Text(I18n.t("team.adresse")) },
+                prefix = { Text("pumpfoil.org/teams/", color = MaterialTheme.colorScheme.onSurfaceVariant) },
+                onValueChange = { v -> neuSlug = v.lowercase().filter { it in 'a'..'z' || it in '0'..'9' || it == '-' }.take(40) },
+                modifier = Modifier.fillMaxWidth())
+            Text(teamWebUrl("/teams/${t.slug}"), fontFamily = FontFamily.Monospace, style = MaterialTheme.typography.bodySmall,
+                modifier = Modifier.padding(top = 4.dp))
+            Text(I18n.t("team.adresseAendernHinweis") + " " + I18n.t("team.adresseTeilen." +
+                    if (t.bestenlistenOeffentlich) "oeffentlich" else if (t.oeffentlich) "wartet" else "intern"),
+                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(top = 2.dp, bottom = 8.dp))
+            OutlinedTextField(value = beschreibung, onValueChange = { beschreibung = it.take(1000) }, minLines = 3,
+                label = { Text(I18n.t("team.beschreibung")) }, modifier = Modifier.fillMaxWidth())
+            Text(I18n.t("team.farbe"), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 10.dp, bottom = 4.dp))
+            // Je Farbton eine Spalte: oben hell, Mitte, unten dunkel (wie im Web); schmal: seitlich wischen.
+            Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(4.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                TEAM_FARB_SCHLUESSEL.chunked(3).forEach { spalte ->
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        spalte.forEach { fk ->
+                            val tf = teamFarbe(fk)
+                            val an = (t.farbe ?: "cyan") == fk
+                            Box(Modifier.size(32.dp).clip(CircleShape).background(tf.flaeche)
+                                .then(if (an) Modifier.border(BorderStroke(3.dp, MaterialTheme.colorScheme.onBackground), CircleShape) else Modifier)
+                                .clickable { einstellen(buildJsonObject { put("farbe", fk) }) })
+                        }
+                    }
+                }
+            }
+            Spacer(Modifier.height(8.dp))
+            TeamKnopf(I18n.t("common.save"), f, onClick = {
+                einstellen(buildJsonObject { put("name", name); put("slug", neuSlug); put("beschreibung", beschreibung) })
+            })
+        }
+
+        VKarte(I18n.t("team.beitritt")) {
+            VSchalter(t.anmeldungenZulassen, { einstellen(buildJsonObject { put("anmeldungen_zulassen", it) }) },
+                I18n.t("team.anmeldungenZulassen"), I18n.t("team.anmeldungenZulassenText"))
+            VSchalter(t.automatischAkzeptieren, { einstellen(buildJsonObject { put("automatisch_akzeptieren", it) }) },
+                I18n.t("team.automatischAkzeptieren"), I18n.t("team.automatischAkzeptierenText"))
+        }
+
+        VKarte(I18n.t("team.sichtbarkeit")) {
+            VSchalter(t.oeffentlich, { einstellen(buildJsonObject { put("oeffentlich", it) }) },
+                I18n.t("team.oeffentlich"), I18n.t("team.oeffentlichText"))
+            if (t.oeffentlich && t.frei == null) Text(I18n.t("team.oeffentlichErstNachFreigabe"),
+                style = MaterialTheme.typography.bodyMedium, color = Color(0xFFD97706), modifier = Modifier.padding(bottom = 6.dp))
+            Text(I18n.t("team.mitgliederSichtbar"), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 6.dp, bottom = 4.dp))
+            AuswahlFeld(t.mitgliederSichtbar, listOf(Option("mitglieder", I18n.t("team.sichtbar.mitglieder")),
+                Option("angemeldete", I18n.t("team.sichtbar.angemeldete"))),
+                onWahl = { einstellen(buildJsonObject { put("mitglieder_sichtbar", it) }) })
+        }
+
+        VKarte(I18n.t("team.bestenlisten"), I18n.t("team.bestenlistenHinweis")) {
+            val kennzahlOpt = listOf(Option("#b", I18n.t("team.k.best"), kopf = true)) +
+                KENNZAHLEN_BEST.map { Option(it, kennzahlLabel(it)) } +
+                Option("#s", I18n.t("team.k.summe"), kopf = true) + KENNZAHLEN_SUMME.map { Option(it, kennzahlLabel(it)) }
+            // Sprint-Bestenlisten nur bei Pumpfoil/Foil Scoot (17.11.2026, Server teams.SPRINT_SPORTARTEN).
+            val sprintOpt = listOf(Option("#p", "Sprints", kopf = true)) + KENNZAHLEN_SPRINT.map { Option(it, kennzahlLabel(it)) }
+            tafeln.forEachIndexed { i, tf ->
+                // Wechselt die Sportart weg von Pumpfoil/Foil Scoot, faellt eine Sprint-Kennzahl auf
+                // „weitester Lauf" zurueck (Web tafelAendern; sonst lehnte der Server das Speichern ab).
+                fun aendern(neu: TeamTafel) {
+                    val ok = if (istSprint(neu.kennzahl) && neu.sportart !in SPRINT_SPORTARTEN) neu.copy(kennzahl = "distance") else neu
+                    tafeln = tafeln.mapIndexed { j, x -> if (j == i) ok else x }
+                }
+                Column(Modifier.fillMaxWidth().padding(bottom = 10.dp).clip(RoundedCornerShape(12.dp))
+                    .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(12.dp)).padding(8.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        AuswahlFeld(tf.kennzahl, kennzahlOpt + if (tf.sportart in SPRINT_SPORTARTEN) sprintOpt else emptyList(),
+                            { aendern(tf.copy(kennzahl = it)) }, Modifier.weight(1f))
+                        IconButton(onClick = {
+                            if (i > 0) tafeln = tafeln.toMutableList().also { l -> val x = l[i]; l[i] = l[i - 1]; l[i - 1] = x }
+                        }) { Text("↑") }
+                        IconButton(onClick = {
+                            if (i < tafeln.size - 1) tafeln = tafeln.toMutableList().also { l -> val x = l[i]; l[i] = l[i + 1]; l[i + 1] = x }
+                        }) { Text("↓") }
+                        IconButton(onClick = { tafeln = tafeln.filterIndexed { j, _ -> j != i } }) {
+                            Icon(Icons.Filled.Delete, contentDescription = I18n.t("common.delete"))
+                        }
+                    }
+                    Row(Modifier.padding(top = 4.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        AuswahlFeld(tf.sportart, sportOptionen(listen.sports), { aendern(tf.copy(sportart = it)) }, Modifier.weight(1f))
+                        AuswahlFeld(tf.foilBand, bandOptionen(listen.bands), { aendern(tf.copy(foilBand = it)) }, Modifier.weight(1f))
+                    }
+                    FlowRow {
+                        Haken(tf.accelOnly, I18n.t("team.tafel.nurBewegung"), { aendern(tf.copy(accelOnly = it)) })
+                        Haken(tf.nurBrett, I18n.t("team.tafel.nurBrett"), { aendern(tf.copy(nurBrett = it)) })
+                        Haken(tf.nurTeamspots, I18n.t("team.tafel.nurTeamspots"), { aendern(tf.copy(nurTeamspots = it)) })
+                    }
+                }
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedButton(enabled = tafeln.size < 20, onClick = { tafeln = tafeln + TeamTafel(kennzahl = "session_pumps") }) {
+                    Text("+ " + I18n.t("team.tafel.neu"))
+                }
+                TeamKnopf(I18n.t("common.save"), f, onClick = {
+                    scope.launch {
+                        try { tafeln = Api.teamTafelnSetzen(akt, tafeln).map { it.copy(zeilen = emptyList()) }; gespeichert() }
+                        catch (e: Exception) { fehlerZeigen(e) }
+                    }
+                })
+            }
+        }
+
+        VKarte(I18n.t("team.spots"), I18n.t("team.spotsHinweis")) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                t.spots.forEach { s ->
+                    Row(Modifier.clip(RoundedCornerShape(50)).background(f.leicht).padding(start = 12.dp, end = 4.dp),
+                        verticalAlignment = Alignment.CenterVertically) {
+                        Text(s.name ?: "#${s.id}", style = MaterialTheme.typography.bodyMedium)
+                        IconButton(onClick = {
+                            scope.launch {
+                                try { Api.teamSpotsSetzen(akt, t.spots.filter { it.id != s.id }.map { it.id }); neuLaden++ }
+                                catch (e: Exception) { fehlerZeigen(e) }
+                            }
+                        }, modifier = Modifier.size(32.dp)) { Icon(Icons.Filled.Close, I18n.t("common.delete"), Modifier.size(16.dp)) }
+                    }
+                }
+                if (t.spots.isEmpty()) Text("—", color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            Row(Modifier.padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                AuswahlFeld(spotWahl, listen.spots.filter { (id, _) -> t.spots.none { it.id == id } }.map { (id, n) -> Option(id.toString(), n) },
+                    { spotWahl = it }, Modifier.weight(1f), leer = I18n.t("team.spotWaehlen"))
+                Spacer(Modifier.width(8.dp))
+                OutlinedButton(enabled = spotWahl.isNotEmpty(), onClick = {
+                    scope.launch {
+                        try { Api.teamSpotsSetzen(akt, t.spots.map { it.id } + spotWahl.toInt()); spotWahl = ""; neuLaden++ }
+                        catch (e: Exception) { fehlerZeigen(e) }
+                    }
+                }) { Text("+ " + I18n.t("team.spotHinzu")) }
+            }
+        }
+
+        VKarte(I18n.t("team.loeschen"), titelFarbe = MaterialTheme.colorScheme.error) {
+            Text(I18n.t("team.loeschenText").replace("{name}", t.name), style = MaterialTheme.typography.bodyMedium)
+            OutlinedTextField(value = loeschName, onValueChange = { loeschName = it }, singleLine = true,
+                placeholder = { Text(t.name) }, modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp))
+            Button(enabled = loeschName.trim().lowercase() == t.name.lowercase(),
+                colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),
+                onClick = {
+                    scope.launch { try { Api.teamLoeschen(akt, loeschName); onGeloescht() } catch (e: Exception) { fehlerZeigen(e) } }
+                }) { Text(I18n.t("team.loeschenKnopf")) }
+        }
         }
     }
 
@@ -951,35 +920,20 @@ private fun eventKoerper(e: EventEntwurf, offiziell: Boolean): JsonObject = buil
     if (e.teamWertungN == null) put("team_wertung_n", JsonNull) else put("team_wertung_n", e.teamWertungN)
 }
 
-/** Events eines Teams in der Verwaltung: Liste mit Stand und Zeitfenster, „Bearbeiten" und „Neues Event" (Popup). */
+/**
+ * „+ Event anlegen" mit Popup (Reiter Events der Teamseite, 01.12.2026, Web TeamEventsVerwalten `ohneListe`; Jan: „auf
+ * meiner team-events-seite will ich direkt den button 'create event' haben"). Die Events selbst stehen darunter als
+ * Kacheln der Teamseite; Bearbeiten ueber das Zahnrad der Event-Seite (TeamEventBearbeitenDialog).
+ */
 @Composable
-private fun TeamEventsVerwaltenKarte(slug: String, farbe: String?, listen: VerwaltungsListen, onMeldung: (String) -> Unit,
-                                     offiziell: Boolean = false) {
-    var liste by remember(slug) { mutableStateOf<List<TeamEvent>>(emptyList()) }
-    var neuLaden by remember { mutableIntStateOf(0) }
+private fun TeamEventAnlegenKnopf(slug: String, farbe: String?, listen: VerwaltungsListen, onMeldung: (String) -> Unit,
+                                  offiziell: Boolean = false, onGeaendert: () -> Unit = {}) {
     var entwurf by remember { mutableStateOf<EventEntwurf?>(null) }
-    LaunchedEffect(slug, neuLaden) { liste = runCatching { Api.teamEvents(slug) }.getOrDefault(liste) }
-    val f = teamFarbe(farbe)
-    VKarte(I18n.t("team.events")) {
-        liste.forEachIndexed { i, ev ->
-            if (i > 0) HorizontalDivider()
-            Row(Modifier.fillMaxWidth().padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-                Column(Modifier.weight(1f)) {
-                    Text(ev.titel, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    Text(I18n.t("team.event.status.${ev.status}") + " · " + eventZeitraum(ev.start, ev.ende, ev.zeitzone),
-                        style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                }
-                // Loeschen nur im Popup (wie im Web); eingefrorene Events oeffnen es nur noch zum Loeschen.
-                OutlinedButton(onClick = { entwurf = entwurfAus(ev) }) { Text(I18n.t("team.event.bearbeiten")) }
-            }
-        }
-        Spacer(Modifier.height(8.dp))
-        TeamKnopf("+ " + I18n.t("team.event.neu"), f, onClick = { entwurf = leererEntwurf() })
-    }
+    TeamKnopf("+ " + I18n.t("team.event.neu"), teamFarbe(farbe), onClick = { entwurf = leererEntwurf() })
     entwurf?.let { e ->
         TeamEventDialog(slug, farbe, e, listen, offiziell,
             onZu = { entwurf = null },
-            onGeaendert = { neuLaden++ },
+            onGeaendert = onGeaendert,
             onMeldung = onMeldung)
     }
 }

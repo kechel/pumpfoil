@@ -25,7 +25,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.outlined.ChatBubbleOutline
 import androidx.compose.material3.AlertDialog
@@ -55,7 +54,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -66,8 +64,9 @@ import kotlinx.coroutines.launch
  * Teamseite (01.11.2026, docs/TEAMS.md „Native-Port"), nativ aus web/src/pages/Team.tsx. Mitglieder sehen Bestenlisten,
  * Teamsummen, Logbuch und Events; Angemeldete ohne Mitgliedschaft den freigegebenen Auftritt und — wenn zugelassen —
  * „Beitreten". Was wer sehen darf, entscheidet der Server (`darf_bestenlisten`, `darf_mitglieder`, `chat_scope`).
- * Leitung und Moderatoren bekommen das Zahnrad zur Verwaltung (auch der Knopf „N neue Anfragen"); die ist seit
- * 04.11.2026 nativ (TeamVerwaltung.kt), vorher oeffnete sie im Browser.
+ * Leitung und Moderatoren verwalten seit 01.12.2026 direkt in den Reitern (Web 6af56dc6/28c8aa9c/c52dd7d8): Events mit
+ * „+ Event anlegen", Mitglieder mit Annehmen/Rollen, unter Teilen die Einladungslinks mit QR, „Settings" (nur Leitung) =
+ * Grunddaten. Zahnrad und eigener Verwaltungs-Bildschirm entfallen; „N offene Anfragen" springt in den Reiter Mitglieder.
  */
 
 internal val TEAM_ZEITRAEUME = listOf("today" to "period.today", "yesterday" to "period.yesterday", "10d" to "period.10d", "30d" to "period.30d",
@@ -87,7 +86,9 @@ fun TeamScreen(
     onOpenEvent: (String, Int) -> Unit,
     onOpenSession: (Int) -> Unit,
     onChat: (scope: String, label: String) -> Unit,
-    onVerwalten: (String) -> Unit = {},
+    startReiter: String? = null,
+    onNeuerSlug: (String) -> Unit = {},
+    onGeloescht: () -> Unit = {},
     social: Boolean = true,
 ) {
     var kopf by remember(slug) { mutableStateOf<TeamInfo?>(null) }
@@ -105,7 +106,9 @@ fun TeamScreen(
     var meldung by remember(slug) { mutableStateOf<String?>(null) }
     val scope = rememberCoroutineScope()
     val ctx = LocalContext.current
-    val uri = LocalUriHandler.current
+    val snack = remember { androidx.compose.material3.SnackbarHostState() }
+    fun melden(t: String) { scope.launch { snack.currentSnackbarData?.dismiss(); snack.showSnackbar(t) } }
+    fun eventsNeu() { scope.launch { events = try { Api.teamEvents(slug) } catch (_: Exception) { events } } }
 
     LaunchedEffect(slug, neuLaden) {
         try {
@@ -148,22 +151,37 @@ fun TeamScreen(
                             Icon(Icons.Filled.Share, contentDescription = I18n.t("team.teilen"))
                         }
                     }
-                    // Zahnrad -> Verwaltung, nativ seit 04.11.2026 (TeamVerwaltung.kt).
-                    if (k != null && k.verwalter) {
-                        IconButton(onClick = { onVerwalten(k.slug) }) {
-                            Icon(Icons.Filled.Settings, contentDescription = I18n.t("team.tab.verwalten"))
-                        }
-                    }
                     FeedbackKnopf()
                 },
             )
         },
+        snackbarHost = { androidx.compose.material3.SnackbarHost(snack) },
     ) { pad ->
         Box(Modifier.padding(pad).fillMaxSize()) {
             when {
                 fehlt -> Text(I18n.t("team.nichtGefunden"), Modifier.padding(16.dp), color = MaterialTheme.colorScheme.onSurfaceVariant)
                 k == null -> CircularProgressIndicator(Modifier.align(Alignment.Center))
                 else -> Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp)) {
+                    // Reiter wie im Web (Team.tsx, Reihenfolge Jan 01.12.2026): Rekorde, Mitglieder, Events, Settings, Teilen,
+                    // Regeln, Logbuch. Mitglieder fuer alle, die sie sehen duerfen, und die Teamleitung; Settings nur Leitung;
+                    // Teilen nur fuer aktive Mitglieder. Hier oben, weil „N offene Anfragen" im Kopf den Reiter wechselt.
+                    val leiter = k.meineRolle == "leiter"
+                    val teamReiter = listOfNotNull(
+                        ReiterDef("rekorde", I18n.t("side.records")),
+                        if (mitglieder != null || k.verwalter) ReiterDef("mitglieder", I18n.t("team.mitglieder")) else null,
+                        ReiterDef("events", I18n.t("tab.events")),
+                        if (leiter) ReiterDef("einstellungen", I18n.t("nav.settings")) else null,
+                        if (k.meinStatus == "aktiv") ReiterDef("teilen", I18n.t("team.teilen")) else null,
+                        ReiterDef("regeln", I18n.t("tab.rules")),
+                        ReiterDef("logbuch", I18n.t("tab.logbook")),
+                    )
+                    var tteil by rememberReiter("team", teamReiter.map { it.id }, "rekorde")
+                    // Vorgewaehlter Reiter (nach dem Gruenden bzw. neuer Adresse: Settings), einmal je Aufruf
+                    var startGesetzt by remember(slug) { mutableStateOf(false) }
+                    if (!startGesetzt) {
+                        startGesetzt = true
+                        if (startReiter != null && teamReiter.any { it.id == startReiter }) tteil = startReiter
+                    }
                     k.bannerUrl?.let { TeamBanner(it, k.bannerFokus, Modifier.padding(bottom = 12.dp)) }
 
                     // Kopf: Wappen links, Name, darunter Mitglieder · oeffentlich · Sportarten, Beschreibung.
@@ -198,12 +216,12 @@ fun TeamScreen(
                     if (k.anfragenOffen > 0 || (k.chatScope != null && social)) {
                         FlowRow(Modifier.padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(8.dp),
                             verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                            // Offene Anfragen (nur Leitung/Moderatoren) -> Verwaltung.
+                            // Offene Anfragen (nur Leitung/Moderatoren) -> Reiter Mitglieder.
                             if (k.anfragenOffen > 0) {
                                 TeamKnopf(
                                     I18n.t(if (k.anfragenOffen == 1) "team.anfragenEins" else "team.anfragenViele")
                                         .replace("{n}", k.anfragenOffen.toString()),
-                                    f, onClick = { onVerwalten(k.slug) })
+                                    f, onClick = { tteil = "mitglieder" })
                             }
                             // Team-Chat: vorhandener Chatraum nach Scope (nur aktive Mitglieder, nicht unter 13).
                             val cs = k.chatScope
@@ -218,17 +236,6 @@ fun TeamScreen(
                     }
                     Box(Modifier.padding(top = 12.dp).fillMaxWidth().height(2.dp).background(f.akzent))
 
-                    // Reiter direkt unter dem Kopf wie im Web (Team.tsx, Jan 02.11.2026): Rekorde | Events | Logbuch | Mitglieder |
-                    // Teilen | Regeln. Mitglieder nur, wenn man sie sehen darf, Teilen nur fuer aktive Mitglieder.
-                    val teamReiter = listOfNotNull(
-                        ReiterDef("rekorde", I18n.t("side.records")),
-                        ReiterDef("events", I18n.t("tab.events")),
-                        ReiterDef("logbuch", I18n.t("tab.logbook")),
-                        if (mitglieder != null) ReiterDef("mitglieder", I18n.t("team.mitglieder")) else null,
-                        if (k.meinStatus == "aktiv") ReiterDef("teilen", I18n.t("team.teilen")) else null,
-                        ReiterDef("regeln", I18n.t("tab.rules")),
-                    )
-                    var tteil by rememberReiter("team", teamReiter.map { it.id }, "rekorde")
                     Reiterleiste(teamReiter, tteil, { tteil = it }, modifier = Modifier.padding(bottom = 12.dp))
 
                     if (tteil == "regeln") TeamRegelnInhalt()
@@ -258,6 +265,8 @@ fun TeamScreen(
                     // derselben Kachel (Jan, 01.11.2026). Reihenfolge oben: laeuft, kommend (naechstes zuerst), dann vorbei.
                     val (oben, unten) = remember(events) { eventsAufteilen(events.orEmpty()) }
                     if (tteil == "events") {
+                        // Teamleitung: „+ Event anlegen" oben (Web TeamEventsVerwalten ohneListe)
+                        if (k.verwalter) TeamVerwaltungTeil(k.slug, "events", onGeaendert = { eventsNeu() }, melden = { melden(it) })
                         if (oben.isEmpty() && unten.isEmpty()) Text(I18n.t("team.event.keineAktuellen"),
                             style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         oben.forEach { e ->
@@ -303,16 +312,28 @@ fun TeamScreen(
                             }
                         }
                     }
-                    if (tteil != "events" && tteil != "regeln" && !k.darfBestenlisten && k.meinStatus != "angefragt") {
+                    if (tteil in setOf("rekorde", "logbuch") && !k.darfBestenlisten && k.meinStatus != "angefragt") {
                         Text(I18n.t("team.nurFuerMitglieder"), style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
 
-                    if (tteil == "mitglieder") mitglieder?.takeIf { it.isNotEmpty() }?.let { ml -> MitgliederKarte(ml, f) }
+                    // Teamleitung: Anfragen annehmen/ablehnen, Rollen, entfernen (TeamVerwaltung.kt); sonst nur die Liste
+                    if (tteil == "mitglieder" && k.verwalter) TeamVerwaltungTeil(k.slug, "mitglieder", onGeaendert = { neuLaden++ }, melden = { melden(it) })
+                    else if (tteil == "mitglieder") mitglieder?.takeIf { it.isNotEmpty() }?.let { ml -> MitgliederKarte(ml, f) }
+
+                    if (tteil == "einstellungen" && leiter) TeamVerwaltungTeil(k.slug, "einstellungen", onGeaendert = { neuLaden++ },
+                        melden = { melden(it) }, onNeuerSlug = onNeuerSlug, onGeloescht = onGeloescht)
 
                     if (tteil == "logbuch" && k.darfBestenlisten) logbuch?.let { LogbuchKarte(it, onOpenSession) }
 
-                    if (tteil == "teilen" && k.meinStatus == "aktiv") TeamAdresseKarte(k, f)
+                    if (tteil == "teilen" && k.meinStatus == "aktiv") {
+                        TeamAdresseKarte(k, f)
+                        Card(Modifier.fillMaxWidth().padding(bottom = 12.dp)) {
+                            TeamQr(teamWebUrl("/teams/${k.slug}"), k.slug, Modifier.padding(12.dp))
+                        }
+                        // Einladungslinks der Teamleitung darunter (Web 28c8aa9c: „die invite links koennen mit in das shared-tab")
+                        if (k.verwalter) TeamVerwaltungTeil(k.slug, "einladungen", onGeaendert = {}, melden = { melden(it) })
+                    }
 
                     if (k.meinStatus == "aktiv" && k.meineRolle != "leiter") {
                         TextButton(onClick = { austretenFrage = true }, modifier = Modifier.padding(top = 12.dp)) {

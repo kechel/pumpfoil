@@ -1407,6 +1407,15 @@ private fun DetailContent(s: SessionDetail, neighbors: Neighbors? = null, onOpen
                 farthestRunIdx?.let { add(StatItem(I18n.t("home.farthestRun"), dist(segList[it].distanceM), it)) }
                 if (pumpzahlen) bestGlideIdx?.let { i -> segList[i].longestGlideS?.takeIf { it > 0 }?.let { add(StatItem(I18n.t("home.longestGlide"), "%.1f s".format(it), i)) } }
             }
+            // Surffoil ohne erkennbare Wellenrichtung (Web 9d94fa8e, 28.11.2026): server welle_ozean.py fand keine Richtung,
+            // deshalb zaehlt jeder Lauf als eine Welle. Der Besitzer bekommt den Tipp, die Sportart zu aendern.
+            if (s.sportClass == "surf_wave" && a.sportZahlen?.wellen?.let { it.quelle != "wellen" } == true) {
+                Card(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
+                    Text(I18n.t("sd.waveNoDirection") + if (s.owned) " " + I18n.t("sd.waveNoDirectionOwner") else "",
+                        style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(12.dp))
+                }
+            }
             // Lage des Bretts (Handy am Brett) — Zeichnung, Kurven, Kennzahlen; folgt dem gewaehlten Lauf.
             LageAnsicht(s, selectedRun)
             StatGrid(stats, selectedRun) { selectedRun = if (selectedRun == it) null else it }

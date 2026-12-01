@@ -363,7 +363,7 @@ fun MainScaffold(onLogout: () -> Unit) {
                                                 // Zahnrad der Profil-Vorschau -> Einstellungen › Privatsphaere; „Team gruenden" -> Einstellungen › Team.
                                                 onPrivacy = { nav.zuEinstellungen("privat") },
                                                 onOpenKommentare = { sid -> nav.navigate("kommentare/$sid?inhaber=true") },
-                                                onTeamGegruendet = { sl -> nav.navigate("teamverwalten/${Uri.encode(sl)}?grund=true") },
+                                                onTeamGegruendet = { sl -> nav.navigate("team/${Uri.encode(sl)}?tab=einstellungen") },
                                                 onOpenEvent = { sl, id -> nav.navigate("teamevent/${Uri.encode(sl)}/$id") }) }
             composable("sessions") { SessionsScreen(onOpen = { id, v -> nav.navigate("session/$id" + (v?.let { "?v=$it" } ?: "")) }, onCompare = { nav.navigate("compare") }) }
             composable("community") { CommunityScreen(onOpen = { id -> nav.navigate("session/$id") }, onFoilStats = { nav.navigate("foilstats") }, onWatchStats = { nav.navigate("watchstats") }, onLayouts = { nav.navigate("layoutgallery") },
@@ -421,7 +421,7 @@ fun MainScaffold(onLogout: () -> Unit) {
                     onOpenSpot = { s -> nav.navigate("spot/${Uri.encode(s)}") },
                     onOpenTeam = { sl -> nav.navigate("team/${Uri.encode(sl)}") },
                     onAlleTeams = { nav.navigate("teams") },
-                    onTeamGegruendet = { sl -> nav.navigate("teamverwalten/${Uri.encode(sl)}?grund=true") },
+                    onTeamGegruendet = { sl -> nav.navigate("team/${Uri.encode(sl)}?tab=einstellungen") },
                     onOpenSession = { sid -> nav.navigate("session/$sid") },
                 )
             }
@@ -517,38 +517,27 @@ fun MainScaffold(onLogout: () -> Unit) {
                 )
             }
             // Teams & Events (01.11.2026, docs/TEAMS.md „Native-Port"): Teamseite, Event-Seite, Alle Teams, Alle Events.
-            composable("team/{slug}", arguments = listOf(navArgument("slug") { type = NavType.StringType })) { entry ->
+            // Teamverwaltung seit 01.12.2026 als Reiter der Teamseite (Web 6af56dc6): Zahnrad und eigener Bildschirm entfallen;
+            // `tab` waehlt einen Reiter vor (nach dem Gruenden: „einstellungen").
+            composable(
+                "team/{slug}?tab={tab}",
+                arguments = listOf(navArgument("slug") { type = NavType.StringType },
+                    navArgument("tab") { type = NavType.StringType; nullable = true; defaultValue = null }),
+            ) { entry ->
                 TeamScreen(
                     slug = entry.arguments?.getString("slug").orEmpty(),
+                    startReiter = entry.arguments?.getString("tab"),
                     onBack = { nav.popBackStack() },
                     onOpenEvent = { sl, id -> nav.navigate("teamevent/${Uri.encode(sl)}/$id") },
                     onOpenSession = { sid -> nav.navigate("session/$sid") },
                     onChat = { sc, lb -> nav.navigate("chatroom/${Uri.encode(sc)}?label=${Uri.encode(lb)}") },
-                    onVerwalten = { sl -> nav.navigate("teamverwalten/${Uri.encode(sl)}") },
+                    // Neue Teamadresse: die Seite durch die neue ersetzen (die alte Adresse gibt es nicht mehr).
+                    onNeuerSlug = { neu ->
+                        nav.popBackStack()
+                        nav.navigate("team/${Uri.encode(neu)}?tab=einstellungen")
+                    },
+                    onGeloescht = { nav.popBackStack() },
                     social = social,
-                )
-            }
-            // Team-Verwaltung nativ (04.11.2026, TeamVerwaltung.kt): Zahnrad und „N neue Anfragen" der Teamseite, nach dem
-            // Gruenden mit `grund=true` (Reiter Grunddaten). Neue Adresse -> die Teamseite darunter durch die neue ersetzen.
-            composable(
-                "teamverwalten/{slug}?grund={grund}",
-                arguments = listOf(navArgument("slug") { type = NavType.StringType },
-                    navArgument("grund") { type = NavType.BoolType; defaultValue = false }),
-            ) { entry ->
-                TeamVerwaltungScreen(
-                    slug = entry.arguments?.getString("slug").orEmpty(),
-                    grund = entry.arguments?.getBoolean("grund") ?: false,
-                    onFertig = { neu ->
-                        nav.popBackStack()
-                        if (neu != null) {
-                            if (nav.currentBackStackEntry?.destination?.route == "team/{slug}") nav.popBackStack()
-                            nav.navigate("team/${Uri.encode(neu)}")
-                        }
-                    },
-                    onGeloescht = {
-                        nav.popBackStack()
-                        if (nav.currentBackStackEntry?.destination?.route == "team/{slug}") nav.popBackStack()
-                    },
                 )
             }
             composable(
@@ -563,7 +552,7 @@ fun MainScaffold(onLogout: () -> Unit) {
                     // Kam man von der Teamseite, fuehrt der Teamname dorthin zurueck statt eine zweite Teamseite zu stapeln.
                     onOpenTeam = { s ->
                         val vorher = nav.previousBackStackEntry
-                        if (vorher?.destination?.route == "team/{slug}" && vorher.arguments?.getString("slug") == s) nav.popBackStack()
+                        if (vorher?.destination?.route == "team/{slug}?tab={tab}" && vorher.arguments?.getString("slug") == s) nav.popBackStack()
                         else nav.navigate("team/${Uri.encode(s)}")
                     },
                     onOpenSession = { sid -> nav.navigate("session/$sid") },
@@ -586,7 +575,7 @@ fun MainScaffold(onLogout: () -> Unit) {
             composable("meineteams") {
                 MeineTeamsScreen(onBack = { nav.popBackStack() }, onOpenTeam = { sl -> nav.navigate("team/${Uri.encode(sl)}") },
                     onAlleTeams = { nav.navigate("teams") },
-                    onTeamGegruendet = { sl -> nav.navigate("teamverwalten/${Uri.encode(sl)}?grund=true") })
+                    onTeamGegruendet = { sl -> nav.navigate("team/${Uri.encode(sl)}?tab=einstellungen") })
             }
             composable("teams") { TeamsAlleScreen(onBack = { nav.popBackStack() }, onOpenTeam = { sl -> nav.navigate("team/${Uri.encode(sl)}") },
                 onGruenden = { nav.navigate("meineteams") }) }

@@ -1217,7 +1217,20 @@ data class SessionSetup(
     // Fahrergewicht dieser Session (kg); fehlt bei fremden Sessions, wenn der Besitzer es verbirgt.
     @SerialName("weight_kg") val weightKg: Int? = null,
     @SerialName("weight_is_default") val weightIsDefault: Boolean = true,
+    // Wing, Kite & mehr dieser Session (28.11.2026, server api/ausruestung.py fuer_session) — fuer alle sichtbar.
+    val ausruestung: List<AusruestungEintrag> = emptyList(),
 )
+
+// Weitere Ausruestung (Wing, Kite, Parawing, Segel, Paddel, Rumpf & Heck, Sonstiges; 28.11.2026): eigene Liste je
+// Nutzer ohne Katalog (GET /api/ausruestung). `groesse` nur bei Typen mit Einheit (m²), sonst null.
+@Serializable
+data class AusruestungEintrag(val id: Int, val typ: String = "sonstiges", val name: String = "", val groesse: Double? = null)
+
+@Serializable
+data class AusruestungTyp(val id: String, val einheit: String? = null)
+
+@Serializable
+data class AusruestungDaten(val typen: List<AusruestungTyp> = emptyList(), val eintraege: List<AusruestungEintrag> = emptyList())
 
 // Wind am Spot (GET /api/sessions/{id}/wind, Open-Meteo-Modell) und Wenden/Halsen
 // (GET /api/sessions/{id}/manoever, nur Anzeige) — 19.10.2026, nur Wind-Sportarten.

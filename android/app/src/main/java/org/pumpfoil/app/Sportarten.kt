@@ -21,6 +21,9 @@ data class SportEintrag(
     val land: Boolean = false,
     val rekorde: String? = null,
     val namen: Map<String, String> = emptyMap(),
+    // Typen der weiteren Ausruestung, die die Sportart anbietet (28.11.2026, Server haengt „sonstiges" an). Fehlt bei
+    // aelteren Servern und in der eingebauten Liste -> nur „sonstiges" (wie das Web).
+    val ausruestung: List<String>? = null,
 )
 
 @Serializable
@@ -58,6 +61,8 @@ object Sportarten {
     fun eintrag(id: String?): SportEintrag? = liste.firstOrNull { it.id == (id ?: "pumpfoil") }
     fun gruppe(id: String?): String = eintrag(id)?.gruppe ?: "pump"
     fun foil(id: String?): Boolean = eintrag(id)?.foil ?: true
+    /** Angebotene Ausruestungs-Typen der Sportart (Wing, Kite …), mindestens „sonstiges". */
+    fun ausruestung(id: String?): List<String> = eintrag(id)?.ausruestung?.takeIf { it.isNotEmpty() } ?: listOf("sonstiges")
 
     /** Wind und Paddeln ohne Foil: keine Pumps, keine Laufzahl, keine Gleit-/Carve-Rekorde (wie die PWA). */
     fun windArtig(id: String?): Boolean = gruppe(id) in setOf("wind", "paddel", "schnee")   // schnee: Ski/Snowboard (01.12.2026)

@@ -59,6 +59,7 @@ internal fun setupTeile(s: SessionDetail): List<String> = buildList {
         su?.shimDeg?.let { add(shimText(it)) }
     }
     su?.board?.let { add(it.name) }
+    su?.ausruestung?.forEach { add(ausruestungLabel(it)) }   // Wing, Kite & mehr (01.12.2026), fuer alle sichtbar
     su?.weightKg?.let { add("$it kg") }
 }
 
@@ -135,6 +136,14 @@ internal fun SetupBearbeitenDialog(
     var boardId by remember { mutableStateOf(startBoard) }
     var gewicht by remember { mutableStateOf(startGewicht) }
     var bildtext by remember { mutableStateOf(caption) }
+    // Wing, Kite & mehr (01.12.2026, Web AusruestungSession): mehrere Teile je Session, eigene Liste ohne Katalog.
+    val startAusr = su?.ausruestung.orEmpty().map { it.id }
+    var ausrIds by remember { mutableStateOf(startAusr) }
+    var ausrListe by remember { mutableStateOf<List<AusruestungEintrag>>(emptyList()) }
+    var ausrVerwalten by remember { mutableStateOf(false) }
+    androidx.compose.runtime.LaunchedEffect(Unit) {
+        ausrListe = try { Api.ausruestung().eintraege } catch (_: Exception) { emptyList() }
+    }
     var busy by remember { mutableStateOf(false) }
     var fehler by remember { mutableStateOf<String?>(null) }
     val scope = rememberCoroutineScope()
@@ -157,6 +166,9 @@ internal fun SetupBearbeitenDialog(
             if (boardId != startBoard) feld("board_id", boardId)
             if (g != startGewicht) feld("rider_weight_kg", kg)
             if (bildtext.trim() != caption.trim()) put("caption", bildtext.trim())
+            if (ausrIds.sorted() != startAusr.sorted()) put("ausruestung_ids", kotlinx.serialization.json.buildJsonArray {
+                ausrIds.forEach { add(kotlinx.serialization.json.JsonPrimitive(it)) }
+            })
         }
         busy = true
         scope.launch {
@@ -210,6 +222,11 @@ internal fun SetupBearbeitenDialog(
                     Auswahl(I18n.t("setup.boardTitle"), boardId,
                         listOf<Pair<Int?, String>>(null to inherit) + boards.map { it.id to it.name }) { boardId = it }
                 }
+                AusruestungSessionWahl(
+                    bekannt = ausrListe + su?.ausruestung.orEmpty().filter { a -> ausrListe.none { it.id == a.id } },
+                    eigene = ausrListe, typen = Sportarten.ausruestung(s.sportClass),
+                    gewaehlt = ausrIds, onChange = { ausrIds = it }, onVerwalten = { ausrVerwalten = true },
+                )
                 OutlinedTextField(
                     value = gewicht, onValueChange = { v -> gewicht = v.filter { it.isDigit() }.take(3) },
                     label = { Text(I18n.t("setup.weightTitle")) },
@@ -225,4 +242,9 @@ internal fun SetupBearbeitenDialog(
         confirmButton = { TextButton(onClick = { speichern() }, enabled = !busy) { Text(I18n.t("common.save")) } },
         dismissButton = { TextButton(onClick = onDismiss) { Text(I18n.t("common.cancel")) } },
     )
+    if (ausrVerwalten) AusruestungListeDialog { neu ->
+        ausrVerwalten = false
+        // Geloeschte Eintraege fallen auch aus der Auswahl (der Server hat sie aus den Sessions ausgetragen).
+        if (neu != null) { ausrListe = neu; ausrIds = ausrIds.filter { id -> neu.any { it.id == id } } }
+    }
 }

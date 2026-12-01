@@ -820,6 +820,30 @@ object Api {
         http("DELETE", "/api/boards/$id", null, auth = true); Unit
     }
 
+    // Wing, Kite & mehr (28.11.2026, server api/ausruestung.py): eigene Liste ohne Katalog; `groesse` nur bei Typen mit Einheit.
+    suspend fun ausruestung(): AusruestungDaten = withContext(Dispatchers.IO) {
+        json.decodeFromString(AusruestungDaten.serializer(), http("GET", "/api/ausruestung", null, auth = true))
+    }
+
+    private fun ausruestungKoerper(typ: String, name: String, groesse: Double?) = buildJsonObject {
+        put("typ", typ); put("name", name)
+        if (groesse == null) put("groesse", JsonNull) else put("groesse", groesse)
+    }
+
+    suspend fun ausruestungAnlegen(typ: String, name: String, groesse: Double?): AusruestungEintrag = withContext(Dispatchers.IO) {
+        json.decodeFromString(AusruestungEintrag.serializer(),
+            http("POST", "/api/ausruestung", ausruestungKoerper(typ, name, groesse).toString(), auth = true))
+    }
+
+    suspend fun ausruestungAendern(id: Int, typ: String, name: String, groesse: Double?): AusruestungEintrag = withContext(Dispatchers.IO) {
+        json.decodeFromString(AusruestungEintrag.serializer(),
+            http("PUT", "/api/ausruestung/$id", ausruestungKoerper(typ, name, groesse).toString(), auth = true))
+    }
+
+    suspend fun ausruestungLoeschen(id: Int): Unit = withContext(Dispatchers.IO) {
+        http("DELETE", "/api/ausruestung/$id", null, auth = true); Unit
+    }
+
     suspend fun stabs(): List<StabBrief> = withContext(Dispatchers.IO) {
         json.decodeFromString(ListSerializer(StabBrief.serializer()), http("GET", "/api/stabs", null, auth = true))
     }
