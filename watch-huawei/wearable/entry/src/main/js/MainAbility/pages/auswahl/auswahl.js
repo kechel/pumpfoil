@@ -16,8 +16,10 @@ function holeRecorder() {
 
 export default {
   // eintraege: [{b: Begriff, z: Wert, n: "2/7", a: Aktion}] — eine Swiper-Seite je Eintrag, davor Seite 0 = zurueck.
-  data: { eintraege: [], seite: 1, kroneWerte: ["0", "1", "2", "3", "4", "5", "6", "7", "8"], kroneStand: 4 },
+  data: { eintraege: [], seite: 1, kroneWerte: [], kroneStand: 30 },
   onInit() {
+    var w = []; for (var k = 0; k <= 60; k++) w.push("" + k);   // Krone: 61 Rasten, s. index.js
+    this.kroneWerte = w;
     R = holeRecorder();
     var keys = ["alarm", "thresholds", "autoFoil", "manual", "layoutsShort", "lock", "autoStart", "connect", "connected", "disconnect", "pairHint", "pairNoNet", "on", "off", "auto", "sport"];
     this.tx = {};
@@ -76,9 +78,9 @@ export default {
   kroneFokus() { try { this.$refs.krone.rotation({ focus: true }); } catch (e) { console.error("Pumpfoil Krone: " + e); } },
   onHide() { try { this.$refs.krone.rotation({ focus: false }); } catch (e) { /* ohne */ } },
   krone(e) {
-    var neu = e ? e.newSelected : 4, d = neu - this.kroneStand;
+    var neu = e ? e.newSelected : 30, d = neu - this.kroneStand;
     // Nah am Rand des Pickers zurueck in die Mitte, damit die Krone nie anschlaegt.
-    this.kroneStand = neu <= 1 || neu >= 7 ? 4 : neu;
+    this.kroneStand = neu <= 8 || neu >= 52 ? 30 : neu;
     if (d) this.geheZu(this.seite + (d > 0 ? 1 : -1));
   },
   geheZu(n) {

@@ -10,11 +10,13 @@
            [Aktion] [STOPP] [Datenseiten …] [STOPP] [Aktion]   — Start auf der ersten Datenseite.
          Aktion = Pause/Fortsetzen (2 s halten) + Verwerfen (zweimal tippen); STOPP = 2 s halten,
          im Profil-Modus „press" ein Tipp. Rechts wischen: bereit -> App zu, Aufnahme -> STOPP-Seite. -->
-    <canvas ref="leinwand" class="leinwand" if="{{ ansicht === 'daten' }}"></canvas>
+    <!-- show statt if (AppGallery 01.12.2026: schnelles Hoch/Runter flackerte): die Leinwand bleibt, statt bei jedem
+         Wechsel Daten <-> STOPP/Aktion neu angelegt zu werden. -->
+    <canvas ref="leinwand" class="leinwand" show="{{ ansicht === 'daten' }}"></canvas>
 
     <!-- Bereit: START tippen, wie auf allen Uhren -->
     <div class="bbereit" if="{{ ansicht === 'bereit' }}">
-        <text class="marke">PUMPFOIL 1.0.8</text>
+        <text class="marke">PUMPFOIL 1.0.9</text>
         <div class="kstart" onclick="starten">
             <text class="knopftext">{{ tStart }}</text>
         </div>
@@ -37,7 +39,7 @@
          im Simulator kein touchstart an; longpress ist der Ersatz (s. index.js lang). -->
     <div class="baktion" if="{{ ansicht === 'aktion' }}">
         <text class="zeit">{{ zeit }}</text>
-        <div class="kpause" if="{{ halten }}" ontouchstart="pauseHalten" ontouchend="loslassen" onlongpress="pauseLang">
+        <div class="kpause" if="{{ halten }}" ontouchstart="pauseHalten" ontouchend="loslassen" onlongpress="pauseLang" onclick="pauseTipp">
             <text class="knopftext">{{ tPause }}</text>
         </div>
         <progress class="balken" type="horizontal" percent="{{ balken }}" if="{{ balkenZeigen }}"></progress>
@@ -54,7 +56,7 @@
     <div class="bstopp" if="{{ ansicht === 'stopp' }}">
         <text class="zeit">{{ zeit }}</text>
         <text class="wertbreit">{{ strecke }}</text>
-        <div class="kstopp" if="{{ halten }}" ontouchstart="stoppHalten" ontouchend="loslassen" onlongpress="stoppLang">
+        <div class="kstopp" if="{{ halten }}" ontouchstart="stoppHalten" ontouchend="loslassen" onlongpress="stoppLang" onclick="stoppTipp">
             <text class="knopftext">{{ tStopp }}</text>
         </div>
         <progress class="balken" type="horizontal" percent="{{ balken }}" if="{{ balkenZeigen }}"></progress>

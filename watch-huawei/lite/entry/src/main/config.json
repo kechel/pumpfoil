@@ -3,8 +3,8 @@
     "bundleName": "org.pumpfoil.gt",
     "vendor": "pumpfoil",
     "version": {
-      "code": 1000008,
-      "name": "1.0.8"
+      "code": 1000009,
+      "name": "1.0.9"
     }
   },
   "deviceConfig": {},

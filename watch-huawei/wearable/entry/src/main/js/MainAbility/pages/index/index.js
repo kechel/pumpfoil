@@ -45,10 +45,13 @@ function art(p, gesamt) {
 export default {
   data: {
     ansicht: "bereit", zeit: "0:00", strecke: "0.00 km", info: "", balken: 0, balkenZeigen: false,
-    halten: true, kroneWerte: ["0", "1", "2", "3", "4", "5", "6", "7", "8"], kroneStand: 4, tStart: "", tPause: "", tWeg: "", tStopp: "", tFertig: "", fZeit: "", fStrecke: "", fLaeufe: ""
+    halten: true, kroneWerte: [], kroneStand: 30, tStart: "", tPause: "", tWeg: "", tStopp: "", tFertig: "", fZeit: "", fStrecke: "", fLaeufe: ""
   },
   onInit() {
-    console.info("Pumpfoil Seite onInit");
+    // Krone: 61 Rasten statt 9 (AppGallery 01.12.2026, GT 7/Fit 5: „failure when using the rotating crown") — bei
+    // schnellem Drehen schlug der Picker am Rand an; Mitte 30, zurueck zur Mitte erst nahe am Rand.
+    var w = []; for (var k = 0; k <= 60; k++) w.push("" + k);
+    this.kroneWerte = w;
     R = holeRecorder();
     if (!R) {
       // Ohne Recorder nichts weiter starten, aber SAGEN warum (Infozeile + Log), statt still leer zu bleiben.
@@ -66,9 +69,15 @@ export default {
       R.seitenTexte = { paused: R.seitenTx.paused };
     }
     this.tx = R.seitenTx;
-    this.texte = R.seitenTexte;
     this.tStart = this.tx.start;
     this.tFertig = this.tx.done;
+    // Start (AppGallery 01.12.2026: „delay of more than one second when launching"): onInit legt nur Texte und START
+    // an; Geraeteinfo, Recorder-Start und erste Anzeige erst nach dem ersten Bild.
+    var t0 = this;
+    this.startUhr = setTimeout(function () { t0.weiter2(); }, 30);
+  },
+  weiter2() {
+    this.texte = R.seitenTexte;
     this.dw = 466; this.dh = 466; this.lite = true;
     this.seite = 2; this.zustandVorher = ""; this.haltAktion = ""; this.wegScharf = false; this.mahnVorher = R ? R.mahnung : 0;
     var that0 = this;
@@ -77,7 +86,6 @@ export default {
       that0.lite = d.deviceType !== "wearable";
       // Form fuer die Rand-Grafik: screenShape (rect|circle), sonst aus dem Seitenverhaeltnis
       that0.rund = d.screenShape ? d.screenShape !== "rect" : d.windowWidth === d.windowHeight;
-      console.info("Pumpfoil Geraet " + d.deviceType + " " + d.windowWidth + "x" + d.windowHeight + " lite=" + that0.lite);
     } });
     // Scheitert der Start (z. B. ein Systemmodul fehlt), die Meldung auf die Uhr statt einer schwarzen Seite.
     // Wear Engine 1 s nach dem Aufbau (Jan, 23.11.2026: Start/Seitenwechsel zaeh): zuerst init ohne Wear Engine
@@ -90,14 +98,23 @@ export default {
     this.zeigen();
   },
   onDestroy() {
-    clearInterval(this.takt); clearTimeout(this.weUhr);
+    clearInterval(this.takt); clearTimeout(this.weUhr); clearTimeout(this.startUhr); clearTimeout(this.baldUhr);
     // Zu den Einstellungen: nur die Wear Engine der Seite loesen (init mit null), GPS und Bildschirm laufen weiter —
     // R.ende schaltete sie ab und beim Zurueckkommen wieder an.
     if (R) { if (this.zuAuswahl) R.init(null); else R.ende(); }
   },
   // Fehler beim Anzeigen sichtbar machen (Infozeile + Log), jede Sekunde neu — nie stumm.
   zeigen() {
+    var vorher = this.ansicht;
     try { this.zeigenRoh(); } catch (e) { console.error("Pumpfoil zeigen: " + e); this.info = "zeigen: " + e; }
+    // Anzeige umgebaut: Krone sicherheitshalber neu fokussieren (sonst ging sie nach dem Umschalten evtl. verloren)
+    if (this.ansicht !== vorher) this.kroneFokus();
+  },
+  /** Nach Wischen/Krone (AppGallery 01.12.2026: schnelles Hoch/Runter flackerte, STOP reagierte danach nicht): sofort
+   *  einmal nach 80 ms zeichnen, egal wie viele Gesten bis dahin kamen — statt eine volle Seite je Geste. */
+  zeigenBald() {
+    var t = this;
+    if (!this.baldUhr) this.baldUhr = setTimeout(function () { t.baldUhr = null; t.zeigen(); }, 80);
   },
   zeigenRoh() {
     if (R.takt()) this.seite = 2;   // Lauf begonnen/beendet -> erste Datenseite (wie Zepp)
@@ -112,8 +129,9 @@ export default {
     this.halten = R.konfig.stopMode !== "press";
     var zwei = this.halten ? " · 2 s" : "";
     var pa = this.haltAktion;
-    this.tPause = pa === "pause" || pa === "weiter" ? tx.holding : (pausiert ? tx.resume : tx.pause) + zwei;
-    this.tStopp = pa === "stopp" ? tx.holding : tx.stop + zwei;
+    var sc = this.scharf;
+    this.tPause = pa === "pause" || pa === "weiter" ? tx.holding : (pausiert ? tx.resume : tx.pause) + (sc === "pause" ? "?" : zwei);
+    this.tStopp = pa === "stopp" ? tx.holding : tx.stop + (sc === "stopp" ? "?" : zwei);
     this.tWeg = this.wegScharf ? tx.discard + "?" : tx.discard;
     // Infozeile baut der Recorder (app.js-Buendel — die Seite liegt nah an 48 KB).
     this.info = this.startFehler || (this.sperrHinweis ? tx.lock + " · " + tx.lockHold : R.infoZeile(z, tx));
@@ -178,7 +196,7 @@ export default {
   sperreTakt(modus) {
     if (modus === "bereit") { this.gesperrt = false; this.sperrHinweis = false; return; }
     if (!R.sperreAn() || this.gesperrt) return;
-    if (Date.now() - (this.letzteBedienung || 0) > 10000) { this.gesperrt = true; console.info("Pumpfoil Touch-Sperre"); }
+    if (Date.now() - (this.letzteBedienung || 0) > 10000) this.gesperrt = true;
   },
   /** true = gesperrt, die Bedienung wird geschluckt (und erklaert). */
   sperre() {
@@ -194,7 +212,6 @@ export default {
     if (!this.gesperrt) return;
     this.gesperrt = false; this.sperrHinweis = false; this.letzteBedienung = Date.now();
     try { vibrator.vibrate({ mode: "short" }); } catch (e) { /* ohne Vibrator */ }
-    console.info("Pumpfoil entsperrt");
     this.zeigen();
   },
   seiteTipp() { this.sperre(); },
@@ -208,7 +225,6 @@ export default {
   /** 2 s halten (Pause/Fortsetzen, STOPP). Der Knopf zeigt „Halten …", bis es ausloest. */
   halteStart(aktion) {
     var that = this;
-    console.info("Pumpfoil halten " + aktion);
     clearTimeout(this.haltUhr);
     this.haltAktion = aktion;
     var seit = Date.now();
@@ -219,10 +235,23 @@ export default {
     this.haltUhr = setTimeout(function () { clearInterval(that.haltTakt); that.haltAktion = ""; that.ausfuehren(aktion); }, HALTEN_MS);
   },
   pauseAktion() { return R.modus === "pause" ? "weiter" : "pause"; },
+  /** Tippen auf einen Halte-Knopf (AppGallery 01.12.2026: „clicking STOP has no response"): erster Tipp macht scharf
+   *  („STOPP?"), zweiter binnen 4 s loest aus — wie Verwerfen. Halten (2 s) geht weiter direkt. */
+  halteTipp(art) {
+    // Loslassen nach Halten/longpress schickt evtl. noch ein click: kurz nach einer Aktion nichts scharf machen
+    if (R.modus === "bereit" || Date.now() - (this.aktionZeit || 0) < 800 || this.sperre()) return;
+    if (this.haltAktion) this.loslassen();   // kurzer Tipp: das angefangene Halten abbrechen
+    var that = this;
+    clearTimeout(this.scharfUhr);
+    if (this.scharf === art) { this.scharf = ""; this.ausfuehren(art === "stopp" ? "stopp" : this.pauseAktion()); return; }
+    this.scharf = art;
+    this.scharfUhr = setTimeout(function () { that.scharf = ""; that.zeigen(); }, 4000);
+    this.zeigen();
+  },
+
   pauseHalten() { if (!this.sperre()) this.halteStart(this.pauseAktion()); },
   stoppHalten() { if (!this.sperre()) this.halteStart("stopp"); },
   loslassen() {
-    if (this.haltAktion) console.info("Pumpfoil losgelassen");
     clearTimeout(this.haltUhr); clearInterval(this.haltTakt);
     this.haltAktion = "";
     this.zeigen();
@@ -232,15 +261,14 @@ export default {
   // sonst loest das System-longpress (~1 s) die Aktion aus. Ein Aermelstreifer loest nichts aus.
   lang(aktion) {
     if (this.gesperrt) { this.entsperren(); return; }   // gesperrt: langes Halten heisst entsperren
-    console.info("Pumpfoil longpress " + aktion + (this.haltAktion ? " (Halten laeuft, ignoriert)" : ""));
     if (this.haltAktion) return;
     this.ausfuehren(aktion);
   },
   pauseLang() { this.lang(this.pauseAktion()); },
   stoppLang() { this.lang("stopp"); },
-  // Profil stopMode „press": ein Tipp genuegt (wie die anderen Uhren).
-  pauseTipp() { if (!this.sperre()) this.ausfuehren(this.pauseAktion()); },
-  stoppTipp() { if (!this.sperre()) this.ausfuehren("stopp"); },
+  // Profil stopMode „press": ein Tipp genuegt (wie die anderen Uhren); sonst Tippen = scharf machen (halteTipp).
+  pauseTipp() { if (this.halten) this.halteTipp("pause"); else if (!this.sperre()) this.ausfuehren(this.pauseAktion()); },
+  stoppTipp() { if (this.halten) this.halteTipp("stopp"); else if (!this.sperre()) this.ausfuehren("stopp"); },
   /** Verwerfen wie Zepp: erster Tipp macht scharf („Verwerfen?"), zweiter binnen 4 s verwirft. */
   verwerfenTipp() {
     if (this.sperre()) return;
@@ -254,7 +282,7 @@ export default {
   ausfuehren(aktion) {
     // Rumpeln darf die Aktion nie verhindern (im Simulator/auf manchen Uhren evtl. ohne Vibrator).
     try { vibrator.vibrate({ mode: "short" }); } catch (e) { console.error("Pumpfoil vibrate: " + e); }
-    console.info("Pumpfoil Aktion " + aktion);
+    this.aktionZeit = Date.now(); this.scharf = "";
     try { R[aktion](); } catch (e) { console.error("Pumpfoil " + aktion + ": " + e); this.startFehler = aktion + ": " + e; }
     if (aktion === "stopp") this.zeigeFertig = true;   // Verwerfen: keine Zusammenfassung (wie Zepp/Wear)
     this.zeigen();
@@ -264,13 +292,19 @@ export default {
   kroneFokus() { try { this.$refs.krone.rotation({ focus: true }); } catch (e) { console.error("Pumpfoil Krone: " + e); } },
   onHide() { try { this.$refs.krone.rotation({ focus: false }); } catch (e) { /* ohne */ } },
   krone(e) {
-    var neu = e ? e.newSelected : 4, d = neu - this.kroneStand;
-    this.kroneStand = neu <= 1 || neu >= 7 ? 4 : neu;   // nie an den Rand des Pickers
-    if (d) this.wischen({ direction: d > 0 ? "up" : "down" });
+    var neu = e ? e.newSelected : 30, d = neu - this.kroneStand;
+    this.kroneStand = neu <= 8 || neu >= 52 ? 30 : neu;   // nie an den Rand des Pickers
+    if (!d) return;
+    // Mehrere Rasten in einem Ereignis (schnell gedreht) zaehlen auch mehrfach, hoechstens 3 Seiten
+    var n = Math.min(3, d > 0 ? d : -d);
+    if (R.modus === "bereit") { this.wischen({ direction: d > 0 ? "up" : "down" }); return; }
+    // Die Krone ist kein Touch: die Touch-Sperre (Wasser) gilt fuer sie nicht
+    this.letzteBedienung = Date.now();
+    this.seite += d > 0 ? n : -n;
+    this.zeigenBald();
   },
   wischen(e) {
     var d = e && e.direction;
-    console.info("Pumpfoil wischen " + d);
     if (R.modus === "bereit") {
       // Nach rechts wischen beendet die App (AppGallery verlangt das) — nur ausserhalb einer Aufnahme.
       // Steht die Zusammenfassung, schliesst es erst diese. Hoch = Einstellungen (wie Zepp-Seite 4/4).
@@ -284,6 +318,6 @@ export default {
     else if (d === "down") this.seite--;
     else if (d === "right") this.seite = 1;
     else return;
-    this.zeigen();
+    this.zeigenBald();
   }
 };

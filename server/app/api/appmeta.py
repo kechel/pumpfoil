@@ -904,12 +904,12 @@ BEKANNTE_PROBLEME: list[dict] = []
 
 
 ABGELEHNT: list[dict] = [
-    {"name": "Huawei Watch GT / Fit / D", "version": "1.0.7",
-     # AppGallery, Pruefbericht 2026-11-26 (Regel 3.1, GT 6 + Fit 5): Krone „not adapted" (1-px-picker-view, auf der
-     # Einstellungsseite fehlte zudem der ref), Wischen verzoegert (Gleiten zeichnete 7 Seiten je Wisch), kleines Icon in
-     # Berechtigungen/Widgets (icon_small 41 px), Testvideo der Handy-Kopplung verlangt. 1.0.6 war am 23.11. abgelehnt.
-     "abgelehnt": "2026-11-26",
-     "grund": "the review asked for better crown support, quicker swiping and a larger icon; "
+    {"name": "Huawei Watch GT / Fit / D", "version": "1.0.8",
+     # AppGallery, Pruefbericht 2026-12-01 (Regel 3.1, GT 7 + Fit 5): Krone setzt manchmal aus, Start > 1 s, schnelles
+     # Hoch/Runter waehrend GPS-Suche flackert und STOP reagiert nicht auf Tippen, Testvideo der Handy-Kopplung verlangt.
+     # 1.0.7 war am 26.11., 1.0.6 am 23.11. abgelehnt. Fixes in 1.0.9 (NAECHSTES).
+     "abgelehnt": "2026-12-01",
+     "grund": "the review found the crown and fast swiping unreliable and asked for a quicker start; "
               "fixed for the next version"},
     # Huawei Watch 5 1.0.3 (abgelehnt 02.11.: Krone falsch herum, Rechtswischen) am 04.11. FREIGEGEBEN -> raus.
     {"name": "Android phone + Wear OS", "version": "1.1.40 / 1.2.40",
@@ -986,13 +986,6 @@ ABGELEHNT: list[dict] = [
 # Changelog-Tabelle (`changelog_items`) uebernommen, mit `versionen = {"garmin": "1.0.86"}` —
 # genau der Weg, den der Kommentar unter `items` beschreibt.
 IN_REVIEW: list[dict] = [
-    {"name": "Huawei Watch GT / Fit / D", "version": "1.0.8",
-     # Pumpfoil GT (Lite) 1.0.8 (1000008), Paket hochgeladen 26.11.2026 14:26:45 (AppGallery-Zeit), am 26.11. ~15:35
-     # regulaer eingereicht (Jans Meldung, „Under pre-review"); Open Testing fuer Fahrer A vorher nicht gefunden, entfiel. (Fall 2026-11-26-b)
-     "eingereicht": "2026-11-26",
-     "items": [
-         "New: HUAWEI WATCH GT, Fit and D record pump foiling sessions and upload them through the Pumpfoil app for Android.",
-     ]},
     {"name": "Android phone + Wear OS", "version": "1.1.50 / 1.2.50",
      # Codes 65 / 1061, am 26.11.2026 14:00 gemeldet eingereicht (Play: Vorabpruefungen laufen, dann Pruefung).
      "eingereicht": "2026-11-26",
@@ -1188,6 +1181,11 @@ NAECHSTES: list[dict] = [
          "Surf foil (wave) sessions show the waves inside each run, with wave speed, waves in a row, time on the wave, pumping back out, turns, and new records.",
          "The session map has a “Wave / pumping” coloring and marks bottom turns and cutbacks on the track.",
          "Waves, turns and tacks/jibes on the session map can each be switched on or off, and the pumps switch only appears when pumps were detected.",
+     ]},
+    # Pumpfoil GT 1.0.8 am 01.12. ABGELEHNT -> ABGELEHNT; Punkt wandert mit 1.0.9 hierher (Fixes gebaut 01.12.).
+    {"name": "Huawei Watch GT / Fit / D", "version": "1.0.9",
+     "items": [
+         "New: HUAWEI WATCH GT, Fit and D record pump foiling sessions and upload them through the Pumpfoil app for Android.",
      ]},
     # Pumpfoil GT 1.0.8 am 26.11. eingereicht -> IN_REVIEW.
     # Pumpfoil GT 1.0.7 am 23.11. eingereicht -> IN_REVIEW.
