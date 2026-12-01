@@ -79,6 +79,9 @@ export function TempoBereich() {
           <option value="">{t("tempo.allSpots")}</option>
           {d?.spots.map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}
         </select>
+      </div>
+      {/* Vergleich in eigener Zeile, getrennt von den eigenen Filtern (Jan 01.12.2026) */}
+      <div className="flex flex-wrap items-center gap-2">
         <label className="flex items-center gap-2 text-sm text-slate-300">
           {t("tempo.compare")}
           <select className={SEL} value={vgl} onChange={(e) => setVgl(e.target.value)}>
