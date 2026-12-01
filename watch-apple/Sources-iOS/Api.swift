@@ -71,7 +71,7 @@ enum Api {
         req.timeoutInterval = 60
         req.setValue("multipart/form-data; boundary=\(boundary)", forHTTPHeaderField: "Content-Type")
         if let t = token { req.setValue("Bearer \(t)", forHTTPHeaderField: "Authorization") }
-        let (respData, resp) = try await URLSession.shared.upload(for: req, from: body)
+        let (respData, resp) = try await Lesekopie.hochladen(for: req, from: body)
         let code = (resp as? HTTPURLResponse)?.statusCode ?? -1
         guard (200..<300).contains(code) else { throw ApiError.http(code, String(data: respData, encoding: .utf8) ?? "") }
     }
@@ -394,7 +394,7 @@ enum Api {
         guard let url = URL(string: baseURL + "/api/sessions/\(sessionId)/photos/\(photoId)") else { throw ApiError.badURL }
         var req = URLRequest(url: url); req.httpMethod = "DELETE"
         if let t = token { req.setValue("Bearer \(t)", forHTTPHeaderField: "Authorization") }
-        let (_, resp) = try await URLSession.shared.data(for: req)
+        let (_, resp) = try await Lesekopie.daten(for: req)
         guard (200..<300).contains((resp as? HTTPURLResponse)?.statusCode ?? -1) else { throw ApiError.http(-1, "") }
     }
 
@@ -419,7 +419,7 @@ enum Api {
         guard let url = URL(string: baseURL + "/api/sessions/\(sessionId)/videos/\(videoId)") else { throw ApiError.badURL }
         var req = URLRequest(url: url); req.httpMethod = "DELETE"
         if let t = token { req.setValue("Bearer \(t)", forHTTPHeaderField: "Authorization") }
-        let (_, resp) = try await URLSession.shared.data(for: req)
+        let (_, resp) = try await Lesekopie.daten(for: req)
         guard (200..<300).contains((resp as? HTTPURLResponse)?.statusCode ?? -1) else { throw ApiError.http(-1, "") }
     }
 
@@ -438,7 +438,7 @@ enum Api {
         req.timeoutInterval = 60
         req.setValue("multipart/form-data; boundary=\(boundary)", forHTTPHeaderField: "Content-Type")
         if let t = token { req.setValue("Bearer \(t)", forHTTPHeaderField: "Authorization") }
-        let (respData, resp) = try await URLSession.shared.upload(for: req, from: body)
+        let (respData, resp) = try await Lesekopie.hochladen(for: req, from: body)
         let code = (resp as? HTTPURLResponse)?.statusCode ?? -1
         guard (200..<300).contains(code) else { throw ApiError.http(code, String(data: respData, encoding: .utf8) ?? "") }
     }
@@ -478,7 +478,7 @@ enum Api {
         req.timeoutInterval = 300
         req.setValue("multipart/form-data; boundary=\(boundary)", forHTTPHeaderField: "Content-Type")
         if let t = token { req.setValue("Bearer \(t)", forHTTPHeaderField: "Authorization") }
-        let (respData, resp) = try await URLSession.shared.upload(for: req, from: body)
+        let (respData, resp) = try await Lesekopie.hochladen(for: req, from: body)
         let code = (resp as? HTTPURLResponse)?.statusCode ?? -1
         guard (200..<300).contains(code) else { throw ApiError.http(code, String(data: respData, encoding: .utf8) ?? "") }
         return try JSONDecoder().decode(FitUpload.self, from: respData)
@@ -498,7 +498,7 @@ enum Api {
         req.timeoutInterval = 60
         req.setValue("multipart/form-data; boundary=\(boundary)", forHTTPHeaderField: "Content-Type")
         if let t = token { req.setValue("Bearer \(t)", forHTTPHeaderField: "Authorization") }
-        let (respData, resp) = try await URLSession.shared.upload(for: req, from: body)
+        let (respData, resp) = try await Lesekopie.hochladen(for: req, from: body)
         let code = (resp as? HTTPURLResponse)?.statusCode ?? -1
         guard (200..<300).contains(code) else { throw ApiError.http(code, String(data: respData, encoding: .utf8) ?? "") }
     }
@@ -787,7 +787,7 @@ enum Api {
         var req = URLRequest(url: url)
         req.httpMethod = "DELETE"
         if let t = token { req.setValue("Bearer \(t)", forHTTPHeaderField: "Authorization") }
-        let (_, resp) = try await URLSession.shared.data(for: req)
+        let (_, resp) = try await Lesekopie.daten(for: req)
         let code = (resp as? HTTPURLResponse)?.statusCode ?? -1
         guard (200..<300).contains(code) else { throw ApiError.http(code, "") }
     }
@@ -1003,7 +1003,7 @@ enum Api {
         req.timeoutInterval = 60
         req.setValue("multipart/form-data; boundary=\(boundary)", forHTTPHeaderField: "Content-Type")
         if let t = token { req.setValue("Bearer \(t)", forHTTPHeaderField: "Authorization") }
-        let (respData, resp) = try await URLSession.shared.upload(for: req, from: body)
+        let (respData, resp) = try await Lesekopie.hochladen(for: req, from: body)
         let code = (resp as? HTTPURLResponse)?.statusCode ?? -1
         guard (200..<300).contains(code) else { throw ApiError.http(code, String(data: respData, encoding: .utf8) ?? "") }
     }
@@ -1022,7 +1022,7 @@ enum Api {
         var req = URLRequest(url: url)
         req.httpMethod = "DELETE"
         if let t = token { req.setValue("Bearer \(t)", forHTTPHeaderField: "Authorization") }
-        let (_, resp) = try await URLSession.shared.data(for: req)
+        let (_, resp) = try await Lesekopie.daten(for: req)
         guard (200..<300).contains((resp as? HTTPURLResponse)?.statusCode ?? -1) else { throw ApiError.http(-1, "") }
     }
 
@@ -1034,7 +1034,7 @@ enum Api {
         req.setValue("application/json", forHTTPHeaderField: "Content-Type")
         let body: [String: Any] = ["trim_start_ms": startMs ?? NSNull(), "trim_end_ms": endMs ?? NSNull()]
         req.httpBody = try JSONSerialization.data(withJSONObject: body)
-        let (_, resp) = try await URLSession.shared.data(for: req)
+        let (_, resp) = try await Lesekopie.daten(for: req)
         guard (200..<300).contains((resp as? HTTPURLResponse)?.statusCode ?? -1) else { throw ApiError.http(-1, "") }
     }
 
@@ -1076,7 +1076,7 @@ enum Api {
         req.setValue("application/json", forHTTPHeaderField: "Content-Type")
         let foilValue: Any = foilId.map { $0 as Any } ?? NSNull()   // nil -> JSON null (Standard-Foil)
         req.httpBody = try JSONSerialization.data(withJSONObject: ["foil_id": foilValue])
-        let (_, resp) = try await URLSession.shared.data(for: req)
+        let (_, resp) = try await Lesekopie.daten(for: req)
         guard (200..<300).contains((resp as? HTTPURLResponse)?.statusCode ?? -1) else { throw ApiError.http(-1, "") }
     }
 
@@ -1087,7 +1087,7 @@ enum Api {
         if let t = token { req.setValue("Bearer \(t)", forHTTPHeaderField: "Authorization") }
         req.setValue("application/json", forHTTPHeaderField: "Content-Type")
         req.httpBody = try JSONSerialization.data(withJSONObject: ["caption": caption])
-        let (_, resp) = try await URLSession.shared.data(for: req)
+        let (_, resp) = try await Lesekopie.daten(for: req)
         let code = (resp as? HTTPURLResponse)?.statusCode ?? -1
         guard (200..<300).contains(code) else { throw ApiError.http(code, "") }
     }
@@ -1224,7 +1224,7 @@ enum Api {
         req.timeoutInterval = 60
         req.setValue("multipart/form-data; boundary=\(boundary)", forHTTPHeaderField: "Content-Type")
         if let t = token { req.setValue("Bearer \(t)", forHTTPHeaderField: "Authorization") }
-        let (respData, resp) = try await URLSession.shared.upload(for: req, from: body)
+        let (respData, resp) = try await Lesekopie.hochladen(for: req, from: body)
         let code = (resp as? HTTPURLResponse)?.statusCode ?? -1
         guard (200..<300).contains(code) else { throw ApiError.http(code, String(data: respData, encoding: .utf8) ?? "") }
         return try JSONDecoder().decode(ChatPhoto.self, from: respData)
@@ -1349,7 +1349,7 @@ enum Api {
         var req = URLRequest(url: url)
         req.httpMethod = "DELETE"
         if let t = token { req.setValue("Bearer \(t)", forHTTPHeaderField: "Authorization") }
-        let (_, resp) = try await URLSession.shared.data(for: req)
+        let (_, resp) = try await Lesekopie.daten(for: req)
         guard (200..<300).contains((resp as? HTTPURLResponse)?.statusCode ?? -1) else { throw ApiError.http(-1, "") }
     }
     static func chatBlocks() async throws -> [DmUser] {
@@ -1415,7 +1415,7 @@ enum Api {
         guard let url = comps.url else { throw ApiError.badURL }
         var req = URLRequest(url: url)
         if let t = token { req.setValue("Bearer \(t)", forHTTPHeaderField: "Authorization") }
-        let (data, resp) = try await URLSession.shared.data(for: req)
+        let (data, resp) = try await Lesekopie.daten(for: req)
         let http = resp as? HTTPURLResponse
         let code = http?.statusCode ?? -1
         guard (200..<300).contains(code) else { throw ApiError.http(code, "") }
@@ -1440,7 +1440,7 @@ enum Api {
         guard let url = comps.url else { throw ApiError.badURL }
         var req = URLRequest(url: url)
         if let t = token { req.setValue("Bearer \(t)", forHTTPHeaderField: "Authorization") }
-        let (data, resp) = try await URLSession.shared.data(for: req)
+        let (data, resp) = try await Lesekopie.daten(for: req)
         let code = (resp as? HTTPURLResponse)?.statusCode ?? -1
         guard (200..<300).contains(code) else { throw ApiError.http(code, "") }
         return data
@@ -1458,7 +1458,7 @@ enum Api {
         var req = URLRequest(url: url)
         req.timeoutInterval = 180        // grosser Export darf dauern
         if let t = token { req.setValue("Bearer \(t)", forHTTPHeaderField: "Authorization") }
-        let (temp, resp) = try await URLSession.shared.download(for: req)
+        let (temp, resp) = try await Lesekopie.laden(for: req)
         let code = (resp as? HTTPURLResponse)?.statusCode ?? -1
         guard (200..<300).contains(code) else { throw ApiError.http(code, "") }
         // Die Temp-Datei von URLSession heisst CFNetworkDownload_xyz.tmp — umbenennen, damit im
@@ -1474,7 +1474,7 @@ enum Api {
         var req = URLRequest(url: url)
         req.timeoutInterval = 60
         if let t = token { req.setValue("Bearer \(t)", forHTTPHeaderField: "Authorization") }
-        let (data, resp) = try await URLSession.shared.data(for: req)
+        let (data, resp) = try await Lesekopie.daten(for: req)
         let code = (resp as? HTTPURLResponse)?.statusCode ?? -1
         guard (200..<300).contains(code) else { throw ApiError.http(code, "") }
         return data
@@ -1559,7 +1559,7 @@ enum Api {
         guard let url = URL(string: baseURL + "/api/integrations/\(provider)") else { throw ApiError.badURL }
         var req = URLRequest(url: url); req.httpMethod = "DELETE"
         if let t = token { req.setValue("Bearer \(t)", forHTTPHeaderField: "Authorization") }
-        let (_, resp) = try await URLSession.shared.data(for: req)
+        let (_, resp) = try await Lesekopie.daten(for: req)
         guard (200..<300).contains((resp as? HTTPURLResponse)?.statusCode ?? -1) else { throw ApiError.http(-1, "") }
     }
 
@@ -1620,7 +1620,7 @@ enum Api {
         var req = URLRequest(url: url)
         req.httpMethod = "DELETE"
         if let t = token { req.setValue("Bearer \(t)", forHTTPHeaderField: "Authorization") }
-        let (_, resp) = try await URLSession.shared.data(for: req)
+        let (_, resp) = try await Lesekopie.daten(for: req)
         guard (200..<300).contains((resp as? HTTPURLResponse)?.statusCode ?? -1) else { throw ApiError.http(-1, "") }
     }
 
@@ -1672,7 +1672,7 @@ enum Api {
         if let t = token { req.setValue("Bearer \(t)", forHTTPHeaderField: "Authorization") }
         req.setValue("application/json", forHTTPHeaderField: "Content-Type")
         req.httpBody = try JSONSerialization.data(withJSONObject: patch)
-        let (_, resp) = try await URLSession.shared.data(for: req)
+        let (_, resp) = try await Lesekopie.daten(for: req)
         let code = (resp as? HTTPURLResponse)?.statusCode ?? -1
         guard (200..<300).contains(code) else { throw ApiError.http(code, "") }
     }
@@ -1683,7 +1683,7 @@ enum Api {
         var req = URLRequest(url: url)
         req.timeoutInterval = 20
         if let t = token { req.setValue("Bearer \(t)", forHTTPHeaderField: "Authorization") }
-        let (data, resp) = try await URLSession.shared.data(for: req)
+        let (data, resp) = try await Lesekopie.daten(for: req)
         let code = (resp as? HTTPURLResponse)?.statusCode ?? -1
         guard (200..<300).contains(code) else { throw ApiError.http(code, "") }
         return (try? JSONSerialization.jsonObject(with: data) as? [String: Any]) ?? [:]
@@ -1698,7 +1698,7 @@ enum Api {
         req.setValue("application/json", forHTTPHeaderField: "Content-Type")
         let body: [String: Any] = ["antworten": antworten, "kommentar": kommentar]
         req.httpBody = try JSONSerialization.data(withJSONObject: body)
-        let (_, resp) = try await URLSession.shared.data(for: req)
+        let (_, resp) = try await Lesekopie.daten(for: req)
         let code = (resp as? HTTPURLResponse)?.statusCode ?? -1
         guard (200..<300).contains(code) else { throw ApiError.http(code, "") }
     }
@@ -1709,7 +1709,7 @@ enum Api {
         var req = URLRequest(url: url)
         req.timeoutInterval = 20
         if let t = token { req.setValue("Bearer \(t)", forHTTPHeaderField: "Authorization") }
-        let (data, resp) = try await URLSession.shared.data(for: req)
+        let (data, resp) = try await Lesekopie.daten(for: req)
         let code = (resp as? HTTPURLResponse)?.statusCode ?? -1
         guard (200..<300).contains(code) else { throw ApiError.http(code, "") }
         return (try? JSONSerialization.jsonObject(with: data) as? [String: Any]) ?? [:]
@@ -1807,7 +1807,7 @@ enum Api {
             req.setValue("application/json", forHTTPHeaderField: "Content-Type")
             req.httpBody = try JSONSerialization.data(withJSONObject: body)
         }
-        let (_, resp) = try await URLSession.shared.data(for: req)
+        let (_, resp) = try await Lesekopie.daten(for: req)
         let code = (resp as? HTTPURLResponse)?.statusCode ?? -1
         guard (200..<300).contains(code) else { throw ApiError.http(code, "") }
     }
@@ -1830,7 +1830,7 @@ enum Api {
             req.setValue("application/json", forHTTPHeaderField: "Content-Type")
             req.httpBody = try JSONSerialization.data(withJSONObject: body)
         }
-        let (data, resp) = try await URLSession.shared.data(for: req)
+        let (data, resp) = try await Lesekopie.daten(for: req)
         let http = resp as? HTTPURLResponse
         // Sliding-Refresh: bei knapper Restlaufzeit schickt der Server ein frisches Token mit.
         if let rt = http?.value(forHTTPHeaderField: "X-Refresh-Token"), !rt.isEmpty { token = rt }
@@ -1854,7 +1854,11 @@ enum ApiError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .badURL: return Loc.t("err.badUrl", Api.uiLang)
-        case .http(let code, _):
+        case .http(let code, let body):
+            // Lesende Kopie: gesperrter Schreibversuch (503 nur_lesen) ist kein Fehler, nur ein Hinweis.
+            if code == 503 && (Lesekopie.imKopieModus || body.contains("nur_lesen")) {
+                return Loc.t("nurlesen.gesperrt", Api.uiLang).replacingOccurrences(of: "{host}", with: Lesekopie.hauptHost)
+            }
             return code == 401
                 ? Loc.t("login.badCreds", Api.uiLang)
                 : Loc.t("err.server", Api.uiLang).replacingOccurrences(of: "{code}", with: "\(code)")

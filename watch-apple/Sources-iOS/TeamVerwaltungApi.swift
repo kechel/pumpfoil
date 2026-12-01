@@ -81,7 +81,7 @@ extension Api {
             req.setValue("application/json", forHTTPHeaderField: "Content-Type")
             req.httpBody = try JSONSerialization.data(withJSONObject: json)
         }
-        let (data, resp) = try await URLSession.shared.data(for: req)
+        let (data, resp) = try await Lesekopie.daten(for: req)
         let code = (resp as? HTTPURLResponse)?.statusCode ?? -1
         guard (200..<300).contains(code) else { throw ApiError.http(code, String(data: data, encoding: .utf8) ?? "") }
         return try JSONDecoder().decode(T.self, from: data)
@@ -103,7 +103,7 @@ extension Api {
         req.setValue("multipart/form-data; boundary=\(boundary)", forHTTPHeaderField: "Content-Type")
         req.setValue(clientId, forHTTPHeaderField: "X-Pumpfoil-Client")
         if let t = token { req.setValue("Bearer \(t)", forHTTPHeaderField: "Authorization") }
-        let (respData, resp) = try await URLSession.shared.upload(for: req, from: body)
+        let (respData, resp) = try await Lesekopie.hochladen(for: req, from: body)
         let code = (resp as? HTTPURLResponse)?.statusCode ?? -1
         guard (200..<300).contains(code) else { throw ApiError.http(code, String(data: respData, encoding: .utf8) ?? "") }
         return try JSONDecoder().decode(T.self, from: respData)

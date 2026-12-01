@@ -3403,6 +3403,10 @@ const pl: Record<string, string> = {
   "tempo.showTable": "Tabela",
   "tempo.hideTable": "Ukryj tabelę",
   "tempo.aria": "Rozkład prędkości, 80% czasu między {p10} a {p90} km/h, mediana {p50} km/h",
+  // Lesende Kopie (docs/ERSATZ-SERVER.md)
+  "kopie.leiste": "{host} jest teraz niedostępny. Widzisz kopię (stan sprzed {min} min). Nagrania nadal się przesyłają; polubienia, komentarze i ustawienia znów zadziałają, gdy tylko {host} wróci.",
+  "kopie.nurLesen": "Teraz tylko do odczytu — zadziała znowu, gdy tylko {host} wróci.",
+  "kopie.login": "Logowanie przez Google, Facebook lub Apple teraz nie działa — zaloguj się e-mailem i hasłem.",
 };
 
 export default pl;

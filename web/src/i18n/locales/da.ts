@@ -3844,6 +3844,10 @@ const da: Record<string, string> = {
   "media.l.distance": "Distance",
   "media.l.time": "Tid",
   "media.l.carves": "Carves",
+  // Lesende Kopie (docs/ERSATZ-SERVER.md)
+  "kopie.leiste": "{host} kan ikke nås lige nu. Du ser en kopi (status fra for {min} min siden). Optagelser bliver stadig uploadet; likes, kommentarer og indstillinger virker igen, så snart {host} er tilbage.",
+  "kopie.nurLesen": "Kun læsning lige nu — det virker igen, så snart {host} er tilbage.",
+  "kopie.login": "Login med Google, Facebook eller Apple virker ikke lige nu — log ind med e-mail og adgangskode.",
 };
 
 export default da;

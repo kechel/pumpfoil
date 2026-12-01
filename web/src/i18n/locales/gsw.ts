@@ -3692,6 +3692,10 @@ const gsw: Record<string, string> = {
   "media.l.distance": "Strecki",
   "media.l.time": "Zyt",
   "media.l.carves": "Carves",
+  // Lesende Kopie (docs/ERSATZ-SERVER.md)
+  "kopie.leiste": "{host} isch grad nöd erreichbar. Du gsehsch e Kopie (Stand vor {min} Min.). Ufnahme wärded wiiter uffeglade; Like, Kommentiere und Iistellige gönd wieder, sobald {host} zrugg isch.",
+  "kopie.nurLesen": "Grad nume läse — das gaht wieder, sobald {host} zrugg isch.",
+  "kopie.login": "Aamälde mit Google, Facebook oder Apple gaht grad nöd — bitte mit E-Mail und Passwort.",
 };
 
 export default gsw

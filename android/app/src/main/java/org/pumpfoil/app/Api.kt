@@ -52,6 +52,7 @@ object Api {
     fun load(ctx: Context) {
         appContext = ctx.applicationContext
         token = prefs(ctx).getString("token", null)
+        LesendeKopie.laden(ctx)   // Liste lesender Kopien (gemerkt + frisch), docs/ERSATZ-SERVER.md
     }
     fun saveToken(ctx: Context, t: String) {
         token = t
@@ -70,8 +71,34 @@ object Api {
     private fun prefs(ctx: Context) =
         ctx.getSharedPreferences("pumpfoil", Context.MODE_PRIVATE)
 
+    // Auf der lesenden Kopie kommen auch Bilder/Medien von dort (LesendeKopie.kt); sonst unveraendert.
     fun mediaUrl(path: String?): String? =
-        if (path.isNullOrEmpty()) null else if (path.startsWith("http")) path else BASE + path
+        if (path.isNullOrEmpty()) null else if (path.startsWith("http")) LesendeKopie.lesbar(path) else LesendeKopie.basis() + path
+
+    /** Verbindung fuer einen Aufruf der App-Oberflaeche: Hauptserver oder — umgeschaltet — die lesende Kopie. */
+    private fun verbindung(path: String): HttpURLConnection =
+        URL(LesendeKopie.basis() + path).openConnection() as HttpURLConnection
+
+    // Automatische Schreibaufrufe (gelesen markieren, Push-Abo, Uhr-Token) und die Anbieterliste der Anmeldeseite:
+    // auf der Kopie ohne Hinweis scheitern — der Hinweis gilt nur fuer das, was der Mensch selbst angestossen hat.
+    private val LEISE = listOf("/api/chat/read", "/api/chat/subscribe", "/api/devices/mint", "/api/auth/oauth/")
+
+    /**
+     * Statuscode lesen und der Umschaltung melden (LesendeKopie): Netzfehler/5xx beim Hauptserver zaehlen, die
+     * Kopfzeile `X-Nur-Lesen` steuert die Leiste. Ein gesperrter Schreibversuch auf der Kopie (503 + `X-Nur-Lesen`)
+     * wird zu einem kurzen Hinweis und einem ApiFehler mit eben diesem Text statt „Serverfehler (503)".
+     */
+    private fun antwort(conn: HttpURLConnection): Int {
+        val code = try { conn.responseCode } catch (e: java.io.IOException) { LesendeKopie.netzfehler(conn.url); throw e }
+        LesendeKopie.antwort(conn, code)
+        if (code == 503 && conn.getHeaderField("X-Nur-Lesen") != null) {
+            val u = conn.url.toString()
+            val text = if (LEISE.any { it in u }) I18n.t("nurlesen.gesperrt").replace("{host}", LesendeKopie.host())
+                       else LesendeKopie.hinweisGesperrt()
+            throw ApiFehler(503, null, text)
+        }
+        return code
+    }
 
     suspend fun login(email: String, password: String): String = withContext(Dispatchers.IO) {
         val body = buildJsonObject { put("email", email); put("password", password) }.toString()
@@ -107,7 +134,7 @@ object Api {
     suspend fun feedbackAttachment(feedbackId: Int, bytes: ByteArray, filename: String, mime: String): Unit =
         withContext(Dispatchers.IO) {
             val boundary = "----pumpfoil${System.nanoTime()}"
-            val conn = (URL(BASE + "/api/feedback/$feedbackId/attachment").openConnection() as HttpURLConnection).apply {
+            val conn = verbindung("/api/feedback/$feedbackId/attachment").apply {
                 requestMethod = "POST"
                 doOutput = true
                 setRequestProperty("Content-Type", "multipart/form-data; boundary=$boundary")
@@ -120,7 +147,7 @@ object Api {
                 out.write(bytes)
                 out.write("\r\n--$boundary--\r\n".toByteArray())
             }
-            val code = conn.responseCode
+            val code = antwort(conn)
             if (code !in 200..299) {
                 val err = conn.errorStream?.bufferedReader()?.readText() ?: ""
                 throw RuntimeException(I18n.t("err.attachFailed").replace("{code}", code.toString()) + ": $err")
@@ -191,7 +218,7 @@ object Api {
     // byte allocation`. Eine App darf an einer Nutzeraktion nicht sterben; hier wandern die
     // Bytes deshalb in 64-KB-Haeppchen direkt auf die Platte.
     suspend fun exportMyDataToFile(ziel: java.io.File): Unit = withContext(Dispatchers.IO) {
-        val conn = (URL(BASE + "/api/auth/me/export").openConnection() as HttpURLConnection).apply {
+        val conn = verbindung("/api/auth/me/export").apply {
             requestMethod = "GET"
             connectTimeout = 15000
             readTimeout = 120000        // grosser Export darf dauern
@@ -199,7 +226,7 @@ object Api {
             setRequestProperty("Accept-Encoding", "gzip")   // spart Funk; unten wieder auspacken
             token?.let { setRequestProperty("Authorization", "Bearer $it") }
         }
-        val code = conn.responseCode
+        val code = antwort(conn)
         if (code == 401) {
             appContext?.let { logout(it) }
             onUnauthorized?.invoke()
@@ -309,7 +336,7 @@ object Api {
      *  geaendert hat — der Server antwortet dann 304 ohne Inhalt (Rueckgabe `null to etag`). Der ETag
      *  deckt auch aufgeloestes Foil/Setup ab (Profil-Standards wie das Gewicht), `data_version` nicht. */
     suspend fun sessionPruefen(id: Int, etag: String?): Pair<SessionDetail?, String?> = withContext(Dispatchers.IO) {
-        val conn = (URL("$BASE/api/sessions/$id").openConnection() as HttpURLConnection).apply {
+        val conn = verbindung("/api/sessions/$id").apply {
             requestMethod = "GET"; connectTimeout = 15000; readTimeout = 30000
             useCaches = false
             setRequestProperty("X-Pumpfoil-Client", CLIENT_ID)
@@ -317,7 +344,7 @@ object Api {
             if (!OnlineStatus.vordergrund) setRequestProperty("X-Foil-Sichtbar", "0")
             if (!etag.isNullOrBlank()) setRequestProperty("If-None-Match", etag)
         }
-        val code = conn.responseCode
+        val code = antwort(conn)
         if (code == 304) return@withContext null to etag
         if (code !in 200..299) {
             conn.disconnect()
@@ -439,7 +466,7 @@ object Api {
     suspend fun uploadSessionPhoto(id: Int, bytes: ByteArray, filename: String = "photo.jpg", mime: String = "image/jpeg"): Unit =
         withContext(Dispatchers.IO) {
             val boundary = "----pumpfoil${System.nanoTime()}"
-            val conn = (URL(BASE + "/api/sessions/$id/photos").openConnection() as HttpURLConnection).apply {
+            val conn = verbindung("/api/sessions/$id/photos").apply {
                 requestMethod = "POST"
                 doOutput = true
                 setRequestProperty("Content-Type", "multipart/form-data; boundary=$boundary")
@@ -452,7 +479,7 @@ object Api {
                 out.write(bytes)
                 out.write("\r\n--$boundary--\r\n".toByteArray())
             }
-            val code = conn.responseCode
+            val code = antwort(conn)
             if (code !in 200..299) {
                 val err = conn.errorStream?.bufferedReader()?.readText() ?: ""
                 throw RuntimeException(I18n.t("err.uploadFailed").replace("{code}", code.toString()) + ": $err")
@@ -476,7 +503,7 @@ object Api {
         withContext(Dispatchers.IO) {
             val boundary = "----pumpfoil${System.nanoTime()}"
             val qs = listOfNotNull(if (rueckfrage) "rueckfrage=1" else null, ersetzen?.let { "ersetzen=$it" }).joinToString("&")
-            val conn = (URL(BASE + "/api/sessions/upload-fit" + (if (qs.isNotEmpty()) "?$qs" else "")).openConnection() as HttpURLConnection).apply {
+            val conn = verbindung("/api/sessions/upload-fit" + (if (qs.isNotEmpty()) "?$qs" else "")).apply {
                 requestMethod = "POST"
                 doOutput = true
                 setRequestProperty("Content-Type", "multipart/form-data; boundary=$boundary")
@@ -489,7 +516,7 @@ object Api {
                 out.write(bytes)
                 out.write("\r\n--$boundary--\r\n".toByteArray())
             }
-            val code = conn.responseCode
+            val code = antwort(conn)
             if (code !in 200..299) {
                 val err = conn.errorStream?.bufferedReader()?.readText() ?: ""
                 throw RuntimeException(I18n.t("err.importFailed").replace("{code}", code.toString()) + ": $err")
@@ -507,7 +534,7 @@ object Api {
     suspend fun uploadAvatar(bytes: ByteArray, filename: String = "avatar.jpg", mime: String = "image/jpeg"): Unit =
         withContext(Dispatchers.IO) {
             val boundary = "----pumpfoil${System.nanoTime()}"
-            val conn = (URL(BASE + "/api/auth/me/avatar").openConnection() as HttpURLConnection).apply {
+            val conn = verbindung("/api/auth/me/avatar").apply {
                 requestMethod = "POST"
                 doOutput = true
                 setRequestProperty("Content-Type", "multipart/form-data; boundary=$boundary")
@@ -520,7 +547,7 @@ object Api {
                 out.write(bytes)
                 out.write("\r\n--$boundary--\r\n".toByteArray())
             }
-            val code = conn.responseCode
+            val code = antwort(conn)
             if (code !in 200..299) {
                 val err = conn.errorStream?.bufferedReader()?.readText() ?: ""
                 throw RuntimeException(I18n.t("err.avatarFailed").replace("{code}", code.toString()) + ": $err")
@@ -1608,7 +1635,7 @@ object Api {
     suspend fun uploadChatPhoto(bytes: ByteArray, filename: String = "photo.jpg",
                                 mime: String = "image/jpeg"): ChatPhoto = withContext(Dispatchers.IO) {
         val boundary = "----pumpfoil${System.nanoTime()}"
-        val conn = (URL(BASE + "/api/chat/photos").openConnection() as HttpURLConnection).apply {
+        val conn = verbindung("/api/chat/photos").apply {
             requestMethod = "POST"
             doOutput = true
             setRequestProperty("Content-Type", "multipart/form-data; boundary=$boundary")
@@ -1621,7 +1648,7 @@ object Api {
             out.write(bytes)
             out.write("\r\n--$boundary--\r\n".toByteArray())
         }
-        val code = conn.responseCode
+        val code = antwort(conn)
         if (code !in 200..299) {
             val err = conn.errorStream?.bufferedReader()?.readText() ?: ""
             throw RuntimeException(I18n.t("err.uploadFailed").replace("{code}", code.toString()) + ": $err")
@@ -1633,7 +1660,7 @@ object Api {
     suspend fun uploadSpotNotePhoto(spotId: Int, bytes: ByteArray, filename: String = "photo.jpg",
                                     mime: String = "image/jpeg"): Unit = withContext(Dispatchers.IO) {
         val boundary = "----pumpfoil${System.nanoTime()}"
-        val conn = (URL(BASE + "/api/community/spot/$spotId/note/photos").openConnection() as HttpURLConnection).apply {
+        val conn = verbindung("/api/community/spot/$spotId/note/photos").apply {
             requestMethod = "POST"
             doOutput = true
             setRequestProperty("Content-Type", "multipart/form-data; boundary=$boundary")
@@ -1646,7 +1673,7 @@ object Api {
             out.write(bytes)
             out.write("\r\n--$boundary--\r\n".toByteArray())
         }
-        val code = conn.responseCode
+        val code = antwort(conn)
         if (code !in 200..299) {
             val err = conn.errorStream?.bufferedReader()?.readText() ?: ""
             throw RuntimeException(I18n.t("err.uploadFailed").replace("{code}", code.toString()) + ": $err")
@@ -2056,7 +2083,7 @@ object Api {
     /** Datei-Upload (multipart, Feldname "file") mit denselben Fehlern wie `http` (ApiFehler mit `detail`). */
     private fun httpDatei(path: String, bytes: ByteArray, filename: String, mime: String): String {
         val boundary = "----pumpfoil${System.nanoTime()}"
-        val conn = (URL(BASE + path).openConnection() as HttpURLConnection).apply {
+        val conn = verbindung(path).apply {
             requestMethod = "POST"
             doOutput = true
             setRequestProperty("Content-Type", "multipart/form-data; boundary=$boundary")
@@ -2070,7 +2097,7 @@ object Api {
             out.write(bytes)
             out.write("\r\n--$boundary--\r\n".toByteArray())
         }
-        val code = conn.responseCode
+        val code = antwort(conn)
         val text = (if (code in 200..299) conn.inputStream else conn.errorStream)?.bufferedReader()?.readText() ?: ""
         if (code !in 200..299) {
             if (code == 401) { appContext?.let { logout(it) }; onUnauthorized?.invoke() }
@@ -2127,11 +2154,11 @@ object Api {
     // Authentifizierter GET, der rohe Bytes zurückgibt (z. B. share.png).
     /** Wie `httpBytes`, gibt zusaetzlich einen Antwort-Header zurueck (fuer `X-Card-Dim`). */
     private fun httpBytesMitHeader(path: String, header: String): Pair<ByteArray, String?> {
-        val conn = (URL(BASE + path).openConnection() as HttpURLConnection).apply {
+        val conn = verbindung(path).apply {
             requestMethod = "GET"; connectTimeout = 15000; readTimeout = 30000
             token?.let { setRequestProperty("Authorization", "Bearer $it") }
         }
-        val code = conn.responseCode
+        val code = antwort(conn)
         conn.getHeaderField("X-Refresh-Token")?.takeIf { it.isNotBlank() }?.let { rt ->
             token = rt; appContext?.let { c -> prefs(c).edit().putString("token", rt).apply() }
         }
@@ -2144,11 +2171,11 @@ object Api {
     }
 
     private fun httpBytes(path: String): ByteArray {
-        val conn = (URL(BASE + path).openConnection() as HttpURLConnection).apply {
+        val conn = verbindung(path).apply {
             requestMethod = "GET"; connectTimeout = 15000; readTimeout = 30000
             token?.let { setRequestProperty("Authorization", "Bearer $it") }
         }
-        val code = conn.responseCode
+        val code = antwort(conn)
         conn.getHeaderField("X-Refresh-Token")?.takeIf { it.isNotBlank() }?.let { rt ->
             token = rt; appContext?.let { c -> prefs(c).edit().putString("token", rt).apply() }
         }
@@ -2168,7 +2195,7 @@ object Api {
     private val CLIENT_ID = "android/" + BuildConfig.VERSION_NAME
 
     private fun http(method: String, path: String, body: String?, auth: Boolean): String {
-        val conn = (URL(BASE + path).openConnection() as HttpURLConnection).apply {
+        val conn = verbindung(path).apply {
             requestMethod = method
             connectTimeout = 15000
             readTimeout = 30000
@@ -2183,8 +2210,11 @@ object Api {
                 setRequestProperty("Content-Type", "application/json")
             }
         }
-        if (body != null) conn.outputStream.use { it.write(body.toByteArray()) }
-        val code = conn.responseCode
+        if (body != null) {
+            try { conn.outputStream.use { it.write(body.toByteArray()) } }
+            catch (e: java.io.IOException) { LesendeKopie.netzfehler(conn.url); throw e }
+        }
+        val code = antwort(conn)
         // Sliding-Refresh: bei knapper Restlaufzeit schickt der Server ein frisches Token mit.
         conn.getHeaderField("X-Refresh-Token")?.takeIf { it.isNotBlank() }?.let { rt ->
             token = rt

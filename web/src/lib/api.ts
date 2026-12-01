@@ -2,6 +2,7 @@
 import { downscaleImage } from "./downscaleImage";
 import { setzeRanglistenSport, setzeStandardSport } from "./sportClass";
 import { demoAnonymisieren, demoLive } from "./demoNames";
+import { istNurLesen, kopieAntwort, kopieFehlschlag, kopieFrist, kopieKopf, NurLesenFehler, nurLesenMelden } from "./lesendeKopie";
 
 const TOKEN_KEY = "foil_jwt";
 
@@ -59,12 +60,29 @@ async function req<T>(path: string, opts: RequestInit = {}): Promise<T> {
   // Profilbild, s. server/app/api/deps.py) — sonst gaelte als online, wer einen Tab vergessen hat.
   if (typeof document !== "undefined" && document.hidden) headers["X-Foil-Sichtbar"] = "0";
 
-  const res = await fetch(path, { ...opts, headers });
+  // Lesende Kopie (lib/lesendeKopie.ts): Fehlschlaege des Hauptservers dem Service Worker melden; im Kopie-Modus den
+  // Hinweis fuer seinen Kaltstart mitschicken.
+  Object.assign(headers, kopieKopf());
+  // Zeitueberschreitung nur bei Lese-Anfragen beobachten: schreibende duerfen lange rechnen (Reanalyse u. a.).
+  const fertig = (opts.method ?? "GET").toUpperCase() === "GET" ? kopieFrist() : () => {};
+  let res: Response;
+  try {
+    res = await fetch(path, { ...opts, headers });
+  } catch (e) {
+    if (!(e instanceof DOMException && e.name === "AbortError")) kopieFehlschlag();
+    throw e;
+  } finally {
+    fertig();
+  }
+  kopieAntwort(res);
   // Sliding-Refresh: der Server schickt bei knapper Restlaufzeit ein frisches Token mit.
   const refreshed = res.headers.get("X-Refresh-Token");
   if (refreshed) setToken(refreshed);
   if (!res.ok) {
     const text = await res.text();
+    // Gesperrter Schreibversuch auf der Kopie: kurzer Hinweis statt Fehlermeldung (der Fehler traegt denselben Text,
+    // falls die Seite ihn anzeigt).
+    if (istNurLesen(res.status, text)) throw new NurLesenFehler(nurLesenMelden());
     // Abgelaufene/ungültige Session: war ein Token gesetzt und der Server lehnt mit 401 ab,
     // Session verwerfen und zum Login schicken — statt stumm eine kaputte eingeloggte
     // Oberfläche zu zeigen (JWT läuft nach JWT_EXPIRE_HOURS ab).
@@ -91,7 +109,11 @@ async function uploadFile<T>(path: string, file: File): Promise<T> {
       headers: token ? { Authorization: `Bearer ${token}` } : {},
       body: fd,
     });
-    if (!res.ok) throw new Error(`${res.status}: ${await res.text()}`);
+    if (!res.ok) {
+      const text = await res.text();
+      if (istNurLesen(res.status, text)) throw new NurLesenFehler(nurLesenMelden());
+      throw new Error(`${res.status}: ${text}`);
+    }
     return (await res.json()) as T;
   } finally {
     _activeUploads--;

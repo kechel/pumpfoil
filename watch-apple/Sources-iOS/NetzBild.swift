@@ -60,7 +60,7 @@ struct NetzBild<Inhalt: View>: View {
         }
         stand = .laedt
         do {
-            let (daten, antwort) = try await URLSession.shared.data(from: url)
+            let (daten, antwort) = try await Lesekopie.daten(from: url)
             guard let http = antwort as? HTTPURLResponse, (200..<300).contains(http.statusCode),
                   let bild = UIImage(data: daten) else { stand = .fehler; return }
             BildCache.shared.merken(url, bild)

@@ -3693,6 +3693,10 @@ const deAT: Record<string, string> = {
   "media.l.distance": "Strecke",
   "media.l.time": "Zeit",
   "media.l.carves": "Carves",
+  // Lesende Kopie (docs/ERSATZ-SERVER.md)
+  "kopie.leiste": "{host} ist grad nicht erreichbar. Du siehst eine Kopie (Stand vor {min} Min.). Aufnahmen werden weiter raufgeladen; Liken, Kommentieren und Einstellungen gehen wieder, sobald {host} zurück ist.",
+  "kopie.nurLesen": "Grad nur zum Anschauen — das geht wieder, sobald {host} zurück ist.",
+  "kopie.login": "Anmelden mit Google, Facebook oder Apple geht grad nicht — bitte mit E-Mail und Passwort.",
 };
 
 export default deAT

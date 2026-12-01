@@ -3844,6 +3844,10 @@ const sv: Record<string, string> = {
   "media.l.distance": "Sträcka",
   "media.l.time": "Tid",
   "media.l.carves": "Carves",
+  // Lesende Kopie (docs/ERSATZ-SERVER.md)
+  "kopie.leiste": "{host} går inte att nå just nu. Du ser en kopia (läget för {min} min sedan). Inspelningar laddas fortfarande upp; gilla, kommentera och inställningar fungerar igen så snart {host} är tillbaka.",
+  "kopie.nurLesen": "Endast läsning just nu — det fungerar igen så snart {host} är tillbaka.",
+  "kopie.login": "Inloggning med Google, Facebook eller Apple fungerar inte just nu — logga in med e-post och lösenord.",
 };
 
 export default sv;

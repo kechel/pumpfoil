@@ -24,6 +24,8 @@ struct LoginView: View {
     // schliesst iOS das Fenster sofort wieder.
     @State private var webSitzung: ASWebAuthenticationSession?
     @State private var ankerFenster = AuthAnker()
+    // Lesende Kopie: Anmelden ueber Google/Facebook/Apple geht dort nicht (Lesekopie.swift).
+    @ObservedObject private var lesekopie = LesekopieAnzeige.shared
 
     // Der Body war EIN Ausdruck mit 13 Geschwistern im VStack (71 Zeilen) und stand mit >500 ms im
     // Build-Log: Swifts Type-Checker loest einen ViewBuilder als einen einzigen Ausdruck auf, und der
@@ -110,6 +112,16 @@ struct LoginView: View {
     }
 
     @ViewBuilder private var appleBlock: some View {
+        if lesekopie.aufKopie {
+            Text(Loc.t("nurlesen.anmelden", lang))
+                .font(.footnote).foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
+        } else {
+            anbieterKnoepfe
+        }
+    }
+
+    @ViewBuilder private var anbieterKnoepfe: some View {
         Text(Loc.t("login.or", lang)).font(.footnote).foregroundStyle(.secondary)
         SignInWithAppleButton(.signIn,
             onRequest: { $0.requestedScopes = [.fullName, .email] },

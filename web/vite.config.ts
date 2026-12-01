@@ -60,7 +60,9 @@ export default defineConfig({
         skipWaiting: true,
         clientsClaim: true,
         cleanupOutdatedCaches: true,
-        importScripts: ["/push-sw.js"],   // Web-Push-Handler
+        // Web-Push-Handler + lesende Kopie (docs/ERSATZ-SERVER.md). kopie-sw.js registriert seinen fetch-Listener VOR den
+        // Workbox-Routen und antwortet nur im Kopie-Modus selbst — sonst laeuft jede Anfrage unveraendert durch Workbox.
+        importScripts: ["/push-sw.js", "/kopie-sw.js"],
         navigateFallback: "/index.html",
         // /demo + die OAuth-Brücken (…-oauth) liefert der Server selbst aus —
         // ohne Ausnahme zeigt der SW dafür die gecachte SPA-Shell (= 404 im Router).

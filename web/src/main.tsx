@@ -134,6 +134,8 @@ const Reset = seite(() => import("./pages/Reset"));
 import Landing from "./pages/Landing";
 import VerknuepfenOhneLogin from "./pages/VerknuepfenOhneLogin";
 import { PwaStatus } from "./components/PwaStatus";
+import { KopieHinweise } from "./components/KopieHinweise";
+import { kopieStarten } from "./lib/lesendeKopie";
 
 // "/" -> eingeloggt: App-Shell; Gast: öffentliche Landing-Page (statt Login-Redirect),
 // damit der App-Zweck ohne Anmeldung sichtbar ist (Google-OAuth-Anforderung).
@@ -348,6 +350,7 @@ ladeSprache(detectInitialLang()).finally(() => {
     <React.StrictMode>
       <I18nProvider>
         <PwaStatus />
+        <KopieHinweise />
         <RouterProvider router={router} />
       </I18nProvider>
     </React.StrictMode>
@@ -364,5 +367,9 @@ ladeSprache(detectInitialLang()).finally(() => {
 // Service-Worker-Cache und fragt den Server gar nicht erst. Der Server fuehrt daraus nur eine
 // Tageszahl (models.PageHit): keine Kennung, keine Adresse, nichts im Browser gespeichert.
 api.seitenAufruf().catch(() => {});
+
+// Lesende Kopie (docs/ERSATZ-SERVER.md): Adressen holen und dem Service Worker geben, Modus abfragen. Leere Liste =
+// nichts aendert sich.
+kopieStarten();
 
 // Service Worker wird via vite-plugin-pwa (useRegisterSW in PwaStatus) registriert.

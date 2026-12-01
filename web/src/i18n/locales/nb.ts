@@ -3395,6 +3395,10 @@ const nb: Record<string, string> = {
   "tempo.showTable": "Tabell",
   "tempo.hideTable": "Skjul tabell",
   "tempo.aria": "Fartsfordeling, 80 % av tiden mellom {p10} og {p90} km/t, median {p50} km/t",
+  // Lesende Kopie (docs/ERSATZ-SERVER.md)
+  "kopie.leiste": "{host} er ikke tilgjengelig akkurat nå. Du ser en kopi (status for {min} min siden). Opptak lastes fortsatt opp; liking, kommentarer og innstillinger virker igjen så snart {host} er tilbake.",
+  "kopie.nurLesen": "Bare lesing akkurat nå — dette virker igjen så snart {host} er tilbake.",
+  "kopie.login": "Innlogging med Google, Facebook eller Apple virker ikke akkurat nå — logg inn med e-post og passord.",
 };
 
 export default nb;

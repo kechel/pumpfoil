@@ -3478,6 +3478,10 @@ const nl: Record<string, string> = {
   "tempo.showTable": "Tabel",
   "tempo.hideTable": "Tabel verbergen",
   "tempo.aria": "Snelheidsverdeling, 80% van de tijd tussen {p10} en {p90} km/h, mediaan {p50} km/h",
+  // Lesende Kopie (docs/ERSATZ-SERVER.md)
+  "kopie.leiste": "{host} is op dit moment niet bereikbaar. Je ziet een kopie (stand van {min} min geleden). Opnames worden gewoon verder geüpload; liken, reageren en instellingen werken weer zodra {host} terug is.",
+  "kopie.nurLesen": "Op dit moment alleen lezen — dit werkt weer zodra {host} terug is.",
+  "kopie.login": "Inloggen met Google, Facebook of Apple werkt op dit moment niet — log in met e-mail en wachtwoord.",
 };
 
 export default nl;

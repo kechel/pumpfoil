@@ -3477,6 +3477,10 @@ const cs: Record<string, string> = {
   "tempo.showTable": "Tabulka",
   "tempo.hideTable": "Skrýt tabulku",
   "tempo.aria": "Rozložení rychlosti, 80 % času mezi {p10} a {p90} km/h, medián {p50} km/h",
+  // Lesende Kopie (docs/ERSATZ-SERVER.md)
+  "kopie.leiste": "{host} je teď nedostupný. Vidíš kopii (stav před {min} min). Záznamy se dál nahrávají; lajky, komentáře a nastavení budou zase fungovat, jakmile bude {host} zpět.",
+  "kopie.nurLesen": "Teď jen pro čtení — bude to zase fungovat, jakmile bude {host} zpět.",
+  "kopie.login": "Přihlášení přes Google, Facebook nebo Apple teď nefunguje — přihlas se e-mailem a heslem.",
 };
 
 export default cs;

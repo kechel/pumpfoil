@@ -3420,6 +3420,10 @@ const ja: Record<string, string> = {
   "tempo.showTable": "表",
   "tempo.hideTable": "表を隠す",
   "tempo.aria": "速度分布、時間の80%が {p10}〜{p90} km/h、中央値 {p50} km/h",
+  // Lesende Kopie (docs/ERSATZ-SERVER.md)
+  "kopie.leiste": "{host} に現在接続できません。表示しているのはコピーです（{min} 分前の状態）。記録のアップロードは続きます。いいね・コメント・設定は {host} が復旧しだい使えるようになります。",
+  "kopie.nurLesen": "現在は閲覧のみです — {host} が復旧しだい使えるようになります。",
+  "kopie.login": "現在 Google・Facebook・Apple でのログインは使えません — メールアドレスとパスワードでログインしてください。",
 };
 
 export default ja;

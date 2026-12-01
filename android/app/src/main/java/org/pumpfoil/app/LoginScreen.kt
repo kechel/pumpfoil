@@ -91,7 +91,8 @@ fun LoginScreen(onLoggedIn: () -> Unit) {
         "dark" -> true
         else -> isSystemInDarkTheme()
     }
-    LaunchedEffect(Unit) { anbieter = Api.oauthProviders() }
+    // Neu holen beim Wechsel Kopie <-> Hauptserver: auf der Kopie gibt es keine Anbieter (leere Liste).
+    LaunchedEffect(LesendeKopie.kopieModus) { anbieter = Api.oauthProviders() }
     // Kommt der Mensch aus dem Browser zurueck, hat MainActivity das Token schon gespeichert —
     // hier nur noch weiterschalten.
     val rueck by OAuthRuecksprung.angemeldet.collectAsState()
@@ -195,75 +196,82 @@ fun LoginScreen(onLoggedIn: () -> Unit) {
                         Text(I18n.t(if (register) "login.toLogin" else "login.toRegister"))
                     }
 
-                    Spacer(Modifier.height(4.dp))
-                    Text(I18n.t("login.or"), style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
-                    Spacer(Modifier.height(8.dp))
-                    // Google-Knopf in der OFFIZIELLEN Fassung (Sign in with Google Branding
-                    // Guidelines): helles Thema weiss mit Rahmen #747775 und Text #1F1F1F,
-                    // dunkles #131314 mit Rahmen #8E918F und Text #E3E3E3. Feste Hexwerte und
-                    // KEINE Theme-Farben: die Vorgabe nennt genau diese Toene, und das
-                    // vierfarbige "G" daneben ist ohnehin unveraenderlich.
-                    OutlinedButton(
-                        onClick = {
-                            busy = true; error = null
-                            scope.launch {
-                                try {
-                                    val idToken = GoogleAuth.idToken(ctx)
-                                    Api.saveToken(ctx, Api.nativeGoogle(idToken)); WatchSync.pushPairing(ctx); onLoggedIn()
-                                } catch (e: Exception) { error = e.message }
-                                busy = false
-                            }
-                        },
-                        enabled = !busy, modifier = Modifier.fillMaxWidth(),
-                        shape = MaterialTheme.shapes.medium,
-                        border = BorderStroke(1.dp, if (dunkel) GOOGLE_RAHMEN_DUNKEL else GOOGLE_RAHMEN_HELL),
-                        colors = ButtonDefaults.outlinedButtonColors(
-                            containerColor = if (dunkel) GOOGLE_GRUND_DUNKEL else Color.White,
-                            contentColor = if (dunkel) GOOGLE_TEXT_DUNKEL else GOOGLE_TEXT_HELL),
-                    ) {
-                        Icon(painterResource(R.drawable.ic_google_g), contentDescription = null,
-                            tint = Color.Unspecified, modifier = Modifier.size(20.dp))
-                        Spacer(Modifier.width(10.dp))
-                        Text(I18n.t("login.google"))
-                    }
-
-                    // Weitere Anbieter (Facebook & Co.) ueber den SYSTEMBROWSER — kein fremdes
-                    // SDK in der App, also auch keine App-Ereignisse an Meta. Google und Apple
-                    // fliegen raus: die haben hier ihren eigenen nativen Weg (Apple auf iOS).
-                    // Was der Server ausblendet, kommt hier gar nicht erst an — die Freischaltung
-                    // nach Metas Freigabe braucht deshalb kein neues Release.
-                    anbieter.filter { it.id != "google" && it.id != "apple" }.forEach { p ->
+                    // Lesende Kopie (LesendeKopie.kt): dort geht nur E-Mail + Passwort — Anbieter-Knoepfe weg, Hinweis statt dessen.
+                    if (LesendeKopie.kopieModus) {
                         Spacer(Modifier.height(8.dp))
-                        p.note?.let {
-                            Text(it, style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.fillMaxWidth().padding(bottom = 4.dp),
-                                textAlign = TextAlign.Center)
-                        }
-                        Button(
+                        Text(I18n.t("nurlesen.anmelden"), style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
+                    } else {
+                        Spacer(Modifier.height(4.dp))
+                        Text(I18n.t("login.or"), style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
+                        Spacer(Modifier.height(8.dp))
+                        // Google-Knopf in der OFFIZIELLEN Fassung (Sign in with Google Branding
+                        // Guidelines): helles Thema weiss mit Rahmen #747775 und Text #1F1F1F,
+                        // dunkles #131314 mit Rahmen #8E918F und Text #E3E3E3. Feste Hexwerte und
+                        // KEINE Theme-Farben: die Vorgabe nennt genau diese Toene, und das
+                        // vierfarbige "G" daneben ist ohnehin unveraenderlich.
+                        OutlinedButton(
                             onClick = {
-                                error = null
-                                // Systembrowser statt WebView: nur dort sieht der Mensch die
-                                // echte Adresszeile und eine schon bestehende Facebook-Sitzung.
-                                runCatching {
-                                    ctx.startActivity(android.content.Intent(
-                                        android.content.Intent.ACTION_VIEW,
-                                        Uri.parse(Api.oauthStartUrl(p.id, I18n.lang))))
-                                }.onFailure { error = it.message }
+                                busy = true; error = null
+                                scope.launch {
+                                    try {
+                                        val idToken = GoogleAuth.idToken(ctx)
+                                        Api.saveToken(ctx, Api.nativeGoogle(idToken)); WatchSync.pushPairing(ctx); onLoggedIn()
+                                    } catch (e: Exception) { error = e.message }
+                                    busy = false
+                                }
                             },
                             enabled = !busy, modifier = Modifier.fillMaxWidth(),
-                            colors = if (p.id == "facebook")
-                                ButtonDefaults.buttonColors(containerColor = FACEBOOK_BLAU,
-                                                            contentColor = Color.White)
-                            else ButtonDefaults.buttonColors(),
+                            shape = MaterialTheme.shapes.medium,
+                            border = BorderStroke(1.dp, if (dunkel) GOOGLE_RAHMEN_DUNKEL else GOOGLE_RAHMEN_HELL),
+                            colors = ButtonDefaults.outlinedButtonColors(
+                                containerColor = if (dunkel) GOOGLE_GRUND_DUNKEL else Color.White,
+                                contentColor = if (dunkel) GOOGLE_TEXT_DUNKEL else GOOGLE_TEXT_HELL),
                         ) {
-                            if (p.id == "facebook") {
-                                Icon(painterResource(R.drawable.ic_facebook_f), contentDescription = null,
-                                    tint = Color.Unspecified, modifier = Modifier.size(20.dp))
-                                Spacer(Modifier.width(10.dp))
+                            Icon(painterResource(R.drawable.ic_google_g), contentDescription = null,
+                                tint = Color.Unspecified, modifier = Modifier.size(20.dp))
+                            Spacer(Modifier.width(10.dp))
+                            Text(I18n.t("login.google"))
+                        }
+
+                        // Weitere Anbieter (Facebook & Co.) ueber den SYSTEMBROWSER — kein fremdes
+                        // SDK in der App, also auch keine App-Ereignisse an Meta. Google und Apple
+                        // fliegen raus: die haben hier ihren eigenen nativen Weg (Apple auf iOS).
+                        // Was der Server ausblendet, kommt hier gar nicht erst an — die Freischaltung
+                        // nach Metas Freigabe braucht deshalb kein neues Release.
+                        anbieter.filter { it.id != "google" && it.id != "apple" }.forEach { p ->
+                            Spacer(Modifier.height(8.dp))
+                            p.note?.let {
+                                Text(it, style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    modifier = Modifier.fillMaxWidth().padding(bottom = 4.dp),
+                                    textAlign = TextAlign.Center)
                             }
-                            Text(I18n.t("login.continueWith").replace("{provider}", p.label))
+                            Button(
+                                onClick = {
+                                    error = null
+                                    // Systembrowser statt WebView: nur dort sieht der Mensch die
+                                    // echte Adresszeile und eine schon bestehende Facebook-Sitzung.
+                                    runCatching {
+                                        ctx.startActivity(android.content.Intent(
+                                            android.content.Intent.ACTION_VIEW,
+                                            Uri.parse(Api.oauthStartUrl(p.id, I18n.lang))))
+                                    }.onFailure { error = it.message }
+                                },
+                                enabled = !busy, modifier = Modifier.fillMaxWidth(),
+                                colors = if (p.id == "facebook")
+                                    ButtonDefaults.buttonColors(containerColor = FACEBOOK_BLAU,
+                                                                contentColor = Color.White)
+                                else ButtonDefaults.buttonColors(),
+                            ) {
+                                if (p.id == "facebook") {
+                                    Icon(painterResource(R.drawable.ic_facebook_f), contentDescription = null,
+                                        tint = Color.Unspecified, modifier = Modifier.size(20.dp))
+                                    Spacer(Modifier.width(10.dp))
+                                }
+                                Text(I18n.t("login.continueWith").replace("{provider}", p.label))
+                            }
                         }
                     }
 

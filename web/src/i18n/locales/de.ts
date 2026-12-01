@@ -4029,6 +4029,10 @@ const de: Record<string, string> = {
   "media.l.distance": "Strecke",
   "media.l.time": "Zeit",
   "media.l.carves": "Carves",
+  // Lesende Kopie (docs/ERSATZ-SERVER.md)
+  "kopie.leiste": "{host} ist gerade nicht erreichbar. Du siehst eine Kopie (Stand vor {min} Min.). Aufnahmen werden weiter hochgeladen; Liken, Kommentieren und Einstellungen gehen wieder, sobald {host} zurück ist.",
+  "kopie.nurLesen": "Gerade nur lesend — das geht wieder, sobald {host} zurück ist.",
+  "kopie.login": "Anmelden mit Google, Facebook oder Apple geht gerade nicht — bitte mit E-Mail und Passwort.",
 };
 
 export default de;

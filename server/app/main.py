@@ -711,6 +711,14 @@ if settings.web_dist.exists():
                 # geteilter Link auf strudel.cc laden sie von hier — oeffentlich, deshalb CORS fuer alle. 30 Tage cachen
                 # (die Erzeugung hat eine VERSION; aendert sie sich, aendern sich die Dateien).
                 kopf = {"Access-Control-Allow-Origin": "*", "Cache-Control": "public, max-age=2592000"}
+            if full_path == "sw.js" and _nurlesen_csp():
+                # Lesende Kopien (app/nurlesen.py): der Service Worker behaelt die CSP seiner Installation. Aendert sich
+                # die Liste der Kopien, muss sich deshalb auch sw.js aendern — sonst installiert der Browser ihn nicht
+                # neu und der SW kommt mit connect-src 'self' nie an die Kopie. Kennung der Adressen als Kommentar.
+                import hashlib
+                kennung = hashlib.sha256(_nurlesen_csp().encode()).hexdigest()[:16]
+                return Response(candidate.read_bytes() + f"\n// lesende-kopien:{kennung}\n".encode(),
+                                media_type="text/javascript", headers=kopf)
             return FileResponse(candidate, headers=kopf)
         kopf = {"Cache-Control": "no-cache"}
         if _privat(full_path):

@@ -3844,6 +3844,10 @@ const hu: Record<string, string> = {
   "media.l.distance": "Táv",
   "media.l.time": "Idő",
   "media.l.carves": "Carve-ok",
+  // Lesende Kopie (docs/ERSATZ-SERVER.md)
+  "kopie.leiste": "A(z) {host} most nem érhető el. Egy másolatot látsz ({min} perccel ezelőtti állapot). A felvételek feltöltése folytatódik; a kedvelés, a hozzászólás és a beállítások újra működnek, amint a(z) {host} visszatér.",
+  "kopie.nurLesen": "Most csak olvasható — újra működik, amint a(z) {host} visszatér.",
+  "kopie.login": "A Google-, Facebook- vagy Apple-bejelentkezés most nem működik — jelentkezz be e-maillel és jelszóval.",
 };
 
 export default hu;

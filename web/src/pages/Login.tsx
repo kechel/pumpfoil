@@ -6,6 +6,7 @@ import { PROVIDER_ICONS, FacebookGlyphIcon } from "../components/BrandIcons";
 import { useI18n, TFunc } from "../i18n";
 import { LanguageSelect } from "../components/LanguageSelect";
 import { ThemeToggle } from "../components/ThemeToggle";
+import { useKopie } from "../lib/lesendeKopie";
 
 /**
  * Knopf-Fassung je Anbieter — jeweils die OFFIZIELLE (Vorgabe Jan, 12.09.2026: „ich mag lieber
@@ -70,6 +71,7 @@ export default function Login() {
   const [forgotMsg, setForgotMsg] = useState<string | null>(null);
   const [providers, setProviders] = useState<{ id: string; label: string; note?: string }[]>([]);
   const nav = useNavigate();
+  const { kopie } = useKopie();
 
   // `?show=<anbieter>` aus der Adresszeile durchreichen: macht einen noch versteckten
   // Anmelde-Knopf sichtbar, ohne ihn fuer alle freizuschalten (Meta-App-Review, 15.09.2026).
@@ -191,7 +193,14 @@ export default function Login() {
         >
           {isRegister ? t("login.haveAccount") : t("login.newHere")}
         </button>
-        {providers.length > 0 && (
+        {/* Auf der lesenden Kopie geht nur E-Mail + Passwort (docs/ERSATZ-SERVER.md): die Anbieter leiten nur auf den
+            Hauptserver zurueck. */}
+        {kopie && (
+          <p role="status" className="mt-5 rounded-lg bg-amber-500/10 px-3 py-2 text-center text-amber-700 dark:text-amber-300">
+            {t("kopie.login")}
+          </p>
+        )}
+        {!kopie && providers.length > 0 && (
           <div className="mt-5">
             <div className="mb-3 flex items-center gap-3 text-xs text-slate-500">
               <span className="h-px flex-1 bg-slate-700" />{t("login.or")}<span className="h-px flex-1 bg-slate-700" />

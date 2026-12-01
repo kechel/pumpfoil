@@ -17,6 +17,8 @@ struct PumpfoilApp: App {
         }
         // Sportarten-Liste vom Server holen (gemerkter Stand gilt sofort, 25.10.2026, SportClass.swift).
         Task { @MainActor in await Sportarten.laden() }
+        // Adressen lesender Kopien holen (docs/ERSATZ-SERVER.md, Lesekopie.swift); leer = nichts aendert sich.
+        Lesekopie.start()
 
         // Nav-Bar + Statusleisten-Bereich global in Marken-Cyan (dunkle Titel/Inhalte), einmalig
         // über die UIKit-Appearance — stabil, kein per-View toolbarBackground (das löste in

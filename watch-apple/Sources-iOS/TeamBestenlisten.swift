@@ -288,7 +288,7 @@ enum TeamBildLogos {
         for z in zeilen {
             guard let l = z.logo, out[l] == nil, let url = Api.mediaURL(l) else { continue }
             if let b = BildCache.shared.bild(url) { out[l] = b; continue }
-            if let r = try? await URLSession.shared.data(from: url), let b = UIImage(data: r.0) { out[l] = b }
+            if let r = try? await Lesekopie.daten(from: url), let b = UIImage(data: r.0) { out[l] = b }
         }
         return out
     }

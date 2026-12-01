@@ -3421,6 +3421,10 @@ const zh: Record<string, string> = {
   "tempo.showTable": "表格",
   "tempo.hideTable": "隐藏表格",
   "tempo.aria": "速度分布，80% 的时间在 {p10} 到 {p90} km/h 之间，中位数 {p50} km/h",
+  // Lesende Kopie (docs/ERSATZ-SERVER.md)
+  "kopie.leiste": "{host} 暂时无法访问。你看到的是一份副本（{min} 分钟前的数据）。记录仍会继续上传；点赞、评论和设置将在 {host} 恢复后重新可用。",
+  "kopie.nurLesen": "当前为只读模式 — {host} 恢复后即可使用。",
+  "kopie.login": "目前无法通过 Google、Facebook 或 Apple 登录 — 请使用邮箱和密码登录。",
 };
 
 export default zh;

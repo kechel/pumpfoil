@@ -3418,6 +3418,10 @@ const ptPT: Record<string, string> = {
   "tempo.showTable": "Tabela",
   "tempo.hideTable": "Ocultar tabela",
   "tempo.aria": "Distribuição de velocidade, 80% do tempo entre {p10} e {p90} km/h, mediana {p50} km/h",
+  // Lesende Kopie (docs/ERSATZ-SERVER.md)
+  "kopie.leiste": "{host} está inacessível neste momento. Estás a ver uma cópia (de há {min} min). As gravações continuam a ser enviadas; gostos, comentários e definições voltam a funcionar assim que {host} regressar.",
+  "kopie.nurLesen": "Apenas leitura neste momento — isto volta a funcionar assim que {host} regressar.",
+  "kopie.login": "Iniciar sessão com Google, Facebook ou Apple não funciona neste momento — usa o e-mail e a palavra-passe.",
 };
 
 export default ptPT;

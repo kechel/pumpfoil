@@ -53,6 +53,9 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.defaultMinSize
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Surface
 import androidx.compose.ui.Alignment
@@ -81,6 +84,9 @@ class MainActivity : ComponentActivity() {
         )
         super.onCreate(savedInstanceState)
         Api.load(applicationContext)
+        // Bilder: auf der lesenden Kopie vom gleichen Pfad dort holen (LesendeKopie.BildUmleitung); sonst wie bisher.
+        val bildKontext = applicationContext
+        coil.Coil.setImageLoader { coil.ImageLoader.Builder(bildKontext).components { add(LesendeKopie.BildUmleitung) }.build() }
         SessionCache.init(applicationContext)   // Detail-Disk-Cache + Eviction (>90 T)
         ThemeState.load(applicationContext)
         ThemeState.ladeSchrift(applicationContext)
@@ -184,10 +190,19 @@ fun App() {
         }
         onDispose { Api.onUnauthorized = null }
     }
-    if (token == null) {
-        LoginScreen(onLoggedIn = { token = Api.token })
-    } else {
-        MainScaffold(onLogout = { token = null })
+    // Lesende Kopie (LesendeKopie.kt): schmale Leiste ganz oben, solange Antworten `X-Nur-Lesen` tragen. Sie nimmt
+    // die Statusleiste mit; darunter zeichnen die Kopfleisten dann nicht noch einmal hinter die Statusleiste.
+    val leiste = LesendeKopie.stand != null
+    Column(Modifier.fillMaxSize()) {
+        NurLesenLeiste()
+        androidx.compose.foundation.layout.Box(Modifier.weight(1f).then(
+            if (leiste) Modifier.consumeWindowInsets(WindowInsets.statusBars) else Modifier)) {
+            if (token == null) {
+                LoginScreen(onLoggedIn = { token = Api.token })
+            } else {
+                MainScaffold(onLogout = { token = null })
+            }
+        }
     }
 }
 

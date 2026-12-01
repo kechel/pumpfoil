@@ -3457,6 +3457,10 @@ const fi: Record<string, string> = {
   "tempo.showTable": "Taulukko",
   "tempo.hideTable": "Piilota taulukko",
   "tempo.aria": "Nopeusjakauma, 80 % ajasta välillä {p10}–{p90} km/h, mediaani {p50} km/h",
+  // Lesende Kopie (docs/ERSATZ-SERVER.md)
+  "kopie.leiste": "{host} ei ole juuri nyt tavoitettavissa. Näet kopion (tilanne {min} min sitten). Tallenteet latautuvat edelleen; tykkääminen, kommentointi ja asetukset toimivat taas, kun {host} on palannut.",
+  "kopie.nurLesen": "Juuri nyt vain luku — tämä toimii taas, kun {host} on palannut.",
+  "kopie.login": "Kirjautuminen Googlella, Facebookilla tai Applella ei juuri nyt toimi — kirjaudu sähköpostilla ja salasanalla.",
 };
 
 export default fi;

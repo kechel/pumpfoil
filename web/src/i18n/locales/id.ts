@@ -3424,6 +3424,10 @@ const id: Record<string, string> = {
   "tempo.showTable": "Tabel",
   "tempo.hideTable": "Sembunyikan tabel",
   "tempo.aria": "Distribusi kecepatan, 80% waktu antara {p10} dan {p90} km/h, median {p50} km/h",
+  // Lesende Kopie (docs/ERSATZ-SERVER.md)
+  "kopie.leiste": "{host} sedang tidak dapat dijangkau. Kamu melihat salinan (data {min} menit lalu). Rekaman tetap diunggah; menyukai, berkomentar, dan pengaturan akan berfungsi lagi begitu {host} kembali.",
+  "kopie.nurLesen": "Saat ini hanya baca — ini akan berfungsi lagi begitu {host} kembali.",
+  "kopie.login": "Masuk dengan Google, Facebook, atau Apple sedang tidak bisa — silakan masuk dengan email dan kata sandi.",
 };
 
 export default id;

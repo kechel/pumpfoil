@@ -4004,6 +4004,10 @@ const en: Record<string, string> = {
   "media.l.distance": "Distance",
   "media.l.time": "Time",
   "media.l.carves": "Carves",
+  // Lesende Kopie (docs/ERSATZ-SERVER.md)
+  "kopie.leiste": "{host} is unreachable right now. You're seeing a copy (as of {min} min ago). Recordings keep uploading; liking, commenting and settings work again as soon as {host} is back.",
+  "kopie.nurLesen": "Read-only right now — this works again as soon as {host} is back.",
+  "kopie.login": "Signing in with Google, Facebook or Apple doesn't work right now — please use email and password.",
 };
 
 export default en;

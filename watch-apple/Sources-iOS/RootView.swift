@@ -31,7 +31,17 @@ struct RootView: View {
             .overlay { splashOverlay }
     }
 
+    // Lesende Kopie (Lesekopie.swift): Leiste oben, solange Antworten X-Nur-Lesen tragen; Hinweis unten nach einem
+    // gesperrten Schreibversuch. Beide sind ohne Kopie unsichtbar und nehmen keinen Platz ein.
     private var content: some View {
+        VStack(spacing: 0) {
+            LesekopieLeiste()
+            hauptInhalt
+        }
+        .overlay(alignment: .bottom) { LesekopieHinweis() }
+    }
+
+    private var hauptInhalt: some View {
         Group {
             if session.isLoggedIn {
                 MainTabView()

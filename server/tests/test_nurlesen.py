@@ -89,3 +89,19 @@ def test_lesende_kopien_und_csp(client, monkeypatch):
     r = client.get("/api/ersatz-lesen")
     assert r.json()["lesen"] == ["https://ersatz.example/ersatz-lesen"]                            # nur https
     assert "connect-src 'self' https://ersatz.example;" in r.headers["Content-Security-Policy"]   # nur https
+
+
+def test_sw_aendert_sich_mit_der_liste(client, monkeypatch):
+    """Der Service Worker behaelt die CSP seiner Installation: neue Kopie-Adressen muessen sw.js aendern."""
+    from app import nurlesen
+    from app.config import get_settings
+    if not (get_settings().web_dist / "sw.js").is_file():
+        import pytest
+        pytest.skip("kein web/dist")
+    vorher = client.get("/sw.js").content
+    assert b"lesende-kopien" not in vorher
+    monkeypatch.setattr(nurlesen, "QUELLE", lambda: ["https://ersatz.example/ersatz-lesen"])
+    monkeypatch.setattr(nurlesen, "_LISTE", {"t": 0.0, "wert": []})
+    r = client.get("/sw.js")
+    assert r.content.startswith(vorher) and b"// lesende-kopien:" in r.content
+    assert "https://ersatz.example" in r.headers["Content-Security-Policy"]

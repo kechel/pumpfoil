@@ -351,7 +351,7 @@ struct ShareCardView: View {
         if photo == nil,
            let first = (try? await Api.sessionPhotos(session.id))?.first?.url,
            let url = Api.mediaURL(first),
-           let (data, _) = try? await URLSession.shared.data(from: url),
+           let (data, _) = try? await Lesekopie.daten(from: url),
            let img = UIImage(data: data) {
             photo = img; photoVersion += 1; updatePreview()
         }

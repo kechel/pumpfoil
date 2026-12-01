@@ -119,4 +119,15 @@ Hauptserver antwortet; dauerhaft merken; bei leerer Liste vergessen.
 - **Zustand:** `<r>` und der Modus liegen in der Cache Storage, weil `localStorage` im Service Worker fehlt.
 - **CSP:** Der Server nimmt die Herkunft von `<r>` in `connect-src` auf (`nurlesen.csp_herkuenfte`); das gilt auch für
   `sw.js`.
+- **CSP des Service Workers:** Er behält die CSP seiner Installation. Damit neue Kopie-Adressen ankommen, hängt der
+  Server an `sw.js` einen Kommentar `// lesende-kopien:<Kennung der Adressen>` (nur bei nicht-leerer Liste) — ändert
+  sich die Liste, ändert sich `sw.js`, und der Browser installiert ihn beim nächsten Update-Check neu, ohne Versionssprung.
 - **Grenze:** Wer die App nie geöffnet hat, kommt nicht hin.
+
+**Gebaut 01.12.2026** (ohne echte Kopie für pumpfoil.org; Ende-zu-Ende nur Server im Testnetz geprüft):
+- Web: `web/public/kopie-sw.js`, `src/lib/lesendeKopie.ts`, `src/components/KopieHinweise.tsx`, Login; Test
+  `npm run test:kopie`. Kaltstart: bis der SW seinen Zustand gelesen hat, fängt er nur Anfragen mit `X-Foil-Kopie: 1`
+  ab (setzt die Seite im Kopie-Modus). GET ohne Antwort nach 20 s zählt als Fehlschlag.
+- Android: `LesendeKopie.kt` (Regel + Coil-Umleitung der Bilder), `Api.kt`, Leiste in `MainActivity`; `KopieRegelTest`.
+- iOS: `Sources-iOS/Lesekopie.swift`, `LocLesekopie.swift`, alle Aufrufe in `Api.swift` u. a.; Xcode-Build steht aus.
+- Offen: Stand unbekannt (`X-Nur-Lesen: 1`) zeigt „?" Minuten; Übersetzungen der Apps nicht gegengelesen.

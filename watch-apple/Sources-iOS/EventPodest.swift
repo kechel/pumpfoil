@@ -766,7 +766,7 @@ extension Api {
         req.timeoutInterval = 30
         req.setValue(clientId, forHTTPHeaderField: "X-Pumpfoil-Client")
         if let t = token { req.setValue("Bearer " + t, forHTTPHeaderField: "Authorization") }
-        let (data, resp) = try await URLSession.shared.data(for: req)
+        let (data, resp) = try await Lesekopie.daten(for: req)
         let code: Int = (resp as? HTTPURLResponse)?.statusCode ?? -1
         guard (200..<300).contains(code) else { throw ApiError.http(code, String(data: data, encoding: .utf8) ?? "") }
         return data
@@ -817,7 +817,7 @@ final class KunstKartenSpeicher {
 func kunstFotoVorladen(_ pfad: String?) {
     guard let url = Api.mediaURL(pfad), BildCache.shared.bild(url) == nil else { return }
     Task {
-        guard let r = try? await URLSession.shared.data(from: url),
+        guard let r = try? await Lesekopie.daten(from: url),
               let http = r.1 as? HTTPURLResponse, (200..<300).contains(http.statusCode),
               let b = UIImage(data: r.0) else { return }
         BildCache.shared.merken(url, b)

@@ -3424,6 +3424,10 @@ const ru: Record<string, string> = {
   "tempo.showTable": "Таблица",
   "tempo.hideTable": "Скрыть таблицу",
   "tempo.aria": "Распределение скорости, 80 % времени между {p10} и {p90} км/ч, медиана {p50} км/ч",
+  // Lesende Kopie (docs/ERSATZ-SERVER.md)
+  "kopie.leiste": "{host} сейчас недоступен. Ты видишь копию (данные {min} мин. назад). Записи продолжают загружаться; лайки, комментарии и настройки снова заработают, как только {host} вернётся.",
+  "kopie.nurLesen": "Сейчас только чтение — это снова заработает, как только {host} вернётся.",
+  "kopie.login": "Вход через Google, Facebook или Apple сейчас не работает — войди по e-mail и паролю.",
 };
 
 export default ru;
