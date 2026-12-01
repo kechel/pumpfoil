@@ -76,6 +76,12 @@ def kunst_event(event_id: int, user: models.User = Depends(current_user), db: Se
     if user.is_admin and bilder:
         for s_ in db.query(models.Session).filter(models.Session.id.in_({b.session_id for b in bilder})):
             admin_karte[s_.id] = not s_.deleted      # bei „Ort verbergen" zeigt die Karte Point Nemo (_karten_striche)
+    # Admins sehen schon vor der Aufloesung, von wem ein Bild ist, mit Session und Zeitfenster (Jan 01.12.2026: „als
+    # admin will ich schon in der vorschau sehen welcher rider das war und einen link zu der session … und zum Art-Tab
+    # mit dem exakt gleichen zeitraum"). Fuer alle anderen bleibt die Galerie anonym.
+    admin_namen: dict[int, str] = {}
+    if user.is_admin and bilder:
+        admin_namen = {u.id: u.display_name for u in db.query(models.User).filter(models.User.id.in_({b.user_id for b in bilder}))}
     out_runden = []
     for r in K.runden(e):
         nr = r["nr"]
@@ -84,7 +90,9 @@ def kunst_event(event_id: int, user: models.User = Depends(current_user), db: Se
         sichtbar.sort(key=lambda b: K.reihenfolge(user.id, b.id))
         galerie = [{**_bild_out(b), "eigen": b.user_id == user.id, "herz": b.id in meine_herzen,
                     **({"entfernt": b.entfernt_grund, "meldungen": meldungen.get(b.id, 0)} if mod else {}),
-                    **({"karte": admin_karte.get(b.session_id, False)} if user.is_admin else {})}
+                    **({"karte": admin_karte.get(b.session_id, False),
+                        "admin": {"user_id": b.user_id, "name": admin_namen.get(b.user_id), "session_id": b.session_id,
+                                  "von_ms": b.von_ms, "bis_ms": b.bis_ms}} if user.is_admin else {})}
                    for b in sichtbar] if (r["phase"] in ("abstimmen", "fertig") or (r["phase"] == "einreichen" and mod)) else []
         # Galerie fuer Teilnehmer erst ab der Abstimmung (Jan 18.11.2026: in der Einreichwoche nur Admins) — sonst liessen
         # sich Ideen abschauen und fruehe Bilder waeren laenger sichtbar. Moderation sieht sie, um rechtzeitig zu pruefen.

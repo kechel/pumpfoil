@@ -11,7 +11,7 @@ import { useI18n, useT } from "../i18n";
 import { fmtDate, fmtTime } from "../lib/time";
 import { ladeSessionView } from "../lib/sessionViewPrefs";
 import { fmtPumpRate, usePumpUnit } from "../lib/pumpRate";
-import { baueClip, zuschneiden } from "../lib/media/clip";
+import { baueClip, sessionZuClip, zuschneiden } from "../lib/media/clip";
 import {
   ANKER, CFG_DEFAULT, CFG_EVENT, EL_KEYS, type Anker, type ElKey, type EventOverlay, type Format, type MediaCfg, type Texte,
   masse, sprintName, videoDauer, zeichne,
@@ -202,8 +202,14 @@ export default function SessionMedia() {
   const [istAdmin, setIstAdmin] = useState(false);
   useEffect(() => { if (handy) api.getProfile().then((p) => setIstAdmin(!!p.is_admin)).catch(() => {}); }, [handy]);
   const kunstErlaubt = !handy || istAdmin;
-  const [reiter, setReiter] = useState<Reiter>(gemerkt.reiter === "musik" || (gemerkt.reiter === "kunst" && !handy) ? gemerkt.reiter : "video");
-  useEffect(() => { if (istAdmin && gemerkt.reiter === "kunst") setReiter("kunst"); }, [istAdmin]);   // eslint-disable-line react-hooks/exhaustive-deps
+  // Aus dem Kunst-Event (Admin, 01.12.2026): ?reiter=kunst&von=<ms>&bis=<ms> = Kunst-Reiter mit genau diesem Zeitfenster
+  const [ausUrl] = useState(() => {
+    const v = Number(searchParams.get("von")), b = Number(searchParams.get("bis"));
+    return { kunst: searchParams.get("reiter") === "kunst", fenster: Number.isFinite(v) && Number.isFinite(b) && b > v ? [v, b] as [number, number] : null };
+  });
+  const [reiter, setReiter] = useState<Reiter>((ausUrl.kunst || gemerkt.reiter === "kunst") && !handy ? "kunst"
+    : gemerkt.reiter === "musik" ? "musik" : "video");
+  useEffect(() => { if (istAdmin && (ausUrl.kunst || gemerkt.reiter === "kunst")) setReiter("kunst"); }, [istAdmin]);   // eslint-disable-line react-hooks/exhaustive-deps
   const [kunst, setKunst] = useState<KunstCfg>(ladeKunst);
   const [kunstBasis, setKunstBasis] = useState<number | null>(null);   // geladene fremde Vorlage (Export-Zaehler)
   const kunstDurchsichtig = reiter === "kunst" && kunst.grund === "transparent";
@@ -242,7 +248,8 @@ export default function SessionMedia() {
       // Vorbelegt: der in der Session gewaehlte Lauf (?lauf=), sonst der gemerkte, sonst der mit der laengsten Strecke.
       const segs: any[] = s?.analysis?.segments ?? [];
       const gewaehlt = Number(searchParams.get("lauf"));
-      if (searchParams.get("lauf") != null && Number.isInteger(gewaehlt) && segs[gewaehlt]) setLauf(gewaehlt);
+      if (ausUrl.fenster) setLauf("alle");                   // Zeitfenster aus dem Kunst-Event: ganze Session, unten zugeschnitten
+      else if (searchParams.get("lauf") != null && Number.isInteger(gewaehlt) && segs[gewaehlt]) setLauf(gewaehlt);
       else if (gemerkt.lauf === "alle" || (typeof gemerkt.lauf === "number" && segs[gemerkt.lauf])) setLauf(gemerkt.lauf);
       else if (segs.length) setLauf(besterLauf(segs));
     }).catch((e) => !weg && setFehler(String(e)));
@@ -266,6 +273,12 @@ export default function SessionMedia() {
   // Neu gewaehlter Lauf oder andere Session -> wieder alles.
   const [ausschnitt, setAusschnitt] = useState<[number, number] | null>(null);
   useEffect(() => { setAusschnitt(null); }, [session?.id, lauf]);
+  // Zeitfenster aus der Adresse anwenden, sobald (und wenn beim Laden erneut) der Clip der ganzen Session steht — der
+  // Clip entsteht erst ohne, dann mit den Spur-Zeiten (Session-ms -> Clip-ms). Eigenes Zuschneiden aendert den Clip nicht.
+  useEffect(() => {
+    if (!ausUrl.fenster || !ganzClip || lauf !== "alle") return;
+    setAusschnitt([sessionZuClip(ganzClip, ausUrl.fenster[0]), sessionZuClip(ganzClip, ausUrl.fenster[1])]);
+  }, [ganzClip]);   // eslint-disable-line react-hooks/exhaustive-deps
 
   // --- Weitere Fahrer (docs/MEDIA.md Schritt 6): je Session auf diesem Geraet gemerkt (LS_SITZUNG) ---
   const [fahrer, setFahrer] = useState<Mitfahrer[]>(gemerkt.fahrer ?? []);

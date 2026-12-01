@@ -353,6 +353,15 @@ function GalerieBild({ b, runde, d, neu, meldung, onOeffnen }: { b: KunstBild; r
         )}
       </div>
       {b.entfernt && <p className="mt-1 text-xs text-slate-400">{b.entfernt}</p>}
+      {b.admin && (
+        // Nur Admins (Server liefert `admin` sonst nicht): Fahrer, Session und Kunst-Reiter mit genau diesem Zeitfenster
+        <p className="mt-1 flex flex-wrap items-center gap-x-2 text-xs text-slate-400">
+          <Link to={`/foiler/${b.admin.user_id}`} className="font-semibold text-slate-200 hover:underline">{b.admin.name ?? `#${b.admin.user_id}`}</Link>
+          <Link to={`/sessions/${b.admin.session_id}`} className="hover:underline">#{b.admin.session_id}</Link>
+          <Link to={`/sessions/${b.admin.session_id}/media?reiter=kunst&von=${b.admin.von_ms}&bis=${b.admin.bis_ms}`}
+            className="hover:underline">{t("media.tab.art")}</Link>
+        </p>
+      )}
     </div>
   );
 }

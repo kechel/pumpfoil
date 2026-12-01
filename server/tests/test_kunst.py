@@ -158,7 +158,10 @@ def test_einreichen_galerie_herzen_aufloesung(client, monkeypatch):
     assert r1["phase"] == "einreichen" and r1["anzahl"] == 3
     assert r1["galerie"] == [] and r1["eigen"]                    # Teilnehmer: Galerie erst ab der Abstimmung
     g_mod = client.get(f"/api/kunst/{eid}", headers=km).json()["runden"][0]["galerie"]
-    assert len(g_mod) == 3 and all("name" not in g and "user_id" not in g for g in g_mod)   # Moderation sieht sie, anonym
+    assert len(g_mod) == 3 and all("name" not in g and "user_id" not in g for g in g_mod)   # oben anonym
+    # Admins (01.12.2026): Fahrer, Session und Zeitfenster im eigenen Feld `admin`, fuer den Link zum Kunst-Reiter
+    adm = {g["admin"]["user_id"]: g["admin"] for g in g_mod}
+    assert set(adm) == {ia, ib, ic} and adm[ib]["von_ms"] == 0 and adm[ib]["bis_ms"] == 200000 and adm[ib]["name"]
     # Herzen gibt es erst in der Abstimmung.
     assert client.post(f"/api/kunst/bild/{ids[ia]}/herz", headers=kb).status_code == 409
 
@@ -171,7 +174,7 @@ def test_einreichen_galerie_herzen_aufloesung(client, monkeypatch):
     assert client.post(f"/api/kunst/bild/{ids[ic]}/herz", headers=ka).status_code == 200
     # Zwischenstand verborgen: keine Herzenzahl, keine Namen.
     g = client.get(f"/api/kunst/{eid}", headers=kc).json()["runden"][0]
-    assert "ergebnis" not in g and all("herzen" not in x for x in g["galerie"])
+    assert "ergebnis" not in g and all("herzen" not in x and "admin" not in x for x in g["galerie"])
     # Moderation: entfernen nimmt das Bild aus Galerie und Wertung, nur fuer Moderatoren.
     assert client.post(f"/api/kunst/bild/{ids[ib]}/entfernen", headers=ka, json={"grund": "verboten"}).status_code == 403
     assert client.post(f"/api/kunst/bild/{ids[ib]}/entfernen", headers=km, json={"grund": "Symbol nach 86a"}).status_code == 200
