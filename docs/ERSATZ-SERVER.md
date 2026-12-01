@@ -77,3 +77,46 @@ Huawei Lite auf der Uhr selbst: nichts (lädt über die Handy-App). Suunto-Kompa
 pumpfoil.org schickt `fb` nie. Getestet wird mit einer Uhr, die an einem Testknoten gekoppelt ist, der einen passenden
 Ersatz hat: Hauptserver anhalten, Aufnahme beenden, nach 10 min muss sie beim Ersatz landen und später beim
 Hauptserver ankommen; mit Flugmodus darf nie umgeschaltet werden.
+
+## Lesende Kopie (Web und Handy-Apps) — Vorgabe 01.12.2026
+
+Jan: „Logins gehen, aber halt keinerlei Änderungen mit dem Read-only-Hinweis, also auch keine Likes, Kommentare,
+Chats" — „der Loadbalancer soll davon nichts wissen, die PWA soll einfach genauso funktionieren".
+
+**Server:** Eine lesende Instanz im Nur-Lese-Modus (`server/app/nurlesen.py`, `FOIL_NUR_LESEN=1`) liegt unter einer
+Basisadresse `<r>` mit denselben Pfaden: `<r>/api/…`, `<r>/media/…`. Jede Antwort trägt `X-Nur-Lesen: <ISO-Zeit des
+Datenstands>`; schreibende Aufrufe bekommen 503 mit `{"nur_lesen": true, "detail": …}` — nur `POST /api/auth/login`
+(E-Mail + Passwort) geht. Anmelden über Google/Facebook/Apple geht dort nicht. CORS erlaubt die Herkunft des
+Hauptservers. Die Anmeldung (Bearer-Token) des Hauptservers gilt dort weiter.
+
+**Woher `<r>` kommt:** `GET /api/ersatz-lesen` am Hauptserver (ohne Anmeldung) → `{"lesen": ["https://…", …]}`
+(höchstens 3, nur https; leer = nichts zu tun). Abrufen beim App-Start und dann höchstens alle 6 h, solange der
+Hauptserver antwortet; dauerhaft merken; bei leerer Liste vergessen.
+
+**Wann auf die Kopie geschaltet wird** (lockerer als beim Upload, weil Lesen nichts kaputt machen kann):
+- Der Hauptserver scheitert bei **zwei Anfragen im Abstand von mindestens 10 s** (Netzfehler, Zeitüberschreitung,
+  HTTP 5xx — nicht 4xx) UND die Kopie antwortet auf `<r>/api/health` mit 200 (~5 s Wartezeit). Antwortet auch die
+  Kopie nicht, fehlt das Netz: nichts umschalten.
+- Auf der Kopie: alle Lese-Anfragen (`/api/…` GET, `/media/…`) gehen an `<r>` + derselbe Pfad, mit derselben
+  Anmeldung. Uploads der Uhren/Recorder laufen weiter nach den Upload-Regeln oben.
+- Zurück: jede Minute `GET <Hauptserver>/api/health`; antwortet er mit 200, sofort zurück auf den Hauptserver.
+
+**Was der Nutzer sieht:**
+- Solange Antworten `X-Nur-Lesen` tragen: schmale Leiste oben, Text (alle Sprachen, Mundarten mit):
+  „{host} ist gerade nicht erreichbar. Du siehst eine Kopie (Stand vor {min} Min.). Aufnahmen werden weiter
+  hochgeladen; Liken, Kommentieren und Einstellungen gehen wieder, sobald {host} zurück ist." (`{host}` = Name des
+  Hauptservers, z. B. pumpfoil.org; den Namen der Kopie nicht nennen.)
+- Ein gesperrter Schreibversuch (503 mit `nur_lesen`): kurzer Hinweis „Gerade nur lesend — das geht wieder, sobald
+  {host} zurück ist." statt einer Fehlermeldung. Schreibende Knöpfe dürfen sichtbar bleiben.
+- Anmeldeseite auf der Kopie: Google/Facebook/Apple ausblenden, Hinweis „Anmelden mit Google, Facebook oder Apple geht
+  gerade nicht — bitte mit E-Mail und Passwort."
+
+**Web (PWA):** Die Umschaltung sitzt im Service Worker (eigenes Skript per `importScripts`, wie `push-sw.js`):
+- **Nur im Kopie-Modus antwortet er selbst:** Er beantwortet dann die gleichen Herkunfts-Anfragen `/api/…` und
+  `/media/…`, indem er bei `<r>` holt. Schreibende Anfragen beantwortet er dann lokal mit 503 `{"nur_lesen": true}`.
+- **Sonst lässt er Workbox in Ruhe** (Caching wie bisher).
+- **Fehlschläge** meldet die Seite dem Service Worker (`postMessage`), und den Modus meldet er den Seiten zurück.
+- **Zustand:** `<r>` und der Modus liegen in der Cache Storage, weil `localStorage` im Service Worker fehlt.
+- **CSP:** Der Server nimmt die Herkunft von `<r>` in `connect-src` auf (`nurlesen.csp_herkuenfte`); das gilt auch für
+  `sw.js`.
+- **Grenze:** Wer die App nie geöffnet hat, kommt nicht hin.
