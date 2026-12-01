@@ -1199,6 +1199,11 @@ Sonder-Einstellungen der Tester stehen dabei, damit sie keinen Versionsvergleich
 
 ## 💡 Backlog (Produktideen — bewusst später)
 
+- **Eigene Sessions nach Ausruestung filtern und vergleichen** (Jan, 01.12.2026, Anregung aus dem Chat) — beliebige
+  eigene Ausruestung laesst sich schon eintragen (kein eigenes Feld „Rumpf", Jan: „das nimmt sonst nie ein ende").
+  Idee: Sessionliste nach beliebigem Ausruestungsteil filtern; Summen/Kennzahlen je Ausruestungs-Konfiguration
+  vergleichen (z. B. Rumpflaenge A gegen B ueber die Zeit).
+
 - **Media: Video-Overlay + Musik aus dem Lauf** (Jan, 24.11.2026) — Knopf „Media" in den Session-Details, eigene
   Ansicht `/sessions/<id>/media`, durchsichtiges Overlay-Video im Browser, spaeter Strudel-Musik aus Pumps/Tempo/
   Sprints/Carves mit Link zu strudel.cc. Plan und Stand: [docs/MEDIA.md](MEDIA.md). Schritt 1 (MVP) gebaut 24.11., live im Web.
@@ -1563,14 +1568,6 @@ Status „Warten auf Pruefung" ist, kostet ein Zurueckziehen nichts — nach der
 kleinere Nummer im Store und muesste mit einer weiteren Version geheilt werden.
 
 ## 📥 Inbox
-
-### 01.12.2026 — Ausruestung: Auswerten/Vergleichen nach Setup (Rumpf/Fuselage) — Idee aus dem Chat, nicht geplant
-
-- **Ein Fahrer (Chat 6078, global):** eigenes Feld fuer den Rumpf (Fuselage) mit freiem Namen auch bei Pumpfoil — GONG hat
-  drei Carbon-Heckrumpf-Laengen, AXIS mehrere Rumpflaengen; wer Setups ausprobiert, will die Werte ueber die Zeit vergleichen.
-- **Jans Antwort:** eigene Ausruestung geht fuer Pumpfoil schon (bisher nur Web); denkbar: Sortieren/Filtern/Vergleichen
-  nach diesen Werten („nice idea").
-- Offen: ob ein eigenes Feld „Rumpf" noetig ist oder die freie Ausruestung reicht; Filter in Sessionliste/Foil-Stats.
 
 ### 28.11.2026 — Media „Kunst" — Fahrer als Pinsel, Farbe verlaeuft — **GEBAUT 29.11.** (docs/MEDIA.md Teil C; Offenes dort)
 
