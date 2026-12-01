@@ -2953,6 +2953,7 @@ const ja: Record<string, string> = {
   "team.alleSuche": "チームを検索",
   "team.alleLeer": "チームが見つかりません。",
   "team.event.keineAktuellen": "開催中のイベントはなく、今後3日以内に始まるイベントもありません。",
+  "team.event.nochKeine": "このチームにはまだイベントがありません。",
   "team.err.name_laenge": "名前は3〜60文字で入力してください。",
   "team.err.name_belegt": "このチーム名はすでに使われています。",
   "team.err.slug_zeichen": "小文字の英字、数字、ハイフンのみ使用でき、先頭と末尾にハイフンは使えません。",

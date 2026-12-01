@@ -3017,6 +3017,7 @@ const hu: Record<string, string> = {
   "team.alleSuche": "Csapatok keresése",
   "team.alleLeer": "Nem található csapat.",
   "team.event.keineAktuellen": "Jelenleg nem fut esemény, és a következő három napban sem kezdődik.",
+  "team.event.nochKeine": "Ennek a csapatnak még nincs eseménye.",
   "team.err.name_laenge": "A név 3–60 karakter legyen.",
   "team.err.name_belegt": "Ez a csapatnév már foglalt.",
   "team.err.slug_zeichen": "Csak kisbetűk, számjegyek és kötőjelek, de az elején és a végén nem.",

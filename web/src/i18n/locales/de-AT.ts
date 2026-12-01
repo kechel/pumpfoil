@@ -2848,6 +2848,7 @@ const deAT: Record<string, string> = {
   "team.alleSuche": "Team suchen",
   "team.alleLeer": "Kein Team gefunden.",
   "team.event.keineAktuellen": "Gerade läuft kein Event, und in den nächsten drei Tagen beginnt auch keins.",
+  "team.event.nochKeine": "Dieses Team hat noch keine Events.",
   "team.err.name_laenge": "Der Nam braucht 3 bis 60 Zeichen.",
   "team.err.name_belegt": "Den Teamnam gibt's schon.",
   "team.err.slug_zeichen": "Nur Kleinbuchstaben, Ziffern und Bindestriche, ned am Anfang oder Ende.",

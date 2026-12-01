@@ -2838,6 +2838,7 @@ const fr: Record<string, string> = {
   "team.alleSuche": "Chercher une équipe",
   "team.alleLeer": "Aucune équipe trouvée.",
   "team.event.keineAktuellen": "Aucun événement en cours, et aucun ne commence dans les trois prochains jours.",
+  "team.event.nochKeine": "Cette équipe n’a pas encore d’événement.",
   "team.err.name_laenge": "Le nom doit compter de 3 à 60 caractères.",
   "team.err.name_belegt": "Ce nom d'équipe existe déjà.",
   "team.err.slug_zeichen": "Lettres minuscules, chiffres et tirets uniquement, pas au début ni à la fin.",

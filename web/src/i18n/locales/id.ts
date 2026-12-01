@@ -2957,6 +2957,7 @@ const id: Record<string, string> = {
   "team.alleSuche": "Cari tim",
   "team.alleLeer": "Tim tidak ditemukan.",
   "team.event.keineAktuellen": "Saat ini tidak ada event yang berlangsung, dan tidak ada yang dimulai dalam tiga hari ke depan.",
+  "team.event.nochKeine": "Tim ini belum punya event.",
   "team.err.name_laenge": "Nama harus 3 sampai 60 karakter.",
   "team.err.name_belegt": "Nama tim itu sudah dipakai.",
   "team.err.slug_zeichen": "Hanya huruf kecil, angka, dan tanda hubung, tidak di awal atau akhir.",

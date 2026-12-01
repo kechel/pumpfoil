@@ -2928,6 +2928,7 @@ const nb: Record<string, string> = {
   "team.alleSuche": "Søk etter lag",
   "team.alleLeer": "Fant ikke noe lag.",
   "team.event.keineAktuellen": "Ingen arrangementer pågår nå, og ingen starter de neste tre dagene.",
+  "team.event.nochKeine": "Dette teamet har ingen arrangementer ennå.",
   "team.err.name_laenge": "Navnet må ha 3 til 60 tegn.",
   "team.err.name_belegt": "Det lagnavnet er allerede tatt.",
   "team.err.slug_zeichen": "Bare små bokstaver, sifre og bindestreker, ikke først eller sist.",

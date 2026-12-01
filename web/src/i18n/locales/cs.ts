@@ -3010,6 +3010,7 @@ const cs: Record<string, string> = {
   "team.alleSuche": "Hledat tým",
   "team.alleLeer": "Žádný tým nenalezen.",
   "team.event.keineAktuellen": "Teď neprobíhá žádná akce a v příštích třech dnech žádná nezačíná.",
+  "team.event.nochKeine": "Tento tým zatím nemá žádné akce.",
   "team.err.name_laenge": "Název musí mít 3 až 60 znaků.",
   "team.err.name_belegt": "Tým s tímto názvem už existuje.",
   "team.err.slug_zeichen": "Jen malá písmena, číslice a pomlčky, ne na začátku ani na konci.",

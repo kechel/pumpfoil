@@ -3017,6 +3017,7 @@ const da: Record<string, string> = {
   "team.alleSuche": "Søg hold",
   "team.alleLeer": "Intet hold fundet.",
   "team.event.keineAktuellen": "Intet event kører lige nu, og intet starter inden for de næste tre dage.",
+  "team.event.nochKeine": "Dette team har endnu ingen events.",
   "team.err.name_laenge": "Navnet skal have 3 til 60 tegn.",
   "team.err.name_belegt": "Det holdnavn er allerede taget.",
   "team.err.slug_zeichen": "Kun små bogstaver, cifre og bindestreger, ikke i starten eller slutningen.",

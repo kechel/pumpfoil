@@ -487,7 +487,7 @@ export default function Team() {
 
       {tteil === "events" && verwalter && <div className="mb-4"><TeamEinstellungen teil="events" onGeaendert={eventsNeu} /></div>}
       {tteil === "events" && eventsOben.length === 0 && eventsUnten.length === 0 && (
-        <p className="text-sm text-slate-400">{t("team.event.keineAktuellen")}</p>
+        <p className="text-sm text-slate-400">{t("team.event.nochKeine")}</p>
       )}
       {tteil === "events" && eventsOben.length > 0 && (
         <div className="mb-5 grid grid-cols-1 gap-3 lg:grid-cols-2">

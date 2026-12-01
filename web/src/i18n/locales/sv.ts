@@ -3017,6 +3017,7 @@ const sv: Record<string, string> = {
   "team.alleSuche": "Sök lag",
   "team.alleLeer": "Inget lag hittades.",
   "team.event.keineAktuellen": "Inget event pågår just nu, och inget startar de närmaste tre dagarna.",
+  "team.event.nochKeine": "Det här teamet har inga event ännu.",
   "team.err.name_laenge": "Namnet måste ha 3 till 60 tecken.",
   "team.err.name_belegt": "Det lagnamnet är redan upptaget.",
   "team.err.slug_zeichen": "Endast gemener, siffror och bindestreck, inte i början eller slutet.",

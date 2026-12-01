@@ -2957,6 +2957,7 @@ const pt: Record<string, string> = {
   "team.alleSuche": "Buscar equipe",
   "team.alleLeer": "Nenhuma equipe encontrada.",
   "team.event.keineAktuellen": "Nenhum evento em andamento agora, e nenhum começa nos próximos três dias.",
+  "team.event.nochKeine": "Esta equipe ainda não tem eventos.",
   "team.err.name_laenge": "O nome precisa ter de 3 a 60 caracteres.",
   "team.err.name_belegt": "Esse nome de equipe já existe.",
   "team.err.slug_zeichen": "Só letras minúsculas, números e hifens, e não no início nem no fim.",

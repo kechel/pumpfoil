@@ -2847,6 +2847,7 @@ const gsw: Record<string, string> = {
   "team.alleSuche": "Team sueche",
   "team.alleLeer": "Kei Team gfunde.",
   "team.event.keineAktuellen": "Grad lauft kei Event, und i de nöchschte drei Täg fangt au keis aa.",
+  "team.event.nochKeine": "Das Team het no kei Events.",
   "team.err.name_laenge": "De Name bruucht 3 bis 60 Zeiche.",
   "team.err.name_belegt": "De Teamname gits scho.",
   "team.err.slug_zeichen": "Nume Chliibuechstabe, Ziffere und Bindestrich, nöd am Aafang oder Änd.",

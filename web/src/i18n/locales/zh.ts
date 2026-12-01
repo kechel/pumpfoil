@@ -2954,6 +2954,7 @@ const zh: Record<string, string> = {
   "team.alleSuche": "搜索团队",
   "team.alleLeer": "未找到团队。",
   "team.event.keineAktuellen": "目前没有进行中的活动，未来三天内也没有活动开始。",
+  "team.event.nochKeine": "该团队还没有活动。",
   "team.err.name_laenge": "名称需要 3 到 60 个字符。",
   "team.err.name_belegt": "该团队名称已被使用。",
   "team.err.slug_zeichen": "只能使用小写字母、数字和连字符，且不能位于开头或结尾。",

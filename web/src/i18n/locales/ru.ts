@@ -2957,6 +2957,7 @@ const ru: Record<string, string> = {
   "team.alleSuche": "Найти команду",
   "team.alleLeer": "Команда не найдена.",
   "team.event.keineAktuellen": "Сейчас нет идущих событий, и в ближайшие три дня ни одно не начинается.",
+  "team.event.nochKeine": "У этой команды пока нет событий.",
   "team.err.name_laenge": "Название должно содержать от 3 до 60 символов.",
   "team.err.name_belegt": "Команда с таким названием уже есть.",
   "team.err.slug_zeichen": "Только строчные латинские буквы, цифры и дефисы, не в начале и не в конце.",

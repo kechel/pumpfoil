@@ -3017,6 +3017,7 @@ const hr: Record<string, string> = {
   "team.alleSuche": "Traži timove",
   "team.alleLeer": "Nije pronađen nijedan tim.",
   "team.event.keineAktuellen": "Trenutačno nije u tijeku nijedan događaj i nijedan ne počinje u sljedeća tri dana.",
+  "team.event.nochKeine": "Ovaj tim još nema događaja.",
   "team.err.name_laenge": "Naziv treba imati 3 do 60 znakova.",
   "team.err.name_belegt": "Taj naziv tima je već zauzet.",
   "team.err.slug_zeichen": "Samo mala slova, znamenke i crtice, ne na početku ni na kraju.",

@@ -2990,6 +2990,7 @@ const fi: Record<string, string> = {
   "team.alleSuche": "Hae tiimiä",
   "team.alleLeer": "Tiimiä ei löytynyt.",
   "team.event.keineAktuellen": "Yhtään tapahtumaa ei ole käynnissä, eikä mikään ala seuraavan kolmen päivän aikana.",
+  "team.event.nochKeine": "Tällä tiimillä ei ole vielä tapahtumia.",
   "team.err.name_laenge": "Nimessä on oltava 3–60 merkkiä.",
   "team.err.name_belegt": "Tämä tiimin nimi on jo käytössä.",
   "team.err.slug_zeichen": "Vain pieniä kirjaimia, numeroita ja yhdysmerkkejä, ei alussa eikä lopussa.",

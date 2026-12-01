@@ -3011,6 +3011,7 @@ const nl: Record<string, string> = {
   "team.alleSuche": "Team zoeken",
   "team.alleLeer": "Geen team gevonden.",
   "team.event.keineAktuellen": "Er loopt nu geen event en de komende drie dagen begint er ook geen.",
+  "team.event.nochKeine": "Dit team heeft nog geen events.",
   "team.err.name_laenge": "De naam moet 3 tot 60 tekens lang zijn.",
   "team.err.name_belegt": "Deze teamnaam bestaat al.",
   "team.err.slug_zeichen": "Alleen kleine letters, cijfers en koppeltekens, niet aan het begin of einde.",
