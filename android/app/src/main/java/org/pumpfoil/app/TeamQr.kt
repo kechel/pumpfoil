@@ -19,15 +19,11 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.core.content.FileProvider
-import com.google.zxing.BarcodeFormat
-import com.google.zxing.EncodeHintType
-import com.google.zxing.qrcode.QRCodeWriter
-import com.google.zxing.qrcode.decoder.ErrorCorrectionLevel
 import java.io.File
 
 /*
  * QR-Code zu einer Team-Adresse bzw. einem Einladungslink (App-Port 01.12.2026, Web components/TeamQr.tsx): im Handy
- * erzeugt (ZXing core), kein Dritt-Dienst sieht den Link. Immer schwarz auf weiss, auch im dunklen Modus — nur so lesen
+ * erzeugt (eigener Encoder QrEncoder.kt, nach Nayuki, MIT), kein Dritt-Dienst sieht den Link. Immer schwarz auf weiss, auch im dunklen Modus — nur so lesen
  * ihn alle Kameras sicher. Teilen als PNG ueber das Teilen-Menue des Systems (dort steht auch „Speichern").
  */
 
@@ -36,13 +32,12 @@ private const val RAND = 4   // Ruhezone in Modulen (Norm: 4)
 
 /** QR-Bild als Bitmap (null bei leerem/ungueltigem Inhalt). */
 internal fun qrBitmap(inhalt: String): Bitmap? = try {
-    val m = QRCodeWriter().encode(inhalt, BarcodeFormat.QR_CODE, 0, 0,
-        mapOf(EncodeHintType.ERROR_CORRECTION to ErrorCorrectionLevel.M, EncodeHintType.MARGIN to 0))
-    val n = m.width
+    val m = QrEncoder.encode(inhalt, QrEcc.MEDIUM)
+    val n = m.size
     val px = (n + 2 * RAND) * ZELLE
     val pixel = IntArray(px * px) { 0xFFFFFFFF.toInt() }
     for (y in 0 until n) for (x in 0 until n) {
-        if (!m.get(x, y)) continue
+        if (!m.dunkel(x, y)) continue
         for (dy in 0 until ZELLE) {
             val zeile = ((y + RAND) * ZELLE + dy) * px
             for (dx in 0 until ZELLE) pixel[zeile + (x + RAND) * ZELLE + dx] = 0xFF000000.toInt()
