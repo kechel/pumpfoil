@@ -67,7 +67,7 @@ Antwortet weder Hauptserver noch Ersatz, fehlt das Netz: **nicht** umschalten, w
 | Apple Watch / iPhone | `watch-apple/Sources/Api.swift`, `Sources-iOS/PhoneStore.swift`, je `ErsatzServer.swift` | **gebaut 01.12.2026** (nur `swiftc -parse` + Typecheck des Helfers auf Linux; Xcode-Build steht aus) |
 | Android-Handy (Recorder + Brücken Huawei Lite, Suunto) | `android/app/…/Ingest.kt`, `ErsatzServer.kt` | **gebaut 01.12.2026** (kompiliert, nicht auf Geräten getestet); deckt Huawei GT/Fit/D ohne Änderung an der Uhr ab |
 | iPhone-Brücken (Huawei, Suunto) | `watch-apple/Sources-iOS/HuaweiBruecke.swift`, `SuuntoBruecke.swift` | **gebaut 01.12.2026** (wie oben) |
-| Amazfit (Zepp) | `watch-zepp/app-side/index.js` (Handy-Seite) | |
+| Amazfit (Zepp) | `watch-zepp/app-side/index.js`, `ersatz.js` (Handy-Seite) | **gebaut 01.12.2026** (Node-Tests grün; `zeus build` nur auf Jans Mac — erster relativer Import auf der Handy-Seite) |
 | Huawei Watch 5 (ArkTS) | `watch-huawei/arkts/…/Kern.ets`, `Recorder.ets` | |
 
 Huawei Lite auf der Uhr selbst: nichts (lädt über die Handy-App). Suunto-Kompakt-Konfiguration: kein `fb`.

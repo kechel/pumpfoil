@@ -1,4 +1,5 @@
 import { BaseSideService } from "@zeppos/zml/base-side";
+import { ersatzServer } from "./ersatz.js";
 
 // App-Side-Service (Zepp-Handy-App): Bindeglied Uhr <-> pumpfoil.org (Uhr darf kein freies HTTP).
 // STATELESS: kein @zos/settings hier (im Side-Service nicht auflösbar -> crasht beim Laden).
@@ -6,24 +7,59 @@ import { BaseSideService } from "@zeppos/zml/base-side";
 //
 // PAIRING = REVERSE (wie Garmin/alle Uhren): die Uhr zeigt einen Code (pair-init), der Nutzer
 // trägt ihn auf pumpfoil.org/Konto ein, die Uhr pollt (pair-poll) und bekommt das Device-Token.
+//
+// EINZIGE Ausnahme vom „stateless": der Ersatz-Server fuer Uploads (ersatz.js, docs/ERSATZ-SERVER.md) merkt sich
+// seine Liste und den Beginn einer Ausfall-Serie im globalen `settings.settingsStorage` des Side-Service (nicht
+// @zos/settings — das ist hier nicht aufloesbar; `settings.settingsStorage` nutzt auch BaseSideService selbst).
 
 const BASE = "https://pumpfoil.org";
 
 function iso(ms) { return new Date(ms).toISOString(); }
 function parse(r) { return typeof r.body === "string" ? JSON.parse(r.body) : r.body; }
 
-async function authPost(token, path, body) {
-  if (!token) throw new Error("not paired");
+// Dauerhafter Speicher nur fuer den Ersatz-Server. Fehlt er (aeltere Zepp-App), bleibt alles wie bisher.
+function ersatzSpeicher() {
+  try {
+    if (typeof settings !== "undefined" && settings && settings.settingsStorage) return settings.settingsStorage;
+  } catch (e) {}
+  return null;
+}
+const ersatz = ersatzServer({
+  speicher: ersatzSpeicher(),
+  holen: (opt) => fetch(opt),
+  warte: (ms) => new Promise((r) => setTimeout(r, ms)),
+  jetzt: () => Date.now(),
+});
+
+async function postDirekt(token, path, text) {
   console.log("[pumpfoil] POST " + path + " tok=" + (token ? token.slice(0, 6) : "-"));
   const r = await fetch({
     url: BASE + path, method: "POST",
     headers: { "Content-Type": "application/json", "X-Device-Token": token },
-    body: JSON.stringify(body),
+    body: text,
   });
   const code = r.status || 0;
   console.log("[pumpfoil] POST " + path + " -> status=" + code + " body=" + (typeof r.body === "string" ? r.body.slice(0, 120) : JSON.stringify(r.body).slice(0, 120)));
-  if (code < 200 || code >= 300) throw new Error("http " + code);
+  if (code < 200 || code >= 300) { const e = new Error("http " + code); e.status = code; throw e; }
   return r;
+}
+
+// Ist der Hauptserver wiederholt nicht erreichbar, geht der Upload unsichtbar an einen Ersatz-Server (ersatz.js) —
+// nur wenn der Server einen genannt hat. Sonst genau wie bisher: der Fehler geht an die Uhr.
+async function authPost(token, path, body) {
+  if (!token) throw new Error("not paired");
+  const text = JSON.stringify(body);
+  try {
+    const r = await postDirekt(token, path, text);
+    ersatz.erfolg();
+    return r;
+  } catch (e) {
+    if (!ersatz.zaehlt(e)) throw e;
+    ersatz.fehlschlag();
+    const r = await ersatz.versuchen(token, path, text, () => postDirekt(token, path, text));
+    if (r) return r;
+    throw e;
+  }
 }
 
 async function handle(req) {
@@ -68,11 +104,16 @@ async function handle(req) {
     // Speicher voll (Uhr ab 1.0.14): dieselben Parameter wie Garmin, der Server zaehlt entprellt.
     const qsf = req.sfKb ? "&sf=1&kb=" + encodeURIComponent(req.sfKb) : "";
     // `sp=1`: Server liefert `sports` (bis 6 x {id, name}, Standard zuerst) fuer die Sportart-Wahl.
-    const r = await fetch({ url: BASE + "/api/devices/config?p=zepp&sp=1" + qv + ql + qm + qc + qmem + qmt + qsf, method: "GET", headers: { "X-Device-Token": req.token } });
+    // `fb=1`: Server darf `fb` (Ersatz-Server fuer Uploads) mitschicken — bleibt hier auf der Handy-Seite, geht
+    // NICHT an die Uhr (docs/ERSATZ-SERVER.md).
+    const r = await fetch({ url: BASE + "/api/devices/config?p=zepp&sp=1&fb=1" + qv + ql + qm + qc + qmem + qmt + qsf, method: "GET", headers: { "X-Device-Token": req.token } });
     const code = r.status || 0;
     if (code === 401) return { paired: false, revoked: true };
     if (code < 200 || code >= 300) return { paired: true };
     const b = parse(r);
+    // Hauptserver lebt: Ausfall-Serie beenden, Ersatz-Liste ersetzen bzw. loeschen (ohne `fb`).
+    ersatz.erfolg();
+    ersatz.merkeListe(req.token, b && b.fb);
     // `ok`: der Server hat wirklich geantwortet (2xx) — erst dann darf die Uhr Gemeldetes loeschen.
     return { paired: true, ok: true, views: b && b.views, offFoilView: b && b.offFoilView, autoStart: b && b.autoStart,
       // Halten oder kurzer Druck fuer STOPP (Profil-Einstellung, gilt fuer alle Uhren).
