@@ -1,10 +1,9 @@
-// Team-Einstellungen /teams/:slug/einstellungen (31.10.2026, docs/TEAMS.md).
+// Team-Verwaltung (31.10.2026, docs/TEAMS.md) — seit 01.12.2026 als Reiter der Teamseite eingebettet (Team.tsx), die
+// alten Adressen /teams/:slug/verwalten und /einstellungen leiten dorthin (main.tsx).
 // Leiter: alles. Moderatoren: nur Mitglieder annehmen/entfernen und die Einladungslinks ansehen
 // (der Server prueft jede Aenderung selbst, s. server/app/api/teams.py).
-import { ZurueckPfeil } from "../components/ZurueckPfeil";
-import { Reiterleiste } from "../components/Reiter";
 import { useEffect, useState } from "react";
-import { useLocation, useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { api, FoilBand, TeamInfo, TeamMitglied, TeamTafel } from "../lib/api";
 import { Avatar, Card } from "../components/ui";
 import { TrashIcon } from "../components/Icons";
@@ -14,7 +13,6 @@ import { LAENDER, landName } from "../lib/laender";
 import { BannerBearbeiten } from "../components/TeamBanner";
 import TeamQr from "../components/TeamQr";
 import TeamEventsVerwalten from "../components/TeamEventsVerwalten";
-import { RegelnLink } from "./TeamRegeln";
 import { TEAM_FARBEN, teamFarbStil } from "../lib/teamFarben";
 import { SPRINT_KENNZAHLEN, TEAM_KENNZAHLEN, fehlerCode, teamUrl } from "../lib/teamKennzahlen";
 import { sortiereNachSport } from "../lib/sportClass";
@@ -50,8 +48,12 @@ function Schalter({ an, onChange, titel, text }: { an: boolean; onChange: (v: bo
 // Bestenlisten, Teamspots, Loeschen). Routen /teams/:slug/verwalten und /teams/:slug/einstellungen.
 const SPRINT_SPORTS = ["pumpfoil", "foil_scoot", "pumpfoil+foil_scoot"];
 
-export default function TeamEinstellungen() {
-  const grund = useLocation().pathname.endsWith("/einstellungen");   // sonst /verwalten
+export type TeamVerwaltTeil = "mitglieder" | "events" | "einladungen" | "einstellungen";
+
+/** Ein Teil der Teamverwaltung, eingebettet in einen Reiter der Teamseite (Team.tsx). */
+export default function TeamEinstellungen({ teil, onGeaendert }: { teil: TeamVerwaltTeil; onGeaendert?: () => void }) {
+  const grund = teil === "einstellungen";
+  const zeige = (x: TeamVerwaltTeil) => teil === x;
   const { slug = "" } = useParams();
   const { t, lang } = useI18n();
   const nav = useNavigate();
@@ -78,13 +80,12 @@ export default function TeamEinstellungen() {
 
   const laden = () => api.team(slug).then((d) => {
     if (d.meine_rolle !== "leiter" && d.meine_rolle !== "moderator") { nav(`/teams/${d.slug}`, { replace: true }); return; }
-    if (grund && d.meine_rolle !== "leiter") { nav(`/teams/${d.slug}/verwalten`, { replace: true }); return; }
     setTeam(d);
     setName(d.name);
     setNeuSlug(d.slug);
     setBeschreibung(d.beschreibung ?? "");
   }).catch(() => setFehlt(true));
-  const mitgliederLaden = () => api.teamMitglieder(slug).then(setMitglieder).catch(() => {});
+  const mitgliederLaden = () => api.teamMitglieder(slug).then((m) => { setMitglieder(m); onGeaendert?.(); }).catch(() => {});
 
   useEffect(() => {
     laden();
@@ -107,7 +108,8 @@ export default function TeamEinstellungen() {
     api.teamEinstellen(slug, body).then((d) => {
       setTeam(d);
       gespeichert();
-      if (d.slug !== slug) nav(`/teams/${d.slug}/${grund ? "einstellungen" : "verwalten"}`, { replace: true });
+      onGeaendert?.();
+      if (d.slug !== slug) nav(`/teams/${d.slug}?tab=einstellungen`, { replace: true });
     }).catch(fehlerZeigen);
 
   const linkUrl = (art: "join" | "apply") => links ? teamUrl(`/teams/${team.slug}/${art}-${links[art]}`) : "";
@@ -132,21 +134,10 @@ export default function TeamEinstellungen() {
   });
 
   return (
-    <div className="team-farbe w-full" style={teamFarbStil(team.farbe)}>
-      <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
-        <h2 className="flex items-center gap-2 text-xl font-bold"><ZurueckPfeil fallback={`/teams/${team.slug}`} />{leiter ? team.name : t(grund ? "team.tab.grunddaten" : "team.tab.verwalten")}</h2>
-        <RegelnLink />
-      </div>
-      {/* Dieselben Reiter wie ueberall (02.11.2026); beide Ansichten haben eigene Adressen (/verwalten, /einstellungen). */}
-      {leiter && (
-        <Reiterleiste reiter={[
-          { id: "verwalten", label: t("team.tab.verwalten") },
-          { id: "einstellungen", label: t("team.tab.grunddaten") },
-        ]} aktiv={grund ? "einstellungen" : "verwalten"} onWahl={(id) => nav(`/teams/${team.slug}/${id}`, { replace: true })} />
-      )}
+    <div className="w-full">
       {meldung && <p className="sticky top-2 z-10 mb-3 rounded-xl border border-slate-700 bg-slate-900 p-3 text-sm text-slate-200">{meldung}</p>}
 
-      {!grund && mitglieder && (
+      {zeige("mitglieder") && mitglieder && (
         <Card className="mb-4 p-4">
           <h3 className="mb-2 font-semibold text-slate-100">{t("team.mitglieder")}</h3>
           {mitglieder.anfragen.length > 0 && (
@@ -192,9 +183,10 @@ export default function TeamEinstellungen() {
         </Card>
       )}
 
-      {!grund && <TeamEventsVerwalten slug={slug} farbe={team.farbe} sports={sports} bands={bands} alleSpots={alleSpots} onMeldung={setMeldung} offiziell={!!team.offiziell} />}
+      {zeige("events") && <TeamEventsVerwalten slug={slug} farbe={team.farbe} sports={sports} bands={bands} alleSpots={alleSpots}
+        onMeldung={(m) => { setMeldung(m); onGeaendert?.(); }} offiziell={!!team.offiziell} ohneListe />}
 
-      {!grund && links && (
+      {zeige("einladungen") && links && (
         <Card className="mb-4 p-4">
           <h3 className="mb-1 font-semibold text-slate-100">{t("team.links")}</h3>
           <p className="mb-3 text-sm text-slate-400">{t("team.linksHinweis")}</p>

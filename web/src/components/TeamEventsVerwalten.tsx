@@ -27,12 +27,15 @@ function leer(): Entwurf {
   return { titel: "", beschreibung: "", start: alsEingabe(a), ende: alsEingabe(b), tafeln: [neueEventTafel()], spot_ids: [], vorlage: null };
 }
 
-export default function TeamEventsVerwalten({ slug, farbe, sports, bands, alleSpots, onMeldung, nurEvent, onZu, offiziell = false }: {
+export default function TeamEventsVerwalten({ slug, farbe, sports, bands, alleSpots, onMeldung, nurEvent, onZu, offiziell = false, ohneListe = false }: {
   slug: string; farbe: string | null; sports: string[]; bands: FoilBand[]; alleSpots: { id: number; name: string }[]; onMeldung: (s: string) => void;
   /** Offizielles Team (06.11.2026): Haken „globales Event" und Teamwertung. */
   offiziell?: boolean;
   /** Nur das Popup fuer dieses eine Event (Zahnrad auf der Event-Seite, Jan 01.11.2026); `onZu` nach Schliessen/Speichern. */
   nurEvent?: TeamEvent; onZu?: () => void;
+  /** Nur „+ Event anlegen" mit Popup, ohne Liste (Reiter Events der Teamseite, Jan 01.12.2026: „auf meiner
+   *  team-events-seite will ich direkt den button 'create event' haben"); Bearbeiten ueber das Zahnrad der Event-Seite. */
+  ohneListe?: boolean;
 }) {
   const { t, lang } = useI18n();
   const [liste, setListe] = useState<TeamEvent[]>([]);
@@ -321,6 +324,7 @@ export default function TeamEventsVerwalten({ slug, farbe, sports, bands, alleSp
         document.body,
       ));
   if (nurEvent) return popup || null;
+  if (ohneListe) return <><button className="team-knopf rounded-xl px-4 py-2 text-sm font-semibold" onClick={() => setE(leer())}>+ {t("team.event.neu")}</button>{popup}</>;
 
   return (
     <Card className="mb-4 p-4">

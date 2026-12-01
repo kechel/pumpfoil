@@ -261,7 +261,7 @@ durch die Freigabe (`frei_banner_url`), der Fokus nicht. Entfernen wirkt sofort 
 
 ## Verwaltung und Grundeinstellungen (01.11.2026)
 
-`/teams/<slug>/verwalten` fuer Leitung UND Moderatoren: Anfragen (mit Spots und Sportarten der Anfragenden, nur
+(Seit 01.12.2026 als Reiter der Teamseite statt eigener Seiten — Jan: „die einstellungs-seite macht eigentlich keinen sinn mehr“; Events-Reiter mit „+ Event anlegen“, Mitglieder-Reiter mit Annehmen/Verwalten, Reiter Einladungslinks und Grundeinstellungen; alte Adressen leiten um.) `/teams/<slug>/verwalten` fuer Leitung UND Moderatoren: Anfragen (mit Spots und Sportarten der Anfragenden, nur
 Session-Zahlen; darauf weist der Beitritts-Dialog hin), Mitglieder, Events (Moderatoren duerfen Events anlegen,
 aendern, loeschen), Einladungslinks. `/teams/<slug>/einstellungen` nur Leitung: Freigabe, Auftritt mit Teambild,
 Beitritt, Sichtbarkeit, Bestenlisten, Teamspots, Loeschen. Offene Anfragen erscheinen als Zahl am Team-Link auf

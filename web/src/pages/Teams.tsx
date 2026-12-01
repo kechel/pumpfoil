@@ -46,7 +46,7 @@ export default function Teams({ eingebettet = false }: { eingebettet?: boolean }
     setBusy(true);
     setFehler(null);
     api.teamAnlegen(name.trim(), slug || undefined)
-      .then((r) => nav(`/teams/${r.slug}/einstellungen`))
+      .then((r) => nav(`/teams/${r.slug}?tab=einstellungen`))
       .catch((e) => setFehler(t(`team.err.${fehlerCode(e)}`)))
       .finally(() => setBusy(false));
   };

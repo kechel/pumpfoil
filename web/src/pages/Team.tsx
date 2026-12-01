@@ -12,10 +12,11 @@ import { Avatar, Card } from "../components/ui";
 import { Flagge } from "../components/Flagge";
 import { SportAbzeichen } from "../components/SportAbzeichen";
 import { sportLabel } from "../lib/sportClass";
-import { ChatBubbleIcon, FlagIcon, SettingsIcon, ShareIcon } from "../components/Icons";
+import { ChatBubbleIcon, FlagIcon, ShareIcon } from "../components/Icons";
 import TeamTafelBild from "../components/TeamTafelBild";
 import TeamQr from "../components/TeamQr";
 import { Reiterleiste, useReiter } from "../components/Reiter";
+import TeamEinstellungen from "./TeamEinstellungen";
 import { openChatOverlay } from "../components/DmWidget";
 import TeamRegeln from "./TeamRegeln";
 import type { TeamAuftritt, TeamEvent, TeamEventKurz, TeamKurz } from "../lib/api";
@@ -333,7 +334,7 @@ export default function Team() {
   const { t } = useI18n();
   const nav = useNavigate();
   const gast = !getToken();
-  const [tteil, setTteil] = useReiter("team", ["rekorde", "events", "logbuch", "mitglieder", "teilen", "regeln"], "rekorde");
+  const [tteil, setTteil] = useReiter("team", ["rekorde", "events", "logbuch", "mitglieder", "teilen", "einladungen", "einstellungen", "regeln"], "rekorde");
   const [kopf, setKopf] = useState<Kopf | null>(null);
   const [fehlt, setFehlt] = useState(false);
   const [period, setPeriod] = useState("30d");
@@ -382,6 +383,9 @@ export default function Team() {
   if (!kopf) return <p className="text-sm text-slate-400">{t("common.loading")}</p>;
 
   const freigabeNoetig = !kopf.automatisch_akzeptieren;
+  // Teamleitung (Leitung + Moderation, wie bisher auf /verwalten): verwaltet direkt in den Reitern (Jan 01.12.2026)
+  const verwalter = kopf.meine_rolle === "leiter" || kopf.meine_rolle === "moderator";
+  const eventsNeu = () => api.teamEvents(slug).then(setEvents).catch(() => {});
   const beitreten = () => {
     setBusy(true);
     api.teamBeitreten(slug).then((r) => {
@@ -412,14 +416,7 @@ export default function Team() {
         <div className="row-span-3 self-center"><ZurueckPfeil fallback="/teams" /></div>
         <div className="row-span-3"><TeamWappen name={kopf.name} logo={kopf.logo_url} farbe={kopf.farbe} size={64} /></div>
         <h2 className="team-akzent flex flex-wrap items-center gap-x-2 text-2xl font-bold leading-tight">{kopf.name}<TeamHerkunft land={kopf.land} gross /></h2>
-        <div className="justify-self-end">
-          {(kopf.meine_rolle === "leiter" || kopf.meine_rolle === "moderator") && (
-            <Link to={`/teams/${kopf.slug}/verwalten`} title={t("team.tab.verwalten")}
-              className="block rounded-xl border border-slate-700 p-2 text-slate-300 hover:bg-slate-800">
-              <SettingsIcon className="h-5 w-5" />
-            </Link>
-          )}
-        </div>
+        <div />
         <div className="col-span-2 flex flex-wrap items-center gap-x-3 gap-y-2">
           {(() => {
             const ich = meine?.find((m) => m.slug === kopf.slug);
@@ -434,10 +431,10 @@ export default function Team() {
           </p>
           {/* Offene Anfragen fuer Leitung/Moderatoren, anklickbar zur Verwaltung (Jan, 01.11.2026). */}
           {!!kopf.anfragen_offen && (
-            <Link to={`/teams/${kopf.slug}/verwalten`}
+            <button onClick={() => setTteil("mitglieder")}
               className="ml-auto inline-flex items-center rounded-xl bg-brand-500 px-3 py-1 text-sm font-semibold text-slate-950 hover:bg-brand-400">
               {t(kopf.anfragen_offen === 1 ? "team.anfragenEins" : "team.anfragenViele", { n: String(kopf.anfragen_offen) })}
-            </Link>
+            </button>
           )}
           {kopf.chat_scope && (
             <button onClick={() => openChatOverlay(kopf.chat_scope as string, t("team.chatTitel", { name: kopf.name }))}
@@ -458,8 +455,11 @@ export default function Team() {
         { id: "events", label: t("tab.events") },
         { id: "logbuch", label: t("tab.logbook") },
         // Mitglieder und Teilen als eigene Reiter (Jan, 02.11.2026); Teilen mit QR-Code fuer jedes Mitglied.
-        ...(mitglieder ? [{ id: "mitglieder", label: t("team.mitglieder") }] : []),
+        ...(mitglieder || verwalter ? [{ id: "mitglieder", label: t("team.mitglieder") }] : []),
         ...(kopf.mein_status === "aktiv" ? [{ id: "teilen", label: t("team.teilen") }] : []),
+        // Verwaltung als Reiter statt eigener Seite (Jan 01.12.2026): Einladungslinks + QR-Codes, Grundeinstellungen
+        ...(verwalter ? [{ id: "einladungen", label: t("team.links") }] : []),
+        ...(kopf.meine_rolle === "leiter" ? [{ id: "einstellungen", label: t("team.tab.grunddaten") }] : []),
         // Regeln als eigener Reiter statt Link unten (Jan, 02.11.2026). Gaeste brauchen sie nicht (s. unten, 01.11.).
         ...(!gast ? [{ id: "regeln", label: t("tab.rules") }] : []),
       ]} aktiv={tteil} onWahl={setTteil} />
@@ -486,6 +486,7 @@ export default function Team() {
       )}
 
 
+      {tteil === "events" && verwalter && <div className="mb-4"><TeamEinstellungen teil="events" onGeaendert={eventsNeu} /></div>}
       {tteil === "events" && eventsOben.length === 0 && eventsUnten.length === 0 && (
         <p className="text-sm text-slate-400">{t("team.event.keineAktuellen")}</p>
       )}
@@ -520,7 +521,10 @@ export default function Team() {
         <p className="text-sm text-slate-400">{t("team.nurFuerMitglieder")}</p>
       )}
 
-      {tteil === "mitglieder" && mitglieder && (
+      {tteil === "mitglieder" && verwalter && <TeamEinstellungen teil="mitglieder" onGeaendert={laden} />}
+      {tteil === "einladungen" && verwalter && <TeamEinstellungen teil="einladungen" />}
+      {tteil === "einstellungen" && kopf.meine_rolle === "leiter" && <TeamEinstellungen teil="einstellungen" onGeaendert={laden} />}
+      {tteil === "mitglieder" && !verwalter && mitglieder && (
         <Card className="p-4">
           <h3 className="mb-2 font-semibold text-slate-100">{t("team.mitglieder")}</h3>
           <div className="flex flex-wrap gap-3">

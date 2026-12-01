@@ -111,7 +111,11 @@ const Teams = seite(() => import("./pages/Teams"));
 const TeamsAlle = seite(() => import("./pages/TeamsAlle"));
 const EventsAlle = seite(() => import("./pages/EventsAlle"));
 const Team = seite(() => import("./pages/Team"));
-const TeamEinstellungen = seite(() => import("./pages/TeamEinstellungen"));
+// Alte Adressen der Team-Verwaltung -> Reiter der Teamseite (01.12.2026, Team.tsx)
+function TeamVerwaltenAlt({ teil }: { teil: string }) {
+  const { slug = "" } = useParams();
+  return <Navigate to={`/teams/${slug}?tab=${teil}`} replace />;
+}
 const TeamEinladung = seite(() => import("./pages/TeamEinladung"));
 const TeamEventSeite = seite(() => import("./pages/TeamEventSeite"));
 const RefereeBoardSeite = seite(() => import("./pages/RefereeBoard"));
@@ -318,8 +322,8 @@ const router = createBrowserRouter([
           // Regeln als Text-Seite: auch fuer Gaeste (die oeffentliche Teamseite verweist darauf).
           { path: "teams/regeln", element: <TeamRegeln />, handle: TEXT },
           { path: "teams/:slug", element: <Team />, handle: GAST },
-          { path: "teams/:slug/einstellungen", element: <TeamEinstellungen /> },
-          { path: "teams/:slug/verwalten", element: <TeamEinstellungen /> },
+          { path: "teams/:slug/einstellungen", element: <TeamVerwaltenAlt teil="einstellungen" /> },
+          { path: "teams/:slug/verwalten", element: <TeamVerwaltenAlt teil="mitglieder" /> },
           { path: "teams/:slug/events/:id", element: <TeamEventSeite />, handle: GAST },
           { path: "teams/:slug/events/:id/referee", element: <RefereeBoardSeite /> },
           { path: "teams/:slug/:einladung", element: <TeamEinladung />, handle: GAST },
