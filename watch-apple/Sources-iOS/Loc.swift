@@ -5773,8 +5773,9 @@ static let nlOverlay: [String: String] = {
         if key.hasPrefix("onb."), let v = LocOnb.t(key, lang) { return v }
         // Lesende Kopie (01.12.2026, docs/ERSATZ-SERVER.md): eigene kleine Tabelle in LocLesekopie.swift.
         if key.hasPrefix("nurlesen."), let v = LocLesekopie.t(key, lang) { return v }
-        // Wing, Kite & mehr + Surffoil-Hinweis (01.12.2026): eigene kleine Tabelle in LocAusruestung.swift.
-        if key.hasPrefix("ausr.") || key.hasPrefix("sd.waveNoDirection"), let v = LocAusruestung.t(key, lang) { return v }
+        // Port-Texte ab 01.12.2026 (Wing, Kite & mehr, Surffoil-Hinweis, Tempo-Foilsuche): eigene Tabelle in LocAusruestung.swift.
+        if key.hasPrefix("ausr.") || key.hasPrefix("sd.waveNoDirection") || key.hasPrefix("tempo.") || key == "team.event.nochKeine",
+           let v = LocAusruestung.t(key, lang) { return v }
         // Teams & Events (01.11.2026): eigene, aus den Web-Sprachdateien erzeugte Tabelle in LocTeams.swift.
         // wk.* = Wertungsklasse (11.11.2026), aus derselben Erzeugung (scripts/gen-loc-teams-ios.py).
         // ref.*/imp.*/sd.event*/sd.taktUhr (16.11.2026): Referee, Datenschutzseite (aktuell wie im Web), Event-Kennzeichen, Takt.

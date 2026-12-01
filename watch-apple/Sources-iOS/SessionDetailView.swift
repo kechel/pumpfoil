@@ -1982,7 +1982,8 @@ struct SessionDetailView: View {
         let speeds1: [Double] = props?.speeds?["1"] ?? props?.speeds_mps ?? []
         let foilLabel: String? = s.foil.map { f in [f.brand, f.model, f.size].filter { !$0.isEmpty }.joined(separator: " ") }
         return SessionTempoKarte(sessionId: s.id, segments: segs, speeds1: speeds1, selectedRun: selectedRun,
-                                 foilId: s.foil?.id, foilLabel: foilLabel, eigene: s.owned == true, lang: lang)
+                                 foilId: s.foil?.id, foilLabel: foilLabel, eigene: s.owned == true,
+                                 sport: s.sport_class ?? "pumpfoil", lang: lang)
     }
 
     private func runsTable(_ segs: [Segment], _ s: SessionDetail) -> some View {
@@ -4649,6 +4650,8 @@ private func pulsRampe(_ t: Double) -> UIColor { uiRampColor(t) }
 /// unter der Lauftabelle. Ganze Session, oder — ist ein Lauf gewaehlt — dieser Lauf mit der Session als Vergleichslinie.
 /// Der Besitzer kann stattdessen mit seinen uebrigen Sessions auf demselben Foil vergleichen (nur er: das verraet etwas
 /// ueber seine anderen Sessions). Gerechnet im Geraet aus den schon geladenen Daten (`tempoHist`, HomeView.swift).
+/// Seit 01.12.2026 (web 8b559faa7) fuer ALLE auch „Alle Fahrer auf diesem Foil" und „Alle Fahrer auf …" (Suche), je in der
+/// Sportart der Session.
 struct SessionTempoKarte: View {
     let sessionId: Int
     let segments: [Segment]
@@ -4657,12 +4660,18 @@ struct SessionTempoKarte: View {
     let foilId: Int?
     let foilLabel: String?
     let eigene: Bool
+    let sport: String
     let lang: String
     /// Auf/zu bleibt ueber Sessions hinweg gemerkt (web localStorage `pumpfoil_session_tempo_offen`).
     @AppStorage("sessionTempoOffen") private var offen: Bool = false
-    @State private var vgl: String = "auto"          // auto | keiner | foil
+    @State private var vgl: String = "auto"          // auto | keiner | foil | community | andere
     @State private var foilReihe: TempoReihe? = nil
     @State private var foilLeer: Bool = false
+    @State private var andere: TempoFoilEintrag? = nil
+    @State private var suche: Bool = false
+    /// Alle Fahrer auf diesem bzw. dem gesuchten Foil: Reihe oder „zu wenige" (min_fahrer, fahrer).
+    @State private var commReihe: TempoReihe? = nil
+    @State private var commZuWenig: (n: Int, m: Int)? = nil
 
     private var lauf: Int? {
         guard let r = selectedRun, segments.indices.contains(r) else { return nil }
@@ -4689,8 +4698,23 @@ struct SessionTempoKarte: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(Color(.secondarySystemBackground), in: RoundedRectangle(cornerRadius: 12))
             .task(id: "\(offen)|\(vgl)") { await foilLaden() }
+            .task(id: commSchluessel) { await commLaden() }
+            .sheet(isPresented: $suche) {
+                TempoFoilSucheSheet(sport: sport, ohne: foilId, lang: lang) { f in
+                    andere = f
+                    vgl = "andere"
+                }
+            }
         }
     }
+
+    private var commId: Int? {
+        if vgl == "community" { return foilId }
+        if vgl == "andere" { return andere?.id }
+        return nil
+    }
+    private var commLabel: String { vgl == "community" ? (foilLabel ?? "") : (andere?.label ?? "") }
+    private var commSchluessel: String { "\(offen)|\(commId ?? -1)|\(sport)" }
 
     private var kopf: some View {
         Button { offen.toggle() } label: {
@@ -4715,16 +4739,26 @@ struct SessionTempoKarte: View {
 
     private func vergleich(_ ses: (a: [Double], g: [Double]?, g_basis: [Double]?)) -> TempoReihe? {
         if vgl == "foil" { return foilReihe }
+        if vgl == "community" || vgl == "andere" { return commReihe }
         if vgl == "auto" && lauf != nil { return TempoReihe(a: ses.a, label: Loc.t("tempo.thisSession", lang)) }
         return nil
     }
 
     @ViewBuilder private func inhalt(_ ses: (a: [Double], g: [Double]?, g_basis: [Double]?)) -> some View {
-        if lauf != nil || (eigene && foilId != nil) { vglWahl }
+        vglWahl
+        TempoSucheKnopf(lang: lang) { suche = true }
         TempoVerteilungView(haupt: haupt(ses), vergleich: vergleich(ses), breiteKmh: TEMPO_BREITE_KMH, lang: lang)
         if vgl == "foil" && foilLeer {
             Text(Loc.t("tempo.sessionOthersNone", lang)).font(.caption).foregroundStyle(.secondary)
         }
+        if vgl == "community" || vgl == "andere", let z = commZuWenig {
+            Text(zuWenigText(z.n, z.m)).font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+        }
+    }
+
+    private func zuWenigText(_ n: Int, _ m: Int) -> String {
+        Loc.t("tempo.communityTooFew", lang).replacingOccurrences(of: "{n}", with: String(n))
+            .replacingOccurrences(of: "{m}", with: String(m))
     }
 
     private var vglWahl: some View {
@@ -4734,8 +4768,27 @@ struct SessionTempoKarte: View {
                 Text(lauf != nil ? Loc.t("tempo.wholeSession", lang) : "—").tag("auto")
                 if lauf != nil { Text("—").tag("keiner") }
                 if eigene && foilId != nil { Text(anderenText).tag("foil") }
+                if foilId != nil { Text(Loc.t("tempo.compareCommunity", lang)).tag("community") }
+                if let a = andere { Text(tempoCommunityOnKurz(a.label, lang)).tag("andere") }
             }
             .pickerStyle(.menu)
+        }
+    }
+
+    private func commLaden() async {
+        commReihe = nil
+        commZuWenig = nil
+        guard offen, let id = commId else { return }
+        let label: String = commLabel
+        do {
+            let r: TempoFoil = try await Api.tempoFoil(id, sport: sport)
+            if r.genug, let a = r.a {
+                commReihe = TempoReihe(a: a, label: tempoCommunityOn(label, r.fahrer, lang))
+            } else {
+                commZuWenig = (r.min_fahrer, r.fahrer)
+            }
+        } catch {
+            // Fehler oder abgebrochener Abruf: keine Vergleichslinie (wie im Web).
         }
     }
 

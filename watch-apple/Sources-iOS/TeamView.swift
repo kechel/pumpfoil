@@ -226,12 +226,13 @@ struct TeamView: View {
         return (events ?? []).filter { !obenIds.contains($0.id) }.sorted { $0.ende > $1.ende }
     }
 
-    /// Reiter „Events": oben die aktuellen, darunter die vergangenen; keine -> Hinweis (web team.event.keineAktuellen).
+    /// Reiter „Events": oben die aktuellen, darunter die vergangenen; keine -> Hinweis (web team.event.nochKeine, 1c6384da5).
     @ViewBuilder private func eventsBereich(_ k: TeamInfo) -> some View {
         // Teamleitung: oben direkt „+ Event anlegen" (web ohneListe, Jan 01.12.2026); Bearbeiten ueber das Zahnrad der Event-Seite.
         if k.istVerwalter { verwaltungTeil("events", k) }
         if eventsOben.isEmpty && eventsUnten.isEmpty {
-            Text(Loc.t("team.event.keineAktuellen", lang)).font(.subheadline).foregroundStyle(.secondary)
+            // Liste zeigt alle kommenden und beendeten -> nicht mehr „naechste drei Tage" (web 1c6384da5)
+            Text(Loc.t("team.event.nochKeine", lang)).font(.subheadline).foregroundStyle(.secondary)
         }
         eventsObenBereich(k)
         eventsUntenBereich(k)

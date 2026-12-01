@@ -1720,6 +1720,15 @@ struct TempoEigen: Decodable {
     var unvollstaendig: Int = 0
     var foils: [Eintrag] = []
     var spots: [Eintrag] = []
+    /// Eigene Sportarten mit Sessions (01.12.2026, web 8b559faa7) — fehlt bei aelteren Servern.
+    var sportarten: [String]? = nil
+}
+
+/// GET /api/tempo/foils: Foil mit Community-Vergleich (ab min_fahrer Fahrern in der Sportart), fuer „Alle Fahrer auf …".
+struct TempoFoilEintrag: Decodable, Identifiable {
+    let id: Int
+    let label: String
+    let fahrer: Int
 }
 
 /// GET /api/tempo/foil/{id}: alle Fahrer auf einem Foil, Promille der Fahrzeit (Mittel ueber die Fahrer) — erst ab
@@ -1744,8 +1753,12 @@ extension Api {
         return try await request("/api/tempo/eigen?" + q, method: "GET", body: nil, auth: true)
     }
 
-    static func tempoFoil(_ foilId: Int) async throws -> TempoFoil {
-        try await request("/api/tempo/foil/\(foilId)", method: "GET", body: nil, auth: true)
+    static func tempoFoil(_ foilId: Int, sport: String = "pumpfoil") async throws -> TempoFoil {
+        try await request("/api/tempo/foil/\(foilId)?sport=" + queryWert(sport), method: "GET", body: nil, auth: true)
+    }
+
+    static func tempoFoils(sport: String) async throws -> [TempoFoilEintrag] {
+        try await request("/api/tempo/foils?sport=" + queryWert(sport), method: "GET", body: nil, auth: true)
     }
 }
 
@@ -2113,10 +2126,15 @@ struct TempoVerteilungView: View {
 /// Vergleich mit einem anderen eigenen Foil oder mit allen Fahrern auf dem gewaehlten Foil.
 struct TempoBereich: View {
     let lang: String
+    /// Sportart-Filter (01.12.2026, web 8b559faa7): Vorgabe die eigene Standard-Sportart.
+    @State private var sport: String = standardSport
     @State private var period: String = "all"
     @State private var foilId: Int? = nil
     @State private var spotId: Int? = nil
-    @State private var vgl: String = ""                 // "" | "foil:<id>" | "community"
+    @State private var vgl: String = ""                 // "" | "foil:<id>" | "community" | "andere"
+    /// „Alle Fahrer auf …" — per Suche gewaehltes Foil (TempoFoilSucheSheet).
+    @State private var andere: TempoFoilEintrag? = nil
+    @State private var suche: Bool = false
     @State private var d: TempoEigen? = nil
     @State private var vd: TempoReihe? = nil
     @State private var vInfo: TempoFoil? = nil
@@ -2125,8 +2143,10 @@ struct TempoBereich: View {
     private let periods: [(String, String)] = [("today", "period.today"), ("yesterday", "period.yesterday"), ("10d", "period.10d"),
                                                ("30d", "period.30d"), ("365d", "period.365d"), ("all", "period.all")]
 
-    private var ladeSchluessel: String { "\(period)|\(foilId ?? -1)|\(spotId ?? -1)" }
-    private var vglSchluessel: String { "\(vgl)|\(period)|\(spotId ?? -1)|\(foilId ?? -1)|\(d?.foils.count ?? 0)" }
+    private var ladeSchluessel: String { "\(sport)|\(period)|\(foilId ?? -1)|\(spotId ?? -1)" }
+    private var vglSchluessel: String {
+        "\(vgl)|\(sport)|\(period)|\(spotId ?? -1)|\(foilId ?? -1)|\(andere?.id ?? -1)|\(d?.foils.count ?? 0)"
+    }
     private var label: String {
         if let f = foilId, let l = d?.foils.first(where: { $0.id == f })?.label { return l }
         return Loc.t("tempo.mine", lang)
@@ -2154,10 +2174,16 @@ struct TempoBereich: View {
         .onChange(of: foilId) { f in
             if vgl == "foil:\(f ?? -1)" || (vgl == "community" && f == nil) { vgl = "" }
         }
+        .sheet(isPresented: $suche) {
+            TempoFoilSucheSheet(sport: sport, ohne: foilId, lang: lang) { f in
+                andere = f
+                vgl = "andere"
+            }
+        }
     }
 
     @ViewBuilder private var hinweise: some View {
-        if vgl == "community", let vi = vInfo, !vi.genug {
+        if vgl == "community" || vgl == "andere", let vi = vInfo, !vi.genug {
             Text(Loc.t("tempo.communityTooFew", lang).replacingOccurrences(of: "{n}", with: String(vi.min_fahrer))
                 .replacingOccurrences(of: "{m}", with: String(vi.fahrer)))
                 .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
@@ -2168,11 +2194,38 @@ struct TempoBereich: View {
         }
     }
 
+    /// Eigene Filter oben, der Vergleich in eigener Zeile darunter (web 412495d0b).
     private var filterZeilen: some View {
         VStack(alignment: .leading, spacing: 4) {
+            if sportListe.count > 1 { HStack(spacing: 8) { sportWahl; Spacer(minLength: 0) } }
             HStack(spacing: 8) { periodWahl; foilWahl; Spacer(minLength: 0) }
-            HStack(spacing: 8) { spotWahl; vglWahl; Spacer(minLength: 0) }
+            HStack(spacing: 8) { spotWahl; Spacer(minLength: 0) }
+            HStack(spacing: 8) { vglWahl; Spacer(minLength: 0) }
+            TempoSucheKnopf(lang: lang) { suche = true }
         }
+    }
+
+    /// Nur zeigen, wenn es mehr als eine eigene Sportart gibt; die gewaehlte steht immer mit drin.
+    private var sportListe: [String] {
+        let roh: [String] = d?.sportarten ?? []
+        guard roh.count > 1 else { return roh }
+        return roh.contains(sport) ? roh : [sport] + roh
+    }
+
+    private var sportBindung: Binding<String> {
+        Binding(get: { sport }, set: { neu in
+            guard neu != sport else { return }
+            sport = neu
+            foilId = nil; spotId = nil; andere = nil
+            if vgl == "andere" || vgl.hasPrefix("foil:") { vgl = "" }
+        })
+    }
+
+    private var sportWahl: some View {
+        Picker(Loc.t("tempo.sport", lang), selection: sportBindung) {
+            ForEach(sportListe, id: \.self) { sp in Text(Loc.t("cls.sport." + sp, lang)).tag(sp) }
+        }
+        .pickerStyle(.menu)
     }
 
     private var periodWahl: some View {
@@ -2206,6 +2259,7 @@ struct TempoBereich: View {
             Picker(Loc.t("tempo.compare", lang), selection: $vgl) {
                 Text("—").tag("")
                 if foilId != nil { Text(Loc.t("tempo.compareCommunity", lang)).tag("community") }
+                if let a = andere { Text(tempoCommunityOnKurz(a.label, lang)).tag("andere") }
                 ForEach(vglFoils) { f in Text(f.label).tag("foil:\(f.id)") }
             }
             .pickerStyle(.menu)
@@ -2214,13 +2268,13 @@ struct TempoBereich: View {
 
     private func laden() async {
         fehler = false
-        let p: String = period, f: Int? = foilId, s: Int? = spotId
+        let p: String = period, f: Int? = foilId, s: Int? = spotId, sp: String = sport
         do {
-            let r: TempoEigen = try await Api.tempoEigen(period: p, foilId: f, spotId: s)
-            if p == period && f == foilId && s == spotId { d = r }
+            let r: TempoEigen = try await Api.tempoEigen(period: p, foilId: f, spotId: s, sport: sp)
+            if p == period && f == foilId && s == spotId && sp == sport { d = r }
         } catch {
             // Abgebrochener Abruf einer alten Auswahl (schneller Wechsel) ist kein Fehler der neuen.
-            if !(error is CancellationError) && p == period && f == foilId && s == spotId { fehler = true }
+            if !(error is CancellationError) && p == period && f == foilId && s == spotId && sp == sport { fehler = true }
         }
     }
 
@@ -2228,16 +2282,127 @@ struct TempoBereich: View {
         vd = nil; vInfo = nil
         if vgl.hasPrefix("foil:"), let id = Int(vgl.dropFirst(5)) {
             let l: String = d?.foils.first(where: { $0.id == id })?.label ?? ""
-            if let r = try? await Api.tempoEigen(period: period, foilId: id, spotId: spotId) {
+            if let r = try? await Api.tempoEigen(period: period, foilId: id, spotId: spotId, sport: sport) {
                 vd = TempoReihe(a: r.a, label: l)
             }
         } else if vgl == "community", let f = foilId {
-            if let r = try? await Api.tempoFoil(f) {
+            if let r = try? await Api.tempoFoil(f, sport: sport) {
                 vInfo = r
                 if r.genug, let a = r.a {
                     vd = TempoReihe(a: a, label: Loc.t("tempo.community", lang).replacingOccurrences(of: "{n}", with: String(r.fahrer)))
                 }
             }
+        } else if vgl == "andere", let x = andere {
+            if let r = try? await Api.tempoFoil(x.id, sport: sport) {
+                vInfo = r
+                if r.genug, let a = r.a { vd = TempoReihe(a: a, label: tempoCommunityOn(x.label, r.fahrer, lang)) }
+            }
+        }
+    }
+}
+
+
+// MARK: - „Alle Fahrer auf …": Foil-Suche (01.12.2026, web TempoFoilSuche.tsx 8b559faa7/29f8f6a79)
+
+/// „Alle Fahrer auf {foil}" (Menue) bzw. „… ({n})" (Kurvenlabel).
+func tempoCommunityOnKurz(_ foil: String, _ lang: String) -> String {
+    Loc.t("tempo.communityOnKurz", lang).replacingOccurrences(of: "{foil}", with: foil)
+}
+
+func tempoCommunityOn(_ foil: String, _ n: Int, _ lang: String) -> String {
+    Loc.t("tempo.communityOn", lang).replacingOccurrences(of: "{foil}", with: foil).replacingOccurrences(of: "{n}", with: String(n))
+}
+
+/// Knopf „Anderes Foil suchen" neben dem Vergleich.
+struct TempoSucheKnopf: View {
+    let lang: String
+    let aktion: () -> Void
+
+    var body: some View {
+        Button(action: aktion) {
+            Label(Loc.t("tempo.searchOther", lang), systemImage: "magnifyingglass").font(.subheadline)
+        }
+        .buttonStyle(.bordered)
+    }
+}
+
+/// Suchfenster: nur Foils, fuer die es den Vergleich gibt (/api/tempo/foils?sport=). Suche unabhaengig von der
+/// Wortstellung (`gearMatches`), Autokorrektur aus. Schliesst erst mit der Wahl oder mit Abbrechen (kein Wischen).
+struct TempoFoilSucheSheet: View {
+    let sport: String
+    var ohne: Int? = nil
+    let lang: String
+    let wahl: (TempoFoilEintrag) -> Void
+    @Environment(\.dismiss) private var dismiss
+    @State private var liste: [TempoFoilEintrag]? = nil
+    @State private var fehler: String? = nil
+    @State private var q: String = ""
+    @FocusState private var fokus: Bool
+
+    private var passend: [TempoFoilEintrag] {
+        let t: String = q.trimmingCharacters(in: .whitespaces)
+        return (liste ?? []).filter { $0.id != ohne && (t.isEmpty || gearMatches($0.label, t)) }
+    }
+
+    var body: some View {
+        NavigationStack {
+            List {
+                Section {
+                    TextField(Loc.t("tempo.searchFoil", lang), text: $q)
+                        .autocorrectionDisabled(true)
+                        .textInputAutocapitalization(.never)
+                        .submitLabel(.search)
+                        .focused($fokus)
+                }
+                Section { treffer }
+            }
+            .navigationTitle(Loc.t("tempo.searchOther", lang))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button(Loc.t("common.cancel", lang)) { dismiss() }
+                }
+            }
+        }
+        .interactiveDismissDisabled(true)
+        .task(id: sport) { await laden() }
+        .onAppear { fokus = true }
+    }
+
+    // Drei Zustaende (laedt / Fehler / Treffer), s. [[swiftui-leere-group-laedt-nicht]].
+    @ViewBuilder private var treffer: some View {
+        if let f = fehler {
+            Text(f).foregroundStyle(.red)
+        } else if liste == nil {
+            HStack { Spacer(); ProgressView(); Spacer() }
+        } else if passend.isEmpty {
+            Text(Loc.t("tempo.noFoilMatch", lang)).foregroundStyle(.secondary)
+        } else {
+            ForEach(Array(passend.prefix(50))) { f in zeile(f) }
+        }
+    }
+
+    private func fahrerText(_ n: Int) -> String {
+        Loc.t("tempo.riders", lang).replacingOccurrences(of: "{n}", with: String(n))
+    }
+
+    private func zeile(_ f: TempoFoilEintrag) -> some View {
+        Button { wahl(f); dismiss() } label: {
+            HStack(spacing: 8) {
+                Text(f.label).foregroundStyle(Color.primary).lineLimit(1)
+                Spacer(minLength: 8)
+                Text(fahrerText(f.fahrer)).font(.caption).foregroundStyle(.secondary)
+            }
+        }
+    }
+
+    private func laden() async {
+        liste = nil
+        fehler = nil
+        do {
+            liste = try await Api.tempoFoils(sport: sport)
+        } catch {
+            if !(error is CancellationError) { fehler = error.localizedDescription }
         }
     }
 }
