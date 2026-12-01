@@ -43,6 +43,8 @@ object Api {
 
     @Volatile var token: String? = null
     @Volatile private var appContext: Context? = null
+    /** Fuer Hintergrund-Helfer ohne eigenen Kontext (ErsatzServer); null, solange die App nicht geladen hat. */
+    fun kontext(): Context? = appContext
     // Wird bei abgelaufener/ungültiger Session (401 auf authentifizierten Request) aufgerufen
     // -> die UI schickt zum Login. Von MainActivity gesetzt.
     @Volatile var onUnauthorized: (() -> Unit)? = null

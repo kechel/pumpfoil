@@ -69,8 +69,26 @@ object Ingest {
     }
 
     /** `token`: welches Geraet hochlaedt — Standard das Handy; Huawei-Uhren haben je ein eigenes
-     *  (HuaweiBruecke), damit ihre Sessions unter der Uhr erscheinen, nicht unter „Phone". */
+     *  (HuaweiBruecke), damit ihre Sessions unter der Uhr erscheinen, nicht unter „Phone".
+     *  Ist der Hauptserver wiederholt nicht erreichbar, geht ein Upload unsichtbar an einen Ersatz-Server
+     *  (ErsatzServer, docs/ERSATZ-SERVER.md) — nur wenn der Server einen genannt hat. */
     fun post(path: String, body: String, token: String? = deviceToken): String {
+        val ctx = Api.kontext()
+        try {
+            val r = postDirekt(path, body, token)
+            if (ctx != null) {
+                ErsatzServer.erfolg(ctx)
+                if (token != null && path.startsWith("/api/ingest/")) ErsatzServer.auffrischen(ctx, token)
+            }
+            return r
+        } catch (e: Exception) {
+            if (ctx == null || token == null || !ErsatzServer.zaehlt(e)) throw e
+            ErsatzServer.fehlschlag(ctx)
+            return ErsatzServer.versuchen(ctx, token, path, body) { postDirekt(path, body, token) } ?: throw e
+        }
+    }
+
+    private fun postDirekt(path: String, body: String, token: String?): String {
         val c = URL(Api.BASE + path).openConnection() as HttpURLConnection
         try {
             c.requestMethod = "POST"

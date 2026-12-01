@@ -34,10 +34,11 @@ Als Fehlschlag zählt: Netzfehler, Zeitüberschreitung oder HTTP 5xx — **nicht
 er lebt). Die App speichert den **Zeitpunkt des ersten Fehlschlags der laufenden Serie** dauerhaft; jeder Erfolg beim
 Hauptserver löscht ihn. Uhren-Apps sind oft nur kurz offen — die 10 Minuten zählen deshalb über App-Starts hinweg.
 
-Ausgewichen wird nur, wenn **alles** gilt:
+Ausgewichen wird nur, wenn **alles** gilt, in dieser Reihenfolge geprüft:
 1. Die Fehlschlag-Serie läuft seit **mindestens 10 Minuten** (auch aus einem früheren App-Lauf).
-2. Der Hauptserver ist **in diesem App-Lauf zweimal** gescheitert, im Abstand von etwa 30 Sekunden.
-3. Ein Ersatz antwortet **gerade jetzt** auf `c` mit 200.
+2. Ein Ersatz antwortet **gerade jetzt** auf `c` mit 200 (kurze Wartezeit, ~5 s) — antwortet keiner, fehlt meist das
+   Netz: sofort aufhören wie heute, ohne zu warten.
+3. Der Hauptserver scheitert **nach etwa 30 Sekunden noch einmal**.
 
 Beispiel: Uhr nach 1 h wieder geöffnet, Hauptserver noch weg → zwei Versuche (~30 s), Ersatz antwortet → Upload dort,
 nach etwa einer Minute. Hauptserver erst seit 2 min weg → kein Ausweichen, weiter wie heute.
@@ -61,7 +62,7 @@ Antwortet weder Hauptserver noch Ersatz, fehlt das Netz: **nicht** umschalten, w
 | Garmin-Uhr | `watch/source/Uploader.mc` | Garmin-Minimal (96 KB, `min=1`) bekommt `fb` nie — dort weglassen |
 | Wear-OS-Uhr | `android/wear/…/Api.kt` | |
 | Apple Watch / iPhone | `watch-apple/Sources/Api.swift`, `Sources-iOS/PhoneStore.swift` | |
-| Android-Handy (Recorder + Brücken Huawei Lite, Suunto) | `android/app/…/Ingest.kt` | deckt Huawei GT/Fit/D ohne Änderung an der Uhr ab |
+| Android-Handy (Recorder + Brücken Huawei Lite, Suunto) | `android/app/…/Ingest.kt`, `ErsatzServer.kt` | **gebaut 01.12.2026** (kompiliert, nicht auf Geräten getestet); deckt Huawei GT/Fit/D ohne Änderung an der Uhr ab |
 | iPhone-Brücken (Huawei, Suunto) | `watch-apple/Sources-iOS/HuaweiBruecke.swift`, `SuuntoBruecke.swift` | |
 | Amazfit (Zepp) | `watch-zepp/app-side/index.js` (Handy-Seite) | |
 | Huawei Watch 5 (ArkTS) | `watch-huawei/arkts/…/Kern.ets`, `Recorder.ets` | |
