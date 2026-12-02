@@ -91,3 +91,28 @@ def test_auswahl_nach_tempo_sprint_effizienz_und_foil(client):
     assert client.get("/api/sessions/longest-runs?nach=quatsch", headers=ich).status_code == 422
     foils = client.get("/api/sessions/longest-runs/foils", headers=ich).json()
     assert foils == [{"foil_id": fid, "label": "Testmarke Probe 1000", "sessions": 1}, {"foil_id": 0, "label": None, "sessions": 1}]
+
+
+def test_sprints_bei_empfindlichkeit_light_ueber_die_zeit(client):
+    """Jan 02.12.2026: mit Preset „light" sind die Laeufe andere als die normalen — die Sprints je Lauf werden ueber die
+    Zeit zugeordnet (Fenster liegt im Zeitraum des Preset-Laufs), statt wegzufallen."""
+    ich, uid = _konto(client, "light@lang.example.com")
+    db = SessionLocal()
+    db.get(models.User, uid).foil_sensitivity = "light"
+    s = models.Session(session_uuid=str(uuid.uuid4()), started_at=datetime(2026, 9, 1, tzinfo=timezone.utc),
+                       user_id=uid, is_pumpfoil=True, sport_class="pumpfoil", status="analyzed")
+    db.add(s); db.flush()
+    normal = [{"i_start": 0, "i_end": 1, "duration_s": 30, "t_start_ms": 1000, "t_end_ms": 31000},
+              {"i_start": 2, "i_end": 3, "duration_s": 40, "t_start_ms": 40000, "t_end_ms": 80000}]
+    light = [{"i_start": 0, "i_end": 3, "duration_s": 79, "t_start_ms": 1000, "t_end_ms": 80000}]   # ein langer Lauf
+    db.add(models.AnalysisResult(
+        session_id=s.id, algo_version="t", detection="model", num_runs=2, segments_json=json.dumps(normal),
+        metrics_json=json.dumps({"is_pumpfoil": True, "detection": "model"}),
+        sensitivity_json=json.dumps({"light": {"segments": light, "num_runs": 1}}),
+        sprint_json=json.dumps({"v": 7, "laeufe": [{"sprint_100m": 4.0}, {"sprint_100m": 4.6, "sprint_60s": 4.2}],
+                                "laeufe_fenster": [{"sprint_100m": [2000, 26000]},
+                                                   {"sprint_100m": [50000, 72000], "sprint_60s": [41000, 79000]}]})))
+    db.commit(); sid = s.id; db.close()
+    r = client.get("/api/sessions/longest-runs?nach=m100", headers=ich).json()
+    assert [(x["session_id"], x["run_idx"], x["sprint_100m_mps"]) for x in r] == [(sid, 0, 4.6)]   # bester im Zeitraum
+    assert client.get("/api/sessions/longest-runs?nach=minute", headers=ich).json()[0]["sprint_60s_mps"] == 4.2

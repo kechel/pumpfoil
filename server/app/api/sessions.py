@@ -2089,14 +2089,32 @@ def my_longest_runs(
             is_pump = bool(metrics.get("is_pumpfoil"))
         if not is_pump or (accel_only and metrics.get("detection") != "model"):
             continue
-        # Sprints je Lauf gehoeren zu den normalen Laeufen (Index in segments_json) — bei einem Empfindlichkeits-Preset
-        # sind es andere Laeufe, dort gibt es keine Sprintwerte je Lauf.
+        # Sprints je Lauf gehoeren zu den normalen Laeufen (Index in segments_json). Bei einem Empfindlichkeits-Preset
+        # sind es andere Laeufe — dann ueber die Zeit zuordnen: ein Sprint zaehlt fuer den Lauf, in dessen Zeitraum sein
+        # Fenster liegt (laeufe_fenster, Session-ms wie t_start_ms/t_end_ms; Jan 02.12.2026: „fastest 100m … bei mir
+        # eigentlich gehen sollte" — sein Preset ist light).
         sprints: list = []
-        if not preset and spj:
+        if spj:
             try:
-                sprints = (json.loads(spj) or {}).get("laeufe") or []
-            except (ValueError, AttributeError):
-                sprints = []
+                spd = json.loads(spj) or {}
+            except ValueError:
+                spd = {}
+            basis = (spd.get("laeufe") or []) if isinstance(spd, dict) else []
+            if not preset:
+                sprints = basis
+            else:
+                fen = spd.get("laeufe_fenster") or []
+                sprints = [{} for _ in segs]
+                for k, werte in enumerate(basis):
+                    for name, v in (werte or {}).items():
+                        f = ((fen[k] if k < len(fen) else None) or {}).get(name)
+                        if not v or not f:
+                            continue
+                        for j, sg in enumerate(segs):
+                            a, b = sg.get("t_start_ms"), sg.get("t_end_ms")
+                            if a is not None and b is not None and a <= f[0] and f[1] <= b:
+                                sprints[j][name] = max(sprints[j].get(name) or 0, v)
+                                break
         for j, seg in enumerate(PA.segs(segs)):
             sp = sprints[j] if j < len(sprints) and isinstance(sprints[j], dict) else {}
             laeufe.append({
