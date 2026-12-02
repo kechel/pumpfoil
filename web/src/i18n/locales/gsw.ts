@@ -3492,6 +3492,7 @@ const gsw: Record<string, string> = {
   "media.art.vary.spectrum": "Farbspektrum",
   "media.art.vary.span": "Spektrum",
   "media.art.form": "Form",
+  "media.art.rotate": "Läuf drülle",
   "media.art.form.normal": "Normal",
   "media.art.form.spiegel": "Gspieglet",
   "media.art.form.kaleido4": "Kaleidoskop 4",

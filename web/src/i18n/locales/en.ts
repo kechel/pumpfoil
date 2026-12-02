@@ -3804,6 +3804,7 @@ const en: Record<string, string> = {
   "media.art.vary.spectrum": "Colour spectrum",
   "media.art.vary.span": "Spectrum",
   "media.art.form": "Shape",
+  "media.art.rotate": "Rotate each run",
   "media.art.form.normal": "Normal",
   "media.art.form.spiegel": "Mirrored",
   "media.art.form.kaleido4": "Kaleidoscope 4",

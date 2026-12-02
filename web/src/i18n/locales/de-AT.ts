@@ -3493,6 +3493,7 @@ const deAT: Record<string, string> = {
   "media.art.vary.spectrum": "Farbspektrum",
   "media.art.vary.span": "Spektrum",
   "media.art.form": "Form",
+  "media.art.rotate": "Läufe drehen",
   "media.art.form.normal": "Normal",
   "media.art.form.spiegel": "Gespiegelt",
   "media.art.form.kaleido4": "Kaleidoskop 4",

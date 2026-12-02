@@ -8,6 +8,12 @@ import { api, type MusikMixOut } from "../lib/api";
 import { KUNST_DEFAULT, type KunstCfg } from "../lib/media/kunst";
 import { TrashIcon } from "./Icons";
 
+/** Die freie Drehung je Lauf gehoert zur Session, nicht in eine (teilbare) Vorlage. */
+function ohneDrehung<T extends Partial<KunstCfg>>(k: T): T {
+  const { drehung: _weg, ...rest } = k;   // eslint-disable-line @typescript-eslint/no-unused-vars
+  return rest as T;
+}
+
 export function MediaKunstVorlagen({ kunst, setKunst, setBasis }: {
   kunst: KunstCfg; setKunst: (k: KunstCfg) => void;
   /** geladene FREMDE Vorlage (fuer den Export-Zaehler), null = eigene/keine */
@@ -34,7 +40,7 @@ export function MediaKunstVorlagen({ kunst, setKunst, setBasis }: {
     const n = name.trim();
     if (!n) { setFehler(t("media.mix.nameMissing")); return; }
     try {
-      let v = aktiv && !alsNeu ? await api.kunstVorlageAendern(aktiv.id, n, kunst) : await api.kunstVorlageSpeichern(n, kunst, teilen);
+      let v = aktiv && !alsNeu ? await api.kunstVorlageAendern(aktiv.id, n, ohneDrehung(kunst)) : await api.kunstVorlageSpeichern(n, ohneDrehung(kunst), teilen);
       if (aktiv && !alsNeu && v.published !== teilen) v = await api.kunstVorlageTeilen(v.id, teilen);
       setAktiv(v);
       setGespeichert(true);
@@ -45,7 +51,7 @@ export function MediaKunstVorlagen({ kunst, setKunst, setBasis }: {
 
   const laden = (v: MusikMixOut) => {
     // Fehlende Felder (aeltere Vorlagen) mit Standardwerten auffuellen.
-    setKunst({ ...KUNST_DEFAULT, ...(v.cfg ?? {}) });
+    setKunst({ ...KUNST_DEFAULT, ...ohneDrehung(v.cfg ?? {}), drehung: kunst.drehung });   // Drehung bleibt beim Lauf
     if (v.eigen) { setAktiv(v); setName(v.name); setTeilen(v.published); setBasis(null); }
     else { setAktiv(null); setName(v.name); setTeilen(false); setBasis(v.id); api.kunstVorlageGeladen(v.id).catch(() => {}); }
     setOffen("");

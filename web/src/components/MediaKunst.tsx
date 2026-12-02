@@ -182,6 +182,32 @@ export function MediaKunst({ kunst, setKunst, hatPuls, hatPumps, hatCarves, fahr
         {kunst.richtung === "wellen" && <p className="text-xs text-slate-400">{t("media.art.dir.wellenHint")}</p>}
       </div>
 
+      {/* Freie Drehung je Lauf (Jan 02.12.2026, wie im Advents-Event: Regler + −90/−15/+15/+90) */}
+      <div className="space-y-2">
+        <div className="text-sm font-semibold">{t("media.art.rotate")}</div>
+        {fahrerListe.map(({ nr, name }) => {
+          const dreh = kunst.drehung ?? [0, 0, 0, 0];
+          const g = (((dreh[nr - 1] ?? 0) % 360) + 360) % 360;
+          const setze = (v: number) => { const d = [0, 1, 2, 3].map((i) => dreh[i] ?? 0); d[nr - 1] = ((v % 360) + 360) % 360; set({ drehung: d }); };
+          return (
+            <div key={nr} className="space-y-1">
+              <label className="block text-sm text-slate-300">
+                {fahrerListe.length > 1 ? `${name} · ` : ""}{t("kunst.drehung", { grad: String(g) })}
+                <input type="range" min={0} max={359} value={g} className="w-full" onChange={(e) => setze(Number(e.target.value))} />
+              </label>
+              <div className="flex flex-wrap gap-2">
+                {[-90, -15, 15, 90].map((d) => (
+                  <button key={d} type="button" onClick={() => setze(g + d)}
+                    className="rounded-lg bg-slate-800 px-2 py-1 text-xs text-slate-200 hover:bg-slate-700">{d > 0 ? `+${d}°` : `${d}°`}</button>
+                ))}
+                {g !== 0 && <button type="button" onClick={() => setze(0)}
+                  className="rounded-lg bg-slate-800 px-2 py-1 text-xs text-slate-200 hover:bg-slate-700">0°</button>}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
       <div className="space-y-2">
         <div className={zeile}>
           <span className="w-20">{t("media.art.form")}</span>

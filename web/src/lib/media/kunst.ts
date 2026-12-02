@@ -52,13 +52,17 @@ export interface KunstCfg {
   verlaufArt: "spektrum" | "zweite";
   verlaufSpanne: number;  // Grad, nur Spektrum
   fahrerFarben2: string[];
+  // Freie Drehung je Lauf in Grad im Uhrzeigersinn, Index = Fahrer-Nr. − 1 (Jan 02.12.2026: „jeden run auch frei rotieren
+  // koennen, aehnlich wie im advents event"). Gedreht wird um die Mitte des eigenen Laufs, danach alles gemeinsam eingepasst.
+  // Gehoert zur Session, nicht zur Vorlage (MediaKunstVorlagen speichert/laedt es nicht mit).
+  drehung?: number[];
 }
 
 export const KUNST_DEFAULT: KunstCfg = {
   stil: "aquarell", grund: "papier", farbe: "speed", breite: 1, breiteTempo: true, deckkraft: 0.65,
   waessrig: 0.55, tropfenSpur: 0.3, tropfenPump: 0.4, dickeSpur: 1, dickePump: 1, flaeche: 0, schmieren: 0, schwere: 0.4, fluss: 0.4, trocknen: 6, verblassen: 0, verblassenTropfen: 0, tropfenFade: "ursprung", klecks: true, puls: false, spritzer: true,
   richtung: "unten", form: "normal", seed: 1, fahrerFarben: ["#0891b2", "#db2777", "#d97706", "#7c3aed"],
-  verlaufQuelle: "aus", verlaufArt: "zweite", verlaufSpanne: 90, fahrerFarben2: ["#facc15", "#22d3ee", "#dc2626", "#16a34a"],
+  verlaufQuelle: "aus", verlaufArt: "zweite", verlaufSpanne: 90, fahrerFarben2: ["#facc15", "#22d3ee", "#dc2626", "#16a34a"], drehung: [0, 0, 0, 0],
 };
 
 /** Ein Stil setzt passende Startwerte; danach ist alles einzeln einstellbar. */
@@ -97,6 +101,7 @@ function zufall(seed: number): () => number {
 interface Station { x: number; y: number; v: number; hr: number | null; ph: number | null; d: number; span: number; ts: number }
 interface Pinsel {
   nr: number; clip: Clip; delta: number; lage: Lage; tVon: number; tBis: number;
+  dreh: { c: number; s: number; cx: number; cy: number } | null;   // freie Drehung um die Laufmitte (cfg.drehung)
   letzt: Station | null; ux: number; uy: number; kruemm: number; tropfAkku: number; fahneVon: [number, number] | null; naechsterPump: number; naechsterCarve: number; phase: number;
 }
 interface Tropfen { x: number; y: number; dx: number; dy: number; r: number; c: string; alter: number; leben: number; wob: number }
@@ -182,7 +187,7 @@ export class KunstMaler {
     this.ablage = neueLeinwand(this.schmierBild.width, this.schmierBild.height);
     this.rnd = zufall(cfg.seed);
     // Lage auf der Leinwand: normal ganz, Spiegel in der linken Haelfte, Kaleidoskop in einem Sektor ueber der Mitte.
-    const [x0, y0, x1, y1] = mehr?.bbox ?? clip.bbox;
+    const [x0, y0, x1, y1] = this.bboxGedreht() ?? mehr?.bbox ?? clip.bbox;
     const bw = Math.max(x1 - x0, 1), bh = Math.max(y1 - y0, 1);
     const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
     let mx = W / 2, my = H / 2, s: number;
@@ -195,6 +200,49 @@ export class KunstMaler {
     this.reset();
   }
 
+  /** Quellen (Hauptfahrer + Mitfahrer) mit ihrem Fenster. */
+  private quellen() {
+    const keine: Lage = { ox: 0, oy: 0, rot: 0, dx: 0, dy: 0 };
+    return this.mehr ? [this.mehr.haupt, ...this.mehr.mit]
+      : [{ nr: 1, clip: this.clip, delta: 0, lage: keine, tVon: -Infinity, tBis: Infinity }];
+  }
+
+  /** Freie Drehung eines Laufs (cfg.drehung): um die Mitte seiner Punkte im Fenster, nach der Lage. */
+  private drehFuer(q: { nr: number; clip: Clip; lage: Lage; tVon: number; tBis: number }): Pinsel["dreh"] {
+    const grad = this.cfg.drehung?.[q.nr - 1] ?? 0;
+    if (!(((grad % 360) + 360) % 360)) return null;
+    let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+    for (const p of q.clip.pts) {
+      if (p.t < q.tVon || p.t > q.tBis) continue;
+      const [x, y] = lageAnwenden(q.lage, p.x, p.y);
+      minX = Math.min(minX, x); maxX = Math.max(maxX, x); minY = Math.min(minY, y); maxY = Math.max(maxY, y);
+    }
+    if (!isFinite(minX)) return null;
+    const w = (-grad * Math.PI) / 180;       // y zeigt nach Norden: im Uhrzeigersinn = mathematisch negativ
+    return { c: Math.cos(w), s: Math.sin(w), cx: (minX + maxX) / 2, cy: (minY + maxY) / 2 };
+  }
+
+  private lagePos(pi: { lage: Lage; dreh: Pinsel["dreh"] }, x: number, y: number): [number, number] {
+    const [lx, ly] = lageAnwenden(pi.lage, x, y);
+    const d = pi.dreh;
+    if (!d) return [lx, ly];
+    const ux = lx - d.cx, uy = ly - d.cy;
+    return [d.cx + d.c * ux - d.s * uy, d.cy + d.s * ux + d.c * uy];
+  }
+
+  /** Einpass-Rahmen, wenn mindestens ein Lauf gedreht ist (sonst null = wie bisher mehr.bbox / clip.bbox). */
+  private bboxGedreht(): [number, number, number, number] | null {
+    const qs = this.quellen().map((q) => ({ ...q, dreh: this.drehFuer(q) }));
+    if (!qs.some((q) => q.dreh)) return null;
+    let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+    for (const q of qs) for (const p of q.clip.pts) {
+      if (p.t < q.tVon || p.t > q.tBis) continue;
+      const [x, y] = this.lagePos(q, p.x, p.y);
+      minX = Math.min(minX, x); maxX = Math.max(maxX, x); minY = Math.min(minY, y); maxY = Math.max(maxY, y);
+    }
+    return isFinite(minX) ? [minX, minY, maxX, maxY] : null;
+  }
+
   private reset() {
     this.t = 0; this.schritte = 0;
     this.rnd = zufall(this.cfg.seed);
@@ -205,11 +253,8 @@ export class KunstMaler {
     this.sp.clearRect(0, 0, this.schmierBild.width, this.schmierBild.height);
     this.nassBox = null;
     this.tropfen = []; this.nass = []; this.fahnen = [];
-    const keine: Lage = { ox: 0, oy: 0, rot: 0, dx: 0, dy: 0 };
-    const quellen = this.mehr ? [this.mehr.haupt, ...this.mehr.mit]
-      : [{ nr: 1, clip: this.clip, delta: 0, lage: keine, tVon: -Infinity, tBis: Infinity }];
-    this.pinsel = quellen.map((q) => ({
-      nr: q.nr, clip: q.clip, delta: q.delta, lage: q.lage, tVon: q.tVon, tBis: q.tBis,
+    this.pinsel = this.quellen().map((q) => ({
+      nr: q.nr, clip: q.clip, delta: q.delta, lage: q.lage, tVon: q.tVon, tBis: q.tBis, dreh: this.drehFuer(q),
       letzt: null, ux: NaN, uy: NaN, kruemm: 0, tropfAkku: 0, fahneVon: null, naechsterPump: 0, naechsterCarve: 0, phase: 0,
     }));
   }
@@ -312,7 +357,7 @@ export class KunstMaler {
     const a = pts[k], b = pts[Math.min(k + 1, pts.length - 1)];
     let f = 0;
     if (b !== a && b.span === a.span && b.t > a.t) f = Math.min(Math.max((ts - a.t) / (b.t - a.t), 0), 1);
-    const [lx, ly] = lageAnwenden(pi.lage, a.x + (b.x - a.x) * f, a.y + (b.y - a.y) * f);
+    const [lx, ly] = this.lagePos(pi, a.x + (b.x - a.x) * f, a.y + (b.y - a.y) * f);
     const [x, y] = this.proj(lx, ly);
     return { x, y, v: a.v + (b.v - a.v) * f, hr: a.hr, ph: a.ph, d: a.d + (b.d - a.d) * f, span: a.span, ts };
   }
@@ -344,7 +389,7 @@ export class KunstMaler {
     while (pi.naechsterPump < pp.length && pp[pi.naechsterPump].t <= ts1) {
       const q = pp[pi.naechsterPump++];
       if (q.t < ts0 || !this.cfg.klecks) continue;
-      const [lx, ly] = lageAnwenden(pi.lage, q.x, q.y);
+      const [lx, ly] = this.lagePos(pi, q.x, q.y);
       const [x, y] = this.proj(lx, ly);
       const s = pi.letzt!;
       this.klecks(x, y, this.breite(s, pi) * 1.5, this.farbe(s, pi), pi);
