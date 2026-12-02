@@ -1658,7 +1658,7 @@ def compute_overall_stats(db: Session, user_id: int, accel_only: bool = True, se
                 metrics = {}
         # Persönliches Preset (falls gesetzt + gecacht): überlagert Foiling/Läufe/Segmente.
         preset = None
-        if eigen and sens != "normal" and senj:
+        if sens != "normal" and senj:
             try:
                 preset = (json.loads(senj) or {}).get(sens)
             except ValueError:
@@ -2097,7 +2097,7 @@ def my_longest_runs(
         except ValueError:
             metrics = {}
         preset = None
-        if sens != "normal" and senj:
+        if eigen and sens != "normal" and senj:
             try:
                 preset = (json.loads(senj) or {}).get(sens)
             except ValueError:
