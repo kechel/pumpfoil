@@ -912,7 +912,7 @@ export default function SessionDetail() {
     return { sprint_60s: aus("sprint_60s"), sprint_100m: aus("sprint_100m") } as Record<string, Map<number, { a: number; b: number; wert: number }>>;
   }, [session]);
   // Nur Pumpfoil und Foil Scoot (Jan, 17.11.2026) — bei anderen Sportarten gibt es die Sprint-Ebene nicht.
-  const sprintSport = ["pumpfoil", "foil_scoot"].includes(session?.sport_class ?? "pumpfoil");
+  const sprintSport = true;   // Fliegende Sprints bei ALLEN Sportarten (Jan 02.12.2026: „flying sprints ueberall anzeigbar machen")
   const sprintEbeneDaten = sprintEbene && sprintSport ? sprintJeLauf[sprintEbene] : null;
   // Aus einer Sprint-Bestenliste: Glides-Faerbung aus (Jan 12.11.2026), sonst ist der Track grau und vom gewerteten
   // Abschnitt bleiben nur die weissen Raender. Einmal je Session/Sprint, danach darf man zurueckschalten.

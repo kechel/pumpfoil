@@ -61,7 +61,6 @@ KENNZAHLEN = BEST + SUMME
 # Rohschluessel.
 SPRINT = ("sprint_100m", "sprint_200m", "sprint_300m", "sprint_60s")
 # Seit 17.11.2026 auch als Team-Bestenliste (nicht mehr nur Events) — wie in den Community-Rekorden nur diese Sportarten.
-SPRINT_SPORTARTEN = ("pumpfoil", "foil_scoot", "pumpfoil+foil_scoot")
 EVENT_KENNZAHLEN = KENNZAHLEN + SPRINT
 
 

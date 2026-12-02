@@ -46,7 +46,6 @@ function Schalter({ an, onChange, titel, text }: { an: boolean; onChange: (v: bo
 // Zwei Ansichten (Jan, 01.11.2026): „Verwaltung" fuer Leitung UND Moderatoren (Anfragen, Mitglieder, Events,
 // Einladungslinks) und „Grundeinstellungen" nur fuer die Leitung (Auftritt mit Teambild, Beitritt, Sichtbarkeit,
 // Bestenlisten, Teamspots, Loeschen). Routen /teams/:slug/verwalten und /teams/:slug/einstellungen.
-const SPRINT_SPORTS = ["pumpfoil", "foil_scoot", "pumpfoil+foil_scoot"];
 
 export type TeamVerwaltTeil = "mitglieder" | "events" | "einladungen" | "einstellungen";
 
@@ -119,13 +118,8 @@ export default function TeamEinstellungen({ teil, onGeaendert }: { teil: TeamVer
     else kopieren(s);
   };
 
-  // Sprint-Bestenlisten nur bei Pumpfoil/Foil Scoot (17.11.2026, Server teams.SPRINT_SPORTARTEN): wechselt die Sportart
-  // weg davon, faellt die Kennzahl auf „weitester Lauf" zurueck (sonst lehnte der Server das Speichern ab).
-  const tafelAendern = (i: number, teil: Partial<TeamTafel>) => setTafeln((l) => l.map((x, j) => {
-    if (j !== i) return x;
-    const neu = { ...x, ...teil };
-    return neu.kennzahl.startsWith("sprint_") && !SPRINT_SPORTS.includes(neu.sportart) ? { ...neu, kennzahl: "distance" } : neu;
-  }));
+  // Sprint-Bestenlisten seit 02.12.2026 bei allen Sportarten (vorher nur Pumpfoil/Foil Scoot).
+  const tafelAendern = (i: number, teil: Partial<TeamTafel>) => setTafeln((l) => l.map((x, j) => (j !== i ? x : { ...x, ...teil })));
   const tafelVerschieben = (i: number, d: number) => setTafeln((l) => {
     const n = [...l]; const j = i + d;
     if (j < 0 || j >= n.length) return l;
@@ -328,7 +322,7 @@ export default function TeamEinstellungen({ teil, onGeaendert }: { teil: TeamVer
                   <optgroup label={t("team.k.summe")}>
                     {TEAM_KENNZAHLEN.filter((k) => k.summe).map((k) => <option key={k.key} value={k.key}>{t(k.labelKey)}</option>)}
                   </optgroup>
-                  {SPRINT_SPORTS.includes(tf.sportart) && (
+                  {(
                     <optgroup label="Sprints">
                       {SPRINT_KENNZAHLEN.map((k) => <option key={k.key} value={k.key}>{t(k.labelKey)}</option>)}
                     </optgroup>

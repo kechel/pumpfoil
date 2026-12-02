@@ -1450,8 +1450,6 @@ def tafeln_setzen(slug: str, body: list[TafelIn], sprint: bool = False, user: mo
     for x in body:
         if x.kennzahl not in erlaubt or x.sportart not in sporte:
             raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, "tafel")
-        if x.kennzahl in T.SPRINT and x.sportart not in T.SPRINT_SPORTARTEN:
-            raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, "tafel")
     bleiben = [] if sprint else [TafelIn(kennzahl=tf.kennzahl, sportart=tf.sportart, accel_only=tf.accel_only,
                                          nur_brett=tf.nur_brett, foil_band=tf.foil_band, nur_teamspots=tf.nur_teamspots)
                                  for tf in T.tafeln(db, t.id) if tf.kennzahl in T.SPRINT]

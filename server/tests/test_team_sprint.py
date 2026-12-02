@@ -19,9 +19,9 @@ def test_sprint_tafeln_im_team(client):
     tafeln = [{"kennzahl": "session_pumps"}, {"kennzahl": "sprint_100m"}, {"kennzahl": "sprint_60s"}]
     # alter Client (ohne sprint=1): Sprint-Kennzahl wird abgelehnt
     assert client.put(f"/api/teams/{slug}/tafeln", headers=kopf, json=tafeln).status_code == 422
-    # nur Pumpfoil/Foil Scoot
+    # seit 02.12.2026 bei allen Sportarten erlaubt (Jan: „flying sprints ueberall anzeigbar machen")
     assert client.put(f"/api/teams/{slug}/tafeln?sprint=1", headers=kopf,
-                      json=[{"kennzahl": "sprint_100m", "sportart": "wingfoil"}]).status_code == 422
+                      json=[{"kennzahl": "sprint_100m", "sportart": "wingfoil"}]).status_code == 200
     r = client.put(f"/api/teams/{slug}/tafeln?sprint=1", headers=kopf, json=tafeln)
     assert r.status_code == 200, r.text
     assert [x["kennzahl"] for x in r.json()["tafeln"]] == ["session_pumps", "sprint_100m", "sprint_60s"]

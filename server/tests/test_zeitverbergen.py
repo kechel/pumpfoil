@@ -142,8 +142,9 @@ def test_verschiebung_auf_mittag_ortszeit():
     assert (lokal.day, lokal.hour, lokal.minute) == (16, 12, 0)
 
 
-def test_sprint_rekorde_nur_pumpfoil(client):
-    """Fliegende Sprints als Rekord-Kacheln (17.11.2026) — nur bei Pumpfoil und Foil Scoot."""
+def test_sprint_rekorde_je_sportart(client):
+    """Fliegende Sprints als Rekord-Kacheln (17.11.2026) — seit 02.12.2026 bei jeder Sportart (Jan: „flying sprints
+    ueberall anzeigbar machen"), nur nicht bei „all"."""
     kopf, uid = _konto(client, "sprint-rekord@b.de")
     sid = _session(uid)
     db = SessionLocal()
@@ -160,10 +161,14 @@ def test_sprint_rekorde_nur_pumpfoil(client):
     assert rec["sprint_100m"]["session_id"] == sid and rec["sprint_100m"]["value"] == 77.7, rec["sprint_100m"]
     assert rec["sprint_60s"]["value"] == 66.6
     wing = client.get("/api/community/records?accel_only=false&sport=wingfoil&period=all", headers=kopf).json()["all"]
-    assert "sprint_100m" not in wing and "sprint_60s" not in wing
+    assert "sprint_100m" in wing and "sprint_60s" in wing        # Schluessel da (Wert aus Wingfoil-Sessions, hier keine)
+    alle = client.get("/api/community/records?accel_only=false&sport=all&period=all", headers=kopf).json()["all"]
+    assert "sprint_100m" not in alle
     lb = client.get("/api/community/leaders?accel_only=false&sport=pumpfoil&period=all", headers=kopf).json()
     assert lb["sprint_100m"][0]["user_id"] == uid and lb["sprint_100m"][0]["session_id"] == sid, lb["sprint_100m"][:1]
-    assert "sprint_100m" not in client.get("/api/community/leaders?accel_only=false&sport=wingfoil&period=all",
+    assert "sprint_100m" in client.get("/api/community/leaders?accel_only=false&sport=wingfoil&period=all",
+                                       headers=kopf).json()
+    assert "sprint_100m" not in client.get("/api/community/leaders?accel_only=false&sport=all&period=all",
                                            headers=kopf).json()
 
 

@@ -224,17 +224,17 @@ export const SPORT_REC: Record<string, string[]> = {
   wakethief: ["wake_longest", "wake_time"],
   surf_downwind: ["dw_ab", "dw_ab_speed"],
   surf_wave: ["waves", "wave_longest", "wave_farthest", "wave_top_speed", "waves_in_row"],
-  pumpfoil: ["sprint_100m", "sprint_60s"],
-  foil_scoot: ["sprint_100m", "sprint_60s"],
-  "pumpfoil+foil_scoot": ["sprint_100m", "sprint_60s"],
 };
-const ALLE_SPORT_REC = new Set(Object.values(SPORT_REC).flat());
+// Fliegende Sprints bei JEDER Sportart (Jan 02.12.2026), nicht bei „all" — wie der Server (community.SPRINT_METRIKEN).
+const SPRINT_REC = ["sprint_100m", "sprint_60s"];
+const sportRec = (sport?: string): string[] => [...(SPORT_REC[sport ?? ""] ?? []), ...(sport && sport !== "all" ? SPRINT_REC : [])];
+const ALLE_SPORT_REC = new Set([...Object.values(SPORT_REC).flat(), ...SPRINT_REC]);
 
 // Welche Rekord-Arten je Sportart sinnvoll sind (19.10.2026, Stand-Buch „Rekorde je Gruppe").
 // Pumpfoil und alle nicht genannten: wie bisher (ohne session_total).
 function recItemsFuer(sport?: string) {
   // Sportart-Rekorde ans Ende (20.10.2026); bei anderen Sportarten nie.
-  const zusatz = REC_ITEMS.filter((it) => (SPORT_REC[sport ?? ""] ?? []).includes(it.key as string));
+  const zusatz = REC_ITEMS.filter((it) => sportRec(sport).includes(it.key as string));
   return [...recItemsBasis(sport).filter((it) => !ALLE_SPORT_REC.has(it.key as string)), ...zusatz];
 }
 
@@ -253,7 +253,7 @@ function recItemsBasis(sport?: string) {
 export function RecordGrid({ rec, showSpot, sport, nurSport, nurBelegt }: { rec?: RecordSet | null; showSpot?: boolean; sport?: string; nurSport?: boolean; nurBelegt?: boolean }) {
   const t = useT();
   // `nurSport`: nur die Rekorde je Sportart (eigene Zeile je Sportart auf Home/Profil, 20.10.2026).
-  const alleItems = nurSport ? REC_ITEMS.filter((it) => (SPORT_REC[sport ?? ""] ?? []).includes(it.key as string)) : recItemsFuer(sport);
+  const alleItems = nurSport ? REC_ITEMS.filter((it) => sportRec(sport).includes(it.key as string)) : recItemsFuer(sport);
   // `nurBelegt` (Spot-Ansicht, Jan 28.10.2026): nur Kacheln mit Rekord, keine Reihen aus „–".
   // Hat das Zeitfenster gar keinen Rekord, bleiben die „–"-Kacheln (statt einer leeren Flaeche).
   const belegt = nurBelegt && rec
@@ -611,8 +611,8 @@ export function Leaderboards({ period, accelOnly, sport = "pumpfoil", band, kopf
   const arten = LEADER_KINDS.filter((k) => !(
     ((WIND_SPORTS.includes(sport) || PADDEL_SPORTS.includes(sport) || SCHNEE_SPORTS.includes(sport)) && (k.key === "pumps" || k.key === "runs"))
     || (MOTOR_SPORTS.includes(sport) && k.key === "pumps")
-    || (k.key === "ride_total" && !(WIND_SPORTS.includes(sport) || PADDEL_SPORTS.includes(sport) || SCHNEE_SPORTS.includes(sport)))
-    || (k.key.startsWith("sprint_") && !["pumpfoil", "foil_scoot", "pumpfoil+foil_scoot"].includes(sport))));
+    || (k.key === "ride_total" && !(WIND_SPORTS.includes(sport) || PADDEL_SPORTS.includes(sport) || SCHNEE_SPORTS.includes(sport)))));
+  // Sprints seit 02.12.2026 bei allen Sportarten (Jan: „flying sprints ueberall anzeigbar machen").
   const k = arten.find((a) => a.key === wahl) ?? arten[0];
   // Leer: Ueberschrift und Filter bleiben stehen — man soll den Zeitraum hier auch wieder weiter stellen koennen.
   const empty = !data || (data.sessions.length === 0 && data.runs.length === 0 && data.spots.length === 0);
