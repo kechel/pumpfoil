@@ -996,6 +996,35 @@ ABGELEHNT: list[dict] = [
 # Changelog-Tabelle (`changelog_items`) uebernommen, mit `versionen = {"garmin": "1.0.86"}` —
 # genau der Weg, den der Kommentar unter `items` beschreibt.
 IN_REVIEW: list[dict] = [
+    {"name": "Android phone + Wear OS", "version": "1.1.52 / 1.2.52",
+     # Codes 67 / 1063, am 02.12.2026 eingereicht (Jans Meldung, Play: Vorabpruefungen laufen). Ersetzt die abgelehnte
+     # 1.1.50 / 1.2.50 (Watch shapes) und den internen Test 1.1.51 / 1.2.51.
+     "eingereicht": "2026-12-02",
+     "items": [
+         "Performance tab: flying 100 m, flying minute, longest run and total time on foil per day, with a Top 20 column and points per day.",
+         "Performance tab: the 2027 season score starts on 1 January, and today is shown as preliminary while riders are still uploading.",
+         "History: new curve for the average run time, so you can see whether your runs get longer over time.",
+         "See how much of your foiling time you spend at each speed, in Home › Stats › Speed and for each session in the session details.",
+         "Sort your own sessions by date, longest run, distance or time on the foil, or top speed with the filter button in Sessions › Mine.",
+         "Garmin watches have a new setting to choose whether the motion data also goes into Garmin's own activity file.",
+         "The watch quality table shows the longest complete session with motion data per watch and can be sorted by every value.",
+         "The feedback form asks you to fill in the missing foil or stabilizer details before sending.",
+         "The MCP connection settings moved to Settings › Account, and referee review requests have their own notification switch.",
+         "Pumpfoil now also speaks Croatian, Danish, Swedish and Hungarian, and dictation works in every app language.",
+         "Reporting a session is simpler: next to “Doesn’t look like pumpfoil” there is now one “Report” button for harmful, offensive or manipulated sessions, and “looks fake” is gone.",
+         "Spot pages have a “Directions” button that opens the spot in OpenStreetMap, Google Maps or Apple Maps.",
+         "Surf foil (wave) sessions show the waves inside each run, with wave speed, waves in a row, time on the wave, pumping back out, turns, and new records.",
+         "The session map has a “Wave / pumping” coloring and marks bottom turns and cutbacks on the track.",
+         "Waves, turns and tacks/jibes on the session map can each be switched on or off, and the pumps switch only appears when pumps were detected.",
+         "Your own equipment list for wings, kites, sails, paddles and more: pick the parts per session, or add them to new sessions of a sport automatically.",
+         "New tab “Fuse & tail” under Equipment for your fuselages and carbon tails.",
+         "Team pages: members, events, invite links (with QR codes) and settings are managed right in the team's tabs.",
+         "Surf foil sessions without a recognisable wave direction now say so, with a tip for the owner.",
+         "New sports Ski (alpine) and Snowboard (alpine) for tracking your days on the slopes.",
+         "Fixed: saving your default equipment per sport in the app no longer drops equipment you picked on the web.",
+         "Speed distribution: compare with all riders on any foil (search, star your favourites for the menu), filter by sport, and compare on the session page too.",
+         "On round Wear OS watches, the foil and sport menu now fits the screen: entries shrink towards the edge.",
+     ]},
     # Garmin 1.0.106 am 02.12. eingereicht und FREIGEGEBEN (s. _APP_META["garmin"]); Punkt + Ereignis im Changelog mit garmin 1.0.106.
     {"name": "iPhone + Apple Watch", "version": "1.1.70",
      # Build 81, am 02.12.2026 08:12 eingereicht (Jans Meldung, ASC „Warten auf Pruefung", Uebermittlung e532955f).
@@ -1189,32 +1218,7 @@ NAECHSTES: list[dict] = [
     # 28.11.2026: Web-Stand Spot-Anfahrt + Surffoil (Welle) + Karten-Ebenen in beide Apps (9e0df5b12).
     # 01.12.2026: eigene Ausruestung + Fuse & tail, Team-Verwaltung als Reiter, Surffoil-Hinweis, Ski/Snowboard (142c3dbd9, 55b0b81a5).
     # iPhone + Apple Watch 1.1.70 am 02.12. eingereicht -> IN_REVIEW.
-    {"name": "Android phone + Wear OS", "version": "1.1.52 / 1.2.52",
-     # 02.12.2026: 1.1.50 abgelehnt (Wear rund), 1.1.51 nur interner Test -> naechste Einreichung 1.1.52 mit allem.
-     "items": [
-         "Performance tab: flying 100 m, flying minute, longest run and total time on foil per day, with a Top 20 column and points per day.",
-         "Performance tab: the 2027 season score starts on 1 January, and today is shown as preliminary while riders are still uploading.",
-         "History: new curve for the average run time, so you can see whether your runs get longer over time.",
-         "See how much of your foiling time you spend at each speed, in Home › Stats › Speed and for each session in the session details.",
-         "Sort your own sessions by date, longest run, distance or time on the foil, or top speed with the filter button in Sessions › Mine.",
-         "Garmin watches have a new setting to choose whether the motion data also goes into Garmin's own activity file.",
-         "The watch quality table shows the longest complete session with motion data per watch and can be sorted by every value.",
-         "The feedback form asks you to fill in the missing foil or stabilizer details before sending.",
-         "The MCP connection settings moved to Settings › Account, and referee review requests have their own notification switch.",
-         "Pumpfoil now also speaks Croatian, Danish, Swedish and Hungarian, and dictation works in every app language.",
-         "Reporting a session is simpler: next to “Doesn’t look like pumpfoil” there is now one “Report” button for harmful, offensive or manipulated sessions, and “looks fake” is gone.",
-         "Spot pages have a “Directions” button that opens the spot in OpenStreetMap, Google Maps or Apple Maps.",
-         "Surf foil (wave) sessions show the waves inside each run, with wave speed, waves in a row, time on the wave, pumping back out, turns, and new records.",
-         "The session map has a “Wave / pumping” coloring and marks bottom turns and cutbacks on the track.",
-         "Waves, turns and tacks/jibes on the session map can each be switched on or off, and the pumps switch only appears when pumps were detected.",
-         "Your own equipment list for wings, kites, sails, paddles and more: pick the parts per session, or add them to new sessions of a sport automatically.",
-         "New tab “Fuse & tail” under Equipment for your fuselages and carbon tails.",
-         "Team pages: members, events, invite links (with QR codes) and settings are managed right in the team's tabs.",
-         "Surf foil sessions without a recognisable wave direction now say so, with a tip for the owner.",
-         "New sports Ski (alpine) and Snowboard (alpine) for tracking your days on the slopes.",
-         "Fixed: saving your default equipment per sport in the app no longer drops equipment you picked on the web.",
-         "Speed distribution: compare with all riders on any foil (search, star your favourites for the menu), filter by sport, and compare on the session page too.",
-     ]},
+    # Android 1.1.52 / Wear 1.2.52 am 02.12. eingereicht -> IN_REVIEW.
     # Pumpfoil GT 1.0.9 am 01.12. eingereicht -> IN_REVIEW.
     # Pumpfoil GT 1.0.8 am 26.11. eingereicht -> IN_REVIEW.
     # Pumpfoil GT 1.0.7 am 23.11. eingereicht -> IN_REVIEW.
