@@ -2034,6 +2034,11 @@ def my_longest_runs(
     # Nur Laeufe mit „Handy am Brett" (Jan, 02.10.2026: im Lage-Abschnitt die 5 laengsten MIT
     # Phone-on-board-Daten, unabhaengig von der Gesamtliste oben).
     nur_brett: bool = False,
+    # Auswahl (Jan, 02.12.2026, angeregt durch eine Nutzermeldung: „compare my fastest runs (minute and 100 m)"):
+    # dauer | tempo (3-s-Hoechsttempo) | minute / m100 (bester fliegender Sprint im Lauf, sprint_json) | effizienz
+    # (Strecke je Pump, nur Laeufe ab EFFIZIENZ_MIN_PUMPS). foil_id: nur Sessions mit diesem Foil, 0 = ohne Foil.
+    nach: str = Query("dauer", pattern="^(dauer|tempo|minute|m100|effizienz)$"),
+    foil_id: int | None = None,
     user: models.User = Depends(current_user),
     db: Session = Depends(get_db),
 ) -> list[dict]:
@@ -2051,15 +2056,18 @@ def my_longest_runs(
         db.query(models.AnalysisResult.metrics_json, models.AnalysisResult.segments_json,
                  models.AnalysisResult.sensitivity_json, models.Session.id, models.Session.started_at,
                  models.Session.place_name, models.Session.placement,
-                 models.Session.place_lat, models.Session.place_lon)
+                 models.Session.place_lat, models.Session.place_lon,
+                 models.AnalysisResult.sprint_json, models.Session.foil_id)
         .join(models.Session, models.AnalysisResult.session_id == models.Session.id)
         .filter(models.Session.user_id == user.id, models.Session.deleted.isnot(True),
                 or_(models.Session.sport_class.is_(None), models.Session.sport_class == "pumpfoil"),
-                *((models.Session.placement == "board",) if nur_brett else ()))
+                *((models.Session.placement == "board",) if nur_brett else ()),
+                *(() if foil_id is None else
+                  ((models.Session.foil_id.is_(None),) if foil_id == 0 else (models.Session.foil_id == foil_id,))))
         .all()
     )
     laeufe: list[dict] = []
-    for mj, sj, senj, sid, ts, spot, placement, lat, lon in rows:
+    for mj, sj, senj, sid, ts, spot, placement, lat, lon, spj, fid in rows:
         try:
             metrics = json.loads(mj) if mj else {}
         except ValueError:
@@ -2081,7 +2089,16 @@ def my_longest_runs(
             is_pump = bool(metrics.get("is_pumpfoil"))
         if not is_pump or (accel_only and metrics.get("detection") != "model"):
             continue
+        # Sprints je Lauf gehoeren zu den normalen Laeufen (Index in segments_json) — bei einem Empfindlichkeits-Preset
+        # sind es andere Laeufe, dort gibt es keine Sprintwerte je Lauf.
+        sprints: list = []
+        if not preset and spj:
+            try:
+                sprints = (json.loads(spj) or {}).get("laeufe") or []
+            except (ValueError, AttributeError):
+                sprints = []
         for j, seg in enumerate(PA.segs(segs)):
+            sp = sprints[j] if j < len(sprints) and isinstance(sprints[j], dict) else {}
             laeufe.append({
                 "session_id": sid, "run_idx": j,
                 "started_at": ts.isoformat() if ts else None,
@@ -2091,9 +2108,43 @@ def my_longest_runs(
                 "pumps": seg.get("pumps"), "avg_pump_hz": seg.get("avg_pump_hz"),
                 "longest_glide_s": seg.get("longest_glide_s"),
                 "t_start_ms": seg.get("t_start_ms"),
+                "max_3s_mps": seg.get("max_3s"), "dist_per_pump_m": seg.get("dist_per_pump_m"),
+                "sprint_60s_mps": sp.get("sprint_60s") or None, "sprint_100m_mps": sp.get("sprint_100m") or None,
+                "foil_id": fid,
             })
-    laeufe.sort(key=lambda x: x.get("duration_s") or 0, reverse=True)
+    if nach == "effizienz":
+        laeufe = [x for x in laeufe if (x.get("pumps") or 0) >= EFFIZIENZ_MIN_PUMPS and x.get("dist_per_pump_m")]
+    feld = {"dauer": "duration_s", "tempo": "max_3s_mps", "minute": "sprint_60s_mps", "m100": "sprint_100m_mps",
+            "effizienz": "dist_per_pump_m"}[nach]
+    if nach != "dauer":
+        laeufe = [x for x in laeufe if x.get(feld)]
+    laeufe.sort(key=lambda x: x.get(feld) or 0, reverse=True)
     return laeufe[:n]
+
+
+@router.get("/longest-runs/foils")
+def my_run_foils(user: models.User = Depends(current_user), db: Session = Depends(get_db)) -> list[dict]:
+    """Auswahl „Foil" auf der Vergleichsseite (02.12.2026): die Foils der eigenen Pumpfoil-Sessions, meistgenutzt
+    zuerst; Sessions ohne Foil als foil_id 0."""
+    gruppen = (db.query(models.Session.foil_id, func.count(models.Session.id))
+               .filter(models.Session.user_id == user.id, models.Session.deleted.isnot(True),
+                       or_(models.Session.sport_class.is_(None), models.Session.sport_class == "pumpfoil"))
+               .group_by(models.Session.foil_id).all())
+    fmap = {f.id: f for f in db.query(models.Foil).filter(models.Foil.id.in_([g[0] for g in gruppen if g[0]])).all()}
+    out = []
+    for fid, n in gruppen:
+        f = fmap.get(fid) if fid else None
+        if fid and not f:
+            continue
+        out.append({"foil_id": fid or 0, "label": " ".join(x for x in (f.brand, f.model, f.size) if x) if f else None,
+                    "sessions": int(n)})
+    out.sort(key=lambda x: (x["foil_id"] == 0, -x["sessions"]))
+    return out
+
+
+# Effizienteste Laeufe (Strecke je Pump): erst ab so vielen Pumps — sonst gewinnt ein kurzer Lauf mit zwei Pumps und
+# langem Ausgleiten (Jan, 02.12.2026).
+EFFIZIENZ_MIN_PUMPS = 10
 
 
 @router.get("/stats-by-foil")

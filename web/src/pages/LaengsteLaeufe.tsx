@@ -10,7 +10,7 @@
 import { KorrekturUmschalter, LAUF_GRUPPE, LAUF_HOVER, LaufLegende, LaufPhasenZeilen, PhasenKopf } from "../components/TechnikTabelle";
 import React, { useEffect, useMemo, useState } from "react";
 import { Link, useLocation, useSearchParams } from "react-router-dom";
-import { api, BoardAttitude, SessionSummary } from "../lib/api";
+import { api, BoardAttitude, LaufAuswahl, SessionSummary } from "../lib/api";
 import { Card, Spinner } from "../components/ui";
 import { CompareHrStrips, HrStripItem } from "../components/CompareHrStrips";
 import { useT } from "../i18n";
@@ -24,11 +24,18 @@ type Lauf = Awaited<ReturnType<typeof api.longestRuns>>[number] & {
 type LageZeile = NonNullable<BoardAttitude["laeufe"]>[number];
 
 const ANZAHL = [5, 10, 20];   // Jan, 02.10.2026: „maximal bis top 20"
+// AUSWAHL (Jan, 02.12.2026, angeregt durch eine Nutzermeldung „compare my fastest runs (minute and 100 m)"): eine
+// Auswahl auf der Seite statt mehrerer Knoepfe auf der Startseite; dazu je Foil filterbar (= „gleiches Foil").
+const AUSWAHL: LaufAuswahl[] = ["dauer", "tempo", "minute", "m100", "effizienz"];
+const AUSWAHL_TEXT: Record<LaufAuswahl, string> = { dauer: "longest.byDuration", tempo: "longest.bySpeed",
+  minute: "longest.byMinute", m100: "longest.by100m", effizienz: "longest.byEfficiency" };
+const KRIT_KOPF: Record<LaufAuswahl, string | null> = { dauer: null, tempo: "longest.col3s", minute: "longest.colMinute",
+  m100: "longest.col100m", effizienz: "longest.colEff" };
 
 // SORTIERUNG, gemeinsam fuer alle drei Ansichten (Jan, 02.10.2026: „Spaltentitel anklickbar …
 // alle 3 Tabellen entsprechend nach der Spalte sortieren"). Ohne Wahl gilt die Lauf-Dauer,
 // laengste zuerst — so liefert der Server die Liste.
-const SORT = ["datum", "dauer", "strecke", "hrStart", "hrAvg", "hrEnd", "avg", "max", "pumps", "rate", "glide",
+const SORT = ["datum", "krit", "dauer", "strecke", "hrStart", "hrAvg", "hrEnd", "avg", "max", "pumps", "rate", "glide",
   "pitch", "roll", "yaw", "pitchHz", "hub"] as const;
 type SortKey = typeof SORT[number];
 
@@ -57,6 +64,15 @@ export default function LaengsteLaeufe() {
   const ort = useLocation();
   const n = [5, 10, 20].includes(Number(suche.get("n"))) ? Number(suche.get("n")) : 5;
   const setN = (k: number) => { const q = new URLSearchParams(suche); q.set("n", String(k)); setSuche(q, { replace: true }); };
+  const nach: LaufAuswahl = (AUSWAHL as string[]).includes(suche.get("k") ?? "") ? (suche.get("k") as LaufAuswahl) : "dauer";
+  const foilId: number | null = /^\d+$/.test(suche.get("f") ?? "") ? Number(suche.get("f")) : null;
+  const setzeParam = (k: string, v: string | null) => {
+    const q = new URLSearchParams(suche); if (v == null) q.delete(k); else q.set(k, v);
+    q.delete("s"); q.delete("d");         // neue Auswahl -> Grundordnung der Liste
+    setSuche(q, { replace: true });
+  };
+  const [foils, setFoils] = useState<{ foil_id: number; label: string | null; sessions: number }[]>([]);
+  useEffect(() => { api.longestRunFoils().then(setFoils).catch(() => setFoils([])); }, []);
   const [laeufe, setLaeufe] = useState<Lauf[] | null>(null);
   const [sessions, setSessions] = useState<Record<number, SessionSummary>>({});
   const [lage, setLage] = useState<Record<number, LageZeile[]>>({});
@@ -142,6 +158,7 @@ export default function LaengsteLaeufe() {
   function wert(l: Lauf, k: SortKey): number | null {
     switch (k) {
       case "datum": return l.started_at ? Date.parse(l.started_at) : null;
+      case "krit": return kritWert(l);
       case "dauer": return l.duration_s ?? null;
       case "strecke": return l.distance_m ?? null;
       case "hrStart": return pulsDesLaufs(sessions[l.session_id], l.run_idx)[0];
@@ -161,6 +178,20 @@ export default function LaengsteLaeufe() {
       case "hub": { const x = lageVon(l); return (x?.technik?.teil !== "ganz" ? x?.technik?.mit?.hub_cm : null) ?? x?.hub_pp_cm ?? null; }
     }
   }
+  function kritWert(l: Lauf): number | null {
+    switch (nach) {
+      case "tempo": return l.max_3s_mps ?? null;
+      case "minute": return l.sprint_60s_mps ?? null;
+      case "m100": return l.sprint_100m_mps ?? null;
+      case "effizienz": return l.dist_per_pump_m ?? null;
+      default: return null;
+    }
+  }
+  const kritText = (l: Lauf) => {
+    const v = kritWert(l);
+    if (v == null) return "–";
+    return nach === "effizienz" ? `${v.toFixed(1)} m` : (v * 3.6).toFixed(1);
+  };
   // Fehlende Werte stehen immer unten, egal in welche Richtung sortiert wird.
   function sortiert(arr: Lauf[]): Lauf[] {
     return [...arr].sort((a, b) => {
@@ -207,9 +238,9 @@ export default function LaengsteLaeufe() {
 
   useEffect(() => {
     setLaeufe(null); setBrettLaeufe(null); setFehler(false);
-    api.longestRuns(n).then(setLaeufe).catch(() => setFehler(true));
-    api.longestRuns(n, true).then(setBrettLaeufe).catch(() => setBrettLaeufe([]));
-  }, [n]);
+    api.longestRuns(n, false, nach, foilId).then(setLaeufe).catch(() => setFehler(true));
+    api.longestRuns(n, true, nach, foilId).then(setBrettLaeufe).catch(() => setBrettLaeufe([]));
+  }, [n, nach, foilId]);
   useEffect(() => {
     // Volle Session auch fuer Brett-Laeufe: markiert man einen, erscheint er in den Puls-Streifen.
     (brettLaeufe ?? []).map((l) => l.session_id).filter((id, i, a) => a.indexOf(id) === i && !sessions[id])
@@ -236,6 +267,20 @@ export default function LaengsteLaeufe() {
   return (
     <div className="py-2">   {/* volle Breite (Jan, 02.10.2026) — der Rahmen der App polstert schon */}
       <h1 className="mb-4 text-xl font-bold">{t("longest.title")}</h1>
+      <div className="mb-3 flex flex-wrap items-center gap-2">
+        <select value={nach} onChange={(e) => setzeParam("k", e.target.value === "dauer" ? null : e.target.value)}
+          aria-label={t("longest.by")} className="rounded-lg bg-slate-800 px-3 py-1.5 text-sm text-slate-200">
+          {AUSWAHL.map((k) => <option key={k} value={k}>{t(AUSWAHL_TEXT[k])}</option>)}
+        </select>
+        {foils.length > 1 && (
+          <select value={foilId == null ? "" : String(foilId)} onChange={(e) => setzeParam("f", e.target.value === "" ? null : e.target.value)}
+            aria-label={t("longest.foil")} className="max-w-full rounded-lg bg-slate-800 px-3 py-1.5 text-sm text-slate-200">
+            <option value="">{t("longest.allFoils")}</option>
+            {foils.map((f) => <option key={f.foil_id} value={String(f.foil_id)}>{f.label ?? t("longest.noFoil")} ({f.sessions})</option>)}
+          </select>
+        )}
+      </div>
+      {nach === "effizienz" && <p className="mb-3 text-sm text-slate-400">{t("longest.effHint")}</p>}
       <div className="mb-5 flex flex-wrap gap-2">
         {ANZAHL.map((k) => (
           <button key={k} onClick={() => setN(k)}
@@ -264,6 +309,7 @@ export default function LaengsteLaeufe() {
                 <tr className="border-b border-slate-800 text-left text-xs uppercase tracking-wide text-slate-400">
                   {kopf(null, "#")}
                   {kopf("datum", t("longest.session"))}
+                  {KRIT_KOPF[nach] && kopf("krit", t(KRIT_KOPF[nach]!))}
                   {kopf("dauer", t("sd.colDuration"))}
                   {kopf("strecke", t("sd.colDistance"))}
                   {kopf("hrStart", t("sd.colHrStart"))}
@@ -290,7 +336,8 @@ export default function LaengsteLaeufe() {
                         </Link>
                         {l.fahrer && <span className="ml-1 font-semibold text-amber-600 dark:text-amber-300">· {l.fahrer}</span>}
                       </td>
-                      <td className="px-3 py-2 tabular-nums font-semibold">{mmss(l.duration_s)}</td>
+                      {KRIT_KOPF[nach] && <td className="px-3 py-2 tabular-nums font-semibold">{kritText(l)}</td>}
+                      <td className={`px-3 py-2 tabular-nums ${nach === "dauer" ? "font-semibold" : ""}`}>{mmss(l.duration_s)}</td>
                       <td className="px-3 py-2 tabular-nums">{l.distance_m != null ? `${Math.round(l.distance_m)} m` : "–"}</td>
                       <td className="px-3 py-2 tabular-nums">{hs ?? "–"}</td>
                       <td className="px-3 py-2 tabular-nums"><b>{ha ?? "–"}</b></td>

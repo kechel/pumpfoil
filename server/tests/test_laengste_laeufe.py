@@ -47,3 +47,47 @@ def test_nur_brett(client):
     c = _session(uid, [50, 70], placement="board")
     r = client.get("/api/sessions/longest-runs?n=5&nur_brett=true", headers=ich)
     assert [(x["session_id"], x["run_idx"]) for x in r.json()] == [(c, 1), (c, 0)]
+
+
+def _session_voll(uid, laeufe, sprints=None, foil_id=None):
+    """laeufe: Liste von dicts (Segmentfelder); sprints: Liste je Lauf fuer sprint_json."""
+    db = SessionLocal()
+    s = models.Session(session_uuid=str(uuid.uuid4()), started_at=datetime(2026, 9, 1, tzinfo=timezone.utc),
+                       user_id=uid, is_pumpfoil=True, sport_class="pumpfoil", status="analyzed", foil_id=foil_id)
+    db.add(s); db.flush()
+    segs = [{"i_start": 0, "i_end": 1, **x} for x in laeufe]
+    db.add(models.AnalysisResult(session_id=s.id, algo_version="t", detection="model", num_runs=len(segs),
+                                 segments_json=json.dumps(segs),
+                                 metrics_json=json.dumps({"is_pumpfoil": True, "detection": "model"}),
+                                 sprint_json=json.dumps({"v": 7, "laeufe": sprints}) if sprints is not None else None))
+    db.commit(); sid = s.id; db.close()
+    return sid
+
+
+def test_auswahl_nach_tempo_sprint_effizienz_und_foil(client):
+    """Jan 02.12.2026: Auswahl auf der Vergleichsseite — schnellste (3 s), schnellste Minute / 100 m (Sprint je Lauf),
+    effizienteste (Strecke je Pump, ab 10 Pumps), jeweils auch nur mit einem Foil."""
+    ich, uid = _konto(client, "auswahl@lang.example.com")
+    db = SessionLocal()
+    f = models.Foil(brand="Testmarke", model="Probe", size="1000", span_cm=80, area_cm2=1000)
+    db.add(f); db.commit(); fid = f.id; db.close()
+    a = _session_voll(uid, [{"duration_s": 300, "max_3s": 5.0, "pumps": 50, "dist_per_pump_m": 2.0},
+                            {"duration_s": 20, "max_3s": 6.5, "pumps": 3, "dist_per_pump_m": 9.0}],
+                      sprints=[{"sprint_60s": 4.0, "sprint_100m": 4.4}, {}], foil_id=fid)
+    b = _session_voll(uid, [{"duration_s": 100, "max_3s": 6.0, "pumps": 20, "dist_per_pump_m": 3.0}],
+                      sprints=[{"sprint_60s": 4.8, "sprint_100m": 4.2}])
+
+    def ids(q):
+        r = client.get(f"/api/sessions/longest-runs?n=5&{q}", headers=ich)
+        assert r.status_code == 200, r.text
+        return [(x["session_id"], x["run_idx"]) for x in r.json()]
+    assert ids("nach=dauer") == [(a, 0), (b, 0), (a, 1)]
+    assert ids("nach=tempo") == [(a, 1), (b, 0), (a, 0)]
+    assert ids("nach=minute") == [(b, 0), (a, 0)]                     # Lauf ohne Sprint faellt raus
+    assert ids("nach=m100") == [(a, 0), (b, 0)]
+    assert ids("nach=effizienz") == [(b, 0), (a, 0)]                  # 3 Pumps: zu wenige
+    assert ids(f"nach=tempo&foil_id={fid}") == [(a, 1), (a, 0)]
+    assert ids("foil_id=0") == [(b, 0)]                               # ohne Foil
+    assert client.get("/api/sessions/longest-runs?nach=quatsch", headers=ich).status_code == 422
+    foils = client.get("/api/sessions/longest-runs/foils", headers=ich).json()
+    assert foils == [{"foil_id": fid, "label": "Testmarke Probe 1000", "sessions": 1}, {"foil_id": 0, "label": None, "sessions": 1}]

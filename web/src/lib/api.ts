@@ -1230,6 +1230,7 @@ export type KunstRunde = { nr: number; start: string; ende: string; einreichen_b
 export type KunstEvent = { event_id: number; titel: string; herzen_je_runde: number; teilnehmen: boolean; moderieren: boolean;
   admin: boolean; test: boolean; phasen: Record<string, string>; runden_tage: number; abstimmen_tage: number; runden: KunstRunde[] };
 
+export type LaufAuswahl = "dauer" | "tempo" | "minute" | "m100" | "effizienz";
 export const api = {
   register: (email: string, password: string, display_name?: string, language?: string) =>
     req<{ access_token: string }>("/api/auth/register", {
@@ -1701,10 +1702,13 @@ export const api = {
   // mitScoot: je Foil zusaetzlich `scoot` (dieselben Kennzahlen aus Foil-Scoot-Sessions), reine Scooter-Foils mit sessions 0.
   foilStats: (nurBrett = false, minLaufS = 0, mitScoot = false) => req<(FoilStatWerte & { foil_id: number; brand: string; model: string; size: string; aspect_ratio: number | null; low_end_kmh: number | null; low_end_laeufe: number; low_end_fahrer: number; scoot?: FoilStatWerte })[]>(`/api/community/foil-stats?only_board=${nurBrett ? 1 : 0}${minLaufS ? `&min_run_s=${minLaufS}` : ""}${mitScoot ? "&mit_scoot=1" : ""}`),
   // Die laengsten eigenen Laeufe ueber alle Sessions (Seite /laeufe, vorerst nur Admins).
-  longestRuns: (n = 5, nurBrett = false) => req<{ session_id: number; run_idx: number; started_at: string | null; tz: string | null;
+  // nach (02.12.2026): dauer | tempo (3 s) | minute | m100 (bester Sprint im Lauf) | effizienz (Strecke je Pump); foilId 0 = ohne Foil.
+  longestRuns: (n = 5, nurBrett = false, nach: LaufAuswahl = "dauer", foilId: number | null = null) => req<{ session_id: number; run_idx: number; started_at: string | null; tz: string | null;
     spot: string | null; placement: string | null; duration_s: number | null; distance_m: number | null;
     avg_speed_mps: number | null; max_speed_mps: number | null; pumps: number | null; avg_pump_hz: number | null;
-    longest_glide_s: number | null; t_start_ms: number | null }[]>(`/api/sessions/longest-runs?n=${n}${nurBrett ? "&nur_brett=true" : ""}`),
+    longest_glide_s: number | null; t_start_ms: number | null; max_3s_mps?: number | null; dist_per_pump_m?: number | null;
+    sprint_60s_mps?: number | null; sprint_100m_mps?: number | null; foil_id?: number | null }[]>(`/api/sessions/longest-runs?n=${n}${nurBrett ? "&nur_brett=true" : ""}${nach !== "dauer" ? `&nach=${nach}` : ""}${foilId != null ? `&foil_id=${foilId}` : ""}`),
+  longestRunFoils: () => req<{ foil_id: number; label: string | null; sessions: number }[]>("/api/sessions/longest-runs/foils"),
   watchStats: () => req<{ watch: string; sessions: number; users: number; foiling_km: number; avg_speed_kmh: number | null; best_distance_m: number | null; best_speed_kmh: number | null; avg_pump_hz: number | null }[]>("/api/community/watch-stats"),
   kunst: (eventId: number) => req<KunstEvent>(`/api/kunst/${eventId}`),
   kunstKandidaten: (eventId: number, runde: number) =>
