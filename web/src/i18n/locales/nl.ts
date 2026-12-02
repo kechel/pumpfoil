@@ -1168,6 +1168,8 @@ const nl: Record<string, string> = {
   "longest.col100m": "Beste 100 m km/u",
   "longest.colEff": "m per pump",
   "longest.effHint": "Alleen runs met minstens 10 pumps – anders zou een korte run met twee pumps en een lange glide winnen.",
+  "longest.withOthers": "Vergelijken met andere riders",
+  "longest.othersHint": "De beste run per rider met deze foil. Tijdstip en spot van andere riders worden niet getoond.",
   "longest.byCalm": "Rustigste pumpen",
   "longest.byGlide": "Langste glide",
   "longest.byHr": "Laagste hartslag",

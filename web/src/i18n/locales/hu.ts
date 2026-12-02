@@ -1261,6 +1261,8 @@ const hu: Record<string, string> = {
   "longest.col100m": "Legjobb 100 m km/h",
   "longest.colEff": "m pumpánként",
   "longest.effHint": "Csak legalább 10 pumpás menetek – különben egy rövid, két pumpás, hosszú siklású menet nyerne.",
+  "longest.withOthers": "Összehasonlítás más riderekkel",
+  "longest.othersHint": "Minden rider legjobb menete ezzel a foillal. Más riderek időpontja és spotja nem látható.",
   "longest.byCalm": "Legnyugodtabb pumpálás",
   "longest.byGlide": "Leghosszabb siklás",
   "longest.byHr": "Legalacsonyabb pulzus",

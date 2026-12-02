@@ -1144,6 +1144,8 @@ const ja: Record<string, string> = {
   "longest.col100m": "ベスト100 m km/h",
   "longest.colEff": "m/パンプ",
   "longest.effHint": "パンプ10回以上のランのみ。そうしないと、2回のパンプと長いグライドの短いランが勝ってしまいます。",
+  "longest.withOthers": "他のライダーと比較",
+  "longest.othersHint": "このフォイルでの各ライダーのベストラン。他のライダーの時刻とスポットは表示されません。",
   "longest.byCalm": "最も落ち着いたパンプ",
   "longest.byGlide": "最長グライド",
   "longest.byHr": "最低心拍数",

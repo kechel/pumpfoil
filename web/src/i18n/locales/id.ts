@@ -1144,6 +1144,8 @@ const id: Record<string, string> = {
   "longest.col100m": "100 m terbaik km/j",
   "longest.colEff": "m per pump",
   "longest.effHint": "Hanya run dengan minimal 10 pump – jika tidak, run pendek dengan dua pump dan meluncur panjang akan menang.",
+  "longest.withOthers": "Bandingkan dengan rider lain",
+  "longest.othersHint": "Run terbaik setiap rider dengan foil ini. Jam dan spot rider lain tidak ditampilkan.",
   "longest.byCalm": "Pump paling tenang",
   "longest.byGlide": "Luncuran terpanjang",
   "longest.byHr": "Detak jantung terendah",

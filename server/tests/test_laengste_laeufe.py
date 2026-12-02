@@ -169,3 +169,29 @@ def test_ruhig_gleiten_puls_foilwechsel_setup_aehnlich(client, monkeypatch):
     monkeypatch.setattr(mcp, "_puls_reihe", lambda s: (np.arange(0, 300000, 1000.0), np.full(300, werte[s.id])))
     r = client.get("/api/sessions/longest-runs?n=5&nach=puls", headers=ich).json()
     assert [(x["session_id"], x["avg_hr"]) for x in r] == [(b, 130), (a, 150), (c, 160)]
+
+
+def test_gleiches_foil_gegen_andere(client):
+    """Jan 02.12.2026 (Nummer 10): mit gewaehltem Foil auch die Laeufe anderer — Name statt Ort/Uhrzeit, versteckte,
+    gelöschte und blockierte nie; ohne Foil oder bei puls nur die eigenen."""
+    ich, uid = _konto(client, "ich@andere.example.com")
+    _, fremd = _konto(client, "fremd@andere.example.com")
+    _, versteckt = _konto(client, "versteckt@andere.example.com")
+    _, blockiert = _konto(client, "blockiert@andere.example.com")
+    db = SessionLocal()
+    f = models.Foil(brand="Testmarke", model="Gemeinsam", size="1100", span_cm=80, area_cm2=1100)
+    db.add(f); db.flush(); fid = f.id
+    db.get(models.User, fremd).display_name = "Fremder Testfahrer"
+    db.get(models.User, versteckt).hidden = True
+    db.add(models.UserBlock(blocker_id=blockiert, blocked_id=uid))
+    db.commit(); db.close()
+    eigen = _session_voll(uid, [{"duration_s": 100}], foil_id=fid)
+    andere = _session_voll(fremd, [{"duration_s": 300}], foil_id=fid)
+    _session_voll(versteckt, [{"duration_s": 400}], foil_id=fid)
+    _session_voll(blockiert, [{"duration_s": 500}], foil_id=fid)
+    _session_voll(fremd, [{"duration_s": 900}])                       # anderes Foil (keins)
+    r = client.get(f"/api/sessions/longest-runs?foil_id={fid}&andere=true", headers=ich).json()
+    assert [(x["session_id"], x.get("fahrer")) for x in r] == [(andere, "Fremder Testfahrer"), (eigen, None)]
+    assert r[0]["spot"] is None and r[0]["started_at"].endswith("12:00:00+00:00")     # keine Uhrzeit, kein Ort
+    assert [x["session_id"] for x in client.get("/api/sessions/longest-runs?andere=true", headers=ich).json()] == [eigen]
+    assert [x["session_id"] for x in client.get(f"/api/sessions/longest-runs?foil_id={fid}&andere=true&nach=puls", headers=ich).json()] == []

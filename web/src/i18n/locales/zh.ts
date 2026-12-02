@@ -1144,6 +1144,8 @@ const zh: Record<string, string> = {
   "longest.col100m": "最佳 100 米 km/h",
   "longest.colEff": "米/pump",
   "longest.effHint": "仅限至少 10 次 pump 的滑行——否则两次 pump 加长时间滑翔的短滑行会胜出。",
+  "longest.withOthers": "与其他骑手比较",
+  "longest.othersHint": "每位骑手使用此水翼的最佳滑行。不显示其他骑手的时间和地点。",
   "longest.byCalm": "最平稳的 pump",
   "longest.byGlide": "最长滑翔",
   "longest.byHr": "最低心率",

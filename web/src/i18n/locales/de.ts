@@ -1303,6 +1303,8 @@ const de: Record<string, string> = {
   "longest.col100m": "Beste 100 m km/h",
   "longest.colEff": "m pro Pump",
   "longest.effHint": "Nur Läufe mit mindestens 10 Pumps – sonst gewänne ein kurzer Lauf mit zwei Pumps und langem Ausgleiten.",
+  "longest.withOthers": "Mit anderen Fahrern vergleichen",
+  "longest.othersHint": "Der beste Lauf je Fahrer mit diesem Foil. Uhrzeit und Spot anderer Fahrer werden nicht gezeigt.",
   "longest.byCalm": "Ruhigstes Pumpen",
   "longest.byGlide": "Längste Gleitphase",
   "longest.byHr": "Niedrigster Puls",

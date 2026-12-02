@@ -1159,6 +1159,8 @@ const nb: Record<string, string> = {
   "longest.col100m": "Beste 100 m km/t",
   "longest.colEff": "m per pump",
   "longest.effHint": "Bare runs med minst 10 pumper – ellers ville en kort run med to pumper og lang gliding vinne.",
+  "longest.withOthers": "Sammenlign med andre ryttere",
+  "longest.othersHint": "Beste run per rytter på denne foilen. Andre rytteres klokkeslett og spot vises ikke.",
   "longest.byCalm": "Roligste pumping",
   "longest.byGlide": "Lengste glid",
   "longest.byHr": "Laveste puls",

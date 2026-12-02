@@ -76,6 +76,9 @@ export default function LaengsteLaeufe({ eingebettet = false }: { eingebettet?: 
   const aehnlich = /^a\d+$/.test(fRoh);                    // „a<id>" = aehnliche Foils (+-10 % Flaeche)
   const foilId: number | null = /^a?\d+$/.test(fRoh) ? Number(fRoh.replace("a", "")) : null;
   const stabId: number | null = /^\d+$/.test(suche.get("st") ?? "") ? Number(suche.get("st")) : null;
+  // Gleiches Foil gegen andere (Jan, 02.12.2026): nur mit gewaehltem Foil, nicht bei Puls/Foilwechsel.
+  const andereMoeglich = !!foilId && nach !== "puls" && nach !== "foilwechsel";
+  const andere = andereMoeglich && suche.get("a") === "1";
   const setzeParam = (k: string, v: string | null) => {
     const q = new URLSearchParams(suche); if (v == null) q.delete(k); else q.set(k, v);
     q.delete("s"); q.delete("d");         // neue Auswahl -> Grundordnung der Liste
@@ -251,9 +254,9 @@ export default function LaengsteLaeufe({ eingebettet = false }: { eingebettet?: 
   useEffect(() => {
     setLaeufe(null); setBrettLaeufe(null); setFehler(false);
     const f = nach === "foilwechsel" ? null : foilId, st = nach === "foilwechsel" || aehnlich ? null : stabId;
-    api.longestRuns(n, false, nach, f, st, aehnlich).then(setLaeufe).catch(() => setFehler(true));
-    api.longestRuns(n, true, nach, f, st, aehnlich).then(setBrettLaeufe).catch(() => setBrettLaeufe([]));
-  }, [n, nach, foilId, stabId, aehnlich]);
+    api.longestRuns(n, false, nach, f, st, aehnlich, andere).then(setLaeufe).catch(() => setFehler(true));
+    api.longestRuns(n, true, nach, f, st, aehnlich, andere).then(setBrettLaeufe).catch(() => setBrettLaeufe([]));
+  }, [n, nach, foilId, stabId, aehnlich, andere]);
   useEffect(() => {
     // Volle Session auch fuer Brett-Laeufe: markiert man einen, erscheint er in den Puls-Streifen.
     (brettLaeufe ?? []).map((l) => l.session_id).filter((id, i, a) => a.indexOf(id) === i && !sessions[id])
@@ -306,6 +309,13 @@ export default function LaengsteLaeufe({ eingebettet = false }: { eingebettet?: 
           );
         })()}
       </div>
+      {andereMoeglich && (
+        <label className="mb-3 flex w-fit cursor-pointer items-center gap-2 text-sm">
+          <input type="checkbox" checked={andere} onChange={(e) => setzeParam("a", e.target.checked ? "1" : null)} className="accent-cyan-500" />
+          {t("longest.withOthers")}
+        </label>
+      )}
+      {andere && <p className="mb-3 text-sm text-slate-400">{t("longest.othersHint")}</p>}
       {HINWEIS[nach] && <p className="mb-3 text-sm text-slate-400">{t(HINWEIS[nach]!)}</p>}
       <div className="mb-5 flex flex-wrap gap-2">
         {ANZAHL.map((k) => (

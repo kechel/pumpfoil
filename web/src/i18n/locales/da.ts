@@ -1261,6 +1261,8 @@ const da: Record<string, string> = {
   "longest.col100m": "Bedste 100 m km/t",
   "longest.colEff": "m pr. pump",
   "longest.effHint": "Kun runs med mindst 10 pumps – ellers ville et kort run med to pumps og et langt glid vinde.",
+  "longest.withOthers": "Sammenlign med andre ryttere",
+  "longest.othersHint": "Den bedste run pr. rytter på dette foil. Andre rytteres tidspunkt og spot vises ikke.",
   "longest.byCalm": "Roligste pumping",
   "longest.byGlide": "Længste glid",
   "longest.byHr": "Laveste puls",

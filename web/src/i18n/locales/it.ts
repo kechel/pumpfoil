@@ -1013,6 +1013,8 @@ const it: Record<string, string> = {
   "longest.col100m": "Migliori 100 m km/h",
   "longest.colEff": "m per pump",
   "longest.effHint": "Solo run con almeno 10 pump, altrimenti vincerebbe un run corto con due pump e una lunga planata.",
+  "longest.withOthers": "Confronta con altri rider",
+  "longest.othersHint": "Il miglior run di ogni rider con questo foil. Ora e spot degli altri rider non vengono mostrati.",
   "longest.byCalm": "Pump più calmo",
   "longest.byGlide": "Planata più lunga",
   "longest.byHr": "Battito più basso",

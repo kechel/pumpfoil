@@ -1261,6 +1261,8 @@ const hr: Record<string, string> = {
   "longest.col100m": "Najboljih 100 m km/h",
   "longest.colEff": "m po pumpu",
   "longest.effHint": "Samo vožnje s najmanje 10 pumpova – inače bi pobijedila kratka vožnja s dva pumpa i dugim klizanjem.",
+  "longest.withOthers": "Usporedi s drugim vozačima",
+  "longest.othersHint": "Najbolja vožnja svakog vozača s ovim foilom. Vrijeme i spot drugih vozača ne prikazuju se.",
   "longest.byCalm": "Najmirnije pumpanje",
   "longest.byGlide": "Najduže klizanje",
   "longest.byHr": "Najniži puls",

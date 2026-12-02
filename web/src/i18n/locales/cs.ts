@@ -1168,6 +1168,8 @@ const cs: Record<string, string> = {
   "longest.col100m": "Nejlepších 100 m km/h",
   "longest.colEff": "m na pump",
   "longest.effHint": "Jen jízdy s alespoň 10 pumpy – jinak by vyhrála krátká jízda se dvěma pumpy a dlouhým klouzáním.",
+  "longest.withOthers": "Porovnat s ostatními jezdci",
+  "longest.othersHint": "Nejlepší jízda každého jezdce s tímto foilem. Čas a spot ostatních jezdců se nezobrazují.",
   "longest.byCalm": "Nejklidnější pumpování",
   "longest.byGlide": "Nejdelší klouzání",
   "longest.byHr": "Nejnižší tep",

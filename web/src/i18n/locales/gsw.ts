@@ -950,6 +950,8 @@ const gsw: Record<string, string> = {
   "longest.col100m": "Bescht 100 m km/h",
   "longest.colEff": "m pro Pump",
   "longest.effHint": "Nur Läuf mit mindeschtens 10 Pumps – suscht würd en churze Lauf mit zwei Pumps und langem Usgliite gwinne.",
+  "longest.withOthers": "Mit andere Fahrer vergliiche",
+  "longest.othersHint": "De bescht Lauf pro Fahrer mit däm Foil. Uhrziit und Spot vo andere Fahrer wärde nöd zeigt.",
   "longest.byCalm": "Ruigschts Pumpe",
   "longest.byGlide": "Längschti Gliitphase",
   "longest.byHr": "Tüüfschte Puls",

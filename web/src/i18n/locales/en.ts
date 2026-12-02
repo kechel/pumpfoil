@@ -1280,6 +1280,8 @@ const en: Record<string, string> = {
   "longest.col100m": "Best 100 m km/h",
   "longest.colEff": "m per pump",
   "longest.effHint": "Only runs with at least 10 pumps — otherwise a short run with two pumps and a long glide would win.",
+  "longest.withOthers": "Compare with other riders",
+  "longest.othersHint": "Best run per rider on this foil. Other riders' times of day and spots are not shown.",
   "longest.byCalm": "Calmest pumping",
   "longest.byGlide": "Longest glide",
   "longest.byHr": "Lowest heart rate",

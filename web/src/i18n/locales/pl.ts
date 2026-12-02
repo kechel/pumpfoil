@@ -1260,6 +1260,8 @@ const pl: Record<string, string> = {
   "longest.col100m": "Najlepsze 100 m km/h",
   "longest.colEff": "m na pump",
   "longest.effHint": "Tylko przejazdy z co najmniej 10 pumpami – inaczej wygrałby krótki przejazd z dwoma pumpami i długim ślizgiem.",
+  "longest.withOthers": "Porównaj z innymi riderami",
+  "longest.othersHint": "Najlepszy przejazd każdego ridera na tym foilu. Godzina i spot innych riderów nie są pokazywane.",
   "longest.byCalm": "Najspokojniejsze pompowanie",
   "longest.byGlide": "Najdłuższy ślizg",
   "longest.byHr": "Najniższe tętno",

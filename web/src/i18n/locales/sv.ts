@@ -1261,6 +1261,8 @@ const sv: Record<string, string> = {
   "longest.col100m": "Bästa 100 m km/h",
   "longest.colEff": "m per pump",
   "longest.effHint": "Bara åk med minst 10 pumpar – annars skulle ett kort åk med två pumpar och lång glidning vinna.",
+  "longest.withOthers": "Jämför med andra åkare",
+  "longest.othersHint": "Bästa åket per åkare med den här foilen. Andra åkares tid på dagen och spot visas inte.",
   "longest.byCalm": "Lugnaste pumpningen",
   "longest.byGlide": "Längsta glid",
   "longest.byHr": "Lägsta puls",

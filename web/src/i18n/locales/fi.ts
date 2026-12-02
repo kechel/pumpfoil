@@ -1150,6 +1150,8 @@ const fi: Record<string, string> = {
   "longest.col100m": "Parhaat 100 m km/h",
   "longest.colEff": "m per pumppaus",
   "longest.effHint": "Vain ajot, joissa vähintään 10 pumppausta – muuten lyhyt ajo kahdella pumppauksella ja pitkällä liu'ulla voittaisi.",
+  "longest.withOthers": "Vertaa muihin ajajiin",
+  "longest.othersHint": "Jokaisen ajajan paras ajo tällä foililla. Muiden ajajien kellonaikaa ja spottia ei näytetä.",
   "longest.byCalm": "Rauhallisin pumppaus",
   "longest.byGlide": "Pisin liuku",
   "longest.byHr": "Matalin syke",

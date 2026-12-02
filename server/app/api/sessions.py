@@ -1658,7 +1658,7 @@ def compute_overall_stats(db: Session, user_id: int, accel_only: bool = True, se
                 metrics = {}
         # Persönliches Preset (falls gesetzt + gecacht): überlagert Foiling/Läufe/Segmente.
         preset = None
-        if sens != "normal" and senj:
+        if eigen and sens != "normal" and senj:
             try:
                 preset = (json.loads(senj) or {}).get(sens)
             except ValueError:
@@ -2044,6 +2044,11 @@ def my_longest_runs(
     foil_id: int | None = None,
     stab_id: int | None = None,
     aehnlich: bool = False,
+    # Gleiches Foil gegen andere (Jan, 02.12.2026): mit gewaehltem Foil auch die Laeufe anderer Fahrer — dieselben
+    # Sichtbarkeitsregeln wie die Community-Bestenlisten (_community), gegenseitig Blockierte nie; fremde Laeufe mit
+    # ihren normalen Laeufen (keine persoenliche Empfindlichkeit), nicht bei puls/foilwechsel (Puls anderer ranken
+    # waere eine Gesundheitsangabe).
+    andere: bool = False,
     user: models.User = Depends(current_user),
     db: Session = Depends(get_db),
 ) -> list[dict]:
@@ -2057,23 +2062,36 @@ def my_longest_runs(
     die Liste schnell bleibt (kein track_geojson).
     """
     sens = user.foil_sensitivity or "normal"
+    andere = bool(andere and foil_id and nach not in ("puls", "foilwechsel"))
+    spalten = (models.AnalysisResult.metrics_json, models.AnalysisResult.segments_json,
+               models.AnalysisResult.sensitivity_json, models.Session.id, models.Session.started_at,
+               models.Session.place_name, models.Session.placement,
+               models.Session.place_lat, models.Session.place_lon,
+               models.AnalysisResult.sprint_json, models.Session.foil_id, models.Session.user_id)
+    zusatz = (*((models.Session.placement == "board",) if nur_brett else ()),
+              *_foil_filter(db, foil_id, aehnlich),
+              *(() if stab_id is None else
+                ((models.Session.stab_id.is_(None),) if stab_id == 0 else (models.Session.stab_id == stab_id,))))
     rows = (
-        db.query(models.AnalysisResult.metrics_json, models.AnalysisResult.segments_json,
-                 models.AnalysisResult.sensitivity_json, models.Session.id, models.Session.started_at,
-                 models.Session.place_name, models.Session.placement,
-                 models.Session.place_lat, models.Session.place_lon,
-                 models.AnalysisResult.sprint_json, models.Session.foil_id)
+        db.query(*spalten)
         .join(models.Session, models.AnalysisResult.session_id == models.Session.id)
         .filter(models.Session.user_id == user.id, models.Session.deleted.isnot(True),
-                or_(models.Session.sport_class.is_(None), models.Session.sport_class == "pumpfoil"),
-                *((models.Session.placement == "board",) if nur_brett else ()),
-                *_foil_filter(db, foil_id, aehnlich),
-                *(() if stab_id is None else
-                  ((models.Session.stab_id.is_(None),) if stab_id == 0 else (models.Session.stab_id == stab_id,))))
+                or_(models.Session.sport_class.is_(None), models.Session.sport_class == "pumpfoil"), *zusatz)
         .all()
     )
+    namen: dict[int, str] = {}
+    if andere:
+        from .community import NAME, _community
+        gesperrt = {b for (b,) in db.query(models.UserBlock.blocked_id).filter(models.UserBlock.blocker_id == user.id)}
+        gesperrt |= {a for (a,) in db.query(models.UserBlock.blocker_id).filter(models.UserBlock.blocked_id == user.id)}
+        fremd = (_community(db.query(*spalten, NAME), viewer_id=user.id, accel_only=False)
+                 .filter(models.Session.user_id != user.id, models.Session.user_id.notin_(gesperrt or {-1}), *zusatz).all())
+        for z in fremd:
+            namen[z[11]] = z[12]
+        rows = list(rows) + [tuple(z[:12]) for z in fremd]
     laeufe: list[dict] = []
-    for mj, sj, senj, sid, ts, spot, placement, lat, lon, spj, fid in rows:
+    for mj, sj, senj, sid, ts, spot, placement, lat, lon, spj, fid, uid_s in rows:
+        eigen = uid_s == user.id
         try:
             metrics = json.loads(mj) if mj else {}
         except ValueError:
@@ -2149,6 +2167,11 @@ def my_longest_runs(
                 "sprint_60s_mps": sp.get("sprint_60s") or None, "sprint_100m_mps": sp.get("sprint_100m") or None,
                 "foil_id": fid,
                 "t_lauf_ms": [_t_aufnahme(seg, "start"), _t_aufnahme(seg, "end")],
+                "user_id": uid_s,
+                # fremde Laeufe: Name, kein Ort/keine Uhrzeit (die Liste zeigt nur das Datum)
+                **({} if eigen else {"fahrer": namen.get(uid_s) or "—", "spot": None, "tz": None,
+                                     "started_at": (ts.astimezone(timezone.utc).replace(hour=12, minute=0, second=0, microsecond=0)
+                                                    .isoformat() if ts else None)}),
             })
     if nach == "foilwechsel":
         return _foilwechsel(db, laeufe, n)
@@ -2163,7 +2186,7 @@ def my_longest_runs(
             mitte = tempi[len(tempi) // 2]
             kand = [x for x in kand if x["avg_speed_mps"] >= mitte]
         kand.sort(key=lambda x: x["avg_pump_hz"])
-        return kand[:n]
+        return _je_fahrer(kand, n, andere)
     if nach == "puls":
         return _niedrigster_puls(db, [x for x in laeufe if (x.get("duration_s") or 0) >= PULS_MIN_S], n)
     feld = {"dauer": "duration_s", "tempo": "max_3s_mps", "minute": "sprint_60s_mps", "m100": "sprint_100m_mps",
@@ -2171,7 +2194,24 @@ def my_longest_runs(
     if nach != "dauer":
         laeufe = [x for x in laeufe if x.get(feld)]
     laeufe.sort(key=lambda x: x.get(feld) or 0, reverse=True)
-    return laeufe[:n]
+    return _je_fahrer(laeufe, n, andere)
+
+
+def _je_fahrer(sortiert: list[dict], n: int, andere: bool) -> list[dict]:
+    """Mit anderen Fahrern: je Fahrer nur sein bester Lauf (sonst belegt ein Vielfahrer alle Plaetze — gemessen
+    02.12.2026: Top 10 des meistgefahrenen Foils von 2 Fahrern). Eigene Liste: unveraendert."""
+    if not andere:
+        return sortiert[:n]
+    gesehen: set = set()
+    aus = []
+    for x in sortiert:
+        if x.get("user_id") in gesehen:
+            continue
+        gesehen.add(x.get("user_id"))
+        aus.append(x)
+        if len(aus) >= n:
+            break
+    return aus
 
 
 RUHIG_MIN_S = 20
