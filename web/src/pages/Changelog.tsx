@@ -320,11 +320,20 @@ function SportStand() {
   ];
   return (
     <section className="mb-8 rounded-xl border border-slate-800 bg-slate-900/40 p-4">
-      <h2 className="mb-1 text-sm font-bold text-slate-100">Analysis by sport</h2>
-      <p className="mb-3 text-sm text-slate-400">
-        The analysis started with pumpfoil. This shows what is already tuned for each sport and what is
-        planned. <span className="whitespace-nowrap">As of {tagLang(d.stand)}.</span>
-      </p>
+      {/* Als Ganzes einklappbar (Jan 02.12.2026), zu bis man es oeffnet; benannte Gruppe, damit die Pfeile der
+          Sportart-Zeilen darin nicht mitdrehen. */}
+      <details className="group/sport">
+      <summary className="flex cursor-pointer list-none items-start gap-2 [&::-webkit-details-marker]:hidden">
+        <ChevronIcon className="mt-0.5 h-4 w-4 shrink-0 text-brand-400 transition-transform group-open/sport:rotate-90" />
+        <span className="min-w-0 flex-1">
+          <span className="block text-sm font-bold text-slate-100">Analysis by sport</span>
+          <span className="block text-sm text-slate-400">
+            The analysis started with pumpfoil. This shows what is already tuned for each sport and what is
+            planned. <span className="whitespace-nowrap">As of {tagLang(d.stand)}.</span>
+          </span>
+        </span>
+      </summary>
+      <div className="mt-3">
       <div className="mb-2 flex flex-wrap gap-1.5 text-xs">
         {STATUS_REIHE.map((st) => (
           <span key={st} className={`rounded-full px-2 py-0.5 font-medium ${STATUS_FARBE[st]}`}>{d.status[st]}</span>
@@ -368,6 +377,8 @@ function SportStand() {
           );
         })}
       </div>
+      </div>
+      </details>
     </section>
   );
 }
@@ -378,33 +389,43 @@ function SecurityReviews() {
   const [d, setD] = useState<Awaited<ReturnType<typeof api.securityReviews>> | null>(null);
   useEffect(() => { api.securityReviews().then(setD).catch(() => setD(null)); }, []);
   if (!d || !d.reviews.length) return null;
+  // Alle Reviews in EINEM einklappbaren Kasten (Jan 02.12.2026), darin je Review eine aufklappbare Zeile.
   return (
-    <>
-      {d.reviews.map((r) => (
-        <section key={r.datum} className="mb-8 rounded-xl border border-slate-800 bg-slate-900/40 p-4">
-          <details className="group">
-            <summary className="flex cursor-pointer list-none items-start gap-2 [&::-webkit-details-marker]:hidden">
-              <ChevronIcon className="mt-0.5 h-4 w-4 shrink-0 text-brand-400 transition-transform group-open:rotate-90" />
-              <span className="min-w-0 flex-1">
-                <span className="block text-sm font-bold text-slate-100">{r.titel} · {tagLang(r.datum)}</span>
-                <span className="block text-sm text-slate-400">{r.text}</span>
-              </span>
-              <span className="shrink-0 rounded-full bg-emerald-600/15 px-2 py-0.5 text-xs font-medium text-emerald-700 dark:text-emerald-300">
-                {r.punkte.length} changes
-              </span>
-            </summary>
-            <ul className="mt-3 space-y-2 text-sm">
-              {r.punkte.map((p) => (
-                <li key={p.bereich} className="border-t border-slate-800/70 pt-2 sm:grid sm:grid-cols-[11rem_1fr] sm:gap-x-3">
-                  <span className="font-medium text-slate-200">{p.bereich}</span>{" "}
-                  <span className="text-slate-300">{p.text}</span>
-                </li>
-              ))}
-            </ul>
-          </details>
-        </section>
-      ))}
-    </>
+    <section className="mb-8 rounded-xl border border-slate-800 bg-slate-900/40 p-4">
+      <details className="group/sec">
+        <summary className="flex cursor-pointer list-none items-start gap-2 [&::-webkit-details-marker]:hidden">
+          <ChevronIcon className="mt-0.5 h-4 w-4 shrink-0 text-brand-400 transition-transform group-open/sec:rotate-90" />
+          <span className="min-w-0 flex-1 text-sm font-bold text-slate-100">Security reviews</span>
+          <span className="shrink-0 rounded-full bg-emerald-600/15 px-2 py-0.5 text-xs font-medium text-emerald-700 dark:text-emerald-300">
+            {d.reviews.length}
+          </span>
+        </summary>
+        <div className="mt-3 text-sm">
+          {d.reviews.map((r) => (
+            <details key={r.datum} className="group border-t border-slate-800/70 py-2">
+              <summary className="flex cursor-pointer list-none items-start gap-2 [&::-webkit-details-marker]:hidden">
+                <ChevronIcon className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand-400 transition-transform group-open:rotate-90" />
+                <span className="min-w-0 flex-1">
+                  <span className="block font-medium text-slate-200">{r.titel} · {tagLang(r.datum)}</span>
+                  <span className="block text-slate-400">{r.text}</span>
+                </span>
+                <span className="shrink-0 rounded-full bg-emerald-600/15 px-2 py-0.5 text-xs font-medium text-emerald-700 dark:text-emerald-300">
+                  {r.punkte.length} changes
+                </span>
+              </summary>
+              <ul className="mt-2 space-y-2 pl-5">
+                {r.punkte.map((p) => (
+                  <li key={p.bereich} className="sm:grid sm:grid-cols-[11rem_1fr] sm:gap-x-3">
+                    <span className="font-medium text-slate-200">{p.bereich}</span>{" "}
+                    <span className="text-slate-300">{p.text}</span>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          ))}
+        </div>
+      </details>
+    </section>
   );
 }
 

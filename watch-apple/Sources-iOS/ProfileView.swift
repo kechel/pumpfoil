@@ -280,7 +280,7 @@ struct ChangelogView: View {
         List {
             standSections
             if let sp = sport { ChangelogSportSection(stand: sp) }
-            ForEach(security, id: \.datum) { r in ChangelogSecuritySection(review: r) }
+            if !security.isEmpty { ChangelogSecurityAlle(reviews: security) }
             ladeZeile
             ForEach(tage ?? []) { tag in
                 ChangelogTagSection(tag: tag)
@@ -346,13 +346,35 @@ private func changelogTagLang(_ iso: String) -> String {
     return aus.string(from: d)
 }
 
-// Security-Review (29.10.2026) — wie im Web (Changelog.tsx `SecurityReviews`): eine aufklappbare
-// Zeile, zu bis man sie antippt. Nur was geaendert wurde; Inhalt vom Server, Englisch.
-private struct ChangelogSecuritySection: View {
-    let review: SecurityReview
+// Security-Reviews — wie im Web (Changelog.tsx `SecurityReviews`): seit 02.12.2026 ALLE in einem Abschnitt, zu bis
+// man ihn antippt, darin je Review eine aufklappbare Zeile. Nur was geaendert wurde; Inhalt vom Server, Englisch.
+private struct ChangelogSecurityAlle: View {
+    let reviews: [SecurityReview]
+    @State private var offen = false
 
     var body: some View {
         Section {
+            Button { offen.toggle() } label: {
+                HStack(spacing: 6) {
+                    Image(systemName: offen ? "chevron.down" : "chevron.right").foregroundStyle(Color.accentColor)
+                    Text("Security reviews").font(.subheadline.weight(.bold))
+                    Spacer()
+                    SportStatusChip(text: "\(reviews.count)", status: "live")
+                }
+            }
+            .buttonStyle(.plain)
+            if offen {
+                ForEach(reviews, id: \.datum) { r in ChangelogSecurityZeile(review: r) }
+            }
+        }
+    }
+}
+
+private struct ChangelogSecurityZeile: View {
+    let review: SecurityReview
+
+    var body: some View {
+        Group {
             DisclosureGroup {
                 ForEach(review.punkte ?? [], id: \.bereich) { p in
                     VStack(alignment: .leading, spacing: 2) {
@@ -406,22 +428,37 @@ private struct ChangelogSportSection: View {
     let stand: SportStand
     private let reihe = ["live", "teilweise", "geplant"]
 
+    @State private var offen = false   // als Ganzes einklappbar, zu bis man es antippt (Jan 02.12.2026, wie im Web)
+
     var body: some View {
         Section {
-            legende
-            // Zuerst, was fuer ALLE Sportarten gleich gilt (Jan, 19.10.2026).
-            if let alle = stand.allgemein, !alle.isEmpty {
-                ChangelogSportZeile(sp: SportStandSport(id: "_alle", name: stand.allgemein_titel ?? "All sports",
-                                                        gruppe: "", merkmale: alle), stand: stand)
+            kopf
+            if offen {
+                legende
+                // Zuerst, was fuer ALLE Sportarten gleich gilt (Jan, 19.10.2026).
+                if let alle = stand.allgemein, !alle.isEmpty {
+                    ChangelogSportZeile(sp: SportStandSport(id: "_alle", name: stand.allgemein_titel ?? "All sports",
+                                                            gruppe: "", merkmale: alle), stand: stand)
+                }
+                ForEach(stand.sportarten ?? [], id: \.id) { sp in
+                    ChangelogSportZeile(sp: sp, stand: stand)
+                }
             }
-            ForEach(stand.sportarten ?? [], id: \.id) { sp in
-                ChangelogSportZeile(sp: sp, stand: stand)
-            }
-        } header: {
-            Text("Analysis by sport")
-        } footer: {
-            Text("The analysis started with pumpfoil. This shows what is already tuned for each sport and what is planned. As of \(changelogTagLang(stand.stand ?? "")).")
         }
+    }
+
+    private var kopf: some View {
+        Button { offen.toggle() } label: {
+            HStack(alignment: .top, spacing: 6) {
+                Image(systemName: offen ? "chevron.down" : "chevron.right").foregroundStyle(Color.accentColor)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Analysis by sport").font(.subheadline.weight(.bold))
+                    Text("The analysis started with pumpfoil. This shows what is already tuned for each sport and what is planned. As of \(changelogTagLang(stand.stand ?? "")).")
+                        .font(.footnote).foregroundStyle(.secondary)
+                }
+            }
+        }
+        .buttonStyle(.plain)
     }
 
     private var legende: some View {

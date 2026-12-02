@@ -43,10 +43,11 @@ let REK_SAETZE: [String: [String]] = [
 func sportRek(_ sport: String?) -> [String] {
     // Surffoil (Welle, 28.11.2026, web 6e92ddd1): dazu weiteste Welle, Hoechsttempo auf der Welle, Wellen am Stueck.
     if sport == "surf_wave" { return ["waves", "wave_longest", "wave_farthest", "wave_top_speed", "waves_in_row"] }
-    // Fliegende Sprints (17.11.2026, web SPORT_REC): nur Pumpfoil, Foil Scoot und deren Mischung.
-    if sport == "pumpfoil" || sport == "foil_scoot" || sport == "pumpfoil+foil_scoot" { return ["sprint_100m", "sprint_60s"] }
-    guard let satz = Sportarten.eintrag(sport)?.rekorde else { return [] }
-    return REK_SAETZE[satz] ?? []
+    // Fliegende Sprints bei allen Sportarten (web sportRec, 02.12.2026), nicht bei „alle".
+    let sprints: [String] = (sport == nil || sport == "all") ? [] : ["sprint_100m", "sprint_60s"]
+    if sport == "pumpfoil" || sport == "foil_scoot" || sport == "pumpfoil+foil_scoot" { return sprints }
+    guard let satz = Sportarten.eintrag(sport)?.rekorde else { return sprints }
+    return (REK_SAETZE[satz] ?? []) + sprints
 }
 
 /// Eine Zusatz-Kachel je Sportart: Eintrag, Label und Format. In Schritten (Type-Checker).

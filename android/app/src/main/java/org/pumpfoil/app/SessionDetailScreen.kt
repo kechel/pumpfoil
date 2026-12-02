@@ -621,7 +621,7 @@ private fun DetailContent(s: SessionDetail, neighbors: Neighbors? = null, onOpen
     // Event-Kennzeichen bleiben davon unberuehrt.
     var sprintEbene by remember(s.id) { mutableStateOf("") }
     // Nur Pumpfoil und Foil Scoot (Web, 17.11.2026; ohne Sportart = Pumpfoil) — sonst keine Schalter und nichts gezeichnet.
-    val sprintSport = (s.sportClass ?: "pumpfoil") in listOf("pumpfoil", "foil_scoot")
+    val sprintSport = true   // Fliegende Sprints bei allen Sportarten (Web, 02.12.2026)
     val sprintJeLauf = remember(s.id, s.dataVersion, s.analysis?.sprints, sprintSport) {
         if (!sprintSport) emptyMap()
         else listOf("sprint_60s", "sprint_100m").associateWith { sprintFensterJeLauf(s, it) }

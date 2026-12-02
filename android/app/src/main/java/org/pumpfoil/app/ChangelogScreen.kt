@@ -119,7 +119,7 @@ fun ChangelogScreen(onBack: () -> Unit) {
                 item { ReleaseKarte(s) }
             }
             sport?.let { sp -> item { SportKarte(sp) } }
-            security?.reviews?.forEach { r -> item(key = "sec-${r.datum}") { SecurityKarte(r) } }
+            security?.reviews?.takeIf { it.isNotEmpty() }?.let { rs -> item(key = "sec") { SecurityAlle(rs) } }
             if (tage == null && !fehler) item {
                 Text(I18n.t("common.loading"), color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
@@ -231,13 +231,32 @@ private fun Aufklapper(punkte: List<String>) {
     }
 }
 
-// Security-Review (29.10.2026) — wie im Web (Changelog.tsx `SecurityReviews`): eine Karte, zu bis man
-// sie antippt. Nur was geaendert wurde; der Inhalt kommt vom Server.
+// Security-Reviews — wie im Web (Changelog.tsx `SecurityReviews`): seit 02.12.2026 ALLE in einer Karte, zu bis man
+// sie antippt (Jan: „die security-reviews jeweils einklappbar machen (alle security reviews zusammen)"), darin je
+// Review eine aufklappbare Zeile. Nur was geaendert wurde; der Inhalt kommt vom Server.
 @Composable
-private fun SecurityKarte(r: SecurityReview) {
+private fun SecurityAlle(rs: List<SecurityReview>) {
     var offen by remember { mutableStateOf(false) }
     Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors()) {
         Column(Modifier.padding(14.dp)) {
+            Row(Modifier.fillMaxWidth().clickable { offen = !offen }, verticalAlignment = Alignment.CenterVertically) {
+                Icon(if (offen) Icons.Filled.KeyboardArrowDown else Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                    contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(20.dp))
+                Spacer(Modifier.width(4.dp))
+                Text("Security reviews", fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleSmall,
+                    modifier = Modifier.weight(1f))
+                SportChip("${rs.size}", "live")
+            }
+            if (offen) rs.forEach { r -> SecurityZeile(r) }
+        }
+    }
+}
+
+@Composable
+private fun SecurityZeile(r: SecurityReview) {
+    var offen by remember { mutableStateOf(false) }
+    Column(Modifier.fillMaxWidth().padding(top = 10.dp)) {
+        Column {
             Row(Modifier.fillMaxWidth().clickable { offen = !offen }, verticalAlignment = Alignment.Top) {
                 Icon(if (offen) Icons.Filled.KeyboardArrowDown else Icons.AutoMirrored.Filled.KeyboardArrowRight,
                     contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(20.dp))
@@ -293,11 +312,21 @@ private fun SportChip(text: String, status: String) {
 @Composable
 private fun SportKarte(d: SportStand) {
     val namen = d.merkmale.associate { it.id to it.name } + d.allgemein.associate { it.id to it.name }
+    // Als Ganzes einklappbar, zu bis man es antippt (Jan 02.12.2026, wie im Web).
+    var offen by remember { mutableStateOf(false) }
     Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors()) {
         Column(Modifier.padding(14.dp)) {
-            Text("Analysis by sport", fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleSmall)
-            Text("The analysis started with pumpfoil. This shows what is already tuned for each sport and what is planned. As of ${tagLang(d.stand)}.",
-                style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Row(Modifier.fillMaxWidth().clickable { offen = !offen }, verticalAlignment = Alignment.Top) {
+                Icon(if (offen) Icons.Filled.KeyboardArrowDown else Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                    contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(20.dp))
+                Spacer(Modifier.width(4.dp))
+                Column(Modifier.weight(1f)) {
+                    Text("Analysis by sport", fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleSmall)
+                    Text("The analysis started with pumpfoil. This shows what is already tuned for each sport and what is planned. As of ${tagLang(d.stand)}.",
+                        style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }
+            if (!offen) return@Column
             Spacer(Modifier.height(8.dp))
             FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 SPORT_REIHE.forEach { SportChip(d.status[it] ?: it, it) }

@@ -15,7 +15,7 @@ enum Bestenliste {
          ("sessions", Loc.t("leader.mostSessions", lang)), ("spots", Loc.t("leader.mostSpots", lang)),
          ("run_distance", Loc.t("rec.farthestRun", lang)),
          ("sprint_100m", Loc.t("team.k.sprint_100m", lang)), ("sprint_60s", Loc.t("team.k.sprint_60s", lang))]
-        let sprintSport: Bool = ["pumpfoil", "foil_scoot", "pumpfoil+foil_scoot"].contains(sport)
+        let sprintSport: Bool = sport != "all"   // Sprints bei allen Sportarten (web, 02.12.2026)
         return alle.filter { a in
             let k: String = a.0
             if wind && (k == "pumps" || k == "runs") { return false }

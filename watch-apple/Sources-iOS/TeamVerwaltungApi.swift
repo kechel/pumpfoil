@@ -53,9 +53,8 @@ let TEAM_KENNZAHLEN_BEST: [String] = ["session_pumps", "distance", "duration", "
                                       "session_distance", "session_time"]
 let TEAM_KENNZAHLEN_SUMME: [String] = ["sum_pumps", "sum_runs", "sum_sessions", "sum_distance", "sum_time", "sum_spots"]
 /// Fliegende Sprints (09.11.2026, web SPRINT_KENNZAHLEN): erst nur in Events, seit 17.11.2026 auch als Team-Bestenliste —
-/// dort nur in diesen Sportarten (Server teams.SPRINT_SPORTARTEN).
+/// seit 02.12.2026 bei allen Sportarten.
 let TEAM_KENNZAHLEN_SPRINT: [String] = ["sprint_100m", "sprint_200m", "sprint_300m", "sprint_60s"]
-let TEAM_SPRINT_SPORTARTEN: Set<String> = ["pumpfoil", "foil_scoot", "pumpfoil+foil_scoot"]
 
 extension Api {
     fileprivate static func vPfad(_ slug: String) -> String {

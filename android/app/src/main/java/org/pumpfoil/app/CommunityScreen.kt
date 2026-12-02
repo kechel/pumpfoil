@@ -107,16 +107,15 @@ private fun leaderArten(sport: String, lb: Leaders? = null): List<Pair<String, S
         "ride_total" to "rec.sessionTotal", "run_time" to "rec.longestRun", "distance" to "leader.totalDistance",
         "time" to "leader.totalTime", "runs" to "leader.mostRuns", "pumps" to "leader.mostPumps",
         "sessions" to "leader.mostSessions", "spots" to "leader.mostSpots", "run_distance" to "rec.farthestRun",
-        // Fliegende Sprints (Web 17.11.2026): nur Pumpfoil/Foil Scoot, und nur wenn der Server die Liste liefert.
+        // Fliegende Sprints (Web 17.11.2026): seit 02.12.2026 bei allen Sportarten (nicht „all"), wenn der Server die Liste liefert.
         "sprint_100m" to "team.k.sprint_100m", "sprint_60s" to "team.k.sprint_60s",
     ).filter { (id, _) ->
         !((wind && (id == "pumps" || id == "runs")) || (motor && id == "pumps") || (id == "ride_total" && !wind)
-          || (id.startsWith("sprint_") && (sport !in SPRINT_LEADER_SPORTS
+          || (id.startsWith("sprint_") && (sport == null || sport == "all"
                 || (lb != null && (if (id == "sprint_100m") lb.sprint100m else lb.sprint60s) == null))))
     }
 }
 
-private val SPRINT_LEADER_SPORTS = listOf("pumpfoil", "foil_scoot", "pumpfoil+foil_scoot")
 
 private val PERIODS = listOf("today" to "period.today", "yesterday" to "period.yesterday", "10d" to "period.10d", "30d" to "period.30d", "365d" to "period.365d", "all" to "period.all")
 
@@ -693,12 +692,15 @@ private val REK_SAETZE: Map<String, List<String>> = mapOf(
     "wake" to listOf("wake_longest", "wake_time"),
     "downwind" to listOf("dw_ab", "dw_ab_speed"),
 )
-private fun sportRek(sport: String?): List<String> = when {
-    // Surffoil (Welle, 28.11.2026, Web SPORT_REC): weiteste Welle, Hoechsttempo, Wellen am Stueck dazu.
-    sport == "surf_wave" -> listOf("waves", "wave_longest", "wave_farthest", "wave_top_speed", "waves_in_row")
-    // Fliegende Sprints (17.11.2026, Web SPORT_REC): nur Pumpfoil, Foil Scoot und deren Mischung.
-    sport == "pumpfoil" || sport == "foil_scoot" || sport == "pumpfoil+foil_scoot" -> listOf("sprint_100m", "sprint_60s")
-    else -> Sportarten.eintrag(sport)?.rekorde?.let { REK_SAETZE[it] } ?: emptyList()
+private fun sportRek(sport: String?): List<String> {
+    val basis = when (sport) {
+        // Surffoil (Welle, 28.11.2026, Web SPORT_REC): weiteste Welle, Hoechsttempo, Wellen am Stueck dazu.
+        "surf_wave" -> listOf("waves", "wave_longest", "wave_farthest", "wave_top_speed", "waves_in_row")
+        "pumpfoil", "foil_scoot", "pumpfoil+foil_scoot" -> emptyList()
+        else -> Sportarten.eintrag(sport)?.rekorde?.let { REK_SAETZE[it] } ?: emptyList()
+    }
+    // Fliegende Sprints bei allen Sportarten (Web sportRec, 02.12.2026), nicht bei „alle".
+    return if (sport == null || sport == "all") basis else basis + listOf("sprint_100m", "sprint_60s")
 }
 
 /** Rekorde je Sportart (20.10.2026, wie PWA SPORT_REC): Label, Format, Eintrag. */

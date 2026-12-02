@@ -1854,6 +1854,19 @@
     {
       "datum": "2026-12-02",
       "sport": [
+        "alle"
+      ],
+      "merkmal": "flying_sprints",
+      "was": "Fliegende Sprints bei allen Sportarten anzeigbar (Session, Rekorde, Bestenlisten, Team-Tafeln), nicht bei ‚alle Sportarten‘.",
+      "wo": [
+        "server",
+        "web"
+      ],
+      "commit": "6d94f80ff"
+    },
+    {
+      "datum": "2026-12-02",
+      "sport": [
         "ski_alpin",
         "snowboard_alpin"
       ],
@@ -2944,6 +2957,16 @@
           "android": "1.1.44",
           "ios": "1.1.53"
         }
+      },
+      "flying_sprints": {
+        "status": "live",
+        "en": "Fastest 100 m and fastest minute for every sport, marked on the map and shown in the session, as records, leaderboards and team boards (not when all sports are mixed); the apps follow with their next versions.",
+        "seit": "2026-12-02",
+        "wo": [
+          "server",
+          "web"
+        ],
+        "notiz": "Jan 02.12.2026: „flying sprints ueberall anzeigbar machen“. Berechnet wurden sie schon immer fuer alle Sportarten (analysis/sprint.py), angezeigt nur bei Pumpfoil/Foil Scoot. Android/iOS umgestellt, kommen mit dem naechsten Release."
       }
     }
   },
@@ -2971,6 +2994,10 @@
     {
       "id": "jahresbilanz",
       "en": "Year in numbers per sport"
+    },
+    {
+      "id": "flying_sprints",
+      "en": "Flying sprints for every sport"
     }
   ]
 }
