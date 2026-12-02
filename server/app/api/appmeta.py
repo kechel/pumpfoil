@@ -373,7 +373,11 @@ _APP_META: dict[str, dict[str, str]] = {
     "garmin": {
         # NUR auf eine im Connect-IQ-Store FREIGEGEBENE Version setzen (Pruefung durch)!
         # Die Garmin-App vergleicht das selbst mit Config.VERSION (SessionRecorder.mc:638).
-        "latest": "1.0.105",   # LIVE 2026-11-21: am Tag der Einreichung freigegeben (Jans Meldung, Store-Seite „Latest Release
+        "latest": "1.0.106",   # LIVE 2026-12-02: am Tag der Einreichung freigegeben (Jans Meldung, aus dem IQ Store auf die echte
+        # fenix 7X Pro geholt, Session #23825 mit 1.0.106 ohne Testkennung, zeit_v=2; Store-Webseite zeigte da noch 1.0.105).
+        # Inhalt: Zeitachse in ms + Accel-t0 auf erste Probe (eb110d68), Ersatz-Server fuer Uploads (fe21cf76, inaktiv bis `fb`).
+        # .iq aus b449964d. Tests #23818-#23822. Changelog-Punkt + Ereignis.
+        # ALT: "latest": "1.0.105",   # LIVE 2026-11-21: am Tag der Einreichung freigegeben (Jans Meldung, Store-Seite „Latest Release
         # November 21, 2026, 1.0.105"). Inhalt: GPS + Beschleunigungs-Listener in onStop selbst abschalten (Anlass: Uhr-Neustart
         # nach der Session, Fahrer A Instinct 3). .iq aus 000fd37c, Test 1.0.105-ta im Simulator (#22956-#22958). Changelog-Punkt + Ereignis. (Fall 2026-11-21-c)
         # ALT: "latest": "1.0.104",   # LIVE 2026-11-17: am Tag der Einreichung freigegeben (Jans Meldung, aus dem IQ Store auf die
@@ -986,13 +990,7 @@ ABGELEHNT: list[dict] = [
 # Changelog-Tabelle (`changelog_items`) uebernommen, mit `versionen = {"garmin": "1.0.86"}` —
 # genau der Weg, den der Kommentar unter `items` beschreibt.
 IN_REVIEW: list[dict] = [
-    {"name": "Garmin", "version": "1.0.106",
-     # Am 02.12.2026 ~09:15 eingereicht (Jans Meldung), Paket release-staging/garmin-1.0.106/pumpfoil-1.0.106.iq, Stand b449964d0.
-     "eingereicht": "2026-12-02",
-     "items": [
-         "Motion data is timed more precisely, so pumps and glides line up better with the GPS track.",
-         "Uploads can switch to a backup server if the main server is unreachable for a longer time.",
-     ]},
+    # Garmin 1.0.106 am 02.12. eingereicht und FREIGEGEBEN (s. _APP_META["garmin"]); Punkt + Ereignis im Changelog mit garmin 1.0.106.
     {"name": "iPhone + Apple Watch", "version": "1.1.70",
      # Build 81, am 02.12.2026 08:12 eingereicht (Jans Meldung, ASC „Warten auf Pruefung", Uebermittlung e532955f).
      "eingereicht": "2026-12-02",
