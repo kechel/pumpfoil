@@ -62,6 +62,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.wear.compose.material.*
 import androidx.wear.compose.foundation.lazy.ScalingLazyColumn
+import androidx.wear.compose.foundation.lazy.ScalingLazyColumnDefaults
 import androidx.wear.compose.foundation.ExperimentalWearFoundationApi
 import androidx.wear.compose.foundation.LocalReduceMotion
 import androidx.wear.compose.foundation.ReduceMotion
@@ -2046,6 +2047,10 @@ fun FoilPicker(
     ScalingLazyColumn(
         modifier = Modifier.fillMaxSize(),
         state = liste,
+        // Staerker als die Vorgabe (edgeScale 0.7, Uebergang 35–55 %): Jan 02.12.2026 im Emulator — Eintraege reichten oben/
+        // unten noch an den Rand. Frueher anfangen, am Rand auf knapp die Haelfte schrumpfen und deutlicher ausblenden.
+        scalingParams = ScalingLazyColumnDefaults.scalingParams(
+            edgeScale = 0.45f, edgeAlpha = 0.35f, minTransitionArea = 0.5f, maxTransitionArea = 0.7f),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(6.dp),
         contentPadding = PaddingValues(horizontal = 12.dp, vertical = 24.dp),   // ~5,2 % Rand wie Googles Vorgabe
