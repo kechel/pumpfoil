@@ -830,3 +830,16 @@ Diese Punkte sind bewusst als offen markiert, statt geraten zu werden:
 - **Rundung im Detail**: dass der Server SI liefert und alle drei Clients `t_start_ms` nutzen und
   selbst umrechnen, ist belegt (§8.1). Ob jede einzelne Kennzahl in allen Clients gleich gerundet
   wird, ist nicht Feld für Feld verglichen.
+
+## 12. Analyse-Änderungen mit Stichtag (seit 02.12.2026)
+
+Eine Änderung an der Analyse, die **nicht rückwirkend** gelten soll, bekommt einen Eintrag in
+`server/app/analysis/stichtage.py` (`id`, `ab` = Live-Zeitpunkt in UTC, minutengenau, Texte de/en) und verzweigt im Code mit
+`stichtage.gilt(id, session.started_at)`: ältere Sessions rechnen immer mit dem alten Weg — auch bei Reanalyse,
+Nachrechnen und Events. **Rückwirkend gewollt** = `ab` in der Vergangenheit (oder keine Weiche). `ab` eines bestehenden
+Eintrags nie verschieben; eine weitere Änderung bekommt einen eigenen Eintrag. Ohne Startzeit gilt der alte Weg.
+Bisher: `sprint_v7` (18.11.2026 07:00 UTC, Sprint-Mischstrecke).
+
+**Vorrechnen ohne Spuren:** `analysis/schatten.py` rechnet eine Session mit dem aktuellen Code in einer zurückgerollten
+Transaktion (`rechnen()` → Schnappschuss) und schreibt ihn später als echtes Ergebnis (`anwenden()`, ohne Rekord-Pushes).
+Damit lässt sich eine angekündigte Analyse-Änderung vorrechnen und am Stichtag nur noch umschalten.

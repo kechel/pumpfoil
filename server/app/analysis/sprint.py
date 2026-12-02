@@ -26,6 +26,8 @@ from datetime import datetime, timezone
 
 import numpy as np
 
+from . import stichtage as _stichtage
+
 VERSION = 7   # 7: Strecke = 1/2 Uhr-Tempo + 1/2 geglaettete Positionen, NUR Sessions ab STICHTAG_V7 (18.11.2026)
 # 6: Obergrenze je Sportart — kein Fenster mit Uhr-Tempo ueber der Lauf-Spitze (Motor im Lauf), 17.11.2026
 # 5: Fenster je Lauf und Kennzahl (`laeufe_fenster`, Session-ms) fuer die Session-Anzeige, Werte unveraendert (16.11.2026)
@@ -60,18 +62,15 @@ SPRUNG_ANTEIL = 0.10
 # NIE RUECKWIRKEND (Jan 18.11.2026): gilt nur fuer Sessions, die ab STICHTAG_V7 (UTC, Session-Start) begonnen haben.
 # Aeltere Sessions rechnen IMMER mit VERSION 6 — auch bei Reanalyse, Nachrechnen, Events. Den Stichtag nie verschieben;
 # eine neue Fassung bekommt eine eigene VERSION mit eigenem Stichtag. Neue Varianten auf Altdaten nur als Trockenlauf.
-STICHTAG_V7 = datetime(2026, 11, 18, 7, 0, tzinfo=timezone.utc)
+# Seit 02.12.2026 zentral in analysis/stichtage.py (Eintrag „sprint_v7"); der Name bleibt fuer bestehende Aufrufer.
+STICHTAG_V7 = _stichtage.ab("sprint_v7")
 MISCHUNG_W = 0.5
 GLATT_HALB_S = 2.5
 
 
 def version_fuer(started_at: datetime | None) -> int:
     """Sprint-Fassung einer Session nach ihrem Start (UTC). Ohne Startzeit: die alte Fassung (nie versehentlich neu)."""
-    if started_at is None:
-        return 6
-    if started_at.tzinfo is None:
-        started_at = started_at.replace(tzinfo=timezone.utc)
-    return 7 if started_at >= STICHTAG_V7 else 6
+    return 7 if _stichtage.gilt("sprint_v7", started_at) else 6
 
 
 KENNZAHLEN = tuple(f"sprint_{m}m" for m in STRECKEN_M) + tuple(f"sprint_{s}s" for s in DAUERN_S)
