@@ -1357,6 +1357,16 @@ def run_analysis(db: DbSession, session: "models.Session", final: bool = True,
     except Exception:  # noqa: BLE001
         db.rollback()
         logging.getLogger(__name__).exception("Sprints fuer Session %s", session.id)
+    # SCHWUENGE / CARVES (Ski/Snowboard alpin, 02.12.2026, Jans OK, analysis/schwung.py): NUR Gruppe schnee — fuer alle
+    # anderen Sportarten kehrt setzen() sofort zurueck und fasst nichts an. Aus den fertigen Laeufen, haengt `sw_*` je Lauf
+    # und metrics.schwuenge an (vor pg-1, das segments_json neu liest und die Felder behaelt). Darf nie brechen.
+    try:
+        from .schwung import setzen as _sw_setzen
+        if _sw_setzen(session, result):
+            db.commit()
+    except Exception:  # noqa: BLE001
+        db.rollback()
+        logging.getLogger(__name__).exception("Schwuenge fuer Session %s", session.id)
     # PUMP-/GLEIT-ERKENNUNG pg-1 (Weg B, Jans Entscheidung 23.10.2026): ZUSAETZLICH gespeichert (pg_*-Spalten,
     # pg_*-Schluessel je Lauf, metrics.pumpgleit); alle bisherigen Felder bleiben, wie sie oben geschrieben
     # wurden. Nur in der finalen Analyse gerechnet (Zwischenanalyse: pg-Felder leer). Welche Zahlen die

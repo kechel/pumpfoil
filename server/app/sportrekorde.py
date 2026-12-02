@@ -7,7 +7,7 @@ Die Werte stehen NICHT in der Datenbank, sondern in den Anzeige-Caches je Sessio
   data/paddel/<id>.json        SUP: Paddle-up-Versuche                     (sessions.paddel_gecacht)
   data/welle_pumpen/<id>.json  Wake thief: Welle gegen gepumpt             (sessions.welle_pumpen_gecacht)
   data/welle_ozean/<id>.json   Surffoil (Welle): Wellen in den Laeufen      (sessions.welle_ozean_gecacht)
-Downwind rechnet aus sport_zahlen (wenige Sessions). Gelesen wird die Datei ohne Schluesselpruefung: ein
+Downwind rechnet aus sport_zahlen (wenige Sessions), Ski/Snowboard alpin liest metrics_json["schwuenge"] (schwung.py). Gelesen wird die Datei ohne Schluesselpruefung: ein
 veralteter Eintrag (nach Trim/Reanalyse) wird beim naechsten Ansehen der Session neu geschrieben.
 
 Quoten zaehlen erst ab einer Mindestzahl, sonst gewinnt 1/1 = 100 %. Bei Gleichstand gewinnt die groessere
@@ -99,11 +99,19 @@ PADDEL = (
     Metrik("ride_longest", "downwind", lambda e: _max(e.get("fahrten"), "dauer_s")),
     Metrik("ride_farthest", "downwind", lambda e: _max(e.get("fahrten"), "strecke_m")),
 )
+# Ski/Snowboard alpin (02.12.2026, analysis/schwung.py): haertester Carve (hoechste Querbeschleunigung eines Schwungs, g)
+# und meiste Schwuenge in einer Fahrt — aus metrics_json["schwuenge"] (Cache „schwung"). Gleichstand: mehr Schwuenge.
+SCHNEE = (
+    Metrik("carve_g_max", "schwung", lambda e: (e.get("g_max") or None) and (float(e["g_max"]), float(e.get("n") or 0))),
+    Metrik("turns_ride_max", "schwung", lambda e: (e.get("max_lauf_n") or None) and
+           (float(e["max_lauf_n"]), float(e.get("n") or 0))),
+)
 SAETZE: dict[str, tuple[Metrik, ...]] = {"wind": WIND, "wind_ohne_foil": WIND_OHNE_FOIL, "sup": SUP, "wake": WAKE,
                                          "welle": WELLE,
                                          "downwind": DOWNWIND, "paddel": PADDEL,
-                                         # Ski/Snowboard alpin (01.12.2026): nur laengste/weiteste Fahrt, wie Paddeln
-                                         "fahrten": PADDEL}
+                                         # Ski/Snowboard alpin (01.12.2026): laengste/weiteste Fahrt wie Paddeln,
+                                         # dazu seit 02.12.2026 die Schwung-Rekorde
+                                         "fahrten": PADDEL + SCHNEE}
 from .sportarten import REKORDE as _REKORDE  # noqa: E402
 JE_SPORT: dict[str, tuple[Metrik, ...]] = {sp: SAETZE[satz] for sp, satz in _REKORDE.items()}
 
@@ -162,11 +170,24 @@ def _welle_ozean(db, sid: int) -> dict | None:
             "vmax_kmh": None}
 
 
+def _schwung(db, sid: int) -> dict | None:
+    """Schwung-Summen der Session (analysis/schwung.py) aus metrics_json — von der Analyse geschrieben, kein Datei-Cache."""
+    from . import models
+    z = db.query(models.AnalysisResult.metrics_json).filter_by(session_id=sid).first()
+    try:
+        m = json.loads((z[0] if z else None) or "{}") or {}
+    except (ValueError, TypeError):
+        return None
+    e = m.get("schwuenge") if isinstance(m, dict) else None
+    return e if isinstance(e, dict) else None
+
+
 def ergebnis(db, metrik: Metrik, sid: int, merk: dict) -> dict | None:
     k = (metrik.cache, sid)
     if k not in merk:
         merk[k] = (_downwind(db, sid) if metrik.cache == "downwind"
-                   else _welle_ozean(db, sid) if metrik.cache == "welle_ozean" else _lies(metrik.cache, sid))
+                   else _welle_ozean(db, sid) if metrik.cache == "welle_ozean"
+                   else _schwung(db, sid) if metrik.cache == "schwung" else _lies(metrik.cache, sid))
     return merk[k]
 
 

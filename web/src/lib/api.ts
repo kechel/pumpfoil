@@ -366,6 +366,10 @@ export interface Metrics {
   avg_hr_foil?: number | null;
   /** Takt laut Uhr in 1/min (Suunto/SuuntoPlus `cadence`, 16.11.2026) — Angabe der Uhr, keine eigene Erkennung */
   uhr_takt_min?: number | null;
+  /** Schwuenge/Carves Ski/Snowboard alpin (02.12.2026, server/app/analysis/schwung.py); je Lauf `segments[].sw_*` */
+  schwuenge?: { version: string; n: number; l: number; r: number; g_max?: number; g_max_lauf?: number | null;
+    g_mittel?: number; radius_m?: number; dauer_s?: number; pro_min?: number | null; max_lauf_n?: number;
+    max_lauf?: number | null };
   max_hr?: number | null;
   avg_speed_mps?: number | null;
   max_speed_5s_mps?: number | null;
@@ -585,6 +589,7 @@ export interface RecordSet {
   wake_longest?: StatRecord; wake_time?: StatRecord; dw_ab?: StatRecord; dw_ab_speed?: StatRecord;
   waves?: StatRecord; wave_longest?: StatRecord; wave_farthest?: StatRecord; wave_top_speed?: StatRecord; waves_in_row?: StatRecord;
   sprint_100m?: StatRecord; sprint_60s?: StatRecord;   // nur Pumpfoil/Foil Scoot (17.11.2026)
+  carve_g_max?: StatRecord; turns_ride_max?: StatRecord;   // nur Ski/Snowboard alpin (02.12.2026)
 }
 
 export type SyncStart = { gestartet?: boolean; laeuft?: boolean };
