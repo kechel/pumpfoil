@@ -26,11 +26,17 @@ type LageZeile = NonNullable<BoardAttitude["laeufe"]>[number];
 const ANZAHL = [5, 10, 20];   // Jan, 02.10.2026: „maximal bis top 20"
 // AUSWAHL (Jan, 02.12.2026, angeregt durch eine Nutzermeldung „compare my fastest runs (minute and 100 m)"): eine
 // Auswahl auf der Seite statt mehrerer Knoepfe auf der Startseite; dazu je Foil filterbar (= „gleiches Foil").
-const AUSWAHL: LaufAuswahl[] = ["dauer", "tempo", "minute", "m100", "effizienz"];
+// Seit 02.12.2026 abends alle Vorschlaege (Jan: „das sind aber noch nicht alle oder?"): dazu ruhigstes Pumpen,
+// laengste Gleitphase, niedrigster Puls, aktuelles gegen vorheriges Foil; Filter gleiches Setup (Stab) und aehnliches Foil.
+const AUSWAHL: LaufAuswahl[] = ["dauer", "tempo", "minute", "m100", "effizienz", "ruhig", "gleiten", "puls", "foilwechsel"];
 const AUSWAHL_TEXT: Record<LaufAuswahl, string> = { dauer: "longest.byDuration", tempo: "longest.bySpeed",
-  minute: "longest.byMinute", m100: "longest.by100m", effizienz: "longest.byEfficiency" };
+  minute: "longest.byMinute", m100: "longest.by100m", effizienz: "longest.byEfficiency", ruhig: "longest.byCalm",
+  gleiten: "longest.byGlide", puls: "longest.byHr", foilwechsel: "longest.byFoilChange" };
+// Zusatzspalte je Auswahl; null = die Zahl steht schon in einer festen Spalte (Takt, Gleiten, Puls).
 const KRIT_KOPF: Record<LaufAuswahl, string | null> = { dauer: null, tempo: "longest.col3s", minute: "longest.colMinute",
-  m100: "longest.col100m", effizienz: "longest.colEff" };
+  m100: "longest.col100m", effizienz: "longest.colEff", ruhig: null, gleiten: null, puls: null, foilwechsel: "longest.foil" };
+const HINWEIS: Partial<Record<LaufAuswahl, string>> = { effizienz: "longest.effHint", ruhig: "longest.calmHint",
+  gleiten: "longest.glideHint", puls: "longest.hrHint", foilwechsel: "longest.foilChangeHint" };
 
 // SORTIERUNG, gemeinsam fuer alle drei Ansichten (Jan, 02.10.2026: „Spaltentitel anklickbar …
 // alle 3 Tabellen entsprechend nach der Spalte sortieren"). Ohne Wahl gilt die Lauf-Dauer,
@@ -66,13 +72,16 @@ export default function LaengsteLaeufe({ eingebettet = false }: { eingebettet?: 
   const n = [5, 10, 20].includes(Number(suche.get("n"))) ? Number(suche.get("n")) : 5;
   const setN = (k: number) => { const q = new URLSearchParams(suche); q.set("n", String(k)); setSuche(q, { replace: true }); };
   const nach: LaufAuswahl = (AUSWAHL as string[]).includes(suche.get("k") ?? "") ? (suche.get("k") as LaufAuswahl) : "dauer";
-  const foilId: number | null = /^\d+$/.test(suche.get("f") ?? "") ? Number(suche.get("f")) : null;
+  const fRoh = suche.get("f") ?? "";
+  const aehnlich = /^a\d+$/.test(fRoh);                    // „a<id>" = aehnliche Foils (+-10 % Flaeche)
+  const foilId: number | null = /^a?\d+$/.test(fRoh) ? Number(fRoh.replace("a", "")) : null;
+  const stabId: number | null = /^\d+$/.test(suche.get("st") ?? "") ? Number(suche.get("st")) : null;
   const setzeParam = (k: string, v: string | null) => {
     const q = new URLSearchParams(suche); if (v == null) q.delete(k); else q.set(k, v);
     q.delete("s"); q.delete("d");         // neue Auswahl -> Grundordnung der Liste
     setSuche(q, { replace: true });
   };
-  const [foils, setFoils] = useState<{ foil_id: number; label: string | null; sessions: number }[]>([]);
+  const [foils, setFoils] = useState<Awaited<ReturnType<typeof api.longestRunFoils>>>([]);
   useEffect(() => { api.longestRunFoils().then(setFoils).catch(() => setFoils([])); }, []);
   const [laeufe, setLaeufe] = useState<Lauf[] | null>(null);
   const [sessions, setSessions] = useState<Record<number, SessionSummary>>({});
@@ -185,11 +194,13 @@ export default function LaengsteLaeufe({ eingebettet = false }: { eingebettet?: 
       case "minute": return l.sprint_60s_mps ?? null;
       case "m100": return l.sprint_100m_mps ?? null;
       case "effizienz": return l.dist_per_pump_m ?? null;
+      case "puls": return l.avg_hr ?? null;
       default: return null;
     }
   }
   const kritText = (l: Lauf) => {
     const v = kritWert(l);
+    if (nach === "foilwechsel") return l.foil ?? "–";
     if (v == null) return "–";
     return nach === "effizienz" ? `${v.toFixed(1)} m` : (v * 3.6).toFixed(1);
   };
@@ -239,9 +250,10 @@ export default function LaengsteLaeufe({ eingebettet = false }: { eingebettet?: 
 
   useEffect(() => {
     setLaeufe(null); setBrettLaeufe(null); setFehler(false);
-    api.longestRuns(n, false, nach, foilId).then(setLaeufe).catch(() => setFehler(true));
-    api.longestRuns(n, true, nach, foilId).then(setBrettLaeufe).catch(() => setBrettLaeufe([]));
-  }, [n, nach, foilId]);
+    const f = nach === "foilwechsel" ? null : foilId, st = nach === "foilwechsel" || aehnlich ? null : stabId;
+    api.longestRuns(n, false, nach, f, st, aehnlich).then(setLaeufe).catch(() => setFehler(true));
+    api.longestRuns(n, true, nach, f, st, aehnlich).then(setBrettLaeufe).catch(() => setBrettLaeufe([]));
+  }, [n, nach, foilId, stabId, aehnlich]);
   useEffect(() => {
     // Volle Session auch fuer Brett-Laeufe: markiert man einen, erscheint er in den Puls-Streifen.
     (brettLaeufe ?? []).map((l) => l.session_id).filter((id, i, a) => a.indexOf(id) === i && !sessions[id])
@@ -273,15 +285,28 @@ export default function LaengsteLaeufe({ eingebettet = false }: { eingebettet?: 
           aria-label={t("longest.by")} className="rounded-lg bg-slate-800 px-3 py-1.5 text-sm text-slate-200">
           {AUSWAHL.map((k) => <option key={k} value={k}>{t(AUSWAHL_TEXT[k])}</option>)}
         </select>
-        {foils.length > 1 && (
-          <select value={foilId == null ? "" : String(foilId)} onChange={(e) => setzeParam("f", e.target.value === "" ? null : e.target.value)}
+        {foils.length > 1 && nach !== "foilwechsel" && (
+          <select value={fRoh} onChange={(e) => { const q = new URLSearchParams(suche); if (e.target.value) q.set("f", e.target.value); else q.delete("f");
+              q.delete("st"); q.delete("s"); q.delete("d"); setSuche(q, { replace: true }); }}
             aria-label={t("longest.foil")} className="max-w-full rounded-lg bg-slate-800 px-3 py-1.5 text-sm text-slate-200">
             <option value="">{t("longest.allFoils")}</option>
             {foils.map((f) => <option key={f.foil_id} value={String(f.foil_id)}>{f.label ?? t("longest.noFoil")} ({f.sessions})</option>)}
+            {foils.filter((f) => f.foil_id && f.area_cm2).map((f) => <option key={`a${f.foil_id}`} value={`a${f.foil_id}`}>{t("longest.similarFoil", { foil: f.label ?? "" })}</option>)}
           </select>
         )}
+        {(() => {   // gleiches Setup: Stab zum gewaehlten Fluegel, nur wenn es mehr als einen gibt
+          const f = !aehnlich && nach !== "foilwechsel" ? foils.find((x) => x.foil_id === foilId) : undefined;
+          if (!f || f.stabs.length < 2) return null;
+          return (
+            <select value={stabId == null ? "" : String(stabId)} onChange={(e) => setzeParam("st", e.target.value === "" ? null : e.target.value)}
+              aria-label={t("longest.stab")} className="max-w-full rounded-lg bg-slate-800 px-3 py-1.5 text-sm text-slate-200">
+              <option value="">{t("longest.allStabs")}</option>
+              {f.stabs.map((x) => <option key={x.stab_id} value={String(x.stab_id)}>{x.label ?? t("longest.noStab")} ({x.sessions})</option>)}
+            </select>
+          );
+        })()}
       </div>
-      {nach === "effizienz" && <p className="mb-3 text-sm text-slate-400">{t("longest.effHint")}</p>}
+      {HINWEIS[nach] && <p className="mb-3 text-sm text-slate-400">{t(HINWEIS[nach]!)}</p>}
       <div className="mb-5 flex flex-wrap gap-2">
         {ANZAHL.map((k) => (
           <button key={k} onClick={() => setN(k)}

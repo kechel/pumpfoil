@@ -2037,8 +2037,13 @@ def my_longest_runs(
     # Auswahl (Jan, 02.12.2026, angeregt durch eine Nutzermeldung: „compare my fastest runs (minute and 100 m)"):
     # dauer | tempo (3-s-Hoechsttempo) | minute / m100 (bester fliegender Sprint im Lauf, sprint_json) | effizienz
     # (Strecke je Pump, nur Laeufe ab EFFIZIENZ_MIN_PUMPS). foil_id: nur Sessions mit diesem Foil, 0 = ohne Foil.
-    nach: str = Query("dauer", pattern="^(dauer|tempo|minute|m100|effizienz)$"),
+    # Seit 02.12.2026 abends auch: ruhig (niedrigste Pumpfrequenz bei mindestens mittlerem Tempo), gleiten (laengste
+    # Gleitphase), puls (niedrigster Durchschnittspuls, Laeufe ab PULS_MIN_S), foilwechsel (aktuelles gegen vorheriges
+    # Foil, je n nach Dauer). stab_id: gleiches Setup (Fluegel + Stab); aehnlich: Foils mit +-10 % Flaeche von foil_id.
+    nach: str = Query("dauer", pattern="^(dauer|tempo|minute|m100|effizienz|ruhig|gleiten|puls|foilwechsel)$"),
     foil_id: int | None = None,
+    stab_id: int | None = None,
+    aehnlich: bool = False,
     user: models.User = Depends(current_user),
     db: Session = Depends(get_db),
 ) -> list[dict]:
@@ -2062,8 +2067,9 @@ def my_longest_runs(
         .filter(models.Session.user_id == user.id, models.Session.deleted.isnot(True),
                 or_(models.Session.sport_class.is_(None), models.Session.sport_class == "pumpfoil"),
                 *((models.Session.placement == "board",) if nur_brett else ()),
-                *(() if foil_id is None else
-                  ((models.Session.foil_id.is_(None),) if foil_id == 0 else (models.Session.foil_id == foil_id,))))
+                *_foil_filter(db, foil_id, aehnlich),
+                *(() if stab_id is None else
+                  ((models.Session.stab_id.is_(None),) if stab_id == 0 else (models.Session.stab_id == stab_id,))))
         .all()
     )
     laeufe: list[dict] = []
@@ -2142,15 +2148,93 @@ def my_longest_runs(
                 "max_3s_mps": seg.get("max_3s"), "dist_per_pump_m": seg.get("dist_per_pump_m"),
                 "sprint_60s_mps": sp.get("sprint_60s") or None, "sprint_100m_mps": sp.get("sprint_100m") or None,
                 "foil_id": fid,
+                "t_lauf_ms": [_t_aufnahme(seg, "start"), _t_aufnahme(seg, "end")],
             })
+    if nach == "foilwechsel":
+        return _foilwechsel(db, laeufe, n)
     if nach == "effizienz":
         laeufe = [x for x in laeufe if (x.get("pumps") or 0) >= EFFIZIENZ_MIN_PUMPS and x.get("dist_per_pump_m")]
+    if nach == "ruhig":
+        # „bei vergleichbarem Tempo": nur Laeufe ab RUHIG_MIN_S mit mindestens dem mittleren Tempo dieser Laeufe —
+        # sonst gewinnt, wer langsam dahintreibt
+        kand = [x for x in laeufe if (x.get("duration_s") or 0) >= RUHIG_MIN_S and x.get("avg_pump_hz") and x.get("avg_speed_mps")]
+        if kand:
+            tempi = sorted(x["avg_speed_mps"] for x in kand)
+            mitte = tempi[len(tempi) // 2]
+            kand = [x for x in kand if x["avg_speed_mps"] >= mitte]
+        kand.sort(key=lambda x: x["avg_pump_hz"])
+        return kand[:n]
+    if nach == "puls":
+        return _niedrigster_puls(db, [x for x in laeufe if (x.get("duration_s") or 0) >= PULS_MIN_S], n)
     feld = {"dauer": "duration_s", "tempo": "max_3s_mps", "minute": "sprint_60s_mps", "m100": "sprint_100m_mps",
-            "effizienz": "dist_per_pump_m"}[nach]
+            "effizienz": "dist_per_pump_m", "gleiten": "longest_glide_s"}[nach]
     if nach != "dauer":
         laeufe = [x for x in laeufe if x.get(feld)]
     laeufe.sort(key=lambda x: x.get(feld) or 0, reverse=True)
     return laeufe[:n]
+
+
+RUHIG_MIN_S = 20
+PULS_MIN_S = 60
+PULS_MAX_SESSIONS = 40          # Puls kommt aus den Rohdaten (mcp._puls_reihe) — nur fuer so viele Sessions laden
+
+
+def _foil_filter(db: Session, foil_id: int | None, aehnlich: bool) -> tuple:
+    if foil_id is None:
+        return ()
+    if foil_id == 0:
+        return (models.Session.foil_id.is_(None),)
+    if not aehnlich:
+        return (models.Session.foil_id == foil_id,)
+    f = db.get(models.Foil, foil_id)
+    if f is None or not f.area_cm2:
+        return (models.Session.foil_id == foil_id,)
+    ids = [i for (i,) in db.query(models.Foil.id).filter(models.Foil.area_cm2.between(f.area_cm2 * 0.9, f.area_cm2 * 1.1))]
+    return (models.Session.foil_id.in_(ids or [foil_id]),)
+
+
+def _niedrigster_puls(db: Session, kand: list[dict], n: int) -> list[dict]:
+    """Durchschnittspuls je Kandidat aus den Rohdaten (dieselbe Reihe wie der Connector: eingefrorene Werte raus).
+    Laengste Laeufe zuerst, hoechstens PULS_MAX_SESSIONS Sessions — dann aufsteigend nach Puls."""
+    from .mcp import _puls_reihe, _puls_zusammen
+    kand = sorted(kand, key=lambda x: x.get("duration_s") or 0, reverse=True)
+    sids: list[int] = []
+    for x in kand:
+        if x["session_id"] not in sids:
+            sids.append(x["session_id"])
+    sids = sids[:PULS_MAX_SESSIONS]
+    reihen = {}
+    for s in db.query(models.Session).filter(models.Session.id.in_(sids)).all():
+        reihen[s.id] = _puls_reihe(s)
+    aus = []
+    for x in kand:
+        r = reihen.get(x["session_id"])
+        if r is None or not x.get("t_lauf_ms") or None in x["t_lauf_ms"]:
+            continue
+        z = _puls_zusammen(r[0], r[1], x["t_lauf_ms"][0], x["t_lauf_ms"][1])
+        if z["avg_puls"]:
+            aus.append({**x, "avg_hr": z["avg_puls"]})
+    aus.sort(key=lambda x: x["avg_hr"])
+    return aus[:n]
+
+
+def _foilwechsel(db: Session, laeufe: list[dict], n: int) -> list[dict]:
+    """Aktuelles gegen vorheriges Foil: das Foil der neuesten Session mit Foil, davor das zuletzt gefahrene andere —
+    je die n laengsten Laeufe, mit `gruppe` (aktuell/vorher) und dem Foil-Namen."""
+    mit = sorted((x for x in laeufe if x.get("foil_id")), key=lambda x: x.get("started_at") or "", reverse=True)
+    if not mit:
+        return []
+    akt = mit[0]["foil_id"]
+    vorher = next((x["foil_id"] for x in mit if x["foil_id"] != akt), None)
+    namen = {f.id: " ".join(v for v in (f.brand, f.model, f.size) if v)
+             for f in db.query(models.Foil).filter(models.Foil.id.in_([i for i in (akt, vorher) if i])).all()}
+    aus = []
+    for gruppe, fid in (("aktuell", akt), ("vorher", vorher)):
+        if fid is None:
+            continue
+        top = sorted((x for x in laeufe if x.get("foil_id") == fid), key=lambda x: x.get("duration_s") or 0, reverse=True)[:n]
+        aus += [{**x, "gruppe": gruppe, "foil": namen.get(fid)} for x in top]
+    return aus
 
 
 def _t_aufnahme(seg: dict, wo: str):
@@ -2163,21 +2247,33 @@ def _t_aufnahme(seg: dict, wo: str):
 @router.get("/longest-runs/foils")
 def my_run_foils(user: models.User = Depends(current_user), db: Session = Depends(get_db)) -> list[dict]:
     """Auswahl „Foil" auf der Vergleichsseite (02.12.2026): die Foils der eigenen Pumpfoil-Sessions, meistgenutzt
-    zuerst; Sessions ohne Foil als foil_id 0."""
-    gruppen = (db.query(models.Session.foil_id, func.count(models.Session.id))
+    zuerst; Sessions ohne Foil als foil_id 0. Je Foil die damit gefahrenen Stabs (gleiches Setup) und die Flaeche
+    (aehnliche Foils +-10 %)."""
+    gruppen = (db.query(models.Session.foil_id, models.Session.stab_id, func.count(models.Session.id))
                .filter(models.Session.user_id == user.id, models.Session.deleted.isnot(True),
                        or_(models.Session.sport_class.is_(None), models.Session.sport_class == "pumpfoil"))
-               .group_by(models.Session.foil_id).all())
-    fmap = {f.id: f for f in db.query(models.Foil).filter(models.Foil.id.in_([g[0] for g in gruppen if g[0]])).all()}
-    out = []
-    for fid, n in gruppen:
+               .group_by(models.Session.foil_id, models.Session.stab_id).all())
+    fmap = {f.id: f for f in db.query(models.Foil).filter(models.Foil.id.in_({g[0] for g in gruppen if g[0]})).all()}
+    smap = {x.id: x for x in db.query(models.Stab).filter(models.Stab.id.in_({g[1] for g in gruppen if g[1]})).all()}
+    je: dict[int, dict] = {}
+    for fid, sid, n in gruppen:
         f = fmap.get(fid) if fid else None
         if fid and not f:
             continue
-        out.append({"foil_id": fid or 0, "label": " ".join(x for x in (f.brand, f.model, f.size) if x) if f else None,
-                    "sessions": int(n)})
+        e = je.setdefault(fid or 0, {"foil_id": fid or 0, "label": _bezeichnung(f) if f else None,
+                                     "area_cm2": f.area_cm2 if f else None, "sessions": 0, "stabs": []})
+        e["sessions"] += int(n)
+        st = smap.get(sid) if sid else None
+        e["stabs"].append({"stab_id": sid or 0, "label": _bezeichnung(st) if st else None, "sessions": int(n)})
+    out = list(je.values())
+    for e in out:
+        e["stabs"].sort(key=lambda x: (x["stab_id"] == 0, -x["sessions"]))
     out.sort(key=lambda x: (x["foil_id"] == 0, -x["sessions"]))
     return out
+
+
+def _bezeichnung(x) -> str:
+    return " ".join(str(v) for v in (getattr(x, "brand", None), getattr(x, "model", None), getattr(x, "size", None)) if v)
 
 
 # Effizienteste Laeufe (Strecke je Pump): erst ab so vielen Pumps — sonst gewinnt ein kurzer Lauf mit zwei Pumps und

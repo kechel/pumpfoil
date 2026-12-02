@@ -90,7 +90,9 @@ def test_auswahl_nach_tempo_sprint_effizienz_und_foil(client):
     assert ids("foil_id=0") == [(b, 0)]                               # ohne Foil
     assert client.get("/api/sessions/longest-runs?nach=quatsch", headers=ich).status_code == 422
     foils = client.get("/api/sessions/longest-runs/foils", headers=ich).json()
-    assert foils == [{"foil_id": fid, "label": "Testmarke Probe 1000", "sessions": 1}, {"foil_id": 0, "label": None, "sessions": 1}]
+    assert foils == [{"foil_id": fid, "label": "Testmarke Probe 1000", "area_cm2": 1000, "sessions": 1,
+                      "stabs": [{"stab_id": 0, "label": None, "sessions": 1}]},
+                     {"foil_id": 0, "label": None, "area_cm2": None, "sessions": 1, "stabs": [{"stab_id": 0, "label": None, "sessions": 1}]}]
 
 
 def test_sprints_bei_empfindlichkeit_light_ueber_die_zeit(client):
@@ -116,3 +118,54 @@ def test_sprints_bei_empfindlichkeit_light_ueber_die_zeit(client):
     r = client.get("/api/sessions/longest-runs?nach=m100", headers=ich).json()
     assert [(x["session_id"], x["run_idx"], x["sprint_100m_mps"]) for x in r] == [(sid, 0, 4.6)]   # bester im Zeitraum
     assert client.get("/api/sessions/longest-runs?nach=minute", headers=ich).json()[0]["sprint_60s_mps"] == 4.2
+
+
+def test_ruhig_gleiten_puls_foilwechsel_setup_aehnlich(client, monkeypatch):
+    """Jan 02.12.2026 abends: die uebrigen Auswahlen — ruhigstes Pumpen (bei mindestens mittlerem Tempo), laengste
+    Gleitphase, niedrigster Puls (Laeufe ab 60 s), aktuelles gegen vorheriges Foil; gleiches Setup (Stab) und aehnliche
+    Foils (+-10 % Flaeche)."""
+    import numpy as np
+    from datetime import timedelta
+    from app.api import mcp
+    ich, uid = _konto(client, "rest@lang.example.com")
+    db = SessionLocal()
+    f1 = models.Foil(brand="Testmarke", model="Alt", size="900", span_cm=80, area_cm2=900)
+    f2 = models.Foil(brand="Testmarke", model="Neu", size="950", span_cm=80, area_cm2=950)      # +5,6 % -> aehnlich
+    f3 = models.Foil(brand="Testmarke", model="Gross", size="1400", span_cm=90, area_cm2=1400)
+    st = models.Stab(brand="Teststab", model="S", size="200")
+    db.add_all([f1, f2, f3, st]); db.commit()
+    ids = (f1.id, f2.id, f3.id, st.id); db.close()
+    f1, f2, f3, stab = ids
+
+    def sess(tag, laeufe, foil, stab_id=None):
+        db = SessionLocal()
+        s = models.Session(session_uuid=str(uuid.uuid4()), started_at=datetime(2026, 9, tag, tzinfo=timezone.utc),
+                           user_id=uid, is_pumpfoil=True, sport_class="pumpfoil", status="analyzed", foil_id=foil, stab_id=stab_id)
+        db.add(s); db.flush()
+        segs = [{"i_start": 0, "i_end": 1, **x} for x in laeufe]
+        db.add(models.AnalysisResult(session_id=s.id, algo_version="t", detection="model", num_runs=len(segs),
+                                     segments_json=json.dumps(segs), metrics_json=json.dumps({"is_pumpfoil": True, "detection": "model"})))
+        db.commit(); i = s.id; db.close()
+        return i
+    a = sess(1, [{"duration_s": 90, "avg_speed_mps": 4.0, "avg_pump_hz": 1.5, "longest_glide_s": 3.0, "t_start_ms": 0, "t_end_ms": 90000},
+                 {"duration_s": 30, "avg_speed_mps": 3.0, "avg_pump_hz": 1.0, "longest_glide_s": 6.0, "t_start_ms": 100000, "t_end_ms": 130000}], f1)
+    b = sess(5, [{"duration_s": 70, "avg_speed_mps": 4.5, "avg_pump_hz": 1.3, "longest_glide_s": 2.0, "t_start_ms": 0, "t_end_ms": 70000}], f2, stab)
+    c = sess(3, [{"duration_s": 200, "avg_speed_mps": 4.2, "avg_pump_hz": 1.8, "t_start_ms": 0, "t_end_ms": 200000}], f3)
+
+    def ids_(q):
+        r = client.get(f"/api/sessions/longest-runs?n=5&{q}", headers=ich)
+        assert r.status_code == 200, r.text
+        return [(x["session_id"], x["run_idx"]) for x in r.json()]
+    # ruhig: nur Laeufe ab dem mittleren Tempo (Median 4,2 m/s) — der langsame (3,0 m/s, 1,0 Hz) und a0 (4,0) zaehlen nicht
+    assert ids_("nach=ruhig") == [(b, 0), (c, 0)]
+    assert ids_("nach=gleiten") == [(a, 1), (a, 0), (b, 0)]
+    # aktuelles Foil = das der neuesten Session (b, f2), vorheriges = zuletzt gefahrenes anderes (c am 3., f3)
+    r = client.get("/api/sessions/longest-runs?n=5&nach=foilwechsel", headers=ich).json()
+    assert [(x["session_id"], x["gruppe"], x["foil"]) for x in r] == [(b, "aktuell", "Testmarke Neu 950"), (c, "vorher", "Testmarke Gross 1400")]
+    assert ids_(f"foil_id={f2}&stab_id={stab}") == [(b, 0)]
+    assert ids_(f"foil_id={f1}&aehnlich=true") == [(a, 0), (b, 0), (a, 1)]           # f2 aehnlich, f3 nicht
+    # Puls: Reihe ersetzt — a Lauf 0 (90 s) 150, b (70 s) 130, c (200 s) 160; der 30-s-Lauf ist zu kurz
+    werte = {a: 150.0, b: 130.0, c: 160.0}
+    monkeypatch.setattr(mcp, "_puls_reihe", lambda s: (np.arange(0, 300000, 1000.0), np.full(300, werte[s.id])))
+    r = client.get("/api/sessions/longest-runs?n=5&nach=puls", headers=ich).json()
+    assert [(x["session_id"], x["avg_hr"]) for x in r] == [(b, 130), (a, 150), (c, 160)]
