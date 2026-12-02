@@ -12,7 +12,7 @@
     "'allgemein' + 'merkmale_allgemein' (19.10., Jan: 'die punkte die fuer alle Sportarten gelten in einen eigenen uebergeordneten punkt'): Merkmale, die fuer jede Sportart gleich gelten, stehen NUR dort, nicht je Gruppe. Oeffentlich als Abschnitt 'All sports' ueber den Sportarten.",
     "'oeffentlich': false an einem Merkmal (merkmale/merkmale_allgemein) = bleibt im Buch, wird auf /changelog nicht gezeigt (seit 20.10.2026, erstes: autofahrt)."
   ],
-  "stand": "2026-12-01",
+  "stand": "2026-12-02",
   "status_en": {
     "live": "ready",
     "teilweise": "basic",
@@ -1052,11 +1052,13 @@
         },
         "kennzahlen": {
           "status": "live",
-          "en": "Total distance, time, moving time and speed first; no on-foil numbers.",
-          "seit": "2026-12-01",
+          "en": "Total distance, time, moving time and speed first; no on-foil numbers. Turns from the GPS track per run and session: left/right, hardest carve in g, average radius and turns per minute.",
+          "seit": "2026-12-02",
           "wo": [
+            "server",
             "web"
-          ]
+          ],
+          "notiz": "analysis/schwung.py (schwung-1, Jans OK 02.12.2026): Peilungsaenderung mit Hysterese, Radius aus dem Kreis durch die Sehnen, g = v^2/r (waagrecht). segments_json sw_*, metrics_json.schwuenge. Konstanten nur synthetisch geprueft — an Jans Urlaubsdaten gegenpruefen. Apps (Android/iOS) zeigen es noch nicht."
         },
         "pumps": {
           "status": "nein",
@@ -1149,8 +1151,8 @@
         },
         "sport_rekorde": {
           "status": "live",
-          "en": "Longest and farthest ride, for the community, per spot and per time window, and your own on Home and your profile.",
-          "seit": "2026-12-01",
+          "en": "Longest and farthest ride, hardest carve (g) and most turns in one run, for the community, per spot and per time window, and your own on Home and your profile.",
+          "seit": "2026-12-02",
           "wo": [
             "server",
             "web"
@@ -1849,6 +1851,19 @@
     }
   ],
   "verlauf": [
+    {
+      "datum": "2026-12-02",
+      "sport": [
+        "ski_alpin",
+        "snowboard_alpin"
+      ],
+      "merkmal": "kennzahlen",
+      "was": "Schwuenge aus dem GPS je Fahrt und Session: links/rechts, Radius, Querbeschleunigung (Spitze und Mittel in g), Schwuenge pro Minute; Rekorde haertester Carve und meiste Schwuenge in einer Fahrt (analysis/schwung.py, schwung-1).",
+      "wo": [
+        "server",
+        "web"
+      ]
+    },
     {
       "datum": "2026-12-01",
       "sport": [

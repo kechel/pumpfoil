@@ -7,7 +7,8 @@
   "25.10.2026: sup (SUP ohne Foil) dazu, Gruppe paddel (Jan: „SUP (ohne foil) fehlt noch, das ist wie Rudern“). Fahrten = GPS-Zustandsmaschine ohne Modell ab 3 km/h (Ende unter 2 km/h nach 15 s), Schlaege aus app/paddel.py ueber die ganze Session, keine Paddle-up-Versuche. Tempogrenzen sind ANNAHMEN (SUP-Sprint ~12 km/h, Downwind ohne Foil schneller).",
   "25.10.2026: Autofahrt-Grenze Snowkite 115 -> 70, Kite-ATB 90 -> 60 km/h (Jan, nach #197: Autofahrt mit 87 km/h Spitze lief als Snowkite-Fahrt durch); Lauf-Spitze/Band mitgezogen (65/55 bzw. 55/50).",
   "ausruestung (28.11.2026): Typen weiterer Ausruestung, die die Sportart anbietet (wing|kite|parawing|segel|paddel; app/api/ausruestung.TYPEN); „sonstiges“ gilt immer und steht nicht drin. Fehlt = nur sonstiges.",
-  "01.12.2026: ski_alpin und snowboard_alpin dazu, Gruppe schnee (Jan: „ohne pumperkennung, ohne wind-features, erstmal ohne irgendwelche extras, einfach nur zum tracken, nach meinem skiurlaub koennen wir uns dann die ersten daten anschauen“). Fahrten = dieselbe GPS-Zustandsmaschine wie beim Paddeln (ab 3 km/h, Ende nach 15 s unter 2 km/h, kein Modell) — Liftfahrten zaehlen also mit; Tempogrenzen sind ANNAHMEN. Rekorde: Satz fahrten (laengste/weiteste Fahrt)."
+  "01.12.2026: ski_alpin und snowboard_alpin dazu, Gruppe schnee (Jan: „ohne pumperkennung, ohne wind-features, erstmal ohne irgendwelche extras, einfach nur zum tracken, nach meinem skiurlaub koennen wir uns dann die ersten daten anschauen“). Fahrten = dieselbe GPS-Zustandsmaschine wie beim Paddeln (ab 3 km/h, Ende nach 15 s unter 2 km/h, kein Modell) — Liftfahrten zaehlen also mit; Tempogrenzen sind ANNAHMEN. Rekorde: Satz fahrten (laengste/weiteste Fahrt).",
+  "02.12.2026: Gruppe schnee: Schwuenge/Carves aus dem GPS je Fahrt (analysis/schwung.py, Jans OK); Rekord-Satz fahrten um haertesten Carve (carve_g_max) und meiste Schwuenge in einer Fahrt (turns_ride_max) erweitert."
  ],
  "standard_profil": {
   "karte": "laeufe",

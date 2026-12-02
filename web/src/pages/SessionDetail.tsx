@@ -2444,6 +2444,14 @@ export default function SessionDetail() {
         {a?.sport_zahlen?.fahrzeit_s != null && <Stat label={t("sd.movingTime")} value={fmtMMSS(a.sport_zahlen.fahrzeit_s)} sub="min:s" />}
         {a?.sport_zahlen?.tempo_kmh != null && <Stat label={t("sd.avgSpeedRide")} value={a.sport_zahlen.tempo_kmh.toFixed(1)} sub="km/h" />}
         {a?.sport_zahlen?.foil_anteil != null && !ohneFoil && <Stat label={t("sd.foilShare")} value={String(Math.round(a.sport_zahlen.foil_anteil * 100))} sub="%" />}
+        {/* Ski/Snowboard alpin (02.12.2026): Schwuenge aus dem GPS (server/app/analysis/schwung.py) */}
+        {profil?.gruppe === "schnee" && m?.schwuenge && (() => { const w = m.schwuenge!; return <>
+          <Stat label={t("sd.swTurns")} value={String(w.n)} sub={`← ${w.l} · ${w.r} →`} />
+          {w.g_max != null && <ClickStat label={t("sd.swMaxG")} value={w.g_max.toFixed(2)} sub="g"
+            runIdx={w.g_max_lauf ?? -1} selected={selectedRun} onSelect={setSelectedRun} />}
+          {w.radius_m != null && <Stat label={t("sd.swRadius")} value={String(Math.round(w.radius_m))} sub="m" />}
+          {w.pro_min != null && <Stat label={t("sd.swRhythm")} value={w.pro_min.toFixed(1)} sub="/min" />}
+        </>; })()}
         {/* Wave (19.10.2026): jeder Lauf ist eine Welle; Rauspaddeln = uebrige Fahrzeit in Bewegung. */}
         {a?.sport_zahlen?.wellen && <Stat label={t("sd.waves")} value={String(a.sport_zahlen.wellen.anzahl)} />}
         {a?.sport_zahlen?.wellen && <Stat label={t("sd.longestWave")} value={fmtMMSS(a.sport_zahlen.wellen.laengste_s)} sub={`min:s · ${a.sport_zahlen.wellen.laengste_m} m`} />}
@@ -4069,6 +4077,7 @@ function RunsTable({
   const bestDist = maxVon(segments.map((s) => s.distance_m ?? 0));
   const hasPump = segments.some((s) => s.avg_pump_hz != null && (s.pumps ?? 0) > 0);
   const hasUhrTakt = !hasPump && segments.some((s) => s.uhr_takt_min != null);   // Takt laut Uhr (Suunto, 16.11.2026)
+  const hasSw = segments.some((s) => s.sw_n != null);   // Schwuenge Ski/Snowboard alpin (02.12.2026, analysis/schwung.py)
   // Hoechstpuls im Lauf (Wunsch eines Nutzers, 15.08.: „max Heartrate pro Lauf").
   const maxHr = (s: any): number | null => {
     if (!hr.length || s?.i_start == null || s?.i_end == null) return null;
@@ -4133,6 +4142,7 @@ function RunsTable({
     hrDrop60: (s) => hrDrop(s, 60), hrDrop120: (s) => hrDrop(s, 120),
     glide: (s) => s.longest_glide_s,
     turns: (s) => { const d = drehungen?.[segments.indexOf(s)]; return d ? d.wende + d.halse : null; },
+    swN: (s) => s.sw_n, swG: (s) => s.sw_g_max,
   };
   const order = segments.map((_, i) => i);
   if (sortKey && SORT[sortKey]) {
@@ -4249,6 +4259,8 @@ function RunsTable({
               {th("max", t("sd.colMax", { win }))}
               {th("min", t("sd.colMin", { win }))}
               {drehungen && th("turns", t("sd.colTurns"))}
+              {hasSw && th("swN", t("sd.swTurns"))}
+              {hasSw && th("swG", t("sd.swMaxG"))}
               {showPower && th("power", t(zugeklappt ? "sd.colFoilDrag" : "sd.colPower"))}
               {th("pumps", t("sd.colPumps"))}
               {hasPump && th("distPerPump", t("sd.colDistPerPump"))}
@@ -4300,6 +4312,8 @@ function RunsTable({
                   <td className="px-3 py-2 tabular-nums">{val(s, "max")}</td>
                   <td className="px-3 py-2 tabular-nums">{val(s, "min")}</td>
                   {drehungen && <td className="px-3 py-2 tabular-nums">{drehungen[i] ? `${drehungen[i].wende} / ${drehungen[i].halse}` : "–"}</td>}
+                  {hasSw && <td className="px-3 py-2 tabular-nums">{s.sw_n ?? "–"}</td>}
+                  {hasSw && <td className="px-3 py-2 tabular-nums">{s.sw_g_max != null ? s.sw_g_max.toFixed(2) : "–"}</td>}
                   {showPower && (
                     <td className="px-3 py-2 tabular-nums text-brand-400">
                       {(() => { const w = powerFor!(s.avg_speed_mps, s.avg_pump_hz); return w != null ? `${w} W` : "–"; })()}
