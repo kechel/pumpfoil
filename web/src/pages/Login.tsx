@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
+import { leerePersoenlicheCaches } from "../lib/pwaCache";
 import { api, setToken } from "../lib/api";
 import { Button, Card, ErrorBox } from "../components/ui";
 import { PROVIDER_ICONS, FacebookGlyphIcon } from "../components/BrandIcons";
@@ -70,7 +71,6 @@ export default function Login() {
   const [busy, setBusy] = useState(false);
   const [forgotMsg, setForgotMsg] = useState<string | null>(null);
   const [providers, setProviders] = useState<{ id: string; label: string; note?: string }[]>([]);
-  const nav = useNavigate();
   const { kopie } = useKopie();
 
   // `?show=<anbieter>` aus der Adresszeile durchreichen: macht einen noch versteckten
@@ -95,6 +95,7 @@ export default function Login() {
       const res = isRegister
         ? await api.register(email, password, displayName, lang)
         : await api.login(email, password);
+      await leerePersoenlicheCaches();   // Antworten des vorigen Kontos (SW cacht nach URL) — 02.12.2026
       setToken(res.access_token);
       try { localStorage.removeItem(NACH_LOGIN_MERKER); } catch { /* egal */ }   // Ziel kommt hier aus ?next=
       // `?next=` fuehrt nach der Anmeldung dorthin zurueck, wo man hinwollte — gebraucht seit
@@ -103,7 +104,9 @@ export default function Login() {
       // mit der man von unserer Adresse aus auf eine fremde Seite schicken koennte.
       const ziel = new URLSearchParams(window.location.search).get("next") || "";
       // Kein Backslash: Browser lesen „/\\evil.de" wie „//evil.de" (react-router 6, GHSA-wrjc-x8rr-h8h6).
-      nav(ziel.startsWith("/") && !ziel.startsWith("//") && !ziel.includes("\\") ? ziel : "/home");
+      // Harte Navigation wie beim Abmelden (02.12.2026): Merker auf Modulebene (Admin-Stand, Einwilligung,
+      // Accel-Vorgabe …) gehoerten sonst noch zum vorigen Konto, wenn man ohne Abmelden das Konto wechselt.
+      window.location.assign(ziel.startsWith("/") && !ziel.startsWith("//") && !ziel.includes("\\") ? ziel : "/home");
     } catch (err) {
       setError(humanError(err, t));
     } finally {

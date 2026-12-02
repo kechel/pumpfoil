@@ -14,10 +14,12 @@ const MEDIA_CACHE = "media";        // identisch mit vite.config runtimeCaching 
 // Namen seines Vorgängers, bevor die Hintergrund-Auffrischung greift (StaleWhileRevalidate
 // liefert erst den Cache, dann das Netz). Namen identisch mit vite.config.ts.
 // Öffentliche Caches (media, static-img) bleiben — die gehören niemandem.
+// 02.12.2026: auch die Community-Caches — sie tragen eigene Likes, Freunde-Filter und fuer Admins Felder, die andere
+// nicht sehen duerfen (Herkunft eines Fahrers); der SW cacht nach URL, nicht nach Konto.
 const PERSOENLICHE_CACHES = ["api-my-sessions", "api-session-detail-v2", "api-session-detail",
-                             "api-konto"];
+                             "api-konto", "api-community", "api-community-records"];
 
-/** Alles Nutzerbezogene aus den PWA-Caches werfen — beim Abmelden aufzurufen. */
+/** Alles Nutzerbezogene aus den PWA-Caches werfen — beim Abmelden UND Anmelden aufzurufen. */
 export async function leerePersoenlicheCaches(): Promise<void> {
   if (typeof window === "undefined" || !("caches" in window)) return;
   for (const name of PERSOENLICHE_CACHES) {
