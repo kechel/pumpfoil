@@ -908,6 +908,12 @@ BEKANNTE_PROBLEME: list[dict] = []
 
 
 ABGELEHNT: list[dict] = [
+    {"name": "Android phone + Wear OS", "version": "1.1.50 / 1.2.50",
+     # Google Play, 02.12.2026 13:11 (Jans Meldung): „Watch shapes" — bei Standard-Schriftgroesse passt der Inhalt auf
+     # einer runden Uhr nicht in die Anzeige, Text/Bedienelemente am Rand abgeschnitten (Version code 1061, Screenshot
+     # IN_APP_EXPERIENCE-4888.png). Nichts veroeffentlicht; Fix + neue Fassung 1.1.52 / 1.2.52.
+     "abgelehnt": "2026-12-02",
+     "grund": "on round watches some text was cut off at the screen edge; fixed for the next version"},
     {"name": "Huawei Watch GT / Fit / D", "version": "1.0.8",
      # AppGallery, Pruefbericht 2026-12-01 (Regel 3.1, GT 7 + Fit 5): Krone setzt manchmal aus, Start > 1 s, schnelles
      # Hoch/Runter waehrend GPS-Suche flackert und STOP reagiert nicht auf Tippen, Testvideo der Handy-Kopplung verlangt.
@@ -1015,21 +1021,7 @@ IN_REVIEW: list[dict] = [
      "items": [
          "New: HUAWEI WATCH GT, Fit and D record pump foiling sessions and upload them through the Pumpfoil app for Android.",
      ]},
-    {"name": "Android phone + Wear OS", "version": "1.1.50 / 1.2.50",
-     # Codes 65 / 1061, am 26.11.2026 14:00 gemeldet eingereicht (Play: Vorabpruefungen laufen, dann Pruefung).
-     "eingereicht": "2026-11-26",
-     "items": [
-         "Performance tab: flying 100 m, flying minute, longest run and total time on foil per day, with a Top 20 column and points per day.",
-         "Performance tab: the 2027 season score starts on 1 January, and today is shown as preliminary while riders are still uploading.",
-         "History: new curve for the average run time, so you can see whether your runs get longer over time.",
-         "See how much of your foiling time you spend at each speed, in Home › Stats › Speed and for each session in the session details.",
-         "Sort your own sessions by date, longest run, distance or time on the foil, or top speed with the filter button in Sessions › Mine.",
-         "Garmin watches have a new setting to choose whether the motion data also goes into Garmin's own activity file.",
-         "The watch quality table shows the longest complete session with motion data per watch and can be sorted by every value.",
-         "The feedback form asks you to fill in the missing foil or stabilizer details before sending.",
-         "The MCP connection settings moved to Settings › Account, and referee review requests have their own notification switch.",
-         "Pumpfoil now also speaks Croatian, Danish, Swedish and Hungarian, and dictation works in every app language.",
-     ]},
+    # Android 1.1.50 / Wear 1.2.50 am 26.11. eingereicht, am 02.12. ABGELEHNT (Wear: Inhalt auf runder Uhr abgeschnitten) -> ABGELEHNT, Punkte nach NAECHSTES.
     # iPhone + Apple Watch 1.1.69 (Build 80) am 26.11. 13:58 eingereicht, am 26.11. FREIGEGEBEN (s. _APP_META["ios"]); Punkte im Changelog mit ios 1.1.69.
     # Amazfit 1.0.18 am 24.11. eingereicht, am 25.11. FREIGEGEBEN (s. _APP_META["zepp"]); Punkt im Changelog mit zepp 1.0.18.
     # iPhone + Apple Watch 1.1.68 (Build 79) am 19.11. 12:22 eingereicht, am 20.11. FREIGEGEBEN (s. _APP_META["ios"]); Punkte im Changelog mit ios 1.1.68.
@@ -1197,8 +1189,19 @@ NAECHSTES: list[dict] = [
     # 28.11.2026: Web-Stand Spot-Anfahrt + Surffoil (Welle) + Karten-Ebenen in beide Apps (9e0df5b12).
     # 01.12.2026: eigene Ausruestung + Fuse & tail, Team-Verwaltung als Reiter, Surffoil-Hinweis, Ski/Snowboard (142c3dbd9, 55b0b81a5).
     # iPhone + Apple Watch 1.1.70 am 02.12. eingereicht -> IN_REVIEW.
-    {"name": "Android phone + Wear OS", "version": "1.1.51 / 1.2.51",
+    {"name": "Android phone + Wear OS", "version": "1.1.52 / 1.2.52",
+     # 02.12.2026: 1.1.50 abgelehnt (Wear rund), 1.1.51 nur interner Test -> naechste Einreichung 1.1.52 mit allem.
      "items": [
+         "Performance tab: flying 100 m, flying minute, longest run and total time on foil per day, with a Top 20 column and points per day.",
+         "Performance tab: the 2027 season score starts on 1 January, and today is shown as preliminary while riders are still uploading.",
+         "History: new curve for the average run time, so you can see whether your runs get longer over time.",
+         "See how much of your foiling time you spend at each speed, in Home › Stats › Speed and for each session in the session details.",
+         "Sort your own sessions by date, longest run, distance or time on the foil, or top speed with the filter button in Sessions › Mine.",
+         "Garmin watches have a new setting to choose whether the motion data also goes into Garmin's own activity file.",
+         "The watch quality table shows the longest complete session with motion data per watch and can be sorted by every value.",
+         "The feedback form asks you to fill in the missing foil or stabilizer details before sending.",
+         "The MCP connection settings moved to Settings › Account, and referee review requests have their own notification switch.",
+         "Pumpfoil now also speaks Croatian, Danish, Swedish and Hungarian, and dictation works in every app language.",
          "Reporting a session is simpler: next to “Doesn’t look like pumpfoil” there is now one “Report” button for harmful, offensive or manipulated sessions, and “looks fake” is gone.",
          "Spot pages have a “Directions” button that opens the spot in OpenStreetMap, Google Maps or Apple Maps.",
          "Surf foil (wave) sessions show the waves inside each run, with wave speed, waves in a row, time on the wave, pumping back out, turns, and new records.",
