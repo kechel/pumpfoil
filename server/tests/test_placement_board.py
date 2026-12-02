@@ -190,8 +190,11 @@ def test_foil_stats_mit_scoot_zweite_zeile(client):
     from app.db import SessionLocal
     db = SessionLocal()
     uid = db.query(models.User).filter_by(email="foilstats-scoot@example.com").first().id
-    f = db.query(models.Foil).order_by(models.Foil.id.desc()).limit(2).all()
-    beide, nur_scoot = f[0].id, f[1].id
+    # eigene, frische Foils (vorher: „die zwei neuesten" — brach, sobald ein anderer Test vorher ein Foil mit Sessions anlegte)
+    f1 = models.Foil(brand="Scoottest", model="Beide", size="1", span_cm=80, area_cm2=1000)
+    f2 = models.Foil(brand="Scoottest", model="NurScoot", size="1", span_cm=80, area_cm2=1000)
+    db.add_all([f1, f2]); db.commit()
+    beide, nur_scoot = f1.id, f2.id
     db.close()
 
     _gezaehlte_session(uid, beide, None)

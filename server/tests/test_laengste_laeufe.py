@@ -195,3 +195,7 @@ def test_gleiches_foil_gegen_andere(client):
     assert r[0]["spot"] is None and r[0]["started_at"].endswith("12:00:00+00:00")     # keine Uhrzeit, kein Ort
     assert [x["session_id"] for x in client.get("/api/sessions/longest-runs?andere=true", headers=ich).json()] == [eigen]
     assert [x["session_id"] for x in client.get(f"/api/sessions/longest-runs?foil_id={fid}&andere=true&nach=puls", headers=ich).json()] == []
+    # aufraeumen: ein Foil mit mehreren Fahrern erschiene sonst in den Community-Foil-Statistiken anderer Tests
+    db = SessionLocal()
+    db.query(models.Session).filter(models.Session.foil_id == fid).update({"deleted": True})
+    db.commit(); db.close()
