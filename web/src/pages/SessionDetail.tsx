@@ -1954,12 +1954,19 @@ export default function SessionDetail() {
      * `LUECKE_MAX_MS` hinaus wird gesprungen; innerhalb eines Laufs (und mit dem Rand darum)
      * gibt es solche Spruenge nicht, dort ist die Wiedergabe exakt 1:1.
      */
+    // 02.12.2026 (Meldung eines Nutzers: 37 min zugeschnitten, Wiedergabe 20:36): gedeckelt wurde JEDE Luecke ueber 2 s —
+    // Uhren mit GPS etwa alle 2 s (Zepp) liefen so fast doppelt so schnell. Jetzt: zwischen Laeufen (die Liste springt,
+    // Index nicht fortlaufend) 2 s wie bisher; zwischen aufeinanderfolgenden Punkten Echtzeit, auch ueber GPS-Ausfaelle
+    // (Uhr unter Wasser: dort steht der Punkt, die Zeit laeuft weiter). In der gemeldeten Session fehlten so 18 min GPS in
+    // 43 Ausfaellen ueber 10 s (laengster 92 s) — gedeckelt waere die Wiedergabe wieder zu kurz.
     const LUECKE_MAX_MS = 2000;
+    const AUSFALL_MAX_MS = Infinity;
     const listeZeiten = playTimeline.map((i) => indexZuSessionMs(i));
     const spielT: number[] = new Array(listeZeiten.length);
     spielT[0] = 0;
     for (let k = 1; k < listeZeiten.length; k++) {
-      spielT[k] = spielT[k - 1] + Math.min(Math.max(listeZeiten[k] - listeZeiten[k - 1], 0), LUECKE_MAX_MS);
+      const fortlaufend = playTimeline[k] === playTimeline[k - 1] + 1;
+      spielT[k] = spielT[k - 1] + Math.min(Math.max(listeZeiten[k] - listeZeiten[k - 1], 0), fortlaufend ? AUSFALL_MAX_MS : LUECKE_MAX_MS);
     }
     const spielDauer = spielT[spielT.length - 1] || 1;
     if (Math.abs(spielDauerS - spielDauer / 1000) > 0.05) setSpielDauerS(spielDauer / 1000);
