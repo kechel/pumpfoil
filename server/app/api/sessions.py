@@ -2103,18 +2103,31 @@ def my_longest_runs(
             if not preset:
                 sprints = basis
             else:
+                # Zuordnung nach groesster zeitlicher Ueberschneidung (nicht „ganz enthalten"): bei „attempts" zerfaellt
+                # ein Lauf in Stuecke, das Fenster ragt dann ueber eine Grenze. Ohne Fenster je Lauf (Sprintdaten vor dem
+                # 16.11.2026) gilt der Zeitraum des normalen Laufs. Gemessen 02.12.: sonst fehlten 36 Fahrern die Sprints.
                 fen = spd.get("laeufe_fenster") or []
+                normal = PA.segs(json.loads(sj)) if sj else []
                 sprints = [{} for _ in segs]
                 for k, werte in enumerate(basis):
                     for name, v in (werte or {}).items():
-                        f = ((fen[k] if k < len(fen) else None) or {}).get(name)
-                        if not v or not f:
+                        if not v:
                             continue
+                        f = ((fen[k] if k < len(fen) else None) or {}).get(name)
+                        if not f and k < len(normal) and isinstance(normal[k], dict):
+                            f = [_t_aufnahme(normal[k], "start"), _t_aufnahme(normal[k], "end")]
+                        if not f or f[0] is None or f[1] is None:
+                            continue
+                        best_j, best_ue = None, 0
                         for j, sg in enumerate(segs):
-                            a, b = sg.get("t_start_ms"), sg.get("t_end_ms")
-                            if a is not None and b is not None and a <= f[0] and f[1] <= b:
-                                sprints[j][name] = max(sprints[j].get(name) or 0, v)
-                                break
+                            a, b = _t_aufnahme(sg, "start"), _t_aufnahme(sg, "end")
+                            if a is None or b is None:
+                                continue
+                            ue = min(b, f[1]) - max(a, f[0])
+                            if ue > best_ue:
+                                best_j, best_ue = j, ue
+                        if best_j is not None:
+                            sprints[best_j][name] = max(sprints[best_j].get(name) or 0, v)
         for j, seg in enumerate(PA.segs(segs)):
             sp = sprints[j] if j < len(sprints) and isinstance(sprints[j], dict) else {}
             laeufe.append({
@@ -2138,6 +2151,13 @@ def my_longest_runs(
         laeufe = [x for x in laeufe if x.get(feld)]
     laeufe.sort(key=lambda x: x.get(feld) or 0, reverse=True)
     return laeufe[:n]
+
+
+def _t_aufnahme(seg: dict, wo: str):
+    """Laufgrenze in der Zeitachse der GANZEN Aufnahme (wie die Sprint-Fenster): t_*_session_ms, sonst t_*_ms — die
+    zaehlen ab dem Zuschnitt, bei abgeschnittenem Anfang um den Zuschnitt versetzt (gemessen bis ~400 s)."""
+    v = seg.get(f"t_{wo}_session_ms")
+    return v if v is not None else seg.get(f"t_{wo}_ms")
 
 
 @router.get("/longest-runs/foils")
