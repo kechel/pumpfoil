@@ -986,6 +986,13 @@ ABGELEHNT: list[dict] = [
 # Changelog-Tabelle (`changelog_items`) uebernommen, mit `versionen = {"garmin": "1.0.86"}` —
 # genau der Weg, den der Kommentar unter `items` beschreibt.
 IN_REVIEW: list[dict] = [
+    {"name": "Garmin", "version": "1.0.106",
+     # Am 02.12.2026 ~09:15 eingereicht (Jans Meldung), Paket release-staging/garmin-1.0.106/pumpfoil-1.0.106.iq, Stand b449964d0.
+     "eingereicht": "2026-12-02",
+     "items": [
+         "Motion data is timed more precisely, so pumps and glides line up better with the GPS track.",
+         "Uploads can switch to a backup server if the main server is unreachable for a longer time.",
+     ]},
     {"name": "iPhone + Apple Watch", "version": "1.1.70",
      # Build 81, am 02.12.2026 08:12 eingereicht (Jans Meldung, ASC „Warten auf Pruefung", Uebermittlung e532955f).
      "eingereicht": "2026-12-02",
