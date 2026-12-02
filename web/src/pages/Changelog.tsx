@@ -402,7 +402,7 @@ function SecurityReviews() {
         </summary>
         <div className="mt-3 text-sm">
           {d.reviews.map((r) => (
-            <details key={r.datum} className="group border-t border-slate-800/70 py-2">
+            <details key={`${r.datum}-${r.titel}`} className="group border-t border-slate-800/70 py-2">
               <summary className="flex cursor-pointer list-none items-start gap-2 [&::-webkit-details-marker]:hidden">
                 <ChevronIcon className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand-400 transition-transform group-open:rotate-90" />
                 <span className="min-w-0 flex-1">

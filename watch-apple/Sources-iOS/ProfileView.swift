@@ -364,7 +364,7 @@ private struct ChangelogSecurityAlle: View {
             }
             .buttonStyle(.plain)
             if offen {
-                ForEach(reviews, id: \.datum) { r in ChangelogSecurityZeile(review: r) }
+                ForEach(Array(reviews.enumerated()), id: \.offset) { _, r in ChangelogSecurityZeile(review: r) }   // Datum allein ist nicht eindeutig (zwei Reviews am 22.11.)
             }
         }
     }
