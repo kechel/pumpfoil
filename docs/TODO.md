@@ -1572,6 +1572,9 @@ kleinere Nummer im Store und muesste mit einer weiteren Version geheilt werden.
 
 ## 📥 Inbox
 
+### 02.12.2026 — Garmin 1.0.106: Accel-Restversatz ~0,8 s (zeit_v=2), Jan erinnern
+Gemessen gegen Garmin-FIT derselben Aufnahme (fēnix 7X Pro, Joggen): Accel +0,84 s hinter GPS (vorher 1.0.105 gleiche Uhr +1,38 s). Der Uhr-Fix behebt nur ~0,5 s (Blockende war schon richtig). Server korrigiert zeit_v=2 bisher nicht. Nach Store-Freigabe an mehreren echten Fahrten nachmessen, dann eigene Korrektur (~−0,8 s) mit lesender Regression — Analyse-Pipeline, nur mit Jans OK.
+
 ### 28.11.2026 — Media „Kunst" — Fahrer als Pinsel, Farbe verlaeuft — **GEBAUT 29.11.** (docs/MEDIA.md Teil C; Offenes dort)
 
 - **Jan:** „im video-layer noch 'kunst' einbauen … oder ein 3tes tab … die fahrer sind dann sowas wie 'pinsel' und
