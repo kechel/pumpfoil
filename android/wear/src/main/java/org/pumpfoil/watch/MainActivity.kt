@@ -61,6 +61,11 @@ import androidx.compose.ui.unit.isSpecified
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.wear.compose.material.*
+import androidx.wear.compose.foundation.lazy.ScalingLazyColumn
+import androidx.wear.compose.foundation.ExperimentalWearFoundationApi
+import androidx.wear.compose.foundation.LocalReduceMotion
+import androidx.wear.compose.foundation.ReduceMotion
+import androidx.wear.compose.foundation.lazy.rememberScalingLazyListState
 import androidx.compose.ui.res.painterResource
 import android.os.Looper
 import kotlin.math.sqrt
@@ -1997,6 +2002,7 @@ data class SportOpt(val id: String, val name: String)
 
 // „Foil & Alarm" — drei unabhängige Achsen: Alarm An/Aus, Schwellen-Quelle (Auto aus Foil /
 // Manuell mit Min/Max direkt auf der Uhr), Foil-Auswahl (Metadaten). Muster/Auslösen: in den Apps.
+@OptIn(ExperimentalWearFoundationApi::class)
 @Composable
 fun FoilPicker(
     foils: List<FoilOpt>,
@@ -2030,76 +2036,92 @@ fun FoilPicker(
         textAlign = TextAlign.Center,
         modifier = Modifier.padding(horizontal = 6.dp, vertical = 0.dp),
     )
-    val foilScroll = rememberScrollState()
-    Scaffold(positionIndicator = { PositionIndicator(scrollState = foilScroll) }) {
-    Column(
-        Modifier.fillMaxSize().verticalScroll(foilScroll).padding(horizontal = 8.dp, vertical = 24.dp),
+    // ScalingLazyColumn statt Column+verticalScroll (02.12.2026, Play-Ablehnung „Watch shapes", Version 1061): Chips ueber
+    // die volle Breite ragten auf runden Uhren oben/unten ueber den Rand. Die Liste verkleinert Eintraege zum Rand hin.
+    val liste = rememberScalingLazyListState()
+    // Wear-Compose 1.3 liest fuer LocalReduceMotion die Systemeinstellung „reduce_motion" — bei targetSdk > 34 eine
+    // SecurityException (Absturz im runden Emulator, 02.12.2026). Selbst vorgeben, dann wird nichts gelesen.
+    CompositionLocalProvider(LocalReduceMotion provides KeineReduzierteBewegung) {
+    Scaffold(positionIndicator = { PositionIndicator(scalingLazyListState = liste) }) {
+    ScalingLazyColumn(
+        modifier = Modifier.fillMaxSize(),
+        state = liste,
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(6.dp),
+        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 24.dp),   // ~5,2 % Rand wie Googles Vorgabe
     ) {
         // Sportart (19.10.2026) — nur, wenn es mehr als eine zur Wahl gibt. Ganz oben: sie bestimmt,
         // wie die Session ausgewertet wird, und ihr Standard-Foil setzt der Server.
         if (sports.size > 1) {
-            Text(I18n.t("sport.choose"), style = MaterialTheme.typography.title3)
-            sports.forEach { sp ->
+            item { Text(I18n.t("sport.choose"), style = MaterialTheme.typography.title3) }
+            items(sports.size) { i ->
+                val sp = sports[i]
                 Chip(
                     onClick = { onPickSport(sp) },
                     label = { Text((if (sp.id == selectedSport) "✓ " else "") + sp.name, maxLines = 1) },
                     modifier = Modifier.fillMaxWidth(),
                 )
             }
-            Spacer(Modifier.height(6.dp))
         }
-        Text(I18n.t("foil.choose"), style = MaterialTheme.typography.title3)
+        item { Text(I18n.t("foil.choose"), style = MaterialTheme.typography.title3) }
         // Auto-Start An/Aus (auf der Uhr umschaltbar) + Hinweis
-        Chip(
-            onClick = onToggleAutoStart,
-            label = { Text(I18n.t("rec.autoStartToggle")) },
-            secondaryLabel = { Text(if (autoStart) I18n.t("common.on") else I18n.t("common.off")) },
-            modifier = Modifier.fillMaxWidth(),
-        )
-        Help(I18n.t("rec.autoStartHelp"))
+        item {
+            Chip(
+                onClick = onToggleAutoStart,
+                label = { Text(I18n.t("rec.autoStartToggle")) },
+                secondaryLabel = { Text(if (autoStart) I18n.t("common.on") else I18n.t("common.off")) },
+                modifier = Modifier.fillMaxWidth(),
+            )
+        }
+        item { Help(I18n.t("rec.autoStartHelp")) }
         // Eigene Layouts: Automatisch / An / Aus — derselbe Dreiklang wie im Garmin-Menue
         // (RecordDelegate._layoutState). Der Server-Wert ist nur die Vorbelegung.
-        Chip(
-            onClick = onCycleLayouts,
-            label = { Text(I18n.t("menu.layouts")) },
-            secondaryLabel = {
-                Text(
-                    when (layoutsPref) {
-                        null -> I18n.t("common.auto") + " (" +
-                            (if (layoutsEffective) I18n.t("common.on") else I18n.t("common.off")) + ")"
-                        true -> if (layoutsPageCount == 0)
-                            I18n.t("common.on") + " (" + I18n.t("lay.none") + ")" else I18n.t("common.on")
-                        false -> I18n.t("common.off")
-                    }
-                )
-            },
-            modifier = Modifier.fillMaxWidth(),
-        )
+        item {
+            Chip(
+                onClick = onCycleLayouts,
+                label = { Text(I18n.t("menu.layouts")) },
+                secondaryLabel = {
+                    Text(
+                        when (layoutsPref) {
+                            null -> I18n.t("common.auto") + " (" +
+                                (if (layoutsEffective) I18n.t("common.on") else I18n.t("common.off")) + ")"
+                            true -> if (layoutsPageCount == 0)
+                                I18n.t("common.on") + " (" + I18n.t("lay.none") + ")" else I18n.t("common.on")
+                            false -> I18n.t("common.off")
+                        }
+                    )
+                },
+                modifier = Modifier.fillMaxWidth(),
+            )
+        }
         // Alarm An/Aus + Hinweis
-        Chip(
-            onClick = onToggleAlarm,
-            label = { Text(I18n.t("foil.alarm")) },
-            secondaryLabel = { Text(if (alarmOn) I18n.t("common.on") else I18n.t("common.off")) },
-            modifier = Modifier.fillMaxWidth(),
-        )
-        Help(I18n.t("foil.alarmHelp"))
+        item {
+            Chip(
+                onClick = onToggleAlarm,
+                label = { Text(I18n.t("foil.alarm")) },
+                secondaryLabel = { Text(if (alarmOn) I18n.t("common.on") else I18n.t("common.off")) },
+                modifier = Modifier.fillMaxWidth(),
+            )
+        }
+        item { Help(I18n.t("foil.alarmHelp")) }
         // Schwellen-Quelle
-        Chip(
-            onClick = onToggleSource,
-            label = { Text(I18n.t("foil.thresholds")) },
-            secondaryLabel = { Text(if (source == "foil") I18n.t("foil.auto") else I18n.t("foil.manual")) },
-            modifier = Modifier.fillMaxWidth(),
-        )
+        item {
+            Chip(
+                onClick = onToggleSource,
+                label = { Text(I18n.t("foil.thresholds")) },
+                secondaryLabel = { Text(if (source == "foil") I18n.t("foil.auto") else I18n.t("foil.manual")) },
+                modifier = Modifier.fillMaxWidth(),
+            )
+        }
         // Manuell: Min/Max direkt auf der Uhr
         if (source == "manual") {
-            StepperRow(I18n.t("foil.min"), manualLow, onManualLow)
-            StepperRow(I18n.t("foil.max"), manualHigh, onManualHigh)
+            item { StepperRow(I18n.t("foil.min"), manualLow, onManualLow) }
+            item { StepperRow(I18n.t("foil.max"), manualHigh, onManualHigh) }
         }
         // Foil-Auswahl (Metadaten + Auto-Schwellen)
-        Help(I18n.t("foil.chooseHelp"))
-        foils.forEach { f ->
+        item { Help(I18n.t("foil.chooseHelp")) }
+        items(foils.size) { i ->
+            val f = foils[i]
             Chip(
                 onClick = { onPick(f) },
                 label = { Text((if (f.id == selectedFoilId) "✓ " else "") + f.label, maxLines = 1) },
@@ -2107,11 +2129,19 @@ fun FoilPicker(
                 modifier = Modifier.fillMaxWidth(),
             )
         }
-        CompactChip(onClick = onNone,
-            label = { Text((if (selectedFoilId == null) "✓ " else "") + I18n.t("foil.noFoil")) })
-        CompactChip(onClick = onBack, label = { Text(I18n.t("common.back")) })
+        item {
+            CompactChip(onClick = onNone,
+                label = { Text((if (selectedFoilId == null) "✓ " else "") + I18n.t("foil.noFoil")) })
+        }
+        item { CompactChip(onClick = onBack, label = { Text(I18n.t("common.back")) }) }
     }
     }
+    }
+}
+
+@OptIn(ExperimentalWearFoundationApi::class)
+private object KeineReduzierteBewegung : ReduceMotion {
+    @Composable override fun enabled(): Boolean = false
 }
 
 // Min/Max-Stepper (−/Wert/+), 0..80 km/h.
