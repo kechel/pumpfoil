@@ -2345,7 +2345,7 @@ struct TempoSucheKnopf: View {
 }
 
 /// Suchfenster: nur Foils, fuer die es den Vergleich gibt (/api/tempo/foils?sport=). Suche unabhaengig von der
-/// Wortstellung (`gearMatches`), Autokorrektur aus. Schliesst erst mit der Wahl oder mit Abbrechen (kein Wischen).
+/// Wortstellung (`gearMatches`), Autokorrektur aus. Schliesst erst mit der Wahl oder mit Schliessen (Stern speichert sofort) (kein Wischen).
 struct TempoFoilSucheSheet: View {
     let sport: String
     var ohne: Int? = nil
@@ -2379,7 +2379,7 @@ struct TempoFoilSucheSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(Loc.t("common.cancel", lang)) { dismiss() }
+                    Button(Loc.t("common.close", lang)) { dismiss() }
                 }
             }
         }

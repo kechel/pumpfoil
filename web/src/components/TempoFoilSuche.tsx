@@ -87,7 +87,7 @@ export function TempoFoilSuche({ sport, ohne, onWahl }: {
                 </ul>
               )}
             <div className="flex justify-end">
-              <button type="button" className="text-sm underline" onClick={() => setOffen(false)}>{t("common.cancel")}</button>
+              <button type="button" className="text-sm underline" onClick={() => setOffen(false)}>{t("common.close")}</button>
             </div>
           </div>
         </div>, document.body)}

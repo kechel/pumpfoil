@@ -204,7 +204,7 @@ internal fun TempoFoilSuche(sport: String, ohne: Int?, onWahl: (TempoFoilEintrag
             }
         },
         confirmButton = {},
-        dismissButton = { TextButton(onClick = { offen = false }) { Text(I18n.t("common.cancel")) } },
+        dismissButton = { TextButton(onClick = { offen = false }) { Text(I18n.t("common.close")) } },
     )
 }
 
