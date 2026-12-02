@@ -3231,6 +3231,7 @@ const hu: Record<string, string> = {
   "tab.rankings": "Rekordok és ranglista",
   "sd.whoLiked": "Ki?",
   "tab.stats": "Statisztika",
+  "tab.compare": "Összehasonlítás",
   "tab.performance": "Teljesítmény",
   "perf.kat.sprint_100m": "Repülő 100 m",
   "perf.kat.sprint_60s": "Repülő perc",

@@ -3054,6 +3054,7 @@ const it: Record<string, string> = {
   "tab.rankings": "Record e classifica",
   "sd.whoLiked": "Chi?",
   "tab.stats": "Statistiche",
+  "tab.compare": "Confronta",
   "tab.performance": "Performance",
   "perf.kat.sprint_100m": "100 m lanciati",
   "perf.kat.sprint_60s": "Minuto lanciato",

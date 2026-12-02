@@ -3144,6 +3144,7 @@ const nb: Record<string, string> = {
   "tab.rankings": "Rekorder og toppliste",
   "sd.whoLiked": "Hvem?",
   "tab.stats": "Statistikk",
+  "tab.compare": "Sammenlign",
   "tab.performance": "Prestasjon",
   "perf.kat.sprint_100m": "Flygende 100 m",
   "perf.kat.sprint_60s": "Flygende minutt",

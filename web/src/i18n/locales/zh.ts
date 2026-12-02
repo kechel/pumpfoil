@@ -3170,6 +3170,7 @@ const zh: Record<string, string> = {
   "tab.rankings": "记录与排行榜",
   "sd.whoLiked": "谁？",
   "tab.stats": "统计",
+  "tab.compare": "比较",
   "tab.performance": "表现",
   "perf.kat.sprint_100m": "飞行 100 米",
   "perf.kat.sprint_60s": "飞行 1 分钟",

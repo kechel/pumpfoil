@@ -3065,6 +3065,7 @@ const deAT: Record<string, string> = {
   "tab.rankings": "Rekorde & Bestenliste",
   "sd.whoLiked": "Wer?",
   "tab.stats": "Stats",
+  "tab.compare": "Vergleich",
   "tab.performance": "Performance",
   "perf.kat.sprint_100m": "Fliegende 100 m",
   "perf.kat.sprint_60s": "Fliegende Minute",

@@ -3227,6 +3227,7 @@ const nl: Record<string, string> = {
   "tab.rankings": "Records & ranglijst",
   "sd.whoLiked": "Wie?",
   "tab.stats": "Statistieken",
+  "tab.compare": "Vergelijken",
   "tab.performance": "Prestaties",
   "perf.kat.sprint_100m": "Vliegende 100 m",
   "perf.kat.sprint_60s": "Vliegende minuut",

@@ -55,7 +55,8 @@ function pulsDesLaufs(s: SessionSummary | undefined, runIdx: number): [number | 
   return [w[0], Math.round(w.reduce((a, b) => a + b, 0) / w.length), w[w.length - 1]];
 }
 
-export default function LaengsteLaeufe() {
+// eingebettet (Jan, 02.12.2026): als Reiter „Compare" auf Home zwischen Stats und Watches — ohne eigene Ueberschrift.
+export default function LaengsteLaeufe({ eingebettet = false }: { eingebettet?: boolean }) {
   const t = useT();
   // Die Ansicht steht in der ADRESSE (Top x, markierte Laeufe) — so bringt der Zurueck-Knopf der
   // Session-Detailansicht genau hierher zurueck (Jan, 02.10.2026). `replace`, damit das Markieren
@@ -266,7 +267,7 @@ export default function LaengsteLaeufe() {
 
   return (
     <div className="py-2">   {/* volle Breite (Jan, 02.10.2026) — der Rahmen der App polstert schon */}
-      <h1 className="mb-4 text-xl font-bold">{t("longest.title")}</h1>
+      {!eingebettet && <h1 className="mb-4 text-xl font-bold">{t("longest.title")}</h1>}
       <div className="mb-3 flex flex-wrap items-center gap-2">
         <select value={nach} onChange={(e) => setzeParam("k", e.target.value === "dauer" ? null : e.target.value)}
           aria-label={t("longest.by")} className="rounded-lg bg-slate-800 px-3 py-1.5 text-sm text-slate-200">

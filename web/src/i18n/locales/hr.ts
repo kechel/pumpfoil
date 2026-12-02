@@ -3231,6 +3231,7 @@ const hr: Record<string, string> = {
   "tab.rankings": "Rekordi i ljestvica",
   "sd.whoLiked": "Tko?",
   "tab.stats": "Statistika",
+  "tab.compare": "Usporedba",
   "tab.performance": "Izvedba",
   "perf.kat.sprint_100m": "Leteći 100 m",
   "perf.kat.sprint_60s": "Leteća minuta",

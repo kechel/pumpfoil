@@ -3152,6 +3152,7 @@ const pl: Record<string, string> = {
   "tab.rankings": "Rekordy i ranking",
   "sd.whoLiked": "Kto?",
   "tab.stats": "Statystyki",
+  "tab.compare": "Porównanie",
   "tab.performance": "Wyniki",
   "perf.kat.sprint_100m": "Lotne 100 m",
   "perf.kat.sprint_60s": "Lotna minuta",

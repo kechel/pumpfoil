@@ -3054,6 +3054,7 @@ const fr: Record<string, string> = {
   "tab.rankings": "Records et classement",
   "sd.whoLiked": "Qui ?",
   "tab.stats": "Stats",
+  "tab.compare": "Comparer",
   "tab.performance": "Performance",
   "perf.kat.sprint_100m": "100 m lancés",
   "perf.kat.sprint_60s": "Minute lancée",

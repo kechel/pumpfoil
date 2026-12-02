@@ -3173,6 +3173,7 @@ const id: Record<string, string> = {
   "tab.rankings": "Rekor & peringkat",
   "sd.whoLiked": "Siapa?",
   "tab.stats": "Statistik",
+  "tab.compare": "Bandingkan",
   "tab.performance": "Performa",
   "perf.kat.sprint_100m": "100 m terbang",
   "perf.kat.sprint_60s": "Menit terbang",

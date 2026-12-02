@@ -3167,6 +3167,7 @@ const ptPT: Record<string, string> = {
   "tab.rankings": "Recordes e classificação",
   "sd.whoLiked": "Quem?",
   "tab.stats": "Estatísticas",
+  "tab.compare": "Comparar",
   "tab.performance": "Desempenho",
   "perf.kat.sprint_100m": "100 m lançados",
   "perf.kat.sprint_60s": "Minuto lançado",

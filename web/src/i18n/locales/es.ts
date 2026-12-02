@@ -3053,6 +3053,7 @@ const es: Record<string, string> = {
   "tab.rankings": "Récords y clasificación",
   "sd.whoLiked": "¿Quién?",
   "tab.stats": "Estadísticas",
+  "tab.compare": "Comparar",
   "tab.performance": "Rendimiento",
   "perf.kat.sprint_100m": "100 m lanzados",
   "perf.kat.sprint_60s": "Minuto lanzado",

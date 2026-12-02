@@ -3,7 +3,7 @@ import { EventAbzeichen, EventHinweise, TeamEventsListe, useTeamEventAbzeichen }
 import { sortiereNachSport, sortiereSports, standardSportart, classLabelKey } from "../lib/sportClass";
 import { setLastSessionsFilter } from "../lib/lastSession";
 import { useWiederAufwachen } from "../lib/useWiederAufwachen";
-import { useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { fmtDate } from "../lib/time";
 import { foilLabel } from "../lib/foilLabel";
 import { Link, useSearchParams } from "react-router-dom";
@@ -46,6 +46,8 @@ const STANDARD_ZEITRAUM = "10d";
 const RUECKFALL = ["10d", "30d", "365d", "all"];
 import { CHANGELOG_SEEN_KEY, abonnieren, neuestesDatum } from "../lib/changelogLatest";
 import { useT, useI18n, useNumberFormat } from "../i18n";
+// Reiter „Compare" (02.12.2026): erst beim Oeffnen laden — die Vergleichsansicht ist gross (Precache-Grenze).
+const LaengsteLaeufe = lazy(() => import("./LaengsteLaeufe"));
 import { fmtLaufDauer } from "../lib/dauer";
 
 // Kleiner Hinweis, wenn mir jemand eine Session übertragen will (Details/Annehmen in „Meine Sessions").
@@ -453,6 +455,8 @@ export default function PersonalHome() {
     { id: "rekorde", label: t("side.records") },
     // „Stats" statt „Verlauf" (Jan, 02.11.2026), darin eine zweite Reiterzeile fuer die einzelnen Auswertungen.
     { id: "stats", label: t("tab.stats") },
+    // Laeufe vergleichen als eigener Reiter statt Knopf unter Records (Jan, 02.12.2026).
+    { id: "vergleich", label: t("tab.compare") },
     // Uhr & Konten (Jan, 02.11.2026): die eigenen Uhren und verknuepften Konten, sonst die beiden Einstiege.
     { id: "uhr", label: t("ptab.watches") },
     // Die eigene Profilseite, so wie andere sie sehen (Jan, 04.11.2026) — vorher fuehrte das Profilbild links oben dorthin.
@@ -637,13 +641,6 @@ export default function PersonalHome() {
 
         <EigeneSportRekorde />
 
-        {/* Laengste eigene Laeufe im Vergleich (fuer alle seit 02.10.2026, cyan hervorgehoben). */}
-        <div className="mt-6">
-          <Link id="laengste-laeufe-knopf" to="/laeufe"
-            className="inline-flex items-center gap-1 rounded-xl bg-brand-500 px-4 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-brand-400">
-            {t("longest.link")} →
-          </Link>
-        </div>
       </>}
 
       {/* Events der eigenen Teams als Kacheln (laufende zuerst) — ersetzt die einzelne „Team-Event laeuft"-Zeile. */}
@@ -653,6 +650,8 @@ export default function PersonalHome() {
       {tab === "spots" && <SpotsBereich homespotId={homespotId} homespotName={homespot} liste={meineSpots} />}
 
       {tab === "stats" && <StatsBereich />}
+
+      {tab === "vergleich" && <Suspense fallback={<Spinner />}><LaengsteLaeufe eingebettet /></Suspense>}
 
       {tab === "performance" && <PerformanceBereich />}
 

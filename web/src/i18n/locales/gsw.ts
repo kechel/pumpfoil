@@ -3064,6 +3064,7 @@ const gsw: Record<string, string> = {
   "tab.rankings": "Rekord & Bestelischte",
   "sd.whoLiked": "Wer?",
   "tab.stats": "Stats",
+  "tab.compare": "Vergliich",
   "tab.performance": "Performance",
   "perf.kat.sprint_100m": "Fliegendi 100 m",
   "perf.kat.sprint_60s": "Fliegendi Minute",

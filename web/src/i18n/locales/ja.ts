@@ -3169,6 +3169,7 @@ const ja: Record<string, string> = {
   "tab.rankings": "記録とランキング",
   "sd.whoLiked": "誰？",
   "tab.stats": "統計",
+  "tab.compare": "比較",
   "tab.performance": "パフォーマンス",
   "perf.kat.sprint_100m": "フライング100 m",
   "perf.kat.sprint_60s": "フライング1分",

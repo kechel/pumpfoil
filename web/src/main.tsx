@@ -96,7 +96,10 @@ const Datenloeschung = seite(() => import("./pages/Datenloeschung"));
 const Changelog = seite(() => import("./pages/Changelog"));
 const Import = seite(() => import("./pages/Import"));
 const Foiler = seite(() => import("./pages/Foiler"));
-const LaengsteLaeufe = seite(() => import("./pages/LaengsteLaeufe"));
+function LaeufeUmleitung() {
+  const q = new URLSearchParams(window.location.search); q.set("tab", "vergleich");
+  return <Navigate to={`/?${q.toString()}`} replace />;
+}
 const Spots = seite(() => import("./pages/Spots"));
 const Foils = seite(() => import("./pages/Foils"));
 const Layouts = seite(() => import("./pages/Layouts"));
@@ -292,7 +295,8 @@ const router = createBrowserRouter([
           // dann entscheiden, wo sie erscheint) — nur direkt ueber /foiler/<id> erreichbar.
           { path: "foiler/:id", element: <Foiler /> },
           // Laengste eigene Laeufe im Vergleich (Jan, 02.10.2026) — seit 02.10. fuer alle, Knopf ganz unten auf Home.
-          { path: "laeufe", element: <LaengsteLaeufe /> },
+          // Alt-Links (02.12.2026): Laeufe vergleichen ist jetzt der Reiter „Compare" auf Home.
+          { path: "laeufe", element: <LaeufeUmleitung /> },
           { path: "alle-sessions", element: <AllSessionsRedirect /> },
           { path: "spots", element: <Spots /> },
           { path: "foils", element: <Foils /> },

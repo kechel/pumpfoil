@@ -3231,6 +3231,7 @@ const sv: Record<string, string> = {
   "tab.rankings": "Rekord och topplista",
   "sd.whoLiked": "Vem?",
   "tab.stats": "Statistik",
+  "tab.compare": "Jämför",
   "tab.performance": "Prestation",
   "perf.kat.sprint_100m": "Flygande 100 m",
   "perf.kat.sprint_60s": "Flygande minut",

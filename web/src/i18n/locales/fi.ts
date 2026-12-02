@@ -3206,6 +3206,7 @@ const fi: Record<string, string> = {
   "tab.rankings": "Ennätykset ja tulostaulu",
   "sd.whoLiked": "Kuka?",
   "tab.stats": "Tilastot",
+  "tab.compare": "Vertailu",
   "tab.performance": "Suoritus",
   "perf.kat.sprint_100m": "Lentävä 100 m",
   "perf.kat.sprint_60s": "Lentävä minuutti",

@@ -3226,6 +3226,7 @@ const cs: Record<string, string> = {
   "tab.rankings": "Rekordy a žebříček",
   "sd.whoLiked": "Kdo?",
   "tab.stats": "Statistiky",
+  "tab.compare": "Porovnání",
   "tab.performance": "Výkon",
   "perf.kat.sprint_100m": "Letmých 100 m",
   "perf.kat.sprint_60s": "Letmá minuta",
