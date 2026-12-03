@@ -509,7 +509,11 @@ async def upload_chat_photo(
 
 
 def _fotos_weg(db: Session, message_id: int) -> list[str]:
-    """Bilder einer Nachricht aus der DB nehmen; die URLs zum Loeschen NACH dem Commit zurueck."""
+    """Bilder, Meldungen und Likes einer Nachricht aus der DB nehmen; die Bild-URLs zum Loeschen NACH dem Commit zurueck.
+    Meldungen und Likes zeigen per Fremdschluessel auf die Nachricht — ohne das endete das Loeschen eines gemeldeten
+    oder gelikten Kommentars mit einem Datenbankfehler (gefunden 03.12.2026)."""
+    db.query(models.ChatReport).filter(models.ChatReport.message_id == message_id).delete(synchronize_session=False)
+    db.query(models.ChatLike).filter(models.ChatLike.message_id == message_id).delete(synchronize_session=False)
     urls = []
     for p in db.query(models.ChatPhoto).filter(models.ChatPhoto.message_id == message_id).all():
         urls.append(p.url)

@@ -89,3 +89,15 @@ def test_nachladen_bis_zum_original(client):
     rows = client.get(f"/api/chat?scope={RAUM}&before={ids[30]}&from_id={ids[3]}", headers=a).json()
     got = [m["id"] for m in rows]
     assert got[0] == ids[3] and got[-1] == ids[29] and got == sorted(got)
+
+
+def test_gemeldete_und_gelikte_nachricht_loeschbar(client):
+    """03.12.2026: Meldungen und Likes zeigen per Fremdschluessel auf die Nachricht — vorher endete das Loeschen eines
+    gemeldeten oder gelikten Kommentars mit einem Datenbankfehler (500)."""
+    a, _ = _konto(client, "loesch-gemeldet-a@example.com", admin=True)
+    b, _ = _konto(client, "loesch-gemeldet-b@example.com", admin=True)
+    o = _post(client, a, "wird gemeldet und geliked").json()
+    assert client.post(f"/api/chat/{o['id']}/report", headers=b).status_code == 200
+    assert client.post(f"/api/chat/{o['id']}/like", headers=b).status_code == 200
+    assert client.delete(f"/api/chat/{o['id']}", headers=a).status_code == 200
+    assert o["id"] not in {m["id"] for m in client.get(f"/api/chat?scope={RAUM}", headers=b).json()}
