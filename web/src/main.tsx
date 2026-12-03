@@ -97,7 +97,7 @@ const Changelog = seite(() => import("./pages/Changelog"));
 const Import = seite(() => import("./pages/Import"));
 const Foiler = seite(() => import("./pages/Foiler"));
 function LaeufeUmleitung() {
-  const q = new URLSearchParams(window.location.search); q.set("tab", "vergleich");
+  const q = new URLSearchParams(window.location.search); q.set("tab", "stats"); q.set("sub", "vergleich");
   return <Navigate to={`/?${q.toString()}`} replace />;
 }
 const Spots = seite(() => import("./pages/Spots"));

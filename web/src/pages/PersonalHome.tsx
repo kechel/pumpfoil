@@ -3,7 +3,7 @@ import { EventAbzeichen, EventHinweise, TeamEventsListe, useTeamEventAbzeichen }
 import { sortiereNachSport, sortiereSports, standardSportart, classLabelKey } from "../lib/sportClass";
 import { setLastSessionsFilter } from "../lib/lastSession";
 import { useWiederAufwachen } from "../lib/useWiederAufwachen";
-import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from "react";
 import { fmtDate } from "../lib/time";
 import { foilLabel } from "../lib/foilLabel";
 import { Link, useSearchParams } from "react-router-dom";
@@ -452,11 +452,10 @@ export default function PersonalHome() {
     ...(homespotId != null || (meineSpots?.length ?? 0) > 0 ? [{ id: "spots", label: t("nav.spots") }] : []),
     // Abzeichen: LIVE bzw. Zahl der kommenden Events der eigenen Teams (Jan, 06.11.2026).
     { id: "team", label: t("tab.team"), badge: <EventAbzeichen {...teamEvAbz} /> },
-    { id: "rekorde", label: t("side.records") },
     // „Stats" statt „Verlauf" (Jan, 02.11.2026), darin eine zweite Reiterzeile fuer die einzelnen Auswertungen.
+    // Records und Compare sind seit 03.12.2026 Unterreiter von Stats (Jan: „'compare' sollte unter 'stats' ein
+    // unter-tab werden, genauso 'records' das erste untertab unter stats").
     { id: "stats", label: t("tab.stats") },
-    // Laeufe vergleichen als eigener Reiter statt Knopf unter Records (Jan, 02.12.2026).
-    { id: "vergleich", label: t("tab.compare") },
     // Uhr & Konten (Jan, 02.11.2026): die eigenen Uhren und verknuepften Konten, sonst die beiden Einstiege.
     { id: "uhr", label: t("ptab.watches") },
     // Die eigene Profilseite, so wie andere sie sehen (Jan, 04.11.2026) — vorher fuehrte das Profilbild links oben dorthin.
@@ -466,6 +465,69 @@ export default function PersonalHome() {
   const [foilWahl, setFoilWahl] = useState<string>("alle");
   const [profilAls, setProfilAls] = useState<"freunde" | "alle">("alle");
   const foilGruppe = byFoil.find((g) => String(g.foil_id ?? "keins") === foilWahl);
+  // Alte Adressen ?tab=rekorde / ?tab=vergleich (bis 03.12.2026 eigene Reiter) landen im passenden Stats-Unterreiter.
+  const [adresse, setAdresse] = useSearchParams();
+  const altTab = adresse.get("tab");
+  useEffect(() => {
+    if (altTab !== "rekorde" && altTab !== "vergleich") return;
+    setAdresse((alt) => { const n = new URLSearchParams(alt); n.set("tab", "stats"); n.set("sub", altTab); return n; }, { replace: true });
+  }, [altTab, setAdresse]);
+
+  const rekordeInhalt = <>
+        {/* Rekorde-Kopf mit Accel/alle-Auswahl (zwei Buttons, aktiver markiert) */}
+        <div className="mb-2 flex flex-wrap items-center gap-2">
+          <div className="inline-flex overflow-hidden rounded-lg border border-slate-700 text-[11px] font-medium" title={t("side.recordsHint")}>
+            <button onClick={() => setAccelOnly(true)}
+              className={`px-2.5 py-0.5 ${accelOnly ? "bg-brand-500 text-slate-950" : "bg-slate-800 text-slate-300 hover:bg-slate-700"}`}>
+              {t("side.onlyAccel")}
+            </button>
+            <button onClick={() => setAccelOnly(false)}
+              className={`px-2.5 py-0.5 ${!accelOnly ? "bg-brand-500 text-slate-950" : "bg-slate-800 text-slate-300 hover:bg-slate-700"}`}>
+              {t("side.all")}
+            </button>
+          </div>
+          {/* Sportart — nur zeigen, wenn es ueberhaupt mehr als eine gibt. */}
+          {sports.length > 1 && (
+            <select value={sport} onChange={(e) => setSport(e.target.value)}
+              className="rounded-lg border border-slate-700 bg-slate-900 px-2 py-1 text-xs text-slate-100">
+              {sortiereNachSport(sports, (x) => x.sport, t).map((x) => <option key={x.sport} value={x.sport}>{t(`cls.sport.${x.sport}`)}</option>)}
+            </select>
+          )}
+          {/* Foil statt eines zweiten Kachelblocks je Foil (02.11.2026: die Wiederholung las sich doppelt und
+              dreifach). Nur ab ZWEI Gruppen — bei einem einzigen Foil gaebe es nichts zu waehlen. */}
+          {byFoil.length > 1 && (
+            <select value={foilGruppe ? foilWahl : "alle"} onChange={(e) => setFoilWahl(e.target.value)}
+              className="max-w-[14rem] rounded-lg border border-slate-700 bg-slate-900 px-2 py-1 text-xs text-slate-100">
+              <option value="alle">{t("cr.foilAll")}</option>
+              {byFoil.map((g) => (
+                <option key={g.foil_id ?? "keins"} value={String(g.foil_id ?? "keins")}>
+                  {g.foil_id
+                    ? foilLabel({ brand: g.brand ?? "", model: g.model ?? "", size: g.size ?? "", aspect_ratio: g.aspect_ratio })
+                    : t("phome.noFoil")} ({g.sessions})
+                </option>
+              ))}
+            </select>
+          )}
+        </div>
+
+        {/* Zeitraum — dieselben Fenster wie in der Community (PERIODS). Wirkt auf Rekorde UND Gesamt-Kacheln. */}
+        <div className="mb-2 flex flex-wrap items-center gap-1">
+          {PERIODS.map(([k, labelKey]) => (
+            <button
+              key={k}
+              onClick={() => { autoRef.current = false; setPeriod(k); }}
+              className={`rounded-lg px-2.5 py-1 text-xs ${period === k ? "bg-brand-500 font-semibold text-slate-950" : "bg-slate-800 text-slate-200 hover:bg-slate-700"}`}
+            >
+              {t(labelKey)}
+            </button>
+          ))}
+        </div>
+
+        {!stats ? <Spinner /> : kachelGitter(foilGruppe ? foilGruppe.stats : stats)}
+
+        <EigeneSportRekorde />
+
+  </>;
 
   return (
     <div className="w-full">
@@ -587,61 +649,6 @@ export default function PersonalHome() {
         </div>
       </>}
 
-      {tab === "rekorde" && <>
-        {/* Rekorde-Kopf mit Accel/alle-Auswahl (zwei Buttons, aktiver markiert) */}
-        <div className="mb-2 flex flex-wrap items-center gap-2">
-          <div className="inline-flex overflow-hidden rounded-lg border border-slate-700 text-[11px] font-medium" title={t("side.recordsHint")}>
-            <button onClick={() => setAccelOnly(true)}
-              className={`px-2.5 py-0.5 ${accelOnly ? "bg-brand-500 text-slate-950" : "bg-slate-800 text-slate-300 hover:bg-slate-700"}`}>
-              {t("side.onlyAccel")}
-            </button>
-            <button onClick={() => setAccelOnly(false)}
-              className={`px-2.5 py-0.5 ${!accelOnly ? "bg-brand-500 text-slate-950" : "bg-slate-800 text-slate-300 hover:bg-slate-700"}`}>
-              {t("side.all")}
-            </button>
-          </div>
-          {/* Sportart — nur zeigen, wenn es ueberhaupt mehr als eine gibt. */}
-          {sports.length > 1 && (
-            <select value={sport} onChange={(e) => setSport(e.target.value)}
-              className="rounded-lg border border-slate-700 bg-slate-900 px-2 py-1 text-xs text-slate-100">
-              {sortiereNachSport(sports, (x) => x.sport, t).map((x) => <option key={x.sport} value={x.sport}>{t(`cls.sport.${x.sport}`)}</option>)}
-            </select>
-          )}
-          {/* Foil statt eines zweiten Kachelblocks je Foil (02.11.2026: die Wiederholung las sich doppelt und
-              dreifach). Nur ab ZWEI Gruppen — bei einem einzigen Foil gaebe es nichts zu waehlen. */}
-          {byFoil.length > 1 && (
-            <select value={foilGruppe ? foilWahl : "alle"} onChange={(e) => setFoilWahl(e.target.value)}
-              className="max-w-[14rem] rounded-lg border border-slate-700 bg-slate-900 px-2 py-1 text-xs text-slate-100">
-              <option value="alle">{t("cr.foilAll")}</option>
-              {byFoil.map((g) => (
-                <option key={g.foil_id ?? "keins"} value={String(g.foil_id ?? "keins")}>
-                  {g.foil_id
-                    ? foilLabel({ brand: g.brand ?? "", model: g.model ?? "", size: g.size ?? "", aspect_ratio: g.aspect_ratio })
-                    : t("phome.noFoil")} ({g.sessions})
-                </option>
-              ))}
-            </select>
-          )}
-        </div>
-
-        {/* Zeitraum — dieselben Fenster wie in der Community (PERIODS). Wirkt auf Rekorde UND Gesamt-Kacheln. */}
-        <div className="mb-2 flex flex-wrap items-center gap-1">
-          {PERIODS.map(([k, labelKey]) => (
-            <button
-              key={k}
-              onClick={() => { autoRef.current = false; setPeriod(k); }}
-              className={`rounded-lg px-2.5 py-1 text-xs ${period === k ? "bg-brand-500 font-semibold text-slate-950" : "bg-slate-800 text-slate-200 hover:bg-slate-700"}`}
-            >
-              {t(labelKey)}
-            </button>
-          ))}
-        </div>
-
-        {!stats ? <Spinner /> : kachelGitter(foilGruppe ? foilGruppe.stats : stats)}
-
-        <EigeneSportRekorde />
-
-      </>}
 
       {/* Events der eigenen Teams als Kacheln (laufende zuerst) — ersetzt die einzelne „Team-Event laeuft"-Zeile. */}
       {tab === "team" && <MeineTeams teams={meineTeams}
@@ -649,9 +656,7 @@ export default function PersonalHome() {
 
       {tab === "spots" && <SpotsBereich homespotId={homespotId} homespotName={homespot} liste={meineSpots} />}
 
-      {tab === "stats" && <StatsBereich />}
-
-      {tab === "vergleich" && <Suspense fallback={<Spinner />}><LaengsteLaeufe eingebettet /></Suspense>}
+      {tab === "stats" && <StatsBereich rekorde={rekordeInhalt} />}
 
       {tab === "performance" && <PerformanceBereich />}
 
@@ -685,9 +690,11 @@ export default function PersonalHome() {
 
 /** Reiter „Stats" (02.11.2026): die Auswertungen, die vorher untereinander auf Home standen, als zweite Reiterzeile.
  * Eigener Adress-Parameter (`sub`). Hat eine Auswertung keine Daten, zeichnet sie nichts — dann steht „—" da. */
-function StatsBereich() {
+function StatsBereich({ rekorde }: { rekorde: ReactNode }) {
   const t = useT();
   const reiter: ReiterDef[] = [
+    { id: "rekorde", label: t("side.records") },
+    { id: "vergleich", label: t("tab.compare") },
     { id: "verlauf", label: t("nav.history") },
     // Jahresbilanz, Start-Erfolgsquote, Carves, Wenden & Halsen untereinander in EINEM Reiter (Jan, 02.11.2026).
     { id: "kennzahlen", label: t("tab.insights") },
@@ -695,7 +702,7 @@ function StatsBereich() {
     // Tempo-Verteilung (Jan 24.11.2026, docs/TEMPO-VERTEILUNG.md)
     { id: "tempo", label: t("tempo.tab") },
   ];
-  const [sub, setSub] = useReiter("homestats", reiter.map((r) => r.id), "verlauf", { param: "sub" });
+  const [sub, setSub] = useReiter("homestats", reiter.map((r) => r.id), "rekorde", { param: "sub" });
   return (
     <>
       <Reiterleiste reiter={reiter} aktiv={sub} onWahl={setSub} stufe={2} />
@@ -703,6 +710,8 @@ function StatsBereich() {
           wird er abgeschaltet. Vorher glich ein -mt-8 hier ihn aus — das hob durch Randverschmelzung auch den Abstand unter
           der Reiterzeile auf (Jan, 02.11.2026). */}
       <div className="peer [&>*:first-child]:!mt-0">
+        {sub === "rekorde" && rekorde}
+        {sub === "vergleich" && <Suspense fallback={<Spinner />}><LaengsteLaeufe eingebettet /></Suspense>}
         {sub === "verlauf" && <History eingebettet />}
         {sub === "kennzahlen" && <>
           <JahresbilanzSection />
