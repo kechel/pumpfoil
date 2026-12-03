@@ -25,7 +25,10 @@ DATEI = H.freigabe_datei()   # FREIGEGEBEN.lokal.json, falls vorhanden
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--rueckwirkend-alle", metavar="GRUND")
+    ap.add_argument("--rueckwirkend-alle", metavar="GRUND", help="Grund (deutsch), landet in der Fassungs-Erklaerung")
+    ap.add_argument("--grund-en", metavar="REASON", help="derselbe Grund auf Englisch (sonst wird der deutsche gezeigt)")
+    ap.add_argument("--intern", action="store_true",
+                    help="nur ein abweichender Stand dieses Klons, keine Aenderung fuer Betreiber (nicht in der Erklaerung)")
     a = ap.parse_args()
     alt = json.loads(DATEI.read_text()) if DATEI.exists() else {"fassung_001": {}, "bausteine": {}, "protokoll": []}
     neu_001, neu_b = H.stand_001(), H.stand_bausteine()
@@ -41,7 +44,8 @@ def main() -> int:
         return 2
     eintrag = {"am": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
                "neu": sorted((set(neu_001) - set(alt["fassung_001"])) | (set(neu_b) - set(alt["bausteine"]))),
-               "rueckwirkend_alle": geaendert, "grund": a.rueckwirkend_alle}
+               "rueckwirkend_alle": geaendert, "grund": a.rueckwirkend_alle,
+               **({"grund_en": a.grund_en} if a.grund_en else {}), **({"intern": True} if a.intern else {})}
     if not eintrag["neu"] and not geaendert:
         print("unveraendert")
         return 0
