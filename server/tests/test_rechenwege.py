@@ -25,11 +25,19 @@ def test_rechenweg_wahl():
     assert R.fuer("wake") == R.UNBEKANNT == "other"          # Altwert ohne Listeneintrag
 
 
+def _ohne_bausteine(n=1):
+    """Sportarten, deren Rechenweg (noch) nichts ersetzt — ein Klon darf eigene Bausteine eingetragen haben."""
+    frei = [s for s in sorted(R.sportarten()) if not R.bausteine(s)]
+    assert len(frei) >= n
+    return frei[:n]
+
+
 def test_ohne_rechenweg_und_fassung_001_dieselben_module():
     from app.analysis import schwung, detect_v2
     from app.analysis.v3 import nachbearbeitung
     assert R.modul("schwung") is schwung
-    with R.aktiv(SimpleNamespace(sport_class="snowboard_alpin", started_at=datetime.now(timezone.utc))):
+    (frei,) = _ohne_bausteine(1)
+    with R.aktiv(SimpleNamespace(sport_class=frei, started_at=datetime.now(timezone.utc))):
         assert R.modul("schwung") is schwung
         assert R.modul("detect_v2") is detect_v2
         assert R.modul("v3.nachbearbeitung") is nachbearbeitung
@@ -39,19 +47,20 @@ def test_neue_fassung_nur_fuer_eingetragene_sportart_und_ab_datum(monkeypatch):
     fake = types.ModuleType("app.analysis.bausteine.schwung_002")
     monkeypatch.setitem(sys.modules, "app.analysis.bausteine.schwung_002", fake)
     R.bausteine.cache_clear()
-    snow = importlib.import_module("app.analysis.rechenwege.snowboard_alpin")
+    eins, zwei = _ohne_bausteine(2)
+    snow = importlib.import_module(f"app.analysis.rechenwege.{eins}")
     monkeypatch.setattr(snow, "BAUSTEINE", {"schwung": [("schwung_002", "2027-01-10T08:00:00Z")]})
     try:
         from app.analysis import schwung
         neu = datetime(2027, 2, 1, tzinfo=timezone.utc)
         alt = datetime(2026, 12, 1, tzinfo=timezone.utc)
-        with R.aktiv(SimpleNamespace(sport_class="snowboard_alpin", started_at=neu)):
+        with R.aktiv(SimpleNamespace(sport_class=eins, started_at=neu)):
             assert R.modul("schwung") is fake
-        with R.aktiv(SimpleNamespace(sport_class="snowboard_alpin", started_at=alt)):
+        with R.aktiv(SimpleNamespace(sport_class=eins, started_at=alt)):
             assert R.modul("schwung") is schwung
-        with R.aktiv(SimpleNamespace(sport_class="snowboard_alpin", started_at=None)):
+        with R.aktiv(SimpleNamespace(sport_class=eins, started_at=None)):
             assert R.modul("schwung") is schwung                    # ohne Start nie neu
-        with R.aktiv(SimpleNamespace(sport_class="ski_alpin", started_at=neu)):
+        with R.aktiv(SimpleNamespace(sport_class=zwei, started_at=neu)):
             assert R.modul("schwung") is schwung                    # andere Sportart unberuehrt
         assert R.modul("schwung") is schwung                        # Block verlassen -> 001
     finally:
