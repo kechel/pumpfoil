@@ -14,6 +14,7 @@ from .. import models, storage
 from ..ml.features import magnitude_g, bandpass_fft, vertical_against_gravity, FILTER_BAND
 from ..ml.pumps import analyze_accel, find_pumps_cadence
 from .gps import analyze_gps
+from .rechenwege import modul  # Modul je Rechenweg (Sportart), Fassung 001 = analysis/ selbst
 
 # Eine Pump-Frequenz (max/min) ist erst ab genügend Pumps aussagekräftig. Sehr kurze
 # Läufe (z. B. 4 s / 2 Pumps nach einem Sturz) würden sonst Müll-Extrema wie 0,29 Hz
@@ -591,7 +592,26 @@ def gps_only_max_mps(sport_class: str | None) -> float:
 
 def run_analysis(db: DbSession, session: "models.Session", final: bool = True,
                  erzwingen: bool = False) -> "models.AnalysisResult":
-    """Lädt die Rohdaten der Session, rechnet die Analyse und persistiert das Ergebnis.
+    """Auswertung ueber den Rechenweg der Sportart (analysis/rechenwege): setzt ihn fuer den ganzen Lauf und rechnet mit
+    dem Kern dieses Rechenwegs — Fassung 001 ist `_run_analysis_001` unten. Siehe dort fuer Einzelheiten."""
+    from .rechenwege import aktiv
+    with aktiv(session):
+        kern = modul("kern") if _hat_kern(session) else None
+        if kern is not None:
+            return kern.run_analysis(db, session, final=final, erzwingen=erzwingen)
+        return _run_analysis_001(db, session, final=final, erzwingen=erzwingen)
+
+
+def _hat_kern(session) -> bool:
+    """Ersetzt der Rechenweg dieser Session den Kern selbst (`bausteine/kern_<NNN>.py`)?"""
+    from .rechenwege import _AKTIV, datei_fuer
+    a = _AKTIV.get()
+    return bool(a and datei_fuer(a[0], "kern", a[1]))
+
+
+def _run_analysis_001(db: DbSession, session: "models.Session", final: bool = True,
+                      erzwingen: bool = False) -> "models.AnalysisResult":
+    """Kern Fassung 001. Lädt die Rohdaten der Session, rechnet die Analyse und persistiert das Ergebnis.
 
     final=False: Zwischenanalyse während noch laufender Aufnahme -> Status 'live'
     (Session wächst noch, kann mehrfach neu gerechnet werden). final=True: abgeschlossen.
@@ -625,7 +645,8 @@ def run_analysis(db: DbSession, session: "models.Session", final: bool = True,
     # bei „other" (Rad, Laufen) gar nicht. Eine Rechnung, die hier scheitert, darf die Analyse nie
     # kosten.
     try:
-        from .autofahrt import fahrten as _fahrten, spitze_fuer as _spitze_fuer
+        _m_autofahrt = modul("autofahrt")
+        _fahrten, _spitze_fuer = _m_autofahrt.fahrten, _m_autofahrt.spitze_fuer
         _sp = _spitze_fuer(session.sport_class)
         _f = _fahrten(gps_samples, _sp) if _sp is not None else []
         session.auto_fahrten = json.dumps([[int(a), int(b), float(p)] for a, b, p in _f]) if _f else None
@@ -658,7 +679,8 @@ def run_analysis(db: DbSession, session: "models.Session", final: bool = True,
     # Der Ausschluss (excluded_ranges) wird hier bewusst NICHT an die Achse gegeben: er wirkt
     # weiter nur auf die GPS-Punkte (s. unten), damit der Accel das Trim-Fenster lückenlos
     # abdeckt und `index = t * accel_hz` gilt. Das ist die bisherige Semantik.
-    from .timebase import _accel_chunk_counts, accel_t0, accel_t1, build_timebase, garmin_achse_versatz_ms
+    _m_timebase = modul("timebase")
+    _accel_chunk_counts, accel_t0, accel_t1, build_timebase, garmin_achse_versatz_ms = _m_timebase._accel_chunk_counts, _m_timebase.accel_t0, _m_timebase.accel_t1, _m_timebase.build_timebase, _m_timebase.garmin_achse_versatz_ms
 
     ts0, ts1 = session.trim_start_ms, session.trim_end_ms
     lo = ts0 if ts0 is not None else 0
@@ -767,7 +789,8 @@ def run_analysis(db: DbSession, session: "models.Session", final: bool = True,
     accel_usable = accel.shape[0] > 0 and accel_hz >= MODEL_MIN_ACCEL_HZ and not am_brett
 
     # Foiling-Maske: ML-Modell (GPS+Accel), Fallback = GPS-Heuristik in analyze_gps.
-    from .foil_model import detect_jumps, predict_foiling_mask
+    _m_foil_model = modul("foil_model")
+    detect_jumps, predict_foiling_mask = _m_foil_model.detect_jumps, _m_foil_model.predict_foiling_mask
 
     if accel_usable:
         mask_override = predict_foiling_mask(
@@ -812,7 +835,8 @@ def run_analysis(db: DbSession, session: "models.Session", final: bool = True,
     # Die vom Besitzer gewählte Empfindlichkeit IST seine maßgebliche Analyse — überall gleich,
     # öffentlich wie privat (Community/Rekorde/Bestenlisten/Listen inklusive). normal =
     # Standardlimits; light/attempts = gelockert (kurze/langsame Startversuche zählen mit).
-    from .gps import SENSITIVITY_PRESETS
+    _m_gps = modul("gps")
+    SENSITIVITY_PRESETS = _m_gps.SENSITIVITY_PRESETS
     _owner = db.get(models.User, session.user_id)
     _sens = (getattr(_owner, "foil_sensitivity", None) or "normal")
     _preset_kw = SENSITIVITY_PRESETS.get(_sens) if _sens != "normal" else None
@@ -820,10 +844,12 @@ def run_analysis(db: DbSession, session: "models.Session", final: bool = True,
     # ADDITIV: ohne DETECTOR_V2 laeuft exakt der bisherige Pfad. v2 baut Zeitachse, Zuschnitt und
     # Ausschluss selbst (Session-Koordinaten) und liefert das Ergebnis in der v1-Konvention
     # zurueck, damit alles Nachgelagerte unveraendert bleibt.
-    from .detect_v2 import detector_v2_enabled
+    _m_detect_v2 = modul("detect_v2")
+    detector_v2_enabled = _m_detect_v2.detector_v2_enabled
 
     if detector_v2_enabled():
-        from .detect_v2 import analyze_session_v2
+        _m_detect_v2 = modul("detect_v2")
+        analyze_session_v2 = _m_detect_v2.analyze_session_v2
 
         # Fremdkraft nur beurteilen, wo PUMPFOIL behauptet wird. Eine vom Menschen als Wingfoil/
         # Efoil/Wake klassifizierte Session hat die Frage schon beantwortet — ihre Laeufe sind
@@ -845,7 +871,8 @@ def run_analysis(db: DbSession, session: "models.Session", final: bool = True,
         _wind = _GRUPPE.get(session.sport_class or "pumpfoil") == "wind"
         _wind_sw = None
         if _wind:
-            from .windlauf import schwellen as _wind_schwellen, v2_parameter as _wind_param
+            _m_windlauf = modul("windlauf")
+            _wind_schwellen, _wind_param = _m_windlauf.schwellen, _m_windlauf.v2_parameter
             _wind_sw = _wind_schwellen(gps_samples)
             _v2_kw = _wind_param(_wind_sw)
         # PADDELN OHNE FOIL (SUP, 25.10.2026, Jan: „das ist wie Rudern"): eine Fahrt ist Paddeln in Bewegung — dieselbe
@@ -854,7 +881,8 @@ def run_analysis(db: DbSession, session: "models.Session", final: bool = True,
         # tracken"): derselbe Weg wie Paddeln — Fahrten = Bewegung auf der Spur, Liftfahrten zaehlen vorerst mit.
         _paddel = _GRUPPE.get(session.sport_class or "pumpfoil") in ("paddel", "schnee")
         if _paddel:
-            from .paddellauf import SCHWELLEN as _paddel_sw, v2_parameter as _paddel_param
+            _m_paddellauf = modul("paddellauf")
+            _paddel_sw, _paddel_param = _m_paddellauf.SCHWELLEN, _m_paddellauf.v2_parameter
             _wind_sw = dict(_paddel_sw)
             _v2_kw = _paddel_param()
         # Erkennung v3 (Jans OK 30.09.2026, docs/DETECTION-V3.md): Nachbearbeitung der Laeufe mit
@@ -862,12 +890,14 @@ def run_analysis(db: DbSession, session: "models.Session", final: bool = True,
         # Handgelenk, hinter dem Schalter DETECTOR_V3. Vom Nutzer Aussortiertes/Zurueckgeholtes
         # gewinnt immer; was v3 wegnimmt, steht mit Grund in metrics.fremdkraft_laeufe (quelle v3)
         # und laesst sich dort zurueckholen. Faellt bei jedem Fehler auf das v2-Ergebnis zurueck.
-        from .v3.nachbearbeitung import anwenden as _v3_anwenden, detector_v3_enabled
+        _m_v3_nachbearbeitung = modul("v3.nachbearbeitung")
+        _v3_anwenden, detector_v3_enabled = _m_v3_nachbearbeitung.anwenden, _m_v3_nachbearbeitung.detector_v3_enabled
         _v3_an = final and accel_usable and detector_v3_enabled() and not _wind and not _paddel
         if _preset_kw and not _wind and not _paddel:
             # EMPFINDLICHKEIT OHNE EINFLUSS AUF DIE LAUFLAENGE (Jan 11.11.2026, analysis/empfindlichkeit.py): Grenzen
             # aus der Standard-Erkennung, die Empfindlichkeit fuegt nur Laeufe hinzu, die Standard gar nicht findet.
-            from .empfindlichkeit import zusammenfuehren as _zusammen
+            _m_empfindlichkeit = modul("empfindlichkeit")
+            _zusammen = _m_empfindlichkeit.zusammenfuehren
             _std_kw = {k: v for k, v in _v2_kw.items() if k not in _preset_kw}
             res = analyze_session_v2(session, judge_fremdkraft=_judge, **_std_kw)
             res_e = analyze_session_v2(session, judge_fremdkraft=_judge, **_v2_kw)
@@ -882,7 +912,8 @@ def run_analysis(db: DbSession, session: "models.Session", final: bool = True,
         # Laufstart bis zum Losfahren zurueckziehen (laufstart.py, Jans OK 28.11.2026) — NACH v2/v3/Empfindlichkeit, damit
         # v3 die Verlaengerung nicht wieder abschneidet; nur bei Pump-Erkennung (Wind/Paddeln haben eigene Fahrten).
         if not _wind and not _paddel and not am_brett:
-            from .laufstart import verlaengern as _laufstart
+            _m_laufstart = modul("laufstart")
+            _laufstart = _m_laufstart.verlaengern
             res = _laufstart(res, session)
         if _wind_sw is not None:
             res.setdefault("metrics", {})["paddel_erkennung" if _paddel else "wind_erkennung"] = _wind_sw
@@ -932,7 +963,8 @@ def run_analysis(db: DbSession, session: "models.Session", final: bool = True,
     #  - mit Accel (model): der Pump/On-Foil-Erkennung vertrauen -> Foil-Läufe genügen.
     #  - ohne Accel (gps_only): zusätzlich Speed-Gate (<=30 km/h), da GPS allein unsicherer;
     #    alles schneller = angetrieben (Kite/Wind/Wake) -> kein Pumpfoil.
-    from .gps import PUMPFOIL_GPS_MAX_MPS
+    _m_gps = modul("gps")
+    PUMPFOIL_GPS_MAX_MPS = _m_gps.PUMPFOIL_GPS_MAX_MPS
     n_runs = len(res.get("segments") or [])
     max_sp = res.get("max_speed_mps") or 0.0
     if detection == "model":
@@ -975,7 +1007,8 @@ def run_analysis(db: DbSession, session: "models.Session", final: bool = True,
             and (session.sport_class or "pumpfoil") == "pumpfoil"
             and session.pumpfoil_override is None):
         try:
-            from .startversuche import belegte_versuche, pumpfoil_per_versuche
+            _m_startversuche = modul("startversuche")
+            belegte_versuche, pumpfoil_per_versuche = _m_startversuche.belegte_versuche, _m_startversuche.pumpfoil_per_versuche
             _bv_off = float(lo) if manuell_zugeschnitten else 0.0
             ok_v, n_v = pumpfoil_per_versuche(
                 belegte_versuche(session, gps_roh, accel_roh, gps_fuer_versuche, _bv_off))
@@ -992,7 +1025,8 @@ def run_analysis(db: DbSession, session: "models.Session", final: bool = True,
     # mitschreiben, damit die Anzeige „keine Strecke, keine Laeufe" erklaeren kann, statt den
     # Nutzer im Dunkeln zu lassen. Bewusst NICHT in `data_quality` — das ist die Moderations-
     # Spalte (test/false_data) und haengt an der Sport-Klassifizierung.
-    from .gps import eingefrorene_ortung
+    _m_gps = modul("gps")
+    eingefrorene_ortung = _m_gps.eingefrorene_ortung
     frozen_share, frozen = eingefrorene_ortung(gps_samples)
     # Nicht bei Handy-Aufnahmen (`placement` gesetzt, das melden nur die Handy-Recorder): ein
     # ruhig liegendes Handy meldet ebenfalls dieselben Koordinaten, und der Hinweis („Handy nicht
@@ -1172,7 +1206,8 @@ def run_analysis(db: DbSession, session: "models.Session", final: bool = True,
     # die alte — eine Anzeige darf die Analyse nie kosten.
     if session.is_pumpfoil:
         try:
-            from .startversuche import fuer_session as _versuche
+            _m_startversuche = modul("startversuche")
+            _versuche = _m_startversuche.fuer_session
             _vs_off = float(lo) if manuell_zugeschnitten else 0.0
             _vs_lauf = [((g.get("t_start_ms") or 0) / 1000.0 + (float(lo) - _vs_off) / 1000.0,
                          float(g.get("distance_m") or 0.0)) for g in res["segments"]]
@@ -1212,7 +1247,8 @@ def run_analysis(db: DbSession, session: "models.Session", final: bool = True,
             "segments": res_personal["segments"],
         }
     result.sensitivity_json = json.dumps(cache) if cache else None
-    from .preview import build_track_preview
+    _m_preview = modul("preview")
+    build_track_preview = _m_preview.build_track_preview
     result.track_preview = build_track_preview(
         (res.get("track_geojson") or {}).get("geometry", {}).get("coordinates"), res["segments"]
     )
@@ -1222,7 +1258,7 @@ def run_analysis(db: DbSession, session: "models.Session", final: bool = True,
     # Einordnung; eine kaputte Merkmalsrechnung darf die Analyse nie brechen.
     if final:
         try:
-            from . import sportregel
+            sportregel = modul("sportregel")
             dauer = ((session.ended_at - session.started_at).total_seconds()
                      if session.ended_at and session.started_at else 0)
             metrics["sportregel"] = sportregel.merkmale(res["segments"], gps_roh, dauer)
@@ -1274,7 +1310,8 @@ def run_analysis(db: DbSession, session: "models.Session", final: bool = True,
     # Pumpfoil, sie zweifelt keine anderslautende Einstellung an.
     if (final and (session.sport_source or "default") == "default"
             and (session.sport_class or "pumpfoil") == "pumpfoil"):
-        from .sportauto import einordnen
+        _m_sportauto = modul("sportauto")
+        einordnen = _m_sportauto.einordnen
 
         urteil = einordnen(res["segments"], gps_samples)
         if urteil is not None:
@@ -1334,7 +1371,8 @@ def run_analysis(db: DbSession, session: "models.Session", final: bool = True,
     # sie beim naechsten Oeffnen nach (11 s fuer 12 Sessions, 06.10.2026). Darf die Analyse nie brechen.
     if final and session.placement == "board":
         try:
-            from .lage_cache import laeufe_der_session
+            _m_lage_cache = modul("lage_cache")
+            laeufe_der_session = _m_lage_cache.laeufe_der_session
             laeufe_der_session(db, session)
         except Exception:  # noqa: BLE001
             db.rollback()
@@ -1351,7 +1389,8 @@ def run_analysis(db: DbSession, session: "models.Session", final: bool = True,
     # Fliegende Sprints 100/200/300 m + 1 min (09.11.2026, analysis/sprint.py) — wie die Lauf-Zeitpunkte NACH den
     # Brett-Regeln, aus den fertigen Laeufen; auch in der Zwischenanalyse (Events laufen live). Darf nie brechen.
     try:
-        from .sprint import setzen as _sprint_setzen
+        _m_sprint = modul("sprint")
+        _sprint_setzen = _m_sprint.setzen
         if _sprint_setzen(session, result):
             db.commit()
     except Exception:  # noqa: BLE001
@@ -1361,7 +1400,8 @@ def run_analysis(db: DbSession, session: "models.Session", final: bool = True,
     # anderen Sportarten kehrt setzen() sofort zurueck und fasst nichts an. Aus den fertigen Laeufen, haengt `sw_*` je Lauf
     # und metrics.schwuenge an (vor pg-1, das segments_json neu liest und die Felder behaelt). Darf nie brechen.
     try:
-        from .schwung import setzen as _sw_setzen
+        _m_schwung = modul("schwung")
+        _sw_setzen = _m_schwung.setzen
         if _sw_setzen(session, result):
             db.commit()
     except Exception:  # noqa: BLE001
@@ -1372,7 +1412,8 @@ def run_analysis(db: DbSession, session: "models.Session", final: bool = True,
     # wurden. Nur in der finalen Analyse gerechnet (Zwischenanalyse: pg-Felder leer). Welche Zahlen die
     # Ausgaben zeigen, entscheidet app/pumpgleit_anzeige.py. Darf die Analyse nie brechen.
     try:
-        from .pumpgleit import stufe as _pg_stufe
+        _m_pumpgleit = modul("pumpgleit")
+        _pg_stufe = _m_pumpgleit.stufe
         if _pg_stufe(session, result, rechnen=final):
             db.commit()
     except Exception:  # noqa: BLE001

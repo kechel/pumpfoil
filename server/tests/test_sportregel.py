@@ -140,7 +140,7 @@ def test_reanalyse_ueberschreibt_regel_urteil_nicht():
     ein angewandtes Regel-Urteil („auto") bleibt stehen. Hier nur die Bedingung selbst geprueft."""
     import inspect
     from app import analysis
-    quelle = inspect.getsource(analysis.run_analysis)
+    quelle = inspect.getsource(analysis._run_analysis_001)
     assert '(session.sport_source or "default") == "default"' in quelle
 
 
