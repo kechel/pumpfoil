@@ -46,10 +46,10 @@ def test_ohne_rechenweg_und_fassung_001_dieselben_module():
 def test_neue_fassung_nur_fuer_eingetragene_sportart_und_ab_datum(monkeypatch):
     fake = types.ModuleType("app.analysis.bausteine.schwung_002")
     monkeypatch.setitem(sys.modules, "app.analysis.bausteine.schwung_002", fake)
-    R.bausteine.cache_clear()
     eins, zwei = _ohne_bausteine(2)
     snow = importlib.import_module(f"app.analysis.rechenwege.{eins}")
     monkeypatch.setattr(snow, "BAUSTEINE", {"schwung": [("schwung_002", "2027-01-10T08:00:00Z")]})
+    R.bausteine.cache_clear()
     try:
         from app.analysis import schwung
         neu = datetime(2027, 2, 1, tzinfo=timezone.utc)
