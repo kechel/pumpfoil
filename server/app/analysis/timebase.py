@@ -292,8 +292,12 @@ def build_timebase(
 # NICHT fuer: FR55 (Part B3869, ~3-s-Pakete, nicht gemessen), Garmin-FIT-Importe (`garmin-*`, echte ms-Zeiten),
 # Zusammengefuehrte (`merge-*`, keine App-Version), Aufnahmen mit `zeit_v`. Nur Analyse-Leser nutzen das; Rohdaten,
 # Sidecars, Teilen/Zusammenfuehren und Downloads bleiben unveraendert, damit nie doppelt verschoben wird.
+# Massgeblich ist `zeit_v` aus der meta.json, nicht app_version (03.12.2026): die Uhr schreibt meta beim AUFNEHMEN, app_version
+# ist bei Garmin die zuletzt gemeldete Version zur UPLOAD-Zeit — vor einem Update aufgenommen, danach hochgeladen = neue
+# Version ohne zeit_v. Darum: meta vorhanden -> nur zeit_v entscheidet (ab 1.0.71); meta fehlt/unlesbar -> Versionsbereich.
+# `zeit_v` ist die Aufnahme-Fassung der Uhr und wird bei kuenftigen Aenderungen am Aufnahmeformat hochgezaehlt (>= 2 = ms-Achse).
 GARMIN_ACHSE_VERSATZ_MS = -1450
-GARMIN_ACHSE_VON, GARMIN_ACHSE_BIS = (1, 0, 71), (1, 0, 105)
+GARMIN_ACHSE_VON, GARMIN_ACHSE_BIS = (1, 0, 71), (1, 0, 105)   # BIS nur noch fuer Aufnahmen ohne lesbare meta.json
 
 
 def _version(v) -> tuple | None:
@@ -312,7 +316,7 @@ def garmin_achse_versatz_ms(session) -> int:
     try:
         uuid = session.session_uuid or ""
         ver = _version(getattr(session, "app_version", None))
-        if (ver and GARMIN_ACHSE_VON <= ver <= GARMIN_ACHSE_BIS and session.device_id is not None
+        if (ver and GARMIN_ACHSE_VON <= ver and session.device_id is not None
                 and not uuid.startswith(("garmin-", "merge-"))):
             from sqlalchemy.orm import object_session
             from .. import models, storage
@@ -324,8 +328,12 @@ def garmin_achse_versatz_ms(session) -> int:
                 try:
                     meta = _json.loads((storage.session_dir(uuid) / "meta.json").read_text())
                 except (OSError, ValueError):
-                    meta = {}
-                if not (isinstance(meta, dict) and meta.get("zeit_v")):
+                    meta = None
+                if isinstance(meta, dict):
+                    alt = not meta.get("zeit_v")             # Aufnahme-Fassung entscheidet, unabhaengig von der Version
+                else:
+                    alt = ver <= GARMIN_ACHSE_BIS            # keine meta: wie bisher nach Version
+                if alt:
                     wert = GARMIN_ACHSE_VERSATZ_MS
     except Exception:  # noqa: BLE001 - im Zweifel unveraendert
         wert = 0

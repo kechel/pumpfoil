@@ -1,4 +1,4 @@
-"""Garmin-Accel-Achse: Bestand 1.0.71-1.0.105 wird fuer die Analyse um −1450 ms verschoben (timebase.py), alles andere nie."""
+"""Garmin-Accel-Achse: Aufnahmen ohne meta zeit_v (ab 1.0.71) werden fuer die Analyse um −1450 ms verschoben (timebase.py), alles andere nie."""
 import json
 from types import SimpleNamespace
 
@@ -21,7 +21,7 @@ def test_versatz_nur_fuer_garmin_bestand(monkeypatch, tmp_path):
     _mit_geraet(monkeypatch)
     assert T.garmin_achse_versatz_ms(_s("1.0.71")) == -1450
     assert T.garmin_achse_versatz_ms(_s("1.0.105")) == -1450
-    assert T.garmin_achse_versatz_ms(_s("1.0.106")) == 0          # Uhr-Fix
+    assert T.garmin_achse_versatz_ms(_s("1.0.106")) == 0          # Uhr-Fix (ohne meta: nach Version)
     assert T.garmin_achse_versatz_ms(_s("1.0.70")) == 0           # vor t0-Sidecars
     assert T.garmin_achse_versatz_ms(_s(None)) == 0
     assert T.garmin_achse_versatz_ms(_s("1.0.90", uuid="garmin-1")) == 0   # FIT-Import
@@ -30,6 +30,12 @@ def test_versatz_nur_fuer_garmin_bestand(monkeypatch, tmp_path):
     (tmp_path / "neu").mkdir()
     (tmp_path / "neu" / "meta.json").write_text(json.dumps({"zeit_v": 2}))
     assert T.garmin_achse_versatz_ms(_s("1.0.90", uuid="neu")) == 0
+    assert T.garmin_achse_versatz_ms(_s("1.0.107", uuid="neu")) == 0
+    # vor dem Update aufgenommen, danach hochgeladen: neue app_version, meta ohne zeit_v -> alte Achse
+    (tmp_path / "alt").mkdir()
+    (tmp_path / "alt" / "meta.json").write_text(json.dumps({"accel_hz": 25}))
+    assert T.garmin_achse_versatz_ms(_s("1.0.106", uuid="alt")) == -1450
+    assert T.garmin_achse_versatz_ms(_s("1.0.70", uuid="alt")) == 0      # vor t0-Sidecars bleibt ohne
 
 
 def test_kein_versatz_fr55_und_andere_plattformen(monkeypatch, tmp_path):
