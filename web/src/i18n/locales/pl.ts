@@ -3440,6 +3440,8 @@ const pl: Record<string, string> = {
   "tempo.compareOther": "Wszyscy riderzy na innym foilu …",
   "tempo.searchFoil": "Szukaj foila (marka, model, rozmiar)",
   "tempo.searchOther": "Szukaj innego foila",
+  "tempo.addCompare": "Dodaj porównanie",
+  "tempo.removeCompare": "Usuń porównanie",
   "tempo.star": "Oznacz — pokaż w menu porównania",
   "tempo.unstar": "Usuń oznaczenie",
   "tempo.noFoilMatch": "Nie znaleziono foila z wystarczającą liczbą riderów.",

@@ -3536,6 +3536,8 @@ const de: Record<string, string> = {
   "tempo.compareOther": "Alle Fahrer auf einem anderen Foil …",
   "tempo.searchFoil": "Foil suchen (Marke, Modell, Größe)",
   "tempo.searchOther": "Anderes Foil suchen",
+  "tempo.addCompare": "Vergleich hinzufügen",
+  "tempo.removeCompare": "Vergleich entfernen",
   "tempo.star": "Markieren — im Vergleichsmenü zeigen",
   "tempo.unstar": "Markierung entfernen",
   "tempo.noFoilMatch": "Kein Foil mit genug Fahrern gefunden.",

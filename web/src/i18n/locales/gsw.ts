@@ -3237,6 +3237,8 @@ const gsw: Record<string, string> = {
   "tempo.compareOther": "Alli Fahrer uf eme andere Foil …",
   "tempo.searchFoil": "Foil sueche (Marke, Modell, Grössi)",
   "tempo.searchOther": "Anders Foil sueche",
+  "tempo.addCompare": "Vergliich derzuetue",
+  "tempo.removeCompare": "Vergliich wägnä",
   "tempo.star": "Markiere — im Vergliichsmenü zeige",
   "tempo.unstar": "Markierig ewägneh",
   "tempo.noFoilMatch": "Kei Foil mit gnueg Fahrer gfunde.",

@@ -3341,6 +3341,8 @@ const es: Record<string, string> = {
   "tempo.compareOther": "Todos los riders en otro foil …",
   "tempo.searchFoil": "Buscar foil (marca, modelo, tamaño)",
   "tempo.searchOther": "Buscar otro foil",
+  "tempo.addCompare": "Añadir comparación",
+  "tempo.removeCompare": "Quitar comparación",
   "tempo.star": "Marcar — mostrar en el menú de comparación",
   "tempo.unstar": "Quitar marca",
   "tempo.noFoilMatch": "No se encontró ningún foil con suficientes riders.",

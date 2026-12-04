@@ -3432,6 +3432,8 @@ const nb: Record<string, string> = {
   "tempo.compareOther": "Alle ryttere på en annen foil …",
   "tempo.searchFoil": "Søk foil (merke, modell, størrelse)",
   "tempo.searchOther": "Søk annen foil",
+  "tempo.addCompare": "Legg til sammenligning",
+  "tempo.removeCompare": "Fjern sammenligning",
   "tempo.star": "Merk — vis i sammenligningsmenyen",
   "tempo.unstar": "Fjern merking",
   "tempo.noFoilMatch": "Fant ingen foil med nok ryttere.",

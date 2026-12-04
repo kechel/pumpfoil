@@ -3461,6 +3461,8 @@ const ru: Record<string, string> = {
   "tempo.compareOther": "Все райдеры на другом фойле …",
   "tempo.searchFoil": "Поиск фойла (марка, модель, размер)",
   "tempo.searchOther": "Найти другой фойл",
+  "tempo.addCompare": "Добавить сравнение",
+  "tempo.removeCompare": "Убрать сравнение",
   "tempo.star": "Отметить — показывать в меню сравнения",
   "tempo.unstar": "Снять отметку",
   "tempo.noFoilMatch": "Фойл с достаточным числом райдеров не найден.",

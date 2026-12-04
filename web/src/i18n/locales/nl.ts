@@ -3515,6 +3515,8 @@ const nl: Record<string, string> = {
   "tempo.compareOther": "Alle riders op een ander foil …",
   "tempo.searchFoil": "Foil zoeken (merk, model, maat)",
   "tempo.searchOther": "Ander foil zoeken",
+  "tempo.addCompare": "Vergelijking toevoegen",
+  "tempo.removeCompare": "Vergelijking verwijderen",
   "tempo.star": "Markeren — tonen in het vergelijkmenu",
   "tempo.unstar": "Markering verwijderen",
   "tempo.noFoilMatch": "Geen foil met genoeg riders gevonden.",
