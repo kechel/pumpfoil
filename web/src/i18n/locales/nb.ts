@@ -3198,6 +3198,7 @@ const nb: Record<string, string> = {
   "perf.rangliste.probe": "Prøverunde siden {ab} – teller ikke, sesongen {jahr} starter 1. januar på null.",
   "perf.rangliste.leer": "Ingen poeng ennå.",
   "perf.rangliste.tage": "{n} dager",
+  "perf.rangliste.dabei": "Deltakerpoeng",
   "perf.saison.infoIntro": "Hver dag får du poeng for plasseringen din i de fire kategoriene – mot alle ryttere i verden den dagen. Poengene summeres over hele sesongen.",
   "perf.saison.platz": "Plass",
   "perf.saison.mitmachen": "Hver dag på vannet (minst én gjenkjent tur): +{n} poeng",

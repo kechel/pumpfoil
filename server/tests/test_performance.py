@@ -117,6 +117,8 @@ def test_saison_punkte(client):
     e = tab[ich]
     assert e["platzpunkte"] == 25 * 3          # 100 m, laengster Lauf, Zeit auf dem Foil (Minute fehlt in den Testdaten)
     assert e["tage"] == 2 and e["punkte"] == 75 + 2
+    # Punkteverteilung je Kategorie (04.12.2026): Summe = Platzpunkte, Mitmach-Punkte stehen nicht darin
+    assert e["kats"] == {"sprint_100m": 25, "run_distance": 25, "foil_time_day": 25}
     assert tab[andere[4]]["platzpunkte"] == 20 * 3 and tab[andere[0]]["platzpunkte"] == 9 * 3
     d = client.get("/api/community/performance?sport=pumpfoil", headers=kopf).json()
     s = d["saison"]
@@ -156,6 +158,7 @@ def test_saison_rangliste_top_ich_freunde():
     ids = [_nutzer(f"rl-{i}-{k}@t.de") for i in range(14)]
     ich, freund, fremd = ids[12], ids[13], ids[11]
     tab = {u: {"punkte": 1000 - i, "platzpunkte": 0, "tage": 1} for i, u in enumerate(ids[:11])}
+    tab[ids[0]] = {"punkte": 1000, "platzpunkte": 990, "tage": 10, "kats": {"run_distance": 990}}
     tab[ich] = {"punkte": 5, "platzpunkte": 0, "tage": 1}
     tab[freund] = {"punkte": 7, "platzpunkte": 0, "tage": 1}
     db = SessionLocal()
@@ -168,5 +171,6 @@ def test_saison_rangliste_top_ich_freunde():
         db.close()
     assert [z["user_id"] for z in r["top"]] == ids[:10]
     assert r["ich"]["rank"] == 13 and r["ich"]["punkte"] == 5
+    assert r["top"][0]["kats"] == {"run_distance": 990} and r["top"][1]["kats"] == {}
     assert [(z["user_id"], z["rank"]) for z in r["freunde"]] == [(freund, 12)]
     assert all(z["user_id"] != fremd for z in r["freunde"])      # Platz 11, kein Freund: nicht dabei

@@ -3227,6 +3227,7 @@ const ru: Record<string, string> = {
   "perf.rangliste.probe": "Пробный период с {ab} – не засчитывается, сезон {jahr} начинается 1 января с нуля.",
   "perf.rangliste.leer": "Пока нет очков.",
   "perf.rangliste.tage": "{n} дн.",
+  "perf.rangliste.dabei": "Очки за участие",
   "perf.saison.infoIntro": "Каждый день ты получаешь очки за место в четырёх категориях – среди всех райдеров мира в этот день. Очки суммируются за весь сезон.",
   "perf.saison.platz": "Место",
   "perf.saison.mitmachen": "Каждый день на воде (хотя бы один распознанный заезд): +{n} очко",

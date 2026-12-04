@@ -3414,6 +3414,7 @@ const de: Record<string, string> = {
   "perf.rangliste.probe": "Probelauf seit {ab} – zählt nicht, die Saison {jahr} startet am 1. Januar bei null.",
   "perf.rangliste.leer": "Noch keine Punkte.",
   "perf.rangliste.tage": "{n} Tage",
+  "perf.rangliste.dabei": "Mitmach-Punkte",
   "perf.saison.infoIntro": "Jeden Tag gibt es Punkte für deine Platzierung in den vier Kategorien – gegen alle Fahrer weltweit an diesem Tag. Die Punkte zählen über die ganze Saison zusammen.",
   "perf.saison.platz": "Platz",
   "perf.saison.mitmachen": "Jeder Tag auf dem Wasser (mindestens ein erkannter Lauf): +{n} Punkt",

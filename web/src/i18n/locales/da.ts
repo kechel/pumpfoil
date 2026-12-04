@@ -3285,6 +3285,7 @@ const da: Record<string, string> = {
   "perf.rangliste.probe": "Prøvekørsel siden {ab} – tæller ikke, sæsonen {jahr} starter 1. januar fra nul.",
   "perf.rangliste.leer": "Ingen point endnu.",
   "perf.rangliste.tage": "{n} dage",
+  "perf.rangliste.dabei": "Deltagerpoint",
   "perf.saison.infoIntro": "Hver dag optjener du point for din placering i de fire kategorier – mod alle ryttere i verden den dag. Point lægges sammen over hele sæsonen.",
   "perf.saison.platz": "Plads",
   "perf.saison.mitmachen": "Hver dag på vandet (mindst én genkendt tur): +{n} point",

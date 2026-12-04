@@ -3280,6 +3280,7 @@ const cs: Record<string, string> = {
   "perf.rangliste.probe": "Zkušební běh od {ab} – nepočítá se, sezóna {jahr} začíná 1. ledna od nuly.",
   "perf.rangliste.leer": "Zatím žádné body.",
   "perf.rangliste.tage": "{n} dní",
+  "perf.rangliste.dabei": "Body za účast",
   "perf.saison.infoIntro": "Každý den získáváš body za umístění ve čtyřech kategoriích – proti všem jezdcům na světě v ten den. Body se sčítají po celou sezónu.",
   "perf.saison.platz": "Místo",
   "perf.saison.mitmachen": "Každý den na vodě (alespoň jedna rozpoznaná jízda): +{n} bod",

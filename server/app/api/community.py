@@ -3951,7 +3951,8 @@ _SAISON_CACHE: dict = {}
 
 
 def _saison_tabelle(db: Session, sport: str, ab: str, bis: str) -> dict:
-    """{user_id: {"punkte", "platzpunkte", "tage"}} fuer alle Fahrer im Zeitraum [ab, bis] (ISO-Tage, 10 min gecacht)."""
+    """{user_id: {"punkte", "platzpunkte", "tage", "kats"}} fuer alle Fahrer im Zeitraum [ab, bis] (ISO-Tage, 10 min
+    gecacht). `kats` = Platzpunkte je Kategorie (Punkteverteilung in der Rangliste, Wunsch eines Fahrers 04.12.2026)."""
     k = (sport, ab, bis)
     hit = _SAISON_CACHE.get(k)
     if hit and time.time() - hit[0] < _PERF_TTL_S:
@@ -3965,15 +3966,16 @@ def _saison_tabelle(db: Session, sport: str, ab: str, bis: str) -> dict:
             for uid, v in werte.items():
                 platz = 1 + sum(1 for x in werte.values() if x > v)
                 if platz <= len(SAISON_PUNKTE):
-                    e = aus.setdefault(uid, {"punkte": 0, "platzpunkte": 0, "tage": 0})
+                    e = aus.setdefault(uid, {"punkte": 0, "platzpunkte": 0, "tage": 0, "kats": {}})
                     e["punkte"] += SAISON_PUNKTE[platz - 1]
                     e["platzpunkte"] += SAISON_PUNKTE[platz - 1]
+                    e["kats"][kat] = e["kats"].get(kat, 0) + SAISON_PUNKTE[platz - 1]
     tag = func.date(func.timezone("UTC", S.started_at))
     for uid, d in (_community(db.query(S.user_id, tag), None, False, sport)
                    .filter(AR.num_runs > 0, S.started_at >= datetime.fromisoformat(ab).replace(tzinfo=timezone.utc),
                            S.started_at < datetime.fromisoformat(bis).replace(tzinfo=timezone.utc) + timedelta(days=1))
                    .distinct().all()):
-        e = aus.setdefault(uid, {"punkte": 0, "platzpunkte": 0, "tage": 0})
+        e = aus.setdefault(uid, {"punkte": 0, "platzpunkte": 0, "tage": 0, "kats": {}})
         e["punkte"] += 1                       # Mitmach-Punkt: einmal je Tag auf dem Wasser
         e["tage"] += 1
     _SAISON_CACHE[k] = (time.time(), aus)
@@ -4019,7 +4021,7 @@ def _saison_rangliste(db: Session, tab: dict, uid: int) -> dict:
         e = aktiv[u]
         n, av = info.get(u, (None, None))
         return {"user_id": u, "name": n or "—", "avatar_url": av, "land": laender.get(u), "punkte": e["punkte"],
-                "platzpunkte": e["platzpunkte"], "tage": e["tage"],
+                "platzpunkte": e["platzpunkte"], "tage": e["tage"], "kats": dict(e.get("kats") or {}),
                 "rank": 1 + sum(1 for x in aktiv.values() if x["punkte"] > e["punkte"])}
     alle = sorted((u for u in aktiv if u in info),
                   key=lambda u: (-aktiv[u]["punkte"], -aktiv[u]["platzpunkte"], (info[u][0] or "").casefold()))

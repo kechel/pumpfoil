@@ -3118,6 +3118,7 @@ const gsw: Record<string, string> = {
   "perf.rangliste.probe": "Probelauf sit {ab} – zellt nöd, d Saison {jahr} startet am 1. Januar bi null.",
   "perf.rangliste.leer": "No kei Pünkt.",
   "perf.rangliste.tage": "{n} Täg",
+  "perf.rangliste.dabei": "Mitmach-Pünkt",
   "perf.saison.infoIntro": "Jede Tag gits Pünkt für dini Platzierig i de vier Kategorie – gäge alli Fahrer wältwiit a dem Tag. D Pünkt zelled über di ganz Saison zäme.",
   "perf.saison.platz": "Platz",
   "perf.saison.mitmachen": "Jede Tag uf em Wasser (mindeschtens en erkannte Lauf): +{n} Punkt",

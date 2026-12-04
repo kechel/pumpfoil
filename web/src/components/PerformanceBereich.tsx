@@ -229,13 +229,50 @@ function SaisonKarte({ s, onWahl }: { s: Saison; onWahl?: () => void }) {
 
 /** Saison-Rangliste (entschieden 18.11.2026, Wunsch eines Fahrers 04.12.2026): Top 10 nach Punkten, darunter die eigene
  *  Zeile und die der Freunde mit echtem Rang (Idee Jan) — wie die Bestenlisten. Vor dem ersten Start ein Probelauf. */
+/** Punkteverteilung unter jeder Ranglisten-Zeile (Skizze eines Fahrers 04.12.2026): Anteil der Punkte je Kategorie,
+ *  dazu grau die Mitmach-Punkte. Feste Reihenfolge und Farbe je Kategorie, damit Zeilen vergleichbar bleiben. */
+const VERTEILUNG: { k: string; farbe: string }[] = [
+  { k: "run_distance", farbe: "bg-amber-400" }, { k: "foil_time_day", farbe: "bg-emerald-400" },
+  { k: "sprint_60s", farbe: "bg-sky-400" }, { k: "sprint_100m", farbe: "bg-violet-400" },
+];
+
+function Verteilung({ z }: { z: SaisonZeile }) {
+  const t = useT();
+  if (!z.kats || z.punkte <= 0) return null;
+  const teile = [...VERTEILUNG.map((v) => ({ ...v, p: z.kats![v.k] ?? 0, name: t(`perf.kat.${v.k}`) })),
+    { k: "dabei", farbe: "bg-slate-500", p: z.punkte - z.platzpunkte, name: t("perf.rangliste.dabei") }].filter((x) => x.p > 0);
+  return (
+    <div className="flex h-3.5 w-full gap-0.5 overflow-hidden rounded" role="img"
+      aria-label={teile.map((x) => `${x.name} ${Math.round((100 * x.p) / z.punkte)} %`).join(", ")}>
+      {teile.map((x) => {
+        const pz = Math.round((100 * x.p) / z.punkte);
+        return <div key={x.k} className={`${x.farbe} flex min-w-[3px] items-center justify-center text-[9px] font-semibold leading-none text-slate-950`}
+          style={{ flexGrow: x.p, flexBasis: 0 }} title={`${x.name}: ${x.p} ${t("perf.saison.punkte")} (${pz} %)`}>{pz >= 12 ? `${pz}%` : ""}</div>;
+      })}
+    </div>
+  );
+}
+
+function VerteilungLegende() {
+  const t = useT();
+  return (
+    <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-slate-400">
+      {VERTEILUNG.map((v) => <span key={v.k} className="flex items-center gap-1"><span className={`inline-block h-2.5 w-2.5 rounded-sm ${v.farbe}`} />
+        <KatIcon k={v.k as Kat} className="h-3.5 w-3.5" />{t(`perf.kat.${v.k}`)}</span>)}
+      <span className="flex items-center gap-1"><span className="inline-block h-2.5 w-2.5 rounded-sm bg-slate-500" />{t("perf.rangliste.dabei")}</span>
+    </div>
+  );
+}
+
 function SaisonRangliste({ s }: { s: Saison }) {
   const t = useT();
   const r = s.rangliste!;
+  const mitVerteilung = [...r.top, ...(r.ich ? [r.ich] : []), ...r.freunde].some((z) => z.kats);
   const unten = [...(r.ich ? [{ z: r.ich, ich: true }] : []), ...r.freunde.map((z) => ({ z, ich: false }))]
     .sort((a, b) => a.z.rank - b.z.rank || Number(b.ich) - Number(a.ich));
   const zeile = (z: SaisonZeile, ich = false) => (
-    <div key={ich ? "ich" : z.user_id} className={`flex items-center gap-2 rounded-lg bg-slate-900 px-2.5 py-1.5 ${ich ? "ring-1 ring-cyan-400/60" : ""}`}>
+    <div key={ich ? "ich" : z.user_id} className={`rounded-lg bg-slate-900 px-2.5 py-1.5 ${ich ? "ring-1 ring-cyan-400/60" : ""}`}>
+     <div className="flex items-center gap-2">
       <span className="min-w-4 shrink-0 text-center text-xs font-bold tabular-nums text-slate-400">{z.rank}</span>
       <Avatar name={z.name} url={z.avatar_url} userId={z.user_id} size={30} />
       <Flagge land={z.land} />
@@ -243,6 +280,8 @@ function SaisonRangliste({ s }: { s: Saison }) {
       <span className="hidden shrink-0 text-xs tabular-nums text-slate-400 sm:inline">{t("perf.rangliste.tage", { n: String(z.tage) })}</span>
       <span className="shrink-0 text-sm font-semibold tabular-nums text-slate-100">{z.punkte}</span>
       <span className="shrink-0 text-[10px] uppercase text-slate-400">{t("perf.saison.punkte")}</span>
+     </div>
+     {mitVerteilung && <div className="mt-1 pl-6"><Verteilung z={z} /></div>}
     </div>
   );
   return (
@@ -261,6 +300,7 @@ function SaisonRangliste({ s }: { s: Saison }) {
             <div className="text-center text-xs leading-none text-slate-400" aria-hidden>⋮</div>
             {unten.map((u) => zeile(u.z, u.ich))}
           </>}
+          {mitVerteilung && <VerteilungLegende />}
         </div>
       )}
     </Card>

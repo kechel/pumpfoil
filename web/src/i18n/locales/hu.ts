@@ -3285,6 +3285,7 @@ const hu: Record<string, string> = {
   "perf.rangliste.probe": "Próbaidőszak {ab} óta – nem számít, a {jahr}-es szezon január 1-jén indul nulláról.",
   "perf.rangliste.leer": "Még nincs pont.",
   "perf.rangliste.tage": "{n} nap",
+  "perf.rangliste.dabei": "Részvételi pontok",
   "perf.saison.infoIntro": "Minden nap pontokat szerzel a négy kategóriában elért helyezésedért – az adott napon az összes foilossal szemben világszerte. A pontok az egész szezonban összeadódnak.",
   "perf.saison.platz": "Hely",
   "perf.saison.mitmachen": "Minden vízen töltött nap (legalább egy felismert futam): +{n} pont",

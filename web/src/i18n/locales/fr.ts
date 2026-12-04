@@ -3108,6 +3108,7 @@ const fr: Record<string, string> = {
   "perf.rangliste.probe": "Essai depuis le {ab} – ne compte pas, la saison {jahr} commence le 1er janvier à zéro.",
   "perf.rangliste.leer": "Pas encore de points.",
   "perf.rangliste.tage": "{n} jours",
+  "perf.rangliste.dabei": "Points de participation",
   "perf.saison.infoIntro": "Chaque jour, tu gagnes des points selon ton classement dans les quatre catégories – face à tous les riders du monde ce jour-là. Les points s'additionnent sur toute la saison.",
   "perf.saison.platz": "Place",
   "perf.saison.mitmachen": "Chaque jour sur l'eau (au moins un run détecté) : +{n} point",

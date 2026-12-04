@@ -810,7 +810,8 @@ export interface CommunityPhoto {
 }
 
 export interface SaisonZeile { user_id: number; name: string; avatar_url?: string | null; land?: string | null; punkte: number;
-  platzpunkte: number; tage: number; rank: number }
+  platzpunkte: number; tage: number; rank: number;
+  kats?: Record<string, number> }   // Platzpunkte je Kategorie (04.12.2026, aeltere Server ohne)
 
 export interface LeaderRow {
   user_id?: number | null;   // fuer den Online-Punkt am Profilbild (Server additiv seit 01.10.2026)
