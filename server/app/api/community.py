@@ -4011,8 +4011,9 @@ def _saison_rangliste(db: Session, tab: dict, uid: int) -> dict:
     aktiv = {u: e for u, e in tab.items() if e["punkte"] > 0}
     if not aktiv:
         return {"top": [], "ich": None, "freunde": []}
-    info = {i: (n, av) for i, n, av in db.query(U.id, NAME, U.avatar_url).filter(U.id.in_(list(aktiv)))}
-    laender = _laender(db, set(aktiv))
+    ints = [u for u in aktiv if isinstance(u, int)]       # nur Konten dieses Servers haben eine Zeile in users
+    info = {i: (n, av) for i, n, av in db.query(U.id, NAME, U.avatar_url).filter(U.id.in_(ints or [-1]))}
+    laender = _laender(db, set(ints))
 
     def zeile(u: int) -> dict:
         e = aktiv[u]
