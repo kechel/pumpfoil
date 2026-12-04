@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { api, type SaisonZeile } from "../lib/api";
 import { useT } from "../i18n";
 import { Avatar, Card, InfoDialog, InfoKnopf, Spinner } from "./ui";
@@ -74,6 +74,16 @@ export function PerformanceBereich() {
   const [zeitraum, setZeitraum] = useState<Zeitraum>("25");
   const [daten, setDaten] = useState<Awaited<ReturnType<typeof api.performance>> | null>(null);
   const [fehler, setFehler] = useState<string | null>(null);
+  // Saison-Rangliste als eigene Ansicht (Jan 04.12.2026: „als eigene ansicht … oeffnen wenn man auf die Season-Kachel
+  // klickt") — in der Adresse (?perf=saison), damit „zurueck" im Browser wieder zur Performance fuehrt
+  const [suche, setSuche] = useSearchParams();
+  const saisonAnsicht = suche.get("perf") === "saison";
+  const saisonZeigen = (an: boolean) => {
+    const n = new URLSearchParams(suche);
+    if (an) n.set("perf", "saison"); else n.delete("perf");
+    setSuche(n, { replace: !an });
+    if (an) window.scrollTo({ top: 0 });
+  };
 
   useEffect(() => {
     let aus = false;
@@ -131,12 +141,18 @@ export function PerformanceBereich() {
 
 
 
-        {fehler ? <Card className="p-4 text-sm text-red-700 dark:text-red-400">{fehler}</Card> : !daten ? <Spinner /> : alle.length === 0 ? (
+        {fehler ? <Card className="p-4 text-sm text-red-700 dark:text-red-400">{fehler}</Card> : !daten ? <Spinner /> : saisonAnsicht && daten.saison ? (
+          <>
+            <button type="button" onClick={() => saisonZeigen(false)} className="text-sm text-brand-700 hover:underline dark:text-brand-300">
+              {t("common.back")}</button>
+            <SaisonRangliste s={daten.saison} />
+          </>
+        ) : alle.length === 0 ? (
           <Card className="p-6 text-center text-slate-300">{t("perf.leer")}</Card>
         ) : (
           <>
             <UebersichtTab je={je} alle={alle} tage={tage} saison={daten?.saison}
-              onSaison={daten?.saison?.gestartet ? () => setZeitraum(`s${daten.saison!.jahr}`) : undefined} />
+              onSaison={daten?.saison?.rangliste ? () => saisonZeigen(true) : undefined} />
             <VerlaufTab je={je} alle={alle} tage={tage} regel={daten?.saison?.regel} />
             <p className="text-xs text-slate-400">{t("perf.hinweis")}</p>
           </>
@@ -172,7 +188,8 @@ function SaisonKarte({ s, onWahl }: { s: Saison; onWahl?: () => void }) {
     <>
       {/* Sechste Kennzahl-Kachel (Jan 20.11.2026: „mach die gesamtpunkte doch in die zeile drunter"): Pokal links,
           Punkte mittig, „Season 2027" als Label; Status (startet am …, Rang) und Regeln im (i)-Fenster. */}
-      {/* Klick auf die Kachel waehlt die Saison als Zeitraum (ab Saisonbeginn), das (i) zeigt die Regeln */}
+      {/* Klick auf die Kachel oeffnet die Saison-Rangliste (eigene Ansicht, 04.12.2026; die Saison als Zeitraum steht in
+          der Zeitraum-Auswahl), das (i) zeigt die Regeln */}
       <div className={`relative rounded-xl border border-brand-500/40 bg-brand-500/10 px-2.5 py-2 ${onWahl ? "cursor-pointer hover:bg-brand-500/20" : ""}`}
         onClick={onWahl} role={onWahl ? "button" : undefined}>
         <span onClick={(e) => e.stopPropagation()}><InfoKnopf label={t("perf.saisonTitel")} onClick={() => setOffen(true)} /></span>
@@ -232,6 +249,9 @@ function SaisonRangliste({ s }: { s: Saison }) {
     <Card className="p-3">
       <div className="mb-2 flex items-center gap-2 font-semibold text-slate-100"><SeasonCupIcon className="h-5 w-5 shrink-0 text-brand-700 dark:text-brand-400" />
         {t("perf.rangliste.titel")}{!s.gestartet && ` ${s.jahr}`}</div>
+      {s.gestartet && <p className="mb-2 text-sm text-slate-300">{s.rang
+        ? t("perf.saison.rang", { rang: String(s.rang), fahrer: String(s.fahrer), tage: String(s.tage) })
+        : t("perf.saison.nochKeine")}</p>}
       {r.probe_ab && <p className="mb-2 rounded-lg bg-amber-300/40 px-3 py-1.5 text-xs text-amber-900 dark:bg-amber-400/15 dark:text-amber-200">
         {t("perf.rangliste.probe", { ab: new Date(r.probe_ab).toLocaleDateString(), jahr: String(s.jahr) })}</p>}
       {r.top.length === 0 ? <p className="text-sm text-slate-400">{t("perf.rangliste.leer")}</p> : (
@@ -279,7 +299,6 @@ function UebersichtTab({ je, alle, tage, saison, onSaison }: { je: Record<Kat, Z
         {saison && <SaisonKarte s={saison} onWahl={onSaison} />}
       </div>
 
-      {saison?.rangliste && <SaisonRangliste s={saison} />}
 
       {/* Kategorie-Tabelle: Ø Platz immer mit Ø Feld, sonst sagt die Zahl nichts */}
       <Card className="overflow-x-auto p-3">
