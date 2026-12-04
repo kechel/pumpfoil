@@ -145,3 +145,28 @@ def test_heute_ist_vorlaeufig(client):
     assert z[jetzt.date().isoformat()].get("vorlaeufig") is True
     assert "vorlaeufig" not in z[(jetzt - timedelta(days=1)).date().isoformat()]
     assert d["aktualisierung_min"] == 10
+
+
+def test_saison_rangliste_top_ich_freunde():
+    """Saison-Rangliste (04.12.2026): Top 10 nach Punkten, darunter die eigene Zeile und Freunde mit echtem Rang."""
+    from app import models
+    from app.api import community
+    from app.db import SessionLocal
+    k = secrets.token_hex(3)
+    ids = [_nutzer(f"rl-{i}-{k}@t.de") for i in range(14)]
+    ich, freund, fremd = ids[12], ids[13], ids[11]
+    tab = {u: {"punkte": 1000 - i, "platzpunkte": 0, "tage": 1} for i, u in enumerate(ids[:11])}
+    tab[ich] = {"punkte": 5, "platzpunkte": 0, "tage": 1}
+    tab[freund] = {"punkte": 7, "platzpunkte": 0, "tage": 1}
+    db = SessionLocal()
+    try:
+        a, b = sorted((ich, freund))
+        db.add(models.Friendship(user_lo=a, user_hi=b, status="accepted", requester_id=ich))
+        db.commit()
+        r = community._saison_rangliste(db, tab, ich)
+    finally:
+        db.close()
+    assert [z["user_id"] for z in r["top"]] == ids[:10]
+    assert r["ich"]["rank"] == 13 and r["ich"]["punkte"] == 5
+    assert [(z["user_id"], z["rank"]) for z in r["freunde"]] == [(freund, 12)]
+    assert all(z["user_id"] != fremd for z in r["freunde"])      # Platz 11, kein Freund: nicht dabei

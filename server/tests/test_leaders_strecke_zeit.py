@@ -198,3 +198,30 @@ def test_gleichstand_feste_reihenfolge():
     z = [{"name": "bert", "d": 5, "_tag": "2026-11-20"}, {"name": "Anna", "d": 5, "_tag": "2026-11-20"},
          {"name": "Zoe", "d": 5, "_tag": "2026-11-18"}, {"name": "Max", "d": 7, "_tag": "2026-11-21"}]
     assert [x["name"] for x in sorted(z, key=lambda y: rang_schluessel(y, "d"))] == ["Max", "Zoe", "Anna", "bert"]
+
+
+def test_freunde_unter_den_top_10(client):
+    """04.12.2026: Freunde, die nicht unter den ersten 10 stehen, kommen mit echtem Rang in `freunde` (nicht Fremde)."""
+    kopf, uid = _konto(client)
+    _kf, freund = _konto(client)
+    _kx, fremd = _konto(client)
+    _gps_session(freund, 2.0, 2.0)              # klein: meist unter Platz 10
+    _gps_session(fremd, 1.0, 1.0)
+    db = SessionLocal()
+    try:
+        a, b = sorted((uid, freund))
+        db.add(models.Friendship(user_lo=a, user_hi=b, status="accepted", requester_id=uid))
+        db.commit()
+    finally:
+        db.close()
+    d = client.get("/api/community/leaders?period=all&accel_only=false&sport=pumpfoil", headers=kopf).json()
+    fz = d["freunde"]["distance"]
+    oben = [x["user_id"] for x in d["distance"]]
+    assert fremd not in [x["user_id"] for x in fz]
+    if freund in oben:                           # kleine Test-DB: dann steht er schon in den ersten 10
+        assert fz == []
+    else:
+        assert [x["user_id"] for x in fz] == [freund] and fz[0]["rank"] >= 11
+    # Ansicht „nur Freunde": dort stehen sie oben, `freunde` bleibt leer
+    d2 = client.get("/api/community/leaders?period=all&accel_only=false&sport=pumpfoil&friends=1", headers=kopf).json()
+    assert d2["freunde"]["distance"] == []

@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link, useNavigate } from "react-router-dom";
-import { api } from "../lib/api";
+import { api, type SaisonZeile } from "../lib/api";
 import { useT } from "../i18n";
-import { Card, InfoDialog, InfoKnopf, Spinner } from "./ui";
+import { Avatar, Card, InfoDialog, InfoKnopf, Spinner } from "./ui";
+import { Flagge } from "./Flagge";
 import { sportLabel, standardSportart } from "../lib/sportClass";
 import { BeatIcon, CalendarCheckIcon, DailyAverageIcon, PlaceLineIcon, PlacingGridIcon, FoilTimeIcon, LongestRunIcon, MedalIcon, PodiumIcon, SeasonCupIcon, Sprint100Icon, SprintMinuteIcon, TrophyIcon } from "./Icons";
 
@@ -209,6 +210,43 @@ function SaisonKarte({ s, onWahl }: { s: Saison; onWahl?: () => void }) {
   );
 }
 
+/** Saison-Rangliste (entschieden 18.11.2026, Wunsch eines Fahrers 04.12.2026): Top 10 nach Punkten, darunter die eigene
+ *  Zeile und die der Freunde mit echtem Rang (Idee Jan) — wie die Bestenlisten. Vor dem ersten Start ein Probelauf. */
+function SaisonRangliste({ s }: { s: Saison }) {
+  const t = useT();
+  const r = s.rangliste!;
+  const unten = [...(r.ich ? [{ z: r.ich, ich: true }] : []), ...r.freunde.map((z) => ({ z, ich: false }))]
+    .sort((a, b) => a.z.rank - b.z.rank || Number(b.ich) - Number(a.ich));
+  const zeile = (z: SaisonZeile, ich = false) => (
+    <div key={ich ? "ich" : z.user_id} className={`flex items-center gap-2 rounded-lg bg-slate-900 px-2.5 py-1.5 ${ich ? "ring-1 ring-cyan-400/60" : ""}`}>
+      <span className="min-w-4 shrink-0 text-center text-xs font-bold tabular-nums text-slate-400">{z.rank}</span>
+      <Avatar name={z.name} url={z.avatar_url} userId={z.user_id} size={30} />
+      <Flagge land={z.land} />
+      <Link to={`/foiler/${z.user_id}`} className="pf-name min-w-0 flex-1 truncate text-sm text-slate-200 hover:underline">{z.name}</Link>
+      <span className="hidden shrink-0 text-xs tabular-nums text-slate-400 sm:inline">{t("perf.rangliste.tage", { n: String(z.tage) })}</span>
+      <span className="shrink-0 text-sm font-semibold tabular-nums text-slate-100">{z.punkte}</span>
+      <span className="shrink-0 text-[10px] uppercase text-slate-400">{t("perf.saison.punkte")}</span>
+    </div>
+  );
+  return (
+    <Card className="p-3">
+      <div className="mb-2 flex items-center gap-2 font-semibold text-slate-100"><SeasonCupIcon className="h-5 w-5 shrink-0 text-brand-700 dark:text-brand-400" />
+        {t("perf.rangliste.titel")}{!s.gestartet && ` ${s.jahr}`}</div>
+      {r.probe_ab && <p className="mb-2 rounded-lg bg-amber-300/40 px-3 py-1.5 text-xs text-amber-900 dark:bg-amber-400/15 dark:text-amber-200">
+        {t("perf.rangliste.probe", { ab: new Date(r.probe_ab).toLocaleDateString(), jahr: String(s.jahr) })}</p>}
+      {r.top.length === 0 ? <p className="text-sm text-slate-400">{t("perf.rangliste.leer")}</p> : (
+        <div className="space-y-1.5">
+          {r.top.map((z) => zeile(z, z.user_id === r.ich?.user_id))}
+          {unten.length > 0 && <>
+            <div className="text-center text-xs leading-none text-slate-400" aria-hidden>⋮</div>
+            {unten.map((u) => zeile(u.z, u.ich))}
+          </>}
+        </div>
+      )}
+    </Card>
+  );
+}
+
 function UebersichtTab({ je, alle, tage, saison, onSaison }: { je: Record<Kat, Zeile[]>; alle: Zeile[]; tage: string[]; saison?: Saison | null;
   onSaison?: () => void }) {
   const t = useT();
@@ -240,6 +278,8 @@ function UebersichtTab({ je, alle, tage, saison, onSaison }: { je: Record<Kat, Z
         ))}
         {saison && <SaisonKarte s={saison} onWahl={onSaison} />}
       </div>
+
+      {saison?.rangliste && <SaisonRangliste s={saison} />}
 
       {/* Kategorie-Tabelle: Ø Platz immer mit Ø Feld, sonst sagt die Zahl nichts */}
       <Card className="overflow-x-auto p-3">

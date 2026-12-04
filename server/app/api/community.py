@@ -1685,6 +1685,9 @@ def rang_schluessel(x: dict, key: str) -> tuple:
     return (-(x.get(key) or 0), x.get("_tag") or "9999", (x.get("name") or "").casefold())
 
 
+FREUNDE_MAX = 10      # Freunde unter Platz 10 je Liste (04.12.2026)
+
+
 @router.get("/leaders")
 def leaders(period: str = "all", accel_only: bool = True, sport: str = "pumpfoil", foil_band: str = "all",
             spot: str | None = Query(None),
@@ -1773,11 +1776,24 @@ def leaders(period: str = "all", accel_only: bool = True, sport: str = "pumpfoil
         zeile = {**ich, "rank": max(11, 1 + sum(1 for x in flat if x[key] > ich[key]))}
         me[name] = mit_session([zeile], col)[0] if col is not None else zeile
     out["me"] = me
+    # Freunde unter Platz 10 (Idee Jan, 04.12.2026): wie die eigene Zeile, mit echtem Rang — man sieht die, mit denen man
+    # sich vergleicht, ohne dass lange Listen aller Fahrer herausgehen. Hoechstens FREUNDE_MAX je Liste (die besten).
+    # Eigener Schluessel (aeltere Apps lesen die Listen unveraendert); in der Ansicht „Freunde" leer (dort stehen sie oben).
+    freunde: dict = {}
+    fids = set() if (nur_freunde() or not _user.id) else (freund_ids(db, _user.id) - {_user.id})
+    for name, (key, col) in listen.items():
+        oben = {x["user_id"] for x in out[name]}
+        kand = sorted((x for x in flat if x["user_id"] in fids and x["user_id"] not in oben and x[key] > 0),
+                      key=lambda y: rang_schluessel(y, key))[:FREUNDE_MAX]
+        zeilen = [{**x, "rank": max(11, 1 + sum(1 for y in flat if y[key] > x[key]))} for x in kand]
+        freunde[name] = mit_session(zeilen, col) if (col is not None and zeilen) else zeilen
+    out["freunde"] = freunde
     # Flagge je Eintrag (Nationalitaet im Profil, Jan 02.11.2026) — nur wer sie selbst eingestellt hat.
     uids = {x["user_id"] for liste in out.values() if isinstance(liste, list) for x in liste}
     uids |= {x["user_id"] for x in me.values() if x}
+    uids |= {x["user_id"] for zs in freunde.values() for x in zs}
     laender = _laender(db, uids)
-    for liste in list(out.values()) + [list(me.values())]:
+    for liste in list(out.values()) + [list(me.values())] + list(freunde.values()):
         if isinstance(liste, list):
             for x in liste:
                 if x:
@@ -1790,10 +1806,10 @@ def leaders(period: str = "all", accel_only: bool = True, sport: str = "pumpfoil
             nq = nq.filter(_spot_cond(spot, db))
         # Bestenlisten mit bestem Einzellauf: die Sportart DIESER Session; Summen: alle gefahrenen.
         for name in listen:
-            mix_abzeichen(db, sport, out[name] + ([me[name]] if me.get(name) else []), nq)
+            mix_abzeichen(db, sport, out[name] + ([me[name]] if me.get(name) else []) + freunde.get(name, []), nq)
     out["quellen"] = quellen(db, user_ids=uids, viewer_id=_user.id, accel_only=accel_only, sport=sport,
                              cut=cut, spot=spot, foil_band=foil_band)
-    for liste in list(out.values()) + [list(me.values())]:    # Gleichstand-Schluessel nur intern
+    for liste in list(out.values()) + [list(me.values())] + list(freunde.values()):    # Gleichstand-Schluessel nur intern
         if isinstance(liste, list):
             for x in liste:
                 if isinstance(x, dict):
@@ -3971,6 +3987,12 @@ def _saison(db: Session, sport: str, uid: int, jahr: int = SAISON_JAHR) -> dict:
            "rang": None, "fahrer": 0, "regel": {"platz": list(SAISON_PUNKTE), "mitmachen": 1, "min_feld": PERF_MIN_FELD,
                                                  "kategorien": list(SAISON_KATS), "max_tag": 4 * SAISON_PUNKTE[0] + 1}}
     if not out["gestartet"]:
+        # Probelauf vor dem ersten Saisonstart (04.12.2026): dieselbe Rangliste ueber die Tage seit Beginn der
+        # Performance-Daten — wie die Tagespunkte „nur zur Orientierung", zaehlt nicht.
+        if jahr == SAISON_JAHR:
+            p_ab = PERF_AB.date().isoformat()
+            out["rangliste"] = _saison_rangliste(db, _saison_tabelle(db, sport, p_ab, heute), uid)
+            out["rangliste"]["probe_ab"] = p_ab
         return out
     tab = _saison_tabelle(db, sport, ab, bis)
     mein = tab.get(uid) or {"punkte": 0, "platzpunkte": 0, "tage": 0}
@@ -3978,7 +4000,34 @@ def _saison(db: Session, sport: str, uid: int, jahr: int = SAISON_JAHR) -> dict:
     out["fahrer"] = sum(1 for e in tab.values() if e["punkte"] > 0)
     if mein["punkte"] > 0:
         out["rang"] = 1 + sum(1 for e in tab.values() if e["punkte"] > mein["punkte"])
+    out["rangliste"] = _saison_rangliste(db, tab, uid)
     return out
+
+
+def _saison_rangliste(db: Session, tab: dict, uid: int) -> dict:
+    """Saison-Rangliste (entschieden 18.11.2026, Wunsch eines Fahrers im Chat 04.12.2026): die ersten 10 nach Punkten,
+    darunter die eigene Zeile und die der Freunde (Idee Jan 04.12.2026) mit echtem Rang — wie die Bestenlisten.
+    Gleichstand: gleicher Rang; Reihenfolge dann mehr Platzpunkte, dann Name."""
+    aktiv = {u: e for u, e in tab.items() if e["punkte"] > 0}
+    if not aktiv:
+        return {"top": [], "ich": None, "freunde": []}
+    info = {i: (n, av) for i, n, av in db.query(U.id, NAME, U.avatar_url).filter(U.id.in_(list(aktiv)))}
+    laender = _laender(db, set(aktiv))
+
+    def zeile(u: int) -> dict:
+        e = aktiv[u]
+        n, av = info.get(u, (None, None))
+        return {"user_id": u, "name": n or "—", "avatar_url": av, "land": laender.get(u), "punkte": e["punkte"],
+                "platzpunkte": e["platzpunkte"], "tage": e["tage"],
+                "rank": 1 + sum(1 for x in aktiv.values() if x["punkte"] > e["punkte"])}
+    alle = sorted((u for u in aktiv if u in info),
+                  key=lambda u: (-aktiv[u]["punkte"], -aktiv[u]["platzpunkte"], (info[u][0] or "").casefold()))
+    top = [zeile(u) for u in alle[:10]]
+    oben = {z["user_id"] for z in top}
+    ich = zeile(uid) if (uid in info and uid not in oben) else None
+    fids = freund_ids(db, uid) - {uid} - oben
+    freunde = [zeile(u) for u in alle if u in fids][:FREUNDE_MAX]
+    return {"top": top, "ich": ich, "freunde": freunde}
 
 
 @router.get("/performance")

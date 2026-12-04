@@ -322,7 +322,7 @@ const dauerText = (s: number) => {
 // On-Foil-Strecke und -Zeit (Jan, 01.11.2026): zaehlen auch GPS-only-Fahrten, die bei den Pumps nie auftauchen. Je
 // zweimal, die zweite Reihe des Rasters: weitester/laengster EINZELNER Lauf (Beschriftung wie bei den Rekorden) und
 // die Summe im Zeitraum. Einheit fest („km", „h" bzw. „min" — international lesbar).
-const LEADER_KINDS: { key: Exclude<keyof Leaders, "me" | "quellen">; labelKey: string; field: keyof LeaderRow; unitKey?: string;
+const LEADER_KINDS: { key: Exclude<keyof Leaders, "me" | "quellen" | "freunde">; labelKey: string; field: keyof LeaderRow; unitKey?: string;
                       unit?: (v: number) => string; fmt?: (v: number) => string }[] = [
   // Reihenfolge nach dem Vorschlag eines Team-Kapitaens (02.11.2026): zuerst die Laufdauer — weltweit DIE Kennzahl —,
   // dann die Summen, zuletzt der weiteste Lauf (fast dieselbe Reihung wie die Dauer). Bei Wind/Paddeln vorne die ganze Fahrt.
@@ -340,8 +340,8 @@ const LEADER_KINDS: { key: Exclude<keyof Leaders, "me" | "quellen">; labelKey: s
   { key: "sprint_60s", labelKey: "team.k.sprint_60s", field: "sprint_60s_mps", unit: () => "", fmt: (v) => kennzahl("sprint_60s").fmt(v) },
 ];
 
-function LeaderList({ rows, field, unit, fmt, me, sprint }: { rows: LeaderRow[]; field: keyof LeaderRow; unit: string | ((v: number) => string);
-                      fmt?: (v: number) => string; me?: LeaderRow | null; sprint?: string }) {
+function LeaderList({ rows, field, unit, fmt, me, freunde, sprint }: { rows: LeaderRow[]; field: keyof LeaderRow; unit: string | ((v: number) => string);
+                      fmt?: (v: number) => string; me?: LeaderRow | null; freunde?: LeaderRow[]; sprint?: string }) {
   if (rows.length === 0) return <p className="text-xs text-slate-400">—</p>;
   const zeile = (r: LeaderRow, platz: number, ich = false) => {
     const inhalt = (
@@ -353,7 +353,7 @@ function LeaderList({ rows, field, unit, fmt, me, sprint }: { rows: LeaderRow[];
       </>
     );
     return (
-      <div key={ich ? "ich" : r.name} className={`flex items-center gap-2 rounded-lg bg-slate-900 px-2.5 py-1.5 ${ich ? "ring-1 ring-cyan-400/60" : ""}`}>
+      <div key={ich ? "ich" : `${r.user_id ?? r.name}`} className={`flex items-center gap-2 rounded-lg bg-slate-900 px-2.5 py-1.5 ${ich ? "ring-1 ring-cyan-400/60" : ""}`}>
         <span className="min-w-4 shrink-0 text-center text-xs font-bold tabular-nums text-slate-400">{platz}</span>
         <Avatar name={r.name} url={r.avatar_url} userId={r.user_id} size={30} />
         <Flagge land={r.land} />
@@ -369,12 +369,20 @@ function LeaderList({ rows, field, unit, fmt, me, sprint }: { rows: LeaderRow[];
     <div className="space-y-1.5">
       {rows.map((r, i) => zeile(r, i + 1))}
       {/* Die eigene Stelle unter Platz 10 (Wunsch eines Nutzers, 01.11.2026) — der Server liefert sie nur, wenn man nicht schon oben steht. */}
-      {me && me.rank != null && (
-        <>
-          <div className="text-center text-xs leading-none text-slate-400" aria-hidden>⋮</div>
-          {zeile(me, me.rank, true)}
-        </>
-      )}
+      {/* Unter Platz 10: die eigene Stelle (Wunsch eines Nutzers, 01.11.2026) und die der Freunde (Idee Jan, 04.12.2026),
+          nach Rang — der Server liefert nur, wer nicht schon oben steht. */}
+      {(() => {
+        const unten = [...(me && me.rank != null ? [{ r: me, ich: true }] : []),
+                       ...(freunde ?? []).filter((f) => f.rank != null).map((f) => ({ r: f, ich: false }))]
+          .sort((a, b) => (a.r.rank as number) - (b.r.rank as number) || Number(b.ich) - Number(a.ich));
+        if (unten.length === 0) return null;
+        return (
+          <>
+            <div className="text-center text-xs leading-none text-slate-400" aria-hidden>⋮</div>
+            {unten.map((u) => zeile(u.r, u.r.rank as number, u.ich))}
+          </>
+        );
+      })()}
     </div>
   );
 }
@@ -648,7 +656,7 @@ export function Leaderboards({ period, accelOnly, sport = "pumpfoil", band, kopf
         {filter}
       </div>
       {!data ? null : empty ? <p className="text-xs text-slate-400">—</p> : (
-        <LeaderList rows={data[k.key] ?? []} field={k.field} unit={k.unit ?? t(k.unitKey ?? "")} fmt={k.fmt} me={data.me?.[k.key]} sprint={k.key.startsWith("sprint_") ? k.key : undefined} />
+        <LeaderList rows={data[k.key] ?? []} field={k.field} unit={k.unit ?? t(k.unitKey ?? "")} fmt={k.fmt} me={data.me?.[k.key]} freunde={data.freunde?.[k.key]} sprint={k.key.startsWith("sprint_") ? k.key : undefined} />
       )}
       {data && !empty && <Quellen quellen={data.quellen} />}
       {data && !empty && (data[k.key] ?? []).length > 0 && (
@@ -688,7 +696,7 @@ export function Leaderboards({ period, accelOnly, sport = "pumpfoil", band, kopf
               ))}
             </div>
             <div className="max-w-xl">
-              <LeaderList rows={data[k.key] ?? []} field={k.field} unit={k.unit ?? t(k.unitKey ?? "")} fmt={k.fmt} me={data.me?.[k.key]} sprint={k.key.startsWith("sprint_") ? k.key : undefined} />
+              <LeaderList rows={data[k.key] ?? []} field={k.field} unit={k.unit ?? t(k.unitKey ?? "")} fmt={k.fmt} me={data.me?.[k.key]} freunde={data.freunde?.[k.key]} sprint={k.key.startsWith("sprint_") ? k.key : undefined} />
               <Quellen quellen={data.quellen} />
               {(data[k.key] ?? []).length > 0 && (
                 <button onClick={() => setBild(true)}

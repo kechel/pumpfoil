@@ -809,6 +809,9 @@ export interface CommunityPhoto {
   my_inappropriate?: boolean;
 }
 
+export interface SaisonZeile { user_id: number; name: string; avatar_url?: string | null; land?: string | null; punkte: number;
+  platzpunkte: number; tage: number; rank: number }
+
 export interface LeaderRow {
   user_id?: number | null;   // fuer den Online-Punkt am Profilbild (Server additiv seit 01.10.2026)
   name: string;
@@ -845,6 +848,7 @@ export interface Leaders {
   sprint_100m?: LeaderRow[];
   sprint_60s?: LeaderRow[];
   me?: Record<string, LeaderRow | null>;   // eigene Zeile unter Platz 10 je Liste (01.11.2026)
+  freunde?: Record<string, LeaderRow[]>;    // Freunde unter Platz 10 je Liste, mit echtem Rang (04.12.2026)
 }
 
 export interface Profile {
@@ -2052,7 +2056,9 @@ export const api = {
     kategorien: Record<string, { tag: string; wert: number; platz: number; feld: number; perzentil: number; session_id: number }[]>;
     // Saison mit Punkten ab 1.1.2027 (fehlt bei aelteren Servern)
     saison?: { jahr: number; ab: string; bis: string; gestartet: boolean; punkte: number; platzpunkte: number; tage: number;
-      rang: number | null; fahrer: number; regel: { platz: number[]; mitmachen: number; min_feld: number; kategorien: string[]; max_tag: number } };
+      rang: number | null; fahrer: number; regel: { platz: number[]; mitmachen: number; min_feld: number; kategorien: string[]; max_tag: number };
+      // Saison-Rangliste (04.12.2026): Top 10, eigene Zeile, Freunde; vor dem ersten Start ein Probelauf (probe_ab)
+      rangliste?: { top: SaisonZeile[]; ich: SaisonZeile | null; freunde: SaisonZeile[]; probe_ab?: string } };
     saison_jahre?: number[] }>(
     `/api/community/performance?sport=${encodeURIComponent(sport)}`),
   communitySessionsGrouped: (limit = 20, offset = 0, opts: { name?: string; spot?: string; accelOnly?: boolean;
