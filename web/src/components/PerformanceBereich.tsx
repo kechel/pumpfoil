@@ -375,7 +375,8 @@ function VerlaufTab({ je, alle, tage, regel }: { je: Record<Kat, Zeile[]>; alle:
   const punkte = new Map<string, number>();
   if (regel) for (const d of tage) { const p = tagesPunkte(je, d, regel); if (p != null) punkte.set(d, p); }
   const best = [...punkte.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0]?.[0] ?? null;
-  const stickyBg = "bg-[color-mix(in_srgb,rgb(var(--s-900))_60%,rgb(var(--s-950)))]";
+  // deckender Hintergrund der festen Spalten: .perf-fest in index.css (mit Ersatz fuer Browser ohne color-mix)
+  const stickyBg = "perf-fest";
   const [kat, setKat] = useState<Kat>("sprint_100m");
   const katName = (k: Kat) => t(`perf.kat.${k}`);
   const reihe = [...je[kat]].sort((a, b) => a.tag.localeCompare(b.tag));
@@ -416,7 +417,7 @@ function VerlaufTab({ je, alle, tage, regel }: { je: Record<Kat, Zeile[]>; alle:
           <table className="text-xs">
             <thead>
               <tr>
-                <th className="sticky left-0 z-10 bg-[color-mix(in_srgb,rgb(var(--s-900))_60%,rgb(var(--s-950)))]" />
+                <th className="sticky left-0 z-10 perf-fest" />
                 {[...tage].reverse().map((d) => (
                   <th key={d} className={`px-0.5 pb-1 font-normal ${vorl.has(d) ? "rounded-t bg-amber-300/40 text-amber-800 dark:bg-amber-400/25 dark:text-amber-200" : "text-slate-400"}`}
                     title={vorl.has(d) ? `${d} · ${t("perf.vorlaeufig")}` : d}>{tagKurz(d)}</th>
@@ -431,7 +432,7 @@ function VerlaufTab({ je, alle, tage, regel }: { je: Record<Kat, Zeile[]>; alle:
                 const m = new Map(je[k].map((z) => [z.tag, z]));
                 return (
                   <tr key={k}>
-                    <th className="sticky left-0 z-10 whitespace-nowrap bg-[color-mix(in_srgb,rgb(var(--s-900))_60%,rgb(var(--s-950)))] pr-2 text-left font-medium text-slate-300" title={katName(k)}>
+                    <th className="sticky left-0 z-10 whitespace-nowrap perf-fest pr-2 text-left font-medium text-slate-300" title={katName(k)}>
                       <span className="flex items-center gap-1.5"><KatIcon k={k} className="h-4 w-4 text-brand-700 dark:text-brand-400" /><span className="hidden sm:inline">{katName(k)}</span></span></th>
                     {[...tage].reverse().concat(best ? [`best:${best}`] : []).map((dd) => {
                       const istBest = dd.startsWith("best:");

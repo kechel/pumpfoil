@@ -235,6 +235,9 @@ html.theme-light .team-farbe { --ta: var(--ta-h, #0e7490); --ta-f: var(--ta-hf, 
 .team-knopf { background-color: var(--ta-f); color: var(--ta-auf); }
 .team-knopf:hover { filter: brightness(1.08); }
 .team-rand { border-color: var(--ta); }
+/* Feste Spalten im Performance-Raster: aeltere Browser/WebViews (Chrome < 111, Safari < 16.2) kennen color-mix nicht — ohne
+   die erste Zeile waere der Hintergrund dort durchsichtig und die Tage scheinen durch (Fahrer-Screenshot 04.12.2026). */
+.perf-fest { background-color: rgb(var(--s-900)); background-color: color-mix(in srgb, rgb(var(--s-900)) 60%, rgb(var(--s-950))); }
 .team-flaeche { background-color: color-mix(in srgb, var(--ta) 14%, transparent); }
 
 /* Laufendes Event: nur das Status-Abzeichen pulsiert, sanft (Jan, 01.11.2026). animate-pulse ging bis 50 % Deckkraft —
