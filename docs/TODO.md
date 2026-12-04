@@ -1765,6 +1765,13 @@ neues Tab 'Performance' in Home". Datenlage 18.11.: Pumpfoil weltweit Median 36 
   **ENTSCHIEDEN 18.11. (Jan):** (a) Saison-Rangliste aller Fahrer JA, (b) aussortierte/korrigierte/geloeschte Laeufe und
   Sessions fallen aus den Punkten (taeglich neu aus gespeicherten Werten). Platzhalter-Kachel „Saison 2027" im
   Performance-Reiter gebaut (Web/Android/iOS). Zu bauen bis 1.1.2027: Punkte je Tag, Saisonsumme, Saison-Rangliste.
+  **04.12.2026:** Wunsch eines Fahrers im Chat (mit Skizze): Rangliste nach Punkten im Performance-Board — das ist genau
+  diese Saison-Rangliste. Stand: `_saison_tabelle` rechnet schon alle Fahrer, ausgegeben wird nur der eigene Rang. Offen:
+  Top 10 + eigene Zeile darunter (wie die Bestenlisten), Idee Jan: auch die Zeilen der eigenen Freunde unter den Top 10
+  (s. naechster Punkt).
+- 🔲 **Bestenlisten: Freunde unter den Top 10** (Idee Jan 04.12.2026): nicht nur die eigene Zeile unter Platz 10, sondern auch
+  die der Freunde (auch Freunde auf anderen Knoten) — zeigt Vergleichbares, ohne lange Listen aller Fahrer preiszugeben. Die
+  Ansicht „nur Freunde" (`?friends=1`) gibt es schon; das hier waere die Mischung (Top 10 + ich + Freunde mit echtem Rang).
 
 ### 18.11.2026 — Wing-Feedback Fahrer A (Wear, OnePlus Watch 2) — NUR GEMERKT (Jan: „rest erstmal nur merken") (Fall 2026-11-18-a)
 Feedback-Formular 18.11., Sessions https://pumpfoil.org/sessions/<Session A> und https://pumpfoil.org/sessions/<Session B>. (Fall 2026-11-18-b)
