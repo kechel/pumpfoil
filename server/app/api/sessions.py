@@ -4518,9 +4518,54 @@ def get_carves(
 
     carves: list[dict] = []
     arcs: list[list] = []
-    events = [e for r0, r1 in runs if r1 - r0 >= 2 for e in _turn_events(lat, lon, r0, r1)]
+    # SKI/SNOWBOARD (05.12.2026, Jan: „warum kein Carve-Layer angezeigt wird"): die Foil-Regel oben (Radius < 12 m, >= 90°)
+    # trifft keinen Ski-Schwung (20-40 m, 40-120°). Fuer Gruppe schnee sind die Carves die Schwuenge aus analysis/schwung.py
+    # — dieselben, die in den Kennzahlen zaehlen; g und Radius je Schwung von dort, damit Karte, Abspielen und Tabelle passen.
+    schnee = sportprofil.profil(s.sport_class)["gruppe"] == "schnee"
+    sw_info: dict[tuple[int, int], dict] = {}
+    if schnee:
+        from ..analysis import schwung as _schwung
+        events = []
+        alle_gps = storage.load_gps(s.session_uuid)
+        for sg in segments:
+            a_ms, b_ms = sg.get("t_start_session_ms"), sg.get("t_end_session_ms")
+            if a_ms is None or b_ms is None:
+                continue
+            for sw in _schwung.lauf(alle_gps, float(a_ms), float(b_ms)):
+                c0 = int(np.searchsorted(t_ms, sw["t0"] * 1000.0))
+                c1 = min(int(np.searchsorted(t_ms, sw["t1"] * 1000.0)), nlast)
+                if c1 - c0 < 1:
+                    continue
+                rot = sw["winkel_grad"] * (1 if sw["seite"] == "r" else -1)
+                events.append((c0, c1, rot))
+                sw_info[(c0, c1)] = sw
+    else:
+        events = [e for r0, r1 in runs if r1 - r0 >= 2 for e in _turn_events(lat, lon, r0, r1)]
     for c0, c1, rot in events:
-        if _mean_mps(c0, c1) < MIN_CARVE_MPS:                # nur bei Foiling-Tempo = echter Carve
+        if not schnee and _mean_mps(c0, c1) < MIN_CARVE_MPS:  # nur bei Foiling-Tempo = echter Carve
+            continue
+        sw = sw_info.get((c0, c1))
+        if sw is not None:
+            # Farbe je Punkt aus der GPS-Geometrie, aber nie ueber der Spitze des Schwungs (dort ist sie Rauschen)
+            latg[c0:c1 + 1] = np.minimum(latg[c0:c1 + 1], sw["g_max"])
+            mag = abs(rot)
+            carves.append({"i0": c0, "i1": c1, "peak_g": round(sw["g_max"], 2), "rot": round(rot),
+                           "dir": "R" if rot > 0 else "L", "bucket": "s" if mag < 180 else "m" if mag < 360 else "l",
+                           "g_mittel": round(sw["g_mittel"], 2), "radius_m": round(sw["radius_m"], 1),
+                           "v_kmh": round(sw["v_mps"] * 3.6, 1), "dauer_s": round(sw["dauer_s"], 1)})
+            for k in range(c0, c1 + 1):
+                g_out[k] = max(float(latg[k]), FLOOR)
+            arc = []
+            for k in range(c0, c1):
+                la0, la1_, la2, la3 = lat[max(0, k - 1)], lat[k], lat[k + 1], lat[min(nlast, k + 2)]
+                lo0, lo1, lo2, lo3 = lon[max(0, k - 1)], lon[k], lon[k + 1], lon[min(nlast, k + 2)]
+                for p in range(SUB):
+                    f = p / SUB
+                    gval = float(latg[k]) + (float(latg[k + 1]) - float(latg[k])) * f
+                    arc.append([round(_catmull(la0, la1_, la2, la3, f), 6), round(_catmull(lo0, lo1, lo2, lo3, f), 6),
+                                round(max(gval, FLOOR), 2)])
+            arc.append([round(float(lat[c1]), 6), round(float(lon[c1]), 6), round(max(float(latg[c1]), FLOOR), 2)])
+            arcs.append(arc)
             continue
         mag = abs(rot)
         bucket = "s" if mag < 180 else "m" if mag < 360 else "l"
