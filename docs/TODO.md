@@ -2884,7 +2884,7 @@ von Fahrer A und Fahrer D — nicht angefasst.
   statt heute 263. Nebenbefund: das heutige attempts-Preset verpasst auch klare 4-5-s-Starts mit 15 km/h (#9485 bei
   1030 s). Naechster Schritt (Jan): vierte Empfindlichkeit fuer Fahrer A oder neue Versuchs-Zaehlung fuer alle.
 
-- **🟢 24.10. — Despike-Kaskade in `analysis/gps.clean_speed_series` (GEMESSEN; Jan 25.10.: „vorerst nicht“, bleibt wie sie ist).** Regel 3 vergleicht
+- **🟢 24.10. — Despike-Kaskade in `analysis/gps.clean_speed_series` (GEMESSEN; Jan 25.10.: „vorerst nicht“, bleibt wie sie ist).** **05.12.2026: fuer Ski/Snowboard behoben** (Baustein `detect_v2_002`, Jans OK — dort fehlten einer Abfahrt die ersten 64 s); alle anderen Sportarten unveraendert. Regel 3 vergleicht
   mit dem schon BEREINIGTEN linken Nachbarn: ein gehaltener Sprung um > 4 m/s auf > 20 km/h wird ganz auf das
   Ausgangstempo gezogen. Test `test_despike_loescht_keinen_gehaltenen_abschnitt` (xfail), Vergleichsschalter
   `despike_roh=True` (Standard aus). Regression `scripts/despike-regression.py` (v2 im Speicher, 1386 Sessions):
