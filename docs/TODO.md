@@ -32,6 +32,13 @@ Sonder-Einstellungen der Tester stehen dabei, damit sie keinen Versionsvergleich
 
 ## 🚀 App-Release-Stand
 
+- **🔲 05.12. — Naechstes App-Release vorbereitet, wartet auf die Freigabe von Android 1.1.52 (Jan: „releasen sobald das
+  letzte android release freigegeben wurde").** Portiert aus dem Web (Stand 4f5ff5a42): Saison-Rangliste als Unterreiter
+  „Tageswertung | Saison-Rangliste" mit Schaltern „Ø je Tag" (ab 10 Tagen) und „Punkteverteilung" (Standard aus, zwei
+  Farbtoene), Kachel „Ø je Tag"; Freunde unter den Top 10 der Bestenlisten; Tempo-Verteilung mit beliebig vielen Vergleichen.
+  Android 9a811c36a (`:app:compileDebugKotlin` gruen), iOS 01254ca28 (nur `swiftc -parse` sauber — Xcode-Build steht aus).
+  Noch NICHT gebumpt, kein Changelog-Eintrag; vor dem Einreichen im Emulator/Simulator durchklicken.
+
 - **🟡 02.12. — Garmin 1.0.106 EINGEREICHT + FREIGEGEBEN. iOS 1.1.70 (81) EINGEREICHT 08:12 (Jans Meldung). Android 1.1.50 ABGELEHNT (Watch shapes), 1.1.52 (67) / Wear 1.2.52 (1063) EINGEREICHT.**
 - **🟡 26.11. — iOS 1.1.69 (80) EINGEREICHT 13:58 (✅ FREIGEGEBEN 26.11.), Android 1.1.50 (65) / Wear 1.2.50 (1061) EINGEREICHT ~14:00, Pumpfoil GT 1.0.8 EINGEREICHT ~15:35 (Jans Meldungen).**
   Gebumpt, appmeta NAECHSTES mit 10 Punkten, Changelog: 11 Punkte + android 1.1.50/ios 1.1.69, zwei neue (21.11.).
