@@ -174,3 +174,28 @@ def test_saison_rangliste_top_ich_freunde():
     assert r["top"][0]["kats"] == {"run_distance": 990} and r["top"][1]["kats"] == {}
     assert [(z["user_id"], z["rank"]) for z in r["freunde"]] == [(freund, 12)]
     assert all(z["user_id"] != fremd for z in r["freunde"])      # Platz 11, kein Freund: nicht dabei
+
+
+def test_saison_rangliste_schnitt_je_tag_ab_min_tagen():
+    """Punkte je Tag (05.12.2026): nur Fahrer mit mindestens SAISON_MIN_TAGE Tagen bekommen einen Rang; wer weniger hat,
+    sieht seine eigene Zeile ohne Rang. Ein einzelner starker Tag steht nicht vorn."""
+    from app.api import community
+    from app.db import SessionLocal
+    m = community.SAISON_MIN_TAGE
+    k = secrets.token_hex(3)
+    ids = [_nutzer(f"sn-{i}-{k}@t.de") for i in range(4)]
+    viel, selten_stark, einmal, ich = ids
+    tab = {viel: {"punkte": 1000, "platzpunkte": 900, "tage": 100},        # 10 je Tag
+           selten_stark: {"punkte": 12 * m, "platzpunkte": 11 * m, "tage": m},   # 12 je Tag
+           einmal: {"punkte": 101, "platzpunkte": 100, "tage": 1},            # 101 an einem Tag: nicht gewertet
+           ich: {"punkte": 40, "platzpunkte": 36, "tage": 4}}
+    db = SessionLocal()
+    try:
+        r = community._saison_rangliste(db, tab, ich)
+    finally:
+        db.close()
+    s = r["schnitt"]
+    assert s["min_tage"] == m
+    assert [(z["user_id"], z["rank"], z["schnitt"]) for z in s["top"]] == [(selten_stark, 1, 12.0), (viel, 2, 10.0)]
+    assert s["ich"]["user_id"] == ich and s["ich"]["rank"] is None and s["ich"]["tage"] == 4
+    assert [z["user_id"] for z in r["top"]][:2] == [viel, selten_stark]          # Gesamtwertung unveraendert

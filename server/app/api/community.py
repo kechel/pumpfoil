@@ -3947,6 +3947,10 @@ def _perf_tageswerte(db: Session, sport: str, kat: str, col) -> dict:
 SAISON_JAHR = 2027
 SAISON_PUNKTE = (25, 20, 16, 13, 11, 9, 7, 5, 3, 2)
 SAISON_KATS = ("sprint_100m", "sprint_60s", "run_distance", "foil_time_day")
+# Punkte je Tag als zweite Sicht (Vorschlag eines Fahrers 04.12.2026, Jan 05.12.: „einmal totals und einmal avg/day
+# umschaltbar"): wer selten, aber stark faehrt, rueckt nach vorn. Erst ab so vielen Tagen in der Wertung — sonst steht ein
+# einziger guter Tag (Probelauf: 77 Punkte aus 1 Tag) vor allen. Die Saisonregel selbst bleibt die Gesamtpunktzahl.
+SAISON_MIN_TAGE = 10
 _SAISON_CACHE: dict = {}
 
 
@@ -3986,8 +3990,9 @@ def _saison(db: Session, sport: str, uid: int, jahr: int = SAISON_JAHR) -> dict:
     ab, bis = f"{jahr}-01-01", f"{jahr}-12-31"
     heute = datetime.now(timezone.utc).date().isoformat()
     out = {"jahr": jahr, "ab": ab, "bis": bis, "gestartet": heute >= ab, "punkte": 0, "platzpunkte": 0, "tage": 0,
-           "rang": None, "fahrer": 0, "regel": {"platz": list(SAISON_PUNKTE), "mitmachen": 1, "min_feld": PERF_MIN_FELD,
-                                                 "kategorien": list(SAISON_KATS), "max_tag": 4 * SAISON_PUNKTE[0] + 1}}
+           "rang": None, "fahrer": 0, "schnitt": None, "schnitt_rang": None, "schnitt_fahrer": 0,
+           "regel": {"platz": list(SAISON_PUNKTE), "mitmachen": 1, "min_feld": PERF_MIN_FELD,
+                     "kategorien": list(SAISON_KATS), "max_tag": 4 * SAISON_PUNKTE[0] + 1, "min_tage": SAISON_MIN_TAGE}}
     if not out["gestartet"]:
         # Probelauf vor dem ersten Saisonstart (04.12.2026): dieselbe Rangliste ueber die Tage seit Beginn der
         # Performance-Daten — wie die Tagespunkte „nur zur Orientierung", zaehlt nicht.
@@ -4002,8 +4007,18 @@ def _saison(db: Session, sport: str, uid: int, jahr: int = SAISON_JAHR) -> dict:
     out["fahrer"] = sum(1 for e in tab.values() if e["punkte"] > 0)
     if mein["punkte"] > 0:
         out["rang"] = 1 + sum(1 for e in tab.values() if e["punkte"] > mein["punkte"])
+    if mein["tage"]:
+        out["schnitt"] = _schnitt(mein)
+    gewertet = [e for e in tab.values() if e["punkte"] > 0 and e["tage"] >= SAISON_MIN_TAGE]
+    out["schnitt_fahrer"] = len(gewertet)
+    if mein["tage"] >= SAISON_MIN_TAGE and mein["punkte"] > 0:
+        out["schnitt_rang"] = 1 + sum(1 for e in gewertet if _schnitt(e) > _schnitt(mein))
     out["rangliste"] = _saison_rangliste(db, tab, uid)
     return out
+
+
+def _schnitt(e: dict) -> float:
+    return round(e["punkte"] / e["tage"], 1) if e.get("tage") else 0.0
 
 
 def _saison_rangliste(db: Session, tab: dict, uid: int) -> dict:
@@ -4012,25 +4027,38 @@ def _saison_rangliste(db: Session, tab: dict, uid: int) -> dict:
     Gleichstand: gleicher Rang; Reihenfolge dann mehr Platzpunkte, dann Name."""
     aktiv = {u: e for u, e in tab.items() if e["punkte"] > 0}
     if not aktiv:
-        return {"top": [], "ich": None, "freunde": []}
+        return {"top": [], "ich": None, "freunde": [], "schnitt": {"top": [], "ich": None, "freunde": [], "min_tage": SAISON_MIN_TAGE}}
     ints = [u for u in aktiv if isinstance(u, int)]       # nur Konten dieses Servers haben eine Zeile in users
     info = {i: (n, av) for i, n, av in db.query(U.id, NAME, U.avatar_url).filter(U.id.in_(ints or [-1]))}
     laender = _laender(db, set(ints))
 
-    def zeile(u: int) -> dict:
+    gewertet = {u: e for u, e in aktiv.items() if e["tage"] >= SAISON_MIN_TAGE}
+
+    def zeile(u: int, nach_schnitt: bool = False) -> dict:
         e = aktiv[u]
         n, av = info.get(u, (None, None))
+        if nach_schnitt:   # Rang nur fuer Gewertete; wer noch zu wenige Tage hat, steht ohne Rang da („noch X Tage")
+            rang = 1 + sum(1 for x in gewertet.values() if _schnitt(x) > _schnitt(e)) if u in gewertet else None
+        else:
+            rang = 1 + sum(1 for x in aktiv.values() if x["punkte"] > e["punkte"])
         return {"user_id": u, "name": n or "—", "avatar_url": av, "land": laender.get(u), "punkte": e["punkte"],
                 "platzpunkte": e["platzpunkte"], "tage": e["tage"], "kats": dict(e.get("kats") or {}),
-                "rank": 1 + sum(1 for x in aktiv.values() if x["punkte"] > e["punkte"])}
-    alle = sorted((u for u in aktiv if u in info),
-                  key=lambda u: (-aktiv[u]["punkte"], -aktiv[u]["platzpunkte"], (info[u][0] or "").casefold()))
-    top = [zeile(u) for u in alle[:10]]
-    oben = {z["user_id"] for z in top}
-    ich = zeile(uid) if (uid in info and uid not in oben) else None
-    fids = freund_ids(db, uid) - {uid} - oben
-    freunde = [zeile(u) for u in alle if u in fids][:FREUNDE_MAX]
-    return {"top": top, "ich": ich, "freunde": freunde}
+                "schnitt": _schnitt(e), "rank": rang}
+
+    def liste(reihe: list, nach_schnitt: bool) -> dict:
+        top = [zeile(u, nach_schnitt) for u in reihe[:10]]
+        oben = {z["user_id"] for z in top}
+        ich = zeile(uid, nach_schnitt) if (uid in info and uid in aktiv and uid not in oben) else None
+        fids = freund_ids(db, uid) - {uid} - oben
+        freunde = [zeile(u, nach_schnitt) for u in reihe if u in fids][:FREUNDE_MAX]
+        return {"top": top, "ich": ich, "freunde": freunde}
+    name = lambda u: (info[u][0] or "").casefold()   # noqa: E731
+    alle = sorted((u for u in aktiv if u in info), key=lambda u: (-aktiv[u]["punkte"], -aktiv[u]["platzpunkte"], name(u)))
+    nach_schnitt = sorted((u for u in gewertet if u in info),
+                          key=lambda u: (-_schnitt(aktiv[u]), -aktiv[u]["tage"], name(u)))
+    out = liste(alle, False)
+    out["schnitt"] = {**liste(nach_schnitt, True), "min_tage": SAISON_MIN_TAGE}
+    return out
 
 
 @router.get("/performance")
