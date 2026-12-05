@@ -1069,6 +1069,8 @@ def import_parsed_session(db, user, raw: bytes, parsed: dict, *, src_label: str,
         run_analysis(db, s)
         _spot_nachziehen(db, s)
     db.refresh(s)
+    from ..doppelaufnahme import markieren   # Ski/Snowboard mit Uhr + Handy gleichzeitig (05.12.2026)
+    markieren(db, s)
     from ..notify import notify_session_analyzed
     notify_session_analyzed(db, s)
     # Ort + Spot sofort bestimmen (Import-Pfad: FIT/TCX/GPX-Upload, Polar & Co.). Vorher hing das
@@ -5371,6 +5373,10 @@ def set_classification(
     # 95 s (#16753) — die iOS-App gab nach 20 s mit „Konnte nicht gespeichert werden" auf,
     # obwohl alles gespeichert war. Die Clients laden danach ohnehin neu; der `updated_at`-Stempel
     # der Analyse bricht ihren ETag-Cache, sobald die neuen Zahlen da sind.
+    if sport is not None and dq is None and s.sport_class != _vorher_class:
+        # Erst jetzt Ski/Snowboard: parallele Aufnahme mit einem zweiten Geraet nur einmal zaehlen (05.12.2026)
+        from ..doppelaufnahme import markieren
+        markieren(db, s)
     neu_rechnen = bool(zuschnitt_weg or s.sport_class != _vorher_class or s.data_quality != _vorher_dq)
     if neu_rechnen and background_tasks is not None:
         background_tasks.add_task(_klassifikation_nachrechnen, s.id)

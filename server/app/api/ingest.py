@@ -475,6 +475,9 @@ def _analyze_in_background(session_id: int, final: bool = True) -> None:
             else:
                 run_analysis(db, s, final=False)
             if final:
+                # Ski/Snowboard mit Uhr + Handy gleichzeitig: die schwaechere Aufnahme zaehlt nicht doppelt (05.12.2026)
+                from ..doppelaufnahme import markieren
+                markieren(db, s)
                 from ..notify import notify_session_analyzed
                 notify_session_analyzed(db, s)
     finally:
