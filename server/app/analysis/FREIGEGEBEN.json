@@ -78,7 +78,10 @@
   "sportarten.py": "3c987a64210d6151",
   "sportprofil.py": "eb13b5ff202749fa"
  },
- "bausteine": {},
+ "bausteine": {
+  "analysis/bausteine/detect_v2_002.py": "2d5f397de4d0b464",
+  "analysis/bausteine/schwung_002.py": "8b89f48fb6c57b5f"
+ },
  "protokoll": [
   {
    "am": "2026-12-03T09:58:16Z",
@@ -160,6 +163,15 @@
     "places.py",
     "sportarten.py",
     "sportprofil.py"
+   ],
+   "rueckwirkend_alle": [],
+   "grund": null
+  },
+  {
+   "am": "2026-12-05T11:05:55Z",
+   "neu": [
+    "analysis/bausteine/detect_v2_002.py",
+    "analysis/bausteine/schwung_002.py"
    ],
    "rueckwirkend_alle": [],
    "grund": null

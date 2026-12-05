@@ -4523,15 +4523,42 @@ def get_carves(
     # — dieselben, die in den Kennzahlen zaehlen; g und Radius je Schwung von dort, damit Karte, Abspielen und Tabelle passen.
     schnee = sportprofil.profil(s.sport_class)["gruppe"] == "schnee"
     sw_info: dict[tuple[int, int], dict] = {}
+    last_pt = None
+    lifte_idx: list[list[int]] = []
     if schnee:
-        from ..analysis import schwung as _schwung
+        # Fassung des Rechenwegs (Schnee 002: Last je Schwung aus GPS + Beschleunigung), wie in der Analyse
+        from ..analysis import rechenwege as _rw
+        with _rw.aktiv(s):
+            _schwung = _rw.modul("schwung")
+        _lastreihe = getattr(_schwung, "lastreihe", None)
+        last = _lastreihe(s) if _lastreihe else None
         events = []
         alle_gps = storage.load_gps(s.session_uuid)
+        # LAST je Punkt fuer das Abspielen (Jan 05.12.2026: „weniger als 1g gibt es nur bei spruengen"): Kraft mit
+        # Schwerkraft, aus der Beschleunigung (1-s-Mittel), sonst sqrt(1 + g_quer^2) aus dem GPS; nur in Fahrten.
+        last_pt = np.zeros(len(t_ms), dtype=np.float64)
+        aus_acc = None
+        if last is not None:
+            aus_acc = np.interp(t_ms, last[0], last[1], left=np.nan, right=np.nan)
+        for r0, r1 in runs:
+            for k in range(r0, r1 + 1):
+                v = aus_acc[k] if aus_acc is not None else np.nan
+                last_pt[k] = v if np.isfinite(v) else math.sqrt(1.0 + float(latg[k]) ** 2)
+        try:
+            _m = json.loads(s.result.metrics_json) if s.result and s.result.metrics_json else {}
+        except ValueError:
+            _m = {}
+        for lf in (_m.get("lifte") or []):
+            i0 = int(np.searchsorted(t_ms, float(lf["t_start_ms"])))
+            i1 = min(int(np.searchsorted(t_ms, float(lf["t_end_ms"]))), nlast)
+            if i1 > i0:
+                lifte_idx.append([i0, i1])
         for sg in segments:
             a_ms, b_ms = sg.get("t_start_session_ms"), sg.get("t_end_session_ms")
             if a_ms is None or b_ms is None:
                 continue
-            for sw in _schwung.lauf(alle_gps, float(a_ms), float(b_ms)):
+            for sw in (_schwung.lauf(alle_gps, float(a_ms), float(b_ms), last) if _lastreihe
+                       else _schwung.lauf(alle_gps, float(a_ms), float(b_ms))):
                 c0 = int(np.searchsorted(t_ms, sw["t0"] * 1000.0))
                 c1 = min(int(np.searchsorted(t_ms, sw["t1"] * 1000.0)), nlast)
                 if c1 - c0 < 1:
@@ -4552,7 +4579,11 @@ def get_carves(
             carves.append({"i0": c0, "i1": c1, "peak_g": round(sw["g_max"], 2), "rot": round(rot),
                            "dir": "R" if rot > 0 else "L", "bucket": "s" if mag < 180 else "m" if mag < 360 else "l",
                            "g_mittel": round(sw["g_mittel"], 2), "radius_m": round(sw["radius_m"], 1),
-                           "v_kmh": round(sw["v_mps"] * 3.6, 1), "dauer_s": round(sw["dauer_s"], 1)})
+                           "v_kmh": round(sw["v_mps"] * 3.6, 1), "dauer_s": round(sw["dauer_s"], 1),
+                           **({"last_g": round(sw["last_g"], 2), "last_g_max": round(sw["last_g_max"], 2)}
+                              if "last_g" in sw else {}),
+                           **({"acc_mittel": round(sw["acc_mittel"], 2), "acc_max": round(sw["acc_max"], 2)}
+                              if sw.get("acc_max") is not None else {})})
             for k in range(c0, c1 + 1):
                 g_out[k] = max(float(latg[k]), FLOOR)
             arc = []
@@ -4594,8 +4625,11 @@ def get_carves(
         counts[cv["bucket"]] += 1
     if _ort_verborgen(s, _sieht_echten_ort(db, s, user.id)):
         arcs = [_wie_spur_versetzen(s, arc) for arc in arcs]
-    return {"g": [round(float(x), 2) for x in g_out], "carves": carves,
-            "arcs": arcs, "counts": counts}
+    out = {"g": [round(float(x), 2) for x in g_out], "carves": carves, "arcs": arcs, "counts": counts}
+    if last_pt is not None:
+        out["last"] = [round(float(x), 2) for x in last_pt]     # Schnee: Last je Punkt (g mit Schwerkraft), 0 = keine Fahrt
+        out["lifte"] = lifte_idx                                # Schnee: Liftfahrten als Index-Bereiche der Spur
+    return out
 
 
 @router.get("/{session_id}/labels", response_model=list[LabelOut])
