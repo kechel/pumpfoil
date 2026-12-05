@@ -439,6 +439,37 @@ data class Metrics(
     // Messwerten für die lokalisierte Begründung. `grund` (deutscher Klartext) wird bewusst NICHT
     // geparst — der Anzeigetext entsteht in der App aus den Messwerten (wie PWA RunsTable).
     @SerialName("fremdkraft_laeufe") val fremdkraftLaeufe: List<FremdkraftLauf>? = null,
+    // Ski/Snowboard alpin (Gruppe schnee, Server-Fassung 002, 05.12.2026): Zahl der Abfahrten (Liftfahrten zaehlen nicht),
+    // die erkannten Liftfahrten und die Schwung-Summen (analysis/bausteine/schwung_002.py). Fehlen bei allen anderen Sportarten.
+    val abfahrten: Int? = null,
+    val lifte: List<Liftfahrt>? = null,
+    val schwuenge: Schwuenge? = null,
+)
+
+/** Eine Liftfahrt (metrics.lifte, Session-ms). */
+@Serializable
+data class Liftfahrt(
+    @SerialName("t_start_ms") val tStartMs: Double? = null,
+    @SerialName("t_end_ms") val tEndMs: Double? = null,
+    @SerialName("dauer_s") val dauerS: Double? = null,
+    @SerialName("distanz_m") val distanzM: Double? = null,
+    val kmh: Double? = null,
+)
+
+/** Schwung-Summen einer Schnee-Session (metrics.schwuenge). Last = Belastung in g MIT Schwerkraft (Geradeausfahrt 1 g);
+ *  `acc_*` aus der Beschleunigung, wenn die Aufnahme sie hat — dann Vorrang vor der GPS-Last `last_*`. */
+@Serializable
+data class Schwuenge(
+    val n: Int = 0, val l: Int = 0, val r: Int = 0,
+    @SerialName("g_max") val gMax: Double? = null,
+    @SerialName("g_max_lauf") val gMaxLauf: Int? = null,
+    @SerialName("g_mittel") val gMittel: Double? = null,
+    @SerialName("radius_m") val radiusM: Double? = null,
+    @SerialName("pro_min") val proMin: Double? = null,
+    @SerialName("last_max") val lastMax: Double? = null,
+    @SerialName("last_mittel") val lastMittel: Double? = null,
+    @SerialName("acc_max") val accMax: Double? = null,
+    @SerialName("acc_mittel") val accMittel: Double? = null,
 )
 
 // Ein abgetrennter Fremdkraft-Lauf (analysis.metrics.fremdkraft_laeufe); Zeiten in Session-ms
@@ -506,7 +537,26 @@ data class Segment(
     @SerialName("min_1s") val min1s: Double? = null,
     @SerialName("min_3s") val min3s: Double? = null,
     @SerialName("min_5s") val min5s: Double? = null,
+    // Schwuenge je Lauf (Ski/Snowboard alpin, schwung_002.py, 05.12.2026) — nur bei Gruppe schnee gesetzt.
+    @SerialName("sw_n") val swN: Int? = null,
+    @SerialName("sw_l") val swL: Int? = null,
+    @SerialName("sw_r") val swR: Int? = null,
+    @SerialName("sw_g_max") val swGMax: Double? = null,
+    @SerialName("sw_g_mittel") val swGMittel: Double? = null,
+    @SerialName("sw_radius_m") val swRadiusM: Double? = null,
+    @SerialName("sw_dauer_s") val swDauerS: Double? = null,
+    @SerialName("sw_pro_min") val swProMin: Double? = null,
+    @SerialName("sw_last_max") val swLastMax: Double? = null,
+    @SerialName("sw_last_mittel") val swLastMittel: Double? = null,
+    @SerialName("sw_acc_max") val swAccMax: Double? = null,
+    @SerialName("sw_acc_mittel") val swAccMittel: Double? = null,
+    // Mittlerer Puls der Erkennung je Lauf — Rueckfall fuer die Ø-Puls-Spalte (Web hrAvgSchnee).
+    @SerialName("v2_hr_bpm") val v2HrBpm: Double? = null,
 ) {
+    /** Hoechste Last im Lauf (g mit Schwerkraft): Beschleunigung vor GPS, aeltere Auswertung aus sqrt(1 + g_quer²) (wie Web). */
+    fun swLastMaxWert(): Double? = swAccMax ?: swLastMax ?: swGMax?.let { kotlin.math.sqrt(1.0 + it * it) }
+    fun swLastMittelWert(): Double? = swAccMittel ?: swLastMittel
+
     /** Wert je Fenster mit Rueckfall auf den ungeglaetteten Wert — genau wie `val()` in der PWA. */
     fun fenster(win: Int, art: String): Double? {
         val w = when (art to win) {
@@ -529,12 +579,19 @@ data class CarveData(
     val carves: List<Carve> = emptyList(),
     val arcs: List<List<List<Double>>> = emptyList(),   // je Carve eine 25-Hz-Polylinie: Punkte [lat,lon,g]
     val counts: CarveCounts = CarveCounts(),
+    // Schnee (05.12.2026): Last je Track-Punkt (g mit Schwerkraft, 0 = keine Fahrt) und Liftfahrten als Index-Bereiche.
+    val last: List<Double>? = null,
+    val lifte: List<List<Int>>? = null,
 )
 @Serializable
 data class Carve(
     val i0: Int = 0, val i1: Int = 0,
     @SerialName("peak_g") val peakG: Double = 0.0,
     val rot: Double = 0.0, val dir: String = "", val bucket: String = "",
+    // Nur Schnee-Schwuenge: Radius, Last (GPS) und Last aus der Beschleunigung.
+    @SerialName("radius_m") val radiusM: Double? = null,
+    @SerialName("last_g_max") val lastGMax: Double? = null,
+    @SerialName("acc_max") val accMax: Double? = null,
 )
 @Serializable
 data class CarveCounts(val s: Int = 0, val m: Int = 0, val l: Int = 0)

@@ -578,11 +578,14 @@ private fun DetailContent(s: SessionDetail, neighbors: Neighbors? = null, onOpen
     // Anzeige-Profil der Sportart (19.10.2026). Ohne Profil oder bei Pumpfoil alles wie bisher.
     // Wind: ganze Fahrt grau unter den Laeufen (umschaltbar, nicht gemerkt), Gesamtstrecke + Dauer
     // vorn, keine Pump-Zahlen.
-    val pumpzahlen = s.sportProfil?.pumpzahlen != false
+    // Ski/Snowboard alpin (Gruppe schnee, Web istSchnee 05.12.2026): Abfahrten, Lifte und Schwuenge statt Foil-/Pump-Zahlen in
+    // Kacheln, Lauf-Tabelle und Carve-Legende. Ohne Profil (alter Cache-Eintrag) aus der Sportarten-Liste.
+    val istSchnee = (s.sportProfil?.gruppe ?: Sportarten.gruppe(s.sportClass)) == "schnee"
+    val pumpzahlen = s.sportProfil?.pumpzahlen != false && !istSchnee
     val karteGanzMoeglich = s.sportProfil?.karte == "ganz"
     val hauptGesamt = s.sportProfil?.hauptzahl == "gesamt"
     // Sportart ohne On-Foil-Fahren (25.10.2026, wie PWA): keine „on foil"-Begriffe, kein Foil-Anteil.
-    val ohneFoil = s.sportProfil?.foil == false
+    val ohneFoil = s.sportProfil?.foil == false || istSchnee
     var ganzeFahrt by remember(s.id) { mutableStateOf(true) }
     val zeigeGanz = karteGanzMoeglich && ganzeFahrt
     // Tempo-Faerbung (km/h): bisher fest 8-25, Wind 10-40 aus dem Profil.
@@ -1086,7 +1089,7 @@ private fun DetailContent(s: SessionDetail, neighbors: Neighbors? = null, onOpen
                                 FilterChip(selected = colorMode == ColorMode.SPEED, onClick = { colorMode = ColorMode.SPEED }, label = { Text(I18n.t("sd.colorSpeed")) }, colors = cyanChipColors())
                                 if (hasHr) FilterChip(selected = colorMode == ColorMode.HR, onClick = { colorMode = ColorMode.HR }, label = { Text(I18n.t("sd.colorPuls")) }, colors = cyanChipColors())
                                 if (hasPump && pumpzahlen) FilterChip(selected = colorMode == ColorMode.PUMP, onClick = { colorMode = ColorMode.PUMP }, label = { Text(I18n.t("sd.colorPump")) }, colors = cyanChipColors())
-                                if (hasCarves) FilterChip(selected = colorMode == ColorMode.TURNS, onClick = { colorMode = ColorMode.TURNS }, label = { Text("Carves") }, colors = cyanChipColors())
+                                if (hasCarves) FilterChip(selected = colorMode == ColorMode.TURNS, onClick = { colorMode = ColorMode.TURNS }, label = { Text(if (istSchnee) I18n.t("sd.swTurns") else "Carves") }, colors = cyanChipColors())
                                 if (gleitMoeglich) FilterChip(selected = colorMode == ColorMode.GLIDES, onClick = { colorMode = ColorMode.GLIDES }, label = { Text(I18n.t("sd.glides")) }, colors = cyanChipColors())
                                 // Surffoil: auf der Welle magenta, Rauspumpen orange (Web b98a2783)
                                 if (hatWellen) FilterChip(selected = colorMode == ColorMode.WELLE, onClick = { colorMode = ColorMode.WELLE }, label = { Text(I18n.t("sd.colorWave")) }, colors = cyanChipColors())
@@ -1307,7 +1310,7 @@ private fun DetailContent(s: SessionDetail, neighbors: Neighbors? = null, onOpen
                     }
                 }
                 // Farb-Legende (min→max) für den gewählten Modus — wie PWA.
-                if (colorMode == ColorMode.TURNS) CarveLegend(carve?.counts, carveGMax)
+                if (colorMode == ColorMode.TURNS) CarveLegend(carve?.counts, carveGMax, if (istSchnee) carve else null)
                 else if (colorMode == ColorMode.WELLE) WelleLegende()
                 // Glides: Gleitphasen in der Tempo-Farbe -> Tempo-Legende.
                 else ColorLegend(if (colorMode == ColorMode.GLIDES) ColorMode.SPEED else colorMode, hrRange, pumpRange, tempoSkala)
@@ -1363,6 +1366,18 @@ private fun DetailContent(s: SessionDetail, neighbors: Neighbors? = null, onOpen
                         }
                     }
                 }
+                // Ski/Snowboard alpin (Web 02./05.12.2026): Schwuenge mit links/rechts, hoechste Last (g mit Schwerkraft; aus der
+                // Beschleunigung, sonst GPS, aeltere Auswertung aus g_max nachgerechnet), Ø Radius, Rhythmus.
+                if (istSchnee) m?.schwuenge?.let { w ->
+                    add(StatItem(I18n.t("sd.swTurns"), "${w.n}", sub = I18n.t("sd.swLR").replace("{l}", "${w.l}").replace("{r}", "${w.r}")))
+                    (w.accMax ?: w.lastMax ?: w.gMax?.let { kotlin.math.sqrt(1.0 + it * it) })?.let { lm ->
+                        // Den Lauf kennen wir nur fuer die GPS-Last (g_max_lauf); die Beschleunigungs-Last kann woanders liegen.
+                        add(StatItem(I18n.t("sd.swMaxLoad"), "%.2f g".format(lm),
+                            runIdx = if (w.accMax == null) w.gMaxLauf?.takeIf { it in segList.indices } else null))
+                    }
+                    w.radiusM?.let { add(StatItem(I18n.t("sd.swRadius"), "${Math.round(it)} m")) }
+                    w.proMin?.let { add(StatItem(I18n.t("sd.swRhythm"), "%.1f /min".format(it))) }
+                }
                 // Ohne Foil keine On-Foil-Strecke/-Zeit (04.11.2026, wie Web); Strecke, Fahrzeit und Tempo stehen oben.
                 if (!ohneFoil) {
                     a.foilingDistanceM?.let { add(StatItem(I18n.t("home.foiling"), dist(it))) }
@@ -1373,7 +1388,13 @@ private fun DetailContent(s: SessionDetail, neighbors: Neighbors? = null, onOpen
                 // aus ZWEI Detektoren (Laeufe = Bewegungsmodell, Versuche = reines GPS), darum:
                 // ohne Versuchsdaten oder wenn mehr Laeufe als Versuche herauskommen (im Bestand
                 // 15 von 2265 Sessions) zeigen wir nur die Laufzahl statt eines unsinnigen 12/9.
-                if (segList.isNotEmpty()) {
+                // Schnee: Abfahrten statt Laeufe/Starts (Liftfahrten zaehlen nicht), dazu die Lifte mit Gesamtzeit (Web).
+                if (istSchnee) {
+                    add(StatItem(I18n.t("sd.descents"), "${m?.abfahrten ?: segList.size}"))
+                    m?.lifte?.takeIf { it.isNotEmpty() }?.let { lf ->
+                        add(StatItem(I18n.t("sd.lift"), "${lf.size}", sub = mmssD(lf.sumOf { it.dauerS ?: 0.0 })))
+                    }
+                } else if (segList.isNotEmpty()) {
                     val ver = s.analysis?.startAttempts
                     if (ver != null && ver > 0 && ver >= segList.size) {
                         add(StatItem(I18n.t("stat.runsStarts"), "${segList.size}/$ver",
@@ -1398,7 +1419,7 @@ private fun DetailContent(s: SessionDetail, neighbors: Neighbors? = null, onOpen
                 val hrFoil = m?.avgHrFoil?.takeIf { it > 0 }
                 // Tippen schaltet auf den Gesamtwert und zurueck (Web PulsStat, nicht gemerkt).
                 val hrGesamt = m?.avgHr?.takeIf { it > 0 }
-                if (hrFoil != null) add(StatItem(I18n.t("sd.avgHrFoil"), "$hrFoil",
+                if (hrFoil != null) add(StatItem(I18n.t(if (istSchnee) "sd.avgHrRuns" else "sd.avgHrFoil"), "$hrFoil",
                     sub = hrGesamt?.let { I18n.t("sd.avgHrGesamt").replace("{n}", it.toString()) },
                     umschalt = hrGesamt?.let { StatItem(I18n.t("sd.avgHrTotal"), "$it") }))
                 else (m?.avgHr)?.let { if (it > 0) add(StatItem(I18n.t("sd.avgHr"), "$it")) }
@@ -1444,7 +1465,7 @@ private fun DetailContent(s: SessionDetail, neighbors: Neighbors? = null, onOpen
                 canEdit = s.owned, startedAt = s.startedAt, tz = s.tz, zeitVerborgen = s.zeitVerborgen,
                 trimStartMs = s.trimStartMs, pausen = s.pauseWindows.orEmpty(),
                 win = win, wattFuer = FoilPhysics.wattRechner(s.foil, weightKg, ohneGrundlast = istWind),
-                zugeklappt = istWind && !ohneFoil,
+                zugeklappt = istWind && !ohneFoil, schnee = istSchnee,
                 onSaved = { fresh -> selectedRun = null; SessionCache.store(fresh); onReload() },
             ) { selectedRun = if (selectedRun == it) null else it }
             // Tempo-Verteilung dieser Session bzw. des gewaehlten Laufs (Web bc91dd51d, docs/TEMPO-VERTEILUNG.md) — nicht bei
@@ -1576,8 +1597,9 @@ private fun ColorLegend(mode: ColorMode, hrRange: Pair<Int, Int>, pumpRange: Pai
 
 // Carve-Legende: Kurvenlage-Verlauf (grün→rot, oberhalb 0,6 g magenta→weiß bis Lauf-Max) +
 // Carve-Zähler nach Drehung (fett wenn >0). Nur Anzeige, NICHT Rekorde/Stats.
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun CarveLegend(counts: CarveCounts?, gMax: Double) {
+private fun CarveLegend(counts: CarveCounts?, gMax: Double, schnee: CarveData? = null) {
     val c = counts ?: CarveCounts()
     val ramp = remember(gMax) { (0..12).map { carveColor(0.1 + (gMax - 0.1) * it / 12.0, gMax) } }
     val maxLabel = if (gMax <= 0.6) "0,6" else String.format(java.util.Locale.US, "%.1f", gMax).replace(".", ",")
@@ -1588,15 +1610,26 @@ private fun CarveLegend(counts: CarveCounts?, gMax: Double) {
             Text("0,1 g", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Text("$maxLabel g", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
-        Row(Modifier.fillMaxWidth().padding(top = 4.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        // Ski/Snowboard (Web 05.12.2026): Grad-Buckets sagen bei Schwuengen (40–120°) nichts — Schwuenge je Seite und die
+        // hoechste Last (g mit Schwerkraft; Beschleunigung vor GPS, aeltere Antwort aus peak_g nachgerechnet).
+        if (schnee != null) {
+            val nl = schnee.carves.count { it.dir == "L" }
+            val nr = schnee.carves.size - nl
+            val lastMax = schnee.carves.maxOfOrNull { it.accMax ?: it.lastGMax ?: kotlin.math.sqrt(1.0 + it.peakG * it.peakG) }
+            FlowRow(Modifier.fillMaxWidth().padding(top = 4.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                CarveCount(I18n.t("sd.swLeftN").replace("{n}", "$nl"), nl, mitZahl = false)
+                CarveCount(I18n.t("sd.swRightN").replace("{n}", "$nr"), nr, mitZahl = false)
+                lastMax?.let { CarveCount("${I18n.t("sd.swMaxLoad")}: %.2f g".format(it), 1, mitZahl = false) }
+            }
+        } else Row(Modifier.fillMaxWidth().padding(top = 4.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             CarveCount("90–180°", c.s); CarveCount("180–360°", c.m); CarveCount(">360°", c.l)
         }
     }
 }
 
 @Composable
-private fun CarveCount(label: String, n: Int) {
-    Text("$label: $n", style = MaterialTheme.typography.bodySmall,
+private fun CarveCount(label: String, n: Int, mitZahl: Boolean = true) {
+    Text(if (mitZahl) "$label: $n" else label, style = MaterialTheme.typography.bodySmall,
         fontWeight = if (n > 0) FontWeight.Bold else FontWeight.Normal,
         color = if (n > 0) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant)
 }
@@ -2231,6 +2264,8 @@ private fun RunsTable(
     wattFuer: ((Double, Double?) -> Int?)? = null,
     // Wind mit Foil (Web 18.11.2026): „On-foil segments", zugeklappt, Watt-Spalte heisst „Foil drag".
     zugeklappt: Boolean = false,
+    // Ski/Snowboard alpin (Web RunsTable schnee, 05.12.2026): Schwung-Spalten statt Pump-/Gleit-/Foil-Spalten.
+    schnee: Boolean = false,
     onSaved: (SessionDetail) -> Unit = {},
     onSelect: (Int) -> Unit,
 ) {
@@ -2450,7 +2485,7 @@ private fun RunsTable(
                     modifier = Modifier.clickable { offen = !offen }.padding(vertical = 4.dp))
                 if (!offen) return@Column
             } else {
-                Text("${I18n.t("home.runs")} (${segments.size})", style = MaterialTheme.typography.labelMedium,
+                Text("${I18n.t(if (schnee) "sd.descents" else "home.runs")} (${segments.size})", style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             Spacer(Modifier.height(6.dp))
@@ -2460,7 +2495,7 @@ private fun RunsTable(
             // Inhalt ist dann breiter als der Container, und Kopf und Zellen muessen exakt
             // dieselbe Breite haben, sonst laufen sie auseinander.
             val spalten = laufSpalten(segments, win, wattFuer, maxHrImLauf, hrWerteImLauf, hrAbfall, startedAt, tz,
-                                      trimStartMs, pausen, zeitVerborgen)
+                                      trimStartMs, pausen, zeitVerborgen, schnee)
                 .map { if (zugeklappt && it.key == "power") it.copy(kopf = I18n.t("sd.colFoilDrag")) else it }
             // Sortieren per Tipp auf die Spaltenueberschrift, wie die PWA (Wunsch eines Fahrers,
             // 10.10.2026): erster Tipp aufsteigend, zweiter absteigend; „#" stellt die
@@ -2581,6 +2616,7 @@ private fun laufSpalten(
     trimStartMs: Long?,
     pausen: List<List<Long>>,
     zeitVerborgen: Boolean = false,
+    schnee: Boolean = false,
 ): List<LaufSpalte> {
     val einheit = PumpUnit.unitLabel()
     // Die PWA-Keys tragen Platzhalter ({win}, {unit}); I18n.t kennt keine Interpolation.
@@ -2593,6 +2629,7 @@ private fun laufSpalten(
     fun abfall(v: Int?) = if (v == null) "–" else "${if (v > 0) "−" else if (v < 0) "+" else ""}${kotlin.math.abs(v)} bpm"
     val zeigeWatt = wattFuer != null && segments.any { wattFuer(it.avgSpeedMps, it.avgPumpHz) != null }
     fun eine(v: Double?) = if (v == null) "–" else "%.1f".format(v)
+    if (schnee) return schneeSpalten(segments, win, hrWerte, startedAt, tz, trimStartMs, pausen, zeitVerborgen)
     return buildList {
         add(LaufSpalte("start", k("sd.colStart"), 68, { it.tStartMs }) { seg ->
             Clockmap.laufUhrzeitMs(seg, trimStartMs, pausen)?.let { clockAt(startedAt, tz, it, zeitVerborgen) } ?: "–"
@@ -2649,6 +2686,57 @@ private fun laufSpalten(
     }
 }
 
+/**
+ * Lauf-Tabelle bei Ski/Snowboard alpin (Web RunsTable schnee, 05.12.2026): Start, Strecke, Dauer, Tempo, Schwuenge
+ * „13 (5 L / 8 R)", Ø Radius, Last max/Ø (g mit Schwerkraft, Beschleunigung vor GPS), Schwuenge je Minute und Ø Puls.
+ * Pump-, Gleit-, Leistungs- und Mindesttempo-Spalten gibt es hier nicht. Eine Schwung-Spalte erscheint nur, wenn
+ * wenigstens ein Lauf sie fuellt.
+ */
+private fun schneeSpalten(
+    segments: List<Segment>,
+    win: Int,
+    hrWerte: (Segment) -> List<Int>,
+    startedAt: String,
+    tz: String?,
+    trimStartMs: Long?,
+    pausen: List<List<Long>>,
+    zeitVerborgen: Boolean,
+): List<LaufSpalte> {
+    fun k(key: String) = I18n.t(key).replace("{win}", win.toString())
+    fun eine(v: Double?) = if (v == null) "–" else "%.1f".format(v)
+    fun g2(v: Double?) = if (v == null) "–" else "%.2f g".format(v)
+    // Ø Puls je Lauf aus dem Track, sonst der Mittelwert der Erkennung (Web hrAvgSchnee).
+    val hrAvg: (Segment) -> Double? = { s -> hrWerte(s).takeIf { it.isNotEmpty() }?.average() ?: s.v2HrBpm }
+    return buildList {
+        add(LaufSpalte("start", k("sd.colStart"), 68, { it.tStartMs }) { seg ->
+            Clockmap.laufUhrzeitMs(seg, trimStartMs, pausen)?.let { clockAt(startedAt, tz, it, zeitVerborgen) } ?: "–"
+        })
+        add(LaufSpalte("distance", k("sd.colDistance"), 62, { it.distanceM }) { seg -> "%.0f m".format(seg.distanceM) })
+        add(LaufSpalte("duration", k("sd.colDuration"), 56, { it.durationS }) { seg -> fmtLaufDauer(seg.durationS) })
+        add(LaufSpalte("avg", k("sd.colAvg"), 54, { it.avgSpeedMps }) { seg -> eine(seg.avgSpeedMps * 3.6) })
+        add(LaufSpalte("max", k("sd.colMax"), 64, { it.fenster(win, "max") }) { seg -> eine(seg.fenster(win, "max")?.times(3.6)) })
+        if (segments.any { it.swN != null }) add(LaufSpalte("swN", I18n.t("sd.swTurns"), 104, { it.swN?.toDouble() }) { seg ->
+            val n = seg.swN
+            if (n == null) "–"
+            else if (seg.swL != null && seg.swR != null)
+                "$n (" + I18n.t("sd.swLR").replace("{l}", "${seg.swL}").replace("{r}", "${seg.swR}") + ")"
+            else "$n"
+        })
+        if (segments.any { it.swRadiusM != null }) add(LaufSpalte("swR", I18n.t("sd.swRadius") + " (m)", 64, { it.swRadiusM }) { seg ->
+            seg.swRadiusM?.let { "${Math.round(it)}" } ?: "–"
+        })
+        if (segments.any { it.swLastMaxWert() != null }) add(LaufSpalte("swLastMax", I18n.t("sd.swMaxLoad"), 66,
+            { it.swLastMaxWert() }) { seg -> g2(seg.swLastMaxWert()) })
+        if (segments.any { it.swLastMittelWert() != null }) add(LaufSpalte("swLastMittel", I18n.t("sd.swMeanLoad"), 66,
+            { it.swLastMittelWert() }) { seg -> g2(seg.swLastMittelWert()) })
+        if (segments.any { it.swProMin != null }) add(LaufSpalte("swPm", I18n.t("sd.swRhythm") + " (/min)", 70, { it.swProMin }) { seg ->
+            eine(seg.swProMin)
+        })
+        if (segments.any { hrAvg(it) != null }) add(LaufSpalte("hrAvg", k("sd.colHrAvg"), 62, hrAvg) { seg ->
+            hrAvg(seg)?.let { "${Math.round(it)} bpm" } ?: "–"
+        })
+    }
+}
 
 // Uhrzeit (HH:mm:ss) in der Ortszeit des Spots für einen Zeitpunkt „ms ab Session-Start".
 // Fallback ohne tz: der Offset aus dem ISO-String der Startzeit (wie TimeFmt/web).
