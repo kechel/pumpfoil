@@ -1791,13 +1791,15 @@ struct SessionDetailView: View {
         let cs: [Carve] = carve?.carves ?? []
         let nl: Int = cs.filter { $0.dir == "L" }.count
         let nr: Int = cs.count - nl
-        let gTop: Double = cs.map { $0.peak_g }.max() ?? 0
+        // Last mit Schwerkraft wie Kachel/Tabelle (Jan 05.12.2026): sqrt(1 + g_quer^2), nicht das waagrechte g allein
+        let gQuer: Double = cs.map { $0.peak_g }.max() ?? 0
+        let gTop: Double = (1.0 + gQuer * gQuer).squareRoot()
         let step: Double = max((gMax - 0.1) / 8.0, 0.02)
         let stops: [Color] = stride(from: 0.1, through: gMax, by: step).map { Color(uiColor: carveColor($0, gMax)) }
         let maxLabel: String = gMax <= 0.6 ? "0,6" : String(format: "%.1f", gMax).replacingOccurrences(of: ".", with: ",")
         let links: String = Loc.t("schnee.links", lang).replacingOccurrences(of: "{n}", with: String(nl))
         let rechts: String = Loc.t("schnee.rechts", lang).replacingOccurrences(of: "{n}", with: String(nr))
-        let gText: String = Loc.t("schnee.maxG", lang) + ": " + String(format: "%.2f g", gTop)
+        let gText: String = Loc.t("schnee.lastMax", lang) + ": " + String(format: "%.2f g", gTop)
         return VStack(alignment: .leading, spacing: 4) {
             LinearGradient(colors: stops.count >= 2 ? stops : [.green, .red], startPoint: .leading, endPoint: .trailing)
                 .frame(height: 10).clipShape(Capsule())
