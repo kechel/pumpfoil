@@ -1804,6 +1804,14 @@ export default function SessionDetail() {
         }
       });
     }
+    // Ski/Snowboard (05.12.2026): Liftfahrten gestrichelt und gedeckt grau ueber der Spur — sie zaehlen nicht als
+    // Abfahrt. Der Server liefert Track-Index-Bereiche [i0, i1]; nur in der Gesamtansicht (kein Lauf gewaehlt).
+    if (istSchnee && carveData?.lifte?.length && selectedRun == null && coords.length) {
+      carveData.lifte.forEach(([i0, i1]) => {
+        const ln = coords.slice(Math.max(0, i0), Math.min(coords.length, i1 + 1));
+        if (ln.length >= 2) L.polyline(ln, { color: LIFT_FARBE, weight: 4, opacity: 0.9, dashArray: "6 6", interactive: false }).addTo(lg);
+      });
+    }
     // Startversuche: gestrichelt und bernsteinfarben, damit sie sich klar von den Läufen
     // abheben — es sind ja gerade die Anläufe, die KEIN Lauf geworden sind. Eigene Karten-Ebene
     // ÜBER den Läufen (s. createPane oben), weil ihre Linien dünner sind; unter den Pumps.
@@ -2456,8 +2464,17 @@ export default function SessionDetail() {
         {/* Ski/Snowboard alpin (02.12.2026): Schwuenge aus dem GPS (server/app/analysis/schwung.py) */}
         {profil?.gruppe === "schnee" && m?.schwuenge && (() => { const w = m.schwuenge!; return <>
           <Stat label={t("sd.swTurns")} value={String(w.n)} sub={`← ${w.l} · ${w.r} →`} />
-          {w.g_max != null && <ClickStat label={t("sd.swMaxG")} value={w.g_max.toFixed(2)} sub="g"
-            runIdx={w.g_max_lauf ?? -1} selected={selectedRun} onSelect={setSelectedRun} />}
+          {/* Max. Last statt Quer-g (05.12.2026, Jan: „weniger als 1 g gibt es nur bei Spruengen"): Last inkl. Schwerkraft,
+              aus der Beschleunigung, sonst GPS sqrt(1+g_quer²) — bei aelteren Auswertungen aus g_max nachgerechnet.
+              Den Lauf kennen wir nur fuer die GPS-Last (g_max_lauf); die Beschleunigungs-Last kann woanders liegen. */}
+          {(() => {
+            const lastMax = w.acc_max ?? w.last_max ?? (w.g_max != null ? Math.sqrt(1 + w.g_max * w.g_max) : null);
+            if (lastMax == null) return null;
+            return w.acc_max == null
+              ? <ClickStat label={t("sd.swMaxLoad")} value={lastMax.toFixed(2)} sub="g"
+                  runIdx={w.g_max_lauf ?? -1} selected={selectedRun} onSelect={setSelectedRun} />
+              : <Stat label={t("sd.swMaxLoad")} value={lastMax.toFixed(2)} sub="g" />;
+          })()}
           {w.radius_m != null && <Stat label={t("sd.swRadius")} value={String(Math.round(w.radius_m))} sub="m" />}
           {w.pro_min != null && <Stat label={t("sd.swRhythm")} value={w.pro_min.toFixed(1)} sub="/min" />}
         </>; })()}
@@ -2482,7 +2499,12 @@ export default function SessionDetail() {
           sub={a?.foiling_distance_m != null && a.foiling_distance_m < 1000 ? "m" : "km"} />
         <Stat label={t("stat.foilingTime")} value={fmtMMSS(a?.foiling_time_s)} sub="min:s" />
         </>}
-        <RunsStartsStat runs={segs.length} attempts={istPumpfoil ? (a?.start_attempts ?? null) : null} />
+        {/* Ski/Snowboard (05.12.2026): Abfahrten statt Laeufe/Starts (Liftfahrten zaehlen nicht), dazu die Lifte. */}
+        {istSchnee ? <>
+          <Stat label={t("sd.descents")} value={String(m?.abfahrten ?? segs.length)} />
+          {(m?.lifte?.length ?? 0) > 0 && <Stat label={t("sd.lift")} value={String(m!.lifte!.length)}
+            sub={`${fmtMMSS(m!.lifte!.reduce((sum, l) => sum + (l.dauer_s ?? 0), 0))} min:s`} />}
+        </> : <RunsStartsStat runs={segs.length} attempts={istPumpfoil ? (a?.start_attempts ?? null) : null} />}
         <Stat label={t("sd.avgSpeed")} value={kmh(m?.avg_speed_mps)} sub="km/h" />
         {/* Theoretische Leistung rechnet die Pump-Physik (Kadenz, Tempo) — nur, wo gepumpt wird. */}
         {pumpzahlen && session.foil?.span_cm && session.foil?.area_cm2 && session.foil?.thickness_mm && (
@@ -2500,8 +2522,9 @@ export default function SessionDetail() {
 
         <ClickStat label={t("sd.maxSpeed", { win })} value={maxSp.v != null ? (maxSp.v * 3.6).toFixed(1) : "–"} sub="km/h"
           runIdx={maxSp.i} selected={selectedRun} onSelect={setSelectedRun} />
-        <ClickStat label={t("sd.minSpeed", { win })} value={minSp.v != null ? (minSp.v * 3.6).toFixed(1) : "–"} sub="km/h"
-          runIdx={minSp.i} selected={selectedRun} onSelect={setSelectedRun} />
+        {/* Mindesttempo sagt bei Ski/Snowboard nichts (Abschwingen, Anstehen) — ausgeblendet (05.12.2026). */}
+        {!istSchnee && <ClickStat label={t("sd.minSpeed", { win })} value={minSp.v != null ? (minSp.v * 3.6).toFixed(1) : "–"} sub="km/h"
+          runIdx={minSp.i} selected={selectedRun} onSelect={setSelectedRun} />}
         {pumpzahlen && (
           <>
             <ClickStat label={t("sd.maxGlide")} value={maxGl.v != null ? maxGl.v.toFixed(1) : "–"} sub="s"
@@ -2771,13 +2794,17 @@ export default function SessionDetail() {
                   </div>
                 </div>
               )}
-              {/* Ski/Snowboard (05.12.2026): Radius und Quer-g des Schwungs unter dem Abspielkopf, g nach Staerke gefaerbt. */}
+              {/* Ski/Snowboard (05.12.2026): Radius des Schwungs und Last inkl. Schwerkraft unter dem Abspielkopf, nach Last
+                  gefaerbt. Quer-g allein zeigte Werte unter 1 g, die es ausser bei Spruengen nicht gibt (Jan). Last kommt
+                  vom Server je Track-Punkt (0 ausserhalb der Laeufe → Badge weg); fehlt sie (aeltere Fassung), aus Quer-g. */}
               {istSchnee && carveData && (() => {
                 const i = readout.i;
                 const cv = carveData.carves.find((c) => c.i0 <= i && i <= c.i1);
                 const gRoh = carveData.g[i];
-                const g = gRoh != null && gRoh > 0 ? gRoh : null;
-                const farbe = schwungGFarbe(g);
+                const lastRoh = carveData.last ? carveData.last[i]
+                  : gRoh != null && gRoh > 0 ? Math.sqrt(1 + gRoh * gRoh) : null;
+                const last = lastRoh != null && lastRoh > 0 ? lastRoh : null;
+                const farbe = schwungLastFarbe(last);
                 return (<>
                   <div className="rounded-xl bg-slate-950/70 px-3 py-1.5 text-right backdrop-blur-sm ring-1 ring-white/10">
                     <div className="text-[10px] font-medium uppercase tracking-wide text-slate-300">{t("sd.roRadius")}</div>
@@ -2786,13 +2813,13 @@ export default function SessionDetail() {
                       {cv?.radius_m != null && <span className="ml-0.5 text-sm font-semibold text-slate-300">m</span>}
                     </div>
                   </div>
-                  <div className="rounded-xl bg-slate-950/70 px-3 py-1.5 text-right backdrop-blur-sm ring-1 ring-white/10">
-                    <div className="text-[10px] font-medium uppercase tracking-wide text-slate-300">{t("sd.roLatG")}</div>
+                  {last != null && <div className="rounded-xl bg-slate-950/70 px-3 py-1.5 text-right backdrop-blur-sm ring-1 ring-white/10">
+                    <div className="text-[10px] font-medium uppercase tracking-wide text-slate-300">{t("sd.roLoad")}</div>
                     <div className={`text-2xl font-bold leading-tight tabular-nums ${farbe}`}>
-                      {g != null ? g.toFixed(2) : "–"}
-                      {g != null && <span className="ml-0.5 text-sm font-semibold text-slate-300">g</span>}
+                      {last.toFixed(2)}
+                      <span className="ml-0.5 text-sm font-semibold text-slate-300">g</span>
                     </div>
-                  </div>
+                  </div>}
                 </>);
               })()}
             </div>
@@ -2973,17 +3000,19 @@ export default function SessionDetail() {
                   const mp = Math.round((((0.6 + carveGMax) / 2 - 0.1) / span) * 100);
                   return `linear-gradient(90deg,#22c55e 0%,#eab308 ${y}%,#dc2626 ${r}%,#d946ef ${mp}%,#ffffff 100%)`;
                 })() }} />
-                0,1–{carveGMax <= 0.6 ? "0,6" : carveGMax.toFixed(1).replace(".", ",")} g Lage
+                {t("sd.carveScaleLat", { range: `0,1–${carveGMax <= 0.6 ? "0,6" : carveGMax.toFixed(1).replace(".", ",")}` })}
               </span>
               {istSchnee ? (() => {
-                // Ski/Snowboard: Grad-Buckets sagen bei Schwuengen (40–120°) nichts — Schwuenge je Seite + hoechste g.
+                // Ski/Snowboard: Grad-Buckets sagen bei Schwuengen (40–120°) nichts — Schwuenge je Seite + hoechste Last
+                // inkl. Schwerkraft (05.12.2026; Beschleunigung, sonst GPS, sonst aus Quer-g nachgerechnet).
                 const cs = carveData?.carves ?? [];
                 const nl = cs.filter((c) => c.dir === "L").length, nr = cs.length - nl;
-                const gMax = cs.reduce((mx, c) => Math.max(mx, c.peak_g), 0);
+                const lastMax = cs.reduce((mx, c) => Math.max(mx, c.acc_max ?? c.last_g_max ?? Math.sqrt(1 + c.peak_g * c.peak_g)), 0);
                 return <>
                   <span className={nl ? "font-bold text-slate-100" : "text-slate-500"}>{t("sd.swLeftN", { n: nl })}</span>
                   <span className={nr ? "font-bold text-slate-100" : "text-slate-500"}>{t("sd.swRightN", { n: nr })}</span>
-                  {gMax > 0 && <span className="font-bold text-slate-100">{t("sd.swMaxG")}: {gMax.toFixed(2)} g</span>}
+                  {lastMax > 0 && <span className="font-bold text-slate-100">{t("sd.swMaxLoad")}: {lastMax.toFixed(2)} g</span>}
+                  {(carveData?.lifte?.length ?? 0) > 0 && <LiftLegende />}
                 </>;
               })() : <>
                 <span className={carveData?.counts.s ? "font-bold text-slate-100" : "text-slate-500"}>90–180°: {carveData?.counts.s ?? 0}</span>
@@ -2994,6 +3023,10 @@ export default function SessionDetail() {
           ) : (
             // Glides: Gleitphasen in der Tempo-Farbe -> dieselbe Tempo-Legende samt Skala (s. unten).
             <Legend mode={colorMode === "glides" ? "speed" : colorMode} hrRange={hrRange} speedRange={[speedMin, speedMax]} pumpRange={pumpRange} optimal={optimalKmh} />
+          )}
+          {/* Lifte werden in jeder Faerbung gezeichnet (Gesamtansicht) — Legende auch ausserhalb der Schwung-Ansicht. */}
+          {istSchnee && colorMode !== "turns" && selectedRun == null && (carveData?.lifte?.length ?? 0) > 0 && (
+            <span className="text-xs"><LiftLegende /></span>
           )}
           {(colorMode === "speed" || colorMode === "glides") && (
             <span className="flex items-center gap-1 text-xs text-slate-300">
@@ -3629,17 +3662,29 @@ function PumpRateStat({ hz, label }: { hz: number; label?: string }) {
 
 // Puls-Kachel: Tippen wechselt zwischen Ø auf dem Foil und Ø gesamt. Das Badge oben rechts zeigt den jeweils
 // ANDEREN Wert (wie bei der Pumpfrequenz die andere Einheit). Bewusst nicht gemerkt — jede Session startet On-Foil.
-// Farbe der Quer-g beim Abspielen (Ski/Snowboard, 05.12.2026). Quer-g aus dem GPS (v²/r): Freizeit-Carven realistisch
-// 0,2–1 g, Rennlauf bis ~2 g. Jans Vorschlag „rot bei z. B. 3 g" — die Schwellen liegen tiefer, weil GPS-Quer-g selten
-// ueber 2 g kommt. Unter 0,5 g neutral; Farben mit Hell-/Dunkel-Paar (Wächter check-contrast.mjs).
-const SCHWUNG_G_STUFEN: [number, string][] = [
-  [1.5, "text-red-700 dark:text-red-400"],
-  [1.0, "text-orange-700 dark:text-orange-300"],
-  [0.5, "text-yellow-700 dark:text-yellow-300"],
+// Farbe der Last beim Abspielen (Ski/Snowboard, 05.12.2026). Last = Belastung inkl. Schwerkraft (Geradeausfahrt 1 g),
+// aus der Beschleunigung oder GPS sqrt(1+g_quer²). Freizeit-Carven ~1,1–1,5 g, kraeftige Schwuenge ab ~1,6 g, Rennlauf
+// ueber 2 g. Unter 1,3 g neutral; Farben mit Hell-/Dunkel-Paar (Wächter check-contrast.mjs).
+// Liftfahrten auf der Karte (Ski/Snowboard, 05.12.2026): gedecktes Grau, gestrichelt — kein Tempo-/Lastwert.
+const LIFT_FARBE = "#94a3b8";
+function LiftLegende() {
+  const t = useT();
+  return (
+    <span className="inline-flex items-center gap-1 text-slate-300">
+      <svg width="24" height="6" aria-hidden="true"><line x1="0" y1="3" x2="24" y2="3" stroke={LIFT_FARBE} strokeWidth="3" strokeDasharray="5 4" /></svg>
+      {t("sd.lift")}
+    </span>
+  );
+}
+
+const SCHWUNG_LAST_STUFEN: [number, string][] = [
+  [2.0, "text-red-700 dark:text-red-400"],
+  [1.6, "text-orange-700 dark:text-orange-300"],
+  [1.3, "text-yellow-700 dark:text-yellow-300"],
 ];
-function schwungGFarbe(g: number | null): string {
-  if (g == null) return "text-slate-100";
-  for (const [ab, cls] of SCHWUNG_G_STUFEN) if (g >= ab) return cls;
+function schwungLastFarbe(last: number | null): string {
+  if (last == null) return "text-slate-100";
+  for (const [ab, cls] of SCHWUNG_LAST_STUFEN) if (last >= ab) return cls;
   return "text-slate-100";
 }
 
@@ -4143,7 +4188,12 @@ function RunsTable({
   // Schnee (05.12.2026): nur Dauer, Strecke, Tempo, Schwuenge (Anzahl L/R, Radius, g, Rhythmus) und Ø Puls.
   const fs = !schnee;   // Foil-/Pump-Spalten zeigen
   const hasSwR = schnee && segments.some((s) => s.sw_radius_m != null);
-  const hasSwGm = schnee && segments.some((s) => s.sw_g_mittel != null);
+  // Last je Lauf inkl. Schwerkraft statt Quer-g (05.12.2026): Beschleunigung, sonst GPS; Max. bei aelteren Auswertungen
+  // aus sw_g_max nachgerechnet (GPS-Last = sqrt(1+g_quer²) ist monoton), das Mittel nicht (waere nur angenaehert).
+  const swLastMax = (s: any): number | null =>
+    s.sw_acc_max ?? s.sw_last_max ?? (s.sw_g_max != null ? Math.sqrt(1 + s.sw_g_max * s.sw_g_max) : null);
+  const swLastMittel = (s: any): number | null => s.sw_acc_mittel ?? s.sw_last_mittel ?? null;
+  const hasSwGm = schnee && segments.some((s) => swLastMittel(s) != null);
   const hasSwPm = schnee && segments.some((s) => s.sw_pro_min != null);
   // Hoechstpuls im Lauf (Wunsch eines Nutzers, 15.08.: „max Heartrate pro Lauf").
   const maxHr = (s: any): number | null => {
@@ -4212,8 +4262,8 @@ function RunsTable({
     hrDrop60: (s) => hrDrop(s, 60), hrDrop120: (s) => hrDrop(s, 120),
     glide: (s) => s.longest_glide_s,
     turns: (s) => { const d = drehungen?.[segments.indexOf(s)]; return d ? d.wende + d.halse : null; },
-    swN: (s) => s.sw_n, swG: (s) => s.sw_g_max,
-    swR: (s) => s.sw_radius_m, swGm: (s) => s.sw_g_mittel, swPm: (s) => s.sw_pro_min, hrAvgSchnee: (s) => hrAvgSchnee(s),
+    swN: (s) => s.sw_n, swG: (s) => (schnee ? swLastMax(s) : s.sw_g_max),
+    swR: (s) => s.sw_radius_m, swGm: (s) => swLastMittel(s), swPm: (s) => s.sw_pro_min, hrAvgSchnee: (s) => hrAvgSchnee(s),
   };
   const order = segments.map((_, i) => i);
   if (sortKey && SORT[sortKey]) {
@@ -4332,8 +4382,8 @@ function RunsTable({
               {drehungen && th("turns", t("sd.colTurns"))}
               {hasSw && th("swN", t("sd.swTurns"))}
               {hasSwR && th("swR", `${t("sd.swRadius")} (m)`)}
-              {hasSw && th("swG", t("sd.swMaxG"))}
-              {hasSwGm && th("swGm", t("sd.swMeanG"))}
+              {hasSw && th("swG", schnee ? `${t("sd.swLoadMax")} (g)` : t("sd.swMaxG"))}
+              {hasSwGm && th("swGm", `${t("sd.swLoadMean")} (g)`)}
               {hasSwPm && th("swPm", `${t("sd.swRhythm")} (/min)`)}
               {hasHrSchnee && th("hrAvgSchnee", t("sd.colHrAvg"))}
               {showPower && th("power", t(zugeklappt ? "sd.colFoilDrag" : "sd.colPower"))}
@@ -4393,8 +4443,11 @@ function RunsTable({
                       <span className="ml-1 text-slate-400">({t("sd.swLR", { l: s.sw_l, r: s.sw_r })})</span>}
                   </td>}
                   {hasSwR && <td className="px-3 py-2 tabular-nums">{s.sw_radius_m != null ? Math.round(s.sw_radius_m) : "–"}</td>}
-                  {hasSw && <td className="px-3 py-2 tabular-nums">{s.sw_g_max != null ? s.sw_g_max.toFixed(2) : "–"}</td>}
-                  {hasSwGm && <td className="px-3 py-2 tabular-nums">{s.sw_g_mittel != null ? s.sw_g_mittel.toFixed(2) : "–"}</td>}
+                  {hasSw && <td className="px-3 py-2 tabular-nums">{(() => {
+                    const v = schnee ? swLastMax(s) : s.sw_g_max;
+                    return v != null ? v.toFixed(2) : "–";
+                  })()}</td>}
+                  {hasSwGm && <td className="px-3 py-2 tabular-nums">{swLastMittel(s)?.toFixed(2) ?? "–"}</td>}
                   {hasSwPm && <td className="px-3 py-2 tabular-nums">{s.sw_pro_min != null ? s.sw_pro_min.toFixed(1) : "–"}</td>}
                   {hasHrSchnee && <td className="px-3 py-2 tabular-nums">{bpm(hrAvgSchnee(s))}</td>}
                   {showPower && (

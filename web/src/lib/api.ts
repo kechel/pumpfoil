@@ -369,7 +369,12 @@ export interface Metrics {
   /** Schwuenge/Carves Ski/Snowboard alpin (02.12.2026, server/app/analysis/schwung.py); je Lauf `segments[].sw_*` */
   schwuenge?: { version: string; n: number; l: number; r: number; g_max?: number; g_max_lauf?: number | null;
     g_mittel?: number; radius_m?: number; dauer_s?: number; pro_min?: number | null; max_lauf_n?: number;
-    max_lauf?: number | null };
+    max_lauf?: number | null;
+    /** Last inkl. Schwerkraft (05.12.2026): GPS sqrt(1+g_quer²), acc_* aus der Beschleunigung (1-s-Mittel), beide >= 1 g */
+    last_max?: number; last_mittel?: number; acc_max?: number; acc_mittel?: number };
+  /** Ski/Snowboard (05.12.2026): Zahl der Abfahrten und erkannte Liftfahrten (Session-ms), zaehlen nicht als Abfahrt */
+  abfahrten?: number;
+  lifte?: { t_start_ms: number; t_end_ms: number; dauer_s: number; distanz_m: number; kmh: number }[];
   max_hr?: number | null;
   avg_speed_mps?: number | null;
   max_speed_5s_mps?: number | null;
@@ -655,7 +660,13 @@ export interface CarveData {
   // Ski/Snowboard alpin (Gruppe schnee, 05.12.2026): Carves = Schwuenge aus analysis/schwung.py, dann zusaetzlich
   // mittlere Quer-g, Radius, Tempo und Dauer je Schwung (fehlen bei allen anderen Sportarten).
   carves: { i0: number; i1: number; peak_g: number; rot: number; dir: "L" | "R"; bucket: "s" | "m" | "l";
-            g_mittel?: number; radius_m?: number; v_kmh?: number; dauer_s?: number }[];
+            g_mittel?: number; radius_m?: number; v_kmh?: number; dauer_s?: number;
+            // Last je Schwung inkl. Schwerkraft (05.12.2026): last_g* aus GPS, acc_* aus der Beschleunigung (wenn vorhanden)
+            last_g?: number; last_g_max?: number; acc_mittel?: number; acc_max?: number }[];
+  // Nur Schnee (05.12.2026): Last in g je Track-Punkt (0 ausserhalb der Laeufe; Beschleunigung, sonst GPS)
+  // und Liftfahrten als Track-Index-Bereiche [i0, i1].
+  last?: number[];
+  lifte?: [number, number][];
   arcs: [number, number, number][][];  // feine 25-Hz-Polylinie je Carve: [lat, lon, g] auf Catmull-Rom
   counts: { s: number; m: number; l: number };
 }
