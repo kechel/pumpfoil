@@ -654,6 +654,8 @@ export default function SessionDetail() {
   const profil = session?.sport_profil;
   // Sportart ohne On-Foil-Fahren (Kitesurfen, Windsurfen, Snowkite … — 25.10.2026): keine „on foil"-Begriffe, kein Foil-Anteil.
   const ohneFoil = profil?.foil === false;
+  // Ski/Snowboard alpin (Gruppe schnee): Schwuenge statt Foil-/Pump-Zahlen in Kacheln, Lauf-Tabelle, Carve-Legende, Abspielen.
+  const istSchnee = profil?.gruppe === "schnee";
   const karteGanzMoeglich = profil?.karte === "ganz";
   const [ganzeFahrt, setGanzeFahrt] = useState(true);
   const zeigeGanz = karteGanzMoeglich && ganzeFahrt;
@@ -734,7 +736,7 @@ export default function SessionDetail() {
   // Live-Werte beim Abspielen. `hr` = Puls am aktuellen Punkt, null wenn die Session keinen hat
   // (Wunsch eines Nutzers 18.08.: sehen, wie der Puls beim Pumpen steigt — die Seite ist voll,
   // deshalb ein drittes Badge statt eines eigenen Diagramms, Jans Entscheidung 19.08.).
-  const [readout, setReadout] = useState<{ v: number; d: number; hr: number | null } | null>(null);
+  const [readout, setReadout] = useState<{ v: number; d: number; hr: number | null; i: number } | null>(null);
   const [showReadout, setShowReadout] = useState(true);   // Overlay rechts oben ein/aus
   const playheadRef = useRef(0);                      // aktuelle (Float-)Position in der Play-Timeline
   // Abspiel-Zeitachse (ms je Listeneintrag, Luecken gedeckelt) — vom Karten-Effekt gesetzt, vom Schieberegler gelesen.
@@ -1927,7 +1929,7 @@ export default function SessionDetail() {
       prefix[k] = prefix[k - 1] + d;
     }
     // Tempo (km/h, interpoliert) + zurückgelegte Strecke (m) an der Float-Kopfposition.
-    const readoutAt = (headF: number): { v: number; d: number; hr: number | null } => {
+    const readoutAt = (headF: number): { v: number; d: number; hr: number | null; i: number } => {
       const hi = Math.min(Math.floor(headF), lastIdx), frac = headF - Math.floor(headF);
       const va = speeds[playTimeline[hi]] ?? 0;
       const vb = speeds[playTimeline[Math.min(hi + 1, lastIdx)]] ?? va;
@@ -1937,7 +1939,7 @@ export default function SessionDetail() {
       // Puls NICHT interpolieren: er kommt als ganze Schläge pro Minute und springt ohnehin nur
       // sekundenweise — ein Zwischenwert wäre erfunden. Fehlt er, bleibt das Badge weg.
       const h = hr[playTimeline[hi]];
-      return { v, d, hr: h != null && h > 0 ? h : null };
+      return { v, d, hr: h != null && h > 0 ? h : null, i: playTimeline[hi] ?? 0 };
     };
 
     /**
@@ -2526,9 +2528,9 @@ export default function SessionDetail() {
             am Ufer um (Jan, 03.11.2026: wie die Pumpfrequenz, aber ohne Merken — Standard immer On-Foil). Ohne Laeufe
             gibt es keinen Foil-Wert, dann nur der Gesamtwert. */}
         {m?.avg_hr_foil != null && m.avg_hr != null
-          ? <PulsStat foil={m.avg_hr_foil} gesamt={m.avg_hr} />
+          ? <PulsStat foil={m.avg_hr_foil} gesamt={m.avg_hr} foilKey={istSchnee ? "sd.avgHrRuns" : "sd.avgHrFoil"} />
           : m?.avg_hr_foil != null
-            ? <Stat label={t("sd.avgHrFoil")} value={String(m.avg_hr_foil)} sub="bpm" />
+            ? <Stat label={t(istSchnee ? "sd.avgHrRuns" : "sd.avgHrFoil")} value={String(m.avg_hr_foil)} sub="bpm" />
             : <Stat label={t("sd.avgHr")} value={m?.avg_hr != null ? String(m.avg_hr) : "–"} sub="bpm" />}
         <Stat label={t("sd.maxHr")} value={m?.max_hr != null ? String(m.max_hr) : "–"} sub="bpm" />
         <ClickStat label={t("rec.longestRun")} value={longSeg.v != null ? fmtMMSS(longSeg.v) : "–"} sub="min:s"
@@ -2630,7 +2632,7 @@ export default function SessionDetail() {
             <ModeButton active={colorMode === "optimal"} onClick={() => setColorMode("optimal")}>{t("sd.colorOptimal")}</ModeButton>
           )}
           {hasTurns && (
-            <ModeButton active={colorMode === "turns"} onClick={() => setColorMode("turns")}>Carves</ModeButton>
+            <ModeButton active={colorMode === "turns"} onClick={() => setColorMode("turns")}>{istSchnee ? t("sd.swTurns") : "Carves"}</ModeButton>
           )}
           {gleitenMoeglich && (
             <ModeButton active={colorMode === "glides"} onClick={() => setColorMode("glides")}>{t("sd.glides")}</ModeButton>
@@ -2769,6 +2771,30 @@ export default function SessionDetail() {
                   </div>
                 </div>
               )}
+              {/* Ski/Snowboard (05.12.2026): Radius und Quer-g des Schwungs unter dem Abspielkopf, g nach Staerke gefaerbt. */}
+              {istSchnee && carveData && (() => {
+                const i = readout.i;
+                const cv = carveData.carves.find((c) => c.i0 <= i && i <= c.i1);
+                const gRoh = carveData.g[i];
+                const g = gRoh != null && gRoh > 0 ? gRoh : null;
+                const farbe = schwungGFarbe(g);
+                return (<>
+                  <div className="rounded-xl bg-slate-950/70 px-3 py-1.5 text-right backdrop-blur-sm ring-1 ring-white/10">
+                    <div className="text-[10px] font-medium uppercase tracking-wide text-slate-300">{t("sd.roRadius")}</div>
+                    <div className={`text-2xl font-bold leading-tight tabular-nums ${cv?.radius_m != null ? farbe : "text-slate-100"}`}>
+                      {cv?.radius_m != null ? Math.round(cv.radius_m) : "–"}
+                      {cv?.radius_m != null && <span className="ml-0.5 text-sm font-semibold text-slate-300">m</span>}
+                    </div>
+                  </div>
+                  <div className="rounded-xl bg-slate-950/70 px-3 py-1.5 text-right backdrop-blur-sm ring-1 ring-white/10">
+                    <div className="text-[10px] font-medium uppercase tracking-wide text-slate-300">{t("sd.roLatG")}</div>
+                    <div className={`text-2xl font-bold leading-tight tabular-nums ${farbe}`}>
+                      {g != null ? g.toFixed(2) : "–"}
+                      {g != null && <span className="ml-0.5 text-sm font-semibold text-slate-300">g</span>}
+                    </div>
+                  </div>
+                </>);
+              })()}
             </div>
           )}
         </div>
@@ -2949,9 +2975,21 @@ export default function SessionDetail() {
                 })() }} />
                 0,1–{carveGMax <= 0.6 ? "0,6" : carveGMax.toFixed(1).replace(".", ",")} g Lage
               </span>
-              <span className={carveData?.counts.s ? "font-bold text-slate-100" : "text-slate-500"}>90–180°: {carveData?.counts.s ?? 0}</span>
-              <span className={carveData?.counts.m ? "font-bold text-slate-100" : "text-slate-500"}>180–360°: {carveData?.counts.m ?? 0}</span>
-              <span className={carveData?.counts.l ? "font-bold text-slate-100" : "text-slate-500"}>&gt;360°: {carveData?.counts.l ?? 0}</span>
+              {istSchnee ? (() => {
+                // Ski/Snowboard: Grad-Buckets sagen bei Schwuengen (40–120°) nichts — Schwuenge je Seite + hoechste g.
+                const cs = carveData?.carves ?? [];
+                const nl = cs.filter((c) => c.dir === "L").length, nr = cs.length - nl;
+                const gMax = cs.reduce((mx, c) => Math.max(mx, c.peak_g), 0);
+                return <>
+                  <span className={nl ? "font-bold text-slate-100" : "text-slate-500"}>{t("sd.swLeftN", { n: nl })}</span>
+                  <span className={nr ? "font-bold text-slate-100" : "text-slate-500"}>{t("sd.swRightN", { n: nr })}</span>
+                  {gMax > 0 && <span className="font-bold text-slate-100">{t("sd.swMaxG")}: {gMax.toFixed(2)} g</span>}
+                </>;
+              })() : <>
+                <span className={carveData?.counts.s ? "font-bold text-slate-100" : "text-slate-500"}>90–180°: {carveData?.counts.s ?? 0}</span>
+                <span className={carveData?.counts.m ? "font-bold text-slate-100" : "text-slate-500"}>180–360°: {carveData?.counts.m ?? 0}</span>
+                <span className={carveData?.counts.l ? "font-bold text-slate-100" : "text-slate-500"}>&gt;360°: {carveData?.counts.l ?? 0}</span>
+              </>}
             </span>
           ) : (
             // Glides: Gleitphasen in der Tempo-Farbe -> dieselbe Tempo-Legende samt Skala (s. unten).
@@ -3304,7 +3342,7 @@ export default function SessionDetail() {
         keptWindows={session.fremdkraft_keep ?? []}
         canEdit={owned && !isPublic} onSaved={uebernehmen} laufKennz={laufKennz}
         drehungen={!ohneFoil && manoever?.je_lauf?.length === (a?.segments?.length ?? -1) && manoever.je_lauf.some((x) => x.wende + x.halse > 0) ? manoever.je_lauf : null}
-        zugeklappt={profil?.gruppe === "wind" && !ohneFoil} />
+        zugeklappt={profil?.gruppe === "wind" && !ohneFoil} schnee={istSchnee} />
 
       {/* Tempo-Verteilung dieser Session bzw. des gewaehlten Laufs (Jan 24.11.2026, docs/TEMPO-VERTEILUNG.md). */}
       {!ohneFoil && (
@@ -3591,13 +3629,27 @@ function PumpRateStat({ hz, label }: { hz: number; label?: string }) {
 
 // Puls-Kachel: Tippen wechselt zwischen Ø auf dem Foil und Ø gesamt. Das Badge oben rechts zeigt den jeweils
 // ANDEREN Wert (wie bei der Pumpfrequenz die andere Einheit). Bewusst nicht gemerkt — jede Session startet On-Foil.
-function PulsStat({ foil, gesamt }: { foil: number; gesamt: number }) {
+// Farbe der Quer-g beim Abspielen (Ski/Snowboard, 05.12.2026). Quer-g aus dem GPS (v²/r): Freizeit-Carven realistisch
+// 0,2–1 g, Rennlauf bis ~2 g. Jans Vorschlag „rot bei z. B. 3 g" — die Schwellen liegen tiefer, weil GPS-Quer-g selten
+// ueber 2 g kommt. Unter 0,5 g neutral; Farben mit Hell-/Dunkel-Paar (Wächter check-contrast.mjs).
+const SCHWUNG_G_STUFEN: [number, string][] = [
+  [1.5, "text-red-700 dark:text-red-400"],
+  [1.0, "text-orange-700 dark:text-orange-300"],
+  [0.5, "text-yellow-700 dark:text-yellow-300"],
+];
+function schwungGFarbe(g: number | null): string {
+  if (g == null) return "text-slate-100";
+  for (const [ab, cls] of SCHWUNG_G_STUFEN) if (g >= ab) return cls;
+  return "text-slate-100";
+}
+
+function PulsStat({ foil, gesamt, foilKey = "sd.avgHrFoil" }: { foil: number; gesamt: number; foilKey?: string }) {
   const t = useT();
   const [alle, setAlle] = useState(false);
   return (
     <button
       onClick={() => setAlle((v) => !v)}
-      title={t(alle ? "sd.avgHrFoil" : "sd.avgHrTotal")}
+      title={t(alle ? foilKey : "sd.avgHrTotal")}
       className="relative overflow-hidden rounded-xl border border-slate-800 bg-slate-900/60 p-1.5 text-left hover:border-slate-600"
     >
       <span className="absolute right-1 top-1 rounded bg-slate-800 px-1 text-[9px] font-medium leading-none text-slate-400">{alle ? foil : gesamt}</span>
@@ -3605,7 +3657,7 @@ function PulsStat({ foil, gesamt }: { foil: number; gesamt: number }) {
         <span className="text-base font-bold tabular-nums text-brand-400 sm:text-lg">{alle ? gesamt : foil}</span>
         <span className="truncate text-[11px] font-normal text-slate-400">bpm</span>
       </div>
-      <div className="mt-1 text-[10px] uppercase leading-tight tracking-wide text-slate-300">{t(alle ? "sd.avgHrTotal" : "sd.avgHrFoil")}</div>
+      <div className="mt-1 text-[10px] uppercase leading-tight tracking-wide text-slate-300">{t(alle ? "sd.avgHrTotal" : foilKey)}</div>
     </button>
   );
 }
@@ -4008,7 +4060,10 @@ function RunsTable({
   laufKennz = [],
   drehungen = null,
   zugeklappt = false,
+  schnee = false,
 }: {
+  // Ski/Snowboard alpin (05.12.2026): Schwung-Spalten statt Pump-/Gleit-/Foil-Spalten.
+  schnee?: boolean;
   // Wenden/Halsen auf dem Foil je Lauf (Index wie segments) — nur Wind-Sessions mit Foil.
   drehungen?: { wende: number; halse: number }[] | null;
   segments: any[];
@@ -4080,11 +4135,16 @@ function RunsTable({
     const ms = laufUhrzeitMs(s, trimStartMs, pausen);
     return ms == null ? "–" : uhr(ms);
   };
-  const showPower = !!powerFor && segments.some((s) => powerFor(s.avg_speed_mps, s.avg_pump_hz) != null);
+  const showPower = !schnee && !!powerFor && segments.some((s) => powerFor(s.avg_speed_mps, s.avg_pump_hz) != null);
   const bestDist = maxVon(segments.map((s) => s.distance_m ?? 0));
-  const hasPump = segments.some((s) => s.avg_pump_hz != null && (s.pumps ?? 0) > 0);
-  const hasUhrTakt = !hasPump && segments.some((s) => s.uhr_takt_min != null);   // Takt laut Uhr (Suunto, 16.11.2026)
+  const hasPump = !schnee && segments.some((s) => s.avg_pump_hz != null && (s.pumps ?? 0) > 0);
+  const hasUhrTakt = !schnee && !hasPump && segments.some((s) => s.uhr_takt_min != null);   // Takt laut Uhr (Suunto, 16.11.2026)
   const hasSw = segments.some((s) => s.sw_n != null);   // Schwuenge Ski/Snowboard alpin (02.12.2026, analysis/schwung.py)
+  // Schnee (05.12.2026): nur Dauer, Strecke, Tempo, Schwuenge (Anzahl L/R, Radius, g, Rhythmus) und Ø Puls.
+  const fs = !schnee;   // Foil-/Pump-Spalten zeigen
+  const hasSwR = schnee && segments.some((s) => s.sw_radius_m != null);
+  const hasSwGm = schnee && segments.some((s) => s.sw_g_mittel != null);
+  const hasSwPm = schnee && segments.some((s) => s.sw_pro_min != null);
   // Hoechstpuls im Lauf (Wunsch eines Nutzers, 15.08.: „max Heartrate pro Lauf").
   const maxHr = (s: any): number | null => {
     if (!hr.length || s?.i_start == null || s?.i_end == null) return null;
@@ -4095,7 +4155,7 @@ function RunsTable({
     }
     return m || null;
   };
-  const hasHr = segments.some((s) => maxHr(s) != null);
+  const hasHr = fs && segments.some((s) => maxHr(s) != null);
   // Start-, End- und Durchschnittspuls je Lauf (Jan, 26.09.2026) — aus denselben Messpunkten wie
   // der Hoechstpuls. Start/Ende = erster/letzter GEMESSENE Wert im Lauf, nicht hr[i_start]: am
   // Laufanfang fehlt der Puls oft ein paar Sekunden.
@@ -4126,7 +4186,7 @@ function RunsTable({
     const top = maxHr(s);
     return best != null && top != null ? top - best : null;
   };
-  const hasDrop = hasHr && segments.some((s) => hrDrop(s, 60) != null || hrDrop(s, 120) != null);
+  const hasDrop = fs && hasHr && segments.some((s) => hrDrop(s, 60) != null || hrDrop(s, 120) != null);
   const drop = (v: number | null) => (v != null ? `${v > 0 ? "−" : v < 0 ? "+" : ""}${Math.abs(v)} bpm` : "–");
   const bpm = (v: number | null | undefined) => (v != null ? `${Math.round(v)} bpm` : "–");
   // Kadenz-Zellen ohne Einheit — die steht in der Spaltenüberschrift (Hz bzw. /min).
@@ -4138,6 +4198,9 @@ function RunsTable({
     return v != null ? (v * 3.6).toFixed(1) : "–";
   };
   const hrAvg = (s: any): number | null => { const w = hrWerte(s); return w.length ? w.reduce((a, b) => a + b, 0) / w.length : null; };
+  // Schnee: Ø Puls je Lauf aus dem Track, sonst der Mittelwert der Erkennung (v2_hr_bpm).
+  const hrAvgSchnee = (s: any): number | null => hrAvg(s) ?? s.v2_hr_bpm ?? null;
+  const hasHrSchnee = schnee && segments.some((s) => hrAvgSchnee(s) != null);
   // Sortierwert je Spalte; fehlende Werte stehen immer unten, egal in welcher Richtung.
   const SORT: Record<string, (s: any) => number | null | undefined> = {
     start: (s) => s.t_start_ms, distance: (s) => s.distance_m, duration: (s) => s.duration_s,
@@ -4150,6 +4213,7 @@ function RunsTable({
     glide: (s) => s.longest_glide_s,
     turns: (s) => { const d = drehungen?.[segments.indexOf(s)]; return d ? d.wende + d.halse : null; },
     swN: (s) => s.sw_n, swG: (s) => s.sw_g_max,
+    swR: (s) => s.sw_radius_m, swGm: (s) => s.sw_g_mittel, swPm: (s) => s.sw_pro_min, hrAvgSchnee: (s) => hrAvgSchnee(s),
   };
   const order = segments.map((_, i) => i);
   if (sortKey && SORT[sortKey]) {
@@ -4264,12 +4328,16 @@ function RunsTable({
               {th("duration", t("sd.colDuration"))}
               {th("avg", t("sd.colAvg"))}
               {th("max", t("sd.colMax", { win }))}
-              {th("min", t("sd.colMin", { win }))}
+              {fs && th("min", t("sd.colMin", { win }))}
               {drehungen && th("turns", t("sd.colTurns"))}
               {hasSw && th("swN", t("sd.swTurns"))}
+              {hasSwR && th("swR", `${t("sd.swRadius")} (m)`)}
               {hasSw && th("swG", t("sd.swMaxG"))}
+              {hasSwGm && th("swGm", t("sd.swMeanG"))}
+              {hasSwPm && th("swPm", `${t("sd.swRhythm")} (/min)`)}
+              {hasHrSchnee && th("hrAvgSchnee", t("sd.colHrAvg"))}
               {showPower && th("power", t(zugeklappt ? "sd.colFoilDrag" : "sd.colPower"))}
-              {th("pumps", t("sd.colPumps"))}
+              {fs && th("pumps", t("sd.colPumps"))}
               {hasPump && th("distPerPump", t("sd.colDistPerPump"))}
               {hasPump && th("avgPump", t("sd.colAvgPump", { unit: pf.suffix }))}
               {hasUhrTakt && th("uhrTakt", `${t("sd.taktUhr")} (${pf.suffix})`)}
@@ -4280,7 +4348,7 @@ function RunsTable({
               {hasHr && th("hrEnd", t("sd.colHrEnd"))}
               {hasDrop && th("hrDrop60", t("sd.colHrDrop", { s: 60 }))}
               {hasDrop && th("hrDrop120", t("sd.colHrDrop", { s: 120 }))}
-              {th("glide", t("sd.colGlide"))}
+              {fs && th("glide", t("sd.colGlide"))}
               {canEdit && <th className="px-3 py-2 font-medium" aria-label={t("sd.runActions")} />}
             </tr>
           </thead>
@@ -4317,16 +4385,24 @@ function RunsTable({
                   <td className="px-3 py-2 tabular-nums">{fmtMMSS(s.duration_s)}</td>
                   <td className="px-3 py-2 tabular-nums">{s.avg_speed_mps != null ? (s.avg_speed_mps * 3.6).toFixed(1) : "–"}</td>
                   <td className="px-3 py-2 tabular-nums">{val(s, "max")}</td>
-                  <td className="px-3 py-2 tabular-nums">{val(s, "min")}</td>
+                  {fs && <td className="px-3 py-2 tabular-nums">{val(s, "min")}</td>}
                   {drehungen && <td className="px-3 py-2 tabular-nums">{drehungen[i] ? `${drehungen[i].wende} / ${drehungen[i].halse}` : "–"}</td>}
-                  {hasSw && <td className="px-3 py-2 tabular-nums">{s.sw_n ?? "–"}</td>}
+                  {hasSw && <td className="px-3 py-2 tabular-nums">
+                    {s.sw_n ?? "–"}
+                    {schnee && s.sw_n != null && s.sw_l != null && s.sw_r != null &&
+                      <span className="ml-1 text-slate-400">({t("sd.swLR", { l: s.sw_l, r: s.sw_r })})</span>}
+                  </td>}
+                  {hasSwR && <td className="px-3 py-2 tabular-nums">{s.sw_radius_m != null ? Math.round(s.sw_radius_m) : "–"}</td>}
                   {hasSw && <td className="px-3 py-2 tabular-nums">{s.sw_g_max != null ? s.sw_g_max.toFixed(2) : "–"}</td>}
+                  {hasSwGm && <td className="px-3 py-2 tabular-nums">{s.sw_g_mittel != null ? s.sw_g_mittel.toFixed(2) : "–"}</td>}
+                  {hasSwPm && <td className="px-3 py-2 tabular-nums">{s.sw_pro_min != null ? s.sw_pro_min.toFixed(1) : "–"}</td>}
+                  {hasHrSchnee && <td className="px-3 py-2 tabular-nums">{bpm(hrAvgSchnee(s))}</td>}
                   {showPower && (
                     <td className="px-3 py-2 tabular-nums text-brand-400">
                       {(() => { const w = powerFor!(s.avg_speed_mps, s.avg_pump_hz); return w != null ? `${w} W` : "–"; })()}
                     </td>
                   )}
-                  <td className="px-3 py-2 tabular-nums">{s.pumps ?? "–"}</td>
+                  {fs && <td className="px-3 py-2 tabular-nums">{s.pumps ?? "–"}</td>}
                   {hasPump && <td className="px-3 py-2 tabular-nums">{s.pumps ? `${(s.distance_m / s.pumps).toFixed(1)} m` : "–"}</td>}
                   {hasPump && <td className="px-3 py-2 tabular-nums">{hz(s.avg_pump_hz)}</td>}
                   {hasUhrTakt && <td className="px-3 py-2 tabular-nums">{hz(s.uhr_takt_min != null ? s.uhr_takt_min / 60 : null)}</td>}
@@ -4343,7 +4419,7 @@ function RunsTable({
                   })()}
                   {hasDrop && <td className="px-3 py-2 tabular-nums">{drop(hrDrop(s, 60))}</td>}
                   {hasDrop && <td className="px-3 py-2 tabular-nums">{drop(hrDrop(s, 120))}</td>}
-                  <td className="px-3 py-2 tabular-nums">{s.longest_glide_s != null ? `${s.longest_glide_s.toFixed(1)} s` : "–"}</td>
+                  {fs && <td className="px-3 py-2 tabular-nums">{s.longest_glide_s != null ? `${s.longest_glide_s.toFixed(1)} s` : "–"}</td>}
                   {canEdit && (
                     <td className="px-3 py-2 text-right" onClick={(e) => e.stopPropagation()}>
                       {/* „⋯"-Menü (23.10.2026): Aussortieren wie bisher + Anfang/Ende kürzen (seltener Fall,

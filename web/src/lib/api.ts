@@ -652,7 +652,10 @@ export interface MusikMixOut {
 
 export interface CarveData {
   g: number[];   // Zentripetal-g je Track-Punkt (0 = keine Kurvenlage) — grobe Fallback-Färbung
-  carves: { i0: number; i1: number; peak_g: number; rot: number; dir: "L" | "R"; bucket: "s" | "m" | "l" }[];
+  // Ski/Snowboard alpin (Gruppe schnee, 05.12.2026): Carves = Schwuenge aus analysis/schwung.py, dann zusaetzlich
+  // mittlere Quer-g, Radius, Tempo und Dauer je Schwung (fehlen bei allen anderen Sportarten).
+  carves: { i0: number; i1: number; peak_g: number; rot: number; dir: "L" | "R"; bucket: "s" | "m" | "l";
+            g_mittel?: number; radius_m?: number; v_kmh?: number; dauer_s?: number }[];
   arcs: [number, number, number][][];  // feine 25-Hz-Polylinie je Carve: [lat, lon, g] auf Catmull-Rom
   counts: { s: number; m: number; l: number };
 }
