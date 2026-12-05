@@ -3,6 +3,14 @@ package org.pumpfoil.app
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.border
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.material3.Switch
+import androidx.compose.material3.SwitchDefaults
+import androidx.compose.ui.draw.scale
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -74,12 +82,38 @@ data class PerfZeile(val tag: String, val wert: Double, val platz: Int, val feld
 
 @Serializable
 data class PerfRegel(val platz: List<Int> = emptyList(), val mitmachen: Int = 1, @SerialName("min_feld") val minFeld: Int = 5,
-                     val kategorien: List<String> = emptyList(), @SerialName("max_tag") val maxTag: Int = 101)
+                     val kategorien: List<String> = emptyList(), @SerialName("max_tag") val maxTag: Int = 101,
+                     // Ø je Tag gewertet ab so vielen Tagen (Server seit 05.12.2026; fehlt bei aelteren -> kein Ø)
+                     @SerialName("min_tage") val minTage: Int? = null)
+
+/** Zeile der Saison-Rangliste (Server community._saison_rangliste, 04.12.2026). `rank` ist nur in der Ø-Liste null
+ *  (noch zu wenige Tage); `kats` = Platzpunkte je Kategorie, `schnitt` = Punkte je Tag (aeltere Server ohne). */
+@Serializable
+data class SaisonZeile(@SerialName("user_id") val userId: Int = 0, val name: String = "—",
+                       @SerialName("avatar_url") val avatarUrl: String? = null, val land: String? = null,
+                       val punkte: Int = 0, val platzpunkte: Int = 0, val tage: Int = 0, val rank: Int? = null,
+                       val kats: Map<String, Int>? = null, val schnitt: Double? = null)
+
+/** Ø-je-Tag-Fassung der Rangliste (Server seit 05.12.2026): sortiert nach Punkten je Tag, Rang ab `minTage` Tagen. */
+@Serializable
+data class SaisonSchnittListe(val top: List<SaisonZeile> = emptyList(), val ich: SaisonZeile? = null,
+                              val freunde: List<SaisonZeile> = emptyList(), @SerialName("min_tage") val minTage: Int = 10)
+
+/** Top 10, eigene Zeile und Freunde mit echtem Rang; vor dem ersten Saisonstart ein Probelauf ab `probeAb`. */
+@Serializable
+data class SaisonRangliste(val top: List<SaisonZeile> = emptyList(), val ich: SaisonZeile? = null,
+                           val freunde: List<SaisonZeile> = emptyList(), @SerialName("probe_ab") val probeAb: String? = null,
+                           val schnitt: SaisonSchnittListe? = null)
 
 // Saison mit Punkten ab 1.1.2027 (Jan 20.11.2026), Server community._saison; fehlt bei aelteren Servern
 @Serializable
 data class PerfSaison(val jahr: Int = 2027, val gestartet: Boolean = false, val punkte: Int = 0, val tage: Int = 0,
-                      val rang: Int? = null, val fahrer: Int = 0, val regel: PerfRegel = PerfRegel())
+                      val rang: Int? = null, val fahrer: Int = 0, val regel: PerfRegel = PerfRegel(),
+                      // Punkte je Tag (Server seit 05.12.2026): eigener Schnitt, Rang erst ab regel.min_tage Tagen
+                      val schnitt: Double? = null, @SerialName("schnitt_rang") val schnittRang: Int? = null,
+                      @SerialName("schnitt_fahrer") val schnittFahrer: Int = 0,
+                      // Saison-Rangliste (Server seit 04.12.2026)
+                      val rangliste: SaisonRangliste? = null)
 
 @Serializable
 data class PerfAntwort(val sport: String = "pumpfoil", @SerialName("min_feld") val minFeld: Int = 5, val ab: String = "",
@@ -198,9 +232,20 @@ fun PerformanceBereich(onOpenSession: (Int) -> Unit) {
     val alle = KATS.flatMap { je[it] ?: emptyList() }
     val tage = alle.map { it.tag }.distinct().sortedDescending()
     val grau = MaterialTheme.colorScheme.onSurfaceVariant
+    // Unterreiter Tageswertung | Saison-Rangliste (Web 4f5ff5a42, Jan 05.12.2026: „vielleicht probieren wir es doch als
+    // unter-tabs unter performance"); die Saison-Kacheln fuehren zur Rangliste
+    var unter by rememberReiter("performance", listOf("tage", "saison"), "tage")
+    // Gesamtpunkte oder Punkte je Tag (Jan 05.12.2026: „einmal totals und einmal avg/day umschaltbar") — gemerkt wie im Web
+    val ctx = androidx.compose.ui.platform.LocalContext.current
+    val prefs = remember { ctx.getSharedPreferences("pumpfoil", android.content.Context.MODE_PRIVATE) }
+    var nachSchnitt by remember { mutableStateOf(prefs.getBoolean(PERF_SCHNITT, false)) }
+    val schnittSetzen = { an: Boolean -> nachSchnitt = an; prefs.edit().putBoolean(PERF_SCHNITT, an).apply() }
 
     Column(Modifier.fillMaxWidth()) {
-        // Keine Unterreiter mehr (Web 21.11.2026): Uebersicht und Verlauf auf einer Seite
+        Reiterleiste(listOf(ReiterDef("tage", I18n.t("perf.tab.tage")), ReiterDef("saison", I18n.t("perf.rangliste.titel"))),
+            unter, { unter = it }, stufe = 2, modifier = Modifier.padding(bottom = 10.dp))
+        // Zeitraum gilt nur fuer die Tageswertung; die Saison-Rangliste hat ihren festen Zeitraum
+        if (unter == "tage") {
         Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             listOf("alle" to I18n.t("perf.seit").replace("{datum}", daten?.ab ?: "…"), "30" to I18n.t("perf.tage30"),
                 "25" to I18n.t("perf.letzte25")).plus((daten?.saisonJahre ?: emptyList()).map { j ->
@@ -209,18 +254,28 @@ fun PerformanceBereich(onOpenSession: (Int) -> Unit) {
             }
         }
         Spacer(Modifier.height(8.dp))
+        }
 
         val d = daten
         when {
             fehler != null -> Text(fehler!!, color = MaterialTheme.colorScheme.error)
             d == null -> Box(Modifier.fillMaxWidth().padding(24.dp)) { CircularProgressIndicator(Modifier.align(Alignment.Center)) }
+            unter == "saison" -> {
+                val sz = d.saison
+                if (sz?.rangliste != null) SaisonRanglisteTeil(sz, sz.rangliste, nachSchnitt, schnittSetzen)
+                else Card(Modifier.fillMaxWidth().padding(bottom = 8.dp)) {
+                    Text(I18n.t("perf.rangliste.leer"), Modifier.fillMaxWidth().padding(16.dp), textAlign = TextAlign.Center)
+                }
+            }
             alle.isEmpty() -> Card(Modifier.fillMaxWidth()) {
                 Text(I18n.t("perf.leer"), Modifier.padding(16.dp), textAlign = TextAlign.Center)
             }
             else -> {
-                // Tipp auf die Punkte-Kachel waehlt die Saison als Zeitraum (ab Saisonbeginn); ist sie schon gewaehlt: Regeln
+                // Tipp auf die Saison-Kachel oeffnet die Saison-Rangliste (Gesamtpunkte), auf die Ø-Kachel nach Ø je Tag
+                // (Web 4f5ff5a42). Aeltere Server ohne Rangliste: wie bisher die Saison als Zeitraum bzw. die Regeln.
                 UebersichtTeil(je, alle, tage, d.saison, onOpenSession,
-                    onSaison = d.saison?.takeIf { it.gestartet && zeitraum != "s${it.jahr}" }?.let { sz -> { zeitraum = "s${sz.jahr}" } })
+                    onSaison = d.saison?.takeIf { it.gestartet && zeitraum != "s${it.jahr}" }?.let { sz -> { zeitraum = "s${sz.jahr}" } },
+                    onRangliste = if (d.saison?.rangliste != null) ({ schnitt -> schnittSetzen(schnitt); unter = "saison" }) else null)
                 VerlaufTeil(je, alle, tage, onOpenSession, d.saison?.regel)
                 Text(I18n.t("perf.hinweis"), style = MaterialTheme.typography.bodySmall, color = grau, modifier = Modifier.padding(bottom = 12.dp))
             }
@@ -240,30 +295,39 @@ fun PerformanceBereich(onOpenSession: (Int) -> Unit) {
 
 @Composable
 private fun UebersichtTeil(je: Map<String, List<PerfZeile>>, alle: List<PerfZeile>, tage: List<String>, saison: PerfSaison?,
-                           onOpenSession: (Int) -> Unit, onSaison: (() -> Unit)? = null) {
+                           onOpenSession: (Int) -> Unit, onSaison: (() -> Unit)? = null, onRangliste: ((Boolean) -> Unit)? = null) {
     val grau = MaterialTheme.colorScheme.onSurfaceVariant
     val oeffnen = rememberOeffnen(onOpenSession)
     // geschuetztes Leerzeichen vor %, damit die Prozente nicht umbrechen (Web e7e902263)
     fun quote(n: Int) = if (alle.isEmpty()) "–" else "${Math.round(100.0 * n / alle.size)}\u00a0%"
-    // Kennzahlen + Saison als sechste Kachel (wie Web 20.11.2026): 2 Reihen zu 3
+    // Kennzahlen + Saison als sechste Kachel (wie Web 20.11.2026): 2 Reihen zu 3; dazu als siebte „Ø je Tag" (Web 4f5ff5a42,
+    // nur mit neuerem Server, erkennbar an regel.min_tage) ueber die ganze Breite — wie im Web auf schmalen Schirmen
     var saisonOffen by remember { mutableStateOf(false) }
-    data class Kachel(val icon: Int, val wert: String, val label: String, val saison: Boolean = false)
+    data class Kachel(val icon: Int, val wert: String, val label: String, val art: String = "")
     val kacheln = listOf(
         Kachel(R.drawable.perf_calendar_check, "${tage.size}", I18n.t("perf.tage")),
         Kachel(R.drawable.perf_beat, "${Math.round(schnitt(alle.map { it.perzentil }))}\u00a0%", I18n.t("perf.besserAls")),
         Kachel(R.drawable.perf_trophy, "${alle.count { it.platz == 1 }}", I18n.t("perf.siege")),
         Kachel(R.drawable.perf_podium, quote(alle.count { it.platz <= 3 }), I18n.t("perf.podium")),
         Kachel(R.drawable.perf_medal, quote(alle.count { it.platz <= 10 }), I18n.t("perf.top10")),
-    ) + listOfNotNull(saison?.let { Kachel(R.drawable.perf_season_cup, "${it.punkte}", I18n.t("perf.saisonTitel"), saison = true) })
+    ) + listOfNotNull(saison?.let { Kachel(R.drawable.perf_season_cup, "${it.punkte}", I18n.t("perf.saisonTitel"), art = "saison") },
+        saison?.takeIf { it.regel.minTage != null }?.let {
+            Kachel(R.drawable.perf_daily_average, zahl1(it.schnitt), I18n.t("perf.rangliste.schnitt"), art = "schnitt") })
     kacheln.chunked(3).forEach { reihe ->
         Row(Modifier.fillMaxWidth().padding(bottom = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             reihe.forEach { k ->
-                if (k.saison) KennzahlKachel(k.icon, k.wert, k.label, Modifier.weight(1f), hervor = true, labelFarbe = perfAkzent(),
-                    onClick = { if (onSaison != null) onSaison() else saisonOffen = true },
-                    oben = { Icon(Icons.Outlined.Info, contentDescription = k.label, tint = grau, modifier = Modifier.size(14.dp)) })
-                else KennzahlKachel(k.icon, k.wert, k.label, Modifier.weight(1f))
+                when (k.art) {
+                    // Klick oeffnet die Saison-Rangliste, das (i) zeigt die Regeln (Web SaisonKarte)
+                    "saison" -> KennzahlKachel(k.icon, k.wert, k.label, Modifier.weight(1f), hervor = true, labelFarbe = perfAkzent(),
+                        onClick = { when { onRangliste != null -> onRangliste(false); onSaison != null -> onSaison(); else -> saisonOffen = true } },
+                        oben = { Icon(Icons.Outlined.Info, contentDescription = k.label, tint = grau,
+                            modifier = Modifier.clip(RoundedCornerShape(50)).clickable { saisonOffen = true }.padding(2.dp).size(14.dp)) })
+                    "schnitt" -> KennzahlKachel(k.icon, k.wert, k.label, Modifier.weight(1f), hervor = true, labelFarbe = perfAkzent(),
+                        onClick = onRangliste?.let { f -> { f(true) } })
+                    else -> KennzahlKachel(k.icon, k.wert, k.label, Modifier.weight(1f))
+                }
             }
-            repeat(3 - reihe.size) { Spacer(Modifier.weight(1f)) }
+            if (reihe.singleOrNull()?.art != "schnitt") repeat(3 - reihe.size) { Spacer(Modifier.weight(1f)) }
         }
     }
     if (saisonOffen && saison != null) SaisonDialog(saison) { saisonOffen = false }
@@ -623,4 +687,177 @@ private fun SaisonDialog(s: PerfSaison, schliessen: () -> Unit) {
                         .replace("{jahr}", "${s.jahr}"), style = MaterialTheme.typography.bodySmall, color = grau)
                 }
             })
+}
+
+// Schalter der Saison-Rangliste, gemerkt wie im Web (localStorage pf.saison.schnitt / pf.saison.verteilung)
+private const val PERF_SCHNITT = "perf_saison_schnitt"
+private const val PERF_VERTEILUNG = "perf_saison_verteilung"
+
+/** Zahl mit einer Nachkommastelle im Format der App-Sprache, „—" ohne Wert (Web zahl1). */
+private fun zahl1(v: Double?): String =
+    if (v == null) "—" else String.format(java.util.Locale.forLanguageTag(I18n.lang), "%.1f", v)
+
+/** Punkteverteilung (Skizze eines Fahrers 04.12.2026, zweite Skizze 05.12.2026, Web e79484065): nur zwei Farbtoene — Gold
+ *  fuer Strecke/Zeit, Blau fuer Tempo, je dunkel/hell —, feste Reihenfolge, dazu grau die Mitmach-Punkte. */
+private val VERTEILUNG: List<Pair<String, Color>> = listOf(
+    "run_distance" to Color(0xFFD97706),                    // amber-600
+    "foil_time_day" to Color(0xFFFBBF24).copy(alpha = 0.8f), // amber-400/80
+    "sprint_60s" to Color(0xFF0284C7),                      // sky-600
+    "sprint_100m" to Color(0xFF38BDF8).copy(alpha = 0.8f),   // sky-400/80
+)
+private val DabeiGrau = Color(0xFF64748B)   // slate-500: Mitmach-Punkte
+
+/** Duenner Balken unter einer Ranglisten-Zeile, ohne Zahlen (Anteile stehen in der Bedienhilfe). */
+@Composable
+private fun Verteilung(z: SaisonZeile, modifier: Modifier = Modifier) {
+    val kats = z.kats ?: return
+    if (z.punkte <= 0) return
+    val teile = (VERTEILUNG.map { (k, f) -> Triple(I18n.t("perf.kat.$k"), f, kats[k] ?: 0) } +
+        Triple(I18n.t("perf.rangliste.dabei"), DabeiGrau, z.punkte - z.platzpunkte)).filter { it.third > 0 }
+    if (teile.isEmpty()) return
+    val beschreibung = teile.joinToString(", ") { "${it.first} ${Math.round(100.0 * it.third / z.punkte)} %" }
+    Row(modifier.fillMaxWidth().height(6.dp).clip(RoundedCornerShape(50))
+        .semantics { contentDescription = beschreibung }, horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+        teile.forEach { (_, farbe, p) ->
+            Box(Modifier.weight(p.toFloat()).widthIn(min = 3.dp).fillMaxHeight().background(farbe))
+        }
+    }
+}
+
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+@Composable
+private fun VerteilungLegende() {
+    val grau = MaterialTheme.colorScheme.onSurfaceVariant
+    @Composable
+    fun Eintrag(farbe: Color, text: String, icon: Int?) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.size(10.dp).clip(RoundedCornerShape(2.dp)).background(farbe))
+            Spacer(Modifier.width(4.dp))
+            if (icon != null) { PerfIcon(icon, 14.dp); Spacer(Modifier.width(2.dp)) }
+            Text(text, style = MaterialTheme.typography.labelSmall, color = grau)
+        }
+    }
+    androidx.compose.foundation.layout.FlowRow(Modifier.fillMaxWidth().padding(top = 8.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        VERTEILUNG.forEach { (k, f) -> Eintrag(f, I18n.t("perf.kat.$k"), KAT_ICON[k]) }
+        Eintrag(DabeiGrau, I18n.t("perf.rangliste.dabei"), null)
+    }
+}
+
+/** Kleiner Schalter mit Beschriftung (Web `Schalter`): Material-Switch, verkleinert, die ganze Zeile tippbar. */
+@Composable
+private fun RanglistenSchalter(an: Boolean, label: String, onWechsel: (Boolean) -> Unit) {
+    Row(Modifier.clip(RoundedCornerShape(8.dp)).toggleable(value = an, role = Role.Switch, onValueChange = onWechsel)
+        .padding(end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+        Switch(checked = an, onCheckedChange = null, modifier = Modifier.scale(0.7f),
+            colors = SwitchDefaults.colors(checkedTrackColor = PerfCyan, checkedThumbColor = Color.White))
+        Text(label, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
+}
+
+/**
+ * Saison-Rangliste (entschieden 18.11.2026, Wunsch eines Fahrers 04.12.2026; Web SaisonRangliste): Top 10 nach Punkten,
+ * darunter die eigene Zeile und die der Freunde mit echtem Rang — wie die Bestenlisten. Ohne eigene Box (Jan 05.12.2026),
+ * oben der eigene Rang und die Schalter „Ø je Tag" und „Punkteverteilung". Vor dem ersten Saisonstart ein Probelauf.
+ */
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+@Composable
+private fun SaisonRanglisteTeil(s: PerfSaison, rl: SaisonRangliste, nachSchnitt: Boolean, onSchnitt: (Boolean) -> Unit) {
+    val grau = MaterialTheme.colorScheme.onSurfaceVariant
+    val oeffneFoiler = LocalOpenFoiler.current
+    val ctx = androidx.compose.ui.platform.LocalContext.current
+    val prefs = remember { ctx.getSharedPreferences("pumpfoil", android.content.Context.MODE_PRIVATE) }
+    var verteilungAn by remember { mutableStateOf(prefs.getBoolean(PERF_VERTEILUNG, false)) }   // Vorgabe aus (Web e79484065)
+    // Ø je Tag nur mit neuerem Server (rangliste.schnitt); sonst Gesamtpunkte
+    val sl = rl.schnitt
+    val jeTag = nachSchnitt && sl != null
+    val top = if (jeTag) sl!!.top else rl.top
+    val ich = if (jeTag) sl!!.ich else rl.ich
+    val freunde = if (jeTag) sl!!.freunde else rl.freunde
+    val minTage = sl?.minTage ?: s.regel.minTage ?: 10
+    val hatVerteilung = (top + listOfNotNull(ich) + freunde).any { it.kats != null }
+    val mitVerteilung = hatVerteilung && verteilungAn
+    // Unter Platz 10 nach Rang (ohne Rang ans Ende), bei Gleichstand die eigene Zeile zuerst
+    val unten = (listOfNotNull(ich?.let { it to true }) + freunde.map { it to false })
+        .sortedWith(compareBy<Pair<SaisonZeile, Boolean>> { it.first.rank ?: Int.MAX_VALUE }.thenBy { !it.second })
+    val status = when {
+        !s.gestartet -> null
+        jeTag -> s.schnittRang?.let { I18n.t("perf.saison.rang").replace("{rang}", "$it").replace("{fahrer}", "${s.schnittFahrer}")
+            .replace("{tage}", "${s.tage}") }
+        s.rang != null -> I18n.t("perf.saison.rang").replace("{rang}", "${s.rang}").replace("{fahrer}", "${s.fahrer}")
+            .replace("{tage}", "${s.tage}")
+        else -> I18n.t("perf.saison.nochKeine")
+    }
+
+    @Composable
+    fun Zeile(z: SaisonZeile, eigene: Boolean) {
+        Column(Modifier.fillMaxWidth().padding(bottom = 6.dp).clip(RoundedCornerShape(8.dp))
+            .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f))
+            .then(if (eigene) Modifier.border(1.dp, PerfCyan.copy(alpha = 0.6f), RoundedCornerShape(8.dp)) else Modifier)
+            .then(if (oeffneFoiler != null && z.userId > 0) Modifier.clickable { oeffneFoiler(z.userId) } else Modifier)
+            .padding(horizontal = 8.dp, vertical = 6.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(z.rank?.toString() ?: "–", Modifier.width(30.dp), style = MaterialTheme.typography.labelLarge,
+                    fontWeight = FontWeight.Bold, color = grau, textAlign = TextAlign.Center, maxLines = 1, softWrap = false)
+                AvatarCircle(z.name, z.avatarUrl, 30.dp, userId = z.userId.takeIf { it > 0 })
+                Spacer(Modifier.width(8.dp))
+                LandFlagge(z.land)
+                Spacer(Modifier.width(6.dp))
+                Column(Modifier.weight(1f)) {
+                    Text(z.name, style = MaterialTheme.typography.bodyMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    if (jeTag && z.rank == null) Text(I18n.t("perf.rangliste.nochTage").replace("{n}", "${maxOf(1, minTage - z.tage)}"),
+                        style = MaterialTheme.typography.labelSmall, color = grau, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                }
+                Text(I18n.t("perf.rangliste.tage").replace("{n}", "${z.tage}"), style = MaterialTheme.typography.labelSmall,
+                    color = grau, maxLines = 1, softWrap = false)
+                Spacer(Modifier.width(8.dp))
+                Text(if (jeTag) zahl1(z.schnitt) else "${z.punkte}", fontWeight = FontWeight.SemiBold, maxLines = 1, softWrap = false)
+                Spacer(Modifier.width(4.dp))
+                Text((if (jeTag) I18n.t("perf.rangliste.proTag") else I18n.t("perf.saison.punkte")).uppercase(),
+                    fontSize = 10.sp, color = grau, maxLines = 1, softWrap = false)
+            }
+            if (mitVerteilung) Verteilung(z, Modifier.padding(start = 30.dp, top = 4.dp))
+        }
+    }
+
+    Column(Modifier.fillMaxWidth().padding(bottom = 8.dp)) {
+        // eigener Rang links, Schalter rechts; auf schmalen Schirmen bricht die Zeile um (Web flex-wrap)
+        androidx.compose.foundation.layout.FlowRow(Modifier.fillMaxWidth().padding(bottom = 6.dp),
+            horizontalArrangement = Arrangement.SpaceBetween, verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            if (status != null) Text(status, style = MaterialTheme.typography.bodyMedium,
+                modifier = Modifier.align(Alignment.CenterVertically).padding(end = 12.dp))
+            else Spacer(Modifier.width(1.dp))
+            Row(Modifier.align(Alignment.CenterVertically)) {
+                if (sl != null) RanglistenSchalter(nachSchnitt, I18n.t("perf.rangliste.schnitt"), onSchnitt)
+                if (hatVerteilung) RanglistenSchalter(verteilungAn, I18n.t("perf.rangliste.verteilung")) {
+                    verteilungAn = it; prefs.edit().putBoolean(PERF_VERTEILUNG, it).apply()
+                }
+            }
+        }
+        rl.probeAb?.let { ab ->
+            val datum = try {
+                LocalDate.parse(ab).format(java.time.format.DateTimeFormatter.ofLocalizedDate(java.time.format.FormatStyle.MEDIUM)
+                    .withLocale(java.util.Locale.forLanguageTag(I18n.lang)))
+            } catch (_: Exception) { ab }
+            val dunkel = teamDunkel()
+            Text(I18n.t("perf.rangliste.probe").replace("{ab}", datum).replace("{jahr}", "${s.jahr}"),
+                style = MaterialTheme.typography.bodySmall,
+                color = if (dunkel) Color(0xFFFDE68A) else Color(0xFF78350F),   // amber-200 / amber-900
+                modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp).clip(RoundedCornerShape(8.dp))
+                    .background(if (dunkel) Color(0xFFFBBF24).copy(alpha = 0.15f) else VorlGelb.copy(alpha = 0.4f))
+                    .padding(horizontal = 12.dp, vertical = 6.dp))
+        }
+        if (jeTag) Text(I18n.t("perf.rangliste.schnittInfo").replace("{n}", "$minTage"), style = MaterialTheme.typography.bodySmall,
+            color = grau, modifier = Modifier.padding(bottom = 8.dp))
+        if (top.isEmpty() && ich == null) {
+            Text(I18n.t("perf.rangliste.leer"), style = MaterialTheme.typography.bodyMedium, color = grau)
+        } else {
+            top.forEach { z -> Zeile(z, z.userId == ich?.userId) }
+            if (unten.isNotEmpty()) {
+                if (top.isNotEmpty()) Text("⋮", Modifier.fillMaxWidth().padding(bottom = 4.dp), textAlign = TextAlign.Center, color = grau)
+                unten.forEach { (z, eigene) -> Zeile(z, eigene) }
+            }
+            if (mitVerteilung) VerteilungLegende()
+        }
+    }
 }

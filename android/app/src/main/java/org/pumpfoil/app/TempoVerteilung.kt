@@ -39,6 +39,7 @@ import androidx.compose.ui.geometry.RoundRect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
@@ -54,7 +55,16 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.launch
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Star
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.material.icons.filled.StarBorder
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.json.add
@@ -75,7 +85,9 @@ import java.util.Locale
  *
  * * Balken = Hauptreihe; unten dunkler der Anteil in ERKANNTEN Gleitphasen (pg-1, findet etwa die Haelfte — der Hinweis
  *   darunter sagt das). Hochgerechnet je Stufe ueber die Laeufe, fuer die Gleiten bekannt ist (`g_basis`).
- * * Stufenlinie = Vergleich (anderes Foil, Community, ganze Session).
+ * * Stufenlinien = Vergleiche (anderes Foil, Community, ganze Session) — im Stats-Reiter beliebig viele (Web 5476d6b86,
+ *   Jan 04.12.2026: „mit einem + icon beliebig viele weitere foils hinzufuegen … jeweils in einer weiteren farbe"), Farbe je
+ *   Reihe fest (`farbe`).
  * * Band oben: 10./50./90. Perzentil — der „nutzbare Bereich".
  * Nur Anteile, keine Sekunden-Achse: so lassen sich Reihen mit ganz verschiedener Fahrzeit vergleichen.
  */
@@ -221,15 +233,19 @@ data class TempoFoil(
     @SerialName("g_basis") val gBasis: List<Double>? = null,
 )
 
-/** Eine Reihe fuers Diagramm (Sekunden oder Anteile — gezeigt werden immer Anteile). */
-data class TempoReihe(val a: List<Double>, val g: List<Double>? = null, val gBasis: List<Double>? = null, val label: String = "")
+/** Eine Reihe fuers Diagramm (Sekunden oder Anteile — gezeigt werden immer Anteile); `farbe` nur bei Vergleichen. */
+data class TempoReihe(val a: List<Double>, val g: List<Double>? = null, val gBasis: List<Double>? = null, val label: String = "",
+                      val farbe: Color? = null)
 
 const val TEMPO_BREITE_KMH = 0.5
 const val TEMPO_STUFEN = 80
 
 private val FARBE = Color(0xFF22D3EE)        // Marke (cyan-400)
 private val FARBE_GLEIT = Color(0xFF0891B2)  // cyan-600: Teil des Ganzen, gleicher Farbton dunkler
-private val FARBE_VGL = Color(0xFFF59E0B)    // amber-500: zweite Reihe
+/** Vergleichsfarben in fester Reihenfolge (nie Cyan, das ist die Hauptreihe); ab der siebten gestrichelt (Web VGL_FARBEN). */
+internal val VGL_FARBEN = listOf(Color(0xFFF59E0B), Color(0xFFA78BFA), Color(0xFFFB7185), Color(0xFFA3E635), Color(0xFFE879F9),
+    Color(0xFFE2E8F0))
+private fun gestrichelt(i: Int) = (i / VGL_FARBEN.size) % 2 == 1
 
 private fun stufe(v: Double) = Math.floor(v * 3.6 / TEMPO_BREITE_KMH).toInt().coerceIn(0, TEMPO_STUFEN - 1)
 
@@ -305,26 +321,32 @@ private fun fmtMin(s: Double) = when {
 private fun kmhText(v: Double) = if (v == Math.floor(v)) "${v.toLong()}" else String.format(Locale.ROOT, "%.1f", v)
 private fun pct(v: Double) = String.format(Locale.ROOT, if (v < 0.1) "%.1f %%" else "%.0f %%", v * 100)
 
-private class TempoDaten(val br: Double, val ah: List<Double>, val anH: List<Double>, val anV: List<Double>, val anG: List<Double>?,
+/** Eine Vergleichsreihe, fertig gerechnet: Anteile je Stufe, Farbe, gestrichelt ab der siebten. */
+private class VglReihe(val label: String, val farbe: Color, val an: List<Double>, val strich: Boolean)
+
+private class TempoDaten(val br: Double, val ah: List<Double>, val anH: List<Double>, val vgls: List<VglReihe>, val anG: List<Double>?,
                          val lo: Int, val hi: Int, val yMax: Double, val sumH: Double, val p: List<Double>)
 
-private fun rechnen(haupt: TempoReihe, vergleich: TempoReihe?, breiteKmh: Double, sekunden: Boolean): TempoDaten {
+private fun rechnen(haupt: TempoReihe, vergleiche: List<TempoReihe>, breiteKmh: Double, sekunden: Boolean): TempoDaten {
     val sumH = haupt.a.sum()
+    val mitVgl = vergleiche.filter { it.a.isNotEmpty() }
     // Feiner (0,5 km/h) erst ab 2 h Fahrzeit und ohne Vergleich, sonst wird die Kurve zackig und zwei Reihen lassen
     // sich schlecht nebeneinander lesen. Anteile statt Sekunden ab hier.
-    val faktor = if (sekunden && sumH >= 7200 && vergleich == null) 1 else maxOf(1, Math.round(1 / breiteKmh).toInt())
+    val faktor = if (sekunden && sumH >= 7200 && mitVgl.isEmpty()) 1 else maxOf(1, Math.round(1 / breiteKmh).toInt())
     val br = breiteKmh * faktor
     val ah = buendeln(haupt.a, faktor)
     val gh = buendeln(haupt.g, faktor)
     val gb = buendeln(haupt.gBasis, faktor)
-    val av = if (vergleich != null) buendeln(vergleich.a, faktor) else emptyList()
-    val sumV = av.sum()
     val anH = ah.map { if (sumH > 0) it / sumH else 0.0 }
-    val anV = av.map { if (sumV > 0) it / sumV else 0.0 }
+    // Farbe folgt der Reihe (gesetzt vom Aufrufer), sonst nach Stelle; leere Reihen fallen weg
+    val vgls = mitVgl.mapIndexed { i, v ->
+        val av = buendeln(v.a, faktor); val sv = av.sum()
+        VglReihe(v.label, v.farbe ?: VGL_FARBEN[i % VGL_FARBEN.size], av.map { if (sv > 0) it / sv else 0.0 }, gestrichelt(i))
+    }.filter { r -> r.an.any { it > 0 } }
     // Gleit-Anteil je Stufe: Verhaeltnis aus den Laeufen mit pg-1, auf die ganze Stufe hochgerechnet.
     val anG = if (gh.isNotEmpty() && gb.any { it > 0 })
         anH.mapIndexed { k, x -> val b = gb.getOrElse(k) { 0.0 }; if (b > 0) x * minOf(gh.getOrElse(k) { 0.0 } / b, 1.0) else 0.0 } else null
-    // Bereich: Ausreisser (GPS-Spruenge) abschneiden — 0,2 % an jedem Ende, ueber beide Reihen.
+    // Bereich: Ausreisser (GPS-Spruenge) abschneiden — 0,2 % an jedem Ende, ueber alle Reihen.
     fun grenze(an: List<Double>): Pair<Int, Int> {
         var s = 0.0; var lo = 0; var hi = an.size - 1
         for (k in an.indices) { s += an[k]; if (s > 0.002) { lo = k; break } }
@@ -332,19 +354,18 @@ private fun rechnen(haupt: TempoReihe, vergleich: TempoReihe?, breiteKmh: Double
         for (k in an.indices.reversed()) { s += an[k]; if (s > 0.002) { hi = k; break } }
         return lo to hi
     }
-    val (l1, h1) = grenze(anH)
-    val (l2, h2) = if (av.isNotEmpty() && sumV > 0) grenze(anV) else l1 to h1
-    val lo = maxOf(0, minOf(l1, l2) - 1)
-    val hi = minOf(anH.size - 1, maxOf(h1, h2) + 1)
-    val ausschnitt = (lo..hi).flatMap { k -> listOfNotNull(anH.getOrNull(k), anV.getOrNull(k)) }
+    val gs = listOf(grenze(anH)) + vgls.map { grenze(it.an) }
+    val lo = maxOf(0, gs.minOf { it.first } - 1)
+    val hi = minOf(anH.size - 1, gs.maxOf { it.second } + 1)
+    val ausschnitt = (lo..hi).flatMap { k -> listOfNotNull(anH.getOrNull(k)) + vgls.mapNotNull { it.an.getOrNull(k) } }
     val yMax = maxOf(ausschnitt.maxOrNull() ?: 0.0, 0.001)
-    return TempoDaten(br, ah, anH, anV, anG, lo, hi, yMax, sumH, listOf(0.1, 0.5, 0.9).map { perzentil(anH, it, br) })
+    return TempoDaten(br, ah, anH, vgls, anG, lo, hi, yMax, sumH, listOf(0.1, 0.5, 0.9).map { perzentil(anH, it, br) })
 }
 
 /** Das Diagramm (web TempoVerteilung.tsx): Legende, Balken, Tipp zeigt die Stufe, Bereich, Tabelle zum Aufklappen. */
 @Composable
-fun TempoVerteilung(haupt: TempoReihe, vergleich: TempoReihe?, breiteKmh: Double, sekunden: Boolean = true) {
-    val d = remember(haupt, vergleich, breiteKmh, sekunden) { rechnen(haupt, vergleich, breiteKmh, sekunden) }
+fun TempoVerteilung(haupt: TempoReihe, vergleiche: List<TempoReihe>, breiteKmh: Double, sekunden: Boolean = true) {
+    val d = remember(haupt, vergleiche, breiteKmh, sekunden) { rechnen(haupt, vergleiche, breiteKmh, sekunden) }
     val grau = MaterialTheme.colorScheme.onSurfaceVariant
     var hover by remember(d) { mutableStateOf<Int?>(null) }
     var tabelle by rememberSaveable { mutableStateOf(false) }
@@ -352,15 +373,14 @@ fun TempoVerteilung(haupt: TempoReihe, vergleich: TempoReihe?, breiteKmh: Double
         Text(I18n.t("tempo.empty"), style = MaterialTheme.typography.bodySmall, color = grau)
         return
     }
-    val mitVgl = vergleich != null && d.anV.isNotEmpty()
     Column {
         // Legende nur, wenn es mehr als eine Farbe gibt
-        if (d.anG != null || mitVgl) {
+        if (d.anG != null || d.vgls.isNotEmpty()) {
             Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(bottom = 4.dp),
                 verticalAlignment = Alignment.CenterVertically) {
                 LegendeEintrag(FARBE, haupt.label, balken = true)
                 if (d.anG != null) LegendeEintrag(FARBE_GLEIT, I18n.t("tempo.glideShare"), balken = true)
-                if (mitVgl) LegendeEintrag(FARBE_VGL, vergleich!!.label, balken = false)
+                d.vgls.forEach { LegendeEintrag(it.farbe, it.label, balken = false) }
             }
         }
         val messer = rememberTextMeasurer()
@@ -424,16 +444,17 @@ fun TempoVerteilung(haupt: TempoReihe, vergleich: TempoReihe?, breiteKmh: Double
                     drawRect(FARBE_GLEIT, Offset(x0, oben), Size(w, maxOf(y(0.0) - oben, 0f)))
                 }
             }
-            // Vergleich als Stufenlinie ueber die Balken
-            if (mitVgl) {
+            // Vergleiche als Stufenlinien ueber den Balken (ab der siebten gestrichelt)
+            d.vgls.forEach { r ->
                 val pfad = Path()
                 for (k in d.lo..d.hi) {
                     val x0 = L + (k - d.lo) * bw
-                    val yy = y(d.anV.getOrElse(k) { 0.0 })
+                    val yy = y(r.an.getOrElse(k) { 0.0 })
                     if (k == d.lo) pfad.moveTo(x0, yy) else pfad.lineTo(x0, yy)
                     pfad.lineTo(x0 + bw, yy)
                 }
-                drawPath(pfad, FARBE_VGL, style = Stroke(width = 2.dp.toPx(), join = StrokeJoin.Round))
+                drawPath(pfad, r.farbe, style = Stroke(width = 2.dp.toPx(), join = StrokeJoin.Round,
+                    pathEffect = if (r.strich) PathEffect.dashPathEffect(floatArrayOf(6.dp.toPx(), 4.dp.toPx())) else null))
             }
             drawLine(achse, Offset(L, y(0.0)), Offset(W - R, y(0.0)), 1f)
             // x-Beschriftung (km/h)
@@ -455,7 +476,13 @@ fun TempoVerteilung(haupt: TempoReihe, vergleich: TempoReihe?, breiteKmh: Double
                 Text("${haupt.label}: ${pct(d.anH[hk])}" + (if (sekunden) " · ${fmtMin(d.ah[hk])}" else ""),
                     style = MaterialTheme.typography.labelSmall)
                 d.anG?.let { Text("${I18n.t("tempo.glideShare")}: ${pct(it[hk])}", style = MaterialTheme.typography.labelSmall) }
-                if (mitVgl) Text("${vergleich!!.label}: ${pct(d.anV.getOrElse(hk) { 0.0 })}", style = MaterialTheme.typography.labelSmall)
+                d.vgls.forEach { r ->
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Box(Modifier.size(width = 12.dp, height = 2.dp).background(r.farbe))
+                        Spacer(Modifier.width(4.dp))
+                        Text("${r.label}: ${pct(r.an.getOrElse(hk) { 0.0 })}", style = MaterialTheme.typography.labelSmall)
+                    }
+                }
             }
         }
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
@@ -475,15 +502,15 @@ fun TempoVerteilung(haupt: TempoReihe, vergleich: TempoReihe?, breiteKmh: Double
                     Text(haupt.label, style = kopf, fontWeight = FontWeight.Medium, textAlign = TextAlign.End, modifier = Modifier.weight(1f))
                     if (d.anG != null) Text(I18n.t("tempo.glideShare"), style = kopf, fontWeight = FontWeight.Medium,
                         textAlign = TextAlign.End, modifier = Modifier.weight(1f))
-                    if (mitVgl) Text(vergleich!!.label, style = kopf, fontWeight = FontWeight.Medium, textAlign = TextAlign.End,
-                        modifier = Modifier.weight(1f), maxLines = 2)
+                    d.vgls.forEach { r -> Text(r.label, style = kopf, fontWeight = FontWeight.Medium, textAlign = TextAlign.End,
+                        modifier = Modifier.weight(1f), maxLines = 2, color = r.farbe) }
                 }
                 for (k in d.lo..d.hi) {
                     Row(Modifier.fillMaxWidth().padding(vertical = 1.dp)) {
                         Text("${kmhText(k * d.br)}–${kmhText((k + 1) * d.br)}", style = kopf, color = grau, modifier = Modifier.weight(1f))
                         Text(pct(d.anH[k]), style = kopf, textAlign = TextAlign.End, modifier = Modifier.weight(1f))
                         d.anG?.let { Text(pct(it[k]), style = kopf, textAlign = TextAlign.End, modifier = Modifier.weight(1f)) }
-                        if (mitVgl) Text(pct(d.anV.getOrElse(k) { 0.0 }), style = kopf, textAlign = TextAlign.End, modifier = Modifier.weight(1f))
+                        d.vgls.forEach { r -> Text(pct(r.an.getOrElse(k) { 0.0 }), style = kopf, textAlign = TextAlign.End, modifier = Modifier.weight(1f)) }
                     }
                 }
             }
@@ -517,25 +544,96 @@ private fun Feld(label: String, modifier: Modifier, inhalt: @Composable () -> Un
     }
 }
 
+/** Eine Vergleichszeile im Stats-Reiter (Web 5476d6b86): `farbe` = Index in VGL_FARBEN, bleibt bei der Zeile. */
+private data class TempoSlot(val id: Int, val farbe: Int, val vgl: String = "", val andereId: Int? = null, val andereLabel: String = "")
+
+// Vergleichszeilen ueber Drehen/Prozesswechsel retten (wie vorher der eine Vergleich per rememberSaveable)
+private val TempoSlotsSaver = listSaver<androidx.compose.runtime.snapshots.SnapshotStateList<TempoSlot>, Any>(
+    save = { l -> l.flatMap { listOf(it.id, it.farbe, it.vgl, it.andereId ?: -1, it.andereLabel) } },
+    restore = { flach -> mutableStateListOf<TempoSlot>().apply {
+        flach.chunked(5).forEach { (id, f, v, a, l) -> add(TempoSlot(id as Int, f as Int, v as String, (a as Int).takeIf { it >= 0 }, l as String)) }
+    } })
+
+/**
+ * Eine Vergleichszeile (Web VergleichZeile, Jan 04.12.2026: „mit einem + icon beliebig viele weitere foils hinzufuegen …
+ * jeweils in einer weiteren farbe"): Farbstrich, Auswahl, Suche, ggf. Entfernen; holt ihre Reihe selbst und meldet sie nach
+ * oben (`onReihe`, null = keine).
+ */
+@Composable
+private fun TempoVergleichZeile(slot: TempoSlot, sport: String, period: String, spotId: Int?, foilId: Int?, d: TempoEigen?,
+                                merkFoils: List<TempoFoilEintrag>, onAendern: (TempoSlot) -> Unit,
+                                onReihe: (Int, TempoReihe?) -> Unit, onEntfernen: (() -> Unit)?) {
+    var vInfo by remember(slot.id) { mutableStateOf<TempoFoil?>(null) }
+    val farbe = VGL_FARBEN[slot.farbe % VGL_FARBEN.size]
+    val (vgl, andereId, andereLabel) = Triple(slot.vgl, slot.andereId, slot.andereLabel)
+    LaunchedEffect(vgl, period, spotId, foilId, sport, andereId, d?.foils?.size) {
+        onReihe(slot.id, null); vInfo = null
+        fun setze(a: List<Double>, label: String) = onReihe(slot.id, TempoReihe(a, label = label, farbe = farbe))
+        if (vgl.startsWith("foil:")) {
+            val id = vgl.drop(5).toIntOrNull() ?: return@LaunchedEffect
+            val label = d?.foils?.firstOrNull { it.id == id }?.label ?: ""
+            try { setze(Api.tempoEigen(period = period, foilId = id, spotId = spotId, sport = sport).a, label) } catch (_: Exception) {}
+        } else if (vgl == "community" && foilId != null) {
+            try {
+                val r = Api.tempoFoil(foilId, sport)
+                vInfo = r
+                if (r.genug && r.a != null) setze(r.a, I18n.t("tempo.community").replace("{n}", "${r.fahrer}"))
+            } catch (_: Exception) {}
+        } else if (vgl == "andere" && andereId != null) {
+            try {
+                val r = Api.tempoFoil(andereId, sport)
+                vInfo = r
+                if (r.genug && r.a != null) setze(r.a, I18n.t("tempo.communityOn").replace("{foil}", andereLabel).replace("{n}", "${r.fahrer}"))
+            } catch (_: Exception) {}
+        }
+    }
+    // Vergleich mit dem gerade gewaehlten Foil selbst ergibt nichts -> zuruecksetzen
+    LaunchedEffect(foilId, vgl) { if (vgl == "foil:$foilId" || (vgl == "community" && foilId == null)) onAendern(slot.copy(vgl = "")) }
+
+    Row(Modifier.fillMaxWidth().padding(bottom = 6.dp), horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalAlignment = Alignment.CenterVertically) {
+        Box(Modifier.size(width = 16.dp, height = 3.dp).background(farbe))
+        Box(Modifier.weight(1f)) {
+            Dropdown(listOf("" to "—") +
+                (if (foilId != null) listOf("community" to I18n.t("tempo.compareCommunity")) else emptyList()) +
+                (if (andereId != null) listOf("andere" to I18n.t("tempo.communityOnKurz").replace("{foil}", andereLabel)) else emptyList()) +
+                merkFoils.filter { it.id != foilId && it.id != andereId }
+                    .map { "merk:${it.id}" to "★ " + I18n.t("tempo.communityOnKurz").replace("{foil}", it.label) } +
+                d?.foils.orEmpty().filter { it.id != foilId }.map { "foil:${it.id}" to it.label },
+                vgl, { v ->
+                    val m = if (v.startsWith("merk:")) merkFoils.firstOrNull { "merk:${it.id}" == v } else null
+                    onAendern(if (m != null) slot.copy(andereId = m.id, andereLabel = m.label, vgl = "andere") else slot.copy(vgl = v))
+                })
+        }
+        TempoFoilSuche(sport, foilId) { f -> onAendern(slot.copy(andereId = f.id, andereLabel = f.label, vgl = "andere")) }
+        if (onEntfernen != null) IconButton(onClick = onEntfernen, modifier = Modifier.size(36.dp)) {
+            Icon(Icons.Filled.Close, contentDescription = I18n.t("tempo.removeCompare"), modifier = Modifier.size(18.dp))
+        }
+    }
+    if ((vgl == "community" || vgl == "andere") && vInfo != null && !vInfo!!.genug) {
+        Text(I18n.t("tempo.communityTooFew").replace("{n}", "${vInfo!!.minFahrer}").replace("{m}", "${vInfo!!.fahrer}"),
+            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(start = 24.dp, bottom = 6.dp))
+    }
+}
+
 /**
  * Home › Stats › Tempo (web TempoBereich.tsx): die eigene Tempo-Verteilung, gefiltert nach Zeitraum, Foil und Spot; Vergleich
  * mit einem anderen eigenen Foil oder mit allen Fahrern auf dem gewaehlten Foil. 01.12.2026 (Web 8b559faa/29f8f6a7/412495d0):
  * Sportart-Filter (Vorgabe die eigene Standard-Sportart), Vergleich „Alle Fahrer auf …" mit jedem Foil mit genug Fahrern
- * (Suche), Vergleich in eigener Zeile unter den eigenen Filtern.
+ * (Suche), Vergleich in eigener Zeile unter den eigenen Filtern. 05.12.2026 (Web 5476d6b86): beliebig viele Vergleiche
+ * per „+", je Vergleich eine eigene Farbe, die beim Entfernen anderer bleibt.
  */
 @Composable
 fun TempoBereich() {
     var sport by rememberSaveable { mutableStateOf(standardSport) }
-    var andereId by rememberSaveable { mutableStateOf<Int?>(null) }     // „Alle Fahrer auf …"
-    var andereLabel by rememberSaveable { mutableStateOf("") }
     var period by rememberSaveable { mutableStateOf("all") }
     var foilId by rememberSaveable { mutableStateOf<Int?>(null) }
     var spotId by rememberSaveable { mutableStateOf<Int?>(null) }
-    var vgl by rememberSaveable { mutableStateOf("") }          // "" | "foil:<id>" | "community" | "andere"
+    val slots = rememberSaveable(saver = TempoSlotsSaver) { mutableStateListOf(TempoSlot(1, 0)) }
+    val reihen = remember { mutableStateMapOf<Int, TempoReihe?>() }
     val merkFoils = rememberTempoMerkFoils(sport)
     var d by remember { mutableStateOf<TempoEigen?>(null) }
-    var vd by remember { mutableStateOf<TempoReihe?>(null) }
-    var vInfo by remember { mutableStateOf<TempoFoil?>(null) }
     var fehler by remember { mutableStateOf(false) }
     val grau = MaterialTheme.colorScheme.onSurfaceVariant
 
@@ -551,32 +649,17 @@ fun TempoBereich() {
         fehler = false
         try { d = Api.tempoEigen(period = period, foilId = foilId, spotId = spotId, sport = sport) } catch (_: Exception) { fehler = true }
     }
-    LaunchedEffect(vgl, period, spotId, foilId, sport, andereId, d?.foils?.size) {
-        vd = null; vInfo = null
-        if (vgl.startsWith("foil:")) {
-            val id = vgl.drop(5).toIntOrNull() ?: return@LaunchedEffect
-            val label = d?.foils?.firstOrNull { it.id == id }?.label ?: ""
-            try { vd = TempoReihe(Api.tempoEigen(period = period, foilId = id, spotId = spotId, sport = sport).a, label = label) } catch (_: Exception) {}
-        } else if (vgl == "community" && foilId != null) {
-            try {
-                val r = Api.tempoFoil(foilId!!, sport)
-                vInfo = r
-                if (r.genug && r.a != null) vd = TempoReihe(r.a, label = I18n.t("tempo.community").replace("{n}", "${r.fahrer}"))
-            } catch (_: Exception) {}
-        } else if (vgl == "andere" && andereId != null) {
-            try {
-                val r = Api.tempoFoil(andereId!!, sport)
-                vInfo = r
-                if (r.genug && r.a != null) vd = TempoReihe(r.a, label = I18n.t("tempo.communityOn")
-                    .replace("{foil}", andereLabel).replace("{n}", "${r.fahrer}"))
-            } catch (_: Exception) {}
-        }
+    fun aendern(sl: TempoSlot) { val i = slots.indexOfFirst { it.id == sl.id }; if (i >= 0) slots[i] = sl }
+    // Neue Zeile: naechste freie Farbe (die Farbe folgt der Zeile, Entfernen faerbt die uebrigen nicht um)
+    fun dazu() {
+        val belegt = slots.map { it.farbe }.toSet()
+        val frei = VGL_FARBEN.indices.firstOrNull { it !in belegt } ?: (slots.size % VGL_FARBEN.size)
+        slots.add(TempoSlot((slots.maxOfOrNull { it.id } ?: 0) + 1, frei))
     }
-    // Vergleich mit dem gerade gewaehlten Foil selbst ergibt nichts -> zuruecksetzen
-    LaunchedEffect(foilId, vgl) { if (vgl == "foil:$foilId" || (vgl == "community" && foilId == null)) vgl = "" }
 
     val fLabel = foilId?.let { id -> d?.foils?.firstOrNull { it.id == id }?.label }
     val label = fLabel ?: I18n.t("tempo.mine")
+    val vergleiche = slots.mapNotNull { reihen[it.id] }
 
     Column(Modifier.fillMaxWidth()) {
         Text(I18n.t("tempo.title"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
@@ -586,8 +669,10 @@ fun TempoBereich() {
             if (sportarten.size > 1) Feld(I18n.t("tempo.sport"), Modifier.weight(1f)) {
                 Dropdown((listOf(sport) + sportarten).distinct().map { it to I18n.t("cls.sport.$it") }, sport, {
                     if (it != sport) {
-                        sport = it; sportGewaehlt = true; foilId = null; spotId = null; andereId = null; andereLabel = ""
-                        if (vgl == "andere") vgl = ""
+                        sport = it; sportGewaehlt = true; foilId = null; spotId = null
+                        // „Alle Fahrer auf …" gilt je Sportart -> in allen Zeilen zuruecksetzen
+                        slots.toList().forEach { sl -> aendern(if (sl.vgl == "andere") sl.copy(vgl = "", andereId = null, andereLabel = "")
+                            else sl.copy(andereId = null, andereLabel = "")) }
                     }
                 })
             }
@@ -606,31 +691,25 @@ fun TempoBereich() {
                     spotId?.toString() ?: "", { spotId = it.toIntOrNull() })
             }
         }
-        // Vergleich in eigener Zeile, getrennt von den eigenen Filtern (Web 412495d0)
+        // Vergleiche in eigenen Zeilen, getrennt von den eigenen Filtern (Web 412495d0); „+" fuer weitere (Web 5476d6b86)
         Spacer(Modifier.height(10.dp))
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.Bottom) {
-            Feld(I18n.t("tempo.compare"), Modifier.weight(1f)) {
-                Dropdown(listOf("" to "—") +
-                    (if (foilId != null) listOf("community" to I18n.t("tempo.compareCommunity")) else emptyList()) +
-                    (if (andereId != null) listOf("andere" to I18n.t("tempo.communityOnKurz").replace("{foil}", andereLabel)) else emptyList()) +
-                    merkFoils.filter { it.id != foilId && it.id != andereId }
-                        .map { "merk:${it.id}" to "★ " + I18n.t("tempo.communityOnKurz").replace("{foil}", it.label) } +
-                    d?.foils.orEmpty().filter { it.id != foilId }.map { "foil:${it.id}" to it.label },
-                    vgl, { v ->
-                        val m = if (v.startsWith("merk:")) merkFoils.firstOrNull { "merk:${it.id}" == v } else null
-                        if (m != null) { andereId = m.id; andereLabel = m.label; vgl = "andere" } else vgl = v
-                    })
+        Text(I18n.t("tempo.compare"), style = MaterialTheme.typography.labelSmall, color = grau, modifier = Modifier.padding(bottom = 2.dp))
+        slots.toList().forEach { sl ->
+            key(sl.id) {
+                TempoVergleichZeile(sl, sport, period, spotId, foilId, d, merkFoils, onAendern = { aendern(it) },
+                    onReihe = { id, r -> reihen[id] = r },
+                    onEntfernen = if (slots.size > 1) ({ slots.removeAll { it.id == sl.id }; reihen.remove(sl.id) }) else null)
             }
-            TempoFoilSuche(sport, foilId) { f -> andereId = f.id; andereLabel = f.label; vgl = "andere" }
         }
-        Spacer(Modifier.height(10.dp))
+        TextButton(onClick = { dazu() }) {
+            Icon(Icons.Filled.Add, contentDescription = null, modifier = Modifier.size(18.dp))
+            Spacer(Modifier.width(4.dp))
+            Text(I18n.t("tempo.addCompare"))
+        }
+        Spacer(Modifier.height(6.dp))
         if (fehler) Text(I18n.t("tempo.error"), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
         d?.let { e ->
-            TempoVerteilung(TempoReihe(e.a, e.g, e.gBasis, label), vd, e.breiteKmh)
-            if ((vgl == "community" || vgl == "andere") && vInfo != null && !vInfo!!.genug) {
-                Text(I18n.t("tempo.communityTooFew").replace("{n}", "${vInfo!!.minFahrer}").replace("{m}", "${vInfo!!.fahrer}"),
-                    style = MaterialTheme.typography.bodySmall, color = grau, modifier = Modifier.padding(top = 4.dp))
-            }
+            TempoVerteilung(TempoReihe(e.a, e.g, e.gBasis, label), vergleiche, e.breiteKmh)
             if (e.unvollstaendig > 0) Text(I18n.t("tempo.incomplete").replace("{n}", "${e.unvollstaendig}"),
                 style = MaterialTheme.typography.bodySmall, color = grau, modifier = Modifier.padding(top = 4.dp))
         }
@@ -725,7 +804,7 @@ fun SessionTempo(sessionId: Int, segments: List<Segment>, trackGeojson: JsonElem
                 }
                 TempoFoilSuche(sport, foilId) { f -> andere = f; vgl = "andere" }
             }
-            TempoVerteilung(haupt, vergleich, TEMPO_BREITE_KMH)
+            TempoVerteilung(haupt, listOfNotNull(vergleich), TEMPO_BREITE_KMH)
             if (vgl == "foil" && foilLeer) Text(I18n.t("tempo.sessionOthersNone"), style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 4.dp))
             commZuWenig?.let { (n, m) ->

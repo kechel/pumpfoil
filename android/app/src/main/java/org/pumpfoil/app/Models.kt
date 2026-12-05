@@ -574,7 +574,7 @@ data class LeaderEntry(
     @SerialName("sprint_100m_mps") val sprint100mMps: Double = 0.0, @SerialName("sprint_60s_mps") val sprint60sMps: Double = 0.0,
     // nur bei Einzellauf-Listen: Session des besten Laufs (Tippen oeffnet sie)
     @SerialName("session_id") val sessionId: Int? = null,
-    // nur in `me`: die eigene Stelle, wenn sie nicht unter den ersten 10 ist (Server additiv seit 01.11.2026)
+    // nur in `me`/`freunde`: die Stelle unter den ersten 10 (Server additiv seit 01.11.2026 bzw. 04.12.2026)
     val rank: Int? = null,
     // Nationalitaet (ISO-Code), nur wer sie im Profil eingestellt hat (Server additiv seit 02.11.2026)
     val land: String? = null,
@@ -598,6 +598,8 @@ data class Leaders(
     @SerialName("sprint_60s") val sprint60s: List<LeaderEntry>? = null,
     // eigene Zeile unter Platz 10 je Liste; null, wenn man schon drinsteht oder keinen Wert hat
     val me: Map<String, LeaderEntry?> = emptyMap(),
+    // Freunde unter Platz 10 je Liste, mit echtem Rang (Server additiv seit 04.12.2026; hoechstens 10 je Liste)
+    val freunde: Map<String, List<LeaderEntry>> = emptyMap(),
 )
 
 // Neueste Medien (GET /api/community/latest-photos) — Fotos + YouTube je Session.

@@ -885,12 +885,15 @@ internal fun BestenlistenBlock(lb: Leaders, sportart: String, lbMetric: String, 
                 // Alle 10 wie im Web: die eigene Zeile darunter (Wunsch eines Nutzers, 01.11.2026) gibt der Server nur,
                 // wenn man nicht unter den ersten 10 steht — bei take(5) fehlten sonst die Plaetze 6 bis 10.
                 list.take(10).forEachIndexed { i, e -> zeile(e, i + 1, false) }
-                lb.me[lbMetric]?.let { ich ->
-                    ich.rank?.let { r ->
-                        Text("⋮", Modifier.fillMaxWidth(), textAlign = TextAlign.Center,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        zeile(ich, r, true)
-                    }
+                // Unter Platz 10: die eigene Stelle und die der Freunde (Web 2fda0748a, Idee Jan 04.12.2026), nach Rang —
+                // der Server liefert nur, wer nicht schon oben steht; bei Gleichstand die eigene Zeile zuerst.
+                val unten = (listOfNotNull(lb.me[lbMetric]?.takeIf { it.rank != null }?.let { it to true }) +
+                    lb.freunde[lbMetric].orEmpty().filter { it.rank != null }.map { it to false })
+                    .sortedWith(compareBy<Pair<LeaderEntry, Boolean>> { it.first.rank }.thenBy { !it.second })
+                if (unten.isNotEmpty()) {
+                    Text("⋮", Modifier.fillMaxWidth(), textAlign = TextAlign.Center,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    unten.forEach { (e, ich) -> zeile(e, e.rank!!, ich) }
                 }
                 if (list.isEmpty()) Text(I18n.t("records.empty"), style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant)

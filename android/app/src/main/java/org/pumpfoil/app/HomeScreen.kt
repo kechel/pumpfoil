@@ -363,9 +363,11 @@ fun HomeScreen(onOpen: (Int, Long?) -> Unit, onOpenSessions: () -> Unit = {}, on
                 ReiterDef("uhren", I18n.t("ptab.watches")),
                 if ((profile?.id ?: 0) > 0) ReiterDef("profil", I18n.t("nav.profile")) else null)
             var tab by rememberReiter("home", homeReiter.map { it.id }, "uebersicht")
-            // Spots und Uhren haben eine zweite Zeile darunter -> den aktiven Reiter in ihrer Farbe hinterlegen.
-            Reiterleiste(homeReiter, tab, { tab = it }, unter = tab == "spots" || tab == "uhren")
-            Spacer(Modifier.height(if (tab == "spots" || tab == "uhren") 0.dp else 10.dp))
+            // Spots, Uhren und Performance (Unterreiter seit 05.12.2026, Web 4f5ff5a42) haben eine zweite Zeile darunter ->
+            // den aktiven Reiter in ihrer Farbe hinterlegen.
+            val mitUnterzeile = tab == "spots" || tab == "uhren" || tab == "performance"
+            Reiterleiste(homeReiter, tab, { tab = it }, unter = mitUnterzeile)
+            Spacer(Modifier.height(if (mitUnterzeile) 0.dp else 10.dp))
 
             if (tab == "uebersicht") {
 
