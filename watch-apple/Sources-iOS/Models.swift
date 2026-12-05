@@ -1050,6 +1050,12 @@ struct Segment: Codable {
     var sw_acc_mittel: Double? = nil
     /// Mittlerer Puls der Erkennung je Lauf — Rueckfall, wenn die Spur keinen Puls je Punkt traegt (web hrAvgSchnee).
     var v2_hr_bpm: Double? = nil
+    /// Hoehenmeter je Abfahrt (Baustein schwung_003, 05.12.2026): bergab in m, Gefaelle in % (hm_ab / Laufstrecke), hoechster
+    /// und tiefster Punkt. Nur wenn die Datei Hoehe traegt.
+    var sw_hm_ab: Int? = nil
+    var sw_gefaelle_pct: Double? = nil
+    var sw_hoehe_oben: Int? = nil
+    var sw_hoehe_unten: Int? = nil
 
     /// Last je Fahrt: Beschleunigung vor GPS (web/Server-Vorgabe 05.12.2026).
     var swLastMax: Double? { sw_acc_max ?? sw_last_max }
@@ -1473,6 +1479,19 @@ struct Metrics: Codable {
     var abfahrten: Int? = nil
     var lifte: [Liftfahrt]? = nil
     var schwuenge: SchwungZahlen? = nil
+    /// Hoehenmeter der Session (metrics.hoehe, schwung_003) — fehlt ganz, wenn die Datei keine Hoehe traegt.
+    var hoehe: HoehenZahlen? = nil
+}
+
+/// metrics.hoehe: `ab` = Hoehenmeter bergab auf den Abfahrten, `ab_gesamt` = bergab insgesamt, `auf` = bergauf (Lift),
+/// `max`/`min` = hoechster/tiefster Punkt in m, `quelle` z. B. "datei".
+struct HoehenZahlen: Codable {
+    var ab: Int? = nil
+    var ab_gesamt: Int? = nil
+    var auf: Int? = nil
+    var max: Int? = nil
+    var min: Int? = nil
+    var quelle: String? = nil
 }
 
 /// Eine erkannte Liftfahrt (metrics.lifte) — zaehlt nicht als Abfahrt.

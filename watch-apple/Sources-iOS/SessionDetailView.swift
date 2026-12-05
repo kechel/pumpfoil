@@ -2476,6 +2476,7 @@ struct SessionDetailView: View {
         out.append(StatItem(Loc.t("schnee.abfahrten", lang), String(abf)))
         if let lf = m?.lifte, !lf.isEmpty { out.append(StatItem(Loc.t("schnee.lift", lang), liftText(lf))) }
         out += schwungKacheln(m?.schwuenge)
+        out += hoehenKacheln(m?.hoehe)
         if let v = m?.avg_speed_mps { out.append(StatItem(Loc.t("sd.avgSpeed", lang), String(format: "%.1f km/h", v * 3.6))) }
         let bestSpeedIdx: Int? = segs.indices.max { (segs[$0].max_speed_mps ?? 0) < (segs[$1].max_speed_mps ?? 0) }
         if let v = a.max_speed_mps { out.append(StatItem(Loc.t("home.topSpeed", lang), String(format: "%.1f km/h", v * 3.6), runIdx: bestSpeedIdx)) }
@@ -2497,6 +2498,20 @@ struct SessionDetailView: View {
     private func liftText(_ lf: [Liftfahrt]) -> String {
         let summe: Double = lf.reduce(0.0) { (acc: Double, l: Liftfahrt) -> Double in acc + (l.dauer_s ?? 0) }
         return String(lf.count) + " · " + fmtLaufDauer(summe)
+    }
+
+    /// Hoehenmeter bergab (Summe der Abfahrten) und hoechster/tiefster Punkt — nur wenn die Datei Hoehe trug (05.12.2026).
+    private func hoehenKacheln(_ h: HoehenZahlen?) -> [StatItem] {
+        guard let h = h else { return [] }
+        var out: [StatItem] = []
+        if let ab = h.ab {
+            out.append(StatItem(Loc.t("schnee.hm", lang), String(ab) + " m", sub: Loc.t("schnee.bergab", lang)))
+        }
+        if let hi = h.max, let lo = h.min {
+            let wert: String = String(hi) + " / " + String(lo) + " m"
+            out.append(StatItem(Loc.t("schnee.hoehe", lang), wert, sub: Loc.t("schnee.maxMin", lang)))
+        }
+        return out
     }
 
     /// Schwuenge (Anzahl, darunter links/rechts) und hoechste Last in g — nur wenn erkannt.
@@ -4088,6 +4103,15 @@ private struct RunsTable: View {
         if segments.contains(where: { $0.sw_pro_min != nil }) {
             s.append(Spalte(key: "swPm", kopf: k("schnee.proMin"), breite: 70, sort: { $0.sw_pro_min }) { _, seg in
                 seg.sw_pro_min.map { String(format: "%.1f", $0) } ?? "–"
+            })
+        }
+        if segments.contains(where: { $0.sw_hm_ab != nil }) {
+            s.append(Spalte(key: "swHm", kopf: k("schnee.hmSpalte"), breite: 58,
+                              sort: { seg in seg.sw_hm_ab.map { Double($0) } }) { _, seg in
+                seg.sw_hm_ab.map { String($0) } ?? "–"
+            })
+            s.append(Spalte(key: "swGef", kopf: k("schnee.gefaelle"), breite: 70, sort: { $0.sw_gefaelle_pct }) { _, seg in
+                seg.sw_gefaelle_pct.map { String(format: "%.1f", $0) } ?? "–"
             })
         }
         if segments.contains(where: { self.hrSchnee($0) != nil }) {
