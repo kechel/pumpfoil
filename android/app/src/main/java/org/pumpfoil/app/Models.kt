@@ -444,6 +444,19 @@ data class Metrics(
     val abfahrten: Int? = null,
     val lifte: List<Liftfahrt>? = null,
     val schwuenge: Schwuenge? = null,
+    // Hoehenmeter (Ski/Snowboard alpin, schwung_003.py, 05.12.2026) — fehlt ganz, wenn die Aufnahme keine Hoehe hat.
+    val hoehe: HoehenSumme? = null,
+)
+
+/** Hoehen-Summen einer Schnee-Session (metrics.hoehe, Meter): `ab` = bergab auf den Abfahrten, `auf` = bergauf (Lift). */
+@Serializable
+data class HoehenSumme(
+    val ab: Double? = null,
+    @SerialName("ab_gesamt") val abGesamt: Double? = null,
+    val auf: Double? = null,
+    val max: Double? = null,
+    val min: Double? = null,
+    val quelle: String? = null,
 )
 
 /** Eine Liftfahrt (metrics.lifte, Session-ms). */
@@ -552,6 +565,11 @@ data class Segment(
     @SerialName("sw_acc_mittel") val swAccMittel: Double? = null,
     // Mittlerer Puls der Erkennung je Lauf — Rueckfall fuer die Ø-Puls-Spalte (Web hrAvgSchnee).
     @SerialName("v2_hr_bpm") val v2HrBpm: Double? = null,
+    // Hoehe je Abfahrt (schwung_003.py, 05.12.2026): Hoehenmeter bergab, mittleres Gefaelle (%), oberster/unterster Punkt (m).
+    @SerialName("sw_hm_ab") val swHmAb: Double? = null,
+    @SerialName("sw_gefaelle_pct") val swGefaellePct: Double? = null,
+    @SerialName("sw_hoehe_oben") val swHoeheOben: Double? = null,
+    @SerialName("sw_hoehe_unten") val swHoeheUnten: Double? = null,
 ) {
     /** Hoechste Last im Lauf (g mit Schwerkraft): Beschleunigung vor GPS, aeltere Auswertung aus sqrt(1 + g_quer²) (wie Web). */
     fun swLastMaxWert(): Double? = swAccMax ?: swLastMax ?: swGMax?.let { kotlin.math.sqrt(1.0 + it * it) }

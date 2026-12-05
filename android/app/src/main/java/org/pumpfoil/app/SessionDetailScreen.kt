@@ -1394,6 +1394,12 @@ private fun DetailContent(s: SessionDetail, neighbors: Neighbors? = null, onOpen
                     m?.lifte?.takeIf { it.isNotEmpty() }?.let { lf ->
                         add(StatItem(I18n.t("sd.lift"), "${lf.size}", sub = mmssD(lf.sumOf { it.dauerS ?: 0.0 })))
                     }
+                    // Hoehenmeter bergab auf den Abfahrten und hoechster/tiefster Punkt (schwung_003, 05.12.2026) — nur mit Hoehe.
+                    m?.hoehe?.let { h ->
+                        h.ab?.let { add(StatItem(I18n.t("sd.hmDown"), "${Math.round(it)} m", sub = I18n.t("sd.hmDownSub"))) }
+                        if (h.max != null && h.min != null)
+                            add(StatItem(I18n.t("sd.altitude"), "${Math.round(h.max)} / ${Math.round(h.min)} m"))
+                    }
                 } else if (segList.isNotEmpty()) {
                     val ver = s.analysis?.startAttempts
                     if (ver != null && ver > 0 && ver >= segList.size) {
@@ -2729,6 +2735,10 @@ private fun schneeSpalten(
             { it.swLastMaxWert() }) { seg -> g2(seg.swLastMaxWert()) })
         if (segments.any { it.swLastMittelWert() != null }) add(LaufSpalte("swLastMittel", I18n.t("sd.swMeanLoad"), 66,
             { it.swLastMittelWert() }) { seg -> g2(seg.swLastMittelWert()) })
+        if (segments.any { it.swHmAb != null }) {
+            add(LaufSpalte("swHm", I18n.t("sd.colHm"), 58, { it.swHmAb }) { seg -> seg.swHmAb?.let { "${Math.round(it)} m" } ?: "–" })
+            add(LaufSpalte("swGef", I18n.t("sd.colSlope"), 66, { it.swGefaellePct }) { seg -> seg.swGefaellePct?.let { "%.1f".format(it) } ?: "–" })
+        }
         if (segments.any { it.swProMin != null }) add(LaufSpalte("swPm", I18n.t("sd.swRhythm") + " (/min)", 70, { it.swProMin }) { seg ->
             eine(seg.swProMin)
         })
