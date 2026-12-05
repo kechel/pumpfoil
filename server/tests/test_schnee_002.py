@@ -126,3 +126,41 @@ def test_hoehe_je_lauf_und_in_presets():
     _, ohne = S3._laeufe([], [dict(seg)], 0, None, None)
     assert ohne["hoehe"] is None
     assert np.isfinite(segs[0]["sw_hoehe_unten"])
+
+
+def _spur(punkte):
+    """punkte: Liste (dauer_s, v_mps, kurs_grad, steig_mps) -> t_ms, lat, lon, v, hoehe"""
+    t, x, y, z, v = [0.0], [0.0], [0.0], [1500.0], []
+    for dauer, vm, kurs, steig in punkte:
+        for _ in range(int(dauer)):
+            k = math.radians(kurs)
+            t.append(t[-1] + 1000.0); x.append(x[-1] + vm * math.sin(k)); y.append(y[-1] + vm * math.cos(k))
+            z.append(z[-1] + steig); v.append(vm)
+    v = [v[0]] + v
+    lat = 47.0 + np.array(y) / 6371000.0 * 180 / math.pi
+    lon = 13.0 + np.array(x) / (6371000.0 * math.cos(math.radians(47.0))) * 180 / math.pi
+    return np.array(t), lat, lon, np.array(v), [[a, b] for a, b in zip(t, z)]
+
+
+def test_halt_im_lift_teilt_nicht():
+    from app.analysis.bausteine import detect_v2_003 as D3
+    t, lat, lon, v, _ = _spur([(200, 4.5, 30, 0), (60, 0.0, 30, 0), (200, 4.5, 30, 0)])
+    m = D3.lifte_bestimmen(t, lat, lon, v)                       # ohne Hoehe
+    assert len(D3._stuecke(m)) == 1 and m.mean() > 0.95
+
+
+def test_schlepplift_ueber_hoehe():
+    from app.analysis.bausteine import detect_v2_003 as D3
+    # kurvig + kurz (80 s) -> Geometrie allein findet ihn nicht, die Hoehe schon (+0,5 m/s)
+    teile = [(10, 1.6, k, 0.5) for k in (0, 25, 50, 25, 0, -25, -50, -25)]
+    t, lat, lon, v, hoehe = _spur(teile)
+    assert not D3.lift_maske(t, lat, lon, v).any()
+    m = D3.lifte_bestimmen(t, lat, lon, v, hoehe)
+    assert m.mean() > 0.8
+
+
+def test_abfahrt_bleibt_mit_hoehe():
+    from app.analysis.bausteine import detect_v2_003 as D3
+    teile = [(4, 9.0, k, -2.5) for k in (150, 210) * 20]       # Schwuenge bergab
+    t, lat, lon, v, hoehe = _spur(teile)
+    assert not D3.lifte_bestimmen(t, lat, lon, v, hoehe).any()
