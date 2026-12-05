@@ -2504,6 +2504,9 @@ export default function SessionDetail() {
           <Stat label={t("sd.descents")} value={String(m?.abfahrten ?? segs.length)} />
           {(m?.lifte?.length ?? 0) > 0 && <Stat label={t("sd.lift")} value={String(m!.lifte!.length)}
             sub={`${fmtMMSS(m!.lifte!.reduce((sum, l) => sum + (l.dauer_s ?? 0), 0))} min:s`} />}
+          {/* Hoehenmeter (05.12.2026): nur wenn die Aufnahme eine Hoehe hat (Datei); bergab = Summe der Abfahrten. */}
+          {m?.hoehe?.ab != null && <Stat label={t("sd.elevGain")} value={String(m.hoehe.ab)} sub={`m ${t("sd.elevDown")}`} />}
+          {m?.hoehe && <Stat label={t("sd.elevRange")} value={`${m.hoehe.max} / ${m.hoehe.min}`} sub="m" />}
         </> : <RunsStartsStat runs={segs.length} attempts={istPumpfoil ? (a?.start_attempts ?? null) : null} />}
         <Stat label={t("sd.avgSpeed")} value={kmh(m?.avg_speed_mps)} sub="km/h" />
         {/* Theoretische Leistung rechnet die Pump-Physik (Kadenz, Tempo) — nur, wo gepumpt wird. */}
@@ -4195,6 +4198,8 @@ function RunsTable({
   const swLastMittel = (s: any): number | null => s.sw_acc_mittel ?? s.sw_last_mittel ?? null;
   const hasSwGm = schnee && segments.some((s) => swLastMittel(s) != null);
   const hasSwPm = schnee && segments.some((s) => s.sw_pro_min != null);
+  // Hoehenmeter bergab und Ø Gefaelle je Lauf (05.12.2026) — nur wenn die Aufnahme eine Hoehe hat.
+  const hasHm = schnee && segments.some((s) => s.sw_hm_ab != null);
   // Hoechstpuls im Lauf (Wunsch eines Nutzers, 15.08.: „max Heartrate pro Lauf").
   const maxHr = (s: any): number | null => {
     if (!hr.length || s?.i_start == null || s?.i_end == null) return null;
@@ -4264,6 +4269,7 @@ function RunsTable({
     turns: (s) => { const d = drehungen?.[segments.indexOf(s)]; return d ? d.wende + d.halse : null; },
     swN: (s) => s.sw_n, swG: (s) => (schnee ? swLastMax(s) : s.sw_g_max),
     swR: (s) => s.sw_radius_m, swGm: (s) => swLastMittel(s), swPm: (s) => s.sw_pro_min, hrAvgSchnee: (s) => hrAvgSchnee(s),
+    hm: (s) => s.sw_hm_ab, gefaelle: (s) => s.sw_gefaelle_pct,
   };
   const order = segments.map((_, i) => i);
   if (sortKey && SORT[sortKey]) {
@@ -4385,6 +4391,8 @@ function RunsTable({
               {hasSw && th("swG", schnee ? `${t("sd.swLoadMax")} (g)` : t("sd.swMaxG"))}
               {hasSwGm && th("swGm", `${t("sd.swLoadMean")} (g)`)}
               {hasSwPm && th("swPm", `${t("sd.swRhythm")} (/min)`)}
+              {hasHm && th("hm", `${t("sd.colElev")} (m)`)}
+              {hasHm && th("gefaelle", `${t("sd.colSlope")} (%)`)}
               {hasHrSchnee && th("hrAvgSchnee", t("sd.colHrAvg"))}
               {showPower && th("power", t(zugeklappt ? "sd.colFoilDrag" : "sd.colPower"))}
               {fs && th("pumps", t("sd.colPumps"))}
@@ -4449,6 +4457,8 @@ function RunsTable({
                   })()}</td>}
                   {hasSwGm && <td className="px-3 py-2 tabular-nums">{swLastMittel(s)?.toFixed(2) ?? "–"}</td>}
                   {hasSwPm && <td className="px-3 py-2 tabular-nums">{s.sw_pro_min != null ? s.sw_pro_min.toFixed(1) : "–"}</td>}
+                  {hasHm && <td className="px-3 py-2 tabular-nums">{s.sw_hm_ab != null ? Math.round(s.sw_hm_ab) : "–"}</td>}
+                  {hasHm && <td className="px-3 py-2 tabular-nums">{s.sw_gefaelle_pct != null ? Math.round(s.sw_gefaelle_pct) : "–"}</td>}
                   {hasHrSchnee && <td className="px-3 py-2 tabular-nums">{bpm(hrAvgSchnee(s))}</td>}
                   {showPower && (
                     <td className="px-3 py-2 tabular-nums text-brand-400">

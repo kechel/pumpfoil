@@ -375,6 +375,10 @@ export interface Metrics {
   /** Ski/Snowboard (05.12.2026): Zahl der Abfahrten und erkannte Liftfahrten (Session-ms), zaehlen nicht als Abfahrt */
   abfahrten?: number;
   lifte?: { t_start_ms: number; t_end_ms: number; dauer_s: number; distanz_m: number; kmh: number }[];
+  /** Ski/Snowboard (05.12.2026): Hoehenmeter aus der Datei-Hoehe — ab = Summe der Abfahrten, auf = ganze Aufnahme (Lift),
+   *  max/min hoechster/tiefster Punkt in m. Fehlt, wenn die Aufnahme keine Hoehe hat. Je Lauf `segments[].sw_hm_ab`,
+   *  `sw_gefaelle_pct`, `sw_hoehe_oben`, `sw_hoehe_unten`. */
+  hoehe?: { ab: number | null; ab_gesamt: number; auf: number; max: number; min: number; quelle: string };
   max_hr?: number | null;
   avg_speed_mps?: number | null;
   max_speed_5s_mps?: number | null;
