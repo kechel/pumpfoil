@@ -1033,6 +1033,27 @@ struct Segment: Codable {
     let min_1s: Double?
     let min_3s: Double?
     let min_5s: Double?
+    // Ski/Snowboard alpin (Gruppe schnee, server analysis/schwung.py, 02./05.12.2026): Schwuenge je Fahrt — Anzahl gesamt/links/
+    // rechts, Quer-g (GPS), Radius, Rhythmus und LAST in g MIT Schwerkraft (>= 1); `sw_acc_*` aus der Beschleunigung, wenn die Uhr
+    // sie lieferte (dann bevorzugt). Fehlen bei allen anderen Sportarten.
+    var sw_n: Int? = nil
+    var sw_l: Int? = nil
+    var sw_r: Int? = nil
+    var sw_g_max: Double? = nil
+    var sw_g_mittel: Double? = nil
+    var sw_radius_m: Double? = nil
+    var sw_dauer_s: Double? = nil
+    var sw_pro_min: Double? = nil
+    var sw_last_max: Double? = nil
+    var sw_last_mittel: Double? = nil
+    var sw_acc_max: Double? = nil
+    var sw_acc_mittel: Double? = nil
+    /// Mittlerer Puls der Erkennung je Lauf — Rueckfall, wenn die Spur keinen Puls je Punkt traegt (web hrAvgSchnee).
+    var v2_hr_bpm: Double? = nil
+
+    /// Last je Fahrt: Beschleunigung vor GPS (web/Server-Vorgabe 05.12.2026).
+    var swLastMax: Double? { sw_acc_max ?? sw_last_max }
+    var swLastMittel: Double? { sw_acc_mittel ?? sw_last_mittel }
 
     /// Wert je Fenster mit Rueckfall auf den ungeglaetteten Wert — genau wie `val()` in der PWA.
     func fenster(_ win: Int, _ art: String) -> Double? {
@@ -1447,6 +1468,36 @@ struct Metrics: Codable {
     let model_skipped: String?
     /// Das Geraet hat immer wieder dieselbe gespeicherte Position gemeldet statt neu zu messen.
     let gps_frozen: Bool?
+    // Ski/Snowboard alpin (Schnee-Fassung 002, 05.12.2026): Abfahrten ohne Liftfahrten, die erkannten Liftfahrten und die
+    // Schwuenge der ganzen Session. Fehlen bei allen anderen Sportarten.
+    var abfahrten: Int? = nil
+    var lifte: [Liftfahrt]? = nil
+    var schwuenge: SchwungZahlen? = nil
+}
+
+/// Eine erkannte Liftfahrt (metrics.lifte) — zaehlt nicht als Abfahrt.
+struct Liftfahrt: Codable {
+    var t_start_ms: Double? = nil
+    var t_end_ms: Double? = nil
+    var dauer_s: Double? = nil
+    var distanz_m: Double? = nil
+    var kmh: Double? = nil
+}
+
+/// Schwuenge der Session (metrics.schwuenge, analysis/schwung.py). Last = Kraft in g MIT Schwerkraft (>= 1);
+/// `acc_*` aus der Beschleunigung, wenn vorhanden, sonst `last_*` aus dem GPS.
+struct SchwungZahlen: Codable {
+    var n: Int? = nil
+    var l: Int? = nil
+    var r: Int? = nil
+    var g_max: Double? = nil
+    var g_mittel: Double? = nil
+    var radius_m: Double? = nil
+    var pro_min: Double? = nil
+    var last_max: Double? = nil
+    var last_mittel: Double? = nil
+    var acc_max: Double? = nil
+    var acc_mittel: Double? = nil
 }
 
 // Ein Fremdkraft-Vorschlag (analysis.metrics["fremdkraft_laeufe"]): langer Lauf ohne Puls-Antwort.

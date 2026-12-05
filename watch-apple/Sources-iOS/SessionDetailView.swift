@@ -28,6 +28,12 @@ struct SessionDetailView: View {
     private var hauptGesamt: Bool { session?.sport_profil?.hauptzahl == "gesamt" }
     // Sportart ohne On-Foil-Fahren (25.10.2026, wie PWA): keine „on foil"-Begriffe, kein Foil-Anteil.
     private var ohneFoil: Bool { session?.sport_profil?.foil == false }
+    /// Ski/Snowboard alpin (Gruppe schnee, 05.12.2026, wie web istSchnee): Schwuenge, Abfahrten, Lift und Last statt
+    /// Foil-/Pump-Zahlen in Kacheln, Lauf-Tabelle und Carve-Legende. Ohne Profil (alte Antwort) aus der Sportarten-Liste.
+    private var istSchnee: Bool {
+        let g: String = session?.sport_profil?.gruppe ?? Sportarten.gruppe(session?.sport_class)
+        return g == "schnee"
+    }
     /// Tempo-Faerbung (km/h): bisher fest 8-25, Wind 10-40 aus dem Profil.
     private var tempoSkala: (Double, Double) {
         let t: [Double] = session?.sport_profil?.tempo_skala ?? []
@@ -1336,7 +1342,7 @@ struct SessionDetailView: View {
             Text(Loc.t("sd.colorSpeed", lang)).tag(TrackColorMode.speed)
             if v.hasHr { Text(Loc.t("sd.colorPuls", lang)).tag(TrackColorMode.hr) }
             if v.hasPump && pumpzahlen { Text(Loc.t("sd.colorPump", lang)).tag(TrackColorMode.pump) }
-            if v.hasCarves { Text("Carves").tag(TrackColorMode.turns) }
+            if v.hasCarves { Text(carveModusText).tag(TrackColorMode.turns) }
             if gleitMoeglich { Text(Loc.t("sd.glides", lang)).tag(TrackColorMode.glides) }
             if hatWellenFenster { Text(Loc.t("sd.colorWave", lang)).tag(TrackColorMode.welle) }
         }
@@ -1424,8 +1430,12 @@ struct SessionDetailView: View {
         }
     }
 
+    /// Ski/Snowboard: „Schwuenge" statt „Carves" (web sd.swTurns).
+    private var carveModusText: String { istSchnee ? Loc.t("schnee.schwuenge", lang) : "Carves" }
+
     @ViewBuilder private func legendRow(_ v: TrackVals) -> some View {
-        if colorMode == .turns { carveLegend(counts: carve?.counts, gMax: v.carveGMax) }
+        if colorMode == .turns && istSchnee { schwungLegend(gMax: v.carveGMax) }
+        else if colorMode == .turns { carveLegend(counts: carve?.counts, gMax: v.carveGMax) }
         else if colorMode == .welle { welleLegende }
         // Glides: Gleitphasen in der Tempo-Farbe -> Tempo-Legende.
         else { colorLegend(mode: colorMode == .glides ? .speed : colorMode, hrRange: v.hrRange, pumpRange: v.pumpRange) }
@@ -1776,6 +1786,33 @@ struct SessionDetailView: View {
             HStack(spacing: 12) { carveCount("90–180°", c.s); carveCount("180–360°", c.m); carveCount(">360°", c.l) }
         }
     }
+    /// Ski/Snowboard (web 42f0b6281): Grad-Buckets sagen bei Schwuengen (40–120°) nichts — Schwuenge je Seite + hoechste g.
+    private func schwungLegend(gMax: Double) -> some View {
+        let cs: [Carve] = carve?.carves ?? []
+        let nl: Int = cs.filter { $0.dir == "L" }.count
+        let nr: Int = cs.count - nl
+        let gTop: Double = cs.map { $0.peak_g }.max() ?? 0
+        let step: Double = max((gMax - 0.1) / 8.0, 0.02)
+        let stops: [Color] = stride(from: 0.1, through: gMax, by: step).map { Color(uiColor: carveColor($0, gMax)) }
+        let maxLabel: String = gMax <= 0.6 ? "0,6" : String(format: "%.1f", gMax).replacingOccurrences(of: ".", with: ",")
+        let links: String = Loc.t("schnee.links", lang).replacingOccurrences(of: "{n}", with: String(nl))
+        let rechts: String = Loc.t("schnee.rechts", lang).replacingOccurrences(of: "{n}", with: String(nr))
+        let gText: String = Loc.t("schnee.maxG", lang) + ": " + String(format: "%.2f g", gTop)
+        return VStack(alignment: .leading, spacing: 4) {
+            LinearGradient(colors: stops.count >= 2 ? stops : [.green, .red], startPoint: .leading, endPoint: .trailing)
+                .frame(height: 10).clipShape(Capsule())
+            HStack { Text("0,1 g"); Spacer(); Text(maxLabel + " g") }.font(.caption2).foregroundStyle(.secondary)
+            HStack(spacing: 12) {
+                schwungZahl(links, nl > 0)
+                schwungZahl(rechts, nr > 0)
+                if gTop > 0 { schwungZahl(gText, true) }
+            }
+        }
+    }
+    private func schwungZahl(_ text: String, _ fett: Bool) -> some View {
+        Text(text).font(.caption).fontWeight(fett ? .bold : .regular)
+            .foregroundStyle(fett ? Color.primary : Color.secondary)
+    }
     @ViewBuilder private func carveCount(_ label: String, _ n: Int) -> some View {
         Text("\(label): \(n)").font(.caption).fontWeight(n > 0 ? .bold : .regular)
             .foregroundStyle(n > 0 ? Color.primary : Color.secondary)
@@ -2001,6 +2038,7 @@ struct SessionDetailView: View {
                   canEdit: s.owned == true, busy: excludeBusy,
                   onExclude: { askExcludeRun($0) },
                   zugeklappt: s.sport_profil?.gruppe == "wind" && !ohneFoil,
+                  schnee: istSchnee,
                   // Sprint-Fassung (Jan 18.11.2026, wie Web/Android): „100 m · V7" im Spaltenkopf, nur bei aktiver Ebene.
                   sprintKopf: sprintKopfText(s),
                   sprintTexte: sprintEbeneTexte,
@@ -2341,6 +2379,7 @@ struct SessionDetailView: View {
     }
 
     private func buildStats(_ a: Analysis, _ s: SessionDetail) -> [StatItem] {
+        if istSchnee { return schneeStats(a, s) }
         let segs = a.segments ?? []
         let m = a.metrics
         func dist(_ x: Double) -> String { x < 1000 ? "\(Int(x)) m" : String(format: "%.2f km", x / 1000) }
@@ -2416,6 +2455,58 @@ struct SessionDetailView: View {
         if let i = longestRunIdx, let v = segs[i].duration_s { out.append(StatItem(Loc.t("home.longestRun", lang), mmssD(v), runIdx: i)) }
         if let i = farthestRunIdx, let v = segs[i].distance_m { out.append(StatItem(Loc.t("home.farthestRun", lang), dist(v), runIdx: i)) }
         if pumpzahlen, let i = bestGlideIdx, let v = segs[i].longest_glide_s, v > 0 { out.append(StatItem(Loc.t("home.longestGlide", lang), String(format: "%.1f s", v), runIdx: i)) }
+        return out
+    }
+
+    /// Ski/Snowboard alpin (05.12.2026, wie web): keine On-Foil-, Pump-, Kadenz-, Watt- und Gleitkacheln. Strecke, Dauer,
+    /// Abfahrten (ohne Liftfahrten), Lift, Schwuenge mit links/rechts, hoechste Last (Beschleunigung vor GPS), Tempo, Puls
+    /// „auf den Abfahrten", laengste/weiteste Abfahrt.
+    private func schneeStats(_ a: Analysis, _ s: SessionDetail) -> [StatItem] {
+        let segs: [Segment] = a.segments ?? []
+        let m: Metrics? = a.metrics
+        var out: [StatItem] = []
+        if let v = a.total_distance_m { out.append(StatItem(Loc.t("compare.distance", lang), schneeDist(v))) }
+        if let d = s.duration_ms {
+            let ms: Int = (s.trim_end_ms ?? d) - (s.trim_start_ms ?? 0)
+            out.append(StatItem(Loc.t("sd.duration", lang), fmtLaufDauer(Double(ms) / 1000)))
+        }
+        let abf: Int = m?.abfahrten ?? segs.count
+        out.append(StatItem(Loc.t("schnee.abfahrten", lang), String(abf)))
+        if let lf = m?.lifte, !lf.isEmpty { out.append(StatItem(Loc.t("schnee.lift", lang), liftText(lf))) }
+        out += schwungKacheln(m?.schwuenge)
+        if let v = m?.avg_speed_mps { out.append(StatItem(Loc.t("sd.avgSpeed", lang), String(format: "%.1f km/h", v * 3.6))) }
+        let bestSpeedIdx: Int? = segs.indices.max { (segs[$0].max_speed_mps ?? 0) < (segs[$1].max_speed_mps ?? 0) }
+        if let v = a.max_speed_mps { out.append(StatItem(Loc.t("home.topSpeed", lang), String(format: "%.1f km/h", v * 3.6), runIdx: bestSpeedIdx)) }
+        if let hf = m?.avg_hr_foil, hf > 0 {
+            let gesamt: (String, String)? = m?.avg_hr.map { (Loc.t("sd.avgHrTotal", lang), String(format: "%.0f", $0)) }
+            out.append(StatItem(Loc.t("schnee.pulsFahrten", lang), String(format: "%.0f", hf), wechsel: gesamt))
+        } else if let v = m?.avg_hr, v > 0 { out.append(StatItem(Loc.t("sd.avgHr", lang), String(format: "%.0f", v))) }
+        if let v = m?.max_hr, v > 0 { out.append(StatItem(Loc.t("sd.maxHr", lang), String(format: "%.0f", v))) }
+        let longestIdx: Int? = segs.indices.max { (segs[$0].duration_s ?? 0) < (segs[$1].duration_s ?? 0) }
+        let farthestIdx: Int? = segs.indices.max { (segs[$0].distance_m ?? 0) < (segs[$1].distance_m ?? 0) }
+        if let i = longestIdx, let v = segs[i].duration_s { out.append(StatItem(Loc.t("home.longestRun", lang), fmtLaufDauer(v), runIdx: i)) }
+        if let i = farthestIdx, let v = segs[i].distance_m { out.append(StatItem(Loc.t("home.farthestRun", lang), schneeDist(v), runIdx: i)) }
+        return out
+    }
+
+    private func schneeDist(_ x: Double) -> String { x < 1000 ? "\(Int(x)) m" : String(format: "%.2f km", x / 1000) }
+
+    /// „3 · 12:34" — Zahl der Liftfahrten und ihre Gesamtdauer.
+    private func liftText(_ lf: [Liftfahrt]) -> String {
+        let summe: Double = lf.reduce(0.0) { (acc: Double, l: Liftfahrt) -> Double in acc + (l.dauer_s ?? 0) }
+        return String(lf.count) + " · " + fmtLaufDauer(summe)
+    }
+
+    /// Schwuenge (Anzahl, darunter links/rechts) und hoechste Last in g — nur wenn erkannt.
+    private func schwungKacheln(_ sw: SchwungZahlen?) -> [StatItem] {
+        guard let sw = sw, let n = sw.n, n > 0 else { return [] }
+        var out: [StatItem] = []
+        var sub: String? = nil
+        if let l = sw.l, let r = sw.r {
+            sub = Loc.t("schnee.lr", lang).replacingOccurrences(of: "{l}", with: String(l)).replacingOccurrences(of: "{r}", with: String(r))
+        }
+        out.append(StatItem(Loc.t("schnee.schwuenge", lang), String(n), sub: sub))
+        if let last = sw.acc_max ?? sw.last_max { out.append(StatItem(Loc.t("schnee.lastMax", lang), String(format: "%.2f g", last))) }
         return out
     }
 
@@ -3782,6 +3873,9 @@ private struct RunsTable: View {
     var onExclude: ((Int) -> Void)? = nil
     /// Wind mit Foil (Web 18.11.2026): „On-foil segments", zugeklappt, Watt-Spalte heisst „Foil drag".
     var zugeklappt: Bool = false
+    /// Ski/Snowboard alpin (05.12.2026, web RunsTable `schnee`): Schwung-Spalten statt Min-Tempo, Pump-, Takt-, Watt-, Puls-
+    /// verlaufs- und Gleitspalten.
+    var schnee: Bool = false
     @State private var offenGesetzt: Bool? = nil
     /// Sprint-Ebene (17.11.2026, web cae0d4c8): Kopf „1 min"/„100 m" und Wert je Lauf; leer = Spalte aus.
     var sprintKopf: String = ""
@@ -3936,7 +4030,80 @@ private struct RunsTable: View {
         return d / Double(n)
     }
 
+    // MARK: Ski/Snowboard-Spalten (web 42f0b6281 + Schnee-Fassung 002)
+
+    /// Ø Puls je Fahrt aus der Spur, sonst der Mittelwert der Erkennung (web hrAvgSchnee).
+    private func hrSchnee(_ seg: Segment) -> Double? { hrMittelRoh(seg) ?? seg.v2_hr_bpm }
+
+    /// „13 (5 L / 8 R)".
+    private func schwungText(_ seg: Segment) -> String {
+        guard let n = seg.sw_n else { return "–" }
+        guard let l = seg.sw_l, let r = seg.sw_r else { return String(n) }
+        let lr: String = Loc.t("schnee.lr", lang)
+            .replacingOccurrences(of: "{l}", with: String(l))
+            .replacingOccurrences(of: "{r}", with: String(r))
+        return String(n) + " (" + lr + ")"
+    }
+
+    private static func gText(_ v: Double?) -> String { v.map { String(format: "%.2f g", $0) } ?? "–" }
+
+    private func schneeSpalten() -> [Spalte] {
+        func k(_ key: String) -> String { Loc.t(key, lang).replacingOccurrences(of: "{win}", with: "\(win)") }
+        var s: [Spalte] = []
+        s.append(Spalte(key: "start", kopf: k("sd.colStart"), breite: 66, sort: { $0.t_start_ms }) { _, seg in self.startUhr(seg) })
+        s.append(Spalte(key: "distance", kopf: k("sd.colDistance"), breite: 64, sort: { $0.distance_m }) { _, seg in
+            seg.distance_m.map { "\(Int($0.rounded())) m" } ?? "–"
+        })
+        s.append(Spalte(key: "duration", kopf: k("sd.colDuration"), breite: 58, sort: { $0.duration_s }) { _, seg in
+            seg.duration_s.map { Self.mmss($0) } ?? "–"
+        })
+        s.append(Spalte(key: "avg", kopf: k("sd.colAvg"), breite: 58, sort: { $0.avg_speed_mps }) { _, seg in
+            Self.eine(seg.avg_speed_mps.map { $0 * 3.6 })
+        })
+        s.append(Spalte(key: "max", kopf: k("sd.colMax"), breite: 64,
+                          sort: { seg in seg.fenster(self.win, "max") }) { _, seg in
+            Self.eine(seg.fenster(self.win, "max").map { $0 * 3.6 })
+        })
+        if segments.contains(where: { $0.sw_n != nil }) {
+            s.append(Spalte(key: "swN", kopf: k("schnee.schwuenge"), breite: 104,
+                              sort: { seg in seg.sw_n.map { Double($0) } }) { _, seg in self.schwungText(seg) })
+        }
+        if segments.contains(where: { $0.sw_radius_m != nil }) {
+            s.append(Spalte(key: "swR", kopf: k("schnee.radius") + " (m)", breite: 64, sort: { $0.sw_radius_m }) { _, seg in
+                seg.sw_radius_m.map { String(Int($0.rounded())) } ?? "–"
+            })
+        }
+        if segments.contains(where: { $0.swLastMax != nil }) {
+            s.append(Spalte(key: "swLastMax", kopf: k("schnee.lastMax"), breite: 64, sort: { $0.swLastMax }) { _, seg in
+                Self.gText(seg.swLastMax)
+            })
+        }
+        if segments.contains(where: { $0.swLastMittel != nil }) {
+            s.append(Spalte(key: "swLastMittel", kopf: k("schnee.lastMittel"), breite: 64, sort: { $0.swLastMittel }) { _, seg in
+                Self.gText(seg.swLastMittel)
+            })
+        }
+        if segments.contains(where: { $0.sw_pro_min != nil }) {
+            s.append(Spalte(key: "swPm", kopf: k("schnee.proMin"), breite: 70, sort: { $0.sw_pro_min }) { _, seg in
+                seg.sw_pro_min.map { String(format: "%.1f", $0) } ?? "–"
+            })
+        }
+        if segments.contains(where: { self.hrSchnee($0) != nil }) {
+            s.append(Spalte(key: "hrAvg", kopf: k("sd.colHrAvg"), breite: 64, sort: { seg in self.hrSchnee(seg) }) { _, seg in
+                Self.bpm(self.hrSchnee(seg).map { Int($0.rounded()) })
+            })
+        }
+        return s
+    }
+
+    /// „Läufe (4)" bzw. bei Ski/Snowboard „Abfahrten (4)".
+    private var titelText: String {
+        let key: String = schnee ? "schnee.abfahrten" : "home.runs"
+        return Loc.t(key, lang) + " (" + String(segments.count) + ")"
+    }
+
     private var spalten: [Spalte] {
+        if schnee { return schneeSpalten() }
         let einheit = PumpUnit.unitLabel(lang)
         // Die PWA-Keys tragen Platzhalter ({win}, {unit}); Loc.t kennt keine Interpolation.
         func k(_ key: String) -> String {
@@ -4046,7 +4213,7 @@ private struct RunsTable: View {
                 }
                 .buttonStyle(.plain)
             } else {
-                Text("\(Loc.t("home.runs", lang)) (\(segments.count))")
+                Text(titelText)
                     .font(.caption).foregroundStyle(.secondary)
             }
             // WAAGERECHT SCROLLBAR: dreizehn Spalten passen auf kein Handy-Display. Vorher gab es
