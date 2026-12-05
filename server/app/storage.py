@@ -394,6 +394,20 @@ def load_uhr_takt(session_uuid: str) -> list | None:
         return None
 
 
+def save_hoehe(session_uuid: str, hoehe: list) -> None:
+    """Hoehe [ms ab Start, Meter] aus der Datei (fitimport `hoehe`, 05.12.2026) — die GPS-Reihe hat keine Hoehe."""
+    d = ensure_session_dir(session_uuid)
+    (d / "hoehe.json").write_text(json.dumps(hoehe))
+
+
+def load_hoehe(session_uuid: str) -> list | None:
+    f = session_dir(session_uuid) / "hoehe.json"
+    try:
+        return json.loads(f.read_text()) if f.exists() else None
+    except ValueError:
+        return None
+
+
 def load_foil_status(session_uuid: str) -> list | None:
     f = session_dir(session_uuid) / "foil_status.json"
     return json.loads(f.read_text()) if f.exists() else None

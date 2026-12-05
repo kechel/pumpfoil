@@ -1061,6 +1061,8 @@ def import_parsed_session(db, user, raw: bytes, parsed: dict, *, src_label: str,
         storage.save_foil_status(session_uuid, foil)
     if parsed.get("uhr_takt"):
         storage.save_uhr_takt(session_uuid, parsed["uhr_takt"])
+    if parsed.get("hoehe"):
+        storage.save_hoehe(session_uuid, parsed["hoehe"])   # Hoehenmeter Ski/Snowboard (05.12.2026)
 
     run_analysis(db, s)
 
@@ -1070,7 +1072,7 @@ def import_parsed_session(db, user, raw: bytes, parsed: dict, *, src_label: str,
         _spot_nachziehen(db, s)
     db.refresh(s)
     from ..doppelaufnahme import markieren   # Ski/Snowboard mit Uhr + Handy gleichzeitig (05.12.2026)
-    markieren(db, s)
+    markieren(db, s, ausser=ausser_id)
     from ..notify import notify_session_analyzed
     notify_session_analyzed(db, s)
     # Ort + Spot sofort bestimmen (Import-Pfad: FIT/TCX/GPX-Upload, Polar & Co.). Vorher hing das

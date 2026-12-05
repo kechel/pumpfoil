@@ -50,3 +50,79 @@ def test_last_mit_schwerkraft():
     assert z["sw_g_max"] == 0.6                      # Fassung 001 unveraendert (waagrecht)
     assert z["sw_last_max"] == round(math.sqrt(1.36), 2) and z["sw_last_mittel"] > 1.0
     assert z["sw_acc_max"] == 1.7 and z["sw_acc_mittel"] == 1.3
+
+
+def test_pumps_aus_fuer_schnee():
+    import json
+    from types import SimpleNamespace
+    from app.analysis.bausteine import pumpgleit_002 as PG
+    from app.analysis.rechenwege import datei_fuer
+    assert datei_fuer("snowboard_alpin", "pumpgleit", None) == "pumpgleit_002"
+    assert datei_fuer("ski_alpin", "pumpgleit", None) == "pumpgleit_002"
+    assert datei_fuer("pumpfoil", "pumpgleit", None) is None
+    seg = {"pumps": 200, "pump_idx": [1, 2], "avg_pump_hz": 1.3, "longest_glide_s": 1.9, "glides": [[1, 2]],
+           "sw_n": 7, "pg_pumps": 3}
+    r = SimpleNamespace(
+        pump_count=800, avg_cadence_hz=1.3, max_pump_hz=2.2, best_glide_s=1.87, best_glide_idx=3,
+        accel_windows_json="[]", pg_version=None, pg_pump_count=None, pg_avg_cadence_hz=None, pg_best_glide_s=None,
+        pg_best_glide_idx=None, tempo_hist_json="{}", segments_json=json.dumps([seg]),
+        sensitivity_json=json.dumps({"light": {"num_runs": 1, "segments": [dict(seg)]}}),
+        metrics_json=json.dumps({"avg_pump_hz": 1.3, "gleit_s": 4, "lifte": [], "abfahrten": 1}),
+        track_geojson=json.dumps({"type": "Feature", "properties": {"speeds": [1], "pump_hz": [1.2]}}))
+    assert PG.stufe(None, r) is True
+    assert r.pump_count is None and r.best_glide_s is None and r.accel_windows_json is None
+    g = json.loads(r.segments_json)[0]
+    assert g["pumps"] is None and g["pump_idx"] == [] and g["longest_glide_s"] is None and g["sw_n"] == 7
+    assert "pg_pumps" not in g
+    assert json.loads(r.sensitivity_json)["light"]["segments"][0]["pumps"] is None
+    m = json.loads(r.metrics_json)
+    assert "avg_pump_hz" not in m and "gleit_s" not in m and m["abfahrten"] == 1
+    assert "pump_hz" not in json.loads(r.track_geojson)["properties"]
+
+
+def test_doppelaufnahme_ueberspringt_vorlage(monkeypatch):
+    """Garmin-Import: die eigene Uhr-Aufnahme, die gleich in der Garmin-Session aufgeht, ist kein Gegenueber."""
+    from datetime import datetime, timedelta, timezone
+    from types import SimpleNamespace
+    from app import doppelaufnahme as DA
+    t0 = datetime(2026, 12, 5, 13, 9, tzinfo=timezone.utc)
+    mk = lambda i, dev: SimpleNamespace(id=i, user_id=2, device_id=dev, deleted=False, started_at=t0,  # noqa: E731
+                                        ended_at=t0 + timedelta(minutes=44), sport_class="snowboard_alpin",
+                                        data_quality="ok", session_uuid=str(i))
+    g, eigene = mk(1, None), mk(2, 7)
+
+    class Q:
+        def filter(self, *a):
+            return self
+
+        def all(self):
+            return [eigene]
+
+    commits = []
+    db = SimpleNamespace(query=lambda *a: Q(), commit=lambda: commits.append(1), rollback=lambda: None)
+    monkeypatch.setattr(DA, "_gruppe", lambda s: "schnee")
+    monkeypatch.setattr(DA, "_kennzahl", lambda s: (100, 100 if s is eigene else 0))
+    assert DA.markieren(db, g, ausser=eigene.id) is None and g.data_quality == "ok"
+    assert DA.markieren(db, g) == g.id      # ohne `ausser` verlor die Garmin-Session gegen ihre Vorlage (der Fehler)
+
+
+def test_hoehenmeter_mit_hysterese():
+    from app.analysis.bausteine import schwung_003 as S3
+    from app.analysis.rechenwege import datei_fuer
+    assert datei_fuer("snowboard_alpin", "schwung", None) == "schwung_003"
+    h = [2000, 2001, 1999, 2000.5, 1990, 1980, 1981, 1979, 1950, 1952, 1960]   # Rauschen +-1 m zaehlt nicht
+    ab, auf = S3.hoehenmeter(h)
+    assert ab == 50 and auf == 10
+
+
+def test_hoehe_je_lauf_und_in_presets():
+    import numpy as np
+    from app.analysis.bausteine import schwung_003 as S3
+    seg = {"t_start_session_ms": 10_000, "t_end_session_ms": 70_000, "distance_m": 600.0, "duration_s": 60}
+    hoehe = [[t * 1000, 2000.0 - max(0, t - 10) * 2.0] for t in range(0, 90)]    # ab 10 s 2 m/s bergab
+    segs, summen = S3._laeufe([], [dict(seg)], 0, None, hoehe)
+    assert segs[0]["sw_hm_ab"] == 120 and segs[0]["sw_gefaelle_pct"] == 20.0
+    assert summen["hoehe"]["ab"] == 120 and summen["hoehe"]["max"] == 2000
+    _, ohne = S3._laeufe([], [dict(seg)], 0, None, None)
+    assert ohne["hoehe"] is None
+    assert np.isfinite(segs[0]["sw_hoehe_unten"])

@@ -73,9 +73,14 @@ def bessere(a, b):
     return a if ga >= gb else b
 
 
-def markieren(db: DbSession, s: models.Session) -> int | None:
+def markieren(db: DbSession, s: models.Session, ausser: int | None = None) -> int | None:
     """Nach der Auswertung einer neuen Aufnahme: gibt es eine parallele desselben Nutzers (schnee), wird die schwaechere
-    als Duplikat markiert. Gibt die id der markierten Session zurueck (oder None). Wirft nie."""
+    als Duplikat markiert. Gibt die id der markierten Session zurueck (oder None). Wirft nie.
+
+    `ausser`: eine Aufnahme, die gleich in `s` aufgeht und deshalb kein Gegenueber ist — der Garmin-Import legt die
+    Garmin-Session an, BEVOR unsere duenne Uhr-Aufnahme derselben Fahrt in ihr aufgeht (api/garmin.py
+    `in_garmin_session_aufgehen`). Ohne das verlor die Garmin-Session gegen ihre eigene Vorlage (05.12.2026: Fahrt mit
+    Uhr-App + Garmin-Datei + Handy, danach waren Garmin-Session UND Handy Duplikat, nichts zaehlte)."""
     try:
         if s.deleted or s.started_at is None or _gruppe(s) not in GRUPPEN or (s.data_quality or "ok") != "ok":
             return None
@@ -85,6 +90,8 @@ def markieren(db: DbSession, s: models.Session) -> int | None:
                                          S.merged_into.is_(None), S.started_at < ende,
                                          S.started_at > s.started_at - timedelta(hours=12)).all())
         for o in kandidaten:
+            if ausser is not None and o.id == ausser:
+                continue
             if o.device_id == s.device_id and s.device_id is not None:
                 continue      # dasselbe Geraet: Teile einer Fahrt (merge.py), keine Doppelaufnahme
             if _gruppe(o) not in GRUPPEN or (o.data_quality or "ok") != "ok" or _ende(o) <= s.started_at:

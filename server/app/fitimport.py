@@ -240,6 +240,20 @@ def gps_from_records(records: list[dict], t0: datetime) -> list:
     return samples
 
 
+def hoehe_from_records(records: list[dict], t0: datetime) -> list:
+    """Hoehe je Record [ms ab t0, Meter] (enhanced_altitude, sonst altitude; Barometer bei den meisten Uhren).
+    05.12.2026 fuer Hoehenmeter bei Ski/Snowboard: die GPS-Reihe [t, lat, lon, speed, hr, hacc] hat keine Hoehe."""
+    out = []
+    for r in records:
+        h = r.get("enhanced_altitude")
+        if h is None:
+            h = r.get("altitude")
+        ts = _record_time(r)
+        if isinstance(h, (int, float)) and ts is not None and -500.0 < h < 9000.0:
+            out.append([int((ts - t0).total_seconds() * 1000), round(float(h), 1)])
+    return out
+
+
 def accel_from_messages(accel_msgs: list[dict]) -> tuple[bytes, int]:
     """accelerometer_data-Dicts -> (int16-LE-Bytes interleaved x,y,z, geschätzte Hz).
     calibrated_accel_* sind Arrays je Message (milli-g)."""
@@ -474,6 +488,7 @@ def parse_fit_bytes(data: bytes) -> dict:
         "garmin_produkt": profil.get("produkt"),
         "geraet_name": profil.get("geraet_name"),
         "uhr_takt": uhr_takt,
+        "hoehe": hoehe_from_records(records, t0),
         "foil_status": foil_status,
         # Gesetzt, wenn die Datei nur bis zu einer Stelle lesbar war (abgebrochene Aufzeichnung,
         # falsche Pruefsumme, Muell hinter dem Ende). Der Import laeuft trotzdem — hiermit kann

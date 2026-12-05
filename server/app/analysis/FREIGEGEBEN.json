@@ -80,7 +80,9 @@
  },
  "bausteine": {
   "analysis/bausteine/detect_v2_002.py": "2d5f397de4d0b464",
-  "analysis/bausteine/schwung_002.py": "8b89f48fb6c57b5f"
+  "analysis/bausteine/pumpgleit_002.py": "edc065c3fd42747d",
+  "analysis/bausteine/schwung_002.py": "8b89f48fb6c57b5f",
+  "analysis/bausteine/schwung_003.py": "e731747156096109"
  },
  "protokoll": [
   {
@@ -172,6 +174,22 @@
    "neu": [
     "analysis/bausteine/detect_v2_002.py",
     "analysis/bausteine/schwung_002.py"
+   ],
+   "rueckwirkend_alle": [],
+   "grund": null
+  },
+  {
+   "am": "2026-12-05T13:15:10Z",
+   "neu": [
+    "analysis/bausteine/pumpgleit_002.py"
+   ],
+   "rueckwirkend_alle": [],
+   "grund": null
+  },
+  {
+   "am": "2026-12-05T13:20:11Z",
+   "neu": [
+    "analysis/bausteine/schwung_003.py"
    ],
    "rueckwirkend_alle": [],
    "grund": null

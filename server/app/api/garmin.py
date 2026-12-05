@@ -931,6 +931,10 @@ def in_garmin_session_aufgehen(db: Session, eigene: models.Session, g: models.Se
     log.info("garmin: duenne Aufnahme #%s geht in Garmin-Session #%s auf (user %s)", eigene.id, g.id, eigene.user_id)
     if laeufe_eigene is not None and (_laeufe(db, g) or 0) < laeufe_eigene:
         return zurueck_zur_eigenen(db, g, eigene, share_token)
+    # Ski/Snowboard mit Handy daneben: die Garmin-Session tritt an die Stelle unserer Aufnahme. Hatte die gegen das
+    # Handy verloren, wird jetzt Garmin gegen das Handy gewogen (Geraet ist oben uebernommen, also kein Selbstvergleich).
+    from ..doppelaufnahme import markieren
+    markieren(db, g)
     return g
 
 
