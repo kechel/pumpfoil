@@ -548,6 +548,7 @@ WIND_HINWEIS_WEG_MAX = 500
 WIND_HINWEIS_KMH = 19.0
 WIND_HINWEIS_DAUER_S = 60.0
 WIND_HINWEIS_BREMSE = 5    # so oft weggeklickt -> keine Hinweise mehr fuer diesen Fahrer
+WIND_HINWEIS_GRUPPEN = ("pump", "paddel")
 
 
 def _wind_vorschlag(s: models.Session) -> dict | None:
@@ -557,7 +558,9 @@ def _wind_vorschlag(s: models.Session) -> dict | None:
     Nur wenn die Regel Wind sagt, gespeichert etwas anderes steht, kein Mensch die Sportart gewaehlt hat
     und der Besitzer den Hinweis fuer diese Session nicht weggeklickt hat."""
     try:
-        if sportprofil.profil(s.sport_class)["gruppe"] == "wind":
+        # Nur wo Fremdkraft NICHT dazugehoert (Muskelkraft: pump, paddel). Schnee (Hang), Motor, Welle und Wind
+        # selbst haben sie immer — dort waere der Hinweis falsch (Jan 05.12.2026, Snowboard im Skiurlaub).
+        if sportprofil.profil(s.sport_class)["gruppe"] not in WIND_HINWEIS_GRUPPEN:
             return None
         if (getattr(s, "sport_source", None) or "default") in ("owner", "admin"):
             return None

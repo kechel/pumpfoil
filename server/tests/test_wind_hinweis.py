@@ -20,6 +20,9 @@ def test_hinweis_regeln():
     assert _wind_vorschlag(_s(regel={"tempo_med": 25.0, "dauer_med": 30})) is None    # zu kurze Laeufe
     assert _wind_vorschlag(_s(sport_source="owner")) is None            # Mensch hat gewaehlt
     assert _wind_vorschlag(_s(sport_class="wingfoil")) is None           # ist schon Wind
+    for sp in ("snowboard_alpin", "ski_alpin", "efoil", "towed", "surf_downwind"):
+        assert _wind_vorschlag(_s(sport_class=sp)) is None, sp           # Fremdkraft gehoert dazu
+    assert _wind_vorschlag(_s(sport_class="sup")) is not None            # Muskelkraft: Hinweis bleibt
     assert _wind_vorschlag(_s(needs_classification=True)) is None        # „Sportart klaeren" fragt schon
     assert _wind_vorschlag(_s(einst={"wind_hinweis_weg": [1]})) is None  # weggeklickt
     assert _wind_vorschlag(_s(id=9, einst={"wind_hinweis_weg": [1, 2, 3, 4, 5]})) is None   # Bremse
