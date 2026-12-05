@@ -3225,6 +3225,7 @@ const zh: Record<string, string> = {
   "perf.rangliste.leer": "暂无积分。",
   "perf.rangliste.tage": "{n} 天",
   "perf.rangliste.dabei": "参与积分",
+  "perf.rangliste.verteilung": "积分分布",
   "perf.saison.infoIntro": "每天根据你在四个类别中的名次获得积分（与当天全球所有骑手比较）。积分在整个赛季中累计。",
   "perf.saison.platz": "名次",
   "perf.saison.mitmachen": "每个下水日（至少识别出一次滑行）：+{n}分",

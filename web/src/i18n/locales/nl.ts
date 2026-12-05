@@ -3282,6 +3282,7 @@ const nl: Record<string, string> = {
   "perf.rangliste.leer": "Nog geen punten.",
   "perf.rangliste.tage": "{n} dagen",
   "perf.rangliste.dabei": "Deelnamepunten",
+  "perf.rangliste.verteilung": "Puntenverdeling",
   "perf.saison.infoIntro": "Elke dag verdien je punten voor je plaats in de vier categorieën – tegen alle riders wereldwijd op die dag. De punten tellen op over het hele seizoen.",
   "perf.saison.platz": "Plaats",
   "perf.saison.mitmachen": "Elke dag op het water (minstens één herkende run): +{n} punt",

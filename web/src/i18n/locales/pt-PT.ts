@@ -3222,6 +3222,7 @@ const ptPT: Record<string, string> = {
   "perf.rangliste.leer": "Ainda sem pontos.",
   "perf.rangliste.tage": "{n} dias",
   "perf.rangliste.dabei": "Pontos de participação",
+  "perf.rangliste.verteilung": "Distribuição dos pontos",
   "perf.saison.infoIntro": "Todos os dias ganhas pontos pela tua posição nas quatro categorias – contra todos os riders do mundo nesse dia. Os pontos somam ao longo de toda a época.",
   "perf.saison.platz": "Posição",
   "perf.saison.mitmachen": "Cada dia na água (pelo menos uma volta detetada): +{n} ponto",

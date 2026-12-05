@@ -3228,6 +3228,7 @@ const id: Record<string, string> = {
   "perf.rangliste.leer": "Belum ada poin.",
   "perf.rangliste.tage": "{n} hari",
   "perf.rangliste.dabei": "Poin partisipasi",
+  "perf.rangliste.verteilung": "Distribusi poin",
   "perf.saison.infoIntro": "Setiap hari kamu mendapat poin untuk peringkatmu di empat kategori – melawan semua rider di seluruh dunia pada hari itu. Poin dijumlahkan sepanjang musim.",
   "perf.saison.platz": "Peringkat",
   "perf.saison.mitmachen": "Setiap hari di air (minimal satu run terdeteksi): +{n} poin",

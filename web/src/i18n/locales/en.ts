@@ -3361,6 +3361,7 @@ const en: Record<string, string> = {
   "perf.rangliste.leer": "No points yet.",
   "perf.rangliste.tage": "{n} days",
   "perf.rangliste.dabei": "Participation points",
+  "perf.rangliste.verteilung": "Points breakdown",
   "perf.saison.infoIntro": "Every day you earn points for your placing in the four categories – against all riders worldwide that day. Points add up over the whole season.",
   "perf.saison.platz": "Place",
   "perf.saison.mitmachen": "Every day on the water (at least one detected run): +{n} point",

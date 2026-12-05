@@ -3261,6 +3261,7 @@ const fi: Record<string, string> = {
   "perf.rangliste.leer": "Ei vielä pisteitä.",
   "perf.rangliste.tage": "{n} päivää",
   "perf.rangliste.dabei": "Osallistumispisteet",
+  "perf.rangliste.verteilung": "Pisteiden jakauma",
   "perf.saison.infoIntro": "Joka päivä saat pisteitä sijoituksestasi neljässä kategoriassa – kaikkia saman päivän ajajia vastaan maailmanlaajuisesti. Pisteet kertyvät koko kauden ajan.",
   "perf.saison.platz": "Sija",
   "perf.saison.mitmachen": "Jokainen päivä vesillä (vähintään yksi tunnistettu lasku): +{n} piste",

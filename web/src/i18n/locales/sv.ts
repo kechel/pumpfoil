@@ -3286,6 +3286,7 @@ const sv: Record<string, string> = {
   "perf.rangliste.leer": "Inga poäng än.",
   "perf.rangliste.tage": "{n} dagar",
   "perf.rangliste.dabei": "Deltagarpoäng",
+  "perf.rangliste.verteilung": "Poängfördelning",
   "perf.saison.infoIntro": "Varje dag får du poäng för din placering i de fyra kategorierna – mot alla åkare i världen den dagen. Poängen summeras över hela säsongen.",
   "perf.saison.platz": "Plats",
   "perf.saison.mitmachen": "Varje dag på vattnet (minst ett detekterat åk): +{n} poäng",

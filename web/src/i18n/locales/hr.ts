@@ -3286,6 +3286,7 @@ const hr: Record<string, string> = {
   "perf.rangliste.leer": "Još nema bodova.",
   "perf.rangliste.tage": "{n} dana",
   "perf.rangliste.dabei": "Bodovi za sudjelovanje",
+  "perf.rangliste.verteilung": "Raspodjela bodova",
   "perf.saison.infoIntro": "Svaki dan osvajaš bodove za svoj plasman u četiri kategorije – u odnosu na sve vozače svijeta tog dana. Bodovi se zbrajaju kroz cijelu sezonu.",
   "perf.saison.platz": "Mjesto",
   "perf.saison.mitmachen": "Svaki dan na vodi (barem jedna prepoznata vožnja): +{n} bod",

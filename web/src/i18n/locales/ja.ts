@@ -3224,6 +3224,7 @@ const ja: Record<string, string> = {
   "perf.rangliste.leer": "まだポイントがありません。",
   "perf.rangliste.tage": "{n}日",
   "perf.rangliste.dabei": "参加ポイント",
+  "perf.rangliste.verteilung": "ポイント内訳",
   "perf.saison.infoIntro": "毎日、4つのカテゴリーでの順位に応じてポイントがもらえます（その日の世界中のライダーと比較）。ポイントはシーズンを通して加算されます。",
   "perf.saison.platz": "順位",
   "perf.saison.mitmachen": "水上に出た日（認識されたランが1本以上）：+{n}ポイント",

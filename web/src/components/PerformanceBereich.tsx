@@ -230,11 +230,14 @@ function SaisonKarte({ s, onWahl }: { s: Saison; onWahl?: () => void }) {
 /** Saison-Rangliste (entschieden 18.11.2026, Wunsch eines Fahrers 04.12.2026): Top 10 nach Punkten, darunter die eigene
  *  Zeile und die der Freunde mit echtem Rang (Idee Jan) — wie die Bestenlisten. Vor dem ersten Start ein Probelauf. */
 /** Punkteverteilung unter jeder Ranglisten-Zeile (Skizze eines Fahrers 04.12.2026): Anteil der Punkte je Kategorie,
- *  dazu grau die Mitmach-Punkte. Feste Reihenfolge und Farbe je Kategorie, damit Zeilen vergleichbar bleiben. */
+ *  dazu grau die Mitmach-Punkte. Feste Reihenfolge und Farbe je Kategorie, damit Zeilen vergleichbar bleiben.
+ *  05.12.2026 (zweite Skizze desselben Fahrers, Jan: „umsetzen"): nur zwei Farbtoene — Gold fuer Strecke/Zeit, Blau fuer
+ *  Tempo, je dunkel/hell —, gedeckter, duenn und ohne Zahlen im Balken; standardmaessig aus, per Schalter an. */
 const VERTEILUNG: { k: string; farbe: string }[] = [
-  { k: "run_distance", farbe: "bg-amber-400" }, { k: "foil_time_day", farbe: "bg-emerald-400" },
-  { k: "sprint_60s", farbe: "bg-sky-400" }, { k: "sprint_100m", farbe: "bg-violet-400" },
+  { k: "run_distance", farbe: "bg-amber-600" }, { k: "foil_time_day", farbe: "bg-amber-400/80" },
+  { k: "sprint_60s", farbe: "bg-sky-600" }, { k: "sprint_100m", farbe: "bg-sky-400/80" },
 ];
+const VERTEILUNG_LS = "pf.saison.verteilung";
 
 function Verteilung({ z }: { z: SaisonZeile }) {
   const t = useT();
@@ -242,12 +245,12 @@ function Verteilung({ z }: { z: SaisonZeile }) {
   const teile = [...VERTEILUNG.map((v) => ({ ...v, p: z.kats![v.k] ?? 0, name: t(`perf.kat.${v.k}`) })),
     { k: "dabei", farbe: "bg-slate-500", p: z.punkte - z.platzpunkte, name: t("perf.rangliste.dabei") }].filter((x) => x.p > 0);
   return (
-    <div className="flex h-3.5 w-full gap-0.5 overflow-hidden rounded" role="img"
+    <div className="flex h-1.5 w-full gap-0.5 overflow-hidden rounded-full" role="img"
       aria-label={teile.map((x) => `${x.name} ${Math.round((100 * x.p) / z.punkte)} %`).join(", ")}>
       {teile.map((x) => {
         const pz = Math.round((100 * x.p) / z.punkte);
-        return <div key={x.k} className={`${x.farbe} flex min-w-[3px] items-center justify-center text-[9px] font-semibold leading-none text-slate-950`}
-          style={{ flexGrow: x.p, flexBasis: 0 }} title={`${x.name}: ${x.p} ${t("perf.saison.punkte")} (${pz} %)`}>{pz >= 12 ? `${pz}%` : ""}</div>;
+        return <div key={x.k} className={`${x.farbe} min-w-[3px]`}
+          style={{ flexGrow: x.p, flexBasis: 0 }} title={`${x.name}: ${x.p} ${t("perf.saison.punkte")} (${pz} %)`} />;
       })}
     </div>
   );
@@ -267,7 +270,10 @@ function VerteilungLegende() {
 function SaisonRangliste({ s }: { s: Saison }) {
   const t = useT();
   const r = s.rangliste!;
-  const mitVerteilung = [...r.top, ...(r.ich ? [r.ich] : []), ...r.freunde].some((z) => z.kats);
+  const hatVerteilung = [...r.top, ...(r.ich ? [r.ich] : []), ...r.freunde].some((z) => z.kats);
+  const [verteilungAn, setVerteilungAn] = useState(() => { try { return localStorage.getItem(VERTEILUNG_LS) === "1"; } catch { return false; } });
+  const umschalten = () => setVerteilungAn((v) => { try { localStorage.setItem(VERTEILUNG_LS, v ? "0" : "1"); } catch { /* egal */ } return !v; });
+  const mitVerteilung = hatVerteilung && verteilungAn;
   const unten = [...(r.ich ? [{ z: r.ich, ich: true }] : []), ...r.freunde.map((z) => ({ z, ich: false }))]
     .sort((a, b) => a.z.rank - b.z.rank || Number(b.ich) - Number(a.ich));
   const zeile = (z: SaisonZeile, ich = false) => (
@@ -287,7 +293,12 @@ function SaisonRangliste({ s }: { s: Saison }) {
   return (
     <Card className="p-3">
       <div className="mb-2 flex items-center gap-2 font-semibold text-slate-100"><SeasonCupIcon className="h-5 w-5 shrink-0 text-brand-700 dark:text-brand-400" />
-        {t("perf.rangliste.titel")}{!s.gestartet && ` ${s.jahr}`}</div>
+        <span className="min-w-0 flex-1">{t("perf.rangliste.titel")}{!s.gestartet && ` ${s.jahr}`}</span>
+        {hatVerteilung && <button type="button" role="switch" aria-checked={verteilungAn} onClick={umschalten}
+          className="flex shrink-0 items-center gap-1.5 text-xs font-normal text-slate-400 hover:text-slate-200">
+          <span className={`relative inline-block h-4 w-7 rounded-full transition-colors ${verteilungAn ? "bg-brand-500" : "bg-slate-600"}`}>
+            <span className={`absolute top-0.5 h-3 w-3 rounded-full bg-white transition-all ${verteilungAn ? "left-3.5" : "left-0.5"}`} /></span>
+          {t("perf.rangliste.verteilung")}</button>}</div>
       {s.gestartet && <p className="mb-2 text-sm text-slate-300">{s.rang
         ? t("perf.saison.rang", { rang: String(s.rang), fahrer: String(s.fahrer), tage: String(s.tage) })
         : t("perf.saison.nochKeine")}</p>}

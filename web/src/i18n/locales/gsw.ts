@@ -3119,6 +3119,7 @@ const gsw: Record<string, string> = {
   "perf.rangliste.leer": "No kei Pünkt.",
   "perf.rangliste.tage": "{n} Täg",
   "perf.rangliste.dabei": "Mitmach-Pünkt",
+  "perf.rangliste.verteilung": "Pünkteverteilig",
   "perf.saison.infoIntro": "Jede Tag gits Pünkt für dini Platzierig i de vier Kategorie – gäge alli Fahrer wältwiit a dem Tag. D Pünkt zelled über di ganz Saison zäme.",
   "perf.saison.platz": "Platz",
   "perf.saison.mitmachen": "Jede Tag uf em Wasser (mindeschtens en erkannte Lauf): +{n} Punkt",
