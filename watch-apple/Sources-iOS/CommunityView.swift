@@ -494,9 +494,11 @@ struct CommunityView: View {
                     Text(Loc.t("records.empty", lang)).font(.caption).foregroundStyle(.secondary)
                 } else {
                     ForEach(Array(list.enumerated()), id: \.offset) { i, e in leaderTap(i + 1, e) }
-                    if let ich = lb.me?[lbMetric] ?? nil, let r = ich.rank {
+                    // Unter Platz 10 die eigene Stelle und die der Freunde mit echtem Rang (web 2fda0748a, 04.12.2026)
+                    let unten: [(e: LeaderEntry, rang: Int, ich: Bool)] = Bestenliste.unten(lb, lbMetric)
+                    if !unten.isEmpty {
                         Text("⋮").frame(maxWidth: .infinity).foregroundStyle(.secondary)
-                        leaderTap(r, ich, ich: true)
+                        ForEach(Array(unten.enumerated()), id: \.offset) { _, u in leaderTap(u.rang, u.e, ich: u.ich) }
                     }
                     QuellenZeile(quellen: lb.quellen, lang: lang)
                     teilenZeile(lb)

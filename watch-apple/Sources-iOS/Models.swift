@@ -633,6 +633,8 @@ struct Leaders: Codable {
     var ride_total: [LeaderEntry]? = nil   // nur Wind/Paddeln vorne (web LEADER_KINDS)
     var sprint_100m: [LeaderEntry]? = nil; var sprint_60s: [LeaderEntry]? = nil   // nur Pumpfoil/Foil Scoot (Server 17.11.2026)
     var me: [String: LeaderEntry?]? = nil   // eigene Zeile unter Platz 10 je Liste (Server additiv seit 01.11.2026)
+    // Freunde unter Platz 10 je Liste, mit echtem Rang (Server additiv seit 04.12.2026, web 2fda0748a; aeltere Server ohne)
+    var freunde: [String: [LeaderEntry]]? = nil
 }
 
 // Neueste Medien (GET /api/community/latest-photos) — Fotos + YouTube je Session.

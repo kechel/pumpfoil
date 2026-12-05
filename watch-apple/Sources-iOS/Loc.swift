@@ -5774,7 +5774,9 @@ static let nlOverlay: [String: String] = {
         // Lesende Kopie (01.12.2026, docs/ERSATZ-SERVER.md): eigene kleine Tabelle in LocLesekopie.swift.
         if key.hasPrefix("nurlesen."), let v = LocLesekopie.t(key, lang) { return v }
         // Port-Texte ab 01.12.2026 (Wing, Kite & mehr, Surffoil-Hinweis, Tempo-Foilsuche): eigene Tabelle in LocAusruestung.swift.
-        if key.hasPrefix("ausr.") || key.hasPrefix("sd.waveNoDirection") || key.hasPrefix("tempo.") || key == "team.event.nochKeine",
+        // Dazu die Saison-Rangliste der Performance (05.12.2026): perf.rangliste.*, perf.tab.tage.
+        if key.hasPrefix("ausr.") || key.hasPrefix("sd.waveNoDirection") || key.hasPrefix("tempo.") || key == "team.event.nochKeine"
+            || key.hasPrefix("perf.rangliste.") || key == "perf.tab.tage",
            let v = LocAusruestung.t(key, lang) { return v }
         // Teams & Events (01.11.2026): eigene, aus den Web-Sprachdateien erzeugte Tabelle in LocTeams.swift.
         // wk.* = Wertungsklasse (11.11.2026), aus derselben Erzeugung (scripts/gen-loc-teams-ios.py).

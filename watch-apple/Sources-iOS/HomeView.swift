@@ -138,7 +138,7 @@ struct HomeView: View {
 
     private var homeReiterleiste: some View {
         Reiterleiste(reiter: homeReiter, aktiv: Binding(get: { homeTab }, set: { homeTab = $0; ReiterSpeicher.setze("home", $0) }),
-                     unter: homeTab == "spots" || homeTab == "uhren" || homeTab == "stats")
+                     unter: homeTab == "spots" || homeTab == "uhren" || homeTab == "stats" || homeTab == "performance")
     }
 
     private var homeStack: some View {
@@ -159,7 +159,7 @@ struct HomeView: View {
             case "team": HomeTeamsListe(lang: lang, neuLadenTick: sync.tick, teamEvents: teamEvents)
             case "spots": HomeSpotsBereich(lang: lang, liste: meineSpots, homespotName: homespotName)
             case "stats": homeStats
-            case "performance": PerformanceBereich(lang: lang)
+            case "performance": PerformanceBereich(lang: lang, meineId: session.profile?.id)
             default: homeUebersicht
             }
         }
@@ -1053,6 +1053,40 @@ struct PerfRegel: Codable {
     let min_feld: Int
     let kategorien: [String]
     let max_tag: Int
+    let min_tage: Int?      // Punkte je Tag: gewertet ab so vielen Tagen (Server seit 05.12.2026)
+}
+
+// Eine Zeile der Saison-Rangliste (Server community._saison_rangliste, web SaisonZeile, 04.12.2026)
+struct SaisonZeile: Codable {
+    let user_id: Int
+    let name: String?
+    let avatar_url: String?
+    let land: String?
+    let punkte: Int
+    let platzpunkte: Int
+    let tage: Int
+    let rank: Int?             // nil nur in der Ø-Liste: noch zu wenige Tage
+    let kats: [String: Int]?   // Platzpunkte je Kategorie (Server seit 04.12.2026)
+    let schnitt: Double?       // Punkte je Tag (Server seit 05.12.2026)
+}
+
+// Top 10, eigene Zeile (nur wenn nicht oben), Freunde mit echtem Rang
+struct SaisonListe: Codable {
+    let top: [SaisonZeile]?
+    let ich: SaisonZeile?
+    let freunde: [SaisonZeile]?
+    let min_tage: Int?         // nur in der Ø-Liste
+}
+
+// Saison-Rangliste (04.12.2026): Gesamtpunkte, vor dem ersten Saisonstart ein Probelauf (probe_ab); `schnitt` = dieselbe
+// Liste nach Punkten je Tag (05.12.2026). Alles fehlt bei aelteren Servern.
+struct SaisonRangliste: Codable {
+    let top: [SaisonZeile]?
+    let ich: SaisonZeile?
+    let freunde: [SaisonZeile]?
+    let probe_ab: String?
+    let schnitt: SaisonListe?
+    var gesamt: SaisonListe { SaisonListe(top: top, ich: ich, freunde: freunde, min_tage: nil) }
 }
 
 // Saison mit Punkten ab 1.1.2027 (Jan 20.11.2026), Server community._saison; fehlt bei aelteren Servern
@@ -1064,6 +1098,11 @@ struct PerfSaison: Codable {
     let rang: Int?
     let fahrer: Int
     let regel: PerfRegel
+    // Punkte je Tag (05.12.2026, aeltere Server ohne): eigener Schnitt, Rang ab regel.min_tage Tagen
+    let schnitt: Double?
+    let schnitt_rang: Int?
+    let schnitt_fahrer: Int?
+    let rangliste: SaisonRangliste?
 }
 
 struct PerfAntwort: Codable {
@@ -1116,14 +1155,19 @@ private func perfFarbe(_ perz: Double) -> Color {
 
 struct PerformanceBereich: View {
     let lang: String
+    var meineId: Int? = nil      // eigene Zeile in der Saison-Rangliste hervorheben
     // Vorgabe nach der eigenen Standard-Sportart (Web 21.11.2026): Foil-Scoot-Fahrer sehen die Mischung
     @State private var sport: String = standardSport == "foil_scoot" ? "pumpfoil+foil_scoot" : "pumpfoil"
     @State private var zeitraum: String = "25"   // alle | 30 | 25 (letzte 25 Tage mit Wertung, Standard seit Jan 18.11.)
     @State private var daten: PerfAntwort?
     @State private var fehler: String?
     @State private var saisonInfo: Bool = false
-    // Unterreiter Uebersicht | Verlauf (Web 18.11.2026 abends) und die Kategorie des Platzverlaufs.
-    @State private var sub: String = ReiterSpeicher.von("homeperf", "uebersicht")
+    // Unterreiter Tageswertung | Saison-Rangliste (web 4f5ff5a42, Jan 05.12.2026: „vielleicht probieren wir es doch als
+    // unter-tabs unter performance"); Uebersicht und Verlauf stehen seit 21.11.2026 zusammen unter „Tageswertung".
+    @State private var sub: String = ReiterSpeicher.von("homeperf", "tage")
+    // Saison-Rangliste nach Gesamtpunkten oder Punkten je Tag (Jan 05.12.2026: „einmal totals und einmal avg/day
+    // umschaltbar"), gemerkt wie im Web (localStorage pf.saison.schnitt)
+    @AppStorage("pf.saison.schnitt") private var nachSchnitt: Bool = false
     @State private var kat: String = "sprint_100m"
     @State private var linienZiel: PerfZeile?      // angetippter Punkt im Platz-Verlauf
     @State private var linienOffen: Bool = false
@@ -1141,8 +1185,12 @@ struct PerformanceBereich: View {
         return f.string(from: d)
     }
     private var perfReiter: [ReiterDef] {
-        [ReiterDef(id: "uebersicht", label: Loc.t("perf.tabUebersicht", lang)), ReiterDef(id: "verlauf", label: Loc.t("perf.tabVerlauf", lang))]
+        [ReiterDef(id: "tage", label: Loc.t("perf.tab.tage", lang)), ReiterDef(id: "saison", label: Loc.t("perf.rangliste.titel", lang))]
     }
+    private var saisonAnsicht: Bool { sub == "saison" }
+    private func subSetzen(_ id: String) { sub = id; ReiterSpeicher.setze("homeperf", id) }
+    /// Saison-Kachel bzw. Ø-Kachel: oeffnet die Saison-Rangliste (nach Gesamtpunkten bzw. Ø je Tag).
+    private func saisonOeffnen(schnitt: Bool) { nachSchnitt = schnitt; subSetzen("saison") }
     private func schnitt(_ xs: [Double]) -> Double { xs.isEmpty ? 0 : xs.reduce(0, +) / Double(xs.count) }
     private func je(_ k: String) -> [PerfZeile] {
         let bis: String = saisonJahr.map { "\($0)-12-31" } ?? "9999-12-31"
@@ -1191,9 +1239,15 @@ struct PerformanceBereich: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            // Keine Unterreiter mehr (Web 21.11.2026): Uebersicht und Verlauf auf einer Seite
-            auswahl
-            inhalt
+            // Unterreiter Tageswertung | Saison-Rangliste (web 4f5ff5a42); der Zeitraum gilt nur fuer die Tageswertung
+            Reiterleiste(reiter: perfReiter, aktiv: Binding(get: { saisonAnsicht ? "saison" : "tage" }, set: { subSetzen($0) }),
+                         stufe: 2)
+            if saisonAnsicht {
+                saisonInhalt
+            } else {
+                auswahl
+                inhalt
+            }
             // Sportart-Umschalter ganz unten (Web 21.11.2026)
             Picker("", selection: $sport) {
                 Text(sportName("pumpfoil")).tag("pumpfoil")
@@ -1269,6 +1323,19 @@ struct PerformanceBereich: View {
             }
             .navigationTitle(Loc.t("perf.saisonTitel", lang)).navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button(Loc.t("common.close", lang)) { saisonInfo = false } } }
+        }
+    }
+
+    @ViewBuilder private var saisonInhalt: some View {
+        if let fehler {
+            Text(fehler).foregroundStyle(.red)
+        } else if daten == nil {
+            ProgressView().frame(maxWidth: .infinity)
+        } else if let s = daten?.saison, s.rangliste != nil {
+            PerfSaisonRangliste(s: s, lang: lang, meineId: meineId, nachSchnitt: $nachSchnitt)
+        } else {
+            Text(Loc.t("perf.rangliste.leer", lang)).frame(maxWidth: .infinity).padding()
+                .background(Color(.secondarySystemBackground)).clipShape(RoundedRectangle(cornerRadius: 12))
         }
     }
 
@@ -1447,20 +1514,44 @@ struct PerformanceBereich: View {
             ("PerfTrophy", String(alle.filter { $0.platz == 1 }.count), Loc.t("perf.siege", lang)),
             ("PerfPodium", quote(alle.filter { $0.platz <= 3 }.count), Loc.t("perf.podium", lang)),
             ("PerfMedal", quote(alle.filter { $0.platz <= 10 }.count), Loc.t("perf.top10", lang))]
-        // Saison als sechste Kachel (Web 20.11.2026); Antippen zeigt Status, Punktetabelle und Regeln
-        return LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible()), GridItem(.flexible())], spacing: 8) {
-            ForEach(werte, id: \.0) { w in kachel(w.0, w.1, w.2) }
-            if let s = daten?.saison {
-                // Antippen waehlt die Saison als Zeitraum (ab Saisonbeginn, Web 21.11.2026); ist sie schon gewaehlt: Regeln
-                Button { if s.gestartet && zeitraum != "s\(s.jahr)" { zeitraum = "s\(s.jahr)" } else { saisonInfo = true } } label: {
-                    kachel("PerfSeasonCup", String(s.punkte), Loc.t("perf.saisonTitel", lang), hervor: true)
-                        .overlay(alignment: .topTrailing) {
-                            Image(systemName: "info.circle").font(.caption2).foregroundStyle(.secondary).padding(4)
-                        }
-                }.buttonStyle(.plain)
-                .sheet(isPresented: $saisonInfo) { saisonInfoSheet(s) }
+        // Saison als sechste Kachel (Web 20.11.2026), darunter die siebte „Ø je Tag" ueber die ganze Breite (web SchnittKarte,
+        // am Handy col-span-2; Server seit 05.12.2026)
+        return VStack(spacing: 8) {
+            LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible()), GridItem(.flexible())], spacing: 8) {
+                ForEach(werte, id: \.0) { w in kachel(w.0, w.1, w.2) }
+                if let s = daten?.saison { saisonKachel(s) }
             }
+            if let s = daten?.saison, s.schnitt_fahrer != nil { schnittKachel(s) }
         }
+    }
+
+    /// Antippen oeffnet die Saison-Rangliste (web 04ed55d9b/4f5ff5a42), das (i) zeigt Status, Punktetabelle und Regeln.
+    /// Aeltere Server ohne Rangliste: wie bisher die Saison als Zeitraum waehlen bzw. die Regeln zeigen.
+    private func saisonKachel(_ s: PerfSaison) -> some View {
+        Button {
+            if s.rangliste != nil { saisonOeffnen(schnitt: false) }
+            else if s.gestartet && zeitraum != "s\(s.jahr)" { zeitraum = "s\(s.jahr)" } else { saisonInfo = true }
+        } label: {
+            kachel("PerfSeasonCup", String(s.punkte), Loc.t("perf.saisonTitel", lang), hervor: true)
+        }
+        .buttonStyle(.plain)
+        .overlay(alignment: .topTrailing) {
+            Button { saisonInfo = true } label: {
+                Image(systemName: "info.circle").font(.caption).foregroundStyle(.secondary).padding(6)
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(Loc.t("perf.saisonTitel", lang))
+        }
+        .sheet(isPresented: $saisonInfo) { saisonInfoSheet(s) }
+    }
+
+    /// Siebte Kachel (Jan 05.12.2026): eigene Saisonpunkte je Tag; Antippen oeffnet die Rangliste nach Ø je Tag.
+    private func schnittKachel(_ s: PerfSaison) -> some View {
+        let wert: String = s.schnitt.map { String(format: "%.1f", $0) } ?? "—"
+        return Button { if s.rangliste != nil { saisonOeffnen(schnitt: true) } } label: {
+            kachel("PerfDailyAverage", wert, Loc.t("perf.rangliste.schnitt", lang), hervor: true)
+        }
+        .buttonStyle(.plain)
     }
 
     private func kategorieKarte(_ k: String) -> some View {
@@ -1701,6 +1792,215 @@ private struct PerfLinie: View {
     }
 }
 
+// MARK: - Saison-Rangliste (web PerformanceBereich.tsx SaisonRangliste, 04./05.12.2026)
+// Entschieden 18.11.2026, Wunsch eines Fahrers 04.12.2026: Top 10 nach Punkten, darunter die eigene Zeile und die der
+// Freunde mit echtem Rang (Idee Jan) — wie die Bestenlisten. Vor dem ersten Saisonstart ein Probelauf. Keine eigene Box
+// (Jan 05.12.2026): der Unterreiter traegt den Titel, darunter nur Schalter und Liste.
+
+/// Punkteverteilung (zweite Skizze eines Fahrers 05.12.2026): nur zwei Farbtoene — Gold fuer Strecke/Zeit, Blau fuer Tempo,
+/// je dunkel/hell —, feste Reihenfolge, dazu grau die Mitmach-Punkte. Duenn und ohne Zahlen im Balken.
+private let saisonVerteilung: [(k: String, farbe: Color)] = [
+    (k: "run_distance", farbe: Color(red: 217 / 255, green: 119 / 255, blue: 6 / 255)),                  // amber-600
+    (k: "foil_time_day", farbe: Color(red: 251 / 255, green: 191 / 255, blue: 36 / 255).opacity(0.8)),   // amber-400/80
+    (k: "sprint_60s", farbe: Color(red: 2 / 255, green: 132 / 255, blue: 199 / 255)),                    // sky-600
+    (k: "sprint_100m", farbe: Color(red: 56 / 255, green: 189 / 255, blue: 248 / 255).opacity(0.8))]     // sky-400/80
+private let saisonDabeiFarbe = Color(red: 100 / 255, green: 116 / 255, blue: 139 / 255)                 // slate-500
+
+/// Duenner gestapelter Balken: Breite je Teil nach Punkten, mindestens 3 pt, 2 pt Luft dazwischen.
+private struct SaisonVerteilungBalken: View {
+    let teile: [(farbe: Color, p: Int)]
+
+    var body: some View {
+        GeometryReader { g in
+            let summe: Int = max(1, teile.reduce(0) { $0 + $1.p })
+            let platz: CGFloat = max(0, g.size.width - CGFloat(max(teile.count - 1, 0)) * 2)
+            HStack(spacing: 2) {
+                ForEach(teile.indices, id: \.self) { i in
+                    Rectangle().fill(teile[i].farbe)
+                        .frame(width: max(3, platz * CGFloat(teile[i].p) / CGFloat(summe)))
+                }
+            }
+        }
+        .frame(height: 6)
+        .clipShape(Capsule())
+    }
+}
+
+struct PerfSaisonRangliste: View {
+    let s: PerfSaison
+    let lang: String
+    var meineId: Int? = nil
+    @Binding var nachSchnitt: Bool
+    // Punkteverteilung standardmaessig aus, per Schalter an (web e79484065, gemerkt wie localStorage pf.saison.verteilung)
+    @AppStorage("pf.saison.verteilung") private var verteilungAn: Bool = false
+
+    // Ø je Tag nur mit neuerem Server (rangliste.schnitt); sonst Gesamtpunkte
+    private var schnittDa: Bool { s.rangliste?.schnitt != nil }
+    private var jeTag: Bool { nachSchnitt && schnittDa }
+    private var liste: SaisonListe {
+        if jeTag, let l = s.rangliste?.schnitt { return l }
+        return s.rangliste?.gesamt ?? SaisonListe(top: nil, ich: nil, freunde: nil, min_tage: nil)
+    }
+    private var minTage: Int { s.rangliste?.schnitt?.min_tage ?? s.regel.min_tage ?? 10 }
+    private var alleZeilen: [SaisonZeile] { (liste.top ?? []) + (liste.ich.map { [$0] } ?? []) + (liste.freunde ?? []) }
+    private var hatVerteilung: Bool { alleZeilen.contains { $0.kats != nil } }
+    private var mitVerteilung: Bool { hatVerteilung && verteilungAn }
+
+    /// Unter den Top 10: eigene Zeile und Freunde nach Rang (ohne Rang ans Ende), bei Gleichstand die eigene zuerst.
+    private var unten: [(z: SaisonZeile, ich: Bool)] {
+        var u: [(z: SaisonZeile, ich: Bool)] = []
+        if let i = liste.ich { u.append((z: i, ich: true)) }
+        for f in liste.freunde ?? [] { u.append((z: f, ich: false)) }
+        return u.sorted { a, b in
+            let ra: Int = a.z.rank ?? Int.max
+            let rb: Int = b.z.rank ?? Int.max
+            return ra != rb ? ra < rb : (a.ich && !b.ich)
+        }
+    }
+
+    private func rangText(_ rang: Int, _ fahrer: Int) -> String {
+        Loc.t("perf.saison.rang", lang).replacingOccurrences(of: "{rang}", with: String(rang))
+            .replacingOccurrences(of: "{fahrer}", with: String(fahrer)).replacingOccurrences(of: "{tage}", with: String(s.tage))
+    }
+
+    private var status: String? {
+        if !s.gestartet { return nil }
+        if jeTag { return s.schnitt_rang.map { rangText($0, s.schnitt_fahrer ?? 0) } }
+        if let r = s.rang { return rangText(r, s.fahrer) }
+        return Loc.t("perf.saison.nochKeine", lang)
+    }
+
+    private func datumText(_ iso: String) -> String {
+        let ein = DateFormatter()
+        ein.dateFormat = "yyyy-MM-dd"
+        ein.timeZone = TimeZone(identifier: "UTC")
+        guard let d = ein.date(from: String(iso.prefix(10))) else { return iso }
+        let aus = DateFormatter()
+        aus.locale = Locale(identifier: lang == "gsw" ? "de-CH" : lang)
+        aus.timeZone = TimeZone(identifier: "UTC")
+        aus.dateStyle = .medium
+        aus.timeStyle = .none
+        return aus.string(from: d)
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            kopf
+            if let ab = s.rangliste?.probe_ab { probeHinweis(ab) }
+            if jeTag {
+                Text(Loc.t("perf.rangliste.schnittInfo", lang).replacingOccurrences(of: "{n}", with: String(minTage)))
+                    .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+            }
+            if (liste.top ?? []).isEmpty && liste.ich == nil {
+                Text(Loc.t("perf.rangliste.leer", lang)).font(.subheadline).foregroundStyle(.secondary)
+            } else {
+                zeilen
+            }
+        }
+    }
+
+    /// Eigener Rang links, rechts die beiden Schalter (am Handy darunter).
+    private var kopf: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            if let st = status { Text(st).font(.subheadline).foregroundStyle(.secondary) }
+            HStack(spacing: 14) {
+                Spacer(minLength: 0)
+                if schnittDa { schalter(Loc.t("perf.rangliste.schnitt", lang), $nachSchnitt) }
+                if hatVerteilung { schalter(Loc.t("perf.rangliste.verteilung", lang), $verteilungAn) }
+            }
+        }
+    }
+
+    private func schalter(_ label: String, _ an: Binding<Bool>) -> some View {
+        Toggle(isOn: an) { Text(label).font(.caption).foregroundStyle(.secondary) }
+            .toggleStyle(.switch)
+            .tint(perfCyan)
+            .fixedSize()
+    }
+
+    private func probeHinweis(_ ab: String) -> some View {
+        Text(Loc.t("perf.rangliste.probe", lang).replacingOccurrences(of: "{ab}", with: datumText(ab))
+            .replacingOccurrences(of: "{jahr}", with: String(s.jahr)))
+            .font(.caption).fixedSize(horizontal: false, vertical: true)
+            .padding(.horizontal, 10).padding(.vertical, 6).frame(maxWidth: .infinity, alignment: .leading)
+            .background(perfVorlGelb.opacity(0.3)).clipShape(RoundedRectangle(cornerRadius: 8))
+    }
+
+    private var zeilen: some View {
+        let top: [SaisonZeile] = liste.top ?? []
+        let rest: [(z: SaisonZeile, ich: Bool)] = unten
+        return VStack(alignment: .leading, spacing: 6) {
+            ForEach(top, id: \.user_id) { z in zeile(z, ich: z.user_id == meineId) }
+            if !rest.isEmpty {
+                if !top.isEmpty { Text("⋮").frame(maxWidth: .infinity).foregroundStyle(.secondary) }
+                ForEach(Array(rest.enumerated()), id: \.offset) { _, u in zeile(u.z, ich: u.ich) }
+            }
+            if mitVerteilung { legende }
+        }
+    }
+
+    private func unterzeile(_ z: SaisonZeile) -> String {
+        if jeTag && z.rank == nil {
+            return Loc.t("perf.rangliste.nochTage", lang).replacingOccurrences(of: "{n}", with: String(max(1, minTage - z.tage)))
+        }
+        return Loc.t("perf.rangliste.tage", lang).replacingOccurrences(of: "{n}", with: String(z.tage))
+    }
+
+    private func wertText(_ z: SaisonZeile) -> String {
+        jeTag ? String(format: "%.1f", z.schnitt ?? 0) : String(z.punkte)
+    }
+
+    private func zeile(_ z: SaisonZeile, ich: Bool) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            HStack(spacing: 8) {
+                Text(z.rank.map { String($0) } ?? "–").font(.subheadline).bold().monospacedDigit()
+                    .foregroundStyle(Color.accentColor).lineLimit(1).minimumScaleFactor(0.6).frame(width: 30, alignment: .leading)
+                AvatarView(name: z.name, url: Api.mediaURL(z.avatar_url), size: 28, userId: z.user_id)
+                LandFlagge(land: z.land)
+                VStack(alignment: .leading, spacing: 1) {
+                    Text(z.name ?? "—").lineLimit(1)
+                    Text(unterzeile(z)).font(.caption2).foregroundStyle(.secondary).lineLimit(1)
+                }
+                Spacer(minLength: 4)
+                Text(wertText(z)).fontWeight(.semibold).monospacedDigit()
+                Text(jeTag ? Loc.t("perf.rangliste.proTag", lang) : Loc.t("perf.saison.punkte", lang))
+                    .font(.caption2).foregroundStyle(.secondary).textCase(.uppercase).lineLimit(1)
+            }
+            if mitVerteilung, let teile = verteilungTeile(z) {
+                SaisonVerteilungBalken(teile: teile).padding(.leading, 38)
+            }
+        }
+        .padding(.horizontal, 8).padding(.vertical, 6)
+        .background(Color(.secondarySystemBackground)).clipShape(RoundedRectangle(cornerRadius: 8))
+        .overlay(RoundedRectangle(cornerRadius: 8).stroke(Color.accentColor.opacity(ich ? 0.6 : 0), lineWidth: 1))
+    }
+
+    /// Platzpunkte je Kategorie plus Mitmach-Punkte (punkte − platzpunkte); nil ohne `kats` oder ohne Punkte.
+    private func verteilungTeile(_ z: SaisonZeile) -> [(farbe: Color, p: Int)]? {
+        guard let kats = z.kats, z.punkte > 0 else { return nil }
+        var teile: [(farbe: Color, p: Int)] = saisonVerteilung.map { v in (farbe: v.farbe, p: kats[v.k] ?? 0) }
+        teile.append((farbe: saisonDabeiFarbe, p: z.punkte - z.platzpunkte))
+        let da: [(farbe: Color, p: Int)] = teile.filter { $0.p > 0 }
+        return da.isEmpty ? nil : da
+    }
+
+    private func legendePunkt(_ farbe: Color, _ icon: String?, _ text: String) -> some View {
+        HStack(spacing: 4) {
+            RoundedRectangle(cornerRadius: 2).fill(farbe).frame(width: 10, height: 10)
+            if let icon { perfIcon(icon, 14) }
+            Text(text).font(.caption2).foregroundStyle(.secondary).lineLimit(1)
+        }
+    }
+
+    private var legende: some View {
+        LazyVGrid(columns: [GridItem(.adaptive(minimum: 140), alignment: .leading)], alignment: .leading, spacing: 4) {
+            ForEach(saisonVerteilung, id: \.k) { v in legendePunkt(v.farbe, perfKatIcon[v.k], Loc.t("perf.kat." + v.k, lang)) }
+            legendePunkt(saisonDabeiFarbe, nil, Loc.t("perf.rangliste.dabei", lang))
+        }
+        .padding(.top, 4)
+    }
+}
+
 // MARK: - Tempo-Verteilung (24.11.2026, docs/TEMPO-VERTEILUNG.md; Port von web TempoVerteilung.tsx, TempoBereich.tsx,
 // lib/tempoHist.ts)
 //
@@ -1762,12 +2062,14 @@ extension Api {
     }
 }
 
-/// Eine Reihe: Sekunden (oder Promille) je Stufe; `g`/`g_basis` nur bei der Hauptreihe.
+/// Eine Reihe: Sekunden (oder Promille) je Stufe; `g`/`g_basis` nur bei der Hauptreihe. `farbe` = feste Farbe eines
+/// Vergleichs (web 5476d6b86: bleibt beim Entfernen anderer gleich); nil = nach Reihenfolge aus `tempoVglFarben`.
 struct TempoReihe {
     let a: [Double]
     var g: [Double]? = nil
     var g_basis: [Double]? = nil
     let label: String
+    var farbe: Color? = nil
 }
 
 let TEMPO_BREITE_KMH: Double = 0.5
@@ -1810,14 +2112,33 @@ func tempoHist(_ segments: [Segment], _ speeds1: [Double]) -> (a: [Double], g: [
 
 private let tempoFarbe = Color(red: 34 / 255, green: 211 / 255, blue: 238 / 255)        // Marke (cyan-400)
 private let tempoFarbeGleit = Color(red: 8 / 255, green: 145 / 255, blue: 178 / 255)    // cyan-600: Teil des Ganzen
-private let tempoFarbeVgl = Color(red: 245 / 255, green: 158 / 255, blue: 11 / 255)     // amber-500: zweite Reihe
+private let tempoFarbeVgl = Color(red: 245 / 255, green: 158 / 255, blue: 11 / 255)     // amber-500 (Stern der Foil-Suche)
+/// Vergleichsfarben in fester Reihenfolge (web VGL_FARBEN, 04.12.2026; nie Cyan, das ist die Hauptreihe); ab der
+/// siebten gestrichelt. Die sechste (web slate-200) waere auf hellem Grund unsichtbar: dort slate-600.
+let tempoVglFarben: [Color] = [
+    Color(red: 245 / 255, green: 158 / 255, blue: 11 / 255),    // amber-500
+    Color(red: 167 / 255, green: 139 / 255, blue: 250 / 255),   // violet-400
+    Color(red: 251 / 255, green: 113 / 255, blue: 133 / 255),   // rose-400
+    Color(red: 163 / 255, green: 230 / 255, blue: 53 / 255),    // lime-400
+    Color(red: 232 / 255, green: 121 / 255, blue: 249 / 255),   // fuchsia-400
+    Color(UIColor { $0.userInterfaceStyle == .dark
+        ? UIColor(red: 226 / 255, green: 232 / 255, blue: 240 / 255, alpha: 1)       // slate-200
+        : UIColor(red: 71 / 255, green: 85 / 255, blue: 105 / 255, alpha: 1) })]     // slate-600
+
+/// Ein Vergleich, aufbereitet: Anteile je Stufe, Farbe, ab der siebten gestrichelt.
+private struct TempoVglDaten {
+    let label: String
+    let farbe: Color
+    let strich: Bool
+    let an: [Double]
+}
 
 /// Aufbereitete Reihen (web `useMemo d`): gebuendelt, als Anteile, mit Bereich und Perzentilen.
 private struct TempoDaten {
     let br: Double          // km/h je Stufe nach dem Buendeln
     let ah: [Double]        // Hauptreihe in Sekunden
     let anH: [Double]       // Hauptreihe als Anteile
-    let anV: [Double]       // Vergleich als Anteile (leer = keiner)
+    let vgl: [TempoVglDaten]   // Vergleiche (leer = keiner), beliebig viele (web 5476d6b86)
     let anG: [Double]?      // Gleit-Anteil je Stufe, hochgerechnet
     let lo: Int
     let hi: Int
@@ -1860,22 +2181,35 @@ private func tempoGrenze(_ an: [Double]) -> (Int, Int) {
     return (lo, hi)
 }
 
-private func tempoAufbereiten(_ haupt: TempoReihe, _ vergleich: TempoReihe?, _ breiteKmh: Double, _ sekunden: Bool) -> TempoDaten {
+/// Vergleiche als Anteile (web `anVs`): leere Reihen fallen weg, Farbe fest oder nach Reihenfolge, ab der siebten gestrichelt.
+private func tempoVergleiche(_ vergleiche: [TempoReihe], _ faktor: Int) -> [TempoVglDaten] {
+    var aus: [TempoVglDaten] = []
+    for (i, v) in vergleiche.filter({ $0.a.contains(where: { $0 > 0 }) }).enumerated() {
+        let av: [Double] = tempoBuendeln(v.a, faktor)
+        let sv: Double = av.reduce(0, +)
+        guard sv > 0 else { continue }
+        let farbe: Color = v.farbe ?? tempoVglFarben[i % tempoVglFarben.count]
+        aus.append(TempoVglDaten(label: v.label, farbe: farbe, strich: (i / tempoVglFarben.count) % 2 == 1,
+                                 an: av.map { $0 / sv }))
+    }
+    return aus
+}
+
+private func tempoAufbereiten(_ haupt: TempoReihe, _ vergleiche: [TempoReihe], _ breiteKmh: Double, _ sekunden: Bool) -> TempoDaten {
     let sumH: Double = haupt.a.reduce(0, +)
     // Feiner (0,5 km/h) erst ab 2 h Fahrzeit und ohne Vergleich, sonst wird die Kurve zackig.
     let grob: Int = max(1, Int((1 / breiteKmh).rounded()))
-    let faktor: Int = (sekunden && sumH >= 7200 && vergleich == nil) ? 1 : grob
+    let mitVgl: Bool = vergleiche.contains { $0.a.contains(where: { $0 > 0 }) }
+    let faktor: Int = (sekunden && sumH >= 7200 && !mitVgl) ? 1 : grob
     let br: Double = breiteKmh * Double(faktor)
     let ah: [Double] = tempoBuendeln(haupt.a, faktor)
     let gh: [Double] = tempoBuendeln(haupt.g, faktor)
     let gb: [Double] = tempoBuendeln(haupt.g_basis, faktor)
-    let av: [Double] = vergleich.map { tempoBuendeln($0.a, faktor) } ?? []
-    let sumV: Double = av.reduce(0, +)
+    let vgl: [TempoVglDaten] = tempoVergleiche(vergleiche, faktor)
     let anH: [Double] = ah.map { sumH > 0 ? $0 / sumH : 0 }
-    let anV: [Double] = av.map { sumV > 0 ? $0 / sumV : 0 }
     // Leere Reihe: nichts zu zeichnen (die Ansicht zeigt dann „Keine Laeufe"), aber auch kein Index ausserhalb.
     guard !anH.isEmpty, sumH > 0 else {
-        return TempoDaten(br: br, ah: ah, anH: anH, anV: anV, anG: nil, lo: 0, hi: 0, yMax: 0.001, sumH: 0, p: [0, 0, 0])
+        return TempoDaten(br: br, ah: ah, anH: anH, vgl: vgl, anG: nil, lo: 0, hi: 0, yMax: 0.001, sumH: 0, p: [0, 0, 0])
     }
     // Gleit-Anteil je Stufe: Verhaeltnis aus den Laeufen mit pg-1, auf die ganze Stufe hochgerechnet.
     var anG: [Double]? = nil
@@ -1884,17 +2218,18 @@ private func tempoAufbereiten(_ haupt: TempoReihe, _ vergleich: TempoReihe?, _ b
             (k < gb.count && k < gh.count && gb[k] > 0) ? anH[k] * min(gh[k] / gb[k], 1) : 0
         }
     }
-    let g1: (Int, Int) = tempoGrenze(anH)
-    let g2: (Int, Int) = (!av.isEmpty && sumV > 0) ? tempoGrenze(anV) : g1
-    let lo: Int = max(0, min(g1.0, g2.0) - 1)
-    let hi: Int = max(lo, min(anH.count - 1, max(g1.1, g2.1) + 1))
+    // Bereich ueber alle Reihen
+    var gs: [(Int, Int)] = [tempoGrenze(anH)]
+    for v in vgl { gs.append(tempoGrenze(v.an)) }
+    let lo: Int = max(0, (gs.map { $0.0 }.min() ?? 0) - 1)
+    let hi: Int = max(lo, min(anH.count - 1, (gs.map { $0.1 }.max() ?? 0) + 1))
     var yMax: Double = 0.001
     for k in lo...hi {
         yMax = max(yMax, anH[k])
-        if k < anV.count { yMax = max(yMax, anV[k]) }
+        for v in vgl where k < v.an.count { yMax = max(yMax, v.an[k]) }
     }
     let p: [Double] = [0.1, 0.5, 0.9].map { tempoPerzentil(anH, $0, br) }
-    return TempoDaten(br: br, ah: ah, anH: anH, anV: anV, anG: anG, lo: lo, hi: hi, yMax: yMax, sumH: sumH, p: p)
+    return TempoDaten(br: br, ah: ah, anH: anH, vgl: vgl, anG: anG, lo: lo, hi: hi, yMax: yMax, sumH: sumH, p: p)
 }
 
 private func tempoKmh(_ v: Double) -> String {
@@ -1963,16 +2298,17 @@ private func tempoZeichnen(_ ctx: inout GraphicsContext, _ size: CGSize, _ d: Te
             ctx.fill(Path(CGRect(x: x0, y: y(g) + luft, width: bb, height: max(y(0) - y(g) - luft, 0))), with: .color(tempoFarbeGleit))
         }
     }
-    // Vergleich als Stufenlinie ueber den Balken
-    if !d.anV.isEmpty {
+    // Vergleiche als Stufenlinien ueber den Balken, je eine Farbe (ab der siebten gestrichelt)
+    for v in d.vgl {
         var pfad = Path()
         for k in d.lo...d.hi {
             let x0: CGFloat = tempoL + CGFloat(k - d.lo) * bw
-            let yy: CGFloat = y(k < d.anV.count ? d.anV[k] : 0)
+            let yy: CGFloat = y(k < v.an.count ? v.an[k] : 0)
             if k == d.lo { pfad.move(to: CGPoint(x: x0, y: yy)) } else { pfad.addLine(to: CGPoint(x: x0, y: yy)) }
             pfad.addLine(to: CGPoint(x: x0 + bw, y: yy))
         }
-        ctx.stroke(pfad, with: .color(tempoFarbeVgl), style: StrokeStyle(lineWidth: 2, lineJoin: .round))
+        let stil = StrokeStyle(lineWidth: 2, lineJoin: .round, dash: v.strich ? [6, 4] : [])
+        ctx.stroke(pfad, with: .color(v.farbe), style: stil)
     }
     var basis = Path()
     basis.move(to: CGPoint(x: tempoL, y: y(0)))
@@ -1992,20 +2328,23 @@ private func tempoZeichnen(_ ctx: inout GraphicsContext, _ size: CGSize, _ d: Te
 /// Eine Darstellung fuer alle Stellen (Home › Stats › Tempo, Session-Details).
 struct TempoVerteilungView: View {
     let haupt: TempoReihe
-    var vergleich: TempoReihe? = nil
+    var vergleich: TempoReihe? = nil        // ein Vergleich (Session-Details)
+    var vergleiche: [TempoReihe]? = nil     // beliebig viele (Home › Stats › Tempo, web 5476d6b86); hat Vorrang
     let breiteKmh: Double
     var sekunden: Bool = true
     let lang: String
     @State private var hover: Int? = nil
     @State private var tabelle: Bool = false
 
+    private var alleVergleiche: [TempoReihe] { vergleiche ?? (vergleich.map { [$0] } ?? []) }
+
     var body: some View {
-        let d: TempoDaten = tempoAufbereiten(haupt, vergleich, breiteKmh, sekunden)
+        let d: TempoDaten = tempoAufbereiten(haupt, alleVergleiche, breiteKmh, sekunden)
         if d.sumH <= 0 {
             Text(Loc.t("tempo.empty", lang)).font(.subheadline).foregroundStyle(.secondary)
         } else {
             VStack(alignment: .leading, spacing: 8) {
-                if d.anG != nil || !d.anV.isEmpty { legende(d) }
+                if d.anG != nil || !d.vgl.isEmpty { legende(d) }
                 if let hk = hover, hk >= d.lo, hk <= d.hi { stufenInfo(d, hk) }
                 diagramm(d)
                 fussZeile(d)
@@ -2025,11 +2364,12 @@ struct TempoVerteilungView: View {
         }
     }
 
+    /// Bricht um, sobald mehrere Vergleiche nicht mehr in eine Zeile passen.
     private func legende(_ d: TempoDaten) -> some View {
-        HStack(spacing: 12) {
+        LazyVGrid(columns: [GridItem(.adaptive(minimum: 130), spacing: 12, alignment: .leading)], alignment: .leading, spacing: 4) {
             legendePunkt(tempoFarbe, haupt.label)
             if d.anG != nil { legendePunkt(tempoFarbeGleit, Loc.t("tempo.glideShare", lang)) }
-            if let v = vergleich, !d.anV.isEmpty { legendePunkt(tempoFarbeVgl, v.label, linie: true) }
+            ForEach(d.vgl.indices, id: \.self) { i in legendePunkt(d.vgl[i].farbe, d.vgl[i].label, linie: true) }
         }
     }
 
@@ -2043,7 +2383,7 @@ struct TempoVerteilungView: View {
         let haupttext: String = haupt.label + ": " + tempoPct(d.anH[k]) + (sekunden ? " · " + tempoDauer(d.ah[k]) : "")
         teile.append(haupttext)
         if let g = d.anG { teile.append(Loc.t("tempo.glideShare", lang) + ": " + tempoPct(g[k])) }
-        if let v = vergleich, !d.anV.isEmpty { teile.append(v.label + ": " + tempoPct(k < d.anV.count ? d.anV[k] : 0)) }
+        for v in d.vgl { teile.append(v.label + ": " + tempoPct(k < v.an.count ? v.an[k] : 0)) }
         return Text(teile.joined(separator: " · ")).font(.caption).monospacedDigit()
             .fixedSize(horizontal: false, vertical: true)
     }
@@ -2099,31 +2439,40 @@ struct TempoVerteilungView: View {
     }
 
     private func tabelleView(_ d: TempoDaten) -> some View {
-        let mitV: Bool = vergleich != nil && !d.anV.isEmpty
         var kopf: [String] = ["km/h", haupt.label]
         if d.anG != nil { kopf.append(Loc.t("tempo.glideShare", lang)) }
-        if mitV { kopf.append(vergleich?.label ?? "") }
+        for v in d.vgl { kopf.append(v.label) }
         return VStack(spacing: 3) {
             tabellenZeile(kopf, kopf: true)
             ForEach(d.lo...d.hi, id: \.self) { k in
                 Divider()
-                tabellenZeile(tabellenWerte(d, k, mitV), kopf: false)
+                tabellenZeile(tabellenWerte(d, k), kopf: false)
             }
         }
         .padding(8)
         .background(Color(.tertiarySystemFill).opacity(0.5), in: RoundedRectangle(cornerRadius: 8))
     }
 
-    private func tabellenWerte(_ d: TempoDaten, _ k: Int, _ mitV: Bool) -> [String] {
+    private func tabellenWerte(_ d: TempoDaten, _ k: Int) -> [String] {
         var z: [String] = [tempoKmh(Double(k) * d.br) + "–" + tempoKmh(Double(k + 1) * d.br), tempoPct(d.anH[k])]
         if let g = d.anG { z.append(tempoPct(g[k])) }
-        if mitV { z.append(tempoPct(k < d.anV.count ? d.anV[k] : 0)) }
+        for v in d.vgl { z.append(tempoPct(k < v.an.count ? v.an[k] : 0)) }
         return z
     }
 }
 
+/// Ein Vergleich in Home › Stats › Tempo (web Slot, 04.12.2026): eigene Farbe (Index in `tempoVglFarben`, folgt der Zeile —
+/// Entfernen faerbt die uebrigen nicht um), Auswahl `vgl` ("" | "foil:<id>" | "community" | "andere"), gesuchtes Foil.
+struct TempoSlot: Identifiable {
+    let id: Int
+    let farbe: Int
+    var vgl: String = ""
+    var andere: TempoFoilEintrag? = nil
+}
+
 /// Home › Stats › Tempo (web TempoBereich.tsx): die eigene Tempo-Verteilung, gefiltert nach Zeitraum, Foil und Spot;
-/// Vergleich mit einem anderen eigenen Foil oder mit allen Fahrern auf dem gewaehlten Foil.
+/// Vergleiche mit anderen eigenen Foils oder mit allen Fahrern auf einem Foil — beliebig viele per „+" (Jan 04.12.2026:
+/// „mit einem + icon beliebig viele weitere foils hinzufuegen … jeweils in einer weiteren farbe").
 struct TempoBereich: View {
     let lang: String
     /// Sportart-Filter (01.12.2026, web 8b559faa7): Vorgabe die eigene Standard-Sportart.
@@ -2131,27 +2480,23 @@ struct TempoBereich: View {
     @State private var period: String = "all"
     @State private var foilId: Int? = nil
     @State private var spotId: Int? = nil
-    @State private var vgl: String = ""                 // "" | "foil:<id>" | "community" | "andere"
-    /// „Alle Fahrer auf …" — per Suche gewaehltes Foil (TempoFoilSucheSheet).
-    @State private var andere: TempoFoilEintrag? = nil
-    @State private var suche: Bool = false
+    @State private var slots: [TempoSlot] = [TempoSlot(id: 1, farbe: 0)]
+    /// Geladene Reihe je Vergleich (Schluessel TempoSlot.id); die Zeilen holen sie selbst.
+    @State private var reihen: [Int: TempoReihe] = [:]
     @ObservedObject private var merk = TempoMerk.shared
     @State private var d: TempoEigen? = nil
-    @State private var vd: TempoReihe? = nil
-    @State private var vInfo: TempoFoil? = nil
     @State private var fehler: Bool = false
 
     private let periods: [(String, String)] = [("today", "period.today"), ("yesterday", "period.yesterday"), ("10d", "period.10d"),
                                                ("30d", "period.30d"), ("365d", "period.365d"), ("all", "period.all")]
 
     private var ladeSchluessel: String { "\(sport)|\(period)|\(foilId ?? -1)|\(spotId ?? -1)" }
-    private var vglSchluessel: String {
-        "\(vgl)|\(sport)|\(period)|\(spotId ?? -1)|\(foilId ?? -1)|\(andere?.id ?? -1)|\(d?.foils.count ?? 0)"
-    }
     private var label: String {
         if let f = foilId, let l = d?.foils.first(where: { $0.id == f })?.label { return l }
         return Loc.t("tempo.mine", lang)
     }
+    /// Vergleiche in der Reihenfolge der Zeilen, je mit ihrer festen Farbe.
+    private var vergleiche: [TempoReihe] { slots.compactMap { reihen[$0.id] } }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -2159,9 +2504,10 @@ struct TempoBereich: View {
             Text(Loc.t("tempo.intro", lang)).font(.subheadline).foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
             filterZeilen
+            vergleichsZeilen
             if fehler { Text(Loc.t("tempo.error", lang)).font(.subheadline).foregroundStyle(.red) }
             if let d {
-                TempoVerteilungView(haupt: TempoReihe(a: d.a, g: d.g, g_basis: d.g_basis, label: label), vergleich: vd,
+                TempoVerteilungView(haupt: TempoReihe(a: d.a, g: d.g, g_basis: d.g_basis, label: label), vergleiche: vergleiche,
                                     breiteKmh: d.breite_kmh, lang: lang)
             } else if !fehler {
                 ProgressView().frame(maxWidth: .infinity)
@@ -2170,41 +2516,66 @@ struct TempoBereich: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .task(id: ladeSchluessel) { await laden() }
-        .task(id: vglSchluessel) { await vergleichLaden() }
         .task(id: "\(sport)|\(merk.ids.count)") { await merk.ladenWennNoetig(); await merk.listeLaden(sport) }
-        // Vergleich mit dem gerade gewaehlten Foil selbst ergibt nichts -> zuruecksetzen
-        .onChange(of: foilId) { f in
-            if vgl == "foil:\(f ?? -1)" || (vgl == "community" && f == nil) { vgl = "" }
-        }
-        .sheet(isPresented: $suche) {
-            TempoFoilSucheSheet(sport: sport, ohne: foilId, lang: lang) { f in
-                andere = f
-                vgl = "andere"
-            }
-        }
     }
 
     @ViewBuilder private var hinweise: some View {
-        if vgl == "community" || vgl == "andere", let vi = vInfo, !vi.genug {
-            Text(Loc.t("tempo.communityTooFew", lang).replacingOccurrences(of: "{n}", with: String(vi.min_fahrer))
-                .replacingOccurrences(of: "{m}", with: String(vi.fahrer)))
-                .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
-        }
         if let d, d.unvollstaendig > 0 {
             Text(Loc.t("tempo.incomplete", lang).replacingOccurrences(of: "{n}", with: String(d.unvollstaendig)))
                 .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
         }
     }
 
-    /// Eigene Filter oben, der Vergleich in eigener Zeile darunter (web 412495d0b).
+    /// Eigene Filter oben (web 412495d0b).
     private var filterZeilen: some View {
         VStack(alignment: .leading, spacing: 4) {
             if sportListe.count > 1 { HStack(spacing: 8) { sportWahl; Spacer(minLength: 0) } }
             HStack(spacing: 8) { periodWahl; foilWahl; Spacer(minLength: 0) }
             HStack(spacing: 8) { spotWahl; Spacer(minLength: 0) }
-            HStack(spacing: 8) { vglWahl; Spacer(minLength: 0) }
-            TempoSucheKnopf(lang: lang) { suche = true }
         }
+    }
+
+    /// Vergleiche in eigenen Zeilen darunter, „+" fuer weitere (web 5476d6b86).
+    private var vergleichsZeilen: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text(Loc.t("tempo.compare", lang)).font(.subheadline).foregroundStyle(.secondary)
+            ForEach(slots) { s in vergleichZeile(s) }
+            Button(action: dazu) {
+                Label(Loc.t("tempo.addCompare", lang), systemImage: "plus").font(.subheadline)
+            }
+            .buttonStyle(.bordered)
+        }
+    }
+
+    /// Entfernen erst ab zwei Zeilen (die erste bleibt, wie im Web).
+    private func vergleichZeile(_ s: TempoSlot) -> some View {
+        let id: Int = s.id
+        let entfernen: (() -> Void)? = slots.count > 1 ? { weg(id) } : nil
+        return TempoVergleichZeile(slot: s, sport: sport, period: period, spotId: spotId, foilId: foilId, d: d, lang: lang,
+                                   aendern: { aendern($0) }, reiheSetzen: { reiheSetzen($0, $1) }, entfernen: entfernen)
+    }
+
+    private func aendern(_ s: TempoSlot) {
+        if let i = slots.firstIndex(where: { $0.id == s.id }) { slots[i] = s }
+    }
+
+    private func reiheSetzen(_ id: Int, _ r: TempoReihe?) {
+        // Entfernte Zeile: eine noch laufende Antwort nicht wieder eintragen
+        guard r == nil || slots.contains(where: { $0.id == id }) else { return }
+        reihen[id] = r
+    }
+
+    /// Neue Zeile: naechste freie Farbe (Farbe folgt der Zeile, Entfernen faerbt die uebrigen nicht um).
+    private func dazu() {
+        let belegt: Set<Int> = Set(slots.map { $0.farbe })
+        let neueId: Int = (slots.map { $0.id }.max() ?? 0) + 1
+        let frei: Int = tempoVglFarben.indices.first { !belegt.contains($0) } ?? (slots.count % tempoVglFarben.count)
+        slots.append(TempoSlot(id: neueId, farbe: frei))
+    }
+
+    private func weg(_ id: Int) {
+        slots.removeAll { $0.id == id }
+        reihen[id] = nil
     }
 
     /// Nur zeigen, wenn es mehr als eine eigene Sportart gibt; die gewaehlte steht immer mit drin.
@@ -2218,8 +2589,14 @@ struct TempoBereich: View {
         Binding(get: { sport }, set: { neu in
             guard neu != sport else { return }
             sport = neu
-            foilId = nil; spotId = nil; andere = nil
-            if vgl == "andere" || vgl.hasPrefix("foil:") { vgl = "" }
+            foilId = nil; spotId = nil
+            // Gesuchte Foils und eigene Foils gehoeren zur alten Sportart
+            slots = slots.map { s in
+                var n: TempoSlot = s
+                n.andere = nil
+                if n.vgl == "andere" || n.vgl.hasPrefix("foil:") { n.vgl = "" }
+                return n
+            }
         })
     }
 
@@ -2253,37 +2630,6 @@ struct TempoBereich: View {
         .pickerStyle(.menu)
     }
 
-    private var vglFoils: [TempoEigen.Eintrag] { (d?.foils ?? []).filter { $0.id != foilId } }
-
-    /// Markierte ausser dem gewaehlten Foil und dem schon gesuchten.
-    private var merkFoils: [TempoFoilEintrag] { merk.foils(sport).filter { $0.id != foilId && $0.id != andere?.id } }
-
-    /// „merk:<id>" setzt den Vergleich „Alle Fahrer auf …" mit diesem Foil.
-    private var vglBindung: Binding<String> {
-        Binding(get: { vgl }, set: { v in
-            if v.hasPrefix("merk:"), let f = merk.foils(sport).first(where: { "merk:\($0.id)" == v }) {
-                andere = f
-                vgl = "andere"
-            } else {
-                vgl = v
-            }
-        })
-    }
-
-    private var vglWahl: some View {
-        HStack(spacing: 4) {
-            Text(Loc.t("tempo.compare", lang)).font(.subheadline).foregroundStyle(.secondary)
-            Picker(Loc.t("tempo.compare", lang), selection: vglBindung) {
-                Text("—").tag("")
-                if foilId != nil { Text(Loc.t("tempo.compareCommunity", lang)).tag("community") }
-                if let a = andere { Text(tempoCommunityOnKurz(a.label, lang)).tag("andere") }
-                ForEach(merkFoils) { f in Text(tempoMerkText(f.label, lang)).tag("merk:\(f.id)") }
-                ForEach(vglFoils) { f in Text(f.label).tag("foil:\(f.id)") }
-            }
-            .pickerStyle(.menu)
-        }
-    }
-
     private func laden() async {
         fehler = false
         let p: String = period, f: Int? = foilId, s: Int? = spotId, sp: String = sport
@@ -2295,25 +2641,115 @@ struct TempoBereich: View {
             if !(error is CancellationError) && p == period && f == foilId && s == spotId && sp == sport { fehler = true }
         }
     }
+}
 
-    private func vergleichLaden() async {
-        vd = nil; vInfo = nil
-        if vgl.hasPrefix("foil:"), let id = Int(vgl.dropFirst(5)) {
-            let l: String = d?.foils.first(where: { $0.id == id })?.label ?? ""
-            if let r = try? await Api.tempoEigen(period: period, foilId: id, spotId: spotId, sport: sport) {
-                vd = TempoReihe(a: r.a, label: l)
-            }
-        } else if vgl == "community", let f = foilId {
-            if let r = try? await Api.tempoFoil(f, sport: sport) {
-                vInfo = r
-                if r.genug, let a = r.a {
-                    vd = TempoReihe(a: a, label: Loc.t("tempo.community", lang).replacingOccurrences(of: "{n}", with: String(r.fahrer)))
+/// Eine Vergleichszeile (web VergleichZeile): Farbstrich, Auswahl, Suche, ggf. entfernen; holt ihre Reihe selbst und
+/// meldet sie nach oben.
+private struct TempoVergleichZeile: View {
+    let slot: TempoSlot
+    let sport: String
+    let period: String
+    let spotId: Int?
+    let foilId: Int?
+    let d: TempoEigen?
+    let lang: String
+    let aendern: (TempoSlot) -> Void
+    let reiheSetzen: (Int, TempoReihe?) -> Void
+    let entfernen: (() -> Void)?
+    @ObservedObject private var merk = TempoMerk.shared
+    @State private var vInfo: TempoFoil? = nil
+    @State private var suche: Bool = false
+
+    private var farbe: Color { tempoVglFarben[slot.farbe % tempoVglFarben.count] }
+    private var ladeSchluessel: String {
+        "\(slot.vgl)|\(sport)|\(period)|\(spotId ?? -1)|\(foilId ?? -1)|\(slot.andere?.id ?? -1)|\(d?.foils.count ?? 0)"
+    }
+    private var vglFoils: [TempoEigen.Eintrag] { (d?.foils ?? []).filter { $0.id != foilId } }
+    /// Markierte ausser dem gewaehlten Foil und dem schon gesuchten.
+    private var merkFoils: [TempoFoilEintrag] { merk.foils(sport).filter { $0.id != foilId && $0.id != slot.andere?.id } }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            HStack(spacing: 6) {
+                RoundedRectangle(cornerRadius: 1).fill(farbe).frame(width: 16, height: 3).accessibilityHidden(true)
+                auswahl
+                Spacer(minLength: 0)
+                Button { suche = true } label: { Image(systemName: "magnifyingglass") }
+                    .buttonStyle(.bordered)
+                    .accessibilityLabel(Loc.t("tempo.searchOther", lang))
+                if let entfernen {
+                    Button(action: entfernen) { Image(systemName: "xmark") }
+                        .buttonStyle(.bordered)
+                        .accessibilityLabel(Loc.t("tempo.removeCompare", lang))
                 }
             }
-        } else if vgl == "andere", let x = andere {
-            if let r = try? await Api.tempoFoil(x.id, sport: sport) {
+            if slot.vgl == "community" || slot.vgl == "andere", let vi = vInfo, !vi.genug {
+                Text(Loc.t("tempo.communityTooFew", lang).replacingOccurrences(of: "{n}", with: String(vi.min_fahrer))
+                    .replacingOccurrences(of: "{m}", with: String(vi.fahrer)))
+                    .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .task(id: ladeSchluessel) { await laden() }
+        // Vergleich mit dem gerade gewaehlten Foil selbst ergibt nichts -> zuruecksetzen
+        .onChange(of: foilId) { f in
+            if slot.vgl == "foil:\(f ?? -1)" || (slot.vgl == "community" && f == nil) { setze(vgl: "") }
+        }
+        .sheet(isPresented: $suche) {
+            TempoFoilSucheSheet(sport: sport, ohne: foilId, lang: lang) { f in setze(vgl: "andere", andere: f) }
+        }
+    }
+
+    private func setze(vgl: String, andere: TempoFoilEintrag? = nil) {
+        var n: TempoSlot = slot
+        n.vgl = vgl
+        if let andere { n.andere = andere }
+        aendern(n)
+    }
+
+    /// „merk:<id>" setzt den Vergleich „Alle Fahrer auf …" mit diesem Foil.
+    private var vglBindung: Binding<String> {
+        Binding(get: { slot.vgl }, set: { v in
+            if v.hasPrefix("merk:"), let f = merk.foils(sport).first(where: { "merk:\($0.id)" == v }) {
+                setze(vgl: "andere", andere: f)
+            } else {
+                setze(vgl: v)
+            }
+        })
+    }
+
+    private var auswahl: some View {
+        Picker(Loc.t("tempo.compare", lang), selection: vglBindung) {
+            Text("—").tag("")
+            if foilId != nil { Text(Loc.t("tempo.compareCommunity", lang)).tag("community") }
+            if let a = slot.andere { Text(tempoCommunityOnKurz(a.label, lang)).tag("andere") }
+            ForEach(merkFoils) { f in Text(tempoMerkText(f.label, lang)).tag("merk:\(f.id)") }
+            ForEach(vglFoils) { f in Text(f.label).tag("foil:\(f.id)") }
+        }
+        .pickerStyle(.menu)
+    }
+
+    private func laden() async {
+        reiheSetzen(slot.id, nil)
+        vInfo = nil
+        let vgl: String = slot.vgl
+        let f: Color = farbe
+        if vgl.hasPrefix("foil:"), let id = Int(vgl.dropFirst(5)) {
+            let l: String = d?.foils.first(where: { $0.id == id })?.label ?? ""
+            if let r = try? await Api.tempoEigen(period: period, foilId: id, spotId: spotId, sport: sport), !Task.isCancelled {
+                reiheSetzen(slot.id, TempoReihe(a: r.a, label: l, farbe: f))
+            }
+        } else if vgl == "community", let fid = foilId {
+            if let r = try? await Api.tempoFoil(fid, sport: sport), !Task.isCancelled {
                 vInfo = r
-                if r.genug, let a = r.a { vd = TempoReihe(a: a, label: tempoCommunityOn(x.label, r.fahrer, lang)) }
+                if r.genug, let a = r.a {
+                    let l: String = Loc.t("tempo.community", lang).replacingOccurrences(of: "{n}", with: String(r.fahrer))
+                    reiheSetzen(slot.id, TempoReihe(a: a, label: l, farbe: f))
+                }
+            }
+        } else if vgl == "andere", let x = slot.andere {
+            if let r = try? await Api.tempoFoil(x.id, sport: sport), !Task.isCancelled {
+                vInfo = r
+                if r.genug, let a = r.a { reiheSetzen(slot.id, TempoReihe(a: a, label: tempoCommunityOn(x.label, r.fahrer, lang), farbe: f)) }
             }
         }
     }

@@ -26,6 +26,15 @@ enum Bestenliste {
         }
     }
 
+    /// Unter Platz 10: die eigene Stelle (Wunsch eines Nutzers, 01.11.2026) und die der Freunde (Idee Jan, 04.12.2026, web
+    /// LeaderList), nach Rang — bei Gleichstand die eigene zuerst. Der Server liefert nur, wer nicht schon oben steht.
+    static func unten(_ lb: Leaders, _ key: String) -> [(e: LeaderEntry, rang: Int, ich: Bool)] {
+        var z: [(e: LeaderEntry, rang: Int, ich: Bool)] = []
+        if let ich = lb.me?[key] ?? nil, let r = ich.rank { z.append((e: ich, rang: r, ich: true)) }
+        for f in lb.freunde?[key] ?? [] { if let r = f.rank { z.append((e: f, rang: r, ich: false)) } }
+        return z.sorted { a, b in a.rang != b.rang ? a.rang < b.rang : (a.ich && !b.ich) }
+    }
+
     static func liste(_ lb: Leaders, _ key: String) -> [LeaderEntry] {
         switch key {
         case "runs": return lb.runs ?? []
@@ -148,9 +157,10 @@ struct SpotBestenliste: View {
             Text("—").font(.caption).foregroundStyle(.secondary)
         } else {
             ForEach(Array(liste.enumerated()), id: \.offset) { i, e in zeileTap(i + 1, e, ich: false) }
-            if let ich = d.me?[key] ?? nil, let r = ich.rank {
+            let unten: [(e: LeaderEntry, rang: Int, ich: Bool)] = Bestenliste.unten(d, key)
+            if !unten.isEmpty {
                 Text("⋮").frame(maxWidth: .infinity).foregroundStyle(.secondary)
-                zeileTap(r, ich, ich: true)
+                ForEach(Array(unten.enumerated()), id: \.offset) { _, u in zeileTap(u.rang, u.e, ich: u.ich) }
             }
             Button { bild(d) } label: {
                 Label(Loc.t("team.bild.titel", lang), systemImage: "square.and.arrow.up").font(.subheadline)
