@@ -47,8 +47,9 @@ import numpy as np
 # der getaggten heißt lange Pausen zwischen den Chunks, und dort verteilt `_accel_chunk_axis` die
 # Samples eines Chunks über die ganze Lücke bis zum nächsten (Rate = counts/Abstand). Nachgeprüft an
 # Session B (5.87 Hz): die exakte Achse liegt dort 203 s neben den Läufen, ist also NICHT besser als die
-# Durchschnittsrate. Solange die Chunk-Dauer nicht getrennt geschätzt wird, bleiben diese Fälle
-# draußen. -> siehe docs/DATA-PIPELINE.md §9.3
+# Durchschnittsrate. Seit 06.12.2026 wird die Chunk-Dauer bei Sensor-Pausen getrennt geschaetzt (PAUSE_* unten): die
+# Bloecke vor einer Pause bekommen die Rate der dichten Bloecke, die Pause bleibt Luecke — damit besteht die Kette die
+# Bandpruefung wieder. Ohne erkannte Pause bleibt es bei der Bandpruefung. -> docs/DATA-PIPELINE.md §9.3
 T0_RATE_ABS_HZ = (1.0, 400.0)  # absolute Plausibilität der aus t0_ms folgenden Chunk-Rate
 T0_RATE_BAND = (0.5, 4.0)      # Chunk-Rate / getaggte Rate; oben gelockert, unten bewusst nicht
 # Die Chunk-Kette darf das GPS-Ende nicht deutlich überragen — sonst zeigen die Startzeiten auf
@@ -74,6 +75,9 @@ class TimeBase:
     window_end_ms: int              # Ende des Auswertefensters (Trim)
     excluded_ranges: list = field(default_factory=list)   # [(a_ms, b_ms), …], Session-Koordinaten
     notes: list = field(default_factory=list)             # warum die Herkunft so ausfiel
+    # Sensor-Pausen (s. PAUSE_*): Zeitfenster [(a_ms, b_ms), …] in Session-ms, in denen es WIRKLICH Messwerte gibt.
+    # None = keine Pausen-Achse (der Normalfall: lueckenlos, oder eine andere Achse) — dann gilt alles wie bisher.
+    abdeckung: list | None = None
 
     @property
     def has_accel(self) -> bool:
@@ -119,16 +123,114 @@ class TimeBase:
 LUECKE_MS = 5000   # naechster Chunk mehr als 5 s nach dem Ende des vorigen -> Luecke
 
 
+# SENSOR-PAUSEN OHNE ANKUENDIGUNG (06.12.2026, Jans OK): manche Uhren liefern die volle Rate, solange der Sensor laeuft,
+# pausieren ihn aber minutenlang (Energiesparen; belegt an einer Wear-OS-Uhr, OnePlus Watch 2: 25-26 Hz je Block,
+# dazwischen Pausen von 30 s bis 7 min, im Schnitt ~5 Hz). Die Uhr kuendigt das nicht an (kein `accel_luecken`, kein
+# t1), und Wear setzt t0 auf die Messzeit der ERSTEN Probe eines Blocks (android/wear Recorder.addAccel) — die Proben
+# eines Blocks liegen also ab t0 dicht hintereinander, die Pause folgt danach. Bisher verteilte die Achse die Proben des
+# Blocks VOR einer Pause ueber die ganze Pause (Rate = Werte / Abstand, §9.3 in docs/DATA-PIPELINE.md); lag der Median
+# der Blockraten unter der halben getaggten Rate, flog die Achse ganz raus und die Durchschnittsrate verschmierte ALLE
+# Proben gleichmaessig ueber die Aufnahme (Pumps an falschen Stellen, Accel fuer die ganze Session unbrauchbar).
+#
+# Regel: die Rate „wenn der Sensor laeuft" ist das PAUSE_PERZENTIL-Perzentil der Blockraten (wie app/accel_abdeckung.py).
+# Sie gilt nur, wenn mindestens PAUSE_MIN_DICHT Bloecke sie bestaetigen (|Rate − Ref| <= PAUSE_KONSENS · Ref) — sonst
+# gibt es keine belastbare Referenz und alles bleibt beim Alten. Ein Block gilt als „vor einer Pause", wenn er
+# (a) weniger als PAUSE_QUOTE · Ref liefert UND (b) nach seinen Proben (Werte / Ref) noch mehr als PAUSE_MIN_S bis zum
+# naechsten Block fehlen. Nur solche Bloecke bekommen die Ref-Rate (Proben ab t0, danach Luecke), alle anderen behalten
+# exakt Werte / Abstand. Hat eine Aufnahme keinen solchen Block, ist die Achse BITGLEICH zu vorher.
+# Warum (a) UND (b): die Uhr darf die Rate auch wirklich senken (Session A in §9.1: Wear faellt fuer ~380 s von 50 auf
+# 25 Hz, Bloecke mit 250 statt 502 Werten je 10 s — Quote 0,498, aber nur 5 s „Loch"); das bleibt gedehnt wie bisher.
+# Pausen kuerzer als PAUSE_MIN_S bleiben ebenfalls beim Alten (hoechstens 10 s Versatz innerhalb eines Blocks).
+# Was danach mit den Pausen passiert (Laeufe in Pausen nur aus dem GPS, Accel JE LAUF): `abdeckung` + LAUF_ACCEL_MIN.
+PAUSE_PERZENTIL = 90
+PAUSE_KONSENS = 0.10
+PAUSE_MIN_DICHT = 3
+PAUSE_QUOTE = 0.5
+PAUSE_MIN_S = 10.0
+PAUSE_FEST_ANTEIL = 0.25   # so viele Bloecke mit exakt gleicher Groesse -> Bloecke fester Groesse
+# Ein Lauf wird nur dann mit der Beschleunigung ausgewertet (Modell-Maske, v3, Pumps, Gleiten), wenn so viel seiner
+# Dauer echte Messwerte hat — darunter wie gps_only (Pumps None, nicht 0). Gilt NUR fuer Aufnahmen mit Pausen-Achse
+# (`TimeBase.abdeckung`); lueckenlose Aufnahmen rechnen unveraendert (Pumps ab 50 % Abdeckung wie seit 30.09.2026).
+LAUF_ACCEL_MIN = 0.8
+
+
+def _pausen(raten: np.ndarray, counts: np.ndarray, t0: np.ndarray,
+            tagged_hz: float | None = None) -> tuple[float, np.ndarray] | None:
+    """Bloecke vor einer Sensor-Pause (s. PAUSE_*). Eingang je Block MIT Nachfolger: Rate (Werte / Abstand), Werte,
+    Startzeit (inkl. Nachfolger, also eins laenger). -> (Ref-Rate, Maske „vor einer Pause") oder None (keine Pause /
+    keine belastbare Referenz)."""
+    ok = np.isfinite(raten)
+    if ok.sum() < PAUSE_MIN_DICHT + 1:
+        return None
+    ref = float(np.percentile(raten[ok], PAUSE_PERZENTIL))
+    if not (T0_RATE_ABS_HZ[0] <= ref <= T0_RATE_ABS_HZ[1]):
+        return None
+    # Ref nahe der angeforderten Rate (dasselbe weite Band wie unten fuer die ganze Kette): Bloecke mit Sekunden-Abstand
+    # aus einem Nachlade-Schub ergaeben sonst „Raten" von mehreren hundert Hz (gesehen: 331 Hz bei angeforderten 50).
+    if tagged_hz and not (T0_RATE_BAND[0] <= ref / float(tagged_hz) <= T0_RATE_BAND[1]):
+        return None
+    if int((np.abs(raten[ok] - ref) <= PAUSE_KONSENS * ref).sum()) < PAUSE_MIN_DICHT:
+        return None
+    loch_s = np.diff(t0) / 1000.0 - counts / ref
+    pause = ok & (raten < PAUSE_QUOTE * ref) & (loch_s > PAUSE_MIN_S)
+    # Bloecke FESTER Groesse (Garmin-App: 1500 Werte, Zusammenfuehren: 500): ein VOLLER Block vor einer Pause sagt nicht,
+    # WO in ihm die Pause lag (die Uhr fuellt ihn ueber die Pause hinweg) — er bleibt gedehnt wie bisher. Gemessen an
+    # einer Garmin-Aufnahme (1.0.103, ein voller Block ueber 150 s): gedehnt lag die Aktivitaet auf der Fahrt, zusammen-
+    # geschoben daneben. Wear schreibt Bloecke nach ZEIT (alle 10 s) — dort endet ein Block an der Pause.
+    werte, anzahl = np.unique(counts, return_counts=True)
+    if anzahl.max() >= PAUSE_FEST_ANTEIL * counts.size:
+        pause &= counts < werte[np.argmax(anzahl)]
+    return (ref, pause) if pause.any() else None
+
+
+def _vereinigung(iv) -> list[tuple[float, float]]:
+    out: list[list[float]] = []
+    for a, b in sorted(iv):
+        if b <= a:
+            continue
+        if out and a <= out[-1][1]:
+            out[-1][1] = max(out[-1][1], b)
+        else:
+            out.append([a, b])
+    return [(a, b) for a, b in out]
+
+
+def abdeckung_anteil(abdeckung: list | None, a_ms: float, b_ms: float) -> float | None:
+    """Anteil von [a_ms, b_ms] (Session-ms) mit echten Messwerten; None ohne Pausen-Achse."""
+    if abdeckung is None:
+        return None
+    if b_ms <= a_ms:
+        return 0.0
+    s = sum(max(0.0, min(b, b_ms) - max(a, a_ms)) for a, b in abdeckung)
+    return s / float(b_ms - a_ms)
+
+
+def abgedeckt(abdeckung: list | None, t_ms: np.ndarray) -> np.ndarray:
+    """Je Zeitpunkt (Session-ms): liegt er in einem Fenster mit Messwerten? Ohne Pausen-Achse ueberall True."""
+    t_ms = np.asarray(t_ms, dtype=float)
+    if abdeckung is None:
+        return np.ones(t_ms.shape, dtype=bool)
+    if not abdeckung:
+        return np.zeros(t_ms.shape, dtype=bool)
+    a = np.array([x[0] for x in abdeckung], dtype=float)
+    b = np.array([x[1] for x in abdeckung], dtype=float)
+    k = np.searchsorted(a, t_ms, side="right") - 1
+    return (k >= 0) & (t_ms <= b[np.clip(k, 0, b.size - 1)])
+
+
 def _accel_chunk_axis(
     chunk_counts: dict[int, int], t0_by_index: dict[int, int],
     tagged_hz: float | None, gps_end_ms: float, luecken: bool = False,
-    t1_by_index: dict[int, int] | None = None,
+    t1_by_index: dict[int, int] | None = None, info: dict | None = None,
 ) -> tuple[np.ndarray | None, float | None, str]:
     """Accel-Zeitachse aus den Chunk-Startzeiten. Gibt (t_ms je Sample, mittlere Rate, Grund)
     zurück; t_ms=None heißt: die Sidecars sind nicht belastbar (Grund erklärt warum).
 
     `luecken=True`: die Uhr hat absichtlich Luecken gelassen; `t1_by_index` (Chunk-Enden) sagt wo
-    (s. LUECKE_MS). Chunks ohne t1 werden wie bisher behandelt."""
+    (s. LUECKE_MS). Chunks ohne t1 werden wie bisher behandelt.
+
+    Ohne Ankuendigung: Sensor-Pausen (s. PAUSE_*) bleiben als Luecke stehen; `info` (falls uebergeben) bekommt dann
+    "pausen" (Anzahl), "ref_hz" und "abdeckung" (Fenster mit Messwerten, Session-ms)."""
     idx = sorted(chunk_counts)
     if not idx:
         return None, None, "keine Accel-Chunks"
@@ -147,6 +249,7 @@ def _accel_chunk_axis(
         span_s = (t0[k + 1] - t0[k]) / 1000.0
         raten[k] = counts[k] / span_s if span_s > 0 else np.nan
     t1 = t1_by_index or {}
+    pause = None
     if luecken and t1:
         luecke = np.zeros(len(idx), dtype=bool)
         eigen = np.full(len(idx), np.nan)          # counts / (t1 - t0), nur wo t1 bekannt
@@ -166,6 +269,12 @@ def _accel_chunk_axis(
         raten[-1] = ref
     else:
         raten[-1] = raten[-2] if len(idx) >= 2 else (tagged_hz or np.nan)
+        pause = _pausen(raten[:-1], counts[:-1], t0, tagged_hz) if len(idx) >= 2 else None
+        if pause is not None:
+            ref, vor_pause = pause
+            raten[:-1] = np.where(vor_pause, ref, raten[:-1])
+            if vor_pause[-1]:
+                raten[-1] = ref           # der letzte erbt sonst die gedehnte Rate des vorletzten
     if not np.isfinite(raten).all():
         return None, None, "Chunk-Raten nicht berechenbar"
     mittel = float(np.nanmedian(raten))
@@ -179,8 +288,14 @@ def _accel_chunk_axis(
     if gps_end_ms > 0 and ende > gps_end_ms + T0_OVERRUN_TOLERANCE_MS:
         return None, None, "Chunk-Kette reicht über das GPS-Ende hinaus (fremde Zeitbasis?)"
     teile = [t0[k] + np.arange(int(counts[k])) / raten[k] * 1000.0 for k in range(len(idx))]
-    return (np.concatenate(teile) if teile else np.empty(0), mittel,
-            "t0_ms je Chunk, mit Luecken" if (luecken and t1) else "t0_ms je Chunk")
+    grund = "t0_ms je Chunk, mit Luecken" if (luecken and t1) else "t0_ms je Chunk"
+    if pause is not None:
+        n_p = int(pause[1].sum())
+        grund = f"t0_ms je Chunk, {n_p} Sensor-Pausen als Luecke (Rate wenn er laeuft {pause[0]:.2f} Hz)"
+        if info is not None:
+            info.update(pausen=n_p, ref_hz=float(pause[0]), abdeckung=_vereinigung(
+                (float(t0[k]), float(t0[k] + counts[k] / raten[k] * 1000.0)) for k in range(len(idx))))
+    return (np.concatenate(teile) if teile else np.empty(0), mittel, grund)
 
 
 def build_timebase(
@@ -211,6 +326,7 @@ def build_timebase(
 
     # --- Accel-Achse bestimmen (Rangfolge aus dem Entwurf) ---
     t_accel = np.empty(0)
+    abdeckung_roh = None
     source = "none"
     hz_eff: float | None = None
     hz_measured: float | None = None
@@ -218,13 +334,15 @@ def build_timebase(
         n = int(accel.shape[0])
         if gps_end_ms > 0:
             hz_measured = n / (gps_end_ms / 1000.0)
+        info: dict = {}
         t_exact, hz_chunks, grund = _accel_chunk_axis(
             chunk_counts or {}, t0_by_index or {}, tagged_accel_hz, gps_end_ms, accel_luecken,
-            t1_by_index,
+            t1_by_index, info=info,
         )
         if t_exact is not None and t_exact.size == n:
             t_accel, source, hz_eff = t_exact, "exact_chunks", hz_chunks
             notes.append(grund)
+            abdeckung_roh = info.get("abdeckung")
         else:
             if t_exact is not None:
                 grund = f"Chunk-Achse deckt {t_exact.size} von {n} Samples ab"
@@ -276,12 +394,16 @@ def build_timebase(
         accel_out = accel[0:0] if accel.shape[0] else accel
         t_accel_out = np.empty(0)
 
+    abdeckung = None
+    if abdeckung_roh is not None:
+        abdeckung = [(max(a, float(lo)), min(b, float(hi))) for a, b in abdeckung_roh if b > lo and a < hi]
+
     return TimeBase(
         gps=gps_out, t_gps_ms=t_gps_out, accel=accel_out, t_accel_ms=t_accel_out,
         accel_scale=int(accel_scale or 1), source=source, accel_hz=hz_eff,
         accel_hz_tagged=float(tagged_accel_hz) if tagged_accel_hz else None,
         accel_hz_measured=hz_measured, accel_hz_deviation=hz_dev,
-        window_start_ms=lo, window_end_ms=hi, excluded_ranges=wins, notes=notes,
+        window_start_ms=lo, window_end_ms=hi, excluded_ranges=wins, notes=notes, abdeckung=abdeckung,
     )
 
 

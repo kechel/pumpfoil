@@ -401,10 +401,21 @@ def _anwenden(res, session, judge, sens):
     from ..timebase import garmin_achse_versatz_ms
     ganz._garmin_achse_ms = garmin_achse_versatz_ms(session)
     tb = build_timebase_for_session(ganz)
+    # SENSOR-PAUSEN (timebase.PAUSE_*, 06.12.2026): Laeufe ohne genug echte Messwerte hat das Modell nicht gesehen — sie
+    # bleiben, wie v2 (GPS) sie gefunden hat (wie vom Nutzer zurueckgeholte), und was v3 in einer Pause vorschlaegt,
+    # faellt weg. Ohne Pausen-Achse (abdeckung None) unveraendert.
+    abd = getattr(tb, "abdeckung", None)
+    if abd is not None:
+        from ..timebase import LAUF_ACCEL_MIN, abdeckung_anteil
+        _gesehen = lambda a, b: (abdeckung_anteil(abd, a, b) or 0.0) >= LAUF_ACCEL_MIN  # noqa: E731
+        keep = keep + [(int(s["t_start_session_ms"]), int(s["t_end_session_ms"])) for s in v2
+                       if not _gesehen(float(s["t_start_session_ms"]), float(s["t_end_session_ms"]))]
     out = laeufe(tb, v2, tief, sens, keep)
     if out is None:
         return res
     L, geschuetzt, (tp, p) = out
+    if abd is not None:
+        L = [(a, b) for a, b in L if _gesehen(a, b)]
     from .. import analyse_ausschluss
     L = ohne_ausschluss(L, analyse_ausschluss(session))
     off = (int(v2[0]["t_start_session_ms"]) - int(v2[0]["t_start_ms"])) if v2 else int(session.trim_start_ms or 0)

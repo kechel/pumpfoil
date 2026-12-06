@@ -1,11 +1,11 @@
 {
  "fassung_001": {
   "__init__.py": "517d107868ae2d3b",
-  "analysis/__init__.py": "35cc5880e2815477",
+  "analysis/__init__.py": "a20a95a4a058ea37",
   "analysis/autofahrt.py": "815fc7e0a9d8360d",
   "analysis/brett_anwenden.py": "b84978514cb463b5",
   "analysis/brett_regeln.py": "ff59ea47ace03983",
-  "analysis/detect_v2.py": "4b3411d99f7e1152",
+  "analysis/detect_v2.py": "7303e81bf61e6c5c",
   "analysis/empfindlichkeit.py": "7ef19f4ff88226d4",
   "analysis/features_per_sec.py": "99155c397b0b1fa7",
   "analysis/foil_model.py": "8591785c5676db63",
@@ -33,13 +33,13 @@
   "analysis/startversuche.py": "67d4b1f2c7571b3e",
   "analysis/stichtage.py": "4b7a960c00f7659b",
   "analysis/tempo_hist.py": "293c9956ca47d22e",
-  "analysis/timebase.py": "ba4347a407bea1fb",
+  "analysis/timebase.py": "542354455b965290",
   "analysis/v3/__init__.py": "bd873ff2479ea414",
   "analysis/v3/haltung.py": "bab10dab7e350226",
   "analysis/v3/merkmale.py": "10e82ebe565de6a1",
   "analysis/v3/modelle/stufe_a_r3.pkl": "91fc7f8167bf6620",
   "analysis/v3/modelle/stufe_a_r4.pkl": "c38c81349113dc57",
-  "analysis/v3/nachbearbeitung.py": "b7e58eb1d2b19cd1",
+  "analysis/v3/nachbearbeitung.py": "1004a41013dcf090",
   "analysis/v3/stufe_a.py": "0cf3142ca549c7ee",
   "analysis/v3/veto.py": "95b62bec85bbc80f",
   "analysis/windlauf.py": "a7193b71318aa23f",
@@ -202,6 +202,18 @@
    ],
    "rueckwirkend_alle": [],
    "grund": null
+  },
+  {
+   "am": "2026-12-06T15:54:23Z",
+   "neu": [],
+   "rueckwirkend_alle": [
+    "analysis/__init__.py",
+    "analysis/detect_v2.py",
+    "analysis/timebase.py",
+    "analysis/v3/nachbearbeitung.py"
+   ],
+   "grund": "Sensor-Pausen (Uhr liefert volle Rate, pausiert den Sensor aber minutenlang): Zeitachse laesst die Pausen als Luecke stehen statt die Proben darueber zu dehnen; Beschleunigung je Lauf statt je Session (Lauf ab 80 % Messwerten). Behebt falsche Achsen; Aufnahmen ohne Pause bitgleich.",
+   "grund_en": "Sensor pauses (watch delivers full rate but pauses the sensor for minutes): the time axis keeps the pauses as gaps instead of stretching samples across them; acceleration is used per run instead of per session (run needs 80 % coverage). Fixes wrong axes; recordings without pauses are bit-identical."
   }
  ]
 }

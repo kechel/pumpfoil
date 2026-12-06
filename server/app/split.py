@@ -103,6 +103,7 @@ def _rohdaten_schreiben(s: models.Session, uuid: str, lo: int, hi: int) -> None:
             trim_start_ms=None, trim_end_ms=10 ** 12, excluded_ranges=None,
             accel_luecken=luecken, t1_by_index=storage.load_accel_t1(src),
         )
+        luecken = luecken or getattr(tb, "abdeckung", None) is not None   # Sensor-Pausen wie Luecken (merge._hat_pausen)
         if tb.t_accel_ms.size == tb.accel.shape[0]:
             m = (tb.t_accel_ms >= lo) & (tb.t_accel_ms < hi)
             _save_accel_mit_ankern(uuid, [(tb.accel[m], tb.t_accel_ms[m] - float(lo))], luecken)

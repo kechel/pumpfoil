@@ -297,7 +297,7 @@ REVIER_MAX_KMH = 18.6
 def _fremdkraft_laeufe(segments: list, t_ms: np.ndarray, hr: np.ndarray,
                        gerade: np.ndarray, keep: list | None = None, lat: np.ndarray | None = None,
                        lon: np.ndarray | None = None, session_id: int | None = None,
-                       mit_modell: bool = False) -> tuple[list, list]:
+                       mit_modell=False) -> tuple[list, list]:
     """Trennt Läufe ab, die keine eigene Kraft gekostet haben (Auto, Zug, Schleppen, Motor).
 
     WARUM JE LAUF und nicht je Fenster: der Puls ist das einzige Signal, das in allen geprüften
@@ -356,7 +356,8 @@ def _fremdkraft_laeufe(segments: list, t_ms: np.ndarray, hr: np.ndarray,
         # Mit Accel hat das Modell den Lauf gesehen: im Pumpfoil-Tempo entscheidet es (11.11.2026). Schneller pruefen wir
         # weiter ueber den Puls — Regressionstest: eine Session mit abgeschnittenen 3,9-Hz-Daten (Session A) haette sonst einen (Fall 2026-11-11-d)
         # 24-km/h-Lauf zurueckbekommen, neben sieben Laeufen mit 32-33 km/h.
-        if mit_modell and (q.get("avg_speed_mps") or 99) * 3.6 <= REVIER_MAX_KMH:
+        # `mit_modell` je Lauf, wenn die Aufnahme Sensor-Pausen hat (detect_v2): nur Laeufe mit Messwerten.
+        if (mit_modell(a, b) if callable(mit_modell) else mit_modell) and (q.get("avg_speed_mps") or 99) * 3.6 <= REVIER_MAX_KMH:
             q["fremdkraft_entschieden"] = "modell"
             behalten.append(q)
             continue
@@ -500,7 +501,7 @@ def detect_v2(
     use_model: bool = True, keep_windows: list | None = None, judge_fremdkraft: bool = True,
     max_foil_speed: float = v1.MAX_FOIL_SPEED, run_max_kmh: float = v1.RUN_MAX_PLAUSIBLE_KMH,
     exit_dwell_s: float = v1.EXIT_DWELL_S, move_floor_mps: float = v1.MOVE_FLOOR_MPS,
-    session_id: int | None = None,
+    session_id: int | None = None, gps_in_pausen: bool = True,
 ) -> dict:
     """Rechnet die Erkennung v2 auf einer fertigen Zeitachse. Alle Zeiten im Ergebnis sind
     SESSION-Millisekunden. Schreibt nichts, liest nichts nach."""
@@ -585,6 +586,24 @@ def detect_v2(
         # Zu kurze Modell-Keime retten, wo die Fenster den Lauf unabhaengig belegen (s. oben).
         modell = _rette_keime(modell, wins, t_ms, min_segment_s, gps_hz)
         mask = v1._close_gaps(modell, max(int(round(v1.GAP_FILL_S * gps_hz)), 1))
+        # SENSOR-PAUSEN (timebase.PAUSE_*, 06.12.2026): wo die Uhr keine Beschleunigung geliefert hat, sieht das Modell
+        # nur das aufgefuellte Raster (einen wiederholten Messwert) und findet dort nie einen Lauf. Dort gilt deshalb
+        # dieselbe GPS-Heuristik wie bei gps_only — oder gar nichts, wenn die Sportart ohne Beschleunigung keine Laeufe
+        # kennt (`gps_in_pausen`, wie `detection` none in run_analysis). Fremdkraft: das Modell entscheidet nur fuer
+        # Laeufe, die es wirklich gesehen hat (LAUF_ACCEL_MIN). Ohne Pausen-Achse (abdeckung None) aendert sich nichts.
+        abd = getattr(tb, "abdeckung", None)
+        if abd is not None:
+            from .timebase import LAUF_ACCEL_MIN, abdeckung_anteil, abgedeckt
+            gedeckt = abgedeckt(abd, t_ms)
+            if not gedeckt.all():
+                if gps_in_pausen:
+                    cv = v1._running_cv(speed_s, win)
+                    heur = v1._heuristic_mask(speed_s, cv, quality_ok, gps_hz, enter_speed, exit_speed,
+                                              max_foil_speed, exit_dwell_s)
+                else:
+                    heur = np.zeros(mask.size, dtype=bool)
+                mask = np.where(gedeckt, mask, heur)
+            mit_modell = lambda a, b: (abdeckung_anteil(abd, a, b) or 0.0) >= LAUF_ACCEL_MIN  # noqa: E731
     else:
         # OHNE Accel (gps_only) nimmt v2 dieselbe Heuristik wie v1 statt der Fenster-Labels.
         # Grund, gemessen über den Bestand: die Fenster-Maske zerlegt genau diese Sessions
@@ -798,6 +817,12 @@ def analyze_session_v2(session, *, gps=None, accel=None, rebase: bool = True,
         keep = []
     # Band und Lauf-Grenze je Sportart (gps.grenzen_fuer) — ausser der Aufrufer gibt sie vor.
     _band, _spitze = v1.grenzen_fuer(getattr(session, "sport_class", None))
+    # Laeufe in Sensor-Pausen nur aus dem GPS, wenn die Sportart das ohne Beschleunigung erlaubt (wie gps_only in
+    # run_analysis: `_gps_only_ok` oder ein Mensch hat Pumpfoil gesagt). Wirkt nur bei Aufnahmen mit Pausen-Achse.
+    if "gps_in_pausen" not in preset:
+        from . import _gps_only_ok, _mensch_sagt_pumpfoil
+        preset["gps_in_pausen"] = bool(_gps_only_ok(getattr(session, "sport", None), getattr(session, "sport_class", None))
+                                       or _mensch_sagt_pumpfoil(session))
     preset.setdefault("max_foil_speed", _band)
     preset.setdefault("run_max_kmh", _spitze)
     res = detect_v2(tb, gps_hz=session.gps_hz or 1, keep_windows=keep or None, session_id=getattr(session, "id", None),

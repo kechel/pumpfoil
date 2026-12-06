@@ -689,6 +689,7 @@ def _run_analysis_001(db: DbSession, session: "models.Session", final: bool = Tr
     accel_hz = float(session.accel_hz or 0.0)
     timebase_source = "none"
     accel_echt = None   # je Rasterpunkt: echter Messwert in der Naehe? (s. unten)
+    accel_pausen = None  # Sensor-Pausen (timebase.PAUSE_*): Fenster mit echten Messwerten, Session-ms; None = keine
     if accel.shape[0] > 0 and gps_samples:
         _tb = build_timebase(
             gps_samples, accel, session.accel_scale, session.accel_hz,
@@ -700,6 +701,7 @@ def _run_analysis_001(db: DbSession, session: "models.Session", final: bool = Tr
             uuid=session.session_uuid,
         )
         timebase_source = _tb.source
+        accel_pausen = getattr(_tb, "abdeckung", None)
         if _tb.has_accel and _tb.accel_hz and _tb.accel_hz > 0:
             accel_hz = round(float(_tb.accel_hz), 3)
             # Raster ab dem Trim-Beginn (= re-basierte Zeit 0), Schritt 1/accel_hz.
@@ -932,10 +934,34 @@ def _run_analysis_001(db: DbSession, session: "models.Session", final: bool = Tr
             mask_override=mask_override, impulse_times_ms=impulses,
             water_rings=water_rings, **(_preset_kw or {}),
         )
+    # ACCEL JE LAUF statt je Session (06.12.2026, Jans OK; Anlass: Wear-Uhr, die den Sensor minutenlang pausiert).
+    # Nur bei Aufnahmen mit Sensor-Pausen (timebase.PAUSE_*): ein Lauf zaehlt als „mit Beschleunigung", wenn mindestens
+    # LAUF_ACCEL_MIN seiner Dauer echte Messwerte hat. Die Laeufe selbst sind schon so entstanden (detect_v2: in Pausen
+    # GPS-Heuristik, v3 nur auf gesehenen Laeufen); hier fallen Pumps/Gleiten fuer die anderen weg (Pump-Schleife unten,
+    # `accel_fehlt`). Hat KEIN Lauf genug Messwerte, ist die Session wie bisher gps_only (Pumps None, Tempo-Grenze).
+    # `detection` bleibt bei den drei bekannten Werten (Clients, Rekorde, pg-1 lesen nur diese): model, sobald
+    # mindestens ein Lauf mit Beschleunigung ausgewertet wurde.
+    accel_je_lauf = None
+    if accel_pausen is not None and accel_usable and detection == "model":
+        from .timebase import LAUF_ACCEL_MIN, abdeckung_anteil
+        _segs = res.get("segments") or []
+        _off_lauf = float(lo) if (ts0 is not None or ts1 is not None) else 0.0
+        _ant = [abdeckung_anteil(accel_pausen, float(g.get("t_start_session_ms", g["t_start_ms"] + _off_lauf)),
+                                 float(g.get("t_end_session_ms", g["t_end_ms"] + _off_lauf))) or 0.0 for g in _segs]
+        for g, a in zip(_segs, _ant):
+            g["accel_anteil"] = round(a, 3)
+        _mit = sum(1 for a in _ant if a >= LAUF_ACCEL_MIN)
+        accel_je_lauf = {"mit": _mit, "ohne": len(_ant) - _mit, "min_anteil": LAUF_ACCEL_MIN,
+                         "abgedeckt_s": round(sum(b - a for a, b in accel_pausen) / 1000.0, 1)}
+        if _segs and _mit == 0:
+            accel_usable = False
+            detection = "gps_only"
     # Cache der aktiven Preset-Auswertung unter ihrem Schlüssel (für Detail-Overlay/Settings-
     # Vorschau); identisch zu den kanonischen Spalten oben.
     res_personal = res if _sens != "normal" else None
     res.setdefault("metrics", {})["detection"] = detection
+    if accel_je_lauf is not None:
+        res["metrics"]["accel_je_lauf"] = accel_je_lauf
     # Autofahrten in dieselbe Liste wie die Fremdkraft-Vorschlaege: dort steht der Grund, und ein
     # Tipp holt sie zurueck (`fremdkraft_keep`). Session-ms wie die anderen Eintraege.
     _fahrt_eintraege = [{
@@ -1065,7 +1091,10 @@ def _run_analysis_001(db: DbSession, session: "models.Session", final: bool = Tr
             a_lo = max(int(round(seg["t_start_ms"] / 1000.0 * fs)), 0)
             a_hi = min(int(round(seg["t_end_ms"] / 1000.0 * fs)), vsig.size)
             abgedeckt = echt[a_lo:a_hi] if a_hi > a_lo else np.zeros(0, bool)
-            if abgedeckt.size == 0 or abgedeckt.mean() < 0.5:
+            # Mit Sensor-Pausen entscheidet die Abdeckung des Laufs (s. accel_je_lauf oben), sonst wie seit 30.09.: 50 %.
+            ohne_accel = (seg.get("accel_anteil", 0.0) < accel_je_lauf["min_anteil"] if accel_je_lauf is not None
+                          else (abgedeckt.size == 0 or abgedeckt.mean() < 0.5))
+            if ohne_accel or abgedeckt.size == 0 or not abgedeckt.any():
                 # Lauf (fast) ohne Beschleunigung: KEINE Pumps und KEINE Gleitphase erfinden.
                 # Die Clients zeigen „–" (Web/iOS) bzw. 0 (Android); Rekorde sehen 0.
                 seg.update({"pumps": None, "pump_idx": [], "avg_pump_hz": None, "max_pump_hz": None,

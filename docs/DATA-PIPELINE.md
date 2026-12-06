@@ -454,6 +454,24 @@ wird auf 20 Zeit-Bins gestreckt und die Aktivität der letzten 3 Bins gegen den 
 verglichen; Verhältnis > 0,4 heißt „deckt die Session ab". Damit wird ein Raten-Fehltag von einer
 abgebrochenen Aufzeichnung unterschieden.
 
+### 6.1a Beschleunigung JE LAUF bei Sensor-Pausen (06.12.2026)
+
+Nur für Aufnahmen mit Pausen-Achse (`TimeBase.abdeckung` gesetzt, §9.3); alle anderen rechnen unverändert.
+Die Rate der Achse ist dann die Rate „wenn er läuft" (~25 Hz statt ~5 Hz Schnitt), `accel_usable` gilt also für die
+Session — entschieden wird je Lauf über `timebase.LAUF_ACCEL_MIN = 0,8` (Anteil der Laufdauer mit echten Messwerten):
+
+- `detect_v2`: Maske aus dem Modell nur, wo Messwerte sind; in den Pausen die GPS-Heuristik wie bei `gps_only`
+  (nur wenn die Sportart GPS-only erlaubt, `_gps_only_ok`/`_mensch_sagt_pumpfoil`, sonst keine Läufe dort).
+  Fremdkraft-Urteil „Modell" nur für Läufe mit genug Messwerten.
+- v3: Läufe unter der Schwelle bleiben wie v2 sie fand (wie zurückgeholte), v3-Vorschläge in Pausen fallen weg.
+- Pumps/Gleiten (alte Zählung und pg-1): nur Läufe ≥ 0,8; die anderen `pumps = None`, `accel_fehlt` (wie bisher bei
+  Läufen ohne Accel). Je Lauf steht `accel_anteil`, je Session `metrics.accel_je_lauf = {mit, ohne, min_anteil,
+  abgedeckt_s}`.
+- `detection` bleibt bei den drei bekannten Werten: `model`, sobald ≥ 1 Lauf mit Beschleunigung ausgewertet wurde; hat
+  kein Lauf genug Messwerte, `gps_only` wie bisher (Tempo-Grenze, keine Pumps). Clients prüfen nur `== "gps_only"`.
+- Zusammenführen/Trennen schreiben bei Pausen-Achsen Chunks mit t1 und `accel_luecken` (`merge._hat_pausen`), damit die
+  neue Session die Pausen behält.
+
 ## 7. Accel-Fenster
 
 `windows.py` → `analysis_results.accel_windows_json`. Bei Session A: 4.196 Fenster, **2-s-Raster** (Fall 2026-08-10-m)
@@ -618,7 +636,19 @@ er wirkt weiter nur auf die GPS-Punkte, damit der Accel das Trim-Fenster lücken
 ⚠️ **Bestand:** der Fix wirkt erst nach einer Reanalyse. Bis dahin zeigen alte Sessions weiter die
 alten Zahlen. Reanalyse-Hinweise siehe CLAUDE.md (`DATABASE_URL` muss im Env sein).
 
-### 9.3 Die Chunk-Dauer wird über die Lücke geschmiert  🟠 offen (für angekündigte Lücken 🟢 behoben 2026-10-09)
+### 9.3 Die Chunk-Dauer wird über die Lücke geschmiert  🟢 behoben (angekündigte Lücken 2026-10-09, Sensor-Pausen 2026-12-06)
+
+**Sensor-Pausen ohne Ankündigung, gelöst 06.12.2026** (Jans OK; Anlass: eine Wear-OS-Uhr, die volle 25–26 Hz liefert,
+den Sensor aber minutenlang pausiert — Schnitt ~5 Hz). `timebase._pausen`: Rate „wenn er läuft" = 90. Perzentil der
+Blockraten, nur wenn ≥ 3 Blöcke sie bestätigen (±10 %) und sie im Band 0,5–4 × getaggt liegt. Ein Block gilt als „vor
+einer Pause", wenn er < 0,5 × Ref liefert **und** danach > 10 s fehlen; nur er bekommt die Ref-Rate (Proben ab t0, dann
+Lücke), alle anderen behalten Werte/Abstand. Volle Blöcke **fester Größe** (Garmin 1500, Zusammenführen 500) bleiben
+gedehnt — dort sagt der Block nicht, wo die Pause lag. Ohne Pause ist die Achse bitgleich. `TimeBase.abdeckung` trägt die
+Fenster mit Messwerten; was daraus folgt (Accel je Lauf): §6.1a. Belege und Regression: `docs/ACCEL-JE-LAUF-REGRESSION.md`.
+Wichtigster Beleg: in Pausen-Blöcken während einer Fahrt liegt die dominante Frequenz mit der Ref-Rate bei ~1,4 Hz
+(Pumpband), gedehnt bei ~0,4 Hz — die Proben wurden also mit voller Rate aufgenommen, Dehnen war falsch.
+Die t1-Regel unten gilt weiter nur für angekündigte Lücken.
+
 
 **Teilweise gelöst 09.10.2026:** Sessions mit `accel_luecken` in `meta.json` (Speicher-Sparen,
 Garmin ab 1.0.92) schicken je Accel-Chunk auch sein Ende (`t1_ms`, Sidecar `.t1`). Liegt der nächste

@@ -36,7 +36,9 @@ def test_luecke_dehnt_den_chunk_davor_nicht_mehr():
     t_alt, _, _ = _accel_chunk_axis(counts, t0, 25.0, ende)
     t_neu, hz, grund = _accel_chunk_axis(counts, t0, 25.0, ende, luecken=True, t1_by_index=t1)
     rest = slice(3000, 3700)                     # die 700 Samples des angefangenen Chunks
-    assert t_alt[rest][-1] > ende_vor + 200_000  # alt: ueber die Luecke verteilt
+    # ohne Kennzeichen bis 06.12.2026 ueber die Luecke verteilt; seitdem faengt die Regel fuer Sensor-Pausen das auch
+    # ohne t1 ab (timebase.PAUSE_*, test_accel_pausen.py)
+    assert t_alt[rest][-1] < ende_vor + 1000
     assert abs(t_neu[rest][-1] - (ende_vor - 1000.0 / HZ)) < 50
     assert abs(hz - HZ) < 0.05
     assert "Luecken" in grund
@@ -71,8 +73,13 @@ def test_ohne_luecken_identisch():
     assert np.allclose(a[:-412], b[:-412]) and abs(ha - hb) < 1e-9
 
 
-def test_ohne_kennzeichen_bleibt_alles_beim_alten():
-    """Der Bestand (Wear, Pausen, Handys) bekommt die Lueckenregel NICHT — auch wenn t1 da waere."""
+def test_ohne_kennzeichen_keine_t1_regel():
+    """Der Bestand (Wear, Pausen, Handys) bekommt die t1-Lueckenregel NICHT — auch wenn t1 da waere.
+
+    Bis 06.12.2026 hiess das auch: der Block vor der Luecke wird ueber die Luecke gedehnt. Seitdem gilt fuer Aufnahmen
+    ohne Kennzeichen die Regel fuer Sensor-Pausen (timebase.PAUSE_*, test_accel_pausen.py): ein angefangener Block vor
+    einer langen Pause endet mit der Rate der vollen Bloecke — hier also beide Wege vor der Luecke, ueber verschiedene
+    Regeln."""
     counts, t0, t1, ende_vor, ende = _chunks_mit_luecke()
     acc = np.zeros((sum(counts.values()), 3), dtype=np.int16)
     gps = [[int(t), 54.0, 10.0, 0.0, None, 5.0] for t in range(0, int(ende), 1000)]
@@ -80,7 +87,9 @@ def test_ohne_kennzeichen_bleibt_alles_beim_alten():
     tb_neu = build_timebase(gps, acc, 2048, 25, chunk_counts=counts, t0_by_index=t0,
                             accel_luecken=True, t1_by_index=t1)
     assert tb_alt.source == tb_neu.source == "exact_chunks"
-    assert tb_alt.t_accel_ms[3699] > ende_vor + 200_000
+    assert "Sensor-Pausen" in tb_alt.notes[0] and "mit Luecken" in tb_neu.notes[0]
+    assert tb_alt.abdeckung is not None and tb_neu.abdeckung is None
+    assert tb_alt.t_accel_ms[3699] < ende_vor
     assert tb_neu.t_accel_ms[3699] < ende_vor
 
 

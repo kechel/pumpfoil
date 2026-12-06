@@ -167,6 +167,15 @@ def _trimmed_mit_achse(session) -> tuple[list, np.ndarray, np.ndarray]:
 CHUNK_SAMPLES = 500      # Chunk-Groesse beim Schreiben der zusammengefuehrten Accel-Spur
 
 
+def _hat_pausen(t_ms: np.ndarray) -> bool:
+    """Hat die Accel-Achse eines Teils Luecken (gleiche Schwelle wie `_save_accel_mit_ankern`)? Eine Achse ohne
+    Pausen/Luecken ist lueckenlos (jeder Chunk reicht bis zum naechsten), Spruenge gibt es nur bei Luecken."""
+    if t_ms is None or t_ms.size < 3:
+        return False
+    dt = np.diff(t_ms)
+    return bool((dt > max(5 * float(np.median(dt)), 1000.0)).any())
+
+
 def _save_accel_mit_ankern(new_uuid: str, teile: list[tuple[np.ndarray, np.ndarray]],
                            luecken: bool = False) -> int:
     """Schreibt die Accel-Teile als Chunks MIT `t0_ms`-Sidecar in die neue Session.
@@ -294,7 +303,11 @@ def merge_sessions(db: DbSession, sessions: list[models.Session]) -> models.Sess
     new_uuid = "merge-" + _uuid.uuid4().hex
     storage.ensure_session_dir(new_uuid)
     storage.save_gps_chunk(new_uuid, 0, combined_gps)
-    luecken = any(storage.accel_luecken(s.session_uuid) for s in sessions)
+    # Auch Sensor-Pausen ohne Ankuendigung (analysis/timebase.py PAUSE_*, 06.12.2026) sind Luecken in der Achse eines
+    # Teils: dann ebenfalls an der Luecke neue Chunks beginnen und t1 schreiben — sonst dehnte die neue Session einen
+    # 500er-Chunk wieder ueber die Pause.
+    luecken = (any(storage.accel_luecken(s.session_uuid) for s in sessions)
+               or any(_hat_pausen(t) for _, t in accel_parts))
     _save_accel_mit_ankern(new_uuid, accel_parts, luecken)
     if luecken:
         storage.markiere_accel_luecken(new_uuid)
