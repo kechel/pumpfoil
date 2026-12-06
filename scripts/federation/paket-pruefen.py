@@ -16,7 +16,7 @@ kommt —, und vergleicht SHA-256 und Groesse der Datei. Nur Standardbibliothek 
         Wurzel 2-von-3 (02.12.2026, Review C1): die Paketliste gilt mit Signaturen von mindestens ZWEI der drei
         Wurzelschluessel. Woher die drei oeffentlichen Schluessel kommen: dreimal --wurzel, sonst WURZELN aus
         server/app/federation/serverliste.py daneben (fest im Code), vor dem Livegang ersatzweise FED_WURZELN aus
-        server/.env. UEBERGANG (nur solange dort VOR_LIVEGANG = True): ein einzelner Schluessel (--wurzel einmal bzw.
+        server/.env; auf einem Testnetz-Knoten (FED_TESTNETZ=1 in server/.env) immer FED_WURZELN. UEBERGANG (nur solange dort VOR_LIVEGANG = True): ein einzelner Schluessel (--wurzel einmal bzw.
         FED_WURZEL aus server/.env) prueft die alte Einzelsignatur.
         ARBEITSSCHLUESSEL (02.12.2026): die Paketliste signiert im Alltag ein Arbeitsschluessel, nicht die Wurzel. Dann
         holt das Skript zusaetzlich die Serverliste des Knotens (/fed/v1/serverliste), prueft SIE gegen die
@@ -156,8 +156,11 @@ def main() -> int:
     ap.add_argument("--wurzel", action="append", default=[])
     a = ap.parse_args()
     code, vor_livegang = _code_werte()
+    testnetz = (_env("FED_TESTNETZ") or "0") == "1"      # 06.12.2026: Testnetz-Knoten -> immer FED_WURZELN
     if a.wurzel:
         wurzel = list(a.wurzel)
+    elif testnetz and _env("FED_WURZELN"):
+        wurzel = [k.strip() for k in _env("FED_WURZELN").split(",") if k.strip()]
     elif code:
         wurzel = list(code)
     elif vor_livegang and _env("FED_WURZELN"):

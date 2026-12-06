@@ -450,12 +450,12 @@ def notfall_gueltig(f: dict) -> bool:
 
 
 def umschalt_ab(f: dict) -> datetime:
-    """Ab wann stellen die Knoten auf diese Fassung um? gilt_ab — nach dem Livegang aber fruehestens 7 Tage nach der
-    Ankuendigung, ausser bei einer gueltigen Notfall-Fassung (die Knoten pruefen den Vertrag selbst)."""
+    """Ab wann stellen die Knoten auf diese Fassung um? gilt_ab — nach dem Livegang (ausser im Testnetz) aber fruehestens
+    7 Tage nach der Ankuendigung, ausser bei einer gueltigen Notfall-Fassung (die Knoten pruefen den Vertrag selbst)."""
     ab = _zeit(f["gilt_ab"])
     try:
         from . import serverliste
-        vor = serverliste.VOR_LIVEGANG
+        vor = serverliste.lockerungen()     # vor dem Livegang oder Testnetz (FED_TESTNETZ): kein 7-Tage-Vorlauf
     except Exception:                       # noqa: BLE001
         vor = False
     if vor or notfall_gueltig(f):

@@ -103,7 +103,9 @@ auch diese Eintraege im Relay-Log, jeweils mit dem Beleg ihrer Heimat (unveraend
   = {instanz, fassungen} (null, wenn keins gilt). Bis zum Livegang zusaetzlich das alte Feld `auswertung` der Serverliste.
 - Wurzel 2-von-3 (02.12.2026): die Serverliste traegt `sigs: [{key, sig}]`; gueltig mit mindestens zwei verschiedenen
   der drei Wurzelschluessel aus dem Code (`serverliste.WURZELN`). Bis zum Livegang zusaetzlich `sig` (alte
-  Einzelsignatur gegen FED_WURZEL).
+  Einzelsignatur gegen FED_WURZEL). Testnetz (06.12.2026): Knoten mit FED_TESTNETZ=1 nehmen die drei Schluessel
+  immer aus FED_WURZELN (.env) statt aus dem Code — auch nach dem Livegang; ohne FED_TESTNETZ gilt FED_WURZELN nur
+  bis zum Livegang.
 - Arbeitsschluessel (02.12.2026): Feld `arbeit` der (Wurzel-signierten) Serverliste = [{key (Ed25519 b64), zweck:
   ["pakete", "fassungen"], gueltig_bis? (ISO, UTC), name?}]. Ein Dokument der Art X gilt mit der Signatur (in `sigs`)
   eines Arbeitsschluessels mit Zweck X, der in der AKTUELLEN Liste steht und nicht abgelaufen ist — oder mit 2-von-3

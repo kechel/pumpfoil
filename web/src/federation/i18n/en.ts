@@ -620,6 +620,9 @@ const en: Record<FedKey, string> = {
   "meineDaten.verbindung": "Connection level {n}",
   "meineDaten.verbindungOhneS2": "Connection level {n} — track and runs never go there",
   "teamEvent.fremdGlobal": "Global event of {instanz}: only that server's riders count.",
+  "admin.serverliste.testnetz.marke": "Testnet",
+  "admin.serverliste.testnetz.text": "This node belongs to a testnet (FED_TESTNETZ=1): the server list is valid with {schwelle} of {wurzeln} test root keys from FED_WURZELN, not with the roots of the real network — also after go-live. Analysis versions apply here without the 7-day lead time.",
+  "admin.serverliste.testnetz.fehlt": "FED_TESTNETZ=1 is set, but FED_WURZELN does not list {schwelle} keys — without them no server list is valid here after go-live.",
   "settings.fedLink": "Consent, sharing per server, my data →",
   "session.laut": "per {quelle}"
 };

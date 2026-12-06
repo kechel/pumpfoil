@@ -32,6 +32,12 @@ Einzelsignatur `sig` gegen FED_WURZEL aus der .env (Testnetz-Wurzel), und statt 
 Schluessel auch aus FED_WURZELN (.env, durch Komma getrennt) kommen. Beim Livegang: `VOR_LIVEGANG = False`, `WURZELN`
 mit Jans echten Schluesseln fuellen — dann zaehlt NUR noch 2-von-3 aus dem Code.
 
+TESTNETZ (06.12.2026, Phase A): ein Knoten mit FED_TESTNETZ=1 (konfig.testnetz()) nimmt die drei oeffentlichen
+Wurzelschluessel IMMER aus FED_WURZELN — auch nach dem Livegang (ein Testnetz bleibt ein Testnetz, mit eigenen
+Test-Wurzeln, nie mit den echten aus dem Code). Ohne FED_TESTNETZ wird FED_WURZELN nach dem Livegang ignoriert. Die
+Lockerungen fuer Testnetze (Fassungen ohne 7-Tage-Vorlauf, Manifest nur Warnung im Werkzeug) haengen an `lockerungen()`
+= VOR_LIVEGANG oder Testnetz. Die alte Einzelsignatur `sig` (FED_WURZEL) haengt NUR an VOR_LIVEGANG, auch im Testnetz.
+
 ARBEITSSCHLUESSEL (Delegation, Jan 02.12.2026: „die drei Wurzelschluessel liegen offline bei mir" — Routine wie die
 Paketliste nach jedem Deploy oder eine neue Auswertungs-Fassung ist mit Offline-Schluesseln nicht machbar). Die mit
 2-von-3 signierte Serverliste nennt Arbeitsschluessel:
@@ -119,6 +125,17 @@ SCHWELLE = 2          # so viele VERSCHIEDENE Wurzelschluessel muessen gueltig s
 VOR_LIVEGANG = True
 
 
+def testnetz() -> bool:
+    """Knoten eines Testnetzes (FED_TESTNETZ=1, konfig.testnetz)."""
+    from . import konfig
+    return konfig.testnetz()
+
+
+def lockerungen() -> bool:
+    """Testnetz-Lockerungen aktiv? Vor dem Livegang ueberall, danach nur auf Testnetz-Knoten (FED_TESTNETZ=1)."""
+    return bool(VOR_LIVEGANG) or testnetz()
+
+
 def wurzel() -> str | None:
     """UEBERGANG: alter einzelner Test-Wurzelschluessel (FED_WURZEL, .env) — gilt nur, solange VOR_LIVEGANG."""
     if not VOR_LIVEGANG:
@@ -127,11 +144,15 @@ def wurzel() -> str | None:
 
 
 def wurzeln() -> tuple[str, ...]:
-    """Die drei oeffentlichen Wurzelschluessel: aus dem Code; nur vor dem Livegang ersatzweise aus FED_WURZELN."""
+    """Die drei oeffentlichen Wurzelschluessel: Testnetz (FED_TESTNETZ=1) immer aus FED_WURZELN; sonst aus dem Code, nur
+    vor dem Livegang ersatzweise aus FED_WURZELN."""
+    env = tuple(k.strip() for k in (os.environ.get("FED_WURZELN") or "").split(",") if k.strip())
+    if testnetz():
+        return env
     if WURZELN:
         return tuple(WURZELN)
     if VOR_LIVEGANG:
-        return tuple(k.strip() for k in (os.environ.get("FED_WURZELN") or "").split(",") if k.strip())
+        return env
     return ()
 
 

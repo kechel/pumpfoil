@@ -11,6 +11,10 @@
                      nicht entschieden haben (Livegang-Plan, Jan 02.12.2026: „bei umstellung noch ohne den erzwungenen
                      consent-dialog bei login"). Das Performance-Board haengt NICHT daran: es ist immer nur mit Ja sichtbar
                      (FedPerformanceTor; Jan 02.12. und 06.12.2026: „performance-board wird ohne ja gesperrt").
+  FED_TESTNETZ       1 = dieser Knoten gehoert zu einem TESTNETZ (06.12.2026): die drei oeffentlichen Wurzelschluessel der
+                     signierten Serverliste kommen aus FED_WURZELN (durch Komma getrennt) statt aus dem Code (WURZELN),
+                     auch nach dem Livegang; dazu die Testnetz-Lockerungen (Fassungen ohne 7-Tage-Vorlauf). Im echten Netz
+                     NIE setzen — dort gelten nur die Wurzeln aus dem Code (serverliste.py).
 
 Die Basis-URL kommt aus BASE_URL (config.py), wie fuer alle absoluten Adressen.
 """
@@ -44,6 +48,11 @@ def kopflos() -> bool:
     eigentlich nur das Backend … nur die API erreichbar"): keine Webseite, keine Registrierung/Anmeldung, nur
     Federation-Protokoll, REST-Schnittstelle, Health und Medien. Betreiber-Einstellung in .env: FED_HEADLESS=1."""
     return os.environ.get("FED_HEADLESS", "0") == "1"
+
+
+def testnetz() -> bool:
+    """Knoten eines Testnetzes (FED_TESTNETZ=1)? Wurzeln aus FED_WURZELN statt WURZELN, Lockerungen — s. Kopf."""
+    return os.environ.get("FED_TESTNETZ", "0").strip() == "1"
 
 
 def abfrage_an() -> bool:

@@ -20,6 +20,7 @@ import FedKiBoard from "./FedKiBoard";
 import FedAuswertungReiter from "./FedAuswertung";
 import { getToken } from "../lib/api";
 import { useT } from "../i18n";
+import { useFt } from "./i18n";
 
 const ABSAGE: Record<string, string> = { entfernt: "hat uns aus seiner Partnerliste genommen", blockiert: "blockiert unsere Daten", sperrliste: "führt uns auf der Sperrliste", kein_partner: "führt uns nicht als Partner" };
 const ABSAGE_EN: Record<string, string> = { entfernt: "removed us from its partner list", blockiert: "blocks our data", sperrliste: "has us on its block list", kein_partner: "does not list us as a partner" };
@@ -386,7 +387,7 @@ function Abgleich() {
 
 // Baustein 7 (12.11.2026): signierte Serverliste — nur Anzeige; ausgestellt offline mit dem Wurzelschluessel.
 function Serverliste() {
-  const [d, setD] = useState<{ wurzel: boolean; modus?: "2-von-3" | "uebergang" | null; wurzeln?: number; schwelle?: number; vor_livegang?: boolean;
+  const [d, setD] = useState<{ wurzel: boolean; modus?: "2-von-3" | "uebergang" | null; wurzeln?: number; schwelle?: number; vor_livegang?: boolean; testnetz?: boolean;
     v: number | null; ausgestellt: string | null; server: string[];
     eintraege?: { id: string; manifest: boolean; rechtsraum?: string | null; hosting_land?: string | null; eu?: boolean | null }[];
     gesperrt: { id: string; seit: string | null; grund: string | null }[]; ich_gelistet: boolean;
@@ -394,10 +395,16 @@ function Serverliste() {
     dokumente?: Record<string, { v: number | null; ausgestellt: string | null; von: "arbeit" | "wurzel" | "eingebettet" | null } | null> } | null>(null);
   useEffect(() => { fedGet<NonNullable<typeof d>>("/api/fed/admin/serverliste").then(setD).catch(() => {}); }, []);
   const de = useFedDe();
+  const ft = useFt();
   if (!d) return null;
   return (
     <Card className="mb-4 p-4">
-      <h3 className="font-bold">{de ? "Signierte Serverliste" : "Signed server list"}</h3>
+      <h3 className="font-bold">{de ? "Signierte Serverliste" : "Signed server list"}
+        {/* Testnetz (06.12.2026): FED_TESTNETZ=1 — Wurzeln aus FED_WURZELN, auch nach dem Livegang */}
+        {d.testnetz && <span className="ml-2 rounded bg-amber-100 px-2 py-0.5 text-sm font-semibold text-amber-800 dark:bg-amber-900/40 dark:text-amber-200">{ft("admin.serverliste.testnetz.marke")}</span>}</h3>
+      {d.testnetz && <p className="mt-1 text-sm font-semibold text-amber-700 dark:text-amber-300">{(d.wurzeln ?? 0) >= (d.schwelle ?? 2)
+        ? ft("admin.serverliste.testnetz.text", { schwelle: d.schwelle ?? 2, wurzeln: d.wurzeln ?? 3 })
+        : ft("admin.serverliste.testnetz.fehlt", { schwelle: d.schwelle ?? 2 })}</p>}
       {/* Wurzel 2-von-3 (Review C1, 02.12.2026): drei Wurzelschluessel fest im Code, zwei Signaturen noetig */}
       {d.wurzel && <p className="mt-1 text-sm text-slate-400">{d.modus === "2-von-3"
         ? (de ? `Gültig nur mit Signaturen von ${d.schwelle ?? 2} der ${d.wurzeln ?? 3} Wurzelschlüssel (offline verwahrt).`

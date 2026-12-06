@@ -621,6 +621,9 @@ const de = {
   "meineDaten.verbindung": "Verbindung Stufe {n}",
   "meineDaten.verbindungOhneS2": "Verbindung Stufe {n} — Spur und Läufe gehen dort nie hin",
   "teamEvent.fremdGlobal": "Globales Event von {instanz}: es zählen nur die Fahrer dieses Servers.",
+  "admin.serverliste.testnetz.marke": "Testnetz",
+  "admin.serverliste.testnetz.text": "Dieser Knoten gehört zu einem Testnetz (FED_TESTNETZ=1): die Serverliste gilt mit {schwelle} von {wurzeln} Test-Wurzelschlüsseln aus FED_WURZELN, nicht mit den Wurzeln des echten Netzes — auch nach dem Livegang. Fassungen der Auswertung gelten hier ohne 7-Tage-Vorlauf.",
+  "admin.serverliste.testnetz.fehlt": "FED_TESTNETZ=1 ist gesetzt, aber FED_WURZELN nennt keine {schwelle} Schlüssel — ohne sie gilt hier nach dem Livegang keine Serverliste.",
   "settings.fedLink": "Zustimmung, Freigaben je Server, Meine Daten →",
   "session.laut": "laut {quelle}"
 };

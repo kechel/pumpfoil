@@ -56,6 +56,11 @@ Es trägt außerdem `FED_WURZEL` ein, den öffentlichen Schlüssel, mit dem die 
 der Knoten, Fassungen der gemeinsamen Auswertung). Vorgabe ist der Schlüssel des Testnetzes; für das echte Netz kommt er
 mit dem Livegang. Ohne ihn verwirft der Knoten die Serverliste und sieht keine Fassungen.
 
+Knoten im **Testnetz** tragen zusätzlich `FED_TESTNETZ=1` und `FED_WURZELN=<drei öffentliche Test-Wurzelschlüssel,
+durch Komma getrennt>` ein (`FED_TESTNETZ=1 FED_WURZELN=… bash node-setup.sh …` erledigt das): dann prüft der Knoten
+die Serverliste mit 2 von 3 dieser Test-Wurzeln — auch nach dem Livegang, an dem das echte Netz nur noch die Wurzeln
+aus dem Code annimmt. Im echten Netz `FED_TESTNETZ` nie setzen.
+
 Wiederholbar: vorhandene Datenbank, `.env` und Schlüssel werden nie überschrieben. Bewusst **nicht** eingerichtet:
 Mail, Web-Push, Verknüpfungen mit Garmin/Polar/Suunto/COROS und **Backups** (Sache des Betreibers, s. unten).
 

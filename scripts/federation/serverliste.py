@@ -70,10 +70,17 @@ den die Wurzel in der Serverliste einsetzt; Regeln: app/federation/serverliste.p
         Arbeitsschluessel in die Serverliste aufnehmen (vorhandener Eintrag desselben Schluessels wird ersetzt) und/oder
         entziehen, v+1 — WURZEL-Aenderung wie jede andere (2-von-3; Verwahrer an getrennten Orten: teilsignieren +
         zusammenfuehren). Tausch ohne Luecke: neuen einsetzen, `umsignieren`, alten entziehen.
+    python3 scripts/federation/serverliste.py neu-ausstellen /tmp/liste-alt.json --wurzel <w1.pem> --wurzel <w2.pem> \
+            [--test-wurzel ~/.pumpfoil-wurzel-test.pem] --aus /tmp/liste-neu.json
+        Serverliste mit unveraendertem Inhalt neu ausstellen (v+1), z. B. nach einem Wechsel der Wurzeln (06.12.2026).
     python3 scripts/federation/serverliste.py umsignieren /tmp/dok-alt.json [--arbeit <pem>] --aus /tmp/dok-neu.json
         Paketliste oder Fassungen unveraendert mit einem (neuen) Arbeitsschluessel neu signieren, v+1.
     Der Arbeitsschluessel fuer paket/fassung/umsignieren: --arbeit, sonst Env FED_ARBEIT_PEM, sonst
     ~/.pumpfoil-arbeit-test.pem (Testnetz, neben ~/.pumpfoil-wurzel-test.pem).
+
+TESTNETZ (06.12.2026): `--testnetz` (oder Env FED_TESTNETZ=1) haelt die Testnetz-Lockerungen auch nach dem Livegang
+(VOR_LIVEGANG=False): Fassungen ohne 7-Tage-Vorlauf, fehlendes Manifest nur Warnung. Die Testnetz-Knoten tragen dazu
+FED_TESTNETZ=1 und FED_WURZELN=<drei Test-Wurzeln> in ihrer .env (app/federation/serverliste.py, Abschnitt TESTNETZ).
 """
 from __future__ import annotations
 
@@ -96,6 +103,12 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey 
 
 STANDARD = os.path.expanduser("~/.pumpfoil-wurzel-test.pem")
 ARBEIT_STANDARD = os.path.expanduser("~/.pumpfoil-arbeit-test.pem")      # Testnetz; sonst --arbeit / FED_ARBEIT_PEM
+
+
+def _locker() -> bool:
+    """Testnetz-Lockerungen (06.12.2026): vor dem Livegang ODER mit FED_TESTNETZ=1 (Env bzw. --testnetz) — Fassungen ohne
+    7-Tage-Vorlauf, fehlendes/unvollstaendiges Manifest nur als Warnung. Im echten Netz nach dem Livegang streng."""
+    return bool(VOR_LIVEGANG) or os.environ.get("FED_TESTNETZ", "0").strip() == "1"
 
 
 def _pub(k) -> str:
@@ -256,9 +269,9 @@ def _manifest_holen(quelle: str | None, datei: str | None, instanz: str, schlues
     fehlt = manifest.fehlt(d)
     if fehlt:
         text = f"Manifest von {instanz} unvollstaendig: {', '.join(fehlt)}"
-        if not VOR_LIVEGANG:
+        if not _locker():
             sys.exit(text + " — nicht gelistet")
-        print("WARNUNG (vor dem Livegang nur Hinweis):", text)
+        print("WARNUNG (vor dem Livegang bzw. im Testnetz nur Hinweis):", text)
     e = {"manifest": manifest.hash_von(paket), "rechtsraum": d["rechtsraum"], "hosting_land": d["hosting_land"],
          "eu": bool(d.get("eu_ewr"))}
     if not d.get("eu_ewr"):
@@ -310,7 +323,7 @@ def bauen(netz: str, v: int, sperren: list[str], aus: str, wurzel, sperre_schlue
             if f:
                 f.pop("_betreiber", None)
                 e.update(f, region="EU" if f["eu"] else f["hosting_land"])
-        elif not VOR_LIVEGANG:
+        elif not _locker():
             sys.exit(f"{i['instanz']}: kein Betreiber-Manifest — nicht gelistet")
         server.append(e)
     jetzt = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -389,8 +402,8 @@ def fassung(vorher: str, name: str, gilt_ab: str, fp: str | None, von_knoten: st
         sys.exit("--gilt-ab fehlt (ISO-Zeit UTC; 'jetzt' = sofort, vor dem Livegang ohne 7-Tage-Vorlauf)")
     elif gilt_ab == "jetzt":
         gilt_ab = jetzt.strftime("%Y-%m-%dT%H:%M:%SZ")
-    if VOR_LIVEGANG:
-        sofort = True                              # vor dem Livegang kein 7-Tage-Mindestvorlauf (Knoten: umschalt_ab)
+    if _locker():
+        sofort = True                              # vor dem Livegang/Testnetz kein 7-Tage-Mindestvorlauf (Knoten: umschalt_ab)
     ab = datetime.fromisoformat(gilt_ab.replace("Z", "+00:00"))
     if ab.tzinfo is None:
         ab = ab.replace(tzinfo=timezone.utc)
@@ -629,9 +642,9 @@ def server_eintragen(vorher: str, instanz: str, url: str, schluessel: str, betre
     base64.b64decode(schluessel, validate=True)          # nur pruefen, dass es Base64 ist
     m = _manifest_holen(manifest_von, manifest_datei, instanz, schluessel)
     if m is None:
-        if not VOR_LIVEGANG:
+        if not _locker():
             sys.exit("Betreiber-Manifest fehlt (--manifest https://<domain> oder --manifest-datei) — nicht gelistet")
-        print("WARNUNG (vor dem Livegang nur Hinweis): ohne Betreiber-Manifest eingetragen")
+        print("WARNUNG (vor dem Livegang bzw. im Testnetz nur Hinweis): ohne Betreiber-Manifest eingetragen")
     eintrag = {"id": instanz, "url": url.rstrip("/"), "key": schluessel, "rolle": ["knoten"], "region": "EU",
                "betreiber": betreiber if betreiber is not None else ((m or {}).get("_betreiber") or "Testnetz-Partner")}
     if m:
@@ -755,10 +768,27 @@ def arbeit_einsetzen(vorher: str, aus: str, wurzel, oeffentlich: str | None = No
           f"{f', {len(weg)} entzogen' if weg else ''} -> {aus} ({len(paket.get('sigs') or [1])} Wurzel-Signatur(en))")
 
 
+def neu_ausstellen(vorher: str, aus: str, wurzel, test_wurzel: str | None = None) -> None:
+    """Serverliste mit UNVERAENDERTEM Inhalt (Server, Sperren, Arbeitsschluessel, Manifeste) neu ausstellen: v+1, neues
+    `ausgestellt`, signiert von den angegebenen Wurzeln (06.12.2026 — z. B. Umstieg des Testnetzes auf drei Test-Wurzeln
+    2-von-3, beim Livegang die erste Liste mit den echten Wurzeln). --test-wurzel legt (nur vor dem Livegang) zusaetzlich
+    die alte Einzelsignatur bei, damit Knoten ohne die neuen Wurzeln die Liste weiter annehmen."""
+    _schluessel(wurzel)
+    alt = json.loads(_laden(vorher)["inhalt"])
+    jetzt = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    neu = {**alt, "v": int(alt["v"]) + 1, "ausgestellt": jetzt}
+    paket = _signiert(kanon.jcs(neu), wurzel, test_wurzel)
+    Path(aus).write_text(json.dumps(paket))
+    print(f"v{neu['v']}: {len(neu.get('server') or [])} Server, {len(neu.get('gesperrt') or [])} gesperrt, "
+          f"{len(neu.get('arbeit') or [])} Arbeitsschluessel -> {aus} ({len(paket.get('sigs') or [])} Wurzel-Signatur(en)"
+          f"{' + Einzelsignatur' if paket.get('sig') else ''})")
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd", choices=["wurzel-neu", "wurzel-drei", "bauen", "pruefen", "fassung", "fassung-auto", "paket", "server",
-                                    "teilsignieren", "zusammenfuehren", "arbeit-neu", "arbeit-einsetzen", "umsignieren"])
+                                    "teilsignieren", "zusammenfuehren", "arbeit-neu", "arbeit-einsetzen", "umsignieren",
+                                    "neu-ausstellen"])
     ap.add_argument("datei", nargs="*")
     ap.add_argument("--netz")
     ap.add_argument("--v", type=int)
@@ -767,6 +797,7 @@ if __name__ == "__main__":
     ap.add_argument("--aus")
     ap.add_argument("--wurzel", action="append", default=[], help="privater Wurzelschluessel (PEM), mehrfach fuer 2-von-3")
     ap.add_argument("--test-wurzel", help="UEBERGANG: zusaetzlich alte Einzelsignatur mit diesem Test-Schluessel")
+    ap.add_argument("--testnetz", action="store_true", help="Testnetz-Lockerungen auch nach dem Livegang (= FED_TESTNETZ=1)")
     ap.add_argument("--verzeichnis", help="wurzel-drei/arbeit-neu: Zielverzeichnis ausserhalb des Repos")
     ap.add_argument("--datei", dest="zieldatei", help="arbeit-neu: Zieldatei (z. B. ~/.pumpfoil-arbeit-test.pem)")
     ap.add_argument("--wurzeln", help="pruefen: drei oeffentliche Wurzelschluessel, durch Komma getrennt (2-von-3)")
@@ -802,6 +833,8 @@ if __name__ == "__main__":
     ap.add_argument("--auch-laufende-events", action="store_true",
                     help="fassung: Sessions laufender Events schalten mit um (Event-Ergebnisse neu) — nie automatisch")
     a = ap.parse_args()
+    if a.testnetz:
+        os.environ["FED_TESTNETZ"] = "1"
     datei = a.datei[0] if a.datei else None
     wurzel = a.wurzel or [STANDARD]
     if a.cmd == "wurzel-neu":
@@ -815,6 +848,8 @@ if __name__ == "__main__":
                          a.test_wurzel)
     elif a.cmd == "umsignieren":
         umsignieren(datei, a.aus, a.arbeit)
+    elif a.cmd == "neu-ausstellen":
+        neu_ausstellen(datei, a.aus, wurzel, a.test_wurzel)
     elif a.cmd == "teilsignieren":
         if not a.wurzel:
             sys.exit("--wurzel fehlt (der Schluessel, der hinzukommt)")

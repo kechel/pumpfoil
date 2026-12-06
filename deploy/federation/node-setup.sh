@@ -131,6 +131,12 @@ EOF
 fi
 # Aeltere .env ohne Wurzelschluessel: nachtragen (ohne ihn verwirft der Knoten die Serverliste und sieht keine Fassungen)
 grep -q '^FED_WURZEL=' $ENVF || echo "FED_WURZEL=${FED_WURZEL:-$WURZEL_TESTNETZ}" >> $ENVF
+# Testnetz (06.12.2026): FED_TESTNETZ=1 FED_WURZELN=<b64>,<b64>,<b64> bash node-setup.sh ... — drei Test-Wurzeln 2-von-3,
+# gelten auch nach dem Livegang (KNOTEN-EINRICHTEN.md). Nur nachtragen, nie vorhandene Werte ueberschreiben.
+if [ "${FED_TESTNETZ:-}" = 1 ] && [ -n "${FED_WURZELN:-}" ]; then
+  grep -q '^FED_TESTNETZ=' $ENVF || echo "FED_TESTNETZ=1" >> $ENVF
+  grep -q '^FED_WURZELN=' $ENVF || echo "FED_WURZELN=$FED_WURZELN" >> $ENVF
+fi
 # Offizielles Team (27.11.2026): Ort der globalen und federationsweiten Events (docs/TEAMS.md „Globale Events").
 # Slug pumpfoil-<erster Teil der Instanz>; angelegt bzw. um neue Admins ergaenzt wird es unten, wenn der Server laeuft.
 grep -q '^TEAM_GLOBAL=.' $ENVF || { sed -i '/^TEAM_GLOBAL=/d' $ENVF; echo "TEAM_GLOBAL=pumpfoil-$(echo "${INSTANZ%%.*}" | tr -cd 'a-z0-9-' | cut -c1-30)" >> $ENVF; }

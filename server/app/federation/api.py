@@ -1005,6 +1005,7 @@ def admin_serverliste(admin: models.User = Depends(current_admin)) -> dict:
     d = serverliste.aktuell()
     return {"wurzel": serverliste.konfiguriert(), "modus": serverliste.modus(), "wurzeln": len(set(serverliste.wurzeln())),
             "schwelle": serverliste.SCHWELLE, "vor_livegang": serverliste.VOR_LIVEGANG,
+            "testnetz": serverliste.testnetz(),      # FED_TESTNETZ=1: Wurzeln aus FED_WURZELN (Testnetz-Wurzeln)
             "v": d.get("v") if d else None, "ausgestellt": d.get("ausgestellt") if d else None,
             "server": [s.get("id") for s in (d or {}).get("server") or []],
             # Betreiber-Manifeste laut Liste (Review C1): je Server Land/Rechtsraum und ob ein Manifest referenziert ist
