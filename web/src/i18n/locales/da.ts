@@ -389,6 +389,7 @@ const da: Record<string, string> = {
   "profile.pwWrong": "Nuværende adgangskode er forkert.",
   "profile.error": "Fejl.",
   "profile.uploadFail": "Upload mislykkedes: ",
+  "profile.removeImg": "Fjern billede",
   "profile.nameTaken": "Navnet er allerede taget.",
   "profile.nameLen": "2–40 tegn.",
   "profile.saveError": "Fejl ved gemning.",

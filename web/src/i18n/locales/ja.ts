@@ -429,6 +429,7 @@ const ja: Record<string, string> = {
   "profile.pwWrong": "現在のパスワードが違います。",
   "profile.error": "エラー。",
   "profile.uploadFail": "アップロードに失敗しました： ",
+  "profile.removeImg": "写真を削除",
   "profile.nameTaken": "その名前はすでに使われています。",
   "profile.nameLen": "2〜40文字。",
   "profile.saveError": "保存中にエラーが発生しました。",

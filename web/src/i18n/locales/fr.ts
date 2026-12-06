@@ -394,6 +394,7 @@ const fr: Record<string, string> = {
   "profile.pwWrong": "Mot de passe actuel incorrect.",
   "profile.error": "Erreur.",
   "profile.uploadFail": "Échec du téléversement : ",
+  "profile.removeImg": "Supprimer la photo",
   "profile.nameTaken": "Nom déjà pris.",
   "profile.nameLen": "2 à 40 caractères.",
   "profile.saveError": "Erreur lors de l'enregistrement.",

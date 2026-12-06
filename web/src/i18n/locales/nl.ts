@@ -437,6 +437,7 @@ const nl: Record<string, string> = {
   "profile.pwWrong": "Huidig wachtwoord onjuist.",
   "profile.error": "Fout.",
   "profile.uploadFail": "Upload mislukt: ",
+  "profile.removeImg": "Foto verwijderen",
   "profile.nameTaken": "Naam al bezet.",
   "profile.nameLen": "2–40 tekens.",
   "profile.saveError": "Fout bij het opslaan.",

@@ -389,6 +389,7 @@ const hu: Record<string, string> = {
   "profile.pwWrong": "A jelenlegi jelszó hibás.",
   "profile.error": "Hiba.",
   "profile.uploadFail": "A feltöltés nem sikerült: ",
+  "profile.removeImg": "Kép eltávolítása",
   "profile.nameTaken": "A név már foglalt.",
   "profile.nameLen": "2–40 karakter.",
   "profile.saveError": "Hiba mentés közben.",

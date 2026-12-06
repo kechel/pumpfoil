@@ -437,6 +437,7 @@ const cs: Record<string, string> = {
   "profile.pwWrong": "Nesprávné aktuální heslo.",
   "profile.error": "Chyba.",
   "profile.uploadFail": "Nahrání selhalo: ",
+  "profile.removeImg": "Odstranit fotku",
   "profile.nameTaken": "Jméno už je obsazené.",
   "profile.nameLen": "2–40 znaků.",
   "profile.saveError": "Chyba při ukládání.",

@@ -389,6 +389,7 @@ const sv: Record<string, string> = {
   "profile.pwWrong": "Nuvarande lösenord är fel.",
   "profile.error": "Fel.",
   "profile.uploadFail": "Uppladdningen misslyckades: ",
+  "profile.removeImg": "Ta bort bild",
   "profile.nameTaken": "Namnet är redan upptaget.",
   "profile.nameLen": "2–40 tecken.",
   "profile.saveError": "Fel vid sparande.",

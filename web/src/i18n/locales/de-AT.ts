@@ -392,6 +392,7 @@ const deAT: Record<string, string> = {
   "profile.pwWrong": "Aktuells Passwort foisch.",
   "profile.error": "Fehler.",
   "profile.uploadFail": "Upload is schiefgangen: ",
+  "profile.removeImg": "Bild entfernen",
   "profile.nameTaken": "Name scho vergeben.",
   "profile.nameLen": "2–40 Zeichen.",
   "profile.saveError": "Fehler beim Speichern.",

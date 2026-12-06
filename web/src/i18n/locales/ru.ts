@@ -429,6 +429,7 @@ const ru: Record<string, string> = {
   "profile.pwWrong": "Текущий пароль неверный.",
   "profile.error": "Ошибка.",
   "profile.uploadFail": "Не удалось загрузить: ",
+  "profile.removeImg": "Удалить фото",
   "profile.nameTaken": "Имя уже занято.",
   "profile.nameLen": "2–40 символов.",
   "profile.saveError": "Ошибка при сохранении.",

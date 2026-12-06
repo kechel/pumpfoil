@@ -429,6 +429,7 @@ const pt: Record<string, string> = {
   "profile.pwWrong": "Senha atual incorreta.",
   "profile.error": "Erro.",
   "profile.uploadFail": "Falha no envio: ",
+  "profile.removeImg": "Remover foto",
   "profile.nameTaken": "Nome já está em uso.",
   "profile.nameLen": "2–40 caracteres.",
   "profile.saveError": "Erro ao salvar.",

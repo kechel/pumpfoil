@@ -389,6 +389,7 @@ const hr: Record<string, string> = {
   "profile.pwWrong": "Trenutna lozinka nije točna.",
   "profile.error": "Greška.",
   "profile.uploadFail": "Učitavanje nije uspjelo: ",
+  "profile.removeImg": "Ukloni fotografiju",
   "profile.nameTaken": "Ime je već zauzeto.",
   "profile.nameLen": "2–40 znakova.",
   "profile.saveError": "Greška pri spremanju.",

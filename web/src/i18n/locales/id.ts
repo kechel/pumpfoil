@@ -429,6 +429,7 @@ const id: Record<string, string> = {
   "profile.pwWrong": "Kata sandi saat ini salah.",
   "profile.error": "Kesalahan.",
   "profile.uploadFail": "Unggahan gagal: ",
+  "profile.removeImg": "Hapus foto",
   "profile.nameTaken": "Nama sudah dipakai.",
   "profile.nameLen": "2–40 karakter.",
   "profile.saveError": "Kesalahan saat menyimpan.",

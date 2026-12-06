@@ -394,6 +394,7 @@ const it: Record<string, string> = {
   "profile.pwWrong": "Password attuale errata.",
   "profile.error": "Errore.",
   "profile.uploadFail": "Caricamento non riuscito: ",
+  "profile.removeImg": "Rimuovi foto",
   "profile.nameTaken": "Nome già in uso.",
   "profile.nameLen": "2–40 caratteri.",
   "profile.saveError": "Errore durante il salvataggio.",

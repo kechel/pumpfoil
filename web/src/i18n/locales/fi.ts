@@ -423,6 +423,7 @@ const fi: Record<string, string> = {
   "profile.pwWrong": "Nykyinen salasana väärin.",
   "profile.error": "Virhe.",
   "profile.uploadFail": "Lataus epäonnistui: ",
+  "profile.removeImg": "Poista kuva",
   "profile.nameTaken": "Nimi on jo varattu.",
   "profile.nameLen": "2–40 merkkiä.",
   "profile.saveError": "Tallennus epäonnistui.",

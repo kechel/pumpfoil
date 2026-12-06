@@ -393,6 +393,7 @@ const en: Record<string, string> = {
   "profile.pwWrong": "Current password is wrong.",
   "profile.error": "Error.",
   "profile.uploadFail": "Upload failed: ",
+  "profile.removeImg": "Remove photo",
   "profile.nameTaken": "Name already taken.",
   "profile.nameLen": "2–40 characters.",
   "profile.saveError": "Error while saving.",

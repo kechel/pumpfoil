@@ -448,6 +448,7 @@ const pl: Record<string, string> = {
   "profile.pwWrong": "Obecne hasło jest błędne.",
   "profile.error": "Błąd.",
   "profile.uploadFail": "Wysyłanie nie powiodło się: ",
+  "profile.removeImg": "Usuń zdjęcie",
   "profile.nameTaken": "Nazwa już zajęta.",
   "profile.nameLen": "2–40 znaków.",
   "profile.saveError": "Błąd podczas zapisywania.",

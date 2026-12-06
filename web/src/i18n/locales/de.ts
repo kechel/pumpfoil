@@ -400,6 +400,7 @@ const de: Record<string, string> = {
   "profile.pwWrong": "Aktuelles Passwort falsch.",
   "profile.error": "Fehler.",
   "profile.uploadFail": "Upload fehlgeschlagen: ",
+  "profile.removeImg": "Bild entfernen",
   "profile.nameTaken": "Name schon vergeben.",
   "profile.nameLen": "2–40 Zeichen.",
   "profile.saveError": "Fehler beim Speichern.",

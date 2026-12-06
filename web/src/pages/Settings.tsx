@@ -139,6 +139,15 @@ export default function Settings() {
       .finally(() => { setAvatarBusy(false); if (fileRef.current) fileRef.current.value = ""; });
   }
 
+  // Profilbild entfernen (06.12.2026, Jan: „profilbilder muss man loeschen koennen")
+  function removeAvatar() {
+    setAvatarBusy(true);
+    api.deleteAvatar()
+      .then((p) => { setAvatar(p.avatar_url); window.dispatchEvent(new CustomEvent("foil:profile", { detail: p })); })
+      .catch((x) => alert(t("profile.error") + " " + x))
+      .finally(() => setAvatarBusy(false));
+  }
+
   async function save() {
     setErr(null);
     setSaved(false);
@@ -288,6 +297,9 @@ export default function Settings() {
             <Button variant="ghost" onClick={() => fileRef.current?.click()} disabled={avatarBusy}>
               {avatarBusy ? "…" : avatar ? t("profile.changeImg") : t("profile.uploadImg")}
             </Button>
+            {avatar && (
+              <Button variant="ghost" onClick={removeAvatar} disabled={avatarBusy} className="ml-2">{t("profile.removeImg")}</Button>
+            )}
             <input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={pickAvatar} />
             <p className="mt-2 text-xs text-slate-400">{t("profile.imgHint")}</p>
           </div>

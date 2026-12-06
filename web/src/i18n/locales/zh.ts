@@ -429,6 +429,7 @@ const zh: Record<string, string> = {
   "profile.pwWrong": "当前密码错误。",
   "profile.error": "错误。",
   "profile.uploadFail": "上传失败： ",
+  "profile.removeImg": "删除照片",
   "profile.nameTaken": "名称已被占用。",
   "profile.nameLen": "2–40 个字符。",
   "profile.saveError": "保存时出错。",

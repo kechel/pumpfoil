@@ -395,6 +395,7 @@ const gsw: Record<string, string> = {
   "profile.pwWrong": "Aktuells Passwort falsch.",
   "profile.error": "Fähler.",
   "profile.uploadFail": "Upload fählgschlage: ",
+  "profile.removeImg": "Bild entferne",
   "profile.nameTaken": "Name scho vergä.",
   "profile.nameLen": "2–40 Zeiche.",
   "profile.saveError": "Fähler bim Spichere.",

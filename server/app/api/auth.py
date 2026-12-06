@@ -461,6 +461,20 @@ async def upload_avatar(
                       **_profile_hinweise(db, user.id, user))
 
 
+@router.delete("/me/avatar", response_model=ProfileOut)
+def delete_avatar(user: models.User = Depends(current_user), db: Session = Depends(get_db)) -> ProfileOut:
+    """Eigenes Profilbild entfernen (06.12.2026, Jan: „profilbilder muss man loeschen koennen" — bisher nur ersetzen).
+    Wie beim Ersetzen wird die alte Datei aufgeraeumt; danach zeigen alle Clients die Initialen. Wiederholbar."""
+    from ..media import delete_media
+    if user.avatar_url:
+        delete_media(user.avatar_url)
+        user.avatar_url = None
+        db.commit()
+        db.refresh(user)
+    return ProfileOut(id=user.id, email=user.email, display_name=user.display_name, avatar_url=user.avatar_url, is_admin=user.is_admin, language=user.language or "en", beta=True, foil_sensitivity=(user.foil_sensitivity or "normal"), pump_unit=(user.pump_unit or "hz"), show_online=(user.show_online is not False), social_allowed=(user.social_allowed is not False),
+                      **_profile_hinweise(db, user.id, user))
+
+
 @router.post("/login", response_model=TokenOut)
 def login(
     body: LoginIn, background: BackgroundTasks, db: Session = Depends(get_db),

@@ -448,6 +448,7 @@ const nb: Record<string, string> = {
   "profile.pwWrong": "Nåværende passord er feil.",
   "profile.error": "Feil.",
   "profile.uploadFail": "Opplasting mislyktes: ",
+  "profile.removeImg": "Fjern bilde",
   "profile.nameTaken": "Navnet er allerede tatt.",
   "profile.nameLen": "2–40 tegn.",
   "profile.saveError": "Feil ved lagring.",

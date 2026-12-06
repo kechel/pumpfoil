@@ -1796,6 +1796,7 @@ export const api = {
   getFoilReanalysis: () =>
     req<{ running: boolean; done: number; total: number }>("/api/auth/me/reanalysis"),
   uploadAvatar: async (file: File) => uploadFile<Profile>("/api/auth/me/avatar", await downscaleImage(file, 1024)),
+  deleteAvatar: () => req<Profile>("/api/auth/me/avatar", { method: "DELETE" }),   // 06.12.2026
   changePassword: (current_password: string, new_password: string) =>
     req<{ ok: boolean }>("/api/auth/me/password", {
       method: "PATCH",
