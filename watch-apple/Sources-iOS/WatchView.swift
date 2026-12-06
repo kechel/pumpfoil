@@ -163,7 +163,7 @@ struct WatchView: View {
             speicherSparen(d)
             garminFitAccel(d)
             waterLockPicker(d)
-            accelWakeupPicker(d)
+            // Wake-up-Schalter je Uhr entfernt (06.12.2026): die Wear-App wertet ihn seit 1.2.40 nicht mehr aus (Messweg mit Batching, Server-Notschalter accelBatch); ein Nutzer schaltete ihn ein und hielt ihn fuer wirksam. Endpunkt/Feld bleiben fuer aeltere Apps.
             geraeteAktionen(d)
         }
     }

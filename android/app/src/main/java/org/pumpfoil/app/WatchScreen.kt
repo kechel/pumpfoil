@@ -456,25 +456,7 @@ fun PairedDevicesCard(onSaved: () -> Unit = {}) {
                         rueck = { Rueck("${d.id}:water") },
                     ) { id -> speichern("${d.id}:water") { Api.setDeviceWaterLock(d.id, id) } }
                 }
-                // Wake-up-Sensor — nur Wear OS (s. RecorderService.accelSensor). „Standard" entfernt
-                // den Override, damit man spaeter mitzieht, wenn der Standard umgestellt wird.
-                if (d.platform == "wear") {
-                    Spacer(Modifier.height(10.dp))
-                    val std = I18n.t(if (d.accelWakeupStandard == "on") "account.accelWakeupOn" else "account.accelWakeupOff")
-                    UhrAuswahl(
-                        titel = I18n.t("account.accelWakeup"),
-                        optionen = listOf(
-                            "default" to I18n.t("account.accelWakeupDefault").replace("{v}", std),
-                            "on" to I18n.t("account.accelWakeupOn"),
-                            "off" to I18n.t("account.accelWakeupOff"),
-                        ),
-                        start = d.accelWakeup ?: "default",
-                        schluessel = d.id,
-                        stand = ladeStand,
-                        hinweis = I18n.t("account.accelWakeupHint"),
-                        rueck = { Rueck("${d.id}:accel") },
-                    ) { id -> speichern("${d.id}:accel") { Api.setDeviceAccelWakeup(d.id, id) } }
-                }
+                // Wake-up-Schalter je Uhr entfernt (06.12.2026): die Wear-App wertet ihn seit 1.2.40 nicht mehr aus (Messweg mit Batching, Server-Notschalter accelBatch); ein Nutzer schaltete ihn ein und hielt ihn fuer wirksam. Endpunkt/Feld bleiben fuer aeltere Apps.
 
                 // Aufraeumen je Uhr — bisher nur in der PWA, dadurch war eine verkaufte oder
                 // doppelt gepairte Uhr aus den Apps nicht loszuwerden.

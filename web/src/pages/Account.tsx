@@ -296,10 +296,6 @@ export function PairedDevices({ onDownload }: { onDownload?: () => void }) {
     setDevices((ds) => (ds ? ds.map((x) => (x.id === id ? { ...x, water_lock: mode } : x)) : ds));
     speichern(`${id}:water`, api.setDeviceWaterLock(id, mode));
   };
-  const setAccelWakeup = (id: number, mode: string) => {
-    setDevices((ds) => (ds ? ds.map((x) => (x.id === id ? { ...x, accel_wakeup: mode === "default" ? null : mode } : x)) : ds));
-    speichern(`${id}:accel`, api.setDeviceAccelWakeup(id, mode));
-  };
   const fmt = (s: string | null) => (s ? new Date(s).toLocaleString() : "–");
 
   if (!devices) return null;
@@ -473,24 +469,7 @@ export function PairedDevices({ onDownload }: { onDownload?: () => void }) {
                     <p className="mt-1 text-sm text-slate-400">{t("account.waterLockHint")}</p>
                   </div>
                 )}
-                {/* Wake-up-Sensor je Uhr — NUR Wear OS: nur dort gibt es die zwei Varianten des
-                    Beschleunigungssensors (s. RecorderService.accelSensor). Zum Selbsttesten
-                    fuer Freiwillige (Jan, 25.09.); „Standard" entfernt den Override wieder, damit
-                    man spaeter mitzieht, wenn der Standard umgestellt wird. */}
-                {!d.revoked_at && d.platform === "wear" && (
-                  <div className="mt-2">
-                    <label className="mb-1 block text-xs text-slate-400">{t("account.accelWakeup")}</label>
-                    <select value={d.accel_wakeup ?? "default"} onChange={(e) => setAccelWakeup(d.id, e.target.value)}
-                      className="w-full max-w-sm truncate rounded-lg border border-slate-700 bg-slate-900 px-2 py-1 text-xs text-slate-100">
-                      <option value="default">{t("account.accelWakeupDefault", {
-                        v: t(d.accel_wakeup_standard === "on" ? "account.accelWakeupOn" : "account.accelWakeupOff") })}</option>
-                      <option value="on">{t("account.accelWakeupOn")}</option>
-                      <option value="off">{t("account.accelWakeupOff")}</option>
-                    </select>
-                    <Rueck k={`${d.id}:accel`} />
-                    <p className="mt-1 text-sm text-slate-400">{t("account.accelWakeupHint")}</p>
-                  </div>
-                )}
+                {/* Wake-up-Schalter je Uhr entfernt (06.12.2026): die Wear-App wertet ihn seit 1.2.40 nicht mehr aus (Messweg mit Batching, Server-Notschalter accelBatch); ein Nutzer schaltete ihn ein und hielt ihn fuer wirksam. Endpunkt/Feld bleiben fuer aeltere Apps. */}
                 {/* Eigene Layouts je Uhr: hat sie einen Absturz gemeldet, sind sie für DIESE Uhr
                     aus (andere Uhren/Nutzer unberührt) — mit Knopf zum Zurücksetzen. */}
                 {!d.revoked_at && d.layout_capable && d.layout_state && d.layout_state !== "on" && (
