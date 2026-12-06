@@ -65,12 +65,23 @@ def _clean_display_name(db: Session, raw: str | None, exclude_id: int | None = N
         q = q.filter(models.User.id != exclude_id)
     if q.first() is not None:
         raise HTTPException(status.HTTP_409_CONFLICT, "Anzeigename ist bereits vergeben")
+    try:  # Federation: auch bei verbundenen Instanzen vergeben?
+        from ..federation.namen import bei_partnern
+        if bei_partnern(db, name):
+            raise HTTPException(status.HTTP_409_CONFLICT, "Anzeigename ist bereits vergeben")
+    except ImportError:
+        pass
     return name
 
 
 def _name_taken(db: Session, name: str) -> bool:
-    return db.query(models.User).filter(
-        func.lower(models.User.display_name) == name.lower()).first() is not None
+    if db.query(models.User).filter(func.lower(models.User.display_name) == name.lower()).first() is not None:
+        return True
+    try:  # Federation: auch bei verbundenen Instanzen vergeben?
+        from ..federation.namen import bei_partnern
+        return bei_partnern(db, name)
+    except ImportError:
+        return False
 
 
 def next_free_display_name(db: Session, base: str) -> str:
@@ -404,6 +415,11 @@ def reset_password(
         raise HTTPException(status.HTTP_400_BAD_REQUEST, "Konto nicht verfügbar")
     user.password_hash = hash_password(body.new_password)
     pr.used_at = now
+    try:  # Federation: Einladungs-Link eines REST-Fahrers macht ihn zum eigenen Konto
+        from ..federation.rest_konto import beim_passwort_setzen
+        beim_passwort_setzen(db, user, pr)
+    except ImportError:
+        pass
     # Wer sein Passwort zuruecksetzt, vermutet oft einen Fremden im Konto: alle Sitzungen, die
     # uebrigen Reset-Links und Agenten-Zugaenge beenden (Security-Review 29.10.2026, app/sitzungen.py).
     frisch = sitzungen.alle_beenden(db, user)

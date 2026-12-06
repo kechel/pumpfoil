@@ -1,4 +1,7 @@
 import { useEffect, useRef, useState } from "react";
+import { useAuftritt } from "./federation/auftritt";   // Instanz-Auftritt
+import InstMenue from "./federation/InstMenue";
+import FedGlobalAbfrage from "./federation/FedGlobalAbfrage";   // Relay-Stufe 2: Popup beim Login
 import { ZurueckPfeil, useSeitenPfeil } from "./components/ZurueckPfeil";
 import type React from "react";
 import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
@@ -31,7 +34,7 @@ import { istOffen } from "./pages/Onboarding";
 
 // `start`: Startansicht des Bereichs — dorthin fuehrt ein Tippen auf den Knopf des Bereichs, in dem man schon ist
 // (Plan docs/UX-IA.md, 02.11.2026). „Verlauf" ist seit dann ein Reiter in Home, die Leiste hat damit 5 Knoepfe.
-type NavItem = { to: string; start?: string; labelKey: string; shortKey?: string; nurIcon?: boolean; icon: (p: { className?: string }) => JSX.Element; end: boolean };
+type NavItem = { to: string; start?: string; labelKey: string; label?: string; shortKey?: string; nurIcon?: boolean; icon: (p: { className?: string }) => JSX.Element; end: boolean };
 const navItems: NavItem[] = [
   { to: "/", labelKey: "nav.home", icon: HomeIcon, end: true },
   { to: "/community", start: "/community?tab=bestenliste", labelKey: "home.community", icon: CommunityIcon, end: false },
@@ -43,6 +46,8 @@ const navItems: NavItem[] = [
   { to: "/einstellungen", labelKey: "nav.settings", nurIcon: true, icon: SettingsIcon, end: false },
 ];
 const adminItem: NavItem = { to: "/admin", labelKey: "nav.admin", icon: ShieldIcon, end: false };
+// Federation: eigener Hauptpunkt unter Admin, eigene Reiter — nicht in Admin integriert (Jan, 11.11.2026)
+const fedItem: NavItem = { to: "/federation/admin", labelKey: "", label: "Federation", icon: ServerIcon, end: false };
 
 // Bis wann Teil 4 der Nerd-Analysen im Menue als „neu" markiert wird (Jan, 22.09.2026:
 // „bitte Teil 4 noch hervorheben fuer 1-2 wochen, der ist neu"). Als Datum im Code und nicht
@@ -151,6 +156,22 @@ function AppAktualisieren() {
 // via .logo-dark/.logo-light (index.css). Ersetzt das alte 2-Wellen-<Wordmark>.
 function BrandLogo({ className = "h-9" }: { className?: string }) {
   const alt = "pumpfoil.org — track every pump";
+  const inst = useAuftritt();   // Instanz-Auftritt: eigenes Logo
+  // Knoten, Auftritt noch unbekannt (Start aus dem Service-Worker-Cache ohne gespeicherten Auftritt — sonst kommt er
+  // aus der index.html oder dem Speicher): lieber leer als pumpfoil.org-Logo (03.12.2026)
+  if (inst === undefined && typeof document !== "undefined" && document.documentElement.classList.contains("inst-eigen")) {
+    return <span className={`inline-block w-32 ${className}`} aria-hidden="true" />;
+  }
+  if (inst?.name && !inst.design.logo_dunkel && !inst.design.logo_hell) {
+    return <span className={`flex items-center text-xl font-bold text-slate-100 ${className}`}>{inst.name}</span>;
+  }
+  if (inst?.design.logo_dunkel || inst?.design.logo_hell) {
+    const dunkel = inst.design.logo_dunkel || inst.design.logo_hell!, hell = inst.design.logo_hell || dunkel;
+    return (<>
+      <img src={dunkel} alt={inst.name || alt} className={`logo-dark ${className} max-w-none`} />
+      <img src={hell} alt={inst.name || alt} className={`logo-light ${className} max-w-none`} />
+    </>);
+  }
   return (
     <>
       <img src="/wordmark-h-dark.png" alt={alt} className={`logo-dark ${className} max-w-none`} />
@@ -170,6 +191,7 @@ function BrandLogo({ className = "h-9" }: { className?: string }) {
  */
 export default function App({ children }: { children?: React.ReactNode } = {}) {
   const { t, lang, setLang } = useI18n();
+  const inst = useAuftritt();   // Instanz-Auftritt
   // Import-Button (Sidebar + Mobile-Topbar) nur auf der Sessions-Seite zeigen —
   // dort gehört der FIT-Upload hin; im Profil gibt es einen eigenen Einstieg.
   const ort = useLocation();
@@ -288,7 +310,7 @@ export default function App({ children }: { children?: React.ReactNode } = {}) {
   // Social-Freigabe — für unter 13 gesperrt (Apple-Vorgabe). Age-Gate blendet NUR Chat/DM aus;
   // Foilers/Community ANSEHEN ist erlaubt (Server erlaubt Lesen, sperrt Chat/Schreiben per 403).
   const social = profile?.social_allowed !== false;
-  const items = isAdmin ? [...navItems, adminItem] : navItems;
+  const items = isAdmin ? [...navItems, adminItem, fedItem] : navItems;
 
   async function logout() {
     clearToken();
@@ -314,6 +336,7 @@ export default function App({ children }: { children?: React.ReactNode } = {}) {
       <FeedbackWidget />
       {social && <DmWidget />}
       <CompareBar />
+      <FedGlobalAbfrage />
       {/* Desktop-Sidebar */}
       <aside className="hidden w-60 shrink-0 flex-col gap-1 border-r border-slate-800/60 px-4 pb-4 pt-2 md:flex">
         <Link to="/" className="mb-3 block px-1"><BrandLogo className="w-full h-auto" /></Link>
@@ -344,7 +367,7 @@ export default function App({ children }: { children?: React.ReactNode } = {}) {
               }`
             }
           >
-            <it.icon /> <span className="flex-1">{t(it.labelKey)}</span>
+            <it.icon /> <span className="flex-1">{it.label ?? t(it.labelKey)}</span>
             {it.to === "/admin" && pending > 0 && (
               <span className="rounded-full bg-amber-500 px-1.5 py-0.5 text-[10px] font-bold tabular-nums text-slate-950" title={t("nav.adminPending")}>{pending}</span>
             )}
@@ -385,6 +408,9 @@ export default function App({ children }: { children?: React.ReactNode } = {}) {
             oben zu den Inhalten, nicht in die Fussleiste. */}
         {isAdmin && <AppAktualisieren />}
         <ChangelogLink />
+        {/* Instanz-Auftritt: eigene Seiten der Instanz; die eingebauten Artikel abschaltbar. */}
+        <InstMenue />
+        {inst?.schalter.nerd_eingebaut !== false && (<>
         {/* Open Discussions (08.11.2026, von Jan freigegeben): Uebermenuepunkt wie die Detection, darunter je Thema ein
             Eintrag. Nur Englisch. Die Hervorhebung „neu" liegt auf dem Thema, wie bei den Nerd-Teilen. */}
         <NavLink to="/open-discussions/foil-scoot"
@@ -528,6 +554,7 @@ export default function App({ children }: { children?: React.ReactNode } = {}) {
         <Link to={warumPfad(lang)} className="mt-1 px-3 text-xs text-slate-400 hover:text-slate-300">
           {t("nav.why")}
         </Link>
+        </>)}
         <Link to="/impressum" className="mt-1 px-3 text-xs text-slate-400 hover:text-slate-300">
           {t("nav.imprint")}
         </Link>

@@ -5,6 +5,7 @@ import { Button, Card, ErrorBox, Spinner } from "../components/ui";
 import { ChatBubbleIcon, CheckIcon, ChevronIcon, FoilIcon, MailIcon, StarIcon, TrashIcon, WatchIcon } from "../components/Icons";
 import { LanguageGrid } from "../components/LanguageSelect";
 import { LandKarte } from "../components/LandWahl";
+import { NameVerfuegbar } from "../federation/NameVerfuegbar";   // Federation
 import { AppleIcon, GoogleIcon, PLATTFORM_LOGOS } from "../components/BrandIcons";
 import { ConnectIqButton } from "../components/ConnectIqButton";
 import { AppStoreBadge, PlayBadge, ZeppAppBadges } from "../components/StoreBadge";
@@ -368,6 +369,9 @@ function SprachSchritt({ name, setName }: { name: string; setName: (v: string) =
  *  Eindeutigkeitspruefung je Buchstabe waere sinnlos und laut. */
 function NameKarte({ name, setName }: { name: string; setName: (v: string) => void }) {
   const { t } = useI18n();
+  // Der Name beim ersten Anzeigen gilt als gespeichert (fuer den Verfuegbarkeits-Kreisel, Federation)
+  const [gespeichert, setGespeichert] = useState<string | null>(null);
+  useEffect(() => { if (gespeichert === null && name) setGespeichert(name); }, [name, gespeichert]);
   const [busy, setBusy] = useState(false);
   const [ok, setOk] = useState(false);
   const [err, setErr] = useState<string | null>(null);
@@ -377,6 +381,7 @@ function NameKarte({ name, setName }: { name: string; setName: (v: string) => vo
     try {
       const p = await api.updateProfile(name.trim());
       setOk(true);
+      setGespeichert(p.display_name || name.trim());
       // Wie im Profil: den App-Rahmen mitziehen, damit der Name in der Seitenleiste sofort stimmt.
       window.dispatchEvent(new CustomEvent("foil:profile", { detail: p }));
     } catch (e) {
@@ -404,6 +409,7 @@ function NameKarte({ name, setName }: { name: string; setName: (v: string) => vo
           {busy ? "…" : <><CheckIcon className="h-4 w-4 sm:hidden" /><span className="hidden sm:inline">{t("common.save")}</span></>}
         </Button>
       </div>
+      {!ok && <NameVerfuegbar name={name} eigener={gespeichert} />}
       {ok && <p className="mt-2 text-emerald-700 dark:text-emerald-400">{t("profile.saved")}</p>}
       {err && <p className="mt-2 text-red-700 dark:text-red-300">{err}</p>}
     </Card>
@@ -697,7 +703,7 @@ function UhrSchritt({ geraete, setGeraete }: {
             </p>
             <div className="flex flex-wrap gap-2">
               <input
-                value={code} onChange={(e) => setCode(e.target.value.toUpperCase())} maxLength={8}
+                value={code} onChange={(e) => setCode(e.target.value.toUpperCase())} maxLength={10}
                 placeholder={t("account.claimPlaceholder")}
                 className="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 font-mono tracking-widest text-slate-100"
               />

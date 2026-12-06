@@ -376,6 +376,12 @@ def vor_konto_loeschen(db: Session, uid: int) -> list[str]:
                 medien += team_loeschen(db, t)
         else:
             rest.rolle = "leiter"
+    try:  # Federation: endgueltige federationsweite Ergebnisse -> Platzhalter statt Entfernen
+        from .federation.fedweit import konto_weg_lokal
+        konto_weg_lokal(db, uid)
+    except Exception:  # noqa: BLE001
+        import logging
+        logging.getLogger(__name__).exception("Federation: Platzhalter nach Kontoloeschung nicht gesetzt")
     # Eingefrorene Event-Ergebnisse tragen Namen/Profilbilder: die Zeilen dieser Person entfernen
     # (DSGVO-Loeschung ist absolut), die Plaetze darunter ruecken auf.
     import json as _json
@@ -563,7 +569,15 @@ def tafel_berechnen(db: Session, team: models.Team, tf: models.TeamTafel, period
                 if val and float(val) > 0:
                     out.append({"user_id": uid, "name": name, "avatar_url": av,
                                 "value": round(float(val), 2), **({"strittig": True} if uid in strittige_nutzer else {})})
-    out.sort(key=lambda r: (-r["value"], r.get("started_at") or "", r["user_id"]))
+    try:  # Federation: Gast-Mitglieder mit ihren Heimat-Sessions
+        from .federation.bestenlisten import team_gaeste_dazu
+        team_gaeste_dazu(db, out, tf, ids if not alle else ALLE, period, fenster, (spot_ids or True) if nur_spots else None,
+                         ohne_dateien)
+    except Exception:  # noqa: BLE001
+        import logging
+        logging.getLogger(__name__).exception("Federation: Gaeste nicht in die Team-Tafel eingerechnet")
+    # Partner-Fahrer ohne ID (Federation): Name als weiterer Schluessel, damit die Reihenfolge eindeutig bleibt (21.11.2026)
+    out.sort(key=lambda r: (-r["value"], r.get("started_at") or "", r["user_id"] or 0, (r.get("name") or "").casefold()))
     if laenge is not None:
         out = out[:laenge]
     # Nationalitaet -> Flagge im geteilten Bild (02.11.2026); Gaeste bekommen sie nicht (fuer_gast).
@@ -571,7 +585,7 @@ def tafel_berechnen(db: Session, team: models.Team, tf: models.TeamTafel, period
     for i, r in enumerate(out):
         r["rang"] = i + 1
         r["initialen"] = initialen(r["name"])
-        r["land"] = laender.get(r["user_id"])
+        r["land"] = laender.get(r["user_id"]) or r.pop("land_heimat", None)   # Partner-Fahrer: Land von der Heimat
     if sportmix.ist_mix(tf.sportart) and out:
         # Gemischte Bestenliste (app/sportmix.py): Abzeichen der Sportart je Zeile — beste Session: deren Sportart,
         # Summen: alle gefahrenen. Steht in der Zeile und wird mit eingefroren.
@@ -954,9 +968,10 @@ def klassen_angebot(db: Session, tafeln_: list[dict]) -> dict:
     je: dict[str, set] = {k: set() for k in WERTUNGSKLASSEN}
     for tf in tafeln_:
         for z in tf.get("zeilen", []):
-            k = km.get(z.get("user_id"))
-            if k:
-                je[k].add(z["user_id"])
+            # Partner-Fahrer federationsweiter Events bringen ihre Klasse mit (Federation)
+            k = km.get(z.get("user_id")) or z.get("wertungsklasse")
+            if k in WERTUNGSKLASSEN:
+                je[k].add(z.get("user_id") or z.get("fed_key"))
     # Pruefschalter (Jan, 11.11.2026: „zum testen … auf 0 setzen, damit ich alle filter einmal sehen kann"):
     # WERTUNGSKLASSE_ALLE=1 in server/.env bietet jede Klasse an, auch leere. Nur voruebergehend setzen.
     import os
@@ -971,7 +986,7 @@ def nach_klasse(db: Session, tafeln_: list[dict], klasse: str) -> list[dict]:
     km = wertungsklassen(db)
     out = []
     for tf in tafeln_:
-        zeilen = [z for z in tf.get("zeilen", []) if km.get(z.get("user_id")) == klasse]
+        zeilen = [z for z in tf.get("zeilen", []) if (km.get(z.get("user_id")) or z.get("wertungsklasse")) == klasse]
         x = {**tf, "zeilen": [{**z, "rang_gesamt": z.get("rang"), "rang": i + 1} for i, z in enumerate(zeilen)]}
         if tf.get("eigene"):
             e = tf["eigene"]
@@ -985,6 +1000,23 @@ def ist_global(e: models.TeamEvent) -> bool:
 
 
 VORSCHLAG_VORLAUF = timedelta(days=3)    # Vorschlag mindestens 3 Tage vor dem Start (Jan, 16.11.2026)
+
+
+def global_verwalter(db: Session, user: models.User | None) -> bool:
+    """Admin oder Leitung/Moderation des offiziellen Teams (Federation, 27.11.2026, Jan: „promotete events
+    muessen auch immer vom node-admin / globalen team-leader des nodes bearbeitet und auch gerefereed werden koennen")."""
+    if user is None:
+        return False
+    if user.is_admin:
+        try:  # Federation (02.12.2026): Admins nur mit dem Recht „Federation-Events verwalten"
+            from .federation.eventrecht import hat_recht
+            if hat_recht(db, user):
+                return True
+        except ImportError:
+            return True
+    og = offizielles_team_id(db)
+    m = db.query(models.TeamMitglied).filter_by(team_id=og, user_id=user.id).first() if og else None
+    return darf_verwalten(m)
 
 
 def ist_promoted(e: models.TeamEvent) -> bool:
@@ -1100,7 +1132,13 @@ def team_zuordnung(db: Session, ausser_team_id: int | None = None, event_id: int
         wahl = {str(u): tid for u, tid in db.query(W.user_id, W.team_id).filter(W.event_id == event_id).all()}
     groesse = groessen(db, [int(x) for x in teams]) if any(len(v) > 1 for v in kandidaten.values()) else {}
     mitglieder = {uid: [team_fuer(liste, wahl.get(uid), groesse)] for uid, liste in kandidaten.items()}
-    return {"mitglieder": mitglieder, "teams": teams}
+    out = {"mitglieder": mitglieder, "teams": teams}
+    try:  # Federation: oeffentliche Teams der Partner mit ihren Fahrern
+        from .federation.teams_netz import zuordnung_dazu
+        out = zuordnung_dazu(db, out, event_id)
+    except Exception:  # noqa: BLE001
+        pass
+    return out
 
 
 def meine_wertbaren(db: Session, uid: int, event_id: int | None = None) -> dict:
@@ -1223,9 +1261,11 @@ def team_wertung(db: Session, zeilen: list[dict], n: int, ausser_team_id: int | 
     if not zeilen:
         return []
     z_ = zuordnung if zuordnung is not None else team_zuordnung(db, ausser_team_id)
-    wert = {z["user_id"]: float(z["value"]) for z in zeilen}
-    strittig = {z["user_id"] for z in zeilen if z.get("strittig")}
-    sp_je = {z["user_id"]: z["sportarten"] for z in zeilen if z.get("sportarten")}   # gemischte Bestenliste
+    # Schluessel je Zeile: lokale ID, sonst `fed_key` (Partner-Fahrer ohne Konto hier)
+    _k = lambda z: z["user_id"] if z.get("user_id") is not None else z.get("fed_key")   # noqa: E731
+    wert = {_k(z): float(z["value"]) for z in zeilen if _k(z) is not None}
+    strittig = {_k(z) for z in zeilen if z.get("strittig")}
+    sp_je = {_k(z): z["sportarten"] for z in zeilen if z.get("sportarten")}   # gemischte Bestenliste
     je: dict[int, list[tuple[float, int]]] = {}
     # Mitglieder je Team zum festgehaltenen Stand (Siegertreppchen, 09.11.2026: „wie gross das team war").
     groesse: dict[str, int] = {}
@@ -1238,14 +1278,16 @@ def team_wertung(db: Session, zeilen: list[dict], n: int, ausser_team_id: int | 
                 je.setdefault(tid, []).append((wert[uid], uid))
     out = []
     for tid in je:
-        werte = sorted(je[tid], reverse=True)
+        werte = sorted(je[tid], key=lambda x: x[0], reverse=True)
         beste = werte if n == 0 else werte[:n]
         a = z_["teams"][str(tid)]
-        out.append({"slug": a["slug"], "name": a["name"], "logo_url": a["logo_url"], "farbe": a["farbe"],
+        out.append({"slug": a["slug"], **({"extern": True} if a.get("extern") else {}), "name": a["name"],
+                    "logo_url": a["logo_url"], "farbe": a["farbe"],
                     "land": a["land"], "value": round(sum(v for v, _ in beste) / (len(beste) if schnitt else 1), 3 if schnitt else 2),
                     "fahrer": len(beste),
                     "teilnehmer": len(werte), "mitglieder": groesse.get(str(tid), len(werte)),
                     "banner_url": a.get("banner_url"), "banner_fokus": a.get("banner_fokus"),
+                    **({"heimat": a["heimat"]} if a.get("heimat") else {}),   # Federation: Team einer Partner-Instanz
                     # Strittig, sobald ein MITGEZAEHLTES Mitglied eine offene Meldung hat (Jan, 08.11.2026).
                     **({"strittig": True} if any(u in strittig for _, u in beste) else {}),
                     # Gemischte Bestenliste: die Sportarten der mitgezaehlten Fahrer als Abzeichen am Team (08.11.2026).
@@ -1279,7 +1321,8 @@ def zeilen_teams(db: Session, uids: list[int], ausser_team_id: int | None,
         for tid in z_["mitglieder"].get(str(uid), []):
             if tid != ausser_team_id:
                 a = z_["teams"][str(tid)]
-                out.setdefault(uid, []).append({k: a[k] for k in ("slug", "name", "logo_url", "farbe")})
+                out.setdefault(uid, []).append({**{k: a[k] for k in ("slug", "name", "logo_url", "farbe")},
+                                                **({"extern": True} if a.get("extern") else {})})
     return out
 
 
@@ -1351,6 +1394,14 @@ def event_teilnehmer(db: Session, t: models.Team, e: models.TeamEvent) -> list[i
     (`teilnehmer_json`, s. `events_teilnehmer_sichern`) — gesperrte Konten fallen trotzdem raus.
     Globale Events: jeder (ALLE)."""
     if ist_global(e):
+        try:  # Federation: federationsweit = nur, wer mitmacht (eigene + Partner-Fahrer)
+            from .federation.fedweit import teilnehmer_fuer
+            x = teilnehmer_fuer(db, e)
+            if x is not None:
+                return x
+        except Exception:  # noqa: BLE001
+            import logging
+            logging.getLogger(__name__).exception("Federation: Teilnehmer nicht ermittelt")
         return ALLE
     if e.teilnehmer_json is None:
         if ist_mehrteam(db, e):     # alle Mitglieder der beteiligten Teams (16.11.2026)
@@ -1445,7 +1496,7 @@ def event_berechnen(db: Session, t: models.Team, e: models.TeamEvent, nur_team_i
                 tf["zeilen"] = [{**z, "teams": w.get(z["user_id"], [])} for z in tf["zeilen"]]
         return voll
     erlaubt = set(nur_team_ids) if nur_team_ids is not None else None
-    aus = global_aus(db)
+    aus = global_aus(db) if _einfrieren_nach(db, e) == EINFRIEREN_NACH else frozenset()   # federationsweit: Opt-in je Event
     out = []
     for tf in voll:
         # Wer nach dem Einfrieren ausgestiegen ist (Profil-Schalter), fehlt auch im Endstand; Raenge rutschen nach.
@@ -1456,12 +1507,13 @@ def event_berechnen(db: Session, t: models.Team, e: models.TeamEvent, nur_team_i
             x["eigene"] = next((z for z in tf["zeilen"] if z["user_id"] == betrachter), None)
         out.append(x)
     # Eingefroren: die Wappen stehen schon in der Zeile (beim Einfrieren aus der festgehaltenen Zuordnung).
-    uids = sorted({z["user_id"] for x in out for z in x["zeilen"] + ([x["eigene"]] if x.get("eigene") else [])
-                   if "teams" not in z})
+    _k = lambda z: z["user_id"] if z.get("user_id") is not None else z.get("fed_key")   # noqa: E731  (fed_key: Federation)
+    uids = list({_k(z) for x in out for z in x["zeilen"] + ([x["eigene"]] if x.get("eigene") else [])
+                 if "teams" not in z and _k(z)})
     wappen = zeilen_teams(db, uids, global_ausser(db, e), event_zuordnung(db, e)) if uids else {}
 
     def mit(z: dict) -> dict:
-        return z if "teams" in z else {**z, "teams": wappen.get(z["user_id"], [])}
+        return z if "teams" in z else {**z, "teams": wappen.get(_k(z), [])}
 
     for x in out:
         x["zeilen"] = [mit(z) for z in x["zeilen"]]
@@ -1474,8 +1526,11 @@ def event_summen_auswahl(e: models.TeamEvent) -> list[str]:
     return [k for k in json.loads(e.summen_json or "[]") if k in EVENT_SUMMEN]
 
 
-def event_summen(db: Session, t: models.Team, e: models.TeamEvent) -> dict:
+def event_summen(db: Session, t: models.Team, e: models.TeamEvent, nur: list[int] | None = None) -> dict:
     """Gesamtsummen ueber alle Teilnehmer — nur die angeklickten. Eingefroren aus `summen_ergebnis_json`.
+
+    `nur` (Federation, 06.12.2026): Summen nur ueber diese Teilnehmer, frisch gerechnet (nie eingefroren) — fuer die
+    Team-Events, die an die Heimat eines Gast-Mitglieds gehen (nur Eingewilligte + Gaeste, Security-Review O1).
 
     Dieselben Filter wie die Bestenlisten des Events (Zeitfenster, Spots, ohne Dateien); Sportart = die der
     ersten Bestenliste, Bewegungsdaten nur Pflicht, wenn ALLE Bestenlisten sie verlangen (wie `statistik`); ohne
@@ -1483,13 +1538,15 @@ def event_summen(db: Session, t: models.Team, e: models.TeamEvent) -> dict:
     auswahl = event_summen_auswahl(e)
     if not auswahl:
         return {}
-    if e.summen_ergebnis_json:
+    if e.summen_ergebnis_json and nur is None:
         fest = json.loads(e.summen_ergebnis_json)
         return {k: fest[k] for k in auswahl if k in fest}
     from .api import community as C
     from . import pumpgleit_anzeige as PA
 
     ids = event_teilnehmer(db, t, e)
+    if nur is not None:
+        ids = [i for i in (ids if ids != ALLE else nur) if i in set(nur)]
     alle = ids == ALLE
     tf_ = event_tafeln(e)
     if tf_:
@@ -1527,6 +1584,12 @@ def event_summen(db: Session, t: models.Team, e: models.TeamEvent) -> dict:
         hit = {"sessions": int(n or 0), "runs": int(runs or 0), "pumps": int(pumps or 0),
                "distance_m": round(float(dist or 0), 1), "time_s": round(float(zeit or 0), 1),
                "spots": int(nspots or 0), "aktive": int(aktive or 0)}
+        try:  # Federation: Partner-Fahrer (globale Events: alle, Team-Events: Gaeste) dazu
+            from .federation.bestenlisten import event_summen_dazu
+            event_summen_dazu(db, hit, ids, sportart, accel_only, fenster, list(spots) if spots else None, bool(e.ohne_dateien))
+        except Exception:  # noqa: BLE001
+            import logging
+            logging.getLogger(__name__).exception("Federation: Partner nicht in die Event-Summen eingerechnet")
         _cache_setzen(key, hit)
     return {k: hit[k] for k in auswahl}
 
@@ -1696,7 +1759,14 @@ def event_stand(db: Session, e: models.TeamEvent, voll: list[dict]) -> dict:
 def event_einfrieren(db: Session, e: models.TeamEvent, jetzt: datetime | None = None) -> bool:
     """Ergebnis festschreiben, sobald ende + EINFRIEREN_NACH vorbei ist. True = gerade eingefroren."""
     j = jetzt or _jetzt()
-    if e.eingefroren_am is not None or j < _aware(e.ende) + EINFRIEREN_NACH:
+    if e.eingefroren_am is not None or j < _aware(e.ende) + _einfrieren_nach(db, e):
+        return False
+    try:  # Federation: erst einfrieren, wenn jeder Knoten mit Teilnehmern bis Event-Ende gemeldet hat
+        from .federation.fedweit import wartet_auf
+        if wartet_auf(db, e):
+            return False
+    except Exception:  # noqa: BLE001 — 01.12.2026 (Review A5): fail-closed, vorher wurde trotz Fehler eingefroren
+        logging.getLogger(__name__).exception("Federation: wartet_auf %s — nicht eingefroren, naechster Takt versucht es", e.id)
         return False
     t = db.get(models.Team, e.team_id)
     if t is None or t.geloescht_am is not None:
@@ -1712,8 +1782,9 @@ def event_einfrieren(db: Session, e: models.TeamEvent, jetzt: datetime | None = 
         # Wappen je Zeile mit festschreiben (sonst kaemen sie beim Abruf aus der aktuellen Mitgliedschaft).
         z_ = json.loads(e.team_zuordnung_json)
         for tf in voll:
-            w = zeilen_teams(db, [z["user_id"] for z in tf["zeilen"]], global_ausser(db, e), z_)
-            tf["zeilen"] = [{**z, "teams": w.get(z["user_id"], [])} for z in tf["zeilen"]]
+            _k = lambda z: z["user_id"] if z.get("user_id") is not None else z.get("fed_key")   # noqa: E731
+            w = zeilen_teams(db, [_k(z) for z in tf["zeilen"] if _k(z)], global_ausser(db, e), z_)
+            tf["zeilen"] = [{**z, "teams": w.get(_k(z), [])} for z in tf["zeilen"]]
     # Spots des Events mit Namen (Umbenennungen spaeter aendern den Endstand nicht).
     ids = event_spots(e)
     e.spots_fest_json = json.dumps([{"id": i, "name": n} for i, n in db.query(models.Spot.id, models.Spot.name)
@@ -1726,13 +1797,31 @@ def event_einfrieren(db: Session, e: models.TeamEvent, jetzt: datetime | None = 
     except Exception:  # noqa: BLE001 — der Stand ist Beiwerk, das Festschreiben darf daran nie scheitern
         logging.getLogger(__name__).exception("event_stand %s", e.id)
     e.eingefroren_am = j
+    try:  # Federation: Endstand federationsweiter Events signieren (neue Paket-Fassung)
+        from .federation.fedweit import nach_einfrieren
+        nach_einfrieren(db, e)
+    except Exception:  # noqa: BLE001 — (01.12.2026: kein lokales `import logging` mehr; es machte `logging` in der ganzen
+        # Funktion lokal, der except-Zweig von wartet_auf oben warf deshalb UnboundLocalError statt zu loggen)
+        logging.getLogger(__name__).exception("Federation: Endstand nicht signiert")
     return True
+
+
+def _einfrieren_nach(db: Session, e: models.TeamEvent) -> timedelta:
+    """Wartezeit bis zum Einfrieren: EINFRIEREN_NACH, fuer federationsweite Events deren eigene."""
+    try:
+        from .federation.fedweit import grace
+        g = grace(db, e)
+        if g is not None:
+            return g
+    except Exception:  # noqa: BLE001
+        pass
+    return EINFRIEREN_NACH
 
 
 def events_einfrieren(db: Session) -> int:
     """Naechtlich (record_snapshot.py) und beim Abruf: alle faelligen Events festschreiben."""
     n = 0
-    grenze = _jetzt() - EINFRIEREN_NACH
+    grenze = _jetzt()          # je Event prueft event_einfrieren die eigene Wartezeit (federationsweit: grace_min)
     events_zuordnung_sichern(db)
     for e in db.query(models.TeamEvent).filter(models.TeamEvent.eingefroren_am.is_(None),
                                                models.TeamEvent.geloescht_am.is_(None),
@@ -1771,7 +1860,7 @@ def event_out(db: Session, t: models.Team, e: models.TeamEvent, gast: bool = Fal
             "kunst": (_kunst.einstellungen(e) if _kunst.ist_kunst(e) else None),
             "status": event_status(e), "spots": spots, "ohne_dateien": bool(e.ohne_dateien),
             "teambild_zeigen": e.teambild_zeigen is not False, "spot_ids": [] if gast else event_spots(e),
-            "einfrieren_am": (_aware(e.ende) + EINFRIEREN_NACH).isoformat(), "tafeln": tafeln_,
+            "einfrieren_am": (_aware(e.ende) + _einfrieren_nach(db, e)).isoformat(), "tafeln": tafeln_,
             # Regel-/Auswertungsstand (16.11.2026): festgehalten beim Festschreiben, sonst der aktuelle (Vorschau).
             "stand": (json.loads(e.stand_json) if e.stand_json else None),
             "stand_aktuell": None if e.stand_json else {"regeln": REGELN_STAND,
@@ -1791,7 +1880,17 @@ def event_out(db: Session, t: models.Team, e: models.TeamEvent, gast: bool = Fal
             "vorschlag": None if gast else vorschlag_out(e),
             "promoted_by": promoted_by(t) if ist_promoted(e) else None,
             # Filter „Wertungsklasse" (10.11.2026): angebotene Klassen mit Anzahl, leer = kein Filter; `klasse` = aktiv.
-            "klassen": klassen, "klasse": klasse if klasse in klassen else None}
+            "klassen": klassen, "klasse": klasse if klasse in klassen else None, **_fed_dazu(db, e)}
+
+
+def _fed_dazu(db: Session, e: models.TeamEvent) -> dict:
+    out: dict = {}
+    try:  # Federation: fed_weit, Status vorlaeufig/endgueltig, Fassung
+        from .federation.fedweit import event_out_dazu
+        event_out_dazu(db, e, out)
+    except Exception:  # noqa: BLE001
+        pass
+    return out
 
 
 def events_liste(db: Session, team_id: int, beendete: int = 10, gast: bool = False) -> list[models.TeamEvent]:

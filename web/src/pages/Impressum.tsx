@@ -2,9 +2,13 @@ import { ZurueckPfeil } from "../components/ZurueckPfeil";
 import { useI18n } from "../i18n";
 import { useSprachSeite } from "../lib/seo";
 import { ScrollToTop } from "../components/ScrollToTop";
+import { useFedAktiv } from "../federation/fed";
 
 export default function Impressum() {
   const { t, lang } = useI18n();
+  // Federation (Review C 19, 02.12.2026): Abschnitt „Pumpfoil-Netz" nur, wenn die Federation auf diesem Server laeuft
+  // (FED_INSTANZ gesetzt; /api/fed/* antwortet sonst 404) — so aendert der Merge ins oeffentliche Repo hier nichts.
+  const fedAktiv = useFedAktiv();
   useSprachSeite("/impressum", lang, t("imp.title"));
   // Hilfs-Render für Listenpunkte mit Inline-Markup (<b>/<u>) aus den Übersetzungen.
   const li = (key: string) => <li dangerouslySetInnerHTML={{ __html: t(key) }} />;
@@ -73,6 +77,28 @@ export default function Impressum() {
             {li("imp.teams5")}
           </ul>
         </section>
+
+        {fedAktiv && (
+          <section className="rounded-xl border border-sky-900/50 bg-sky-950/20 p-4">
+            <h3 className="mb-2 font-semibold text-sky-700 dark:text-sky-300">{t("imp.fedTitle")}</h3>
+            <p className="mb-2 text-slate-300" dangerouslySetInnerHTML={{ __html: t("imp.fedIntro") }} />
+            <ul className="list-disc space-y-1 pl-5 text-slate-200">
+              {li("imp.fed1")}
+              {li("imp.fed2")}
+              {li("imp.fed3")}
+              {li("imp.fed4")}
+              {li("imp.fed5")}
+              {li("imp.fed6")}
+              {li("imp.fed7")}
+              {li("imp.fedMeldung")}
+              {li("imp.fed8")}
+              {li("imp.fed9")}
+              {li("imp.fed10")}
+              {li("imp.fed11")}
+            </ul>
+            <p className="mt-2 text-xs text-slate-400" dangerouslySetInnerHTML={{ __html: t("imp.fedNote") }} />
+          </section>
+        )}
 
         <section className="rounded-xl border border-emerald-900/50 bg-emerald-950/20 p-4">
           <h3 className="mb-2 font-semibold text-emerald-700 dark:text-emerald-300">{t("imp.ownerTitle")}</h3>

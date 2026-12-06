@@ -738,10 +738,18 @@ def test_event_uebersicht_seitenweise(client, monkeypatch):
     ev("Bald", timedelta(days=1), timedelta(days=2))
     ev("Team intern", timedelta(hours=-1), timedelta(hours=5), glob=False)
 
-    def titel(offset, n):
-        return [e["titel"] for e in client.get(f"/api/teams/liste/events/alle?offset={offset}&n={n}", headers=kb).json()
-                if e["team"]["slug"] == slug]
-    assert titel(0, 50) == ["Laeuft", "Bald", "Spaet", "Neu vorbei", "Alt"]
+    def titel(n):
+        """Alle Seiten durchblaettern (wie das Endlos-Scrollen). Nur die erste Seite reichte im vollen Lauf nicht: globale
+        Events frueherer Tests (laufende, kommende, juengst beendete) stehen davor und schoben die vergangenen hier hinaus."""
+        aus, offset = [], 0
+        while True:
+            seite = client.get(f"/api/teams/liste/events/alle?offset={offset}&n={n}", headers=kb).json()
+            aus += [e["titel"] for e in seite if e["team"]["slug"] == slug]
+            if len([e for e in seite if not e.get("heimat")]) < n:   # Partner-Kacheln (nur Seite 1) zaehlen nicht mit
+                return aus
+            offset += n
+    assert titel(50) == ["Laeuft", "Bald", "Spaet", "Neu vorbei", "Alt"]
+    assert titel(2) == ["Laeuft", "Bald", "Spaet", "Neu vorbei", "Alt"]      # Seitengrenzen verlieren/doppeln nichts
 
 
 def test_globales_event_alle_teamwertung_und_teamfilter(client, monkeypatch):

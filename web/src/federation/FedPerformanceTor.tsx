@@ -1,0 +1,32 @@
+// Federation: Performance-Board nur mit „Ja, ich nehme an den weltweiten Ranglisten teil" (Jan 21.11.2026: „das
+// performance-board sollte dann auch ausgeblendet werden und stattdessen diesen consent dialog anzeigen"). Das Board
+// vergleicht mit den Fahrern aller Partner — wer selbst nicht mitzaehlt, sieht es nicht (sonst einseitig). Ohne
+// Federation (pumpfoil.org) und fuer Gaeste anderer Knoten (die entscheiden bei ihrer Heimat) bleibt es wie es ist.
+import type { ReactNode } from "react";
+import { Card, Spinner } from "../components/ui";
+import { useFedAktiv } from "./fed";
+import { NetzweitKurz, NetzweitWahl, useNetzStand } from "./NetzweitWahl";
+import { useFt } from "./i18n";
+
+function Tor({ children }: { children: ReactNode }) {
+  const [s, laden] = useNetzStand();
+  const ft = useFt();
+  if (!s) return <Spinner />;
+  // Jan 02.12.2026: „das performance board ist live sichtbar wenn man lvl1 zugestimmt hat, sonst nicht. egal ob es schon
+  // partner gibt oder nicht" — die Sperre haengt NICHT an FED_ABFRAGE (der steuert nur den Login-Dialog).
+  if (s.gast || s.fed_global === true) return <>{children}</>;
+  return (
+    <Card className="p-4">
+      <h2 className="text-lg font-bold">{ft("perfTor.performanceAcrossTheNetwork")}</h2>
+      <p className="mb-3 mt-1 text-sm text-slate-400">{ft("perfTor.thePerformanceBoardComparesYour")}</p>
+      {/* Jan 02.12.2026: erklaeren, warum es nur mit Ja geht — Punkte gibt es nur netzweit */}
+      <p className="mb-3 text-sm text-slate-400">{ft("perfTor.whyOnlyWithConsentDaily")}</p>
+      {s.fed_global === null ? <NetzweitWahl stand={s} onGeaendert={laden} /> : <NetzweitKurz stand={s} />}
+    </Card>
+  );
+}
+
+export function FedPerformanceTor({ children }: { children: ReactNode }) {
+  const aktiv = useFedAktiv();
+  return aktiv ? <Tor>{children}</Tor> : <>{children}</>;
+}

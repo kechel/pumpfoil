@@ -143,7 +143,7 @@ function ClaimFromWatch() {
         <input
           value={code}
           onChange={(e) => setCode(e.target.value.toUpperCase())}
-          maxLength={8}
+          maxLength={10}
           placeholder={t("account.claimPlaceholder")}
           className="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 font-mono tracking-widest text-slate-100"
         />

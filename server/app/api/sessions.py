@@ -885,7 +885,8 @@ def _in_liste_cond(user):
     Aufrufer AnalysisResult outer-joinen. Ohne NULL-Faelle: jeder Teil ist echt wahr/falsch, damit
     `not_()` nichts verschluckt."""
     S = models.Session
-    teile = [S.is_pumpfoil.is_(True), _menschlich_zugeordnet()]
+    teile = [S.is_pumpfoil.is_(True), _menschlich_zugeordnet(),
+             func.coalesce(S.data_quality, "ok") == DQ_BETREIBER]    # eigene Messung des Betreibers: normale Liste
     sens = (user.foil_sensitivity or "normal")
     if sens != "normal":
         teile.append(func.coalesce(cast(func.jsonb_extract_path_text(
@@ -1106,11 +1107,11 @@ def import_parsed_session(db, user, raw: bytes, parsed: dict, *, src_label: str,
     # allein am Oeffnen der Detailansicht — 280 der 661 ortslosen Sessions kamen aus genau diesem
     # Weg (s. Kommentar in ingest._analyze_in_background). Synchron ist hier vertretbar: der
     # Import wartet ohnehin auf die Analyse, und ohne Ort waere die Session halb fertig.
-    try:
-        _geocode_place(s.id)
-        db.refresh(s)
-    except Exception:      # Overpass/Nominatim down -> Session bleibt gueltig, Ort kommt spaeter
-        pass
+    # Federation (Knoten, Jan 19.11.2026: „nachgeliefert, aber nicht den ganzen prozess ausbremsen"): Ort/Spot im
+    # Hintergrund statt synchron — auf Knoten ohne Overpass/Nominatim hing der Upload sonst bis ~170 s (Lauf 10).
+    # Begrenzt auf EINEN Arbeiter (Lauf 10: ein Faden je Session hielt je eine DB-Verbindung, waehrend er auf Overpass
+    # wartete -> QueuePool voll bei 200 Uploads). Warteschlange statt Faden-Flut.
+    _geocode_arbeiter().submit(_geocode_place, s.id)
     # Wind-Sportart: Wind am Spot holen und cachen — in einem Faden, der Import wartet nicht darauf.
     import threading
     from ..sessionwind import vorholen
@@ -1655,7 +1656,9 @@ def compute_overall_stats(db: Session, user_id: int, accel_only: bool = True, se
             models.Session.place_lat, models.Session.place_lon,
         )
         .join(models.Session, models.AnalysisResult.session_id == models.Session.id)
-        .filter(models.Session.user_id == user_id, models.Session.deleted.isnot(True))
+        .filter(models.Session.user_id == user_id, models.Session.deleted.isnot(True),
+                # eigene Messung des Betreibers: nicht vergleichbar, also auch nicht in Summen/Rekorden des Fahrers
+                func.coalesce(models.Session.data_quality, "ok") != DQ_BETREIBER)
     )
     if sport:
         # Dieselbe Bedingung wie `community._community`: für „pumpfoil" zählen Altbestände mit
@@ -2847,6 +2850,18 @@ def _spot_nachziehen(db: Session, s: models.Session) -> None:
         assign_one(db, s)
     except Exception:      # Spot-Zuordnung darf niemals einen Analyse-Pfad scheitern lassen
         db.rollback()
+
+
+_GEOCODE_ARBEITER = None
+
+
+def _geocode_arbeiter():
+    """ein Hintergrund-Arbeiter fuer Ort/Spot nach dem Import (keine Faden-Flut, s. oben)."""
+    global _GEOCODE_ARBEITER
+    if _GEOCODE_ARBEITER is None:
+        from concurrent.futures import ThreadPoolExecutor
+        _GEOCODE_ARBEITER = ThreadPoolExecutor(max_workers=1, thread_name_prefix="geocode")
+    return _GEOCODE_ARBEITER
 
 
 def _geocode_place(session_id: int) -> None:
@@ -5321,6 +5336,11 @@ from ..sportarten import SPORTS  # noqa: E402
 # fielen bestehende Sessions bei einer Umbenennung stumm aus jeder Kategorie heraus.
 from ..sportarten import SPORTS_LEGACY  # noqa: E402
 DATA_QUALITY = ("ok", "false_data", "duplicate", "test")
+# Federation (02.12.2026): „eigene Messung des Betreibers" — per REST nur mit Kennzahlen angelegt
+# (federation/rest_messung.py), ohne unsere Auswertung, also nicht vergleichbar. Ein data_quality-Wert, weil jede
+# Wertung (Community, Bestenlisten, Rekorde, Spots, Events, Stufe 1/2) schon `data_quality == "ok"` verlangt. Nicht in
+# DATA_QUALITY: weder setzbar noch (unten) wieder wegnehmbar. Sichtbar beim Fahrer: eigene Liste + Foiler-Seite.
+DQ_BETREIBER = "betreiber"
 # Ab wie vielen Meldern eine Session unklassifiziert wird. Seit 2026-07-27 **1** (Jan): „mach mal das
 # bereits eine meldung 'nicht pumpfoil' ausreicht zum melden, ausblenden und im admin-bereich mir
 # anzeigen, wenn dann jemand stoert sperren wir dem die funktion." Der Griefing-Schutz ist damit nicht
@@ -5407,6 +5427,8 @@ def set_classification(
     _vorher_dq = s.data_quality
     sport = body.sport if body.sport in SPORTS else None
     dq = body.data_quality if body.data_quality in DATA_QUALITY else None
+    if s.data_quality == DQ_BETREIBER and dq is not None:
+        raise HTTPException(status.HTTP_409_CONFLICT, "eigene_messung")   # Betreiber-Messung bleibt unvergleichbar
     if sport is None and dq is None:
         raise HTTPException(status.HTTP_400_BAD_REQUEST, "Kategorie fehlt")
     # LOCH, das der erste Test aufgedeckt hat: ohne diese Sperre könnte der Besitzer nach zwei

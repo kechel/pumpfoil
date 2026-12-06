@@ -113,7 +113,7 @@ function SpotKarte({ reiter }: { reiter: React.ReactNode }) {
   // (>= 4 Fahrer in 180 Tagen), `gegend` = kleiner Spot in einer aktiven Kachel: faerbt nur ein
   // BUENDEL, nie den Spot selbst — Regeln und Gruende in server `devices.aktive_spots`.
   // Freunde (15.10.2026): ihr Spot wird einzeln gruen — auch ein kleiner, s. server app/freunde.py.
-  const [aktiv, setAktiv] = useState<{ einzeln: Set<number>; gegend: Set<number>; freunde: AktiverFreund[] }>({ einzeln: new Set(), gegend: new Set(), freunde: [] });
+  const [aktiv, setAktiv] = useState<{ einzeln: Set<number>; gegend: Set<number>; freunde: AktiverFreund[]; fed?: [number, number][] }>({ einzeln: new Set(), gegend: new Set(), freunde: [] });
   const [nurAktiv, setNurAktiv] = useState(false);
   useEffect(() => {
     let weg = false;
@@ -121,7 +121,8 @@ function SpotKarte({ reiter }: { reiter: React.ReactNode }) {
       .then((r) => {
         if (weg) return;
         const freunde = r.friends ?? [];
-        setAktiv({ einzeln: new Set([...r.spots, ...freunde.map((f) => f.spot_id as number)]), gegend: new Set(r.area), freunde });
+        setAktiv({ einzeln: new Set([...r.spots, ...freunde.map((f) => f.spot_id as number)]), gegend: new Set(r.area), freunde,
+                   fed: (r as { fed_gruen?: [number, number][] }).fed_gruen });   // Federation (privat): Partner-Spots ohne eigene Id
       })
       .catch(() => {});
     holen();
@@ -148,7 +149,9 @@ function SpotKarte({ reiter }: { reiter: React.ReactNode }) {
   useEffect(() => { api.communitySports().then(setSports).catch(() => {}); }, []);
   // „Gerade aktiv" zeigt die einzeln gruenen Spots UND die kleinen aus aktiven Kacheln — sonst
   // waere ein gruenes Buendel nach dem Filtern verschwunden. Die kleinen bleiben dabei blau.
-  const istAktiv = (s: Spot) => s.spot_id != null && (aktiv.einzeln.has(s.spot_id) || aktiv.gegend.has(s.spot_id));
+  // Federation (privat): Partner-Spot ohne eigene Id ist gruen, wenn seine Heimat ihn gerade gruen meldet (Lage, < ~150 m)
+  const fedGruen = (s: Spot) => s.spot_id == null && !!aktiv.fed?.some(([a, b]) => Math.abs(a - s.lat) < 0.0014 && Math.abs(b - s.lon) < 0.0014 / Math.max(0.2, Math.cos(s.lat * Math.PI / 180)));
+  const istAktiv = (s: Spot) => fedGruen(s) || (s.spot_id != null && (aktiv.einzeln.has(s.spot_id) || aktiv.gegend.has(s.spot_id)));
   const spots = useMemo(
     () => (alle == null ? null : alle.filter((s) => (!nurNotes || (s.notes ?? 0) > 0) && (!nurAktiv || istAktiv(s)))),
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -274,7 +277,7 @@ function SpotKarte({ reiter }: { reiter: React.ReactNode }) {
         }
         if (gruppe.length === 1) {
           const s = spots[i];
-          const gruen = s.spot_id != null && aktiv.einzeln.has(s.spot_id);
+          const gruen = fedGruen(s) || (s.spot_id != null && aktiv.einzeln.has(s.spot_id));
           const mk = L.circleMarker([s.lat, s.lon], {
             radius: 9, color: "#0f172a", weight: 1.5, fillColor: gruen ? GRUEN : "#22d3ee", fillOpacity: 0.95,
           });

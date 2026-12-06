@@ -596,6 +596,22 @@ app.include_router(teams_api.ics_router)   # Kalender-Abo globale Events (09.11.
 app.include_router(teams_api.admin_router)
 app.include_router(appmeta.router)
 
+# --- Federation (aus, solange FED_INSTANZ leer ist) ---
+from .federation import api as _fed_api  # noqa: E402
+app.include_router(_fed_api.fed_router)
+app.include_router(_fed_api.router)
+app.add_middleware(_fed_api.GastSperre)
+app.add_middleware(_fed_api.FedInteraktion)   # DMs/Freundschaften ueber Servergrenzen nur mit Ja (01.12.2026)
+app.add_middleware(_fed_api.FedVolumen)   # Datenvolumen je /fed/v1-Schnittstelle
+app.add_middleware(_fed_api.DmSofort)   # DMs an andere Instanzen sofort weitergeben
+app.add_middleware(_fed_api.HeimatFilter)   # Instanz der Fahrer nur fuer Admins
+app.add_middleware(_fed_api.Kopflos)   # FED_HEADLESS=1: nur Federation + REST-API (19.11.2026)
+from .federation import lesende_kopie as _lesende_kopie  # noqa: E402  /ersatz-lesen am Hot-Swap-Ersatz (NUR privat)
+app.include_router(_lesende_kopie.router)
+from .federation import auftritt as _auftritt  # noqa: E402  Instanz-Auftritt
+app.include_router(_auftritt.router)
+app.include_router(_auftritt.datei_router)   # PWA-Manifest + App-Icons je Instanz
+
 # --- Öffentliche Medien (Fotos, Profilbilder). Unraffbare UUID-Dateinamen. ---
 settings.media_dir.mkdir(parents=True, exist_ok=True)
 app.mount("/media", StaticFiles(directory=settings.media_dir), name="media")
@@ -723,4 +739,14 @@ if settings.web_dist.exists():
         kopf = {"Cache-Control": "no-cache"}
         if _privat(full_path):
             kopf["X-Robots-Tag"] = "noindex, follow"
+        # Instanz-Auftritt schon im ersten Frame (03.12.2026): sonst blitzt pumpfoil.org auf
+        try:
+            from .db import SessionLocal
+            from .federation.auftritt import index_html
+            with SessionLocal() as _db:
+                eigen = index_html(_db, (settings.web_dist / "index.html").read_text())
+            if eigen is not None:
+                return Response(eigen, media_type="text/html; charset=utf-8", headers=kopf)
+        except Exception:  # noqa: BLE001 — im Zweifel die unveraenderte Datei
+            pass
         return FileResponse(settings.web_dist / "index.html", headers=kopf)

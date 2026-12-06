@@ -1,0 +1,14 @@
+# Vom Hauptserver uebernommen (deploy/federation/zeitgeber); Pfade /srv/pumpfoil, Nutzer foil.
+[Unit]
+Description=Pumpfoil-Knoten: faellige Team-Events einfrieren (Endstand festschreiben)
+After=postgresql.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=foil
+WorkingDirectory=/srv/pumpfoil/server
+EnvironmentFile=/srv/pumpfoil/server/.env
+Environment=PYTHONPATH=/srv/pumpfoil/server
+
+ExecStart=/srv/pumpfoil/server/.venv/bin/python events_einfrieren.py

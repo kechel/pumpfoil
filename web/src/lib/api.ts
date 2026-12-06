@@ -445,6 +445,11 @@ export interface SessionSummary {
   fremdkraft_keep?: number[][];
   owned?: boolean;
   owner_id?: number | null;   // Besitzer — Profilbild verlinkt auf /foiler/<id>
+  // Partner-Session (02.12.2026, server/app/federation/session_ansicht.py): Kennung im Netz, Profil-Link auf
+  // diesem Knoten (/federation/foiler/<fid>), Instanz des Fahrers (nur fuer Admins geliefert)
+  fed_uuid?: string | null;
+  owner_link?: string | null;
+  heimat?: string | null;
   // Menschliche Sportart-Klassifikation (docs/sport-classification.md). ACHTUNG: `sport` oben ist
   // der Aktivitätstyp AUS DER AUFNAHME — etwas anderes.
   sport_class?: string | null;          // pumpfoil (Default) | wingfoil | foildrive | …
@@ -489,6 +494,8 @@ export interface SessionSummary {
   video_url?: string | null;   // erstes Video jeder Plattform (nur anzeige-fähige Clients)
   thumb_url?: string | null;
   device_label?: string | null;
+  quelle?: string | null;   // Federation: Herkunft (App/Plattform) einer Partner-Session, Stufe 1
+  plattform?: { bezeichnung?: string | null; url?: string | null; logo?: string | null; icon?: string | null } | null;   // Federation: Kennung der Heimat
   neu_bewerten?: boolean | null;   // eigene Liste: Rueckfrage an der Bewertung
   device_model?: string | null;
   // Kam ein Kreisel mit? Nur die Handy-Recorder liefern einen, Uhren nicht — Gate fuer die
@@ -715,6 +722,8 @@ export interface Aktivitaet {
 }
 
 export interface CommunitySession {
+  /** Federation: Session einer Partner-Instanz */
+  link?: string; heimat?: string;
   user_id?: number | null;   // fuer den Online-Punkt am Profilbild (Server additiv seit 01.10.2026)
   // "board" = Handy war am Brett (Feed + „alle"-Tab haengen das an die
   // Geraete-Bezeichnung); null = Uhr oder Handy am Koerper.
@@ -757,6 +766,7 @@ export interface CommunitySession {
 // (Speed = Maximum). `sessions` = die Einzel-Sessions, neueste zuerst.
 export interface CommunityGroup {
   kind: "group";
+  heimat?: string;   // Federation
   user_id: number;
   name: string | null;
   avatar_url: string | null;
@@ -828,7 +838,7 @@ export interface CommunityPhoto {
   my_inappropriate?: boolean;
 }
 
-export interface SaisonZeile { user_id: number; name: string; avatar_url?: string | null; land?: string | null; punkte: number;
+export interface SaisonZeile { user_id: number | null; fid?: number | null; heimat?: string | null; name: string; avatar_url?: string | null; land?: string | null; punkte: number;
   platzpunkte: number; tage: number; rank: number | null;   // null nur in der Ø-Liste: noch zu wenige Tage
   kats?: Record<string, number>; schnitt?: number }   // Platzpunkte je Kategorie (04.12.2026, aeltere Server ohne)
 
@@ -1869,8 +1879,10 @@ export const api = {
       method: "PUT", body: JSON.stringify({ record_mode }),
     }),
   // Reverse-Pairing: Code von der Uhr hier eingeben.
+  // Federation (20.11.2026): Code mit Kennziffer des wartenden Knotens (ABC234-3) -> /api/fed/uhr/koppeln.
   pairClaim: (code: string) =>
-    req<{ ok: boolean; label?: string; already?: boolean; platform?: string; device_id?: number | null }>("/api/devices/pair-claim", {
+    req<{ ok: boolean; label?: string; already?: boolean; platform?: string; device_id?: number | null }>(
+      code.replace(/[\s\-_.·]/g, "").length > 6 ? "/api/fed/uhr/koppeln" : "/api/devices/pair-claim", {
       method: "POST", body: JSON.stringify({ code, label: "Garmin" }),
     }),
   // Hat die Uhr das Token abgeholt? Erst dann gilt sie als verbunden (s. PairWarten.tsx).
@@ -2551,8 +2563,8 @@ export const api = {
     req<{ ok: boolean }>(`/api/teams/${encodeURIComponent(slug)}/loeschen`, { method: "POST", body: JSON.stringify({ name }) }),
   adminTeams: () => req<AdminTeamFreigabe[]>("/api/admin/teams"),
   adminEventVorschlaege: () => req<AdminEventVorschlag[]>("/api/admin/teams/event-vorschlaege"),
-  adminEventVorschlagEntscheiden: (id: number, annehmen: boolean, notiz?: string) =>
-    req<{ vorschlag: EventVorschlag; global: boolean }>(`/api/admin/teams/event-vorschlaege/${id}`, { method: "POST", body: JSON.stringify({ annehmen, notiz: notiz || null }) }),
+  adminEventVorschlagEntscheiden: (id: number, annehmen: boolean, notiz?: string, fedWeit = true) =>
+    req<{ vorschlag: EventVorschlag; global: boolean }>(`/api/admin/teams/event-vorschlaege/${id}`, { method: "POST", body: JSON.stringify({ annehmen, notiz: notiz || null, fed_weit: fedWeit }) }),
   teamEventVorschlagen: (slug: string, id: number) =>
     req<{ vorschlag: EventVorschlag }>(`/api/teams/${encodeURIComponent(slug)}/events/${id}/vorschlag`, { method: "POST" }),
   teamEventVorschlagZurueck: (slug: string, id: number) =>
@@ -2596,6 +2608,8 @@ export interface TeamEventKurz {
   promoted_by?: EventPromotedBy | null;
   /** Bild unten in der Kachel (10.11.2026): Eventbild, sonst Teambild (wenn das Event es zeigt), sonst null */
   banner_url?: string | null; banner_fokus?: string | null;
+  /** Federation: Event einer Partner-Instanz — eigener Link, Instanz als Abzeichen */
+  link?: string; heimat?: string;
   /** Event mehrerer Teams (16.11.2026): ausrichtendes + angenommene Teams, fuer die Zeile „Mit:“ in der Kachel */
   mit_teams?: { slug: string; name: string; logo_url: string | null; farbe: string | null }[];
 }
@@ -2665,6 +2679,7 @@ export interface TeamTafelMitZeilen extends TeamTafel { zeilen: TeamZeile[]; tea
 export interface TeamOeffentlich extends TeamAuftritt { id: number; mitglieder_anzahl: number; period: string; tafeln: TeamTafelMitZeilen[]; events?: TeamEvent[] }
 export type TeamEventTafel = Pick<TeamTafel, "kennzahl" | "sportart" | "accel_only" | "nur_brett" | "foil_band">;
 export interface TeamEventIn {
+  fed_weit?: boolean;   // neues globales Event federationsweit (Vorgabe ja)
   titel: string; beschreibung?: string | null; start: string; ende: string; zeitzone?: string | null;
   tafeln: TeamEventTafel[]; spot_ids: number[]; vorlage?: string | null; kunst_runden_tage?: number; kunst_abstimmen_tage?: number;
   ohne_dateien?: boolean; teambild_zeigen?: boolean; summen?: string[];

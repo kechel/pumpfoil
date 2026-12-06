@@ -125,6 +125,10 @@ html.theme-light .storebadge-light { display: inline-block; }
 .logo-light { display: none; }
 html.theme-light .logo-dark { display: none; }
 html.theme-light .logo-light { display: block; }
+/* Plattform-Kennung eines Partners mit heller Fassung (Federation, 03.12.2026): Bild je Modus, im Textfluss */
+.pk-hell { display: none; }
+html.theme-light .pk-hell { display: inline-block; }
+html.theme-light .pk-dunkel.pk-hat-hell { display: none; }
 
 /* App-Screenshots im Slider: dark/light-Variante je Theme (analog Logo). */
 .shot-dark { display: block; }

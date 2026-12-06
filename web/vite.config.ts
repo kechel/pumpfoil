@@ -80,7 +80,7 @@ export default defineConfig({
           // Router. Genau der Fall, den der Absatz darueber beschreibt.
           // /landing-vorschau zeigt die Seiten der Zusatz-Domains (foilers.org & Co.)
           // unter pumpfoil.org an, solange der Proxy dort noch umleitet.
-          /^\/api/, /^\/media/, /^\/demo/, /^\/promo/, /^\/landing-vorschau/, /-oauth(\?|$)/,
+          /^\/api/, /^\/fed\//, /^\/media/, /^\/demo/, /^\/promo/, /^\/landing-vorschau/, /-oauth(\?|$)/,
           // Strudel-Wirt der Media-Ansicht: braucht SEINE Server-CSP (mit unsafe-eval), nie die App-Shell.
           /^\/strudel-host/,
           /^\/sitemap\.xml$/, /^\/robots\.txt$/, /^\/\.well-known/,

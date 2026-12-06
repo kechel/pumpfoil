@@ -812,15 +812,21 @@ def sessions_grouped(
         if brief["max_speed_mps"] is not None:
             g["max_speed_mps"] = max(g["max_speed_mps"] or 0, brief["max_speed_mps"])
 
-    page = list(groups.values())[max(offset, 0): max(offset, 0) + min(max(limit, 1), 100)]
+    alle = list(groups.values())
+    try:  # Federation: Stufe-1-Sessions der Partner als eigene Tages-Gruppen
+        from ..federation.bestenlisten import feed_gruppen_dazu
+        alle = feed_gruppen_dazu(db, alle, sport, accel_only, name, spot, team, board, user)
+    except Exception:  # noqa: BLE001 — der Feed darf daran nie scheitern
+        log.exception("Federation: Partner-Sessions im Feed")
+    page = alle[max(offset, 0): max(offset, 0) + min(max(limit, 1), 100)]
     # Spot-Label finalisieren: ein Spot -> Name; mehrere -> mit „ · " verkettet; keiner -> None.
     for g in page:
         spots = g.pop("_spots", [])
         g["spot"] = spots[0] if len(spots) == 1 else (" · ".join(spots) if spots else None)
     # Social/Video nur für die tatsächlich ausgelieferten Sessions dieser Seite anheften.
-    flat = [s for g in page for s in g["sessions"]]
+    flat = [s for g in page for s in g["sessions"] if not s.get("heimat")]
     _attach_first_video(db, _attach_social(db, user, flat), request)
-    _attach_group_preview(db, page)
+    _attach_group_preview(db, [g for g in page if not g.get("heimat")])
     return page
 
 
@@ -1397,6 +1403,11 @@ def community_records(accel_only: bool = True, sport: str = "pumpfoil", foil_ban
                                 cache=cache, foil_band=foil_band) for m in METRICS + tuple(extra)}
            for p in zeitraeume}
     _sport_rekorde_dazu(db, out, sport, spot, _user.id, accel_only, foil_band)
+    try:  # Federation: hoehere Partner-Werte ersetzen den Eintrag
+        from ..federation.bestenlisten import rekorde_dazu as _fed_rekorde
+        _fed_rekorde(db, out, sport, accel_only, spot, foil_band)
+    except Exception:  # noqa: BLE001 — Partner-Daten duerfen die eigenen Rekorde nie kosten
+        logging.getLogger(__name__).exception("Federation: Rekorde der Partner nicht eingerechnet")
     mix_abzeichen(db, sport, [v for rek in out.values() if isinstance(rek, dict) for v in rek.values()])
     # Quellen klein unter den Kacheln (s. quellen): aus welchen Geraeten/Diensten die gezeigten Rekorde stammen.
     for p, rek in out.items():
@@ -1817,6 +1828,11 @@ def leaders(period: str = "all", accel_only: bool = True, sport: str = "pumpfoil
         # Bestenlisten mit bestem Einzellauf: die Sportart DIESER Session; Summen: alle gefahrenen.
         for name in listen:
             mix_abzeichen(db, sport, out[name] + ([me[name]] if me.get(name) else []) + freunde.get(name, []), nq)
+    try:  # Federation: Partner-Fahrer in die Top-10, Rang/Freunde darunter mit Partnern gerechnet
+        from ..federation.bestenlisten import ranglisten_dazu as _fed_ranglisten
+        _fed_ranglisten(db, out, period, accel_only, sport, foil_band, spot, flat=flat, ich_id=_user.id)
+    except Exception:  # noqa: BLE001
+        logging.getLogger(__name__).exception("Federation: Ranglisten der Partner nicht eingerechnet")
     out["quellen"] = quellen(db, user_ids=uids, viewer_id=_user.id, accel_only=accel_only, sport=sport,
                              cut=cut, spot=spot, foil_band=foil_band)
     for liste in list(out.values()) + [list(me.values())] + list(freunde.values()):    # Gleichstand-Schluessel nur intern
@@ -2138,6 +2154,11 @@ def spot_map(request: Request, accel_only: bool = True, sport: str = "all",
     # bei sechs Markern kleiner als das, was der Klick zeigte (Bönigen 7 gegen 13). Die Karte ist
     # ausdruecklich Uebersicht ueber alle Aufnahmen, nicht nach Sportart getrennt.
     out = _spot_eintraege(db, _user.id, accel_only, sport)
+    try:  # Federation: Spots der Partner dazu (nahe zusammengefuehrt)
+        from ..federation.bestenlisten import spots_zusammen
+        out, _ = spots_zusammen(db, out)
+    except Exception:  # noqa: BLE001 — die Karte darf daran nie scheitern
+        log.exception("Federation: Partner-Spots")
 
     # Anzahl der SICHTBAREN Spot-Beschreibungen je Spot mitgeben — daraus baut die Oberflaeche
     # den Filter „nur mit Beschreibung". Absichtlich hier und nicht als Extra-Abfrage je Marker:
@@ -2168,6 +2189,16 @@ def spot_active(_user: models.User = Depends(current_user), db: Session = Depend
     except Exception:   # noqa: BLE001 - die Karte darf daran nie scheitern
         log.exception("spot-active")
         raus = {"spots": [], "area": []}
+    try:  # Federation: gerade gruene Spots der Partner
+        from ..federation.bestenlisten import gruene_partner_spots
+        lage = [(i, a, b) for i, a, b in db.query(models.Spot.id, models.Spot.lat, models.Spot.lon)
+                .filter(models.Spot.lat.isnot(None), models.Spot.merged_into.is_(None))]
+        f_ids, f_lagen = gruene_partner_spots(db, lage)
+        if f_ids or f_lagen:
+            raus["spots"] = sorted(set(raus.get("spots") or []) | set(f_ids))
+            raus["fed_gruen"] = f_lagen
+    except Exception:   # noqa: BLE001
+        log.exception("spot-active federation")
     # Freunde, die gerade pumpen (Jan, 15.10.2026): ihr Spot wird gruen, auch unter der Schwelle
     # und auch mit „auf der Spot-Karte zeigen" aus — je Betrachter, nie im Cache.
     try:
@@ -2349,6 +2380,11 @@ def community_stats(
     # Sportart-Trennung ist, dass zwei sichtbare Zahlen fuer dasselbe Ding gleich sind.
     data = {"foilers": int(foilers or 0), "spots": _spot_anzahl(db),
             "sessions": int(row[0] or 0), "pumps": int(row[1] or 0)}
+    try:  # Federation: Zahlen ueber alle Partner, schon ab Stufe 1
+        from ..federation.bestenlisten import banner_dazu
+        banner_dazu(db, data)
+    except Exception:  # noqa: BLE001 — der Banner darf daran nie scheitern
+        db.rollback()
     with _stats_lock:
         _stats_cache = (now, data)
     return {**data, "pumping_now": _pumpt_gerade(db)}
@@ -2359,9 +2395,15 @@ def _pumpt_gerade(db: Session) -> int:
     hinterher; die Abfrage beruehrt nur die Geraete der letzten Stunde. Fehler -> 0 (Zusatz entfaellt)."""
     try:
         from .devices import gerade_aktiv
-        return gerade_aktiv(db)
+        n = gerade_aktiv(db)
     except Exception:   # die Statistikzeile darf daran nie scheitern
         return 0
+    try:  # Federation: Zaehler der Partner dazu
+        from ..federation.bestenlisten import live_partner
+        n += live_partner(db)
+    except Exception:  # noqa: BLE001
+        pass
+    return n
 
 
 # Low End je Foil (01.11.2026, Feedback eines Nutzers): unteres 10-%-Quantil der Lauf-Low-Ends (analysis/lowend.py),
@@ -3082,6 +3124,13 @@ def foiler_profil(user_id: int, user: models.User = Depends(current_user),
     from .sessions import compute_overall_stats
 
     from ..freunde import beziehung
+    try:  # Federation: Fahrer einer Partner-Instanz -> deren Foiler-Seite (live von der Heimat)
+        from ..federation.modelle import FedFremdNutzer as _FN
+        _n = db.query(_FN).filter_by(user_id=user_id).first()
+        if _n is not None:
+            return {"id": user_id, "fed_fid": _n.id, "name": _n.display_name, "zeigt": {}}
+    except Exception:  # noqa: BLE001
+        pass
     u, einst, sicht, freund = _foiler_sicht(db, user, user_id, als)
     # Vorschau „alle" auf der eigenen Seite: ohne die Rechte, die nur der Besitzer hat (Gewicht).
     vorschau_alle = u.id == user.id and als == "alle"
@@ -3226,7 +3275,9 @@ def foiler_profil(user_id: int, user: models.User = Depends(current_user),
     # Der Besitzer sieht seine eigene Seite mit denselben Filtern, damit „was sehen andere"
     # wirklich stimmt.
     sicht_s = (models.Session.deleted.isnot(True), models.Session.flagged.isnot(True),
-               models.Session.user_id == u.id, models.Session.is_pumpfoil.is_(True),
+               models.Session.user_id == u.id,
+               # Federation (02.12.2026): eigene Messung des Betreibers steht beim Fahrer mit (gekennzeichnet)
+               or_(models.Session.is_pumpfoil.is_(True), models.Session.data_quality == "betreiber"),
                models.Session.needs_classification.isnot(True),
                models.Session.status.notin_(("recording", "live")))
 
@@ -3937,6 +3988,11 @@ def _perf_tageswerte(db: Session, sport: str, kat: str, col) -> dict:
     for d, uid, v in q.all():
         if v is not None and float(v) > 0:
             aus.setdefault(d.isoformat(), {})[uid] = float(v)
+    try:   # Federation: Partner-Fahrer zaehlen im Feld mit (Stufe-1-Kennzahlen), Schluessel "fed:<p>:<id>"
+        from ..federation.bestenlisten import performance_dazu
+        performance_dazu(db, sport, kat, aus)
+    except Exception:
+        log.exception("performance federation")
     _PERF_CACHE[schluessel] = (time.time(), aus)
     return aus
 
@@ -3984,6 +4040,14 @@ def _saison_tabelle(db: Session, sport: str, ab: str, bis: str) -> dict:
         e = aus.setdefault(uid, {"punkte": 0, "platzpunkte": 0, "tage": 0, "kats": {}})
         e["punkte"] += 1                       # Mitmach-Punkt: einmal je Tag auf dem Wasser
         e["tage"] += 1
+    try:   # Federation: Mitmach-Tage der Partner-Fahrer
+        from ..federation.bestenlisten import performance_tage
+        for uid, tage in performance_tage(db, sport, ab, bis).items():
+            e = aus.setdefault(uid, {"punkte": 0, "platzpunkte": 0, "tage": 0, "kats": {}})
+            e["punkte"] += tage
+            e["tage"] += tage
+    except Exception:
+        log.exception("saison federation")
     _SAISON_CACHE[k] = (time.time(), aus)
     return aus
 
@@ -4033,26 +4097,41 @@ def _saison_rangliste(db: Session, tab: dict, uid: int) -> dict:
     ints = [u for u in aktiv if isinstance(u, int)]       # nur Konten dieses Servers haben eine Zeile in users
     info = {i: (n, av) for i, n, av in db.query(U.id, NAME, U.avatar_url).filter(U.id.in_(ints or [-1]))}
     laender = _laender(db, set(ints))
+    fids = freund_ids(db, uid) - {uid}
+    extra: dict = {}
+    try:  # Federation: Partner-Fahrer der Tabelle („fed:<partner>:<kennung>") mit Namen/Heimat
+        from ..federation.bestenlisten import saison_partner
+        extra = saison_partner(db, [u for u in aktiv if isinstance(u, str)])
+    except Exception:  # noqa: BLE001
+        logging.getLogger(__name__).exception("Federation: Partner der Saison-Rangliste nicht benannt")
+    for k, x in extra.items():
+        info[k] = (x["name"], x.get("avatar_url"))
+        laender[k] = x.get("land")
 
     gewertet = {u: e for u, e in aktiv.items() if e["tage"] >= SAISON_MIN_TAGE}
 
-    def zeile(u: int, nach_schnitt: bool = False) -> dict:
+    def zeile(u, nach_schnitt: bool = False) -> dict:
         e = aktiv[u]
         n, av = info.get(u, (None, None))
         if nach_schnitt:   # Rang nur fuer Gewertete; wer noch zu wenige Tage hat, steht ohne Rang da („noch X Tage")
             rang = 1 + sum(1 for x in gewertet.values() if _schnitt(x) > _schnitt(e)) if u in gewertet else None
         else:
             rang = 1 + sum(1 for x in aktiv.values() if x["punkte"] > e["punkte"])
-        return {"user_id": u, "name": n or "—", "avatar_url": av, "land": laender.get(u), "punkte": e["punkte"],
-                "platzpunkte": e["platzpunkte"], "tage": e["tage"], "kats": dict(e.get("kats") or {}),
-                "schnitt": _schnitt(e), "rank": rang}
+        z = {"user_id": u if isinstance(u, int) else None, "name": n or "—", "avatar_url": av, "land": laender.get(u),
+             "punkte": e["punkte"], "platzpunkte": e["platzpunkte"], "tage": e["tage"],
+             "kats": dict(e.get("kats") or {}), "schnitt": _schnitt(e), "rank": rang}
+        if u in extra:
+            z.update(heimat=extra[u].get("heimat"), fid=extra[u].get("fid"))
+        return z
+
+    def freund(u) -> bool:
+        return (u in fids) if isinstance(u, int) else (extra.get(u, {}).get("schatten") in fids)
 
     def liste(reihe: list, nach_schnitt: bool) -> dict:
-        top = [zeile(u, nach_schnitt) for u in reihe[:10]]
-        oben = {z["user_id"] for z in top}
-        ich = zeile(uid, nach_schnitt) if (uid in info and uid in aktiv and uid not in oben) else None
-        fids = freund_ids(db, uid) - {uid} - oben
-        freunde = [zeile(u, nach_schnitt) for u in reihe if u in fids][:FREUNDE_MAX]
+        top_k = reihe[:10]
+        top = [zeile(u, nach_schnitt) for u in top_k]
+        ich = zeile(uid, nach_schnitt) if (uid in info and uid in aktiv and uid not in top_k) else None
+        freunde = [zeile(u, nach_schnitt) for u in reihe if u not in top_k and u != uid and freund(u)][:FREUNDE_MAX]
         return {"top": top, "ich": ich, "freunde": freunde}
     name = lambda u: (info[u][0] or "").casefold()   # noqa: E731
     alle = sorted((u for u in aktiv if u in info), key=lambda u: (-aktiv[u]["punkte"], -aktiv[u]["platzpunkte"], name(u)))
@@ -4080,6 +4159,12 @@ def performance(
     tag = func.date(func.timezone("UTC", S.started_at))
     out: dict = {"sport": sport, "min_feld": PERF_MIN_FELD, "ab": PERF_AB.date().isoformat(), "kategorien": {},
                  "aktualisierung_min": _PERF_TTL_S // 60}
+    fed_vorl_ab = None
+    try:   # Federation: Tage, fuer die noch nicht jeder Partner seinen Stand gemeldet hat, sind vorlaeufig
+        from ..federation.bestenlisten import performance_vorlaeufig_ab
+        fed_vorl_ab = performance_vorlaeufig_ab(db)
+    except Exception:
+        log.exception("performance federation vorlaeufig")
     for kat, col in _perf_kategorien().items():
         alle = _perf_tageswerte(db, sport, kat, col)
         # Eigene Session je Tag mit dem besten Wert (zum Hinspringen). Ohne viewer-Ausnahme fiele ein verstecktes Konto
@@ -4109,7 +4194,7 @@ def performance(
             schlechter = sum(1 for x in werte.values() if x < mein)
             zeilen.append({"tag": k, "wert": round(mein, 3), "platz": platz, "feld": feld,
                            "perzentil": round(100.0 * schlechter / max(feld - 1, 1), 1), "session_id": sid})
-            if k >= heute:
+            if k >= heute or (fed_vorl_ab is not None and k >= fed_vorl_ab):
                 # Der laufende Tag (UTC) ist vorlaeufig: neue Uploads verschieben Platz und Feld noch, neu gerechnet alle
                 # _PERF_TTL_S (Jan 20.11.2026: „aktuellen Tag … alle 10 Minuten … gelb hinterlegen … Preliminary").
                 zeilen[-1]["vorlaeufig"] = True

@@ -26,7 +26,7 @@ export function EventHinweise({ art }: { art: "global" | "team" }) {
   }, [art]);
   const jetzt = Date.now();
   const zeigen = events.filter((e) => {
-    if (weg.includes(`${e.team.slug}-${e.id}`)) return false;
+    if (weg.includes(`${e.heimat ?? ""}${e.team.slug}-${e.id}`)) return false;
     if (e.status === "laeuft") return true;
     return art === "global" && e.status === "kommend" && new Date(e.start).getTime() - jetzt < BALD_MS;
   });
@@ -39,7 +39,7 @@ export function EventHinweise({ art }: { art: "global" | "team" }) {
   return (
     <div className="mb-4 space-y-2">
       {zeigen.map((e) => {
-        const k = `${e.team.slug}-${e.id}`;
+        const k = `${e.heimat ?? ""}${e.team.slug}-${e.id}`;
         const live = e.status === "laeuft";
         return (
           <div key={k} className="relative rounded-2xl border border-brand-500/40 bg-brand-500/10 py-2.5 pl-4 pr-10 text-sm">
@@ -47,7 +47,7 @@ export function EventHinweise({ art }: { art: "global" | "team" }) {
                 (Jan, 06.11.2026). */}
             {/* Globale Events fuehren in die Community › Teams & Events (Jan, 06.11.2026: „dann lernt man direkt wo das
                 immer steht"); Team-Events direkt aufs Event. */}
-            <Link to={art === "global" ? "/community?tab=teams" : `/teams/${e.team.slug}/events/${e.id}`} className="flex flex-wrap items-center gap-x-2 gap-y-1 hover:underline">
+            <Link to={art === "global" ? "/community?tab=teams" : e.link ?? `/teams/${e.team.slug}/events/${e.id}`} className="flex flex-wrap items-center gap-x-2 gap-y-1 hover:underline">
               <span className="min-w-0 flex-1">
                 <EventIcon className="mr-1.5 inline h-4 w-4 align-[-2px] text-brand-600 dark:text-brand-300" />
                 <span className="font-semibold text-brand-700 dark:text-brand-300">{e.titel}</span>
@@ -94,7 +94,7 @@ export function TeamEventsListe() {
         <h3 className="text-lg font-bold">{t("team.eventsMeineTeams")}</h3>
       </div>
       <div className="grid gap-2 sm:grid-cols-2">
-        {events.map((e) => <EventKurzKachel key={`${e.team.slug}-${e.id}`} e={e} />)}
+        {events.map((e) => <EventKurzKachel key={`${e.heimat ?? ""}${e.team.slug}-${e.id}`} e={e} />)}
       </div>
     </div>
   );

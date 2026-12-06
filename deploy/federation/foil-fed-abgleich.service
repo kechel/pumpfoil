@@ -1,0 +1,11 @@
+# Eigenes Aenderungs-Log nachziehen, Partner anstossen, bei allen Partnern abholen.
+[Unit]
+Description=Pumpfoil Federation: Abgleich mit den Partnern
+
+[Service]
+Type=oneshot
+User=foil
+WorkingDirectory=/srv/pumpfoil/server
+EnvironmentFile=/srv/pumpfoil/server/.env
+Environment=PYTHONPATH=/srv/pumpfoil/server
+ExecStart=/srv/pumpfoil/server/.venv/bin/python /srv/pumpfoil/scripts/federation/fed.py abgleich

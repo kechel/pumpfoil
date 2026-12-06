@@ -225,7 +225,7 @@ def aktive_freunde(db: Session, ich: int) -> list[dict]:
     from . import blocks
     aktiv -= blocks.ids_fuer(db, ich)
     if not aktiv:
-        return []
+        return _fed_aktive(db, ich)
     spots = {sp.id: sp for sp in db.query(models.Spot)
              .filter(models.Spot.merged_into.is_(None), models.Spot.lat.isnot(None),
                      models.Spot.lon.isnot(None)).all()}
@@ -237,4 +237,13 @@ def aktive_freunde(db: Session, ich: int) -> list[dict]:
         sid = _spot_fuer_freunde(db, u, spots)
         out.append({"user_id": uid, "name": u.display_name, "avatar_url": u.avatar_url,
                     "spot_id": sid, "spot": spots[sid].name if sid is not None else None})
-    return out
+    return out + _fed_aktive(db, ich)
+
+
+def _fed_aktive(db: Session, ich: int) -> list[dict]:
+    try:  # Federation: Freunde auf Partner-Instanzen, die gerade pumpen
+        from .federation.freunde_netz import aktive_dazu
+        return aktive_dazu(db, ich)
+    except Exception:   # noqa: BLE001
+        log.exception("Federation: aktive Fremd-Freunde")
+        return []

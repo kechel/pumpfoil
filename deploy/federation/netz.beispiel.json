@@ -1,0 +1,10 @@
+{
+  "_zweck": "Beispiel: zwei Knoten, Platzhalter-Adressen (192.0.2.x = Dokumentationsnetz). Eigene Kopie anlegen und an netz.py uebergeben.",
+  "knoten": [
+    {"name": "node1", "ssh": "admin@192.0.2.11", "ssh_port": 22, "host": "host-a", "intern": "http://192.0.2.11:8090", "relay": true},
+    {"name": "node2", "ssh": "admin@192.0.2.12", "ssh_port": 22, "host": "host-a", "intern": "http://192.0.2.12:8090", "relay": true}
+  ],
+  "standard_stufe": 2,
+  "stufen": {"node1>node2": 4, "node2>node1": 4},
+  "eigen": []
+}

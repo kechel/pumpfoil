@@ -1,0 +1,36 @@
+# Pumpfoil-Knoten (Federation-Probelauf). Ein Worker reicht fuer Testverkehr.
+#
+# Security-Review 2 (22.11.2026):
+#  R2-N1 — X-Forwarded-For nur vom eigenen Reverse-Proxy glauben. Vorher `--forwarded-allow-ips=*`: jeder Host im Netz
+#          konnte sich eine IP aussuchen (IP-Rate-Limits fuer Login und Uhren-Kopplung umgehbar, falsche IPs im Log).
+#          Die Adresse des Proxys steht als FED_PROXY_IP in server/.env (z. B. 192.0.2.10); ohne Eintrag
+#          gilt nur 127.0.0.1. Der Port bleibt auf 0.0.0.0, weil die Knoten einander intern (abruf_url) direkt erreichen
+#          — eine Firewall begrenzt ihn auf Proxy + Partner (node-setup.sh).
+#  R2-N3 — Sandbox wie foil-server auf dem Hauptserver (S-010): Dateisystem schreibgeschuetzt bis auf Daten und Medien.
+[Unit]
+Description=Pumpfoil-Knoten (Federation-Probelauf)
+After=network.target postgresql.service
+Requires=postgresql.service
+
+[Service]
+Type=simple
+User=foil
+WorkingDirectory=/srv/pumpfoil/server
+Environment=FED_PROXY_IP=127.0.0.1
+EnvironmentFile=/srv/pumpfoil/server/.env
+Environment=PYTHONPATH=/srv/pumpfoil/server
+ExecStart=/srv/pumpfoil/server/.venv/bin/uvicorn app.main:app --host 0.0.0.0 --port 8090 --workers 1 --proxy-headers --forwarded-allow-ips=${FED_PROXY_IP}
+Restart=on-failure
+RestartSec=3
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/srv/pumpfoil/data /srv/pumpfoil/media -/srv/pumpfoil/server/data -/srv/pumpfoil/.cache
+PrivateTmp=yes
+NoNewPrivileges=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+
+[Install]
+WantedBy=multi-user.target

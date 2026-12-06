@@ -1,7 +1,7 @@
 {
  "fassung_001": {
   "__init__.py": "517d107868ae2d3b",
-  "analysis/__init__.py": "a20a95a4a058ea37",
+  "analysis/__init__.py": "8f6803378b519210",
   "analysis/autofahrt.py": "815fc7e0a9d8360d",
   "analysis/brett_anwenden.py": "b84978514cb463b5",
   "analysis/brett_regeln.py": "ff59ea47ace03983",
@@ -70,7 +70,7 @@
   "data/sportarten.json:wakethief": "74d8aeb4bf9faee8",
   "data/sportarten.json:windsurf": "e8873f36d5cef6d2",
   "data/sportarten.json:wingfoil": "06f9a5fe22ff1a61",
-  "heatmap.py": "faebb0f39a160705",
+  "heatmap.py": "360751711ed2f042",
   "laufzeiten.py": "e754b2ad199278c5",
   "ml/features.py": "699d7037ea877cb9",
   "ml/pumps.py": "8cfe1d3bb08a3dba",
@@ -214,6 +214,16 @@
    ],
    "grund": "Sensor-Pausen (Uhr liefert volle Rate, pausiert den Sensor aber minutenlang): Zeitachse laesst die Pausen als Luecke stehen statt die Proben darueber zu dehnen; Beschleunigung je Lauf statt je Session (Lauf ab 80 % Messwerten). Behebt falsche Achsen; Aufnahmen ohne Pause bitgleich.",
    "grund_en": "Sensor pauses (watch delivers full rate but pauses the sensor for minutes): the time axis keeps the pauses as gaps instead of stretching samples across them; acceleration is used per run instead of per session (run needs 80 % coverage). Fixes wrong axes; recordings without pauses are bit-identical."
+  },
+  {
+   "am": "2026-12-06T17:45:30Z",
+   "neu": [],
+   "rueckwirkend_alle": [
+    "analysis/__init__.py",
+    "heatmap.py"
+   ],
+   "grund": "Uferlinie asynchron nachgeladen (nur automatischer Zuschnitt); Heatmap: Berechnung in eigene Funktion verschoben, unveraendert im Ergebnis, plus Federation-Haken fuer Partner-Fahrer mit Zustimmung (ohne Partner wirkungslos)",
+   "grund_en": "Water line loaded asynchronously (automatic trim only); heatmap: computation moved into its own function, same result, plus a federation hook for partner riders with consent (no effect without partners)"
   }
  ]
 }

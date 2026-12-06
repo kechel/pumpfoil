@@ -3,6 +3,9 @@
 // aenderbar. Zeiten gelten in der Zeitzone des Browsers; die wird mitgespeichert und auf der Teamseite so
 // angezeigt, damit „Samstag 0 Uhr" fuer alle derselbe Zeitpunkt bleibt.
 import { useEffect, useState } from "react";
+import { FedEventEinstellungen } from "../federation/FedEventTeilnahme";
+import { useGlobalVerwalter } from "../federation/globalVerwalter";
+import { FedGlobalHakenText, FedWeitNeu } from "../federation/FedGlobalEtikett";
 import { createPortal } from "react-dom";
 import { teamFarbStil } from "../lib/teamFarben";
 import { BannerBearbeiten } from "./TeamBanner";
@@ -19,7 +22,7 @@ const eingabe = "w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-
 const knopf = "rounded-xl border border-slate-700 px-3 py-1.5 text-sm text-slate-200 hover:bg-slate-800 disabled:opacity-50";
 const auswahl = "rounded-xl border border-slate-700 bg-slate-950 px-2 py-1 text-sm text-slate-100";
 
-type Entwurf = { promoted?: boolean; vorschlag?: EventVorschlag | null; global_event?: boolean; team_wertung_n?: number | null; id?: number; eingefroren?: boolean; banner_url?: string | null; banner_fokus?: string | null; ohne_dateien?: boolean; teambild_zeigen?: boolean; summen?: string[]; summen_sportart?: string; summen_accel_only?: boolean; titel: string; beschreibung: string; start: string; ende: string; tafeln: TeamEventTafel[]; spot_ids: number[]; vorlage: string | null; kunst_runden_tage?: number; kunst_abstimmen_tage?: number };
+type Entwurf = { fed_weit?: boolean; promoted?: boolean; vorschlag?: EventVorschlag | null; global_event?: boolean; team_wertung_n?: number | null; id?: number; eingefroren?: boolean; banner_url?: string | null; banner_fokus?: string | null; ohne_dateien?: boolean; teambild_zeigen?: boolean; summen?: string[]; summen_sportart?: string; summen_accel_only?: boolean; titel: string; beschreibung: string; start: string; ende: string; tafeln: TeamEventTafel[]; spot_ids: number[]; vorlage: string | null; kunst_runden_tage?: number; kunst_abstimmen_tage?: number };
 
 function leer(): Entwurf {
   const v = EVENT_VORLAGEN[0];
@@ -45,6 +48,7 @@ export default function TeamEventsVerwalten({ slug, farbe, sports, bands, alleSp
   const [popupFehler, setPopupFehler] = useState<string | null>(null);
   const [spotWahl, setSpotWahl] = useState("");
   const [istAdmin, setIstAdmin] = useState(false);
+  const globalVerwalter = useGlobalVerwalter();   // Leitung/Moderation des offiziellen Teams wie Admin
   useEffect(() => { api.getProfile().then((p) => setIstAdmin(!!p.is_admin)).catch(() => {}); }, []);
   const [beteiligt, setBeteiligt] = useState<NonNullable<TeamEvent["teams_beteiligt"]>>([]);
   const [einladen, setEinladen] = useState("");
@@ -72,6 +76,7 @@ export default function TeamEventsVerwalten({ slug, farbe, sports, bands, alleSp
       teambild_zeigen: e.teambild_zeigen !== false, summen: e.summen ?? [],
       summen_sportart: e.summen_sportart ?? "pumpfoil", summen_accel_only: !!e.summen_accel_only,
       global_event: (offiziell || !!e.promoted) && !!e.global_event, team_wertung_n: e.team_wertung_n ?? null,
+      ...(!e.id ? { fed_weit: e.fed_weit !== false } : {}),   // neues globales Event federationsweit?
       ...(e.vorlage === KUNST_VORLAGE ? { kunst_runden_tage: e.kunst_runden_tage ?? 7, kunst_abstimmen_tage: e.kunst_abstimmen_tage ?? 2 } : {}),
     };
     setPopupFehler(null);
@@ -131,7 +136,7 @@ export default function TeamEventsVerwalten({ slug, farbe, sports, bands, alleSp
             <div className="mb-3 rounded-xl border border-brand-500/30 bg-brand-500/10 p-3">
               <label className="flex cursor-pointer items-start gap-2 text-sm text-slate-200">
                 <input type="checkbox" className="mt-1" checked={!!e.global_event} onChange={(x) => setE({ ...e, global_event: x.target.checked })} />
-                <span className="font-semibold">{t("team.event.globalHaken")}</span>
+                <span className="font-semibold"><FedGlobalHakenText /></span>
               </label>
               {e.global_event && (
                 <label className="mt-2 flex flex-wrap items-center gap-2 text-sm text-slate-300">{t("team.event.wertung")}:
@@ -141,12 +146,18 @@ export default function TeamEventsVerwalten({ slug, farbe, sports, bands, alleSp
                   </select>
                 </label>
               )}
+              {/* Federation: neu -> Haken federationsweit (Vorgabe an); gespeichert -> Abschnitt mit Einstellungen */}
+              {e.global_event && !e.id && <FedWeitNeu an={e.fed_weit !== false} setAn={(v) => setE({ ...e, fed_weit: v })} />}
+              {/* Federation: Abschnitt „Federationsweit" — nur fuer gespeicherte Events, nur Admins */}
+              {e.global_event && e.id && <div className="mt-3"><FedEventEinstellungen eventId={e.id} /></div>}
             </div>
           )}
           {/* Als globales Event vorschlagen (16.11.2026): Admin prueft; angenommen = global, bleibt beim Team. */}
           {e.id && !offiziell && !e.eingefroren && (e.promoted ? (
-            <p className="mb-3 rounded-xl border border-brand-500/30 bg-brand-500/10 p-3 text-sm text-slate-200">{t("team.event.vorschlag.angenommen")}
-              {e.vorschlag?.notiz && <span className="mt-1 block text-slate-400">„{e.vorschlag.notiz}“</span>}</p>
+            <div className="mb-3 rounded-xl border border-brand-500/30 bg-brand-500/10 p-3 text-sm text-slate-200">{t("team.event.vorschlag.angenommen")}
+              {e.vorschlag?.notiz && <span className="mt-1 block text-slate-400">„{e.vorschlag.notiz}“</span>}
+              {/* Federation (27.11.2026): auch angenommene Vorschlaege federationsweit schalten (Admins) */}
+              {istAdmin && <div className="mt-3"><FedEventEinstellungen eventId={e.id} /></div>}</div>
           ) : (
             <div className="mb-3 rounded-xl border border-slate-700 p-3">
               <p className="mb-1 text-sm font-semibold text-slate-200">{t("team.event.vorschlag.titel")}</p>
@@ -166,7 +177,7 @@ export default function TeamEventsVerwalten({ slug, farbe, sports, bands, alleSp
               </>)}
             </div>
           ))}
-          {e.promoted && !istAdmin && <p className="mb-3 text-sm text-slate-400">{t("team.event.vorschlag.gesperrt")}</p>}
+          {e.promoted && !(istAdmin || globalVerwalter) && <p className="mb-3 text-sm text-slate-400">{t("team.event.vorschlag.gesperrt")}</p>}
           {/* Mit anderen Teams austragen (16.11.2026): einladen, das andere Team nimmt an; erst gespeicherte Events. */}
           {e.id && !e.global_event && (
             <div className="mb-3 rounded-xl border border-slate-700 p-3">
@@ -192,7 +203,7 @@ export default function TeamEventsVerwalten({ slug, farbe, sports, bands, alleSp
               ))}
             </div>
           )}
-          <fieldset disabled={!!e.promoted && !istAdmin} className="m-0 min-w-0 border-0 p-0 disabled:opacity-60">
+          <fieldset disabled={!!e.promoted && !(istAdmin || globalVerwalter)} className="m-0 min-w-0 border-0 p-0 disabled:opacity-60">
           <label className="mb-1 block text-sm text-slate-300">{t("team.event.titel")}</label>
           <input value={e.titel} maxLength={80} onChange={(x) => setE({ ...e, titel: x.target.value })} className={`${eingabe} mb-3`} />
           <div className="mb-3 grid gap-3 sm:grid-cols-2">
@@ -207,7 +218,7 @@ export default function TeamEventsVerwalten({ slug, farbe, sports, bands, alleSp
           <label className="mb-1 block text-sm text-slate-300">{t("team.beschreibung")}</label>
           <textarea value={e.beschreibung} maxLength={1000} rows={2} onChange={(x) => setE({ ...e, beschreibung: x.target.value })} className={`${eingabe} mb-3`} />
 
-          <fieldset disabled={!!e.promoted && !istAdmin} className="m-0 min-w-0 border-0 p-0 disabled:opacity-60">
+          <fieldset disabled={!!e.promoted && !(istAdmin || globalVerwalter)} className="m-0 min-w-0 border-0 p-0 disabled:opacity-60">
           {e.vorlage === KUNST_VORLAGE ? (
             // GPS-Kunst (18.11.2026): statt Bestenlisten Runden + Abstimmung (app/kunst.py).
             <div className="mb-3 rounded-xl border border-brand-500/30 bg-brand-500/10 p-3 text-sm text-slate-200">
@@ -298,7 +309,7 @@ export default function TeamEventsVerwalten({ slug, farbe, sports, bands, alleSp
           </>)}
           {!e.eingefroren && (
             <label className="mb-3 flex cursor-pointer items-start gap-2 text-sm text-slate-300">
-              <input type="checkbox" className="mt-1" disabled={!!e.promoted && !istAdmin} checked={!!e.ohne_dateien} onChange={(x) => setE({ ...e, ohne_dateien: x.target.checked })} />
+              <input type="checkbox" className="mt-1" disabled={!!e.promoted && !(istAdmin || globalVerwalter)} checked={!!e.ohne_dateien} onChange={(x) => setE({ ...e, ohne_dateien: x.target.checked })} />
               <span>{t("team.event.ohneDateien")}</span>
             </label>
           )}
@@ -311,7 +322,7 @@ export default function TeamEventsVerwalten({ slug, farbe, sports, bands, alleSp
             )}
             <button className={knopf} onClick={() => schliessen()}>{t("common.cancel")}</button>
             {/* Eingefrorene Events nicht loeschbar (Jan, 09.11.2026), der Server lehnt es auch ab. */}
-            {e.id && !e.eingefroren && !(e.promoted && !istAdmin) && (
+            {e.id && !e.eingefroren && !(e.promoted && !(istAdmin || globalVerwalter)) && (
               <button className={`${knopf} ml-auto inline-flex items-center gap-1.5 text-red-700 dark:text-red-300`} onClick={() => {
                 if (!e.id || !window.confirm(t("team.event.loeschenFrage", { titel: e.titel }))) return;
                 api.teamEventLoeschen(slug, e.id).then(() => { schliessen(); laden(); })

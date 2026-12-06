@@ -352,6 +352,7 @@ def device_config(
     memtot: int | None = Query(None, ge=0),   # Systemspeicher der Uhr in KB (Modell-Konstante)
     sp: int | None = Query(None),   # 1 = die Uhr kann eine Sportart waehlen -> Liste mitliefern
     minimal: int | None = Query(None, alias="min"),   # 1 = Garmin-Minimal-Recorder (96 KB), s. MINIMAL_KEYS
+    fb: int | None = Query(None),   # 1 = die Uhr kann Ersatz-Server (nur Federation-Fork: federation/ausweich.config_feld)
 ) -> dict:
     """Konfiguration für die Uhr-App (per Device-Token). Liefert die auf der Website
     konfigurierten Ansichten + die Farb-Option. Die Uhr lädt das beim App-Start und
@@ -704,6 +705,15 @@ def device_config(
         cfg["uploadBatch"] = ZEPP_UPLOAD_SAMMEL
     if minimal == 1:
         return {k: cfg[k] for k in MINIMAL_KEYS if k in cfg}
+    # Ersatz-Server (Federation, 01.12.2026): NUR fuer Uhren, die mit `fb=1` fragen — aeltere Apps bekommen nichts Neues.
+    if fb == 1:
+        try:
+            from ..federation import ausweich as _ausweich
+            f = _ausweich.config_feld(db, device)
+            if f:
+                cfg["fb"] = f
+        except Exception:  # noqa: BLE001 — die Konfiguration der Uhr darf daran nie scheitern
+            logging.getLogger(__name__).exception("Ersatz-Server fuer die Uhr nicht ermittelt")
     return cfg
 
 

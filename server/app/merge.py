@@ -87,6 +87,8 @@ def can_merge(sessions: list[models.Session]) -> tuple[bool, str]:
     for s in sessions:
         if s.deleted or s.merged_into is not None:
             return False, "A session is deleted or already merged"
+        if getattr(s, "data_quality", None) == "betreiber":   # eigene Messung des Betreibers (REST): keine Rohdaten
+            return False, "Operator measurement without raw data"
         r = s.result
         if not (r and (r.num_runs or 0) > 0):
             return False, "A session has no detected runs"

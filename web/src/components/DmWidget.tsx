@@ -8,6 +8,9 @@ import { BellIcon, CameraIcon, ChatBubbleIcon, CheckIcon, CloseIcon, DoubleCheck
 import { FotoStapel } from "./FotoStapel";
 import { Chat } from "./Chat";
 import { useT } from "../i18n";
+import { fedPost } from "../federation/fed";   // Partner-Fahrer in der Personensuche
+import { getToken } from "../lib/api";
+import { useFt } from "../federation/i18n";
 
 // Zentrales Chat-Overlay (rechts unten, feste Position). Zwei Tabs:
 //   „Meine"      – eigene DMs + Spot-Chats (Personensuche startet DMs)
@@ -47,6 +50,10 @@ export function DmWidget() {
   const [active, setActive] = useState<Active | null>(null);
   const [q, setQ] = useState("");
   const [results, setResults] = useState<DmUser[]>([]);
+  // Federation (03.12.2026): Fahrer anderer Server ohne Schatten-Konto hier — Klick legt es an und oeffnet die DM
+  const [fedResults, setFedResults] = useState<{ fid: number; display_name: string; avatar_url: string | null }[]>([]);
+  const [fedOhneJa, setFedOhneJa] = useState(false);   // ohne „Ja … weltweite Ranglisten": Hinweis statt stummer Leere
+  const ft = useFt();
   // Verschiebbares Popup (nur Desktop; Nutzer-Feedback: verdeckt sonst Statistiken). Position NUR im
   // Speicher (kein localStorage) — Reload = zurück auf die Ausgangsposition (Rettungsanker,
   // falls man sich verschoben hat). Clamp hält die Titelzeile IMMER im Viewport (Fenster ist
@@ -177,8 +184,17 @@ export function DmWidget() {
   // Globale Suche (unabhängig vom Tab): findet Personen (→ DM) UND Spots. Personensuche
   // nur Anzeigename, leicht entprellt; Spots werden clientseitig gefiltert (spotsShown).
   useEffect(() => {
-    if (!q.trim()) { setResults([]); return; }
-    const id = setTimeout(() => api.chatSearchUsers(q.trim()).then(setResults).catch(() => {}), 250);
+    if (!q.trim()) { setResults([]); setFedResults([]); setFedOhneJa(false); return; }
+    const id = setTimeout(() => {
+      api.chatSearchUsers(q.trim()).then(setResults).catch(() => {});
+      const tok = getToken();
+      fetch(`/api/fed/personen?q=${encodeURIComponent(q.trim())}`, { headers: tok ? { Authorization: `Bearer ${tok}` } : {} })
+        .then(async (r) => {
+          setFedOhneJa(r.headers.get("Fed-Hinweis") === "ohne_ja");
+          const j = r.ok ? await r.json() : [];
+          setFedResults(Array.isArray(j) ? j : []);
+        }).catch(() => { setFedResults([]); setFedOhneJa(false); });
+    }, 250);
     return () => clearTimeout(id);
   }, [q]);
 
@@ -328,6 +344,14 @@ export function DmWidget() {
   // Blockierte DM-Chats gar nicht in „Meine" listen (nur unten in der Blockiert-Liste).
   const visibleRooms = rooms.filter((r) => !(r.kind === "dm" && r.other && blocked.has(r.other.id)));
 
+  const openFedDm = (fid: number) =>
+    fedPost<{ user_id: number }>("/api/fed/dm-ziel", { fid }).then((r) => openDm(r.user_id)).catch(() => {});
+  const fedRow = (u: { fid: number; display_name: string; avatar_url: string | null }) => (
+    <button key={`f${u.fid}`} onClick={() => openFedDm(u.fid)} className="flex w-full items-center gap-2 px-3 py-1.5 text-left hover:bg-slate-800">
+      <Avatar name={u.display_name} url={u.avatar_url} link={false} size={28} />
+      <span className="truncate text-sm text-slate-100">{u.display_name}</span>
+    </button>
+  );
   const userRow = (u: DmUser) => (
     <button key={`u${u.id}`} onClick={() => openDm(u.id)} className="flex w-full items-center gap-2 px-3 py-1.5 text-left hover:bg-slate-800">
       <Avatar name={u.display_name} url={u.avatar_url} userId={u.id} link={false} size={28} />
@@ -428,11 +452,17 @@ export function DmWidget() {
                 {q.trim() ? (
                   // Globale Suche: Personen + Spots kombiniert, egal welcher Tab aktiv ist.
                   <>
-                    {results.length > 0 && (
+                    {(results.length > 0 || fedResults.length > 0) && (
                       <div className="border-b border-slate-800 pb-1">
                         <p className="px-3 py-1 text-[10px] uppercase tracking-wide text-slate-500">{t("dm.searchResults")}</p>
                         {results.map(userRow)}
+                        {fedResults.map(fedRow)}
                       </div>
+                    )}
+                    {fedOhneJa && (
+                      <p className="px-3 py-2 text-sm text-slate-400">
+                        {ft("dm.youFindRidersOnOther")}
+                      </p>
                     )}
                     {spotsShown.length > 0 && (
                       <div className="pb-1">
@@ -440,7 +470,7 @@ export function DmWidget() {
                         {spotsShown.map(spotRow)}
                       </div>
                     )}
-                    {results.length === 0 && spotsShown.length === 0 && <p className="p-6 text-center text-sm text-slate-400">{t("dm.noResults")}</p>}
+                    {results.length === 0 && fedResults.length === 0 && spotsShown.length === 0 && <p className="p-6 text-center text-sm text-slate-400">{t("dm.noResults")}</p>}
                   </>
                 ) : tab === "mine" ? (
                   <>

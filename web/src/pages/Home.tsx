@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { Heimat } from "../federation/Heimat";
 import { KalenderAbo } from "../components/KalenderAbo";
 import { fmtDate } from "../lib/time";
 import { Link, useSearchParams } from "react-router-dom";
@@ -265,7 +266,7 @@ export function RecordGrid({ rec, showSpot, sport, nurSport, nurBelegt }: { rec?
       {items.map((it) => {
         const r = rec?.[it.key];
         // Der Carve-Rekord hängt an keiner Session (session_id ist null) — für ihn reicht ein Wert.
-        const has = !!(r && r.value && (r.session_id || it.key === "carves180"));
+        const has = !!(r && r.value && (r.session_id || (r as any).extern_url || it.key === "carves180"));
         const inner = (
           <Card className="relative isolate h-full overflow-hidden p-3">
             {/* Streckenverlauf auf JEDER Kachel (Jan, 02.11.2026: der Versuch „nur die erste" ist zurueckgenommen). */}
@@ -282,7 +283,7 @@ export function RecordGrid({ rec, showSpot, sport, nurSport, nurBelegt }: { rec?
                 {r!.name && (
                   <span className="inline-flex items-center gap-1 align-middle">
                     <Avatar name={r!.name} url={r!.avatar_url} userId={r!.user_id} size={20} />
-                    <span className="pf-name text-brand-600 dark:text-brand-300">{r!.name}</span>
+                    <span className="pf-name text-brand-600 dark:text-brand-300">{r!.name}<Heimat h={(r as any).heimat} />{(r as any).anbieter && <span className="text-slate-400"> · über {(r as any).anbieter}</span>}</span>
                     <SportAbzeichen sportarten={r!.sportarten} klein />
                   </span>
                 )}
@@ -297,6 +298,10 @@ export function RecordGrid({ rec, showSpot, sport, nurSport, nurBelegt }: { rec?
             )}
           </Card>
         );
+        // Federation: Rekord einer Partner-Instanz -> Link zur Session dort
+        if (has && !r!.session_id && (r as any).extern_url) {
+          return <a key={it.key} href={(r as any).extern_url} className="block transition-colors hover:opacity-90">{inner}</a>;
+        }
         return has && r!.session_id ? (
           <Link
             key={it.key}
@@ -346,20 +351,22 @@ function LeaderList({ rows, field, unit, fmt, me, freunde, sprint }: { rows: Lea
   const zeile = (r: LeaderRow, platz: number, ich = false) => {
     const inhalt = (
       <>
-        <span className="pf-name min-w-0 flex-1 truncate text-sm text-slate-200">{r.name}</span>
+        <span className="pf-name min-w-0 flex-1 truncate text-sm text-slate-200">{r.name}<Heimat h={(r as any).heimat} />{(r as any).anbieter && <span className="text-slate-400"> · über {(r as any).anbieter}</span>}</span>
         <SportAbzeichen sportarten={r.sportarten} klein />
         <span className="shrink-0 text-sm font-semibold tabular-nums text-slate-100">{fmt ? fmt(r[field] as number) : r[field] as number}</span>
         <span className="shrink-0 text-[10px] uppercase text-slate-400">{typeof unit === "function" ? unit(r[field] as number) : unit}</span>
       </>
     );
     return (
-      <div key={ich ? "ich" : `${r.user_id ?? r.name}`} className={`flex items-center gap-2 rounded-lg bg-slate-900 px-2.5 py-1.5 ${ich ? "ring-1 ring-cyan-400/60" : ""}`}>
+      <div key={ich ? "ich" : `${platz}-${r.user_id ?? r.name}`} className={`flex items-center gap-2 rounded-lg bg-slate-900 px-2.5 py-1.5 ${ich ? "ring-1 ring-cyan-400/60" : ""}`}>
         <span className="min-w-4 shrink-0 text-center text-xs font-bold tabular-nums text-slate-400">{platz}</span>
         <Avatar name={r.name} url={r.avatar_url} userId={r.user_id} size={30} />
         <Flagge land={r.land} />
         {/* Einzellauf-Listen fuehren direkt zur Session (Jan, 01.11.2026). Das Profilbild bleibt eigener Link aufs
             Profil, deshalb ist nur der Rest der Zeile der Link (kein <a> im <a>). */}
-        {r.session_id
+        {(r as any).extern_url   /* Federation: Partner-Fahrer -> Link auf die Heimat */
+          ? <a href={(r as any).extern_url} className="flex min-w-0 flex-1 items-center gap-2 hover:underline">{inhalt}</a>
+          : r.session_id
           ? <Link to={`/sessions/${r.session_id}${sprint ? `?sprint=${sprint}` : ""}`} className="flex min-w-0 flex-1 items-center gap-2 hover:underline">{inhalt}</Link>
           : <div className="flex min-w-0 flex-1 items-center gap-2">{inhalt}</div>}
       </div>
@@ -1031,7 +1038,7 @@ function TeamsSection() {
       {events && events.length === 0 && <p className="text-sm text-slate-400">{t("team.event.keineGlobalen")}</p>}
       {!!events?.length && (
         <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
-          {events.map((e) => <EventKurzKachel key={`${e.team.slug}-${e.id}`} e={e} />)}
+          {events.map((e) => <EventKurzKachel key={`${e.heimat ?? ""}${e.team.slug}-${e.id}`} e={e} />)}
         </div>
       )}
       {/* Die Wege weiter als Knoepfe unter dem jeweiligen Abschnitt (Jan, 02.11.2026), nicht mehr als Links im Kopf. */}
@@ -1048,7 +1055,7 @@ function TeamsSection() {
             <h3 className="text-lg font-bold">{t("team.eventsMeineTeams")}</h3>
           </div>
           <div className="grid gap-2 sm:grid-cols-2">
-            {meine.map((e) => <EventKurzKachel key={`${e.team.slug}-${e.id}`} e={e} />)}
+            {meine.map((e) => <EventKurzKachel key={`${e.heimat ?? ""}${e.team.slug}-${e.id}`} e={e} />)}
           </div>
         </>
       )}

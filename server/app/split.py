@@ -143,6 +143,8 @@ def kann_teilen(s: models.Session, t_ms, merged_count: int = 0) -> tuple[bool, s
     """`t_ms` = eine Trennstelle oder eine Liste davon (Session-ms)."""
     if s.deleted:
         return False, "Session ist geloescht"
+    if getattr(s, "data_quality", None) == "betreiber":   # eigene Messung des Betreibers (REST): keine Rohdaten zum Teilen
+        return False, "Eigene Messung des Betreibers ohne Rohdaten"
     if (s.status or "") != "analyzed":
         return False, "Session ist noch nicht fertig hochgeladen/ausgewertet"
     if merged_count:

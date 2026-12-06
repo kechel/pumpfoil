@@ -10,7 +10,7 @@ import { geraeteText } from "../lib/deviceLabel";
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import L from "leaflet";
 import { basiskarten, kartenTexte } from "../lib/mapTiles";
-import { api, BoardAttitude as Lage, SessionSummary, SessionSocial as SocialData, SessionVideo } from "../lib/api";
+import { api, BoardAttitude as Lage, SessionSummary, SessionSocial as SocialData } from "../lib/api";
 import { fmtDate, fmtTime } from "../lib/time";
 import { laufUhrzeitMs, pauseVersatzMs, wanduhrMs } from "../lib/clock";
 import { Card, Stat, Spinner, ErrorBox, Avatar, InfoDialog, InfoKnopf, SELECT_SCHRUMPFT } from "../components/ui";
@@ -32,14 +32,19 @@ import BoardAttitude from "../components/BoardAttitude";
 import { carveColor } from "../lib/turns";
 import { setPumpUnit, usePumpFmt } from "../lib/pumpRate";
 import type { CarveData } from "../lib/api";
-import { useCompare, toggleCompare, refKey, setCompare } from "../lib/compare";
-import { setLastSession, getLastSessionsSearch, getLastSessionsFilter } from "../lib/lastSession";
+import { useCompare, toggleCompare, refKey, setCompare, type CompareRef } from "../lib/compare";
+import { sessionQuelle, type SessionQuelle } from "../lib/sessionQuelle";
+import { Heimat } from "../federation/Heimat";
+import { setLastSession, getLastSessionsSearch } from "../lib/lastSession";
 import { abschnitt } from "../lib/kurve";
 import { useT } from "../i18n";
 import { TransferPicker } from "../components/TransferPicker";
 import { CompareHrStrips } from "../components/CompareHrStrips";
 import { TanzAbschnitte } from "../components/TanzAbschnitte";
 import { ZeitSkizze } from "../components/ZeitSkizze";
+import { ErsatzbildAllein, ErsatzbildUeberKarte, useErsatzbild } from "../federation/FedErsatzbild";
+import { useNennung, useNennungText } from "../federation/FedNennung";
+import { PlattformIcon, PlattformZeile } from "../federation/Plattform";
 
 // Wake thief: Farbe der Wellenstuecke auf der Karte und im Kasten (20.10.2026).
 const WELLE_FARBE = "#e879f9";
@@ -74,6 +79,7 @@ function kmh(mps: number | null | undefined) {
 import { ladeSessionView, merkeSessionView, type ColorMode } from "../lib/sessionViewPrefs";
 import { maxVon, minMax } from "../lib/minmax";
 import { kennzahl } from "../lib/teamKennzahlen";
+import { useFt } from "../federation/i18n";
 
 // YouTube-Video-ID aus einer URL ziehen (watch?v=, youtu.be/, shorts/, embed/).
 function ytId(url: string | null | undefined): string {
@@ -134,7 +140,7 @@ function WerHatGeliked({ sessionId, anzahl }: { sessionId: number; anzahl: numbe
 /** Kommentare unter einer Session (Jan, 02.11.2026; Regeln in server/app/kommentare.py): alle Angemeldeten duerfen
  * kommentieren, der Inhaber kann es im Profil abschalten und fremde Kommentare loeschen. Unter 13 (social_allowed)
  * gar nicht. Abgeschaltet sieht nur der Inhaber einen Hinweis, wo er es wieder einschaltet. */
-function SessionKommentare({ session, owned }: { session: SessionSummary; owned: boolean }) {
+function SessionKommentare({ session, owned, quelle }: { session: SessionSummary; owned: boolean; quelle: SessionQuelle }) {
   const t = useT();
   const [sozial, setSozial] = useState<boolean | null>(null);
   useEffect(() => { api.getProfile().then((p) => setSozial(p.social_allowed !== false)).catch(() => setSozial(false)); }, []);
@@ -164,17 +170,17 @@ function SessionKommentare({ session, owned }: { session: SessionSummary; owned:
       <h3 className="mb-3 flex items-center gap-2 font-semibold">
         <ChatBubbleIcon className="h-5 w-5 text-brand-400" /> {t("comments.title")}
       </h3>
-      <Chat scope={`session:${session.id}`} kommentare inhaber={owned} />
+      {/* Partner-Session: Kommentare netzweit synchronisiert, lokal im Raum fed:<uuid> (sozial_netz.py) */}
+      <Chat scope={quelle.kommentarRaum(session)} kommentare inhaber={owned} />
     </Card>
   );
 }
 
-function SocialBar({ sessionId, owned, isPublic = false, publicPhotos = [], publicVideos = [], ownerName, ownerAvatar, analysis, selectedRun = null, kommentare = null }: {
+function SocialBar({ quelle, session, sessionId, owned, isPublic = false, ownerName, ownerAvatar, analysis, selectedRun = null, kommentare = null }: {
+  quelle: SessionQuelle; session: SessionSummary;
   sessionId: number; owned: boolean; isPublic?: boolean;
   /** Anzahl der Kommentare; null = abgeschaltet bzw. nicht anzeigen */
   kommentare?: number | null;
-  publicPhotos?: { id: number; url: string; thumb_url?: string | null }[];
-  publicVideos?: SessionVideo[];
   ownerName: string | null; ownerAvatar: string | null;
   analysis: any;
   selectedRun?: number | null;   // gerade ausgewählter Lauf -> im Teilen-Dialog vorausgewählt
@@ -249,14 +255,9 @@ function SocialBar({ sessionId, owned, isPublic = false, publicPhotos = [], publ
   };
 
   useEffect(() => {
-    // Öffentlicher Link: keine authentifizierte sessionSocial-Abfrage — nur die Medien read-only.
-    if (isPublic) {
-      setS({ photos: publicPhotos, videos: publicVideos, liked: false, like_count: 0, fake_count: 0,
-             my_fake: false, inappropriate_count: 0, my_inappropriate: false });
-      return;
-    }
-    api.sessionSocial(sessionId).then(setS).catch(() => {});
-  }, [sessionId, isPublic]);   // eslint-disable-line react-hooks/exhaustive-deps
+    // Öffentlicher Link: keine authentifizierte Abfrage — nur die Medien read-only (die Quelle weiss das).
+    quelle.sozial(session).then(setS).catch(() => {});
+  }, [quelle]);   // eslint-disable-line react-hooks/exhaustive-deps
   if (!s) return null;
 
   const videos = s.videos ?? [];
@@ -279,7 +280,7 @@ function SocialBar({ sessionId, owned, isPublic = false, publicPhotos = [], publ
   };
 
   const like = () =>
-    api.toggleLike(sessionId).then((r) => setS((p) => (p ? { ...p, liked: r.liked, like_count: r.like_count } : p))).catch(() => {});
+    quelle.like().then((r) => setS((p) => (p ? { ...p, liked: r.liked, like_count: r.like_count } : p))).catch(() => {});
   const onPick = (e: React.ChangeEvent<HTMLInputElement>) => {
     const f = e.target.files?.[0];
     if (!f) return;
@@ -538,7 +539,7 @@ function SocialBar({ sessionId, owned, isPublic = false, publicPhotos = [], publ
           photos={s.photos.map((ph) => ({ url: ph.url, session_id: sessionId, name: ownerName, avatar_url: ownerAvatar }))}
           index={lb}
           onClose={() => setLb(null)}
-          readOnly={isPublic}
+          readOnly={quelle.art !== "lokal"}
         />
       )}
     </div>
@@ -551,14 +552,24 @@ const GLIDES_KURZ = 10;
 export default function SessionDetail() {
   const t = useT();
   const pf = usePumpFmt();   // Pump-Kadenz-Einheit (Hz | /min) aus dem Profil
-  const { id, token } = useParams();
-  const isPublic = !!token;   // Route /s/:token → öffentliche read-only Ansicht ohne Login
+  const { id, token, uuid } = useParams();
+  // Woher die Daten kommen (lib/sessionQuelle.ts): lokal, Teilen-Link (/s/:token) oder Partner-Session
+  // (/federation/session/:uuid) — dieselbe Seite fuer alle drei (Jan 02.12.2026).
+  const quelle = useMemo(() => sessionQuelle({ id, token, uuid }), [id, token, uuid]);
+  const isPublic = quelle.art === "teilen";   // Route /s/:token → öffentliche read-only Ansicht ohne Login
   const nav = useNavigate();
+  // Federation: negative ID = Session einer Partner-Instanz aus dem Feed -> Federation-Detailseite
+  useEffect(() => {
+    if (!id || Number(id) >= 0) return;
+    fetch(`/api/fed/session-id/${-Number(id)}`, { headers: { Authorization: `Bearer ${localStorage.getItem("foil_jwt") ?? ""}` } })
+      .then((r) => r.ok ? r.json() : null).then((j) => { if (j?.uuid) nav(`/federation/session/${j.uuid}`, { replace: true }); })
+      .catch(() => {});
+  }, [id, nav]);
   const [unmerging, setUnmerging] = useState(false);
   const [searchParams] = useSearchParams();
   const [session, setSession] = useState<SessionSummary | null>(null);
   // Fuer welche Session die Karte schon eingepasst wurde (s. Karten-Effekt).
-  const gefittetFuer = useRef<number | null>(null);
+  const gefittetFuer = useRef<number | string | null>(null);
   // Nach dem SPEICHERN: eigenen State setzen UND die gecachten Listen nachziehen. Ohne das
   // zeigte die Session-Liste Foil, Stab/Mast und Beschriftung bis zum naechsten echten Reload
   // alt an (Feedback Jan, 27.08.) — sie liest beim Zurueckkommen aus einem Modul-Cache, und
@@ -571,15 +582,13 @@ export default function SessionDetail() {
   const [neighbors, setNeighbors] = useState<{ older?: number; newer?: number }>({});
 
   useEffect(() => {
-    if (isPublic) return;   // öffentlicher Link: keine authentifizierten Nachbar-/Verlauf-Abfragen
+    if (quelle.art !== "lokal") { setNeighbors({}); return; }   // keine authentifizierten Nachbar-/Verlauf-Abfragen
     setLastSession(Number(id));  // Liste hebt die zuletzt geöffnete Session hervor
     // Mit dem Filter der Liste, aus der man kam: „älter/neuer" bleibt in derselben Menge
     // (meine / alle / ein Spot, nur Accel, Sportart, Monat). Ohne Listen-Besuch ist der
     // Merker leer -> Serverdefault (eigene Sessions), wie bisher.
-    api.sessionNeighbors(Number(id), getLastSessionsFilter())
-      .then((n) => setNeighbors({ older: n.older ?? undefined, newer: n.newer ?? undefined }))
-      .catch(() => {});
-  }, [id, isPublic]);
+    quelle.nachbarn().then(setNeighbors).catch(() => {});
+  }, [id, quelle]);
   // Karten-Ansicht: Farbmodus, Glättung, Pumps und Startversuche kommen aus der zuletzt
   // gewählten Ansicht (localStorage) — sonst müsste man sie in jeder Session neu einstellen.
   const gemerkt = useRef(ladeSessionView()).current;
@@ -592,7 +601,8 @@ export default function SessionDetail() {
   // mehr per Button extra einblendbar machen, sobald ‚Handy am Brett' immer anzeigen"). Er
   // haengt allein an der Markierung, und die darf nur ein Admin setzen — damit braucht der
   // Abschnitt kein weiteres Gate.
-  const zeigeLage = session?.placement === "board";
+  // Braucht die Rohdaten (Kreisel/Beschleunigung) dieses Servers — eine Partner-Session (id 0) hat keine.
+  const zeigeLage = session?.placement === "board" && (session?.id ?? 0) > 0;
   // „Sass das Handy am Brett?" — der Server entscheidet, ob gefragt wird (er prueft Besitzer,
   // Markierung und die Daten). Nur anfragen, wenn es ueberhaupt Kreiseldaten gibt; ohne die
   // kann die Antwort nur „nein" lauten, und der Aufruf kostet einen Rechendurchgang je Lauf.
@@ -983,18 +993,14 @@ export default function SessionDetail() {
     const v3 = searchParams.get("v3");
     // `?pumpgleit=1` (nur Admin, Server prueft): Pumps/Gleitphasen nach pg-1, nur lesend (api/pumpgleit_vorschau.py).
     const pg = searchParams.get("pumpgleit") === "1";
-    const p = isPublic ? api.publicSession(token!) : v3 ? api.sessionV3(Number(id), v3)
-      : pg ? api.sessionPumpgleit(Number(id)) : api.session(Number(id));
-    p.then((sess) => {
+    quelle.laden({ v3, pumpgleit: pg }).then((r) => {
       // Verknuepft/zusammengefuehrt: der Server leitet die alte Adresse auf die neue Session weiter (05.11.2026) —
       // dann auch die Adresszeile umstellen, sonst holen Nebenabfragen (Nachbarn, Kurven …) die alte ID.
-      if (!isPublic && sess.id && sess.id !== Number(id)) {
-        nav(`/sessions/${sess.id}${window.location.search}`, { replace: true });
-        return;
-      }
-      setSession(sess);
+      // Ebenso eine Partner-Session, die hier lokal liegt (Link aus einer Bestenliste des Gastgebers).
+      if (r.umleiten) { nav(r.umleiten, { replace: true }); return; }
+      if (r.session) setSession(r.session);
     }).catch((e) => setError(String(e)));
-  }, [id, token, isPublic, searchParams.get("v3"), searchParams.get("pumpgleit")]);   // eslint-disable-line react-hooks/exhaustive-deps
+  }, [quelle, searchParams.get("v3"), searchParams.get("pumpgleit")]);   // eslint-disable-line react-hooks/exhaustive-deps
 
   // Jede Änderung an der Ansicht merken — sie gilt dann auch für die nächste Session.
   // Der automatische Rückfall auf "speed" (Modus in DIESER Session nicht verfügbar, s. unten)
@@ -1017,10 +1023,10 @@ export default function SessionDetail() {
     // ausgewerteten Bereich, und gerade VOR dem (automatischen) Zuschnitt liegen die
     // Fehlversuche, bis der erste Start sass. Eine Session mit „4/4" kann hier trotzdem
     // Versuche haben — #3219 hat zwei.
-    api.sessionAttempts(Number(id))
-      .then((r) => setAttemptSegs(r.attempts ?? []))
+    quelle.versuche()
+      .then((a) => setAttemptSegs(a))
       .catch(() => setAttemptSegs([]));
-  }, [showAttempts, zeigeLage, attemptSegs, id, isPublic, session]);
+  }, [showAttempts, zeigeLage, attemptSegs, quelle, isPublic, session]);
 
   // Öffentlicher Link ungültig/widerrufen -> nach 5 s zur Startseite.
   useEffect(() => {
@@ -1158,13 +1164,13 @@ export default function SessionDetail() {
   // d.h. ein Index ≈ eine Sekunde.
   // Die echten Zeiten holen. Nur in der eigenen Ansicht (der Endpunkt verlangt ein Konto).
   useEffect(() => {
-    if (isPublic || !session?.analysis?.track_geojson) return;
+    if (!session?.analysis?.track_geojson) return;
     let weg = false;
-    api.sessionTrackTimes(Number(id))
-      .then((r) => { if (!weg) setTrackZeiten(r.t_ms ?? null); })
+    quelle.spurZeiten()
+      .then((z) => { if (!weg) setTrackZeiten(z); })
       .catch(() => { if (!weg) setTrackZeiten(null); });
     return () => { weg = true; };
-  }, [id, isPublic, session?.analysis?.track_geojson]);
+  }, [quelle, session?.analysis?.track_geojson]);
 
   /**
    * Track-Index -> SESSION-Millisekunde.
@@ -1487,6 +1493,13 @@ export default function SessionDetail() {
   const ohneOrtung =
     !!session?.analysis &&
     (session.analysis.track_geojson?.geometry?.coordinates?.length ?? 0) === 0;
+  // Ersatzzeichnung der Plattform (Federation, 03.12.2026): statt der Karte bzw. umschaltbar darueber
+  const ersatz = useErsatzbild(session);
+  // Herkunft + Geraet (Federation Stufe 1, 03.12.2026): fester Satz im Uhr-Abzeichen, z. B. „Aufgenommen mit X auf Y"
+  const nennung = useNennung(session);
+  const nennungText = useNennungText(nennung);
+  const ft = useFt();   // Federation-Woerterbuch
+  const geraetLabel = nennung?.geraet || session?.device_label;
 
   // Karte initialisieren (einmal je Session).
   useEffect(() => {
@@ -1517,8 +1530,9 @@ export default function SessionDetail() {
     // Sekunden ein neues Objekt. Jedes Mal sprang die Ansicht zurueck, mitten hinein, waehrend
     // jemand einen Lauf ansah (Nutzermeldung 14.09.). Wer selbst gezoomt hat, behaelt das jetzt;
     // fuer den Blick auf die ganze Strecke gibt es die Lauf-Auswahl, die bewusst einpasst.
-    if (gefittetFuer.current !== session.id) {
-      gefittetFuer.current = session.id;
+    const sessKey = session.fed_uuid ?? session.id;      // Partner-Sessions haben id 0, ihre Kennung ist fed_uuid
+    if (gefittetFuer.current !== sessKey) {
+      gefittetFuer.current = sessKey;
       mapObj.current.fitBounds(L.latLngBounds(coords), { padding: [24, 24] });
     }
     setTimeout(() => mapObj.current?.invalidateSize(), 100);
@@ -2240,10 +2254,11 @@ export default function SessionDetail() {
           <span className="shrink-0 text-xs text-slate-500" title={t("sd.waterBody")}>· {session.place_water}</span>
         )}
         {(() => {
-          const inCmp = compareRefs.some((r) => refKey(r) === refKey({ sessionId: session.id, runIdx: null }));
+          const ref = quelle.vergleichRef(session, null);
+          const inCmp = compareRefs.some((r) => refKey(r) === refKey(ref));
           return (
             <button
-              onClick={() => toggleCompare({ sessionId: session.id, runIdx: null, owned, date: session.started_at ? session.started_at.slice(0, 10) : undefined })}
+              onClick={() => toggleCompare({ ...ref, owned, date: session.started_at ? session.started_at.slice(0, 10) : undefined })}
               title={inCmp ? t("compare.remove") : t("compare.add")}
               className={`ml-auto inline-flex shrink-0 items-center gap-1 rounded-lg px-3 py-1 text-sm ${session.place_name ? "sm:ml-0" : "sm:ml-auto"} ${inCmp ? "bg-brand-500/20 text-brand-300" : "bg-slate-800 text-slate-200 hover:bg-slate-700"}`}
             >
@@ -2259,8 +2274,8 @@ export default function SessionDetail() {
             `owner_id` (oeffentlicher Teilen-Link, dort ist niemand angemeldet) bleibt es ein
             reines Bild — ein Link auf eine Seite, die Anmeldung verlangt, waere eine Sackgasse. */}
         <div className="flex shrink-0 flex-col items-center gap-1">
-          {session.owner_id ? (
-            <Link to={`/foiler/${session.owner_id}`} className="flex flex-col items-center gap-1">
+          {session.owner_link || session.owner_id ? (
+            <Link to={session.owner_link ?? `/foiler/${session.owner_id}`} className="flex flex-col items-center gap-1">
               <Avatar name={session.owner_name ?? null} url={session.owner_avatar_url ?? null} userId={session.owner_id} link={false} size={96} className="h-24 w-24" />
               {session.owner_name && <span className="max-w-24 truncate text-[10px] text-slate-300">{session.owner_name}</span>}
             </Link>
@@ -2282,6 +2297,9 @@ export default function SessionDetail() {
         {!owned && session.owner_name && (
           <span className="text-brand-400"> · {session.owner_name}</span>
         )}
+        {/* Partner-Session: Plattform-Kennung der Heimat (Icon). Die Instanz selbst steht nur fuer Admins klein
+            ganz unten (Jan 03.12.2026: „gehoert da oben im titel nicht hin") */}
+        {session.plattform && <span className="ml-1.5 inline-block align-middle"><PlattformIcon p={session.plattform} /></span>}
         {owned ? (
           (editingCap || !session.caption) ? (
             <input
@@ -2330,7 +2348,7 @@ export default function SessionDetail() {
         {session.place_name && <span className="inline-flex items-center gap-1 rounded bg-slate-800 px-2 py-1"><LocationIcon className="h-3.5 w-3.5" /> {session.place_name}</span>}
         {/* Kein Chip mehr mit `session.sport` (Aktivitaetstyp aus der Datei/dem Recorder, Jan 20.10.2026:
             „eigentlich irrelevant als was das beim Import bezeichnet war") — die Sportart zeigt das Badge oben. */}
-        {session.device_label && (
+        {(geraetLabel || nennungText) && (
           // App-Version der Aufnahme nur dem Besitzer zeigen (Fehlersuche: „mit welcher Version
           // war das?" liess sich vorher nicht beantworten). Fremde brauchen das nicht.
           // Hervorhebung wie beim Skateboard (SessionCard.tsx): „Handy am Brett" ist der
@@ -2341,7 +2359,7 @@ export default function SessionDetail() {
               : "bg-slate-800"}`}
                 title={[session.device_model, session.app_version && `App ${session.app_version}`]
                   .filter(Boolean).join(" · ") || undefined}>
-            <WatchIcon className="h-3.5 w-3.5" /> {geraeteText(session.device_label, session.placement, t)}
+            <WatchIcon className="h-3.5 w-3.5" /> {nennungText ?? geraeteText(geraetLabel, session.placement, t)}
             {session.owned && session.app_version && (
               <span className="text-slate-400">· {session.app_version}</span>
             )}
@@ -2358,11 +2376,11 @@ export default function SessionDetail() {
       {/* Aktionszeile volle Breite (links), nicht in der eingerückten Textspalte. */}
       <div className="mb-4">
         <SocialBar
+          quelle={quelle}
+          session={session}
           sessionId={session.id}
           owned={owned}
           isPublic={isPublic}
-          publicPhotos={session.photos ?? []}
-          publicVideos={session.videos ?? []}
           ownerName={session.owner_name ?? null}
           ownerAvatar={session.owner_avatar_url ?? null}
           analysis={session.analysis}
@@ -2526,7 +2544,7 @@ export default function SessionDetail() {
           {/* Hoehenmeter (05.12.2026): nur wenn die Aufnahme eine Hoehe hat (Datei); bergab = Summe der Abfahrten. */}
           {m?.hoehe?.ab != null && <Stat label={t("sd.elevGain")} value={String(m.hoehe.ab)} sub={`m ${t("sd.elevDown")}`} />}
           {m?.hoehe && <Stat label={t("sd.elevRange")} value={`${m.hoehe.max} / ${m.hoehe.min}`} sub="m" />}
-        </> : <RunsStartsStat runs={segs.length} attempts={istPumpfoil ? (a?.start_attempts ?? null) : null} />}
+        </> : <RunsStartsStat runs={segs.length > 0 ? segs.length : ((a as { num_runs?: number } | null | undefined)?.num_runs ?? 0)} attempts={istPumpfoil ? (a?.start_attempts ?? null) : null} />}
         <Stat label={t("sd.avgSpeed")} value={kmh(m?.avg_speed_mps)} sub="km/h" />
         {/* Theoretische Leistung rechnet die Pump-Physik (Kadenz, Tempo) — nur, wo gepumpt wird. */}
         {pumpzahlen && session.foil?.span_cm && session.foil?.area_cm2 && session.foil?.thickness_mm && (
@@ -2554,8 +2572,12 @@ export default function SessionDetail() {
             {/* Wake thief: nur die Pumps im gepumpten Teil — auf der Welle zaehlt die Analyse sonst mit (20.10.2026). */}
             <Stat label={t("stat.pumps")} value={wellePumpen ? String(wellePumpen.pumps)
               : a?.sport_zahlen?.wellen?.pumps_raus != null ? String(a.sport_zahlen.wellen.pumps_raus)   // Surffoil: nur beim Rauspumpen
-              : a?.pump_count != null ? String(a.pump_count) : "–"}
-              sub={hasPumpStats ? undefined : t("sd.phase2")} />
+              : a?.pump_count != null ? String(a.pump_count)
+              : nennung?.pumps ? String(nennung.pumps.summe) : "–"}
+              sub={(a as { pumps_quelle?: string } | null | undefined)?.pumps_quelle
+                ? ft("session.laut", { quelle: (a as { pumps_quelle?: string }).pumps_quelle ?? "" })
+                : a?.pump_count == null && nennung?.pumps ? ft("session.laut", { quelle: nennung.pumps.quelle })
+                : hasPumpStats ? undefined : t("sd.phase2")} />
           </>
         )}
         {/* Takt laut Uhr (Suunto/SuuntoPlus, 16.11.2026): nur wenn wir selbst keinen Takt haben — die Angabe der Uhr, keine
@@ -2776,7 +2798,9 @@ export default function SessionDetail() {
             entscheidet genau diese Seite, ob sie es nochmal probieren. Also sagen wir, was
             passiert ist, statt sie ratlos vor einer grauen Fläche zu lassen. */}
         {/* Tanz zeichnet absichtlich ohne GPS auf — dort waere der Hinweis „warte auf GPS" falsch. */}
-        {ohneOrtung && session.sport !== "dance" && (
+        {ohneOrtung && ersatz && <ErsatzbildAllein e={ersatz} />}
+        {/* Partner-Session ohne Stufe 2 hat keine Spur, das ist kein GPS-Fehler (03.12.2026) */}
+        {ohneOrtung && !ersatz && session.sport !== "dance" && !session.fed_uuid && (
           <div className="mb-3 rounded-2xl border border-amber-500/30 bg-amber-500/10 p-4 text-sm text-amber-800 dark:text-amber-200">
             <p className="font-semibold">{t("sd.noFix.title")}</p>
             <p className="mt-1">{t("sd.noFix.text")}</p>
@@ -2790,6 +2814,7 @@ export default function SessionDetail() {
             ref={mapRef}
             style={{ width: "100%", height: fullscreen ? "100%" : "60vh", minHeight: fullscreen ? undefined : 320 }}
           />
+          {ersatz && !ohneOrtung && <ErsatzbildUeberKarte e={ersatz} />}
           {/* Live-Werte beim Abspielen (rechts oben, gestapelt) — für Screen-Recording-Videos */}
           {playMode && showReadout && readout && (
             <div className="pointer-events-none absolute right-3 top-3 z-[1000] flex flex-col items-end gap-2">
@@ -3432,7 +3457,7 @@ export default function SessionDetail() {
         <TanzAbschnitte sessionId={session.id} startedAt={session.started_at} />
       )}
 
-      <RunsTable segments={a?.segments ?? []} selected={selectedRun} onSelect={setSelectedRun} win={win} powerFor={powerFor} sessionId={session.id} compareRefs={compareRefs} startedAt={session.started_at} tz={session.tz} zeitVerborgen={!!session.zeit_verborgen}
+      <RunsTable segments={a?.segments ?? []} selected={selectedRun} onSelect={setSelectedRun} win={win} powerFor={powerFor} sessionId={session.id} compareRefs={compareRefs} vergleichRef={(i) => quelle.vergleichRef(session, i)} startedAt={session.started_at} tz={session.tz} zeitVerborgen={!!session.zeit_verborgen}
         trimStartMs={session.trim_start_ms ?? null} pausen={session.pause_windows ?? []}
         hr={session.analysis?.track_geojson?.properties?.hr ?? []}
         zeiten={trackZeiten && trackZeiten.length === (session.analysis?.track_geojson?.geometry?.coordinates?.length ?? -1) ? trackZeiten : null}
@@ -3462,11 +3487,19 @@ export default function SessionDetail() {
 
       {/* Kommentare (02.11.2026) — auf der Chat-Technik, Raum session:<id>; nicht im geteilten Link. Direkt nach den
           Auswertungen; Melde-Knoepfe, Einstellungen und Werkzeuge stehen alle darunter (Jan, 03.11.2026). */}
-      {!isPublic && <SessionKommentare session={session} owned={owned} />}
+      {!isPublic && <SessionKommentare session={session} owned={owned} quelle={quelle} />}
+
+      {/* Partner-Session: Plattform-Zeile der Heimat; fuer Admins klein die Instanz */}
+      {(session.plattform || session.heimat) && (
+        <div className="mt-6 space-y-1">
+          <PlattformZeile p={session.plattform} />
+          {session.heimat && <p className="text-xs text-slate-500"><Heimat h={session.heimat} /></p>}
+        </div>
+      )}
 
       {/* In der oeffentlichen Teilen-Ansicht KEINES von beiden: dort ist man evtl. nicht angemeldet,
           und beide Aktionen brauchen ein Konto (der Not-Pumpfoil-Knopf war schon vorher so gegated). */}
-      {!owned && !isPublic && <ReportButtons sessionId={session.id} />}
+      {!owned && !isPublic && <ReportButtons quelle={quelle} session={session} />}
       {owned && !isPublic && (
         <div className="mt-8 border-t border-slate-800 pt-4">
           <div className="flex flex-wrap items-center gap-2">
@@ -4156,6 +4189,7 @@ function RunsTable({
   powerFor,
   sessionId,
   compareRefs,
+  vergleichRef,
   startedAt,
   tz,
   zeitVerborgen = false,
@@ -4186,7 +4220,9 @@ function RunsTable({
   laufKennz?: NonNullable<Lage["laeufe"]>;
   powerFor?: (avgMps?: number | null, pumpHz?: number | null) => number | null;
   sessionId: number;
-  compareRefs: { sessionId: number; runIdx: number | null }[];
+  compareRefs: CompareRef[];
+  /** Vergleichs-Eintrag je Lauf aus der Datenquelle (lib/sessionQuelle.ts); ohne: lokale Session-ID */
+  vergleichRef?: (runIdx: number) => CompareRef;
   startedAt: string;
   zeitVerborgen?: boolean;   // „Uhrzeit verbergen": Laufzeiten relativ (+m:ss) statt Uhrzeit
   tz?: string | null;
@@ -4487,10 +4523,11 @@ function RunsTable({
                 >
                   <td className="px-3 py-2">
                     {(() => {
-                      const inCmp = compareRefs.some((r) => refKey(r) === refKey({ sessionId, runIdx: i }));
+                      const ref = vergleichRef ? vergleichRef(i) : { sessionId, runIdx: i };
+                      const inCmp = compareRefs.some((r) => refKey(r) === refKey(ref));
                       return (
                         <button
-                          onClick={(e) => { e.stopPropagation(); toggleCompare({ sessionId, runIdx: i }); }}
+                          onClick={(e) => { e.stopPropagation(); toggleCompare(ref); }}
                           title={inCmp ? t("compare.remove") : t("compare.add")}
                           className={inCmp ? "text-brand-400" : "text-slate-400 hover:text-slate-200"}
                         >
@@ -4788,11 +4825,13 @@ function ClassificationPanel({ session, owned, onChange }: {
         {needs && <option value="">{t("cls.choose")}</option>}
         {sortiereSports(SPORTS, t).map((k) => <option key={k} value={k}>{t(`cls.sport.${k}`)}</option>)}
       </select>
+      {/* Federation (privat, 02.12.2026): eigene Messung des Betreibers (REST) — fest, der Server lehnt Aendern ab */}
+      {session.data_quality === "betreiber" ? <span className="text-sm text-slate-400">{t("cls.dq.betreiber")}</span> : (
       <select value={session.data_quality ?? "ok"} disabled={busy}
         onChange={(e) => setClass({ data_quality: e.target.value })}
         className="rounded-lg border border-slate-700 bg-slate-900 px-2 py-1.5 text-sm text-slate-100">
         {DATA_QUALITY.map((k) => <option key={k} value={k}>{t(`cls.dq.${k}`)}</option>)}
-      </select>
+      </select>)}
     </div>
   );
 
@@ -4885,20 +4924,20 @@ function ClassificationPanel({ session, owned, onChange }: {
 // im Weg, und urteilen sollte man erst, nachdem man die Session angesehen hat. Holt den Stand selbst,
 // weil die SocialBar oben nur die Session-ID kennt (gleiches Muster wie ClassPickers).
 // Reihenfolge = Schwere, mildestes links: „nicht Pumpfoil" ist nur die Bitte um Zuordnung.
-function ReportButtons({ sessionId }: { sessionId: number }) {
+function ReportButtons({ quelle, session }: { quelle: SessionQuelle; session: SessionSummary }) {
   const t = useT();
   const [s, setS] = useState<SocialData | null>(null);
-  useEffect(() => { api.sessionSocial(sessionId).then(setS).catch(() => {}); }, [sessionId]);
+  useEffect(() => { quelle.sozial(session).then(setS).catch(() => {}); }, [quelle]);   // eslint-disable-line react-hooks/exhaustive-deps
   // Zwei Stufen (Jan, 27.11.2026): „nicht Pumpfoil" bittet um Zuordnung, „Melden" blendet Schaedliches oder
   // Manipuliertes aus, bis ein Moderator prueft. „wirkt unecht" entfiel — es bewirkte nichts und zeigte einen
   // ungeprueften Zaehler oeffentlich an; aeltere Apps schicken es weiter, es landet still im Admin.
-  const vote = (kind: "inappropriate") =>
-    api.toggleVote(sessionId, kind).then(setS).catch(() => {});
+  const vote = (_kind: "inappropriate") =>
+    quelle.melden(session).then(setS).catch(() => {});
   if (!s) return null;
   return (
     <div className="mt-8 border-t border-slate-800 pt-4">
       <div className="flex flex-wrap items-center gap-2">
-        <NotPumpfoilButton sessionId={sessionId} />
+        <NotPumpfoilButton quelle={quelle} />
         <button
           onClick={() => { if (!s.my_inappropriate && !confirm(t("vote.meldenConfirm"))) return; vote("inappropriate"); }}
           className={`flex items-center gap-1 rounded-lg px-3 py-1.5 text-sm ${s.my_inappropriate ? "bg-red-500/20 text-red-800 dark:text-red-300" : "bg-slate-800 text-slate-300 hover:bg-slate-700"}`}
@@ -4910,7 +4949,7 @@ function ReportButtons({ sessionId }: { sessionId: number }) {
   );
 }
 
-function NotPumpfoilButton({ sessionId }: { sessionId: number }) {
+function NotPumpfoilButton({ quelle }: { quelle: SessionQuelle }) {
   const t = useT();
   const [done, setDone] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -4921,7 +4960,7 @@ function NotPumpfoilButton({ sessionId }: { sessionId: number }) {
       onClick={() => {
         if (!window.confirm(t("cls.confirmFlag"))) return;
         setBusy(true);
-        api.flagNotPumpfoil(sessionId).then(() => setDone(true)).catch(() => {}).finally(() => setBusy(false));
+        quelle.nichtPumpfoil().then(() => setDone(true)).catch(() => {}).finally(() => setBusy(false));
       }}
       className="flex items-center gap-1 rounded-lg bg-slate-800 px-3 py-1.5 text-sm text-slate-300 hover:bg-slate-700 disabled:opacity-40"
     >

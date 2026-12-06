@@ -1,4 +1,5 @@
 import { ReactNode, useEffect, useMemo, useRef, useState } from "react";
+import { Heimat } from "../federation/Heimat";
 import { createPortal } from "react-dom";
 import { classLabelKey, sortiereNachSport } from "../lib/sportClass";
 import { useSearchParams, useNavigate, Link } from "react-router-dom";
@@ -27,6 +28,8 @@ import { SpotWeather } from "../components/SpotWeather";
 import SpotWindfenster from "../components/SpotWindfenster";
 import { SpotHeatmap } from "../components/SpotHeatmap";
 import { SpotNotes } from "../components/SpotNotes";
+import { FedSpotHeatmap, FedSpotNotizen, usePartnerSpot } from "../federation/FedSpot";
+import { useFedAktiv } from "../federation/fed";
 import { Reiterleiste, useReiter, type ReiterDef } from "../components/Reiter";
 import { ZurueckPfeil } from "../components/ZurueckPfeil";
 import { TeamWahl, useMeineTeams, useTeamWahl } from "../components/TeamWahl";
@@ -990,7 +993,7 @@ export function renderCommunitySession(s: CommunitySession, t: (k: string) => st
       deviceLabel={s.device_label}
               placement={s.placement}
       caption={s.caption}
-      name={s.name}
+      name={s.heimat ? `${s.name ?? "?"} @${s.heimat}` : s.name}   /* heimat schickt der Server nur Admins (ohne_heimat) */
       avatarName={s.name}
       avatarUserId={s.user_id}
       avatarUrl={s.avatar_url}
@@ -1003,6 +1006,8 @@ export function renderCommunitySession(s: CommunitySession, t: (k: string) => st
       liked0={!!s.liked}
       trackPreview={s.track_preview}
       highlight={s.session_id === lastViewed}
+      ziel={s.link}
+      heimat={s.heimat}
       stats={
         <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-slate-300">
           <span className="inline-flex items-center gap-1"><RunsIcon className="h-4 w-4 text-slate-400" /> {s.runs} {s.runs === 1 ? t("unit.run") : t("unit.runs")}</span>
@@ -1101,7 +1106,7 @@ function DayGroupCard({ g, t, lastViewed }: { g: CommunityGroup; t: (k: string) 
             <div className="flex items-center gap-2 overflow-hidden whitespace-nowrap">
               <Avatar name={g.name} url={g.avatar_url} userId={g.user_id} size={20} />
               <span className="shrink-0 font-semibold tabular-nums">{kurzDatum}</span>
-              {g.name && <span className="min-w-0 max-w-[40%] shrink-0 truncate text-brand-600 dark:text-brand-300">{g.name}</span>}
+              {g.name && <span className="min-w-0 max-w-[40%] shrink-0 truncate text-brand-600 dark:text-brand-300">{g.name}<Heimat h={g.heimat} vor=" @" className="" /></span>}
               {g.spot && <span className="inline-flex min-w-0 shrink items-center gap-1 text-slate-300"><LocationIcon className="h-3.5 w-3.5 shrink-0" /><span className="truncate">{g.spot}</span></span>}
             </div>
             <div className="mt-0.5 flex items-center gap-2">
@@ -1120,7 +1125,7 @@ function DayGroupCard({ g, t, lastViewed }: { g: CommunityGroup; t: (k: string) 
             <Avatar name={g.name} url={g.avatar_url} userId={g.user_id} size={22} />
             <span className="truncate font-semibold tabular-nums">{kurzDatum}</span>
             <span />
-            <span className="truncate text-brand-600 dark:text-brand-300">{g.name ?? ""}</span>
+            <span className="truncate text-brand-600 dark:text-brand-300">{g.name ?? ""}<Heimat h={g.heimat} vor=" @" className="" /></span>
             <span className="flex min-w-0 items-center gap-1 text-slate-300">
               {g.spot && <><LocationIcon className="h-3.5 w-3.5 shrink-0" /><span className="truncate">{g.spot}</span></>}
             </span>
@@ -1555,12 +1560,15 @@ export function SpotBereich({ spot, sport, accelOnly, sessions, param = "tab", s
   { spot: string; sport: string | null; accelOnly: boolean; sessions?: React.ReactNode; param?: string; stufe?: 1 | 2; kopf?: React.ReactNode }) {
   const t = useT();
   const echt = /^\d+$/.test(spot);
+  // Federation (privat): Partner-Spot ohne eigene Id (Seite per Name) -> Heatmap + Beschreibungen der Partner
+  const fedSpot = usePartnerSpot(spot, useFedAktiv() && !echt);
+  const mitKarte = echt || !!fedSpot;
   const reiter: ReiterDef[] = [
     { id: "rekorde", label: t("side.records") },
     ...(sessions ? [{ id: "sessions", label: t("sessions.title") }] : []),
-    ...(echt ? [{ id: "heatmap", label: t("spots.heatmap") }] : []),
+    ...(mitKarte ? [{ id: "heatmap", label: t("spots.heatmap") }] : []),
     { id: "wetter", label: t("tab.weather") },
-    ...(echt ? [{ id: "beschreibungen", label: t("tab.descriptions") }] : []),
+    ...(mitKarte ? [{ id: "beschreibungen", label: t("tab.descriptions") }] : []),
   ];
   const [tab, setTab] = useReiter("spot", reiter.map((r) => r.id), "rekorde", { param });
   return (
@@ -1573,6 +1581,7 @@ export function SpotBereich({ spot, sport, accelOnly, sessions, param = "tab", s
         : <p className="text-sm text-slate-400">{t("tab.noRecords")}</p>)}
       {tab === "sessions" && sessions}
       {tab === "heatmap" && echt && <SpotHeatmap spotId={Number(spot)} sport={sport ?? "all"} />}
+      {tab === "heatmap" && !echt && fedSpot && <FedSpotHeatmap spot={fedSpot} sport={sport ?? "all"} />}
       {tab === "wetter" && (
         <>
           <SpotWeather spot={spot} />
@@ -1580,6 +1589,7 @@ export function SpotBereich({ spot, sport, accelOnly, sessions, param = "tab", s
         </>
       )}
       {tab === "beschreibungen" && echt && <SpotNotes spotId={Number(spot)} />}
+      {tab === "beschreibungen" && !echt && fedSpot && <FedSpotNotizen spot={fedSpot} />}
     </>
   );
 }

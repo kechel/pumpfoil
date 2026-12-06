@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import FedLogin from "../federation/FedLogin";   // Federation
 import { Link } from "react-router-dom";
 import { leerePersoenlicheCaches } from "../lib/pwaCache";
 import { api, setToken } from "../lib/api";
@@ -232,6 +233,8 @@ export default function Login() {
             </div>
           </div>
         )}
+
+        <FedLogin />
 
         <div className="mt-5 flex flex-col items-center gap-3">
           <LanguageSelect className="text-sm" />

@@ -2,6 +2,7 @@
 // alten Adressen /teams/:slug/verwalten und /einstellungen leiten dorthin (main.tsx).
 // Leiter: alles. Moderatoren: nur Mitglieder annehmen/entfernen und die Einladungslinks ansehen
 // (der Server prueft jede Aenderung selbst, s. server/app/api/teams.py).
+import { FedTeamBedingung } from "../federation/FedEventTeilnahme";
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { api, FoilBand, TeamInfo, TeamMitglied, TeamTafel } from "../lib/api";
@@ -130,6 +131,8 @@ export default function TeamEinstellungen({ teil, onGeaendert }: { teil: TeamVer
   return (
     <div className="w-full">
       {meldung && <p className="sticky top-2 z-10 mb-3 rounded-xl border border-slate-700 bg-slate-900 p-3 text-sm text-slate-200">{meldung}</p>}
+      {/* Federation: Team-Bedingungen fuer federationsweite Events (Leitung nimmt einmal an) */}
+      {leiter && grund && <FedTeamBedingung slug={team.slug} />}
 
       {zeige("mitglieder") && mitglieder && (
         <Card className="mb-4 p-4">

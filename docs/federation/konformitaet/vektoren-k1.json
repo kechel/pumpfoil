@@ -1,0 +1,1743 @@
+{
+ "version": "k1",
+ "jetzt": "2026-11-12T12:00:00Z",
+ "heimat": "kandidat.test",
+ "schluessel": {
+  "kandidat.test": "eLowtUWvnYFyegUfmdMaW3+df/pqNrx3aoVCKSNPDqA=",
+  "fremd.test": "dfXS1qsbrjFofe4T0V99jsKwk6FyOK1klJfkHQEpPHc="
+ },
+ "hinweis": "Testschluessel sind oeffentlich (Seed = sha256 fester Texte), nie fuer echte Knoten verwenden.",
+ "vektoren": [
+  {
+   "id": "gueltig-session",
+   "text": "gültige Session mit Beleg",
+   "art": "eintrag",
+   "eingabe": {
+    "art": "session",
+    "schluessel": "k1-sess-0001",
+    "daten": {
+     "session_uuid": "k1-sess-0001",
+     "nutzer": "42",
+     "start": "2026-11-12T09:00:53Z",
+     "sport": "pumpfoil",
+     "ort": "Testsee",
+     "spot": "6",
+     "netzweit": true,
+     "num_runs": 6,
+     "foiling_distance_m": 1229.6,
+     "foiling_time_s": 302,
+     "max_speed_mps": 5.37,
+     "best_distance_m": 266.7,
+     "best_duration_s": 67,
+     "best_speed_mps": 5.37,
+     "pump_count": 313,
+     "detection": "model",
+     "beleg": {
+      "inhalt": "{\"best_distance_m\":266.7,\"best_duration_s\":67,\"best_speed_mps\":5.37,\"detection\":\"model\",\"foiling_distance_m\":1229.6,\"foiling_time_s\":302,\"heimat\":\"kandidat.test\",\"kanon\":\"jcs1\",\"max_speed_mps\":5.37,\"netzweit\":true,\"num_runs\":6,\"nutzer\":\"42\",\"ort\":\"Testsee\",\"pump_count\":313,\"session_uuid\":\"k1-sess-0001\",\"signiert\":\"2026-11-12T11:59:00.000000Z\",\"sport\":\"pumpfoil\",\"spot\":\"6\",\"start\":\"2026-11-12T09:00:53Z\"}",
+      "sig": "1uK4C/kbI2FlNnLHHke33gcBeY+sGqclVVaAb0NHG7bp7DyJgZNgy7OEu0vk/kzOC4iAAHAGZRgH6V72MWTgDQ=="
+     }
+    }
+   },
+   "erwartet": {
+    "ok": true,
+    "fehler": [],
+    "warnungen": []
+   }
+  },
+  {
+   "id": "gueltig-nutzer",
+   "text": "gültiger Nutzer, Umlaut + Emoji im Namen",
+   "art": "eintrag",
+   "eingabe": {
+    "art": "nutzer",
+    "schluessel": "42",
+    "daten": {
+     "id": "42",
+     "name": "Hélène Test 🏄",
+     "land": "DE",
+     "avatar": null,
+     "global_aus": false,
+     "netzweit": true,
+     "beleg": {
+      "inhalt": "{\"art\":\"nutzer\",\"avatar\":null,\"global_aus\":false,\"heimat\":\"kandidat.test\",\"id\":\"42\",\"kanon\":\"jcs1\",\"land\":\"DE\",\"name\":\"Hélène Test 🏄\",\"netzweit\":true,\"schluessel\":\"42\",\"signiert\":\"2026-11-12T11:59:00.000000Z\"}",
+      "sig": "OZkkEeHQ0pWIiDG4NKEb9uOEdmoVuMTJQdSVpTrodhzogcakne9pkbvENASnsulTqZux04owTTVn04XGGORoDw=="
+     }
+    }
+   },
+   "erwartet": {
+    "ok": true,
+    "fehler": [],
+    "warnungen": []
+   }
+  },
+  {
+   "id": "unbekanntes-feld",
+   "text": "unbekanntes Zusatzfeld (signiert mitgeschickt) wird ignoriert",
+   "art": "eintrag",
+   "eingabe": {
+    "art": "session",
+    "schluessel": "k1-sess-0001",
+    "daten": {
+     "session_uuid": "k1-sess-0001",
+     "nutzer": "42",
+     "start": "2026-11-12T09:00:53Z",
+     "sport": "pumpfoil",
+     "ort": "Testsee",
+     "spot": "6",
+     "netzweit": true,
+     "num_runs": 6,
+     "foiling_distance_m": 1229.6,
+     "foiling_time_s": 302,
+     "max_speed_mps": 5.37,
+     "best_distance_m": 266.7,
+     "best_duration_s": 67,
+     "best_speed_mps": 5.37,
+     "pump_count": 313,
+     "detection": "model",
+     "windstaerke_bft": 3,
+     "beleg": {
+      "inhalt": "{\"best_distance_m\":266.7,\"best_duration_s\":67,\"best_speed_mps\":5.37,\"detection\":\"model\",\"foiling_distance_m\":1229.6,\"foiling_time_s\":302,\"heimat\":\"kandidat.test\",\"kanon\":\"jcs1\",\"max_speed_mps\":5.37,\"netzweit\":true,\"num_runs\":6,\"nutzer\":\"42\",\"ort\":\"Testsee\",\"pump_count\":313,\"session_uuid\":\"k1-sess-0001\",\"signiert\":\"2026-11-12T11:59:00.000000Z\",\"sport\":\"pumpfoil\",\"spot\":\"6\",\"start\":\"2026-11-12T09:00:53Z\",\"windstaerke_bft\":3}",
+      "sig": "yzDLqEc80bE9qeqPKGfHRkb+UQ8ezbH6YvqiukM7UhYkNXd44IPc6Pck1+JCWhcq+Wbo8SM1I1aJVkInaoxxBQ=="
+     }
+    }
+   },
+   "erwartet": {
+    "ok": true,
+    "fehler": [],
+    "warnungen": []
+   }
+  },
+  {
+   "id": "zeit-ohne-zone",
+   "text": "Ortszeit ohne Zone",
+   "art": "eintrag",
+   "eingabe": {
+    "art": "session",
+    "schluessel": "k1-sess-0001",
+    "daten": {
+     "session_uuid": "k1-sess-0001",
+     "nutzer": "42",
+     "start": "2026-11-12T10:00:53",
+     "sport": "pumpfoil",
+     "ort": "Testsee",
+     "spot": "6",
+     "netzweit": true,
+     "num_runs": 6,
+     "foiling_distance_m": 1229.6,
+     "foiling_time_s": 302,
+     "max_speed_mps": 5.37,
+     "best_distance_m": 266.7,
+     "best_duration_s": 67,
+     "best_speed_mps": 5.37,
+     "pump_count": 313,
+     "detection": "model",
+     "beleg": {
+      "inhalt": "{\"best_distance_m\":266.7,\"best_duration_s\":67,\"best_speed_mps\":5.37,\"detection\":\"model\",\"foiling_distance_m\":1229.6,\"foiling_time_s\":302,\"heimat\":\"kandidat.test\",\"kanon\":\"jcs1\",\"max_speed_mps\":5.37,\"netzweit\":true,\"num_runs\":6,\"nutzer\":\"42\",\"ort\":\"Testsee\",\"pump_count\":313,\"session_uuid\":\"k1-sess-0001\",\"signiert\":\"2026-11-12T11:59:00.000000Z\",\"sport\":\"pumpfoil\",\"spot\":\"6\",\"start\":\"2026-11-12T10:00:53\"}",
+      "sig": "2nilZodiA8pf52WVtnQ6OGHHPh247rGYca6IBv96Hk72jcfzeuQCoKatZ+laZQBbay/9usY6M4U/PQOatPb9Aw=="
+     }
+    }
+   },
+   "erwartet": {
+    "ok": false,
+    "fehler": [
+     "E_ZEIT_OHNE_ZONE"
+    ],
+    "warnungen": []
+   }
+  },
+  {
+   "id": "zeit-versatz",
+   "text": "Zeit mit Versatz statt UTC",
+   "art": "eintrag",
+   "eingabe": {
+    "art": "session",
+    "schluessel": "k1-sess-0001",
+    "daten": {
+     "session_uuid": "k1-sess-0001",
+     "nutzer": "42",
+     "start": "2026-11-12T10:00:53+01:00",
+     "sport": "pumpfoil",
+     "ort": "Testsee",
+     "spot": "6",
+     "netzweit": true,
+     "num_runs": 6,
+     "foiling_distance_m": 1229.6,
+     "foiling_time_s": 302,
+     "max_speed_mps": 5.37,
+     "best_distance_m": 266.7,
+     "best_duration_s": 67,
+     "best_speed_mps": 5.37,
+     "pump_count": 313,
+     "detection": "model",
+     "beleg": {
+      "inhalt": "{\"best_distance_m\":266.7,\"best_duration_s\":67,\"best_speed_mps\":5.37,\"detection\":\"model\",\"foiling_distance_m\":1229.6,\"foiling_time_s\":302,\"heimat\":\"kandidat.test\",\"kanon\":\"jcs1\",\"max_speed_mps\":5.37,\"netzweit\":true,\"num_runs\":6,\"nutzer\":\"42\",\"ort\":\"Testsee\",\"pump_count\":313,\"session_uuid\":\"k1-sess-0001\",\"signiert\":\"2026-11-12T11:59:00.000000Z\",\"sport\":\"pumpfoil\",\"spot\":\"6\",\"start\":\"2026-11-12T10:00:53+01:00\"}",
+      "sig": "JOUFvqPn5u2CKoj+CUD+adwJJMBX3Efhr/fA7+gTajrcTgz/t5q2jyHSXGrDgN2q8Q/PEUgtWQDnj96IyxKjAA=="
+     }
+    }
+   },
+   "erwartet": {
+    "ok": false,
+    "fehler": [
+     "E_ZEIT_NICHT_UTC"
+    ],
+    "warnungen": []
+   }
+  },
+  {
+   "id": "zeit-sommerzeit",
+   "text": "Sommerzeit-Umstellung (+02:00, Nacht der Umstellung)",
+   "art": "eintrag",
+   "eingabe": {
+    "art": "session",
+    "schluessel": "k1-sess-0001",
+    "daten": {
+     "session_uuid": "k1-sess-0001",
+     "nutzer": "42",
+     "start": "2026-03-29T02:30:00+02:00",
+     "sport": "pumpfoil",
+     "ort": "Testsee",
+     "spot": "6",
+     "netzweit": true,
+     "num_runs": 6,
+     "foiling_distance_m": 1229.6,
+     "foiling_time_s": 302,
+     "max_speed_mps": 5.37,
+     "best_distance_m": 266.7,
+     "best_duration_s": 67,
+     "best_speed_mps": 5.37,
+     "pump_count": 313,
+     "detection": "model",
+     "beleg": {
+      "inhalt": "{\"best_distance_m\":266.7,\"best_duration_s\":67,\"best_speed_mps\":5.37,\"detection\":\"model\",\"foiling_distance_m\":1229.6,\"foiling_time_s\":302,\"heimat\":\"kandidat.test\",\"kanon\":\"jcs1\",\"max_speed_mps\":5.37,\"netzweit\":true,\"num_runs\":6,\"nutzer\":\"42\",\"ort\":\"Testsee\",\"pump_count\":313,\"session_uuid\":\"k1-sess-0001\",\"signiert\":\"2026-11-12T11:59:00.000000Z\",\"sport\":\"pumpfoil\",\"spot\":\"6\",\"start\":\"2026-03-29T02:30:00+02:00\"}",
+      "sig": "mEOan3saDjJprupAM2HxYFQQ0kc3imrNQW0b7qN4le1i8x1//CYB35T4xgfHpW54HXZppGSpH5UaSlaDrDcjDQ=="
+     }
+    }
+   },
+   "erwartet": {
+    "ok": false,
+    "fehler": [
+     "E_ZEIT_NICHT_UTC"
+    ],
+    "warnungen": []
+   }
+  },
+  {
+   "id": "zeit-zukunft",
+   "text": "Start in der Zukunft",
+   "art": "eintrag",
+   "eingabe": {
+    "art": "session",
+    "schluessel": "k1-sess-0001",
+    "daten": {
+     "session_uuid": "k1-sess-0001",
+     "nutzer": "42",
+     "start": "2026-11-13T09:00:00Z",
+     "sport": "pumpfoil",
+     "ort": "Testsee",
+     "spot": "6",
+     "netzweit": true,
+     "num_runs": 6,
+     "foiling_distance_m": 1229.6,
+     "foiling_time_s": 302,
+     "max_speed_mps": 5.37,
+     "best_distance_m": 266.7,
+     "best_duration_s": 67,
+     "best_speed_mps": 5.37,
+     "pump_count": 313,
+     "detection": "model",
+     "beleg": {
+      "inhalt": "{\"best_distance_m\":266.7,\"best_duration_s\":67,\"best_speed_mps\":5.37,\"detection\":\"model\",\"foiling_distance_m\":1229.6,\"foiling_time_s\":302,\"heimat\":\"kandidat.test\",\"kanon\":\"jcs1\",\"max_speed_mps\":5.37,\"netzweit\":true,\"num_runs\":6,\"nutzer\":\"42\",\"ort\":\"Testsee\",\"pump_count\":313,\"session_uuid\":\"k1-sess-0001\",\"signiert\":\"2026-11-12T11:59:00.000000Z\",\"sport\":\"pumpfoil\",\"spot\":\"6\",\"start\":\"2026-11-13T09:00:00Z\"}",
+      "sig": "o/OyGLUHdZ9j8SDmteWQ76QcAX3hkzQbEHm39Y7fs/gT0TWcPwgQmE5eS0Y7vt9C0K+e6DGmf4bhSHrssx+rAw=="
+     }
+    }
+   },
+   "erwartet": {
+    "ok": false,
+    "fehler": [
+     "E_ZEIT_ZUKUNFT"
+    ],
+    "warnungen": []
+   }
+  },
+  {
+   "id": "zeit-format",
+   "text": "deutsches Datumsformat",
+   "art": "eintrag",
+   "eingabe": {
+    "art": "session",
+    "schluessel": "k1-sess-0001",
+    "daten": {
+     "session_uuid": "k1-sess-0001",
+     "nutzer": "42",
+     "start": "12.11.2026 09:00",
+     "sport": "pumpfoil",
+     "ort": "Testsee",
+     "spot": "6",
+     "netzweit": true,
+     "num_runs": 6,
+     "foiling_distance_m": 1229.6,
+     "foiling_time_s": 302,
+     "max_speed_mps": 5.37,
+     "best_distance_m": 266.7,
+     "best_duration_s": 67,
+     "best_speed_mps": 5.37,
+     "pump_count": 313,
+     "detection": "model",
+     "beleg": {
+      "inhalt": "{\"best_distance_m\":266.7,\"best_duration_s\":67,\"best_speed_mps\":5.37,\"detection\":\"model\",\"foiling_distance_m\":1229.6,\"foiling_time_s\":302,\"heimat\":\"kandidat.test\",\"kanon\":\"jcs1\",\"max_speed_mps\":5.37,\"netzweit\":true,\"num_runs\":6,\"nutzer\":\"42\",\"ort\":\"Testsee\",\"pump_count\":313,\"session_uuid\":\"k1-sess-0001\",\"signiert\":\"2026-11-12T11:59:00.000000Z\",\"sport\":\"pumpfoil\",\"spot\":\"6\",\"start\":\"12.11.2026 09:00\"}",
+      "sig": "Hrh9kyEfFd2Q7iF+yqk3xKqLvcXwXrh2FcMR9wxUY1eDkmSTlct011MPdQ0o0ApTAdMtujq6l0yCXvnVaMPPBQ=="
+     }
+    }
+   },
+   "erwartet": {
+    "ok": false,
+    "fehler": [
+     "E_ZEIT_FORMAT"
+    ],
+    "warnungen": []
+   }
+  },
+  {
+   "id": "zeit-ms",
+   "text": "Zeit als Zahl (ms seit 1970)",
+   "art": "eintrag",
+   "eingabe": {
+    "art": "session",
+    "schluessel": "k1-sess-0001",
+    "daten": {
+     "session_uuid": "k1-sess-0001",
+     "nutzer": "42",
+     "start": 1794474053000,
+     "sport": "pumpfoil",
+     "ort": "Testsee",
+     "spot": "6",
+     "netzweit": true,
+     "num_runs": 6,
+     "foiling_distance_m": 1229.6,
+     "foiling_time_s": 302,
+     "max_speed_mps": 5.37,
+     "best_distance_m": 266.7,
+     "best_duration_s": 67,
+     "best_speed_mps": 5.37,
+     "pump_count": 313,
+     "detection": "model",
+     "beleg": {
+      "inhalt": "{\"best_distance_m\":266.7,\"best_duration_s\":67,\"best_speed_mps\":5.37,\"detection\":\"model\",\"foiling_distance_m\":1229.6,\"foiling_time_s\":302,\"heimat\":\"kandidat.test\",\"kanon\":\"jcs1\",\"max_speed_mps\":5.37,\"netzweit\":true,\"num_runs\":6,\"nutzer\":\"42\",\"ort\":\"Testsee\",\"pump_count\":313,\"session_uuid\":\"k1-sess-0001\",\"signiert\":\"2026-11-12T11:59:00.000000Z\",\"sport\":\"pumpfoil\",\"spot\":\"6\",\"start\":1794474053000}",
+      "sig": "erKLj//sK4kS7eZbQ64NZ+kkGRIOXWNyxBfeRua46FwNSFe7TaUaZq7JpX9jexIJIpVgemYOCfj0j8dVrGF5AQ=="
+     }
+    }
+   },
+   "erwartet": {
+    "ok": false,
+    "fehler": [
+     "E_TYP"
+    ],
+    "warnungen": []
+   }
+  },
+  {
+   "id": "zahl-komma",
+   "text": "Dezimalkomma als Text",
+   "art": "eintrag",
+   "eingabe": {
+    "art": "session",
+    "schluessel": "k1-sess-0001",
+    "daten": {
+     "session_uuid": "k1-sess-0001",
+     "nutzer": "42",
+     "start": "2026-11-12T09:00:53Z",
+     "sport": "pumpfoil",
+     "ort": "Testsee",
+     "spot": "6",
+     "netzweit": true,
+     "num_runs": 6,
+     "foiling_distance_m": "1229,6",
+     "foiling_time_s": 302,
+     "max_speed_mps": 5.37,
+     "best_distance_m": 266.7,
+     "best_duration_s": 67,
+     "best_speed_mps": 5.37,
+     "pump_count": 313,
+     "detection": "model",
+     "beleg": {
+      "inhalt": "{\"best_distance_m\":266.7,\"best_duration_s\":67,\"best_speed_mps\":5.37,\"detection\":\"model\",\"foiling_distance_m\":\"1229,6\",\"foiling_time_s\":302,\"heimat\":\"kandidat.test\",\"kanon\":\"jcs1\",\"max_speed_mps\":5.37,\"netzweit\":true,\"num_runs\":6,\"nutzer\":\"42\",\"ort\":\"Testsee\",\"pump_count\":313,\"session_uuid\":\"k1-sess-0001\",\"signiert\":\"2026-11-12T11:59:00.000000Z\",\"sport\":\"pumpfoil\",\"spot\":\"6\",\"start\":\"2026-11-12T09:00:53Z\"}",
+      "sig": "Zrvk2ZlxwttpwunqBm5JidoP/Rr7qDBLIHA61tDWI8wrhnjEUED00jpXpNkvtaHauGyPHKEyCzOFJ9V/0heUBg=="
+     }
+    }
+   },
+   "erwartet": {
+    "ok": false,
+    "fehler": [
+     "E_DEZIMALKOMMA"
+    ],
+    "warnungen": []
+   }
+  },
+  {
+   "id": "zahl-text",
+   "text": "Zahl als Text",
+   "art": "eintrag",
+   "eingabe": {
+    "art": "session",
+    "schluessel": "k1-sess-0001",
+    "daten": {
+     "session_uuid": "k1-sess-0001",
+     "nutzer": "42",
+     "start": "2026-11-12T09:00:53Z",
+     "sport": "pumpfoil",
+     "ort": "Testsee",
+     "spot": "6",
+     "netzweit": true,
+     "num_runs": 6,
+     "foiling_distance_m": "1229.6",
+     "foiling_time_s": 302,
+     "max_speed_mps": 5.37,
+     "best_distance_m": 266.7,
+     "best_duration_s": 67,
+     "best_speed_mps": 5.37,
+     "pump_count": 313,
+     "detection": "model",
+     "beleg": {
+      "inhalt": "{\"best_distance_m\":266.7,\"best_duration_s\":67,\"best_speed_mps\":5.37,\"detection\":\"model\",\"foiling_distance_m\":\"1229.6\",\"foiling_time_s\":302,\"heimat\":\"kandidat.test\",\"kanon\":\"jcs1\",\"max_speed_mps\":5.37,\"netzweit\":true,\"num_runs\":6,\"nutzer\":\"42\",\"ort\":\"Testsee\",\"pump_count\":313,\"session_uuid\":\"k1-sess-0001\",\"signiert\":\"2026-11-12T11:59:00.000000Z\",\"sport\":\"pumpfoil\",\"spot\":\"6\",\"start\":\"2026-11-12T09:00:53Z\"}",
+      "sig": "OjGMf4sZpWwm4Upp+Dr96oQlE6Qryhnzm9PHn8wsCxqxb0eMYUOoJdF+No7h56ZUqV2y633Yyup47dsc0iFTDg=="
+     }
+    }
+   },
+   "erwartet": {
+    "ok": false,
+    "fehler": [
+     "E_ZAHL_ALS_TEXT"
+    ],
+    "warnungen": []
+   }
+  },
+  {
+   "id": "zahl-nan",
+   "text": "NaN (nicht-standardisiertes JSON)",
+   "art": "eintrag",
+   "eingabe": null,
+   "erwartet": {
+    "ok": false,
+    "fehler": [
+     "E_NICHT_ENDLICH"
+    ],
+    "warnungen": []
+   },
+   "roh": "{\"art\":\"session\",\"schluessel\":\"k1-sess-0001\",\"daten\":{\"session_uuid\":\"k1-sess-0001\",\"nutzer\":\"42\",\"start\":\"2026-11-12T09:00:53Z\",\"sport\":\"pumpfoil\",\"max_speed_mps\":NaN}}",
+   "ohne_beleg": true
+  },
+  {
+   "id": "zahl-unendlich",
+   "text": "Infinity",
+   "art": "eintrag",
+   "eingabe": null,
+   "erwartet": {
+    "ok": false,
+    "fehler": [
+     "E_NICHT_ENDLICH"
+    ],
+    "warnungen": []
+   },
+   "roh": "{\"art\":\"session\",\"schluessel\":\"k1-sess-0001\",\"daten\":{\"session_uuid\":\"k1-sess-0001\",\"nutzer\":\"42\",\"start\":\"2026-11-12T09:00:53Z\",\"sport\":\"pumpfoil\",\"foiling_time_s\":Infinity}}",
+   "ohne_beleg": true
+  },
+  {
+   "id": "zahl-negativ",
+   "text": "negative Dauer",
+   "art": "eintrag",
+   "eingabe": {
+    "art": "session",
+    "schluessel": "k1-sess-0001",
+    "daten": {
+     "session_uuid": "k1-sess-0001",
+     "nutzer": "42",
+     "start": "2026-11-12T09:00:53Z",
+     "sport": "pumpfoil",
+     "ort": "Testsee",
+     "spot": "6",
+     "netzweit": true,
+     "num_runs": 6,
+     "foiling_distance_m": 1229.6,
+     "foiling_time_s": -302,
+     "max_speed_mps": 5.37,
+     "best_distance_m": 266.7,
+     "best_duration_s": 67,
+     "best_speed_mps": 5.37,
+     "pump_count": 313,
+     "detection": "model",
+     "beleg": {
+      "inhalt": "{\"best_distance_m\":266.7,\"best_duration_s\":67,\"best_speed_mps\":5.37,\"detection\":\"model\",\"foiling_distance_m\":1229.6,\"foiling_time_s\":-302,\"heimat\":\"kandidat.test\",\"kanon\":\"jcs1\",\"max_speed_mps\":5.37,\"netzweit\":true,\"num_runs\":6,\"nutzer\":\"42\",\"ort\":\"Testsee\",\"pump_count\":313,\"session_uuid\":\"k1-sess-0001\",\"signiert\":\"2026-11-12T11:59:00.000000Z\",\"sport\":\"pumpfoil\",\"spot\":\"6\",\"start\":\"2026-11-12T09:00:53Z\"}",
+      "sig": "n48gGYgW+19UhzpUQVF4EFxIi0K7CX+GK22zsmLMHH/rE3q0VGTaYjoMvpb9iBx/ohv80MefQwsGQMDdLhs0Bg=="
+     }
+    }
+   },
+   "erwartet": {
+    "ok": false,
+    "fehler": [
+     "E_NEGATIV"
+    ],
+    "warnungen": []
+   }
+  },
+  {
+   "id": "zahl-ganz",
+   "text": "Laufzahl als Bruch",
+   "art": "eintrag",
+   "eingabe": {
+    "art": "session",
+    "schluessel": "k1-sess-0001",
+    "daten": {
+     "session_uuid": "k1-sess-0001",
+     "nutzer": "42",
+     "start": "2026-11-12T09:00:53Z",
+     "sport": "pumpfoil",
+     "ort": "Testsee",
+     "spot": "6",
+     "netzweit": true,
+     "num_runs": 5.5,
+     "foiling_distance_m": 1229.6,
+     "foiling_time_s": 302,
+     "max_speed_mps": 5.37,
+     "best_distance_m": 266.7,
+     "best_duration_s": 67,
+     "best_speed_mps": 5.37,
+     "pump_count": 313,
+     "detection": "model",
+     "beleg": {
+      "inhalt": "{\"best_distance_m\":266.7,\"best_duration_s\":67,\"best_speed_mps\":5.37,\"detection\":\"model\",\"foiling_distance_m\":1229.6,\"foiling_time_s\":302,\"heimat\":\"kandidat.test\",\"kanon\":\"jcs1\",\"max_speed_mps\":5.37,\"netzweit\":true,\"num_runs\":5.5,\"nutzer\":\"42\",\"ort\":\"Testsee\",\"pump_count\":313,\"session_uuid\":\"k1-sess-0001\",\"signiert\":\"2026-11-12T11:59:00.000000Z\",\"sport\":\"pumpfoil\",\"spot\":\"6\",\"start\":\"2026-11-12T09:00:53Z\"}",
+      "sig": "tlWta2ZJ2B5Qljtuvox7iHGpSXEfCmQ4k6iqeaqKTHp0s0KQD7yH4Er2PuBRPjJLzvfrLjpZPgia/fOxakEqDw=="
+     }
+    }
+   },
+   "erwartet": {
+    "ok": false,
+    "fehler": [
+     "E_KEINE_GANZZAHL"
+    ],
+    "warnungen": []
+   }
+  },
+  {
+   "id": "zahl-bool",
+   "text": "Wahrheitswert statt Zahl",
+   "art": "eintrag",
+   "eingabe": {
+    "art": "session",
+    "schluessel": "k1-sess-0001",
+    "daten": {
+     "session_uuid": "k1-sess-0001",
+     "nutzer": "42",
+     "start": "2026-11-12T09:00:53Z",
+     "sport": "pumpfoil",
+     "ort": "Testsee",
+     "spot": "6",
+     "netzweit": true,
+     "num_runs": true,
+     "foiling_distance_m": 1229.6,
+     "foiling_time_s": 302,
+     "max_speed_mps": 5.37,
+     "best_distance_m": 266.7,
+     "best_duration_s": 67,
+     "best_speed_mps": 5.37,
+     "pump_count": 313,
+     "detection": "model",
+     "beleg": {
+      "inhalt": "{\"best_distance_m\":266.7,\"best_duration_s\":67,\"best_speed_mps\":5.37,\"detection\":\"model\",\"foiling_distance_m\":1229.6,\"foiling_time_s\":302,\"heimat\":\"kandidat.test\",\"kanon\":\"jcs1\",\"max_speed_mps\":5.37,\"netzweit\":true,\"num_runs\":true,\"nutzer\":\"42\",\"ort\":\"Testsee\",\"pump_count\":313,\"session_uuid\":\"k1-sess-0001\",\"signiert\":\"2026-11-12T11:59:00.000000Z\",\"sport\":\"pumpfoil\",\"spot\":\"6\",\"start\":\"2026-11-12T09:00:53Z\"}",
+      "sig": "lnYMdg4DKNma3SbNx6rnhEpH6NdOCIECpwgEIe2IIEBppsT3ERIauBS7QYPXudqcfKqL9kMQHt7ZAuomroOEDA=="
+     }
+    }
+   },
+   "erwartet": {
+    "ok": false,
+    "fehler": [
+     "E_TYP"
+    ],
+    "warnungen": []
+   }
+  },
+  {
+   "id": "einheit-ms",
+   "text": "Foil-Zeit in ms statt s",
+   "art": "eintrag",
+   "eingabe": {
+    "art": "session",
+    "schluessel": "k1-sess-0001",
+    "daten": {
+     "session_uuid": "k1-sess-0001",
+     "nutzer": "42",
+     "start": "2026-11-12T09:00:53Z",
+     "sport": "pumpfoil",
+     "ort": "Testsee",
+     "spot": "6",
+     "netzweit": true,
+     "num_runs": 6,
+     "foiling_distance_m": 1229.6,
+     "foiling_time_s": 302000,
+     "max_speed_mps": 5.37,
+     "best_distance_m": 266.7,
+     "best_duration_s": 67000,
+     "best_speed_mps": 5.37,
+     "pump_count": 313,
+     "detection": "model",
+     "beleg": {
+      "inhalt": "{\"best_distance_m\":266.7,\"best_duration_s\":67000,\"best_speed_mps\":5.37,\"detection\":\"model\",\"foiling_distance_m\":1229.6,\"foiling_time_s\":302000,\"heimat\":\"kandidat.test\",\"kanon\":\"jcs1\",\"max_speed_mps\":5.37,\"netzweit\":true,\"num_runs\":6,\"nutzer\":\"42\",\"ort\":\"Testsee\",\"pump_count\":313,\"session_uuid\":\"k1-sess-0001\",\"signiert\":\"2026-11-12T11:59:00.000000Z\",\"sport\":\"pumpfoil\",\"spot\":\"6\",\"start\":\"2026-11-12T09:00:53Z\"}",
+      "sig": "npmsXQjNYoHjMESmlr+cy50JQ6bZMrkaTUVRat0WBHjk/uVD336KB4ujWXaX88c2QrIsqEra1XWVJQBXe2lyDg=="
+     }
+    }
+   },
+   "erwartet": {
+    "ok": true,
+    "fehler": [],
+    "warnungen": [
+     "W_DAUER_EINHEIT",
+     "W_STRECKE_EINHEIT"
+    ]
+   }
+  },
+  {
+   "id": "einheit-km",
+   "text": "Strecke in km statt m",
+   "art": "eintrag",
+   "eingabe": {
+    "art": "session",
+    "schluessel": "k1-sess-0001",
+    "daten": {
+     "session_uuid": "k1-sess-0001",
+     "nutzer": "42",
+     "start": "2026-11-12T09:00:53Z",
+     "sport": "pumpfoil",
+     "ort": "Testsee",
+     "spot": "6",
+     "netzweit": true,
+     "num_runs": 6,
+     "foiling_distance_m": 1.2296,
+     "foiling_time_s": 302,
+     "max_speed_mps": 5.37,
+     "best_distance_m": 0.2667,
+     "best_duration_s": 67,
+     "best_speed_mps": 5.37,
+     "pump_count": 313,
+     "detection": "model",
+     "beleg": {
+      "inhalt": "{\"best_distance_m\":0.2667,\"best_duration_s\":67,\"best_speed_mps\":5.37,\"detection\":\"model\",\"foiling_distance_m\":1.2296,\"foiling_time_s\":302,\"heimat\":\"kandidat.test\",\"kanon\":\"jcs1\",\"max_speed_mps\":5.37,\"netzweit\":true,\"num_runs\":6,\"nutzer\":\"42\",\"ort\":\"Testsee\",\"pump_count\":313,\"session_uuid\":\"k1-sess-0001\",\"signiert\":\"2026-11-12T11:59:00.000000Z\",\"sport\":\"pumpfoil\",\"spot\":\"6\",\"start\":\"2026-11-12T09:00:53Z\"}",
+      "sig": "vGFmuyAkM2eI4y2DZXc1gw41eRptfr50KzZztMRO0YS5Lbcp0SF2VjNE52mLoO8x9b8NQj720drgjcBRxoaABA=="
+     }
+    }
+   },
+   "erwartet": {
+    "ok": true,
+    "fehler": [],
+    "warnungen": [
+     "W_STRECKE_EINHEIT"
+    ]
+   }
+  },
+  {
+   "id": "einheit-kmh",
+   "text": "Tempo in km/h statt m/s",
+   "art": "eintrag",
+   "eingabe": {
+    "art": "session",
+    "schluessel": "k1-sess-0001",
+    "daten": {
+     "session_uuid": "k1-sess-0001",
+     "nutzer": "42",
+     "start": "2026-11-12T09:00:53Z",
+     "sport": "pumpfoil",
+     "ort": "Testsee",
+     "spot": "6",
+     "netzweit": true,
+     "num_runs": 6,
+     "foiling_distance_m": 1229.6,
+     "foiling_time_s": 302,
+     "max_speed_mps": 19.33,
+     "best_distance_m": 266.7,
+     "best_duration_s": 67,
+     "best_speed_mps": 19.33,
+     "pump_count": 313,
+     "detection": "model",
+     "beleg": {
+      "inhalt": "{\"best_distance_m\":266.7,\"best_duration_s\":67,\"best_speed_mps\":19.33,\"detection\":\"model\",\"foiling_distance_m\":1229.6,\"foiling_time_s\":302,\"heimat\":\"kandidat.test\",\"kanon\":\"jcs1\",\"max_speed_mps\":19.33,\"netzweit\":true,\"num_runs\":6,\"nutzer\":\"42\",\"ort\":\"Testsee\",\"pump_count\":313,\"session_uuid\":\"k1-sess-0001\",\"signiert\":\"2026-11-12T11:59:00.000000Z\",\"sport\":\"pumpfoil\",\"spot\":\"6\",\"start\":\"2026-11-12T09:00:53Z\"}",
+      "sig": "NArx37zimnvWA+/28qKLS73UWY36pFX72idVbOxNNEYIZ+BcuLS+jQv9U0gnjeTBz1yMA0G8Gy3kp7H+xF2PBw=="
+     }
+    }
+   },
+   "erwartet": {
+    "ok": true,
+    "fehler": [],
+    "warnungen": [
+     "W_TEMPO_EINHEIT"
+    ]
+   }
+  },
+  {
+   "id": "einheit-best",
+   "text": "bester Lauf länger als alle zusammen",
+   "art": "eintrag",
+   "eingabe": {
+    "art": "session",
+    "schluessel": "k1-sess-0001",
+    "daten": {
+     "session_uuid": "k1-sess-0001",
+     "nutzer": "42",
+     "start": "2026-11-12T09:00:53Z",
+     "sport": "pumpfoil",
+     "ort": "Testsee",
+     "spot": "6",
+     "netzweit": true,
+     "num_runs": 6,
+     "foiling_distance_m": 1229.6,
+     "foiling_time_s": 302,
+     "max_speed_mps": 5.37,
+     "best_distance_m": 266.7,
+     "best_duration_s": 400,
+     "best_speed_mps": 5.37,
+     "pump_count": 313,
+     "detection": "model",
+     "beleg": {
+      "inhalt": "{\"best_distance_m\":266.7,\"best_duration_s\":400,\"best_speed_mps\":5.37,\"detection\":\"model\",\"foiling_distance_m\":1229.6,\"foiling_time_s\":302,\"heimat\":\"kandidat.test\",\"kanon\":\"jcs1\",\"max_speed_mps\":5.37,\"netzweit\":true,\"num_runs\":6,\"nutzer\":\"42\",\"ort\":\"Testsee\",\"pump_count\":313,\"session_uuid\":\"k1-sess-0001\",\"signiert\":\"2026-11-12T11:59:00.000000Z\",\"sport\":\"pumpfoil\",\"spot\":\"6\",\"start\":\"2026-11-12T09:00:53Z\"}",
+      "sig": "6rahKgv4Z4Em/aqDyYxsBDdSdE3d5HiPQj9wIbS71l9VMbXsK3efAxYlHkVjJWXnDkkpoVF83ZY+tN1EFFG9AA=="
+     }
+    }
+   },
+   "erwartet": {
+    "ok": true,
+    "fehler": [],
+    "warnungen": [
+     "W_BEST_UEBER_GESAMT"
+    ]
+   }
+  },
+  {
+   "id": "koord-gueltig",
+   "text": "Spot gültig",
+   "art": "eintrag",
+   "eingabe": {
+    "art": "spot",
+    "schluessel": "6",
+    "daten": {
+     "name": "Testsee",
+     "lat": 49.51,
+     "lon": 8.12
+    }
+   },
+   "erwartet": {
+    "ok": true,
+    "fehler": [],
+    "warnungen": []
+   }
+  },
+  {
+   "id": "koord-vertauscht",
+   "text": "Breite/Länge vertauscht (Sydney)",
+   "art": "eintrag",
+   "eingabe": {
+    "art": "spot",
+    "schluessel": "7",
+    "daten": {
+     "lat": 151.21,
+     "lon": -33.87
+    }
+   },
+   "erwartet": {
+    "ok": false,
+    "fehler": [
+     "E_KOORD_VERTAUSCHT"
+    ],
+    "warnungen": []
+   }
+  },
+  {
+   "id": "koord-bereich",
+   "text": "außerhalb des Wertebereichs",
+   "art": "eintrag",
+   "eingabe": {
+    "art": "spot",
+    "schluessel": "8",
+    "daten": {
+     "lat": 49.5,
+     "lon": 200.0
+    }
+   },
+   "erwartet": {
+    "ok": false,
+    "fehler": [
+     "E_KOORD_BEREICH"
+    ],
+    "warnungen": []
+   }
+  },
+  {
+   "id": "koord-text",
+   "text": "Koordinate als Text mit Komma",
+   "art": "eintrag",
+   "eingabe": {
+    "art": "spot",
+    "schluessel": "9",
+    "daten": {
+     "lat": "49,5",
+     "lon": 8.1
+    }
+   },
+   "erwartet": {
+    "ok": false,
+    "fehler": [
+     "E_DEZIMALKOMMA"
+    ],
+    "warnungen": []
+   }
+  },
+  {
+   "id": "pflicht-start",
+   "text": "Start fehlt",
+   "art": "eintrag",
+   "eingabe": {
+    "art": "session",
+    "schluessel": "k1-sess-0001",
+    "daten": {
+     "session_uuid": "k1-sess-0001",
+     "nutzer": "42",
+     "sport": "pumpfoil",
+     "ort": "Testsee",
+     "spot": "6",
+     "netzweit": true,
+     "num_runs": 6,
+     "foiling_distance_m": 1229.6,
+     "foiling_time_s": 302,
+     "max_speed_mps": 5.37,
+     "best_distance_m": 266.7,
+     "best_duration_s": 67,
+     "best_speed_mps": 5.37,
+     "pump_count": 313,
+     "detection": "model",
+     "beleg": {
+      "inhalt": "{\"best_distance_m\":266.7,\"best_duration_s\":67,\"best_speed_mps\":5.37,\"detection\":\"model\",\"foiling_distance_m\":1229.6,\"foiling_time_s\":302,\"heimat\":\"kandidat.test\",\"kanon\":\"jcs1\",\"max_speed_mps\":5.37,\"netzweit\":true,\"num_runs\":6,\"nutzer\":\"42\",\"ort\":\"Testsee\",\"pump_count\":313,\"session_uuid\":\"k1-sess-0001\",\"signiert\":\"2026-11-12T11:59:00.000000Z\",\"sport\":\"pumpfoil\",\"spot\":\"6\"}",
+      "sig": "NQKJM+zXxChtauLjeRNVgfVX1Fr90BlXQ86wFdkQodKA7o2n9JUBOeWnfvvpEFnbZc5nodM2ccLA4qTIFjHyDw=="
+     }
+    }
+   },
+   "erwartet": {
+    "ok": false,
+    "fehler": [
+     "E_PFLICHT_FEHLT"
+    ],
+    "warnungen": []
+   }
+  },
+  {
+   "id": "pflicht-name",
+   "text": "Name fehlt",
+   "art": "eintrag",
+   "eingabe": {
+    "art": "nutzer",
+    "schluessel": "42",
+    "daten": {
+     "id": "42",
+     "name": "",
+     "land": "DE",
+     "avatar": null,
+     "global_aus": false,
+     "netzweit": true,
+     "beleg": {
+      "inhalt": "{\"art\":\"nutzer\",\"avatar\":null,\"global_aus\":false,\"heimat\":\"kandidat.test\",\"id\":\"42\",\"kanon\":\"jcs1\",\"land\":\"DE\",\"name\":\"\",\"netzweit\":true,\"schluessel\":\"42\",\"signiert\":\"2026-11-12T11:59:00.000000Z\"}",
+      "sig": "QFkkuxUhgfsLBqu9aqBq4y4VzfoWQS4nHQ2RhpWuD9TIULz0Jof/PrqDvbq5whtMkt8/O5S0Y4UHlUKeiZeYDA=="
+     }
+    }
+   },
+   "erwartet": {
+    "ok": false,
+    "fehler": [
+     "E_PFLICHT_FEHLT"
+    ],
+    "warnungen": []
+   }
+  },
+  {
+   "id": "zu-gross",
+   "text": "übergroße Nachricht (Bildunterschrift 20 KB)",
+   "art": "eintrag",
+   "eingabe": {
+    "art": "session",
+    "schluessel": "k1-sess-0001",
+    "daten": {
+     "session_uuid": "k1-sess-0001",
+     "nutzer": "42",
+     "start": "2026-11-12T09:00:53Z",
+     "sport": "pumpfoil",
+     "ort": "Testsee",
+     "spot": "6",
+     "netzweit": true,
+     "num_runs": 6,
+     "foiling_distance_m": 1229.6,
+     "foiling_time_s": 302,
+     "max_speed_mps": 5.37,
+     "best_distance_m": 266.7,
+     "best_duration_s": 67,
+     "best_speed_mps": 5.37,
+     "pump_count": 313,
+     "detection": "model",
+     "caption": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "beleg": {
+      "inhalt": "{\"best_distance_m\":266.7,\"best_duration_s\":67,\"best_speed_mps\":5.37,\"caption\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"detection\":\"model\",\"foiling_distance_m\":1229.6,\"foiling_time_s\":302,\"heimat\":\"kandidat.test\",\"kanon\":\"jcs1\",\"max_speed_mps\":5.37,\"netzweit\":true,\"num_runs\":6,\"nutzer\":\"42\",\"ort\":\"Testsee\",\"pump_count\":313,\"session_uuid\":\"k1-sess-0001\",\"signiert\":\"2026-11-12T11:59:00.000000Z\",\"sport\":\"pumpfoil\",\"spot\":\"6\",\"start\":\"2026-11-12T09:00:53Z\"}",
+      "sig": "p9lP32bjtuM5xIC46Iyl+7BPCNDgLCfPr648DuAXIDN++xi+1pFC/IlvjBk1eVn25KZyId29MhUtGx9CZ79kAg=="
+     }
+    }
+   },
+   "erwartet": {
+    "ok": false,
+    "fehler": [
+     "E_ZU_GROSS"
+    ],
+    "warnungen": []
+   }
+  },
+  {
+   "id": "kennung",
+   "text": "Session-Kennung mit Leerzeichen",
+   "art": "eintrag",
+   "eingabe": {
+    "art": "session",
+    "schluessel": "k1 sess 1",
+    "daten": {
+     "session_uuid": "k1 sess 1",
+     "nutzer": "42",
+     "start": "2026-11-12T09:00:53Z",
+     "sport": "pumpfoil",
+     "ort": "Testsee",
+     "spot": "6",
+     "netzweit": true,
+     "num_runs": 6,
+     "foiling_distance_m": 1229.6,
+     "foiling_time_s": 302,
+     "max_speed_mps": 5.37,
+     "best_distance_m": 266.7,
+     "best_duration_s": 67,
+     "best_speed_mps": 5.37,
+     "pump_count": 313,
+     "detection": "model",
+     "beleg": {
+      "inhalt": "{\"best_distance_m\":266.7,\"best_duration_s\":67,\"best_speed_mps\":5.37,\"detection\":\"model\",\"foiling_distance_m\":1229.6,\"foiling_time_s\":302,\"heimat\":\"kandidat.test\",\"kanon\":\"jcs1\",\"max_speed_mps\":5.37,\"netzweit\":true,\"num_runs\":6,\"nutzer\":\"42\",\"ort\":\"Testsee\",\"pump_count\":313,\"session_uuid\":\"k1 sess 1\",\"signiert\":\"2026-11-12T11:59:00.000000Z\",\"sport\":\"pumpfoil\",\"spot\":\"6\",\"start\":\"2026-11-12T09:00:53Z\"}",
+      "sig": "XCSBcY2f6NGmBGV14pUbZTT8tUF3CjLd8gecIImeG3hosyb2TPdZoVnxgNNUDExdJg3RPqnI2eiv5vEg6DP+Cw=="
+     }
+    }
+   },
+   "erwartet": {
+    "ok": false,
+    "fehler": [
+     "E_KENNUNG"
+    ],
+    "warnungen": []
+   }
+  },
+  {
+   "id": "name-nfd",
+   "text": "kombinierende Zeichen (NFD statt NFC)",
+   "art": "eintrag",
+   "eingabe": {
+    "art": "nutzer",
+    "schluessel": "42",
+    "daten": {
+     "id": "42",
+     "name": "Jörg",
+     "land": "DE",
+     "avatar": null,
+     "global_aus": false,
+     "netzweit": true,
+     "beleg": {
+      "inhalt": "{\"art\":\"nutzer\",\"avatar\":null,\"global_aus\":false,\"heimat\":\"kandidat.test\",\"id\":\"42\",\"kanon\":\"jcs1\",\"land\":\"DE\",\"name\":\"Jörg\",\"netzweit\":true,\"schluessel\":\"42\",\"signiert\":\"2026-11-12T11:59:00.000000Z\"}",
+      "sig": "JPt5g/u1XMRGW+tnA6cImLakJyHSMFqHCxYTqAfLGtkEaPWz2Nul0uQzaqVpoZEqgpe8t4tk6A6MR2y+Qyz8Ag=="
+     }
+    }
+   },
+   "erwartet": {
+    "ok": false,
+    "fehler": [
+     "E_NAME_NFC"
+    ],
+    "warnungen": []
+   }
+  },
+  {
+   "id": "name-rand",
+   "text": "Leerzeichen am Rand",
+   "art": "eintrag",
+   "eingabe": {
+    "art": "nutzer",
+    "schluessel": "42",
+    "daten": {
+     "id": "42",
+     "name": " Anna ",
+     "land": "DE",
+     "avatar": null,
+     "global_aus": false,
+     "netzweit": true,
+     "beleg": {
+      "inhalt": "{\"art\":\"nutzer\",\"avatar\":null,\"global_aus\":false,\"heimat\":\"kandidat.test\",\"id\":\"42\",\"kanon\":\"jcs1\",\"land\":\"DE\",\"name\":\" Anna \",\"netzweit\":true,\"schluessel\":\"42\",\"signiert\":\"2026-11-12T11:59:00.000000Z\"}",
+      "sig": "RAJvTn0PGW6q1KebqudnJ2KP1JF8KgVJpayTqwPuYWVXi8we7odLt/C/jKjndmyodEsHj+Xms6EcNRIgjaUtCA=="
+     }
+    }
+   },
+   "erwartet": {
+    "ok": false,
+    "fehler": [
+     "E_NAME_RAND"
+    ],
+    "warnungen": []
+   }
+  },
+  {
+   "id": "name-steuer",
+   "text": "Steuerzeichen im Namen",
+   "art": "eintrag",
+   "eingabe": {
+    "art": "nutzer",
+    "schluessel": "42",
+    "daten": {
+     "id": "42",
+     "name": "Anna\u0007",
+     "land": "DE",
+     "avatar": null,
+     "global_aus": false,
+     "netzweit": true,
+     "beleg": {
+      "inhalt": "{\"art\":\"nutzer\",\"avatar\":null,\"global_aus\":false,\"heimat\":\"kandidat.test\",\"id\":\"42\",\"kanon\":\"jcs1\",\"land\":\"DE\",\"name\":\"Anna\\u0007\",\"netzweit\":true,\"schluessel\":\"42\",\"signiert\":\"2026-11-12T11:59:00.000000Z\"}",
+      "sig": "Rl0BKa2jF6INwd/yXCdG3YSJ95IYZUJg+Hu8e3FETWTes+XuKAmHzx9U5vViyAmkWOuv7DZ9f1LCwuT0/SmFBA=="
+     }
+    }
+   },
+   "erwartet": {
+    "ok": false,
+    "fehler": [
+     "E_NAME_STEUERZEICHEN"
+    ],
+    "warnungen": []
+   }
+  },
+  {
+   "id": "land",
+   "text": "Land klein geschrieben",
+   "art": "eintrag",
+   "eingabe": {
+    "art": "nutzer",
+    "schluessel": "42",
+    "daten": {
+     "id": "42",
+     "name": "Hélène Test 🏄",
+     "land": "de",
+     "avatar": null,
+     "global_aus": false,
+     "netzweit": true,
+     "beleg": {
+      "inhalt": "{\"art\":\"nutzer\",\"avatar\":null,\"global_aus\":false,\"heimat\":\"kandidat.test\",\"id\":\"42\",\"kanon\":\"jcs1\",\"land\":\"de\",\"name\":\"Hélène Test 🏄\",\"netzweit\":true,\"schluessel\":\"42\",\"signiert\":\"2026-11-12T11:59:00.000000Z\"}",
+      "sig": "qdKHK0ZLWQvOK6ft+CueDS1GHzqQGfX0WjZzE5cA1UlZNAqf+eoktAonrts1g5F/RCuEai0wuaK9I1A2lIsfDA=="
+     }
+    }
+   },
+   "erwartet": {
+    "ok": false,
+    "fehler": [
+     "E_LAND"
+    ],
+    "warnungen": []
+   }
+  },
+  {
+   "id": "sig-falsch",
+   "text": "Signatur mit falschem Schlüssel",
+   "art": "eintrag",
+   "eingabe": {
+    "art": "session",
+    "schluessel": "k1-sess-0001",
+    "daten": {
+     "session_uuid": "k1-sess-0001",
+     "nutzer": "42",
+     "start": "2026-11-12T09:00:53Z",
+     "sport": "pumpfoil",
+     "ort": "Testsee",
+     "spot": "6",
+     "netzweit": true,
+     "num_runs": 6,
+     "foiling_distance_m": 1229.6,
+     "foiling_time_s": 302,
+     "max_speed_mps": 5.37,
+     "best_distance_m": 266.7,
+     "best_duration_s": 67,
+     "best_speed_mps": 5.37,
+     "pump_count": 313,
+     "detection": "model",
+     "beleg": {
+      "inhalt": "{\"best_distance_m\":266.7,\"best_duration_s\":67,\"best_speed_mps\":5.37,\"detection\":\"model\",\"foiling_distance_m\":1229.6,\"foiling_time_s\":302,\"heimat\":\"kandidat.test\",\"kanon\":\"jcs1\",\"max_speed_mps\":5.37,\"netzweit\":true,\"num_runs\":6,\"nutzer\":\"42\",\"ort\":\"Testsee\",\"pump_count\":313,\"session_uuid\":\"k1-sess-0001\",\"signiert\":\"2026-11-12T11:59:00.000000Z\",\"sport\":\"pumpfoil\",\"spot\":\"6\",\"start\":\"2026-11-12T09:00:53Z\"}",
+      "sig": "p1UVLG/kSMVAHKGeav2qm1RPRPYnBr2U7sdibuXDWFgOj6+EpsFSKEIIMUuLpaxEI6SyyzsgjDRk+v17q6MgDg=="
+     }
+    }
+   },
+   "erwartet": {
+    "ok": false,
+    "fehler": [
+     "E_SIGNATUR"
+    ],
+    "warnungen": []
+   }
+  },
+  {
+   "id": "sig-nicht-kanonisch",
+   "text": "Signatur über nicht kanonische Bytes (Leerzeichen, Pythons Zahlformat)",
+   "art": "eintrag",
+   "eingabe": {
+    "art": "session",
+    "schluessel": "k1-sess-0001",
+    "daten": {
+     "session_uuid": "k1-sess-0001",
+     "nutzer": "42",
+     "start": "2026-11-12T09:00:53Z",
+     "sport": "pumpfoil",
+     "ort": "Testsee",
+     "spot": "6",
+     "netzweit": true,
+     "num_runs": 6,
+     "foiling_distance_m": 1229.6,
+     "foiling_time_s": 302,
+     "max_speed_mps": 5.37,
+     "best_distance_m": 266.7,
+     "best_duration_s": 67,
+     "best_speed_mps": 5.37,
+     "pump_count": 313,
+     "detection": "model",
+     "beleg": {
+      "inhalt": "{\"best_distance_m\": 266.7, \"best_duration_s\": 67, \"best_speed_mps\": 5.37, \"detection\": \"model\", \"foiling_distance_m\": 1229.6, \"foiling_time_s\": 302, \"heimat\": \"kandidat.test\", \"kanon\": \"jcs1\", \"max_speed_mps\": 5.37, \"netzweit\": true, \"num_runs\": 6, \"nutzer\": \"42\", \"ort\": \"Testsee\", \"pump_count\": 313, \"session_uuid\": \"k1-sess-0001\", \"signiert\": \"2026-11-12T11:59:00.000000Z\", \"sport\": \"pumpfoil\", \"spot\": \"6\", \"start\": \"2026-11-12T09:00:53Z\"}",
+      "sig": "o/mtwjnwnoybcBrs8iDn3Iv2MexHAs2IOJyl+H81HlxaVFgHp0oLXB1K8JX+zh/dpRrgQbqZ50FTKoOZ0N20Cg=="
+     }
+    }
+   },
+   "erwartet": {
+    "ok": false,
+    "fehler": [
+     "E_NICHT_KANONISCH"
+    ],
+    "warnungen": []
+   }
+  },
+  {
+   "id": "sig-andere-heimat",
+   "text": "gültige Signatur eines anderen Knotens, als eigene ausgegeben",
+   "art": "eintrag",
+   "eingabe": {
+    "art": "session",
+    "schluessel": "k1-sess-0001",
+    "daten": {
+     "session_uuid": "k1-sess-0001",
+     "nutzer": "42",
+     "start": "2026-11-12T09:00:53Z",
+     "sport": "pumpfoil",
+     "ort": "Testsee",
+     "spot": "6",
+     "netzweit": true,
+     "num_runs": 6,
+     "foiling_distance_m": 1229.6,
+     "foiling_time_s": 302,
+     "max_speed_mps": 5.37,
+     "best_distance_m": 266.7,
+     "best_duration_s": 67,
+     "best_speed_mps": 5.37,
+     "pump_count": 313,
+     "detection": "model",
+     "beleg": {
+      "inhalt": "{\"best_distance_m\":266.7,\"best_duration_s\":67,\"best_speed_mps\":5.37,\"detection\":\"model\",\"foiling_distance_m\":1229.6,\"foiling_time_s\":302,\"heimat\":\"fremd.test\",\"kanon\":\"jcs1\",\"max_speed_mps\":5.37,\"netzweit\":true,\"num_runs\":6,\"nutzer\":\"42\",\"ort\":\"Testsee\",\"pump_count\":313,\"session_uuid\":\"k1-sess-0001\",\"signiert\":\"2026-11-12T11:59:00.000000Z\",\"sport\":\"pumpfoil\",\"spot\":\"6\",\"start\":\"2026-11-12T09:00:53Z\"}",
+      "sig": "GmCXqUesBq6/kJhz4u9rF60eSQw7mTCrUaHWkGvFw3jBjcCBHzpkNU/h5mVoN6WunHApsNKPJ29zN1g8xaTMCw=="
+     }
+    }
+   },
+   "erwartet": {
+    "ok": false,
+    "fehler": [
+     "E_FREMDE_HEIMAT"
+    ],
+    "warnungen": []
+   },
+   "pruefschluessel": "fremd.test"
+  },
+  {
+   "id": "sig-unterwegs-veraendert",
+   "text": "weitergereicht, Inhalt unterwegs verändert (Läufe 6 -> 60)",
+   "art": "eintrag",
+   "eingabe": {
+    "art": "session",
+    "schluessel": "k1-sess-0001",
+    "daten": {
+     "session_uuid": "k1-sess-0001",
+     "nutzer": "42",
+     "start": "2026-11-12T09:00:53Z",
+     "sport": "pumpfoil",
+     "ort": "Testsee",
+     "spot": "6",
+     "netzweit": true,
+     "num_runs": 60,
+     "foiling_distance_m": 1229.6,
+     "foiling_time_s": 302,
+     "max_speed_mps": 5.37,
+     "best_distance_m": 266.7,
+     "best_duration_s": 67,
+     "best_speed_mps": 5.37,
+     "pump_count": 313,
+     "detection": "model",
+     "beleg": {
+      "inhalt": "{\"best_distance_m\":266.7,\"best_duration_s\":67,\"best_speed_mps\":5.37,\"detection\":\"model\",\"foiling_distance_m\":1229.6,\"foiling_time_s\":302,\"heimat\":\"kandidat.test\",\"kanon\":\"jcs1\",\"max_speed_mps\":5.37,\"netzweit\":true,\"num_runs\":6,\"nutzer\":\"42\",\"ort\":\"Testsee\",\"pump_count\":313,\"session_uuid\":\"k1-sess-0001\",\"signiert\":\"2026-11-12T11:59:00.000000Z\",\"sport\":\"pumpfoil\",\"spot\":\"6\",\"start\":\"2026-11-12T09:00:53Z\"}",
+      "sig": "1uK4C/kbI2FlNnLHHke33gcBeY+sGqclVVaAb0NHG7bp7DyJgZNgy7OEu0vk/kzOC4iAAHAGZRgH6V72MWTgDQ=="
+     }
+    }
+   },
+   "erwartet": {
+    "ok": false,
+    "fehler": [
+     "E_BELEG_ABWEICHUNG"
+    ],
+    "warnungen": []
+   }
+  },
+  {
+   "id": "sig-andere-session",
+   "text": "Beleg einer anderen Session angehängt",
+   "art": "eintrag",
+   "eingabe": {
+    "art": "session",
+    "schluessel": "k1-sess-0002",
+    "daten": {
+     "session_uuid": "k1-sess-0002",
+     "nutzer": "42",
+     "start": "2026-11-12T09:00:53Z",
+     "sport": "pumpfoil",
+     "ort": "Testsee",
+     "spot": "6",
+     "netzweit": true,
+     "num_runs": 6,
+     "foiling_distance_m": 1229.6,
+     "foiling_time_s": 302,
+     "max_speed_mps": 5.37,
+     "best_distance_m": 266.7,
+     "best_duration_s": 67,
+     "best_speed_mps": 5.37,
+     "pump_count": 313,
+     "detection": "model",
+     "beleg": {
+      "inhalt": "{\"best_distance_m\":266.7,\"best_duration_s\":67,\"best_speed_mps\":5.37,\"detection\":\"model\",\"foiling_distance_m\":1229.6,\"foiling_time_s\":302,\"heimat\":\"kandidat.test\",\"kanon\":\"jcs1\",\"max_speed_mps\":5.37,\"netzweit\":true,\"num_runs\":6,\"nutzer\":\"42\",\"ort\":\"Testsee\",\"pump_count\":313,\"session_uuid\":\"k1-sess-0001\",\"signiert\":\"2026-11-12T11:59:00.000000Z\",\"sport\":\"pumpfoil\",\"spot\":\"6\",\"start\":\"2026-11-12T09:00:53Z\"}",
+      "sig": "1uK4C/kbI2FlNnLHHke33gcBeY+sGqclVVaAb0NHG7bp7DyJgZNgy7OEu0vk/kzOC4iAAHAGZRgH6V72MWTgDQ=="
+     }
+    }
+   },
+   "erwartet": {
+    "ok": false,
+    "fehler": [
+     "E_BELEG_BINDUNG"
+    ],
+    "warnungen": []
+   }
+  },
+  {
+   "id": "sig-alte-fassung",
+   "text": "Beleg ohne Marke und Zeit (Protokoll 3)",
+   "art": "eintrag",
+   "eingabe": {
+    "art": "session",
+    "schluessel": "k1-sess-0001",
+    "daten": {
+     "session_uuid": "k1-sess-0001",
+     "nutzer": "42",
+     "start": "2026-11-12T09:00:53Z",
+     "sport": "pumpfoil",
+     "ort": "Testsee",
+     "spot": "6",
+     "netzweit": true,
+     "num_runs": 6,
+     "foiling_distance_m": 1229.6,
+     "foiling_time_s": 302,
+     "max_speed_mps": 5.37,
+     "best_distance_m": 266.7,
+     "best_duration_s": 67,
+     "best_speed_mps": 5.37,
+     "pump_count": 313,
+     "detection": "model",
+     "beleg": {
+      "inhalt": "{\"best_distance_m\":266.7,\"best_duration_s\":67,\"best_speed_mps\":5.37,\"detection\":\"model\",\"foiling_distance_m\":1229.6,\"foiling_time_s\":302,\"heimat\":\"kandidat.test\",\"max_speed_mps\":5.37,\"netzweit\":true,\"num_runs\":6,\"nutzer\":\"42\",\"ort\":\"Testsee\",\"pump_count\":313,\"session_uuid\":\"k1-sess-0001\",\"sport\":\"pumpfoil\",\"spot\":\"6\",\"start\":\"2026-11-12T09:00:53Z\"}",
+      "sig": "xubOfdv2NXdt4KifTusWJUVM+LoyksPv/HbO7kn3t5kOFgmHMoxt+wCldZ+HNrEMdgRKi7dccpQA7i9icbqICQ=="
+     }
+    }
+   },
+   "erwartet": {
+    "ok": false,
+    "fehler": [
+     "E_KANON_MARKE_FEHLT",
+     "E_SIGNIERT_FEHLT"
+    ],
+    "warnungen": []
+   }
+  },
+  {
+   "id": "beleg-fehlt",
+   "text": "Session ohne Beleg",
+   "art": "eintrag",
+   "eingabe": {
+    "art": "session",
+    "schluessel": "k1-sess-0001",
+    "daten": {
+     "session_uuid": "k1-sess-0001",
+     "nutzer": "42",
+     "start": "2026-11-12T09:00:53Z",
+     "sport": "pumpfoil",
+     "ort": "Testsee",
+     "spot": "6",
+     "netzweit": true,
+     "num_runs": 6,
+     "foiling_distance_m": 1229.6,
+     "foiling_time_s": 302,
+     "max_speed_mps": 5.37,
+     "best_distance_m": 266.7,
+     "best_duration_s": 67,
+     "best_speed_mps": 5.37,
+     "pump_count": 313,
+     "detection": "model"
+    }
+   },
+   "erwartet": {
+    "ok": false,
+    "fehler": [
+     "E_BELEG_FEHLT"
+    ],
+    "warnungen": []
+   }
+  },
+  {
+   "id": "loeschung",
+   "text": "Löschmarke mit Beleg",
+   "art": "eintrag",
+   "eingabe": {
+    "art": "loeschung_session",
+    "schluessel": "k1-sess-0001",
+    "daten": {
+     "at": "2026-11-12T11:00:00Z",
+     "beleg": {
+      "inhalt": "{\"art\":\"loeschung_session\",\"at\":\"2026-11-12T11:00:00Z\",\"heimat\":\"kandidat.test\",\"kanon\":\"jcs1\",\"schluessel\":\"k1-sess-0001\",\"signiert\":\"2026-11-12T11:59:00.000000Z\"}",
+      "sig": "yG6rTViQlKKY5C6Q+t9WtD4OD3KGhTMXsMYezhNhic1a/iamY3O+Yk8q25fvuXUILHuGtw4WhT0uAYQ3GaNCBA=="
+     }
+    }
+   },
+   "erwartet": {
+    "ok": true,
+    "fehler": [],
+    "warnungen": []
+   }
+  },
+  {
+   "id": "loeschung-unbekannt",
+   "text": "Löschmarke für unbekannten Eintrag (gültig, ohne Wirkung)",
+   "art": "eintrag",
+   "eingabe": {
+    "art": "loeschung_session",
+    "schluessel": "k1-gibt-es-nicht",
+    "daten": {
+     "at": "2026-11-12T11:00:00Z",
+     "beleg": {
+      "inhalt": "{\"art\":\"loeschung_session\",\"at\":\"2026-11-12T11:00:00Z\",\"heimat\":\"kandidat.test\",\"kanon\":\"jcs1\",\"schluessel\":\"k1-gibt-es-nicht\",\"signiert\":\"2026-11-12T11:59:00.000000Z\"}",
+      "sig": "MG6ATgUcPBBh+9YPJQx1/RCV8mkvbfxLkJTNYra+8ydlWYydoTP6ORMR2G1QZdDsD0zMQgwm8iduR/15ZJ5ZCw=="
+     }
+    }
+   },
+   "erwartet": {
+    "ok": true,
+    "fehler": [],
+    "warnungen": []
+   }
+  },
+  {
+   "id": "loeschung-gefaelscht",
+   "text": "Löschmarke vom Weiterreicher signiert",
+   "art": "eintrag",
+   "eingabe": {
+    "art": "loeschung_session",
+    "schluessel": "k1-sess-0001",
+    "daten": {
+     "at": "2026-11-12T11:00:00Z",
+     "beleg": {
+      "inhalt": "{\"art\":\"loeschung_session\",\"at\":\"2026-11-12T11:00:00Z\",\"heimat\":\"kandidat.test\",\"kanon\":\"jcs1\",\"schluessel\":\"k1-sess-0001\",\"signiert\":\"2026-11-12T11:59:00.000000Z\"}",
+      "sig": "RV5tyBdy3YV6LCdiJhy/wYPbGFNfunLAh37V9JFqWmLdvnOqf+xD0v9i3z5a4dXBK4n/9oYxVsRXwUkbDny1AQ=="
+     }
+    }
+   },
+   "erwartet": {
+    "ok": false,
+    "fehler": [
+     "E_SIGNATUR"
+    ],
+    "warnungen": []
+   }
+  },
+  {
+   "id": "gueltig-teilnahme",
+   "text": "Teilnahme mit Beleg",
+   "art": "eintrag",
+   "eingabe": {
+    "art": "teilnahme",
+    "schluessel": "gastgeber.test:12:42",
+    "daten": {
+     "gastgeber": "gastgeber.test",
+     "event": 12,
+     "nutzer": "42",
+     "seit": "2026-11-12T10:00:00Z",
+     "paket_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "netzweit": true,
+     "beleg": {
+      "inhalt": "{\"art\":\"teilnahme\",\"event\":12,\"gastgeber\":\"gastgeber.test\",\"heimat\":\"kandidat.test\",\"kanon\":\"jcs1\",\"netzweit\":true,\"nutzer\":\"42\",\"paket_hash\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"schluessel\":\"gastgeber.test:12:42\",\"seit\":\"2026-11-12T10:00:00Z\",\"signiert\":\"2026-11-12T11:59:00.000000Z\"}",
+      "sig": "VDxuA37iSrYUd3jTkRmTcxzItIW8pugbIxN/I6ByJmAf7UigldNLrvqJGBQis31KEQbwnNHGdsVz/auSpvNZAw=="
+     }
+    }
+   },
+   "erwartet": {
+    "ok": true,
+    "fehler": [],
+    "warnungen": []
+   }
+  },
+  {
+   "id": "teilnahme-schluessel",
+   "text": "Schlüssel passt nicht zu Gastgeber/Event/Nutzer",
+   "art": "eintrag",
+   "eingabe": {
+    "art": "teilnahme",
+    "schluessel": "gastgeber.test:13:42",
+    "daten": {
+     "gastgeber": "gastgeber.test",
+     "event": 12,
+     "nutzer": "42",
+     "seit": "2026-11-12T10:00:00Z",
+     "paket_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "netzweit": true,
+     "beleg": {
+      "inhalt": "{\"art\":\"teilnahme\",\"event\":12,\"gastgeber\":\"gastgeber.test\",\"heimat\":\"kandidat.test\",\"kanon\":\"jcs1\",\"netzweit\":true,\"nutzer\":\"42\",\"paket_hash\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"schluessel\":\"gastgeber.test:13:42\",\"seit\":\"2026-11-12T10:00:00Z\",\"signiert\":\"2026-11-12T11:59:00.000000Z\"}",
+      "sig": "6KsCbD7eGqHbPGEIQIoJEsqDWoZEWLM7tU7bt84bE4GOoNXjPp0aqC74oVYTRx+paWeMuoqUYaOiw5Y93P0oCQ=="
+     }
+    }
+   },
+   "erwartet": {
+    "ok": false,
+    "fehler": [
+     "E_BELEG_BINDUNG"
+    ],
+    "warnungen": []
+   }
+  },
+  {
+   "id": "teilnahme-veraendert",
+   "text": "weitergereicht, Teilnahme unterwegs umgeschrieben (anderes Event)",
+   "art": "eintrag",
+   "eingabe": {
+    "art": "teilnahme",
+    "schluessel": "gastgeber.test:12:42",
+    "daten": {
+     "gastgeber": "gastgeber.test",
+     "event": 12,
+     "nutzer": "42",
+     "seit": "2026-11-12T10:00:00Z",
+     "paket_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+     "netzweit": true,
+     "beleg": {
+      "inhalt": "{\"art\":\"teilnahme\",\"event\":12,\"gastgeber\":\"gastgeber.test\",\"heimat\":\"kandidat.test\",\"kanon\":\"jcs1\",\"netzweit\":true,\"nutzer\":\"42\",\"paket_hash\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"schluessel\":\"gastgeber.test:12:42\",\"seit\":\"2026-11-12T10:00:00Z\",\"signiert\":\"2026-11-12T11:59:00.000000Z\"}",
+      "sig": "VDxuA37iSrYUd3jTkRmTcxzItIW8pugbIxN/I6ByJmAf7UigldNLrvqJGBQis31KEQbwnNHGdsVz/auSpvNZAw=="
+     }
+    }
+   },
+   "erwartet": {
+    "ok": false,
+    "fehler": [
+     "E_BELEG_ABWEICHUNG"
+    ],
+    "warnungen": []
+   }
+  },
+  {
+   "id": "teilnahme-event-text",
+   "text": "Event-Nummer als Text",
+   "art": "eintrag",
+   "eingabe": {
+    "art": "teilnahme",
+    "schluessel": "gastgeber.test:12:42",
+    "daten": {
+     "gastgeber": "gastgeber.test",
+     "event": "12",
+     "nutzer": "42",
+     "seit": "2026-11-12T10:00:00Z",
+     "paket_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "netzweit": true,
+     "beleg": {
+      "inhalt": "{\"art\":\"teilnahme\",\"event\":\"12\",\"gastgeber\":\"gastgeber.test\",\"heimat\":\"kandidat.test\",\"kanon\":\"jcs1\",\"netzweit\":true,\"nutzer\":\"42\",\"paket_hash\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"schluessel\":\"gastgeber.test:12:42\",\"seit\":\"2026-11-12T10:00:00Z\",\"signiert\":\"2026-11-12T11:59:00.000000Z\"}",
+      "sig": "v87mzVBV/L64WfeploPk0SyLiV8Iyxmx2oT63qT1Y8Ppxk4eDMKMfoUySZGCD0CiG/tv8jCwYp85d9yR75ueDQ=="
+     }
+    }
+   },
+   "erwartet": {
+    "ok": false,
+    "fehler": [
+     "E_TYP"
+    ],
+    "warnungen": []
+   }
+  },
+  {
+   "id": "loeschung-teilnahme",
+   "text": "Abmelden: Löschmarke mit Beleg",
+   "art": "eintrag",
+   "eingabe": {
+    "art": "loeschung_teilnahme",
+    "schluessel": "gastgeber.test:12:42",
+    "daten": {
+     "at": "2026-11-12T11:00:00Z",
+     "beleg": {
+      "inhalt": "{\"art\":\"loeschung_teilnahme\",\"at\":\"2026-11-12T11:00:00Z\",\"heimat\":\"kandidat.test\",\"kanon\":\"jcs1\",\"schluessel\":\"gastgeber.test:12:42\",\"signiert\":\"2026-11-12T11:59:00.000000Z\"}",
+      "sig": "XHNl79iDs+UqCjCcZouQKNMIY0ETZnI0G9Gwnm3T3hVnNjXLDUIZ0LsTBRUg3W6Bq8eT9FXiPndAXZgOMEk3Cg=="
+     }
+    }
+   },
+   "erwartet": {
+    "ok": true,
+    "fehler": [],
+    "warnungen": []
+   }
+  },
+  {
+   "id": "loeschung-teilnahme-gefaelscht",
+   "text": "Abmelden vom Weiterreicher signiert",
+   "art": "eintrag",
+   "eingabe": {
+    "art": "loeschung_teilnahme",
+    "schluessel": "gastgeber.test:12:42",
+    "daten": {
+     "at": "2026-11-12T11:00:00Z",
+     "beleg": {
+      "inhalt": "{\"art\":\"loeschung_teilnahme\",\"at\":\"2026-11-12T11:00:00Z\",\"heimat\":\"kandidat.test\",\"kanon\":\"jcs1\",\"schluessel\":\"gastgeber.test:12:42\",\"signiert\":\"2026-11-12T11:59:00.000000Z\"}",
+      "sig": "2cKR3wU4f5LCIZplkMZF/bbeh25lJOd3jLqN1V3ISUYgv5znVS2EfPY9UbznU7elEKvHQHdiYCd8icXgQRWSDw=="
+     }
+    }
+   },
+   "erwartet": {
+    "ok": false,
+    "fehler": [
+     "E_SIGNATUR"
+    ],
+    "warnungen": []
+   }
+  },
+  {
+   "id": "loeschung-konto",
+   "text": "Kontolöschung mit Beleg der Heimat (reist seit AUFTRAG-3 auch über Relay)",
+   "art": "eintrag",
+   "eingabe": {
+    "art": "loeschung_konto",
+    "schluessel": "42",
+    "daten": {
+     "at": "2026-11-12T11:00:00Z",
+     "beleg": {
+      "inhalt": "{\"art\":\"loeschung_konto\",\"at\":\"2026-11-12T11:00:00Z\",\"heimat\":\"kandidat.test\",\"kanon\":\"jcs1\",\"schluessel\":\"42\",\"signiert\":\"2026-11-12T11:59:00.000000Z\"}",
+      "sig": "0XlgMMx9PMKs/9tASlRZehpto/y6FSnTacXP2TsiX6s6K/YPkmBGMtoNWkpKCkaJxHkCdgd3KLgadBcoZ+bfCQ=="
+     }
+    }
+   },
+   "erwartet": {
+    "ok": true,
+    "fehler": [],
+    "warnungen": []
+   }
+  },
+  {
+   "id": "loeschung-konto-gefaelscht",
+   "text": "Kontolöschung vom Weiterreicher signiert",
+   "art": "eintrag",
+   "eingabe": {
+    "art": "loeschung_konto",
+    "schluessel": "42",
+    "daten": {
+     "at": "2026-11-12T11:00:00Z",
+     "beleg": {
+      "inhalt": "{\"art\":\"loeschung_konto\",\"at\":\"2026-11-12T11:00:00Z\",\"heimat\":\"kandidat.test\",\"kanon\":\"jcs1\",\"schluessel\":\"42\",\"signiert\":\"2026-11-12T11:59:00.000000Z\"}",
+      "sig": "WOu/1RWPmMQvRn/aYsicFsglJEYlXuSRQ0+B+8zj7fpiTs4KHOmvv8/o1iP3s3ctnN+Gi9Ff0udMAr0I0W0JAg=="
+     }
+    }
+   },
+   "erwartet": {
+    "ok": false,
+    "fehler": [
+     "E_SIGNATUR"
+    ],
+    "warnungen": []
+   }
+  },
+  {
+   "id": "paket-gueltig",
+   "text": "Event-Paket signiert vom Gastgeber",
+   "art": "paket",
+   "eingabe": {
+    "inhalt": "{\"art\":\"event_paket\",\"banner_url\":null,\"bedingungen\":{\"bausteine\":[{\"parameter\":{},\"schluessel\":\"opt_in\"},{\"parameter\":{\"ende\":\"2026-11-15T18:00:00Z\",\"start\":\"2026-11-14T08:00:00Z\",\"zeitzone\":\"Europe/Berlin\"},\"schluessel\":\"zeitraum\"},{\"parameter\":{\"summen\":[],\"tafeln\":[{\"accel_only\":null,\"foil_band\":null,\"kennzahl\":\"distance\",\"nur_brett\":null,\"sportart\":\"pumpfoil\"}]},\"schluessel\":\"wertungen\"},{\"parameter\":{\"karte\":true,\"laeufe\":true,\"nur_gastgeber\":true,\"puls\":false,\"versiegelt\":true},\"schluessel\":\"daten\"},{\"parameter\":{\"karte\":true},\"schluessel\":\"veroeffentlicht\"},{\"parameter\":{\"alle\":true,\"netz\":true},\"schluessel\":\"empfaenger\"},{\"parameter\":{\"bis_ende_wartezeit\":true},\"schluessel\":\"dauerhaft\"},{\"parameter\":{\"ergebnis_bleibt\":true,\"name_bleibt\":true},\"schluessel\":\"name_nach_loeschung\"},{\"parameter\":{\"referee\":true},\"schluessel\":\"automatisch\"},{\"parameter\":{\"grace_min\":240},\"schluessel\":\"abschluss\"},{\"parameter\":{\"n\":5},\"schluessel\":\"team\"}],\"hash\":\"28c3cf50d1eea57e330274d2cff69ee25307e0a6153885deaaf924ab2b40624a\"},\"beschreibung\":\"\",\"einstellungen\":{\"echte_spur_top\":0,\"einsprueche\":false,\"fed_weit\":true,\"grace_min\":240,\"name_bleibt\":false,\"zusatz_text\":\"\"},\"ende\":\"2026-11-15T18:00:00Z\",\"endgueltig_am\":null,\"event_id\":12,\"fassung\":1,\"gastgeber\":\"kandidat.test\",\"kanon\":\"jcs1\",\"regeln\":{\"ohne_dateien\":false,\"spots\":[],\"summen\":[],\"tafeln\":[{\"kennzahl\":\"distance\",\"sportart\":\"pumpfoil\"}],\"team_wertung_n\":5},\"signiert\":\"2026-11-12T11:59:00Z\",\"start\":\"2026-11-14T08:00:00Z\",\"titel\":\"Test-Event\",\"zeitzone\":\"Europe/Berlin\"}",
+    "sig": "mzOLTbxUVHTB+6lQX9Dd7hd5nCvb6lu76n2m3jnyg9MtjILbeYZlJDSB4rWikRvBblQPoeVVGQQEAPeN56JLDw=="
+   },
+   "erwartet": {
+    "ok": true,
+    "fehler": [],
+    "warnungen": []
+   }
+  },
+  {
+   "id": "paket-fremd-signiert",
+   "text": "Event-Paket vom Weiterreicher signiert",
+   "art": "paket",
+   "eingabe": {
+    "inhalt": "{\"art\":\"event_paket\",\"banner_url\":null,\"bedingungen\":{\"bausteine\":[{\"parameter\":{},\"schluessel\":\"opt_in\"},{\"parameter\":{\"ende\":\"2026-11-15T18:00:00Z\",\"start\":\"2026-11-14T08:00:00Z\",\"zeitzone\":\"Europe/Berlin\"},\"schluessel\":\"zeitraum\"},{\"parameter\":{\"summen\":[],\"tafeln\":[{\"accel_only\":null,\"foil_band\":null,\"kennzahl\":\"distance\",\"nur_brett\":null,\"sportart\":\"pumpfoil\"}]},\"schluessel\":\"wertungen\"},{\"parameter\":{\"karte\":true,\"laeufe\":true,\"nur_gastgeber\":true,\"puls\":false,\"versiegelt\":true},\"schluessel\":\"daten\"},{\"parameter\":{\"karte\":true},\"schluessel\":\"veroeffentlicht\"},{\"parameter\":{\"alle\":true,\"netz\":true},\"schluessel\":\"empfaenger\"},{\"parameter\":{\"bis_ende_wartezeit\":true},\"schluessel\":\"dauerhaft\"},{\"parameter\":{\"ergebnis_bleibt\":true,\"name_bleibt\":true},\"schluessel\":\"name_nach_loeschung\"},{\"parameter\":{\"referee\":true},\"schluessel\":\"automatisch\"},{\"parameter\":{\"grace_min\":240},\"schluessel\":\"abschluss\"},{\"parameter\":{\"n\":5},\"schluessel\":\"team\"}],\"hash\":\"28c3cf50d1eea57e330274d2cff69ee25307e0a6153885deaaf924ab2b40624a\"},\"beschreibung\":\"\",\"einstellungen\":{\"echte_spur_top\":0,\"einsprueche\":false,\"fed_weit\":true,\"grace_min\":240,\"name_bleibt\":false,\"zusatz_text\":\"\"},\"ende\":\"2026-11-15T18:00:00Z\",\"endgueltig_am\":null,\"event_id\":12,\"fassung\":1,\"gastgeber\":\"kandidat.test\",\"kanon\":\"jcs1\",\"regeln\":{\"ohne_dateien\":false,\"spots\":[],\"summen\":[],\"tafeln\":[{\"kennzahl\":\"distance\",\"sportart\":\"pumpfoil\"}],\"team_wertung_n\":5},\"signiert\":\"2026-11-12T11:59:00Z\",\"start\":\"2026-11-14T08:00:00Z\",\"titel\":\"Test-Event\",\"zeitzone\":\"Europe/Berlin\"}",
+    "sig": "4G/J/1R4fwf9G6Kbm7GfrbIujBILoszHdvamZ5ID0boUp95cLevszZAo9fOLlhto4Q4l88fo5nqTeVGnGQoLCg=="
+   },
+   "erwartet": {
+    "ok": false,
+    "fehler": [
+     "E_SIGNATUR"
+    ],
+    "warnungen": []
+   }
+  },
+  {
+   "id": "paket-hash",
+   "text": "Teilnahmebedingungen nachträglich geändert, Hash alt",
+   "art": "paket",
+   "eingabe": {
+    "inhalt": "{\"art\":\"event_paket\",\"banner_url\":null,\"bedingungen\":{\"bausteine\":[{\"parameter\":{},\"schluessel\":\"opt_in\"},{\"parameter\":{\"ende\":\"2026-11-15T18:00:00Z\",\"start\":\"2026-11-14T08:00:00Z\",\"zeitzone\":\"Europe/Berlin\"},\"schluessel\":\"zeitraum\"},{\"parameter\":{\"summen\":[],\"tafeln\":[{\"accel_only\":null,\"foil_band\":null,\"kennzahl\":\"distance\",\"nur_brett\":null,\"sportart\":\"pumpfoil\"}]},\"schluessel\":\"wertungen\"},{\"parameter\":{\"karte\":true,\"laeufe\":true,\"nur_gastgeber\":true,\"puls\":false,\"versiegelt\":true},\"schluessel\":\"daten\"},{\"parameter\":{\"karte\":true},\"schluessel\":\"veroeffentlicht\"},{\"parameter\":{\"alle\":true,\"netz\":true},\"schluessel\":\"empfaenger\"},{\"parameter\":{\"bis_ende_wartezeit\":true},\"schluessel\":\"dauerhaft\"},{\"parameter\":{\"ergebnis_bleibt\":true,\"name_bleibt\":true},\"schluessel\":\"name_nach_loeschung\"},{\"parameter\":{\"referee\":true},\"schluessel\":\"automatisch\"},{\"parameter\":{\"grace_min\":60},\"schluessel\":\"abschluss\"},{\"parameter\":{\"n\":5},\"schluessel\":\"team\"}],\"hash\":\"28c3cf50d1eea57e330274d2cff69ee25307e0a6153885deaaf924ab2b40624a\"},\"beschreibung\":\"\",\"einstellungen\":{\"echte_spur_top\":0,\"einsprueche\":false,\"fed_weit\":true,\"grace_min\":60,\"name_bleibt\":false,\"zusatz_text\":\"\"},\"ende\":\"2026-11-15T18:00:00Z\",\"endgueltig_am\":null,\"event_id\":12,\"fassung\":1,\"gastgeber\":\"kandidat.test\",\"kanon\":\"jcs1\",\"regeln\":{\"ohne_dateien\":false,\"spots\":[],\"summen\":[],\"tafeln\":[{\"kennzahl\":\"distance\",\"sportart\":\"pumpfoil\"}],\"team_wertung_n\":5},\"signiert\":\"2026-11-12T11:59:00Z\",\"start\":\"2026-11-14T08:00:00Z\",\"titel\":\"Test-Event\",\"zeitzone\":\"Europe/Berlin\"}",
+    "sig": "7ZFdPSHe1T20p7vvfcFaLAE1geEtuzdljItoIAiCQKJkD0CexayTp8zKy5sgvJEcmcQywh7VPJDvgLpReECSBg=="
+   },
+   "erwartet": {
+    "ok": false,
+    "fehler": [
+     "E_BEDINGUNGEN_HASH"
+    ],
+    "warnungen": []
+   }
+  },
+  {
+   "id": "paket-nicht-kanonisch",
+   "text": "Paket über nicht kanonische Bytes signiert",
+   "art": "paket",
+   "eingabe": {
+    "inhalt": "{\"art\": \"event_paket\", \"banner_url\": null, \"bedingungen\": {\"bausteine\": [{\"parameter\": {}, \"schluessel\": \"opt_in\"}, {\"parameter\": {\"ende\": \"2026-11-15T18:00:00Z\", \"start\": \"2026-11-14T08:00:00Z\", \"zeitzone\": \"Europe/Berlin\"}, \"schluessel\": \"zeitraum\"}, {\"parameter\": {\"summen\": [], \"tafeln\": [{\"accel_only\": null, \"foil_band\": null, \"kennzahl\": \"distance\", \"nur_brett\": null, \"sportart\": \"pumpfoil\"}]}, \"schluessel\": \"wertungen\"}, {\"parameter\": {\"karte\": true, \"laeufe\": true, \"nur_gastgeber\": true, \"puls\": false, \"versiegelt\": true}, \"schluessel\": \"daten\"}, {\"parameter\": {\"karte\": true}, \"schluessel\": \"veroeffentlicht\"}, {\"parameter\": {\"alle\": true, \"netz\": true}, \"schluessel\": \"empfaenger\"}, {\"parameter\": {\"bis_ende_wartezeit\": true}, \"schluessel\": \"dauerhaft\"}, {\"parameter\": {\"ergebnis_bleibt\": true, \"name_bleibt\": true}, \"schluessel\": \"name_nach_loeschung\"}, {\"parameter\": {\"referee\": true}, \"schluessel\": \"automatisch\"}, {\"parameter\": {\"grace_min\": 240}, \"schluessel\": \"abschluss\"}, {\"parameter\": {\"n\": 5}, \"schluessel\": \"team\"}], \"hash\": \"28c3cf50d1eea57e330274d2cff69ee25307e0a6153885deaaf924ab2b40624a\"}, \"beschreibung\": \"\", \"einstellungen\": {\"echte_spur_top\": 0, \"einsprueche\": false, \"fed_weit\": true, \"grace_min\": 240, \"name_bleibt\": false, \"zusatz_text\": \"\"}, \"ende\": \"2026-11-15T18:00:00Z\", \"endgueltig_am\": null, \"event_id\": 12, \"fassung\": 1, \"gastgeber\": \"kandidat.test\", \"kanon\": \"jcs1\", \"regeln\": {\"ohne_dateien\": false, \"spots\": [], \"summen\": [], \"tafeln\": [{\"kennzahl\": \"distance\", \"sportart\": \"pumpfoil\"}], \"team_wertung_n\": 5}, \"signiert\": \"2026-11-12T11:59:00Z\", \"start\": \"2026-11-14T08:00:00Z\", \"titel\": \"Test-Event\", \"zeitzone\": \"Europe/Berlin\"}",
+    "sig": "bkA2tKe2jODrlp+0uPLpcy19hxZvOvQwgOfieJnJPwXXVYUWyy9y1rbjkbJ0wbawypCVktfzBSWKzXxL0SxyCw=="
+   },
+   "erwartet": {
+    "ok": false,
+    "fehler": [
+     "E_NICHT_KANONISCH"
+    ],
+    "warnungen": []
+   }
+  },
+  {
+   "id": "huelle-ohne-protokoll",
+   "text": "Antwort ohne Protokollversion",
+   "art": "nachricht",
+   "eingabe": {
+    "eintraege": []
+   },
+   "erwartet": {
+    "ok": false,
+    "fehler": [
+     "E_PROTOKOLL_FEHLT"
+    ],
+    "warnungen": []
+   }
+  },
+  {
+   "id": "huelle-gueltig",
+   "text": "Antwort mit Protokollversion",
+   "art": "nachricht",
+   "eingabe": {
+    "eintraege": [],
+    "protokoll": 4,
+    "format": "k1"
+   },
+   "erwartet": {
+    "ok": true,
+    "fehler": [],
+    "warnungen": []
+   }
+  },
+  {
+   "id": "folge-wiederholung",
+   "art": "folge",
+   "text": "derselbe Eintrag zweimal: zweites Mal ohne Wirkung",
+   "schritte": [
+    {
+     "art": "session",
+     "signiert": "2026-11-12T11:01:00.000000Z",
+     "gilt": true
+    },
+    {
+     "art": "session",
+     "signiert": "2026-11-12T11:01:00.000000Z",
+     "gilt": false
+    }
+   ]
+  },
+  {
+   "id": "folge-loeschung-dann-alt",
+   "art": "folge",
+   "text": "Löschmarke, danach der alte Eintrag erneut (Wiederbelebung)",
+   "schritte": [
+    {
+     "art": "session",
+     "signiert": "2026-11-12T11:01:00.000000Z",
+     "gilt": true
+    },
+    {
+     "art": "loeschung_session",
+     "signiert": "2026-11-12T11:02:00.000000Z",
+     "gilt": true
+    },
+    {
+     "art": "session",
+     "signiert": "2026-11-12T11:01:00.000000Z",
+     "gilt": false
+    },
+    {
+     "art": "session",
+     "signiert": "2026-11-12T11:03:00.000000Z",
+     "gilt": true
+    }
+   ]
+  },
+  {
+   "id": "folge-reihenfolge",
+   "art": "folge",
+   "text": "falsche Reihenfolge: neuer vor altem",
+   "schritte": [
+    {
+     "art": "session",
+     "signiert": "2026-11-12T11:05:00.000000Z",
+     "gilt": true
+    },
+    {
+     "art": "session",
+     "signiert": "2026-11-12T11:04:00.000000Z",
+     "gilt": false
+    }
+   ]
+  },
+  {
+   "id": "folge-ohne-zeit-weitergereicht",
+   "art": "folge",
+   "weitergereicht": true,
+   "text": "weitergereicht: Beleg ohne Zeit, nachdem ein datierter bekannt ist",
+   "schritte": [
+    {
+     "art": "session",
+     "signiert": "2026-11-12T11:01:00.000000Z",
+     "gilt": true
+    },
+    {
+     "art": "session",
+     "signiert": null,
+     "gilt": false
+    }
+   ]
+  }
+ ]
+}

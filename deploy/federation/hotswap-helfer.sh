@@ -1,0 +1,193 @@
+#!/bin/bash
+# Stufe 5 Hot Swap (01.12.2026): die wenigen Schritte, die root brauchen. Aufgerufen von der App (Nutzer foil)
+# per sudo (Regel /etc/sudoers.d/pumpfoil-hotswap, legt node-deploy.sh an) — nur diese festen Befehle, keine freien
+# Argumente ausser geprueften Dateinamen. Siehe server/app/federation/hotswap.py.
+#
+# Jan, 01.12.2026: „Bei Stufe 5 muss aber alles gespiegelt werden, inklusive der Accounts. Das soll ja ein Hot Swap
+# sein." — Postgres-WAL ueber HTTPS (keine direkte Netzverbindung zwischen den Hosts), zweiter ruhender Postgres
+# (Cluster 17/ersatz, Port 5433) auf dem Ersatz; Uebernahme = befoerdern + .env/Schluessel des Originals.
+#
+#   original-vorbereiten   archive_mode an (WAL nach /var/lib/postgresql/hotswap/wal, nur solange Flag `aktiv`,
+#                          hoechstens FED_HOTSWAP_SPOOL_MAX_MB bzw. min(20 GB, 20 % der Platte) — darueber Flag `voll`)
+#   original-aktiv an|aus  Flag setzen/entfernen (aus: Spool leeren, `voll` weg)
+#   basis-erstellen        pg_basebackup -> /var/lib/postgresql/hotswap/basis/base.tar.gz (+ .sha256)
+#   wal-weg <name>         WAL-Dateien im Spool bis einschliesslich <name> loeschen (alle Ersatz-Server haben quittiert)
+#   basis-weg              Grundkopie loeschen
+#   ersatz-einrichten      Ordner + Cluster 17/ersatz (Port 5433) anlegen, nicht starten
+#   ersatz-basis-einspielen  Grundkopie aus <ERSATZ>/basis/base.tar.gz einspielen, als Standby starten
+#   ersatz-status          JSON: laeuft, im Recovery, letzte eingespielte Transaktion
+#   nurlesen-an            lesende Kopie (foil-nurlesen, 127.0.0.1:8091) auf dem Standby einrichten/auffrischen
+#   nurlesen-aus           lesende Kopie anhalten und entfernen
+#   ersatz-befoerdern      Standby befoerdern, Knoten auf DB/Dateien/Schluessel/.env des Originals umstellen, neu starten
+set -euo pipefail
+[ "$(id -u)" = 0 ] || { echo "bitte als root"; exit 1; }
+PGV=17
+SPOOL=/var/lib/postgresql/hotswap
+BASIS=/srv/pumpfoil
+ENVF=$BASIS/server/.env
+ERSATZ=$(sed -n 's/^FED_ERSATZ_DIR=//p' "$ENVF" 2>/dev/null | tail -1)
+if [ -z "$ERSATZ" ]; then [ -d /srv/pfdaten ] && ERSATZ=/srv/pfdaten/ersatz || ERSATZ=$BASIS/ersatz; fi
+exec 9>/run/pumpfoil-hotswap.lock
+flock -w 600 9 || { echo "gesperrt"; exit 1; }
+
+case "${1:-}" in
+original-vorbereiten)
+  install -d -o postgres -g foil -m 2750 "$SPOOL" "$SPOOL/wal" "$SPOOL/basis"
+  K=/etc/postgresql/$PGV/main/conf.d/pumpfoil-hotswap.conf
+  # Spool-Obergrenze (Review A11 c, 01.12.2026): FED_HOTSWAP_SPOOL_MAX_MB aus der .env, sonst min(20 GB, 20 % der
+  # Platte). Darueber kopiert archive_command nichts mehr und meldet `voll` (Erfolg an Postgres, damit pg_wal nie
+  # volllaeuft und das Original nie steht); die App pausiert dann die Rolle (hotswap.py original_lauf). Gilt auch,
+  # wenn der App-Takt gerade nicht laeuft.
+  MAXMB=$(sed -n 's/^FED_HOTSWAP_SPOOL_MAX_MB=//p' "$ENVF" 2>/dev/null | tail -1 | tr -dc 0-9)
+  if [ -z "$MAXMB" ] || [ "$MAXMB" -le 0 ]; then
+    GES=$(df -Pm "$SPOOL" | awk 'NR==2 {print $2}')
+    MAXMB=$(( ${GES:-0} / 5 )); [ "$MAXMB" -gt 20480 ] && MAXMB=20480
+    [ "$MAXMB" -gt 0 ] || MAXMB=20480
+  fi
+  NEU=$(printf "%s\n" "# Pumpfoil Stufe 5 Hot Swap (hotswap-helfer.sh): WAL nur archivieren, solange $SPOOL/aktiv existiert, hoechstens $MAXMB MB" \
+    "wal_level = replica" "archive_mode = on" "archive_timeout = 60" \
+    "archive_command = 'test ! -f $SPOOL/aktiv || test -f $SPOOL/wal/%f || test -f $SPOOL/voll || { test \$(du -sm $SPOOL/wal | cut -f1) -ge $MAXMB && touch $SPOOL/voll; } || (cp %p $SPOOL/wal/%f.tmp && chmod 640 $SPOOL/wal/%f.tmp && mv $SPOOL/wal/%f.tmp $SPOOL/wal/%f)'")
+  ALT=$(cat "$K" 2>/dev/null || true)
+  if [ "$ALT" != "$NEU" ]; then
+    echo "$NEU" > "$K"
+    if printf "%s\n" "$ALT" | grep -qx "archive_mode = on" && printf "%s\n" "$ALT" | grep -qx "wal_level = replica"; then
+      # nur archive_command/archive_timeout geaendert: neu laden genuegt, kein Neustart des Originals
+      systemctl reload postgresql@$PGV-main
+      echo "postgres neu geladen"
+    else
+      # archive_mode braucht einen Neustart; der Knoten verliert dafuer ein paar Sekunden die DB
+      systemctl restart postgresql@$PGV-main
+      echo "postgres neu gestartet"
+    fi
+  fi
+  echo ok ;;
+original-aktiv)
+  case "${2:-}" in
+    an) rm -f "$SPOOL/voll"; install -o postgres -g foil -m 640 /dev/null "$SPOOL/aktiv" ;;
+    aus) rm -f "$SPOOL/aktiv" "$SPOOL/voll" "$SPOOL"/wal/* "$SPOOL"/basis/* ;;
+    *) echo "an|aus"; exit 2 ;;
+  esac
+  echo ok ;;
+basis-erstellen)
+  [ -f "$SPOOL/aktiv" ] || { echo "erst original-aktiv an"; exit 1; }
+  rm -rf "$SPOOL/basis/tmp"; install -d -o postgres -g foil -m 2750 "$SPOOL/basis/tmp"
+  runuser -u postgres -- pg_basebackup -D "$SPOOL/basis/tmp" -Ft -z -X none -c fast --no-manifest
+  mv "$SPOOL/basis/tmp/base.tar.gz" "$SPOOL/basis/base.tar.gz"
+  rm -rf "$SPOOL/basis/tmp"
+  sha256sum "$SPOOL/basis/base.tar.gz" | cut -d' ' -f1 > "$SPOOL/basis/base.tar.gz.sha256"
+  chown postgres:foil "$SPOOL"/basis/*; chmod 640 "$SPOOL"/basis/*
+  echo ok ;;
+wal-weg)
+  N="${2:-}"; [[ "$N" =~ ^[0-9A-F]{24}$ ]] || { echo "WAL-Name"; exit 2; }
+  for f in "$SPOOL"/wal/*; do
+    b=$(basename "$f"); [[ "$b" =~ ^[0-9A-F]{24}$ ]] || continue
+    [[ "$b" < "$N" || "$b" == "$N" ]] && rm -f "$f"
+  done
+  echo ok ;;
+env-lesen)
+  # fuer das Identitaetspaket an den wirksamen Ersatz (versiegelt; die App liest die .env sonst nicht)
+  cat "$ENVF" ;;
+basis-weg)
+  rm -f "$SPOOL"/basis/base.tar.gz "$SPOOL"/basis/base.tar.gz.sha256; echo ok ;;
+ersatz-einrichten)
+  install -d -o foil -g foil -m 711 "$ERSATZ"          # postgres muss nach pg/ und wal/ hinein, Inhalte einzeln geschuetzt
+  install -d -o foil -g foil -m 750 "$ERSATZ/basis" "$ERSATZ/data" "$ERSATZ/media"
+  install -d -o foil -g foil -m 700 "$ERSATZ/identitaet"
+  install -d -o foil -g postgres -m 2770 "$ERSATZ/wal"
+  if ! pg_lsclusters -h | awk '$2=="ersatz"' | grep -q .; then
+    rm -rf /etc/postgresql/$PGV/ersatz              # halb angelegt (z. B. abgebrochener Versuch)
+    find "$ERSATZ/pg" -mindepth 1 -delete 2>/dev/null || true
+    install -d -o postgres -g postgres -m 700 "$ERSATZ/pg"
+    pg_createcluster $PGV ersatz --datadir "$ERSATZ/pg" -p 5433 --start-conf manual >/dev/null
+    printf "%s\n" "# Ersatz (Hot Swap, hotswap-helfer.sh): Standby, holt WAL aus $ERSATZ/wal" \
+      "port = 5433" "hot_standby = on" "archive_mode = off" "shared_buffers = 512MB" \
+      "restore_command = 'cp $ERSATZ/wal/%f %p'" \
+      "archive_cleanup_command = 'pg_archivecleanup $ERSATZ/wal %r'" \
+      "recovery_target_timeline = 'latest'" > /etc/postgresql/$PGV/ersatz/conf.d/pumpfoil-ersatz.conf
+  fi
+  echo ok ;;
+ersatz-basis-einspielen)
+  T="$ERSATZ/basis/base.tar.gz"; [ -f "$T" ] || { echo "keine Grundkopie"; exit 1; }
+  pg_ctlcluster $PGV ersatz stop 2>/dev/null || true
+  find "$ERSATZ/pg" -mindepth 1 -delete
+  tar -xzf "$T" -C "$ERSATZ/pg"
+  # Konfiguration des Originals im Datenverzeichnis nicht uebernehmen (Port, Archivierung kommen aus conf.d)
+  : > "$ERSATZ/pg/postgresql.auto.conf"
+  touch "$ERSATZ/pg/standby.signal"
+  chown -R postgres:postgres "$ERSATZ/pg"; chmod 700 "$ERSATZ/pg"
+  echo auto > /etc/postgresql/$PGV/ersatz/start.conf     # nach einem Neustart des Knotens weiter einspielen
+  pg_ctlcluster $PGV ersatz start
+  echo ok ;;
+ersatz-status)
+  if pg_lsclusters -h 2>/dev/null | awk '$2=="ersatz" && $4 ~ /^online/' | grep -q .; then
+    R=$(runuser -u postgres -- psql -p 5433 -Atc "select pg_is_in_recovery(), coalesce(extract(epoch from pg_last_xact_replay_timestamp())::bigint, 0)" 2>/dev/null || echo "f|0")
+    echo "{\"laeuft\": true, \"recovery\": $( [ "${R%%|*}" = t ] && echo true || echo false ), \"eingespielt_bis\": ${R##*|}}"
+  else
+    echo '{"laeuft": false}'
+  fi ;;
+nurlesen-an)
+  # Lesende Kopie (01.12.2026): zweite App-Instanz im Nur-Lese-Modus auf dem
+  # Standby (5433) und den Ersatz-Dateien, mit .env/Schluessel des Originals (Anmeldungen gelten weiter). Nur lokal
+  # (127.0.0.1:8091) — foil-node reicht /ersatz-lesen/... durch. Wiederholbar; startet nur bei Aenderung neu.
+  OENV="$ERSATZ/identitaet/original.env"
+  [ -f "$OENV" ] || { echo "Identitaet des Originals fehlt"; exit 1; }
+  pg_lsclusters -h 2>/dev/null | awk '$2=="ersatz" && $4 ~ /^online/' | grep -q . || { echo "Standby laeuft nicht"; exit 1; }
+  HERK=$(sed -n 's/^BASE_URL=//p' "$OENV" | tail -1 | tr -d '"'"'"'')
+  NEU=$(sed -e 's#^\(DATABASE_URL=.*@[^:/]*\):5432/#\1:5433/#' -e 's#^\(DATABASE_URL=.*@localhost\)/#\1:5433/#' \
+      -e '/^DATA_DIR=/d' -e '/^MEDIA_DIR=/d' -e '/^FED_SCHLUESSEL=/d' -e '/^FED_ERSATZ_DIR=/d' \
+      -e '/^DB_POOL_SIZE=/d' -e '/^DB_MAX_OVERFLOW=/d' -e '/^FOIL_NUR_LESEN/d' "$OENV"
+    printf "DATA_DIR=%s\nMEDIA_DIR=%s\nFED_SCHLUESSEL=%s\nDB_POOL_SIZE=4\nDB_MAX_OVERFLOW=4\nFOIL_NUR_LESEN=1\nFOIL_NUR_LESEN_HERKUNFT=%s\n" \
+      "$ERSATZ/data" "$ERSATZ/media" "$ERSATZ/identitaet/fed-schluessel.pem" "$HERK")
+  U=/etc/systemd/system/foil-nurlesen.service; EF=/etc/pumpfoil-nurlesen.env
+  UNEU=$(printf "%s\n" "# Lesende Kopie des Originals (hotswap-helfer.sh nurlesen-an) — Nur-Lese-Modus auf dem Standby" \
+    "[Unit]" "Description=Pumpfoil lesende Kopie (Hot-Swap-Ersatz)" "After=network.target postgresql@$PGV-ersatz.service" "" \
+    "[Service]" "Type=simple" "User=foil" "WorkingDirectory=$BASIS/server" "EnvironmentFile=$EF" \
+    "Environment=PYTHONPATH=$BASIS/server" \
+    "ExecStart=$BASIS/server/.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8091 --workers 1 --proxy-headers --forwarded-allow-ips=127.0.0.1" \
+    "Restart=on-failure" "RestartSec=10" "ProtectSystem=strict" "ProtectHome=yes" "PrivateTmp=yes" "NoNewPrivileges=yes" \
+    "ProtectKernelTunables=yes" "ProtectKernelModules=yes" "ProtectControlGroups=yes" "RestrictSUIDSGID=yes" "" \
+    "[Install]" "WantedBy=multi-user.target")
+  GEAENDERT=0
+  [ "$(cat "$EF" 2>/dev/null)" = "$NEU" ] || { install -m 600 /dev/null "$EF"; echo "$NEU" > "$EF"; GEAENDERT=1; }
+  [ "$(cat "$U" 2>/dev/null)" = "$UNEU" ] || { echo "$UNEU" > "$U"; systemctl daemon-reload; GEAENDERT=1; }
+  systemctl enable -q foil-nurlesen
+  if [ $GEAENDERT = 1 ] || ! systemctl is-active -q foil-nurlesen; then systemctl restart foil-nurlesen; echo "neu gestartet"; fi
+  echo ok ;;
+nurlesen-aus)
+  systemctl disable -q --now foil-nurlesen 2>/dev/null || true
+  rm -f /etc/systemd/system/foil-nurlesen.service /etc/pumpfoil-nurlesen.env; systemctl daemon-reload
+  echo ok ;;
+ersatz-befoerdern)
+  # Abgekoppelt: der Schritt startet foil-node neu — der Aufrufer (die App) wuerde sonst mitbeendet
+  [ -f "$ERSATZ/identitaet/original.env" ] && [ -f "$ERSATZ/identitaet/fed-schluessel.pem" ] || { echo "Identitaet des Originals fehlt"; exit 1; }
+  flock -u 9
+  systemd-run --unit="pumpfoil-uebernahme-$(date +%s)" --collect "$0" ersatz-befoerdern-jetzt >/dev/null
+  echo gestartet ;;
+ersatz-befoerdern-jetzt)
+  OENV="$ERSATZ/identitaet/original.env"; OKEY="$ERSATZ/identitaet/fed-schluessel.pem"
+  [ -f "$OENV" ] && [ -f "$OKEY" ] || { echo "Identitaet des Originals fehlt"; exit 1; }
+  systemctl disable -q --now foil-nurlesen 2>/dev/null || true      # lesende Kopie endet, der Knoten wird das Original
+  rm -f /etc/systemd/system/foil-nurlesen.service /etc/pumpfoil-nurlesen.env
+  pg_ctlcluster $PGV ersatz promote
+  sed -i 's/^start_conf.*/start_conf = '"'"'auto'"'"'/' /etc/postgresql/$PGV/ersatz/start.conf 2>/dev/null || echo auto > /etc/postgresql/$PGV/ersatz/start.conf
+  T=$(date +%Y%m%d-%H%M%S)
+  cp -a "$ENVF" "$ENVF.vor-uebernahme-$T"
+  for k in fed-schluessel.pem fed-schluessel.pem.x25519; do [ -f "$BASIS/$k" ] && cp -a "$BASIS/$k" "$BASIS/$k.vor-uebernahme-$T"; done
+  # .env des Originals, nur Port und Pfade auf diesen Knoten umgeschrieben
+  sed -e 's#^\(DATABASE_URL=.*@[^:/]*\):5432/#\1:5433/#' -e 's#^\(DATABASE_URL=.*@localhost\)/#\1:5433/#' \
+      -e '/^DATA_DIR=/d' -e '/^MEDIA_DIR=/d' -e '/^FED_SCHLUESSEL=/d' -e '/^FED_ERSATZ_DIR=/d' "$OENV" > "$ENVF.neu"
+  printf "DATA_DIR=%s\nMEDIA_DIR=%s\nFED_SCHLUESSEL=%s\n" "$ERSATZ/data" "$ERSATZ/media" "$BASIS/fed-schluessel.pem" >> "$ENVF.neu"
+  cat "$ENVF.neu" > "$ENVF"; rm -f "$ENVF.neu"      # Besitzer/Rechte der bisherigen .env bleiben
+  # Einrichtung aus dem Webinterface liegt im DATA_DIR (node-deploy.sh) — Drop-ins auf den neuen Ort zeigen lassen
+  for u in foil-node foil-fed-abgleich; do
+    install -d /etc/systemd/system/$u.service.d
+    printf "[Service]\nEnvironmentFile=-%s/einrichtung.env\n" "$ERSATZ/data" > /etc/systemd/system/$u.service.d/einrichtung.conf
+  done
+  systemctl daemon-reload
+  install -o foil -g foil -m 600 "$OKEY" "$BASIS/fed-schluessel.pem"
+  [ -f "$ERSATZ/identitaet/fed-schluessel.pem.x25519" ] && install -o foil -g foil -m 600 "$ERSATZ/identitaet/fed-schluessel.pem.x25519" "$BASIS/fed-schluessel.pem.x25519"
+  systemctl restart foil-node
+  echo ok ;;
+*)
+  echo "Befehle: original-vorbereiten | original-aktiv an|aus | basis-erstellen | wal-weg <name> | basis-weg | ersatz-einrichten | ersatz-basis-einspielen | ersatz-status | nurlesen-an | nurlesen-aus | ersatz-befoerdern"; exit 2 ;;
+esac

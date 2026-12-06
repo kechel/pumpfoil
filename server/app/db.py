@@ -12,7 +12,11 @@ from .config import get_settings
 
 settings = get_settings()
 
-engine = create_engine(settings.database_url, future=True)
+# Federation (Knoten, Lauf 10 19.11.2026): Pool per Umgebung einstellbar; ohne Eintrag die SQLAlchemy-Vorgabe (5+10).
+import os as _os  # noqa: E402
+engine = create_engine(settings.database_url, future=True, pool_pre_ping=True,
+                       pool_size=int(_os.environ.get("DB_POOL_SIZE", "5")),
+                       max_overflow=int(_os.environ.get("DB_MAX_OVERFLOW", "10")))
 SessionLocal = sessionmaker(bind=engine, autoflush=False, expire_on_commit=False)
 
 # Nur-Lese-Modus (app/nurlesen.py): Sitzungen schicken keine Aenderungen ab.

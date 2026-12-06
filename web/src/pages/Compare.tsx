@@ -11,6 +11,7 @@ import { useCompare, removeCompare, clearCompare, mergeableIds, CompareRef, refK
 import { CompareMap, CompareMapItem } from "../components/CompareMap";
 import { CompareHrStrips, HrStripItem } from "../components/CompareHrStrips";
 import { invalidateSessionListCache } from "./Sessions";
+import { fedGet } from "../federation/fed";
 import { setLastSession } from "../lib/lastSession";
 import { usePumpFmt } from "../lib/pumpRate";
 import { useT } from "../i18n";
@@ -103,7 +104,9 @@ function statsFor(it: Item, win: "1" | "3" | "5", weight: number | null): Stats 
 
 // Schluessel im Lade-Speicher: dieselbe Session kann zweimal drin sein — einmal wie gespeichert,
 // einmal nach den Brett-Regeln (`modell: "neu"`, Admin-Vorschau).
-const ladeKey = (r: CompareRef) => (r.modell ? `${r.sessionId}:${r.modell}` : String(r.sessionId));
+const ladeKey = (r: CompareRef) => (r.fed ? `fed:${r.fed}` : r.modell ? `${r.sessionId}:${r.modell}` : String(r.sessionId));
+// Link zur Session: Partner-Sessions (Federation, Baustein 5b) auf ihre Federation-Seite
+const sessionLink = (r: CompareRef) => (r.fed ? `/federation/session/${encodeURIComponent(r.fed)}` : `/sessions/${r.sessionId}`);
 
 interface Item {
   ref: CompareRef;
@@ -201,7 +204,8 @@ export default function Compare() {
     // Jede Session eintragen, sobald sie da ist: die Brett-Regeln-Vorschau rechnet ~10 s, die
     // gespeicherte Fassung daneben soll nicht so lange auf „–" stehen.
     Promise.all(missing.map(([k, r]) =>
-      (r.modell === "neu" ? api.sessionBrettNeu(r.sessionId)
+      (r.fed ? fedGet<SessionSummary>(`/api/fed/vergleich/${encodeURIComponent(r.fed)}`)
+        : r.modell === "neu" ? api.sessionBrettNeu(r.sessionId)
         : r.modell === "pg" ? api.sessionPumpgleit(r.sessionId)
         : r.modell?.startsWith("v3:") ? api.sessionV3(r.sessionId, r.modell.slice(3)) : api.session(r.sessionId))
         .catch(() => null)
@@ -334,7 +338,7 @@ export default function Compare() {
             {items.map((it) => (
               <div key={refKey(it.ref)} className="flex items-center gap-2 rounded-xl border border-slate-800 bg-slate-900/60 px-2.5 py-1.5">
                 <span className="inline-block h-2.5 w-2.5 shrink-0 rounded-full" style={{ backgroundColor: it.color }} />
-                <Link to={`/sessions/${it.ref.sessionId}`} className="text-sm text-slate-200 hover:text-brand-600 dark:hover:text-brand-300">
+                <Link to={sessionLink(it.ref)} className="text-sm text-slate-200 hover:text-brand-600 dark:hover:text-brand-300">
                   {it.rider && <span className="pf-name font-semibold text-slate-100">{it.rider} · </span>}
                   <span>{itemLabel(it)}</span>
                   {foilLabel(it) && <span className="ml-1.5 inline-flex items-center gap-1 text-xs text-slate-400"><FoilIcon className="h-3.5 w-3.5" />{foilLabel(it)}</span>}
@@ -484,7 +488,7 @@ function AllRunsTable({ items, win, weight }: { items: Item[]; win: "1" | "3" | 
                     </span>
                   </td>
                   <td className="px-3 py-2">
-                    <Link to={`/sessions/${r.sessionId}?run=${r.runIdx}`} className="text-slate-300 hover:text-brand-600 dark:hover:text-brand-300">{r.date}</Link>
+                    <Link to={`${sessionLink(r)}?run=${r.runIdx}`} className="text-slate-300 hover:text-brand-600 dark:hover:text-brand-300">{r.date}</Link>
                   </td>
                   <td className="px-3 py-2 tabular-nums">{r.runNo}</td>
                   <td className="px-3 py-2 tabular-nums">{Math.round(r.seg.distance_m)} m</td>
@@ -609,7 +613,7 @@ function BrettLageTabelle({ items }: { items: Item[] }) {
             <td rowSpan={n} className="px-3 py-1.5 align-top">
               <span className="mr-1.5 inline-block h-2 w-2 rounded-full" style={{ backgroundColor: l.it.color }} />
               {l.it.rider && <span className="pf-name font-semibold" style={{ color: l.it.riderColor }}>{l.it.rider} · </span>}
-              <Link to={{ pathname: `/sessions/${l.it.ref.sessionId}`, search: `?run=${l.ri}` }} className="text-brand-600 hover:underline dark:text-brand-300">
+              <Link to={{ pathname: sessionLink(l.it.ref), search: `?run=${l.ri}` }} className="text-brand-600 hover:underline dark:text-brand-300">
                 {datum(l.it.session)} · #{l.ri + 1}
               </Link>
             </td>

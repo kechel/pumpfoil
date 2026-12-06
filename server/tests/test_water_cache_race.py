@@ -7,7 +7,7 @@ Hier wird der Verlierer nachgestellt: waehrend des (abgeklemmten) Overpass-Abruf
 DB-Sitzung denselben Rasterschluessel.
 """
 from app import models
-from app.analysis import _water_rings_cached
+from app.analysis import _water_nachholen
 from app.db import SessionLocal
 
 RINGE = [[[8.0, 47.0], [8.001, 47.0], [8.001, 47.001], [8.0, 47.0]]]
@@ -26,13 +26,17 @@ def test_verlierer_des_wettlaufs_scheitert_nicht(client, monkeypatch):
             andere.close()
         return RINGE
 
+    # der Knoten holt die Uferlinie asynchron (_water_nachholen im Wasser-Arbeiter, Lauf 10); der
+    # Wettlauf passiert dort beim Speichern. Gleicher Fall wie oeffentlich: ein anderer Prozess schreibt zuerst.
     monkeypatch.setattr("app.places.lookup_water_rings", zweiter_schreibt_zuerst)
     db = SessionLocal()
     try:
         db.query(models.WaterPolygon).filter_by(grid_key=key).delete()
         db.commit()
-        assert _water_rings_cached(db, gps) == RINGE   # eigene Ringe, kein IntegrityError
-        assert db.query(models.WaterPolygon).filter_by(grid_key=key).count() == 1
+        _water_nachholen(key, 47.1234, 8.5678)          # kein IntegrityError
+        db.expire_all()
+        row = db.query(models.WaterPolygon).filter_by(grid_key=key).one()
+        assert row.rings_json and len(gps) == 30
     finally:
         db.query(models.WaterPolygon).filter_by(grid_key=key).delete()
         db.commit()

@@ -51,7 +51,7 @@ export default function EventsAlle() {
       {events === null ? <p className="text-sm text-slate-400">{t("common.loading")}</p>
         : events.length === 0 ? <p className="text-sm text-slate-400">{t("team.alleEventsLeer")}</p> : (
           <div className="grid gap-3 lg:grid-cols-2">
-            {events.map((e) => <EventKurzKachel key={`${e.team.slug}-${e.id}`} e={e} />)}
+            {events.map((e) => <EventKurzKachel key={`${e.heimat ?? ""}${e.team.slug}-${e.id}`} e={e} />)}
           </div>
         )}
       <div ref={fuehler} className="h-8" />

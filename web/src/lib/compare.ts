@@ -12,13 +12,15 @@ export interface CompareRef {
   // "v3:<name>" = mit einem v3-Kandidatenmodell gerechnet (nur Admin, `?v3=<name>`, s. api/v3_vorschau.py);
   // "pg" = Pumps/Gleitphasen nach der Pump-/Gleit-Erkennung pg-1 (nur Admin, `?pumpgleit=1`, s. api/pumpgleit_vorschau.py).
   modell?: "neu" | "pg" | `v3:${string}`;
+  // Federation (Baustein 5b, 12.11.2026): Partner-Session per UUID (sessionId = 0), Daten aus /api/fed/vergleich.
+  fed?: string;
 }
 
 const KEY = "foil_compare";
 const MAX = 4; // 2–3 sind der Normalfall; etwas Luft nach oben.
 
 export function refKey(r: CompareRef): string {
-  return `${r.sessionId}:${r.runIdx ?? "s"}${r.modell ? ":" + r.modell : ""}`;
+  return `${r.fed ? "fed:" + r.fed : r.sessionId}:${r.runIdx ?? "s"}${r.modell ? ":" + r.modell : ""}`;
 }
 
 function read(): CompareRef[] {
@@ -30,6 +32,7 @@ function read(): CompareRef[] {
     return arr
       .filter((x) => x && typeof x.sessionId === "number")
       .map((x) => ({ sessionId: x.sessionId, runIdx: x.runIdx ?? null, owned: x.owned, date: x.date,
+        ...(typeof x.fed === "string" && /^[A-Za-z0-9._:-]{1,80}$/.test(x.fed) ? { fed: x.fed } : {}),
         ...(x.modell === "neu" || x.modell === "pg" || (typeof x.modell === "string" && /^v3:[a-z0-9_]{1,40}$/.test(x.modell))
           ? { modell: x.modell as CompareRef["modell"] } : {}) }));
   } catch {
@@ -72,7 +75,9 @@ export function toggleCompare(r: CompareRef): boolean {
     return false;
   }
   if (list.length >= MAX) return false;
-  list.push({ sessionId: r.sessionId, runIdx: r.runIdx, owned: r.owned, date: r.date });
+  // fed + modell mitnehmen (02.12.2026: Partner-Sessions landeten sonst als #0 im Korb, „no longer available")
+  list.push({ sessionId: r.sessionId, runIdx: r.runIdx, owned: r.owned, date: r.date,
+    ...(r.fed ? { fed: r.fed } : {}), ...(r.modell ? { modell: r.modell } : {}) });
   write(list);
   return true;
 }
@@ -89,7 +94,7 @@ export function clearCompare() {
 // Korb komplett ersetzen (z. B. Merge-Vorschlag: genau diese Sessions vorauswaehlen).
 export function setCompare(refs: CompareRef[]) {
   write(refs.slice(0, MAX).map((r) => ({ sessionId: r.sessionId, runIdx: r.runIdx ?? null, owned: r.owned, date: r.date,
-    ...(r.modell ? { modell: r.modell } : {}) })));
+    ...(r.fed ? { fed: r.fed } : {}), ...(r.modell ? { modell: r.modell } : {}) })));
 }
 
 export const COMPARE_MAX = MAX;

@@ -72,7 +72,7 @@ export default function TeamEinladung() {
       </div>
       {info.mein_status === "angefragt" && info.art === "apply"
         ? <p className="text-sm text-slate-300">{t("team.join.wartet")}</p>
-        : <BeitrittDialog name={info.name} oeffentlich={info.oeffentlich} freigabeNoetig={info.art === "apply"}
+        : <BeitrittDialog name={info.name} slug={slug} oeffentlich={info.oeffentlich} freigabeNoetig={info.art === "apply"}
             busy={busy} onJa={annehmen} onNein={() => nav("/", { replace: true })} />}
       {fehler && <p className="mt-3 text-sm text-red-700 dark:text-red-300">{fehler}</p>}
     </div>

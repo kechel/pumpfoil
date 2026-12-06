@@ -138,6 +138,11 @@ def list_notes(spot_id: int, user: models.User = Depends(current_user),
     aus = [_note_out(n, autoren.get(n.user_id), fotos.get(n.id, []), likes.get(n.id, 0),
                      n.id in meine_likes, n.id in meine_reports, n.user_id == user.id)
            for n in alle]
+    try:  # Federation: Beschreibungen der Partner-Fahrer an diesem Spot
+        from ..federation.bestenlisten import spot_notizen_dazu
+        aus += spot_notizen_dazu(db, sp, user.id)
+    except Exception:  # noqa: BLE001 — die Liste darf daran nie scheitern
+        pass
     aus.sort(key=lambda d: (not d["mine"], -d["like_count"], d["updated_at"] or ""))
     return {"spot_id": sp.id, "notes": aus,
             "can_write": darf_schreiben(db, user, sp.id),

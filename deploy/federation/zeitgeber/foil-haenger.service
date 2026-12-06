@@ -1,0 +1,14 @@
+# Vom Hauptserver uebernommen (deploy/federation/zeitgeber); Pfade /srv/pumpfoil, Nutzer foil.
+[Unit]
+Description=Pumpfoil-Knoten — auf "complete" haengengebliebene Sessions abschliessen
+After=postgresql.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=foil
+WorkingDirectory=/srv/pumpfoil/server
+EnvironmentFile=/srv/pumpfoil/server/.env
+Environment=PYTHONPATH=/srv/pumpfoil/server
+
+ExecStart=/srv/pumpfoil/server/.venv/bin/python /srv/pumpfoil/scripts/haengende-sessions-abschliessen.py

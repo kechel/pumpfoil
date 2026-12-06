@@ -20,6 +20,10 @@ import { MyFoilsSubline, MySportsSubline } from "../components/MyFoilsSubline";
 import { NotificationsToggle } from "../components/NotificationsToggle";
 import { ZonesCard } from "../components/ZonesCard";
 import { PublicProfileCard } from "../components/PublicProfileCard";
+import { useFedAktiv } from "../federation/fed";   // Federation
+import { useFt } from "../federation/i18n";   // Federation
+import { NameVerfuegbar, NamensKonflikt } from "../federation/NameVerfuegbar";
+const FedEinstellungen = lazy(() => import("../federation/FedEinstellungen"));
 
 // Die vier Kacheln der Uebersicht auch als Reiter (Jan, 04.11.2026), eingebettet. Nachgeladen, damit die Einstellungen
 // nicht das Gewicht aller vier Seiten mitschleppen.
@@ -33,8 +37,11 @@ const SportartenTeil = lazy(() => import("./Foils").then((m) => ({ default: m.Sp
 
 export default function Settings() {
   const { t } = useI18n();
-  const [ptab, setPtab] = useReiter("profil", ["uebersicht", "ich", "konten", "freunde", "team", "sportarten", "ausruestung", "fahren", "privat", "darstellung", "konto"], "uebersicht");
+  const fedAktiv = useFedAktiv();   // Federation
+  const ft = useFt();   // Federation-Woerterbuch
+  const [ptab, setPtab] = useReiter("profil", ["uebersicht", "ich", "konten", "freunde", "team", "sportarten", "ausruestung", "fahren", "privat", "darstellung", "konto", "federation"], "uebersicht");
   const [name, setName] = useState("");
+  const [gespeicherterName, setGespeicherterName] = useState("");   // fuer den Verfuegbarkeits-Kreisel (Federation)
   const [email, setEmail] = useState("");
   const [avatar, setAvatar] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -126,7 +133,7 @@ export default function Settings() {
   }
 
   useEffect(() => {
-    api.getProfile().then((p) => { setName(p.display_name || ""); setEmail(p.email); setAvatar(p.avatar_url); }).catch(() => {});
+    api.getProfile().then((p) => { setName(p.display_name || ""); setGespeicherterName(p.display_name || ""); setEmail(p.email); setAvatar(p.avatar_url); }).catch(() => {});
   }, []);
 
   function pickAvatar(e: React.ChangeEvent<HTMLInputElement>) {
@@ -155,6 +162,7 @@ export default function Settings() {
     try {
       const p = await api.updateProfile(name.trim());
       setSaved(true);
+      setGespeicherterName(p.display_name || name.trim());
       window.dispatchEvent(new CustomEvent("foil:profile", { detail: p }));
     } catch (e) {
       const s = String(e);
@@ -193,7 +201,15 @@ export default function Settings() {
         { id: "privat", label: t("ptab.privacy") },
         { id: "darstellung", label: t("ptab.display") },
         { id: "konto", label: t("ptab.account") },
+        // Federation: Stufen je Partner-Instanz, Backup/Umzug — nur wenn die Instanz verbunden ist
+        ...(fedAktiv ? [{ id: "federation", label: "Federation" }] : []),
       ]} aktiv={ptab} onWahl={setPtab} unter={ptab === "konten" || ptab === "ausruestung"} />
+      {ptab === "federation" && fedAktiv && (
+        <Suspense fallback={<p className="text-sm text-slate-400">{t("common.loading")}</p>}>
+          {/* Stufen-Erklaerung seit 01.12.2026 als Reiter in FedEinstellungen */}
+          <FedEinstellungen />
+        </Suspense>
+      )}
       {["konten", "freunde", "team", "sportarten", "ausruestung"].includes(ptab) && (
         <Suspense fallback={<p className="text-sm text-slate-400">{t("common.loading")}</p>}>
           {ptab === "konten" && <KontenTeil eingebettet />}
@@ -323,6 +339,8 @@ export default function Settings() {
             {busy ? "…" : <><CheckIcon className="h-4 w-4 sm:hidden" /><span className="hidden sm:inline">{t("common.save")}</span></>}
           </Button>
         </div>
+        {!saved && <NameVerfuegbar name={name} eigener={gespeicherterName} />}
+        <NamensKonflikt name={gespeicherterName} />
         {saved && <p className="mt-2 text-xs text-emerald-700 dark:text-emerald-400">{t("profile.saved")}</p>}
         {err && <p className="mt-2 text-xs text-red-400">{err}</p>}
         {email && <p className="mt-4 text-xs text-slate-400">{t("profile.loggedInAs", { email })}</p>}
@@ -439,6 +457,14 @@ export default function Settings() {
       </Card>
       </div>}
       {ptab === "privat" && <div className="[&>*:first-child]:mt-0">
+      {/* Federation (Jan 14.11.2026): Weg zu Zustimmung, Freigaben und „Meine Daten" (06.12.2026: ohne
+          „Backup", das es dort nicht mehr gibt; Text aus dem Federation-Woerterbuch) */}
+      {fedAktiv && (
+        <button type="button" onClick={() => setPtab("federation")}
+          className="mb-4 block w-full rounded-xl border border-brand-500/40 bg-brand-500/10 p-3 text-left text-sm text-slate-200 hover:bg-brand-500/20">
+          <b>Federation:</b> {ft("settings.fedLink")}
+        </button>
+      )}
       <PublicProfileCard onSaved={flashSaved} />
 
       {/* ORT VERBERGEN, Voreinstellung fuer ALLE eigenen Aufnahmen (Jan, 25.09.2026: „das wuerde

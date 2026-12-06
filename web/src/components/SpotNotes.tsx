@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { api, SpotNote, SpotNotesOut } from "../lib/api";
+import { api, SpotNote, SpotNotesOut, getToken } from "../lib/api";
 import { Avatar, Card } from "./ui";
 import { CameraIcon, ChevronIcon, CloseIcon, EditIcon, FlagIcon, HeartIcon, LocationIcon } from "./Icons";
 import { Lightbox } from "./Lightbox";
@@ -12,6 +12,13 @@ import { useI18n } from "../i18n";
 // Bewusst KEINE eigene Spot-Seite, keine Struktur-Tags, kein Sprachfeld — Freitext genuegt.
 // Schreiben darf nur, wer eine eigene Session an diesem Spot hat; das sagt `can_write` vom Server,
 // die Oberflaeche zeigt sonst gar keinen Bearbeiten-Knopf.
+// Federation (privat): Like/Meldung an einer Spot-Beschreibung eines Partner-Fahrers
+async function fedNotiz(id: number, aktion: "like" | "melden"): Promise<unknown> {
+  const r = await fetch(`/api/fed/spotnotiz/${id}/${aktion}`, { method: "POST", headers: { Authorization: `Bearer ${getToken()}` } });
+  if (!r.ok) throw new Error(`HTTP ${r.status}`);
+  return r.json();
+}
+
 export function SpotNotes({ spotId }: { spotId: number }) {
   const { t, lang } = useI18n();
   const [data, setData] = useState<SpotNotesOut | null>(null);
@@ -97,14 +104,15 @@ export function SpotNotes({ spotId }: { spotId: number }) {
 
   const liken = async (n: SpotNote) => {
     try {
-      const r = await api.likeSpotNote(n.id);
+      // Federation (privat): Beschreibungen von Partner-Fahrern -> an deren Heimat (id negativ = fed_fremd_spot_notiz)
+      const r = (n as { fremd?: boolean }).fremd ? await fedNotiz(-n.id, "like") as { liked: boolean; like_count: number } : await api.likeSpotNote(n.id);
       setData((d) => d && { ...d, notes: d.notes.map((x) => x.id === n.id ? { ...x, liked: r.liked, like_count: r.like_count } : x) });
     } catch { /* stumm — ein verlorenes Herzchen ist kein Fehlerdialog wert */ }
   };
 
   const melden = async (n: SpotNote) => {
     if (!confirm(t("spotnote.reportConfirm"))) return;
-    try { await api.reportSpotNote(n.id); await laden(); } catch { setErr(t("spotnote.error")); }
+    try { await ((n as { fremd?: boolean }).fremd ? fedNotiz(-n.id, "melden") : api.reportSpotNote(n.id)); await laden(); } catch { setErr(t("spotnote.error")); }
   };
 
   const fotoGitter = (n: SpotNote, eigen: boolean) => (

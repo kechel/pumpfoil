@@ -59,6 +59,12 @@ jetzt auf „andere Sportart" zurück, statt einen rohen Key anzuzeigen — der 
 Kategorien ergänzen, bevor die Apps ihr Update haben.
 | **`data_quality`** | `ok` (Default), `false_data`, `duplicate`, `test` | **Müll oder Dopplung** | zählt NIRGENDS — auch nicht in einer anderen Kategorie, auch nicht für Spots |
 
+**`betreiber` (02.12.2026):** „eigene Messung des Betreibers" — per REST nur mit Kennzahlen
+angelegt (`POST /api/fed/rest/v1/fahrer/{id}/messungen`, `server/app/federation/rest_messung.py`), ohne Rohdaten und ohne
+unsere Auswertung. Zählt wie die anderen Nicht-`ok`-Werte nirgends (auch nicht im Netz), steht aber beim Fahrer in der
+normalen Liste und auf der Foiler-Seite (Etikett `cls.dq.betreiber`). Nicht in `DATA_QUALITY`: weder setzbar noch
+wegnehmbar (409 `eigene_messung`); `auswertung_fest` schützt die Kennzahlen vor Neuauswertungen.
+
 Warum die Trennung wichtig ist: eine Wingfoil-Session ist **gültige Messung** einer anderen Sportart
 und darf eine Wingfoil-Bestzeit begründen. Eine Session mit GPS-Sprüngen (Doppler-Artefakte, s.
 [[gps-only-doppler-fix]]) ist kaputt und darf gar nichts begründen. Mit einer einzigen Enum-Spalte

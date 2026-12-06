@@ -29,7 +29,8 @@ router = APIRouter(prefix="/api/chat", tags=["chat"])
 # (auch neue). Kein Push per Default; verlassen/wieder beitreten möglich (ChatRoomState.left).
 GLOBAL_SCOPE = "global:main"
 
-_SCOPE_RE = re.compile(r"^(session:\d+|spot:.{1,120}|dm:\d+-\d+|global:[a-z0-9_-]{1,40}|team:\d+)$")
+# fed:<netz-kennung> (02.12.2026): Kommentare an einer Partner-Session, netzweit synchronisiert (federation/sozial_netz.py)
+_SCOPE_RE = re.compile(r"^(session:\d+|spot:.{1,120}|dm:\d+-\d+|global:[a-z0-9_-]{1,40}|team:\d+|fed:[a-z0-9]{8,64})$")
 
 
 def _dm_parts(scope: str) -> tuple[int, int] | None:
@@ -113,6 +114,8 @@ def _scope_label_db(db: Session, scope: str, viewer_id: int | None = None) -> st
         return f"Team {t.name}" if t is not None else "Team"
     if kind == "spot":
         return rest
+    if kind == "fed":
+        return "Session"
     if kind == "dm":
         parts = _dm_parts(scope)
         if parts and viewer_id:
@@ -393,6 +396,9 @@ def post_message(
     if user.chat_readonly:
         raise HTTPException(status.HTTP_403_FORBIDDEN, "Im Chat schreibgesperrt")
     _kommentar_session = None
+    if scope.startswith("fed:"):
+        from ..federation.sozial_netz import darf_kommentieren   # Partner-Session: bekannt + netzweites Ja
+        darf_kommentieren(db, scope, user)
     if kommentare.session_id(scope) is not None:
         # Kommentar zu einer Session (app/kommentare.py): es muss sie geben, der Inhaber darf sie nicht
         # abgeschaltet haben, und zwischen Inhaber und Schreibendem darf keine Sperre bestehen.
@@ -919,7 +925,7 @@ def my_rooms(
     out = []
     for st in states:
         # Session-Chats vorerst ausgeblendet; globalen Raum unten separat (immer oben) behandeln.
-        if st.scope.startswith("session:") or st.scope.startswith("global:"):
+        if st.scope.startswith(("session:", "global:", "fed:")):
             continue
         # Team-Chat nur, solange man aktives Mitglied ist (sonst stuende die letzte Nachricht hier).
         if _team_id(st.scope) is not None:

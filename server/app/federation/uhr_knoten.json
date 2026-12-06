@@ -1,0 +1,11 @@
+{
+ "_zweck": "Knotenliste der Federation-Uhren (20.11.2026). nr = Kennziffer hinter dem Kopplungs-Code (ABC234-3 = wartet bei nr 3). Dieselbe Liste wird in den Uhren-Fork eingebaut (watch-fed/, scripts/federation/uhr_knoten_bauen.py) (nr, id, url). Knoten untereinander: abruf_url des Partners, wenn er einer ist, sonst url. Steht eine Instanz mit 'nr' in der signierten Serverliste, gilt die Serverliste.",
+ "knoten": [
+  {"nr": 0, "id": "pumpfoil.org", "url": "https://pumpfoil.org"},
+  {"nr": 1, "id": "node1.pumpfoil.org", "url": "https://node1.pumpfoil.org"},
+  {"nr": 2, "id": "node2.pumpfoil.org", "url": "https://node2.pumpfoil.org"},
+  {"nr": 3, "id": "node3.pumpfoil.org", "url": "https://node3.pumpfoil.org"},
+  {"nr": 4, "id": "node4.pumpfoil.org", "url": "https://node4.pumpfoil.org"},
+  {"nr": 5, "id": "node5.pumpfoil.org", "url": "https://node5.pumpfoil.org"}
+ ]
+}

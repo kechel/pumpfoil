@@ -7,6 +7,7 @@ import { api, TeamListenEintrag } from "../lib/api";
 import TeamListenKachel from "../components/TeamListenKachel";
 import { passtZu } from "../lib/suche";
 import { useI18n } from "../i18n";
+import { FedTeamsNetzListe } from "../federation/FedTeamNetz";
 
 export default function TeamsAlle() {
   const { t } = useI18n();
@@ -31,6 +32,7 @@ export default function TeamsAlle() {
             ))}
           </div>
         )}
+      <FedTeamsNetzListe q={q} />
     </div>
   );
 }

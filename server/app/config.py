@@ -8,6 +8,10 @@ from pathlib import Path
 
 class Settings:
     def __init__(self) -> None:
+        # Federation (Federation, 27.11.2026): im Netzbetrieb (FED_INSTANZ) die Schalter der gemeinsamen
+        # Auswertung erzwingen, bevor irgendein Modul sie liest (app/federation/netzprofil.py).
+        from .federation import netzprofil
+        netzprofil.anwenden()
         # Postgres ist Pflicht — es gibt KEINEN Rueckfall. Bis 08.09.2026 stand hier
         # `sqlite:///./foil.sqlite3` als Default, und der hat mehrfach stumm geschadet: ein
         # Skript ohne DATABASE_URL im Env baute sich wortlos eine leere SQLite, legte per

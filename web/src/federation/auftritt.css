@@ -1,0 +1,2 @@
+/* Instanz-Auftritt: Grundgroesse -> alle rem-Abstaende und Schriften skalieren mit. */
+html { font-size: var(--basis, 100%); }

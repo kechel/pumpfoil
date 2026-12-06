@@ -1,5 +1,7 @@
 // Event-Kachel ohne Bestenlisten (Jan, 01.11.2026): Community-Seite und Event-Uebersicht /events. Wie die Kacheln der
 // Teamseite: Wappen, Titel, Status, Sportart/Spots, Team und Zeitraum mit Countdown, erste Zeile der Beschreibung.
+import FedGlobalEtikett from "../federation/FedGlobalEtikett";
+import { Heimat } from "../federation/Heimat";
 import { Link } from "react-router-dom";
 import { TeamEventKurz } from "../lib/api";
 import TeamWappen from "./TeamWappen";
@@ -31,7 +33,7 @@ export default function EventKurzKachel({ e, ohneTeam = false }: { e: TeamEventK
     ? (laeuft ? "border-2 border-brand-400" : "border-2 border-brand-500/40")
     : (laeuft ? "team-rand border-2" : "border-2 border-slate-800");
   return (
-    <Link to={`/teams/${e.team.slug}/events/${e.id}`} style={e.global ? undefined : teamFarbStil(e.team.farbe)}
+    <Link to={e.link ?? `/teams/${e.team.slug}/events/${e.id}`} style={e.global ? undefined : teamFarbStil(e.team.farbe)}
       className={`${e.global ? "" : "team-farbe "}flex h-full flex-col rounded-2xl bg-slate-900/60 p-4 hover:border-brand-400 ${rand}`}>
       <div className="flex gap-4">
       <div className={`flex min-w-20 shrink-0 flex-col items-center justify-center rounded-xl px-1 py-2 text-center ${e.global ? "bg-brand-500/15" : "team-flaeche"}`}>
@@ -47,7 +49,7 @@ export default function EventKurzKachel({ e, ohneTeam = false }: { e: TeamEventK
           </span>
           {e.global ? (
             <>
-              <span className="rounded-full bg-brand-500/15 px-2 py-0.5 text-xs font-semibold text-brand-700 dark:text-brand-300">{t("team.event.global")}</span>
+              <FedGlobalEtikett fedWeit={!!(e as any).fed_weit} />
               {/* Vorgeschlagen von einem Team (16.11.2026): „promoted by" mit Wappen. */}
               {e.promoted_by && (
                 <span className="inline-flex items-center gap-1 rounded-full bg-slate-800 py-0.5 pl-0.5 pr-2 text-xs text-slate-300">
@@ -61,6 +63,7 @@ export default function EventKurzKachel({ e, ohneTeam = false }: { e: TeamEventK
               <TeamWappen name={e.team.name} logo={e.team.logo_url} farbe={e.team.farbe} size={16} /> {e.team.name}
             </span>
           )}
+          <Heimat h={e.heimat} className="rounded-full bg-slate-800 px-2 py-0.5 text-xs text-slate-300" />
           {e.sportarten.map((sp) => (
             <span key={sp} className="rounded bg-amber-500/15 px-1.5 py-0.5 text-xs text-amber-700 dark:text-amber-300">{t(`cls.sport.${sp}`)}</span>
           ))}

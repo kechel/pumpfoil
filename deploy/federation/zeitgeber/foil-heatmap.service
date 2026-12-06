@@ -1,0 +1,14 @@
+# Vom Hauptserver uebernommen (deploy/federation/zeitgeber); Pfade /srv/pumpfoil, Nutzer foil.
+[Unit]
+Description=Pumpfoil-Knoten Heatmap der Spot-Karte vorrechnen (taeglich, app/heatmap.py)
+After=postgresql.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=foil
+WorkingDirectory=/srv/pumpfoil/server
+EnvironmentFile=/srv/pumpfoil/server/.env
+Environment=PYTHONPATH=/srv/pumpfoil/server
+Environment=OMP_NUM_THREADS=1
+ExecStart=/srv/pumpfoil/server/.venv/bin/python ../scripts/heatmap-rechnen.py

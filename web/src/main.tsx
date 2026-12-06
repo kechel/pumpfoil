@@ -1,4 +1,8 @@
 import React, { useEffect } from "react";
+import "./federation/auftritt.css";   // Instanz-Auftritt
+import { ladeAuftritt } from "./federation/auftritt";
+import { ImpressumWahl, StartWahl } from "./federation/Wahl";
+ladeAuftritt();
 import { warumPfad } from "./lib/seo";
 import ReactDOM from "react-dom/client";
 import { Navigate, useParams, createBrowserRouter, RouterProvider, Outlet, useMatches } from "react-router-dom";
@@ -82,6 +86,15 @@ const Home = seite(() => import("./pages/Home"));
 const Settings = seite(() => import("./pages/Settings"));
 const LinkedAccounts = seite(() => import("./pages/LinkedAccounts"));
 const OAuthConsent = seite(() => import("./pages/OAuthConsent"));
+// Federation
+const FedAnmelden = seite(() => import("./federation/FedAnmelden"));
+const FedFoiler = seite(() => import("./federation/FedFoiler"));
+const FedTeamNetzSeite = seite(() => import("./federation/FedTeamNetz"));
+const FedEinstellungen = seite(() => import("./federation/FedEinstellungen"));
+const FedAdmin = seite(() => import("./federation/FedAdmin"));
+// FedSicherung/FedNotfall: seit 01.12.2026 stillgelegt (Stufe 3 keine Fahrer-Wahl mehr), Routen leiten um
+const FedEventSeite = seite(() => import("./federation/FedEventSeite"));
+const InstSeite = seite(() => import("./federation/InstSeite"));
 const Sessions = seite(() => import("./pages/Sessions"));
 const CurrentFeedbackRequest = seite(() => import("./pages/CurrentFeedbackRequest"));
 const AllSessionsRedirect = seite(() => import("./pages/AllSessionsRedirect"));
@@ -194,7 +207,7 @@ function Rahmen() {
   if (gastSeite) return <GastRahmen />;
   // Rueckweg vom Hersteller ohne Anmeldung in diesem Browser (aus den Apps): Bestaetigung statt Startseite.
   if (VERKNUEPFEN_RUECKWEG) return <VerknuepfenOhneLogin />;
-  if (!textSeite) return <Landing />;
+  if (!textSeite) return <StartWahl standard={<Landing />} />;   // Instanz-Auftritt
   // Fuer Gaeste fehlt der App-Rahmen — und damit auch dessen Innenabstand und Breite. Ohne
   // eigenen Rahmen liefen die Nerd-Analysen randlos ueber die ganze Bildschirmbreite, waehrend
   // `Systemarchitektur` einen eigenen `max-w-3xl` mitbringt und richtig aussah (Jan, 07.09.).
@@ -256,7 +269,8 @@ const router = createBrowserRouter([
       //   Feedback-Fenster im App-Rahmen haengt (Jan, 24.09.).
       // - /datenloeschung: Statusseite fuer Facebook-Loeschanfragen, Meta prueft sie vor der Freigabe.
       { path: "/why-pumpfoil", element: <Warum />, handle: TEXT },
-      { path: "/impressum", element: <Impressum />, handle: TEXT },
+      { path: "/impressum", element: <ImpressumWahl standard={<Impressum />} />, handle: TEXT },
+      { path: "/seite/:slug", element: <InstSeite />, handle: TEXT },   // Instanz-Seiten
       { path: "/datenloeschung", element: <Datenloeschung />, handle: TEXT },
       { path: "/changelog", element: <Changelog />, handle: TEXT },
       // Open Discussions: Uebermenuepunkt, je Thema eine Seite (08.11.2026); die alte Adresse leitet aufs erste Thema.
@@ -279,7 +293,7 @@ const router = createBrowserRouter([
       { path: "/:lang/nerd-analysen-4", element: <SprachSeite slug="/nerd-analysen-4"><NerdAnalysen4 /></SprachSeite>, handle: TEXT },
       { path: "/:lang/nerd-analysen-5", element: <SprachSeite slug="/nerd-analysen-5"><NerdAnalysen5 /></SprachSeite>, handle: TEXT },
       { path: "/:lang/nerd-analysen-6", element: <SprachSeite slug="/nerd-analysen-6"><NerdAnalysen6 /></SprachSeite>, handle: TEXT },
-      { path: "/:lang/impressum", element: <SprachSeite slug="/impressum"><Impressum /></SprachSeite>, handle: TEXT },
+      { path: "/:lang/impressum", element: <SprachSeite slug="/impressum"><ImpressumWahl standard={<Impressum />} /></SprachSeite>, handle: TEXT },
       {
         path: "/",
         children: [
@@ -336,6 +350,21 @@ const router = createBrowserRouter([
           // Rest und der Nutzer sieht, wo er ist — wer aus einem fremden Programm hierher springt,
           // soll Pumpfoil erkennen und nicht ein nacktes Formular.
           { path: "/oauth/consent", element: <OAuthConsent /> },
+          { path: "/federation/anmelden", element: <FedAnmelden /> },
+          // alte Einzelseiten (globale Bestenliste, Event-Liste) aufgeraeumt 21.11.2026 — Partner stehen in den normalen
+          // Community-Bestenlisten und Event-Kacheln; alte Links landen dort
+          { path: "/federation", element: <Navigate to="/community" replace /> },
+          { path: "/federation/session/:uuid", element: <SessionDetail /> },   // dieselbe Seite wie lokal (lib/sessionQuelle.ts)
+          { path: "/federation/foiler/:fid", element: <FedFoiler /> },
+          { path: "/federation/team/:fid", element: <FedTeamNetzSeite /> },
+          { path: "/federation/einstellungen", element: <FedEinstellungen /> },
+          { path: "/federation/admin", element: <FedAdmin /> },
+          // 01.12.2026 (Jan): Stufe 3 (Backup) ist keine Fahrer-Wahl mehr — Backup-Seite und Notfall-Anmeldung stillgelegt
+          { path: "/federation/sicherung", element: <Navigate to="/federation/einstellungen" replace /> },
+          { path: "/federation/notfall", element: <Navigate to="/federation/anmelden" replace /> },
+          { path: "/federation/events", element: <Navigate to="/events" replace /> },
+          { path: "/federation/event/:instanz/:id", element: <FedEventSeite /> },
+          { path: "/federation/auftritt", element: <Navigate to="/federation/admin?tab=node&teil=design" replace /> },
           { path: "vergleich", element: <Compare /> },
           { path: "sessions/:id", element: <SessionDetail /> },
           { path: "sessions/:id/label", element: <Labeling /> },

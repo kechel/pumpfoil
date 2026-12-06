@@ -1,0 +1,10 @@
+[Unit]
+Description=Pumpfoil Federation: Abgleich alle 20 Sekunden (auch DMs)
+
+[Timer]
+OnBootSec=1min
+OnUnitActiveSec=20s
+AccuracySec=5s
+
+[Install]
+WantedBy=timers.target

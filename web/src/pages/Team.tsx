@@ -4,6 +4,8 @@
 //    Bestenlisten nur bei oeffentlichem Team.
 //  * Gaeste (ohne Login): nur die oeffentliche Bestenliste — Rang, Name, Initialen, Wert. Keine Links.
 // Die Regeln setzt der Server (server/app/teams.py); hier wird nur gezeigt, was er liefert.
+import { Heimat } from "../federation/Heimat";
+import { FedTeamNetzHinweis, FedTeamNetzKlein, fedTeamNetzZustimmen } from "../federation/FedTeamNetz";
 import { ZurueckPfeil } from "../components/ZurueckPfeil";
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
@@ -38,8 +40,8 @@ type Kopf = Pick<TeamInfo, "name" | "slug" | "beschreibung" | "logo_url" | "farb
 
 /** Beitritts-Dialog — auch fuer die Einladungslinks. Das Kleingedruckte steht IMMER da (Jan, 31.10.2026):
  *  wer beitritt, stimmt zu, dass die Bestenlisten oeffentlich sein KOENNEN. */
-export function BeitrittDialog({ name, oeffentlich, freigabeNoetig, busy, onJa, onNein }: {
-  name: string; oeffentlich: boolean; freigabeNoetig: boolean; busy: boolean; onJa: () => void; onNein: () => void;
+export function BeitrittDialog({ name, oeffentlich, freigabeNoetig, busy, onJa, onNein, slug }: {
+  name: string; oeffentlich: boolean; freigabeNoetig: boolean; busy: boolean; onJa: () => void; onNein: () => void; slug?: string;
 }) {
   const { t } = useI18n();
   return (
@@ -50,9 +52,11 @@ export function BeitrittDialog({ name, oeffentlich, freigabeNoetig, busy, onJa, 
         <p className="mb-4 text-xs leading-relaxed text-slate-400">
           {oeffentlich ? t("team.join.kleinOeffentlich") : t("team.join.kleinIntern")} {t("team.join.kleinAenderbar")}
         </p>
+        {/* Federation: Teamleitung bestimmt die Verteilung im Netz — Beitritt = Zustimmung */}
+        <FedTeamNetzKlein slug={slug} />
         <div className="flex justify-end gap-2">
           <button onClick={onNein} className="rounded-xl border border-slate-700 px-4 py-2 text-sm text-slate-200 hover:bg-slate-800">{t("common.cancel")}</button>
-          <button onClick={onJa} disabled={busy} className="team-knopf rounded-xl px-4 py-2 text-sm font-semibold disabled:opacity-50">
+          <button onClick={() => { fedTeamNetzZustimmen(slug); onJa(); }} disabled={busy} className="team-knopf rounded-xl px-4 py-2 text-sm font-semibold disabled:opacity-50">
             {freigabeNoetig ? t("team.join.anfragen") : t("team.join.beitreten")}
           </button>
         </div>
@@ -270,7 +274,10 @@ export function Tafel({ tf, gast, t, onBild, ohneFilter = false, zurueck, sportZ
               <li key={`${z.rang}-${z.user_id ?? z.name}`} className={`relative flex items-center gap-2 border-t border-slate-800 py-1.5 first:border-t-0 ${ziel ? "rounded-lg hover:bg-slate-800/60" : ""}`}>
                 {/* Ganze Zeile klickbar (Jan, 11.11.2026): Lauf (?run=), Session oder Profil — je nachdem, worauf sich die
                     Bestenliste bezieht. Ein Link UEBER der Zeile, Profilbild und Wappen liegen darueber (eigene Links). */}
-                {ziel && <Link to={ziel} state={zurueck} aria-label={`${z.name ?? "—"} · ${wert}`} className="absolute inset-0 z-0 rounded-lg" />}
+                {/* Federation: Gast mit Session auf der Heimat -> Zeile fuehrt dorthin */}
+                {!gast && (z as any).extern_url
+                  ? <a href={(z as any).extern_url} aria-label={`${z.name ?? "—"} · ${wert}`} className="absolute inset-0 z-0 rounded-lg" />
+                  : ziel && <Link to={ziel} state={zurueck} aria-label={`${z.name ?? "—"} · ${wert}`} className="absolute inset-0 z-0 rounded-lg" />}
                 <span className={`w-6 shrink-0 text-right text-sm font-bold ${z.rang <= 3 ? "team-akzent" : "text-slate-400"}`}>{z.rang}</span>
                 {gast || !z.user_id ? (
                   <span className="team-farbe team-flaeche inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-semibold text-slate-200">{z.initialen}</span>
@@ -278,7 +285,9 @@ export function Tafel({ tf, gast, t, onBild, ohneFilter = false, zurueck, sportZ
                 <Flagge land={z.land} />
                 {teamsZeigen && (
                   <span className="relative z-10 flex w-7 shrink-0 -space-x-2" title={(z.teams ?? []).map((x) => x.name).join(", ") || undefined}>
-                    {(z.teams ?? []).slice(0, 2).map((x) => (
+                    {(z.teams ?? []).slice(0, 2).map((x) => (x as any).extern
+                      ? <span key={x.name} className="shrink-0" title={x.name}><TeamWappen name={x.name} logo={x.logo_url} farbe={x.farbe} size={20} /></span>
+                      : (
                       <Link key={x.slug} to={`/teams/${x.slug}`} className="shrink-0" aria-label={x.name}>
                         <TeamWappen name={x.name} logo={x.logo_url} farbe={x.farbe} size={20} />
                       </Link>
@@ -288,6 +297,7 @@ export function Tafel({ tf, gast, t, onBild, ohneFilter = false, zurueck, sportZ
                 <span className="min-w-0 flex-1">
                   {gast || !z.user_id ? <span className="block truncate text-sm text-slate-100">{z.name ?? "—"}</span>
                     : <span className="pf-name block truncate text-sm text-slate-100">{z.name ?? "—"}</span>}
+                  {((z as any).heimat || (z as any).anbieter) && <span className="block truncate text-[11px] text-slate-400"><Heimat h={(z as any).heimat} className="" nach={(z as any).anbieter ? " · " : ""} />{(z as any).anbieter ? `über ${(z as any).anbieter}` : ""}</span>}
                   {z.sportarten && <span className="mt-0.5 block"><SportAbzeichen sportarten={z.sportarten} klein /></span>}
                   {/* Offene Meldung, noch nicht entschieden: zaehlt, aber mit Vermerk direkt an der Zeile (Jan, 08.11.2026). */}
                   {z.strittig && (
@@ -478,6 +488,8 @@ export default function Team() {
           {kopf.bestenlisten_oeffentlich && <TeamAdresse kopf={kopf} t={t} kompakt />}
         </div>
       )}
+      {/* Federation: Team im Netz — Hinweis bzw. einmalige Bestaetigung fuer Mitglieder */}
+      {kopf.mein_status === "aktiv" && <FedTeamNetzHinweis slug={kopf.slug} />}
       {kopf.mein_status === "angefragt" && (
         <p className="mb-4 text-sm text-slate-300">{t("team.join.wartet")}{" "}
           <button onClick={austreten} className="underline hover:text-slate-100">{t("team.zurueckziehen")}</button>
@@ -569,7 +581,7 @@ export default function Team() {
       )}
 
       {dialog && (
-        <BeitrittDialog name={kopf.name} oeffentlich={!!kopf.oeffentlich} freigabeNoetig={freigabeNoetig}
+        <BeitrittDialog name={kopf.name} slug={kopf.slug} oeffentlich={!!kopf.oeffentlich} freigabeNoetig={freigabeNoetig}
           busy={busy} onJa={beitreten} onNein={() => setDialog(false)} />
       )}
     </div>

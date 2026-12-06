@@ -2,6 +2,104 @@
   "_hinweis": "Oeffentlich auf /changelog (Jan, 29.10.2026). NUR was geaendert wurde — nichts Offenes, nichts bewusst Belassenes, keine Gesamtzahl der Befunde, keine Angriffsdetails. Englisch, ein Satz je Zeile. Neuester Review zuerst.",
   "reviews": [
     {
+      "datum": "2026-12-01",
+      "titel": "Federation security review",
+      "text": "Before other operators join the network, we checked every promise on the federation pages against the code and looked for loopholes. This is what we changed.",
+      "punkte": [
+        {
+          "bereich": "Withdrawing consent",
+          "text": "Withdrawing your network-wide consent, also through a partner app, now always has the same effects as on the web, and no IP address is stored with it."
+        },
+        {
+          "bereich": "Under 16",
+          "text": "Riders under 16 can no longer end up in network-wide events or in friendships with other servers, not even through a team or an event they joined."
+        },
+        {
+          "bereich": "Events",
+          "text": "Network-wide settings and final results of an event can no longer be changed after the start or after the results are final."
+        },
+        {
+          "bereich": "Heart rate",
+          "text": "Your heart-rate choice is recorded with your consent, and a server that has heart rate switched off no longer passes it on."
+        },
+        {
+          "bereich": "Backups",
+          "text": "Turning off the backup on another server now really removes your backup key there, and the emergency login stops working with it."
+        },
+        {
+          "bereich": "Guest accounts",
+          "text": "Accounts that sign in from another server can no longer pair watches, upload, link platforms or transfer sessions here."
+        },
+        {
+          "bereich": "Passing data on",
+          "text": "Servers in the middle of the network check your consent in the signed data itself, and session details only go to servers that accept them."
+        },
+        {
+          "bereich": "Home server",
+          "text": "Which server a rider is from is only shown to administrators."
+        },
+        {
+          "bereich": "Standby copy",
+          "text": "The standby copy of a server is handled more strictly: limited storage, signed roles only, and no takeover by mistake."
+        },
+        {
+          "bereich": "Operators",
+          "text": "The privacy template for server operators now matches what the software really does."
+        }
+      ]
+    },
+    {
+      "datum": "2026-11-22",
+      "titel": "Federation security review",
+      "text": "A second, independent look at the federation code; every finding with a clear fix was fixed before more servers join.",
+      "punkte": [
+        {
+          "bereich": "Signatures",
+          "text": "Every message between servers is now signed for exactly one receiving server, and servers can no longer be pushed back to an older, weaker protocol."
+        },
+        {
+          "bereich": "Restoring an account",
+          "text": "Restoring an account from another server checks files, roles and messages much more strictly."
+        },
+        {
+          "bereich": "Backup upload server",
+          "text": "Recordings that went to a backup server can only be delivered back into the account they belong to."
+        },
+        {
+          "bereich": "Guest accounts",
+          "text": "Each rider from another server gets a guest account of their own that can never be mixed up with another one."
+        },
+        {
+          "bereich": "Partner requests",
+          "text": "A reply to a partner request can no longer switch a blocked server back on."
+        },
+        {
+          "bereich": "Events",
+          "text": "Event data is kept apart per home server, and broken entries from other servers can no longer disturb an event."
+        },
+        {
+          "bereich": "Passing data on",
+          "text": "A server passing data on can no longer pose as its origin, and old entries and deletions are reconciled."
+        },
+        {
+          "bereich": "Outgoing requests",
+          "text": "Our servers only contact public addresses, with time and size limits on everything they receive."
+        },
+        {
+          "bereich": "Hidden time of day",
+          "text": "\"Hide time\" now also holds in everything that goes to other servers."
+        },
+        {
+          "bereich": "Likes and comments",
+          "text": "Other servers can only interact with sessions that are visible in the network, respecting consent and the under-16 rules."
+        },
+        {
+          "bereich": "Servers",
+          "text": "The servers were hardened: login with keys only, a firewall, and the server software in a sandbox."
+        }
+      ]
+    },
+    {
       "datum": "2026-11-22",
       "titel": "Security review",
       "text": "We went through everything that is new since the last review (teams, events, the art event, Garmin Connect, hiding the time of day, comments) and checked the earlier fixes again. This is what we changed.",
@@ -41,6 +139,41 @@
         {
           "bereich": "Smaller fixes",
           "text": "Garmin notifications, calendar files and very large recordings are handled more strictly."
+        }
+      ]
+    },
+    {
+      "datum": "2026-11-13",
+      "titel": "Federation security check",
+      "text": "Before connecting any other operator, we went through the federation code for security gaps and closed them.",
+      "punkte": [
+        {
+          "bereich": "Twin servers",
+          "text": "A server can only be announced as another server's twin after an administrator confirms it."
+        },
+        {
+          "bereich": "Account data for twins",
+          "text": "Account data only goes to a twin run by the same operator, and it is stored encrypted."
+        },
+        {
+          "bereich": "Mirrored photos",
+          "text": "Mirrored photos follow the same rules as everywhere else: unchecked photos stay home, and only allowed users can open them."
+        },
+        {
+          "bereich": "Likes and comments",
+          "text": "Servers can only act on sessions that are actually visible in the network."
+        },
+        {
+          "bereich": "Emergency login",
+          "text": "The emergency login needs your personal emergency code, not just your name."
+        },
+        {
+          "bereich": "Friends' live spot",
+          "text": "Live spots only go to servers that are allowed to receive them."
+        },
+        {
+          "bereich": "Change log",
+          "text": "Servers no longer keep every earlier version of your data; only the latest state is passed on."
         }
       ]
     },

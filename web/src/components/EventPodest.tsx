@@ -137,7 +137,9 @@ function TeamPlatz({ x, platz, fmt }: { x: TeamWertungZeile & { mitglieder?: num
       <span className={`font-extrabold leading-none tabular-nums ${platz === 1 ? "text-3xl sm:text-5xl" : platz === 2 ? "text-2xl sm:text-4xl" : "text-xl sm:text-3xl"}`}
         style={{ color: METALL[platz - 1].rand }}>{platz}.</span>
       <TeamWappen name={x.name} logo={x.logo_url} farbe={x.farbe} size={platz === 1 ? 56 : 44} />
-      <Link to={`/teams/${x.slug}`} className="max-w-full truncate text-center text-sm font-extrabold text-slate-100 hover:text-brand-400 sm:text-lg">{x.name}</Link>
+      {(x as any).extern   /* Team einer anderen Instanz (Federation) */
+        ? <span className="max-w-full truncate text-center text-sm font-extrabold text-slate-100 sm:text-lg">{x.name}</span>
+        : <Link to={`/teams/${x.slug}`} className="max-w-full truncate text-center text-sm font-extrabold text-slate-100 hover:text-brand-400 sm:text-lg">{x.name}</Link>}
       <TeamHerkunft land={x.land} kuerzel={false} />
       <span className="text-base font-extrabold tabular-nums text-slate-100 sm:text-xl">{fmt(x.value)}</span>
       <div className="w-full" style={{ maxWidth: platz === 1 ? 230 : platz === 2 ? 190 : 170 }}>

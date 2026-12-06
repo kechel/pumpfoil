@@ -1,8 +1,10 @@
+import { FedPerfNachtrag } from "../federation/FedGlobalEtikett";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { api, type SaisonZeile } from "../lib/api";
 import { useT } from "../i18n";
+import { FedPerformanceTor } from "../federation/FedPerformanceTor";
 import { Avatar, Card, InfoDialog, InfoKnopf, Spinner } from "./ui";
 import { Flagge } from "./Flagge";
 import { Reiterleiste } from "./Reiter";
@@ -67,7 +69,12 @@ function zellFarbe(perz: number): string {
   return `rgba(34, 211, 238, ${a.toFixed(2)})`;
 }
 
+// Federation (nur im Knoten-Baum): ohne „Ja … weltweite Ranglisten" statt des Boards die Zustimmung (FedPerformanceTor)
 export function PerformanceBereich() {
+  return <FedPerformanceTor><PerformanceInhalt /></FedPerformanceTor>;
+}
+
+function PerformanceInhalt() {
   const t = useT();
   // Vorgabe nach der eigenen Standard-Sportart (Jan 21.11.2026): wer Foil Scoot faehrt, sieht die Mischung — Foil Scoot
   // allein hat zu wenige Fahrer fuer ein Feld (18.11.2026)
@@ -312,13 +319,14 @@ function SaisonRangliste({ s, nachSchnitt, onSchnitt }: { s: Saison; nachSchnitt
   const unten = [...(r.ich ? [{ z: r.ich, ich: true }] : []), ...r.freunde.map((z) => ({ z, ich: false }))]
     .sort((a, b) => rangZahl(a.z) - rangZahl(b.z) || Number(b.ich) - Number(a.ich));
   const zeile = (z: SaisonZeile, ich = false) => (
-    <div key={ich ? "ich" : z.user_id} className={`rounded-lg bg-slate-900 px-2.5 py-1.5 ${ich ? "ring-1 ring-cyan-400/60" : ""}`}>
+    <div key={ich ? "ich" : (z.user_id ?? `p${z.fid}`)} className={`rounded-lg bg-slate-900 px-2.5 py-1.5 ${ich ? "ring-1 ring-cyan-400/60" : ""}`}>
      <div className="flex items-center gap-2">
       <span className="min-w-4 shrink-0 text-center text-xs font-bold tabular-nums text-slate-400">{z.rank ?? "–"}</span>
       <Avatar name={z.name} url={z.avatar_url} userId={z.user_id} size={30} />
       <Flagge land={z.land} />
       <div className="min-w-0 flex-1">
-        <Link to={`/foiler/${z.user_id}`} className="pf-name block truncate text-sm text-slate-200 hover:underline">{z.name}</Link>
+        {/* Partner-Fahrer (Federation): Foiler-Seite ueber die Netz-Ansicht */}
+        <Link to={z.user_id != null ? `/foiler/${z.user_id}` : `/federation/foiler/${z.fid}`} className="pf-name block truncate text-sm text-slate-200 hover:underline">{z.name}</Link>
         {jeTag && z.rank == null && <div className="truncate text-[11px] text-slate-400">{t("perf.rangliste.nochTage", { n: String(Math.max(1, minTage - z.tage)) })}</div>}
       </div>
       <span className="hidden shrink-0 text-xs tabular-nums text-slate-400 sm:inline">{t("perf.rangliste.tage", { n: String(z.tage) })}</span>
@@ -709,7 +717,7 @@ function VorlHinweis() {
   const t = useT();
   return (
     <div className="mt-1 flex items-center gap-2 text-xs text-slate-400">
-      <span className="inline-block h-3 w-5 shrink-0 rounded bg-amber-300/60 dark:bg-amber-400/40" />{t("perf.vorlaeufigLegende")}
+      <span className="inline-block h-3 w-5 shrink-0 rounded bg-amber-300/60 dark:bg-amber-400/40" />{t("perf.vorlaeufigLegende")}<FedPerfNachtrag />
     </div>
   );
 }

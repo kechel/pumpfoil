@@ -64,6 +64,18 @@ def _verwalter(db: Session, slug: str, user: models.User) -> tuple[models.Team, 
     return t, m
 
 
+def _event_verwalter(db: Session, slug: str, event_id: int, user: models.User) -> tuple[models.Team, models.TeamMitglied | None]:
+    """Wie _verwalter; dazu (Federation, 27.11.2026) bei angenommenen Vorschlaegen („promoted") auch die globalen
+    Verwalter des Knotens (Admin, Leitung/Moderation des offiziellen Teams) — T.global_verwalter."""
+    try:
+        return _verwalter(db, slug, user)
+    except HTTPException:
+        t, m = _team_fuer(db, slug, user)
+        if T.ist_promoted(_event(db, t, event_id)) and T.global_verwalter(db, user):
+            return t, m
+        raise
+
+
 def _kurz(t: models.Team, intern: bool, db: Session, sportarten: list[str] | None = None) -> dict:
     if sportarten is None:
         sportarten = T.sportarten(db, [t.id])[t.id]
@@ -327,6 +339,11 @@ def liste(_u: models.User = Depends(current_user), db: Session = Depends(get_db)
     return out
 
 
+def _fed_weit(db: Session, e: models.TeamEvent) -> bool:
+    from ..federation.fedweit import ist_fed_weit
+    return ist_fed_weit(db, e)
+
+
 def _event_kurz(db: Session, e: models.TeamEvent, t: models.Team, intern: bool, jetzt) -> dict:
     """Event ohne Bestenlisten, fuer Community-Seite und Event-Uebersicht."""
     tafeln_ = T.event_tafeln(e)
@@ -350,6 +367,8 @@ def _event_kurz(db: Session, e: models.TeamEvent, t: models.Team, intern: bool, 
     return {"id": e.id, "titel": e.titel, "beschreibung": e.beschreibung, "start": T._aware(e.start).isoformat(),
             "ende": T._aware(e.ende).isoformat(), "zeitzone": e.zeitzone, "status": T.event_status(e, jetzt),
             "sportarten": sportarten, "spots": spots, "global": T.ist_global(e),
+            # Federation (27.11.2026): Etikett „Global" = federationsweit, sonst „Lokal"
+            "fed_weit": _fed_weit(db, e),
             "promoted_by": T.promoted_by(t) if T.ist_promoted(e) else None,
             "banner_url": bild, "banner_fokus": fokus,
             "team": {"slug": a["slug"], "name": a["name"], "logo_url": a["logo_url"], "farbe": a["farbe"], "land": a["land"]}}
@@ -419,7 +438,13 @@ def liste_events(user: models.User = Depends(current_user), db: Session = Depend
         zeit = T._aware(r[0].start).timestamp() if st in ("laeuft", "kommend") else -T._aware(r[0].ende).timestamp()
         return (rang.get(st, 3), zeit, r[0].id)
     rows.sort(key=schluessel)
-    return [_event_kurz(db, e, t, t.id in eigene, jetzt) for e, t in rows]
+    out = [_event_kurz(db, e, t, t.id in eigene, jetzt) for e, t in rows]
+    try:  # Federation: globale Events der Partner, ohne die hier ausgeblendeten
+        from ..federation import events as fev
+        out = fev.einordnen(out, fev.kacheln_global_aktuell(db, jetzt, T.EVENT_VORSCHAU, COMMUNITY_NACHLAUF))
+    except Exception:  # noqa: BLE001
+        db.rollback()
+    return out
 
 
 @router.get("/liste/events/meine")
@@ -428,8 +453,15 @@ def liste_events_meine(user: models.User = Depends(current_user), db: Session = 
     alle events"): Team-Events der eigenen Teams (aktive Mitgliedschaft) — laufende, kommende und die der letzten 7 Tage,
     laufende zuerst, dann kommende, dann vergangene."""
     eigene = T.mitglieder_team_ids(db, user.id)
+    try:  # Federation: Team-Events von Teams auf Partner-Instanzen, in denen man Mitglied ist
+        from ..federation import events as fev
+        fremde = fev.kacheln_team(db, user.id)
+    except Exception:  # noqa: BLE001
+        db.rollback()
+        fremde = []
     if not eigene:
-        return []
+        from ..federation import events as fev
+        return fev.einordnen([], fremde, fev.RANG_MEINE)
     jetzt = T._jetzt()
     E, Tm = models.TeamEvent, models.Team
     mit = {i for tid in eigene for i in T.mehrteam_event_ids(db, tid)}   # Events mehrerer Teams (16.11.2026)
@@ -439,7 +471,11 @@ def liste_events_meine(user: models.User = Depends(current_user), db: Session = 
             .order_by(E.start).limit(200).all())
     gruppe = lambda e: 0 if T._aware(e.start) <= jetzt < T._aware(e.ende) else (1 if T._aware(e.start) > jetzt else 2)
     rows.sort(key=lambda r: (gruppe(r[0]), T._aware(r[0].start) if gruppe(r[0]) < 2 else -T._aware(r[0].ende).timestamp()))
-    return [_event_kurz(db, e, t, True, jetzt) for e, t in rows]
+    out = [_event_kurz(db, e, t, True, jetzt) for e, t in rows]
+    if fremde:
+        from ..federation import events as fev
+        out = fev.einordnen(out, fremde, fev.RANG_MEINE)
+    return out
 
 
 @router.get("/liste/events/alle")
@@ -455,7 +491,14 @@ def liste_events_alle(offset: int = 0, n: int = 20, user: models.User = Depends(
     # Innerhalb der Gruppen: 0/1 nach Start aufsteigend, 2 nach Ende absteigend (Epoch-Sekunden, Vorzeichen).
     sek = case((E.ende <= jetzt, -func.extract("epoch", E.ende)), else_=func.extract("epoch", E.start))
     rows = q.order_by(gruppe, sek, E.id).offset(max(0, offset)).limit(n).all()
-    return [_event_kurz(db, e, t, t.id in eigene, jetzt) for e, t in rows]
+    out = [_event_kurz(db, e, t, t.id in eigene, jetzt) for e, t in rows]
+    if offset <= 0:
+        try:  # Federation: globale Events der Partner (wenige) auf der ersten Seite einsortieren
+            from ..federation import events as fev
+            out = fev.einordnen(out, fev.kacheln_global(db), {"laeuft": 0, "kommend": 1, "auswertung": 2, "beendet": 2})
+        except Exception:  # noqa: BLE001
+            db.rollback()
+    return out
 
 
 # ------------------------------------------------------------------------------ Teamseite ----
@@ -606,6 +649,7 @@ class EventIn(BaseModel):
     summen_accel_only: bool = False
     # Globales Event (06.11.2026): nur im offiziellen Team; Team-Rangliste aus den besten N (0 = alle, None = Standard 5).
     global_event: bool = False
+    fed_weit: bool | None = None   # Federation (01.12.2026): neues globales Event federationsweit? (Vorgabe ja)
     team_wertung_n: int | None = Field(default=None, ge=0, le=50)
     # GPS-Kunst (Vorlage „gpskunst", 18.11.2026, app/kunst.py): Runde alle N Tage, danach M Tage Abstimmung.
     kunst_runden_tage: int | None = Field(default=None, ge=1, le=62)
@@ -704,6 +748,10 @@ def event_anlegen(slug: str, body: EventIn, sprint: bool = False, user: models.U
                          summen_sportart=body.summen_sportart, summen_accel_only=body.summen_accel_only,
                          kunst_json=_kunst_json(body))
     db.add(e)
+    db.flush()
+    if e.global_event:                                     # Federation (27.11.2026): Vorgabe federationsweit
+        from ..federation.fedweit import standard_fed_weit
+        standard_fed_weit(db, e, user.id, body.fed_weit is not False)
     db.commit()
     return T.event_out(db, t, e, sprint=sprint)
 
@@ -748,7 +796,7 @@ def event_einzeln(slug: str, event_id: int, team: str | None = None, mix: bool =
         if m is None:
             # Mitglied eines Gast-Teams: das ausrichtende Team ist fuer ihn evtl. intern -> Kopf der Eventseite von hier.
             out["gastgeber"] = {**_kurz(t, t.frei_am is None, db), "mein_status": None, "meine_rolle": None}
-    out["melden"] = {"erlaubt": R.melden_offen(e) and R.in_wertung(db, t, e, user.id),
+    out["melden"] = {"erlaubt": R.melden_offen(e, db) and R.in_wertung(db, t, e, user.id),
                      "gemeldet": R.gemeldete(db, e, nur_offen=True), "gesperrt": R.gemeldete(db, e), "ich": user.id}
     if T.ist_global(e):
         out["mein_team"] = _mein_team(db, e, user.id)   # primaeres Team / Wahl je Event (10.11.2026)
@@ -833,7 +881,7 @@ def lauf_melden(slug: str, event_id: int, body: MeldungIn, user: models.User = D
     if t is None:
         raise _404()
     e = _event(db, t, event_id)
-    if not R.melden_offen(e):
+    if not R.melden_offen(e, db):
         raise HTTPException(status.HTTP_409_CONFLICT, "melden_vorbei")
     if body.grund not in R.GRUENDE:
         raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, "grund")
@@ -875,7 +923,7 @@ def referee_board(slug: str, event_id: int, user: models.User = Depends(current_
     f = R.frist_bis(e)
     K = models.EventKorrektur
     return {"event_id": e.id, "titel": e.titel, "status": "beendet" if e.eingefroren_am else "offen",
-            "frist_bis": f.isoformat() if f else None, "wirkung_erlaubt": R.wirkung_erlaubt(e),
+            "frist_bis": f.isoformat() if f else None, "wirkung_erlaubt": R.wirkung_erlaubt(e, db),
             "nur_ein_referee": len(refs) <= 1, "ich": user.id,
             "referees": sorted((db.get(models.User, u).display_name or f"#{u}") for u in refs if db.get(models.User, u)),
             "gruende": list(R.GRUENDE), "kandidaten": R.kandidaten(db, t, e),
@@ -928,7 +976,7 @@ def referee_aendern(slug: str, event_id: int, kid: int, body: KorrekturPatch, us
         # Veroeffentlicht (Jan, 16.11.2026): Kommentar und Notiz bleiben innerhalb der Frist aenderbar — sichtbar als
         # „bearbeitet am", der alte Text kommt ins interne Protokoll. Grund/Lauf nie: das waere eine andere Korrektur.
         if k.status == "veroeffentlicht" and "grund" not in felder:
-            if not R.wirkung_erlaubt(e):
+            if not R.wirkung_erlaubt(e, db):
                 raise HTTPException(status.HTTP_409_CONFLICT, "frist_abgelaufen")
             for f, alt_name in (("kommentar_oeffentlich", "oeffentlich"), ("notiz_intern", "intern")):
                 if f in felder and (felder[f] or "").strip() != (getattr(k, f) or ""):
@@ -947,7 +995,7 @@ def referee_aendern(slug: str, event_id: int, kid: int, body: KorrekturPatch, us
     if ziel and ziel != k.status:
         if ziel not in R.UEBERGAENGE.get(k.status, ()):
             raise HTTPException(status.HTTP_409_CONFLICT, "uebergang")
-        if ziel in ("veroeffentlicht", "aufgehoben") and not R.wirkung_erlaubt(e):
+        if ziel in ("veroeffentlicht", "aufgehoben") and not R.wirkung_erlaubt(e, db):
             raise HTTPException(status.HTTP_409_CONFLICT, "frist_abgelaufen")
         if ziel in ("veroeffentlicht", "aufgehoben"):
             vorher = R.werte_des_fahrers(db, t, e, k.user_id, frisch=False)
@@ -1119,7 +1167,7 @@ async def event_banner(slug: str, event_id: int, file: UploadFile = File(...), u
                        db: Session = Depends(get_db)) -> dict:
     """Eventbild, gleiche Regeln wie das Teambild (01.11.2026). Leitung und Moderatoren."""
     from ..media import MAX_UPLOAD_BYTES, ImageError, delete_media, save_image
-    t, _m = _verwalter(db, slug, user)
+    t, _m = _event_verwalter(db, slug, event_id, user)
     e = _event(db, t, event_id)
     _nicht_eingefroren(e)
     raw = await file.read(MAX_UPLOAD_BYTES + 1)
@@ -1137,7 +1185,7 @@ async def event_banner(slug: str, event_id: int, file: UploadFile = File(...), u
 @router.put("/{slug}/events/{event_id}/banner")
 def event_banner_fokus(slug: str, event_id: int, body: FokusIn, user: models.User = Depends(current_user),
                        db: Session = Depends(get_db)) -> dict:
-    t, _m = _verwalter(db, slug, user)
+    t, _m = _event_verwalter(db, slug, event_id, user)
     e = _event(db, t, event_id)
     _nicht_eingefroren(e)
     x, y = (min(100, int(v)) for v in body.fokus.split(","))
@@ -1150,7 +1198,7 @@ def event_banner_fokus(slug: str, event_id: int, body: FokusIn, user: models.Use
 def event_banner_entfernen(slug: str, event_id: int, user: models.User = Depends(current_user),
                            db: Session = Depends(get_db)) -> dict:
     from ..media import delete_media
-    t, _m = _verwalter(db, slug, user)
+    t, _m = _event_verwalter(db, slug, event_id, user)
     e = _event(db, t, event_id)
     _nicht_eingefroren(e)
     alt, e.banner_url = e.banner_url, None
@@ -1171,17 +1219,22 @@ def _nicht_eingefroren(e: models.TeamEvent) -> None:
 def event_aendern(slug: str, event_id: int, body: EventIn, sprint: bool = False, user: models.User = Depends(current_user),
                   db: Session = Depends(get_db)) -> dict:
     """Aenderbar bis zum Einfrieren — danach steht das Ergebnis."""
-    t, _m = _verwalter(db, slug, user)   # Events auch fuer Moderatoren (Jan, 01.11.2026)
+    t, _m = _event_verwalter(db, slug, event_id, user)   # Events auch fuer Moderatoren (Jan, 01.11.2026)
     e = _event(db, t, event_id)
     if e.eingefroren_am is not None:
         raise HTTPException(status.HTTP_409_CONFLICT, "event_eingefroren")
-    if T.ist_promoted(e) and not user.is_admin:
+    if T.ist_promoted(e) and not T.global_verwalter(db, user):
         # Angenommener Global-Vorschlag (Jan, 16.11.2026): Titel, Zeitraum, Wertung usw. nur noch pumpfoil.org; das Team
         # pflegt weiter Beschreibung und Bild (Banner ueber die eigenen Endpunkte).
         e.beschreibung, e.teambild_zeigen = (body.beschreibung or "").strip() or None, body.teambild_zeigen
         db.commit()
         return T.event_out(db, t, e, sprint=sprint)
     alt_tafeln = json.loads(e.tafeln_json or "[]")
+    try:  # Federation: Regeln federationsweiter Events nach Beginn/erster Teilnahme fest
+        from ..federation.fedweit import sperre_vorher, sperre_pruefen
+        _fed_vorher = sperre_vorher(db, e)
+    except ImportError:
+        _fed_vorher, sperre_pruefen = None, None
     e.tafeln_json, e.spots_json = _event_pruefen(db, body)
     if not sprint:
         # Ein Client ohne `?sprint=1` (alte App) bekommt die Sprint-Bestenlisten nie zu sehen und schickte sie beim
@@ -1208,6 +1261,8 @@ def event_aendern(slug: str, event_id: int, body: EventIn, sprint: bool = False,
     # 02.11.2026: Foil Scoot im Event leer, in der Team-Ansicht nicht — das Ende war verlaengert worden).
     if T._aware(e.ende) > T._jetzt():
         e.teilnehmer_json = None
+    if sperre_pruefen is not None:
+        sperre_pruefen(db, e, _fed_vorher)
     db.commit()
     return T.event_out(db, t, e, sprint=sprint)
 
@@ -1218,10 +1273,10 @@ def event_loeschen(slug: str, event_id: int, user: models.User = Depends(current
     """Weich loeschen: ausgeblendet, aber noch in der DB (spaeter Papierkorb). Abzeichen daraus verschwinden.
     Eingefrorene Events nicht (Jan, 09.11.2026: „das ist mir zu gefaehrlich, lieber nur hier ueber direktes schreiben in
     die db") — der Endstand und die Abzeichen daraus bleiben; wer es wirklich will, fragt den Admin."""
-    t, _m = _verwalter(db, slug, user)   # Events auch fuer Moderatoren (Jan, 01.11.2026)
+    t, _m = _event_verwalter(db, slug, event_id, user)   # Events auch fuer Moderatoren (Jan, 01.11.2026)
     e = _event(db, t, event_id)
     _nicht_eingefroren(e)
-    if T.ist_promoted(e) and not user.is_admin:
+    if T.ist_promoted(e) and not T.global_verwalter(db, user):
         raise HTTPException(status.HTTP_409_CONFLICT, "promoted")    # global angenommen: nur pumpfoil.org loescht
     e.geloescht_am, e.geloescht_von = T._jetzt(), user.id
     db.commit()
@@ -1618,6 +1673,7 @@ class VorschlagEntscheidungIn(BaseModel):
     annehmen: bool
     notiz: str | None = Field(default=None, max_length=1000)
     team_wertung_n: int | None = Field(default=None, ge=0, le=50)
+    fed_weit: bool = True       # Federation (27.11.2026): angenommen = gleich federationsweit
 
 
 @admin_router.post("/event-vorschlaege/{event_id}")
@@ -1628,10 +1684,18 @@ def admin_event_vorschlag_entscheiden(event_id: int, body: VorschlagEntscheidung
         raise _404()
     _nicht_eingefroren(e)
     if body.annehmen:
+        try:  # Federation (02.12.2026): annehmen = globales Event -> Recht „Federation-Events verwalten"
+            from ..federation.eventrecht import pruefen as _recht
+            _recht(db, a)
+        except ImportError:
+            pass
         e.global_event = True
         if body.team_wertung_n is not None:
             e.team_wertung_n = body.team_wertung_n
         e.vorschlag_status, e.vorschlag_notiz = "angenommen", (body.notiz or "").strip() or None
+        from ..federation.fedweit import standard_fed_weit
+        db.flush()
+        standard_fed_weit(db, e, a.id, body.fed_weit)
     else:
         e.vorschlag_status, e.vorschlag_notiz = "abgelehnt", (body.notiz or "").strip() or None
     e.vorschlag_entschieden_am, e.vorschlag_entschieden_von, e.vorschlag_gesehen = T._jetzt(), a.id, False

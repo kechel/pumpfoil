@@ -148,6 +148,43 @@ def _atomar(pfad: pathlib.Path, schreiben) -> None:
     os.replace(tmp, pfad)
 
 
+def _aggregieren(neu_cache: dict, jetzt: datetime) -> tuple[dict, dict]:
+    """Ergebnis-Arrays je Art/Sportart/Zeitraum/Stufe aus den Zellen je Session (Teil von `rechnen`)."""
+    ausgabe: dict[str, np.ndarray] = {}
+    bilanz = {}
+    sportarten = sorted({e[4] for e in neu_cache.values()})
+    for art, spalte in (("foil", 1), ("start", 3)):
+        for sport in ["all"] + sportarten:
+            for name, tage in ZEITRAEUME.items():
+                grenze = jetzt - timedelta(days=tage) if tage is not None else None
+                listen = [e[spalte] for e in neu_cache.values()
+                          if (grenze is None or e[2] >= grenze) and len(e[spalte]) and (sport == "all" or e[4] == sport)]
+                if art == "foil":
+                    ausgabe[f"n_{_praefix('foil', sport)}{name}"] = np.array([len(listen)])
+                    if sport == "all":
+                        bilanz[name] = len(listen)
+                for z in range(Z_MIN, Z_MAX + 1):
+                    d = Z_MAX - z
+                    if listen:
+                        je, roh = [], []
+                        for zl in listen:
+                            ix, iy = _entpacken(zl)
+                            grob = _packen(ix >> d, iy >> d)
+                            je.append(np.unique(grob))   # je Session einmal je Zelle
+                            roh.append(grob)
+                        k, n = np.unique(np.concatenate(je), return_counts=True)
+                        if art == "start":
+                            # Laeufe je Zelle (mit Wiederholungen) -> Schwelle START_MIN_LAEUFE
+                            kr, nr = np.unique(np.concatenate(roh), return_counts=True)
+                            m = nr[np.searchsorted(kr, k)] >= START_MIN_LAEUFE
+                            k, n = k[m], n[m]
+                    else:
+                        k, n = np.zeros(0, dtype=np.int64), np.zeros(0, dtype=np.int64)
+                    ausgabe[f"{_praefix(art, sport)}{name}_{z}_k"] = k
+                    ausgabe[f"{_praefix(art, sport)}{name}_{z}_n"] = n.astype(np.int32)
+    return ausgabe, bilanz
+
+
 def rechnen(db, jetzt: datetime | None = None, log=print) -> dict:
     """Alles neu aggregieren; Zellen je Session nur fuer neue/geaenderte Sessions neu rechnen.
     Liest nur — schreibt nichts in die Datenbank."""
@@ -198,40 +235,24 @@ def rechnen(db, jetzt: datetime | None = None, log=print) -> dict:
             neu_gerechnet += 1
         g = gestartet if gestartet.tzinfo else gestartet.replace(tzinfo=timezone.utc)
         neu_cache[sid] = (fp, zellen, g, starts, sportart or "pumpfoil")
+    try:  # Federation: Laeufe der Partner-Fahrer mit Stufe 2 fuer diese Instanz
+        from .federation.bestenlisten import heatmap_dazu
+        neu_gerechnet += heatmap_dazu(db, neu_cache, cache, seit, _zellen)
+    except Exception as e:  # noqa: BLE001 — die Heatmap darf daran nie scheitern
+        log(f"Heatmap: Partner-Spuren uebersprungen ({e})")
     _atomar(ZELLEN_DATEI, lambda f: pickle.dump(neu_cache, f, protocol=pickle.HIGHEST_PROTOCOL))
 
-    ausgabe: dict[str, np.ndarray] = {}
-    bilanz = {}
-    sportarten = sorted({e[4] for e in neu_cache.values()})
-    for art, spalte in (("foil", 1), ("start", 3)):
-        for sport in ["all"] + sportarten:
-            for name, tage in ZEITRAEUME.items():
-                grenze = jetzt - timedelta(days=tage) if tage is not None else None
-                listen = [e[spalte] for e in neu_cache.values()
-                          if (grenze is None or e[2] >= grenze) and len(e[spalte]) and (sport == "all" or e[4] == sport)]
-                if art == "foil":
-                    ausgabe[f"n_{_praefix('foil', sport)}{name}"] = np.array([len(listen)])
-                    if sport == "all":
-                        bilanz[name] = len(listen)
-                for z in range(Z_MIN, Z_MAX + 1):
-                    d = Z_MAX - z
-                    if listen:
-                        je, roh = [], []
-                        for zl in listen:
-                            ix, iy = _entpacken(zl)
-                            grob = _packen(ix >> d, iy >> d)
-                            je.append(np.unique(grob))   # je Session einmal je Zelle
-                            roh.append(grob)
-                        k, n = np.unique(np.concatenate(je), return_counts=True)
-                        if art == "start":
-                            # Laeufe je Zelle (mit Wiederholungen) -> Schwelle START_MIN_LAEUFE
-                            kr, nr = np.unique(np.concatenate(roh), return_counts=True)
-                            m = nr[np.searchsorted(kr, k)] >= START_MIN_LAEUFE
-                            k, n = k[m], n[m]
-                    else:
-                        k, n = np.zeros(0, dtype=np.int64), np.zeros(0, dtype=np.int64)
-                    ausgabe[f"{_praefix(art, sport)}{name}_{z}_k"] = k
-                    ausgabe[f"{_praefix(art, sport)}{name}_{z}_n"] = n.astype(np.int32)
+    try:  # Federation: eigene Zellen fuer die Partner ablegen (ohne fed:-Eintraege)
+        from .federation.heatmap_netz import eigene_speichern
+        eigene_speichern(neu_cache, jetzt, _aggregieren)
+    except Exception as e:  # noqa: BLE001
+        log(f"Heatmap: eigene Zellen fuer Partner nicht gespeichert ({e})")
+    ausgabe, bilanz = _aggregieren(neu_cache, jetzt)
+    try:  # Federation: zusammengefasste Zellen der Partner (Stufe 1) dazuzaehlen
+        from .federation.heatmap_netz import partner_dazu
+        partner_dazu(ausgabe, bilanz)
+    except Exception as e:  # noqa: BLE001
+        log(f"Heatmap: Partner-Zellen uebersprungen ({e})")
     ausgabe["stand"] = np.array([jetzt.timestamp()])
     ausgabe["sessions"] = np.array([bilanz[n] for n in ZEITRAEUME])
     _atomar(ERGEBNIS_DATEI, lambda f: np.savez_compressed(f, **ausgabe))

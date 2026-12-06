@@ -16,6 +16,10 @@ settings = get_settings()
 
 def send_email(to: str, subject: str, body: str) -> bool:
     """Sendet eine Plaintext-Mail. Gibt True bei Versand, False wenn nur geloggt/fehlgeschlagen."""
+    # Federation (21.11.2026): Platzhalter-Mails von Gast- und REST-Konten empfangen nichts — nie dorthin senden
+    if to.lower().rstrip().endswith(("@gast.pumpfoil.org", "@rest.pumpfoil.org", "@rest.invalid")):
+        log.info("Mail an Platzhalter-Konto %s nicht gesendet: %s", to, subject)
+        return False
     if not settings.smtp_host:
         log.warning("SMTP nicht konfiguriert — Mail an %s NICHT gesendet:\n%s\n%s", to, subject, body)
         return False

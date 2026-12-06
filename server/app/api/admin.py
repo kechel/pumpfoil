@@ -1589,6 +1589,8 @@ def keep_pumpfoil(
     """„Doch Pumpfoil" — endgültig. Setzt `pumpfoil_override=True`: das überlebt Reanalysen UND
     sperrt weitere Meldungen (sonst könnten zwei neue Melder die Entscheidung überstimmen)."""
     s = _get_session(db, sid)
+    if s.data_quality == "betreiber":     # eigene Messung des Betreibers (REST): bleibt unvergleichbar
+        raise HTTPException(status.HTTP_409_CONFLICT, "eigene_messung")
     s.sport_class = "pumpfoil"
     s.data_quality = "ok"
     s.sport_source = "admin"

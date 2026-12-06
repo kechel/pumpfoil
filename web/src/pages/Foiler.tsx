@@ -28,22 +28,14 @@ import { Lightbox, LightboxPhoto } from "../components/Lightbox";
 import { VideoModal, ytId } from "../components/VideoModal";
 import { SessionStats } from "./Sessions";
 import { foilLabel } from "../lib/foilLabel";
-import { useI18n, useNumberFormat } from "../i18n";
+import { useI18n } from "../i18n";
 import { REC_ITEMS, SportRekordeZeilen } from "./Home";
-import { fmtLaufDauer } from "../lib/dauer";
+import { RekordKacheln } from "../components/RekordKacheln";
 import { FreundschaftKnopf } from "../components/Freundschaft";
 import { JahresbilanzSection, ManoeverVerlaufSection } from "./PersonalHome";
 import { classLabelKey } from "../lib/sportClass";
 import { kennzahl as eventKennzahl } from "../lib/teamKennzahlen";
 import type { TeamAbzeichen } from "../lib/api";
-
-// Bewusst dieselbe Formel wie auf der eigenen Startseite (`PersonalHome.fmtDur`) — eine zweite
-// Schreibweise fuer dieselbe Zahl liest sich wie ein anderer Wert.
-function fmtDur(min: number): string {
-  const h = Math.floor(min / 60);
-  const m = Math.round(min % 60);
-  return h > 0 ? `${h} h ${m} min` : `${m} min`;
-}
 
 // Label und Wert einer Rekord-Kennzahl — dieselbe Quelle wie die Community-Kacheln.
 const recLabel = (metric: string, t: (k: string) => string) =>
@@ -100,7 +92,6 @@ export default function Foiler({ userId, eingebettet = false, als }:
   const ort = useLocation();
   const st = ort.state as { zurueck?: string; zurueckText?: string } | null;
   const zurueckZu = st?.zurueck?.startsWith("/") ? { zurueck: st.zurueck, zurueckText: st.zurueckText ?? "" } : null;
-  const nf = useNumberFormat();
   const kompakt = useKompakteListe();   // Kacheln oder Zeilen, derselbe Umschalter wie auf Home/Sessions
   // Datumsangaben in der PROFILSPRACHE, nicht in der des Browsers (Jan, 08.09.2026): sonst
   // stand auf der englischen Seite „20. Juni 2026", weil `toLocaleDateString(undefined, …)`
@@ -135,6 +126,9 @@ export default function Foiler({ userId, eingebettet = false, als }:
     const nr = ++abruf.current;
     return api.foilerProfil(uid, false, als).then((x) => {
       if (nr !== abruf.current) return;
+      // Federation (privat): Fahrer einer Partner-Instanz -> dessen Foiler-Seite von der Heimat
+      const fid = (x as { fed_fid?: number }).fed_fid;
+      if (fid) { window.location.replace(`/federation/foiler/${fid}`); return; }
       setD(x);
       if (x.zeigt.titles && !x.vorschau_ausgeblendet) {
         api.foilerTitel(uid, als).then((ti) => setD((alt) => (alt && alt.id === uid ? { ...alt, ...ti } : alt))).catch(() => {});
@@ -172,23 +166,10 @@ export default function Foiler({ userId, eingebettet = false, als }:
   }, {} as Record<string, NonNullable<typeof d.spot_titel>>));
 
   const r = d.rekorde?.records;
-  // Dieselben Kacheln und dieselbe Formatierung wie auf der eigenen Startseite — driftet die
-  // Darstellung auseinander, wirken es zwei verschiedene Zahlen.
-  const rekorde: { label: string; wert: number | undefined; fmt: (v: number) => string; datum?: string | null; tz?: string | null; sid?: number | null }[] = [
-    { label: t("rec.farthestRun"), wert: r?.distance?.value, fmt: (v) => `${Math.round(v)} m`, datum: r?.distance?.started_at, tz: (r?.distance as any)?.tz, sid: r?.distance?.session_id },
-    { label: t("rec.longestRun"), wert: r?.duration?.value, fmt: (v) => fmtLaufDauer(v), datum: r?.duration?.started_at, tz: (r?.duration as any)?.tz, sid: r?.duration?.session_id },
-    { label: t("rec.topSpeed"), wert: r?.speed?.value, fmt: (v) => `${(v * 3.6).toFixed(1)} km/h`, datum: r?.speed?.started_at, tz: (r?.speed as any)?.tz, sid: r?.speed?.session_id },
-    { label: t("rec.longestGlide"), wert: r?.glide?.value, fmt: (v) => `${v.toFixed(1)} s`, datum: r?.glide?.started_at, tz: (r?.glide as any)?.tz, sid: r?.glide?.session_id },
-    { label: t("rec.mostRuns"), wert: r?.runs?.value, fmt: (v) => `${Math.round(v)}`, datum: r?.runs?.started_at, tz: (r?.runs as any)?.tz, sid: r?.runs?.session_id },
-  ];
+  // Dieselben Kacheln wie auf der eigenen Startseite und auf der Seite eines Fahrers anderer Knoten (RekordKacheln).
+  const rk = (x: any) => x ? { value: x.value, started_at: x.started_at, tz: x.tz, ziel: x.session_id ? `/sessions/${x.session_id}` : null } : undefined;
+  const rekorde = { distance: rk(r?.distance), duration: rk(r?.duration), speed: rk(r?.speed), glide: rk(r?.glide), runs: rk(r?.runs) };
   const s: OverallStats | undefined = d.rekorde;
-  const summen = s ? [
-    { label: t("side.sessions"), wert: String(s.count) },
-    { label: t("stat.runs"), wert: String(s.runs_total) },
-    { label: t("side.foiling"), wert: `${s.foiling_km.toFixed(1)} km` },
-    { label: t("side.foilingTime"), wert: fmtDur(s.foiling_min) },
-    { label: t("side.pumps"), wert: nf(s.pumps) },
-  ] : [];
 
   return (
     <div>
@@ -346,35 +327,7 @@ export default function Foiler({ userId, eingebettet = false, als }:
       {d.zeigt.records && s && (
         <>
           <h2 className="mb-2 text-sm font-semibold text-slate-200">{t("foiler.records")}</h2>
-          <div className="grid grid-cols-3 gap-1.5 lg:grid-cols-5">
-            {/* Jede Kachel fuehrt in die Session, in der der Rekord gefahren wurde — dieselbe
-                Verlinkung wie auf der eigenen Startseite (Jan, 08.09.2026). */}
-            {rekorde.map((x) => {
-              const inner = (
-                <Card className="h-full px-2.5 py-1.5">
-                  <div className="text-[11px] leading-tight text-slate-400">{x.label}</div>
-                  <div className="text-base font-bold leading-tight tabular-nums text-brand-400 sm:text-lg">
-                    {x.wert && x.wert > 0 ? x.fmt(x.wert) : "–"}
-                  </div>
-                  {/* !! statt x.wert && …: bei 0 schrieb React sonst eine nackte „0" in die Kachel. */}
-                  {!!x.wert && x.wert > 0 && !!x.datum && (
-                    <div className="text-[10px] leading-tight tabular-nums text-slate-500">
-                      {datum(x.datum, x.tz ?? null)}
-                    </div>
-                  )}
-                </Card>
-              );
-              return x.wert && x.wert > 0 && x.sid
-                ? <Link key={x.label} to={`/sessions/${x.sid}`} className="block transition-transform hover:scale-[1.02]">{inner}</Link>
-                : <div key={x.label}>{inner}</div>;
-            })}
-            {summen.map((x) => (
-              <Card key={x.label} className="h-full px-2.5 py-1.5">
-                <div className="text-[11px] leading-tight text-slate-400">{x.label}</div>
-                <div className="text-base font-bold leading-tight tabular-nums text-brand-400 sm:text-lg">{x.wert}</div>
-              </Card>
-            ))}
-          </div>
+          <RekordKacheln rekorde={rekorde} summen={s} />
         </>
       )}
 

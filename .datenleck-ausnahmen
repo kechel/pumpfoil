@@ -1,0 +1,3 @@
+# Bewusst gewollte Ausnahmen der Datenleck-Sperre (scripts/datenleck-pruefen.py): Pfad, dahinter der Grund.
+deploy/federation/geodaten/kueste_xyz.npy   # offene Geodaten (Natural Earth, gemeinfrei), gleiche Datei auf allen Knoten (gemeinsame Auswertung)
+deploy/federation/geodaten/orte.npz         # offene Geodaten (GeoNames cities1000, CC BY 4.0), Ortsnamen ohne Netz

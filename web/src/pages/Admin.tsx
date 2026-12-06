@@ -1,3 +1,4 @@
+import FedVorschlagAnnehmen from "../federation/FedVorschlagAnnehmen";
 import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
 import { SupporterBadge } from "../components/SupporterBadge";
 import { Link, useSearchParams } from "react-router-dom";
@@ -151,8 +152,8 @@ function EventVorschlaegeAdmin() {
             placeholder={t("adm.x.notizTeam")}
             className="mb-2 w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100" />
           <div className="flex gap-2">
-            <button onClick={() => api.adminEventVorschlagEntscheiden(r.id, true, notiz[r.id]).then(laden)}
-              className="rounded-xl bg-brand-500 px-4 py-2 text-sm font-semibold text-slate-950 hover:bg-brand-400">{t("adm.x.globalAnnehmen")}</button>
+            {/* Federation (27.11.2026): ein Klick = federationsweit annehmen, zweiter Knopf = nur dieser Knoten */}
+            <FedVorschlagAnnehmen onAnnehmen={(fedWeit) => api.adminEventVorschlagEntscheiden(r.id, true, notiz[r.id], fedWeit).then(laden)} />
             <button disabled={!(notiz[r.id] ?? "").trim()} onClick={() => api.adminEventVorschlagEntscheiden(r.id, false, notiz[r.id]).then(laden)}
               className="rounded-xl border border-slate-700 px-4 py-2 text-sm text-slate-200 hover:bg-slate-800 disabled:opacity-40">{t("adm.x.ablehnen")}</button>
           </div>

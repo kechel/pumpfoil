@@ -11,6 +11,7 @@ import { useT } from "../i18n";
 import { classLabelKey, isClassified } from "../lib/sportClass";
 import { fmtDate, fmtTime } from "../lib/time";
 import { useKompakteListe, ZEILEN_RASTER } from "../lib/kompakteListe";
+import { useFedInteraktion, useZustimmungPfad } from "../federation/Interaktion";   // Federation (Review A13, 01.12.2026)
 function fmtSpan(start: string, end: string) {
   const s = Math.max(0, Math.round((new Date(end).getTime() - new Date(start).getTime()) / 1000));
   const h = Math.floor(s / 3600);
@@ -25,7 +26,7 @@ export function SessionCard({
   sessionId, startedAt, endedAt, tz, spot, foil, sportLabel, stab, mast, board, deviceLabel, placement, caption,
   avatarName, avatarUrl, avatarUserId, name, stats, thumbUrl, photoCount = 0, youtubeUrl, videoUrl,
   likeCount0 = 0, liked0 = false, kommentare = 0, statusBadge, trackPreview, highlight = false, owned = false,
-  sportClass, dataQuality, needsClassification = false, ohneFoil = false, zeitVerborgen = false,
+  sportClass, dataQuality, needsClassification = false, ohneFoil = false, zeitVerborgen = false, ziel,
 }: {
   sessionId: number;
   // „Uhrzeit verbergen" des Besitzers (17.11.2026): nur das Datum zeigen — die Zeiten sind auf 12:00 geschoben.
@@ -71,6 +72,10 @@ export function SessionCard({
   sportClass?: string | null;
   dataQuality?: string | null;
   needsClassification?: boolean;
+  /** Federation: Session einer Partner-Instanz — eigener Link, kein Vergleich.
+   *  Erkannt am `ziel` (heimat liefert der Server nur Admins). Likes gehen ueber /api/fed/session/<uuid>/like. */
+  ziel?: string;
+  heimat?: string;
 }) {
   const t = useT();
   const [liked, setLiked] = useState(liked0);
@@ -79,9 +84,19 @@ export function SessionCard({
   const compareRefs = useCompare();
   const kompakt = useKompakteListe();
   const inCompare = compareRefs.some((r) => refKey(r) === refKey({ sessionId, runIdx: null }));
+  // Federation (Review A13 01.12.2026): Likes an Partner-Sessions nur mit Einwilligung
+  const fedDarf = useFedInteraktion() !== false;
+  const fedGesperrt = !!ziel?.startsWith("/federation/session/") && !fedDarf;
+  const zustimmungPfad = useZustimmungPfad();
+  const likeTitel = fedGesperrt ? `${t("row.like")} — ${zustimmungPfad}` : liked ? t("row.unlike") : t("row.like");
   const toggleLike = (e: React.MouseEvent) => {
     e.preventDefault(); e.stopPropagation();
-    api.toggleLike(sessionId).then((r) => { setLiked(r.liked); setCount(r.like_count); }).catch(() => {});
+    // Federation: Partner-Session -> Like ueber den Weiterleiter (liegt bei ihrer Heimat)
+    const fedUuid = ziel?.startsWith("/federation/session/") ? ziel.slice("/federation/session/".length) : null;
+    (fedUuid
+      ? fetch(`/api/fed/session/${encodeURIComponent(fedUuid)}/like`, { method: "POST", headers: { Authorization: `Bearer ${localStorage.getItem("foil_jwt") ?? ""}` } })
+          .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+      : api.toggleLike(sessionId)).then((r: { liked: boolean; like_count: number }) => { setLiked(r.liked); setCount(r.like_count); }).catch(() => {});
   };
   const onCompare = (e: React.MouseEvent) => {
     e.preventDefault(); e.stopPropagation();
@@ -96,6 +111,7 @@ export function SessionCard({
     longPressed.current = false;
     startPt.current = { x: e.clientX, y: e.clientY };
     cancelHold();
+    if (ziel) return;   // Federation: Partner-Sessions lassen sich (noch) nicht vergleichen
     timer.current = window.setTimeout(() => {
       longPressed.current = true;
       toggleCompare({ sessionId, runIdx: null, owned, date: startedAt ? startedAt.slice(0, 10) : undefined });
@@ -174,20 +190,23 @@ export function SessionCard({
     const aktionen = (
       <span className="flex shrink-0 items-center gap-2">
         {statusBadge}
+        {(
         <button
           onClick={toggleLike}
-          title={liked ? t("row.unlike") : t("row.like")}
-          className={`flex shrink-0 items-center gap-1 ${liked ? "text-rose-400" : "text-slate-400 hover:text-slate-200"}`}
+          disabled={fedGesperrt}
+          title={likeTitel}
+          className={`flex shrink-0 items-center gap-1 disabled:opacity-50 ${liked ? "text-rose-400" : "text-slate-400 hover:text-slate-200"}`}
         >
           <HeartIcon className="h-4 w-4" filled={liked} />{count > 0 && <span className="text-xs tabular-nums">{count}</span>}
         </button>
+        )}
         {kommentare > 0 && <span className="flex items-center gap-1 text-slate-400" title={t("comments.title")}><ChatBubbleIcon className="h-4 w-4" /><span className="text-xs tabular-nums">{kommentare}</span></span>}
         <ChevronIcon className="h-4 w-4 shrink-0 text-slate-400" />
       </span>
     );
     return (
       <Link
-        to={`/sessions/${sessionId}`}
+        to={ziel ?? `/sessions/${sessionId}`}
         id={highlight ? "session-highlight" : undefined}
         className="block select-none scroll-mt-24"
         style={{ WebkitTouchCallout: "none" }}
@@ -257,7 +276,7 @@ export function SessionCard({
   return (
     <>
     <Link
-      to={`/sessions/${sessionId}`}
+      to={ziel ?? `/sessions/${sessionId}`}
       id={highlight ? "session-highlight" : undefined}
       className="block select-none scroll-mt-24"
       style={{ WebkitTouchCallout: "none" }}
@@ -290,13 +309,16 @@ export function SessionCard({
         <div className="flex min-w-0 gap-3">
           <div className="flex shrink-0 flex-col items-center gap-1.5">
             <Avatar name={avatarName ?? name} url={avatarUrl} userId={avatarUserId} size={44} />
+            {(
             <button
               onClick={toggleLike}
-              title={liked ? t("row.unlike") : t("row.like")}
-              className={`flex items-center gap-1 text-sm ${liked ? "text-rose-400" : "text-slate-400 hover:text-slate-200"}`}
+              disabled={fedGesperrt}
+              title={likeTitel}
+              className={`flex items-center gap-1 text-sm disabled:opacity-50 ${liked ? "text-rose-400" : "text-slate-400 hover:text-slate-200"}`}
             >
               <HeartIcon className="h-4 w-4" filled={liked} />{count > 0 && <span className="text-xs tabular-nums">{count}</span>}
             </button>
+            )}
             {kommentare > 0 && <span className="flex items-center gap-1 text-slate-400" title={t("comments.title")}><ChatBubbleIcon className="h-4 w-4" /><span className="text-xs tabular-nums">{kommentare}</span></span>}
             {/* Mobil: Thumbnail + Video + Track linksbündig unter dem Profilbild */}
             {(thumbEl || videoEl || trackEl) && (
@@ -358,14 +380,14 @@ export function SessionCard({
                 Beschriftung dazu — ein Balkensymbol allein hat niemandem gesagt, was es tut. */}
             <div className="flex flex-wrap items-center gap-x-4">
               {stats}
-              <button
+              {!ziel && <button
                 onClick={onCompare}
                 title={inCompare ? t("compare.remove") : t("compare.add")}
                 className={`mt-2 inline-flex items-center gap-1.5 text-sm ${inCompare ? "font-semibold text-brand-400" : "text-slate-400 hover:text-slate-200"}`}
               >
                 <CompareIcon className="h-4 w-4" />
                 {t("compare.short")}
-              </button>
+              </button>}
             </div>
           </div>
         </div>

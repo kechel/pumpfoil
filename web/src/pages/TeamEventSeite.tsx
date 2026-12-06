@@ -2,7 +2,12 @@
 // team-mitglieder mit den ergebnissen bei klick auf die event-kachel"). Laufend = aktueller Stand, danach das
 // Ergebnis (eingefroren 24 h nach dem Ende). Gaeste sehen das Event nur bei oeffentlichem Team, in Gastform
 // (Rang, Name, Initialen, Wert) — dieselben Daten, die die oeffentliche Teamseite ohnehin liefert.
+import FedGlobalEtikett from "../federation/FedGlobalEtikett";
+import { useGlobalVerwalter } from "../federation/globalVerwalter";
 import { ZurueckPfeil } from "../components/ZurueckPfeil";
+import { fedGet } from "../federation/fed";
+import { FedMitmachen } from "../federation/FedEventTeilnahme";
+import { useFt } from "../federation/i18n";
 import { useEffect, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
@@ -147,7 +152,9 @@ function TeamWertung({ tf, n, t, eigeneSlugs, standText, onBild }: { tf: TeamTaf
             {/* Herkunft wie im Teilen-Bild (Jan, 07.11.2026); fester Platz, damit die Namen buendig stehen. */}
             <span className="flex w-[18px] shrink-0"><TeamHerkunft land={x.land} kuerzel={false} /></span>
             <span className="min-w-0 flex-1">
-              <Link to={`/teams/${x.slug}`} className="block truncate text-sm text-slate-100 hover:text-brand-400">{x.name}</Link>
+              {/* Team einer anderen Instanz (Federation): keine Teamseite hier */}
+              {(x as any).extern ? <span className="block truncate text-sm text-slate-100">{x.name}</span>
+                : <Link to={`/teams/${x.slug}`} className="block truncate text-sm text-slate-100 hover:text-brand-400">{x.name}</Link>}
               {x.sportarten && <span className="mt-0.5 block"><SportAbzeichen sportarten={x.sportarten} klein /></span>}
               {/* Ein mitgezaehltes Mitglied hat eine offene Meldung (08.11.2026). */}
               {x.strittig && (
@@ -253,9 +260,14 @@ function EventTeilen({ url, titel, t }: { url: string; titel: string; t: (k: str
   );
 }
 
-export default function TeamEventSeite() {
-  const { slug = "", id = "" } = useParams();
+/** `fremd` (Federation): Event eines anderen Knotens — dieselbe Seite, Daten vom Gastgeber
+ *  (/api/fed/event/<instanz>/<id>), alles Lokale (Bearbeiten, Beitreten, Teamwahl, Klassenfilter) aus. */
+export default function TeamEventSeite({ fremd }: { fremd?: { instanz: string; id: string } } = {}) {
+  const p = useParams();
+  const slug = fremd ? "" : (p.slug ?? "");
+  const id = fremd ? fremd.id : (p.id ?? "");
   const { t, lang } = useI18n();
+  const ft = useFt();   // Federation-Woerterbuch
   // Lauf eines anderen Fahrers zur Pruefung melden (16.11.2026): Pop-up mit Grund und optionalem Hinweis.
   const [laufMeldung, setLaufMeldung] = useState<null | { z: TeamTafelMitZeilen["zeilen"][number]; kennzahl: string }>(null);
   const gast = !getToken();
@@ -298,6 +310,15 @@ export default function TeamEventSeite() {
   useEffect(() => {
     // Direkt das eine Event (01.11.2026) — auch aeltere, die in keiner Liste mehr stehen; Gaeste ueber den
     // oeffentlichen Weg (nur oeffentliche, freigegebene Teams).
+    if (fremd) {   // Federation
+      fedGet<any>(`/api/fed/event/${encodeURIComponent(fremd.instanz)}/${encodeURIComponent(fremd.id)}`).then((d) => {
+        const k = d.kurz?.team ?? {};
+        setTeam({ id: 0, slug: "", name: k.name ?? d.gastgeber, logo_url: k.logo_url ?? null, farbe: k.farbe ?? null,
+          land: k.land ?? null, banner_url: k.banner_url ?? null, banner_fokus: k.banner_fokus ?? null, meine_rolle: null } as any);
+        setEv({ ...d, klassen: {}, klasse: null });
+      }).catch(() => setFehlt(true));
+      return;
+    }
     if (gast) {
       api.teamEventOeffentlich(slug, id).then((d) => { setTeam(d.team); setEv(d.event); }).catch(() => setFehlt(true));
     } else {
@@ -320,7 +341,7 @@ export default function TeamEventSeite() {
     if (i > 0) setWahl(i);
   }, [ev?.id]);   // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
-    if (gast || !ev?.global) return;
+    if (gast || !ev?.global || fremd) return;
     api.teamsMine().then((l) => setMeineTeams(l.filter((x) => x.status === "aktiv" && x.slug !== slug)
       .map((x) => ({ slug: x.slug, name: x.name })))).catch(() => {});
   }, [gast, ev?.global, slug]);
@@ -335,7 +356,9 @@ export default function TeamEventSeite() {
   }, [team, gast]);   // eslint-disable-line react-hooks/exhaustive-deps
 
   // Zahnrad fuer Leitung/Moderatoren (Jan, 01.11.2026): dasselbe Popup wie in der Verwaltung.
-  const verwalter = !gast && (team?.meine_rolle === "leiter" || team?.meine_rolle === "moderator");
+  const globalVerwalter = useGlobalVerwalter(!gast);   // angenommene Vorschlaege auch fuer globale Verwalter
+  const verwalter = !gast && (team?.meine_rolle === "leiter" || team?.meine_rolle === "moderator"
+    || (globalVerwalter && !!(ev as any)?.promoted));
   // Media-Knopf (Jan 26.11.2026): Overlay-Video der ersten 3 einer Kategorie mit Namen — nur Betreiber und Event-Leitung.
   const [istAdmin, setIstAdmin] = useState(false);
   useEffect(() => { if (!gast) api.getProfile().then((p) => setIstAdmin(!!p.is_admin)).catch(() => {}); }, [gast]);
@@ -383,7 +406,7 @@ export default function TeamEventSeite() {
       {ev.global && ev.promoted_by ? (
         // Vorgeschlagenes globales Event (16.11.2026): „promoted by <Team>", verlinkt zum Team.
         <p className="mb-3 flex flex-wrap items-center gap-2 text-sm text-slate-300">
-          <span className="rounded-full bg-brand-500/15 px-2 py-0.5 text-xs font-semibold text-brand-700 dark:text-brand-300">{t("team.event.global")}</span>
+          <FedGlobalEtikett fedWeit={!!(ev as any).fed_weit} />
           <Link to={`/teams/${ev.promoted_by.slug}`} className="inline-flex items-center gap-1.5 hover:text-slate-200">
             <TeamWappen name={ev.promoted_by.name} logo={ev.promoted_by.logo_url} farbe={ev.promoted_by.farbe} size={20} />
             {t("team.event.promotedBy", { team: ev.promoted_by.name })}
@@ -393,7 +416,7 @@ export default function TeamEventSeite() {
         <p className="mb-3 inline-flex items-center gap-2 text-sm text-slate-300">
           <TeamWappen name={team.name} logo={team.logo_url} farbe={team.farbe} size={20} />
           {team.name}
-          <span className="rounded-full bg-brand-500/15 px-2 py-0.5 text-xs font-semibold text-brand-700 dark:text-brand-300">{t("team.event.global")}</span>
+          <FedGlobalEtikett fedWeit={!!(ev as any).fed_weit} />
         </p>
       ) : (
       <Link to={`/teams/${team.slug}`} className="mb-3 inline-flex items-center gap-2 text-sm text-slate-300 hover:text-slate-200">
@@ -436,7 +459,11 @@ export default function TeamEventSeite() {
           {ev.spots.length > 0 && <> · {ev.spots.map((s) => s.name ?? `#${s.id}`).join(", ")}</>}
         </p>
         {ev.beschreibung && <p className="mt-2 whitespace-pre-line text-sm font-semibold text-slate-200">{ev.beschreibung}</p>}
-        {ev.global && !globalAus && (
+        {/* Federation: federationsweit = Opt-in, der Opt-out-Satz waere falsch — dort steht der Mitmachen-Kasten */}
+        {fremd && ev.global && !(ev as any).fed_weit && (
+          <p className="mt-2 text-sm text-slate-300">{ft("teamEvent.fremdGlobal", { instanz: fremd.instanz })}</p>
+        )}
+        {!fremd && ev.global && !(ev as any).fed_weit && !globalAus && (
           <p className="mt-2 text-sm text-slate-300">
             {t("team.event.globalHinweis")}{" "}
             {/* Opt-out (Jan, 06.11.2026): Einstellungen › Privatsphaere, Karte „Globale Events". */}
@@ -467,6 +494,8 @@ export default function TeamEventSeite() {
         </div>
       )}
       {!gast && team.mein_status === "angefragt" && <p className="mb-4 text-sm text-slate-300">{t("team.join.wartet")}</p>}
+      {/* Federation: federationsweites Event — Mitmachen je Event (Opt-in) */}
+      {!gast && (ev as any).fed_weit && (ev as any).gastgeber && <FedMitmachen gastgeber={(ev as any).gastgeber} id={ev.id} />}
 
       <div className="mb-2 flex flex-wrap items-center gap-2">
         <h3 className="flex-1 text-lg font-bold text-slate-100">{t(eventStandKey(ev.status))}</h3>
@@ -587,7 +616,7 @@ export default function TeamEventSeite() {
             ))}
           {/* „Bestenliste für" (eigenes Team) wieder raus (Jan, 06.11.2026) — Top 10 + man selbst reicht. */}
           {/* Neu laden, solange sich noch etwas aendern kann (Jan, 06.11.2026). Der Server rechnet hoechstens alle 2 min neu. */}
-          {!gast && (ev.status === "laeuft" || ev.status === "auswertung") && (
+          {!gast && !fremd && (ev.status === "laeuft" || ev.status === "auswertung") && (
             <button onClick={() => { setLaedt(true); api.teamEvent(slug, id).then(setEv).catch(() => {}).finally(() => setLaedt(false)); }}
               disabled={laedt}
               className="ml-auto inline-flex items-center gap-1.5 rounded-xl border border-slate-700 px-3 py-1 text-sm text-slate-200 hover:bg-slate-800 disabled:opacity-50">
@@ -612,7 +641,7 @@ export default function TeamEventSeite() {
             {ev.status === "beendet" && <EventPodest evId={ev.id} tf={tf0} global={!!ev.global} t={t} />}
             <div className={`grid grid-cols-1 gap-3 ${ev.global || ev.mehrteam ? "sm:grid-cols-2" : ""}`}>
               <Tafel tf={tf} gast={gast} t={t} teamsZeigen={!!(ev.global || ev.mehrteam)} ohneFilter
-                melden={!gast && ev.melden ? { ...ev.melden, onMelden: (z) => setLaufMeldung({ z, kennzahl: tf.kennzahl }) } : undefined} sportZeigen={new Set(ev.tafeln.map((x) => x.sportart)).size > 1} zurueck={{ zurueck: `/teams/${team.slug}/events/${ev.id}`, zurueckText: ev.titel }} onBild={gast ? undefined : () => setBild(tf)} standText={standText} />
+                melden={!gast && ev.melden ? { ...ev.melden, onMelden: (z) => setLaufMeldung({ z, kennzahl: tf.kennzahl }) } : undefined} sportZeigen={new Set(ev.tafeln.map((x) => x.sportart)).size > 1} zurueck={{ zurueck: fremd ? `/federation/event/${fremd.instanz}/${ev.id}` : `/teams/${team.slug}/events/${ev.id}`, zurueckText: ev.titel }} onBild={gast ? undefined : () => setBild(tf)} standText={standText} />
               {(ev.global || ev.mehrteam) && <TeamWertung tf={tf} n={ev.team_wertung_n ?? 5} t={t} eigeneSlugs={meineTeams.map((x) => x.slug)} standText={standText}
                 onBild={gast ? undefined : () => setBildTeams(tf0)} />}
             </div>
@@ -623,7 +652,7 @@ export default function TeamEventSeite() {
       )}
 
       {/* Teilen-Zeile unter den Bestenlisten, ueber den Regeln (Jan, 01.11.2026). */}
-      {(team.bestenlisten_oeffentlich || ev.global) && !ev.mehrteam && <EventTeilen url={`${window.location.origin}/teams/${team.slug}/events/${ev.id}`} titel={ev.titel} t={t} />}
+      {(team.bestenlisten_oeffentlich || ev.global) && !ev.mehrteam && <EventTeilen url={fremd ? window.location.href : `${window.location.origin}/teams/${team.slug}/events/${ev.id}`} titel={ev.titel} t={t} />}
 
       {/* Event-Regeln als kleine Box statt Link auf die ganze Regelseite (Jan, 01.11.2026): nur was fuers Event gilt. */}
       <div className="mt-6 rounded-xl border border-slate-800 bg-slate-900/40 p-4">
@@ -647,7 +676,7 @@ export default function TeamEventSeite() {
       )}
 
       {dialog && (
-        <BeitrittDialog name={team.name} oeffentlich={!!team.oeffentlich} freigabeNoetig={!team.automatisch_akzeptieren}
+        <BeitrittDialog name={team.name} slug={team.slug} oeffentlich={!!team.oeffentlich} freigabeNoetig={!team.automatisch_akzeptieren}
           busy={busy} onJa={beitreten} onNein={() => setDialog(false)} />
       )}
 

@@ -60,6 +60,20 @@ def _aware(d: datetime) -> datetime:
     return d if d.tzinfo else d.replace(tzinfo=timezone.utc)
 
 
+def _admins_global(db: Session, admins: set[int]) -> set[int]:
+    """Federation (02.12.2026): bei globalen Events nur Admins mit dem Recht „Federation-Events
+    verwalten" (federation/eventrecht.py)."""
+    try:
+        from .federation import eventrecht as ER
+    except ImportError:
+        return admins
+    if not ER.aktiv():
+        return admins
+    ER.uebergang(db)
+    return {u for u in admins if u == ER.inhaber_id(db)} | {
+        u for (u,) in db.query(ER.FedEventRecht.user_id).filter(ER.FedEventRecht.user_id.in_(admins or {-1}))}
+
+
 def referee_ids(db: Session, t: models.Team, e: models.TeamEvent) -> set[int]:
     from . import teams as T
     admins = {u for (u,) in db.query(models.User.id).filter(models.User.is_admin.is_(True), models.User.blocked.isnot(True))}
@@ -72,11 +86,14 @@ def referee_ids(db: Session, t: models.Team, e: models.TeamEvent) -> set[int]:
         # Globale Events (Jan, 16.11.2026): Admins + Leitung/Moderation des offiziellen Teams (= globale Moderatoren) +
         # bei einem vorgeschlagenen Event das ausrichtende Team.
         og = T.offizielles_team_id(db)
-        return admins | leitung(og) | (leitung(t.id) if t.id != og else set())
+        return _admins_global(db, admins) | leitung(og) | (leitung(t.id) if t.id != og else set())
     return leitung(t.id) | admins
 
 
 def darf(db: Session, user: models.User, t: models.Team, e: models.TeamEvent) -> bool:
+    from . import teams as T
+    if T.ist_global(e):          # Federation (privat, 02.12.2026): Admin allein reicht bei globalen Events nicht mehr
+        return user.id in referee_ids(db, t, e)
     return bool(user.is_admin) or user.id in referee_ids(db, t, e)
 
 
@@ -85,7 +102,23 @@ def frist_bis(e: models.TeamEvent) -> datetime | None:
     return _aware(e.eingefroren_am) + FRIST_NACH_FESTSCHREIBEN if e.eingefroren_am else None
 
 
-def wirkung_erlaubt(e: models.TeamEvent) -> bool:
+def fed_endgueltig(db: Session | None, e: models.TeamEvent) -> bool:
+    """Federationsweites Event schon festgeschrieben (= endgueltig, signiert an alle Partner)? 01.12.2026 (Review A6):
+    danach aendert das Referee Board nichts mehr — die Teilnahmebedingungen sagen „endgueltig, Einsprueche gibt es nicht"."""
+    if db is None or e.eingefroren_am is None:
+        return False
+    try:  # Federation
+        from .federation.fedweit import ist_fed_weit
+        return bool(ist_fed_weit(db, e))
+    except Exception:  # noqa: BLE001 — im Zweifel gesperrt
+        log.exception("fed_endgueltig %s", e.id)
+        return True
+
+
+def wirkung_erlaubt(e: models.TeamEvent, db: Session | None = None) -> bool:
+    """Mit `db` auch: federationsweit + festgeschrieben -> nie mehr (fed_endgueltig)."""
+    if fed_endgueltig(db, e):
+        return False
     f = frist_bis(e)
     return f is None or _jetzt() <= f
 
@@ -105,14 +138,18 @@ def ist_ausgenommen(aus: frozenset | None, session_id: int, lauf_start_ms: float
 
 # ---------------------------------------------------------------------------------------- Teilnehmer melden ----
 # Jan, 16.11.2026: wer in der Wertung steht, darf Laeufe ANDERER zur Pruefung markieren — als Entwurf im Board, nur einmal je
-# Lauf (gibt es schon irgendeine Korrektur dazu, ist er gesperrt), nur bis zum Festschreiben (Ende + 4 h; die 24 h danach
+# Lauf (gibt es schon irgendeine Korrektur dazu, ist er gesperrt), nur bis zum Festschreiben (Ende + Wartezeit; die 24 h danach
 # gehoeren den Referees), hoechstens MELDUNGEN_MAX je Teilnehmer und Event.
 MELDUNGEN_MAX = 10
 
 
-def melden_offen(e: models.TeamEvent) -> bool:
+def melden_offen(e: models.TeamEvent, db: Session | None = None) -> bool:
+    """Bis zum Festschreiben: Ende + Wartezeit DIESES Events. 01.12.2026 (Rest Runde 1): federationsweite Events haben
+    eine eigene Wartezeit (grace_min, 5 min bis 7 Tage) — vorher galt hier fest Ende + 4 h. Ohne `db` (alte Aufrufer) die
+    normale Wartezeit."""
     from . import teams as T
-    return e.eingefroren_am is None and _jetzt() < _aware(e.ende) + T.EINFRIEREN_NACH
+    warte = T._einfrieren_nach(db, e) if db is not None else T.EINFRIEREN_NACH
+    return e.eingefroren_am is None and _jetzt() < _aware(e.ende) + warte
 
 
 def in_wertung(db: Session, t: models.Team, e: models.TeamEvent, uid: int) -> bool:
@@ -258,16 +295,23 @@ def werte_des_fahrers(db: Session, t: models.Team, e: models.TeamEvent, uid: int
 
 
 def neu_festschreiben(db: Session, t: models.Team, e: models.TeamEvent) -> None:
-    """Festgeschriebenes Event nach einer Korrektur neu festschreiben — Festschreib-Zeitpunkt (und damit die Frist) bleibt."""
+    """Festgeschriebenes Event nach einer Korrektur neu festschreiben — Festschreib-Zeitpunkt (und damit die Frist) bleibt.
+
+    01.12.2026 (Review A6): Zeitpunkt aus der echten Wartezeit des Events (teams._einfrieren_nach) statt fest Ende + 4 h —
+    bei einer laengeren Wartezeit lehnte event_einfrieren ab und das Event stand eingefroren OHNE ergebnis_json da.
+    Schreibt es trotzdem nicht neu (z. B. Federation wartet noch), bleibt der alte Endstand."""
     from . import teams as T
     if e.eingefroren_am is None:
         return
-    alt = e.eingefroren_am
+    alt = (e.eingefroren_am, e.ergebnis_json, e.summen_ergebnis_json)
     e.ergebnis_json = None
     e.summen_ergebnis_json = None
     e.eingefroren_am = None
-    T.event_einfrieren(db, e, jetzt=_aware(e.ende) + T.EINFRIEREN_NACH + timedelta(seconds=1))
-    e.eingefroren_am = alt
+    neu = T.event_einfrieren(db, e, jetzt=_aware(e.ende) + T._einfrieren_nach(db, e) + timedelta(seconds=1))
+    if not neu:
+        log.error("Referee: Event %s nicht neu festgeschrieben — alter Endstand bleibt", e.id)
+        e.ergebnis_json, e.summen_ergebnis_json = alt[1], alt[2]
+    e.eingefroren_am = alt[0]
 
 
 def benachrichtigen(db: Session, k: models.EventKorrektur, e: models.TeamEvent, t: models.Team) -> None:
