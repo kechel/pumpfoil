@@ -3123,8 +3123,9 @@ export default function SessionDetail() {
           const liste = selectedRun != null ? alle.filter((x) => x.lauf === selectedRun) : alle;
           if (!liste.length) return null;
           const lang = liste.length > GLIDES_KURZ && !alleCarves;
-          const gezeigt = lang
-            ? [...liste].sort((a, b) => b.last - a.last).slice(0, GLIDES_KURZ).sort((a, b) => a.ci - b.ci) : liste;
+          // Haerteste zuerst (Jan 06.12.2026: „nach maximal G an erster Stelle sortieren, nicht nach der zeitlichen Reihenfolge")
+          const sortiert = [...liste].sort((a, b) => b.last - a.last);
+          const gezeigt = lang ? sortiert.slice(0, GLIDES_KURZ) : sortiert;
           return (
             <div className="mt-2 flex flex-wrap items-center gap-1.5 px-1">
               <span className="mr-1 text-xs text-slate-400">{istSchnee ? t("sd.swTurns") : "Carves"} ({liste.length}){lang ? ` · ${t("sd.swTop")}` : ""}</span>
