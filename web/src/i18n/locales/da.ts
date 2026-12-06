@@ -404,6 +404,7 @@ const da: Record<string, string> = {
   "sd.glides": "Glid",
   "sd.glidesAll": "Vis alle {n}",
   "sd.glidesTop": "Kun de 10 længste",
+  "sd.swTop": "Kun de 10 hårdeste",
   "sd.glide": "Glid",
   "sd.showAttempts": "Startforsøg",
   "sd.showAttemptsHint": "Forsøgene, der ikke blev til en tur — stiplet på kortet.",

@@ -456,6 +456,7 @@ const cs: Record<string, string> = {
   "sd.glides": "Klouzání",
   "sd.glidesAll": "Zobrazit všech {n}",
   "sd.glidesTop": "Jen 10 nejdelších",
+  "sd.swTop": "Jen 10 nejtvrdších",
   "sd.glide": "Klouzání",
   "sd.showAttempts": "Pokusy o start",
   "sd.showAttemptsHint": "Pokusy, ze kterých nevznikla jízda — na mapě čárkovaně.",

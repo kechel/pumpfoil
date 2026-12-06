@@ -463,6 +463,7 @@ const nb: Record<string, string> = {
   "sd.glides": "Glid",
   "sd.glidesAll": "Vis alle {n}",
   "sd.glidesTop": "Bare de 10 lengste",
+  "sd.swTop": "Bare de 10 hardeste",
   "sd.glide": "Glid",
   "sd.showAttempts": "Startforsøk",
   "sd.showAttemptsHint": "Forsøkene som ikke ble en tur — stiplet på kartet.",

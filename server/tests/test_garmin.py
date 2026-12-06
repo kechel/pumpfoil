@@ -1260,3 +1260,38 @@ def test_push_unbekannte_ids_landen_nicht_in_der_warteschlange(client, monkeypat
         for i in range(50)]})
     assert r.status_code == 200
     assert geschrieben == []
+
+
+def test_handy_daneben_nimmt_nicht_die_garmin_session_der_uhr(client, garmin, monkeypatch, tmp_path):
+    """06.12.2026 (Snowboard, Uhr + Handy): die Uhr-App-Aufnahme ist schon in der Garmin-Session aufgegangen. Wird danach
+    die Handy-Aufnahme derselben Zeit fertig, bleibt die Garmin-Session, wie sie ist — sie gehoert zur Uhr."""
+    uid, _ = _konto(client)
+    from app import models, storage
+    from app.db import SessionLocal
+    monkeypatch.setattr(storage, "session_dir", lambda u: tmp_path / u)
+    monkeypatch.setattr(storage, "ensure_session_dir", lambda u: (tmp_path / u).mkdir(parents=True, exist_ok=True) or tmp_path / u)
+    start = datetime(2026, 12, 6, 7, 45, tzinfo=timezone.utc)
+    uhr_id, _ = _eigene_session(uid, start)
+    db = SessionLocal()
+    try:
+        g = models.Session(session_uuid="garmin-" + secrets.token_hex(8), user_id=uid, started_at=start,
+                           ended_at=start + timedelta(minutes=40), status="analyzed", device_model="Garmin fenix 8")
+        db.add(g); db.flush()
+        u = db.get(models.Session, uhr_id)
+        u.deleted, u.merged_into = True, g.id
+        db.commit()
+        gid_s, guuid = g.id, g.session_uuid
+    finally:
+        db.close()
+    (tmp_path / guuid).mkdir(parents=True)
+    (tmp_path / guuid / "original.fit").write_bytes(b"VON-GARMIN")
+    handy_id, _ = _eigene_session(uid, start + timedelta(seconds=40))
+    db = SessionLocal()
+    try:
+        assert garmin.nach_eigener_aufnahme(db, db.get(models.Session, handy_id)) == 0
+        g = db.get(models.Session, gid_s)
+        h = db.get(models.Session, handy_id)
+        assert not g.deleted and g.merged_into is None
+        assert not h.deleted and h.merged_into is None
+    finally:
+        db.close()

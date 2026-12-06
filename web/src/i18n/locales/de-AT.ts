@@ -408,6 +408,7 @@ const deAT: Record<string, string> = {
   "sd.glides": "Gleiten",
   "sd.glidesAll": "Alle {n} herzeigen",
   "sd.glidesTop": "Nur die 10 längsten",
+  "sd.swTop": "Nur die 10 härtesten",
   "sd.glide": "Gleitphase",
   "sd.showAttempts": "Startversuche",
   "sd.showAttemptsHint": "De Anläufe, aus denen ka Lauf wordn is — gstrichlt auf da Kartn.",

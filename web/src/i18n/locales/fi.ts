@@ -442,6 +442,7 @@ const fi: Record<string, string> = {
   "sd.glides": "Liu'ut",
   "sd.glidesAll": "Näytä kaikki {n}",
   "sd.glidesTop": "Vain 10 pisintä",
+  "sd.swTop": "Vain 10 kovinta",
   "sd.glide": "Liuku",
   "sd.showAttempts": "Lähtöyritykset",
   "sd.showAttemptsHint": "Yritykset, joista ei tullut vetoa — kartalla katkoviivalla.",

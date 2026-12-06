@@ -446,6 +446,7 @@ const id: Record<string, string> = {
   "sd.glides": "Meluncur",
   "sd.glidesAll": "Tampilkan semua {n}",
   "sd.glidesTop": "Hanya 10 terlama",
+  "sd.swTop": "Hanya 10 terkeras",
   "sd.glide": "Meluncur",
   "sd.showAttempts": "Percobaan start",
   "sd.showAttemptsHint": "Percobaan yang tidak menjadi run — putus-putus di peta.",

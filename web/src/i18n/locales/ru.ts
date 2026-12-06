@@ -446,6 +446,7 @@ const ru: Record<string, string> = {
   "sd.glides": "Глайды",
   "sd.glidesAll": "Показать все {n}",
   "sd.glidesTop": "Только 10 самых длинных",
+  "sd.swTop": "Только 10 самых жёстких",
   "sd.glide": "Глайд",
   "sd.showAttempts": "Попытки старта",
   "sd.showAttemptsHint": "Попытки, из которых не вышло прохода — на карте пунктиром.",

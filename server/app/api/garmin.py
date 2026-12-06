@@ -1071,6 +1071,16 @@ def fit_zur_eigenen_aufnahme(db: Session, user: models.User, raw: bytes, parsed:
     return eigene
 
 
+def _hat_schon_eigene(db: Session, g: models.Session, eigene: models.Session) -> bool:
+    """Steckt in der Garmin-/FIT-Session schon eine ANDERE eigene Aufnahme (merged_into, mit Geraet)? Dann ist sie deren
+    Fahrt, nicht die von `eigene`. Anlass 06.12.2026 (Snowboard, fenix + Handy): die Uhr-App-Aufnahme war in der Garmin-
+    Session aufgegangen; als danach die Handy-Aufnahme fertig wurde, nahm sie dieselbe Garmin-Session als „ihre", ging
+    darin auf, und die Regel „weniger Laeufe" drehte es um — die fenix-Session verschwand in der Handy-Aufnahme.
+    Uhr und Handy bleiben so zwei Aufnahmen; Ski/Snowboard wiegt sie danach gegeneinander (doppelaufnahme)."""
+    S = models.Session
+    return db.query(S.id).filter(S.merged_into == g.id, S.device_id.isnot(None), S.id != eigene.id).first() is not None
+
+
 def nach_eigener_aufnahme(db: Session, eigene: models.Session) -> int:
     """Andere Reihenfolge: Garmin war schneller, jetzt schliesst unsere App die Aufnahme ab. Garmin-Importe desselben
     Nutzers zur selben Zeit werden mit ihr verknuepft: ihre Originaldatei kommt (als Kopie) an unsere Session, die
@@ -1099,6 +1109,8 @@ def nach_eigener_aufnahme(db: Session, eigene: models.Session) -> int:
                     continue
             elif not koennte_unsere_sein(_push_gelesen(g)):
                 continue   # Garmin-Profil-Aufnahme einer anderen Uhr (s. koennte_unsere_sein) — bleibt eigene Session
+            if _hat_schon_eigene(db, g, eigene):
+                continue   # 06.12.2026: Garmin-Session hat ihre eigene Uhr-Aufnahme schon (Handy daneben, s. unten)
             if originale and andere_uhr(db, eigene, _produkt_der_datei(originale[0])):
                 continue   # Import einer anderen Uhr zur selben Zeit (07.11.2026) — bleibt seine eigene Session
             # Garmins Session hat die bessere Aufnahme (duenn bei uns oder hoehere Accel-Rate): sie bleibt die Fahrt,

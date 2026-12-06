@@ -463,6 +463,7 @@ const pl: Record<string, string> = {
   "sd.glides": "Ślizgi",
   "sd.glidesAll": "Pokaż wszystkie ({n})",
   "sd.glidesTop": "Tylko 10 najdłuższych",
+  "sd.swTop": "Tylko 10 najmocniejszych",
   "sd.glide": "Ślizg",
   "sd.showAttempts": "Próby startu",
   "sd.showAttemptsHint": "Próby, z których nie wyszedł przejazd — na mapie linią przerywaną.",

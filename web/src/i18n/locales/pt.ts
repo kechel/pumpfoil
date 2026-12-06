@@ -446,6 +446,7 @@ const pt: Record<string, string> = {
   "sd.glides": "Planeios",
   "sd.glidesAll": "Mostrar todas as {n}",
   "sd.glidesTop": "Só as 10 mais longas",
+  "sd.swTop": "Só as 10 mais fortes",
   "sd.glide": "Planeio",
   "sd.showAttempts": "Tentativas",
   "sd.showAttemptsHint": "As tentativas que não deram um run — a tracejado no mapa.",

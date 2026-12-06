@@ -456,6 +456,7 @@ const nl: Record<string, string> = {
   "sd.glides": "Glides",
   "sd.glidesAll": "Alle {n} tonen",
   "sd.glidesTop": "Alleen de 10 langste",
+  "sd.swTop": "Alleen de 10 hardste",
   "sd.glide": "Glide",
   "sd.showAttempts": "Startpogingen",
   "sd.showAttemptsHint": "De pogingen die geen run werden — gestippeld op de kaart.",

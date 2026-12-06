@@ -404,6 +404,7 @@ const hu: Record<string, string> = {
   "sd.glides": "Siklások",
   "sd.glidesAll": "Mind a(z) {n} mutatása",
   "sd.glidesTop": "Csak a 10 leghosszabb",
+  "sd.swTop": "Csak a 10 legkeményebb",
   "sd.glide": "Siklás",
   "sd.showAttempts": "Indulási próbálkozások",
   "sd.showAttemptsHint": "A próbálkozások, amelyekből nem lett futam — szaggatottan a térképen.",

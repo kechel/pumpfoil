@@ -419,6 +419,7 @@ const de: Record<string, string> = {
   "sd.glides": "Gleiten",
   "sd.glidesAll": "Alle {n} anzeigen",
   "sd.glidesTop": "Nur die 10 längsten",
+  "sd.swTop": "Nur die 10 härtesten",
   "sd.glide": "Gleitphase",
   "sd.showAttempts": "Startversuche",
   "sd.showAttemptsHint": "Die Anläufe, aus denen kein Lauf wurde — gestrichelt auf der Karte.",

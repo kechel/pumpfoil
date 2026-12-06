@@ -404,6 +404,7 @@ const hr: Record<string, string> = {
   "sd.glides": "Klizanja",
   "sd.glidesAll": "Prikaži svih {n}",
   "sd.glidesTop": "Samo 10 najduljih",
+  "sd.swTop": "Samo 10 najjačih",
   "sd.glide": "Klizanje",
   "sd.showAttempts": "Pokušaji starta",
   "sd.showAttemptsHint": "Pokušaji koji nisu postali vožnja — isprekidano na karti.",

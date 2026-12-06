@@ -411,6 +411,7 @@ const es: Record<string, string> = {
   "sd.glides": "Planeos",
   "sd.glidesAll": "Mostrar las {n}",
   "sd.glidesTop": "Solo las 10 más largas",
+  "sd.swTop": "Solo los 10 más duros",
   "sd.glide": "Planeo",
   "sd.showAttempts": "Intentos",
   "sd.showAttemptsHint": "Los intentos que no llegaron a ser un run — a trazos en el mapa.",

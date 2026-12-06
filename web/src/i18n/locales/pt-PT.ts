@@ -456,6 +456,7 @@ const ptPT: Record<string, string> = {
   "sd.glides": "Planeios",
   "sd.glidesAll": "Mostrar todas as {n}",
   "sd.glidesTop": "Apenas as 10 mais longas",
+  "sd.swTop": "Apenas as 10 mais fortes",
   "sd.glide": "Planeio",
   "sd.showAttempts": "Tentativas",
   "sd.showAttemptsHint": "As tentativas que não deram um run — a tracejado no mapa.",

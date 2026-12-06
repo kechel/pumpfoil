@@ -1111,6 +1111,10 @@ export default function SessionDetail() {
     api.sessionCarves(Number(id)).then(setCarveData).catch(() => setCarveData(null));
   }, [id]);
   const hasTurns = !!carveData && carveData.carves.length > 0;
+  // Ski/Snowboard (06.12.2026): ein Schwung aus der Liste unter der Karte gewaehlt -> Band unter seinem Bogen + Zoom
+  const [carveSel, setCarveSel] = useState<number | null>(null);
+  const [alleCarves, setAlleCarves] = useState(false);
+  useEffect(() => { setCarveSel(null); setAlleCarves(false); }, [id]);
   // Skalen-Maximum für die Carve-Farbe: 0,6 g (realistische Kappe), aber höher, falls ein Lauf
   // härter carvt — dann läuft die Farbe oberhalb 0,6 g weiter (rot→magenta→weiß) bis zu diesem Max.
   const carveGMax = useMemo(() => {
@@ -1788,6 +1792,11 @@ export default function SessionDetail() {
         .setContent(sprintHL!.kz === "sprint_60s" ? "60 s" : `${sprintHL!.kz.replace("sprint_", "").replace("m", "")} m`)
         .addTo(lg);
     }
+    // Gewaehlter Schwung (Ski/Snowboard, Liste unter der Karte, 06.12.2026): breites Lila-Band UNTER seinem Bogen.
+    if (carveSel != null && carveData?.arcs?.[carveSel]?.length) {
+      L.polyline(carveData.arcs[carveSel].map((p) => [p[0], p[1]] as L.LatLngExpression),
+        { color: "#d946ef", weight: 15, opacity: 0.6, interactive: false, lineCap: "round" }).addTo(lg);
+    }
     // Carves als feine 25-Hz-Bögen (Catmull-Rom-geglättet) über dem grauen Basis-Track.
     // Jedes Teilstück nach seiner Kurvenlage-g eingefärbt -> Verlauf feiner als GPS-Punkt.
     if (colorMode === "turns" && carveData?.arcs) {
@@ -1905,7 +1914,13 @@ export default function SessionDetail() {
       map.fitBounds(L.latLngBounds(coords.slice(seg.i_start, seg.i_end + 1)), { padding: [40, 40] });
     }
     lastFitRun.current = selectedRun;
-  }, [session, colorMode, selectedRun, hrRange, pumpRange, speedMin, speedMax, win, showPumps, showAttempts, showGlides, attemptSegs, fullscreen, optimalKmh, playMode, autoScaleOn, carveData, zeigeGanz, pumpzahlen, gleitenMoeglich, manoever, wellePumpen, welleOzean, wellenFenster, showWellen, showKurven, showManoever, paddel, sprintHL, indexZuSessionMs, sprintEbene, sprintEbeneDaten]);
+  }, [session, colorMode, selectedRun, hrRange, pumpRange, speedMin, speedMax, win, showPumps, showAttempts, showGlides, attemptSegs, fullscreen, optimalKmh, playMode, autoScaleOn, carveData, zeigeGanz, pumpzahlen, gleitenMoeglich, manoever, wellePumpen, welleOzean, wellenFenster, showWellen, showKurven, showManoever, paddel, sprintHL, indexZuSessionMs, sprintEbene, sprintEbeneDaten, carveSel]);
+  // Gewaehlten Schwung ins Bild holen (eigener Effekt: der Karten-Effekt oben zoomt nur bei Laufwechsel).
+  useEffect(() => {
+    const arc = carveSel != null ? carveData?.arcs?.[carveSel] : null;
+    if (!arc?.length || !mapObj.current) return;
+    mapObj.current.fitBounds(L.latLngBounds(arc.map((p) => [p[0], p[1]] as L.LatLngTuple)), { padding: [60, 60], maxZoom: 19 });
+  }, [carveSel, carveData]);
 
   // Play-Animation: zeichnet die Timeline progressiv (wie beim Fahren). Beim (Wieder-)
   // Eintritt komplett bis zum aktuellen Kopf neu zeichnen (mit aktuellen Farben), dann —
@@ -3088,6 +3103,48 @@ export default function SessionDetail() {
               {liste.length > GLIDES_KURZ && (
                 <button onClick={() => setAlleGlides(!alleGlides)} className="px-1 text-xs text-slate-400 underline hover:text-slate-200">
                   {alleGlides ? t("sd.glidesTop") : t("sd.glidesAll", { n: String(liste.length) })}
+                </button>
+              )}
+            </div>
+          );
+        })()}
+
+        {/* 2c. Ski/Snowboard: Schwuenge als Liste (Jan 06.12.2026: „so eine Liste der Carves mit der Gradzahl und der
+            Max-G-Zahl … zum Draufklicken und dann anzeigen … lila hinterlegt"). Wie die Gleitphasen-Liste: Lauf, Seite,
+            Winkel, hoechste Last inkl. Grund-g; ein Tipp schaltet die Schwung-Faerbung ein, waehlt den Lauf, legt ein
+            Lila-Band unter den Bogen und zoomt hin; nochmal tippen hebt die Auswahl auf. Viele: erst die haertesten. */}
+        {!fullscreen && istSchnee && hasTurns && (() => {
+          const laufVon = (i0: number) => segs.findIndex((g: any) => g.i_start <= i0 && i0 <= g.i_end);
+          const alle = carveData!.carves.map((c, ci) => ({
+            ci, lauf: laufVon(c.i0), rot: Math.abs(c.rot), dir: c.dir,
+            last: (c as { acc_max?: number }).acc_max ?? (c as { last_g_max?: number }).last_g_max ?? Math.sqrt(1 + c.peak_g * c.peak_g),
+          }));
+          const liste = selectedRun != null ? alle.filter((x) => x.lauf === selectedRun) : alle;
+          if (!liste.length) return null;
+          const lang = liste.length > GLIDES_KURZ && !alleCarves;
+          const gezeigt = lang
+            ? [...liste].sort((a, b) => b.last - a.last).slice(0, GLIDES_KURZ).sort((a, b) => a.ci - b.ci) : liste;
+          return (
+            <div className="mt-2 flex flex-wrap items-center gap-1.5 px-1">
+              <span className="mr-1 text-xs text-slate-400">{t("sd.swTurns")} ({liste.length}){lang ? ` · ${t("sd.swTop")}` : ""}</span>
+              {gezeigt.map((x) => {
+                const an = carveSel === x.ci;
+                return (
+                  <button key={x.ci}
+                    onClick={() => {
+                      if (an) { setCarveSel(null); return; }
+                      setCarveSel(x.ci); setColorMode("turns");
+                      if (x.lauf >= 0 && selectedRun !== x.lauf) setSelectedRun(x.lauf);
+                    }}
+                    className={`rounded-lg px-2.5 py-1 text-xs tabular-nums ${an ? "bg-fuchsia-500 font-semibold text-slate-950" : "bg-slate-800 text-slate-200 hover:bg-slate-700"}`}>
+                    {x.lauf >= 0 && <>#{x.lauf + 1} · </>}{x.dir === "L" ? "↺" : "↻"} {Math.round(x.rot)}°
+                    <span className="font-semibold"> · {x.last.toFixed(2)} g</span>
+                  </button>
+                );
+              })}
+              {liste.length > GLIDES_KURZ && (
+                <button onClick={() => setAlleCarves(!alleCarves)} className="px-1 text-xs text-slate-400 underline hover:text-slate-200">
+                  {alleCarves ? t("sd.swTop") : t("sd.glidesAll", { n: String(liste.length) })}
                 </button>
               )}
             </div>

@@ -412,6 +412,7 @@ const gsw: Record<string, string> = {
   "sd.glides": "Glite",
   "sd.glidesAll": "Alli {n} aazeige",
   "sd.glidesTop": "Nume di 10 längschte",
+  "sd.swTop": "Nume di 10 häärteschte",
   "sd.glide": "Glitphase",
   "sd.showAttempts": "Startversuech",
   "sd.showAttemptsHint": "D Aaläuf, wo kein Lauf drus worde isch — gstricheled uf de Charte.",
