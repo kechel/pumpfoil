@@ -1608,12 +1608,14 @@ private fun ColorLegend(mode: ColorMode, hrRange: Pair<Int, Int>, pumpRange: Pai
 private fun CarveLegend(counts: CarveCounts?, gMax: Double, schnee: CarveData? = null) {
     val c = counts ?: CarveCounts()
     val ramp = remember(gMax) { (0..12).map { carveColor(0.1 + (gMax - 0.1) * it / 12.0, gMax) } }
-    val maxLabel = if (gMax <= 0.6) "0,6" else String.format(java.util.Locale.US, "%.1f", gMax).replace(".", ",")
+    // Last inkl. Grund-g (Jan 06.12.2026): Farbe nach Quer-g, Zahlen als sqrt(1 + g^2)
+    fun lastText(g: Double) = String.format(java.util.Locale.US, "%.2f", kotlin.math.sqrt(1.0 + g * g)).replace(".", ",")
+    val maxLabel = lastText(if (gMax <= 0.6) 0.6 else gMax)
     Column(Modifier.fillMaxWidth().padding(top = 2.dp)) {
         Box(Modifier.fillMaxWidth().height(10.dp).clip(RoundedCornerShape(5.dp))
             .background(androidx.compose.ui.graphics.Brush.horizontalGradient(ramp)))
         Row(Modifier.fillMaxWidth().padding(top = 2.dp), horizontalArrangement = Arrangement.SpaceBetween) {
-            Text("0,1 g", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text("${lastText(0.1)} g", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Text("$maxLabel g", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         // Ski/Snowboard (Web 05.12.2026): Grad-Buckets sagen bei Schwuengen (40–120°) nichts — Schwuenge je Seite und die

@@ -3003,7 +3003,8 @@ export default function SessionDetail() {
                   const mp = Math.round((((0.6 + carveGMax) / 2 - 0.1) / span) * 100);
                   return `linear-gradient(90deg,#22c55e 0%,#eab308 ${y}%,#dc2626 ${r}%,#d946ef ${mp}%,#ffffff 100%)`;
                 })() }} />
-                {t("sd.carveScaleLat", { range: `0,1–${carveGMax <= 0.6 ? "0,6" : carveGMax.toFixed(1).replace(".", ",")}` })}
+                {/* Last inkl. Grund-g (Jan 06.12.2026): Farbe weiter nach Quer-g, die Zahlen als √(1+g²) */}
+                {`${[0.1, carveGMax <= 0.6 ? 0.6 : carveGMax].map((g) => Math.sqrt(1 + g * g).toFixed(2).replace(".", ",")).join("–")} g ${t("sd.roLoad")}`}
               </span>
               {istSchnee ? (() => {
                 // Ski/Snowboard: Grad-Buckets sagen bei Schwuengen (40–120°) nichts — Schwuenge je Seite + hoechste Last

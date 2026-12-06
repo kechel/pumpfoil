@@ -21,6 +21,7 @@ export interface ClipPunkt {
 export interface ClipSprint { kz: string; a: number; b: number; wert: number; meter: number | null; sekunden: number | null }
 export interface ClipCarve {
   a: number; b: number; rot: number; dir: "L" | "R"; g: number;
+  last: number;                   // Last inkl. Grund-g (Jan 06.12.2026: „mindestens 1, irgendwas“), Anzeige
   arc: [number, number, number][];   // feiner 25-Hz-Bogen aus /carves, projiziert: [x, y, g] — wie in der Karte
 }
 
@@ -193,7 +194,8 @@ export function baueClip(session: any, trackZeiten: number[] | null, carves: Car
     const arc = (carves?.arcs?.[ci] ?? []).map(([la, lo, g]) => [(lo - lon0) * kx, (la - lat0) * ky, g] as [number, number, number]);
     for (const p of arc) gMax = Math.max(gMax, p[2]);
     gMax = Math.max(gMax, c.peak_g);
-    cv.push({ a, b, rot: c.rot, dir: c.dir, g: c.peak_g, arc });
+    const x = c as { acc_max?: number; last_g_max?: number };
+    cv.push({ a, b, rot: c.rot, dir: c.dir, g: c.peak_g, last: x.acc_max ?? x.last_g_max ?? Math.sqrt(1 + c.peak_g * c.peak_g), arc });
   });
   cv.sort((a, b) => a.a - b.a);
 

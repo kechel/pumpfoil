@@ -1774,15 +1774,20 @@ struct SessionDetailView: View {
 
     // Carve-Legende: Kurvenlage-Verlauf (grün→rot, oberhalb 0,6 g magenta→weiß bis Lauf-Max) +
     // Carve-Zähler nach Drehung (fett wenn >0). Nur Anzeige, NICHT Rekorde/Stats.
+    /// Quer-g -> Last inkl. Grund-g als Text „1,08" (06.12.2026).
+    private func lastText(_ g: Double) -> String {
+        String(format: "%.2f", (1.0 + g * g).squareRoot()).replacingOccurrences(of: ".", with: ",")
+    }
     private func carveLegend(counts: CarveCounts?, gMax: Double) -> some View {
         let c = counts ?? CarveCounts()
         let step = max((gMax - 0.1) / 8.0, 0.02)
         let stops: [Color] = stride(from: 0.1, through: gMax, by: step).map { Color(uiColor: carveColor($0, gMax)) }
-        let maxLabel = gMax <= 0.6 ? "0,6" : String(format: "%.1f", gMax).replacingOccurrences(of: ".", with: ",")
+        // Last inkl. Grund-g (Jan 06.12.2026): Farbe nach Quer-g, Zahlen als sqrt(1 + g^2)
+        let maxLabel = lastText(gMax <= 0.6 ? 0.6 : gMax)
         return VStack(alignment: .leading, spacing: 4) {
             LinearGradient(colors: stops.count >= 2 ? stops : [.green, .red], startPoint: .leading, endPoint: .trailing)
                 .frame(height: 10).clipShape(Capsule())
-            HStack { Text("0,1 g"); Spacer(); Text("\(maxLabel) g") }.font(.caption2).foregroundStyle(.secondary)
+            HStack { Text(lastText(0.1) + " g"); Spacer(); Text("\(maxLabel) g") }.font(.caption2).foregroundStyle(.secondary)
             HStack(spacing: 12) { carveCount("90–180°", c.s); carveCount("180–360°", c.m); carveCount(">360°", c.l) }
         }
     }
@@ -1796,14 +1801,14 @@ struct SessionDetailView: View {
         let gTop: Double = (1.0 + gQuer * gQuer).squareRoot()
         let step: Double = max((gMax - 0.1) / 8.0, 0.02)
         let stops: [Color] = stride(from: 0.1, through: gMax, by: step).map { Color(uiColor: carveColor($0, gMax)) }
-        let maxLabel: String = gMax <= 0.6 ? "0,6" : String(format: "%.1f", gMax).replacingOccurrences(of: ".", with: ",")
+        let maxLabel: String = lastText(gMax <= 0.6 ? 0.6 : gMax)
         let links: String = Loc.t("schnee.links", lang).replacingOccurrences(of: "{n}", with: String(nl))
         let rechts: String = Loc.t("schnee.rechts", lang).replacingOccurrences(of: "{n}", with: String(nr))
         let gText: String = Loc.t("schnee.lastMax", lang) + ": " + String(format: "%.2f g", gTop)
         return VStack(alignment: .leading, spacing: 4) {
             LinearGradient(colors: stops.count >= 2 ? stops : [.green, .red], startPoint: .leading, endPoint: .trailing)
                 .frame(height: 10).clipShape(Capsule())
-            HStack { Text("0,1 g"); Spacer(); Text(maxLabel + " g") }.font(.caption2).foregroundStyle(.secondary)
+            HStack { Text(lastText(0.1) + " g"); Spacer(); Text(maxLabel + " g") }.font(.caption2).foregroundStyle(.secondary)
             HStack(spacing: 12) {
                 schwungZahl(links, nl > 0)
                 schwungZahl(rechts, nr > 0)

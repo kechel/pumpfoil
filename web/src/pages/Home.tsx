@@ -177,7 +177,7 @@ export const REC_ITEMS: { key: keyof RecordSet; labelKey: string; fmt: (v: numbe
   { key: "wave_top_speed", labelKey: "rec.waveTopSpeed", fmt: (v) => `${v.toFixed(1)} km/h` },
   { key: "waves_in_row", labelKey: "rec.wavesInRow", fmt: (v) => `${Math.round(v)}` },
   // Ski/Snowboard alpin (02.12.2026, server/app/analysis/schwung.py): haertester Carve in g, meiste Schwuenge je Fahrt
-  { key: "carve_g_max", labelKey: "rec.carveGMax", fmt: (v) => `${v.toFixed(2)} g` },
+  { key: "carve_g_max", labelKey: "rec.carveGMax", fmt: (v) => `${Math.sqrt(1 + v * v).toFixed(2)} g` },   // Last inkl. Grund-g (06.12.2026)
   { key: "turns_ride_max", labelKey: "rec.turnsRideMax", fmt: (v) => `${Math.round(v)}` },
   // Fliegende Sprints (Jan, 17.11.2026, Wunsch aus der Community) — nur Pumpfoil/Foil Scoot (SPORT_REC); Anzeige wie in
   // der Event-Wertung: 100 m = Zeit + Tempo, Minute = Tempo + Strecke.

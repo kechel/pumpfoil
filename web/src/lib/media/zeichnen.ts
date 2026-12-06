@@ -520,9 +520,10 @@ function carveBlock(ctx: CanvasRenderingContext2D, clip: Clip, cfg: MediaCfg, z:
   const grad = jetzt ? Math.round(jetzt.rot * Math.min(Math.max((z.ts - jetzt.a) / Math.max(jetzt.b - jetzt.a, 1), 0), 1)) : 0;
   const pfeil = jetzt ? (jetzt.dir === "L" ? "↺" : "↻") : "";
   const wert = jetzt ? `${pfeil} ${grad}°` : `${fertig}`;
-  const label = jetzt ? `${jetzt.g.toFixed(1)} g` : tx.carves;
+  // Last inkl. Grund-g statt Quer-g (Jan 06.12.2026: „0,4 g … es muss ja mindestens 1, irgendwas sein“)
+  const label = jetzt ? `${(jetzt.last ?? Math.sqrt(1 + jetzt.g * jetzt.g)).toFixed(2)} g` : tx.carves;
   ctx.font = `800 ${fg}px ${FONT}`; const ww = tabBreite(ctx, wert);
-  const lbl = jetzt ? label : label.toUpperCase();   // „0.4 g" bleibt klein (g ist die Einheit)
+  const lbl = jetzt ? label : label.toUpperCase();   // „1.08 g" bleibt klein (g ist die Einheit)
   ctx.font = `600 ${fl}px ${FONT}`; const wl = ctx.measureText(lbl).width;
   const w = Math.max(ww, wl), h = fg + fl * 1.4;
   const voll = jetzt && grad >= 360;
