@@ -1382,6 +1382,10 @@ def block_user(body: BlockIn, user: models.User = Depends(current_user),
                db: Session = Depends(get_db)) -> dict:
     if body.user_id == user.id:
         raise HTTPException(status.HTTP_400_BAD_REQUEST, "Nicht sich selbst blockieren")
+    # Admins sind nicht blockierbar (06.12.2026, app/blocks.py) — sonst entzoege sich ein Nutzer der Moderation
+    ziel = db.get(models.User, body.user_id)
+    if ziel is not None and ziel.is_admin:
+        raise HTTPException(status.HTTP_403_FORBIDDEN, "Admins können nicht blockiert werden")
     if not db.query(models.UserBlock.id).filter_by(blocker_id=user.id, blocked_id=body.user_id).first():
         db.add(models.UserBlock(blocker_id=user.id, blocked_id=body.user_id))
         db.commit()

@@ -141,12 +141,35 @@ def test_feed_und_session_detail(client):
     assert client.get(f"/api/sessions/{sid_b}", headers=ka).status_code == 200
 
 
-def test_admin_sieht_weiter_alles(client):
+def test_sperre_gilt_auch_fuer_admins(client):
+    """06.12.2026 (Jan: „admin-ausnahmen machen wir glaube nicht"): blockiert ein Admin jemanden, sieht auch er ihn in den
+    normalen Ansichten nicht mehr."""
     (adm, kadm), (b, kb) = _konto(client, "adm", admin=True), _konto(client, "b")
     sid_b = _session(b)
     t = f"b fuer admin {secrets.token_hex(3)}"
     _post(client, kb, f"session:{sid_b}", t)
     _sperren(client, kadm, b)
+    assert t not in _texte(client, kadm, f"session:{sid_b}")
+    assert client.get(f"/api/sessions/{sid_b}", headers=kadm).status_code == 404
+    assert sid_b not in _feed_ids(client, kadm)
+
+
+def test_admins_sind_nicht_blockierbar(client):
+    """06.12.2026: Admins lassen sich nicht blockieren (sonst entzoege sich ein Nutzer der Moderation); eine alte Sperre
+    gegen einen Admin zaehlt nicht — der Admin sieht weiter alles von diesem Nutzer."""
+    from app import models
+    from app.db import SessionLocal
+    (adm, kadm), (b, kb) = _konto(client, "adm2", admin=True), _konto(client, "b2")
+    r = client.post("/api/chat/block", headers=kb, json={"user_id": adm})
+    assert r.status_code == 403
+    db = SessionLocal()
+    try:
+        db.add(models.UserBlock(blocker_id=b, blocked_id=adm))      # Altbestand
+        db.commit()
+    finally:
+        db.close()
+    sid_b = _session(b)
+    t = f"b trotz sperre {secrets.token_hex(3)}"
+    _post(client, kb, f"session:{sid_b}", t)
     assert t in _texte(client, kadm, f"session:{sid_b}")
     assert client.get(f"/api/sessions/{sid_b}", headers=kadm).status_code == 200
-    assert sid_b in _feed_ids(client, kadm)

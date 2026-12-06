@@ -5,9 +5,11 @@ Uebertragung). Jetzt sieht ein Betrachter von jemandem, mit dem eine Sperre best
 ueberall sonst („Sperren in beide Richtungen") —, gar nichts mehr: keine Chat-Nachrichten (alle Raeume, auch alte),
 keine Likes in den Zahlen, keine Sessions in Feeds/Listen, die Session selbst nicht (404).
 
-Bewusst NICHT gefiltert: Bestenlisten, Rekorde, Ranglisten, Event-Wertungen (faire Wertung fuer alle) und alle
-Admin-Ansichten. Admins sehen auch in den normalen Ansichten alles (`ids_fuer` liefert fuer sie nichts) — sie
-moderieren.
+Bewusst NICHT gefiltert: Bestenlisten, Rekorde, Ranglisten, Event-Wertungen (faire Wertung fuer alle) und die
+Admin-Bereiche (/api/admin/…, eigene Abfragen ohne diesen Helfer). In den NORMALEN Ansichten gilt die Sperre auch fuer
+Admins (Jan 06.12.2026: „admin-ausnahmen machen wir glaube nicht"). Dafuer sind Admins NICHT blockierbar (Jan: „wer kann
+denn mich dann sperren? auch andere admins? dann vielleicht doch admins unblockierbar machen") — sonst koennte ein Nutzer
+sich durch eine Sperre der Moderation entziehen. /api/chat/block lehnt Admins ab; alte Sperren gegen Admins zaehlen nicht.
 
 Partner-Knoten-Fahrer sind lokal Gast-/Schattenkonten; der Filter per Nutzer-ID deckt sie mit ab.
 """
@@ -21,12 +23,10 @@ from . import models
 
 def ids_fuer(db: Session, viewer: models.User | int | None) -> set[int]:
     """Alle Nutzer-IDs, mit denen fuer `viewer` eine Sperre besteht (er hat sie blockiert ODER sie ihn).
-    Eine kleine Abfrage ueber zwei indizierte Spalten. Admins (als User uebergeben): leere Menge."""
+    Eine kleine Abfrage ueber zwei indizierte Spalten. Gilt fuer alle, auch Admins (06.12.2026)."""
     if viewer is None:
         return set()
     if isinstance(viewer, models.User):
-        if viewer.is_admin:
-            return set()
         vid = viewer.id
     else:
         vid = int(viewer)
@@ -35,6 +35,13 @@ def ids_fuer(db: Session, viewer: models.User | int | None) -> set[int]:
     for a, b in db.query(B.blocker_id, B.blocked_id).filter(or_(B.blocker_id == vid, B.blocked_id == vid)).all():
         out.add(b if a == vid else a)
     out.discard(vid)
+    if out:     # Sperren gegen Admins zaehlen nicht (Admins sind nicht blockierbar, s. oben)
+        out -= {i for (i,) in db.query(models.User.id).filter(models.User.id.in_(out), models.User.is_admin.is_(True))}
+    if out and db.query(models.User.is_admin).filter_by(id=vid).scalar():
+        # ... und wer einen Admin „blockiert" hat (Altbestand), wird fuer den Admin dadurch nicht unsichtbar;
+        # die eigenen Sperren des Admins gelten weiter
+        out -= {a for (a,) in db.query(B.blocker_id).filter(B.blocked_id == vid, B.blocker_id.in_(out))}
+        out |= {b for (b,) in db.query(B.blocked_id).filter(B.blocker_id == vid)} - {vid}
     return out
 
 

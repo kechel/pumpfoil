@@ -920,7 +920,15 @@ def _readable(db, session_id, viewer: models.User | None = None) -> models.Sessi
     s = db.get(models.Session, session_id)
     if s is None or s.deleted:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Session not found")
-    if viewer is not None and (viewer.id == s.user_id or viewer.is_admin):
+    if viewer is not None and viewer.id == s.user_id:
+        return s
+    # Eigene Sperre gilt auch fuer Admins (06.12.2026, „admin-ausnahmen machen wir glaube nicht"); Admins selbst sind
+    # nicht blockierbar (blocks.ids_fuer), Moderation bleibt also moeglich.
+    if viewer is not None:
+        from .. import blocks
+        if s.user_id in blocks.ids_fuer(db, viewer):
+            raise HTTPException(status.HTTP_404_NOT_FOUND, "Session not found")
+    if viewer is not None and viewer.is_admin:
         return s
     besitzer = s.user
     if s.flagged or (besitzer is not None and (besitzer.blocked or besitzer.hidden)):
@@ -3081,6 +3089,10 @@ def get_session(
     if user.is_admin:
         s = db.get(models.Session, session_id)
         if s is None:
+            raise HTTPException(status.HTTP_404_NOT_FOUND, "Session not found")
+        # eigene Sperre gilt auch fuer Admins (06.12.2026, app/blocks.py)
+        from .. import blocks as _blocks
+        if s.user_id != user.id and s.user_id in _blocks.ids_fuer(db, user):
             raise HTTPException(status.HTTP_404_NOT_FOUND, "Session not found")
     else:
         s = _readable(db, session_id, user)
