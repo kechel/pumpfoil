@@ -35,6 +35,7 @@ struct ProfilKopfSection: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(session.profile?.display_name ?? "—").font(.headline)
                     emailLine
+                    removeAvatarButton
                 }
                 Spacer()
                 Button {
@@ -51,6 +52,15 @@ struct ProfilKopfSection: View {
     @ViewBuilder private var emailLine: some View {
         if let email = session.profile?.email {
             Text(email).font(.subheadline).foregroundStyle(.secondary)
+        }
+    }
+
+    /// Bild entfernen wie im Web (Settings.tsx): nur wenn eins gesetzt ist; danach Platzhalter.
+    @ViewBuilder private var removeAvatarButton: some View {
+        if session.profile?.avatar_url != nil {
+            Button(Loc.t("profile.removeImg", lang)) { removeAvatar() }
+                .buttonStyle(.borderless)
+                .font(.subheadline)
         }
     }
 
@@ -79,6 +89,10 @@ struct ProfilKopfSection: View {
                 session.profile = try? await Api.getProfile()
             }
         }
+    }
+
+    private func removeAvatar() {
+        Task { if let p = try? await Api.deleteAvatar() { session.profile = p } }
     }
 
     @ViewBuilder private var avatar: some View {

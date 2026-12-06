@@ -20,6 +20,7 @@ import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.intOrNull
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -355,6 +356,12 @@ fun ProfileScreen(onLogout: () -> Unit, onFoilCalc: () -> Unit = {}, onFoilStats
                         Text(profile?.displayName ?: "—", style = MaterialTheme.typography.titleLarge)
                         profile?.email?.let {
                             Text(it, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                        // Bild entfernen wie im Web (Settings.tsx): nur wenn eins gesetzt ist; danach Platzhalter.
+                        if (avatar != null) {
+                            TextButton(onClick = {
+                                scope.launch { try { profile = Api.deleteAvatar() } catch (_: Exception) {} }
+                            }, contentPadding = PaddingValues(0.dp)) { Text(I18n.t("profile.removeImg")) }
                         }
                     }
                     IconButton(onClick = { draftName = profile?.displayName ?: ""; editing = true }) {

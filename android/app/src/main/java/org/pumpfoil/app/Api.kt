@@ -554,6 +554,11 @@ object Api {
             }
         }
 
+    // Profilbild entfernen (DELETE, wiederholbar) -> Profil wie nach dem Hochladen, avatar_url = null.
+    suspend fun deleteAvatar(): Profile = withContext(Dispatchers.IO) {
+        json.decodeFromString(Profile.serializer(), http("DELETE", "/api/auth/me/avatar", null, auth = true))
+    }
+
     // sport: der Endpunkt filtert per Default auf "pumpfoil". "all" hebt AUSSCHLIESSLICH die
     // Sport-Bedingung auf (alle anderen Filter bleiben) — das braucht die Liste „was ist neu",
     // damit dort auch eFoil/Wake/… auftauchen. Sportgetrennte Ansichten (Community-Seite,

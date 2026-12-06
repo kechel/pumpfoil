@@ -443,6 +443,11 @@ enum Api {
         guard (200..<300).contains(code) else { throw ApiError.http(code, String(data: respData, encoding: .utf8) ?? "") }
     }
 
+    /// Profilbild entfernen (DELETE, wiederholbar) -> Profil wie nach dem Hochladen, avatar_url = nil.
+    static func deleteAvatar() async throws -> Profile {
+        try await request("/api/auth/me/avatar", method: "DELETE", body: nil, auth: true)
+    }
+
     /// Ergebnis eines Datei-Imports: entweder eine angelegte Session (`sessionId`) oder ein
     /// Grund, warum die Datei uebersprungen wurde (`skipped` + `detail` im Klartext vom Server).
     struct FitUpload: Decodable {
