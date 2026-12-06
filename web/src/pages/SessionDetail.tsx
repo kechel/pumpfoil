@@ -1792,7 +1792,7 @@ export default function SessionDetail() {
         .setContent(sprintHL!.kz === "sprint_60s" ? "60 s" : `${sprintHL!.kz.replace("sprint_", "").replace("m", "")} m`)
         .addTo(lg);
     }
-    // Gewaehlter Schwung (Ski/Snowboard, Liste unter der Karte, 06.12.2026): breites Lila-Band UNTER seinem Bogen.
+    // Gewaehlter Carve/Schwung (Liste unter der Karte, 06.12.2026): breites Lila-Band UNTER seinem Bogen.
     if (carveSel != null && carveData?.arcs?.[carveSel]?.length) {
       L.polyline(carveData.arcs[carveSel].map((p) => [p[0], p[1]] as L.LatLngExpression),
         { color: "#d946ef", weight: 15, opacity: 0.6, interactive: false, lineCap: "round" }).addTo(lg);
@@ -3109,11 +3109,12 @@ export default function SessionDetail() {
           );
         })()}
 
-        {/* 2c. Ski/Snowboard: Schwuenge als Liste (Jan 06.12.2026: „so eine Liste der Carves mit der Gradzahl und der
-            Max-G-Zahl … zum Draufklicken und dann anzeigen … lila hinterlegt"). Wie die Gleitphasen-Liste: Lauf, Seite,
+        {/* 2c. Carves/Schwuenge als Liste (Jan 06.12.2026: „so eine Liste der Carves mit der Gradzahl und der
+            Max-G-Zahl … zum Draufklicken und dann anzeigen … lila hinterlegt"; seit 06.12. auch Pumpfoil-Carves, Jan: „ja bitte").
+            Wie die Gleitphasen-Liste: Lauf, Seite,
             Winkel, hoechste Last inkl. Grund-g; ein Tipp schaltet die Schwung-Faerbung ein, waehlt den Lauf, legt ein
             Lila-Band unter den Bogen und zoomt hin; nochmal tippen hebt die Auswahl auf. Viele: erst die haertesten. */}
-        {!fullscreen && istSchnee && hasTurns && (() => {
+        {!fullscreen && hasTurns && (() => {
           const laufVon = (i0: number) => segs.findIndex((g: any) => g.i_start <= i0 && i0 <= g.i_end);
           const alle = carveData!.carves.map((c, ci) => ({
             ci, lauf: laufVon(c.i0), rot: Math.abs(c.rot), dir: c.dir,
@@ -3126,7 +3127,7 @@ export default function SessionDetail() {
             ? [...liste].sort((a, b) => b.last - a.last).slice(0, GLIDES_KURZ).sort((a, b) => a.ci - b.ci) : liste;
           return (
             <div className="mt-2 flex flex-wrap items-center gap-1.5 px-1">
-              <span className="mr-1 text-xs text-slate-400">{t("sd.swTurns")} ({liste.length}){lang ? ` · ${t("sd.swTop")}` : ""}</span>
+              <span className="mr-1 text-xs text-slate-400">{istSchnee ? t("sd.swTurns") : "Carves"} ({liste.length}){lang ? ` · ${t("sd.swTop")}` : ""}</span>
               {gezeigt.map((x) => {
                 const an = carveSel === x.ci;
                 return (
