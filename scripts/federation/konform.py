@@ -22,7 +22,9 @@ from collections import Counter
 from datetime import datetime, timezone
 
 sys.path.insert(0, os.getcwd())
-if os.path.exists(".env"):                     # auf einem Knoten: server/.env wie fed.py
+# Nur als Aufruf (auf einem Knoten: server/.env wie fed.py) — nicht beim Import aus den Tests, sonst landen die
+# Schalter der echten .env (EVENT_JE_LAUF, TEAM_GLOBAL …) in os.environ und spaetere Tests rechnen anders.
+if __name__ == "__main__" and os.path.exists(".env"):
     for zeile in open(".env"):
         if "=" in zeile and not zeile.lstrip().startswith("#"):
             k, v = zeile.split("=", 1)
