@@ -824,6 +824,7 @@ const hu: Record<string, string> = {
   "sd.gpsWarning": "⚠️ Ebben a fájlban nincsenek gyorsulási adatok — a foilfelismerés csak durván, GPS (sebesség) alapján fut. A pumpálási/siklási szakaszok hiányoznak; a futamhatárok és a felismerés pontatlan lehet (túl- vagy alulfelismerés).",
   "sd.gpsFrozen": "A felvétel alatt az órád egyszer sem adta meg a saját pozícióját — folyamatosan ugyanazt a tárolt helyzetet ismételte, így nincs táv, sebesség és futam. Általában segít, ha a telefonodat távol hagyod a víztől (vagy kikapcsolod a Bluetooth-t az órán), hogy az óra a saját GPS-ét használja.",
   "sd.lowRateWarning": "⚠️ Az óra csak kb. {hz} Hz-en adott gyorsulási adatot — ez túl kevés a pumpálás/siklás felismeréséhez, így a futamokat csak GPS alapján ismerjük fel. Az értékeket tároljuk, de nem elemezzük.",
+  "sd.lowCoverageWarning": "⚠️ Az óra {hz} Hz-en adott gyorsulási adatot, de csak a foilon töltött idő {pct} %-ában — közben szüneteltette az érzékelőt, gyakran energiatakarékosság miatt. Ez kevés a pumpálás/siklás felismeréséhez, így a futamokat csak GPS alapján ismerjük fel.",
   "sd.avgSpeed": "Ø sebesség",
   "sd.maxSpeed": "Max. sebesség ({win}s)",
   "sd.minSpeed": "Min. sebesség ({win}s)",

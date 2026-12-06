@@ -2440,7 +2440,11 @@ export default function SessionDetail() {
           die GPS-Erkennung gewollt, und „Rate zu niedrig" waere bei 61 Hz ohnehin falsch. */}
       {m?.detection === "gps_only" && m.model_skipped !== "board" && !zeigeEingefroren && session.status !== "live" && (
         <div className="mb-4 rounded-xl border border-amber-600/40 bg-amber-500/10 px-3 py-2 text-xs text-amber-700 dark:text-amber-300">
-          {m.accel_hz_effective != null && m.accel_hz_effective > 0
+          {/* 06.12.2026: Rate wenn der Sensor laeuft + Anteil der Zeit auf dem Foil mit Daten statt einer Durchschnittszahl,
+              die Pausen mitzaehlt (Jan: „25Hz/70% … alles andere macht doch garkeinen sinn"; server app/accel_abdeckung.py) */}
+          {m.accel_abdeckung && m.accel_abdeckung.anteil < 0.9
+              ? t("sd.lowCoverageWarning", { hz: Math.round(m.accel_abdeckung.hz), pct: Math.round(m.accel_abdeckung.anteil * 100) })
+              : m.accel_hz_effective != null && m.accel_hz_effective > 0
               ? t("sd.lowRateWarning", { hz: Math.round(m.accel_hz_effective) })
               : t("sd.gpsWarning")}
         </div>

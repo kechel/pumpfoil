@@ -824,6 +824,7 @@ const hr: Record<string, string> = {
   "sd.gpsWarning": "⚠️ U ovoj datoteci nema podataka o ubrzanju — prepoznavanje foila radi samo grubo putem GPS-a (brzina). Faze pumpanja/klizanja nedostaju; granice vožnji i prepoznavanje mogu biti netočni (previše ili premalo prepoznato).",
   "sd.gpsFrozen": "Tijekom ove snimke tvoj sat nikad nije dao vlastiti položaj — stalno je ponavljao isti pohranjeni položaj, pa nema udaljenosti, brzine ni vožnji. Obično pomaže ostaviti mobitel dalje od vode (ili isključiti Bluetooth na satu) kako bi sat koristio vlastiti GPS.",
   "sd.lowRateWarning": "⚠️ Sat je davao ubrzanje pri samo ~{hz} Hz — premalo za prepoznavanje pumpanja/klizanja, pa se vožnje prepoznaju samo iz GPS-a. Vrijednosti su pohranjene, ali nisu analizirane.",
+  "sd.lowCoverageWarning": "⚠️ Sat je davao ubrzanje pri {hz} Hz, ali samo {pct} % vremena na foilu — u međuvremenu je pauzirao senzor, često radi uštede energije. To nije dovoljno za prepoznavanje pumpanja/klizanja, pa se vožnje prepoznaju samo iz GPS-a.",
   "sd.avgSpeed": "Ø brzina",
   "sd.maxSpeed": "Maks. brzina ({win}s)",
   "sd.minSpeed": "Min. brzina ({win}s)",

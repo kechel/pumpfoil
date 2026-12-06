@@ -704,6 +704,7 @@ const it: Record<string, string> = {
   "sd.gpsWarning": "⚠️ Nessun dato di accelerazione in questo file — il riconoscimento foil si basa solo grossolanamente sul GPS (velocità). Mancano le fasi di pump/planata; i limiti dei run e il riconoscimento possono essere imprecisi (sovra- o sotto-riconoscimento).",
   "sd.gpsFrozen": "Durante questa registrazione l'orologio non ha mai fornito una posizione propria: ha ripetuto sempre la stessa posizione salvata, quindi niente distanza, niente velocità e nessun run. Di solito basta lasciare il telefono lontano dall'acqua (o spegnere il Bluetooth sull'orologio) perché l'orologio usi il proprio GPS.",
   "sd.lowRateWarning": "⚠️ L'orologio ha fornito l'accelerazione solo a ~{hz} Hz — troppo poco per rilevare pump e planate, quindi le run vengono rilevate solo via GPS. I valori sono salvati ma non analizzati.",
+  "sd.lowCoverageWarning": "⚠️ L'orologio ha fornito l'accelerazione a {hz} Hz, ma solo per il {pct} % del tempo sul foil — nel frattempo ha messo in pausa il sensore, spesso per risparmiare energia. Non basta per rilevare pump e planate, quindi i run vengono rilevati solo via GPS.",
   "sd.avgSpeed": "Ø velocità",
   "sd.maxSpeed": "Velocità max ({win}s)",
   "sd.minSpeed": "Velocità min ({win}s)",

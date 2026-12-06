@@ -379,6 +379,19 @@ def _analysis_out(result: models.AnalysisResult | None, slim: bool = False, sens
         hf = _hr_foil_gecacht(result, session.session_uuid)
         if hf is not None:
             metrics = {**metrics, "avg_hr_foil": hf}
+    # Beschleunigung als „Rate wenn der Sensor laeuft / Anteil der Zeit auf dem Foil mit Daten" (06.12.2026,
+    # app/accel_abdeckung.py) — nur wo die Durchschnittsrate auffaellt (GPS-Rueckfall oder unter 20 Hz), nur Anzeige.
+    if not slim and metrics is not None and session is not None and (
+            metrics.get("detection") == "gps_only" or (metrics.get("accel_hz_measured") or 99) < 20):
+        try:
+            from .. import accel_abdeckung
+            _segs = json.loads(result.segments_json) if result.segments_json else []
+            _l = tuple((g.get("t_start_session_ms"), g.get("t_end_session_ms")) for g in _segs if isinstance(g, dict))
+            ab = accel_abdeckung.gecacht(session.session_uuid, f"{result.id}:{result.algo_version}:{len(result.segments_json or '')}", _l)
+            if ab:
+                metrics = {**metrics, "accel_abdeckung": ab}
+        except Exception:  # noqa: BLE001 — reine Anzeige, darf die Antwort nie kippen
+            pass
     segments = None
     if not slim:
         segments = p["segments"] if p else (json.loads(result.segments_json) if result.segments_json else None)

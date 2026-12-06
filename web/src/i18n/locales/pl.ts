@@ -823,6 +823,7 @@ const pl: Record<string, string> = {
   "sd.gpsWarning": "⚠️ Brak danych akcelerometru w tym pliku — wykrywanie foilingu działa tylko z grubsza, na podstawie GPS (prędkość). Brakuje faz pompowania/szybowania; granice przejazdów i wykrywanie mogą być niedokładne (za dużo albo za mało).",
   "sd.gpsFrozen": "Podczas tego nagrania zegarek nie podał własnej pozycji, tylko powtarzał tę samą zapisaną — dlatego brak dystansu, prędkości i przejazdów. Zwykle pomaga zostawić telefon z dala od wody (albo wyłączyć Bluetooth w zegarku), żeby zegarek użył własnego GPS.",
   "sd.lowRateWarning": "⚠️ Zegarek przekazał przyspieszenie tylko z ok. {hz} Hz — za mało do wykrywania pomp i szybowania, dlatego przejazdy są wykrywane tylko z GPS. Wartości są zapisane, ale nie są analizowane.",
+  "sd.lowCoverageWarning": "⚠️ Zegarek przekazywał przyspieszenie z częstotliwością {hz} Hz, ale tylko przez {pct} % czasu na foilu — w międzyczasie wstrzymywał czujnik, często dla oszczędzania energii. To za mało do wykrywania pomp i szybowania, dlatego przejazdy są wykrywane tylko z GPS.",
   "sd.avgSpeed": "Ø prędkość",
   "sd.maxSpeed": "Prędkość maks. ({win}s)",
   "sd.minSpeed": "Prędkość min. ({win}s)",

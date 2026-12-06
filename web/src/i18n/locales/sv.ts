@@ -824,6 +824,7 @@ const sv: Record<string, string> = {
   "sd.gpsWarning": "⚠️ Inga accelerationsdata i den här filen — foilupptäckten sker bara grovt via GPS (fart). Pump-/glidfaser saknas; åkgränser och upptäckt kan vara felaktiga (för många eller för få).",
   "sd.gpsFrozen": "Under den här inspelningen levererade din klocka aldrig sin egen position — den upprepade samma sparade position, så det finns ingen sträcka, ingen fart och inga åk. Oftast hjälper det att lämna telefonen borta från vattnet (eller stänga av Bluetooth på klockan) så att klockan använder sin egen GPS.",
   "sd.lowRateWarning": "⚠️ Klockan levererade acceleration med bara ~{hz} Hz — för lite för pump-/glidupptäckt, så åk upptäcks bara från GPS. Värdena sparas men analyseras inte.",
+  "sd.lowCoverageWarning": "⚠️ Klockan levererade acceleration med {hz} Hz, men bara under {pct} % av din tid på foilen — däremellan pausade den sensorn, ofta för att spara energi. Det räcker inte för pump-/glidupptäckt, så åk upptäcks bara från GPS.",
   "sd.avgSpeed": "Ø fart",
   "sd.maxSpeed": "Maxfart ({win}s)",
   "sd.minSpeed": "Minfart ({win}s)",

@@ -843,6 +843,7 @@ const en: Record<string, string> = {
   "sd.gpsWarning": "⚠️ No acceleration data in this file — foil detection runs only roughly via GPS (speed). Pump/glide phases are missing; run boundaries and detection may be inaccurate (over- or under-detection).",
   "sd.gpsFrozen": "During this recording your watch never delivered its own position — it kept repeating the same stored fix, so there is no distance, no speed and no runs. Usually it helps to leave your phone away from the water (or turn Bluetooth off on the watch) so the watch uses its own GPS.",
   "sd.lowRateWarning": "⚠️ The watch delivered acceleration at only ~{hz} Hz — too few for pump/glide detection, so runs are detected from GPS only. The values are stored but not analysed.",
+  "sd.lowCoverageWarning": "⚠️ The watch delivered acceleration at {hz} Hz, but only for {pct} % of your time on the foil — in between it paused the sensor, often to save energy. That isn't enough for pump/glide detection, so runs are detected by GPS only.",
   "sd.avgSpeed": "Ø speed",
   "sd.maxSpeed": "Max speed ({win}s)",
   "sd.minSpeed": "Min speed ({win}s)",

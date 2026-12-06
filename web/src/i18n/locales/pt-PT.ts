@@ -808,6 +808,7 @@ const ptPT: Record<string, string> = {
   "sd.gpsWarning": "⚠️ Sem dados de aceleração neste ficheiro — a deteção de foil funciona só de forma aproximada via GPS (velocidade). As fases de pump/planeio não existem; os limites das voltas e a deteção podem ser imprecisos (super ou subdeteção).",
   "sd.gpsFrozen": "Durante esta gravação o teu relógio não deu uma posição própria: repetiu sempre a mesma posição guardada, por isso não há distância, velocidade nem runs. Normalmente ajuda deixar o telemóvel longe da água (ou desligar o Bluetooth no relógio) para o relógio usar o GPS dele.",
   "sd.lowRateWarning": "⚠️ O relógio só forneceu a aceleração a ~{hz} Hz — pouco para detetar pumps e planeios, por isso as voltas são detetadas apenas por GPS. Os valores estão guardados, mas não são analisados.",
+  "sd.lowCoverageWarning": "⚠️ O relógio forneceu a aceleração a {hz} Hz, mas só durante {pct} % do tempo no foil — pelo meio pausou o sensor, muitas vezes para poupar energia. Não chega para detetar pumps e planeios, por isso as voltas são detetadas apenas por GPS.",
   "sd.avgSpeed": "Vel. Ø",
   "sd.maxSpeed": "Vel. máx. ({win}s)",
   "sd.minSpeed": "Vel. mín. ({win}s)",

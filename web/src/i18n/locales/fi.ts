@@ -807,6 +807,7 @@ const fi: Record<string, string> = {
   "sd.gpsWarning": "⚠️ Tässä tiedostossa ei ole kiihtyvyysdataa — foil-tunnistus toimii vain karkeasti GPS:n (nopeuden) perusteella. Pumppaukset/liukuvaiheet puuttuvat, lenkkien rajat ja tunnistus voivat olla epätarkkoja (yli- tai alitunnistus).",
   "sd.gpsFrozen": "Kello ei antanut tämän tallennuksen aikana omaa paikannusta, vaan toisti samaa tallennettua sijaintia — siksi ei matkaa, ei vauhtia eikä vetoja. Yleensä auttaa, kun jätät puhelimen pois vesiltä (tai kytket kellosta Bluetoothin pois), jolloin kello käyttää omaa GPS:ää.",
   "sd.lowRateWarning": "⚠️ Kello toimitti kiihtyvyyden vain ~{hz} Hz:n taajuudella — liian vähän pump-/liukutunnistukseen, joten laskut tunnistetaan vain GPS:llä. Arvot on tallennettu, mutta niitä ei analysoida.",
+  "sd.lowCoverageWarning": "⚠️ Kello toimitti kiihtyvyyden {hz} Hz:n taajuudella, mutta vain {pct} % foililla vietetystä ajasta — välillä se keskeytti anturin, usein virran säästämiseksi. Se ei riitä pump-/liukutunnistukseen, joten laskut tunnistetaan vain GPS:llä.",
   "sd.avgSpeed": "Ø nopeus",
   "sd.maxSpeed": "Maks. nopeus ({win}s)",
   "sd.minSpeed": "Min. nopeus ({win}s)",

@@ -824,6 +824,7 @@ const da: Record<string, string> = {
   "sd.gpsWarning": "⚠️ Ingen accelerationsdata i denne fil — foilregistreringen kører kun groft via GPS (fart). Pumpe-/glidfaser mangler; turgrænser og registrering kan være unøjagtige (for mange eller for få).",
   "sd.gpsFrozen": "Under denne optagelse leverede dit ur aldrig sin egen position — det gentog hele tiden den samme gemte position, så der er ingen distance, ingen fart og ingen ture. Som regel hjælper det at lade telefonen blive væk fra vandet (eller slå Bluetooth fra på uret), så uret bruger sin egen GPS.",
   "sd.lowRateWarning": "⚠️ Uret leverede acceleration med kun ~{hz} Hz — for lidt til pumpe-/glidregistrering, så ture registreres kun ud fra GPS. Værdierne gemmes, men analyseres ikke.",
+  "sd.lowCoverageWarning": "⚠️ Uret leverede acceleration med {hz} Hz, men kun i {pct} % af din tid på foilen — ind imellem satte det sensoren på pause, ofte for at spare strøm. Det er for lidt til pumpe-/glidregistrering, så ture registreres kun ud fra GPS.",
   "sd.avgSpeed": "Ø fart",
   "sd.maxSpeed": "Maks. fart ({win}s)",
   "sd.minSpeed": "Min. fart ({win}s)",

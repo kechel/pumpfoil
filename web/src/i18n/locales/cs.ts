@@ -825,6 +825,7 @@ const cs: Record<string, string> = {
   "sd.gpsWarning": "⚠️ V tomto souboru nejsou žádná data ze zrychlení — detekce foilu běží jen hrubě přes GPS (rychlost). Pumpnutí/klouzání chybí, hranice jízd a detekce mohou být nepřesné (nad- nebo pod-detekce).",
   "sd.gpsFrozen": "Hodinky během této nahrávky nedodaly vlastní polohu, ale pořád dokola opakovaly stejnou uloženou pozici — proto žádná vzdálenost, rychlost ani jízdy. Většinou pomůže nechat telefon dál od vody (nebo na hodinkách vypnout Bluetooth), aby hodinky použily vlastní GPS.",
   "sd.lowRateWarning": "⚠️ Hodinky dodaly zrychlení jen s ~{hz} Hz — to je pro detekci pumpnutí/klouzání málo, jízdy se proto rozpoznávají jen z GPS. Hodnoty jsou uložené, ale nevyhodnocují se.",
+  "sd.lowCoverageWarning": "⚠️ Hodinky dodávaly zrychlení s {hz} Hz, ale jen po {pct} % času na foilu — mezitím senzor pozastavovaly, často kvůli úspoře energie. To pro detekci pumpnutí/klouzání nestačí, jízdy se proto rozpoznávají jen z GPS.",
   "sd.avgSpeed": "Ø rychlost",
   "sd.maxSpeed": "Max rychlost ({win}s)",
   "sd.minSpeed": "Min rychlost ({win}s)",

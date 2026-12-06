@@ -393,6 +393,7 @@ export interface Metrics {
   // Ohne das liest sich gps_only wie „Accel-Rate zu niedrig", was dort nicht stimmt.
   model_skipped?: string;
   accel_hz_effective?: number | null;   // tatsächliche Accel-Rate aus den Daten (kann < getaggt)
+  accel_abdeckung?: { hz: number; anteil: number } | null;   // Rate wenn der Sensor laeuft / Anteil Foil-Zeit mit Daten (06.12.2026)
   // Das Gerät hat immer wieder dieselbe gespeicherte Position gemeldet statt neu zu messen
   // (Anteil exakter Wiederholungen; ab 60 % gilt die Ortung als eingefroren).
   gps_frozen?: boolean;

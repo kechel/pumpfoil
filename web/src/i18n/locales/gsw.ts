@@ -2068,6 +2068,7 @@ const gsw: Record<string, string> = {
   "sd.gpsWarning": "⚠️ Kei Beschlünigungs-Date i dere Datei — d Foil-Erkennig lauft nur grob über GPS (Gschwindigkeit). Pumpe/Gleitphase fähle, Lauf-Gränze und Erkennig chönd ungnau si (Über- oder Untererkennig).",
   "sd.gpsFrozen": "Dini Uhr het bi dere Ufnahm kei eigeni Ortig gliferet, sondern immer wieder di gliich gspeicheret Position — drum kei Strecki, kei Tempo und kei Läuf. Meischtens hilfts, s Händy nid ans Wasser mitznäh (oder uf de Uhr Bluetooth uszschalte), damit d Uhr ihr eigets GPS bruucht.",
   "sd.lowRateWarning": "⚠️ D Uhr hät d Beschlünigung nur mit ~{hz} Hz gliferet — z wenig für d Pump-/Gleit-Erkennig, drum wärded d Läuf nur per GPS erkannt. D Wärt sind gspeicheret, wärded aber nöd uusgwärtet.",
+  "sd.lowCoverageWarning": "⚠️ D Uhr het d Beschlünigung mit {hz} Hz glieferet, aber nume für {pct} % vo de Ziit uf em Foil — dezwüsche het si dr Sensor pausiert, oft wäg em Energiespare. Das längt nid für d Pump-/Gleit-Erkennig, d Läuf wärde drum nume per GPS erkannt.",
   "sd.maxHr": "Max Puls",
   "sd.maxPump": "Max Pump (5s)",
   "sd.maxSpeed": "Max Speed ({win}s)",

@@ -866,6 +866,7 @@ const de: Record<string, string> = {
   "sd.gpsWarning": "⚠️ Keine Beschleunigungsdaten in dieser Datei — die Foil-Erkennung läuft nur grob über GPS (Geschwindigkeit). Pumpen/Gleitphasen fehlen, Lauf-Grenzen und Erkennung können ungenau sein (Über- oder Untererkennung).",
   "sd.gpsFrozen": "Deine Uhr hat während dieser Aufnahme keine eigene Ortung geliefert, sondern immer wieder dieselbe gespeicherte Position — deshalb keine Strecke, kein Tempo und keine Läufe. Meist hilft es, das Handy nicht mit ans Wasser zu nehmen (oder auf der Uhr Bluetooth auszuschalten), damit die Uhr ihr eigenes GPS benutzt.",
   "sd.lowRateWarning": "⚠️ Die Uhr hat die Beschleunigung nur mit ~{hz} Hz geliefert — zu wenig für die Pump-/Gleit-Erkennung, die Läufe werden deshalb nur per GPS erkannt. Die Werte sind gespeichert, werden aber nicht ausgewertet.",
+  "sd.lowCoverageWarning": "⚠️ Die Uhr hat die Beschleunigung mit {hz} Hz geliefert, aber nur für {pct} % der Zeit auf dem Foil — dazwischen hat sie den Sensor pausiert, oft wegen Energiesparen. Das reicht nicht für die Pump-/Gleit-Erkennung, die Läufe werden deshalb nur per GPS erkannt.",
   "sd.avgSpeed": "Ø Speed",
   "sd.maxSpeed": "Max Speed ({win}s)",
   "sd.minSpeed": "Min Speed ({win}s)",
