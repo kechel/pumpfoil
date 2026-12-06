@@ -11,7 +11,7 @@ from pydantic import BaseModel
 from sqlalchemy import or_
 from sqlalchemy.orm import Session
 
-from .. import kommentare, models
+from .. import blocks, kommentare, models
 from ..suche import wort_bedingung as _such
 from ..schalter import darf_chat_fotos
 from ..accounts import NEW_ACCOUNT_AGE_S, is_new_account
@@ -219,7 +219,8 @@ def _msg_out(m: models.ChatMessage, name: str, avatar: str | None, uid: int,
     }
 
 
-def _zitate(db: Session, msgs: list[models.ChatMessage], viewer: models.User) -> dict[int, dict]:
+def _zitate(db: Session, msgs: list[models.ChatMessage], viewer: models.User,
+            gesperrt: set[int] | None = None) -> dict[int, dict]:
     """Batch: {antwort_id: Zitat} fuer alle Antworten in `msgs`. Das Zitat folgt denselben
     Sichtbarkeitsregeln wie die Liste: verborgene Nachrichten (ausser fuer Admins) und Nachrichten
     versteckter Testkonten (ausser die eigenen) erscheinen als `missing`, geloeschte ebenso, und
@@ -227,6 +228,10 @@ def _zitate(db: Session, msgs: list[models.ChatMessage], viewer: models.User) ->
     ziele = {m.reply_to_id for m in msgs if m.reply_to_id}
     if not ziele:
         return {}
+    # 06.12.2026 („blockieren soll alles, auch rueckwirkend, vom blockierte user blockieren"): Zitate von Nachrichten
+    # gesperrter Konten (beide Richtungen) erscheinen als `missing` — die Antwort eines Dritten verraet den Text nicht.
+    if gesperrt is None:
+        gesperrt = blocks.ids_fuer(db, viewer)
     orig: dict[int, tuple] = {}
     for o, name, u_hidden in (
         db.query(models.ChatMessage, owner_label_sql(models.User), models.User.hidden)
@@ -243,7 +248,8 @@ def _zitate(db: Session, msgs: list[models.ChatMessage], viewer: models.User) ->
         t = orig.get(m.reply_to_id)
         sichtbar = (t is not None and t[0].scope == m.scope
                     and (viewer.is_admin or not t[0].hidden)
-                    and (not t[2] or t[0].user_id == viewer.id))
+                    and (not t[2] or t[0].user_id == viewer.id)
+                    and t[0].user_id not in gesperrt)
         if not sichtbar:
             out[m.id] = {"id": m.reply_to_id, "missing": True}
             continue
@@ -255,13 +261,15 @@ def _zitate(db: Session, msgs: list[models.ChatMessage], viewer: models.User) ->
     return out
 
 
-def _likes_for(db: Session, msg_ids: list[int], uid: int) -> tuple[dict, set]:
-    """Batch: {message_id: Anzahl 👍} + Menge der vom Nutzer selbst gelikten IDs."""
+def _likes_for(db: Session, msg_ids: list[int], uid: int, gesperrt: set[int] | None = None) -> tuple[dict, set]:
+    """Batch: {message_id: Anzahl 👍} + Menge der vom Nutzer selbst gelikten IDs.
+    06.12.2026 („blockieren soll alles, auch rueckwirkend …"): Likes gesperrter Konten zaehlen nicht mit."""
     if not msg_ids:
         return {}, set()
     from sqlalchemy import func
-    counts = dict(db.query(models.ChatLike.message_id, func.count())
-                  .filter(models.ChatLike.message_id.in_(msg_ids))
+    counts = dict(blocks.ohne(db.query(models.ChatLike.message_id, func.count())
+                              .filter(models.ChatLike.message_id.in_(msg_ids)),
+                              models.ChatLike.user_id, gesperrt or set())
                   .group_by(models.ChatLike.message_id).all())
     mine = {mid for (mid,) in db.query(models.ChatLike.message_id)
             .filter(models.ChatLike.message_id.in_(msg_ids), models.ChatLike.user_id == uid).all()}
@@ -282,10 +290,16 @@ def list_messages(
     _check_scope(scope)
     scope = _canon_scope(db, scope)
     _require_access(scope, user.id, db)
+    # 06.12.2026 „blockieren soll alles, auch rueckwirkend, vom blockierte user blockieren": Nachrichten von Konten,
+    # mit denen eine Sperre besteht (beide Richtungen), in JEDEM Raum ausblenden — auch die von vor der Sperre.
+    # Admins: leere Menge (app/blocks.py).
+    gesperrt = blocks.ids_fuer(db, user)
     if kommentare.session_id(scope) is not None and not user.is_admin:
         # Kommentare (app/kommentare.py): geloeschte Session oder vom Inhaber abgeschaltet -> nichts zeigen.
         s = kommentare.session_fuer(db, scope, user)
         if s is None or kommentare.aus(s.user):
+            return []
+        if s.user_id in gesperrt:   # 06.12.2026: Session eines gesperrten Kontos -> auch ihre Kommentare nicht
             return []
     lim = min(max(limit, 1), 100)
     q = (
@@ -298,6 +312,7 @@ def list_messages(
         q = q.filter(models.ChatMessage.hidden.isnot(True))
     # Versteckte Testkonten: ihre Nachrichten nur für sie selbst sichtbar.
     q = q.filter(or_(models.User.hidden.isnot(True), models.User.id == user.id))
+    q = blocks.ohne(q, models.ChatMessage.user_id, gesperrt)   # 06.12.2026, s. oben
     if after:
         # Neue Nachrichten seit `after`: aufsteigend ab dem Cursor.
         rows = q.filter(models.ChatMessage.id > after).order_by(
@@ -312,9 +327,9 @@ def list_messages(
         rows = q.order_by(models.ChatMessage.id.desc()).limit(lim).all()
         rows = list(reversed(rows))
     ids = [m.id for m, _n, _a, _c in rows]
-    counts, mine = _likes_for(db, ids, user.id)
+    counts, mine = _likes_for(db, ids, user.id, gesperrt)
     fotos = _photos_for(db, ids)
-    zitate = _zitate(db, [m for m, _n, _a, _c in rows], user)
+    zitate = _zitate(db, [m for m, _n, _a, _c in rows], user, gesperrt)
     return [_msg_out(m, name, avatar, user.id, is_new_account(created),
                      counts.get(m.id, 0), m.id in mine, fotos.get(m.id), zitate.get(m.id))
             for m, name, avatar, created in rows]
@@ -546,6 +561,11 @@ def _notify_subscribers(db: Session, m: models.ChatMessage, author: models.User)
         from .. import teams as T
         aktive = set(T.mitglieder_ids(db, tid))
         subs = [st for st in subs if st.user_id in aktive]
+    # 06.12.2026 („blockieren soll alles, auch rueckwirkend, vom blockierte user blockieren"): kein Push an
+    # Abonnenten, die mit dem Verfasser eine Sperre haben (beide Richtungen).
+    _gesperrt = blocks.ids_fuer(db, author.id)
+    if _gesperrt:
+        subs = [st for st in subs if st.user_id not in _gesperrt]
     if not subs:
         return
     title = f"💬 {_scope_label_db(db, m.scope)}"
@@ -599,7 +619,9 @@ def like_message(
     else:
         db.add(models.ChatLike(message_id=message_id, user_id=user.id)); liked = True
     db.commit()
-    count = db.query(func.count()).select_from(models.ChatLike).filter_by(message_id=message_id).scalar() or 0
+    # 06.12.2026: Likes gesperrter Konten zaehlen fuer den Betrachter nicht (wie in list_messages).
+    count = blocks.ohne(db.query(func.count()).select_from(models.ChatLike).filter_by(message_id=message_id),
+                        models.ChatLike.user_id, blocks.ids_fuer(db, user)).scalar() or 0
     return {"liked": liked, "like_count": int(count)}
 
 
@@ -884,6 +906,10 @@ def my_rooms(
     # -> dürfen weder als „letzte Nachricht" noch als Ungelesen zählen (sonst ein (1)-Badge,
     # das nie wegklickbar ist, weil die Nachricht gar nicht angezeigt wird).
     _visible_author = or_(models.User.hidden.isnot(True), models.User.id == user.id)
+    # 06.12.2026 („blockieren soll alles, auch rueckwirkend …"): Nachrichten gesperrter Konten (beide Richtungen)
+    # sind in der Liste unsichtbar -> weder „letzte Nachricht" noch Ungelesen.
+    from sqlalchemy import and_
+    _visible_author = and_(_visible_author, blocks.bedingung(models.ChatMessage.user_id, blocks.ids_fuer(db, user)))
 
     states = (
         db.query(models.ChatRoomState)
@@ -1177,14 +1203,17 @@ def bot_delete(
     return {"ok": True, "id": message_id}
 
 
-def _visible_author_fuer(user: models.User):
+def _visible_author_fuer(user: models.User, gesperrt: set[int] | None = None):
     """Nachrichten ausgeblendeter Nutzer sind fuer alle unsichtbar — ausser fuer sie selbst.
 
     Dieselbe Regel wie in `liste()`; hier als Funktion, weil sie am 19.09.2026 in zwei
     Uebersichten gefehlt hat (`/active`, `/all-spots`). Ein `hidden`-Konto blieb dort im Zaehler
     und mit seinem Text in der Vorschau sichtbar, obwohl der Chatraum selbst nichts mehr zeigte.
     """
-    return or_(models.User.hidden.isnot(True), models.User.id == user.id)
+    from sqlalchemy import and_
+    # 06.12.2026: mit `gesperrt` (blocks.ids_fuer) auch ohne Nachrichten gesperrter Konten — wie list_messages.
+    return and_(or_(models.User.hidden.isnot(True), models.User.id == user.id),
+                blocks.bedingung(models.ChatMessage.user_id, gesperrt or set()))
 
 
 @router.get("/active")
@@ -1197,6 +1226,7 @@ def active_rooms(
     from sqlalchemy import func
 
     since = datetime.now(timezone.utc) - timedelta(hours=min(max(hours, 1), 168))
+    gesperrt = blocks.ids_fuer(db, user)   # 06.12.2026, s. _visible_author_fuer
     mine = {
         r[0] for r in db.query(models.ChatRoomState.scope)
         .filter(models.ChatRoomState.user_id == user.id,
@@ -1210,7 +1240,7 @@ def active_rooms(
         db.query(models.ChatMessage.scope, func.count(models.ChatMessage.id).label("n"))
         .join(models.User, models.User.id == models.ChatMessage.user_id)
         .filter(models.ChatMessage.hidden.isnot(True), models.ChatMessage.created_at >= since,
-                _visible_author_fuer(user))
+                _visible_author_fuer(user, gesperrt))
         .group_by(models.ChatMessage.scope)
         .order_by(func.count(models.ChatMessage.id).desc())
         .all()
@@ -1225,7 +1255,7 @@ def active_rooms(
             db.query(models.ChatMessage)
             .join(models.User, models.User.id == models.ChatMessage.user_id)
             .filter(models.ChatMessage.scope == scope, models.ChatMessage.hidden.isnot(True),
-                    _visible_author_fuer(user))
+                    _visible_author_fuer(user, gesperrt))
             .order_by(models.ChatMessage.id.desc()).first()
         )
         out.append({
@@ -1252,7 +1282,7 @@ def all_spot_chats(user: models.User = Depends(current_user), db: Session = Depe
                  func.max(models.ChatMessage.created_at).label("last"))
         .join(models.User, models.User.id == models.ChatMessage.user_id)
         .filter(models.ChatMessage.hidden.isnot(True), models.ChatMessage.scope.like("spot:%"),
-                _visible_author_fuer(user))
+                _visible_author_fuer(user, blocks.ids_fuer(db, user)))
         .group_by(models.ChatMessage.scope)
         .order_by(func.max(models.ChatMessage.created_at).desc())
         .all()

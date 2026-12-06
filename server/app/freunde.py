@@ -221,6 +221,9 @@ def aktive_freunde(db: Session, ich: int) -> list[dict]:
     if not fids:
         return []
     aktiv = _aktive_nutzer(db) & fids
+    # 06.12.2026 „blockieren soll alles, auch rueckwirkend, vom blockierte user blockieren": Gesperrte (beide Richtungen) nie.
+    from . import blocks
+    aktiv -= blocks.ids_fuer(db, ich)
     if not aktiv:
         return []
     spots = {sp.id: sp for sp in db.query(models.Spot)

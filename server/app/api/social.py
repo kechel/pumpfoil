@@ -170,8 +170,10 @@ def feed(limit: int = 60, offset: int = 0,
                  models.SocialChannel.url.isnot(None),
                  models.User.blocked.isnot(True))
          .order_by(models.SocialItem.published_at.desc().nullslast(),
-                   models.SocialItem.id.desc())
-         .offset(max(0, int(offset or 0))).limit(limit))
+                   models.SocialItem.id.desc()))
+    # 06.12.2026 „blockieren soll alles, auch rueckwirkend, vom blockierte user blockieren": keine Videos gesperrter Konten.
+    from .. import blocks
+    q = blocks.ohne(q, models.SocialItem.user_id, blocks.ids_fuer(db, user)).offset(max(0, int(offset or 0))).limit(limit)
     out = []
     for it, name, avatar, kanal in q.all():
         out.append({

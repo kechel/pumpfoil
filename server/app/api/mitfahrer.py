@@ -81,6 +81,9 @@ def mitfahrer(session_id: int, quelle: str = "gleichzeitig", user: models.User =
     echtzeit = not zeitverbergen.gilt(s.user, user.id)
 
     q = _community(db.query(*BRIEF_COLS), user.id, accel_only=False, sport="all").filter(S.id != s.id)
+    # 06.12.2026 „blockieren soll alles, auch rueckwirkend, vom blockierte user blockieren": keine Sessions gesperrter Konten.
+    from .. import blocks
+    q = blocks.ohne(q, S.user_id, blocks.ids_fuer(db, user))
     hat_spot = s.spot_id is not None
     am_spot = _spot_cond(str(s.spot_id), db) if hat_spot else None
     fremd_verborgen = and_(S.user_id.in_(list(zv_ids)), S.user_id != user.id) if zv_ids else None

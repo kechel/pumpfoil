@@ -20,7 +20,7 @@ from sqlalchemy import Float, Integer, Numeric, and_, case, cast, false, func, l
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Session, joinedload
 
-from .. import models, sportmix, sportprofil, zeitverbergen
+from .. import blocks, models, sportmix, sportprofil, zeitverbergen
 from ..suche import bedingung_oder_alles as _such_alles, wort_bedingung as _such
 from ..accounts import is_new_account
 from ..db import get_db
@@ -453,6 +453,13 @@ def _brett(q, board: bool):
     return q.filter(S.placement == "board") if board else q
 
 
+def _ohne_gesperrte(db: Session, q, user: models.User):
+    """06.12.2026 „blockieren soll alles, auch rueckwirkend, vom blockierte user blockieren": Sessions von Konten, mit
+    denen eine Sperre besteht (beide Richtungen), aus Feeds und Listen nehmen. NUR fuer Feeds/Listen — `_community`
+    selbst bleibt unveraendert, weil es auch Rekorde und Bestenlisten speist (die bleiben fuer alle gleich)."""
+    return blocks.ohne(q, S.user_id, blocks.ids_fuer(db, user))
+
+
 
 NAMENSSUCHE_PRO_NUTZER = 5     # wie die Foiler-Seite (Memory no-per-user-session-lists)
 NAMENSSUCHE_VORRAT = 300       # so viele neueste Treffer werden fuer die Kappung gelesen
@@ -475,7 +482,7 @@ def community_sessions(
     die eigenen (Jan, 04.09.: „sonst sind ja 99 % der Listen fuer mich leer") — der
     Nutzer-Vorschlag lautete ja „all sessions recorded with that specific front wing".
     """
-    q = _brett(_community(db.query(*BRIEF_COLS), user.id, accel_only, sport), board)
+    q = _ohne_gesperrte(db, _brett(_community(db.query(*BRIEF_COLS), user.id, accel_only, sport), board), user)
     if name:
         q = q.filter(_such_alles(name, [U.display_name]))
     if spot:
@@ -514,7 +521,8 @@ def friends_latest(request: Request, user: models.User = Depends(current_user), 
     if not darf_freunde_haben(user):
         return []
     rows = []
-    for fid in list(freund_ids(db, user.id))[:200]:
+    _gesperrt = blocks.ids_fuer(db, user)   # 06.12.2026: gesperrte Konten auch unter Freunden nicht
+    for fid in [f for f in freund_ids(db, user.id) if f not in _gesperrt][:200]:
         r = (_community(db.query(*BRIEF_COLS), user.id, accel_only=False, sport="all")
              .filter(S.user_id == fid).order_by(S.started_at.desc()).first())
         if r is not None:
@@ -611,7 +619,7 @@ def team_latest(team: str, request: Request, user: models.User = Depends(current
         return []
     je: dict[int, int] = {}
     rows = []
-    for r in (_community(db.query(*BRIEF_COLS), user.id, accel_only=False, sport="all")
+    for r in (_ohne_gesperrte(db, _community(db.query(*BRIEF_COLS), user.id, accel_only=False, sport="all"), user)
               .filter(S.user_id.in_(ids)).order_by(_feed_ordnung(db).desc()).limit(60).all()):   # R2-G4
         je[r[S_USER_ID_IDX]] = je.get(r[S_USER_ID_IDX], 0) + 1
         if je[r[S_USER_ID_IDX]] > 3:
@@ -633,7 +641,8 @@ def sessions_today(
     fuer „X new sessions so far today" auf der Sessions-Seite (Jan, 04.10.2026). Dieselben Regeln
     wie die Liste darunter: `_community` (+ Spot), bei „Meine" nur die eigenen."""
     seit = datetime.fromtimestamp(since_ms / 1000.0, tz=timezone.utc)
-    q = _brett(_community(db.query(func.count(S.id)), user.id, accel_only, sport), board).filter(S.started_at >= seit)
+    q = _ohne_gesperrte(db, _brett(_community(db.query(func.count(S.id)), user.id, accel_only, sport), board), user
+                        ).filter(S.started_at >= seit)   # 06.12.2026: zaehlt wie die Liste darunter
     # „Uhrzeit verbergen": `since_ms` waehlt der Client frei — mit verbergenden Nutzern liesse sich die Startzeit per
     # Intervallschachtelung ermitteln. Ihre Sessions zaehlen hier deshalb nicht mit (die eigenen schon).
     _zv_ids = [i for i in zeitverbergen.nutzer_ids(db) if i != user.id]
@@ -674,7 +683,8 @@ def spot_sessions(
     user: models.User = Depends(current_user), db: Session = Depends(get_db),
 ) -> list[dict]:
     rows = (
-        _brett(_community(db.query(*BRIEF_COLS), user.id, accel_only, sport), board).filter(_spot_cond(spot, db))
+        _ohne_gesperrte(db, _brett(_community(db.query(*BRIEF_COLS), user.id, accel_only, sport), board), user)
+        .filter(_spot_cond(spot, db))
         .order_by(_feed_ordnung(db).desc())
         .offset(max(offset, 0)).limit(min(max(limit, 1), 100)).all()
     )
@@ -741,7 +751,7 @@ def sessions_grouped(
     oben, darin Nutzer-Cluster nach letzter Session" (weil started_at desc gescannt wird, ist die
     Einfüge-Reihenfolge bereits genau diese). Einzel-Session-Gruppen (count=1) rendert der Client
     als normale Kachel mit Direkt-Link; ab count≥2 als aufklappbares Akkordeon."""
-    q = _brett(_community(db.query(*BRIEF_COLS, *_group_extra()), user.id, accel_only, sport), board)
+    q = _ohne_gesperrte(db, _brett(_community(db.query(*BRIEF_COLS, *_group_extra()), user.id, accel_only, sport), board), user)
     if team is not None:
         q = _team_filter(db, q, team, user)
     if foil_id:   # Filter-Knopf in Sessions (Nutzerwunsch 17.11.2026: „all runs with brand XXX wing YYY")
@@ -1833,6 +1843,8 @@ def latest_photos(
             or_(U.hidden.isnot(True), U.id == user.id), S.is_pumpfoil.is_(True))
     if nur_freunde():   # Ansicht „Freunde": wie in `_community`
         _vis = _vis + (S.user_id.in_(freund_ids(db, user.id) | {user.id}),)
+    _gesperrt = blocks.ids_fuer(db, user)   # 06.12.2026 („blockieren soll alles, auch rueckwirkend …")
+    _vis = _vis + (blocks.bedingung(S.user_id, _gesperrt),)
 
     # Fotos: je Session das neueste, nach Upload-Zeit.
     prows = (
@@ -1888,12 +1900,7 @@ def latest_photos(
         x.pop("_ts", None)
     ids = [o["session_id"] for o in out]
     if ids:
-        likes = dict(
-            db.query(models.SessionLike.session_id, func.count())
-            .filter(models.SessionLike.session_id.in_(ids)).group_by(models.SessionLike.session_id).all()
-        )
-        mine = {sid for (sid,) in db.query(models.SessionLike.session_id)
-                .filter(models.SessionLike.session_id.in_(ids), models.SessionLike.user_id == user.id).all()}
+        likes, mine = blocks.session_likes(db, ids, user, _gesperrt)   # 06.12.2026: ohne Likes gesperrter Konten
         myrep = {sid for (sid,) in db.query(models.SessionVote.session_id)
                  .filter(models.SessionVote.session_id.in_(ids), models.SessionVote.kind == "inappropriate",
                          models.SessionVote.user_id == user.id).all()}
@@ -2832,6 +2839,10 @@ def _foiler_sicht(db: Session, user: models.User, user_id: int, als: str | None 
     u = db.get(models.User, user_id)
     if u is None or u.hidden or u.blocked or not u.social_allowed:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "not found")
+    # 06.12.2026 „blockieren soll alles, auch rueckwirkend, vom blockierte user blockieren": Sperre in einer der beiden
+    # Richtungen -> die Foiler-Seite gibt es fuer den Betrachter nicht (Admins: blocks.ids_fuer liefert nichts).
+    if u.id != user.id and u.id in blocks.ids_fuer(db, user):
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "not found")
     try:
         einst = json.loads(u.settings_json or "{}") or {}
     except ValueError:
@@ -3303,12 +3314,7 @@ def foiler_profil(user_id: int, user: models.User = Depends(current_user),
                                       models.SessionVideo.blocked.isnot(True), sichtbar(models.SessionVideo))
                               .order_by(models.SessionVideo.id).all()):
                 videos.setdefault(sid, vurl)
-            likes = dict(db.query(models.SessionLike.session_id, func.count())
-                         .filter(models.SessionLike.session_id.in_(ids))
-                         .group_by(models.SessionLike.session_id).all())
-            meine = {sid for (sid,) in db.query(models.SessionLike.session_id)
-                     .filter(models.SessionLike.session_id.in_(ids),
-                             models.SessionLike.user_id == user.id).all()}
+            likes, meine = blocks.session_likes(db, ids, user)   # 06.12.2026: ohne Likes gesperrter Konten
             geraete = dict((i, geraete_label(l, pl)) for i, l, pl in
                            db.query(models.DeviceToken.id, models.DeviceToken.label,
                                     models.DeviceToken.platform)
@@ -3413,7 +3419,8 @@ def top_liked(
     # wurde — auch an einer Session von letzter Woche).
     likes_q = db.query(models.SessionLike.session_id, func.count().label("n"))
     likes_sq = _ab(likes_q, _cutoff(period), models.SessionLike.created_at).group_by(models.SessionLike.session_id).subquery()
-    q = _community(db.query(*BRIEF_COLS, likes_sq.c.n), user.id).join(likes_sq, likes_sq.c.session_id == S.id)
+    q = _ohne_gesperrte(db, _community(db.query(*BRIEF_COLS, likes_sq.c.n), user.id), user).join(
+        likes_sq, likes_sq.c.session_id == S.id)   # 06.12.2026: Sessions gesperrter Konten nicht zeigen
     rows = q.order_by(likes_sq.c.n.desc(), S.started_at.desc()).limit(min(max(limit, 1), 20)).all()
     return _attach_social(db, user, [_brief(*r[:len(BRIEF_COLS)], verbergende=_verbergende_nutzer(db)) for r in rows])
 
@@ -3435,7 +3442,8 @@ def top_commented(
               .join(U, U.id == M.user_id)
               .filter(M.scope.like(kommentare.PRAEFIX + "%"), M.hidden.isnot(True), U.hidden.isnot(True)))
     komm_sq = _ab(komm_q, _cutoff(period), M.created_at).group_by(M.scope).subquery()
-    q = _community(db.query(*BRIEF_COLS, komm_sq.c.n), user.id).join(komm_sq, komm_sq.c.sid == S.id)
+    q = _ohne_gesperrte(db, _community(db.query(*BRIEF_COLS, komm_sq.c.n), user.id), user).join(
+        komm_sq, komm_sq.c.sid == S.id)   # 06.12.2026: Sessions gesperrter Konten nicht zeigen
     lim = min(max(limit, 1), 20)
     rows = q.order_by(komm_sq.c.n.desc(), S.started_at.desc()).limit(lim * 3).all()
     besitzer = {r[S_USER_ID_IDX] for r in rows}
@@ -3465,14 +3473,8 @@ def _attach_social(db: Session, user: models.User, briefs: list[dict]) -> list[d
     ids = [b["session_id"] for b in briefs]
     if not ids:
         return briefs
-    likes = dict(
-        db.query(models.SessionLike.session_id, func.count())
-        .filter(models.SessionLike.session_id.in_(ids)).group_by(models.SessionLike.session_id).all()
-    )
-    mine = {
-        sid for (sid,) in db.query(models.SessionLike.session_id)
-        .filter(models.SessionLike.session_id.in_(ids), models.SessionLike.user_id == user.id).all()
-    }
+    # 06.12.2026 („blockieren soll alles, auch rueckwirkend …"): Likes gesperrter Konten zaehlen nicht (app/blocks.py).
+    likes, mine = blocks.session_likes(db, ids, user)
     pc: dict[int, int] = {}
     thumb: dict[int, str] = {}
     for sid, url in (
@@ -3545,9 +3547,9 @@ def _attach_social(db: Session, user: models.User, briefs: list[dict]) -> list[d
 
 
 def _like_state(db: Session, sid: int, user: models.User) -> dict:
-    count = db.query(func.count()).select_from(models.SessionLike).filter_by(session_id=sid).scalar()
-    liked = db.query(models.SessionLike).filter_by(session_id=sid, user_id=user.id).first() is not None
-    return {"like_count": int(count or 0), "liked": liked}
+    # 06.12.2026 („blockieren soll alles, auch rueckwirkend …"): ohne Likes gesperrter Konten (app/blocks.py).
+    counts, mine = blocks.session_likes(db, [sid], user)
+    return {"like_count": int(counts.get(sid, 0)), "liked": sid in mine}
 
 
 def _vote_counts(db: Session, sid: int, user: models.User) -> dict:

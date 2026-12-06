@@ -925,6 +925,12 @@ def _readable(db, session_id, viewer: models.User | None = None) -> models.Sessi
     besitzer = s.user
     if s.flagged or (besitzer is not None and (besitzer.blocked or besitzer.hidden)):
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Session not found")
+    # 06.12.2026 „blockieren soll alles, auch rueckwirkend, vom blockierte user blockieren": besteht zwischen Betrachter
+    # und Besitzer eine Sperre (beide Richtungen), gibt es die Session fuer ihn nicht — wie jede andere unlesbare.
+    if viewer is not None:
+        from .. import blocks
+        if s.user_id in blocks.ids_fuer(db, viewer):
+            raise HTTPException(status.HTTP_404_NOT_FOUND, "Session not found")
     return s
 
 
@@ -1419,12 +1425,9 @@ def list_sessions(
                 vfirst.setdefault(sid, vurl)
             for o in outs:
                 o.video_url = vfirst.get(o.id)
-        likes = dict(
-            db.query(models.SessionLike.session_id, func.count())
-            .filter(models.SessionLike.session_id.in_(ids)).group_by(models.SessionLike.session_id).all()
-        )
-        mine = {sid for (sid,) in db.query(models.SessionLike.session_id)
-                .filter(models.SessionLike.session_id.in_(ids), models.SessionLike.user_id == user.id).all()}
+        # 06.12.2026 („blockieren soll alles, auch rueckwirkend …"): ohne Likes gesperrter Konten (app/blocks.py).
+        from .. import blocks
+        likes, mine = blocks.session_likes(db, ids, user)
         # Offene (ausgehende) Übertragungen dieser Sessions -> Empfängername fürs „Übertragung"-Badge.
         xfer: dict[int, str] = {}
         for sid, name in (
@@ -3131,9 +3134,11 @@ def get_session(
         _logging.getLogger(__name__).info(
             "sessions: %s haengt auf 'complete' — finale Analyse nachgeholt", s.id)
         background_tasks.add_task(_analyze_in_background, s.id, True)
-    like_count = int(
-        db.query(func.count()).select_from(models.SessionLike).filter_by(session_id=s.id).scalar() or 0)
-    liked = db.query(models.SessionLike).filter_by(session_id=s.id, user_id=user.id).first() is not None
+    # 06.12.2026 („blockieren soll alles, auch rueckwirkend …"): Likes gesperrter Konten zaehlen nicht (app/blocks.py).
+    from .. import blocks
+    _lk, _mine = blocks.session_likes(db, [s.id], user)
+    like_count = int(_lk.get(s.id, 0))
+    liked = s.id in _mine
     from .. import kommentare
     comment_count = kommentare.anzahl(db, [s.id], user).get(s.id, 0)
     dv = int((s.updated_at or s.created_at).timestamp()) if (s.updated_at or s.created_at) else 0

@@ -69,11 +69,15 @@ def anzahl(db: Session, session_ids: list[int], viewer: models.User) -> dict[int
     versteckter Testkonten (ausser den eigenen), wie die Liste selbst. Abgeschaltete Inhaber zaehlen 0."""
     if not session_ids:
         return {}
+    from . import blocks
     scopes = {scope(i): i for i in session_ids}
     q = (db.query(models.ChatMessage.scope, func.count())
          .join(models.User, models.ChatMessage.user_id == models.User.id)
          .filter(models.ChatMessage.scope.in_(list(scopes)), models.ChatMessage.hidden.isnot(True),
-                 or_(models.User.hidden.isnot(True), models.User.id == viewer.id))
+                 or_(models.User.hidden.isnot(True), models.User.id == viewer.id),
+                 # 06.12.2026 („blockieren soll alles, auch rueckwirkend, vom blockierte user blockieren"):
+                 # Kommentare gesperrter Konten (beide Richtungen) zaehlen fuer den Betrachter nicht.
+                 blocks.bedingung(models.ChatMessage.user_id, blocks.ids_fuer(db, viewer)))
          .group_by(models.ChatMessage.scope))
     out = {scopes[sc]: int(n) for sc, n in q.all()}
     if out:
