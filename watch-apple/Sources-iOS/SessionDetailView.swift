@@ -665,6 +665,12 @@ struct SessionDetailView: View {
         // als der allgemeine Nur-GPS-Hinweis (Fall vom 03.09.) — aber nur, wenn wirklich keine
         // Laeufe herauskamen; sonst behauptet der Satz etwas, das man daneben widerlegt sieht.
         if m.gps_frozen == true && ohneLaeufe { return Loc.t("sd.gpsFrozen", lang) }
+        // Sensor pausiert (Rate ok, aber zu wenig Foil-Zeit abgedeckt) — wie PWA lowCoverageWarning.
+        if let hz = m.accel_abdeckung?.hz, let anteil = m.accel_abdeckung?.anteil, anteil < 0.9 {
+            return Loc.t("sd.lowCoverageWarning", lang)
+                .replacingOccurrences(of: "{hz}", with: String(Int(hz.rounded())))
+                .replacingOccurrences(of: "{pct}", with: String(Int((anteil * 100).rounded())))
+        }
         if let hz = m.accel_hz_effective, hz > 0 {
             return Loc.t("sd.lowRateWarning", lang)
                 .replacingOccurrences(of: "{hz}", with: String(Int(hz.rounded())))

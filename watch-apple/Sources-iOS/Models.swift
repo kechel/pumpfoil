@@ -1447,6 +1447,11 @@ struct SportZahlen: Codable {
 
 // Session-weite Kennzahlen (metrics_json) — Basis für den Stats-Block in der Liste.
 // Numerische Felder bewusst Double? (toleriert Int/Float aus dem JSON, kein Decode-Bruch).
+struct AccelAbdeckung: Codable {
+    let hz: Double?
+    let anteil: Double?
+}
+
 struct Metrics: Codable {
     let num_segments: Int?
     let avg_speed_mps: Double?
@@ -1469,6 +1474,9 @@ struct Metrics: Codable {
     // Rate; bei FR55 & Co. liegt sie unter der angeforderten und reicht dem Modell nicht.
     let detection: String?
     let accel_hz_effective: Double?
+    /// Nur bei verdaechtig niedriger Durchschnittsrate (Server seit 06.12.2026): hz = Rate, solange der
+    /// Sensor lief; anteil = 0..1 der Foil-Zeit mit Daten. anteil < 0.9 -> Uhr hat den Sensor pausiert.
+    var accel_abdeckung: AccelAbdeckung? = nil
     /// "board" = Handy am Brett: Laeufe absichtlich per GPS, Pumps trotzdem aus dem Accel — dann ist
     /// „gps_only" KEIN Mangel und der Nur-GPS-Hinweis falsch (PWA seit 03.10.2026).
     let model_skipped: String?

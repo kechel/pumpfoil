@@ -412,6 +412,12 @@ data class Analysis(
 
 // Session-weite Kennzahlen (metrics_json) — Basis für den Stats-Block in der Liste.
 @Serializable
+data class AccelAbdeckung(
+    val hz: Double? = null,
+    val anteil: Double? = null,
+)
+
+@Serializable
 data class Metrics(
     @SerialName("num_segments") val numSegments: Int? = null,
     @SerialName("avg_speed_mps") val avgSpeedMps: Double? = null,
@@ -422,6 +428,9 @@ data class Metrics(
     // Rate; bei FR55 & Co. liegt sie unter der angeforderten und reicht dem Modell nicht.
     val detection: String? = null,
     @SerialName("accel_hz_effective") val accelHzEffective: Double? = null,
+    // Nur bei verdaechtig niedriger Durchschnittsrate (Server seit 06.12.2026): hz = Rate, solange der
+    // Sensor lief; anteil = 0..1 der Foil-Zeit mit Daten. anteil < 0.9 -> Uhr hat den Sensor pausiert.
+    @SerialName("accel_abdeckung") val accelAbdeckung: AccelAbdeckung? = null,
     // "board" = Handy am Brett: Laeufe absichtlich per GPS, Pumps trotzdem aus dem Accel — dann
     // ist „gps_only" KEIN Mangel und der Nur-GPS-Hinweis falsch (PWA seit 03.10.2026).
     @SerialName("model_skipped") val modelSkipped: String? = null,

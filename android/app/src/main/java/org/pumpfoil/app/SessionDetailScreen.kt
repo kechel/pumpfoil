@@ -719,7 +719,14 @@ private fun DetailContent(s: SessionDetail, neighbors: Neighbors? = null, onOpen
         // die GPS-Erkennung gewollt; „nur ~47 Hz, braucht 15 Hz" stand so bei einem Nutzer am 07.10.
         if (mdet?.detection == "gps_only" && mdet.modelSkipped != "board" && !zeigeEingefroren && s.status != "live") {
             val hzEff = mdet.accelHzEffective
-            val warnText = if (hzEff != null && hzEff > 0)
+            // Sensor pausiert (Rate ok, aber zu wenig Foil-Zeit abgedeckt) — wie PWA lowCoverageWarning.
+            val abd = mdet.accelAbdeckung
+            val abdHz = abd?.hz
+            val abdAnteil = abd?.anteil
+            val warnText = if (abdHz != null && abdAnteil != null && abdAnteil < 0.9)
+                I18n.t("sd.lowCoverageWarning").replace("{hz}", Math.round(abdHz).toString())
+                    .replace("{pct}", Math.round(abdAnteil * 100).toString())
+            else if (hzEff != null && hzEff > 0)
                 I18n.t("sd.lowRateWarning").replace("{hz}", Math.round(hzEff).toString())
             else I18n.t("sd.gpsWarning")
             Card(
