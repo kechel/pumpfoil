@@ -10,7 +10,7 @@ from sqlalchemy import func
 from sqlalchemy.orm import Session
 
 from .. import kunst as K
-from .. import models, storage
+from .. import models, sportprofil, storage
 from .deps import current_user, require_social   # Age-Gate unter 13 an Einreichen/Herz/Melden (R2-T4)
 from ..config import get_settings
 from ..db import get_db
@@ -38,8 +38,15 @@ def _runde(e: models.TeamEvent, nr: int) -> dict:
     return r
 
 
+GANZE_FAHRT_BIS = 10**15   # ms; sicher unter 2^53 (JS-Clients pruefen nur a <= t <= z)
+
+
 def _laeufe(db: Session, s: models.Session) -> list[tuple[int, int]]:
-    """Erkannte Laeufe der Session (nur dort wird gezeichnet, Jan 18.11.2026)."""
+    """Erkannte Laeufe der Session (nur dort wird gezeichnet, Jan 18.11.2026). Bei Sportarten, deren Einheit die ganze
+    Fahrt ist (Sportprofil hauptzahl=gesamt: Wind, Paddeln, Schnee, SUP-Foil, eFoil, Foildrive), zaehlt die ganze Fahrt
+    als ein Stueck (Jan 07.12.2026, Anlass: SUP-Foil-Sessions ohne erkannte Laeufe fehlten in der Auswahl)."""
+    if sportprofil.profil(s.sport_class).get("hauptzahl") == "gesamt":
+        return [(0, GANZE_FAHRT_BIS)]
     ar = db.query(models.AnalysisResult.segments_json).filter(models.AnalysisResult.session_id == s.id).first()
     return K.laeufe(ar[0] if ar else None)
 

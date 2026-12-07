@@ -479,3 +479,13 @@ def test_herzen_parallel_nicht_ueber_die_grenze(client, monkeypatch):
         assert db.query(models.KunstHerz).filter_by(event_id=eid, user_id=wid).count() == K.HERZEN_JE_RUNDE
     finally:
         db.close()
+
+
+def test_ganze_fahrt_bei_sportarten_mit_gesamt_profil():
+    """SUP-Foil & Co. (Sportprofil hauptzahl=gesamt): die ganze Fahrt ist das Stueck, auch ohne erkannte Laeufe
+    (07.12.2026: SUP-Foil-Sessions ohne Laeufe fehlten in der Auswahl der Runde)."""
+    from types import SimpleNamespace
+    from app.api import kunst as KA
+    for sport in ("sup_paddle", "wingfoil", "efoil"):
+        assert KA._laeufe(None, SimpleNamespace(sport_class=sport, id=0)) == [(0, KA.GANZE_FAHRT_BIS)]
+    assert KA.GANZE_FAHRT_BIS < 2**53
