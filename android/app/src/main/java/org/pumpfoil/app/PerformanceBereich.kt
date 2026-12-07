@@ -309,7 +309,7 @@ private fun UebersichtTeil(je: Map<String, List<PerfZeile>>, alle: List<PerfZeil
     // geschuetztes Leerzeichen vor %, damit die Prozente nicht umbrechen (Web e7e902263)
     fun quote(n: Int) = if (alle.isEmpty()) "–" else "${Math.round(100.0 * n / alle.size)}\u00a0%"
     // Kennzahlen + Saison als sechste Kachel (wie Web 20.11.2026): 2 Reihen zu 3; dazu als siebte „Ø je Tag" (Web 4f5ff5a42,
-    // nur mit neuerem Server, erkennbar an regel.min_tage) ueber die ganze Breite — wie im Web auf schmalen Schirmen
+    // nur mit neuerem Server, erkennbar an regel.min_tage); dann 3 + 2 + Saison/Ø als Paar in der letzten Reihe (Jan 07.12.2026)
     var saisonOffen by remember { mutableStateOf(false) }
     data class Kachel(val icon: Int, val wert: String, val label: String, val art: String = "")
     val kacheln = listOf(
@@ -321,7 +321,9 @@ private fun UebersichtTeil(je: Map<String, List<PerfZeile>>, alle: List<PerfZeil
     ) + listOfNotNull(saison?.let { Kachel(R.drawable.perf_season_cup, "${it.punkte}", I18n.t("perf.saisonTitel"), art = "saison") },
         saison?.takeIf { it.regel.minTage != null }?.let {
             Kachel(R.drawable.perf_daily_average, zahl1(it.schnitt), I18n.t("perf.rangliste.schnitt"), art = "schnitt") })
-    kacheln.chunked(3).forEach { reihe ->
+    val mitSchnitt = kacheln.any { it.art == "schnitt" }
+    val reihen = if (mitSchnitt) listOf(kacheln.take(3), kacheln.subList(3, 5), kacheln.drop(5)) else kacheln.chunked(3)
+    reihen.forEach { reihe ->
         Row(Modifier.fillMaxWidth().padding(bottom = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             reihe.forEach { k ->
                 when (k.art) {
@@ -335,7 +337,7 @@ private fun UebersichtTeil(je: Map<String, List<PerfZeile>>, alle: List<PerfZeil
                     else -> KennzahlKachel(k.icon, k.wert, k.label, Modifier.weight(1f))
                 }
             }
-            if (reihe.singleOrNull()?.art != "schnitt") repeat(3 - reihe.size) { Spacer(Modifier.weight(1f)) }
+            if (!mitSchnitt) repeat(3 - reihe.size) { Spacer(Modifier.weight(1f)) }
         }
     }
     if (saisonOffen && saison != null) SaisonDialog(saison) { saisonOffen = false }

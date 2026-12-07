@@ -1537,14 +1537,29 @@ struct PerformanceBereich: View {
             ("PerfTrophy", String(alle.filter { $0.platz == 1 }.count), Loc.t("perf.siege", lang)),
             ("PerfPodium", quote(alle.filter { $0.platz <= 3 }.count), Loc.t("perf.podium", lang)),
             ("PerfMedal", quote(alle.filter { $0.platz <= 10 }.count), Loc.t("perf.top10", lang))]
-        // Saison als sechste Kachel (Web 20.11.2026), darunter die siebte „Ø je Tag" ueber die ganze Breite (web SchnittKarte,
-        // am Handy col-span-2; Server seit 05.12.2026)
+        // Saison als sechste Kachel (Web 20.11.2026); mit der siebten „Ø je Tag" (Server seit 05.12.2026) 3 + 2 und
+        // Saison/Ø als Paar in der letzten Reihe (Jan 07.12.2026), sonst wie bisher 3er-Raster
         return VStack(spacing: 8) {
-            LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible()), GridItem(.flexible())], spacing: 8) {
-                ForEach(werte, id: \.0) { w in kachel(w.0, w.1, w.2) }
-                if let s = daten?.saison { saisonKachel(s) }
+            if let s = daten?.saison, s.schnitt_fahrer != nil {
+                kennzahlReihe(Array(werte.prefix(3)))
+                kennzahlReihe(Array(werte.suffix(2)))
+                HStack(spacing: 8) {
+                    saisonKachel(s)
+                    schnittKachel(s)
+                }
+            } else {
+                LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible()), GridItem(.flexible())], spacing: 8) {
+                    ForEach(werte, id: \.0) { w in kachel(w.0, w.1, w.2) }
+                    if let s = daten?.saison { saisonKachel(s) }
+                }
             }
-            if let s = daten?.saison, s.schnitt_fahrer != nil { schnittKachel(s) }
+        }
+    }
+
+    /// Eine Reihe gleich breiter Kennzahl-Kacheln (Paar-Layout mit Ø je Tag).
+    private func kennzahlReihe(_ ws: [(String, String, String)]) -> some View {
+        HStack(spacing: 8) {
+            ForEach(ws, id: \.0) { w in kachel(w.0, w.1, w.2) }
         }
     }
 
