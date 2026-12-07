@@ -21,7 +21,7 @@ export interface N7 {
   next: { h: string; p: string };
   /** Alternativtexte der Kacheln (die Kacheln selbst sind englisch) */
   /** Schaubild Betreiber/Plattform/REST/Knoten; {x} = Buchstabe */
-  bild: { betreiber: string; weitere: string; app: string; rest: string; knoten: string; direkt: string; auswertung: string; cap: string };
+  bild: { betreiber: string; weitere: string; app: string; rest: string; knoten: string; direkt: string; auswertung: string; legende: string[]; cap: string };
   alt: { dream: string; email: string; anyApp: string; nothingChanges: string; oneTick: string; gdpr: string };
 }
 
@@ -86,6 +86,7 @@ const en: N7 = {
   bild: {
     betreiber: "Operator {x}", weitere: "more operators", app: "App {x}", rest: "REST API", knoten: "Node {x}",
     direkt: "Web · apps · watches", auswertung: "pumpfoil.org analysis",
+    legende: ["Raw data stays with its operator — only results are shared.", "Every node runs the same analysis.", "Analysis updates are versioned and rolled out in advance for fixed effective dates."],
     cap: "Each operator runs its own node, and every node runs the same pumpfoil.org analysis. Apps connect via the REST API, the node does the analysis and talks to the network. pumpfoil.org has no separate app in between: web, apps and watches talk to the node directly.",
   },
   alt: {
@@ -159,6 +160,7 @@ const de: N7 = {
   bild: {
     betreiber: "Betreiber {x}", weitere: "weitere Betreiber", app: "App {x}", rest: "REST-API", knoten: "Knoten {x}",
     direkt: "Web · Apps · Uhren", auswertung: "pumpfoil.org-Auswertung",
+    legende: ["Rohdaten bleiben beim Betreiber — geteilt werden nur Ergebnisse.", "Jeder Knoten rechnet mit derselben Auswertung.", "Updates der Auswertung sind versioniert und werden vorab zu festen Stichtagen ausgerollt."],
     cap: "Jeder Betreiber betreibt seinen eigenen Knoten, und jeder Knoten rechnet mit derselben pumpfoil.org-Auswertung. Apps binden sich per REST-API an, der Knoten wertet aus und spricht mit dem Netz. Bei pumpfoil.org gibt es keine App dazwischen: Web, Apps und Uhren sprechen direkt mit dem Knoten.",
   },
   alt: {

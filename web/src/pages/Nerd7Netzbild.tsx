@@ -1,115 +1,124 @@
 import type { N7 } from "./nerd7.i18n";
+import { WELLEN_PFAD, WELLEN_TRANSFORM, WELLEN_VIEWBOX } from "./nerd7.wellen";
 
-// Schaubild Teil 7 (Jan 07.12.2026): je Betreiber ein Kreis — Plattform -> REST-API -> Knoten; bei pumpfoil.org ohne
-// REST, Web/Apps/Uhren direkt am Knoten. Die Netz-Pfeile laufen von Knoten zu Knoten („dann ist es klarer, dass nur die
-// miteinander kommunizieren"), ohne Beschriftung (hier nur Technik). Feste Farben auf weissem Grund (wie FedStufen),
-// damit es in hell und dunkel gleich aussieht; nur die Beschriftung kommt aus der Sprachdatei.
+// Schaubild Teil 7 (Jan 07.12.2026): je Betreiber ein Kreis in eigener Farbe — App -> REST-API -> Knoten; pumpfoil.org im
+// echten CI (Navy/Cyan, echte Wellen aus brand/master/base/waves.svg) ohne REST, Web/Apps/Uhren direkt am Knoten. Die Knoten
+// sind ueberall gleich (Cyan, „pumpfoil.org-Auswertung") und zeigen zur Mitte; nur sie sprechen miteinander (Netz in der
+// Mitte, Pfeile von Knoten zu Knoten). Vier Kreise im Quadrat, oben Stapel nach unten, unten nach oben — keine Linie
+// kreuzt ein anderes Element. Feste Farben auf weissem Grund (wie FedStufen); Beschriftung aus der Sprachdatei.
 
-const CYAN = "#22d3ee", DUNKEL = "#0f172a", GRAU = "#64748b", LINIE = "#94a3b8";
+const CYAN = "#22d3ee", NAVY = "#020617", DUNKEL = "#0f172a", GRAU = "#64748b";
 const SCHRIFT = "Lato, system-ui, sans-serif";
 
-type Farbe = { rand: string; grund: string; app: string; schrift: string };
-type Kreis = { x: number; y: number; r: number; titel: string; farbe: Farbe; gestrichelt?: boolean };
-// Betreiber in eigenen Farben; die Knoten dagegen ueberall gleich (Cyan, gleiche Auswertung) — Jan 07.12.2026
-// pumpfoil.org im echten CI (docs/BRAND.md): Navy #020617, Cyan #22d3ee, weisser Text, Wellen in Cyan
-const NAVY = "#020617";
-const PUMPFOIL: Farbe = { rand: CYAN, grund: NAVY, app: "#1e293b", schrift: "#ffffff" };
-const VIOLETT: Farbe = { rand: "#8b5cf6", grund: "#f5f3ff", app: "#ede9fe", schrift: "#6d28d9" };
-const ORANGE: Farbe = { rand: "#f59e0b", grund: "#fffbeb", app: "#fef3c7", schrift: "#b45309" };
-const GRAUTON: Farbe = { rand: LINIE, grund: "#f8fafc", app: "#e2e8f0", schrift: GRAU };
-type Kn = { x: number; y: number; w: number; h: number };
+type Farbe = { rand: string; grund: string; app: string; appText: string; titel: string; pfeil: string; gestrichelt?: boolean };
+const PUMPFOIL: Farbe = { rand: CYAN, grund: NAVY, app: "#1e293b", appText: "#ffffff", titel: "#ffffff", pfeil: "#ffffff" };
+const VIOLETT: Farbe = { rand: "#8b5cf6", grund: "#f5f3ff", app: "#ede9fe", appText: DUNKEL, titel: "#6d28d9", pfeil: "#6d28d9" };
+const ORANGE: Farbe = { rand: "#f59e0b", grund: "#fffbeb", app: "#fef3c7", appText: DUNKEL, titel: "#b45309", pfeil: "#b45309" };
+const GRAUTON: Farbe = { rand: "#94a3b8", grund: "#f8fafc", app: "#e2e8f0", appText: DUNKEL, titel: GRAU, pfeil: GRAU, gestrichelt: true };
 
-function Kasten({ k, text, art, unter, farbe }: { k: Kn; text: string; art: "app" | "rest" | "knoten"; unter?: string; farbe?: Farbe }) {
-  const fill = art === "knoten" ? CYAN : art === "rest" ? "#ffffff" : (farbe?.app ?? "#e2e8f0");
-  const rand = art === "rest" ? (farbe?.rand ?? DUNKEL) : art === "knoten" ? "#0e7490" : "none";
+const R = 150;           // Kreisradius
+const BREIT = 196;       // Breite von App- und Knoten-Kasten
+
+type Pkt = { x: number; y: number };
+
+function Kasten({ x, y, w, h, fill, rand, strich, rx, zeile1, zeile2, farbe, dick }: {
+  x: number; y: number; w: number; h: number; fill: string; rand?: string; strich?: string; rx: number;
+  zeile1: string; zeile2?: string; farbe: string; dick?: boolean;
+}) {
   return (
     <g>
-      <rect x={k.x - k.w / 2} y={k.y - k.h / 2} width={k.w} height={k.h} rx={art === "rest" ? k.h / 2 : 8} fill={fill}
-        stroke={rand} strokeWidth={art === "knoten" ? 2 : 1.5} strokeDasharray={art === "rest" ? "5 3" : undefined} />
-      <text x={k.x} y={unter ? k.y - 3 : k.y + 5} textAnchor="middle" fontSize={art === "rest" ? 14 : 15} fontWeight={art === "knoten" ? 800 : 600}
-        fill={art === "app" && farbe === PUMPFOIL ? "#ffffff" : DUNKEL} fontFamily={SCHRIFT}>{text}</text>
-      {unter && <text x={k.x} y={k.y + 15} textAnchor="middle" fontSize={12} fontWeight={600} fill="#164e63" fontFamily={SCHRIFT}>{unter}</text>}
+      <rect x={x - w / 2} y={y - h / 2} width={w} height={h} rx={rx} fill={fill} stroke={rand ?? "none"} strokeWidth={rand ? 1.5 : 0}
+        strokeDasharray={strich} />
+      <text x={x} y={zeile2 ? y - 4 : y + 5} textAnchor="middle" fontSize={15} fontWeight={dick ? 800 : 600} fill={farbe}
+        fontFamily={SCHRIFT}>{zeile1}</text>
+      {zeile2 && <text x={x} y={y + 15} textAnchor="middle" fontSize={12} fontWeight={600} fill="#155e75" fontFamily={SCHRIFT}>{zeile2}</text>}
     </g>
   );
 }
 
-function Pfeil({ x, y1, y2, hell }: { x: number; y1: number; y2: number; hell?: boolean }) {
-  return <line x1={x} y1={y1} x2={x} y2={y2} stroke={hell ? "#ffffff" : DUNKEL} strokeWidth={2} markerEnd={hell ? "url(#n7spitzehell)" : "url(#n7spitze)"} />;
+function Pfeil({ x, von, bis, farbe }: { x: number; von: number; bis: number; farbe: string }) {
+  const id = `n7p-${farbe.slice(1)}`;
+  return (
+    <g>
+      <defs>
+        <marker id={id} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill={farbe} />
+        </marker>
+      </defs>
+      <line x1={x} y1={von} x2={x} y2={bis} stroke={farbe} strokeWidth={2} markerEnd={`url(#${id})`} />
+    </g>
+  );
 }
 
-/** Abstand von der Kastenmitte bis zum Rand in Richtung (ux, uy), plus Luft fuer die Pfeilspitze */
-function rand(k: Kn, ux: number, uy: number): number {
-  return Math.min(ux ? k.w / 2 / Math.abs(ux) : 1e9, uy ? k.h / 2 / Math.abs(uy) : 1e9) + 5;
+/** Ein Betreiber-Kreis. `unten` = Kreis in der unteren Reihe: Knoten oben (zur Mitte), Titel unten. */
+function Betreiber({ m, f, unten, titel, app, rest, knoten, auswertung, wortmarke }: {
+  m: Pkt; f: Farbe; unten: boolean; titel: string; app?: string; rest?: string; knoten: string; auswertung: string; wortmarke?: boolean;
+}) {
+  const s = unten ? -1 : 1;                         // Richtung des Stapels: oben nach unten, unten nach oben
+  const yTitel = m.y - s * 106, yApp = m.y - s * 52, yRest = m.y + s * 6, yKnoten = m.y + s * 68;
+  return (
+    <g>
+      <circle cx={m.x} cy={m.y} r={R} fill={f.grund} stroke={f.rand} strokeWidth={2.5} strokeDasharray={f.gestrichelt ? "8 6" : undefined} />
+      {wortmarke ? (
+        <g>
+          <svg x={m.x - 88} y={yTitel - 20} width={34} height={23} viewBox={WELLEN_VIEWBOX}>
+            <path transform={WELLEN_TRANSFORM} d={WELLEN_PFAD} fill={CYAN} />
+          </svg>
+          <text x={m.x - 49} y={yTitel} fontSize={20} fontWeight={800} fill="#ffffff" fontFamily={SCHRIFT}>
+            pumpfoil<tspan fill={CYAN}>.org</tspan>
+          </text>
+        </g>
+      ) : (
+        <text x={m.x} y={yTitel + (unten ? 10 : 0)} textAnchor="middle" fontSize={16} fontWeight={800} fill={f.titel} fontFamily={SCHRIFT}
+          letterSpacing="0.3">{titel}</text>
+      )}
+      {app && <Kasten x={m.x} y={yApp} w={BREIT} h={40} rx={8} fill={f.app} zeile1={app} farbe={f.appText} />}
+      {app && rest && <>
+        <Pfeil x={m.x} von={yApp + s * 21} bis={yRest - s * 17} farbe={f.pfeil} />
+        <Kasten x={m.x} y={yRest} w={132} h={30} rx={15} fill="#ffffff" rand={f.rand} strich="5 3" zeile1={rest} farbe={DUNKEL} />
+        <Pfeil x={m.x} von={yRest + s * 16} bis={yKnoten - s * 28} farbe={f.pfeil} />
+      </>}
+      {app && !rest && <Pfeil x={m.x} von={yApp + s * 21} bis={yKnoten - s * 28} farbe={f.pfeil} />}
+      <Kasten x={m.x} y={yKnoten} w={BREIT} h={52} rx={9} fill={CYAN} rand="#0e7490" zeile1={knoten} zeile2={auswertung} farbe={DUNKEL} dick />
+    </g>
+  );
 }
 
 export function Netzbild({ b }: { b: N7["bild"] }) {
-  const pf: Kreis = { x: 480, y: 165, r: 135, titel: "pumpfoil.org", farbe: PUMPFOIL };
-  const a: Kreis = { x: 175, y: 440, r: 150, titel: b.betreiber.replace("{x}", "A"), farbe: VIOLETT };
-  const bb: Kreis = { x: 785, y: 440, r: 150, titel: b.betreiber.replace("{x}", "B"), farbe: ORANGE };
-  const w: Kreis = { x: 480, y: 615, r: 110, titel: b.weitere, farbe: GRAUTON, gestrichelt: true };
-  const kPf: Kn = { x: pf.x, y: pf.y + 62, w: 200, h: 52 };
-  const kA: Kn = { x: a.x, y: a.y + 66, w: 190, h: 52 };
-  const kB: Kn = { x: bb.x, y: bb.y + 66, w: 190, h: 52 };
-  const kW: Kn = { x: w.x, y: w.y - 12, w: 190, h: 52 };
-  const kanten: [Kn, Kn][] = [[kPf, kA], [kPf, kB], [kA, kB], [kA, kW], [kB, kW], [kPf, kW]];
+  const PF: Pkt = { x: 200, y: 175 }, A: Pkt = { x: 800, y: 175 }, W: Pkt = { x: 200, y: 585 }, B: Pkt = { x: 800, y: 585 };
+  const kn = (m: Pkt, unten: boolean): Pkt => ({ x: m.x, y: m.y + (unten ? -68 : 68) });
+  const knoten = [kn(PF, false), kn(A, false), kn(B, true), kn(W, true)];
+  const kanten: [number, number][] = [[0, 1], [1, 2], [2, 3], [3, 0], [0, 2], [1, 3]];
+  const halbB = BREIT / 2 + 6, halbH = 26 + 6;
   return (
-    <svg viewBox="0 0 960 735" role="img" aria-label={b.cap} className="block h-auto w-full">
+    <svg viewBox="0 0 1000 890" role="img" aria-label={b.cap} className="block h-auto w-full">
       <defs>
-        <marker id="n7spitze" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-          <path d="M0,0 L10,5 L0,10 z" fill={DUNKEL} />
-        </marker>
-        <marker id="n7spitzehell" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-          <path d="M0,0 L10,5 L0,10 z" fill="#ffffff" />
-        </marker>
         <marker id="n7netz" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
           <path d="M0,0 L10,5 L0,10 z" fill={GRAU} />
         </marker>
       </defs>
-      <rect width="960" height="735" fill="#ffffff" />
-      {[pf, a, bb, w].map((k, i) => (
-        <g key={i}>
-          <circle cx={k.x} cy={k.y} r={k.r} fill={k.farbe.grund} stroke={k.farbe.rand}
-            strokeWidth={2.5} strokeDasharray={k.gestrichelt ? "7 5" : undefined} />
-          {k === pf ? (
-            // Wortmarke wie im Header (Wordmark.tsx): Wellen + „pumpfoil" weiss + „.org" cyan
-            <g>
-              <g transform={`translate(${k.x - 78} ${k.y - k.r + 16}) scale(1.1)`} fill="none" stroke={CYAN} strokeWidth={2.2}
-                strokeLinecap="round" strokeLinejoin="round">
-                <path d="M2 12c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 2-2 4-2" />
-                <path d="M2 17c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 2-2 4-2" />
-              </g>
-              <text x={k.x - 46} y={k.y - k.r + 37} fontSize={20} fontWeight={800} fill="#ffffff" fontFamily={SCHRIFT}>
-                pumpfoil<tspan fill={CYAN}>.org</tspan>
-              </text>
-            </g>
-          ) : (
-            <text x={k.x} y={k.gestrichelt ? k.y + 46 : k.y - k.r + 30} textAnchor="middle" fontSize={k.gestrichelt ? 14 : 16}
-              fontWeight={800} fill={k.farbe.schrift} fontFamily={SCHRIFT} letterSpacing="0.5">{k.titel}</text>
-          )}
-        </g>
-      ))}
-      {/* Netz: nur Knoten sprechen miteinander, beidseitig, ueber den Kreisen */}
-      {kanten.map(([p, q], i) => {
+      <rect width="1000" height="890" fill="#ffffff" />
+      <Betreiber m={PF} f={PUMPFOIL} unten={false} titel="pumpfoil.org" wortmarke app={b.direkt} knoten={b.knoten.replace("{x}", "pumpfoil.org")} auswertung={b.auswertung} />
+      <Betreiber m={A} f={VIOLETT} unten={false} titel={b.betreiber.replace("{x}", "A")} app={b.app.replace("{x}", "A")} rest={b.rest} knoten={b.knoten.replace("{x}", "A")} auswertung={b.auswertung} />
+      <Betreiber m={B} f={ORANGE} unten titel={b.betreiber.replace("{x}", "B")} app={b.app.replace("{x}", "B")} rest={b.rest} knoten={b.knoten.replace("{x}", "B")} auswertung={b.auswertung} />
+      <Betreiber m={W} f={GRAUTON} unten titel={b.weitere} knoten={b.knoten.replace("{x}", "…")} auswertung={b.auswertung} />
+      {/* Netz: nur die Knoten sprechen miteinander — vom Kastenrand zum Kastenrand, beidseitig */}
+      {kanten.map(([i, j]) => {
+        const p = knoten[i], q = knoten[j];
         const dx = q.x - p.x, dy = q.y - p.y, l = Math.hypot(dx, dy), ux = dx / l, uy = dy / l;
-        const rp = rand(p, ux, uy), rq = rand(q, ux, uy);
-        return <line key={i} x1={p.x + ux * rp} y1={p.y + uy * rp} x2={q.x - ux * rq} y2={q.y - uy * rq}
+        const t = Math.min(ux ? halbB / Math.abs(ux) : 1e9, uy ? halbH / Math.abs(uy) : 1e9);
+        return <line key={`${i}${j}`} x1={p.x + ux * t} y1={p.y + uy * t} x2={q.x - ux * t} y2={q.y - uy * t}
           stroke={GRAU} strokeWidth={2.5} markerStart="url(#n7netz)" markerEnd="url(#n7netz)" />;
       })}
-      {/* pumpfoil.org: kein REST, Web/Apps/Uhren direkt am Knoten */}
-      <Kasten k={{ x: pf.x, y: pf.y - 26, w: 190, h: 40 }} text={b.direkt} art="app" farbe={pf.farbe} />
-      <Pfeil x={pf.x} y1={pf.y - 5} y2={pf.y + 33} hell />
-      <Kasten k={kPf} text={b.knoten.replace("{x}", "pumpfoil.org")} unter={b.auswertung} art="knoten" />
-      {/* Betreiber A und B: App -> REST-API -> Knoten */}
-      {([[a, kA, "A"], [bb, kB, "B"]] as [Kreis, Kn, string][]).map(([c, kn, n]) => (
-        <g key={n}>
-          <Kasten k={{ x: c.x, y: c.y - 62, w: 150, h: 40 }} text={b.app.replace("{x}", n)} art="app" farbe={c.farbe} />
-          <Pfeil x={c.x} y1={c.y - 41} y2={c.y - 17} />
-          <Kasten k={{ x: c.x, y: c.y, w: 120, h: 30 }} text={b.rest} art="rest" farbe={c.farbe} />
-          <Pfeil x={c.x} y1={c.y + 16} y2={c.y + 40} />
-          <Kasten k={kn} text={b.knoten.replace("{x}", n)} unter={b.auswertung} art="knoten" />
-        </g>
-      ))}
-      <Kasten k={kW} text={b.knoten.replace("{x}", "…")} unter={b.auswertung} art="knoten" />
+      {/* Erklaerung unten links (Jan 07.12.2026) */}
+      <g>
+        {b.legende.map((t, i) => (
+          <g key={i}>
+            <circle cx={58} cy={786 + i * 30} r={5} fill={CYAN} stroke="#0e7490" strokeWidth={1.5} />
+            <text x={74} y={791 + i * 30} fontSize={16} fontWeight={600} fill={DUNKEL} fontFamily={SCHRIFT}>{t}</text>
+          </g>
+        ))}
+      </g>
     </svg>
   );
 }
