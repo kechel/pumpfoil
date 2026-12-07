@@ -1582,6 +1582,14 @@ kleinere Nummer im Store und muesste mit einer weiteren Version geheilt werden.
 
 ## 📥 Inbox
 
+### 07.12.2026 — Garmin-Nebendisplay (kleiner Kreis): Text wird abgeschnitten + eigenes Datenfeld dort (Nutzer-Vorschlag, nur gemerkt)
+Ein Nutzer (DM an Jan 07.12. 17:22, mit Screenshot): Auf Garmin-Uhren mit dem kleinen runden Nebendisplay (Instinct-
+Linie u. ä.) überdeckt der Rand des Kreises inzwischen Teile des Textes — frühere App-Fassungen ließen den Bereich frei.
+Vorschlag: das Nebendisplay als eigenes, in den Anzeige-Einstellungen wählbares Datenfeld (wie Garmin es selbst nutzt,
+z. B. für Puls). Jan: „sounds like a good idea". Bezug: 12a9cd8cc (Instinct-Mittelklasse: erstes Feld neben das
+Nebendisplay). NICHT gebaut — Uhren-Apps nur Fehler beheben (CLAUDE.md); der abgeschnittene Text ist ein Fehler, das
+konfigurierbare Feld eine Erweiterung → mit Jan klären, wenn es drankommt.
+
 ### 02.12.2026 — Garmin 1.0.106: Accel-Restversatz ~0,8 s (zeit_v=2), Jan erinnern
 Gemessen gegen Garmin-FIT derselben Aufnahme (fēnix 7X Pro, Joggen): Accel +0,84 s hinter GPS (vorher 1.0.105 gleiche Uhr +1,38 s). Der Uhr-Fix behebt nur ~0,5 s (Blockende war schon richtig). Server korrigiert zeit_v=2 bisher nicht. Nach Store-Freigabe an mehreren echten Fahrten nachmessen, dann eigene Korrektur (~−0,8 s) mit lesender Regression — Analyse-Pipeline, nur mit Jans OK.
 
