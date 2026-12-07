@@ -38,7 +38,8 @@ log = logging.getLogger(__name__)
 
 ROLLEN = ("original", "ersatz")
 SPOOL = Path("/var/lib/postgresql/hotswap")
-HELFER = "/srv/pumpfoil/deploy/federation/hotswap-helfer.sh"
+# Ort des Hilfsskripts aus dem Ort des Codes (07.12.2026): Knoten /srv/pumpfoil/…, pumpfoil.org /home/jan/garmin-connect-iq/…
+HELFER = os.environ.get("FED_HOTSWAP_HELFER") or str(Path(__file__).resolve().parents[3] / "deploy/federation/hotswap-helfer.sh")
 STUECK = 8 * 1024 * 1024                     # Grundkopie in Stuecken (fortsetzbar)
 SEITE = 5000                                 # Dateiliste je Abruf
 VOLL_ALLE_S = 6 * 3600                       # Abgleich mit Loeschungen (volle Liste)

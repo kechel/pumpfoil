@@ -23,8 +23,11 @@ set -euo pipefail
 [ "$(id -u)" = 0 ] || { echo "bitte als root"; exit 1; }
 PGV=17
 SPOOL=/var/lib/postgresql/hotswap
-BASIS=/srv/pumpfoil
+# Basis aus dem Ort dieses Skripts (07.12.2026, pumpfoil.org als Original): auf Knoten /srv/pumpfoil (Nutzer foil), auf
+# pumpfoil.org /home/jan/garmin-connect-iq (Nutzer jan). Besitzer/Gruppe der Dateien = die der .env (App-Nutzer).
+BASIS=$(cd "$(dirname "$(readlink -f "$0")")/../.." && pwd)
 ENVF=$BASIS/server/.env
+APPU=$(stat -c %U "$ENVF" 2>/dev/null || echo foil); APPG=$(stat -c %G "$ENVF" 2>/dev/null || echo foil)
 ERSATZ=$(sed -n 's/^FED_ERSATZ_DIR=//p' "$ENVF" 2>/dev/null | tail -1)
 if [ -z "$ERSATZ" ]; then [ -d /srv/pfdaten ] && ERSATZ=/srv/pfdaten/ersatz || ERSATZ=$BASIS/ersatz; fi
 exec 9>/run/pumpfoil-hotswap.lock
@@ -32,7 +35,7 @@ flock -w 600 9 || { echo "gesperrt"; exit 1; }
 
 case "${1:-}" in
 original-vorbereiten)
-  install -d -o postgres -g foil -m 2750 "$SPOOL" "$SPOOL/wal" "$SPOOL/basis"
+  install -d -o postgres -g "$APPG" -m 2750 "$SPOOL" "$SPOOL/wal" "$SPOOL/basis"
   K=/etc/postgresql/$PGV/main/conf.d/pumpfoil-hotswap.conf
   # Spool-Obergrenze (Review A11 c, 01.12.2026): FED_HOTSWAP_SPOOL_MAX_MB aus der .env, sonst min(20 GB, 20 % der
   # Platte). Darueber kopiert archive_command nichts mehr und meldet `voll` (Erfolg an Postgres, damit pg_wal nie
@@ -63,19 +66,19 @@ original-vorbereiten)
   echo ok ;;
 original-aktiv)
   case "${2:-}" in
-    an) rm -f "$SPOOL/voll"; install -o postgres -g foil -m 640 /dev/null "$SPOOL/aktiv" ;;
+    an) rm -f "$SPOOL/voll"; install -o postgres -g "$APPG" -m 640 /dev/null "$SPOOL/aktiv" ;;
     aus) rm -f "$SPOOL/aktiv" "$SPOOL/voll" "$SPOOL"/wal/* "$SPOOL"/basis/* ;;
     *) echo "an|aus"; exit 2 ;;
   esac
   echo ok ;;
 basis-erstellen)
   [ -f "$SPOOL/aktiv" ] || { echo "erst original-aktiv an"; exit 1; }
-  rm -rf "$SPOOL/basis/tmp"; install -d -o postgres -g foil -m 2750 "$SPOOL/basis/tmp"
+  rm -rf "$SPOOL/basis/tmp"; install -d -o postgres -g "$APPG" -m 2750 "$SPOOL/basis/tmp"
   runuser -u postgres -- pg_basebackup -D "$SPOOL/basis/tmp" -Ft -z -X none -c fast --no-manifest
   mv "$SPOOL/basis/tmp/base.tar.gz" "$SPOOL/basis/base.tar.gz"
   rm -rf "$SPOOL/basis/tmp"
   sha256sum "$SPOOL/basis/base.tar.gz" | cut -d' ' -f1 > "$SPOOL/basis/base.tar.gz.sha256"
-  chown postgres:foil "$SPOOL"/basis/*; chmod 640 "$SPOOL"/basis/*
+  chown postgres:"$APPG" "$SPOOL"/basis/*; chmod 640 "$SPOOL"/basis/*
   echo ok ;;
 wal-weg)
   N="${2:-}"; [[ "$N" =~ ^[0-9A-F]{24}$ ]] || { echo "WAL-Name"; exit 2; }
@@ -90,10 +93,10 @@ env-lesen)
 basis-weg)
   rm -f "$SPOOL"/basis/base.tar.gz "$SPOOL"/basis/base.tar.gz.sha256; echo ok ;;
 ersatz-einrichten)
-  install -d -o foil -g foil -m 711 "$ERSATZ"          # postgres muss nach pg/ und wal/ hinein, Inhalte einzeln geschuetzt
-  install -d -o foil -g foil -m 750 "$ERSATZ/basis" "$ERSATZ/data" "$ERSATZ/media"
-  install -d -o foil -g foil -m 700 "$ERSATZ/identitaet"
-  install -d -o foil -g postgres -m 2770 "$ERSATZ/wal"
+  install -d -o "$APPU" -g "$APPG" -m 711 "$ERSATZ"          # postgres muss nach pg/ und wal/ hinein, Inhalte einzeln geschuetzt
+  install -d -o "$APPU" -g "$APPG" -m 750 "$ERSATZ/basis" "$ERSATZ/data" "$ERSATZ/media"
+  install -d -o "$APPU" -g "$APPG" -m 700 "$ERSATZ/identitaet"
+  install -d -o "$APPU" -g postgres -m 2770 "$ERSATZ/wal"
   if ! pg_lsclusters -h | awk '$2=="ersatz"' | grep -q .; then
     rm -rf /etc/postgresql/$PGV/ersatz              # halb angelegt (z. B. abgebrochener Versuch)
     find "$ERSATZ/pg" -mindepth 1 -delete 2>/dev/null || true
@@ -184,8 +187,8 @@ ersatz-befoerdern-jetzt)
     printf "[Service]\nEnvironmentFile=-%s/einrichtung.env\n" "$ERSATZ/data" > /etc/systemd/system/$u.service.d/einrichtung.conf
   done
   systemctl daemon-reload
-  install -o foil -g foil -m 600 "$OKEY" "$BASIS/fed-schluessel.pem"
-  [ -f "$ERSATZ/identitaet/fed-schluessel.pem.x25519" ] && install -o foil -g foil -m 600 "$ERSATZ/identitaet/fed-schluessel.pem.x25519" "$BASIS/fed-schluessel.pem.x25519"
+  install -o "$APPU" -g "$APPG" -m 600 "$OKEY" "$BASIS/fed-schluessel.pem"
+  [ -f "$ERSATZ/identitaet/fed-schluessel.pem.x25519" ] && install -o "$APPU" -g "$APPG" -m 600 "$ERSATZ/identitaet/fed-schluessel.pem.x25519" "$BASIS/fed-schluessel.pem.x25519"
   systemctl restart foil-node
   echo ok ;;
 *)
