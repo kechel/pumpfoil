@@ -28,6 +28,10 @@ SPOOL=/var/lib/postgresql/hotswap
 BASIS=$(cd "$(dirname "$(readlink -f "$0")")/../.." && pwd)
 ENVF=$BASIS/server/.env
 APPU=$(stat -c %U "$ENVF" 2>/dev/null || echo foil); APPG=$(stat -c %G "$ENVF" 2>/dev/null || echo foil)
+# Cluster des Originals (07.12.2026): am Port aus DATABASE_URL erkannt — pumpfoil.org hat einen eigenen Cluster 17/pumpfoil
+# (Port 5434), damit der Hot Swap nur dessen Datenbank spiegelt und nicht die anderer Projekte auf derselben Maschine.
+OPORT=$(sed -n 's#^DATABASE_URL=.*@[^:/]*:\([0-9][0-9]*\)/.*#\1#p' "$ENVF" 2>/dev/null | tail -1); OPORT=${OPORT:-5432}
+OCL=$(pg_lsclusters -h 2>/dev/null | awk -v v="$PGV" -v p="$OPORT" '$1==v && $3==p {print $2}' | head -1); OCL=${OCL:-main}
 ERSATZ=$(sed -n 's/^FED_ERSATZ_DIR=//p' "$ENVF" 2>/dev/null | tail -1)
 if [ -z "$ERSATZ" ]; then [ -d /srv/pfdaten ] && ERSATZ=/srv/pfdaten/ersatz || ERSATZ=$BASIS/ersatz; fi
 exec 9>/run/pumpfoil-hotswap.lock
@@ -50,7 +54,7 @@ env_umschreiben() {   # $1 = original.env -> stdout
 case "${1:-}" in
 original-vorbereiten)
   install -d -o postgres -g "$APPG" -m 2750 "$SPOOL" "$SPOOL/wal" "$SPOOL/basis"
-  K=/etc/postgresql/$PGV/main/conf.d/pumpfoil-hotswap.conf
+  K=/etc/postgresql/$PGV/$OCL/conf.d/pumpfoil-hotswap.conf
   # Spool-Obergrenze (Review A11 c, 01.12.2026): FED_HOTSWAP_SPOOL_MAX_MB aus der .env, sonst min(20 GB, 20 % der
   # Platte). Darueber kopiert archive_command nichts mehr und meldet `voll` (Erfolg an Postgres, damit pg_wal nie
   # volllaeuft und das Original nie steht); die App pausiert dann die Rolle (hotswap.py original_lauf). Gilt auch,
@@ -69,11 +73,11 @@ original-vorbereiten)
     echo "$NEU" > "$K"
     if printf "%s\n" "$ALT" | grep -qx "archive_mode = on" && printf "%s\n" "$ALT" | grep -qx "wal_level = replica"; then
       # nur archive_command/archive_timeout geaendert: neu laden genuegt, kein Neustart des Originals
-      systemctl reload postgresql@$PGV-main
+      systemctl reload postgresql@$PGV-$OCL
       echo "postgres neu geladen"
     else
       # archive_mode braucht einen Neustart; der Knoten verliert dafuer ein paar Sekunden die DB
-      systemctl restart postgresql@$PGV-main
+      systemctl restart postgresql@$PGV-$OCL
       echo "postgres neu gestartet"
     fi
   fi
@@ -88,7 +92,7 @@ original-aktiv)
 basis-erstellen)
   [ -f "$SPOOL/aktiv" ] || { echo "erst original-aktiv an"; exit 1; }
   rm -rf "$SPOOL/basis/tmp"; install -d -o postgres -g "$APPG" -m 2750 "$SPOOL/basis/tmp"
-  runuser -u postgres -- pg_basebackup -D "$SPOOL/basis/tmp" -Ft -z -X none -c fast --no-manifest
+  runuser -u postgres -- pg_basebackup -p "$OPORT" -D "$SPOOL/basis/tmp" -Ft -z -X none -c fast --no-manifest
   mv "$SPOOL/basis/tmp/base.tar.gz" "$SPOOL/basis/base.tar.gz"
   rm -rf "$SPOOL/basis/tmp"
   sha256sum "$SPOOL/basis/base.tar.gz" | cut -d' ' -f1 > "$SPOOL/basis/base.tar.gz.sha256"
@@ -150,7 +154,7 @@ nurlesen-an)
   [ -f "$OENV" ] || { echo "Identitaet des Originals fehlt"; exit 1; }
   pg_lsclusters -h 2>/dev/null | awk '$2=="ersatz" && $4 ~ /^online/' | grep -q . || { echo "Standby laeuft nicht"; exit 1; }
   HERK=$(sed -n 's/^BASE_URL=//p' "$OENV" | tail -1 | tr -d '"'"'"'')
-  NEU=$(sed -e 's#^\(DATABASE_URL=.*@[^:/]*\):5432/#\1:5433/#' -e 's#^\(DATABASE_URL=.*@localhost\)/#\1:5433/#' \
+  NEU=$(sed -e 's#^\(DATABASE_URL=.*@[^:/]*\):[0-9][0-9]*/#\1:5433/#' -e 's#^\(DATABASE_URL=.*@localhost\)/#\1:5433/#' \
       -e '/^DATA_DIR=/d' -e '/^MEDIA_DIR=/d' -e '/^FED_SCHLUESSEL=/d' -e '/^FED_ERSATZ_DIR=/d' \
       -e '/^DB_POOL_SIZE=/d' -e '/^DB_MAX_OVERFLOW=/d' -e '/^FOIL_NUR_LESEN/d' <(env_umschreiben "$OENV")
     printf "DATA_DIR=%s\nMEDIA_DIR=%s\nFED_SCHLUESSEL=%s\nDB_POOL_SIZE=4\nDB_MAX_OVERFLOW=4\nFOIL_NUR_LESEN=1\nFOIL_NUR_LESEN_HERKUNFT=%s\n" \
@@ -191,7 +195,7 @@ ersatz-befoerdern-jetzt)
   cp -a "$ENVF" "$ENVF.vor-uebernahme-$T"
   for k in fed-schluessel.pem fed-schluessel.pem.x25519; do [ -f "$BASIS/$k" ] && cp -a "$BASIS/$k" "$BASIS/$k.vor-uebernahme-$T"; done
   # .env des Originals, nur Port und Pfade auf diesen Knoten umgeschrieben
-  sed -e 's#^\(DATABASE_URL=.*@[^:/]*\):5432/#\1:5433/#' -e 's#^\(DATABASE_URL=.*@localhost\)/#\1:5433/#' \
+  sed -e 's#^\(DATABASE_URL=.*@[^:/]*\):[0-9][0-9]*/#\1:5433/#' -e 's#^\(DATABASE_URL=.*@localhost\)/#\1:5433/#' \
       -e '/^DATA_DIR=/d' -e '/^MEDIA_DIR=/d' -e '/^FED_SCHLUESSEL=/d' -e '/^FED_ERSATZ_DIR=/d' <(env_umschreiben "$OENV") > "$ENVF.neu"
   printf "DATA_DIR=%s\nMEDIA_DIR=%s\nFED_SCHLUESSEL=%s\n" "$ERSATZ/data" "$ERSATZ/media" "$BASIS/fed-schluessel.pem" >> "$ENVF.neu"
   cat "$ENVF.neu" > "$ENVF"; rm -f "$ENVF.neu"      # Besitzer/Rechte der bisherigen .env bleiben

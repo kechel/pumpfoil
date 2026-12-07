@@ -384,7 +384,7 @@ def test_a11c_spool_obergrenze_pausiert_statt_pg_wal_voll(client, fed, tmp_path,
         # Schutz im archive_command selbst + nur neu laden statt Neustart, wenn archive_mode schon an war
         sh = (pathlib.Path(__file__).resolve().parents[2] / "deploy/federation/hotswap-helfer.sh").read_text()
         assert "test -f $SPOOL/voll ||" in sh and "touch $SPOOL/voll" in sh and "FED_HOTSWAP_SPOOL_MAX_MB" in sh
-        assert "systemctl reload postgresql@$PGV-main" in sh
+        assert "systemctl reload postgresql@$PGV-$OCL" in sh
     finally:
         _aufraeumen(fed)
 

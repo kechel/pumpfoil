@@ -11,7 +11,7 @@ Web-PWA + native Mobile-Apps als Frontend. Repo öffentlich (AGPL).
 
 ## Stack
 
-- **Server:** FastAPI, **PostgreSQL** (`localhost:5432/foil`, `DATABASE_URL` in `server/.env`).
+- **Server:** FastAPI, **PostgreSQL** (`localhost:5434/foil` — eigener Cluster `17/pumpfoil` seit 07.12.2026, damit der Hot Swap nur pumpfoil.org spiegelt; `main` auf 5432 gehoert anderen Projekten der VM; `DATABASE_URL` in `server/.env`).
   Postgres ist die DB, **ohne Rückfallebene**: fehlt `DATABASE_URL`, bricht `app/config.py`
   mit einer Meldung ab (der frühere `sqlite://`-Default ist am 08.09.2026 raus — er ließ Skripte
   stumm gegen eine leere DB laufen). Tests brauchen `TEST_DATABASE_URL` bzw. leiten `foil_test`

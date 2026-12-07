@@ -27,7 +27,7 @@ cd /opt/foil/server
 python3 -m venv .venv && . .venv/bin/activate
 pip install -e ".[postgres,ml]"   # ml = scipy/scikit-learn für Pump-Modell
 cp .env.example .env
-#   DATABASE_URL=postgresql+psycopg://foil:<pw>@localhost:5432/foil
+#   DATABASE_URL=postgresql+psycopg://foil:<pw>@localhost:5434/foil   (eigener Cluster 17/pumpfoil seit 07.12.2026)
 #   JWT_SECRET=<langes zufälliges Secret>
 #   WEB_DIST=/opt/foil/web/dist
 sudo cp ../deploy/foil-server.service /etc/systemd/system/
