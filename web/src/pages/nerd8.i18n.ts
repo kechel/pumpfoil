@@ -5,6 +5,26 @@
 // INHALTSREGELN wie Teil 7: nur Gebautes (Quelle: Admin › Federation › Hilfe › Stufen = web/src/federation/i18n/de.ts
 // stufen.k.*, server/app/federation/), KEINE Partner- oder Plattformnamen außer pumpfoil.org, nur Technik.
 import type { Lang } from "../i18n";
+import DeAt from "./nerd8/de-AT";
+import Gsw from "./nerd8/gsw";
+import Fr from "./nerd8/fr";
+import It from "./nerd8/it";
+import Es from "./nerd8/es";
+import Pt from "./nerd8/pt";
+import PtPt from "./nerd8/pt-PT";
+import Nl from "./nerd8/nl";
+import Nb from "./nerd8/nb";
+import Fi from "./nerd8/fi";
+import Cs from "./nerd8/cs";
+import Pl from "./nerd8/pl";
+import Ru from "./nerd8/ru";
+import Hr from "./nerd8/hr";
+import Hu from "./nerd8/hu";
+import Ja from "./nerd8/ja";
+import Zh from "./nerd8/zh";
+import Id from "./nerd8/id";
+import Da from "./nerd8/da";
+import Sv from "./nerd8/sv";
 
 export interface N8 {
   back: string;
@@ -153,4 +173,5 @@ const de: N8 = {
   },
 };
 
-export const NERD8: Partial<Record<Lang, N8>> = { en, de };
+// Uebersetzungen in nerd8/<sprache>.ts (07.12.2026); dort auch Menue- und Startseiten-Text (nav, land)
+export const NERD8: Partial<Record<Lang, N8>> = { en, de, "de-AT": DeAt, "gsw": Gsw, "fr": Fr, "it": It, "es": Es, "pt": Pt, "pt-PT": PtPt, "nl": Nl, "nb": Nb, "fi": Fi, "cs": Cs, "pl": Pl, "ru": Ru, "hr": Hr, "hu": Hu, "ja": Ja, "zh": Zh, "id": Id, "da": Da, "sv": Sv };
