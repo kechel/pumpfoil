@@ -159,7 +159,8 @@ struct HomeView: View {
             case "team": HomeTeamsListe(lang: lang, neuLadenTick: sync.tick, teamEvents: teamEvents)
             case "spots": HomeSpotsBereich(lang: lang, liste: meineSpots, homespotName: homespotName)
             case "stats": homeStats
-            case "performance": PerformanceBereich(lang: lang, meineId: session.profile?.id)
+            // Federation (07.12.2026, web FedPerformanceTor): ohne „Ja … weltweite Ranglisten" statt des Boards die Beitrittsanfrage
+            case "performance": FedPerformanceTor(lang: lang) { PerformanceBereich(lang: lang, meineId: session.profile?.id) }
             default: homeUebersicht
             }
         }

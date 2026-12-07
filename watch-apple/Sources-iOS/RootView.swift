@@ -129,6 +129,10 @@ struct MainTabView: View {
     // Sichtbare Tab-IDs — Reihenfolge wie Android/Web: Home, Foilers(2), Sessions(1), Verlauf,
     // Spots, Chat, Profil. Age-Gate blendet NUR den Chat (5) aus; Foilers (2) darf man ansehen.
     @State private var zeigeOnboarding = false
+    // Federation (07.12.2026, web FedGlobalAbfrage): Einwilligungsdialog beim Login — nur wenn der Server es verlangt
+    // (`abfrage`), nie fuer Gaeste, nur solange nie entschieden (fed_global nil); 404 = Server ohne Federation.
+    @ObservedObject private var fed = FedZustand.shared
+    @State private var zeigeFedAbfrage = false
 
     // Seit dem App-Port (docs/UX-IA.md, Phase 2, 04.11.2026) wie im Web: Home · Community · Sessions · Spots · Chat ·
     // Zahnrad. „Verlauf" (frueher Tab 3) ist ein Teil von Home › Stats (HomeView) und kein Tab mehr; die Nummer 3 bleibt frei.
@@ -139,7 +143,7 @@ struct MainTabView: View {
     // war ~58 Zeilen mit zwei ForEach + Button-Closure darin. Layout und Reihenfolge unveraendert.
     var body: some View {
         VStack(spacing: 0) {
-            tabPages
+            tabPagesMitFed
             // Upload-Leiste des Handy-Recorders DIREKT ueber der Tab-Leiste: so ist sie auf
             // jedem Bildschirm dieselbe und sitzt dort, wo man ohnehin hinsieht. Sie zeigt
             // sich nur, wenn wirklich etwas offen ist (gleiche Stelle wie MainActivity.kt).
@@ -196,6 +200,31 @@ struct MainTabView: View {
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+
+    /// Seiten-Stapel mit dem Federation-Dialog (eigenes Sheet an einer anderen Ansicht als das des Assistenten).
+    private var tabPagesMitFed: some View {
+        tabPages
+            .task {
+                fed.vergessen()
+                await fed.laden()
+                fedAbfragePruefen()
+            }
+            .onChange(of: zeigeOnboarding) { offen in if !offen { fedAbfragePruefen() } }
+            .onChange(of: session.profile?.id) { _ in fedAbfragePruefen() }
+            .sheet(isPresented: $zeigeFedAbfrage) {
+                FedNetzweitDialog(lang: lang) { _ in
+                    zeigeFedAbfrage = false
+                    Task { await fed.laden() }
+                }
+            }
+    }
+
+    private func fedAbfragePruefen() {
+        guard fed.aktiv == true, let s = fed.stand, !zeigeOnboarding, session.profile != nil else { return }
+        // Der Einrichtungs-Assistent kommt gleich (oder ist offen): erst danach fragen, nie zwei Sheets zugleich
+        if session.profile?.onboarding_due == true && !OnbState.angeboten { return }
+        if !s.istGast && s.fed_global == nil && s.abfrage == true { zeigeFedAbfrage = true }
     }
 
     private var tabBar: some View {

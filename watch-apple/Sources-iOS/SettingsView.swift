@@ -47,6 +47,8 @@ struct SettingsView: View {
     /// Reiter der Einstellungen (App-Port Phase 6, 04.11.2026, gruppiert wie web/src/pages/Settings.tsx): "ich" | "fahren"
     /// | "privat" | "darstellung" | "konto". nil = alles untereinander (alter Einstieg, z. B. von der Foiler-Seite).
     var teil: String? = nil
+    /// Federation (07.12.2026): Weg von Privatsphaere zum Reiter Federation (nur mit Reitern, nur wenn die Federation an ist)
+    var zuFederation: (() -> Void)? = nil
     private func zeigt(_ t: String) -> Bool { teil == nil || teil == t }
 
     // Ein Abschnitt = eine eigene, explizit typisierte Property. Swifts Type-Checker loest einen
@@ -114,6 +116,7 @@ struct SettingsView: View {
     // Was sehen andere von mir — oeffentliche Foiler-Seite und „Ort verbergen" direkt untereinander, wie in der PWA.
     // Alle speichern sofort, nicht ueber „Speichern".
     @ViewBuilder private var privatTeil: some View {
+        if let zuFederation { FedLinkSection(lang: lang, aktion: zuFederation) }
         OeffentlicheSeiteSection(lang: lang)
         OrtVerbergenSection(lang: lang)
         UhrzeitSection(lang: lang)

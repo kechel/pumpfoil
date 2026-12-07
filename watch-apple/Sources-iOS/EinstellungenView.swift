@@ -11,6 +11,8 @@ struct EinstellungenView: View {
     @EnvironmentObject var session: SessionStore
     @AppStorage("appLang") private var lang = "de"
     @State private var tab: String
+    // Federation (07.12.2026, web Settings.tsx): Reiter nur, wenn der Server die Federation kennt (/api/fed/global nicht 404)
+    @ObservedObject private var fed = FedZustand.shared
 
     init(start: String) {
         _tab = State(initialValue: start)
@@ -32,6 +34,8 @@ struct EinstellungenView: View {
         r.append(ReiterDef(id: "privat", label: Loc.t("ptab.privacy", lang)))
         r.append(ReiterDef(id: "darstellung", label: Loc.t("ptab.display", lang)))
         r.append(ReiterDef(id: "konto", label: Loc.t("ptab.account", lang)))
+        // „Federation" ist ein Name — im Web ebenso unuebersetzt
+        if fed.aktiv == true { r.append(ReiterDef(id: "federation", label: "Federation")) }
         return r
     }
 
@@ -43,6 +47,7 @@ struct EinstellungenView: View {
             inhalt
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
+        .task { if fed.aktiv == nil { await fed.laden() } }
     }
 
     // Je Reiter eine eigene, volle Flaeche (Liste/Formular) unter der Reiterzeile.
@@ -54,7 +59,10 @@ struct EinstellungenView: View {
         // Standard-Sportart, Auswahl an der Uhr, Ausruestung je Sportart (vorher Ausruestung › Sportarten).
         case "sportarten": SetupView(teil: "jeSport", eingebettet: true).id("sportarten")
         case "ausruestung": AusruestungView(eingebettet: true)
-        case "ich", "fahren", "privat", "darstellung", "konto": SettingsView(teil: tab).id(tab)
+        // Privatsphaere: oben der Weg zu Federation (web Settings › Privatsphaere „Federation: …")
+        case "privat": SettingsView(teil: tab, zuFederation: { tab = "federation" }).id(tab)
+        case "ich", "fahren", "darstellung", "konto": SettingsView(teil: tab).id(tab)
+        case "federation": FedEinstellungenView(lang: lang).id("federation")
         default: EinstellungenUebersicht(lang: lang, tab: $tab)
         }
     }
