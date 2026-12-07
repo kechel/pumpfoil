@@ -378,8 +378,32 @@ def _stat_condition(stat: str):
     }.get(stat, None)
 
 
+FED_KLASSEN = ("fed_s2", "fed_s1", "fed_nein", "fed_offen")
+
+
+def _fed_bedingung(fed: dict[str, bool]):
+    """Federation-Zustimmung (07.12.2026, Jan: „checkboxen zum filtern nach consent ja/nein und level"): settings_json
+    fed_global (Ja/Nein/nie gefragt) und fed_details_netzweit (Stufe 2). OR der angehakten Klassen; alle an = kein
+    Filter (dann wird settings_json gar nicht gelesen), keine an = leer."""
+    if all(fed.get(k, True) for k in FED_KLASSEN):
+        return None
+    from sqlalchemy import cast
+    from sqlalchemy.dialects.postgresql import JSONB
+    U = models.User
+    j = cast(func.nullif(U.settings_json, ""), JSONB)
+    fg, fd = j["fed_global"].astext, j["fed_details_netzweit"].astext
+    klassen = {
+        "fed_s2": (fg == "true") & (fd == "true"),
+        "fed_s1": (fg == "true") & or_(fd.is_(None), fd != "true"),
+        "fed_nein": fg == "false",
+        "fed_offen": or_(fg.is_(None), fg.notin_(["true", "false"])),
+    }
+    conds = [c for k, c in klassen.items() if fed.get(k, True)]
+    return or_(*conds) if conds else (U.id < 0)
+
+
 def _users_query(db: Session, q: str | None, normal: bool, tester: bool,
-                 admin: bool, new: bool, stat: str | None):
+                 admin: bool, new: bool, stat: str | None, fed: dict[str, bool] | None = None):
     """Nutzer-Query: bei aktivem Stat-Klick-Filter NUR die Stat-Bedingung (+ Suche),
     damit die Liste exakt der gezählten Statistik entspricht; sonst die Kategorie-Filter."""
     if stat:
@@ -390,8 +414,10 @@ def _users_query(db: Session, q: str | None, normal: bool, tester: bool,
         cond = _stat_condition(stat)
         if cond is not None:
             query = query.filter(cond)
-        return query
-    return _filtered_users(db, q, normal, tester, admin, new)
+    else:
+        query = _filtered_users(db, q, normal, tester, admin, new)
+    fb = _fed_bedingung(fed or {})
+    return query.filter(fb) if fb is not None else query
 
 
 @router.get("/users")
@@ -401,9 +427,11 @@ def list_users(
     admin: bool = Query(True), new: bool = Query(True),
     sort: str = Query("id"),   # id | seen (zuletzt aktiv) | created (neueste) | sessions
     stat: str | None = Query(None),   # Klick-Filter aus der Statistik (today|new_week|inactive_week|…)
+    fed_s2: bool = Query(True), fed_s1: bool = Query(True), fed_nein: bool = Query(True), fed_offen: bool = Query(True),
     _a: models.User = Depends(current_admin), db: Session = Depends(get_db),
 ) -> list[dict]:
-    query = _users_query(db, q, normal, tester, admin, new, stat)
+    query = _users_query(db, q, normal, tester, admin, new, stat,
+                         {"fed_s2": fed_s2, "fed_s1": fed_s1, "fed_nein": fed_nein, "fed_offen": fed_offen})
     U = models.User
     if sort == "seen":
         order = U.last_seen_at.desc().nullslast()
@@ -459,10 +487,12 @@ def count_users(
     normal: bool = Query(True), tester: bool = Query(True),
     admin: bool = Query(True), new: bool = Query(True),
     stat: str | None = Query(None),
+    fed_s2: bool = Query(True), fed_s1: bool = Query(True), fed_nein: bool = Query(True), fed_offen: bool = Query(True),
     _a: models.User = Depends(current_admin), db: Session = Depends(get_db),
 ) -> dict:
     """Anzahl der nach denselben Filtern gefundenen Nutzer (für die Trefferanzeige)."""
-    total = _users_query(db, q, normal, tester, admin, new, stat).count()
+    total = _users_query(db, q, normal, tester, admin, new, stat,
+                         {"fed_s2": fed_s2, "fed_s1": fed_s1, "fed_nein": fed_nein, "fed_offen": fed_offen}).count()
     return {"total": total}
 
 

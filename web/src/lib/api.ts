@@ -958,7 +958,9 @@ export type UserSort = "id" | "seen" | "created" | "sessions";
 export type StatKey = "today" | "week" | "month" | "total" | "new_today" | "new_week" | "new_month" | "inactive_week";
 
 // Kategorie-Filter der Nutzerverwaltung (alle default true).
-export interface UserFilter { normal: boolean; tester: boolean; admin: boolean; new: boolean; }
+export interface UserFilter { normal: boolean; tester: boolean; admin: boolean; new: boolean;
+  // Federation-Zustimmung (07.12.2026): Ja mit Stufe 2 / Ja Stufe 1 / Nein / nie gefragt — fehlend = an
+  fed_s2?: boolean; fed_s1?: boolean; fed_nein?: boolean; fed_offen?: boolean; }
 // Eigene Session im Zwischenzustand (recording/live) — Datenquelle der Live-Upload-Karte.
 // upload_total ist null, bis die Clients expected_chunks senden (Phase 3) -> UI zeigt dann
 // unbestimmt „lädt hoch" statt %.
@@ -997,8 +999,8 @@ export interface LiveWatch {
 function userFilterQS(f?: UserFilter): string {
   if (!f) return "";
   // Nur explizit ausgeschaltete Klassen senden (Server-Default = true).
-  return (["normal", "tester", "admin", "new"] as const)
-    .filter((k) => !f[k]).map((k) => `&${k}=false`).join("");
+  return (["normal", "tester", "admin", "new", "fed_s2", "fed_s1", "fed_nein", "fed_offen"] as const)
+    .filter((k) => f[k] === false).map((k) => `&${k}=false`).join("");
 }
 
 export interface AdminPhoto {

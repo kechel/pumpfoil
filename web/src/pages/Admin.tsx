@@ -1548,6 +1548,7 @@ function Act({ tone, onClick, confirm: confirmMsg, children }: { tone: "red" | "
 
 // ------------------------------------------------------------------- Users ----
 const FILTER_KEYS = ["normal", "tester", "admin", "new"] as const;
+const FED_FILTER_KEYS = ["fed_s2", "fed_s1", "fed_nein", "fed_offen"] as const;   // Federation-Zustimmung
 
 function UsersTab() {
   const t = useT();
@@ -1560,7 +1561,7 @@ function UsersTab() {
     if (val) n.set("q", val); else n.delete("q");
     setSp(n);
   };
-  const [filter, setFilter] = useState<UserFilter>({ normal: true, tester: true, admin: true, new: true });
+  const [filter, setFilter] = useState<UserFilter>({ normal: true, tester: true, admin: true, new: true, fed_s2: true, fed_s1: true, fed_nein: true, fed_offen: true });
   const [sort, setSort] = useState<UserSort>("created");
   const [stat, setStat] = useState<StatKey | null>(null);
   const [total, setTotal] = useState<number | null>(null);
@@ -1569,11 +1570,11 @@ function UsersTab() {
   const pickStat = (k: StatKey) => setStat((s) => (s === k ? null : k));  // Einzelauswahl: nochmal = aus
   const { items, setItems, loading, sentinel } = useInfinite<AdminUser>(
     (off) => api.adminUsers(query, 30, off, filter, sort, stat),
-    [query, filter.normal, filter.tester, filter.admin, filter.new, sort, stat]);
+    [query, filter.normal, filter.tester, filter.admin, filter.new, filter.fed_s2, filter.fed_s1, filter.fed_nein, filter.fed_offen, sort, stat]);
   useEffect(() => {
     setTotal(null);
     api.adminUsersCount(query, filter, stat).then((r) => setTotal(r.total)).catch(() => {});
-  }, [query, filter.normal, filter.tester, filter.admin, filter.new, stat]);
+  }, [query, filter.normal, filter.tester, filter.admin, filter.new, filter.fed_s2, filter.fed_s1, filter.fed_nein, filter.fed_offen, stat]);
   useEffect(() => { api.adminUsersActivity().then(setAct).catch(() => {}); }, []);
   const upd = (id: number, patch: Partial<AdminUser>) =>
     setItems((prev) => prev.map((u) => (u.id === id ? { ...u, ...patch } : u)));
@@ -1609,6 +1610,16 @@ function UsersTab() {
             {t(`adm.filter.${k}`)}
           </label>
         ))}
+        <span className="flex flex-wrap items-center gap-x-3 gap-y-1 border-l border-slate-700 pl-3">
+          <span className="text-xs text-slate-400">{t("adm.filter.fed")}</span>
+          {FED_FILTER_KEYS.map((k) => (
+            <label key={k} className="flex cursor-pointer select-none items-center gap-1.5 text-sm text-slate-300">
+              <input type="checkbox" checked={filter[k] !== false} onChange={() => toggle(k)}
+                className="h-4 w-4 rounded border-slate-600 bg-slate-900 text-brand-500 focus:ring-brand-500" />
+              {t(`adm.filter.${k}`)}
+            </label>
+          ))}
+        </span>
         <label className="flex items-center gap-1.5 text-sm text-slate-300">
           <span className="text-xs text-slate-400">{t("adm.sortBy")}</span>
           <select value={sort} onChange={(e) => setSort(e.target.value as UserSort)}
