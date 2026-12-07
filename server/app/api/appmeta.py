@@ -1322,6 +1322,7 @@ NAECHSTES: list[dict] = [
          "The Performance board shows the join question first if you have not said yes to the shared leaderboards.",
          "Season ranking next to the daily ranking, with an average per day and a point split per category.",
          "Your friends now appear in the top 10 of the leaderboards, and the speed comparison takes any number of sessions.",
+         "Without ranked days yet, the Performance board already shows all tiles and charts, with 0 or a dash instead of a single sentence.",
      ]},
     # LEER heisst: alles Gebaute liegt in einem Store-Review (s. IN_REVIEW). Die Seite blendet
     # den Abschnitt dann aus. Was danach kommt, steht als unverbindliche Liste in IDEEN.
