@@ -1725,6 +1725,7 @@ const sv: Record<string, string> = {
   "list.cards": "Kort",
   "list.compact": "En rad per pass",
   "nav.arch": "Systemarkitektur",
+  "nav.info": "Info",
   "land.deep5": "En telefon på brädan: mätt vid källan",
   "land.deep6": "Upptäcktsmodellen: hur vi skiljer äkta åk från andra",
   "land.deep7": "Pumpar och glid: räkna varje pump en gång och hitta gliden",

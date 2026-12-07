@@ -1499,6 +1499,7 @@ const ja: Record<string, string> = {
   "list.cards": "カード",
   "list.compact": "1セッション1行",
   "nav.arch": "システムアーキテクチャ",
+  "nav.info": "情報",
   "land.deep5": "ボードにスマホ: 発生源で直接計測",
   "land.deep6": "検出モデル：本物のランをどう見分けるか",
   "land.deep7": "パンプとグライド：パンプを一回ずつ数え、グライドを見分ける",

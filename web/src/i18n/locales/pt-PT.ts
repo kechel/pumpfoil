@@ -1504,6 +1504,7 @@ const ptPT: Record<string, string> = {
   "list.cards": "Cartões",
   "list.compact": "Uma linha por sessão",
   "nav.arch": "Arquitetura do sistema",
+  "nav.info": "Info",
   "land.deep5": "Um telemóvel na prancha: medido na fonte",
   "land.deep6": "O modelo de deteção: como reconhecemos voltas reais",
   "land.deep7": "Pumps e planeio: contar cada pump uma vez e reconhecer o planeio",

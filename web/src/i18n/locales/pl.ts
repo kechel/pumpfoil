@@ -1673,6 +1673,7 @@ const pl: Record<string, string> = {
   "list.cards": "Kafelki",
   "list.compact": "Jeden wiersz na sesję",
   "nav.arch": "Architektura systemu",
+  "nav.info": "Info",
   "land.deep5": "Telefon na desce: mierzone u źródła",
   "land.deep6": "Model rozpoznawania: jak rozpoznajemy prawdziwe przejazdy",
   "land.deep7": "Pompy i ślizg: liczyć każdą pompę raz i rozpoznawać ślizg",

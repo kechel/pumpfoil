@@ -1596,6 +1596,7 @@ const fi: Record<string, string> = {
   "list.cards": "Kortit",
   "list.compact": "Yksi rivi per sessio",
   "nav.arch": "Järjestelmäarkkitehtuuri",
+  "nav.info": "Info",
   "land.deep5": "Puhelin laudalla: mitattu suoraan lähteestä",
   "land.deep6": "Tunnistusmalli: näin erotamme oikeat ajot",
   "land.deep7": "Pumppaukset ja liuku: jokainen pumppaus kerran ja liu’un tunnistus",

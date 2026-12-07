@@ -1499,6 +1499,7 @@ const id: Record<string, string> = {
   "list.cards": "Kartu",
   "list.compact": "Satu baris per sesi",
   "nav.arch": "Arsitektur sistem",
+  "nav.info": "Info",
   "land.deep5": "Ponsel di papan: diukur langsung di sumbernya",
   "land.deep6": "Model deteksi: cara kami mengenali run yang sebenarnya",
   "land.deep7": "Pump dan meluncur: menghitung setiap pump sekali dan mengenali fase meluncur",

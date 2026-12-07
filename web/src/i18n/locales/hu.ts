@@ -1740,6 +1740,7 @@ const hu: Record<string, string> = {
   "list.cards": "Kártyák",
   "list.compact": "Egy sor edzésenként",
   "nav.arch": "Rendszerarchitektúra",
+  "nav.info": "Infó",
   "land.deep5": "Telefon a deszkán: mérés a forrásnál",
   "land.deep6": "Az észlelési modell: hogyan különböztetjük meg a valódi futamokat",
   "land.deep7": "Pumpák és siklások: minden pumpát egyszer számolunk, és felismerjük a siklásokat",

@@ -1770,6 +1770,7 @@ const en: Record<string, string> = {
   "list.cards": "Cards",
   "list.compact": "One line per session",
   "nav.arch": "System architecture",
+  "nav.info": "Info",
   "land.deep5": "A phone on the board: measured at the source",
   "land.deep6": "The detection model: how we tell real runs apart",
   "land.deep7": "Pumps and glides: counting every pump once and spotting the glides",

@@ -1185,6 +1185,7 @@ const es: Record<string, string> = {
   "list.cards": "Tarjetas",
   "list.compact": "Una línea por sesión",
   "nav.arch": "Arquitectura del sistema",
+  "nav.info": "Info",
   "land.deep5": "Un móvil en la tabla: medido en la fuente",
   "land.deep6": "El modelo de detección: cómo distinguimos los recorridos reales",
   "land.deep7": "Pumps y planeo: contar cada pump una sola vez y detectar el planeo",

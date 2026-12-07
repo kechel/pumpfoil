@@ -1740,6 +1740,7 @@ const hr: Record<string, string> = {
   "list.cards": "Kartice",
   "list.compact": "Jedan redak po sesiji",
   "nav.arch": "Arhitektura sustava",
+  "nav.info": "Info",
   "land.deep5": "Mobitel na dasci: mjereno na izvoru",
   "land.deep6": "Model prepoznavanja: kako razlikujemo prave vožnje",
   "land.deep7": "Pumpovi i klizanja: svaki pump brojimo jednom i prepoznajemo klizanja",

@@ -1099,6 +1099,7 @@ const gsw: Record<string, string> = {
   "list.cards": "Chachle",
   "list.compact": "Ei Ziile pro Session",
   "nav.arch": "Systemarchitektur",
+  "nav.info": "Info",
   "land.deep5": "Handy am Brett: direkt a de Quelle gmässe",
   "land.deep6": "S Erkännigsmodäll: wie mir ächti Läuf erchänned",
   "land.deep7": "Pumps und Gleite: jede Pump eimal zelle und s Glite erchänne",

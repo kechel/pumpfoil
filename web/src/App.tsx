@@ -195,6 +195,18 @@ export default function App({ children }: { children?: React.ReactNode } = {}) {
   // Import-Button (Sidebar + Mobile-Topbar) nur auf der Sessions-Seite zeigen —
   // dort gehört der FIT-Upload hin; im Profil gibt es einen eigenen Einstieg.
   const ort = useLocation();
+  // Menuegruppe „Info" (Artikel): Wahl je Geraet gemerkt
+  const [infoGemerkt, setInfoGemerkt] = useState<boolean | null>(() => {
+    try { const v = localStorage.getItem("nav.info.offen"); return v === null ? null : v === "1"; } catch { return null; }
+  });
+  const aufArtikel = /^\/(nerd-analysen|open-discussions|systemarchitektur)/.test(ort.pathname);
+  // Nie selbst umgeschaltet: zu, ausser auf einer Artikelseite. Danach gilt die eigene Wahl.
+  const infoOffen = infoGemerkt ?? aufArtikel;
+  const infoUmschalten = () => {
+    const neu = !infoOffen;
+    setInfoGemerkt(neu);
+    try { localStorage.setItem("nav.info.offen", neu ? "1" : "0"); } catch { /* privates Fenster */ }
+  };
   const [blinken, setBlinken] = useState(false);
   const blinkUhr = useRef<number | undefined>(undefined);
   const aufleuchten = () => {
@@ -411,6 +423,14 @@ export default function App({ children }: { children?: React.ReactNode } = {}) {
         {/* Instanz-Auftritt: eigene Seiten der Instanz; die eingebauten Artikel abschaltbar. */}
         <InstMenue />
         {inst?.schalter.nerd_eingebaut !== false && (<>
+        {/* Artikel als eine aufklappbare Gruppe „Info" (Jan, 07.12.2026: „die ganzen artikel einklappen und unter einem
+            gemeinsamen punkt … ausklappbar machen" — „vielleicht einfach 'Info' nennen"). Vorgabe zu (auf einer Artikelseite
+            offen, damit der aktuelle Eintrag sichtbar ist); wer einmal umschaltet, behaelt seine Wahl je Geraet. */}
+        <button type="button" onClick={() => infoUmschalten()} aria-expanded={infoOffen}
+          className="mt-2 flex items-center gap-1.5 px-3 text-left text-xs text-slate-400 hover:text-slate-300">
+          <ChevronIcon className={`h-4 w-4 transition-transform ${infoOffen ? "rotate-90" : ""}`} /> {t("nav.info")}
+        </button>
+        {infoOffen && (<div className="pl-3">
         {/* Open Discussions (08.11.2026, von Jan freigegeben): Uebermenuepunkt wie die Detection, darunter je Thema ein
             Eintrag. Nur Englisch. Die Hervorhebung „neu" liegt auf dem Thema, wie bei den Nerd-Teilen. */}
         <NavLink to="/open-discussions/foil-scoot"
@@ -508,6 +528,7 @@ export default function App({ children }: { children?: React.ReactNode } = {}) {
           className={({ isActive }) => `mt-2 flex items-center gap-1.5 px-3 text-xs ${isActive ? "font-semibold text-brand-400" : "text-slate-400 hover:text-slate-300"}`}>
           <ServerIcon className="h-4 w-4" /> {t("nav.arch")}
         </NavLink>
+        </div>)}
         {/* Social-Kanäle (Icons wie auf der öffentlichen Startseite) */}
         <a href="https://www.youtube.com/@pumpfoil-org/shorts" target="_blank" rel="noopener noreferrer"
           className="mt-2 flex items-center gap-1.5 px-3 text-xs text-slate-400 hover:text-slate-300">

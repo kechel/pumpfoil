@@ -1549,6 +1549,7 @@ const nb: Record<string, string> = {
   "list.cards": "Kort",
   "list.compact": "Én linje per økt",
   "nav.arch": "Systemarkitektur",
+  "nav.info": "Info",
   "land.deep5": "Telefon på brettet: målt ved kilden",
   "land.deep6": "Gjenkjenningsmodellen: slik skiller vi ekte turer ut",
   "land.deep7": "Pump og gli: telle hvert pump én gang og kjenne igjen glidet",

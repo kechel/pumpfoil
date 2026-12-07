@@ -1725,6 +1725,7 @@ const da: Record<string, string> = {
   "list.cards": "Kort",
   "list.compact": "Én linje pr. session",
   "nav.arch": "Systemarkitektur",
+  "nav.info": "Info",
   "land.deep5": "En telefon på brættet: målt ved kilden",
   "land.deep6": "Registreringsmodellen: sådan skelner vi ægte ture",
   "land.deep7": "Pumps og glid: hver pump tælles én gang, og glidene findes",

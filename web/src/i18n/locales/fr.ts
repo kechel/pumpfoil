@@ -1187,6 +1187,7 @@ const fr: Record<string, string> = {
   "list.cards": "Cartes",
   "list.compact": "Une ligne par session",
   "nav.arch": "Architecture du système",
+  "nav.info": "Infos",
   "land.deep5": "Un téléphone sur la planche : mesuré à la source",
   "land.deep6": "Le modèle de détection : comment on reconnaît les vrais runs",
   "land.deep7": "Pumps et glisse : compter chaque pump une seule fois et repérer les phases de glisse",

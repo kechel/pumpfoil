@@ -1059,6 +1059,7 @@ const deAT: Record<string, string> = {
   "list.cards": "Kacheln",
   "list.compact": "Eine Zeile pro Session",
   "nav.arch": "Systemarchitektur",
+  "nav.info": "Info",
   "land.deep5": "Handy am Brett: direkt an der Quelle gemessen",
   "land.deep6": "Das Erkennungsmodell: wie wir echte Läufe erkennen",
   "land.deep7": "Pumps und Gleiten: jeden Pump einmal zählen und das Gleiten erkennen",

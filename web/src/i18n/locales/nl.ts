@@ -1634,6 +1634,7 @@ const nl: Record<string, string> = {
   "list.cards": "Kaarten",
   "list.compact": "Eén regel per sessie",
   "nav.arch": "Systeemarchitectuur",
+  "nav.info": "Info",
   "land.deep5": "Telefoon op de plank: gemeten bij de bron",
   "land.deep6": "Het detectiemodel: hoe we echte runs herkennen",
   "land.deep7": "Pumps en glijden: elke pump één keer tellen en het glijden herkennen",

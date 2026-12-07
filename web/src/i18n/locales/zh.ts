@@ -1499,6 +1499,7 @@ const zh: Record<string, string> = {
   "list.cards": "卡片",
   "list.compact": "每条记录一行",
   "nav.arch": "系统架构",
+  "nav.info": "信息",
   "land.deep5": "板上放手机：直接在源头测量",
   "land.deep6": "检测模型：我们如何识别真正的滑行",
   "land.deep7": "泵动与滑翔：每次泵动只数一次，并识别滑翔",

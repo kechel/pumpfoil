@@ -1633,6 +1633,7 @@ const cs: Record<string, string> = {
   "list.cards": "Karty",
   "list.compact": "Jeden řádek na vyjížďku",
   "nav.arch": "Architektura systému",
+  "nav.info": "Info",
   "land.deep5": "Telefon na prkně: měřeno přímo u zdroje",
   "land.deep6": "Model rozpoznávání: jak poznáváme skutečné jízdy",
   "land.deep7": "Pumpy a klouzání: každou pumpu spočítat jednou a poznat klouzání",
