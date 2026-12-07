@@ -1314,7 +1314,7 @@ NAECHSTES: list[dict] = [
      "items": [
          "The touch lock screen now says to hold the screen for 2 seconds to unlock, because some watches use a long button press for their own voice assistant.",
      ]},
-    # 07.12.2026: iPhone + Apple Watch 1.1.71 (82) gebumpt — Federation fuer Fahrer (8beb37022) und der Web-Stand vom
+    # 07.12.2026: iPhone + Apple Watch 1.1.71 (83; Build 82 war schon hochgeladen) gebumpt — Federation fuer Fahrer (8beb37022) und der Web-Stand vom
     # 05.12. (Saison-Rangliste, Freunde in den Top 10, Tempo-Vergleiche; 01254ca28).
     {"name": "iPhone + Apple Watch", "version": "1.1.71",
      "items": [
