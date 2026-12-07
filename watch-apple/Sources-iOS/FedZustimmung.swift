@@ -489,11 +489,6 @@ struct FedNetzweitKonto: View {
     let onGeaendert: () async -> Void
 
     @State private var offen = false
-    @State private var ja = false
-    @State private var umfang = 2
-    @State private var felder: FedFelder = .vorgabe
-    @State private var busy = false
-    @State private var fehler: String?
 
     private var dabei: Bool { stand.dabei }
     private var standText: String {
@@ -502,32 +497,53 @@ struct FedNetzweitKonto: View {
         }
         return Fed.t("netzweitBeenden.youDontTakePartIn", lang)
     }
-    private var geaendert: Bool { ja != dabei || (ja && umfang != stand.umfang) }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             Text(standText).font(.subheadline)
-            Button(Fed.t("netzweitBeenden.edit", lang)) { oeffnen() }
+            Button(Fed.t("netzweitBeenden.edit", lang)) { offen = true }
                 .buttonStyle(.bordered)
             // solange kein Server eines anderen Betreibers verbunden ist, wirkt das Ja noch nicht
             if dabei && stand.ohnePartner { FedHinweis(text: Fed.t("consent.netzweit.ohnePartner", lang)) }
             FedNetzweitBeenden(stand: stand, lang: lang, onGeaendert: onGeaendert)
         }
-        .sheet(isPresented: $offen) { popup }
+        // Eigene Ansicht mit eigenem Zustand (07.12.2026): mit Bindings auf den Zustand dieser Ansicht zeichnete SwiftUI
+        // die Stufen-Auswahl im Sheet nicht neu — Stufe 1/2 standen ausgegraut und ohne Auswahl, obwohl Stufe 2 galt.
+        .sheet(isPresented: $offen) {
+            FedBearbeitenSheet(stand: stand, lang: lang, onFertig: { offen = false }, onGeaendert: onGeaendert)
+        }
+    }
+}
+
+/// Bearbeiten-Popup (web NetzweitBearbeiten): Entwurf mit eigenem Zustand, wirkt erst mit „Speichern & anwenden".
+struct FedBearbeitenSheet: View {
+    let stand: FedNetzStand
+    let lang: String
+    let onFertig: () -> Void
+    let onGeaendert: () async -> Void
+
+    @State private var ja: Bool
+    @State private var umfang: Int
+    @State private var felder: FedFelder = .vorgabe
+    @State private var busy = false
+    @State private var fehler: String?
+
+    init(stand: FedNetzStand, lang: String, onFertig: @escaping () -> Void, onGeaendert: @escaping () async -> Void) {
+        self.stand = stand
+        self.lang = lang
+        self.onFertig = onFertig
+        self.onGeaendert = onGeaendert
+        _ja = State(initialValue: stand.dabei)
+        _umfang = State(initialValue: stand.umfang)
     }
 
-    private func oeffnen() {
-        ja = dabei
-        umfang = stand.umfang
-        felder = .vorgabe
-        fehler = nil
-        offen = true
-    }
+    private var dabei: Bool { stand.dabei }
+    private var geaendert: Bool { ja != dabei || (ja && umfang != stand.umfang) }
 
-    private var popup: some View {
+    var body: some View {
         // Ja einmal gesetzt laesst sich hier nicht abwaehlen — Beenden ist der eigene Weg mit den Folgen
-        let e = FedNetzEntwurf(ja: Binding(get: { ja }, set: { v in ja = dabei ? true : v }),
-                               umfang: $umfang, felder: $felder)
+        let jaBinding: Binding<Bool> = Binding(get: { ja }, set: { v in ja = dabei ? true : v })
+        let e = FedNetzEntwurf(ja: jaBinding, umfang: $umfang, felder: $felder)
         return NavigationStack {
             ScrollView {
                 FedNetzweitWahl(stand: stand, lang: lang, entwurf: e, imKonto: true, fehlerVonAussen: fehler, mitLink: false)
@@ -537,7 +553,7 @@ struct FedNetzweitKonto: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(Fed.t("netzweitBeenden.cancel", lang)) { offen = false }
+                    Button(Fed.t("netzweitBeenden.cancel", lang)) { onFertig() }
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button(Fed.t("netzweitBeenden.saveApply", lang)) { Task { await speichern() } }
@@ -556,11 +572,12 @@ struct FedNetzweitKonto: View {
                 try await Api.fedFelderSpeichern(felder)
             }
             if ja && (umfang == 2) != (stand.details_netzweit == true) { try await Api.fedDetailsNetzweit(umfang == 2) }
-            offen = false
+            busy = false
+            onFertig()
         } catch {
             fehler = Fed.fehlerText(error, lang, speichern: true)
+            busy = false
         }
-        busy = false
         await onGeaendert()
     }
 }

@@ -1314,6 +1314,15 @@ NAECHSTES: list[dict] = [
      "items": [
          "The touch lock screen now says to hold the screen for 2 seconds to unlock, because some watches use a long button press for their own voice assistant.",
      ]},
+    # 07.12.2026: iPhone + Apple Watch 1.1.71 (82) gebumpt — Federation fuer Fahrer (8beb37022) und der Web-Stand vom
+    # 05.12. (Saison-Rangliste, Freunde in den Top 10, Tempo-Vergleiche; 01254ca28).
+    {"name": "iPhone + Apple Watch", "version": "1.1.71",
+     "items": [
+         "Settings › Federation: decide whether your sessions count in shared leaderboards with other pump foiling platforms, choose what is shared, and see where your data is.",
+         "The Performance board shows the join question first if you have not said yes to the shared leaderboards.",
+         "Season ranking next to the daily ranking, with an average per day and a point split per category.",
+         "Your friends now appear in the top 10 of the leaderboards, and the speed comparison takes any number of sessions.",
+     ]},
     # LEER heisst: alles Gebaute liegt in einem Store-Review (s. IN_REVIEW). Die Seite blendet
     # den Abschnitt dann aus. Was danach kommt, steht als unverbindliche Liste in IDEEN.
 
