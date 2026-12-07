@@ -1438,7 +1438,7 @@ const fi: Record<string, string> = {
   "imp.privacyTitle": "Tietojen poisto",
   "imp.privacyText": "Kaikki ladatut tiedot säilytetään pysyvästi. Poistaaksesi käytä profiilisi „Poista tili“ -painiketta (web-sovellus tai iOS-/Android-sovellus) — se poistaa tilisi kaikkine sessioineen, raakadatoineen ja kuvineen lopullisesti. Sen, mikä oli Pumpfoil-verkossa, muut palvelimet poistavat pumpfoil.orgin poistomerkinnän jälkeen, yleensä minuuteissa; Federation-laajuisten tapahtumien lopulliset tulokset säilyvät (ks. ”Pumpfoil-verkko”). Tiedonsiirto on salattua (HTTPS).",
   "imp.aiTitle": "Tekoälyapu (Anthropic Claude)",
-  "imp.aiIntro": "Analysointiin ja kehitykseen käytämme Anthropicin tekoälyavustajaa Claudea. Tietoja, joita Pumpfoil-verkon muut palvelimet lähettävät meille (muiden palvelimien ajajien sessiot, kommentit ja viestit), ei käytetä tähän eikä niitä lähetetä Anthropicille. Sessio- ja raakadataa, palautetta ja chat-viestejä — myös yksityisviestejä — voidaan siirtää Anthropicille ja käsitellä siellä näihin tarkoituksiin:",
+  "imp.aiIntro": "Analysointiin ja kehitykseen käytämme Anthropicin tekoälyavustajaa Claudea. Sessio- ja raakadataa, palautetta ja chat-viestejä — myös yksityisviestejä — voidaan siirtää Anthropicille ja käsitellä siellä näihin tarkoituksiin:",
   "imp.ai1": "yksittäisten sessioiden analysointi (virheiden etsintä, uskottavuustarkistus)",
   "imp.ai2": "tunnistusmalliemme parantaminen (pumppaus- ja on-foil-tunnistus)",
   "imp.ai3": "sovelluksen kehittäminen",

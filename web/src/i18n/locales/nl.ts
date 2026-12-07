@@ -1488,7 +1488,7 @@ const nl: Record<string, string> = {
   "imp.privacyTitle": "Gegevens verwijderen",
   "imp.privacyText": "Alle geüploade gegevens worden permanent opgeslagen. Om te verwijderen gebruik je de knop ‘Account verwijderen' in je profiel (web-app of iOS-/Android-app) — die verwijdert je account met alle sessies, ruwe data en foto's definitief. Wat daarvan in het Pumpfoil-netwerk stond, verwijderen de andere servers na een verwijdermarkering van pumpfoil.org, meestal binnen enkele minuten; definitieve resultaten van Federation-brede events blijven staan (zie “Pumpfoil-netwerk”). De overdracht verloopt versleuteld (HTTPS).",
   "imp.aiTitle": "AI-ondersteuning (Anthropic Claude)",
-  "imp.aiIntro": "Voor analyse en ontwikkeling gebruiken we de AI-assistent Claude van Anthropic. Gegevens die andere servers van het Pumpfoil-netwerk ons sturen (sessies, reacties en berichten van rijders op andere servers) zijn daarvan uitgezonderd en gaan niet naar Anthropic. Sessie- en ruwe data, feedback en chatberichten — ook directe berichten — kunnen naar Anthropic worden verzonden en daar worden verwerkt, voor deze doeleinden:",
+  "imp.aiIntro": "Voor analyse en ontwikkeling gebruiken we de AI-assistent Claude van Anthropic. Sessie- en ruwe data, feedback en chatberichten — ook directe berichten — kunnen naar Anthropic worden verzonden en daar worden verwerkt, voor deze doeleinden:",
   "imp.ai1": "analyse van afzonderlijke sessies (foutopsporing, plausibiliteitscontrole)",
   "imp.ai2": "verbetering van onze detectiemodellen (pump- en on-foil-detectie)",
   "imp.ai3": "verdere ontwikkeling van de app",

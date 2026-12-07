@@ -2054,7 +2054,7 @@ const fr: Record<string, string> = {
   "imp.ownerTitle": "🔒 Toi seul (propriétaire de la session)",
   "imp.privacyText": "Toutes les données importées sont conservées durablement. Pour supprimer, utilise le bouton « Supprimer le compte » dans ton profil (app web ou app iOS/Android) — il supprime définitivement ton compte avec toutes les sessions, données brutes et photos. Ce qui se trouvait dans le réseau Pumpfoil est supprimé par les autres serveurs après un marqueur de suppression de pumpfoil.org, généralement en quelques minutes ; les résultats définitifs des événements à l'échelle de la Federation restent (voir « Réseau Pumpfoil »). Le transfert est chiffré (HTTPS).",
   "imp.aiTitle": "Assistance IA (Anthropic Claude)",
-  "imp.aiIntro": "Pour l'analyse et le développement, nous utilisons l'assistant IA Claude d'Anthropic. Les données que d'autres serveurs du réseau Pumpfoil nous envoient (sessions, commentaires et messages de riders d'autres serveurs) en sont exclues et ne vont pas à Anthropic. Les données de session et brutes, les retours et les messages de chat — y compris les messages privés — peuvent être transmis à Anthropic et y être traités, aux fins suivantes :",
+  "imp.aiIntro": "Pour l'analyse et le développement, nous utilisons l'assistant IA Claude d'Anthropic. Les données de session et brutes, les retours et les messages de chat — y compris les messages privés — peuvent être transmis à Anthropic et y être traités, aux fins suivantes :",
   "imp.ai1": "analyse de sessions individuelles (dépannage, vérification de plausibilité)",
   "imp.ai2": "amélioration de nos modèles de détection (pump et on-foil)",
   "imp.ai3": "développement de l'application",

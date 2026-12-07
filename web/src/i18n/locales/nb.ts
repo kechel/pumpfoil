@@ -1495,7 +1495,7 @@ const nb: Record<string, string> = {
   "imp.privacyTitle": "Sletting av data",
   "imp.privacyText": "Alle opplastede data lagres permanent. For å slette dem bruker du knappen «Slett konto» i profilen din (web-appen eller iOS-/Android-appen) — den fjerner kontoen din permanent med alle økter, rådata og bilder. Det som lå i Pumpfoil-nettverket, sletter de andre serverne etter et slettemerke fra pumpfoil.org, vanligvis i løpet av minutter; endelige resultater fra federationsomfattende eventer blir stående (se «Pumpfoil-nettverket»). Overføringen er kryptert (HTTPS).",
   "imp.aiTitle": "KI-støtte (Anthropic Claude)",
-  "imp.aiIntro": "Til analyse og utvikling bruker vi KI-assistenten Claude fra Anthropic. Data som andre servere i Pumpfoil-nettverket sender oss (økter, kommentarer og meldinger fra utøvere på andre servere), er unntatt og går ikke til Anthropic. Økt- og rådata, tilbakemeldinger og chatmeldinger — også direktemeldinger — kan overføres til Anthropic og behandles der, til disse formålene:",
+  "imp.aiIntro": "Til analyse og utvikling bruker vi KI-assistenten Claude fra Anthropic. Økt- og rådata, tilbakemeldinger og chatmeldinger — også direktemeldinger — kan overføres til Anthropic og behandles der, til disse formålene:",
   "imp.ai1": "analyse av enkelte økter (feilsøking, plausibilitetssjekk)",
   "imp.ai2": "forbedring av deteksjonsmodellene våre (pump- og on-foil-deteksjon)",
   "imp.ai3": "videreutvikling av appen",

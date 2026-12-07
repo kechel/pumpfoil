@@ -2011,7 +2011,7 @@ const gsw: Record<string, string> = {
   "imp.ownerTitle": "🔒 Nur du sälber (Bsitzer vo de Session)",
   "imp.privacyText": "Alli uufglade Date werdet duurhaft gspycheret. Zum Lösche bruuch bitte de Chnopf „Konto lösche“ i dim Profil (Web-App oder iOS-/Android-App) — er entfernt dis Konto mit allne Sessions, Rohdate und Föteli ändgültig. Was devo im Pumpfoil-Netz gstande isch, lösched di andere Server nach ere Löschmarke vo pumpfoil.org, meischtens innert Minute; endgültigi Ergebnis vo federationswiite Events bliibed stah (lueg „Pumpfoil-Netz“). D Übertragig lauft verschlüsselt (HTTPS).",
   "imp.aiTitle": "KI-Hilf (Anthropic Claude)",
-  "imp.aiIntro": "Für s Uswärte und d Wiiterentwicklig bruuche mir de KI-Assistänt Claude vo Anthropic. Date, wo eus anderi Server vom Pumpfoil-Netz schicked (Sessions, Kommentär und Nachrichte vo Fahrer vo andere Server), gönd nie a Anthropic. Debii chöi Session- und Rohdate, Feedback und Chat-Nochrichte — au Direktnochrichte — a Anthropic übertreit und dert verarbeitet werde, für die Zwäck:",
+  "imp.aiIntro": "Für s Uswärte und d Wiiterentwicklig bruuche mir de KI-Assistänt Claude vo Anthropic. Debii chöi Session- und Rohdate, Feedback und Chat-Nochrichte — au Direktnochrichte — a Anthropic übertreit und dert verarbeitet werde, für die Zwäck:",
   "imp.ai1": "Analyse vo einzelne Sessions (Fählersuechi, Plausibilitätsprüefig)",
   "imp.ai2": "Verbesserig vo üsne Erkennigsmodell (Pump- und On-Foil-Erkennig)",
   "imp.ai3": "Wiiterentwicklig vo de App",

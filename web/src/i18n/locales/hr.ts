@@ -1669,7 +1669,7 @@ const hr: Record<string, string> = {
   "imp.privacyTitle": "Brisanje podataka",
   "imp.privacyText": "Svi učitani podaci spremaju se trajno. Za brisanje koristi gumb „Izbriši račun“ u profilu (web aplikacija ili iOS/Android aplikacija) — trajno uklanja tvoj račun sa svim sesijama, sirovim podacima i fotografijama. Ono što je bilo u Pumpfoil mreži ostali poslužitelji brišu nakon oznake brisanja s pumpfoil.org, obično u roku od nekoliko minuta; konačni rezultati događaja na razini federacije ostaju (vidi „Pumpfoil mreža“). Prijenos je šifriran (HTTPS).",
   "imp.aiTitle": "Pomoć umjetne inteligencije (Anthropic Claude)",
-  "imp.aiIntro": "Za analizu i razvoj koristimo Anthropicovog AI asistenta Claude. Podaci koje nam šalju drugi poslužitelji Pumpfoil mreže (sesije, komentari i poruke vozača s drugih poslužitelja) izuzeti su i ne idu Anthropicu. Podaci sesija i sirovi podaci, povratne informacije i poruke u chatu — uključujući izravne poruke — mogu se prenijeti Anthropicu i ondje obrađivati u ove svrhe:",
+  "imp.aiIntro": "Za analizu i razvoj koristimo Anthropicovog AI asistenta Claude. Podaci sesija i sirovi podaci, povratne informacije i poruke u chatu — uključujući izravne poruke — mogu se prenijeti Anthropicu i ondje obrađivati u ove svrhe:",
   "imp.ai1": "Analiza pojedinih sesija (otklanjanje grešaka, provjere vjerodostojnosti)",
   "imp.ai2": "Poboljšanje naših modela prepoznavanja (prepoznavanje pumpova i vožnje na foilu)",
   "imp.ai3": "Daljnji razvoj aplikacije",

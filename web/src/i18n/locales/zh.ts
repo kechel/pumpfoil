@@ -1443,7 +1443,7 @@ const zh: Record<string, string> = {
   "imp.privacyTitle": "数据删除",
   "imp.privacyText": "所有上传的数据将永久存储。要删除它们，请使用个人资料中的“删除账号”按钮（网页应用或 iOS/Android 应用）—— 它会永久移除你的账号及所有记录、原始数据和照片。其中曾在 Pumpfoil 网络中的内容，会在收到 pumpfoil.org 的删除标记后由其他服务器删除，通常在几分钟内；全 Federation 范围活动的最终结果会保留（见“Pumpfoil 网络”）。传输经过加密（HTTPS）。",
   "imp.aiTitle": "AI 支持（Anthropic Claude）",
-  "imp.aiIntro": "为进行分析与开发，我们使用 Anthropic 的 AI 助手 Claude。Pumpfoil 网络中其他服务器发送给我们的数据（其他服务器骑手的记录、评论和消息）不在此列，不会发送给 Anthropic。会话数据与原始数据、反馈以及聊天消息（包括私信）可能会传输至 Anthropic 并在该处处理，用于以下目的：",
+  "imp.aiIntro": "为进行分析与开发，我们使用 Anthropic 的 AI 助手 Claude。会话数据与原始数据、反馈以及聊天消息（包括私信）可能会传输至 Anthropic 并在该处处理，用于以下目的：",
   "imp.ai1": "分析单次会话（排查故障、合理性检查）",
   "imp.ai2": "改进我们的识别模型（打水与在板识别）",
   "imp.ai3": "继续开发应用",

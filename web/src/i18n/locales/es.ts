@@ -2070,7 +2070,7 @@ const es: Record<string, string> = {
   "live.guessHint": "Los relojes no envían nada mientras graban. «Probablemente» significa: la app fue lo último en ejecutarse y desde entonces no ha llegado ninguna sesión terminada.",
   "imp.privacyText": "Todos los datos subidos se conservan de forma permanente. Para eliminarlos usa el botón « Eliminar cuenta » en tu perfil (app web o app iOS/Android) — elimina definitivamente tu cuenta con todas las sesiones, datos brutos y fotos. Lo que estaba en la red Pumpfoil lo borran los demás servidores tras una marca de borrado de pumpfoil.org, normalmente en minutos; los resultados definitivos de eventos de toda la Federation se mantienen (ver «Red Pumpfoil»). La transferencia está cifrada (HTTPS).",
   "imp.aiTitle": "Asistencia de IA (Anthropic Claude)",
-  "imp.aiIntro": "Para el análisis y el desarrollo utilizamos el asistente de IA Claude de Anthropic. Quedan excluidos los datos que nos envían otros servidores de la red Pumpfoil (sesiones, comentarios y mensajes de riders de otros servidores): no van a Anthropic. Los datos de sesión y en bruto, los comentarios y los mensajes de chat —también los mensajes directos— pueden transmitirse a Anthropic y tratarse allí con estos fines:",
+  "imp.aiIntro": "Para el análisis y el desarrollo utilizamos el asistente de IA Claude de Anthropic. Los datos de sesión y en bruto, los comentarios y los mensajes de chat —también los mensajes directos— pueden transmitirse a Anthropic y tratarse allí con estos fines:",
   "imp.ai1": "análisis de sesiones concretas (diagnóstico, comprobación de plausibilidad)",
   "imp.ai2": "mejora de nuestros modelos de detección (pump y on-foil)",
   "imp.ai3": "desarrollo de la aplicación",

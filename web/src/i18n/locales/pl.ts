@@ -1619,7 +1619,7 @@ const pl: Record<string, string> = {
   "imp.privacyTitle": "Usuwanie danych",
   "imp.privacyText": "Wszystkie wysłane dane są przechowywane trwale. Aby je usunąć, użyj przycisku „Usuń konto” w swoim profilu (aplikacja webowa albo iOS/Android) — trwale usuwa on Twoje konto ze wszystkimi sesjami, surowymi danymi i zdjęciami. To, co z tego było w sieci Pumpfoil, pozostałe serwery usuwają po znaczniku usunięcia od pumpfoil.org, zwykle w ciągu kilku minut; końcowe wyniki eventów w całej Federation pozostają (zob. „Sieć Pumpfoil”). Przesyłanie jest szyfrowane (HTTPS).",
   "imp.aiTitle": "Wsparcie AI (Anthropic Claude)",
-  "imp.aiIntro": "Do analizy i rozwoju korzystamy z asystenta AI Claude firmy Anthropic. Wyłączone są dane, które przysyłają nam inne serwery sieci Pumpfoil (sesje, komentarze i wiadomości zawodników z innych serwerów): nie trafiają one do Anthropic. Dane sesji i surowe dane, opinie oraz wiadomości z czatu — także wiadomości prywatne — mogą być przekazywane do Anthropic i tam przetwarzane w tych celach:",
+  "imp.aiIntro": "Do analizy i rozwoju korzystamy z asystenta AI Claude firmy Anthropic. Dane sesji i surowe dane, opinie oraz wiadomości z czatu — także wiadomości prywatne — mogą być przekazywane do Anthropic i tam przetwarzane w tych celach:",
   "imp.ai1": "Analiza pojedynczych sesji (szukanie błędów, sprawdzanie wiarygodności)",
   "imp.ai2": "Ulepszanie naszych modeli wykrywania (pompy i jazda na foilu)",
   "imp.ai3": "Dalszy rozwój aplikacji",

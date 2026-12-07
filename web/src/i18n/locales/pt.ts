@@ -1443,7 +1443,7 @@ const pt: Record<string, string> = {
   "imp.privacyTitle": "Exclusão de dados",
   "imp.privacyText": "Todos os dados enviados são armazenados permanentemente. Para excluí-los, use o botão “Excluir conta” no seu perfil (web app ou app iOS/Android) — ele remove permanentemente sua conta com todas as sessões, dados brutos e fotos. O que estava na rede Pumpfoil é apagado pelos outros servidores após uma marca de exclusão do pumpfoil.org, geralmente em poucos minutos; os resultados definitivos de eventos em toda a Federation permanecem (veja “Rede Pumpfoil”). A transmissão é criptografada (HTTPS).",
   "imp.aiTitle": "Apoio de IA (Anthropic Claude)",
-  "imp.aiIntro": "Para análise e desenvolvimento usamos o assistente de IA Claude da Anthropic. Ficam excluídos os dados que outros servidores da rede Pumpfoil nos enviam (sessões, comentários e mensagens de riders de outros servidores): eles não vão para a Anthropic. Dados de sessão e brutos, feedback e mensagens de chat — incluindo mensagens diretas — podem ser transmitidos à Anthropic e processados lá, para estas finalidades:",
+  "imp.aiIntro": "Para análise e desenvolvimento usamos o assistente de IA Claude da Anthropic. Dados de sessão e brutos, feedback e mensagens de chat — incluindo mensagens diretas — podem ser transmitidos à Anthropic e processados lá, para estas finalidades:",
   "imp.ai1": "análise de sessões individuais (detecção de erros, verificação de plausibilidade)",
   "imp.ai2": "melhoria dos nossos modelos de detecção (pump e on-foil)",
   "imp.ai3": "desenvolvimento da aplicação",

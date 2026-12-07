@@ -1443,7 +1443,7 @@ const id: Record<string, string> = {
   "imp.privacyTitle": "Penghapusan data",
   "imp.privacyText": "Semua data yang diunggah disimpan secara permanen. Untuk menghapusnya, gunakan tombol “Hapus akun” di profilmu (aplikasi web atau aplikasi iOS/Android) — ini menghapus permanen akunmu beserta semua sesi, data mentah dan foto. Apa yang ada di Jaringan Pumpfoil dihapus oleh server lain setelah tanda hapus dari pumpfoil.org, biasanya dalam hitungan menit; hasil akhir event di seluruh Federation tetap tercantum (lihat „Jaringan Pumpfoil“). Transmisi terenkripsi (HTTPS).",
   "imp.aiTitle": "Bantuan AI (Anthropic Claude)",
-  "imp.aiIntro": "Untuk analisis dan pengembangan kami memakai asisten AI Claude dari Anthropic. Data yang dikirim server lain di Jaringan Pumpfoil kepada kami (sesi, komentar, dan pesan dari rider di server lain) dikecualikan dan tidak dikirim ke Anthropic. Data sesi dan data mentah, masukan, serta pesan obrolan — termasuk pesan langsung — dapat dikirim ke Anthropic dan diproses di sana, untuk tujuan berikut:",
+  "imp.aiIntro": "Untuk analisis dan pengembangan kami memakai asisten AI Claude dari Anthropic. Data sesi dan data mentah, masukan, serta pesan obrolan — termasuk pesan langsung — dapat dikirim ke Anthropic dan diproses di sana, untuk tujuan berikut:",
   "imp.ai1": "analisis sesi tertentu (pelacakan galat, pemeriksaan kewajaran)",
   "imp.ai2": "peningkatan model deteksi kami (deteksi pump dan on-foil)",
   "imp.ai3": "pengembangan aplikasi",

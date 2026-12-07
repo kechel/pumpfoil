@@ -1654,7 +1654,7 @@ const sv: Record<string, string> = {
   "imp.privacyTitle": "Dataradering",
   "imp.privacyText": "All uppladdad data sparas permanent. För att radera den, använd knappen ”Radera konto” i din profil (webbappen eller iOS/Android-appen) — den tar permanent bort ditt konto med alla pass, rådata och foton. Det som fanns i Pumpfoil-nätverket raderar de andra servrarna efter en raderingsmarkör från pumpfoil.org, oftast inom några minuter; slutgiltiga resultat från federationsövergripande event står kvar (se ”Pumpfoil-nätverket”). Överföringen är krypterad (HTTPS).",
   "imp.aiTitle": "AI-assistans (Anthropic Claude)",
-  "imp.aiIntro": "Vi använder Anthropics AI-assistent Claude för analys och utveckling. Data som andra servrar i Pumpfoil-nätverket skickar till oss (pass, kommentarer och meddelanden från åkare på andra servrar) är undantagna och går inte till Anthropic. Pass- och rådata, feedback och chattmeddelanden — även direktmeddelanden — kan överföras till Anthropic och behandlas där för dessa ändamål:",
+  "imp.aiIntro": "Vi använder Anthropics AI-assistent Claude för analys och utveckling. Pass- och rådata, feedback och chattmeddelanden — även direktmeddelanden — kan överföras till Anthropic och behandlas där för dessa ändamål:",
   "imp.ai1": "Analys av enskilda pass (felsökning, rimlighetskontroller)",
   "imp.ai2": "Förbättring av våra upptäcktsmodeller (pump- och foilupptäckt)",
   "imp.ai3": "Vidareutveckling av appen",

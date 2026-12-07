@@ -1669,7 +1669,7 @@ const hu: Record<string, string> = {
   "imp.privacyTitle": "Adattörlés",
   "imp.privacyText": "Minden feltöltött adatot tartósan tárolunk. A törléshez használd a profilodban (webalkalmazás vagy iOS/Android-alkalmazás) a „Fiók törlése” gombot — ez véglegesen eltávolítja a fiókodat az összes edzéssel, nyers adattal és fotóval együtt. Ami ebből a Pumpfoil-hálózatban volt, azt a többi szerver a pumpfoil.org törlési jelölése után törli, többnyire perceken belül; a Federation-szintű események végleges eredményei megmaradnak (lásd „Pumpfoil-hálózat”). Az átvitel titkosított (HTTPS).",
   "imp.aiTitle": "MI-segítség (Anthropic Claude)",
-  "imp.aiIntro": "Az elemzéshez és a fejlesztéshez az Anthropic Claude nevű MI-asszisztensét használjuk. Kivételt képeznek azok az adatok, amelyeket a Pumpfoil-hálózat más szerverei küldenek nekünk (más szerverek versenyzőinek edzései, hozzászólásai és üzenetei): ezek nem jutnak el az Anthropichoz. Az edzés- és nyers adatok, a visszajelzések és a chatüzenetek — a közvetlen üzeneteket is beleértve — továbbíthatók az Anthropicnak, és ott a következő célokra feldolgozhatók:",
+  "imp.aiIntro": "Az elemzéshez és a fejlesztéshez az Anthropic Claude nevű MI-asszisztensét használjuk. Az edzés- és nyers adatok, a visszajelzések és a chatüzenetek — a közvetlen üzeneteket is beleértve — továbbíthatók az Anthropicnak, és ott a következő célokra feldolgozhatók:",
   "imp.ai1": "Egyes edzések elemzése (hibakeresés, hihetőségi ellenőrzések)",
   "imp.ai2": "Észlelési modelljeink fejlesztése (pumpa- és foilon-észlelés)",
   "imp.ai3": "Az alkalmazás továbbfejlesztése",

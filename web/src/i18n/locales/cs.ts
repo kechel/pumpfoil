@@ -1487,7 +1487,7 @@ const cs: Record<string, string> = {
   "imp.privacyTitle": "Smazání dat",
   "imp.privacyText": "Všechna nahraná data se ukládají trvale. Ke smazání použij prosím tlačítko „Smazat účet“ ve svém profilu (webová aplikace nebo iOS/Android aplikace) — nadobro odstraní tvůj účet se všemi vyjížďkami, surovými daty a fotkami. Co z toho bylo v síti Pumpfoil, smažou ostatní servery po značce smazání od pumpfoil.org, většinou během několika minut; konečné výsledky eventů v celé Federation zůstávají (viz „Síť Pumpfoil“). Přenos probíhá šifrovaně (HTTPS).",
   "imp.aiTitle": "Podpora AI (Anthropic Claude)",
-  "imp.aiIntro": "K analýze a vývoji používáme asistenta AI Claude od Anthropic. Data, která nám posílají jiné servery sítě Pumpfoil (vyjížďky, komentáře a zprávy jezdců z jiných serverů), jsou z toho vyňata a k Anthropic nejdou. Data ze session i nezpracovaná data, zpětná vazba a zprávy z chatu — včetně přímých zpráv — mohou být předány společnosti Anthropic a tam zpracovány, a to k těmto účelům:",
+  "imp.aiIntro": "K analýze a vývoji používáme asistenta AI Claude od Anthropic. Data ze session i nezpracovaná data, zpětná vazba a zprávy z chatu — včetně přímých zpráv — mohou být předány společnosti Anthropic a tam zpracovány, a to k těmto účelům:",
   "imp.ai1": "analýza jednotlivých session (hledání chyb, kontrola věrohodnosti)",
   "imp.ai2": "zlepšování našich detekčních modelů (rozpoznávání pumpování a jízdy na foilu)",
   "imp.ai3": "další vývoj aplikace",

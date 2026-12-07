@@ -1735,7 +1735,7 @@ const de: Record<string, string> = {
   "imp.privacyTitle": "Datenlöschung",
   "imp.privacyText": "Alle hochgeladenen Daten werden dauerhaft gespeichert. Zum Löschen nutze bitte den Button „Konto löschen“ in deinem Profil (Web-App oder iOS-/Android-App) — er entfernt dein Konto mit allen Sessions, Rohdaten und Fotos endgültig. Was davon im Pumpfoil-Netz stand, löschen die anderen Server nach einer Löschmarke von pumpfoil.org, meist innerhalb von Minuten; endgültige Ergebnisse federationsweiter Events bleiben stehen (siehe „Pumpfoil-Netz“). Die Übertragung läuft verschlüsselt (HTTPS).",
   "imp.aiTitle": "KI-Unterstützung (Anthropic Claude)",
-  "imp.aiIntro": "Für Auswertung und Weiterentwicklung setzen wir den KI-Assistenten Claude von Anthropic ein. Daten, die uns andere Server des Pumpfoil-Netzes schicken (Sessions, Kommentare und Nachrichten von Fahrern anderer Server), gehen nie an Anthropic. Dabei können Session- und Rohdaten, Feedback sowie Chat-Nachrichten — auch Direktnachrichten — an Anthropic übertragen und dort verarbeitet werden, zu diesen Zwecken:",
+  "imp.aiIntro": "Für Auswertung und Weiterentwicklung setzen wir den KI-Assistenten Claude von Anthropic ein. Dabei können Session- und Rohdaten, Feedback sowie Chat-Nachrichten — auch Direktnachrichten — an Anthropic übertragen und dort verarbeitet werden, zu diesen Zwecken:",
   "imp.ai1": "Analyse einzelner Sessions (Fehlersuche, Plausibilitätsprüfung)",
   "imp.ai2": "Verbesserung unserer Erkennungsmodelle (Pump- und On-Foil-Erkennung)",
   "imp.ai3": "Weiterentwicklung der App",

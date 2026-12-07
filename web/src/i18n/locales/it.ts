@@ -1934,7 +1934,7 @@ const it: Record<string, string> = {
   "imp.yt2": "Solo quando <b>clicchi</b> un video viene caricato il player YouTube (modalità « privacy avanzata », youtube-nocookie.com). Google/YouTube riceve allora il tuo indirizzo IP e può impostare cookie. Cliccando acconsenti a ciò.",
   "imp.privacyText": "Tutti i dati caricati vengono conservati in modo permanente. Per eliminarli usa il pulsante « Elimina account » nel tuo profilo (app web o app iOS/Android) — rimuove definitivamente il tuo account con tutte le sessioni, i dati grezzi e le foto. Ciò che era nella rete Pumpfoil viene cancellato dagli altri server dopo un marcatore di cancellazione di pumpfoil.org, di solito entro pochi minuti; i risultati definitivi degli eventi di tutta la Federation restano (vedi «Rete Pumpfoil»). Il trasferimento è cifrato (HTTPS).",
   "imp.aiTitle": "Assistenza IA (Anthropic Claude)",
-  "imp.aiIntro": "Per l'analisi e lo sviluppo utilizziamo l'assistente IA Claude di Anthropic. Ne sono esclusi i dati che ci inviano altri server della rete Pumpfoil (sessioni, commenti e messaggi di rider di altri server): non vanno ad Anthropic. Dati di sessione e grezzi, feedback e messaggi di chat — anche i messaggi diretti — possono essere trasmessi ad Anthropic ed elaborati là, per queste finalità:",
+  "imp.aiIntro": "Per l'analisi e lo sviluppo utilizziamo l'assistente IA Claude di Anthropic. Dati di sessione e grezzi, feedback e messaggi di chat — anche i messaggi diretti — possono essere trasmessi ad Anthropic ed elaborati là, per queste finalità:",
   "imp.ai1": "analisi di singole sessioni (ricerca errori, controlli di plausibilità)",
   "imp.ai2": "miglioramento dei nostri modelli di rilevamento (pump e on-foil)",
   "imp.ai3": "sviluppo dell'app",

@@ -1692,7 +1692,7 @@ const en: Record<string, string> = {
   "imp.privacyTitle": "Data deletion",
   "imp.privacyText": "All uploaded data is stored permanently. To delete it, use the “Delete account” button in your profile (web app or iOS/Android app) — it permanently removes your account with all sessions, raw data and photos. Whatever of it was in the Pumpfoil network is deleted by the other servers after a deletion marker from pumpfoil.org, usually within minutes; final results of federation-wide events stay (see “Pumpfoil network”). Transmission is encrypted (HTTPS).",
   "imp.aiTitle": "AI assistance (Anthropic Claude)",
-  "imp.aiIntro": "We use Anthropic's AI assistant Claude for analysis and development. Data that other servers of the Pumpfoil network send us (sessions, comments and messages from riders on other servers) never goes to Anthropic. Session and raw data, feedback and chat messages — including direct messages — may be transmitted to Anthropic and processed there for these purposes:",
+  "imp.aiIntro": "We use Anthropic's AI assistant Claude for analysis and development. Session and raw data, feedback and chat messages — including direct messages — may be transmitted to Anthropic and processed there for these purposes:",
   "imp.ai1": "Analysing individual sessions (troubleshooting, plausibility checks)",
   "imp.ai2": "Improving our detection models (pump and on-foil detection)",
   "imp.ai3": "Developing the app further",
