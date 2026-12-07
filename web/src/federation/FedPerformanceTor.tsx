@@ -1,7 +1,9 @@
 // Federation: Performance-Board nur mit „Ja, ich nehme an den weltweiten Ranglisten teil" (Jan 21.11.2026: „das
 // performance-board sollte dann auch ausgeblendet werden und stattdessen diesen consent dialog anzeigen"). Das Board
 // vergleicht mit den Fahrern aller Partner — wer selbst nicht mitzaehlt, sieht es nicht (sonst einseitig). Ohne
-// Federation (pumpfoil.org) und fuer Gaeste anderer Knoten (die entscheiden bei ihrer Heimat) bleibt es wie es ist.
+// Federation (Server ohne FED_INSTANZ) und fuer Gaeste anderer Knoten (die entscheiden bei ihrer Heimat) bleibt es wie es
+// ist. pumpfoil.org ist seit 06.12.2026 selbst Federation-Knoten: dort gilt das Tor also auch (Jan 06.12.: „performance-
+// board wird ohne ja gesperrt"); die Android-/iOS-Apps machen es seit 07.12. genauso.
 import type { ReactNode } from "react";
 import { Card, Spinner } from "../components/ui";
 import { useFedAktiv } from "./fed";
