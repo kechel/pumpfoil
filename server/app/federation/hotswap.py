@@ -663,6 +663,14 @@ def _lokal(E: Path, rel: str) -> Path | None:
     return E / w / rest
 
 
+def _env_zahl(name: str, vorgabe: float) -> float:
+    try:
+        v = float((os.environ.get(name) or "").strip() or vorgabe)
+        return v if v >= 0 else vorgabe
+    except ValueError:
+        return vorgabe
+
+
 def _dateien_holen(p: FedPartner, E: Path, st: dict, erg: dict, ende: float) -> None:
     from urllib.parse import quote
     seit = float(st.get("dateien_seit") or -1)
@@ -670,10 +678,16 @@ def _dateien_holen(p: FedPartner, E: Path, st: dict, erg: dict, ende: float) -> 
     start = st.get("dateien_lauf_start") or time.time()
     st["dateien_lauf_start"] = start
     geholt = 0
-    while time.time() < ende:
+    # Drossel (07.12.2026): das erste Kopieren der Dateien (pumpfoil.org: ~31 GB, viele kleine Stuecke) lief ohne Pause mit
+    # ~36 Anfragen/s und machte pumpfoil.org von aussen kaum erreichbar. Je Takt hoechstens FED_HOTSWAP_MB_JE_TAKT
+    # (Vorgabe 40 MB, also ~2 MB/s bei 20-s-Takt) und FED_HOTSWAP_PAUSE_MS zwischen zwei Dateien (Vorgabe 100 ms).
+    grenze_b = _env_zahl("FED_HOTSWAP_MB_JE_TAKT", 40) * 1024 * 1024
+    pause_s = _env_zahl("FED_HOTSWAP_PAUSE_MS", 100) / 1000.0
+    bytes_takt = 0
+    while time.time() < ende and bytes_takt < grenze_b:
         r = _anfrage_json(p, "GET", f"/fed/v1/hotswap/dateien?seit={seit}&nach={quote(nach)}")
         for rel, groesse, mtime in r["dateien"]:
-            if time.time() > ende:
+            if time.time() > ende or bytes_takt >= grenze_b:
                 r["weiter"] = nach or None
                 break
             ziel = _lokal(E, rel)
@@ -692,7 +706,10 @@ def _dateien_holen(p: FedPartner, E: Path, st: dict, erg: dict, ende: float) -> 
             os.utime(tmp, (mtime, mtime))
             tmp.replace(ziel)
             geholt += 1
+            bytes_takt += int(groesse or 0)
             nach = rel
+            if pause_s > 0:
+                time.sleep(pause_s)
         if not r.get("weiter"):
             # Durchgang fertig: naechster nur noch fuer seither Geaendertes (5 s Sicherheitsabstand)
             st["dateien_seit"] = start - 5

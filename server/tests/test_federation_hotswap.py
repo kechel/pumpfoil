@@ -482,3 +482,29 @@ def test_identitaet_traegt_basis_und_dateien(tmp_path, monkeypatch):
     assert oct(os.stat(E / "identitaet" / "dateien" / "VAPID_PRIVATE_KEY_FILE").st_mode & 0o777) == "0o600"
     assert (E / "identitaet" / "original.env").read_text().startswith("BASE_URL=")
     assert Path(E / "identitaet" / "fed-schluessel.pem").read_text() == "SCHLUESSEL"
+
+
+def test_dateien_holen_gedrosselt(tmp_path, monkeypatch):
+    """07.12.2026: Das Kopieren der Dateien holt je Takt hoechstens FED_HOTSWAP_MB_JE_TAKT und setzt beim naechsten Takt
+    an derselben Stelle fort (vorher ~36 Anfragen/s ohne Pause — pumpfoil.org war von aussen kaum erreichbar)."""
+    import time
+    from app.federation import hotswap as h
+    dateien = [[f"data/s/{i:03d}.bin", 1024 * 1024, 1000.0 + i] for i in range(10)]
+    monkeypatch.setattr(h, "_anfrage_json", lambda p, m, pfad, *a, **k: {"dateien": dateien, "weiter": None})
+    geholt = []
+
+    def herunter(p, pfad, ziel, timeout=0):
+        geholt.append(pfad)
+        ziel.write_bytes(b"x" * 1024 * 1024)
+
+    monkeypatch.setattr(h, "_herunterladen", herunter)
+    monkeypatch.setattr(h, "_lokal", lambda E, rel: E / rel)
+    monkeypatch.setenv("FED_HOTSWAP_MB_JE_TAKT", "3")
+    monkeypatch.setenv("FED_HOTSWAP_PAUSE_MS", "0")
+    monkeypatch.setattr(h, "VOLL_ALLE_S", 10 ** 9)
+    st, erg = {"voll_at": time.time()}, {}
+    h._dateien_holen(None, tmp_path, st, erg, time.time() + 30)
+    assert erg["dateien_neu"] == 3 and st["dateien_nach"] == "data/s/002.bin"     # Grenze erreicht, Stelle gemerkt
+    erg = {}
+    h._dateien_holen(None, tmp_path, st, erg, time.time() + 30)
+    assert erg["dateien_neu"] == 3 and len(geholt) == 6                           # schon geholte werden uebersprungen
