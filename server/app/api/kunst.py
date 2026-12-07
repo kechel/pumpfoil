@@ -82,6 +82,12 @@ def kunst_event(event_id: int, user: models.User = Depends(current_user), db: Se
     admin_namen: dict[int, str] = {}
     if user.is_admin and bilder:
         admin_namen = {u.id: u.display_name for u in db.query(models.User).filter(models.User.id.in_({b.user_id for b in bilder}))}
+    # Herz-Zaehler fuer Admins schon waehrend der Abstimmung (Jan 07.12.2026: „als admin will ich hier auch schon den
+    # herz-counter angezeigt bekommen vor ende der voting-periode"). Alle anderen sehen Zahlen erst in der Aufloesung.
+    admin_herzen: dict[int, int] = {}
+    if user.is_admin and bilder:
+        admin_herzen = {bid: int(n) for bid, n in db.query(H.bild_id, func.count(H.id)).filter(H.event_id == e.id)
+                        .group_by(H.bild_id).all()}
     out_runden = []
     for r in K.runden(e):
         nr = r["nr"]
@@ -92,7 +98,8 @@ def kunst_event(event_id: int, user: models.User = Depends(current_user), db: Se
                     **({"entfernt": b.entfernt_grund, "meldungen": meldungen.get(b.id, 0)} if mod else {}),
                     **({"karte": admin_karte.get(b.session_id, False),
                         "admin": {"user_id": b.user_id, "name": admin_namen.get(b.user_id), "session_id": b.session_id,
-                                  "von_ms": b.von_ms, "bis_ms": b.bis_ms}} if user.is_admin else {})}
+                                  "von_ms": b.von_ms, "bis_ms": b.bis_ms, "herzen": admin_herzen.get(b.id, 0)}}
+                       if user.is_admin else {})}
                    for b in sichtbar] if (r["phase"] in ("abstimmen", "fertig") or (r["phase"] == "einreichen" and mod)) else []
         # Galerie fuer Teilnehmer erst ab der Abstimmung (Jan 18.11.2026: in der Einreichwoche nur Admins) — sonst liessen
         # sich Ideen abschauen und fruehe Bilder waeren laenger sichtbar. Moderation sieht sie, um rechtzeitig zu pruefen.

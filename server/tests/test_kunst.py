@@ -175,6 +175,9 @@ def test_einreichen_galerie_herzen_aufloesung(client, monkeypatch):
     # Zwischenstand verborgen: keine Herzenzahl, keine Namen.
     g = client.get(f"/api/kunst/{eid}", headers=kc).json()["runden"][0]
     assert "ergebnis" not in g and all("herzen" not in x and "admin" not in x for x in g["galerie"])
+    # Admins sehen den Zwischenstand schon (Jan 07.12.2026): Herzen je Bild im Feld `admin`
+    ga = {x["admin"]["user_id"]: x["admin"]["herzen"] for x in client.get(f"/api/kunst/{eid}", headers=km).json()["runden"][0]["galerie"]}
+    assert ga == {ia: 2, ib: 0, ic: 1}
     # Moderation: entfernen nimmt das Bild aus Galerie und Wertung, nur fuer Moderatoren.
     assert client.post(f"/api/kunst/bild/{ids[ib]}/entfernen", headers=ka, json={"grund": "verboten"}).status_code == 403
     assert client.post(f"/api/kunst/bild/{ids[ib]}/entfernen", headers=km, json={"grund": "Symbol nach 86a"}).status_code == 200

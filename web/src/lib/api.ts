@@ -1257,7 +1257,7 @@ export type FoilStatWerte = { sessions: number; users: number; avg_speed_kmh: nu
 export type KunstLinieDaten = [number, number][][] | [number, number][];
 export type KunstBild = { id: number; linie: KunstLinieDaten; eigen?: boolean; herz?: boolean; entfernt?: string | null; meldungen?: number; karte?: boolean;
   /** nur fuer Admins (01.12.2026): wer, welche Session, welches Zeitfenster */
-  admin?: { user_id: number; name: string | null; session_id: number; von_ms: number; bis_ms: number } };
+  admin?: { user_id: number; name: string | null; session_id: number; von_ms: number; bis_ms: number; herzen?: number } };
 export type KunstErgebnis = { bild_id: number; platz: number; herzen: number; user_id: number; session_id: number | null;
   linie: KunstLinieDaten; name: string | null; avatar_url: string | null; spot: string | null; karte?: boolean; foto?: string | null; laeufe?: { s: number; m: number }[] };
 export type KunstRunde = { nr: number; start: string; ende: string; einreichen_bis?: string; abstimmen_bis: string; phase: "kommt" | "einreichen" | "abstimmen" | "fertig";

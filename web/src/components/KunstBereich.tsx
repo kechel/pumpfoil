@@ -356,6 +356,10 @@ function GalerieBild({ b, runde, d, neu, meldung, onOeffnen }: { b: KunstBild; r
       {b.admin && (
         // Nur Admins (Server liefert `admin` sonst nicht): Fahrer, Session und Kunst-Reiter mit genau diesem Zeitfenster
         <p className="mt-1 flex flex-wrap items-center gap-x-2 text-xs text-slate-400">
+          {b.admin.herzen != null && (
+            // Herz-Zaehler schon waehrend der Abstimmung, nur fuer Admins (Jan 07.12.2026)
+            <span className="font-semibold tabular-nums text-brand-700 dark:text-brand-300" >{t("kunst.herzenN", { n: String(b.admin.herzen) })}</span>
+          )}
           <Link to={`/foiler/${b.admin.user_id}`} className="font-semibold text-slate-200 hover:underline">{b.admin.name ?? `#${b.admin.user_id}`}</Link>
           <Link to={`/sessions/${b.admin.session_id}`} className="hover:underline">#{b.admin.session_id}</Link>
           <Link to={`/sessions/${b.admin.session_id}/media?reiter=kunst&von=${b.admin.von_ms}&bis=${b.admin.bis_ms}`}
