@@ -146,6 +146,7 @@ const NerdAnalysen4 = seite(() => import("./pages/NerdAnalysen4"));
 const NerdAnalysen5 = seite(() => import("./pages/NerdAnalysen5"));
 // Teil 6: ENTWURF zum Gegenlesen (23.10.2026) — Route ja, aber nirgends verlinkt (kein NerdNav, keine Sidebar).
 const NerdAnalysen6 = seite(() => import("./pages/NerdAnalysen6"));
+const NerdAnalysen7 = seite(() => import("./pages/NerdAnalysen7"));   // Entwurf 07.12.2026, noch nicht verlinkt
 const NerdSprints = seite(() => import("./pages/NerdSprints"));
 const OpenDiscussions = seite(() => import("./pages/OpenDiscussions"));
 const Systemarchitektur = seite(() => import("./pages/Systemarchitektur"));
@@ -282,6 +283,7 @@ const router = createBrowserRouter([
       { path: "/nerd-analysen-4", element: <NerdAnalysen4 />, handle: TEXT },
       { path: "/nerd-analysen-5", element: <NerdAnalysen5 />, handle: TEXT },
       { path: "/nerd-analysen-6", element: <NerdAnalysen6 />, handle: TEXT },
+      { path: "/nerd-analysen-7", element: <NerdAnalysen7 />, handle: TEXT },
       // Fliegende Sprints (09.11.2026, oeffentlich, nur Englisch).
       { path: "/nerd-analysen-sprints", element: <NerdSprints />, handle: TEXT },
       { path: "/systemarchitektur", element: <Systemarchitektur />, handle: TEXT },
@@ -293,6 +295,7 @@ const router = createBrowserRouter([
       { path: "/:lang/nerd-analysen-4", element: <SprachSeite slug="/nerd-analysen-4"><NerdAnalysen4 /></SprachSeite>, handle: TEXT },
       { path: "/:lang/nerd-analysen-5", element: <SprachSeite slug="/nerd-analysen-5"><NerdAnalysen5 /></SprachSeite>, handle: TEXT },
       { path: "/:lang/nerd-analysen-6", element: <SprachSeite slug="/nerd-analysen-6"><NerdAnalysen6 /></SprachSeite>, handle: TEXT },
+      { path: "/:lang/nerd-analysen-7", element: <SprachSeite slug="/nerd-analysen-7"><NerdAnalysen7 /></SprachSeite>, handle: TEXT },
       { path: "/:lang/impressum", element: <SprachSeite slug="/impressum"><ImpressumWahl standard={<Impressum />} /></SprachSeite>, handle: TEXT },
       {
         path: "/",

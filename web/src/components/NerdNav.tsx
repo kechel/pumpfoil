@@ -11,7 +11,7 @@ import { useT } from "../i18n";
 // Eine Zeile Zahlen statt vier Titeln: die Titel stehen in den Artikel-Sprachdateien (8 Sprachen),
 // die Reihe hat aber inzwischen vier Teile und die Hauptsprachen sind 18. Ein Schluessel mit
 // Platzhalter ist in allen 18 uebersetzt, bleibt kurz und wird durch die Position eindeutig.
-export function NerdNav({ current }: { current: 1 | 2 | 3 | 4 | 5 | 6 }) {
+export function NerdNav({ current }: { current: 1 | 2 | 3 | 4 | 5 | 6 | 7 }) {
   const t = useT();
   const teile: { n: 1 | 2 | 3 | 4 | 5 | 6; zu: string }[] = [
     { n: 1, zu: "/nerd-analysen" },
