@@ -38,6 +38,14 @@ FILES=(
 for f in "$REPO"/social-media/scripts/.tiktok-*.json; do
     [ -e "$f" ] && FILES+=("$f")
 done
+# Federation (07.12.2026): der Knotenschluessel (FED_SCHLUESSEL, Vorgabe server/fed-schluessel.pem) ist die Identitaet
+# des Knotens im Netz — geht er verloren, muss er per Wurzel-Signatur neu in die Serverliste. Dazu der Arbeitsschluessel
+# fuer Pakete/Fassungen, falls er auf dieser Maschine liegt. Auf einem Knoten (/srv/pumpfoil) gilt dasselbe.
+FED_PEM="${FED_SCHLUESSEL:-$REPO/server/fed-schluessel.pem}"
+[ -e "$FED_PEM" ] && FILES+=("$FED_PEM")
+for f in "$HOME/.pumpfoil-arbeit/arbeit.pem" "${FED_ARBEIT_PEM:-}"; do
+    [ -n "$f" ] && [ -e "$f" ] && FILES+=("$f")
+done
 
 VORHANDEN=()
 for f in "${FILES[@]}"; do

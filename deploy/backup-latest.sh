@@ -28,8 +28,10 @@ mv -f "$LATEST/db.dump.tmp" "$LATEST/db.dump"
 #    `data/cache/` bleibt draußen: dort liegt ausschließlich Nachladbares (derzeit die
 #    Kartenkacheln fürs Teilen-Bild, s. server/app/maptiles.py). Es zu sichern kostete
 #    dreistellige MB in der täglichen Pull-Kette und rettete nichts.
-rsync -a --delete --exclude='cache/' --link-dest="$PROJECT/data/"  "$PROJECT/data/"  "$LATEST/data/"
-rsync -a --delete --link-dest="$PROJECT/media/" "$PROJECT/media/" "$LATEST/media/"
+#    DATA_DIR/MEDIA_DIR aus der .env (07.12.2026: auf einem Federation-Knoten liegen sie unter /srv/pumpfoil/data|media).
+DATA="${DATA_DIR:-$PROJECT/data}"; MEDIA="${MEDIA_DIR:-$PROJECT/media}"
+rsync -a --delete --exclude='cache/' --link-dest="$DATA/"  "$DATA/"  "$LATEST/data/"
+rsync -a --delete --link-dest="$MEDIA/" "$MEDIA/" "$LATEST/media/"
 
 # 3) Geheimnisse verschlüsselt dazulegen (GPG an Jans Key, s. backup-secrets.sh) — Fehler
 #    dort dürfen das DB-Backup nicht verhindern.

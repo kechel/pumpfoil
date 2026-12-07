@@ -7,7 +7,7 @@ set -euo pipefail
 # DB-Dumps, Rohdaten und Fotos. Der Pull von host17 laeuft als jan.
 umask 077
 
-BASE=/opt/foil/backups/pumpfoil.org
+BASE="${BACKUP_BASE:-/opt/foil/backups/pumpfoil.org}"   # 07.12.2026: auf Federation-Knoten per Umgebung
 LATEST="$BASE/latest-backup"
 SNAPS="$BASE/hardlink-snapshots"
 STAMP="$(date +%Y%m%d-%H%M%S)"
