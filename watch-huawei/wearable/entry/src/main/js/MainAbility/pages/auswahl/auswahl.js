@@ -16,14 +16,16 @@ function holeRecorder() {
 
 export default {
   // eintraege: [{b: Begriff, z: Wert, n: "2/7", a: Aktion}] — eine Swiper-Seite je Eintrag, davor Seite 0 = zurueck.
-  data: { eintraege: [], seite: 1, kroneWerte: [], kroneStand: 30 },
+  data: { eintraege: [], seite: 1, kroneWerte: [], kroneStand: 10 },
   onInit() {
-    var w = []; for (var k = 0; k <= 60; k++) w.push("" + k);   // Krone: 61 Rasten, s. index.js
-    this.kroneWerte = w;
     R = holeRecorder();
+    // Krone nach dem ersten Bild, 21 Zeilen (s. index.js krone)
+    var t1 = this;
+    setTimeout(function () { var w = []; for (var k = 0; k <= 20; k++) w.push("" + k); t1.kroneWerte = w; t1.kAlt = 10; }, 30);
     var keys = ["alarm", "thresholds", "autoFoil", "manual", "layoutsShort", "lock", "autoStart", "connect", "connected", "disconnect", "pairHint", "pairNoNet", "on", "off", "auto", "sport"];
-    this.tx = {};
-    for (var i = 0; i < keys.length; i++) this.tx[keys[i]] = this.$t("strings." + keys[i]);
+    // Texte einmal je App-Lauf am Recorder gemerkt (AppGallery 07.12.2026: Wechsel in die Einstellungen zaeh)
+    this.tx = R && R.auswahlTx;
+    if (!this.tx) { this.tx = {}; for (var i = 0; i < keys.length; i++) this.tx[keys[i]] = this.$t("strings." + keys[i]); if (R) R.auswahlTx = this.tx; }
     this.sports = [];
     this.zeigen();
     // Uebertragung zum Handy laeuft auch hier weiter (Jan, 23.11.2026: „unabhaengig von der gerade angezeigten
@@ -78,9 +80,10 @@ export default {
   kroneFokus() { try { this.$refs.krone.rotation({ focus: true }); } catch (e) { console.error("Pumpfoil Krone: " + e); } },
   onHide() { try { this.$refs.krone.rotation({ focus: false }); } catch (e) { /* ohne */ } },
   krone(e) {
-    var neu = e ? e.newSelected : 30, d = neu - this.kroneStand;
-    // Nah am Rand des Pickers zurueck in die Mitte, damit die Krone nie anschlaegt.
-    this.kroneStand = neu <= 8 || neu >= 52 ? 30 : neu;
+    // Richtung wie das System, Picker nur zum Zuruecksetzen an die Mitte neu binden (s. index.js krone)
+    var neu = e ? e.newSelected : 10, d = (this.kAlt || 10) - neu;
+    this.kAlt = neu;
+    if (neu <= 3 || neu >= 17) { this.kroneStand = this.kroneStand === 10 ? 11 : 10; this.kAlt = this.kroneStand; }
     if (d) this.geheZu(this.seite + (d > 0 ? 1 : -1));
   },
   geheZu(n) {

@@ -45,13 +45,9 @@ function art(p, gesamt) {
 export default {
   data: {
     ansicht: "bereit", zeit: "0:00", strecke: "0.00 km", info: "", balken: 0, balkenZeigen: false,
-    halten: true, kroneWerte: [], kroneStand: 30, tStart: "", tPause: "", tWeg: "", tStopp: "", tFertig: "", fZeit: "", fStrecke: "", fLaeufe: ""
+    halten: true, kroneWerte: [], kroneStand: 10, tStart: "", tPause: "", tWeg: "", tStopp: "", tFertig: "", fZeit: "", fStrecke: "", fLaeufe: ""
   },
   onInit() {
-    // Krone: 61 Rasten statt 9 (AppGallery 01.12.2026, GT 7/Fit 5: „failure when using the rotating crown") — bei
-    // schnellem Drehen schlug der Picker am Rand an; Mitte 30, zurueck zur Mitte erst nahe am Rand.
-    var w = []; for (var k = 0; k <= 60; k++) w.push("" + k);
-    this.kroneWerte = w;
     R = holeRecorder();
     if (!R) {
       // Ohne Recorder nichts weiter starten, aber SAGEN warum (Infozeile + Log), statt still leer zu bleiben.
@@ -77,6 +73,9 @@ export default {
     this.startUhr = setTimeout(function () { t0.weiter2(); }, 30);
   },
   weiter2() {
+    // Krone erst nach dem ersten Bild (AppGallery 07.12.2026: Start > 1 s) und mit 21 statt 61 Zeilen; s. krone()
+    var w = []; for (var k = 0; k <= 20; k++) w.push("" + k);
+    this.kroneWerte = w; this.kroneStand = 10; this.kAlt = 10;
     this.texte = R.seitenTexte;
     this.dw = 466; this.dh = 466; this.lite = true;
     this.seite = 2; this.zustandVorher = ""; this.haltAktion = ""; this.wegScharf = false; this.mahnVorher = R ? R.mahnung : 0;
@@ -98,7 +97,7 @@ export default {
     this.zeigen();
   },
   onDestroy() {
-    clearInterval(this.takt); clearTimeout(this.weUhr); clearTimeout(this.startUhr); clearTimeout(this.baldUhr);
+    clearInterval(this.takt); clearTimeout(this.weUhr); clearTimeout(this.startUhr); clearTimeout(this.bu);
     // Zu den Einstellungen: nur die Wear Engine der Seite loesen (init mit null), GPS und Bildschirm laufen weiter —
     // R.ende schaltete sie ab und beim Zurueckkommen wieder an.
     if (R) { if (this.zuAuswahl) R.init(null); else R.ende(); }
@@ -113,8 +112,10 @@ export default {
   /** Nach Wischen/Krone (AppGallery 01.12.2026: schnelles Hoch/Runter flackerte, STOP reagierte danach nicht): sofort
    *  einmal nach 80 ms zeichnen, egal wie viele Gesten bis dahin kamen — statt eine volle Seite je Geste. */
   zeigenBald() {
-    var t = this;
-    if (!this.baldUhr) this.baldUhr = setTimeout(function () { t.baldUhr = null; t.zeigen(); }, 80);
+    // Erste Geste sofort zeichnen (AppGallery 07.12.2026: Wischen „delayed and laggy"), weitere binnen 150 ms gebuendelt
+    var t = this, j = Date.now();
+    if (j - (this.gz || 0) > 150) { this.gz = j; this.zeigen(); }
+    else if (!this.bu) this.bu = setTimeout(function () { t.bu = 0; t.gz = Date.now(); t.zeigen(); }, 80);
   },
   zeigenRoh() {
     if (R.takt()) this.seite = 2;   // Lauf begonnen/beendet -> erste Datenseite (wie Zepp)
@@ -288,11 +289,14 @@ export default {
     this.zeigen();
   },
   // --- Krone (s. index.hml): jeder Rastschritt des picker-view; vorwaerts = hoch wischen, rueckwaerts = runter.
-  onShow() { this.kroneFokus(); var t = this; setTimeout(function () { t.kroneFokus(); }, 500); },
+  onShow() { this.kroneFokus(); },
   kroneFokus() { try { this.$refs.krone.rotation({ focus: true }); } catch (e) { /* ohne Krone */ } },
   krone(e) {
-    var neu = e ? e.newSelected : 30, d = neu - this.kroneStand;
-    this.kroneStand = neu <= 8 || neu >= 52 ? 30 : neu;   // nie an den Rand des Pickers
+    // AppGallery 07.12.2026 (GT 6/Fit 5): Richtung „opposite to the system" -> umgedreht; „sluggish" -> der gebundene
+    // Wert aendert sich nur noch zum Zuruecksetzen an die Mitte (vorher bei jeder Raste = Picker neu aufgebaut).
+    var neu = e ? e.newSelected : 10, d = this.kAlt - neu;
+    this.kAlt = neu;
+    if (neu <= 3 || neu >= 17) { this.kroneStand = this.kroneStand === 10 ? 11 : 10; this.kAlt = this.kroneStand; }
     if (!d) return;
     // Mehrere Rasten in einem Ereignis (schnell gedreht) zaehlen auch mehrfach, hoechstens 3 Seiten
     var n = Math.min(3, d > 0 ? d : -d);
