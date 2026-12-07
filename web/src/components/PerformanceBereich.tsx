@@ -153,10 +153,11 @@ function PerformanceInhalt() {
         {fehler ? <Card className="p-4 text-sm text-red-700 dark:text-red-400">{fehler}</Card> : !daten ? <Spinner /> : saisonAnsicht ? (
           daten.saison?.rangliste ? <SaisonRangliste s={daten.saison} nachSchnitt={nachSchnitt} onSchnitt={schnittSetzen} />
             : <Card className="p-6 text-center text-slate-300">{t("perf.rangliste.leer")}</Card>
-        ) : alle.length === 0 ? (
-          <Card className="p-6 text-center text-slate-300">{t("perf.leer")}</Card>
         ) : (
           <>
+            {/* Ohne gewertete Tage dasselbe Layout mit „–" bzw. 0 (Jan 07.12.2026: „kann das nicht schon die ganzen kacheln
+                und panels … anzeigen … anstelle nur so eines leeren spruchs?"); der Satz bleibt als Hinweis darueber */}
+            {alle.length === 0 && <p className="rounded-lg bg-brand-500/10 px-3 py-2 text-slate-200">{t("perf.leer")}</p>}
             <UebersichtTab je={je} alle={alle} tage={tage} saison={daten?.saison}
               onSaison={daten?.saison?.rangliste ? (schnitt) => { schnittSetzen(schnitt); saisonZeigen(true); window.scrollTo({ top: 0 }); } : undefined} />
             <VerlaufTab je={je} alle={alle} tage={tage} regel={daten?.saison?.regel} />
@@ -378,7 +379,7 @@ function UebersichtTab({ je, alle, tage, saison, onSaison }: { je: Record<Kat, Z
       <div className={`grid grid-cols-2 gap-2 ${saison && saison.schnitt !== undefined ? "sm:grid-cols-4 xl:grid-cols-7" : "sm:grid-cols-3 xl:grid-cols-6"}`}>
         {([
           [t("perf.tage"), String(tage.length), CalendarCheckIcon],
-          [t("perf.besserAls"), `${Math.round(schnitt(alle.map((z) => z.perzentil)))}\u00a0%`, BeatIcon],
+          [t("perf.besserAls"), alle.length ? `${Math.round(schnitt(alle.map((z) => z.perzentil)))}\u00a0%` : "–", BeatIcon],
           [t("perf.siege"), String(alle.filter((z) => z.platz === 1).length), TrophyIcon],
           [t("perf.podium"), quote(alle.filter((z) => z.platz <= 3).length), PodiumIcon],
           [t("perf.top10"), quote(alle.filter((z) => z.platz <= 10).length), MedalIcon],
@@ -420,7 +421,7 @@ function UebersichtTab({ je, alle, tage, saison, onSaison }: { je: Record<Kat, Z
               return (
                 <tr key={k} className="border-t border-slate-800">
                   <td className="py-1.5 pr-3 font-medium text-slate-200"><span className="flex items-center gap-1.5"><KatIcon k={k} className="h-4 w-4 text-brand-700 dark:text-brand-400" />{katName(k)}</span></td>
-                  <td className="px-2 py-1.5 text-right tabular-nums">{z.length || "–"}</td>
+                  <td className="px-2 py-1.5 text-right tabular-nums">{z.length}</td>
                   {/* Am Handy kurz „17.2 / 43", ab sm ausgeschrieben „17.2 of Ø 43 riders" (Jan 21.11.2026: „in mobile, wo wir
                       platz sparen wollen … nur noch 17,2-43 … wenn mehr platz ist, dann schreiben wir das aus") */}
                   <td className="whitespace-nowrap px-2 py-1.5 text-right tabular-nums">{z.length ? (() => {
@@ -443,7 +444,7 @@ function UebersichtTab({ je, alle, tage, saison, onSaison }: { je: Record<Kat, Z
                     return s1.length === 1
                       ? <Link to={zielUrl(k, s1[0])} title={s1[0].tag} className="font-semibold text-brand-700 hover:underline dark:text-brand-300">1</Link>
                       : s1.length;
-                  })() : "–"}</td>
+                  })() : 0}</td>
                 </tr>
               );
             })}
@@ -485,11 +486,10 @@ function UebersichtTab({ je, alle, tage, saison, onSaison }: { je: Record<Kat, Z
           return (
             <Card key={k} className="p-3">
               <div className="flex items-center gap-1.5 font-semibold text-slate-100"><KatIcon k={k} className="h-4 w-4 text-brand-700 dark:text-brand-400" />{katName(k)}</div>
-              {z.length === 0 ? <div className="mt-2 text-sm text-slate-400">{t("perf.keineTage")}</div> : <>
-                <div className="mt-1 text-xs text-slate-400">
-                  {t("perf.katZeile", { n: z.length, perz: Math.round(schnitt(z.map((x) => x.perzentil))) })}
-                </div>
-                <div className="mt-2 space-y-1">
+              <div className="mt-1 text-xs text-slate-400">
+                {z.length === 0 ? t("perf.keineTage") : t("perf.katZeile", { n: z.length, perz: Math.round(schnitt(z.map((x) => x.perzentil))) })}
+              </div>
+              <div className="mt-2 space-y-1">
                   {BUCKETS.map(([label, f]) => {
                     const n = z.filter((x) => f(x.platz)).length;
                     return (
@@ -502,8 +502,7 @@ function UebersichtTab({ je, alle, tage, saison, onSaison }: { je: Record<Kat, Z
                       </div>
                     );
                   })}
-                </div>
-              </>}
+              </div>
             </Card>
           );
         })}
@@ -539,6 +538,8 @@ function VerlaufTab({ je, alle, tage, regel }: { je: Record<Kat, Zeile[]>; alle:
   const katName = (k: Kat) => t(`perf.kat.${k}`);
   const reihe = [...je[kat]].sort((a, b) => a.tag.localeCompare(b.tag));
   const vorl = new Set(alle.filter((z) => z.vorlaeufig).map((z) => z.tag));
+  // ohne gewertete Tage leere Zellen als Rahmen (keine Werte, keine Daten im Kopf)
+  const leerSpalten = tage.length === 0 ? Array.from({ length: RASTER_LEER }, (_, i) => i) : [];
   return (
     <>
       {/* Platz je Tag in EINER Kategorie: Hoehe = Anteil geschlagener Fahrer (vergleichbar ueber Feldgroessen), die Zahl
@@ -555,9 +556,8 @@ function VerlaufTab({ je, alle, tage, regel }: { je: Record<Kat, Zeile[]>; alle:
             ))}
           </div>
         </div>
-        {reihe.length === 0 ? <div className="text-sm text-slate-400">{t("perf.keineTage")}</div> : (
-          <PlatzLinie reihe={reihe} kat={kat} />
-        )}
+        <PlatzLinie reihe={reihe} kat={kat} />
+        {reihe.length === 0 && <div className="text-sm text-slate-400">{t("perf.keineTage")}</div>}
         {reihe.some((z) => z.vorlaeufig) && <VorlHinweis />}
         <p className="mt-1 text-xs text-slate-400">{t("perf.platzverlaufHint")}</p>
       </Card>
@@ -580,6 +580,7 @@ function VerlaufTab({ je, alle, tage, regel }: { je: Record<Kat, Zeile[]>; alle:
                   <th key={d} className={`px-0.5 pb-1 font-normal ${vorl.has(d) ? "rounded-t bg-amber-300/40 text-amber-800 dark:bg-amber-400/25 dark:text-amber-200" : "text-slate-400"}`}
                     title={vorl.has(d) ? `${d} · ${t("perf.vorlaeufig")}` : d}>{tagKurz(d)}</th>
                 ))}
+                {leerSpalten.map((i) => <th key={`leer${i}`} className="px-0.5 pb-1 font-normal text-slate-400">–</th>)}
                 {best && <th className={`sticky right-0 z-10 border-l-2 border-brand-500 pb-1 pl-1.5 font-normal ${stickyBg}`}>
                   <div className="text-[10px] font-semibold uppercase leading-none text-brand-700 dark:text-brand-300">{t("perf.best")}</div>
                   <div className="text-slate-400">{tagKurz(best)}</div></th>}
@@ -610,6 +611,7 @@ function VerlaufTab({ je, alle, tage, regel }: { je: Record<Kat, Zeile[]>; alle:
                         </td>
                       );
                     })}
+                    {leerSpalten.map((i) => <td key={`leer${i}`} className="p-0.5"><div className="h-7 w-8 rounded bg-slate-800/40" /></td>)}
                   </tr>
                 );
               })}
@@ -652,6 +654,7 @@ function VerlaufTab({ je, alle, tage, regel }: { je: Record<Kat, Zeile[]>; alle:
   );
 }
 
+const RASTER_LEER = 7;   // leere Rahmen-Spalten im Raster ohne gewertete Tage
 const B0 = 600, H = 170, L = 34, R = 10, O = 14, U = 22;
 
 // Diagramme auf volle Breite (Jan 20.11.2026): feste Hoehe in px, die viewBox-Breite folgt der gemessenen Breite —
@@ -706,8 +709,10 @@ function PlatzLinie({ reihe, kat }: { reihe: Zeile[]; kat: string }) {
           )}
         </g>
       ))}
-      <text x={L} y={H - 6} className="fill-slate-400" fontSize={11}>{reihe[0].tag}</text>
-      <text x={B - R} y={H - 6} textAnchor="end" className="fill-slate-400" fontSize={11}>{reihe[n - 1].tag}</text>
+      {n > 0 && <>
+        <text x={L} y={H - 6} className="fill-slate-400" fontSize={11}>{reihe[0].tag}</text>
+        <text x={B - R} y={H - 6} textAnchor="end" className="fill-slate-400" fontSize={11}>{reihe[n - 1].tag}</text>
+      </>}
     </svg></div>
   );
 }
@@ -726,7 +731,6 @@ function Verlauf({ punkte }: { punkte: { tag: string; perz: number; vorl?: boole
   const t = useT();
   const H2 = 160, O2 = 8;
   const [ref, B] = useViewBreite(H2, 176);  // h-44
-  if (punkte.length < 2) return <div className="text-sm text-slate-400">{t("perf.zuWenig")}</div>;
   const x = (i: number) => L + ((B - L - R) * i) / (punkte.length - 1);
   const y = (p: number) => O2 + ((H2 - O2 - U) * (100 - p)) / 100;
   return (
@@ -737,6 +741,7 @@ function Verlauf({ punkte }: { punkte: { tag: string; perz: number; vorl?: boole
           <text x={L - 4} y={y(p) + 4} textAnchor="end" className="fill-slate-400" fontSize={11}>{p}%</text>
         </g>
       ))}
+      {punkte.length >= 2 && <>
       {punkte.map((p, i) => p.vorl && <rect key={`v${p.tag}`} x={x(i) - 9} y={y(100)} width={18} height={y(0) - y(100)} rx={3} className="fill-amber-300/50 dark:fill-amber-400/25" />)}
       <polyline fill="none" stroke="#22d3ee" strokeWidth={2} points={punkte.map((p, i) => `${x(i)},${y(p.perz)}`).join(" ")} />
       {punkte.map((p, i) => (
@@ -746,6 +751,10 @@ function Verlauf({ punkte }: { punkte: { tag: string; perz: number; vorl?: boole
       ))}
       <text x={L} y={H2 - 6} className="fill-slate-400" fontSize={11}>{punkte[0].tag}</text>
       <text x={B - R} y={H2 - 6} textAnchor="end" className="fill-slate-400" fontSize={11}>{punkte[punkte.length - 1].tag}</text>
-    </svg></div>
+      </>}
+    </svg>
+    {/* unter zwei Tagen leerer Rahmen mit Hinweis (Jan 07.12.2026) */}
+    {punkte.length < 2 && <div className="text-sm text-slate-400">{t("perf.zuWenig")}</div>}
+    </div>
   );
 }

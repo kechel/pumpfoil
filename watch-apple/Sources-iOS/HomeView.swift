@@ -1363,10 +1363,13 @@ struct PerformanceBereich: View {
             Text(fehler).foregroundStyle(.red)
         } else if daten == nil {
             ProgressView().frame(maxWidth: .infinity)
-        } else if alle.isEmpty {
-            Text(Loc.t("perf.leer", lang)).frame(maxWidth: .infinity).padding()
-                .background(Color(.secondarySystemBackground)).clipShape(RoundedRectangle(cornerRadius: 12))
         } else {
+            // Ohne gewertete Tage dasselbe Layout mit „–" bzw. 0 (Web, Jan 07.12.2026); der Satz bleibt als Hinweis darueber
+            if alle.isEmpty {
+                Text(Loc.t("perf.leer", lang)).font(.body).frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.horizontal, 12).padding(.vertical, 8)
+                    .background(perfCyan.opacity(0.10)).clipShape(RoundedRectangle(cornerRadius: 8))
+            }
             kennzahlen
             kategorieTabelle
             bestleistungen
@@ -1397,7 +1400,7 @@ struct PerformanceBereich: View {
                 Text(Loc.t("perf.kat." + k, lang)).font(.subheadline).fontWeight(.medium)
             }
             if z.isEmpty {
-                Text(Loc.t("perf.keineTage", lang)).font(.caption).foregroundStyle(.secondary)
+                leereTabellenWerte
             } else {
                 tabellenWerte(k, z)
             }
@@ -1428,6 +1431,22 @@ struct PerformanceBereich: View {
                 Spacer(); tabZelle(Loc.t("perf.spTop3", lang), anteil(z, 3))
                 Spacer(); tabZelle(Loc.t("perf.spTop20", lang), anteil(z, 20))
                 Spacer(); tabZelle(Loc.t("perf.siege", lang), String(siege.count), ziel: siegZiel)
+            }
+        }
+    }
+
+    /// Gleiche Spalten wie mit Daten: Zaehler 0, sonst „–" (Web, 07.12.2026).
+    private var leereTabellenWerte: some View {
+        HStack {
+            tabZelle(Loc.t("perf.tage", lang), "0")
+            Group {
+                Spacer(); tabZelle(Loc.t("perf.spSchnitt", lang), "–")
+                Spacer(); tabZelle(Loc.t("perf.spBester", lang), "–")
+            }
+            Group {
+                Spacer(); tabZelle(Loc.t("perf.spTop3", lang), "–")
+                Spacer(); tabZelle(Loc.t("perf.spTop20", lang), "–")
+                Spacer(); tabZelle(Loc.t("perf.siege", lang), "0")
             }
         }
     }
@@ -1488,6 +1507,8 @@ struct PerformanceBereich: View {
                 ForEach(perfKats, id: \.self) { k in Label { Text(Loc.t("perf.kat." + k, lang)) } icon: { Image(perfKatIcon[k] ?? "") }.tag(k) }
             }.pickerStyle(.menu)
             if reihe.isEmpty {
+                // leerer Rahmen (Baender + Linien) wie mit Daten, darunter der Hinweis
+                PerfLinie(punkte: [], baender: true).frame(height: 150).padding(.top, 10)
                 Text(Loc.t("perf.keineTage", lang)).font(.caption).foregroundStyle(.secondary)
             } else {
                 // Punkt antippen -> Lauf dieses Tages (Web 20.11.2026)
@@ -1509,9 +1530,10 @@ struct PerformanceBereich: View {
 
     private var kennzahlen: some View {
         let besser: Int = Int((alle.reduce(0.0) { $0 + $1.perzentil } / Double(max(alle.count, 1))).rounded())
+        let besserText: String = alle.isEmpty ? "–" : "\(besser)\u{00A0}%"
         let werte: [(String, String, String)] = [
             ("PerfCalendarCheck", String(tage.count), Loc.t("perf.tage", lang)),
-            ("PerfBeat", "\(besser)\u{00A0}%", Loc.t("perf.besserAls", lang)),
+            ("PerfBeat", besserText, Loc.t("perf.besserAls", lang)),
             ("PerfTrophy", String(alle.filter { $0.platz == 1 }.count), Loc.t("perf.siege", lang)),
             ("PerfPodium", quote(alle.filter { $0.platz <= 3 }.count), Loc.t("perf.podium", lang)),
             ("PerfMedal", quote(alle.filter { $0.platz <= 10 }.count), Loc.t("perf.top10", lang))]
@@ -1567,9 +1589,10 @@ struct PerformanceBereich: View {
                 Text(Loc.t("perf.katZeile", lang).replacingOccurrences(of: "{n}", with: String(z.count))
                     .replacingOccurrences(of: "{perz}", with: String(perz)))
                     .font(.caption).foregroundStyle(.secondary)
-                ForEach(perfBuckets.indices, id: \.self) { i in
-                    bucketZeile(perfBuckets[i].0, z.filter { perfBuckets[i].1($0.platz) }.count, maxN)
-                }
+            }
+            // Stufen immer, ohne Tage mit 0 (Web, 07.12.2026)
+            ForEach(perfBuckets.indices, id: \.self) { i in
+                bucketZeile(perfBuckets[i].0, z.filter { perfBuckets[i].1($0.platz) }.count, maxN)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading).padding(12)
@@ -1610,6 +1633,8 @@ struct PerformanceBereich: View {
                         HStack(spacing: 4) {
                             // Zeit von links nach rechts wie in den anderen Darstellungen (Hinweis eines Fahrers, 19.11.2026)
                             ForEach(tage.reversed(), id: \.self) { t in rasterSpalte(t, punkte: punkte).id(t) }
+                            // ohne gewertete Tage leere Zellen als Rahmen (Web RASTER_LEER)
+                            if tage.isEmpty { ForEach(0..<perfRasterLeer, id: \.self) { _ in leereRasterSpalte } }
                         }
                     }
                     // beim Oeffnen ganz rechts (neueste Tage, heute) — wie Web
@@ -1680,6 +1705,14 @@ struct PerformanceBereich: View {
         .fixedSize()
     }
 
+    private var leereRasterSpalte: some View {
+        VStack(spacing: 4) {
+            Text("–").font(.caption2).foregroundStyle(.secondary)
+            ForEach(perfKats, id: \.self) { k in rasterZelle(k, nil) }
+        }
+        .padding(2)
+    }
+
     private func rasterSpalte(_ t: String, punkte: [String: Int]) -> some View {
         let vorl: Bool = istVorl(t)
         return VStack(spacing: 4) {
@@ -1716,6 +1749,8 @@ struct PerformanceBereich: View {
         return VStack(alignment: .leading, spacing: 6) {
             HStack(spacing: 6) { perfIcon("PerfDailyAverage", 20); Text(Loc.t("perf.verlauf", lang)).fontWeight(.semibold) }
             if punkte.count < 2 {
+                // leerer Rahmen wie mit Daten, darunter der Hinweis
+                PerfLinie(punkte: []).frame(height: 130)
                 Text(Loc.t("perf.zuWenig", lang)).font(.caption).foregroundStyle(.secondary)
             } else {
                 PerfLinie(punkte: punkte, vorl: tage.reversed().map { istVorl($0) }).frame(height: 130)
@@ -1731,6 +1766,8 @@ struct PerformanceBereich: View {
         .background(Color(.secondarySystemBackground)).clipShape(RoundedRectangle(cornerRadius: 12))
     }
 }
+
+private let perfRasterLeer = 7   // leere Rahmen-Spalten im Raster ohne gewertete Tage (Web)
 
 private struct PerfLinie: View {
     let punkte: [Double]

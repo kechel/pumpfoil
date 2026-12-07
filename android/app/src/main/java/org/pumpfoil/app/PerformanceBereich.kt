@@ -274,10 +274,11 @@ private fun PerformanceInhalt(onOpenSession: (Int) -> Unit) {
                     Text(I18n.t("perf.rangliste.leer"), Modifier.fillMaxWidth().padding(16.dp), textAlign = TextAlign.Center)
                 }
             }
-            alle.isEmpty() -> Card(Modifier.fillMaxWidth()) {
-                Text(I18n.t("perf.leer"), Modifier.padding(16.dp), textAlign = TextAlign.Center)
-            }
             else -> {
+                // Ohne gewertete Tage dasselbe Layout mit „–" bzw. 0 (Web, Jan 07.12.2026); der Satz bleibt als Hinweis darueber
+                if (alle.isEmpty()) Text(I18n.t("perf.leer"), style = MaterialTheme.typography.bodyMedium,
+                    modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp).clip(RoundedCornerShape(8.dp))
+                        .background(PerfCyan.copy(alpha = 0.10f)).padding(horizontal = 12.dp, vertical = 8.dp))
                 // Tipp auf die Saison-Kachel oeffnet die Saison-Rangliste (Gesamtpunkte), auf die Ø-Kachel nach Ø je Tag
                 // (Web 4f5ff5a42). Aeltere Server ohne Rangliste: wie bisher die Saison als Zeitraum bzw. die Regeln.
                 UebersichtTeil(je, alle, tage, d.saison, onOpenSession,
@@ -313,7 +314,7 @@ private fun UebersichtTeil(je: Map<String, List<PerfZeile>>, alle: List<PerfZeil
     data class Kachel(val icon: Int, val wert: String, val label: String, val art: String = "")
     val kacheln = listOf(
         Kachel(R.drawable.perf_calendar_check, "${tage.size}", I18n.t("perf.tage")),
-        Kachel(R.drawable.perf_beat, "${Math.round(schnitt(alle.map { it.perzentil }))}\u00a0%", I18n.t("perf.besserAls")),
+        Kachel(R.drawable.perf_beat, if (alle.isEmpty()) "–" else "${Math.round(schnitt(alle.map { it.perzentil }))}\u00a0%", I18n.t("perf.besserAls")),
         Kachel(R.drawable.perf_trophy, "${alle.count { it.platz == 1 }}", I18n.t("perf.siege")),
         Kachel(R.drawable.perf_podium, quote(alle.count { it.platz <= 3 }), I18n.t("perf.podium")),
         Kachel(R.drawable.perf_medal, quote(alle.count { it.platz <= 10 }), I18n.t("perf.top10")),
@@ -351,7 +352,15 @@ private fun UebersichtTeil(je: Map<String, List<PerfZeile>>, alle: List<PerfZeil
                     Text(I18n.t("perf.kat.$k"), fontWeight = FontWeight.Medium)
                 }
                 if (z.isEmpty()) {
-                    Text(I18n.t("perf.keineTage"), style = MaterialTheme.typography.bodySmall, color = grau)
+                    // gleiche Spalten wie mit Daten: Zaehler 0, sonst „–"
+                    Row(Modifier.fillMaxWidth().padding(top = 4.dp), horizontalArrangement = Arrangement.SpaceBetween) {
+                        tabZelle(I18n.t("perf.tage"), "0")
+                        tabZelle(I18n.t("perf.spSchnitt"), "–")
+                        tabZelle(I18n.t("perf.spBester"), "–")
+                        tabZelle(I18n.t("perf.spTop3"), "–")
+                        tabZelle(I18n.t("perf.spTop20"), "–")
+                        tabZelle(I18n.t("perf.siege"), "0")
+                    }
                 } else {
                     Row(Modifier.fillMaxWidth().padding(top = 4.dp), horizontalArrangement = Arrangement.SpaceBetween) {
                         tabZelle(I18n.t("perf.tage"), "${z.size}")
@@ -412,10 +421,8 @@ private fun UebersichtTeil(je: Map<String, List<PerfZeile>>, alle: List<PerfZeil
                     PerfIcon(KAT_ICON.getValue(k), 20.dp); Spacer(Modifier.width(6.dp))
                     Text(I18n.t("perf.kat.$k"), fontWeight = FontWeight.SemiBold)
                 }
-                if (z.isEmpty()) {
-                    Text(I18n.t("perf.keineTage"), style = MaterialTheme.typography.bodySmall, color = grau)
-                } else {
-                    Text(I18n.t("perf.katZeile").replace("{n}", "${z.size}")
+                run {
+                    Text(if (z.isEmpty()) I18n.t("perf.keineTage") else I18n.t("perf.katZeile").replace("{n}", "${z.size}")
                         .replace("{perz}", "${Math.round(schnitt(z.map { it.perzentil }))}"),
                         style = MaterialTheme.typography.bodySmall, color = grau)
                     val max = maxOf(1, BUCKETS.maxOf { (_, f) -> z.count { f(it.platz) } })
@@ -437,6 +444,8 @@ private fun UebersichtTeil(je: Map<String, List<PerfZeile>>, alle: List<PerfZeil
         }
     }
 }
+
+private const val RASTER_LEER = 7   // leere Rahmen-Spalten im Raster ohne gewertete Tage (Web)
 
 @Composable
 private fun tabZelle(label: String, wert: String, onClick: (() -> Unit)? = null) {
@@ -485,6 +494,16 @@ private fun VerlaufTeil(je: Map<String, List<PerfZeile>>, alle: List<PerfZeile>,
                 }
             }
             if (reihe.isEmpty()) {
+                // leerer Rahmen (Baender + Linien) wie mit Daten, darunter der Hinweis
+                val linie = MaterialTheme.colorScheme.outlineVariant
+                Box(Modifier.fillMaxWidth().height(160.dp).padding(top = 12.dp)) {
+                    Canvas(Modifier.fillMaxWidth().height(148.dp)) {
+                        fun y(p: Double) = (size.height * (100 - p) / 100).toFloat()
+                        drawRect(BandGruen.copy(alpha = 0.15f), Offset(0f, y(100.0)), Size(size.width, y(80.0) - y(100.0)))
+                        drawRect(BandGelb.copy(alpha = 0.10f), Offset(0f, y(80.0)), Size(size.width, y(50.0) - y(80.0)))
+                        listOf(0.0, 50.0, 80.0, 100.0).forEach { p -> drawLine(linie, Offset(0f, y(p)), Offset(size.width, y(p)), 1f) }
+                    }
+                }
                 Text(I18n.t("perf.keineTage"), style = MaterialTheme.typography.bodySmall, color = grau)
             } else {
                 val linie = MaterialTheme.colorScheme.outlineVariant
@@ -584,6 +603,11 @@ private fun VerlaufTeil(je: Map<String, List<PerfZeile>>, alle: List<PerfZeile>,
                                 Text(tagKurz(tag), style = MaterialTheme.typography.labelSmall, color = grau, fontSize = 10.sp)
                             }, alle.any { it.tag == tag && it.vorlaeufig }, MaterialTheme.colorScheme.onSurface)
                         }
+                        // ohne gewertete Tage leere Zellen als Rahmen (Web RASTER_LEER)
+                        if (tage.isEmpty()) repeat(RASTER_LEER) { i ->
+                            Spalte("leer$i", { Text("–", style = MaterialTheme.typography.labelSmall, color = grau, fontSize = 10.sp) },
+                                false, MaterialTheme.colorScheme.onSurface)
+                        }
                     }
                     // Trennlinie ueber der Punkte-Zeile
                     if (punkte.isNotEmpty()) Box(Modifier.matchParentSize()) {
@@ -630,6 +654,12 @@ private fun VerlaufTeil(je: Map<String, List<PerfZeile>>, alle: List<PerfZeile>,
             val punkte = tage.reversed().map { tag -> schnitt(alle.filter { it.tag == tag }.map { it.perzentil }) }
             val vorlTage = tage.reversed().map { tag -> alle.any { it.tag == tag && it.vorlaeufig } }
             if (punkte.size < 2) {
+                // leerer Rahmen wie mit Daten, darunter der Hinweis
+                val linie = MaterialTheme.colorScheme.outlineVariant
+                Canvas(Modifier.fillMaxWidth().height(140.dp).padding(top = 8.dp)) {
+                    fun y(p: Double) = (size.height * (100 - p) / 100).toFloat()
+                    listOf(0.0, 50.0, 100.0).forEach { p -> drawLine(linie, Offset(0f, y(p)), Offset(size.width, y(p)), 1f) }
+                }
                 Text(I18n.t("perf.zuWenig"), style = MaterialTheme.typography.bodySmall, color = grau)
             } else {
                 val linie = MaterialTheme.colorScheme.outlineVariant
