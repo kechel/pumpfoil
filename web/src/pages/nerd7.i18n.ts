@@ -7,6 +7,26 @@
 // „ein Verband, ein Verein, ein App-Anbieter". Die Kacheln (web/public/nerd7/) sind die Overlays der Werbevideos, aber nur
 // die ohne Partner darin.
 import type { Lang } from "../i18n";
+import DeAt from "./nerd7/de-AT";
+import Gsw from "./nerd7/gsw";
+import Fr from "./nerd7/fr";
+import It from "./nerd7/it";
+import Es from "./nerd7/es";
+import Pt from "./nerd7/pt";
+import PtPt from "./nerd7/pt-PT";
+import Nl from "./nerd7/nl";
+import Nb from "./nerd7/nb";
+import Fi from "./nerd7/fi";
+import Cs from "./nerd7/cs";
+import Pl from "./nerd7/pl";
+import Ru from "./nerd7/ru";
+import Hr from "./nerd7/hr";
+import Hu from "./nerd7/hu";
+import Ja from "./nerd7/ja";
+import Zh from "./nerd7/zh";
+import Id from "./nerd7/id";
+import Da from "./nerd7/da";
+import Sv from "./nerd7/sv";
 
 export interface N7 {
   back: string;
@@ -30,7 +50,7 @@ const en: N7 = {
   h1: "Part 7: The Federation",
   subtitle: "Many servers, one analysis — how a platform becomes a network",
   intro:
-    "Until now everything ran through a single server: pumpfoil.org. That is convenient, but it has a catch: server, keys and data all hang on one place. If it fails, everything stops. And a club or another app that wants to join has to send its riders to us. The **Pump Foiling Federation** turns this around: pumpfoil.org is no longer *the* platform, but the **first node** in a network of many.",
+    "Until now everything ran through a single server: pumpfoil.org. That is convenient, but it has a catch: server, keys and data all hang on one place. If it fails, everything stops. And a club or another app that wants to join has to send its riders to us. The **Pumpfoil Federation** turns this around: pumpfoil.org is no longer *the* platform, but the **first node** in a network of many.",
   why: {
     h: "What it is about",
     p: "One goal comes first: **a shared leaderboard whose numbers are truly comparable** — no matter which server someone rides on, which watch they use or which app they record with. On top of that:",
@@ -173,4 +193,5 @@ const de: N7 = {
   },
 };
 
-export const NERD7: Partial<Record<Lang, N7>> = { en, de };
+// Uebersetzungen in nerd7/<sprache>.ts (07.12.2026); dort auch Menue- und Startseiten-Text (nav, land)
+export const NERD7: Partial<Record<Lang, N7>> = { en, de, "de-AT": DeAt, "gsw": Gsw, "fr": Fr, "it": It, "es": Es, "pt": Pt, "pt-PT": PtPt, "nl": Nl, "nb": Nb, "fi": Fi, "cs": Cs, "pl": Pl, "ru": Ru, "hr": Hr, "hu": Hu, "ja": Ja, "zh": Zh, "id": Id, "da": Da, "sv": Sv };
