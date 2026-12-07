@@ -94,6 +94,9 @@ export function FoilSelect({ session, owned, onMeta }: {
     api.updateSessionMeta(session.id, p).then(onMeta).catch(() => {});
 
   // Explizit für DIESE Session gesetzt? (sonst geerbter Nutzer-Standard -> leere Auswahl)
+  // Der leere Eintrag zeigt nur noch den Feldnamen (07.12.2026, Nutzer-Feedback „wieso sind 2 Masten mit 80 cm
+  // auswählbar?"): seit 10.09. erbt eine Session nichts mehr (setup_snapshot), der leere Eintrag heisst also „keine
+  // Angabe" — vorher stand dort der gerade gewaehlte Wert und erschien doppelt.
   const explicitStab = setup?.stab && setup.stab.is_default === false ? setup.stab.id : "";
   const explicitMast = setup?.mast_is_default === false ? setup.mast_len_cm ?? "" : "";
   const explicitShim = setup?.shim_is_default === false ? setup.shim_deg ?? "" : "";
@@ -119,7 +122,7 @@ export function FoilSelect({ session, owned, onMeta }: {
       {stabs.length > 0 && !ohneFoil && (
         <select value={explicitStab} onChange={(e) => patch({ stab_id: e.target.value === "" ? null : Number(e.target.value) })}
           className={sel} title={t("setup.stabTitle")}>
-          <option value="">{setup?.stab ? stabLabel(setup.stab) : t("setup.stabTitle")}</option>
+          <option value="">{t("setup.stabTitle")}</option>
           {mineStabs.length > 0 && (
             <optgroup label={t("setup.myStabs")}>
               {mineStabs.map((s) => <option key={s.id} value={s.id}>{stabLabel(s)}</option>)}
@@ -134,7 +137,7 @@ export function FoilSelect({ session, owned, onMeta }: {
       {myMasts.length > 0 && !ohneFoil && (
         <select value={explicitMast} onChange={(e) => patch({ mast_len_cm: e.target.value === "" ? null : Number(e.target.value) })}
           className={sel} title={t("setup.mastTitle")}>
-          <option value="">{setup?.mast_len_cm != null ? `${setup.mast_len_cm} cm` : t("setup.mastTitle")}</option>
+          <option value="">{t("setup.mastTitle")}</option>
           {myMasts.map((m) => <option key={m} value={m}>{m} cm</option>)}
         </select>
       )}
@@ -142,7 +145,7 @@ export function FoilSelect({ session, owned, onMeta }: {
       {myShims.length > 0 && !ohneFoil && (
         <select value={explicitShim} onChange={(e) => patch({ shim_deg: e.target.value === "" ? null : Number(e.target.value) })}
           className={sel} title={t("setup.shimTitle")}>
-          <option value="">{setup?.shim_deg != null ? fmtShim(setup.shim_deg) : t("setup.shimTitle")}</option>
+          <option value="">{t("setup.shimTitle")}</option>
           {myShims.map((s) => <option key={s} value={s}>{fmtShim(s)}</option>)}
         </select>
       )}
@@ -153,7 +156,7 @@ export function FoilSelect({ session, owned, onMeta }: {
       {boards.length > 0 && (
         <select value={explicitBoard} onChange={(e) => patch({ board_id: e.target.value === "" ? null : Number(e.target.value) })}
           className={sel} title={t("setup.boardTitle")}>
-          <option value="">{setup?.board ? setup.board.name : t("setup.boardTitle")}</option>
+          <option value="">{t("setup.boardTitle")}</option>
           {boards.map((b) => <option key={b.id} value={b.id}>{b.name}</option>)}
         </select>
       )}
