@@ -53,7 +53,8 @@ def news_banner(db: Session = Depends(get_db)) -> dict:
 _APP_META: dict[str, dict[str, str]] = {
     # --- Handy-Apps ---
     "ios": {
-        "latest": "1.1.69",   # FREIGEGEBEN 2026-11-26 (Jans Meldung 27.11.), Apple-Mail eligible for distribution, 1.1.69 for iOS
+        "latest": "1.1.70",   # FREIGEGEBEN 2026-12-02 23:57 (Apple-Mail eligible for distribution, Jans Meldung 07.12.), Build 81, Submission e532955f
+        # ALT: "latest": "1.1.69",   # FREIGEGEBEN 2026-11-26 (Jans Meldung 27.11.), Apple-Mail eligible for distribution, 1.1.69 for iOS
         # (Submission f71e535d-4766-4cce-93cf-b36732428357, Build 80); Store-Lookup de/us 1.1.69 (released 2026-11-26T22:04:38Z).
         # ALT: "latest": "1.1.68",   # FREIGEGEBEN 2026-11-20 (Jans Meldung), Apple-Mail eligible for distribution, 1.1.68 for iOS
         # (Submission b5e04778-cd93-48f1-bf17-15f96d39fb83, Build 79); Store-Lookup de/us/nl/no 1.1.68 (released 2026-11-20T00:13:52Z).
@@ -551,7 +552,8 @@ _APP_META: dict[str, dict[str, str]] = {
     },
     "apple": {
         # Die Watch-App steckt IM iOS-Bundle und traegt dieselbe MARKETING_VERSION (project.yml).
-        "latest": "1.1.69",   # FREIGEGEBEN 2026-11-26 — dieselbe Einreichung wie "ios" (ein Bundle).
+        "latest": "1.1.70",   # FREIGEGEBEN 2026-12-02 — dieselbe Einreichung wie "ios" (ein Bundle).
+        # ALT: "latest": "1.1.69",   # FREIGEGEBEN 2026-11-26 — dieselbe Einreichung wie "ios" (ein Bundle).
         # ALT: "latest": "1.1.68",   # FREIGEGEBEN 2026-11-20 — dieselbe Einreichung wie "ios" (ein Bundle).
         # ALT: "latest": "1.1.67",   # FREIGEGEBEN 2026-11-17 — dieselbe Einreichung wie "ios" (ein Bundle; Watch unveraendert).
         # ALT: "latest": "1.1.66",   # FREIGEGEBEN 2026-11-12 — dieselbe Einreichung wie "ios" (ein Bundle; GPS-Luecke am Lauf-Ende).
@@ -1037,23 +1039,7 @@ IN_REVIEW: list[dict] = [
          "Your friends now appear in the top 10 of the leaderboards, and the speed comparison takes any number of sessions.",
          "Without ranked days yet, the Performance board already shows all tiles and charts, with 0 or a dash instead of a single sentence.",
      ]},
-    {"name": "iPhone + Apple Watch", "version": "1.1.70",
-     # Build 81, am 02.12.2026 08:12 eingereicht (Jans Meldung, ASC „Warten auf Pruefung", Uebermittlung e532955f).
-     "eingereicht": "2026-12-02",
-     "items": [
-         "Reporting a session is simpler: next to “Doesn’t look like pumpfoil” there is now one “Report” button for harmful, offensive or manipulated sessions, and “looks fake” is gone.",
-         "Spot pages have a “Directions” button that opens the spot in OpenStreetMap, Google Maps or Apple Maps.",
-         "Surf foil (wave) sessions show the waves inside each run, with wave speed, waves in a row, time on the wave, pumping back out, turns, and new records.",
-         "The session map has a “Wave / pumping” coloring and marks bottom turns and cutbacks on the track.",
-         "Waves, turns and tacks/jibes on the session map can each be switched on or off, and the pumps switch only appears when pumps were detected.",
-         "Your own equipment list for wings, kites, sails, paddles and more: pick the parts per session, or add them to new sessions of a sport automatically.",
-         "New tab “Fuse & tail” under Equipment for your fuselages and carbon tails.",
-         "Team pages: members, events, invite links (with QR codes) and settings are managed right in the team's tabs.",
-         "Surf foil sessions without a recognisable wave direction now say so, with a tip for the owner.",
-         "New sports Ski (alpine) and Snowboard (alpine) for tracking your days on the slopes.",
-         "Fixed: saving your default equipment per sport in the app no longer drops equipment you picked on the web.",
-         "Speed distribution: compare with all riders on any foil (search, star your favourites for the menu), filter by sport, and compare on the session page too.",
-     ]},
+    # iPhone + Apple Watch 1.1.70 (Build 81) am 02.12. 08:12 eingereicht, am 02.12. 23:57 FREIGEGEBEN (Apple-Mail; s. _APP_META["ios"]); Punkte im Changelog mit ios 1.1.70.
     {"name": "Huawei Watch GT / Fit / D", "version": "1.0.9",
      # Pumpfoil GT (Lite) 1.0.9 (1000009), Paket hochgeladen 01.12.2026 08:12:31 (AppGallery-Zeit), „Under pre-review"
      # (Jans Meldung). Fixes zum Pruefbericht 01.12. (Krone, Start, Flackern/STOP), Bau nach 9812f973b (Heap 38 664).
