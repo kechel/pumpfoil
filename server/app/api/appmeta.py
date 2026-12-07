@@ -916,13 +916,11 @@ ABGELEHNT: list[dict] = [
      # IN_APP_EXPERIENCE-4888.png). Nichts veroeffentlicht; Fix + neue Fassung 1.1.52 / 1.2.52.
      "abgelehnt": "2026-12-02",
      "grund": "on round watches some text was cut off at the screen edge; fixed for the next version"},
-    {"name": "Huawei Watch GT / Fit / D", "version": "1.0.8",
-     # AppGallery, Pruefbericht 2026-12-01 (Regel 3.1, GT 7 + Fit 5): Krone setzt manchmal aus, Start > 1 s, schnelles
-     # Hoch/Runter waehrend GPS-Suche flackert und STOP reagiert nicht auf Tippen, Testvideo der Handy-Kopplung verlangt.
-     # 1.0.7 war am 26.11., 1.0.6 am 23.11. abgelehnt. Fixes in 1.0.9 (NAECHSTES).
-     "abgelehnt": "2026-12-01",
-     "grund": "the review found the crown and fast swiping unreliable and asked for a quicker start; "
-              "fixed for the next version"},
+    {"name": "Huawei Watch GT / Fit / D", "version": "1.0.9",
+     # AppGallery-Mail 07.12.2026 (Jans Meldung): Einreichung 2026-12-01 15:14:12 „rejected"; Pruefbericht hinter dem
+     # AGC-Login (reportId c38faf36…), Inhalt noch offen. 1.0.8 war am 01.12., 1.0.7 am 26.11., 1.0.6 am 23.11. abgelehnt.
+     "abgelehnt": "2026-12-07",
+     "grund": "the store review asked for further changes; we are working on the next version"},
     # Huawei Watch 5 1.0.3 (abgelehnt 02.11.: Krone falsch herum, Rechtswischen) am 04.11. FREIGEGEBEN -> raus.
     {"name": "Android phone + Wear OS", "version": "1.1.40 / 1.2.40",
      # Google, 09.10.2026 (Jans Meldung): „Wear app functionality not working as described …
@@ -1040,13 +1038,7 @@ IN_REVIEW: list[dict] = [
          "Without ranked days yet, the Performance board already shows all tiles and charts, with 0 or a dash instead of a single sentence.",
      ]},
     # iPhone + Apple Watch 1.1.70 (Build 81) am 02.12. 08:12 eingereicht, am 02.12. 23:57 FREIGEGEBEN (Apple-Mail; s. _APP_META["ios"]); Punkte im Changelog mit ios 1.1.70.
-    {"name": "Huawei Watch GT / Fit / D", "version": "1.0.9",
-     # Pumpfoil GT (Lite) 1.0.9 (1000009), Paket hochgeladen 01.12.2026 08:12:31 (AppGallery-Zeit), „Under pre-review"
-     # (Jans Meldung). Fixes zum Pruefbericht 01.12. (Krone, Start, Flackern/STOP), Bau nach 9812f973b (Heap 38 664).
-     "eingereicht": "2026-12-01",
-     "items": [
-         "New: HUAWEI WATCH GT, Fit and D record pump foiling sessions and upload them through the Pumpfoil app for Android.",
-     ]},
+    # Pumpfoil GT 1.0.9 am 01.12. eingereicht, am 07.12. ABGELEHNT -> ABGELEHNT; Punkt nach NAECHSTES (naechste GT-Fassung).
     # Android 1.1.50 / Wear 1.2.50 am 26.11. eingereicht, am 02.12. ABGELEHNT (Wear: Inhalt auf runder Uhr abgeschnitten) -> ABGELEHNT, Punkte nach NAECHSTES.
     # iPhone + Apple Watch 1.1.69 (Build 80) am 26.11. 13:58 eingereicht, am 26.11. FREIGEGEBEN (s. _APP_META["ios"]); Punkte im Changelog mit ios 1.1.69.
     # Amazfit 1.0.18 am 24.11. eingereicht, am 25.11. FREIGEGEBEN (s. _APP_META["zepp"]); Punkt im Changelog mit zepp 1.0.18.
@@ -1211,6 +1203,11 @@ IN_REVIEW: list[dict] = [
 # „Coming next" = gebaut und inhaltlich fertig, aber noch NICHT hochgeladen. Sobald Jan
 # einreicht, wandert der Eintrag unveraendert nach IN_REVIEW (Regel 1 oben).
 NAECHSTES: list[dict] = [
+    {"name": "Huawei Watch GT / Fit / D", "version": "",
+     # 1.0.9 am 07.12. abgelehnt (s. ABGELEHNT) — Punkt wandert mit der naechsten GT-Fassung weiter.
+     "items": [
+         "New: HUAWEI WATCH GT, Fit and D record pump foiling sessions and upload them through the Pumpfoil app for Android.",
+     ]},
     # 27.11.2026: Melden in zwei Stufen (Web live, bc4ee97fe); in den Apps gebaut, kommt mit dem naechsten Release.
     # 28.11.2026: Web-Stand Spot-Anfahrt + Surffoil (Welle) + Karten-Ebenen in beide Apps (9e0df5b12).
     # 01.12.2026: eigene Ausruestung + Fuse & tail, Team-Verwaltung als Reiter, Surffoil-Hinweis, Ski/Snowboard (142c3dbd9, 55b0b81a5).
