@@ -7,7 +7,7 @@ import { Netzbild } from "./Nerd7Netzbild";
 import { useSprachSeite, ohneMarkup } from "../lib/seo";
 
 // Nerd-Analysen — Teil 7: die Federation, Grundlagen (Entwurf 07.12.2026). Erst Deutsch + Englisch, Rueckfall Englisch.
-// NOCH NICHT VERLINKT (Sidebar, NerdNav, Startseite, Sitemap, llms.txt folgen nach Jans OK zur Seite).
+// Veroeffentlicht 07.12.2026 (Jan): Sidebar (auch bei zugeklappter Info-Gruppe, solange neu), NerdNav, Startseite, Sitemap, llms.txt.
 //
 // Die Kacheln (web/public/nerd7/, same-origin -> CSP-konform) sind die Overlays der beiden Werbevideos — nur die OHNE
 // Partner darin (Jan 07.12.2026). Sie sind englisch; der Alternativtext steht in der Seitensprache.

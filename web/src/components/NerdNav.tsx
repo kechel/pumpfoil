@@ -13,13 +13,14 @@ import { useT } from "../i18n";
 // Platzhalter ist in allen 18 uebersetzt, bleibt kurz und wird durch die Position eindeutig.
 export function NerdNav({ current }: { current: 1 | 2 | 3 | 4 | 5 | 6 | 7 }) {
   const t = useT();
-  const teile: { n: 1 | 2 | 3 | 4 | 5 | 6; zu: string }[] = [
+  const teile: { n: 1 | 2 | 3 | 4 | 5 | 6 | 7; zu: string }[] = [
     { n: 1, zu: "/nerd-analysen" },
     { n: 2, zu: "/nerd-analysen-2" },
     { n: 3, zu: "/nerd-analysen-3" },
     { n: 4, zu: "/nerd-analysen-4" },
     { n: 5, zu: "/nerd-analysen-5" },
     { n: 6, zu: "/nerd-analysen-6" },
+    { n: 7, zu: "/nerd-analysen-7" },
   ];
   return (
     <nav className="mb-10 mt-10 flex flex-wrap gap-2 border-t border-slate-800 pt-4 text-sm">
