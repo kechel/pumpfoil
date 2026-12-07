@@ -34,7 +34,7 @@ export function seitenPfad(code: string, slug: string): string {
   return code === "de" ? slug : `/${code}${slug}`;
 }
 export const SPRACH_SEITEN = ["/why-pumpfoil", "/nerd-analysen", "/nerd-analysen-2", "/nerd-analysen-3", "/nerd-analysen-4",
-  "/nerd-analysen-5", "/nerd-analysen-6", "/nerd-analysen-7", "/impressum"];
+  "/nerd-analysen-5", "/nerd-analysen-6", "/nerd-analysen-7", "/nerd-analysen-8", "/impressum"];
 /** „Warum pumpfoil.org?" — englischer Name in der Adresse (Jan). */
 export const warumPfad = (code: string) => seitenPfad(code, "/why-pumpfoil");
 

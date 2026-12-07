@@ -147,7 +147,7 @@ const NerdAnalysen5 = seite(() => import("./pages/NerdAnalysen5"));
 // Teil 6: ENTWURF zum Gegenlesen (23.10.2026) — Route ja, aber nirgends verlinkt (kein NerdNav, keine Sidebar).
 const NerdAnalysen6 = seite(() => import("./pages/NerdAnalysen6"));
 const NerdAnalysen7 = seite(() => import("./pages/NerdAnalysen7"));
-const NerdAnalysen8 = seite(() => import("./pages/NerdAnalysen8"));   // Entwurf 07.12.2026, noch nicht verlinkt
+const NerdAnalysen8 = seite(() => import("./pages/NerdAnalysen8"));
 const NerdSprints = seite(() => import("./pages/NerdSprints"));
 const OpenDiscussions = seite(() => import("./pages/OpenDiscussions"));
 const Systemarchitektur = seite(() => import("./pages/Systemarchitektur"));

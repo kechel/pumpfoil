@@ -7,7 +7,7 @@ import { Vertrauensbild } from "./Nerd8Bild";
 import { useSprachSeite, ohneMarkup } from "../lib/seo";
 
 // Nerd-Analysen — Teil 8: Federation, Vertrauen und Weiterreichen (Entwurf 07.12.2026, Jan: „bau direkt mal teil 8").
-// Erst Deutsch + Englisch, Rueckfall Englisch. NOCH NICHT VERLINKT (Sidebar, NerdNav, Startseite, Sitemap, llms.txt nach Jans OK).
+// Veroeffentlicht 07.12.2026 (Jan: „teil 8 passt so"): Sidebar (mit Teil 7 als neu), NerdNav, Startseite, Sitemap, llms.txt.
 
 function H({ children }: { children: React.ReactNode }) {
   return <h2 className="mb-3 mt-10 border-b border-slate-800 pb-1 text-lg font-bold text-slate-100">{children}</h2>;
