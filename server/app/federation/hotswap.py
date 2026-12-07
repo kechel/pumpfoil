@@ -383,8 +383,25 @@ def identitaet(empf_pub: str) -> dict:
     env = envf.read_text() if os.access(envf, os.R_OK) else helfer("env-lesen", timeout=30) + "\n"
     sp = Path(str(konfig.schluessel_pfad()))
     x = Path(str(sp) + ".x25519")
+    # 07.12.2026 (pumpfoil.org als Original): Basispfad des Originals und die Dateien, auf die die .env verweist
+    # (*_FILE, z. B. VAPID_PRIVATE_KEY_FILE, OAUTH_APPLE_KEY_FILE) — der Ersatz liegt unter einem anderen Pfad, und ohne
+    # diese Dateien fielen nach einer Uebernahme Web-Push und Apple-Anmeldung aus (hotswap-helfer.sh schreibt um).
+    server = envf.parent
+    dateien: dict[str, str] = {}
+    for zeile in env.splitlines():
+        m = re.match(r"^([A-Z0-9_]+_FILE)=(.+)$", zeile.strip())
+        if not m:
+            continue
+        f = Path(m.group(2).strip().strip('"').strip("'"))
+        f = f if f.is_absolute() else server / f
+        try:
+            if f.is_file() and f.stat().st_size <= 64 * 1024:
+                dateien[m.group(1)] = f.read_bytes().hex()
+        except OSError:
+            pass
     inhalt = {"env": env, "schluessel": sp.read_text(),
-              "x25519": x.read_bytes().hex() if x.is_file() else None, "instanz": konfig.instanz()}
+              "x25519": x.read_bytes().hex() if x.is_file() else None, "instanz": konfig.instanz(),
+              "basis": str(server.parent), "dateien": dateien}
     return versiegeln.versiegeln(empf_pub, json.dumps(inhalt).encode())
 
 
@@ -539,6 +556,20 @@ def _identitaet_holen(p: FedPartner, E: Path) -> None:
             continue
         f = ordner / name
         tmp = f.with_suffix(".tmp")
+        tmp.write_bytes(inhalt)
+        os.chmod(tmp, 0o600)
+        tmp.replace(f)
+    # Basispfad + Dateien des Originals (s. identitaet; aeltere Originale schicken sie nicht)
+    zusatz: list[tuple[Path, bytes]] = []
+    if i.get("basis"):
+        zusatz.append((ordner / "basis", str(i["basis"]).encode()))
+    d_ordner = ordner / "dateien"
+    for var, hexd in (i.get("dateien") or {}).items():
+        if re.fullmatch(r"[A-Z0-9_]+_FILE", str(var)):
+            d_ordner.mkdir(mode=0o700, exist_ok=True)
+            zusatz.append((d_ordner / var, bytes.fromhex(hexd)))
+    for f, inhalt in zusatz:
+        tmp = f.with_name(f.name + ".tmp")
         tmp.write_bytes(inhalt)
         os.chmod(tmp, 0o600)
         tmp.replace(f)

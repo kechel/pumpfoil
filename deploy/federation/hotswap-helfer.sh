@@ -33,6 +33,20 @@ if [ -z "$ERSATZ" ]; then [ -d /srv/pfdaten ] && ERSATZ=/srv/pfdaten/ersatz || E
 exec 9>/run/pumpfoil-hotswap.lock
 flock -w 600 9 || { echo "gesperrt"; exit 1; }
 
+# .env des Originals fuer diesen Knoten umschreiben (07.12.2026): Basispfad des Originals -> $BASIS (z. B. WEB_DIST unter
+# /home/jan/garmin-connect-iq -> /srv/pumpfoil) und *_FILE-Dateien aus dem Identitaetspaket ($ERSATZ/identitaet/dateien).
+env_umschreiben() {   # $1 = original.env -> stdout
+  local ob dat v
+  ob=$(cat "$ERSATZ/identitaet/basis" 2>/dev/null || true)
+  if [ -n "$ob" ] && [ "$ob" != "$BASIS" ]; then sed "s#${ob}#${BASIS}#g" "$1"; else cat "$1"; fi | {
+    dat="$ERSATZ/identitaet/dateien"
+    if [ -d "$dat" ]; then
+      local wl; wl=$(ls "$dat" 2>/dev/null | grep -E '^[A-Z0-9_]+_FILE$' | tr '\n' '|' | sed 's/|$//')
+      if [ -n "$wl" ]; then grep -vE "^(${wl})="; for v in $(ls "$dat" | grep -E '^[A-Z0-9_]+_FILE$'); do echo "$v=$dat/$v"; done; else cat; fi
+    else cat; fi
+  }
+}
+
 case "${1:-}" in
 original-vorbereiten)
   install -d -o postgres -g "$APPG" -m 2750 "$SPOOL" "$SPOOL/wal" "$SPOOL/basis"
@@ -138,7 +152,7 @@ nurlesen-an)
   HERK=$(sed -n 's/^BASE_URL=//p' "$OENV" | tail -1 | tr -d '"'"'"'')
   NEU=$(sed -e 's#^\(DATABASE_URL=.*@[^:/]*\):5432/#\1:5433/#' -e 's#^\(DATABASE_URL=.*@localhost\)/#\1:5433/#' \
       -e '/^DATA_DIR=/d' -e '/^MEDIA_DIR=/d' -e '/^FED_SCHLUESSEL=/d' -e '/^FED_ERSATZ_DIR=/d' \
-      -e '/^DB_POOL_SIZE=/d' -e '/^DB_MAX_OVERFLOW=/d' -e '/^FOIL_NUR_LESEN/d' "$OENV"
+      -e '/^DB_POOL_SIZE=/d' -e '/^DB_MAX_OVERFLOW=/d' -e '/^FOIL_NUR_LESEN/d' <(env_umschreiben "$OENV")
     printf "DATA_DIR=%s\nMEDIA_DIR=%s\nFED_SCHLUESSEL=%s\nDB_POOL_SIZE=4\nDB_MAX_OVERFLOW=4\nFOIL_NUR_LESEN=1\nFOIL_NUR_LESEN_HERKUNFT=%s\n" \
       "$ERSATZ/data" "$ERSATZ/media" "$ERSATZ/identitaet/fed-schluessel.pem" "$HERK")
   U=/etc/systemd/system/foil-nurlesen.service; EF=/etc/pumpfoil-nurlesen.env
@@ -178,7 +192,7 @@ ersatz-befoerdern-jetzt)
   for k in fed-schluessel.pem fed-schluessel.pem.x25519; do [ -f "$BASIS/$k" ] && cp -a "$BASIS/$k" "$BASIS/$k.vor-uebernahme-$T"; done
   # .env des Originals, nur Port und Pfade auf diesen Knoten umgeschrieben
   sed -e 's#^\(DATABASE_URL=.*@[^:/]*\):5432/#\1:5433/#' -e 's#^\(DATABASE_URL=.*@localhost\)/#\1:5433/#' \
-      -e '/^DATA_DIR=/d' -e '/^MEDIA_DIR=/d' -e '/^FED_SCHLUESSEL=/d' -e '/^FED_ERSATZ_DIR=/d' "$OENV" > "$ENVF.neu"
+      -e '/^DATA_DIR=/d' -e '/^MEDIA_DIR=/d' -e '/^FED_SCHLUESSEL=/d' -e '/^FED_ERSATZ_DIR=/d' <(env_umschreiben "$OENV") > "$ENVF.neu"
   printf "DATA_DIR=%s\nMEDIA_DIR=%s\nFED_SCHLUESSEL=%s\n" "$ERSATZ/data" "$ERSATZ/media" "$BASIS/fed-schluessel.pem" >> "$ENVF.neu"
   cat "$ENVF.neu" > "$ENVF"; rm -f "$ENVF.neu"      # Besitzer/Rechte der bisherigen .env bleiben
   # Einrichtung aus dem Webinterface liegt im DATA_DIR (node-deploy.sh) — Drop-ins auf den neuen Ort zeigen lassen

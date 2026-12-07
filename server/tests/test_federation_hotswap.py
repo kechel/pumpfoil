@@ -453,3 +453,32 @@ def test_a11e_uebernahme_nur_wenn_original_nicht_mehr_erreichbar(client, fed, tm
         db.query(FedPartnerLog).filter_by(instanz=PARTNER).filter(FedPartnerLog.feld.like("hotswap%")).delete(synchronize_session=False)
         p.eigener_betreiber, p.rolle5, p.rolle5_gegen = False, None, None
         db.commit()
+
+
+def test_identitaet_traegt_basis_und_dateien(tmp_path, monkeypatch):
+    """07.12.2026: das Identitaetspaket nennt den Basispfad des Originals und bringt die *_FILE-Dateien der .env mit;
+    der Ersatz legt sie unter identitaet/basis und identitaet/dateien/<VAR> ab (hotswap-helfer.sh schreibt um)."""
+    import os
+    from pathlib import Path
+    from app.federation import hotswap as h, konfig, versiegeln
+    server = tmp_path / "repo" / "server"
+    server.mkdir(parents=True)
+    (server / "vapid.pem").write_text("VAPIDGEHEIM")
+    (server / ".env").write_text("BASE_URL=https://x.example\nVAPID_PRIVATE_KEY_FILE=./vapid.pem\nFEHLT_FILE=/gibt/es/nicht\n")
+    key = tmp_path / "k.pem"
+    key.write_text("SCHLUESSEL")
+    monkeypatch.setattr(h, "__file__", str(server / "app" / "federation" / "hotswap.py"))
+    monkeypatch.setattr(konfig, "schluessel_pfad", lambda: key)
+    monkeypatch.setenv("FED_SCHLUESSEL", str(tmp_path / "eigen.pem"))
+    monkeypatch.setattr(versiegeln, "_pfad", lambda: tmp_path / "x25519")
+    siegel = h.identitaet(versiegeln.oeffentlich_b64())
+    monkeypatch.setattr(h, "_anfrage_json", lambda *a, **k: siegel)
+    E = tmp_path / "ersatz"
+    E.mkdir()
+    h._identitaet_holen(None, E)
+    assert (E / "identitaet" / "basis").read_text() == str(tmp_path / "repo")
+    assert (E / "identitaet" / "dateien" / "VAPID_PRIVATE_KEY_FILE").read_text() == "VAPIDGEHEIM"
+    assert not (E / "identitaet" / "dateien" / "FEHLT_FILE").exists()
+    assert oct(os.stat(E / "identitaet" / "dateien" / "VAPID_PRIVATE_KEY_FILE").st_mode & 0o777) == "0o600"
+    assert (E / "identitaet" / "original.env").read_text().startswith("BASE_URL=")
+    assert Path(E / "identitaet" / "fed-schluessel.pem").read_text() == "SCHLUESSEL"
