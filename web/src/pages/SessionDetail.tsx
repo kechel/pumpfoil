@@ -2477,7 +2477,8 @@ export default function SessionDetail() {
       )}
 
       <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-7">
-        {/* Wind (Profil hauptzahl="gesamt"): Gesamtstrecke und Dauer der ganzen Fahrt ZUERST, die
+        {/* Wind, Paddeln, eFoil, SUP-Foil (Profil hauptzahl="gesamt"; SUP-Foil seit 07.12.2026, Paddle-up: das Paddeln
+            zwischen den Laeufen gehoert zur Fahrt): Gesamtstrecke und Dauer der ganzen Fahrt ZUERST, die
             On-Foil-Zahlen folgen als zweite Angabe. Dauer = aktive Zeit im Zuschnitt (duration_ms,
             nie ended_at - started_at, s. api.ts). */}
         {hauptGesamt && (

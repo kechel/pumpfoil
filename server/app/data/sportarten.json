@@ -491,7 +491,8 @@
    ],
    "uhr": "SUP",
    "profil": {
-    "karte": "ganz"
+    "karte": "ganz",
+    "hauptzahl": "gesamt"
    },
    "rekorde": "sup",
    "namen": {

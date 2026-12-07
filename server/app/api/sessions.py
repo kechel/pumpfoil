@@ -227,7 +227,9 @@ _VALID_LABELS = {"pump", "glide", "not_foiling"}
 #  13 = `analysis.sprints.v` (Sprint-Rechenfassung, 18.11.2026, Anzeige „V6"/„V7" neben den Sprint-Schaltern).
 #  14 = `analysis.sprints.v` nur noch 6 oder 7 (Anzeige, Jan „nur V6"); ohne Bump zeigten geladene Sessions per 304 weiter V5.
 #  16 = Ski/Snowboard alpin: `analysis.metrics.schwuenge` + `segments[].sw_*` (Schwuenge/Carves, analysis/schwung.py, 02.12.2026).
-_OUT_VERSION = 16
+#  17 = SUP-Foil: `sport_profil.hauptzahl` = "gesamt" + `sport_zahlen.tempo_kmh` (Tempo der ganzen Fahrt, 07.12.2026) —
+#       beides ohne Aenderung der Session, ohne Bump bekamen Clients 304 mit der alten Antwort.
+_OUT_VERSION = 17
 
 
 def _ort_verborgen(s: models.Session, echt: bool = False) -> bool:
@@ -458,9 +460,9 @@ def _sprints_out(result: models.AnalysisResult) -> dict | None:
 def _sport_zahlen(session, result, segments, foil_s):
     """Zusatzzahlen je Sportart (app/sportzahlen.py) — aus den Laeufen und der GESPEICHERTEN Spur
     (Laengen haengen nicht an „Ort verbergen")."""
-    from ..sportzahlen import berechnen
+    from ..sportzahlen import NUR_TEMPO, berechnen
     gruppe = sportprofil.profil(session.sport_class)["gruppe"]
-    if gruppe not in ("wind", "motor", "welle", "paddel", "schnee"):
+    if gruppe not in ("wind", "motor", "welle", "paddel", "schnee") and session.sport_class not in NUR_TEMPO:
         return None
     try:
         track = json.loads(result.track_geojson) if isinstance(result.track_geojson, str) else result.track_geojson

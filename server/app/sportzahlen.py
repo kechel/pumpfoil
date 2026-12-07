@@ -18,6 +18,9 @@ die Erkennung bleibt unangetastet, keine Neuberechnung noetig, gilt sofort fuer 
 - **On-Foil-Anteil**: Foiling-Zeit / Fahrzeit in Bewegung.
 
 Nur fuer Wind, Motor und Welle (sportprofil.GRUPPE) — beim Pumpen sind Laeufe die richtige Einheit.
+Ausnahme SUP-Foil (`sup_paddle`, Gruppe pump, 07.12.2026, Jans OK): nur das Tempo ueber die ganze Fahrt (Paddle-up —
+lospaddeln, dann aufs Foil; das Paddeln zwischen den Laeufen gehoert zur Fahrt). Bewegt ab 2 km/h wie beim Paddeln.
+Anlass: Session ohne erkannten Lauf zeigte nur „0" Foil-Strecke, obwohl 2,15 km in 1:50 h gefahren.
 
 Welle (19.10.2026, Stand-Buch wellen / welle_paddeln / downwind_strecke / downwind_verbunden):
 - **Wave**: jeder Lauf ist eine Welle -> Zahl der Wellen, laengste Welle (Zeit + Strecke), Zeit auf
@@ -33,6 +36,7 @@ FAHRT_PAUSE_S = 300.0
 BEWEGT_KMH = 4.0
 LUECKE_S = 10.0     # laengere Schritte sind Luecken (Pause, Dropout) und zaehlen nicht als Fahrzeit
 GRUPPEN = ("wind", "motor", "welle", "paddel", "schnee")   # schnee: Ski/Snowboard alpin (01.12.2026), nur Tracken
+NUR_TEMPO = ("sup_paddle",)   # Pump-Gruppe, aber Tempo der ganzen Fahrt (SUP-Foil, 07.12.2026)
 BEWEGT_KMH_PADDEL = 2.0   # Paddeln ohne Foil (SUP, 25.10.2026): 4 km/h waere langsames Touren schon „Pause"
 
 
@@ -52,7 +56,8 @@ def _luftlinie(a, b) -> float:
 def berechnen(gruppe: str, segments: list[dict] | None, track: dict | None,
               total_m: float | None, foil_s: float | None, sport: str | None = None,
               zeiten_ms: list[float] | None = None) -> dict | None:
-    if gruppe not in GRUPPEN or not track:
+    nur_tempo = sport in NUR_TEMPO
+    if (gruppe not in GRUPPEN and not nur_tempo) or not track:
         return None
     coords = (track.get("geometry") or {}).get("coordinates") or []
     props = track.get("properties") or {}
@@ -61,7 +66,7 @@ def berechnen(gruppe: str, segments: list[dict] | None, track: dict | None,
         return None
     if zeiten_ms is not None and len(zeiten_ms) != len(coords):
         zeiten_ms = None
-    schwelle = BEWEGT_KMH_PADDEL if gruppe == "paddel" else BEWEGT_KMH
+    schwelle = BEWEGT_KMH_PADDEL if gruppe == "paddel" or nur_tempo else BEWEGT_KMH
     bewegt = lambda v: v is not None and v * 3.6 >= schwelle
     if not speeds:
         fahrzeit = None
@@ -84,6 +89,8 @@ def berechnen(gruppe: str, segments: list[dict] | None, track: dict | None,
         bewegt_m = sum(_schritt(coords[i], coords[i + 1]) for i in range(min(len(coords), len(speeds)) - 1) if zaehlt(i))
         if bewegt_m and fahrzeit >= 60:     # unter einer Minute ist der Schnitt GPS-Rauschen (Session A: 2 s) (Fall 2026-10-24-l)
             out["tempo_kmh"] = round(bewegt_m / fahrzeit * 3.6, 1)
+        if nur_tempo:
+            return {"tempo_kmh": out["tempo_kmh"]} if "tempo_kmh" in out else None
         if foil_s is not None:
             out["foil_anteil"] = round(min(1.0, foil_s / fahrzeit), 3)
     if sport == "surf_wave" and segments:

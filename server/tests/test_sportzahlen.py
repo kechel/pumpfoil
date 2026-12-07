@@ -66,3 +66,19 @@ def test_tempo_ohne_gps_zittern_im_stand():
     z = berechnen("wind", [{"t_start_ms": 0, "duration_s": 100, "distance_m": 500, "i_start": 0, "i_end": 100}],
                   t, 24500.0, 100.0)
     assert z["fahrzeit_s"] == 101 and abs(z["tempo_kmh"] - 18.0) < 0.5
+
+
+def test_sup_foil_nur_tempo_der_ganzen_fahrt():
+    """SUP-Foil (07.12.2026): Pump-Gruppe, aber Tempo ueber die ganze Fahrt (Paddle-up), auch ohne erkannten Lauf;
+    keine Fahrten/Fahrzeit/Foil-Anteil. Bewegt ab 2 km/h (Paddeln)."""
+    from app.sportzahlen import berechnen
+    z = berechnen("pump", [], _spur(600, v=1.0), 600.0, 0.0, "sup_paddle")   # 3,6 km/h Paddeln, kein Lauf
+    assert z == {"tempo_kmh": 3.6}
+    assert berechnen("pump", [], _spur(30, v=1.0), 30.0, 0.0, "sup_paddle") is None   # unter einer Minute kein Schnitt
+    assert berechnen("pump", [], _spur(600, v=1.0), 600.0, 0.0, "pumpfoil") is None
+
+
+def test_sup_foil_profil_gesamt():
+    from app.sportprofil import profil
+    p = profil("sup_paddle")
+    assert p["hauptzahl"] == "gesamt" and p["karte"] == "ganz" and p["gruppe"] == "pump" and p["pumpzahlen"] is True

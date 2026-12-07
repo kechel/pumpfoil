@@ -63,7 +63,7 @@
   "data/sportarten.json:snowboard_alpin": "6978b65fbb7c3884",
   "data/sportarten.json:snowkite": "384d10b312b32981",
   "data/sportarten.json:sup": "684674c3c0bcdab0",
-  "data/sportarten.json:sup_paddle": "c75861bc2f469b3f",
+  "data/sportarten.json:sup_paddle": "523305cbc27f8cd0",
   "data/sportarten.json:surf_downwind": "52285e8866c60256",
   "data/sportarten.json:surf_wave": "0d0627a37cd03bdc",
   "data/sportarten.json:towed": "8efb06389297f615",
@@ -224,6 +224,15 @@
    ],
    "grund": "Uferlinie asynchron nachgeladen (nur automatischer Zuschnitt); Heatmap: Berechnung in eigene Funktion verschoben, unveraendert im Ergebnis, plus Federation-Haken fuer Partner-Fahrer mit Zustimmung (ohne Partner wirkungslos)",
    "grund_en": "Water line loaded asynchronously (automatic trim only); heatmap: computation moved into its own function, same result, plus a federation hook for partner riders with consent (no effect without partners)"
+  },
+  {
+   "am": "2026-12-07T11:49:59Z",
+   "neu": [],
+   "rueckwirkend_alle": [
+    "data/sportarten.json:sup_paddle"
+   ],
+   "grund": "Nur Anzeige: SUP-Foil zeigt Gesamtstrecke und Dauer der ganzen Fahrt zuerst (Anzeige-Profil hauptzahl in sportarten.json). Die Auswertung liest das Profil nicht, Ergebnisse unveraendert.",
+   "grund_en": "Display only: SUP foil shows total distance and duration of the whole session first (display profile hauptzahl in sportarten.json). The analysis does not read the profile; results unchanged."
   }
  ]
 }
