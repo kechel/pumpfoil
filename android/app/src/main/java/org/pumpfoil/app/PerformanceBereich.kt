@@ -202,8 +202,15 @@ private fun KennzahlKachel(icon: Int, wert: String, label: String, modifier: Mod
 // Eine Farbe, Deckkraft nach Perzentil; die Platzzahl steht immer in der Zelle.
 private fun zellFarbe(perz: Double): Color = PerfCyan.copy(alpha = (0.12 + 0.78 * (perz / 100).coerceIn(0.0, 1.0)).toFloat())
 
+// Federation (07.12.2026, web FedPerformanceTor): ohne „Ja … weltweite Ranglisten" steht statt des Boards die Beitrittsanfrage;
+// ohne Federation (404) bleibt alles wie bisher.
 @Composable
 fun PerformanceBereich(onOpenSession: (Int) -> Unit) {
+    FedPerformanceTor { PerformanceInhalt(onOpenSession) }
+}
+
+@Composable
+private fun PerformanceInhalt(onOpenSession: (Int) -> Unit) {
     // Vorgabe nach der eigenen Standard-Sportart (Web 21.11.2026): Foil-Scoot-Fahrer sehen die Mischung
     var sport by rememberSaveable { mutableStateOf(if (standardSport == "foil_scoot") "pumpfoil+foil_scoot" else "pumpfoil") }
     var zeitraum by rememberSaveable { mutableStateOf("25") }   // alle | 30 | 25; Standard „letzte 25 Tage" (Jan 18.11.)

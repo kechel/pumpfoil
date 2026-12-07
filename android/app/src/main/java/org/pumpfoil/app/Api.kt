@@ -2230,6 +2230,9 @@ object Api {
     // App-Version mit Anzeige; bis dahin bekommt die App nur YouTube). Siehe server/app/videos.py.
     private val CLIENT_ID = "android/" + BuildConfig.VERSION_NAME
 
+    /** Federation-Fahrerseite (FedApi.kt): derselbe Aufruf mit Token wie ueberall, Antwort als Text. */
+    internal fun fedHttp(method: String, path: String, body: String? = null): String = http(method, path, body, auth = true)
+
     private fun http(method: String, path: String, body: String?, auth: Boolean): String {
         val conn = verbindung(path).apply {
             requestMethod = method

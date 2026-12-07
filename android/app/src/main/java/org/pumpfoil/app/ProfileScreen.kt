@@ -154,6 +154,7 @@ fun ProfileScreen(onLogout: () -> Unit, onFoilCalc: () -> Unit = {}, onFoilStats
     // Team · Sportarten · Ausruestung · Fahren · Privatsphaere · Darstellung · Konto. Die Kacheln der Uebersicht schalten auf
     // den jeweiligen Reiter (keine eigenen Seiten). Freunde gibt es unter 13 nicht (Server: 403), wie bisher.
     val z = rememberEinstellungenStand()
+    val fedAktiv = rememberFedAktiv()
     val reiter = listOfNotNull(
         ReiterDef("uebersicht", I18n.t("tab.overview")),
         ReiterDef("ich", I18n.t("ptab.me")),   // „Ich" an zweiter Stelle (Web c40c8424, 11.11.2026)
@@ -166,6 +167,8 @@ fun ProfileScreen(onLogout: () -> Unit, onFoilCalc: () -> Unit = {}, onFoilStats
         ReiterDef("privat", I18n.t("ptab.privacy")),
         ReiterDef("darstellung", I18n.t("ptab.display")),
         ReiterDef("konto", I18n.t("ptab.account")),
+        // Federation (07.12.2026, wie web Settings.tsx): nur wenn der Server sie hat (/api/fed/* sonst 404); Eigenname, unuebersetzt
+        if (fedAktiv == true) ReiterDef("federation", "Federation") else null,
     )
     var tab by rememberReiter("einstellungen", reiter.map { it.id }, "uebersicht")
     Scaffold(topBar = { PumpfoilTopBar(I18n.t("nav.settings")) { SyncIndicator() } },
@@ -376,7 +379,12 @@ fun ProfileScreen(onLogout: () -> Unit, onFoilCalc: () -> Unit = {}, onFoilStats
                 EinstellungenTeil(z, "ich")
             }
             "fahren" -> EinstellungenTeil(z, "fahren")   // Handy-Recorder seit 05.11.2026 in der Uebersicht
-            "privat" -> EinstellungenTeil(z, "privat")
+            "privat" -> {
+                // Federation: Weg zu Zustimmung, Privatsphaere im Netz und „Meine Daten" (web Settings.tsx, settings.fedLink)
+                if (fedAktiv == true) FedPrivatLink { tab = "federation" }
+                EinstellungenTeil(z, "privat")
+            }
+            "federation" -> FedEinstellungen()
             "darstellung" -> EinstellungenTeil(z, "darstellung")
             "konto" -> {
                 EinstellungenTeil(z, "konto")

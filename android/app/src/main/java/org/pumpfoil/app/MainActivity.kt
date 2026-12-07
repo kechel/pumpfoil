@@ -350,11 +350,18 @@ fun MainScaffold(onLogout: () -> Unit) {
         androidx.compose.runtime.CompositionLocalProvider(LocalOpenFoiler provides { uid: Int -> nav.navigate("foiler/$uid") },
             LocalOpenTeam provides { sl: String -> nav.navigate("team/${Uri.encode(sl)}") },
             LocalOpenTeamEvent provides { sl: String, id: Int -> nav.navigate("teamevent/${Uri.encode(sl)}/$id") },
+            // Federation: „Einstellungen › Federation › Zustimmung" (NetzweitKurz/Performance-Tor, FedEinwilligung.kt)
+            LocalOpenFedZustimmung provides {
+                ReiterSpeicher.von("federation", "netz").value = "zustimmung"
+                nav.zuEinstellungen("federation")
+            },
             LocalOpenSessionLauf provides { sid: Int, lauf: Int?, sprint: String? ->
                 nav.navigate("session/$sid" + listOfNotNull(lauf?.let { "run=$it" }, sprint?.let { "sprint=${Uri.encode(it)}" })
                     .takeIf { it.isNotEmpty() }?.joinToString("&", prefix = "?").orEmpty())
             }) {
         androidx.compose.runtime.CompositionLocalProvider(LocalFeedbackUrl provides feedbackUrl(backEntry)) {
+        // Federation: Einwilligung beim Login — nur wenn der Server sie verlangt (abfrage, FED_ABFRAGE) und noch nie gefragt
+        FedGlobalAbfrage()
         NavHost(nav, startDestination = "home", modifier = Modifier.padding(pad)) {
             composable("home") { HomeScreen(onOpen = { id, v -> nav.navigate("session/$id" + (v?.let { "?v=$it" } ?: "")) }, onOpenSessions = { nav.switchTab("sessions") }, onOpenCommunity = { nav.switchTab("community") }, onRecord = { nav.navigate("record") }, onOpenSortedOut = { SessionsWunsch.setzeFilter("other"); nav.switchTab("sessions") }, onOnboarding = { nav.navigate("onboarding") }, social = social,
                                                 onOpenSpot = { s -> nav.navigate("spot/${Uri.encode(s)}") },
