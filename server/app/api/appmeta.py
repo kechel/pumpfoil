@@ -1029,7 +1029,7 @@ IN_REVIEW: list[dict] = [
      ]},
     # Garmin 1.0.106 am 02.12. eingereicht und FREIGEGEBEN (s. _APP_META["garmin"]); Punkt + Ereignis im Changelog mit garmin 1.0.106.
     {"name": "iPhone + Apple Watch", "version": "1.1.71",
-     # Build 83, am 07.12.2026 eingereicht (Jans Meldung, Stand bd531a4af): Federation fuer Fahrer, Saison-Rangliste,
+     # Build 83, am 07.12.2026 17:07 eingereicht (Jans Meldung, ASC „Warten auf Pruefung", Uebermittlung 2b9bdf9e, Stand bd531a4af): Federation fuer Fahrer, Saison-Rangliste,
      # leeres Performance-Board, Saison-Kachel umschaltbar + Reiter „Punkte".
      "eingereicht": "2026-12-07",
      "items": [
