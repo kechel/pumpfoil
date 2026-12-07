@@ -65,5 +65,20 @@ const t: N8 = {
     schluesselVon: "chiave del nodo di casa", links: "Chi fa parte della rete", rechts: "Come viaggiano i dati", cap:
       "A sinistra: le chiavi radice firmano l’elenco dei server, che nomina ogni nodo con la sua chiave; per i documenti di routine nominano una chiave operativa. A destra: il nodo di casa firma ogni voce, i nodi intermedi la inoltrano invariata, il destinatario verifica la firma con la chiave del nodo di casa presa dall’elenco dei server.",
   },
+  g: {
+    knoten: "Nodo {x}", anfrage: "Richiesta", zeit: "ora ±5 min", an: "a: nodo B", signatur: "firma di A",
+    privat: "la chiave privata resta qui", prueft: "verifica con chiave pubblica di A", wiederholt: "richiesta ripetuta → rifiutata",
+    version: "Versione", server: "Server", schluessel: "Chiave", betreiber: "Operatore", land: "Paese", gesperrt: "bloccato",
+    signaturen: "firme", alt: "più vecchia", neu: "più recente", nurHoeher: "solo una versione più alta sostituisce l’attuale",
+    selten: "di rado · offline", setztEin: "nomina · scopo · valida fino al", routine: "firma la routine",
+    fassung: "Versione dell’analisi", freigabe: "Versione di codice rilasciata", entzogen: "revocata → documenti non validi",
+    gastgeber: "Nodo ospitante", versiegelt: "sigillato per l’ospitante", kannNicht: "non può leggerlo", oeffnet: "apre e analizza",
+    loescht: "Il rider cancella", marke: "marcatore firmato", weg: "copia cancellata", minuten: "di solito in pochi minuti",
+    cap1: "Ogni richiesta porta l’ora, il destinatario e la firma del mittente. Il destinatario la verifica con la chiave pubblica del mittente; una richiesta rimandata una seconda volta viene rifiutata.",
+    cap2: "L’elenco dei server nomina ogni nodo con la sua chiave, l’operatore e il paese, più quelli bloccati. Servono 2 delle 3 firme radice, e solo una versione più alta sostituisce l’attuale.",
+    cap3: "Le chiavi radice nominano la chiave operativa una volta, per uno scopo e un periodo. Firma la routine; se viene revocata o scade, i suoi documenti smettono subito di valere.",
+    cap4: "I dati dell’evento sono sigillati per il nodo che lo ospita. I nodi intermedi inoltrano il pacchetto sigillato, ma non possono aprirlo.",
+    cap5: "Una cancellazione viaggia come marcatore firmato sulle stesse strade dei dati — le copie spariscono ovunque.",
+  },
 };
 export default t;

@@ -65,5 +65,20 @@ const t: N8 = {
     schluesselVon: "Schlüssel vo de Heimat", links: "Wär zum Netz ghört", rechts: "Wie Date reised", cap:
       "Links: D Wurzelschlüssel signiered d Serverliste, wo jede Knoten mit sim Schlüssel nännt; für Routine-Dokumänt setzed si en Arbetsschlüssel ii. Rächts: De Heimatknoten signiert jede Iitrag, Knoten dezwüsche gänd en unveränderet wiiter, de Empfänger prüeft d Signatur mit em Schlüssel vo de Heimat us de Serverliste.",
   },
+  g: {
+    knoten: "Knoten {x}", anfrage: "Aafrag", zeit: "Ziit ±5 min", an: "a: Knoten B", signatur: "Signatur vo A",
+    privat: "privat Schlüssel blibt da", prueft: "prüeft mit öffentl. Schlüssel vo A", wiederholt: "gliichi Aafrag nomal → abglehnt",
+    version: "Version", server: "Server", schluessel: "Schlüssel", betreiber: "Betriiber", land: "Land", gesperrt: "gsperrt",
+    signaturen: "Signature", alt: "älter", neu: "neuer", nurHoeher: "nur e höcheri Version ersetzt di aktuelli",
+    selten: "sälte · offline", setztEin: "setzt ii · Zwäck · gültig bis", routine: "signiert d Routine",
+    fassung: "Fassig vo de Uswärtig", freigabe: "Freigäbne Code-Stand", entzogen: "entzoge → Dokumänt ungültig",
+    gastgeber: "Event-Gastgäber", versiegelt: "versiglet für Gastgäber", kannNicht: "chas nöd läse", oeffnet: "macht uf, wertet us",
+    loescht: "Fahrer löscht", marke: "signierti Löschmarke", weg: "Kopie glöscht", minuten: "meischtens innert Minute",
+    cap1: "Jedi Aafrag treit d Ziit, de Empfänger und d Signatur vom Absänder. De Empfänger prüeft si mit em öffentliche Schlüssel vom Absänder; e Aafrag, wo es zweits Mal iigspilt wird, wird abglehnt.",
+    cap2: "D Serverliste nännt jede Knoten mit Schlüssel, Betriiber und Land, derzue di gsperrte. Si bruucht 2 vo de 3 Wurzel-Signature, und nur e höcheri Version ersetzt di aktuelli.",
+    cap3: "D Wurzelschlüssel setzed de Arbetsschlüssel eimal ii, für en Zwäck und e Ziitspanne. Er signiert d Routine; wird er entzoge oder lauft er ab, gälted sini Dokumänt sofort nüme.",
+    cap4: "Event-Date sind für de Gastgäber-Knoten versiglet. Knoten dezwüsche gänd s versiglete Paket wiiter, chönd s aber nöd ufmache.",
+    cap5: "E Löschig reist als signierti Löschmarke uf de gliiche Wäg wie d Date — d Kopie verschwinded überall.",
+  },
 };
 export default t;

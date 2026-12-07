@@ -66,5 +66,20 @@ const t: N8 = {
     schluesselVon: "kotisolmun avain", links: "Ketkä kuuluvat verkkoon", rechts: "Miten data kulkee", cap:
       "Vasemmalla: juuriavaimet allekirjoittavat palvelinlistan, joka nimeää jokaisen solmun avaimineen; rutiiniasiakirjoja varten ne nimeävät työavaimen. Oikealla: kotisolmu allekirjoittaa jokaisen merkinnän, välissä olevat solmut välittävät sen muuttamattomana, vastaanottaja tarkistaa allekirjoituksen kotisolmun avaimella palvelinlistasta.",
   },
+  g: {
+    knoten: "Solmu {x}", anfrage: "Pyyntö", zeit: "aika ±5 min", an: "kohde: solmu B", signatur: "A:n allekirjoitus",
+    privat: "yksityinen avain pysyy täällä", prueft: "tarkistaa A:n julkisella avaimella", wiederholt: "sama pyyntö uudelleen → hylätty",
+    version: "Versio", server: "Palvelin", schluessel: "Avain", betreiber: "Ylläpitäjä", land: "Maa", gesperrt: "estetty",
+    signaturen: "allekirjoitukset", alt: "vanhempi", neu: "uudempi", nurHoeher: "vain korkeampi versio korvaa nykyisen",
+    selten: "harvoin · offline", setztEin: "nimeää · tarkoitus · voimassaolo", routine: "allekirjoittaa rutiinit",
+    fassung: "Analyysiversio", freigabe: "Hyväksytty koodiversio", entzogen: "peruutettu → asiakirjat mitättömiä",
+    gastgeber: "Isäntäsolmu", versiegelt: "sinetöity isännälle", kannNicht: "ei voi lukea sitä", oeffnet: "avaa ja analysoi",
+    loescht: "Ajaja poistaa", marke: "allekirjoitettu poistomerkintä", weg: "kopio poistettu", minuten: "yleensä minuuteissa",
+    cap1: "Jokaisessa pyynnössä on kellonaika, vastaanottaja ja lähettäjän allekirjoitus. Vastaanottaja tarkistaa sen lähettäjän julkisella avaimella; toiseen kertaan toistettu pyyntö hylätään.",
+    cap2: "Palvelinlista nimeää jokaisen solmun avaimineen, ylläpitäjineen ja maineen sekä estetyt solmut. Se tarvitsee 2 kolmesta juuriallekirjoituksesta, ja vain korkeampi versio korvaa nykyisen.",
+    cap3: "Juuriavaimet nimeävät työavaimen kerran, tiettyyn tarkoitukseen ja määräajaksi. Se allekirjoittaa rutiinit; jos se peruutetaan tai vanhenee, sen asiakirjat lakkaavat heti olemasta voimassa.",
+    cap4: "Tapahtuman data on sinetöity isäntäsolmulle. Välissä olevat solmut välittävät sinetöidyn paketin eteenpäin, mutta eivät voi avata sitä.",
+    cap5: "Poisto kulkee allekirjoitettuna merkintänä samoja reittejä kuin data — kopiot katoavat kaikkialta.",
+  },
 };
 export default t;

@@ -65,5 +65,20 @@ const t: N8 = {
     schluesselVon: "hjemmenodens nøgle", links: "Hvem hører til netværket", rechts: "Sådan rejser data", cap:
       "Til venstre: Rodnøglerne signerer serverlisten, som nævner hver node med dens nøgle; til rutinedokumenter indsætter de en arbejdsnøgle. Til højre: Hjemmenoden signerer hver post, noder imellem sender den uændret videre, og modtageren tjekker signaturen med hjemmenodens nøgle fra serverlisten.",
   },
+  g: {
+    knoten: "Node {x}", anfrage: "Forespørgsel", zeit: "tid ±5 min", an: "til: node B",
+    signatur: "A’s signatur", privat: "privat nøgle bliver her", prueft: "tjekker med A’s offentlige nøgle", wiederholt: "samme forespørgsel igen → afvist",
+    version: "Version", server: "Server", schluessel: "Nøgle", betreiber: "Operatør",
+    land: "Land", gesperrt: "blokeret", signaturen: "signaturer", alt: "ældre",
+    neu: "nyere", nurHoeher: "kun en højere version erstatter den aktuelle", selten: "sjældent · offline", setztEin: "indsætter · formål · gyldig til",
+    routine: "signerer rutinen", fassung: "Analyseversion", freigabe: "Frigivet kodeversion", entzogen: "tilbagekaldt → dokumenter ugyldige",
+    gastgeber: "Værtsnode", versiegelt: "forseglet til værten", kannNicht: "kan ikke læse den", oeffnet: "åbner og beregner",
+    loescht: "Rytter sletter", marke: "signeret sletmarkør", weg: "kopi slettet", minuten: "som regel inden for minutter",
+    cap1: "Hver forespørgsel bærer tidspunktet, modtageren og afsenderens signatur. Modtageren tjekker den med afsenderens offentlige nøgle; en forespørgsel, der afspilles igen, afvises.",
+    cap2: "Serverlisten nævner hver node med dens nøgle, operatør og land, plus de blokerede. Den kræver 2 af de 3 rodsignaturer, og kun en højere version erstatter den aktuelle.",
+    cap3: "Rodnøglerne indsætter arbejdsnøglen én gang, til et formål og for en periode. Den signerer rutinen; bliver den tilbagekaldt eller udløber den, holder dens dokumenter straks op med at gælde.",
+    cap4: "Eventdata er forseglet til værtsnoden. Noder imellem sender den forseglede pakke videre, men kan ikke åbne den.",
+    cap5: "En sletning rejser som en signeret markør ad de samme veje som dataene — kopierne forsvinder overalt.",
+  },
 };
 export default t;

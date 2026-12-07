@@ -65,5 +65,20 @@ const t: N8 = {
     schluesselVon: "klíč domovského uzlu", links: "Kdo patří do sítě", rechts: "Jak data cestují", cap:
       "Vlevo: kořenové klíče podepisují seznam serverů, který uvádí každý uzel s jeho klíčem; pro rutinní dokumenty dosazují pracovní klíč. Vpravo: domovský uzel podepíše každý záznam, uzly mezi nimi ho předají beze změny a příjemce ověří podpis klíčem domovského uzlu ze seznamu serverů.",
   },
+  g: {
+    knoten: "Uzel {x}", anfrage: "Požadavek", zeit: "čas ±5 min", an: "pro: uzel B",
+    signatur: "podpis A", privat: "soukromý klíč zůstává zde", prueft: "ověří veřejným klíčem A", wiederholt: "stejný požadavek znovu → odmítnut",
+    version: "Verze", server: "Server", schluessel: "Klíč", betreiber: "Provozovatel",
+    land: "Země", gesperrt: "zablokován", signaturen: "podpisy", alt: "starší",
+    neu: "novější", nurHoeher: "aktuální nahradí jen vyšší verze", selten: "zřídka · offline", setztEin: "dosazuje · účel · platnost do",
+    routine: "podepisuje rutinu", fassung: "Verze vyhodnocení", freigabe: "Uvolněná verze kódu", entzogen: "odebrán → dokumenty neplatné",
+    gastgeber: "Pořadatel", versiegelt: "zapečetěno pro pořadatele", kannNicht: "nemůže číst", oeffnet: "otevře a vyhodnotí",
+    loescht: "Jezdec maže", marke: "podepsaná značka smazání", weg: "kopie smazána", minuten: "obvykle během minut",
+    cap1: "Každý požadavek nese čas, příjemce a podpis odesílatele. Příjemce ho ověří veřejným klíčem odesílatele; požadavek přehraný podruhé je odmítnut.",
+    cap2: "Seznam serverů uvádí každý uzel s jeho klíčem, provozovatelem a zemí, a navíc ty zablokované. Potřebuje 2 ze 3 kořenových podpisů a aktuální seznam nahradí jen vyšší verze.",
+    cap3: "Kořenové klíče jednou dosadí pracovní klíč, pro určitý účel a na určitou dobu. Ten podepisuje rutinu; když je odebrán nebo vyprší, jeho dokumenty okamžitě přestávají platit.",
+    cap4: "Data akce jsou zapečetěná pro pořádající uzel. Uzly mezi nimi zapečetěný balíček předávají dál, ale nemohou ho otevřít.",
+    cap5: "Smazání cestuje jako podepsaná značka stejnými cestami jako data — kopie všude zmizí.",
+  },
 };
 export default t;

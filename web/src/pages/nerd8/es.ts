@@ -65,5 +65,20 @@ const t: N8 = {
     schluesselVon: "clave del nodo de origen", links: "Quién forma parte de la red", rechts: "Cómo viajan los datos", cap:
       "Izquierda: las claves raíz firman la lista de servidores, que nombra cada nodo con su clave; para los documentos de rutina designan una clave de trabajo. Derecha: el nodo de origen firma cada entrada, los nodos intermedios la reenvían sin cambios y el receptor comprueba la firma con la clave del nodo de origen de la lista de servidores.",
   },
+  g: {
+    knoten: "Nodo {x}", anfrage: "Petición", zeit: "hora ±5 min", an: "a: nodo B", signatur: "firma de A",
+    privat: "la clave privada queda aquí", prueft: "comprueba con clave pública de A", wiederholt: "misma petición otra vez → rechazada",
+    version: "Versión", server: "Servidor", schluessel: "Clave", betreiber: "Operador", land: "País", gesperrt: "bloqueado",
+    signaturen: "firmas", alt: "más antigua", neu: "más reciente", nurHoeher: "solo una versión más alta sustituye a la actual",
+    selten: "rara vez · sin conexión", setztEin: "designa · fin · válida hasta", routine: "firma la rutina",
+    fassung: "Versión del análisis", freigabe: "Versión de código publicada", entzogen: "revocada → documentos inválidos",
+    gastgeber: "Nodo anfitrión", versiegelt: "sellado para el anfitrión", kannNicht: "no puede leerlo", oeffnet: "abre y analiza",
+    loescht: "El rider borra", marke: "marca de borrado firmada", weg: "copia borrada", minuten: "normalmente en minutos",
+    cap1: "Cada petición lleva la hora, el receptor y la firma del emisor. El receptor la comprueba con la clave pública del emisor; una petición reenviada por segunda vez se rechaza.",
+    cap2: "La lista de servidores nombra cada nodo con su clave, su operador y su país, además de los bloqueados. Necesita 2 de las 3 firmas raíz, y solo una versión más alta sustituye a la actual.",
+    cap3: "Las claves raíz designan la clave de trabajo una sola vez, para un fin y un periodo. Firma la rutina; si se revoca o caduca, sus documentos dejan de valer al instante.",
+    cap4: "Los datos del evento van sellados para el nodo anfitrión. Los nodos intermedios reenvían el paquete sellado, pero no pueden abrirlo.",
+    cap5: "Un borrado viaja como marca firmada por los mismos caminos que los datos — las copias desaparecen en todas partes.",
+  },
 };
 export default t;

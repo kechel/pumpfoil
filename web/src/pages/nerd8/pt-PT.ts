@@ -66,5 +66,20 @@ const t: N8 = {
     schluesselVon: "chave do nó de origem", links: "Quem pertence à rede", rechts: "Como viajam os dados", cap:
       "Esquerda: as chaves raiz assinam a lista de servidores, que indica cada nó com a sua chave; para documentos de rotina nomeiam uma chave de trabalho. Direita: o nó de origem assina cada registo, os nós intermédios passam-no sem alterações, o recetor verifica a assinatura com a chave do nó de origem da lista de servidores.",
   },
+  g: {
+    knoten: "Nó {x}", anfrage: "Pedido", zeit: "hora ±5 min", an: "para: nó B", signatur: "assinatura de A",
+    privat: "a chave privada fica aqui", prueft: "verifica com a chave pública de A", wiederholt: "mesmo pedido outra vez → recusado",
+    version: "Versão", server: "Servidor", schluessel: "Chave", betreiber: "Operador", land: "País", gesperrt: "bloqueado",
+    signaturen: "assinaturas", alt: "mais antiga", neu: "mais recente", nurHoeher: "só uma versão mais alta substitui a atual",
+    selten: "raramente · offline", setztEin: "nomeia · fim · válida até", routine: "assina a rotina",
+    fassung: "Versão da análise", freigabe: "Versão de código aprovada", entzogen: "revogada → documentos inválidos",
+    gastgeber: "Nó anfitrião", versiegelt: "selado para o anfitrião", kannNicht: "não o consegue ler", oeffnet: "abre e analisa",
+    loescht: "O rider apaga", marke: "marca de eliminação assinada", weg: "cópia eliminada", minuten: "em geral em poucos minutos",
+    cap1: "Cada pedido leva a hora, o destinatário e a assinatura do remetente. O destinatário verifica-a com a chave pública do remetente; um pedido reenviado uma segunda vez é recusado.",
+    cap2: "A lista de servidores indica cada nó com a sua chave, o operador e o país, além dos bloqueados. Precisa de 2 das 3 assinaturas raiz, e só uma versão mais alta substitui a atual.",
+    cap3: "As chaves raiz nomeiam a chave de trabalho uma vez, para um fim e um período. Ela assina a rotina; se for revogada ou expirar, os seus documentos deixam imediatamente de valer.",
+    cap4: "Os dados do evento são selados para o nó anfitrião. Os nós intermédios passam o pacote selado adiante, mas não o conseguem abrir.",
+    cap5: "Uma eliminação viaja como marca assinada pelos mesmos caminhos que os dados — as cópias desaparecem de todo o lado.",
+  },
 };
 export default t;

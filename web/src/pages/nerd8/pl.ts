@@ -65,5 +65,20 @@ const t: N8 = {
     schluesselVon: "klucz węzła macierzystego", links: "Kto należy do sieci", rechts: "Jak podróżują dane", cap:
       "Po lewej: klucze główne podpisują listę serwerów, która wymienia każdy węzeł z jego kluczem; do rutynowych dokumentów ustanawiają klucz roboczy. Po prawej: węzeł macierzysty podpisuje każdy wpis, węzły pośrednie przekazują go bez zmian, a odbiorca sprawdza podpis kluczem węzła macierzystego z listy serwerów.",
   },
+  g: {
+    knoten: "Węzeł {x}", anfrage: "Żądanie", zeit: "czas ±5 min", an: "do: węzeł B",
+    signatur: "podpis A", privat: "klucz prywatny zostaje tu", prueft: "sprawdza kluczem publicznym A", wiederholt: "to samo żądanie ponownie → odrzucone",
+    version: "Wersja", server: "Serwer", schluessel: "Klucz", betreiber: "Operator",
+    land: "Kraj", gesperrt: "zablokowany", signaturen: "podpisy", alt: "starsza",
+    neu: "nowsza", nurHoeher: "aktualną zastępuje tylko wyższa wersja", selten: "rzadko · offline", setztEin: "ustanawia · cel · ważny do",
+    routine: "podpisuje rutynę", fassung: "Wersja analizy", freigabe: "Zatwierdzona wersja kodu", entzogen: "odebrany → dokumenty nieważne",
+    gastgeber: "Gospodarz", versiegelt: "pieczęć dla gospodarza", kannNicht: "nie może odczytać", oeffnet: "otwiera i ocenia",
+    loescht: "Rider usuwa", marke: "podpisany znacznik usunięcia", weg: "kopia usunięta", minuten: "zwykle w ciągu minut",
+    cap1: "Każde żądanie niesie czas, odbiorcę i podpis nadawcy. Odbiorca sprawdza je kluczem publicznym nadawcy; żądanie odtworzone po raz drugi zostaje odrzucone.",
+    cap2: "Lista serwerów wymienia każdy węzeł z jego kluczem, operatorem i krajem, a także węzły zablokowane. Potrzebuje 2 z 3 podpisów kluczy głównych, a aktualną listę zastępuje tylko wyższa wersja.",
+    cap3: "Klucze główne raz ustanawiają klucz roboczy — do określonego celu i na określony czas. Podpisuje on rutynę; gdy zostanie odebrany albo wygaśnie, jego dokumenty natychmiast przestają obowiązywać.",
+    cap4: "Dane wydarzenia są zapieczętowane dla węzła gospodarza. Węzły pośrednie przekazują zapieczętowaną paczkę dalej, ale nie mogą jej otworzyć.",
+    cap5: "Usunięcie podróżuje jako podpisany znacznik tymi samymi drogami co dane — kopie znikają wszędzie.",
+  },
 };
 export default t;

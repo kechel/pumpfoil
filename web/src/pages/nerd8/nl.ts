@@ -66,5 +66,20 @@ const t: N8 = {
     schluesselVon: "sleutel van de thuisnode", links: "Wie bij het netwerk hoort", rechts: "Hoe data reist", cap:
       "Links: de rootsleutels ondertekenen de serverlijst, die elke node met zijn sleutel noemt; voor routinedocumenten stellen ze een werksleutel aan. Rechts: de thuisnode ondertekent elke vermelding, tussenliggende nodes geven hem ongewijzigd door, de ontvanger controleert de handtekening met de sleutel van de thuisnode uit de serverlijst.",
   },
+  g: {
+    knoten: "Node {x}", anfrage: "Verzoek", zeit: "tijd ±5 min", an: "aan: node B", signatur: "handtekening van A",
+    privat: "privésleutel blijft hier", prueft: "controleert met A’s publieke sleutel", wiederholt: "zelfde verzoek opnieuw → geweigerd",
+    version: "Versie", server: "Server", schluessel: "Sleutel", betreiber: "Beheerder", land: "Land", gesperrt: "geblokkeerd",
+    signaturen: "handtekeningen", alt: "ouder", neu: "nieuwer", nurHoeher: "alleen een hogere versie vervangt de huidige",
+    selten: "zelden · offline", setztEin: "stelt aan · doel · geldig tot", routine: "ondertekent de routine",
+    fassung: "Analyseversie", freigabe: "Vrijgegeven codeversie", entzogen: "ingetrokken → documenten ongeldig",
+    gastgeber: "Organiserende node", versiegelt: "verzegeld voor organisator", kannNicht: "kan het niet lezen", oeffnet: "opent en analyseert",
+    loescht: "Rider verwijdert", marke: "ondertekende verwijdermarkering", weg: "kopie verwijderd", minuten: "meestal binnen minuten",
+    cap1: "Elk verzoek draagt de tijd, de ontvanger en de handtekening van de afzender. De ontvanger controleert die met de publieke sleutel van de afzender; een verzoek dat een tweede keer wordt afgespeeld, wordt geweigerd.",
+    cap2: "De serverlijst noemt elke node met zijn sleutel, beheerder en land, plus de geblokkeerde. Ze heeft 2 van de 3 roothandtekeningen nodig, en alleen een hogere versie vervangt de huidige.",
+    cap3: "De rootsleutels stellen de werksleutel één keer aan, voor een doel en een periode. Hij ondertekent de routine; ingetrokken of verlopen tellen zijn documenten meteen niet meer.",
+    cap4: "Eventdata is verzegeld voor de organiserende node. Tussenliggende nodes geven het verzegelde pakket door, maar kunnen het niet openen.",
+    cap5: "Een verwijdering reist als ondertekende markering langs dezelfde wegen als de data — de kopieën verdwijnen overal.",
+  },
 };
 export default t;

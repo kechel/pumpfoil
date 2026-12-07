@@ -66,5 +66,20 @@ const t: N8 = {
     schluesselVon: "chave do nó de origem", links: "Quem pertence à rede", rechts: "Como os dados viajam", cap:
       "Esquerda: as chaves raiz assinam a lista de servidores, que nomeia cada nó com sua chave; para documentos de rotina elas nomeiam uma chave de trabalho. Direita: o nó de origem assina cada registro, nós intermediários o repassam sem alterar, o receptor verifica a assinatura com a chave do nó de origem da lista de servidores.",
   },
+  g: {
+    knoten: "Nó {x}", anfrage: "Requisição", zeit: "horário ±5 min", an: "para: nó B", signatur: "assinatura de A",
+    privat: "a chave privada fica aqui", prueft: "verifica com a chave pública de A", wiederholt: "mesma requisição de novo → recusada",
+    version: "Versão", server: "Servidor", schluessel: "Chave", betreiber: "Operador", land: "País", gesperrt: "bloqueado",
+    signaturen: "assinaturas", alt: "mais antiga", neu: "mais nova", nurHoeher: "só uma versão mais alta substitui a atual",
+    selten: "raramente · offline", setztEin: "nomeia · finalidade · válida até", routine: "assina a rotina",
+    fassung: "Versão da análise", freigabe: "Versão de código liberada", entzogen: "revogada → documentos inválidos",
+    gastgeber: "Nó anfitrião", versiegelt: "lacrado para o anfitrião", kannNicht: "não consegue ler", oeffnet: "abre e analisa",
+    loescht: "O rider apaga", marke: "marca de exclusão assinada", weg: "cópia apagada", minuten: "em geral em poucos minutos",
+    cap1: "Toda requisição leva o horário, o destinatário e a assinatura do remetente. O destinatário a verifica com a chave pública do remetente; uma requisição reenviada uma segunda vez é recusada.",
+    cap2: "A lista de servidores nomeia cada nó com sua chave, operador e país, além dos bloqueados. Ela precisa de 2 das 3 assinaturas raiz, e só uma versão mais alta substitui a atual.",
+    cap3: "As chaves raiz nomeiam a chave de trabalho uma vez, para uma finalidade e um período. Ela assina a rotina; revogada ou expirada, seus documentos deixam de valer na hora.",
+    cap4: "Dados de evento são lacrados para o nó anfitrião. Nós intermediários repassam o pacote lacrado, mas não conseguem abri-lo.",
+    cap5: "Uma exclusão viaja como marca assinada pelos mesmos caminhos que os dados — as cópias somem de todo lugar.",
+  },
 };
 export default t;

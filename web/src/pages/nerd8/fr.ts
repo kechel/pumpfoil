@@ -65,5 +65,20 @@ const t: N8 = {
     schluesselVon: "clé du nœud d’origine", links: "Qui fait partie du réseau", rechts: "Comment voyagent les données", cap:
       "À gauche : les clés racines signent la liste de serveurs, qui nomme chaque nœud avec sa clé ; pour les documents courants, elles désignent une clé de travail. À droite : le nœud d’origine signe chaque entrée, les nœuds intermédiaires la transmettent sans la modifier, le destinataire vérifie la signature avec la clé du nœud d’origine issue de la liste de serveurs.",
   },
+  g: {
+    knoten: "Nœud {x}", anfrage: "Requête", zeit: "heure ±5 min", an: "à : nœud B", signatur: "signature de A",
+    privat: "la clé privée reste ici", prueft: "vérifie avec la clé publique de A", wiederholt: "même requête rejouée → refusée",
+    version: "Version", server: "Serveur", schluessel: "Clé", betreiber: "Opérateur", land: "Pays", gesperrt: "bloqué",
+    signaturen: "signatures", alt: "plus ancienne", neu: "plus récente", nurHoeher: "seule une version plus haute remplace l’actuelle",
+    selten: "rarement · hors ligne", setztEin: "désigne · usage · valable jusqu’au", routine: "signe la routine",
+    fassung: "Version de l’analyse", freigabe: "Version de code publiée", entzogen: "révoquée → documents invalides",
+    gastgeber: "Nœud organisateur", versiegelt: "scellé pour l’organisateur", kannNicht: "ne peut pas le lire", oeffnet: "ouvre et analyse",
+    loescht: "Le rider supprime", marke: "marqueur de suppression signé", weg: "copie supprimée", minuten: "souvent en quelques minutes",
+    cap1: "Chaque requête porte l’heure, le destinataire et la signature de l’expéditeur. Le destinataire la vérifie avec la clé publique de l’expéditeur ; une requête rejouée une seconde fois est refusée.",
+    cap2: "La liste de serveurs nomme chaque nœud avec sa clé, son opérateur et son pays, ainsi que les nœuds bloqués. Elle exige 2 des 3 signatures racines, et seule une version plus haute remplace l’actuelle.",
+    cap3: "Les clés racines désignent la clé de travail une seule fois, pour un usage et une durée. Elle signe la routine ; révoquée ou expirée, ses documents cessent aussitôt de compter.",
+    cap4: "Les données d’un événement sont scellées pour le nœud organisateur. Les nœuds intermédiaires transmettent le paquet scellé, mais ne peuvent pas l’ouvrir.",
+    cap5: "Une suppression voyage sous forme de marqueur signé par les mêmes chemins que les données — les copies disparaissent partout.",
+  },
 };
 export default t;

@@ -65,5 +65,20 @@ const t: N8 = {
     schluesselVon: "Schlüssel der Heimat", links: "Wer zum Netz g’hört", rechts: "Wie Daten reisen", cap:
       "Links: Die Wurzelschlüssel signieren die Serverliste, die jeden Knoten mit seinem Schlüssel nennt; für Routine-Dokumente setzen sie an Arbeitsschlüssel ein. Rechts: Der Heimatknoten signiert jeden Eintrag, Knoten dazwischen reichen ihn unverändert weiter, der Empfänger prüft die Signatur mit dem Schlüssel der Heimat aus der Serverliste.",
   },
+  g: {
+    knoten: "Knoten {x}", anfrage: "Anfrage", zeit: "Uhrzeit ±5 min", an: "an: Knoten B", signatur: "Signatur von A",
+    privat: "privater Schlüssel bleibt da", prueft: "prüft mit öffentl. Schlüssel von A", wiederholt: "gleiche Anfrage nochmal → abg’lehnt",
+    version: "Version", server: "Server", schluessel: "Schlüssel", betreiber: "Betreiber", land: "Land", gesperrt: "g’sperrt",
+    signaturen: "Signaturen", alt: "älter", neu: "neuer", nurHoeher: "nur a höhere Version ersetzt die aktuelle",
+    selten: "selten · offline", setztEin: "setzt ein · Zweck · gültig bis", routine: "signiert die Routine",
+    fassung: "Fassung der Auswertung", freigabe: "Freigegebener Code-Stand", entzogen: "entzogen → Dokumente ungültig",
+    gastgeber: "Event-Gastgeber", versiegelt: "versiegelt für Gastgeber", kannNicht: "kann’s ned lesen", oeffnet: "öffnet und wertet aus",
+    loescht: "Fahrer löscht", marke: "signierte Löschmarke", weg: "Kopie g’löscht", minuten: "meistens in Minuten",
+    cap1: "Jede Anfrage tragt die Uhrzeit, den Empfänger und die Signatur vom Absender. Der Empfänger prüft sie mit dem öffentlichen Schlüssel vom Absender; a Anfrage, die a zweites Mal eing’spielt wird, wird abg’lehnt.",
+    cap2: "Die Serverliste nennt jeden Knoten mit Schlüssel, Betreiber und Land, dazu die g’sperrten. Sie braucht 2 der 3 Wurzel-Signaturen, und nur a höhere Version ersetzt die aktuelle.",
+    cap3: "Die Wurzelschlüssel setzen den Arbeitsschlüssel einmal ein, für an Zweck und a Zeitspanne. Er signiert die Routine; wird er entzogen oder lauft er ab, gelten seine Dokumente sofort nimmer.",
+    cap4: "Event-Daten san für den Gastgeber-Knoten versiegelt. Knoten dazwischen reichen das versiegelte Paket weiter, können’s aber ned öffnen.",
+    cap5: "A Löschung reist als signierte Löschmarke auf denselben Wegen wie die Daten — die Kopien verschwinden überall.",
+  },
 };
 export default t;

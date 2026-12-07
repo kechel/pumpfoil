@@ -98,6 +98,11 @@ export default function NerdAnalysen7() {
       <H>{c.next.h}</H>
       <Pr>{c.next.p}</Pr>
 
+      {/* Einladung an andere Plattformen: die Endcard der Werbevideos, neu gerendert NUR mit pumpfoil.org (Jan 07.12.2026: „an beide
+          part 7 und 8 diese endcard am ende an mit der einladung fuer andere plattformen" — „aber ohne <Partner>!"). Englisch wie die Kachel. */}
+      <img src="/nerd7/einladung.webp" lang="en" alt="Open invitation: run a pump foiling platform? Join the network. Open source, no fees, your riders, your data, nothing shared without a yes. The Performance board is open to new platforms until July 1, 2027; their riders count retroactively from January 1, 2027."
+        loading="lazy" className="mx-auto mb-2 mt-10 block h-auto w-full max-w-md rounded-2xl border border-slate-800" />
+
       <NerdNav current={7} />
     </div>
   );

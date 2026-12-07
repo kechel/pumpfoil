@@ -65,5 +65,20 @@ const t: N8 = {
     schluesselVon: "kunci node asal", links: "Siapa anggota jaringan", rechts: "Bagaimana data berpindah", cap:
       "Kiri: kunci root menandatangani daftar server, yang menyebut setiap node beserta kuncinya; untuk dokumen rutin, kunci root menunjuk sebuah kunci kerja. Kanan: node asal menandatangani setiap entri, node di antaranya meneruskannya tanpa perubahan, dan penerima memeriksa tanda tangan dengan kunci node asal dari daftar server.",
   },
+  g: {
+    knoten: "Node {x}", anfrage: "Permintaan", zeit: "waktu ±5 menit", an: "ke: node B",
+    signatur: "tanda tangan A", privat: "kunci privat tetap di sini", prueft: "dicek dengan kunci publik A", wiederholt: "permintaan sama lagi → ditolak",
+    version: "Versi", server: "Server", schluessel: "Kunci", betreiber: "Operator",
+    land: "Negara", gesperrt: "diblokir", signaturen: "tanda tangan", alt: "lebih lama",
+    neu: "lebih baru", nurHoeher: "hanya versi lebih tinggi yang menggantikan", selten: "jarang · offline", setztEin: "menunjuk · tujuan · masa berlaku",
+    routine: "menandatangani rutinitas", fassung: "Versi analisis", freigabe: "Versi kode yang dirilis", entzogen: "dicabut → dokumen tidak berlaku",
+    gastgeber: "Penyelenggara", versiegelt: "disegel untuk penyelenggara", kannNicht: "tidak bisa membaca", oeffnet: "membuka dan menilai",
+    loescht: "Rider menghapus", marke: "penanda hapus bertanda tangan", weg: "salinan dihapus", minuten: "biasanya dalam hitungan menit",
+    cap1: "Setiap permintaan membawa waktu, penerima, dan tanda tangan pengirim. Penerima memeriksanya dengan kunci publik pengirim; permintaan yang diputar ulang untuk kedua kalinya ditolak.",
+    cap2: "Daftar server mencantumkan setiap node beserta kunci, operator, dan negaranya, ditambah node yang diblokir. Daftar ini butuh 2 dari 3 tanda tangan root, dan hanya versi yang lebih tinggi yang bisa menggantikan versi saat ini.",
+    cap3: "Kunci root menunjuk kunci kerja satu kali, untuk satu tujuan dan satu jangka waktu. Kunci kerja menandatangani rutinitas; jika dicabut atau kedaluwarsa, dokumen-dokumennya langsung tidak berlaku lagi.",
+    cap4: "Data event disegel untuk node penyelenggara. Node di antaranya meneruskan paket yang tersegel, tetapi tidak bisa membukanya.",
+    cap5: "Penghapusan berpindah sebagai penanda hapus bertanda tangan lewat jalur yang sama dengan data — salinannya hilang di mana-mana.",
+  },
 };
 export default t;

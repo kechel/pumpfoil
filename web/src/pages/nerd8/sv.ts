@@ -65,5 +65,20 @@ const t: N8 = {
     schluesselVon: "hemnodens nyckel", links: "Vem hör till nätverket", rechts: "Hur data reser", cap:
       "Till vänster: rotnycklarna signerar serverlistan, som anger varje nod med dess nyckel; för rutindokument utser de en arbetsnyckel. Till höger: hemnoden signerar varje post, noder emellan skickar den vidare oförändrad, och mottagaren kontrollerar signaturen med hemnodens nyckel från serverlistan.",
   },
+  g: {
+    knoten: "Nod {x}", anfrage: "Förfrågan", zeit: "tid ±5 min", an: "till: nod B",
+    signatur: "A:s signatur", privat: "privat nyckel stannar här", prueft: "kollar med A:s publika nyckel", wiederholt: "samma förfrågan igen → avvisad",
+    version: "Version", server: "Server", schluessel: "Nyckel", betreiber: "Operatör",
+    land: "Land", gesperrt: "blockerad", signaturen: "signaturer", alt: "äldre",
+    neu: "nyare", nurHoeher: "bara en högre version ersätter den aktuella", selten: "sällan · offline", setztEin: "utser · syfte · giltig till",
+    routine: "signerar rutinen", fassung: "Analysversion", freigabe: "Släppt kodversion", entzogen: "återkallad → dokument ogiltiga",
+    gastgeber: "Värdnod", versiegelt: "förseglat för värden", kannNicht: "kan inte läsa det", oeffnet: "öppnar och beräknar",
+    loescht: "Åkare raderar", marke: "signerad raderingsmarkör", weg: "kopia raderad", minuten: "oftast inom några minuter",
+    cap1: "Varje förfrågan bär tiden, mottagaren och avsändarens signatur. Mottagaren kontrollerar den med avsändarens publika nyckel; en förfrågan som spelas upp en andra gång avvisas.",
+    cap2: "Serverlistan nämner varje nod med dess nyckel, operatör och land, plus de blockerade. Den kräver 2 av de 3 rotsignaturerna, och bara en högre version ersätter den aktuella.",
+    cap3: "Rotnycklarna utser arbetsnyckeln en gång, för ett syfte och en period. Den signerar rutinen; återkallas den eller går den ut, slutar dess dokument genast att gälla.",
+    cap4: "Eventdata förseglas för värdnoden. Noder emellan skickar det förseglade paketet vidare men kan inte öppna det.",
+    cap5: "En radering reser som en signerad markör samma vägar som datan — kopiorna försvinner överallt.",
+  },
 };
 export default t;

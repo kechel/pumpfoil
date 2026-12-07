@@ -66,5 +66,20 @@ const t: N8 = {
     schluesselVon: "hjemmenodens nøkkel", links: "Hvem hører til nettverket", rechts: "Slik reiser data", cap:
       "Venstre: rotnøklene signerer serverlisten, som nevner hver node med nøkkelen sin; for rutinedokumenter utnevner de en arbeidsnøkkel. Høyre: hjemmenoden signerer hver oppføring, noder imellom sender den uendret videre, mottakeren sjekker signaturen med hjemmenodens nøkkel fra serverlisten.",
   },
+  g: {
+    knoten: "Node {x}", anfrage: "Forespørsel", zeit: "tid ±5 min", an: "til: node B", signatur: "signatur fra A",
+    privat: "privat nøkkel blir her", prueft: "sjekker med A sin offentlige nøkkel", wiederholt: "samme forespørsel igjen → avvist",
+    version: "Versjon", server: "Server", schluessel: "Nøkkel", betreiber: "Operatør", land: "Land", gesperrt: "sperret",
+    signaturen: "signaturer", alt: "eldre", neu: "nyere", nurHoeher: "bare en høyere versjon erstatter den gjeldende",
+    selten: "sjelden · offline", setztEin: "utnevner · formål · gyldig til", routine: "signerer rutinen",
+    fassung: "Analyseversjon", freigabe: "Frigitt kodeversjon", entzogen: "trukket tilbake → dok. ugyldige",
+    gastgeber: "Vertsnode", versiegelt: "forseglet for verten", kannNicht: "kan ikke lese den", oeffnet: "åpner og analyserer",
+    loescht: "Foileren sletter", marke: "signert slettemerke", weg: "kopi slettet", minuten: "som regel innen minutter",
+    cap1: "Hver forespørsel bærer klokkeslett, mottaker og avsenderens signatur. Mottakeren sjekker den med avsenderens offentlige nøkkel; en forespørsel som spilles av en gang til, avvises.",
+    cap2: "Serverlisten nevner hver node med nøkkel, operatør og land, i tillegg til de sperrede. Den trenger 2 av de 3 rotsignaturene, og bare en høyere versjon erstatter den gjeldende.",
+    cap3: "Rotnøklene utnevner arbeidsnøkkelen én gang, for et formål og en periode. Den signerer rutinen; blir den trukket tilbake eller utløper den, slutter dokumentene dens å gjelde umiddelbart.",
+    cap4: "Eventdata er forseglet for vertsnoden. Noder imellom sender den forseglede pakken videre, men kan ikke åpne den.",
+    cap5: "En sletting reiser som signert merke langs de samme veiene som dataene — kopiene forsvinner overalt.",
+  },
 };
 export default t;

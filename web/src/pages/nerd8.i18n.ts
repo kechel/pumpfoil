@@ -43,6 +43,16 @@ export interface N8 {
     heimat: string; weiter: string; empfaenger: string; signiert: string; unveraendert: string; prueft: string;
     schluesselVon: string; links: string; rechts: string; cap: string;
   };
+  /** Grafiken je Abschnitt (07.12.2026, Jan: „mit ein paar weiteren grafiken an je abschnitt"); {x} = Buchstabe */
+  g: {
+    knoten: string; anfrage: string; zeit: string; an: string; signatur: string; privat: string; prueft: string; wiederholt: string;
+    version: string; server: string; schluessel: string; betreiber: string; land: string; gesperrt: string; signaturen: string;
+    alt: string; neu: string; nurHoeher: string;
+    selten: string; setztEin: string; routine: string; fassung: string; freigabe: string; entzogen: string;
+    gastgeber: string; versiegelt: string; kannNicht: string; oeffnet: string;
+    loescht: string; marke: string; weg: string; minuten: string;
+    cap1: string; cap2: string; cap3: string; cap4: string; cap5: string;
+  };
 }
 
 const en: N8 = {
@@ -107,6 +117,21 @@ const en: N8 = {
     schluesselVon: "key of the home node", links: "Who belongs to the network", rechts: "How data travels", cap:
       "Left: the root keys sign the server list, which names every node with its key; for routine documents they appoint a working key. Right: the home node signs every entry, nodes in between pass it on unchanged, the receiver checks the signature with the home node’s key from the server list.",
   },
+  g: {
+    knoten: "Node {x}", anfrage: "Request", zeit: "time ±5 min", an: "to: node B", signatur: "signature of A",
+    privat: "private key stays here", prueft: "checks with A’s public key", wiederholt: "same request again → refused",
+    version: "Version", server: "Server", schluessel: "Key", betreiber: "Operator", land: "Country", gesperrt: "blocked",
+    signaturen: "signatures", alt: "older", neu: "newer", nurHoeher: "only a higher version replaces the current one",
+    selten: "rarely · offline", setztEin: "appoints · purpose · valid until", routine: "signs the routine",
+    fassung: "Analysis version", freigabe: "Released code version", entzogen: "revoked → documents invalid",
+    gastgeber: "Event host", versiegelt: "sealed for the host", kannNicht: "cannot read it", oeffnet: "opens and scores",
+    loescht: "Rider deletes", marke: "signed deletion marker", weg: "copy deleted", minuten: "usually within minutes",
+    cap1: "Every request carries the time, the receiver and the sender’s signature. The receiver checks it with the sender’s public key; a request played back a second time is refused.",
+    cap2: "The server list names every node with its key, operator and country, plus the blocked ones. It needs 2 of the 3 root signatures, and only a higher version replaces the current one.",
+    cap3: "The root keys appoint the working key once, for a purpose and a period. It signs the routine; revoked or expired, its documents stop counting at once.",
+    cap4: "Event data is sealed for the hosting node. Nodes in between pass the sealed packet on, but cannot open it.",
+    cap5: "A deletion travels as a signed marker along the same paths as the data — the copies disappear everywhere.",
+  },
 };
 
 const de: N8 = {
@@ -170,6 +195,21 @@ const de: N8 = {
     empfaenger: "Empfänger", signiert: "signiert den Eintrag", unveraendert: "reicht unverändert weiter", prueft: "prüft die Signatur",
     schluesselVon: "Schlüssel der Heimat", links: "Wer zum Netz gehört", rechts: "Wie Daten reisen", cap:
       "Links: Die Wurzelschlüssel signieren die Serverliste, die jeden Knoten mit seinem Schlüssel nennt; für Routine-Dokumente setzen sie einen Arbeitsschlüssel ein. Rechts: Der Heimatknoten signiert jeden Eintrag, Knoten dazwischen reichen ihn unverändert weiter, der Empfänger prüft die Signatur mit dem Schlüssel der Heimat aus der Serverliste.",
+  },
+  g: {
+    knoten: "Knoten {x}", anfrage: "Anfrage", zeit: "Uhrzeit ±5 min", an: "an: Knoten B", signatur: "Signatur von A",
+    privat: "privater Schlüssel bleibt hier", prueft: "prüft mit dem öffentlichen Schlüssel von A", wiederholt: "dieselbe Anfrage noch einmal → abgelehnt",
+    version: "Version", server: "Server", schluessel: "Schlüssel", betreiber: "Betreiber", land: "Land", gesperrt: "gesperrt",
+    signaturen: "Signaturen", alt: "älter", neu: "neuer", nurHoeher: "nur eine höhere Version ersetzt die aktuelle",
+    selten: "selten · offline", setztEin: "setzt ein · Zweck · gültig bis", routine: "signiert die Routine",
+    fassung: "Fassung der Auswertung", freigabe: "Freigegebener Code-Stand", entzogen: "entzogen → Dokumente ungültig",
+    gastgeber: "Gastgeber des Events", versiegelt: "versiegelt für den Gastgeber", kannNicht: "kann es nicht lesen", oeffnet: "öffnet und wertet",
+    loescht: "Fahrer löscht", marke: "signierte Löschmarke", weg: "Kopie gelöscht", minuten: "meist innerhalb von Minuten",
+    cap1: "Jede Anfrage trägt Uhrzeit, Empfänger und die Signatur des Absenders. Der Empfänger prüft sie mit dessen öffentlichem Schlüssel; dieselbe Anfrage ein zweites Mal wird abgelehnt.",
+    cap2: "Die Serverliste nennt jeden Knoten mit Schlüssel, Betreiber und Land, dazu die gesperrten. Sie braucht 2 der 3 Wurzel-Signaturen, und nur eine höhere Version ersetzt die aktuelle.",
+    cap3: "Die Wurzelschlüssel setzen den Arbeitsschlüssel einmal ein, für einen Zweck und eine Frist. Er signiert die Routine; entzogen oder abgelaufen, gelten seine Dokumente sofort nicht mehr.",
+    cap4: "Event-Daten sind für den Gastgeber versiegelt. Knoten dazwischen reichen das versiegelte Paket weiter, können es aber nicht öffnen.",
+    cap5: "Eine Löschung reist als signierte Marke auf denselben Wegen wie die Daten — die Kopien verschwinden überall.",
   },
 };
 

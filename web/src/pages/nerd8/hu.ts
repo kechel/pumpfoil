@@ -65,5 +65,20 @@ const t: N8 = {
     schluesselVon: "az otthoni csomópont kulcsa", links: "Ki tartozik a hálózathoz", rechts: "Hogyan utaznak az adatok", cap:
       "Balra: a gyökérkulcsok aláírják a szerverlistát, amely minden csomópontot a kulcsával együtt felsorol; a rutindokumentumokhoz munkakulcsot jelölnek ki. Jobbra: az otthoni csomópont minden bejegyzést aláír, a köztes csomópontok változatlanul továbbadják, a címzett pedig az otthoni csomópont szerverlistából vett kulcsával ellenőrzi az aláírást.",
   },
+  g: {
+    knoten: "Csomópont {x}", anfrage: "Kérés", zeit: "idő ±5 perc", an: "→ csomópont B",
+    signatur: "az A aláírása", privat: "a privát kulcs itt marad", prueft: "az A nyilvános kulcsával ellenőrzi", wiederholt: "ugyanaz a kérés újra → elutasítva",
+    version: "Verzió", server: "Szerver", schluessel: "Kulcs", betreiber: "Üzemeltető",
+    land: "Ország", gesperrt: "letiltva", signaturen: "aláírás", alt: "régebbi",
+    neu: "újabb", nurHoeher: "csak magasabb verzió váltja fel az aktuálisat", selten: "ritkán · offline", setztEin: "kijelöl · cél · lejárat",
+    routine: "aláírja a rutint", fassung: "Kiértékelési változat", freigabe: "Jóváhagyott kódváltozat", entzogen: "visszavonva → érvénytelen dokumentumok",
+    gastgeber: "Rendező", versiegelt: "a rendezőnek lepecsételve", kannNicht: "nem tudja olvasni", oeffnet: "kibontja és értékeli",
+    loescht: "A versenyző töröl", marke: "aláírt törlési jelölés", weg: "másolat törölve", minuten: "általában perceken belül",
+    cap1: "Minden kérés magában hordozza az időt, a címzettet és a küldő aláírását. A címzett a küldő nyilvános kulcsával ellenőrzi; a másodszor visszajátszott kérést elutasítja.",
+    cap2: "A szerverlista minden csomópontot felsorol a kulcsával, üzemeltetőjével és országával, valamint a letiltottakat. A 3 gyökéraláírásból 2 kell hozzá, és az aktuálisat csak magasabb verzió válthatja fel.",
+    cap3: "A gyökérkulcsok egyszer jelölik ki a munkakulcsot, egy célra és egy időszakra. Az írja alá a rutint; ha visszavonják vagy lejár, a dokumentumai azonnal érvényüket vesztik.",
+    cap4: "Az esemény adatai a rendező csomópont számára le vannak pecsételve. A köztes csomópontok továbbadják a lepecsételt csomagot, de nem tudják kinyitni.",
+    cap5: "A törlés aláírt jelölésként ugyanazokon az utakon halad, mint az adatok — a másolatok mindenhonnan eltűnnek.",
+  },
 };
 export default t;

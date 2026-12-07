@@ -65,5 +65,20 @@ const t: N8 = {
     schluesselVon: "ključ matičnog čvora", links: "Tko pripada mreži", rechts: "Kako podaci putuju", cap:
       "Lijevo: korijenski ključevi potpisuju popis poslužitelja koji navodi svaki čvor s njegovim ključem; za rutinske dokumente postavljaju radni ključ. Desno: matični čvor potpisuje svaki unos, čvorovi između prosljeđuju ga nepromijenjenog, a primatelj provjerava potpis ključem matičnog čvora s popisa poslužitelja.",
   },
+  g: {
+    knoten: "Čvor {x}", anfrage: "Zahtjev", zeit: "vrijeme ±5 min", an: "za: čvor B",
+    signatur: "potpis A", privat: "privatni ključ ostaje ovdje", prueft: "provjerava javnim ključem A", wiederholt: "isti zahtjev ponovno → odbijen",
+    version: "Verzija", server: "Poslužitelj", schluessel: "Ključ", betreiber: "Operator",
+    land: "Zemlja", gesperrt: "blokiran", signaturen: "potpisi", alt: "starija",
+    neu: "novija", nurHoeher: "trenutačnu zamjenjuje samo viša verzija", selten: "rijetko · offline", setztEin: "postavlja · svrha · vrijedi do",
+    routine: "potpisuje rutinu", fassung: "Verzija analize", freigabe: "Odobrena verzija koda", entzogen: "opozvan → dokumenti nevažeći",
+    gastgeber: "Čvor domaćin", versiegelt: "zapečaćeno za domaćina", kannNicht: "ne može pročitati", oeffnet: "otvara i ocjenjuje",
+    loescht: "Vozač briše", marke: "potpisana oznaka brisanja", weg: "kopija izbrisana", minuten: "obično u roku od minuta",
+    cap1: "Svaki zahtjev nosi vrijeme, primatelja i potpis pošiljatelja. Primatelj ga provjerava javnim ključem pošiljatelja; zahtjev ponovljen drugi put se odbija.",
+    cap2: "Popis poslužitelja navodi svaki čvor s njegovim ključem, operatorom i zemljom, kao i blokirane. Potrebna su mu 2 od 3 korijenska potpisa, a trenutačni popis zamjenjuje samo viša verzija.",
+    cap3: "Korijenski ključevi jednom postavljaju radni ključ, za određenu svrhu i razdoblje. On potpisuje rutinu; ako je opozvan ili istekne, njegovi dokumenti odmah prestaju vrijediti.",
+    cap4: "Podaci natjecanja zapečaćeni su za čvor domaćina. Čvorovi između prosljeđuju zapečaćeni paket dalje, ali ga ne mogu otvoriti.",
+    cap5: "Brisanje putuje kao potpisana oznaka istim putovima kao podaci — kopije posvuda nestaju.",
+  },
 };
 export default t;
