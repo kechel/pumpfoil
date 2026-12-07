@@ -9,6 +9,7 @@ import { useI18n, TFunc } from "../i18n";
 import { LanguageSelect } from "../components/LanguageSelect";
 import { ThemeToggle } from "../components/ThemeToggle";
 import { useKopie } from "../lib/lesendeKopie";
+import { useAuftritt } from "../federation/auftritt";   // Federation: Registrierung abschaltbar
 
 /**
  * Knopf-Fassung je Anbieter — jeweils die OFFIZIELLE (Vorgabe Jan, 12.09.2026: „ich mag lieber
@@ -68,6 +69,7 @@ export default function Login() {
   const [password, setPassword] = useState("");
   const [displayName, setDisplayName] = useState("");
   const [isRegister, setIsRegister] = useState(false);
+  const regAus = !!useAuftritt()?.schalter?.registrierung_aus;   // Federation-Knoten mit „Registrierung aus"
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [forgotMsg, setForgotMsg] = useState<string | null>(null);
@@ -186,7 +188,7 @@ export default function Login() {
             {t("login.forgot")}
           </button>
         )}
-        <button
+        {!regAus && <button
           className={`mt-4 w-full text-center font-semibold ${
             isRegister ? "text-sm text-slate-300 hover:text-slate-200" : "text-brand-400 hover:text-brand-300"
           }`}
@@ -196,7 +198,7 @@ export default function Login() {
           }}
         >
           {isRegister ? t("login.haveAccount") : t("login.newHere")}
-        </button>
+        </button>}
         {/* Auf der lesenden Kopie geht nur E-Mail + Passwort (docs/ERSATZ-SERVER.md): die Anbieter leiten nur auf den
             Hauptserver zurueck. */}
         {kopie && (

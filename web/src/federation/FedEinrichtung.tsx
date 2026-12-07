@@ -39,6 +39,9 @@ const T = {
     testmail: "Testmail an mich",
     leer: "Leeres Feld speichern entfernt den Eintrag. Gilt erst nach dem Neustart (oben).",
     vorlage: "Vorlage der Federation-Abschnitte herunterladen (passend zu den Einstellungen dieses Knotens)",
+    regTitel: "Registrierung",
+    regText: "Keine neuen Konten auf diesem Knoten — weder mit Passwort noch bei der ersten Anmeldung per Google, Apple oder Facebook. Bestehende Konten melden sich weiter an; Gäste anderer Knoten und REST-Fahrer sind davon nicht betroffen.",
+    regAus: "Registrierung aus",
     gastTitel: "Gast-Anmeldung über die Heimat",
     gastText: "Wie „Mit Google anmelden“, nur zwischen Pumpfoil-Knoten: ein Fahrer nutzt einen anderen Knoten mit einem Gast-Konto, ohne dort ein Passwort anzulegen. Vorgabe aus; je Partner abweichend einstellbar (Partner › Liste). Bestehende Gast-Konten bleiben, abgeschaltet gibt es nur keine neue Anmeldung.",
     reinTitel: "Fahrer anderer Knoten dürfen sich hier anmelden",
@@ -80,6 +83,9 @@ const T = {
     testmail: "Send test email to me",
     leer: "Saving an empty field removes the entry. Only applies after the restart (above).",
     vorlage: "Download template for the federation sections (matching this node's settings)",
+    regTitel: "Registration",
+    regText: "No new accounts on this node — neither with a password nor on the first sign-in via Google, Apple or Facebook. Existing accounts can still sign in; guests from other nodes and REST riders are not affected.",
+    regAus: "Registration off",
     gastTitel: "Guest login via the home server",
     gastText: "Like “Sign in with Google”, only between Pumpfoil nodes: a rider uses another node with a guest account without creating a password there. Off by default; can be set differently per partner (Partners › List). Existing guest accounts remain; when switched off there are just no new logins.",
     reinTitel: "Riders from other nodes may log in here",
@@ -219,6 +225,27 @@ export function Weiterleitung() {
   );
 }
 
+
+// Registrierung abschaltbar (07.12.2026, auftritt.registrierung_offen): Schalter im Auftritt (`schalter.registrierung_aus`).
+function Registrierung() {
+  const t = useFedDe() ? T.de : T.en;
+  const [s, setS] = useState<Record<string, boolean> | null>(null);
+  useEffect(() => { fedGet<{ schalter: Record<string, boolean> }>("/api/inst/auftritt").then((a) => setS(a.schalter)).catch(() => {}); }, []);
+  if (!s) return null;
+  const setzen = (aus: boolean) =>
+    fedPost<{ wert: Record<string, boolean> }>("/api/inst/einstellung/schalter", { wert: { ...s, registrierung_aus: aus } }, "PUT")
+      .then((r) => setS(r.wert)).catch(() => {});
+  return (
+    <Card className="p-4">
+      <h3 className="font-semibold">{t.regTitel}</h3>
+      <label className="mt-2 flex items-start gap-2 rounded-lg border border-slate-700 p-3 text-sm">
+        <input type="checkbox" className="mt-1" checked={!!s.registrierung_aus} onChange={(e) => setzen(e.target.checked)} />
+        <span><b>{t.regAus}</b> — {t.regText}</span>
+      </label>
+    </Card>
+  );
+}
+
 export default function FedEinrichtung() {
   const t = useFedDe() ? T.de : T.en;
   const [d, setD] = useState<Stand | null>(null);
@@ -246,6 +273,7 @@ export default function FedEinrichtung() {
           {neustart && <span className="text-slate-400">{neustart}</span>}
         </div>
       </Card>
+      <Registrierung />
       {/* Gast-Anmeldung steht seit 03.12.2026 unter Netz › Zugang. */}
       {/* Verteiler stillgelegt (Jan 20.11.2026): <Weiterleitung /> — Code bleibt, siehe weiterleitung.py */}
       <div className="grid gap-3 md:grid-cols-2">

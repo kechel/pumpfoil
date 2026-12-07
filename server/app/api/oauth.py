@@ -430,6 +430,9 @@ def _login_or_create(db: Session, provider: str, subject: str, email: str | None
             # E-Mail vergeben, aber unbestaetigt -> eigenes Konto mit Ersatzadresse (eindeutige Spalte).
             email = None
         if user is None:  # neues Konto
+            from ..federation.auftritt import registrierung_offen   # Federation: neue Konten abgeschaltet?
+            if not registrierung_offen(db):
+                raise HTTPException(status.HTTP_403_FORBIDDEN, "Registration is closed on this server")
             login_email = (email or f"{provider}_{subject}@oauth.local").lower()
             # Echten (Vor-)Namen übernehmen; bei Kollision automatisch durchnummerieren
             # (Jan -> Jan2). Apple/Google liefern oft keinen Namen -> Fallback "FoilerN".

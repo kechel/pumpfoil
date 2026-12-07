@@ -111,7 +111,22 @@ def _betreiber_pruefen(d: dict) -> dict:
 
 def _schalter_pruefen(d: dict) -> dict:
     return {"nerd_eingebaut": bool(d.get("nerd_eingebaut", True)), "start_eigen": bool(d.get("start_eigen", False)),
-            "landing_eingebaut_zeigen": bool(d.get("landing_eingebaut_zeigen", True))}
+            "landing_eingebaut_zeigen": bool(d.get("landing_eingebaut_zeigen", True)),
+            # 07.12.2026 (Jan: „wo stelle ich ab, dass man sich als user registrieren kann?" — node5 nur zum Lesen):
+            # keine neuen Konten (Registrierung mit Passwort und erste Anmeldung per Google/Apple/Facebook), Webseite und
+            # Anmeldung bestehender Konten bleiben. Gaeste anderer Knoten und REST-Fahrer des Betreibers sind keine
+            # Registrierung und bleiben moeglich.
+            "registrierung_aus": bool(d.get("registrierung_aus", False))}
+
+
+def registrierung_offen(db: Session) -> bool:
+    """Duerfen sich hier neue Konten anlegen? Ohne Federation immer (pumpfoil.org); kopflos nie; sonst Schalter."""
+    from . import konfig
+    if not konfig.aktiv():
+        return True
+    if konfig.kopflos():
+        return False
+    return not _schalter_pruefen(_lesen(db, "schalter", {}) or {})["registrierung_aus"]
 
 
 # ------------------------------------------------------------------ Oeffentlich

@@ -10,7 +10,7 @@ export type Design = {
 export type InstSeiteKurz = { slug: string; art: string; pos: number; titel: Record<string, string> };
 export type Auftritt = {
   eigen: true; name: string; design: Design; betreiber_gesetzt: boolean; seiten: InstSeiteKurz[];
-  schalter: { nerd_eingebaut: boolean; start_eigen: boolean; landing_eingebaut_zeigen: boolean };
+  schalter: { nerd_eingebaut: boolean; start_eigen: boolean; landing_eingebaut_zeigen: boolean; registrierung_aus?: boolean };
   /** 02.12.2026: true = eingebautes Impressum (ohne Federation bzw. pumpfoil.org mit FED_IMPRESSUM_EINGEBAUT=1) */
   impressum_eingebaut?: boolean;
 };

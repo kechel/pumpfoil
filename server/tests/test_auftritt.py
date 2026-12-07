@@ -58,3 +58,34 @@ def test_dateien_nur_erlaubte_typen(client):
     assert client.post("/api/inst/datei/logo_dunkel", headers=ha, files={"file": ("l.svg", b"<svg/>", "image/svg+xml")}).status_code == 400
     assert client.post("/api/inst/datei/logo_dunkel", headers=ha, files={"file": ("l.png", b"GIF89a", "image/png")}).status_code == 400
     assert client.post("/api/inst/datei/unbekannt", headers=ha, files={"file": ("l.png", png, "image/png")}).status_code == 404
+
+
+def test_registrierung_aus_nur_auf_knoten(client, monkeypatch):
+    """07.12.2026: Schalter „Registrierung aus" — auf einem Federation-Knoten keine neuen Konten (Passwort und erste
+    Anmeldung per Anbieter), bestehende Konten melden sich weiter an; ohne Federation (pumpfoil.org) wirkungslos."""
+    import pytest
+    from fastapi import HTTPException
+    from app.api.oauth import _login_or_create
+    from app.db import SessionLocal
+    ha = _konto(client, "inst-admin-reg@t.de", admin=True)
+    _konto(client, "inst-reg-alt@t.de")
+    try:
+        assert client.put("/api/inst/einstellung/schalter", headers=ha,
+                          json={"wert": {"registrierung_aus": True}}).json()["wert"]["registrierung_aus"] is True
+        # ohne Federation: Schalter wirkt nicht
+        assert client.post("/api/auth/register", json={"email": "inst-reg-1@t.de", "password": "supersecret"}).status_code == 200
+        monkeypatch.setenv("FED_INSTANZ", "knoten.example")
+        r = client.post("/api/auth/register", json={"email": "inst-reg-2@t.de", "password": "supersecret"})
+        assert r.status_code == 403
+        assert client.post("/api/auth/login", json={"email": "inst-reg-alt@t.de", "password": "supersecret"}).status_code == 200
+        db = SessionLocal()
+        try:
+            with pytest.raises(HTTPException) as e:
+                _login_or_create(db, "google", "sub-neu-reg", "inst-reg-3@t.de", "Neu", email_bestaetigt=True)
+            assert e.value.status_code == 403
+        finally:
+            db.close()
+        assert client.get("/api/inst/auftritt").json()["schalter"]["registrierung_aus"] is True
+    finally:
+        monkeypatch.delenv("FED_INSTANZ", raising=False)
+        client.put("/api/inst/einstellung/schalter", headers=ha, json={"wert": {}})

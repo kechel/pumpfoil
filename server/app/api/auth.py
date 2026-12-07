@@ -208,6 +208,9 @@ def register(
     body: RegisterIn, db: Session = Depends(get_db),
     _rl: None = Depends(rate_limit(5, 3600, "register")),
 ) -> TokenOut:
+    from ..federation.auftritt import registrierung_offen   # Federation: Betreiber kann neue Konten abschalten
+    if not registrierung_offen(db):
+        raise HTTPException(status.HTTP_403_FORBIDDEN, "Registration is closed on this server")
     existing = db.query(models.User).filter_by(email=body.email.lower()).first()
     if existing:
         # „Schon vergeben" verraet, dass es ein Konto gibt (S-017). Die Meldung bleibt (Jan, 29.10.2026:
