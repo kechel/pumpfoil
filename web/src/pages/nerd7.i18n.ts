@@ -20,6 +20,8 @@ export interface N7 {
   consent: { h: string; p: string; li: string[] };
   next: { h: string; p: string };
   /** Alternativtexte der Kacheln (die Kacheln selbst sind englisch) */
+  /** Schaubild Betreiber/Plattform/REST/Knoten; {x} = Buchstabe */
+  bild: { betreiber: string; weitere: string; app: string; rest: string; knoten: string; direkt: string; netz: string; cap: string };
   alt: { dream: string; email: string; anyApp: string; nothingChanges: string; oneTick: string; gdpr: string };
 }
 
@@ -80,6 +82,11 @@ const en: N7 = {
   next: {
     h: "What comes next",
     p: "In the next parts: how the servers trust each other (signatures, server list, root keys), how data is passed on through nodes that are not direct partners, and how a standby server steps in when a node fails.",
+  },
+  bild: {
+    betreiber: "Operator {x}", weitere: "more operators", app: "App {x}", rest: "REST API", knoten: "Node {x}",
+    direkt: "Web · apps · watches", netz: "signed · only with consent",
+    cap: "Each operator runs its own node. Apps connect via the REST API, the node does the analysis and talks to the network. pumpfoil.org has no separate app in between: web, apps and watches talk to the node directly.",
   },
   alt: {
     dream: "Our dream: all platforms, one leaderboard. Pump foiling goes decentralized.",
@@ -148,6 +155,11 @@ const de: N7 = {
   next: {
     h: "Wie es weitergeht",
     p: "In den nächsten Teilen: wie die Server einander vertrauen (Signaturen, Serverliste, Wurzelschlüssel), wie Daten über Knoten weitergereicht werden, die keine direkten Partner sind, und wie ein Ersatzserver einspringt, wenn ein Knoten ausfällt.",
+  },
+  bild: {
+    betreiber: "Betreiber {x}", weitere: "weitere Betreiber", app: "App {x}", rest: "REST-API", knoten: "Knoten {x}",
+    direkt: "Web · Apps · Uhren", netz: "signiert · nur mit Zustimmung",
+    cap: "Jeder Betreiber betreibt seinen eigenen Knoten. Apps binden sich per REST-API an, der Knoten wertet aus und spricht mit dem Netz. Bei pumpfoil.org gibt es keine App dazwischen: Web, Apps und Uhren sprechen direkt mit dem Knoten.",
   },
   alt: {
     dream: "Unser Traum: alle Plattformen, eine Bestenliste. Pumpfoilen wird dezentral.",

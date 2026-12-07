@@ -3,6 +3,7 @@ import { FoilIcon } from "../components/Icons";
 import { NerdNav } from "../components/NerdNav";
 import { useI18n } from "../i18n";
 import { NERD7 } from "./nerd7.i18n";
+import { Netzbild } from "./Nerd7Netzbild";
 import { useSprachSeite, ohneMarkup } from "../lib/seo";
 
 // Nerd-Analysen — Teil 7: die Federation, Grundlagen (Entwurf 07.12.2026). Erst Deutsch + Englisch, Rueckfall Englisch.
@@ -80,6 +81,10 @@ export default function NerdAnalysen7() {
       <Pr>{c.rest.p}</Pr>
       <List items={c.rest.li} nummeriert />
       <Pr>{c.rest.p2}</Pr>
+      <figure className="my-5 overflow-hidden rounded-xl border border-slate-800 bg-white">
+        <Netzbild b={c.bild} />
+        <figcaption className="border-t border-slate-800 bg-slate-950 px-3 py-2 text-xs text-slate-400">{c.bild.cap}</figcaption>
+      </figure>
       <Kachel src="/nerd7/any-app.webp" alt={c.alt.anyApp} />
 
       <H>{c.consent.h}</H>
