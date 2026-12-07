@@ -199,7 +199,7 @@ export default function App({ children }: { children?: React.ReactNode } = {}) {
   const [infoGemerkt, setInfoGemerkt] = useState<boolean | null>(() => {
     try { const v = localStorage.getItem("nav.info.offen"); return v === null ? null : v === "1"; } catch { return null; }
   });
-  const aufArtikel = /^\/(nerd-analysen|open-discussions|systemarchitektur)/.test(ort.pathname);
+  const aufArtikel = /^\/([a-z]{2,3}(-[A-Za-z]{2})?\/)?(nerd-analysen|open-discussions|systemarchitektur|why-pumpfoil)/.test(ort.pathname);
   // Nie selbst umgeschaltet: zu, ausser auf einer Artikelseite. Danach gilt die eigene Wahl.
   const infoOffen = infoGemerkt ?? aufArtikel;
   const infoUmschalten = () => {
@@ -425,7 +425,8 @@ export default function App({ children }: { children?: React.ReactNode } = {}) {
         {inst?.schalter.nerd_eingebaut !== false && (<>
         {/* Artikel als eine aufklappbare Gruppe „Info" (Jan, 07.12.2026: „die ganzen artikel einklappen und unter einem
             gemeinsamen punkt … ausklappbar machen" — „vielleicht einfach 'Info' nennen"). Vorgabe zu (auf einer Artikelseite
-            offen, damit der aktuelle Eintrag sichtbar ist); wer einmal umschaltet, behaelt seine Wahl je Geraet. */}
+            offen, damit der aktuelle Eintrag sichtbar ist); wer einmal umschaltet, behaelt seine Wahl je Geraet. Seit dem
+            Abend gehoeren auch die Social-Kanaele und „Warum pumpfoil.org?" dazu (Jan: „mach die auch mal mit unter info"). */}
         <button type="button" onClick={() => infoUmschalten()} aria-expanded={infoOffen}
           className="mt-2 flex items-center gap-1.5 px-3 text-left text-xs text-slate-400 hover:text-slate-300">
           <ChevronIcon className={`h-4 w-4 transition-transform ${infoOffen ? "rotate-90" : ""}`} /> {t("nav.info")}
@@ -528,7 +529,6 @@ export default function App({ children }: { children?: React.ReactNode } = {}) {
           className={({ isActive }) => `mt-2 flex items-center gap-1.5 px-3 text-xs ${isActive ? "font-semibold text-brand-400" : "text-slate-400 hover:text-slate-300"}`}>
           <ServerIcon className="h-4 w-4" /> {t("nav.arch")}
         </NavLink>
-        </div>)}
         {/* Social-Kanäle (Icons wie auf der öffentlichen Startseite) */}
         <a href="https://www.youtube.com/@pumpfoil-org/shorts" target="_blank" rel="noopener noreferrer"
           className="mt-2 flex items-center gap-1.5 px-3 text-xs text-slate-400 hover:text-slate-300">
@@ -575,6 +575,7 @@ export default function App({ children }: { children?: React.ReactNode } = {}) {
         <Link to={warumPfad(lang)} className="mt-1 px-3 text-xs text-slate-400 hover:text-slate-300">
           {t("nav.why")}
         </Link>
+        </div>)}
         </>)}
         <Link to="/impressum" className="mt-1 px-3 text-xs text-slate-400 hover:text-slate-300">
           {t("nav.imprint")}
