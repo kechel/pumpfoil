@@ -1,0 +1,13 @@
+# pumpfoil.org: Federation-Abgleich (wie deploy/federation/foil-fed-abgleich.service auf den Knoten, 07.12.2026)
+[Unit]
+Description=Pumpfoil Federation: Abgleich mit den Partnern (pumpfoil.org)
+After=foil-server.service
+
+[Service]
+Type=oneshot
+User=jan
+Nice=5
+WorkingDirectory=/home/jan/garmin-connect-iq/server
+EnvironmentFile=/home/jan/garmin-connect-iq/server/.env
+Environment=PYTHONPATH=/home/jan/garmin-connect-iq/server
+ExecStart=/home/jan/garmin-connect-iq/server/.venv/bin/python /home/jan/garmin-connect-iq/scripts/federation/fed.py abgleich
