@@ -1026,6 +1026,17 @@ IN_REVIEW: list[dict] = [
          "On round Wear OS watches, the foil and sport menu now fits the screen: entries shrink towards the edge.",
      ]},
     # Garmin 1.0.106 am 02.12. eingereicht und FREIGEGEBEN (s. _APP_META["garmin"]); Punkt + Ereignis im Changelog mit garmin 1.0.106.
+    {"name": "iPhone + Apple Watch", "version": "1.1.71",
+     # Build 83, am 07.12.2026 eingereicht (Jans Meldung, Stand bd531a4af): Federation fuer Fahrer, Saison-Rangliste,
+     # leeres Performance-Board, Saison-Kachel umschaltbar + Reiter „Punkte".
+     "eingereicht": "2026-12-07",
+     "items": [
+         "Settings › Federation: decide whether your sessions count in shared leaderboards with other pump foiling platforms, choose what is shared, and see where your data is.",
+         "The Performance board shows the join question first if you have not said yes to the shared leaderboards.",
+         "Season ranking next to the daily ranking, with an average per day and a point split per category.",
+         "Your friends now appear in the top 10 of the leaderboards, and the speed comparison takes any number of sessions.",
+         "Without ranked days yet, the Performance board already shows all tiles and charts, with 0 or a dash instead of a single sentence.",
+     ]},
     {"name": "iPhone + Apple Watch", "version": "1.1.70",
      # Build 81, am 02.12.2026 08:12 eingereicht (Jans Meldung, ASC „Warten auf Pruefung", Uebermittlung e532955f).
      "eingereicht": "2026-12-02",
@@ -1314,16 +1325,7 @@ NAECHSTES: list[dict] = [
      "items": [
          "The touch lock screen now says to hold the screen for 2 seconds to unlock, because some watches use a long button press for their own voice assistant.",
      ]},
-    # 07.12.2026: iPhone + Apple Watch 1.1.71 (83; Build 82 war schon hochgeladen) gebumpt — Federation fuer Fahrer (8beb37022) und der Web-Stand vom
-    # 05.12. (Saison-Rangliste, Freunde in den Top 10, Tempo-Vergleiche; 01254ca28).
-    {"name": "iPhone + Apple Watch", "version": "1.1.71",
-     "items": [
-         "Settings › Federation: decide whether your sessions count in shared leaderboards with other pump foiling platforms, choose what is shared, and see where your data is.",
-         "The Performance board shows the join question first if you have not said yes to the shared leaderboards.",
-         "Season ranking next to the daily ranking, with an average per day and a point split per category.",
-         "Your friends now appear in the top 10 of the leaderboards, and the speed comparison takes any number of sessions.",
-         "Without ranked days yet, the Performance board already shows all tiles and charts, with 0 or a dash instead of a single sentence.",
-     ]},
+    # iPhone + Apple Watch 1.1.71 (Build 83) am 07.12. eingereicht -> IN_REVIEW.
     # LEER heisst: alles Gebaute liegt in einem Store-Review (s. IN_REVIEW). Die Seite blendet
     # den Abschnitt dann aus. Was danach kommt, steht als unverbindliche Liste in IDEEN.
 
