@@ -1012,12 +1012,12 @@
       "merkmale": {
         "erkennung": {
           "status": "teilweise",
-          "en": "Rides are movement on the GPS track: from 3 km/h, ending after 15 seconds below 2 km/h, without the pumpfoil model; lift rides count too for now.",
-          "seit": "2026-12-01",
+          "en": "Rides are movement on the GPS track without lift rides: lifts are recognised by their straight, even path, stops on the lift and the climb (altitude from the file or, without one, from a terrain model).",
+          "seit": "2026-12-07",
           "wo": [
             "server"
           ],
-          "notiz": "analysis/paddellauf.py mitbenutzt (Gruppe schnee); nach Jans Skiurlaub an echten Daten ansehen (Lift von Abfahrt trennen?)."
+          "notiz": "analysis/paddellauf.py-Schwellen; Bausteine detect_v2_002 (Despike, Lift-Geometrie), 003 (Lift per Hoehe, Halt im Lift), 004 (07.12.2026: Hoehe aus Gelaendemodell Copernicus DEM GLO-30 fuer Aufnahmen ohne Hoehe, app/gelaende.py). Handy-Aufnahmen trennen Lifte damit wie die Garmin-Datei derselben Fahrt."
         },
         "tempo": {
           "status": "live",
@@ -1052,13 +1052,13 @@
         },
         "kennzahlen": {
           "status": "live",
-          "en": "Total distance, time, moving time and speed first; no on-foil numbers. Turns from the GPS track per run and session: left/right, hardest carve in g, average radius and turns per minute.",
-          "seit": "2026-12-02",
+          "en": "Distance on skis/board (runs without lifts), vertical metres downhill and time first, then the total distance including lifts; turns from the GPS track per run and session: left/right, load, radius and turns per minute. Altitude comes from the recording or, without one, from the Copernicus DEM GLO-30 terrain model.",
+          "seit": "2026-12-07",
           "wo": [
             "server",
             "web"
           ],
-          "notiz": "analysis/schwung.py (schwung-1, Jans OK 02.12.2026): Peilungsaenderung mit Hysterese, Radius aus dem Kreis durch die Sehnen, g = v^2/r (waagrecht). segments_json sw_*, metrics_json.schwuenge. Konstanten nur synthetisch geprueft — an Jans Urlaubsdaten gegenpruefen. Apps (Android/iOS) zeigen es noch nicht."
+          "notiz": "analysis/schwung.py (schwung-1, Jans OK 02.12.2026): Peilungsaenderung mit Hysterese, Radius aus dem Kreis durch die Sehnen, g = v^2/r (waagrecht). segments_json sw_*, metrics_json.schwuenge. Konstanten nur synthetisch geprueft — an Jans Urlaubsdaten gegenpruefen. Apps (Android/iOS) zeigen es noch nicht. 07.12.2026: Anzeige Web — Strecke auf Ski/Board (foiling_distance_m) + Hoehenmeter bergab + Dauer vorn, Gesamtstrecke mit Lift danach; Hoehe aus dem Gelaendemodell (schwung_004, metrics.hoehe.quelle gelaende, sonst metrics.hoehe_fehlt). Apps: Reihenfolge/Benennung und Quellenhinweis noch offen."
         },
         "pumps": {
           "status": "nein",
@@ -1851,6 +1851,19 @@
     }
   ],
   "verlauf": [
+    {
+      "datum": "2026-12-07",
+      "sport": [
+        "ski_alpin",
+        "snowboard_alpin"
+      ],
+      "merkmal": "kennzahlen",
+      "was": "Strecke auf Ski/Board (ohne Lifte), Hoehenmeter bergab und Dauer zuerst, Gesamtstrecke mit Lift danach (Web). Aufnahmen ohne eigene Hoehe (Handy, Uhr-Apps) bekommen sie aus dem Gelaendemodell Copernicus DEM GLO-30: Hoehenmeter und Lift-Erkennung per Steigung (Bausteine detect_v2_004, schwung_004, app/gelaende.py).",
+      "wo": [
+        "server",
+        "web"
+      ]
+    },
     {
       "datum": "2026-12-02",
       "sport": [

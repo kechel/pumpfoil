@@ -378,7 +378,11 @@ export interface Metrics {
   /** Ski/Snowboard (05.12.2026): Hoehenmeter aus der Datei-Hoehe — ab = Summe der Abfahrten, auf = ganze Aufnahme (Lift),
    *  max/min hoechster/tiefster Punkt in m. Fehlt, wenn die Aufnahme keine Hoehe hat. Je Lauf `segments[].sw_hm_ab`,
    *  `sw_gefaelle_pct`, `sw_hoehe_oben`, `sw_hoehe_unten`. */
-  hoehe?: { ab: number | null; ab_gesamt: number; auf: number; max: number; min: number; quelle: string };
+  hoehe?: { ab: number | null; ab_gesamt: number; auf: number; max: number; min: number; quelle: string; modell?: string };
+  /** Seit 07.12.2026 (Baustein schwung_004): quelle "datei" (Barometer der FIT-Datei) oder "gelaende" (Geländemodell
+   *  Copernicus DEM GLO-30, modell "copernicus-glo30"). Fehlt die Höhe ganz, sagt `hoehe_fehlt` warum
+   *  (grund: nicht_freigegeben | nicht_geladen | pruefsumme | format | luecke | keine_spur; kacheln = 1°-Kacheln). */
+  hoehe_fehlt?: { grund: string; kacheln?: string[]; modell?: string };
   max_hr?: number | null;
   avg_speed_mps?: number | null;
   max_speed_5s_mps?: number | null;

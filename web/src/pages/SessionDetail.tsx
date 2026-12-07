@@ -2481,7 +2481,25 @@ export default function SessionDetail() {
             zwischen den Laeufen gehoert zur Fahrt): Gesamtstrecke und Dauer der ganzen Fahrt ZUERST, die
             On-Foil-Zahlen folgen als zweite Angabe. Dauer = aktive Zeit im Zuschnitt (duration_ms,
             nie ended_at - started_at, s. api.ts). */}
-        {hauptGesamt && (
+        {/* Ski/Snowboard alpin (Jan, 07.12.2026): zuerst die Strecke auf Ski/Board (Summe der Abfahrten OHNE Lifte =
+            foiling_distance_m), Hoehenmeter bergab und Dauer, danach die Gesamtstrecke MIT Lift. */}
+        {istSchnee && (
+          <>
+            <Stat label={t(session.sport_class === "ski_alpin" ? "sd.snowDistSki" : "sd.snowDistBoard")}
+              value={a?.foiling_distance_m == null ? "–" : a.foiling_distance_m < 1000 ? String(Math.round(a.foiling_distance_m)) : (a.foiling_distance_m / 1000).toFixed(2)}
+              sub={a?.foiling_distance_m != null && a.foiling_distance_m < 1000 ? "m" : "km"} />
+            {m?.hoehe?.ab != null && <Stat label={t("sd.elevDownhill")} value={String(m.hoehe.ab)} sub="m" />}
+            <Stat label={t("sd.duration")}
+              value={session.duration_ms != null
+                ? fmtMMSS(((session.trim_end_ms ?? session.duration_ms) - (session.trim_start_ms ?? 0)) / 1000)
+                : "–"}
+              sub="min:s" />
+            <Stat label={t("sd.totalDistanceLift")}
+              value={a?.total_distance_m == null ? "–" : a.total_distance_m < 1000 ? String(Math.round(a.total_distance_m)) : (a.total_distance_m / 1000).toFixed(2)}
+              sub={a?.total_distance_m != null && a.total_distance_m < 1000 ? "m" : "km"} />
+          </>
+        )}
+        {hauptGesamt && !istSchnee && (
           <>
             <Stat label={t("sd.totalDistance")}
               value={a?.total_distance_m == null ? "–" : a.total_distance_m < 1000 ? String(Math.round(a.total_distance_m)) : (a.total_distance_m / 1000).toFixed(2)}
@@ -2542,9 +2560,8 @@ export default function SessionDetail() {
           <Stat label={t("sd.descents")} value={String(m?.abfahrten ?? segs.length)} />
           {(m?.lifte?.length ?? 0) > 0 && <Stat label={t("sd.lift")} value={String(m!.lifte!.length)}
             sub={`${fmtMMSS(m!.lifte!.reduce((sum, l) => sum + (l.dauer_s ?? 0), 0))} min:s`} />}
-          {/* Hoehenmeter (05.12.2026): nur wenn die Aufnahme eine Hoehe hat (Datei); bergab = Summe der Abfahrten. */}
-          {m?.hoehe?.ab != null && <Stat label={t("sd.elevGain")} value={String(m.hoehe.ab)} sub={`m ${t("sd.elevDown")}`} />}
-          {m?.hoehe && <Stat label={t("sd.elevRange")} value={`${m.hoehe.max} / ${m.hoehe.min}`} sub="m" />}
+          {/* Hoehenmeter bergab stehen seit 07.12.2026 vorn (s. o.); hier nur hoechster/tiefster Punkt. */}
+          {m?.hoehe?.max != null && <Stat label={t("sd.elevRange")} value={`${m.hoehe.max} / ${m.hoehe.min}`} sub="m" />}
         </> : <RunsStartsStat runs={segs.length > 0 ? segs.length : ((a as { num_runs?: number } | null | undefined)?.num_runs ?? 0)} attempts={istPumpfoil ? (a?.start_attempts ?? null) : null} />}
         <Stat label={t("sd.avgSpeed")} value={kmh(m?.avg_speed_mps)} sub="km/h" />
         {/* Theoretische Leistung rechnet die Pump-Physik (Kadenz, Tempo) — nur, wo gepumpt wird. */}
@@ -2608,6 +2625,13 @@ export default function SessionDetail() {
         {/* „Rate this analysis" (22.10.2026): nur der Besitzer, Antworten nur fuer ihn + Admin */}
         {owned && !isPublic && <SessionBewertungKachel sessionId={session.id} />}
       </div>
+      {/* Ski/Snowboard (07.12.2026): woher die Hoehe kommt — Aufnahmen ohne eigene Hoehe (Handy, Uhr-Apps) bekommen sie aus
+          dem Gelaendemodell (server app/gelaende.py, Quellenangabe der Lizenz); ohne freigegebene Kachel keine Hoehenmeter. */}
+      {istSchnee && (m?.hoehe?.quelle === "gelaende" || (!m?.hoehe && m?.hoehe_fehlt && m.hoehe_fehlt.grund !== "keine_spur")) && (
+        <p className="mt-2 text-xs text-slate-400">
+          {m?.hoehe?.quelle === "gelaende" ? t("sd.elevSourceDem") : t("sd.elevMissing")}
+        </p>
+      )}
 
       {/* Wind am Spot (Wind-Sportarten + Pumpfoil): Modellwerte, ausdruecklich keine Messung am Wasser. Der Pfeil
           zeigt, WOHIN der Wind weht (Richtung + 180), die Gradzahl, woher er kommt (Konvention). */}

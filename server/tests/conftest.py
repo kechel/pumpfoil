@@ -61,6 +61,9 @@ os.environ["WEB_DIST"] = f"{_tmp}/nonexistent-dist"
 # Ein leeres Verzeichnis macht beide Seiten gleich: wer eine Build-Datei braucht, bringt sie im
 # Test selbst mit (dort per monkeypatch) und merkt es sofort, nicht erst in der CI.
 os.environ["APP_BUILDS_DIR"] = f"{_tmp}/nonexistent-builds"
+# Gelaendemodell (app/gelaende.py, 07.12.2026): nie aus dem Netz laden, nie die echten Kacheln — Tests bringen ihre Kachel mit.
+os.environ["GELAENDE_LADEN"] = "0"
+os.environ["GELAENDE_DIR"] = f"{_tmp}/gelaende"
 
 
 @pytest.fixture(scope="session")

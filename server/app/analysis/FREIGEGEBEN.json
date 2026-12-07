@@ -81,9 +81,11 @@
  "bausteine": {
   "analysis/bausteine/detect_v2_002.py": "2d5f397de4d0b464",
   "analysis/bausteine/detect_v2_003.py": "b8fe09154ce28090",
+  "analysis/bausteine/detect_v2_004.py": "a156c5c36ea745d4",
   "analysis/bausteine/pumpgleit_002.py": "edc065c3fd42747d",
   "analysis/bausteine/schwung_002.py": "8b89f48fb6c57b5f",
-  "analysis/bausteine/schwung_003.py": "e731747156096109"
+  "analysis/bausteine/schwung_003.py": "e731747156096109",
+  "analysis/bausteine/schwung_004.py": "671f4460a7adaaff"
  },
  "protokoll": [
   {
@@ -233,6 +235,15 @@
    ],
    "grund": "Nur Anzeige: SUP-Foil zeigt Gesamtstrecke und Dauer der ganzen Fahrt zuerst (Anzeige-Profil hauptzahl in sportarten.json). Die Auswertung liest das Profil nicht, Ergebnisse unveraendert.",
    "grund_en": "Display only: SUP foil shows total distance and duration of the whole session first (display profile hauptzahl in sportarten.json). The analysis does not read the profile; results unchanged."
+  },
+  {
+   "am": "2026-12-07T14:46:00Z",
+   "neu": [
+    "analysis/bausteine/detect_v2_004.py",
+    "analysis/bausteine/schwung_004.py"
+   ],
+   "rueckwirkend_alle": [],
+   "grund": null
   }
  ]
 }
