@@ -8,7 +8,7 @@ import { useFedTexte } from "./transparenz";
 import { linkUrl } from "./Markdown";
 
 // Fahrer-Texte: einstellungen.* im Federation-Woerterbuch (i18n/<sprache>.ts), alle App-Sprachen (06.12.2026)
-import { NetzweitWahl, useNetzStand } from "./NetzweitWahl";
+import { NetzweitErstwahl, useNetzStand } from "./NetzweitWahl";
 import { NetzweitKonto } from "./FedNetzweitBeenden";
 import { Dialog } from "./FedPartnerBearbeiten";
 import FedMesh from "./FedMesh";
@@ -48,7 +48,7 @@ function NetzweitSchalter() {
   // Einmal entschieden (Ja oder Nein): zusammengeklappt — Stand, „Bearbeiten" (Popup) und „Beenden" mit den Folgen
   // (Jan 01.12.2026: „so zusamengeklappt koennen wir das von account doch wieder auf die settings / federation seite verschieben")
   return <div className="mb-4 rounded-lg border border-slate-700 p-3">
-    {s.fed_global === null ? <NetzweitWahl stand={s} onGeaendert={laden} /> : <NetzweitKonto oben />}</div>;
+    {s.fed_global === null ? <NetzweitErstwahl stand={s} onGeaendert={laden} /> : <NetzweitKonto oben />}</div>;
 }
 
 type P = { instanz: string; basis_url: string; stufe: number; stufe_max: number };

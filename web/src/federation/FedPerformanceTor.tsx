@@ -7,7 +7,7 @@
 import type { ReactNode } from "react";
 import { Card, Spinner } from "../components/ui";
 import { useFedAktiv } from "./fed";
-import { NetzweitKurz, NetzweitWahl, useNetzStand } from "./NetzweitWahl";
+import { NetzweitErstwahl, NetzweitKurz, useNetzStand } from "./NetzweitWahl";
 import { useFt } from "./i18n";
 
 function Tor({ children }: { children: ReactNode }) {
@@ -23,7 +23,7 @@ function Tor({ children }: { children: ReactNode }) {
       <p className="mb-3 mt-1 text-sm text-slate-400">{ft("perfTor.thePerformanceBoardComparesYour")}</p>
       {/* Jan 02.12.2026: erklaeren, warum es nur mit Ja geht — Punkte gibt es nur netzweit */}
       <p className="mb-3 text-sm text-slate-400">{ft("perfTor.whyOnlyWithConsentDaily")}</p>
-      {s.fed_global === null ? <NetzweitWahl stand={s} onGeaendert={laden} /> : <NetzweitKurz stand={s} />}
+      {s.fed_global === null ? <NetzweitErstwahl stand={s} onGeaendert={laden} /> : <NetzweitKurz stand={s} />}
     </Card>
   );
 }

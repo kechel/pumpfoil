@@ -298,12 +298,13 @@ class NetzEntwurf(val ja: Boolean, val umfang: Int, val setJa: (Boolean) -> Unit
                   val felder: NetzFelder, val setFelder: (NetzFelder) -> Unit)
 
 /**
- * Haken „Ja, ich nehme an den weltweiten Ranglisten teil", darunter Stufe 1/2 und die Felder. Ohne `entwurf` (Einstellungen
- * vor der ersten Entscheidung, Performance-Tor) wirkt jede Aenderung sofort — immer mit Rueckfrage.
+ * Haken „Ja, ich nehme an den weltweiten Ranglisten teil", darunter Stufe 1/2 und die Felder. Ohne `entwurf` wirkt jede
+ * Aenderung sofort — immer mit Rueckfrage (seit 07.12.2026 keine Stelle mehr, vor der ersten Entscheidung NetzweitErstwahl).
+ * `frei`: Stufe 1/2 und die Felder auch ohne Haken waehlbar (NetzweitErstwahl).
  */
 @Composable
 fun NetzweitWahl(stand: NetzStand, onGeaendert: () -> Unit, entwurf: NetzEntwurf? = null, fehlerVonAussen: String? = null,
-                 imKonto: Boolean = false) {
+                 imKonto: Boolean = false, frei: Boolean = false) {
     val empf = rememberFedLaden { FedApi.empfaenger() }
     val scope = rememberCoroutineScope()
     val zuEinstellungen = LocalOpenFedZustimmung.current
@@ -353,13 +354,44 @@ fun NetzweitWahl(stand: NetzStand, onGeaendert: () -> Unit, entwurf: NetzEntwurf
             modifier = Modifier.padding(top = 2.dp, bottom = 8.dp)
                 .then(if (entwurf == null && !imKonto && stand.fedGlobal == true && zuEinstellungen != null) Modifier.clickable { zuEinstellungen() } else Modifier))
         FedOhnePartner(stand)
-        FedFreigabeBilder(wahl = umfang, onWahl = ::umfangSetzen, gesperrt = !dabei,
+        FedFreigabeBilder(wahl = umfang, onWahl = ::umfangSetzen, gesperrt = !frei && !dabei,
             genau = mapOf(1 to { FedNetzweitText(empf) }, 2 to { FedGrau(ft("consent.detailsNetzweit")) }),
-            zwischen = if (felderZeigen) ({ FelderWahl(felder, setFelder, gesperrt = !dabei) }) else null)
+            zwischen = if (felderZeigen) ({ FelderWahl(felder, setFelder, gesperrt = !frei && !dabei) }) else null)
         FedUebersetzungHinweis()
         FedFehler(fehlerVonAussen ?: fehler)
     }
     FedFrageDialog(frage) { frage = null }
+}
+
+/**
+ * Volle Wahl vor der ersten Entscheidung (Einstellungen › Federation › Zustimmung, Performance-Tor; web NetzweitErstwahl) —
+ * Jan 07.12.2026: erst waehlen (Haken, Stufe 1/2, Felder), dann EINMAL „Zustimmen". Entwurf im selben Composable, gespeichert
+ * wird erst mit dem Knopf (nur aktiv mit Haken): fed_global, Felder (beim_ja), Details gemaess Stufe.
+ */
+@Composable
+fun NetzweitErstwahl(stand: NetzStand, onGeaendert: () -> Unit) {
+    val scope = rememberCoroutineScope()
+    var ja by remember { mutableStateOf(false) }
+    var umfang by remember { mutableStateOf(2) }
+    var felder by remember { mutableStateOf(NetzFelder.VORGABE) }
+    var busy by remember { mutableStateOf(false) }
+    var fehler by remember { mutableStateOf<String?>(null) }
+    Column {
+        NetzweitWahl(stand, onGeaendert = onGeaendert, fehlerVonAussen = fehler, frei = true,
+            entwurf = NetzEntwurf(ja, umfang, { ja = it }, { umfang = it }, felder, { felder = it }))
+        Spacer(Modifier.height(16.dp))
+        Button(enabled = ja && !busy, modifier = Modifier.fillMaxWidth(), onClick = {
+            busy = true; fehler = null
+            scope.launch {
+                try {
+                    FedApi.globalSetzen(true)
+                    FedApi.felderSpeichern(felder)
+                    if ((umfang == 2) != stand.detailsNetzweit) FedApi.detailsSetzen(umfang == 2)
+                } catch (e: Exception) { fehler = netzFehlerText(e, speichern = true) }
+                finally { busy = false; onGeaendert() }
+            }
+        }) { Text(ft("netzweit.zustimmen")) }
+    }
 }
 
 /** Nach der ersten Entscheidung: nur der Stand und der Weg zu Einstellungen › Federation › Zustimmung (web NetzweitKurz). */
@@ -473,6 +505,6 @@ private fun PerformanceTor(inhalt: @Composable () -> Unit) {
         Text(ft("perfTor.performanceAcrossTheNetwork"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
         FedGrau(ft("perfTor.thePerformanceBoardComparesYour"), Modifier.padding(top = 4.dp, bottom = 8.dp))
         FedGrau(ft("perfTor.whyOnlyWithConsentDaily"), Modifier.padding(bottom = 12.dp))
-        if (st.fedGlobal == null) NetzweitWahl(st, onGeaendert = { zaehler++ }) else NetzweitKurz(st)
+        if (st.fedGlobal == null) NetzweitErstwahl(st, onGeaendert = { zaehler++ }) else NetzweitKurz(st)
     }
 }

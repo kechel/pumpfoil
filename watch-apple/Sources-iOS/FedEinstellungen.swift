@@ -137,7 +137,7 @@ struct FedZustimmungReiter: View {
         if let s = stand {
             if !s.istGast {
                 if s.fed_global == nil {
-                    FedNetzweitWahl(stand: s, lang: lang, mitLink: false, onGeaendert: { await laden() })
+                    FedNetzweitErstwahl(stand: s, lang: lang, onGeaendert: { await laden() })
                 } else {
                     FedNetzweitKonto(stand: s, lang: lang, onGeaendert: { await laden() })
                 }

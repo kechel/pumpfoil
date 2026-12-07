@@ -45,6 +45,8 @@ struct FedNetzweitWahl: View {
     var fehlerVonAussen: String? = nil
     /// Weg „Einstellungen › Federation › Zustimmung" als Link (nicht, wenn man schon dort ist)
     var mitLink: Bool = true
+    /// Stufe 1/2 und die Felder auch ohne Haken waehlbar (FedNetzweitErstwahl, 07.12.2026)
+    var frei: Bool = false
     var onGeaendert: () async -> Void = {}
 
     @State private var fehler: String?
@@ -73,7 +75,7 @@ struct FedNetzweitWahl: View {
             .disabled(entwurf == nil && stand.dabei)
             erklaerung
             if stand.ohnePartner { FedHinweis(text: Fed.t("consent.netzweit.ohnePartner", lang)) }
-            FedFreigabeBilder(lang: lang, wahl: umfang, gesperrt: !dabei, instanz: empfaenger,
+            FedFreigabeBilder(lang: lang, wahl: umfang, gesperrt: !frei && !dabei, instanz: empfaenger,
                               onWahl: { umfangSetzen($0) }, zwischen: zwischen)
             if Fed.uebersetzungHinweisNoetig(lang) {
                 Text(Fed.t("consent.uebersetzungHinweis", lang)).font(.caption).foregroundStyle(.secondary)
@@ -96,7 +98,7 @@ struct FedNetzweitWahl: View {
 
     private var zwischen: AnyView? {
         guard felderZeigen else { return nil }
-        return AnyView(FedFelderWahl(lang: lang, felder: felderBinding, gesperrt: !dabei))
+        return AnyView(FedFelderWahl(lang: lang, felder: felderBinding, gesperrt: !frei && !dabei))
     }
 
     private func empfaengerLaden() async {
@@ -462,6 +464,50 @@ struct FedNetzweitDialog: View {
     }
 }
 
+// MARK: - Vor der ersten Entscheidung
+
+/// Volle Wahl vor der ersten Entscheidung (Einstellungen › Federation › Zustimmung, Performance-Tor; web NetzweitErstwahl) —
+/// Jan 07.12.2026: erst waehlen (Haken, Stufe 1/2, Felder), dann EINMAL „Zustimmen"; vorher speicherte schon der Haken.
+/// Entwurf in eigener Ansicht mit eigenem @State (keine Bindings ueber Sheet-/View-Grenzen), gespeichert erst mit dem Knopf.
+struct FedNetzweitErstwahl: View {
+    let stand: FedNetzStand
+    let lang: String
+    var onGeaendert: () async -> Void = {}
+
+    @State private var ja: Bool = false
+    @State private var umfang: Int = 2
+    @State private var felder: FedFelder = .vorgabe
+    @State private var busy = false
+    @State private var fehler: String?
+
+    var body: some View {
+        let e = FedNetzEntwurf(ja: $ja, umfang: $umfang, felder: $felder)
+        return VStack(alignment: .leading, spacing: 12) {
+            FedNetzweitWahl(stand: stand, lang: lang, entwurf: e, fehlerVonAussen: fehler, mitLink: false, frei: true)
+            Button { Task { await zustimmen() } } label: {
+                Text(Fed.t("netzweit.zustimmen", lang)).font(.headline).frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.borderedProminent)
+            .disabled(busy || !ja)
+        }
+    }
+
+    private func zustimmen() async {
+        busy = true
+        fehler = nil
+        let details: Bool = umfang == 2
+        do {
+            try await Api.fedGlobalSetzen(true)
+            try await Api.fedFelderSpeichern(felder)
+            if details != (stand.details_netzweit == true) { try await Api.fedDetailsNetzweit(details) }
+        } catch {
+            fehler = Fed.fehlerText(error, lang, speichern: true)
+        }
+        busy = false
+        await onGeaendert()
+    }
+}
+
 // MARK: - Nach der ersten Entscheidung
 
 /// Nur noch eine Zeile mit dem Stand und dem Weg zu Einstellungen › Federation › Zustimmung (web NetzweitKurz).
@@ -670,7 +716,7 @@ struct FedPerformanceTor<Inhalt: View>: View {
             Text(Fed.t("perfTor.thePerformanceBoardComparesYour", lang)).font(.subheadline).foregroundStyle(.secondary)
             Text(Fed.t("perfTor.whyOnlyWithConsentDaily", lang)).font(.subheadline).foregroundStyle(.secondary)
             if s.fed_global == nil {
-                FedNetzweitWahl(stand: s, lang: lang, onGeaendert: { await fed.laden() })
+                FedNetzweitErstwahl(stand: s, lang: lang, onGeaendert: { await fed.laden() })
             } else {
                 FedNetzweitKurz(stand: s, lang: lang)
             }

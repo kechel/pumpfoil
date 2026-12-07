@@ -79,7 +79,7 @@ import kotlin.math.min
 import kotlin.math.sin
 
 // Einstellungen › Federation fuer Fahrer (07.12.2026) — Abbild von web/src/federation/FedEinstellungen.tsx mit denselben
-// Reitern: Netz (FedMesh schlicht), Plattformen (FedSchaufenster), Zustimmung (NetzweitWahl bzw. NetzweitKonto mit
+// Reitern: Netz (FedMesh schlicht), Plattformen (FedSchaufenster), Zustimmung (NetzweitErstwahl bzw. NetzweitKonto mit
 // „Beenden"), Meine Daten (FedMeineDaten), Privatsphaere im Netz, Verlauf (Einwilligungs-Register), Stufen (FedStufen).
 // Kein Admin-Teil. Texte aus dem Federation-Woerterbuch (I18nFed.kt).
 
@@ -192,7 +192,7 @@ private fun NetzweitSchalter() {
     if (st.istGast) return
     Box(Modifier.padding(bottom = 12.dp)) {
         FedKasten {
-            if (st.fedGlobal == null) NetzweitWahl(st, onGeaendert = { zaehler++ })
+            if (st.fedGlobal == null) NetzweitErstwahl(st, onGeaendert = { zaehler++ })
             else NetzweitKonto(st, laden = { zaehler++ })
         }
     }

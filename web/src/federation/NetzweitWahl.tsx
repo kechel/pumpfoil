@@ -40,8 +40,8 @@ export function useNetzStand(): [NetzStand | null, () => void] {
 }
 
 /** `entwurf` (Login-/Event-Dialog, Jan 21.11.2026: „beim ersten login im consent-dialog soll die auswahl erst nach submit
- *  wirken"): Haken und Auswahl sind nur ein Entwurf, gespeichert wird beim Schliessen. Ohne `entwurf` (Einstellungen,
- *  Performance) wirkt jede Aenderung sofort — immer mit Rueckfrage, die sagt, was passiert und welche Sperrzeit folgt
+ *  wirken"): Haken und Auswahl sind nur ein Entwurf, gespeichert wird beim Schliessen. Seit 07.12.2026 auch Einstellungen
+ *  und Performance-Board (NetzweitErstwahl). Ohne `entwurf` (derzeit keine Stelle mehr) wirkt jede Aenderung sofort — immer mit Rueckfrage, die sagt, was passiert und welche Sperrzeit folgt
  *  (Jan: „beim aendern spaeter im profil immer eine confirmation … mit den debump-zeiten und was passiert"). */
 export type NetzEntwurf = { ja: boolean; umfang: 1 | 2; setJa: (v: boolean) => void; setUmfang: (n: 1 | 2) => void;
   felder?: NetzFelder; setFelder?: (f: NetzFelder) => void };
@@ -100,8 +100,9 @@ function FelderWahl({ felder, setFelder, gesperrt }: { felder: NetzFelder; setFe
   );
 }
 
-export function NetzweitWahl({ stand, onGeaendert, entwurf, fehlerVonAussen, imKonto }: { stand: NetzStand; onGeaendert: () => void;
-  entwurf?: NetzEntwurf; fehlerVonAussen?: string | null; imKonto?: boolean }) {
+/** `frei` (NetzweitErstwahl, 07.12.2026): Stufe 1/2 und die Felder sind auch ohne Haken waehlbar. */
+export function NetzweitWahl({ stand, onGeaendert, entwurf, fehlerVonAussen, imKonto, frei }: { stand: NetzStand; onGeaendert: () => void;
+  entwurf?: NetzEntwurf; fehlerVonAussen?: string | null; imKonto?: boolean; frei?: boolean }) {
   const empf = useEmpfaenger();
   const { ft, DETAILS_NETZWEIT_TEXT } = useFedTexte();
   const [fehler, setFehler] = useState<string | null>(null);
@@ -158,10 +159,44 @@ export function NetzweitWahl({ stand, onGeaendert, entwurf, fehlerVonAussen, imK
       {/* eine Instanz fuer beide Zustaende, sonst klappt „Show more" beim Haken wieder zu (Jan 21.11.2026) */}
       {/* Felder erst mit Haken waehlbar, auch im Entwurf (Jan 01.12.2026: „warum … schon an/abwaehlbar obwohl ich oben … noch
           nicht angewaehlt habe?") */}
-      <FreigabeBilder wahl={umfang} onWahl={umfangSetzen} gesperrt={!dabei} genau={genau}
-        zwischen={felderZeigen ? <FelderWahl felder={felder} setFelder={setFelder} gesperrt={!dabei} /> : undefined} />
+      <FreigabeBilder wahl={umfang} onWahl={umfangSetzen} gesperrt={!frei && !dabei} genau={genau}
+        zwischen={felderZeigen ? <FelderWahl felder={felder} setFelder={setFelder} gesperrt={!frei && !dabei} /> : undefined} />
       <UebersetzungHinweis />
       {(fehlerVonAussen ?? fehler) && <p className="mt-2 text-sm font-semibold text-red-500">{fehlerVonAussen ?? fehler}</p>}
+    </div>
+  );
+}
+
+/** Volle Wahl vor der ersten Entscheidung (Einstellungen › Federation › Zustimmung, Performance-Board) — Jan 07.12.2026:
+ *  erst waehlen (Haken, Stufe 1/2, Felder), dann EINMAL ausdruecklich „Zustimmen"; vorher wirkte schon der Haken sofort.
+ *  Entwurf mit eigenem Zustand wie im Login-Dialog, gespeichert wird erst mit dem Knopf (nur aktiv mit Haken). */
+export function NetzweitErstwahl({ stand, onGeaendert }: { stand: NetzStand; onGeaendert: () => void }) {
+  const ft = useFt();
+  const [ja, setJa] = useState(false);
+  const [umfang, setUmfang] = useState<1 | 2>(2);
+  const [felder, setFelder] = useState<NetzFelder>(FELDER_VORGABE);
+  const [busy, setBusy] = useState(false);
+  const [fehler, setFehler] = useState<string | null>(null);
+  const zustimmen = async () => {
+    setBusy(true); setFehler(null);
+    try {
+      await fedPost("/api/fed/global", { fed_global: true }, "PUT");
+      await felderSpeichern(felder);
+      if ((umfang === 2) !== (stand.details_netzweit === true)) await fedPost("/api/fed/details-netzweit", { an: umfang === 2 }, "PUT");
+    } catch (x) {
+      setFehler(fehlerAus(x, ft));
+    } finally {
+      setBusy(false);
+      onGeaendert();
+    }
+  };
+  return (
+    <div>
+      <NetzweitWahl stand={stand} onGeaendert={onGeaendert} fehlerVonAussen={fehler} frei
+        entwurf={{ ja, umfang, setJa, setUmfang, felder, setFelder }} />
+      <button onClick={zustimmen} disabled={busy || !ja}
+        className="mt-4 w-full rounded-xl bg-brand-500 py-2 font-semibold text-slate-950 disabled:opacity-40">
+        {ft("netzweit.zustimmen")}</button>
     </div>
   );
 }
