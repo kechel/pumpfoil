@@ -55,16 +55,20 @@ function Betreiber({ m, f, unten, titel, app, rest, knoten, auswertung, wortmark
   m: Pkt; f: Farbe; unten: boolean; titel: string; app?: string; rest?: string; knoten: string; auswertung: string; wortmarke?: boolean;
 }) {
   const s = unten ? -1 : 1;                         // Richtung des Stapels: oben nach unten, unten nach oben
-  const yTitel = m.y - s * 106, yApp = m.y - s * 52, yRest = m.y + s * 6, yKnoten = m.y + s * 68;
+  const yTitel = m.y - s * 106, yRest = m.y + s * 6, yKnoten = m.y + s * 68;
+  // ohne REST (pumpfoil.org): App direkt ueber dem Knoten, kurzer Pfeil (Jan: „an dem Pfeil steht doch nix")
+  const yApp = rest ? m.y - s * 52 : m.y - s * 4;
+  const yMarke = m.y - 70;   // Wortmarke mittig zwischen Kreisrand oben und App-Kasten
   return (
     <g>
       <circle cx={m.x} cy={m.y} r={R} fill={f.grund} stroke={f.rand} strokeWidth={2.5} strokeDasharray={f.gestrichelt ? "8 6" : undefined} />
       {wortmarke ? (
         <g>
-          <svg x={m.x - 88} y={yTitel - 20} width={34} height={23} viewBox={WELLEN_VIEWBOX}>
+          {/* tiefer und mittig, damit sie ganz im Kreis liegt (Breite ~162: Wellen 34 + 6 + Text ~122) */}
+          <svg x={m.x - 81} y={yMarke - 19} width={34} height={23} viewBox={WELLEN_VIEWBOX}>
             <path transform={WELLEN_TRANSFORM} d={WELLEN_PFAD} fill={CYAN} />
           </svg>
-          <text x={m.x - 49} y={yTitel} fontSize={20} fontWeight={800} fill="#ffffff" fontFamily={SCHRIFT}>
+          <text x={m.x - 41} y={yMarke} fontSize={20} fontWeight={800} fill="#ffffff" fontFamily={SCHRIFT}>
             pumpfoil<tspan fill={CYAN}>.org</tspan>
           </text>
         </g>

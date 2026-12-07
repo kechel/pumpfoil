@@ -82,7 +82,8 @@ export default function NerdAnalysen7() {
       <List items={c.rest.li} nummeriert />
       <Pr>{c.rest.p2}</Pr>
       <figure className="my-5 overflow-hidden rounded-xl border border-slate-800 bg-white">
-        <Netzbild b={c.bild} />
+        {/* am Handy waagerecht scrollbar, sonst wird die Erklaerung im Bild zu klein (wie die Schaubilder in der Admin-Hilfe) */}
+        <div className="overflow-x-auto"><div className="min-w-[640px]"><Netzbild b={c.bild} /></div></div>
         <figcaption className="border-t border-slate-800 bg-slate-950 px-3 py-2 text-xs text-slate-400">{c.bild.cap}</figcaption>
       </figure>
       <Kachel src="/nerd7/any-app.webp" alt={c.alt.anyApp} />
