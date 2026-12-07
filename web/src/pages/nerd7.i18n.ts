@@ -21,7 +21,7 @@ export interface N7 {
   next: { h: string; p: string };
   /** Alternativtexte der Kacheln (die Kacheln selbst sind englisch) */
   /** Schaubild Betreiber/Plattform/REST/Knoten; {x} = Buchstabe */
-  bild: { betreiber: string; weitere: string; app: string; rest: string; knoten: string; direkt: string; netz: string; cap: string };
+  bild: { betreiber: string; weitere: string; app: string; rest: string; knoten: string; direkt: string; cap: string };
   alt: { dream: string; email: string; anyApp: string; nothingChanges: string; oneTick: string; gdpr: string };
 }
 
@@ -85,7 +85,7 @@ const en: N7 = {
   },
   bild: {
     betreiber: "Operator {x}", weitere: "more operators", app: "App {x}", rest: "REST API", knoten: "Node {x}",
-    direkt: "Web · apps · watches", netz: "signed · only with consent",
+    direkt: "Web · apps · watches",
     cap: "Each operator runs its own node. Apps connect via the REST API, the node does the analysis and talks to the network. pumpfoil.org has no separate app in between: web, apps and watches talk to the node directly.",
   },
   alt: {
@@ -158,7 +158,7 @@ const de: N7 = {
   },
   bild: {
     betreiber: "Betreiber {x}", weitere: "weitere Betreiber", app: "App {x}", rest: "REST-API", knoten: "Knoten {x}",
-    direkt: "Web · Apps · Uhren", netz: "signiert · nur mit Zustimmung",
+    direkt: "Web · Apps · Uhren",
     cap: "Jeder Betreiber betreibt seinen eigenen Knoten. Apps binden sich per REST-API an, der Knoten wertet aus und spricht mit dem Netz. Bei pumpfoil.org gibt es keine App dazwischen: Web, Apps und Uhren sprechen direkt mit dem Knoten.",
   },
   alt: {
