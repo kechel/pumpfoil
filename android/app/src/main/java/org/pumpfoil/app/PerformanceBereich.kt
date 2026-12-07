@@ -29,6 +29,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material.icons.outlined.SwapHoriz
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.CircularProgressIndicator
@@ -240,8 +241,8 @@ private fun PerformanceInhalt(onOpenSession: (Int) -> Unit) {
     val tage = alle.map { it.tag }.distinct().sortedDescending()
     val grau = MaterialTheme.colorScheme.onSurfaceVariant
     // Unterreiter Tageswertung | Saison-Rangliste (Web 4f5ff5a42, Jan 05.12.2026: „vielleicht probieren wir es doch als
-    // unter-tabs unter performance"); die Saison-Kacheln fuehren zur Rangliste
-    var unter by rememberReiter("performance", listOf("tage", "saison"), "tage")
+    // unter-tabs unter performance"); dritter Unterreiter „Punkte" mit den Saison-Regeln statt (i)-Fenster (Web, Jan 07.12.2026)
+    var unter by rememberReiter("performance", listOf("tage", "saison", "punkte"), "tage")
     // Gesamtpunkte oder Punkte je Tag (Jan 05.12.2026: „einmal totals und einmal avg/day umschaltbar") — gemerkt wie im Web
     val ctx = androidx.compose.ui.platform.LocalContext.current
     val prefs = remember { ctx.getSharedPreferences("pumpfoil", android.content.Context.MODE_PRIVATE) }
@@ -249,7 +250,8 @@ private fun PerformanceInhalt(onOpenSession: (Int) -> Unit) {
     val schnittSetzen = { an: Boolean -> nachSchnitt = an; prefs.edit().putBoolean(PERF_SCHNITT, an).apply() }
 
     Column(Modifier.fillMaxWidth()) {
-        Reiterleiste(listOf(ReiterDef("tage", I18n.t("perf.tab.tage")), ReiterDef("saison", I18n.t("perf.rangliste.titel"))),
+        Reiterleiste(listOf(ReiterDef("tage", I18n.t("perf.tab.tage")), ReiterDef("saison", I18n.t("perf.rangliste.titel"))) +
+            (if (daten?.saison != null || unter == "punkte") listOf(ReiterDef("punkte", I18n.t("perf.punkteTag"))) else emptyList()),
             unter, { unter = it }, stufe = 2, modifier = Modifier.padding(bottom = 10.dp))
         // Zeitraum gilt nur fuer die Tageswertung; die Saison-Rangliste hat ihren festen Zeitraum
         if (unter == "tage") {
@@ -267,6 +269,13 @@ private fun PerformanceInhalt(onOpenSession: (Int) -> Unit) {
         when {
             fehler != null -> Text(fehler!!, color = MaterialTheme.colorScheme.error)
             d == null -> Box(Modifier.fillMaxWidth().padding(24.dp)) { CircularProgressIndicator(Modifier.align(Alignment.Center)) }
+            unter == "punkte" -> {
+                val sz = d.saison
+                if (sz != null) SaisonRegelnTeil(sz)
+                else Card(Modifier.fillMaxWidth().padding(bottom = 8.dp)) {
+                    Text(I18n.t("perf.rangliste.leer"), Modifier.fillMaxWidth().padding(16.dp), textAlign = TextAlign.Center)
+                }
+            }
             unter == "saison" -> {
                 val sz = d.saison
                 if (sz?.rangliste != null) SaisonRanglisteTeil(sz, sz.rangliste, nachSchnitt, schnittSetzen)
@@ -279,11 +288,12 @@ private fun PerformanceInhalt(onOpenSession: (Int) -> Unit) {
                 if (alle.isEmpty()) Text(I18n.t("perf.leer"), style = MaterialTheme.typography.bodyMedium,
                     modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp).clip(RoundedCornerShape(8.dp))
                         .background(PerfCyan.copy(alpha = 0.10f)).padding(horizontal = 12.dp, vertical = 8.dp))
-                // Tipp auf die Saison-Kachel oeffnet die Saison-Rangliste (Gesamtpunkte), auf die Ø-Kachel nach Ø je Tag
-                // (Web 4f5ff5a42). Aeltere Server ohne Rangliste: wie bisher die Saison als Zeitraum bzw. die Regeln.
-                UebersichtTeil(je, alle, tage, d.saison, onOpenSession,
+                // Tipp auf die Saison-Kachel schaltet Gesamtpunkte / Ø je Tag um (Web, Jan 07.12.2026). Aeltere Server ohne Ø:
+                // wie bisher Saison-Rangliste, Saison als Zeitraum bzw. die Regeln (jetzt Unterreiter „Punkte").
+                UebersichtTeil(je, alle, tage, d.saison, onOpenSession, nachSchnitt, schnittSetzen,
                     onSaison = d.saison?.takeIf { it.gestartet && zeitraum != "s${it.jahr}" }?.let { sz -> { zeitraum = "s${sz.jahr}" } },
-                    onRangliste = if (d.saison?.rangliste != null) ({ schnitt -> schnittSetzen(schnitt); unter = "saison" }) else null)
+                    onRangliste = if (d.saison?.rangliste != null) ({ unter = "saison" }) else null,
+                    onRegeln = { unter = "punkte" })
                 VerlaufTeil(je, alle, tage, onOpenSession, d.saison?.regel)
                 Text(I18n.t("perf.hinweis"), style = MaterialTheme.typography.bodySmall, color = grau, modifier = Modifier.padding(bottom = 12.dp))
             }
@@ -303,14 +313,17 @@ private fun PerformanceInhalt(onOpenSession: (Int) -> Unit) {
 
 @Composable
 private fun UebersichtTeil(je: Map<String, List<PerfZeile>>, alle: List<PerfZeile>, tage: List<String>, saison: PerfSaison?,
-                           onOpenSession: (Int) -> Unit, onSaison: (() -> Unit)? = null, onRangliste: ((Boolean) -> Unit)? = null) {
+                           onOpenSession: (Int) -> Unit, nachSchnitt: Boolean, onSchnitt: (Boolean) -> Unit,
+                           onSaison: (() -> Unit)? = null, onRangliste: (() -> Unit)? = null, onRegeln: () -> Unit = {}) {
     val grau = MaterialTheme.colorScheme.onSurfaceVariant
     val oeffnen = rememberOeffnen(onOpenSession)
     // geschuetztes Leerzeichen vor %, damit die Prozente nicht umbrechen (Web e7e902263)
     fun quote(n: Int) = if (alle.isEmpty()) "–" else "${Math.round(100.0 * n / alle.size)}\u00a0%"
-    // Kennzahlen + Saison als sechste Kachel (wie Web 20.11.2026): 2 Reihen zu 3; dazu als siebte „Ø je Tag" (Web 4f5ff5a42,
-    // nur mit neuerem Server, erkennbar an regel.min_tage); dann 3 + 2 + Saison/Ø als Paar in der letzten Reihe (Jan 07.12.2026)
-    var saisonOffen by remember { mutableStateOf(false) }
+    // Kennzahlen + Saison als sechste Kachel (wie Web 20.11.2026): 2 Reihen zu 3. Die Saison-Kachel zeigt wahlweise Gesamtpunkte
+    // oder Ø je Tag (Jan 07.12.2026: „in die gleiche kachel und schalten bei klick die ansicht um"), nur mit neuerem Server
+    // (erkennbar an regel.min_tage); derselbe gemerkte Schalter wie in der Saison-Rangliste
+    val schnittDa = saison?.regel?.minTage != null
+    val jeTag = nachSchnitt && schnittDa
     data class Kachel(val icon: Int, val wert: String, val label: String, val art: String = "")
     val kacheln = listOf(
         Kachel(R.drawable.perf_calendar_check, "${tage.size}", I18n.t("perf.tage")),
@@ -318,29 +331,25 @@ private fun UebersichtTeil(je: Map<String, List<PerfZeile>>, alle: List<PerfZeil
         Kachel(R.drawable.perf_trophy, "${alle.count { it.platz == 1 }}", I18n.t("perf.siege")),
         Kachel(R.drawable.perf_podium, quote(alle.count { it.platz <= 3 }), I18n.t("perf.podium")),
         Kachel(R.drawable.perf_medal, quote(alle.count { it.platz <= 10 }), I18n.t("perf.top10")),
-    ) + listOfNotNull(saison?.let { Kachel(R.drawable.perf_season_cup, "${it.punkte}", I18n.t("perf.saisonTitel"), art = "saison") },
-        saison?.takeIf { it.regel.minTage != null }?.let {
-            Kachel(R.drawable.perf_daily_average, zahl1(it.schnitt), I18n.t("perf.rangliste.schnitt"), art = "schnitt") })
-    val mitSchnitt = kacheln.any { it.art == "schnitt" }
-    val reihen = if (mitSchnitt) listOf(kacheln.take(3), kacheln.subList(3, 5), kacheln.drop(5)) else kacheln.chunked(3)
-    reihen.forEach { reihe ->
+    ) + listOfNotNull(saison?.let {
+        if (jeTag) Kachel(R.drawable.perf_daily_average, zahl1(it.schnitt), I18n.t("perf.rangliste.schnitt"), art = "saison")
+        else Kachel(R.drawable.perf_season_cup, "${it.punkte}", I18n.t("perf.saisonTitel"), art = "saison") })
+    kacheln.chunked(3).forEach { reihe ->
         Row(Modifier.fillMaxWidth().padding(bottom = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             reihe.forEach { k ->
                 when (k.art) {
-                    // Klick oeffnet die Saison-Rangliste, das (i) zeigt die Regeln (Web SaisonKarte)
+                    // Tipp schaltet um, das Umschalt-Symbol oben rechts zeigt es an; kein (i) mehr — die Regeln stehen im
+                    // Unterreiter „Punkte" (Web SaisonKarte)
                     "saison" -> KennzahlKachel(k.icon, k.wert, k.label, Modifier.weight(1f), hervor = true, labelFarbe = perfAkzent(),
-                        onClick = { when { onRangliste != null -> onRangliste(false); onSaison != null -> onSaison(); else -> saisonOffen = true } },
-                        oben = { Icon(Icons.Outlined.Info, contentDescription = k.label, tint = grau,
-                            modifier = Modifier.clip(RoundedCornerShape(50)).clickable { saisonOffen = true }.padding(2.dp).size(14.dp)) })
-                    "schnitt" -> KennzahlKachel(k.icon, k.wert, k.label, Modifier.weight(1f), hervor = true, labelFarbe = perfAkzent(),
-                        onClick = onRangliste?.let { f -> { f(true) } })
+                        onClick = { when { schnittDa -> onSchnitt(!nachSchnitt); onRangliste != null -> onRangliste(); onSaison != null -> onSaison(); else -> onRegeln() } },
+                        oben = if (schnittDa) ({ Icon(Icons.Outlined.SwapHoriz, contentDescription = null, tint = grau,
+                            modifier = Modifier.padding(2.dp).size(14.dp)) }) else null)
                     else -> KennzahlKachel(k.icon, k.wert, k.label, Modifier.weight(1f))
                 }
             }
-            if (!mitSchnitt) repeat(3 - reihe.size) { Spacer(Modifier.weight(1f)) }
+            repeat(3 - reihe.size) { Spacer(Modifier.weight(1f)) }
         }
     }
-    if (saisonOffen && saison != null) SaisonDialog(saison) { saisonOffen = false }
 
     // Kategorie-Tabelle: Ø Platz immer mit Ø Feld, sonst sagt die Zahl nichts
     Card(Modifier.fillMaxWidth().padding(bottom = 8.dp)) {
@@ -685,9 +694,10 @@ private fun VerlaufTeil(je: Map<String, List<PerfZeile>>, alle: List<PerfZeile>,
 }
 
 
-/** Saison-Fenster (wie Web (i)): Status (startet am … / Rang), Punktetabelle und Regeln. */
+/** Unterreiter „Punkte" (Web SaisonRegeln, Jan 07.12.2026; vorher das (i)-Fenster): Status (startet am … / Rang),
+ *  Punktetabelle und Regeln als normale Seite. */
 @Composable
-private fun SaisonDialog(s: PerfSaison, schliessen: () -> Unit) {
+private fun SaisonRegelnTeil(s: PerfSaison) {
     val grau = MaterialTheme.colorScheme.onSurfaceVariant
     val status = when {
         !s.gestartet -> I18n.t("perf.saison.startet").replace("{jahr}", "${s.jahr}")
@@ -695,37 +705,44 @@ private fun SaisonDialog(s: PerfSaison, schliessen: () -> Unit) {
             .replace("{tage}", "${s.tage}")
         else -> I18n.t("perf.saison.nochKeine")
     }
-    AlertDialog(onDismissRequest = schliessen,
-            confirmButton = { TextButton(onClick = schliessen) { Text(I18n.t("common.close")) } },
-            title = { Text(I18n.t("perf.saisonTitel")) },
-            text = {
-                Column(Modifier.verticalScroll(rememberScrollState())) {
-                    Text(I18n.t("perf.saison.infoIntro"), style = MaterialTheme.typography.bodyMedium)
-                    Spacer(Modifier.height(8.dp))
-                    Text(status, fontWeight = FontWeight.Medium,
-                        modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).background(PerfCyan.copy(alpha = 0.12f)).padding(8.dp))
-                    Spacer(Modifier.height(8.dp))
-                    Row(Modifier.fillMaxWidth()) {
-                        Text(I18n.t("perf.saison.platz"), style = MaterialTheme.typography.labelSmall, color = grau, modifier = Modifier.weight(1f))
-                        Text(I18n.t("perf.saison.punkte"), style = MaterialTheme.typography.labelSmall, color = grau)
-                    }
-                    s.regel.platz.forEachIndexed { i, p ->
-                        Row(Modifier.fillMaxWidth().padding(vertical = 1.dp)) {
-                            Text("${i + 1}.", modifier = Modifier.weight(1f))
-                            Text("$p", fontWeight = FontWeight.SemiBold)
-                        }
-                    }
-                    Spacer(Modifier.height(8.dp))
-                    Text(I18n.t("perf.saison.mitmachen").replace("{n}", "${s.regel.mitmachen}"),
-                        modifier = Modifier.clip(RoundedCornerShape(8.dp)).background(PerfCyan.copy(alpha = 0.12f)).padding(8.dp))
-                    Spacer(Modifier.height(8.dp))
-                    Text(I18n.t("perf.saison.kategorien").replace("{kats}", s.regel.kategorien.joinToString(" · ") { I18n.t("perf.kat.$it") }),
-                        style = MaterialTheme.typography.bodySmall)
-                    Spacer(Modifier.height(6.dp))
-                    Text(I18n.t("perf.saison.regeln").replace("{n}", "${s.regel.minFeld}").replace("{max}", "${s.regel.maxTag}")
-                        .replace("{jahr}", "${s.jahr}"), style = MaterialTheme.typography.bodySmall, color = grau)
+    Card(Modifier.fillMaxWidth().padding(bottom = 8.dp)) {
+        Column(Modifier.padding(16.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                PerfIcon(R.drawable.perf_season_cup, 20.dp)
+                Spacer(Modifier.width(8.dp))
+                Text(I18n.t("perf.saisonTitel"), fontWeight = FontWeight.SemiBold)
+            }
+            Spacer(Modifier.height(8.dp))
+            Text(I18n.t("perf.saison.infoIntro"), style = MaterialTheme.typography.bodyMedium)
+            Spacer(Modifier.height(8.dp))
+            Text(status, fontWeight = FontWeight.Medium,
+                modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).background(PerfCyan.copy(alpha = 0.12f)).padding(8.dp))
+            Spacer(Modifier.height(8.dp))
+            Row(Modifier.fillMaxWidth()) {
+                Text(I18n.t("perf.saison.platz"), style = MaterialTheme.typography.labelSmall, color = grau, modifier = Modifier.weight(1f))
+                Text(I18n.t("perf.saison.punkte"), style = MaterialTheme.typography.labelSmall, color = grau)
+            }
+            s.regel.platz.forEachIndexed { i, p ->
+                Row(Modifier.fillMaxWidth().padding(vertical = 1.dp)) {
+                    Text("${i + 1}.", modifier = Modifier.weight(1f))
+                    Text("$p", fontWeight = FontWeight.SemiBold)
                 }
-            })
+            }
+            Spacer(Modifier.height(8.dp))
+            Text(I18n.t("perf.saison.mitmachen").replace("{n}", "${s.regel.mitmachen}"),
+                modifier = Modifier.clip(RoundedCornerShape(8.dp)).background(PerfCyan.copy(alpha = 0.12f)).padding(8.dp))
+            Spacer(Modifier.height(8.dp))
+            Text(I18n.t("perf.saison.kategorien").replace("{kats}", s.regel.kategorien.joinToString(" · ") { I18n.t("perf.kat.$it") }),
+                style = MaterialTheme.typography.bodySmall)
+            Spacer(Modifier.height(6.dp))
+            Text(I18n.t("perf.saison.regeln").replace("{n}", "${s.regel.minFeld}").replace("{max}", "${s.regel.maxTag}")
+                .replace("{jahr}", "${s.jahr}"), style = MaterialTheme.typography.bodySmall, color = grau)
+            s.regel.minTage?.let { n ->
+                Spacer(Modifier.height(6.dp))
+                Text(I18n.t("perf.rangliste.schnittInfo").replace("{n}", "$n"), style = MaterialTheme.typography.bodySmall, color = grau)
+            }
+        }
+    }
 }
 
 // Schalter der Saison-Rangliste, gemerkt wie im Web (localStorage pf.saison.schnitt / pf.saison.verteilung)

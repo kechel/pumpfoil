@@ -1162,7 +1162,6 @@ struct PerformanceBereich: View {
     @State private var zeitraum: String = "25"   // alle | 30 | 25 (letzte 25 Tage mit Wertung, Standard seit Jan 18.11.)
     @State private var daten: PerfAntwort?
     @State private var fehler: String?
-    @State private var saisonInfo: Bool = false
     // Unterreiter Tageswertung | Saison-Rangliste (web 4f5ff5a42, Jan 05.12.2026: „vielleicht probieren wir es doch als
     // unter-tabs unter performance"); Uebersicht und Verlauf stehen seit 21.11.2026 zusammen unter „Tageswertung".
     @State private var sub: String = ReiterSpeicher.von("homeperf", "tage")
@@ -1185,13 +1184,14 @@ struct PerformanceBereich: View {
         let f = DateFormatter(); f.dateFormat = "yyyy-MM-dd"; f.timeZone = TimeZone(identifier: "UTC")
         return f.string(from: d)
     }
+    // dritter Unterreiter „Punkte" mit den Saison-Regeln statt (i)-Fenster (web, Jan 07.12.2026)
     private var perfReiter: [ReiterDef] {
         [ReiterDef(id: "tage", label: Loc.t("perf.tab.tage", lang)), ReiterDef(id: "saison", label: Loc.t("perf.rangliste.titel", lang))]
+            + (daten?.saison != nil || sub == "punkte" ? [ReiterDef(id: "punkte", label: Loc.t("perf.punkteTag", lang))] : [])
     }
     private var saisonAnsicht: Bool { sub == "saison" }
+    private var unterAktiv: String { sub == "saison" || sub == "punkte" ? sub : "tage" }
     private func subSetzen(_ id: String) { sub = id; ReiterSpeicher.setze("homeperf", id) }
-    /// Saison-Kachel bzw. Ø-Kachel: oeffnet die Saison-Rangliste (nach Gesamtpunkten bzw. Ø je Tag).
-    private func saisonOeffnen(schnitt: Bool) { nachSchnitt = schnitt; subSetzen("saison") }
     private func schnitt(_ xs: [Double]) -> Double { xs.isEmpty ? 0 : xs.reduce(0, +) / Double(xs.count) }
     private func je(_ k: String) -> [PerfZeile] {
         let bis: String = saisonJahr.map { "\($0)-12-31" } ?? "9999-12-31"
@@ -1241,10 +1241,12 @@ struct PerformanceBereich: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             // Unterreiter Tageswertung | Saison-Rangliste (web 4f5ff5a42); der Zeitraum gilt nur fuer die Tageswertung
-            Reiterleiste(reiter: perfReiter, aktiv: Binding(get: { saisonAnsicht ? "saison" : "tage" }, set: { subSetzen($0) }),
+            Reiterleiste(reiter: perfReiter, aktiv: Binding(get: { unterAktiv }, set: { subSetzen($0) }),
                          stufe: 2)
             if saisonAnsicht {
                 saisonInhalt
+            } else if unterAktiv == "punkte" {
+                punkteInhalt
             } else {
                 auswahl
                 inhalt
@@ -1301,29 +1303,50 @@ struct PerformanceBereich: View {
         .clipShape(RoundedRectangle(cornerRadius: 10))
     }
 
-    private func saisonInfoSheet(_ s: PerfSaison) -> some View {
+    /// Unterreiter „Punkte" (web SaisonRegeln, Jan 07.12.2026; vorher das (i)-Blatt an der Saison-Kachel): Status,
+    /// Punktetabelle und Regeln als normale Seite.
+    private func saisonRegeln(_ s: PerfSaison) -> some View {
         let kats: String = s.regel.kategorien.map { Loc.t("perf.kat." + $0, lang) }.joined(separator: " · ")
-        return NavigationStack {
-            List {
-                Section {
-                    Text(Loc.t("perf.saison.infoIntro", lang)).font(.subheadline)
-                    Text(saisonZeile(s)).font(.subheadline).fontWeight(.medium)
-                }
-                Section(header: HStack { Text(Loc.t("perf.saison.platz", lang)); Spacer(); Text(Loc.t("perf.saison.punkte", lang)) }) {
-                    ForEach(Array(s.regel.platz.enumerated()), id: \.offset) { i, p in
-                        HStack { Text("\(i + 1).").monospacedDigit(); Spacer(); Text(String(p)).fontWeight(.semibold).monospacedDigit() }
-                    }
-                }
-                Section {
-                    Text(Loc.t("perf.saison.mitmachen", lang).replacingOccurrences(of: "{n}", with: String(s.regel.mitmachen)))
-                    Text(Loc.t("perf.saison.kategorien", lang).replacingOccurrences(of: "{kats}", with: kats)).font(.subheadline)
-                    Text(Loc.t("perf.saison.regeln", lang).replacingOccurrences(of: "{n}", with: String(s.regel.min_feld))
-                        .replacingOccurrences(of: "{max}", with: String(s.regel.max_tag)).replacingOccurrences(of: "{jahr}", with: String(s.jahr)))
-                        .font(.caption).foregroundStyle(.secondary)
+        return VStack(alignment: .leading, spacing: 10) {
+            HStack(spacing: 6) { perfIcon("PerfSeasonCup", 20); Text(Loc.t("perf.saisonTitel", lang)).fontWeight(.semibold) }
+            Text(Loc.t("perf.saison.infoIntro", lang)).font(.subheadline)
+            Text(saisonZeile(s)).font(.subheadline).fontWeight(.medium)
+                .frame(maxWidth: .infinity, alignment: .leading).padding(8)
+                .background(perfCyan.opacity(0.12)).clipShape(RoundedRectangle(cornerRadius: 8))
+            VStack(spacing: 4) {
+                HStack { Text(Loc.t("perf.saison.platz", lang)); Spacer(); Text(Loc.t("perf.saison.punkte", lang)) }
+                    .font(.caption).foregroundStyle(.secondary)
+                ForEach(Array(s.regel.platz.enumerated()), id: \.offset) { i, p in
+                    HStack { Text("\(i + 1).").monospacedDigit(); Spacer(); Text(String(p)).fontWeight(.semibold).monospacedDigit() }
+                        .font(.subheadline)
                 }
             }
-            .navigationTitle(Loc.t("perf.saisonTitel", lang)).navigationBarTitleDisplayMode(.inline)
-            .toolbar { ToolbarItem(placement: .confirmationAction) { Button(Loc.t("common.close", lang)) { saisonInfo = false } } }
+            Text(Loc.t("perf.saison.mitmachen", lang).replacingOccurrences(of: "{n}", with: String(s.regel.mitmachen)))
+                .font(.subheadline).frame(maxWidth: .infinity, alignment: .leading).padding(8)
+                .background(perfCyan.opacity(0.12)).clipShape(RoundedRectangle(cornerRadius: 8))
+            Text(Loc.t("perf.saison.kategorien", lang).replacingOccurrences(of: "{kats}", with: kats)).font(.subheadline)
+            Text(Loc.t("perf.saison.regeln", lang).replacingOccurrences(of: "{n}", with: String(s.regel.min_feld))
+                .replacingOccurrences(of: "{max}", with: String(s.regel.max_tag)).replacingOccurrences(of: "{jahr}", with: String(s.jahr)))
+                .font(.caption).foregroundStyle(.secondary)
+            if let n = s.regel.min_tage {
+                Text(Loc.t("perf.rangliste.schnittInfo", lang).replacingOccurrences(of: "{n}", with: String(n)))
+                    .font(.caption).foregroundStyle(.secondary)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading).padding(12)
+        .background(Color(.secondarySystemBackground)).clipShape(RoundedRectangle(cornerRadius: 12))
+    }
+
+    @ViewBuilder private var punkteInhalt: some View {
+        if let fehler {
+            Text(fehler).foregroundStyle(.red)
+        } else if daten == nil {
+            ProgressView().frame(maxWidth: .infinity)
+        } else if let s = daten?.saison {
+            saisonRegeln(s)
+        } else {
+            Text(Loc.t("perf.rangliste.leer", lang)).frame(maxWidth: .infinity).padding()
+                .background(Color(.secondarySystemBackground)).clipShape(RoundedRectangle(cornerRadius: 12))
         }
     }
 
@@ -1537,57 +1560,34 @@ struct PerformanceBereich: View {
             ("PerfTrophy", String(alle.filter { $0.platz == 1 }.count), Loc.t("perf.siege", lang)),
             ("PerfPodium", quote(alle.filter { $0.platz <= 3 }.count), Loc.t("perf.podium", lang)),
             ("PerfMedal", quote(alle.filter { $0.platz <= 10 }.count), Loc.t("perf.top10", lang))]
-        // Saison als sechste Kachel (Web 20.11.2026); mit der siebten „Ø je Tag" (Server seit 05.12.2026) 3 + 2 und
-        // Saison/Ø als Paar in der letzten Reihe (Jan 07.12.2026), sonst wie bisher 3er-Raster
-        return VStack(spacing: 8) {
-            if let s = daten?.saison, s.schnitt_fahrer != nil {
-                kennzahlReihe(Array(werte.prefix(3)))
-                kennzahlReihe(Array(werte.suffix(2)))
-                HStack(spacing: 8) {
-                    saisonKachel(s)
-                    schnittKachel(s)
-                }
-            } else {
-                LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible()), GridItem(.flexible())], spacing: 8) {
-                    ForEach(werte, id: \.0) { w in kachel(w.0, w.1, w.2) }
-                    if let s = daten?.saison { saisonKachel(s) }
-                }
-            }
+        // Saison als sechste Kachel (Web 20.11.2026), wieder genau 6 im 3er-Raster: Saison und Ø je Tag teilen sich die
+        // umschaltbare Kachel (Jan 07.12.2026)
+        return LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible()), GridItem(.flexible())], spacing: 8) {
+            ForEach(werte, id: \.0) { w in kachel(w.0, w.1, w.2) }
+            if let s = daten?.saison { saisonKachel(s) }
         }
     }
 
-    /// Eine Reihe gleich breiter Kennzahl-Kacheln (Paar-Layout mit Ø je Tag).
-    private func kennzahlReihe(_ ws: [(String, String, String)]) -> some View {
-        HStack(spacing: 8) {
-            ForEach(ws, id: \.0) { w in kachel(w.0, w.1, w.2) }
-        }
-    }
-
-    /// Antippen oeffnet die Saison-Rangliste (web 04ed55d9b/4f5ff5a42), das (i) zeigt Status, Punktetabelle und Regeln.
-    /// Aeltere Server ohne Rangliste: wie bisher die Saison als Zeitraum waehlen bzw. die Regeln zeigen.
+    /// Antippen schaltet Gesamtpunkte / Ø je Tag um (Jan 07.12.2026: „in die gleiche kachel und schalten bei klick die
+    /// ansicht um") — derselbe gemerkte Schalter wie in der Saison-Rangliste; zur Rangliste fuehrt der Unterreiter, die
+    /// Regeln stehen im Unterreiter „Punkte". Aeltere Server ohne Ø: wie bisher Rangliste, Saison als Zeitraum bzw. Regeln.
     private func saisonKachel(_ s: PerfSaison) -> some View {
-        Button {
-            if s.rangliste != nil { saisonOeffnen(schnitt: false) }
-            else if s.gestartet && zeitraum != "s\(s.jahr)" { zeitraum = "s\(s.jahr)" } else { saisonInfo = true }
+        let schnittDa: Bool = s.schnitt_fahrer != nil
+        let jeTag: Bool = nachSchnitt && schnittDa
+        let wert: String = jeTag ? (s.schnitt.map { String(format: "%.1f", $0) } ?? "—") : String(s.punkte)
+        return Button {
+            if schnittDa { nachSchnitt.toggle() }
+            else if s.rangliste != nil { subSetzen("saison") }
+            else if s.gestartet && zeitraum != "s\(s.jahr)" { zeitraum = "s\(s.jahr)" } else { subSetzen("punkte") }
         } label: {
-            kachel("PerfSeasonCup", String(s.punkte), Loc.t("perf.saisonTitel", lang), hervor: true)
-        }
-        .buttonStyle(.plain)
-        .overlay(alignment: .topTrailing) {
-            Button { saisonInfo = true } label: {
-                Image(systemName: "info.circle").font(.caption).foregroundStyle(.secondary).padding(6)
-            }
-            .buttonStyle(.plain)
-            .accessibilityLabel(Loc.t("perf.saisonTitel", lang))
-        }
-        .sheet(isPresented: $saisonInfo) { saisonInfoSheet(s) }
-    }
-
-    /// Siebte Kachel (Jan 05.12.2026): eigene Saisonpunkte je Tag; Antippen oeffnet die Rangliste nach Ø je Tag.
-    private func schnittKachel(_ s: PerfSaison) -> some View {
-        let wert: String = s.schnitt.map { String(format: "%.1f", $0) } ?? "—"
-        return Button { if s.rangliste != nil { saisonOeffnen(schnitt: true) } } label: {
-            kachel("PerfDailyAverage", wert, Loc.t("perf.rangliste.schnitt", lang), hervor: true)
+            kachel(jeTag ? "PerfDailyAverage" : "PerfSeasonCup", wert,
+                   Loc.t(jeTag ? "perf.rangliste.schnitt" : "perf.saisonTitel", lang), hervor: true)
+                .overlay(alignment: .topTrailing) {
+                    if schnittDa {
+                        Image(systemName: "arrow.left.arrow.right").font(.system(size: 9, weight: .semibold))
+                            .foregroundStyle(.secondary).padding(6)
+                    }
+                }
         }
         .buttonStyle(.plain)
     }

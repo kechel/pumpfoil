@@ -5,7 +5,7 @@ import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { api, type SaisonZeile } from "../lib/api";
 import { useT } from "../i18n";
 import { FedPerformanceTor } from "../federation/FedPerformanceTor";
-import { Avatar, Card, InfoDialog, InfoKnopf, Spinner } from "./ui";
+import { Avatar, Card, Spinner } from "./ui";
 import { Flagge } from "./Flagge";
 import { Reiterleiste } from "./Reiter";
 import { sportLabel, standardSportart } from "../lib/sportClass";
@@ -83,14 +83,17 @@ function PerformanceInhalt() {
   const [daten, setDaten] = useState<Awaited<ReturnType<typeof api.performance>> | null>(null);
   const [fehler, setFehler] = useState<string | null>(null);
   // Saison-Rangliste als Unterreiter (Jan 05.12.2026: „vielleicht probieren wir es doch als unter-tabs unter performance";
-  // vorher eigene Ansicht mit „zurueck", 04.12.) — in der Adresse (?perf=saison), die Saison-Kacheln fuehren dorthin
+  // vorher eigene Ansicht mit „zurueck", 04.12.) — in der Adresse (?perf=saison), die Saison-Kachel schaltet seit 07.12. nur Punkte / Ø je Tag um
   const [suche, setSuche] = useSearchParams();
-  const saisonAnsicht = suche.get("perf") === "saison";
-  const saisonZeigen = (an: boolean) => {
+  // dritter Unterreiter „Punkte" (Jan 07.12.2026): die Saison-Regeln als eigene Seite statt (i)-Fenster (?perf=punkte)
+  const unter = suche.get("perf") === "saison" ? "saison" : suche.get("perf") === "punkte" ? "punkte" : "tage";
+  const saisonAnsicht = unter === "saison";
+  const unterZeigen = (id: string) => {
     const n = new URLSearchParams(suche);
-    if (an) n.set("perf", "saison"); else n.delete("perf");
+    if (id === "saison" || id === "punkte") n.set("perf", id); else n.delete("perf");
     setSuche(n, { replace: true });
   };
+  const saisonZeigen = (an: boolean) => unterZeigen(an ? "saison" : "tage");
   // Gesamtpunkte oder Punkte je Tag (Jan 05.12.2026: „einmal totals und einmal avg/day umschaltbar"), im Browser gemerkt
   const [nachSchnitt, setNachSchnitt] = useState(() => { try { return localStorage.getItem(SCHNITT_LS) === "1"; } catch { return false; } });
   const schnittSetzen = (an: boolean) => { setNachSchnitt(an); try { localStorage.setItem(SCHNITT_LS, an ? "1" : "0"); } catch { /* egal */ } };
@@ -147,10 +150,13 @@ function PerformanceInhalt() {
           nehmen. Dann braucht es keine Tabs. Einfach nur PERFORMANCE") — alles auf einer Seite, Auswahl oben rechts. */}
       {/* Zeitraum oben in der Titelzeile der Startseite (rechts vom Changelog), sonst hier */}
       {kopf ? createPortal(zeitraumWahl, kopf) : <div className="mb-3 flex justify-end">{zeitraumWahl}</div>}
-      <Reiterleiste stufe={2} aktiv={saisonAnsicht ? "saison" : "tage"} onWahl={(id) => saisonZeigen(id === "saison")}
-        reiter={[{ id: "tage", label: t("perf.tab.tage") }, { id: "saison", label: t("perf.rangliste.titel") }]} />
+      <Reiterleiste stufe={2} aktiv={unter} onWahl={unterZeigen}
+        reiter={[{ id: "tage", label: t("perf.tab.tage") }, { id: "saison", label: t("perf.rangliste.titel") },
+          ...(daten?.saison || unter === "punkte" ? [{ id: "punkte", label: t("perf.punkteTag") }] : [])]} />
       <div className="space-y-4">
-        {fehler ? <Card className="p-4 text-sm text-red-700 dark:text-red-400">{fehler}</Card> : !daten ? <Spinner /> : saisonAnsicht ? (
+        {fehler ? <Card className="p-4 text-sm text-red-700 dark:text-red-400">{fehler}</Card> : !daten ? <Spinner /> : unter === "punkte" ? (
+          daten.saison ? <SaisonRegeln s={daten.saison} /> : <Card className="p-6 text-center text-slate-300">{t("perf.rangliste.leer")}</Card>
+        ) : saisonAnsicht ? (
           daten.saison?.rangliste ? <SaisonRangliste s={daten.saison} nachSchnitt={nachSchnitt} onSchnitt={schnittSetzen} />
             : <Card className="p-6 text-center text-slate-300">{t("perf.rangliste.leer")}</Card>
         ) : (
@@ -159,7 +165,8 @@ function PerformanceInhalt() {
                 und panels … anzeigen … anstelle nur so eines leeren spruchs?"); der Satz bleibt als Hinweis darueber */}
             {alle.length === 0 && <p className="rounded-lg bg-brand-500/10 px-3 py-2 text-slate-200">{t("perf.leer")}</p>}
             <UebersichtTab je={je} alle={alle} tage={tage} saison={daten?.saison}
-              onSaison={daten?.saison?.rangliste ? (schnitt) => { schnittSetzen(schnitt); saisonZeigen(true); window.scrollTo({ top: 0 }); } : undefined} />
+              nachSchnitt={nachSchnitt} onSchnitt={schnittSetzen}
+              onRangliste={daten?.saison?.rangliste ? () => { saisonZeigen(true); window.scrollTo({ top: 0 }); } : undefined} />
             <VerlaufTab je={je} alle={alle} tage={tage} regel={daten?.saison?.regel} />
             <p className="text-xs text-slate-400">{t("perf.hinweis")}</p>
           </>
@@ -184,71 +191,79 @@ type Saison = NonNullable<Awaited<ReturnType<typeof api.performance>>["saison"]>
 
 /** Saison mit Punkten (Jan 20.11.2026: „die ab 1.1.27 zu fuellende gesamtpunkte-anzeige schon richtig, und die info was das
  *  ist … hinter einem (i) das das in einem popup anzeigt"). Server: community._saison. */
-function SaisonKarte({ s, onWahl, className = "" }: { s: Saison; onWahl?: () => void; className?: string }) {
+/** Seit 07.12.2026 (Jan: „season total / avg per day in die gleiche kachel und schalten bei klick die ansicht um, dann haben
+ *  wir einfach wieder immer nur genau 6 kacheln") zeigt die Kachel wahlweise die Saisonpunkte oder Ø je Tag; Klick schaltet
+ *  um — derselbe gemerkte Schalter wie in der Saison-Rangliste (SCHNITT_LS). Ohne Ø vom Server (aeltere Server) nur Punkte. */
+function SaisonKarte({ s, nachSchnitt, onSchnitt, onRangliste }: { s: Saison; nachSchnitt: boolean; onSchnitt: (an: boolean) => void;
+  onRangliste?: () => void }) {
   const t = useT();
-  const [offen, setOffen] = useState(false);
+  const schnittDa = s.schnitt !== undefined;
+  const jeTag = nachSchnitt && schnittDa;
+  // ohne Ø (aelterer Server) wie vorher: Klick oeffnet die Saison-Rangliste, falls es sie gibt
+  const onWahl = schnittDa ? () => onSchnitt(!nachSchnitt) : onRangliste;
+  const Icon = jeTag ? DailyAverageIcon : SeasonCupIcon;
+  return (
+    <>
+      {/* Sechste Kennzahl-Kachel (Jan 20.11.2026: „mach die gesamtpunkte doch in die zeile drunter"): Pokal links,
+          Punkte mittig, „Season 2027" als Label. */}
+      {/* Klick schaltet Punkte / Ø je Tag um (07.12.2026; zur Saison-Rangliste fuehrt der Unterreiter, die Regeln stehen im
+          Unterreiter „Punkte" — das (i) ist weg), das Umschalt-Symbol oben rechts zeigt, dass man umschalten kann */}
+      <div className={`relative rounded-xl border border-brand-500/40 bg-brand-500/10 px-2.5 py-2 ${onWahl ? "cursor-pointer select-none hover:bg-brand-500/20" : ""}`}
+        onClick={onWahl} role={!onWahl ? undefined : schnittDa ? "switch" : "button"} aria-checked={schnittDa ? jeTag : undefined}
+        tabIndex={onWahl ? 0 : undefined} onKeyDown={onWahl ? (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onWahl(); } } : undefined}>
+        {schnittDa && <UmschaltSymbol className="absolute right-1 top-1 h-3 w-3 text-slate-400" />}
+        <div className="flex items-center gap-2">
+          <Icon className="h-8 w-8 shrink-0 text-brand-700 dark:text-brand-400" />
+          <div className="min-w-0 flex-1">
+            <div className="whitespace-nowrap text-center text-lg font-bold leading-tight tabular-nums text-slate-100">{jeTag ? zahl1(s.schnitt) : s.punkte}</div>
+            <div className="truncate text-center text-[11px] font-semibold uppercase leading-tight tracking-wide text-brand-700 dark:text-brand-300">{jeTag ? t("perf.rangliste.schnitt") : t("perf.saisonTitel")}</div>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+}
+
+/** Unterreiter „Punkte" (Jan 07.12.2026): die Saison-Regeln als normale Seite — vorher das (i)-Fenster an der Saison-Kachel. */
+function SaisonRegeln({ s }: { s: Saison }) {
+  const t = useT();
   const kats = s.regel.kategorien.map((k) => t(`perf.kat.${k}`)).join(" · ");
   const status = !s.gestartet ? t("perf.saison.startet", { jahr: String(s.jahr) })
     : s.rang ? t("perf.saison.rang", { rang: String(s.rang), fahrer: String(s.fahrer), tage: String(s.tage) })
     : t("perf.saison.nochKeine");
   return (
-    <>
-      {/* Sechste Kennzahl-Kachel (Jan 20.11.2026: „mach die gesamtpunkte doch in die zeile drunter"): Pokal links,
-          Punkte mittig, „Season 2027" als Label; Status (startet am …, Rang) und Regeln im (i)-Fenster. */}
-      {/* Klick auf die Kachel oeffnet die Saison-Rangliste (eigene Ansicht, 04.12.2026; die Saison als Zeitraum steht in
-          der Zeitraum-Auswahl), das (i) zeigt die Regeln */}
-      <div className={`relative rounded-xl border border-brand-500/40 bg-brand-500/10 px-2.5 py-2 ${className} ${onWahl ? "cursor-pointer hover:bg-brand-500/20" : ""}`}
-        onClick={onWahl} role={onWahl ? "button" : undefined}>
-        <span onClick={(e) => e.stopPropagation()}><InfoKnopf label={t("perf.saisonTitel")} onClick={() => setOffen(true)} /></span>
-        <div className="flex items-center gap-2">
-          <SeasonCupIcon className="h-8 w-8 shrink-0 text-brand-700 dark:text-brand-400" />
-          <div className="min-w-0 flex-1">
-            <div className="whitespace-nowrap text-center text-lg font-bold leading-tight tabular-nums text-slate-100">{s.punkte}</div>
-            <div className="truncate text-center text-[11px] font-semibold uppercase leading-tight tracking-wide text-brand-700 dark:text-brand-300">{t("perf.saisonTitel")}</div>
-          </div>
-        </div>
-      </div>
-      {offen && (
-        <InfoDialog title={t("perf.saisonTitel")} text={t("perf.saison.infoIntro")} onClose={() => setOffen(false)}>
-          <p className="mt-2 rounded-lg bg-brand-500/10 px-3 py-2 text-sm font-medium text-slate-100">{status}</p>
-          <table className="mt-3 w-full text-sm">
-            <thead>
-              <tr className="text-xs text-slate-400"><th className="text-left font-normal">{t("perf.saison.platz")}</th>
-                <th className="text-right font-normal">{t("perf.saison.punkte")}</th></tr>
-            </thead>
-            <tbody className="tabular-nums">
-              {s.regel.platz.map((p, i) => (
-                <tr key={i} className="border-t border-slate-800">
-                  <td className="py-0.5 text-slate-200">{i + 1}.</td>
-                  <td className="py-0.5 text-right font-semibold text-slate-100">{p}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          <p className="mt-3 rounded-lg bg-brand-500/10 px-3 py-2 text-sm text-slate-200">{t("perf.saison.mitmachen", { n: String(s.regel.mitmachen) })}</p>
-          <p className="mt-3 text-sm text-slate-300">{t("perf.saison.kategorien", { kats })}</p>
-          <p className="mt-2 text-xs text-slate-400">{t("perf.saison.regeln", { n: String(s.regel.min_feld), max: String(s.regel.max_tag), jahr: String(s.jahr) })}</p>
-        </InfoDialog>
-      )}
-    </>
+    <Card className="p-4">
+      <div className="mb-2 flex items-center gap-2 font-semibold text-slate-100"><SeasonCupIcon className="h-5 w-5 shrink-0 text-brand-700 dark:text-brand-400" />{t("perf.saisonTitel")}</div>
+      <p className="text-sm text-slate-300">{t("perf.saison.infoIntro")}</p>
+      <p className="mt-2 rounded-lg bg-brand-500/10 px-3 py-2 text-sm font-medium text-slate-100">{status}</p>
+      <table className="mt-3 w-full text-sm">
+        <thead>
+          <tr className="text-xs text-slate-400"><th className="text-left font-normal">{t("perf.saison.platz")}</th>
+            <th className="text-right font-normal">{t("perf.saison.punkte")}</th></tr>
+        </thead>
+        <tbody className="tabular-nums">
+          {s.regel.platz.map((p, i) => (
+            <tr key={i} className="border-t border-slate-800">
+              <td className="py-0.5 text-slate-200">{i + 1}.</td>
+              <td className="py-0.5 text-right font-semibold text-slate-100">{p}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p className="mt-3 rounded-lg bg-brand-500/10 px-3 py-2 text-sm text-slate-200">{t("perf.saison.mitmachen", { n: String(s.regel.mitmachen) })}</p>
+      <p className="mt-3 text-sm text-slate-300">{t("perf.saison.kategorien", { kats })}</p>
+      <p className="mt-2 text-xs text-slate-400">{t("perf.saison.regeln", { n: String(s.regel.min_feld), max: String(s.regel.max_tag), jahr: String(s.jahr) })}</p>
+      {s.schnitt !== undefined && <p className="mt-2 text-xs text-slate-400">{t("perf.rangliste.schnittInfo", { n: String(s.regel.min_tage ?? 10) })}</p>}
+    </Card>
   );
 }
 
-/** Siebte Kachel (Jan 05.12.2026: „koennte auch oben neben die gesamtpunktzahl-kachel … als weitere kachel"): eigene
- *  Saisonpunkte je Tag; Klick oeffnet die Saison-Rangliste nach Ø je Tag. */
-function SchnittKarte({ s, onWahl, className = "" }: { s: Saison; onWahl?: () => void; className?: string }) {
-  const t = useT();
+/** Kleines Umschalt-Symbol (zwei Pfeile) in der Saison-Kachel. */
+function UmschaltSymbol({ className = "" }: { className?: string }) {
   return (
-    <div className={`relative rounded-xl ${className} border border-brand-500/40 bg-brand-500/10 px-2.5 py-2 ${onWahl ? "cursor-pointer hover:bg-brand-500/20" : ""}`}
-      onClick={onWahl} role={onWahl ? "button" : undefined}>
-      <div className="flex items-center gap-2">
-        <DailyAverageIcon className="h-8 w-8 shrink-0 text-brand-700 dark:text-brand-400" />
-        <div className="min-w-0 flex-1">
-          <div className="whitespace-nowrap text-center text-lg font-bold leading-tight tabular-nums text-slate-100">{zahl1(s.schnitt)}</div>
-          <div className="truncate text-center text-[11px] font-semibold uppercase leading-tight tracking-wide text-brand-700 dark:text-brand-300">{t("perf.rangliste.schnitt")}</div>
-        </div>
-      </div>
-    </div>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+      <path d="M7 4 3 8l4 4" /><path d="M3 8h14" /><path d="m17 20 4-4-4-4" /><path d="M21 16H7" />
+    </svg>
   );
 }
 
@@ -366,28 +381,26 @@ function SaisonRangliste({ s, nachSchnitt, onSchnitt }: { s: Saison; nachSchnitt
   );
 }
 
-function UebersichtTab({ je, alle, tage, saison, onSaison }: { je: Record<Kat, Zeile[]>; alle: Zeile[]; tage: string[]; saison?: Saison | null;
-  onSaison?: (nachSchnitt: boolean) => void }) {
+function UebersichtTab({ je, alle, tage, saison, nachSchnitt, onSchnitt, onRangliste }: { je: Record<Kat, Zeile[]>; alle: Zeile[]; tage: string[];
+  saison?: Saison | null; nachSchnitt: boolean; onSchnitt: (an: boolean) => void; onRangliste?: () => void }) {
   const t = useT();
   const quote = (n: number) => (alle.length ? `${Math.round((100 * n) / alle.length)}\u00a0%` : "–");
   const katName = (k: Kat) => t(`perf.kat.${k}`);
-  const mitSchnitt = !!saison && saison.schnitt !== undefined;
   return (
     <>
       {/* Kennzahlen */}
       {/* kompakt, sechs in einer Zeile ab lg (Jan 21.11.2026: „lieber etwas kleiner so das es noch in eine zeile passt ohne
           umbruch"); Werte brechen nie um (bei 1600 px mit Seitenleiste brachen Wert und „%" frueher um) */}
-      {/* Saison + Ø je Tag immer als Paar in der letzten Reihe (Jan 07.12.2026): schmal 2er-Raster mit Top 10 ueber
-          die volle Breite, ab sm 6er-Raster (3 + 2 + Paar), ab xl alle 7 in einer Reihe; ohne Ø wie bisher */}
-      <div className={`grid grid-cols-2 gap-2 ${mitSchnitt ? "sm:grid-cols-6 xl:grid-cols-7" : "sm:grid-cols-3 xl:grid-cols-6"}`}>
+      {/* Wieder genau 6 Kacheln (Jan 07.12.2026): Saison und Ø je Tag teilen sich eine umschaltbare Kachel */}
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-6">
         {([
           [t("perf.tage"), String(tage.length), CalendarCheckIcon],
           [t("perf.besserAls"), alle.length ? `${Math.round(schnitt(alle.map((z) => z.perzentil)))}\u00a0%` : "–", BeatIcon],
           [t("perf.siege"), String(alle.filter((z) => z.platz === 1).length), TrophyIcon],
           [t("perf.podium"), quote(alle.filter((z) => z.platz <= 3).length), PodiumIcon],
           [t("perf.top10"), quote(alle.filter((z) => z.platz <= 10).length), MedalIcon],
-        ] as const).map(([l, v, I], i) => (
-          <Card key={l} className={`px-2.5 py-2 ${!mitSchnitt ? "" : i < 3 ? "sm:col-span-2 xl:col-span-1" : i === 3 ? "sm:col-span-3 xl:col-span-1" : "col-span-2 sm:col-span-3 xl:col-span-1"}`}>
+        ] as const).map(([l, v, I]) => (
+          <Card key={l} className="px-2.5 py-2">
             {/* Icon ueber die ganze Hoehe links; rechts Wert und Label mittig darunter (Jan 20.11.2026) */}
             <div className="flex items-center gap-2">
               <I className="h-8 w-8 shrink-0 text-brand-700 dark:text-brand-400" />
@@ -398,8 +411,7 @@ function UebersichtTab({ je, alle, tage, saison, onSaison }: { je: Record<Kat, Z
             </div>
           </Card>
         ))}
-        {saison && <SaisonKarte s={saison} className={mitSchnitt ? "sm:col-span-3 xl:col-span-1" : ""} onWahl={onSaison ? () => onSaison(false) : undefined} />}
-        {saison && mitSchnitt && <SchnittKarte s={saison} className="sm:col-span-3 xl:col-span-1" onWahl={onSaison ? () => onSaison(true) : undefined} />}
+        {saison && <SaisonKarte s={saison} nachSchnitt={nachSchnitt} onSchnitt={onSchnitt} onRangliste={onRangliste} />}
       </div>
 
 
