@@ -53,7 +53,8 @@ def news_banner(db: Session = Depends(get_db)) -> dict:
 _APP_META: dict[str, dict[str, str]] = {
     # --- Handy-Apps ---
     "ios": {
-        "latest": "1.1.70",   # FREIGEGEBEN 2026-12-02 23:57 (Apple-Mail eligible for distribution, Jans Meldung 07.12.), Build 81, Submission e532955f
+        "latest": "1.1.71",   # FREIGEGEBEN 2026-12-08 (Apple-Mail eligible for distribution, Jans Meldung 08.12.), Build 83, Submission 2b9bdf9e
+        # ALT: "latest": "1.1.70",   # FREIGEGEBEN 2026-12-02 23:57 (Apple-Mail eligible for distribution, Jans Meldung 07.12.), Build 81, Submission e532955f
         # ALT: "latest": "1.1.69",   # FREIGEGEBEN 2026-11-26 (Jans Meldung 27.11.), Apple-Mail eligible for distribution, 1.1.69 for iOS
         # (Submission f71e535d-4766-4cce-93cf-b36732428357, Build 80); Store-Lookup de/us 1.1.69 (released 2026-11-26T22:04:38Z).
         # ALT: "latest": "1.1.68",   # FREIGEGEBEN 2026-11-20 (Jans Meldung), Apple-Mail eligible for distribution, 1.1.68 for iOS
@@ -552,7 +553,8 @@ _APP_META: dict[str, dict[str, str]] = {
     },
     "apple": {
         # Die Watch-App steckt IM iOS-Bundle und traegt dieselbe MARKETING_VERSION (project.yml).
-        "latest": "1.1.70",   # FREIGEGEBEN 2026-12-02 — dieselbe Einreichung wie "ios" (ein Bundle).
+        "latest": "1.1.71",   # FREIGEGEBEN 2026-12-08 — dieselbe Einreichung wie "ios" (ein Bundle).
+        # ALT: "latest": "1.1.70",   # FREIGEGEBEN 2026-12-02 — dieselbe Einreichung wie "ios" (ein Bundle).
         # ALT: "latest": "1.1.69",   # FREIGEGEBEN 2026-11-26 — dieselbe Einreichung wie "ios" (ein Bundle).
         # ALT: "latest": "1.1.68",   # FREIGEGEBEN 2026-11-20 — dieselbe Einreichung wie "ios" (ein Bundle).
         # ALT: "latest": "1.1.67",   # FREIGEGEBEN 2026-11-17 — dieselbe Einreichung wie "ios" (ein Bundle; Watch unveraendert).
@@ -1044,17 +1046,7 @@ IN_REVIEW: list[dict] = [
          "On round Wear OS watches, the foil and sport menu now fits the screen: entries shrink towards the edge.",
      ]},
     # Garmin 1.0.106 am 02.12. eingereicht und FREIGEGEBEN (s. _APP_META["garmin"]); Punkt + Ereignis im Changelog mit garmin 1.0.106.
-    {"name": "iPhone + Apple Watch", "version": "1.1.71",
-     # Build 83, am 07.12.2026 17:07 eingereicht (Jans Meldung, ASC „Warten auf Pruefung", Uebermittlung 2b9bdf9e, Stand bd531a4af): Federation fuer Fahrer, Saison-Rangliste,
-     # leeres Performance-Board, Saison-Kachel umschaltbar + Reiter „Punkte".
-     "eingereicht": "2026-12-07",
-     "items": [
-         "Settings › Federation: decide whether your sessions count in shared leaderboards with other pump foiling platforms, choose what is shared, and see where your data is.",
-         "The Performance board shows the join question first if you have not said yes to the shared leaderboards.",
-         "Season ranking next to the daily ranking, with an average per day and a point split per category.",
-         "Your friends now appear in the top 10 of the leaderboards, and the speed comparison takes any number of sessions.",
-         "Without ranked days yet, the Performance board already shows all tiles and charts, with 0 or a dash instead of a single sentence.",
-     ]},
+    # iPhone + Apple Watch 1.1.71 (Build 83) am 07.12. 17:07 eingereicht, am 08.12. FREIGEGEBEN (Apple-Mail; s. _APP_META["ios"]); Punkte im Changelog mit ios 1.1.71.
     # iPhone + Apple Watch 1.1.70 (Build 81) am 02.12. 08:12 eingereicht, am 02.12. 23:57 FREIGEGEBEN (Apple-Mail; s. _APP_META["ios"]); Punkte im Changelog mit ios 1.1.70.
     # Pumpfoil GT 1.0.9 am 01.12. eingereicht, am 07.12. ABGELEHNT -> ABGELEHNT; Punkt nach NAECHSTES (naechste GT-Fassung).
     # Android 1.1.50 / Wear 1.2.50 am 26.11. eingereicht, am 02.12. ABGELEHNT (Wear: Inhalt auf runder Uhr abgeschnitten) -> ABGELEHNT, Punkte nach NAECHSTES.
