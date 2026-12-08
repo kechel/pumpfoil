@@ -1008,6 +1008,13 @@ ABGELEHNT: list[dict] = [
 # Changelog-Tabelle (`changelog_items`) uebernommen, mit `versionen = {"garmin": "1.0.86"}` —
 # genau der Weg, den der Kommentar unter `items` beschreibt.
 IN_REVIEW: list[dict] = [
+    {"name": "Huawei Watch GT / Fit / D", "version": "1.0.10",
+     # Pumpfoil GT (Lite) 1.0.10 (1000010), am 08.12.2026 eingereicht (Jans Meldung), Mac-Bau aus 7e6b64158+ ohne Snapshot-Warnung,
+     # im Simulator getestet. Fixes zum Pruefbericht 07.12. (Krone Richtung/Traegheit, Wischen, Start); Remarks mit APK-Link.
+     "eingereicht": "2026-12-08",
+     "items": [
+         "New: HUAWEI WATCH GT, Fit and D record pump foiling sessions and upload them through the Pumpfoil app for Android.",
+     ]},
     {"name": "Android phone + Wear OS", "version": "1.1.53 / 1.2.53",
      # Codes 68 / 1064, am 08.12.2026 eingereicht (Jans Meldung, Play: Vorabpruefungen laufen), Bau aus 8d36f6110. Traegt die
      # Punkte der am 08.12. abgelehnten 1.1.52 / 1.2.52 weiter; Wear-Fix runde Uhren afd35d577.
@@ -1216,11 +1223,7 @@ IN_REVIEW: list[dict] = [
 NAECHSTES: list[dict] = [
     # Android 1.1.53 / Wear 1.2.53 am 08.12. eingereicht -> IN_REVIEW.
     # Android phone (AppGallery) 1.1.53 am 08.12.2026 eingereicht -> IN_REVIEW.
-    {"name": "Huawei Watch GT / Fit / D", "version": "",
-     # 1.0.9 am 07.12. abgelehnt (s. ABGELEHNT) — Punkt wandert mit der naechsten GT-Fassung weiter.
-     "items": [
-         "New: HUAWEI WATCH GT, Fit and D record pump foiling sessions and upload them through the Pumpfoil app for Android.",
-     ]},
+    # Huawei Watch GT / Fit / D 1.0.10 am 08.12. eingereicht -> IN_REVIEW.
     # 27.11.2026: Melden in zwei Stufen (Web live, bc4ee97fe); in den Apps gebaut, kommt mit dem naechsten Release.
     # 28.11.2026: Web-Stand Spot-Anfahrt + Surffoil (Welle) + Karten-Ebenen in beide Apps (9e0df5b12).
     # 01.12.2026: eigene Ausruestung + Fuse & tail, Team-Verwaltung als Reiter, Surffoil-Hinweis, Ski/Snowboard (142c3dbd9, 55b0b81a5).
