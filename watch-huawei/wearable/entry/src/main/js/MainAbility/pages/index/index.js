@@ -44,19 +44,27 @@ function art(p, gesamt) {
 
 export default {
   data: {
-    ansicht: "bereit", zeit: "0:00", strecke: "0.00 km", info: "", balken: 0, balkenZeigen: false,
+    ansicht: "bereit", zeit: "", strecke: "", info: "", balken: 0, balkenZeigen: false,
     halten: true, kroneWerte: [], kroneStand: 10, tStart: "", tPause: "", tWeg: "", tStopp: "", tFertig: "", fZeit: "", fStrecke: "", fLaeufe: ""
   },
   onInit() {
     R = holeRecorder();
     if (!R) {
       // Ohne Recorder nichts weiter starten, aber SAGEN warum (Infozeile + Log), statt still leer zu bleiben.
-      this.info = "Kein Recorder (getApp)";
+      this.info = "Kein Recorder";
       return;
     }
     // Texte einmal holen (jedes $t kostet auf der Uhr), Displaygroesse fuer die Promille-Koordinaten.
     // Texte einmal je App-Lauf (am Recorder gemerkt): die Seite wird bei jedem Wechsel zu den Einstellungen neu
     // gebaut, und jedes $t kostet (AppGallery 23.11.2026: Start ~3 s, Wechsel zaeh). Feldtexte erst beim Zeichnen.
+    // Vor dem ersten Bild nur „START" (AppGallery 07.12.2026: Start > 1 s); die uebrigen 15 Texte in weiter2.
+    this.tStart = R.seitenTx ? R.seitenTx.start : this.$t("strings.start");
+    // Start (AppGallery 01.12.2026: „delay of more than one second when launching"): onInit legt nur Texte und START
+    // an; Geraeteinfo, Recorder-Start und erste Anzeige erst nach dem ersten Bild.
+    var t0 = this;
+    this.startUhr = setTimeout(function () { t0.weiter2(); }, 30);
+  },
+  weiter2() {
     if (!R.seitenTx) {
       var keys = ["start", "pause", "resume", "stop", "holding", "discard", "discarded", "paused", "errors",
         "gpsWait", "openPhone", "allSent", "noAccel", "done", "lock", "lockHold"];
@@ -64,19 +72,10 @@ export default {
       for (var j = 0; j < keys.length; j++) R.seitenTx[keys[j]] = this.$t("strings." + keys[j]);
       R.seitenTexte = { paused: R.seitenTx.paused };
     }
-    this.tx = R.seitenTx;
-    this.tStart = this.tx.start;
-    this.tFertig = this.tx.done;
-    // Start (AppGallery 01.12.2026: „delay of more than one second when launching"): onInit legt nur Texte und START
-    // an; Geraeteinfo, Recorder-Start und erste Anzeige erst nach dem ersten Bild.
-    var t0 = this;
-    this.startUhr = setTimeout(function () { t0.weiter2(); }, 30);
-  },
-  weiter2() {
+    this.tx = R.seitenTx; this.tFertig = this.tx.done;
     // Krone erst nach dem ersten Bild (AppGallery 07.12.2026: Start > 1 s) und mit 21 statt 61 Zeilen; s. krone()
     var w = []; for (var k = 0; k <= 20; k++) w.push("" + k);
     this.kroneWerte = w; this.kroneStand = 10; this.kAlt = 10;
-    this.texte = R.seitenTexte;
     this.dw = 466; this.dh = 466; this.lite = true;
     this.seite = 2; this.zustandVorher = ""; this.haltAktion = ""; this.wegScharf = false; this.mahnVorher = R ? R.mahnung : 0;
     var that0 = this;
@@ -181,7 +180,7 @@ export default {
       { k: "t", x: w / 2, y: h * 0.86, s: 30, c: "#fbbf24", a: "c", txt: z ? this.tx.lockHold : "", b: false });
     this.malen(b);
   },
-  feldText(k) { var x = this.texte; return x[k] || (x[k] = this.$t("strings.f_" + k)); },
+  feldText(k) { var x = R.seitenTexte; return x[k] || (x[k] = this.$t("strings.f_" + k)); },
   /** Zeichenbefehle ausfuehren — der Zeichner liegt im app.js-Buendel (common/maler.js), die Seite ist knapp. */
   malen(befehle) {
     // Kein Gleiten mehr (AppGallery 26.11.2026, GT 6/Fit 5: Wischen verzoegert, eckig manchmal ohne Reaktion): es
