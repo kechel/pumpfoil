@@ -1,7 +1,7 @@
 # AppGallery listing — Pumpfoil for Android phones (org.pumpfoil.app), English (UK, default)
 
 Entwurf 08.12.2026 fuer die erste AppGallery-Einreichung der Handy-App (docs/ANDROID-STORES.md). Jan prueft und passt an.
-Screenshots: wie in Google Play (Handy). Icon: brand/stores/huawei/icon-216.png.
+Screenshots: dieselben wie in Google Play, screenshots/mobile/android-store-en/01–08.png. Icon: brand/app-icons/android-512.png (wie im Paket).
 
 ## Brief introduction (max. 80, AppGallery empfiehlt <= 25)
 Pump foiling sessions

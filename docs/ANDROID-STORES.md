@@ -46,7 +46,7 @@ Huawei-eigene Bibliotheken dazukommen (HMS Push, HUAWEI ID Login). Die gehören 
 1. AppGallery Connect › My apps › **Pumpfoil** (Android, `org.pumpfoil.app`, App-ID 119274989). Die App existiert
    seit 09.10.2026 für HUAWEI ID / Wear Engine. Es braucht keine neue App, nur die erste Veröffentlichung.
 2. Distribute › App information: Name, Kurz- und Langbeschreibung (Vorlage: `brand/stores/huawei/listing-*.md`,
-   für das Handy angepasst), Kategorie Sport, Icon 216×216, Screenshots wie in Play, Datenschutz-URL
+   für das Handy: `brand/stores/huawei-android/listing-en.md`), Kategorie Sport, Icon `brand/app-icons/android-512.png`, Screenshots wie in Play: `screenshots/mobile/android-store-en/01–08.png`, Datenschutz-URL
    https://pumpfoil.org/datenschutz, Altersfreigabe, Länder.
 3. Version information › Software version: das signierte APK hochladen.
 4. Prüfhinweis (Remarks): Anmeldung mit Test-Konto (Store-Testkonten wie bei Play), Hinweis auf die Uhren-Kopplung
