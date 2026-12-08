@@ -65,6 +65,13 @@ class RecorderService : Service(), SensorEventListener {
     // CPU wach halten, solange der NORMALE Accel laeuft (Uhr ohne Wake-up-Variante, s. registerSensors).
     private var wachHalten: PowerManager.WakeLock? = null
     @Volatile private var accelAusduenner = AccelAusduenner(40_000_000L)
+    // Accel-Waechter (1.2.54), nur fuer den NORMALEN Sensor: Sensor, Takt und Thread der Anmeldung,
+    // elapsedRealtime des letzten Werts bzw. der letzten (Neu-)Anmeldung.
+    private var accelNormal: Sensor? = null
+    private var accelPeriodeUs = 40_000
+    private var accelHandler: Handler? = null
+    @Volatile private var letzterAccelMs = 0L
+    @Volatile private var accelAngemeldetMs = 0L
     /** GPS kommt aus der Health-Services-Uebung (true) oder vom LocationManager (false). */
     @Volatile private var gpsUeberHs = false
     @Volatile private var lmLaeuft = false
@@ -235,6 +242,38 @@ class RecorderService : Service(), SensorEventListener {
         wachHalten = null
     }
 
+    /**
+     * ACCEL-WAECHTER (Wear 1.2.54, 08.12.2026). Eine Uhr mit Zweit-Prozessor (OPPO Watch X2) bietet keine
+     * Wake-up-Variante; der normale Sensor setzte dort trotz gehaltenem WakeLock immer wieder 10-250 s aus,
+     * waehrend das GPS lueckenlos weiterlief (Messweg `"accel": "normal", "wach": true`, 24,3 von 33,5 min
+     * fehlten). Die App war also wach, nur der Sensor schwieg. Darum: kommt [ACCEL_STILL_MS] lang kein Wert,
+     * den Sensor ab- und gleich wieder anmelden. Ob das die Uhr wieder liefern laesst, zeigt erst der Feldtest;
+     * jeder Eingriff zaehlt im Messweg (`accel_neu`, `accel_still_s`). Nicht fuer die Batch-Variante — die
+     * liefert absichtlich gebuendelt bis zu [ACCEL_LATENZ_US] spaet.
+     */
+    private val accelPruefer: Runnable = object : Runnable {
+        override fun run() {
+            try {
+                val st = Recorder.state.value
+                val s = accelNormal ?: return
+                val h = accelHandler ?: return
+                if (!st.recording || st.paused) return
+                val jetzt = SystemClock.elapsedRealtime()
+                val seit = maxOf(letzterAccelMs, accelAngemeldetMs)
+                if (jetzt - seit > ACCEL_STILL_MS) {
+                    sensors.unregisterListener(this@RecorderService, s)
+                    sensors.registerListener(this@RecorderService, s, accelPeriodeUs, h)
+                    accelAngemeldetMs = jetzt
+                    Recorder.messwegAccelNeu++
+                    android.util.Log.w("Pumpfoil", "Accel seit ${(jetzt - seit) / 1000} s still — neu angemeldet (${Recorder.messwegAccelNeu})")
+                }
+                h.postDelayed(this, ACCEL_PRUEF_MS)
+            } catch (_: Throwable) {
+                // Ein Waechter darf die Aufnahme nie stoppen.
+            }
+        }
+    }
+
     private fun registerSensors() {
         // Modus "gps": kein Roh-Accel (minimaler Speicher); sonst Rate je Modus (full=25, lite=10).
         if (Recorder.recordMode != "gps") {
@@ -252,6 +291,10 @@ class RecorderService : Service(), SensorEventListener {
             } else {
                 sensors.getDefaultSensor(Sensor.TYPE_ACCELEROMETER)?.let {
                     sensors.registerListener(this, it, 1_000_000 / hz, h)
+                    accelNormal = it; accelPeriodeUs = 1_000_000 / hz; accelHandler = h
+                    accelAngemeldetMs = SystemClock.elapsedRealtime(); letzterAccelMs = 0L
+                    h.removeCallbacks(accelPruefer)
+                    h.postDelayed(accelPruefer, ACCEL_PRUEF_MS)
                 }
                 Recorder.messwegAccel = "normal"
                 android.util.Log.i("Pumpfoil", "Accel: normale Variante (${if (batch) "keine Wake-up-Variante" else "vom Server abgeschaltet"})")
@@ -653,6 +696,7 @@ class RecorderService : Service(), SensorEventListener {
         PauseMahnung.absagen(applicationContext)
         sensors.unregisterListener(this)
         cpuSchlafenLassen()
+        accelHandler?.removeCallbacks(accelPruefer); accelHandler = null; accelNormal = null
         accelThread?.quitSafely(); accelThread = null
         accelAusduenner.reset()
         waechter?.shutdownNow(); waechter = null
@@ -669,9 +713,15 @@ class RecorderService : Service(), SensorEventListener {
         when (e.sensor.type) {
             // Eigener Thread, gebuendelt: Zeit aus dem Sensor-Zeitstempel, auf die angeforderte Rate
             // ausgeduennt (s. registerSensors / Messweg.kt).
-            Sensor.TYPE_ACCELEROMETER -> if (accelAusduenner.nehmen(e.timestamp)) {
+            Sensor.TYPE_ACCELEROMETER -> {
+                val jetzt = SystemClock.elapsedRealtime()
+                val vorher = letzterAccelMs
+                if (accelNormal != null && vorher > 0L && jetzt - vorher > ACCEL_LUECKE_MS) Recorder.messwegAccelStillMs += jetzt - vorher
+                letzterAccelMs = jetzt
+                if (accelAusduenner.nehmen(e.timestamp)) {
                 Recorder.addAccel(e.values[0], e.values[1], e.values[2],
                     MessZeit.alterMs(SystemClock.elapsedRealtimeNanos(), e.timestamp))
+                }
             }
             // Nur solange Health Services nichts liefert — sonst wuerde ein alter, passiv
             // mitgelesener Wert den frisch gemessenen ueberschreiben.
@@ -745,6 +795,10 @@ class RecorderService : Service(), SensorEventListener {
         const val LM_STILL_ERSTFIX_MS = 180_000L
         /** Hardware-Batching der Beschleunigung: hoechstens so lange sammelt der Sensor-FIFO. */
         const val ACCEL_LATENZ_US = 10_000_000
+        /** Accel-Waechter (1.2.54): so lange ohne Wert -> Sensor neu anmelden; Prueftakt; ab hier zaehlt Stille. */
+        const val ACCEL_STILL_MS = 3_000L
+        const val ACCEL_PRUEF_MS = 1_000L
+        const val ACCEL_LUECKE_MS = 2_000L
         /** Uebungstyp, wenn das GPS aus Health Services kommt (s. startHeartRate). */
         val UEBUNG_MIT_ORT: ExerciseType = ExerciseType.SURFING
         /** Kann Health Services auf dieser Uhr Ortung fuer Uebungen? Einmal beim App-Start pruefen,

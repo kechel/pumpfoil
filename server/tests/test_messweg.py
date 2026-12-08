@@ -94,3 +94,21 @@ def test_amazfit_meldet_gps_neustarts_und_ortungsmodus(client):
     finally:
         db.close()
     assert mw == {"gps_neustart": 7, "gps_aus_s": 340, "gps_aus_max_s": 61, "gps_modus": 2}
+
+
+def test_wear_meldet_accel_neuanmeldungen(client):
+    """Wear ab 1.2.54 (08.12.2026): Accel-Sensor nach Stille neu angemeldet + Summe der Stille; Unsinn faellt raus."""
+    from app import models
+    from app.db import SessionLocal
+    _, dev = _geraet(client, "messweg-accel@b.de")
+    uuid = "messweg-uuid-accel"
+    client.post("/api/ingest/session", headers=dev, json={"session_uuid": uuid, "started_at": "2026-12-08T09:00:00Z"})
+    r = client.post(f"/api/ingest/session/{uuid}/complete", headers=dev, json={
+        "total_chunks": 0, "messweg": {"accel": "normal", "wach": True, "accel_neu": 12, "accel_still_s": "viel"}})
+    assert r.status_code == 200, r.text
+    db = SessionLocal()
+    try:
+        mw = json.loads(db.query(models.Session).filter_by(session_uuid=uuid).one().messweg_json)
+    finally:
+        db.close()
+    assert mw == {"accel": "normal", "wach": True, "accel_neu": 12}

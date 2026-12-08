@@ -672,10 +672,13 @@ def complete_session(
         # des Energiesparens; -1 fehlt = Energiesparen aus) — Befund 04.11.2026, android GpsSparen.kt.
         # gps_neustart / gps_modus: Amazfit ab 1.0.17 (Neustarts des GPS-Sensors nach Funkstille, eingestellter
         # Ortungsmodus der Uhr 0..5, -1 = nicht lesbar) — Befund 15.11.2026, watch-zepp GEO_NEUSTART_NACH_MS.
+        # accel_neu / accel_still_s: Wear ab 1.2.54 (Accel-Sensor nach Stille neu angemeldet; Summe der Stille in
+        # Sekunden) — Befund 08.12.2026, Uhr mit Zweit-Prozessor setzt den normalen Sensor trotz WakeLock aus.
         mw = {k: body.messweg[k] for k in ("gps", "gps_neu", "gps_wechsel", "accel", "puls_neu", "puls_ende", "wach",
-                                           "gps_aus_s", "gps_aus_max_s", "gps_spar", "gps_neustart", "gps_modus")
+                                           "gps_aus_s", "gps_aus_max_s", "gps_spar", "gps_neustart", "gps_modus",
+                                           "accel_neu", "accel_still_s")
               if k in body.messweg}
-        for k in ("gps_aus_s", "gps_aus_max_s", "gps_spar", "gps_neustart", "gps_modus"):
+        for k in ("gps_aus_s", "gps_aus_max_s", "gps_spar", "gps_neustart", "gps_modus", "accel_neu", "accel_still_s"):
             if k in mw and not (isinstance(mw[k], int) and not isinstance(mw[k], bool) and -1 <= mw[k] <= 86400):
                 del mw[k]
         if isinstance(mw.get("gps_wechsel"), str):
