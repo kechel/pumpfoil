@@ -808,7 +808,9 @@ class MainActivity : ComponentActivity(), AmbientLifecycleObserver.AmbientLifecy
                         // wo Text sonst am Rand klebt. Mit Rand war die Zeichenfläche 420 statt 454 px
                         // breit (am Emulator nachgemessen): alles 7 % zu klein UND nach innen versetzt,
                         // obwohl die Promille-Koordinaten sich auf das ganze Display beziehen.
-                        Modifier.fillMaxSize().then(if (pageLayout != null) Modifier else Modifier.padding(8.dp)),
+                        // Aktionsseite (Pause + Verwerfen nebeneinander) ebenfalls ohne Rand: die beiden Ringe brauchen die volle Breite
+                        // der runden Uhr auf halber Hoehe (bei 192 dp und Schrift 1,15 rund 183 dp).
+                        Modifier.fillMaxSize().then(if (pageLayout != null || (page !in firstData..lastData && page != 1 && page != stopBack)) Modifier else Modifier.padding(8.dp)),
                         verticalArrangement = Arrangement.Center,
                         horizontalAlignment = Alignment.CenterHorizontally,
                     ) {
@@ -840,7 +842,8 @@ class MainActivity : ComponentActivity(), AmbientLifecycleObserver.AmbientLifecy
                             page == 1 || page == stopBack -> {  // Stop-Seiten: 2 s halten -> stoppen (speichert + lädt hoch)
                                 HoldButton(
                                     if (stopMode == "press") I18n.t("rec.stop") else I18n.t("rec.stopHold"),
-                                    Color(0xFFB91C1C), Color(0xFFF87171), press = stopMode == "press",
+                                    // klein: der grosse Ring lag oben unter dem GPS-/Pause-Balken (runder Emulator, 08.12.2026)
+                                    Color(0xFFB91C1C), Color(0xFFF87171), press = stopMode == "press", klein = true,
                                 ) {
                                     RecorderService.stop(applicationContext)
                                 }
@@ -857,14 +860,17 @@ class MainActivity : ComponentActivity(), AmbientLifecycleObserver.AmbientLifecy
                                 // eine unbemerkte Pause kostet die Laeufe danach. Die Profil-
                                 // Einstellung „ein Druck statt halten" gilt auch hier. In der Pause
                                 // laedt die Uhr schon hoch, was sie hat (s. Recorder.teilUpload).
+                                // Pause und Verwerfen NEBENEINANDER (Play-Ablehnung 08.12.2026, „Watch shapes"): uebereinander ragte der
+                                // untere Knopf auf der runden Uhr ueber den Rand; auf halber Hoehe ist die Uhr am breitesten.
+                                Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
                                 HoldButton(
                                     if (s.paused) I18n.t("rec.resume") else I18n.t("rec.pause"),
-                                    Color(0xFF0E7490), Color(0xFF22D3EE), press = stopMode == "press",
+                                    Color(0xFF0E7490), Color(0xFF22D3EE), press = stopMode == "press", klein = true,
                                 ) {
                                     if (s.paused) RecorderService.resume(applicationContext)
                                     else RecorderService.pause(applicationContext)
                                 }
-                                Spacer(Modifier.height(6.dp))
+
                                 // Verwerfen: 2 s halten -> Aufnahme löschen (kein Upload).
                                 // Verwerfen im press-Modus mit ZWEITEM Druck bestaetigen: das Halten
                                 // war hier der einzige Schutz davor, eine Aufnahme mit einem
@@ -876,12 +882,13 @@ class MainActivity : ComponentActivity(), AmbientLifecycleObserver.AmbientLifecy
                                     // haengt nur ein Fragezeichen an — das braucht keinen neuen
                                     // Schluessel und liest sich in jeder Sprache richtig.
                                     I18n.t("rec.discardHold"),
-                                    Color(0xFF92400E), Color(0xFFFBBF24), press = stopMode == "press",
+                                    Color(0xFF92400E), Color(0xFFFBBF24), press = stopMode == "press", klein = true,
                                     bestaetigen = stopMode == "press",
                                     bestaetigenLabel = I18n.t("rec.discardHold") + "?",
                                 ) {
                                     verworfen = true
                                     RecorderService.discard(applicationContext)
+                                }
                                 }
                             }
                         }
@@ -907,9 +914,14 @@ class MainActivity : ComponentActivity(), AmbientLifecycleObserver.AmbientLifecy
                 // _drawLayoutPage kehrt vor _drawPageDots zurueck (RecordView.mc:98-115). Ohne das
                 // standen zwei Punktreihen mit verschiedener Anzahl uebereinander (am Emulator
                 // gesehen: 3 Punkte aus dem Layout, 8 aus dem Ring).
+                // Hoechstens 5 Punkte (Fenster um die aktuelle Seite) und 8 dp Abstand zum Rand: Google Play
+                // lehnte 1.2.52 (Code 1063, 08.12.2026, „Watch shapes") ab — bei 10+ Seiten war die gerade
+                // Punktreihe breiter als die Sehne der runden Uhr an dieser Hoehe und links/rechts abgeschnitten.
                 if (!currentIsLayoutPage) {
-                    Row(Modifier.padding(bottom = 4.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                        repeat(pageCount) { i ->
+                    val sicht = minOf(5, pageCount)
+                    val erster = (pager.currentPage - sicht / 2).coerceIn(0, pageCount - sicht)
+                    Row(Modifier.padding(bottom = 8.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                        for (i in erster until erster + sicht) {
                             Box(Modifier.size(5.dp).background(
                                 if (i == pager.currentPage) Color(0xFF22D3EE) else Color(0xFF475569),
                                 CircleShape))
@@ -1768,6 +1780,8 @@ class MainActivity : ComponentActivity(), AmbientLifecycleObserver.AmbientLifecy
         /** Nur im press-Modus: erst der ZWEITE Druck loest aus (Schutz beim Verwerfen). */
         bestaetigen: Boolean = false,
         bestaetigenLabel: String = "",
+        /** Zwei Knoepfe uebereinander (Aktionsseite): kleiner, damit beide auf die runde Uhr passen. */
+        klein: Boolean = false,
         onHeld: () -> Unit,
     ) {
         var progress by remember { mutableStateOf(0f) }
@@ -1791,17 +1805,21 @@ class MainActivity : ComponentActivity(), AmbientLifecycleObserver.AmbientLifecy
         // zueinander passen — ein Kreishintergrund auf einer nicht-quadratischen Box wird zur
         // Ellipse. Deshalb beide Durchmesser mit demselben Faktor. Deckel bei 1,3, damit der Ring
         // auf der kleinsten runden Uhr (192 dp) mit 125 dp nicht an den Rand stoesst.
-        val schriftSkala = LocalDensity.current.fontScale.coerceIn(1f, 1.3f)
+        val schriftSkala = LocalDensity.current.fontScale.coerceIn(1f, if (klein) 1.15f else 1.3f)
+        // klein (Aktionsseite, Play-Ablehnung 08.12.2026): Ring 78 / Scheibe 64 dp — zwei davon plus GPS-Balken passen in
+        // 192 dp; „Vasthouden" (62 dp bei Faktor 1,0) passt noch in die Scheibe.
+        val ringDp = if (klein) 78 else 96
+        val scheibeDp = if (klein) 64 else 76
         Box(contentAlignment = Alignment.Center) {
             CircularProgressIndicator(
                 progress = progress.coerceAtLeast(0.001f),   // immer sichtbarer Ring (zeigt „halten")
-                modifier = Modifier.size((96 * schriftSkala).dp), strokeWidth = 4.dp,
+                modifier = Modifier.size((ringDp * schriftSkala).dp), strokeWidth = 4.dp,
                 indicatorColor = ring)
             // Plain Box (KEIN Material-Button) -> dessen clickable würde sonst die Press-
             // Geste schlucken und onPress nie feuern.
             Box(
                 modifier = Modifier
-                    .size((76 * schriftSkala).dp)
+                    .size((scheibeDp * schriftSkala).dp)
                     .background(fill, CircleShape)
                     .pointerInput(press, bestaetigen) {
                         // Ein Druck genuegt (Profil-Einstellung): sofort ausloesen, ohne Ring.
