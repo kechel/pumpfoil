@@ -40,6 +40,9 @@ Huawei-eigene Bibliotheken dazukommen (HMS Push, HUAWEI ID Login). Die gehören 
 3. Vor dem Einreichen im Emulator **ohne Google-Dienste** prüfen (AOSP-Abbild, nicht „Google APIs"): kein
    Google-Knopf, Bewerten bzw. Update öffnen die AppGallery-Webseite, kein Fehlerdialog.
 4. Die AppGallery-Einreichung darf eine Fassung hinter Play herlaufen.
+5. Changelog/Release-Tabelle: eigene Zeile **„Android phone (AppGallery)"** (`appmeta.py`: `_APP_META["android-appgallery"]`,
+   `GRUPPEN`, `PRUEFER`), getrennt von „Android phone + Wear OS" (Jan, 08.12.2026). Eingereicht → Eintrag von NAECHSTES
+   nach IN_REVIEW; freigegeben → `latest` und `store_url` setzen, IN_REVIEW-Eintrag raus; abgelehnt → ABGELEHNT.
 
 ## Erste Einreichung in AppGallery Connect (Jan)
 

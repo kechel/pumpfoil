@@ -686,6 +686,13 @@ _APP_META: dict[str, dict[str, str]] = {
         # Ueber den Paketnamen (von Jan im Browser bestaetigt 04.11.); die Form /app/C<App-ID> zeigte NICHTS.
         "store_url": "https://appgallery.huawei.com/app/detail?id=org.pumpfoil.huawei",
     },
+    # Android-Handy-App in der Huawei AppGallery (Jan 08.12.2026: „im Changelog eine eigene Section … getrenntes In Review
+    # und Released"). Gleicher Code wie Play (docs/ANDROID-STORES.md), eigene Einreichung und eigener Freigabe-Stand.
+    "android-appgallery": {
+        "latest": "",       # erst bei der Freigabe setzen
+        "min_supported": "",
+        "store_url": "",    # nach der Freigabe: https://appgallery.huawei.com/app/detail?id=org.pumpfoil.app (im Browser pruefen)
+    },
     "huawei-gt": {          # watch-huawei/lite: Watch GT / Fit / D (LiteOS), braucht Wear Engine
         "latest": "",
         "min_supported": "",
@@ -771,6 +778,7 @@ PRUEFER = {
     # ganze Tabelle auf /changelog verschwand (26.09.2026). tests/test_releases.py prueft jetzt
     # jeden Namen in IN_REVIEW/NAECHSTES gegen diese Liste.
     "Android phone": "Google",
+    "Android phone (AppGallery)": "Huawei AppGallery",
     "Wear OS": "Google",
     "Amazfit": "the Zepp store",
     "Garmin": "the Connect IQ store",
@@ -846,6 +854,7 @@ def _mit_note(liste: list[dict], zustand: str) -> list[dict]:
 GRUPPEN = [
     (("ios", "apple"), "iPhone + Apple Watch"),
     (("android", "wear"), "Android phone + Wear OS"),
+    (("android-appgallery",), "Android phone (AppGallery)"),
     (("garmin",), "Garmin"),
     (("zepp",), "Amazfit"),
     (("huawei-watch5",), "Huawei Watch 5"),
@@ -862,6 +871,7 @@ PLATTFORM_NAMEN = {
     "zepp": "Amazfit",
     "wear": "Wear OS",
     "android": "Android",
+    "android-appgallery": "Android (AppGallery)",
     "ios": "iPhone + Apple Watch",
     # Apple Watch und iPhone stecken in EINEM Bundle mit einer MARKETING_VERSION, deshalb derselbe
     # Name. Ohne diesen Eintrag fiel `PLATTFORM_NAMEN.get(k, k)` auf den rohen Schluessel zurueck
@@ -1203,6 +1213,12 @@ IN_REVIEW: list[dict] = [
 # „Coming next" = gebaut und inhaltlich fertig, aber noch NICHT hochgeladen. Sobald Jan
 # einreicht, wandert der Eintrag unveraendert nach IN_REVIEW (Regel 1 oben).
 NAECHSTES: list[dict] = [
+    {"name": "Android phone (AppGallery)", "version": "1.1.53",
+     # 08.12.2026: erste Einreichung der Handy-App in der Huawei AppGallery, gebaut aus e2f93b46a (APK, Upload-Schluessel).
+     # Beim Einreichen nach IN_REVIEW, bei der Freigabe `_APP_META["android-appgallery"]["latest"]` setzen.
+     "items": [
+         "New: the Pumpfoil app for Android phones is coming to Huawei AppGallery, for phones without Google Play.",
+     ]},
     {"name": "Huawei Watch GT / Fit / D", "version": "",
      # 1.0.9 am 07.12. abgelehnt (s. ABGELEHNT) — Punkt wandert mit der naechsten GT-Fassung weiter.
      "items": [
