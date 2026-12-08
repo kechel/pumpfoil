@@ -4226,11 +4226,26 @@ def get_raw(
     accel_mag: list[float] = []
     accel_band: list[float] = []
     fs_eff = float(s.accel_hz) / ds
+    # Zeit je Probe von DERSELBEN Achse wie die Auswertung (echte Blockzeiten, Sensor-Pausen als Luecke). Bis 08.12.2026 hiess
+    # es hier „Nummer / angeforderte Rate ab 0": Bei Uhren, die den Sensor pausieren (Wear, Nutzermeldung 08.12.: 9 von 33 min
+    # mit Daten), lagen alle Bewegungsdaten zusammengeschoben am Anfang der Label-Ansicht. Rueckfall: der alte Weg.
+    t_ms = None
     if accel.shape[0] > 0:
+        try:
+            from ..analysis.timebase import build_timebase_for_session
+            tb = build_timebase_for_session(s, gps=gps, accel=accel)
+            if tb.has_accel and tb.accel.shape[0] == tb.t_accel_ms.shape[0] and tb.accel_hz:
+                accel, t_ms, rate = tb.accel, np.asarray(tb.t_accel_ms, dtype=float), float(tb.accel_hz)
+                # accel_hz_effective bleibt wie bisher (angefordert / ds) — nur die Zeit je Probe kommt von der Achse
+        except Exception:
+            t_ms = None
+    if accel.shape[0] > 0:
+        rate = float(s.accel_hz) if t_ms is None else rate
         mag = magnitude_g(accel, s.accel_scale)
-        band = bandpass_fft(mag, float(s.accel_hz), 0.3, 3.0)
+        band = bandpass_fft(mag, rate, 0.3, 3.0)
         idx = np.arange(0, mag.size, ds)
-        accel_t = [int(round(i / float(s.accel_hz) * 1000)) for i in idx]
+        accel_t = ([int(round(i / float(s.accel_hz) * 1000)) for i in idx] if t_ms is None
+                   else [int(round(t_ms[i])) for i in idx])
         accel_mag = [round(float(v), 4) for v in mag[idx]]
         accel_band = [round(float(v), 4) for v in band[idx]]
 
