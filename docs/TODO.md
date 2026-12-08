@@ -32,6 +32,10 @@ Sonder-Einstellungen der Tester stehen dabei, damit sie keinen Versionsvergleich
 
 ## 🚀 App-Release-Stand
 
+- **🔲 08.12. — Wear 1.2.54: Accel-Waechter (4479d92ea), fuer das naechste Android/Wear-Release.** Normaler Accel nach 3 s
+  Stille ab- und wieder anmelden (Uhr mit Zweit-Prozessor setzte den Sensor trotz WakeLock 10-250 s aus, GPS lueckenlos).
+  Messweg `accel_neu`/`accel_still_s`, Server nimmt beide an. Kompiliert + Unit-Tests gruen; vor dem Einreichen im Wear-
+  Emulator eine Aufnahme laufen lassen (Waechter darf auf normalen Uhren nie feuern: `accel_neu` = 0). Danach Feldtest beim Melder.
 - **🔲 05.12. — Naechstes App-Release vorbereitet, wartet auf die Freigabe von Android 1.1.52 (Jan: „releasen sobald das
   letzte android release freigegeben wurde").** Portiert aus dem Web (Stand 4f5ff5a42): Saison-Rangliste als Unterreiter
   „Tageswertung | Saison-Rangliste" mit Schaltern „Ø je Tag" (ab 10 Tagen) und „Punkteverteilung" (Standard aus, zwei
