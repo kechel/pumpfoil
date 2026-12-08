@@ -9,7 +9,7 @@ Thank you for the report on 1.0.9 (2026-12-07). Changes in 1.0.10:
 
 Phone app and synchronisation:
 - Recordings are sent to the phone through Wear Engine. The phone app is "Pumpfoil" for Android (package org.pumpfoil.app), version 1.1.49 or later.
-- [JAN: where the reviewer gets the Android app without Google Play — direct APK download link]
+- The phone app is submitted to AppGallery (1.1.53, in review). Direct download of the same signed APK: https://pumpfoil.org/media/dl/pumpfoil-android-1.1.53.apk
 - Test video of the synchronisation, round and square watch: [JAN: link]
 - Without the phone app the watch keeps every recording and shows "open app on phone"; recording itself works without the phone.
 
