@@ -922,12 +922,12 @@ BEKANNTE_PROBLEME: list[dict] = []
 
 
 ABGELEHNT: list[dict] = [
-    {"name": "Android phone + Wear OS", "version": "1.1.50 / 1.2.50",
-     # Google Play, 02.12.2026 13:11 (Jans Meldung): „Watch shapes" — bei Standard-Schriftgroesse passt der Inhalt auf
-     # einer runden Uhr nicht in die Anzeige, Text/Bedienelemente am Rand abgeschnitten (Version code 1061, Screenshot
-     # IN_APP_EXPERIENCE-4888.png). Nichts veroeffentlicht; Fix + neue Fassung 1.1.52 / 1.2.52.
-     "abgelehnt": "2026-12-02",
-     "grund": "on round watches some text was cut off at the screen edge; fixed for the next version"},
+    {"name": "Android phone + Wear OS", "version": "1.1.52 / 1.2.52",
+     # Google Play, 08.12.2026 07:34 (Jans Meldung): erneut „Watch shapes" (Version code 1063, IN_APP_EXPERIENCE-2308.png): auf der
+     # runden Uhr ragten auf der Aktionsseite (Pause/Verwerfen uebereinander) der untere Knopf und die Seitenpunkte ueber den Rand.
+     # 1.1.50 / 1.2.50 war am 02.12. aus demselben Grund abgelehnt (anderer Bildschirm). Fix afd35d577 -> 1.1.53 / 1.2.53.
+     "abgelehnt": "2026-12-08",
+     "grund": "on round watches the pause and discard buttons and the page dots reached past the screen edge; fixed for the next version"},
     {"name": "Huawei Watch GT / Fit / D", "version": "1.0.9",
      # AppGallery-Mail 07.12.2026 (Jans Meldung): Einreichung 2026-12-01 15:14:12 „rejected"; Pruefbericht hinter dem
      # AGC-Login (reportId c38faf36…), Inhalt noch offen. 1.0.8 war am 01.12., 1.0.7 am 26.11., 1.0.6 am 23.11. abgelehnt.
@@ -1016,35 +1016,7 @@ IN_REVIEW: list[dict] = [
      "items": [
          "New: the Pumpfoil app for Android phones is coming to Huawei AppGallery, for phones without Google Play.",
      ]},
-    {"name": "Android phone + Wear OS", "version": "1.1.52 / 1.2.52",
-     # Codes 67 / 1063, am 02.12.2026 eingereicht (Jans Meldung, Play: Vorabpruefungen laufen). Ersetzt die abgelehnte
-     # 1.1.50 / 1.2.50 (Watch shapes) und den internen Test 1.1.51 / 1.2.51.
-     "eingereicht": "2026-12-02",
-     "items": [
-         "Performance tab: flying 100 m, flying minute, longest run and total time on foil per day, with a Top 20 column and points per day.",
-         "Performance tab: the 2027 season score starts on 1 January, and today is shown as preliminary while riders are still uploading.",
-         "History: new curve for the average run time, so you can see whether your runs get longer over time.",
-         "See how much of your foiling time you spend at each speed, in Home › Stats › Speed and for each session in the session details.",
-         "Sort your own sessions by date, longest run, distance or time on the foil, or top speed with the filter button in Sessions › Mine.",
-         "Garmin watches have a new setting to choose whether the motion data also goes into Garmin's own activity file.",
-         "The watch quality table shows the longest complete session with motion data per watch and can be sorted by every value.",
-         "The feedback form asks you to fill in the missing foil or stabilizer details before sending.",
-         "The MCP connection settings moved to Settings › Account, and referee review requests have their own notification switch.",
-         "Pumpfoil now also speaks Croatian, Danish, Swedish and Hungarian, and dictation works in every app language.",
-         "Reporting a session is simpler: next to “Doesn’t look like pumpfoil” there is now one “Report” button for harmful, offensive or manipulated sessions, and “looks fake” is gone.",
-         "Spot pages have a “Directions” button that opens the spot in OpenStreetMap, Google Maps or Apple Maps.",
-         "Surf foil (wave) sessions show the waves inside each run, with wave speed, waves in a row, time on the wave, pumping back out, turns, and new records.",
-         "The session map has a “Wave / pumping” coloring and marks bottom turns and cutbacks on the track.",
-         "Waves, turns and tacks/jibes on the session map can each be switched on or off, and the pumps switch only appears when pumps were detected.",
-         "Your own equipment list for wings, kites, sails, paddles and more: pick the parts per session, or add them to new sessions of a sport automatically.",
-         "New tab “Fuse & tail” under Equipment for your fuselages and carbon tails.",
-         "Team pages: members, events, invite links (with QR codes) and settings are managed right in the team's tabs.",
-         "Surf foil sessions without a recognisable wave direction now say so, with a tip for the owner.",
-         "New sports Ski (alpine) and Snowboard (alpine) for tracking your days on the slopes.",
-         "Fixed: saving your default equipment per sport in the app no longer drops equipment you picked on the web.",
-         "Speed distribution: compare with all riders on any foil (search, star your favourites for the menu), filter by sport, and compare on the session page too.",
-         "On round Wear OS watches, the foil and sport menu now fits the screen: entries shrink towards the edge.",
-     ]},
+    # Android 1.1.52 / Wear 1.2.52 am 02.12. eingereicht, am 08.12. ABGELEHNT (Wear: runde Uhr, Aktionsseite/Seitenpunkte) -> ABGELEHNT, Punkte nach NAECHSTES 1.1.53 / 1.2.53.
     # Garmin 1.0.106 am 02.12. eingereicht und FREIGEGEBEN (s. _APP_META["garmin"]); Punkt + Ereignis im Changelog mit garmin 1.0.106.
     # iPhone + Apple Watch 1.1.71 (Build 83) am 07.12. 17:07 eingereicht, am 08.12. FREIGEGEBEN (Apple-Mail; s. _APP_META["ios"]); Punkte im Changelog mit ios 1.1.71.
     # iPhone + Apple Watch 1.1.70 (Build 81) am 02.12. 08:12 eingereicht, am 02.12. 23:57 FREIGEGEBEN (Apple-Mail; s. _APP_META["ios"]); Punkte im Changelog mit ios 1.1.70.
@@ -1213,6 +1185,34 @@ IN_REVIEW: list[dict] = [
 # „Coming next" = gebaut und inhaltlich fertig, aber noch NICHT hochgeladen. Sobald Jan
 # einreicht, wandert der Eintrag unveraendert nach IN_REVIEW (Regel 1 oben).
 NAECHSTES: list[dict] = [
+    {"name": "Android phone + Wear OS", "version": "1.1.53 / 1.2.53",
+     # Codes 68 / 1064 (gebumpt 08.12.). Traegt die Punkte der am 08.12. abgelehnten 1.1.52 / 1.2.52 weiter; Wear-Fix runde
+     # Uhren afd35d577 (Aktionsseite nebeneinander, hoechstens 5 Seitenpunkte, Stopp-Knopf kleiner).
+     "items": [
+         "Performance tab: flying 100 m, flying minute, longest run and total time on foil per day, with a Top 20 column and points per day.",
+         "Performance tab: the 2027 season score starts on 1 January, and today is shown as preliminary while riders are still uploading.",
+         "History: new curve for the average run time, so you can see whether your runs get longer over time.",
+         "See how much of your foiling time you spend at each speed, in Home › Stats › Speed and for each session in the session details.",
+         "Sort your own sessions by date, longest run, distance or time on the foil, or top speed with the filter button in Sessions › Mine.",
+         "Garmin watches have a new setting to choose whether the motion data also goes into Garmin's own activity file.",
+         "The watch quality table shows the longest complete session with motion data per watch and can be sorted by every value.",
+         "The feedback form asks you to fill in the missing foil or stabilizer details before sending.",
+         "The MCP connection settings moved to Settings › Account, and referee review requests have their own notification switch.",
+         "Pumpfoil now also speaks Croatian, Danish, Swedish and Hungarian, and dictation works in every app language.",
+         "Reporting a session is simpler: next to “Doesn’t look like pumpfoil” there is now one “Report” button for harmful, offensive or manipulated sessions, and “looks fake” is gone.",
+         "Spot pages have a “Directions” button that opens the spot in OpenStreetMap, Google Maps or Apple Maps.",
+         "Surf foil (wave) sessions show the waves inside each run, with wave speed, waves in a row, time on the wave, pumping back out, turns, and new records.",
+         "The session map has a “Wave / pumping” coloring and marks bottom turns and cutbacks on the track.",
+         "Waves, turns and tacks/jibes on the session map can each be switched on or off, and the pumps switch only appears when pumps were detected.",
+         "Your own equipment list for wings, kites, sails, paddles and more: pick the parts per session, or add them to new sessions of a sport automatically.",
+         "New tab “Fuse & tail” under Equipment for your fuselages and carbon tails.",
+         "Team pages: members, events, invite links (with QR codes) and settings are managed right in the team's tabs.",
+         "Surf foil sessions without a recognisable wave direction now say so, with a tip for the owner.",
+         "New sports Ski (alpine) and Snowboard (alpine) for tracking your days on the slopes.",
+         "Fixed: saving your default equipment per sport in the app no longer drops equipment you picked on the web.",
+         "Speed distribution: compare with all riders on any foil (search, star your favourites for the menu), filter by sport, and compare on the session page too.",
+         "On round Wear OS watches, the foil and sport menu now fits the screen: entries shrink towards the edge.",
+     ]},
     # Android phone (AppGallery) 1.1.53 am 08.12.2026 eingereicht -> IN_REVIEW.
     {"name": "Huawei Watch GT / Fit / D", "version": "",
      # 1.0.9 am 07.12. abgelehnt (s. ABGELEHNT) — Punkt wandert mit der naechsten GT-Fassung weiter.
