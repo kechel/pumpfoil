@@ -42,6 +42,7 @@ object WatchSync {
     // force=true: neu minten (Recovery, wenn das bisherige Token serverseitig ungültig ist).
     // Der Cache wird bei jedem Mint aktualisiert -> spätere proaktive Pushes tragen das GÜLTIGE.
     fun pushPairing(ctx: Context, force: Boolean = false) {
+        if (!Dienste.google(ctx)) return   // Wear OS braucht Google-Dienste (Huawei/AppGallery: nichts tun, s. Dienste.kt)
         if (Api.token == null) return
         val app = ctx.applicationContext
         scope.launch(Dispatchers.IO) {
@@ -69,6 +70,7 @@ object WatchSync {
     }
 
     fun refreshConnection(ctx: Context) {
+        if (!Dienste.google(ctx)) return   // Wear OS braucht Google-Dienste (Huawei/AppGallery: nichts tun, s. Dienste.kt)
         val app = ctx.applicationContext
         scope.launch {
             val paired = try {
@@ -90,6 +92,7 @@ object WatchSync {
     // Wear-OS-idiomatisch: man kann die Uhr-App nicht vom Phone aus „pushen", aber den
     // Store-Eintrag auf der Uhr aufrufen (RemoteActivityHelper).
     fun installOnWatch(ctx: Context) {
+        if (!Dienste.google(ctx)) return   // Wear OS braucht Google-Dienste (Huawei/AppGallery: nichts tun, s. Dienste.kt)
         val app = ctx.applicationContext
         scope.launch {
             try {
@@ -106,6 +109,7 @@ object WatchSync {
     }
 
     fun sync(ctx: Context) {
+        if (!Dienste.google(ctx)) return   // Wear OS braucht Google-Dienste (Huawei/AppGallery: nichts tun, s. Dienste.kt)
         if (syncing.value) return
         val app = ctx.applicationContext
         scope.launch {

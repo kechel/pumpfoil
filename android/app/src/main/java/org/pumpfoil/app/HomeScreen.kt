@@ -293,15 +293,8 @@ fun HomeScreen(onOpen: (Int, Long?) -> Unit, onOpenSessions: () -> Unit = {}, on
                         // unserem manuell gepflegten appmeta. Steht die Play-Freigabe noch aus oder
                         // laeuft sie gestaffelt, zeigt Play nur "Oeffnen" (Nutzerbefund 30.07.).
                         // Sauber loest das nur die Play-In-App-Update-API (siehe docs/TODO.md).
-                        val pkg = ctx.packageName
-                        val web = updateUrl.ifBlank { "https://play.google.com/store/apps/details?id=$pkg" }
-                        val go = { u: String ->
-                            ctx.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW,
-                                android.net.Uri.parse(u)))
-                        }
-                        try { go("market://details?id=$pkg") } catch (_: Exception) {
-                            try { go(web) } catch (_: Exception) {}
-                        }
+                        // Store der Installationsquelle: Play oder AppGallery (Dienste.kt, 07.12.2026)
+                        Dienste.storeOeffnen(ctx, updateUrl)
                     },
                     onDismiss = { updateDismissed = true },
                 )

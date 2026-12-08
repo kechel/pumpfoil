@@ -95,6 +95,8 @@ fun RatingDialog(onLater: () -> Unit, onRated: () -> Unit, onFeedback: () -> Uni
 // Natives In-App-Review-Overlay (bleibt in der App, kein Store-Sprung). Google entscheidet
 // system-/kontingentgesteuert, ob es erscheint; klappt es nicht, fallback auf die Store-Seite.
 private fun launchInAppReview(ctx: Context) {
+    // Das Play-Overlay nur, wenn die App aus Play kommt und Google-Dienste da sind; sonst Store der Quelle (Dienste.kt)
+    if (Dienste.quelle(ctx) != "play" || !Dienste.google(ctx)) { openStore(ctx); return }
     val manager = ReviewManagerFactory.create(ctx)
     manager.requestReviewFlow().addOnCompleteListener { task ->
         val act = ctx.findActivity()
@@ -112,11 +114,4 @@ private fun Context.findActivity(): Activity? {
     return null
 }
 
-private fun openStore(ctx: Context) {
-    val pkg = ctx.packageName
-    try {
-        ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=$pkg")))
-    } catch (_: Exception) {
-        try { ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/store/apps/details?id=$pkg"))) } catch (_: Exception) {}
-    }
-}
+private fun openStore(ctx: Context) = Dienste.storeOeffnen(ctx)

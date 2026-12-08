@@ -211,28 +211,31 @@ fun LoginScreen(onLoggedIn: () -> Unit) {
                         // dunkles #131314 mit Rahmen #8E918F und Text #E3E3E3. Feste Hexwerte und
                         // KEINE Theme-Farben: die Vorgabe nennt genau diese Toene, und das
                         // vierfarbige "G" daneben ist ohnehin unveraenderlich.
-                        OutlinedButton(
-                            onClick = {
-                                busy = true; error = null
-                                scope.launch {
-                                    try {
-                                        val idToken = GoogleAuth.idToken(ctx)
-                                        Api.saveToken(ctx, Api.nativeGoogle(idToken)); WatchSync.pushPairing(ctx); onLoggedIn()
-                                    } catch (e: Exception) { error = e.message }
-                                    busy = false
-                                }
-                            },
-                            enabled = !busy, modifier = Modifier.fillMaxWidth(),
-                            shape = MaterialTheme.shapes.medium,
-                            border = BorderStroke(1.dp, if (dunkel) GOOGLE_RAHMEN_DUNKEL else GOOGLE_RAHMEN_HELL),
-                            colors = ButtonDefaults.outlinedButtonColors(
-                                containerColor = if (dunkel) GOOGLE_GRUND_DUNKEL else Color.White,
-                                contentColor = if (dunkel) GOOGLE_TEXT_DUNKEL else GOOGLE_TEXT_HELL),
-                        ) {
-                            Icon(painterResource(R.drawable.ic_google_g), contentDescription = null,
-                                tint = Color.Unspecified, modifier = Modifier.size(20.dp))
-                            Spacer(Modifier.width(10.dp))
-                            Text(I18n.t("login.google"))
+                        // Nur mit Google-Diensten (fehlen auf neueren Huawei-Handys, AppGallery) — s. Dienste.kt
+                        if (Dienste.google(ctx)) {
+                            OutlinedButton(
+                                onClick = {
+                                    busy = true; error = null
+                                    scope.launch {
+                                        try {
+                                            val idToken = GoogleAuth.idToken(ctx)
+                                            Api.saveToken(ctx, Api.nativeGoogle(idToken)); WatchSync.pushPairing(ctx); onLoggedIn()
+                                        } catch (e: Exception) { error = e.message }
+                                        busy = false
+                                    }
+                                },
+                                enabled = !busy, modifier = Modifier.fillMaxWidth(),
+                                shape = MaterialTheme.shapes.medium,
+                                border = BorderStroke(1.dp, if (dunkel) GOOGLE_RAHMEN_DUNKEL else GOOGLE_RAHMEN_HELL),
+                                colors = ButtonDefaults.outlinedButtonColors(
+                                    containerColor = if (dunkel) GOOGLE_GRUND_DUNKEL else Color.White,
+                                    contentColor = if (dunkel) GOOGLE_TEXT_DUNKEL else GOOGLE_TEXT_HELL),
+                            ) {
+                                Icon(painterResource(R.drawable.ic_google_g), contentDescription = null,
+                                    tint = Color.Unspecified, modifier = Modifier.size(20.dp))
+                                Spacer(Modifier.width(10.dp))
+                                Text(I18n.t("login.google"))
+                            }
                         }
 
                         // Weitere Anbieter (Facebook & Co.) ueber den SYSTEMBROWSER — kein fremdes
