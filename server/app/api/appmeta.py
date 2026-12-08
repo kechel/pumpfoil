@@ -1006,6 +1006,14 @@ ABGELEHNT: list[dict] = [
 # Changelog-Tabelle (`changelog_items`) uebernommen, mit `versionen = {"garmin": "1.0.86"}` —
 # genau der Weg, den der Kommentar unter `items` beschreibt.
 IN_REVIEW: list[dict] = [
+    {"name": "Android phone (AppGallery)", "version": "1.1.53",
+     # Huawei AppGallery, erste Einreichung der Handy-App (Jans Meldung 08.12.2026: „New version - Reviewing"), APK 1.1.53 (68)
+     # hochgeladen 2026-12-08 09:01:02, gebaut aus e2f93b46a (Upload-Schluessel, ohne Huawei-App-Signing). Bei der Freigabe
+     # `_APP_META["android-appgallery"]` latest + store_url setzen und diesen Eintrag entfernen.
+     "eingereicht": "2026-12-08",
+     "items": [
+         "New: the Pumpfoil app for Android phones is coming to Huawei AppGallery, for phones without Google Play.",
+     ]},
     {"name": "Android phone + Wear OS", "version": "1.1.52 / 1.2.52",
      # Codes 67 / 1063, am 02.12.2026 eingereicht (Jans Meldung, Play: Vorabpruefungen laufen). Ersetzt die abgelehnte
      # 1.1.50 / 1.2.50 (Watch shapes) und den internen Test 1.1.51 / 1.2.51.
@@ -1213,12 +1221,7 @@ IN_REVIEW: list[dict] = [
 # „Coming next" = gebaut und inhaltlich fertig, aber noch NICHT hochgeladen. Sobald Jan
 # einreicht, wandert der Eintrag unveraendert nach IN_REVIEW (Regel 1 oben).
 NAECHSTES: list[dict] = [
-    {"name": "Android phone (AppGallery)", "version": "1.1.53",
-     # 08.12.2026: erste Einreichung der Handy-App in der Huawei AppGallery, gebaut aus e2f93b46a (APK, Upload-Schluessel).
-     # Beim Einreichen nach IN_REVIEW, bei der Freigabe `_APP_META["android-appgallery"]["latest"]` setzen.
-     "items": [
-         "New: the Pumpfoil app for Android phones is coming to Huawei AppGallery, for phones without Google Play.",
-     ]},
+    # Android phone (AppGallery) 1.1.53 am 08.12.2026 eingereicht -> IN_REVIEW.
     {"name": "Huawei Watch GT / Fit / D", "version": "",
      # 1.0.9 am 07.12. abgelehnt (s. ABGELEHNT) — Punkt wandert mit der naechsten GT-Fassung weiter.
      "items": [
