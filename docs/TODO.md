@@ -1585,6 +1585,12 @@ kleinere Nummer im Store und muesste mit einer weiteren Version geheilt werden.
 
 ## 📥 Inbox
 
+### 08.12.2026 — Label, Trim und Split in EINER Ansicht (Nutzer-Vorschlag, nur gemerkt)
+Ein Nutzer (Wear OS, DM an Jan 08.12. 18:11): „Label → Trim and Split views could be regrouped in a single view: it would be
+easier to trim or split on a view with the trace, the speed and accelerometer data." Heute: Labeling (Karte/Tempo/Accel) und
+Trim bzw. Split getrennt. Idee: Trim-/Split-Griffe in die Label-Ansicht (gleiche Zeitachse, seit 5c71fa670 mit Sensor-Pausen),
+App-Paritaet beachten. Nicht bauen, bis Jan es sagt.
+
 ### 07.12.2026 — Garmin-Nebendisplay (kleiner Kreis): Text wird abgeschnitten + eigenes Datenfeld dort (Nutzer-Vorschlag, nur gemerkt)
 Ein Nutzer (DM an Jan 07.12. 17:22, mit Screenshot): Auf Garmin-Uhren mit dem kleinen runden Nebendisplay (Instinct-
 Linie u. ä.) überdeckt der Rand des Kreises inzwischen Teile des Textes — frühere App-Fassungen ließen den Bereich frei.
