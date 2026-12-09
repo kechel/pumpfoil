@@ -156,7 +156,7 @@ Stufe 2 = zusaetzlich ausgeduennte GPS-Positionen mit Tempo je Punkt und (option
    die Dritte Zugriff bekommen koennten) und bringt neue Anzeigeformen (6.6, 30 Tage Vorlauf). Beides ist bisher nicht
    gemeldet.
 
-## E0. Gebaut (09.12.2026) — Schalter `FED_GARMIN_NUR_EIGENE=1`
+## E0. Gebaut (09.12.2026) — Schalter `FED_GARMIN_NUR_EIGENE=1`, auf pumpfoil.org AN seit 09.12.2026 ~08:00
 
 `server/app/garmin_teilbar.py` (Jan 09.12.: „auf die schlechtere aufnahme umschalten … beides rechnen und speichern …
 lokale leaderboards mit der besseren aufnahme, fed-weites performance-board und events nur mit der version die geteilt

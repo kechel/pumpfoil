@@ -3,9 +3,7 @@
 Stand 09.12.2026, **Entwurf — nicht verschickt**. Empfaenger: connect-support@developer.garmin.com (GCDP Rev H 6.6 nennt
 diese Adresse). Absender: die Adresse des Garmin-Connect-Zugangs. Grundlage: `GARMIN-REGELN.md` (Abschnitt C0 = Datenliste).
 
-**Vor dem Absenden muss stimmen, was die Mail zusagt:** Sessions aus Garmin Connect gehen heute noch in Stufe 1/2 (nur an
-Knoten desselben Betreibers). Die Sperre fuer Knoten anderer Betreiber (GARMIN-REGELN.md, Vorschlag 1) muss gebaut und live
-sein, bevor die Mail rausgeht — sonst ist der dritte Absatz nicht wahr.
+**Erledigt 09.12.2026:** Schalter `FED_GARMIN_NUR_EIGENE=1` ist auf pumpfoil.org an (Commit 8b30ab10f) — die Zusage im dritten Absatz stimmt.
 
 ---
 
