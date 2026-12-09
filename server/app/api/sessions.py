@@ -667,6 +667,51 @@ def _data_version(s, zv: bool) -> int | None:
     return zeitverbergen.stempel(dv) if zv else dv   # R2-G2: Auswertungszeit verraet das Fahrtende
 
 
+_VERKNUEPFUNG = ("suunto-", "polar-", "coros-", "strava-")
+
+
+def _aufnahme_art(uuid: str | None) -> tuple[str, str | None]:
+    """Art einer Aufnahme aus ihrer Kennung -> (art, quelle): garmin | verknuepfung (+Dienst) | datei | zusammengefuehrt |
+    app (eigene Aufnahme unserer Apps, Uhr oder Handy)."""
+    u = uuid or ""
+    if u.startswith("garmin-"):
+        return "garmin", None
+    for p in _VERKNUEPFUNG:
+        if u.startswith(p):
+            return "verknuepfung", p[:-1].capitalize()
+    if u.startswith(("fit-", "imp-")):
+        return "datei", None
+    if u.startswith("merge-"):
+        return "zusammengefuehrt", None
+    if u.startswith("split-"):
+        return "geteilt", None
+    return "app", None
+
+
+def _aufnahmen(db: Session, s: models.Session, out) -> list[dict] | None:
+    """Alle Aufnahmen dieser Fahrt: die sichtbare und die darin aufgegangenen (merged_into). None bei nur einer."""
+    quellen = (db.query(models.Session).filter(models.Session.merged_into == s.id)
+               .order_by(models.Session.started_at, models.Session.id).all())
+    if not quellen:
+        return None
+    from ..federation.nennung import geraete_abzeichen
+    from .. import garmin_teilbar as _gt
+    alle = [s, *quellen]
+    geraete = geraete_abzeichen(db, alle)
+    gv = getattr(out, "garmin_varianten", None) or {}
+    angezeigt = gv.get("app") if gv.get("aktiv") == "app" else s.id
+    if gv:
+        netz = gv["app"] if gv.get("netz") == "app" else s.id
+    else:
+        netz = s.id if (not _gt.an() or _gt.teilbar(db, s) is not None) else None
+    aus = []
+    for x in alle:
+        art, quelle = _aufnahme_art(x.session_uuid)
+        aus.append({"id": x.id, "art": art, "quelle": quelle, "geraet": geraete.get(x.id),
+                    "angezeigt": x.id == angezeigt, "netz": x.id == netz})
+    return aus
+
+
 def _garmin_varianten(db: Session, s: models.Session, out, quelle: str | None, owned: bool, ort_echt) -> None:
     """Session aus Garmin Connect, in der unsere eigene Aufnahme derselben Fahrt steckt (09.12.2026, app/garmin_teilbar.py):
     beide Fassungen sind gerechnet. Jan: „wenn es hier wirklich unterschiede gibt einen umschalter in den session-details
@@ -3282,6 +3327,7 @@ def get_session(
                            .filter(models.Session.merged_into == s.id).scalar() or 0)
     out.split_from = s.split_from
     _garmin_varianten(db, s, out, quelle, owned=(s.user_id == user.id), ort_echt=_ort_echt)
+    out.aufnahmen = _aufnahmen(db, s, out)
     if s.split_from is not None:
         out.split_teile = [x.id for x in db.query(models.Session)
                            .filter(models.Session.split_from == s.split_from, models.Session.deleted.is_(False))

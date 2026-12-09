@@ -490,6 +490,9 @@ export interface SessionSummary {
   split_teile?: number[];       // alle Teile dieser Trennung, zeitlich sortiert
   // Garmin Connect + eigene Aufnahme derselben Fahrt (09.12.2026, server app/garmin_teilbar.py)
   garmin_varianten?: { garmin: number; app: number; netz: "app" | "garmin"; aktiv: "app" | "garmin"; unterschied: boolean } | null;
+  // Alle Aufnahmen dieser Fahrt (09.12.2026), nur bei mehr als einer
+  aufnahmen?: { id: number; art: "garmin" | "app" | "datei" | "verknuepfung" | "zusammengefuehrt" | "geteilt"; quelle: string | null;
+               geraet: string | null; angezeigt: boolean; netz: boolean }[] | null;
   owner_name?: string | null;
   owner_avatar_url?: string | null;
   place_name?: string | null;

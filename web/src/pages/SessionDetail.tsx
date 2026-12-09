@@ -3760,6 +3760,34 @@ export default function SessionDetail() {
           </button>
         </div>
       )}
+
+      {/* Aufnahmen dieser Fahrt (09.12.2026, Jan: „ganz unten vielleicht ein hinweis … wenn es mehrere aufnahmen gibt, welche es
+          gibt und welche angezeigt wird gerade"). Garmin/App lassen sich anklicken (wie der Umschalter oben). */}
+      {(session.aufnahmen?.length ?? 0) > 1 && (
+        <div className="mt-10 border-t border-slate-800 pt-3 text-xs text-slate-400">
+          <span>{t("au.title")} </span>
+          {session.aufnahmen!.map((a, i) => {
+            const name = a.art === "verknuepfung" ? (a.quelle ?? "") : t(`au.${a.art}`);
+            const zusatz = [a.angezeigt ? t("au.shown") : null, a.netz ? t("au.netz") : null].filter(Boolean).join(", ");
+            const wechselbar = session.garmin_varianten && (a.art === "garmin" || a.art === "app") && !a.angezeigt
+              && (a.id === session.garmin_varianten.garmin || a.id === session.garmin_varianten.app);
+            const text = <>{name}{a.geraet ? ` · ${a.geraet}` : ""}{zusatz ? ` (${zusatz})` : ""}</>;
+            return (
+              <span key={a.id}>
+                {i > 0 && " · "}
+                {wechselbar ? (
+                  <button className="text-brand-600 underline dark:text-brand-300" onClick={() => setSearchParams((alt) => {
+                    const n = new URLSearchParams(alt);
+                    if (a.art === "app") n.set("quelle", "app"); else n.delete("quelle");
+                    return n;
+                  }, { replace: true })}>{text}</button>
+                ) : <span className={a.angezeigt ? "text-slate-300" : ""}>{text}</span>}
+              </span>
+            );
+          })}
+          {!session.aufnahmen!.some((a) => a.netz) && <span> — {t("au.nichtNetz")}</span>}
+        </div>
+      )}
     </div>
   );
 }

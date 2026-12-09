@@ -336,6 +336,9 @@ class SessionOut(BaseModel):
     # "netz": "app"|"garmin" (welche Fassung im Netz zaehlt), "aktiv": angezeigte Fassung, "unterschied": bool}. Nur wenn
     # es beide gibt; ?quelle=app liefert die Auswertung der eigenen Aufnahme.
     garmin_varianten: dict | None = None
+    # Alle Aufnahmen dieser Fahrt (09.12.2026, Jan: „ganz unten … ein hinweis wenn es mehrere aufnahmen gibt, welche es
+    # gibt und welche angezeigt wird gerade"): [{id, art, quelle, geraet, angezeigt, netz}], nur bei mehr als einer.
+    aufnahmen: list[dict] | None = None
     place_name: str | None = None  # Spot-Name (Ufer-Venue bevorzugt, sonst Gewässer)
     place_water: str | None = None  # Gewässername als Zusatz-Label (wenn place_name ein Ufer-Venue ist)
     spot_id: int | None = None      # Spot-Cluster-ID (additiv; künftige Clients gruppieren darüber)
