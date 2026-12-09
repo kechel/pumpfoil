@@ -42,6 +42,9 @@ Sonder-Einstellungen der Tester stehen dabei, damit sie keinen Versionsvergleich
   Farbtoene), Kachel „Ø je Tag"; Freunde unter den Top 10 der Bestenlisten; Tempo-Verteilung mit beliebig vielen Vergleichen.
   Android 9a811c36a (`:app:compileDebugKotlin` gruen), iOS 01254ca28 (nur `swiftc -parse` sauber — Xcode-Build steht aus).
   Noch NICHT gebumpt, kein Changelog-Eintrag; vor dem Einreichen im Emulator/Simulator durchklicken.
+  09.12.: dazu SUP-Nutzermeldungen aus dem Web (6922bdea7): Kachel „Max. Tempo (ganze Fahrt)", Paddle-up-Versuche auf der
+  Karte ein/aus, Tempo-Reiter mit Text „ganze Fahrt" und ohne Vergleich mit allen Fahrern bei `art=fahrt`. appmeta
+  NAECHSTES: „Android phone" 1.1.54 und „iPhone + Apple Watch" 1.1.72 mit drei Punkten. Android kompiliert, iOS nur -parse.
 
 - **🟡 02.12. — Garmin 1.0.106 EINGEREICHT + FREIGEGEBEN. iOS 1.1.70 (81) EINGEREICHT 08:12 (Jans Meldung). Android 1.1.50 ABGELEHNT (Watch shapes), 1.1.52 (67) / Wear 1.2.52 (1063) EINGEREICHT.**
 - **🟡 26.11. — iOS 1.1.69 (80) EINGEREICHT 13:58 (✅ FREIGEGEBEN 26.11.), Android 1.1.50 (65) / Wear 1.2.50 (1061) EINGEREICHT ~14:00, Pumpfoil GT 1.0.8 EINGEREICHT ~15:35 (Jans Meldungen).**

@@ -535,6 +535,9 @@ private fun DetailContent(s: SessionDetail, neighbors: Neighbors? = null, onOpen
     var showWellen by remember(s.id) { mutableStateOf(SessionViewPrefs.zeigeWellen(ctxPrefs)) }
     var showKurven by remember(s.id) { mutableStateOf(SessionViewPrefs.zeigeKurven(ctxPrefs)) }
     var showManoever by remember(s.id) { mutableStateOf(SessionViewPrefs.zeigeManoever(ctxPrefs)) }
+    // SUP: Paddle-up-Versuche ein/aus (Web 6922bdea7, Nutzermeldung: das Orange verdeckte die Tempo-Faerbung)
+    var showPaddel by remember(s.id) { mutableStateOf(SessionViewPrefs.zeigePaddel(ctxPrefs)) }
+    LaunchedEffect(showPaddel) { SessionViewPrefs.merkePaddel(ctxPrefs, showPaddel) }
     LaunchedEffect(showWellen, showKurven, showManoever) {
         SessionViewPrefs.merkeEbenen(ctxPrefs, showWellen, showKurven, showManoever)
     }
@@ -1126,6 +1129,8 @@ private fun DetailContent(s: SessionDetail, neighbors: Neighbors? = null, onOpen
                                 add(Triple(I18n.t("sd.waveTurns"), showKurven) { v: Boolean -> showKurven = v })
                             if (manoever?.items.orEmpty().isNotEmpty())
                                 add(Triple("${I18n.t("sd.tacks")}/${I18n.t("sd.jibes")}", showManoever) { v: Boolean -> showManoever = v })
+                            if (paddel?.versuche.orEmpty().isNotEmpty())
+                                add(Triple(I18n.t("sd.attempts"), showPaddel) { v: Boolean -> showPaddel = v })
                         }
                         // Startversuche nur anbieten, wenn es welche gibt (oder noch geladen wird).
                         // Bewusst NICHT an der Kachel-Zahl festmachen: die gilt nur fuer den ausgewerteten
@@ -1203,7 +1208,7 @@ private fun DetailContent(s: SessionDetail, neighbors: Neighbors? = null, onOpen
                         if (showAttempts && pumpzahlen) attempts.orEmpty() else emptyList(),
                             selectedRun, { selectedRun = if (selectedRun == it) null else it },
                             if (colorMode == ColorMode.TURNS) carve else null, carveGMax,
-                            Modifier.fillMaxWidth().height(kartenHoehe()), ganzeFahrt = zeigeGanz, tempoSkala = tempoSkala, manoever = manoever?.items.orEmpty(), sprints = paddel?.versuche?.map { it.linie }.orEmpty(), schlaege = (if (zeigeGanz) paddel?.schlagPkt else paddel?.versuche?.flatMap { it.schlagPkt }).orEmpty(), wellen = wellePumpen?.linien.orEmpty(), wellenFenster = wellenFenster, wellenKurven = welleOzean?.kurvenListe.orEmpty(), zeigeWellen = showWellen, zeigeKurven = showKurven, zeigeManoever = showManoever, idxMs = idxMs, sprintIdx = sprintIdx, sprintSchild = sprintSchild, ebeneIdx = ebeneIdx, ebeneSchild = ebeneSchild)
+                            Modifier.fillMaxWidth().height(kartenHoehe()), ganzeFahrt = zeigeGanz, tempoSkala = tempoSkala, manoever = manoever?.items.orEmpty(), sprints = if (showPaddel) paddel?.versuche?.map { it.linie }.orEmpty() else emptyList(), schlaege = (if (zeigeGanz) paddel?.schlagPkt else paddel?.versuche?.flatMap { it.schlagPkt }).orEmpty(), wellen = wellePumpen?.linien.orEmpty(), wellenFenster = wellenFenster, wellenKurven = welleOzean?.kurvenListe.orEmpty(), zeigeWellen = showWellen, zeigeKurven = showKurven, zeigeManoever = showManoever, idxMs = idxMs, sprintIdx = sprintIdx, sprintSchild = sprintSchild, ebeneIdx = ebeneIdx, ebeneSchild = ebeneSchild)
                         // Vollbild-Karte (PWA-Paritaet: dort ein Knopf "Vollbild" ueber der Karte
                         // bzw. die Taste F). Hier ein Knopf IN der Kartenecke — dasselbe Muster,
                         // das die Vergleichskarte dieser App schon nutzt.
@@ -1227,7 +1232,7 @@ private fun DetailContent(s: SessionDetail, neighbors: Neighbors? = null, onOpen
                                 if (showAttempts && pumpzahlen) attempts.orEmpty() else emptyList(),
                                 selectedRun, { selectedRun = if (selectedRun == it) null else it },
                                 if (colorMode == ColorMode.TURNS) carve else null, carveGMax,
-                                Modifier.fillMaxSize(), ganzeFahrt = zeigeGanz, tempoSkala = tempoSkala, manoever = manoever?.items.orEmpty(), sprints = paddel?.versuche?.map { it.linie }.orEmpty(), schlaege = (if (zeigeGanz) paddel?.schlagPkt else paddel?.versuche?.flatMap { it.schlagPkt }).orEmpty(), wellen = wellePumpen?.linien.orEmpty(), wellenFenster = wellenFenster, wellenKurven = welleOzean?.kurvenListe.orEmpty(), zeigeWellen = showWellen, zeigeKurven = showKurven, zeigeManoever = showManoever, idxMs = idxMs, sprintIdx = sprintIdx, sprintSchild = sprintSchild, ebeneIdx = ebeneIdx, ebeneSchild = ebeneSchild)
+                                Modifier.fillMaxSize(), ganzeFahrt = zeigeGanz, tempoSkala = tempoSkala, manoever = manoever?.items.orEmpty(), sprints = if (showPaddel) paddel?.versuche?.map { it.linie }.orEmpty() else emptyList(), schlaege = (if (zeigeGanz) paddel?.schlagPkt else paddel?.versuche?.flatMap { it.schlagPkt }).orEmpty(), wellen = wellePumpen?.linien.orEmpty(), wellenFenster = wellenFenster, wellenKurven = welleOzean?.kurvenListe.orEmpty(), zeigeWellen = showWellen, zeigeKurven = showKurven, zeigeManoever = showManoever, idxMs = idxMs, sprintIdx = sprintIdx, sprintSchild = sprintSchild, ebeneIdx = ebeneIdx, ebeneSchild = ebeneSchild)
                             IconButton(
                                 onClick = { mapFull = false },
                                 // Karte bleibt randlos, das X nicht — sonst liegt es unter der Statusleiste.

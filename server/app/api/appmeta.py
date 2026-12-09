@@ -1291,6 +1291,19 @@ NAECHSTES: list[dict] = [
     # iOS 1.1.69 (80). Wear selbst ohne Aenderung (Gleichschritt).
     # Android 1.1.50 / Wear 1.2.50 am 26.11. eingereicht -> IN_REVIEW.
     # iPhone + Apple Watch 1.1.69 am 26.11. eingereicht -> IN_REVIEW.
+    # 09.12.2026: Web-Stand der SUP-Nutzermeldungen (6922bdea7) in beide Apps, nicht gebumpt (Android 1.1.53 im Review).
+    {"name": "Android phone", "version": "1.1.54",
+     "items": [
+         "SUP sessions show the max speed of the whole ride next to the max speed on the foil.",
+         "Paddle-up attempts on the session map can be switched off, so you can see the speed coloring underneath.",
+         "Home › Stats › Speed: for sports where the whole ride counts, like SUP foil and wing foil, the speed distribution covers your moving time on the whole ride.",
+     ]},
+    {"name": "iPhone + Apple Watch", "version": "1.1.72",
+     "items": [
+         "SUP sessions show the max speed of the whole ride next to the max speed on the foil.",
+         "Paddle-up attempts on the session map can be switched off, so you can see the speed coloring underneath.",
+         "Home › Stats › Speed: for sports where the whole ride counts, like SUP foil and wing foil, the speed distribution covers your moving time on the whole ride.",
+     ]},
     {"name": "Huawei Watch 3 / 4", "version": "on hold",
      "spaeter": "not planned for now",
      "items": [

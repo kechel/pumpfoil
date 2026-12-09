@@ -108,6 +108,8 @@ data class TempoEigen(
     val spots: List<TempoAuswahl> = emptyList(),
     // eigene Sportarten mit Sessions (01.12.2026) — fuer den Sportart-Filter; fehlt bei aelteren Servern
     val sportarten: List<String> = emptyList(),
+    // "fahrt" = ganze Fahrt in Bewegung (Sportarten mit Gesamtzahl vorn, Web 6922bdea7); dann kein Vergleich mit allen Fahrern
+    val art: String = "foil",
 )
 
 /** GET /api/tempo/foils — Foil mit Community-Vergleich (Name + Fahrerzahl), fuer die Suche „Alle Fahrer auf …". */
@@ -564,6 +566,7 @@ private fun TempoVergleichZeile(slot: TempoSlot, sport: String, period: String, 
                                 merkFoils: List<TempoFoilEintrag>, onAendern: (TempoSlot) -> Unit,
                                 onReihe: (Int, TempoReihe?) -> Unit, onEntfernen: (() -> Unit)?) {
     var vInfo by remember(slot.id) { mutableStateOf<TempoFoil?>(null) }
+    val fahrt = d?.art == "fahrt"   // Werte aller Fahrer sind On-Foil-Sekunden -> nicht vergleichbar
     val farbe = VGL_FARBEN[slot.farbe % VGL_FARBEN.size]
     val (vgl, andereId, andereLabel) = Triple(slot.vgl, slot.andereId, slot.andereLabel)
     LaunchedEffect(vgl, period, spotId, foilId, sport, andereId, d?.foils?.size) {
@@ -595,9 +598,9 @@ private fun TempoVergleichZeile(slot: TempoSlot, sport: String, period: String, 
         Box(Modifier.size(width = 16.dp, height = 3.dp).background(farbe))
         Box(Modifier.weight(1f)) {
             Dropdown(listOf("" to "—") +
-                (if (foilId != null) listOf("community" to I18n.t("tempo.compareCommunity")) else emptyList()) +
-                (if (andereId != null) listOf("andere" to I18n.t("tempo.communityOnKurz").replace("{foil}", andereLabel)) else emptyList()) +
-                merkFoils.filter { it.id != foilId && it.id != andereId }
+                (if (foilId != null && !fahrt) listOf("community" to I18n.t("tempo.compareCommunity")) else emptyList()) +
+                (if (andereId != null && !fahrt) listOf("andere" to I18n.t("tempo.communityOnKurz").replace("{foil}", andereLabel)) else emptyList()) +
+                merkFoils.filter { !fahrt && it.id != foilId && it.id != andereId }
                     .map { "merk:${it.id}" to "★ " + I18n.t("tempo.communityOnKurz").replace("{foil}", it.label) } +
                 d?.foils.orEmpty().filter { it.id != foilId }.map { "foil:${it.id}" to it.label },
                 vgl, { v ->
@@ -605,7 +608,7 @@ private fun TempoVergleichZeile(slot: TempoSlot, sport: String, period: String, 
                     onAendern(if (m != null) slot.copy(andereId = m.id, andereLabel = m.label, vgl = "andere") else slot.copy(vgl = v))
                 })
         }
-        TempoFoilSuche(sport, foilId) { f -> onAendern(slot.copy(andereId = f.id, andereLabel = f.label, vgl = "andere")) }
+        if (!fahrt) TempoFoilSuche(sport, foilId) { f -> onAendern(slot.copy(andereId = f.id, andereLabel = f.label, vgl = "andere")) }
         if (onEntfernen != null) IconButton(onClick = onEntfernen, modifier = Modifier.size(36.dp)) {
             Icon(Icons.Filled.Close, contentDescription = I18n.t("tempo.removeCompare"), modifier = Modifier.size(18.dp))
         }
@@ -663,7 +666,7 @@ fun TempoBereich() {
 
     Column(Modifier.fillMaxWidth()) {
         Text(I18n.t("tempo.title"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-        Text(I18n.t("tempo.intro"), style = MaterialTheme.typography.bodySmall, color = grau, modifier = Modifier.padding(top = 2.dp, bottom = 8.dp))
+        Text(I18n.t(if (d?.art == "fahrt") "tempo.introRide" else "tempo.intro"), style = MaterialTheme.typography.bodySmall, color = grau, modifier = Modifier.padding(top = 2.dp, bottom = 8.dp))
         val sportarten = d?.sportarten.orEmpty()
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             if (sportarten.size > 1) Feld(I18n.t("tempo.sport"), Modifier.weight(1f)) {

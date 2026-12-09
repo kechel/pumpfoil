@@ -20,6 +20,7 @@ internal object SessionViewPrefs {
     private const val K_WELLEN = "sd_show_wellen"
     private const val K_KURVEN = "sd_show_kurven"
     private const val K_MANOEVER = "sd_show_manoever"
+    private const val K_PADDEL = "sd_paddel"   // SUP: Paddle-up-Versuche auf der Karte (09.12.2026)
 
     private fun p(ctx: Context) = ctx.getSharedPreferences(DATEI, Context.MODE_PRIVATE)
 
@@ -42,6 +43,8 @@ internal object SessionViewPrefs {
     fun zeigeWellen(ctx: Context): Boolean = p(ctx).getBoolean(K_WELLEN, true)
     fun zeigeKurven(ctx: Context): Boolean = p(ctx).getBoolean(K_KURVEN, true)
     fun zeigeManoever(ctx: Context): Boolean = p(ctx).getBoolean(K_MANOEVER, true)
+    fun zeigePaddel(ctx: Context): Boolean = p(ctx).getBoolean(K_PADDEL, true)
+    internal fun merkePaddel(ctx: Context, an: Boolean) { p(ctx).edit().putBoolean(K_PADDEL, an).apply() }
 
     internal fun merkeEbenen(ctx: Context, wellen: Boolean, kurven: Boolean, manoever: Boolean) {
         p(ctx).edit().putBoolean(K_WELLEN, wellen).putBoolean(K_KURVEN, kurven).putBoolean(K_MANOEVER, manoever).apply()

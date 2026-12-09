@@ -2075,6 +2075,8 @@ struct TempoEigen: Decodable {
     var spots: [Eintrag] = []
     /// Eigene Sportarten mit Sessions (01.12.2026, web 8b559faa7) — fehlt bei aelteren Servern.
     var sportarten: [String]? = nil
+    /// "fahrt" = ganze Fahrt in Bewegung (Sportarten mit Gesamtzahl vorn, web 6922bdea7) — dann kein Vergleich mit allen Fahrern.
+    var art: String? = nil
 }
 
 /// GET /api/tempo/foils: Foil mit Community-Vergleich (ab min_fahrer Fahrern in der Sportart), fuer „Alle Fahrer auf …".
@@ -2554,7 +2556,7 @@ struct TempoBereich: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             Text(Loc.t("tempo.title", lang)).font(.title3).fontWeight(.bold)
-            Text(Loc.t("tempo.intro", lang)).font(.subheadline).foregroundStyle(.secondary)
+            Text(Loc.t(d?.art == "fahrt" ? "tempo.introRide" : "tempo.intro", lang)).font(.subheadline).foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
             filterZeilen
             vergleichsZeilen
@@ -2714,6 +2716,7 @@ private struct TempoVergleichZeile: View {
     @State private var suche: Bool = false
 
     private var farbe: Color { tempoVglFarben[slot.farbe % tempoVglFarben.count] }
+    private var fahrt: Bool { d?.art == "fahrt" }
     private var ladeSchluessel: String {
         "\(slot.vgl)|\(sport)|\(period)|\(spotId ?? -1)|\(foilId ?? -1)|\(slot.andere?.id ?? -1)|\(d?.foils.count ?? 0)"
     }
@@ -2727,9 +2730,11 @@ private struct TempoVergleichZeile: View {
                 RoundedRectangle(cornerRadius: 1).fill(farbe).frame(width: 16, height: 3).accessibilityHidden(true)
                 auswahl
                 Spacer(minLength: 0)
-                Button { suche = true } label: { Image(systemName: "magnifyingglass") }
-                    .buttonStyle(.bordered)
-                    .accessibilityLabel(Loc.t("tempo.searchOther", lang))
+                if !fahrt {
+                    Button { suche = true } label: { Image(systemName: "magnifyingglass") }
+                        .buttonStyle(.bordered)
+                        .accessibilityLabel(Loc.t("tempo.searchOther", lang))
+                }
                 if let entfernen {
                     Button(action: entfernen) { Image(systemName: "xmark") }
                         .buttonStyle(.bordered)
@@ -2773,9 +2778,10 @@ private struct TempoVergleichZeile: View {
     private var auswahl: some View {
         Picker(Loc.t("tempo.compare", lang), selection: vglBindung) {
             Text("—").tag("")
-            if foilId != nil { Text(Loc.t("tempo.compareCommunity", lang)).tag("community") }
-            if let a = slot.andere { Text(tempoCommunityOnKurz(a.label, lang)).tag("andere") }
-            ForEach(merkFoils) { f in Text(tempoMerkText(f.label, lang)).tag("merk:\(f.id)") }
+            // Ganze Fahrt: die Werte aller Fahrer sind On-Foil-Sekunden, also kein Vergleich damit (web 6922bdea7).
+            if foilId != nil && !fahrt { Text(Loc.t("tempo.compareCommunity", lang)).tag("community") }
+            if let a = slot.andere, !fahrt { Text(tempoCommunityOnKurz(a.label, lang)).tag("andere") }
+            if !fahrt { ForEach(merkFoils) { f in Text(tempoMerkText(f.label, lang)).tag("merk:\(f.id)") } }
             ForEach(vglFoils) { f in Text(f.label).tag("foil:\(f.id)") }
         }
         .pickerStyle(.menu)

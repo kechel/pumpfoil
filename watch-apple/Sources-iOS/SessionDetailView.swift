@@ -119,6 +119,8 @@ struct SessionDetailView: View {
     @AppStorage("sd_show_wellen") private var showWellen = true
     @AppStorage("sd_show_kurven") private var showKurven = true
     @AppStorage("sd_show_manoever") private var showManoever = true
+    // SUP: Paddle-up-Versuche auf der Karte ein/aus (web 6922bdea7, Nutzermeldung: das Orange verdeckte die Tempo-Faerbung)
+    @AppStorage("sd_show_paddel") private var showPaddel = true
     @State private var allFoils: [Foil] = []
     @State private var mineIds: Set<Int> = []
     @State private var showTrim = false
@@ -1195,6 +1197,9 @@ struct SessionDetailView: View {
         if !(manoever?.items ?? []).isEmpty {
             Toggle(manoeverLabel, isOn: $showManoever).font(.caption).fixedSize()
         }
+        if !(paddel?.versuche ?? []).isEmpty {
+            Toggle(Loc.t("sd.attempts", lang), isOn: $showPaddel).font(.caption).fixedSize()
+        }
     }
 
     private var manoeverLabel: String { Loc.t("sd.tacks", lang) + "/" + Loc.t("sd.jibes", lang) }
@@ -1396,7 +1401,7 @@ struct SessionDetailView: View {
                         carveArcs: arcs, carveGMax: v.carveGMax,
                         ganzeFahrt: karteGanzMoeglich && ganzeFahrt, tempoSkala: tempoSkala,
                         manoever: mv,
-                        sprints: (paddel?.versuche ?? []).map { $0.linie ?? [] },
+                        sprints: showPaddel ? (paddel?.versuche ?? []).map { $0.linie ?? [] } : [],
                         // Nur in den gezeigten Abschnitten: ganze Fahrt alle, „nur Foil" nur die Sprintschlaege (20.10.2026).
                         schlaege: (karteGanzMoeglich && ganzeFahrt) ? (paddel?.schlag_pkt ?? []) : (paddel?.versuche ?? []).flatMap { $0.schlag_pkt ?? [] },
                         wellen: wellenBand,
