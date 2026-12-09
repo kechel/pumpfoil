@@ -41,7 +41,7 @@ in this exchange. Exactly this would leave our server, per activity, for riders 
 - **Never**: raw sensor data (accelerometer, gyroscope), the original FIT file, or the full-resolution GPS recording.
 
 Safeguards: explicit opt-in per rider with easy withdrawal; withdrawal or deletion removes the data from every server in
-the network; the network agreement binds all operators to the same rules; the data is never used for AI training or
+the network; the network agreement binds all operators to the same rules, including that device and source stay visible and are passed on, following the manufacturer’s attribution rules (section 4.4); the data is never used for AI training or
 evaluation; receiving servers must show the source as "Garmin [device model]".
 
 **2. Notice under 5.1(n) and 6.6.** Please treat this as our notice of the change in infrastructure (partner servers
