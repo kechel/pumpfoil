@@ -19,8 +19,8 @@ export default function FedNetzweitBeenden() {
 }
 
 /** Jan 01.12.2026: „das hier bitte auch nur in einem popup editierbar machen und erst anwenden nach speichern" — Stand als
- *  Anzeige, Aendern im Popup (NetzweitWahl im Entwurf-Modus), erst „Speichern & anwenden" schickt es ab. Beenden bleibt der
- *  eigene Weg darunter (mit den Folgen). */
+ *  Anzeige, Aendern im Popup (NetzweitWahl im Entwurf-Modus), erst „Speichern & anwenden" schickt es ab. Beenden ist der
+ *  eigene Weg mit den Folgen, seit 09.12. unten im selben Popup. */
 export function NetzweitKonto({ oben }: { oben?: boolean }) {
   const [s, laden] = useNetzStand();
   const ft = useFt();
@@ -73,9 +73,10 @@ export function NetzweitKonto({ oben }: { oben?: boolean }) {
             <button className="rounded-xl bg-brand-500 px-4 py-2 text-sm font-semibold text-slate-950 disabled:opacity-50"
               disabled={busy || !geaendert} onClick={speichern}>{ft("netzweitBeenden.saveApply")}</button>
           </div>
+          {/* Jan 09.12.: Beenden mit Folgen und Widerruf gehoert ins Bearbeiten-Popup, nicht unter die Anzeige */}
+          <NetzweitBeenden s={s} laden={laden} />
         </Dialog>
       )}
-      <NetzweitBeenden s={s} laden={laden} />
     </div>
   );
 }
@@ -97,11 +98,13 @@ function NetzweitBeenden({ s, laden }: { s: NonNullable<ReturnType<typeof useNet
   if (fertig) return <p className="mt-3 text-sm text-slate-300">{fertig}</p>;
   return (
     <div className="mt-4 border-t border-slate-800 pt-3">
-      <p className="text-sm font-semibold text-slate-200">{ft("netzweitBeenden.endNetworkWideParticipation")}</p>
+      {/* Jan 09.12.: der Titel selbst ist der Link (Nutzer fanden den Widerruf hinter „What happens then?" nicht) */}
       {!offen ? (
-        <button className="mt-1 text-sm text-slate-400 underline" onClick={() => setOffen(true)}>{ft("netzweitBeenden.whatHappensThen")}</button>
+        <button className="text-sm font-semibold text-slate-200 underline hover:text-red-700 dark:hover:text-red-300" onClick={() => setOffen(true)}>
+          {ft("netzweitBeenden.endNetworkWideParticipation")}</button>
       ) : (
-        <div className="mt-2 space-y-2 text-sm text-slate-300">
+        <div className="space-y-2 text-sm text-slate-300">
+          <p className="font-semibold text-slate-200">{ft("netzweitBeenden.endNetworkWideParticipation")}</p>
           <ul className="list-disc space-y-1 pl-5">
             {[ft("netzweitBeenden.folge1"), ft("netzweitBeenden.folge2"), ft("netzweitBeenden.folge3"), ft("netzweitBeenden.folge4"),
               ft("netzweitBeenden.folge5")].map((x, i) => <li key={i}>{x}</li>)}</ul>
