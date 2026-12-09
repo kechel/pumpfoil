@@ -1,0 +1,122 @@
+# Garmin-Regeln fuer das Teilen im Netz (Stufe 1 / Stufe 2)
+
+Stand 09.12.2026. Anlass: Ein Plattform-Partner wies darauf hin, dass Garmin fuer Daten aus der eigenen Uhren-App andere
+Regeln hat als fuer Daten aus Garmin Connect. Hier stehen beide Regelwerke getrennt, dazu die Bewertung je Stufe und die
+offenen Fragen an Garmin. **Keine Rechtsberatung** — eine Sammlung der Vertragstexte mit unserer Lesart; wo der Text
+mehrdeutig ist, steht das dabei.
+
+## Quellen
+
+| Kuerzel | Dokument | Gilt fuer |
+|---|---|---|
+| **CIQ** | Connect IQ SDK License Agreement, Exhibit A „Application Requirements" (online „Updated August 6, 2024", https://developer.garmin.com/downloads/connect-iq/sdks/agreement.html; im SDK 9.3.0 liegt die Fassung vom 08.05.2017 mit gleichem Wortlaut der Datenklauseln) | unsere Uhren-App (`watch/`, `watch-dance/`) und alles, was sie selbst aufzeichnet und hochlaedt |
+| **CIQ-RG** | Connect IQ App Review Guidelines (Stand 13.10.2021, SDK-Doku) | dito |
+| **GCDP** | Garmin Connect Developer Program Agreement Rev H mit Affidavit (`~/garmin-doku/`, nicht im Repo) | Daten aus der Kontoverknuepfung Garmin Connect (Activity API, Push der FIT-Datei) |
+| **BRAND** | Garmin API Brand Guidelines V 6.30.2025 (`~/garmin-doku/branding/`) | laut eigenem Satz „all developers"; formal an die API-Lizenzen gebunden |
+
+## A. Daten aus unserer eigenen Uhren-App (Connect IQ)
+
+Die App zeichnet GPS, Beschleunigung und Puls selbst auf und laedt sie ueber die Handy-Bruecke direkt zu uns. Im Bestand
+sind das alle Sessions mit `herkunft = app` von Garmin-Uhren.
+
+| Regel | Fundstelle | Was sie verlangt | Stand bei uns |
+|---|---|---|---|
+| Datenschutzerklaerung | CIQ I.a | welche Daten, wie gesammelt, genutzt, gespeichert und **weitergegeben**, wie lange, wie man widerspricht; Daten gehen an uns, nicht an Garmin | Abschnitt Federation in der Datenschutzerklaerung (`federation/datenschutz.py`) — Weitergabe an andere Knoten beschrieben |
+| Aufbewahrung | CIQ I.b | nicht laenger als fuer den Betrieb noetig, sonst ausdrueckliche Zustimmung | Konto-Lebensdauer, Loeschung absolut |
+| Standort | CIQ I.c | Standort nur nach Opt-in | GPS erst mit der Aufnahme, Hinweis im Assistenten |
+| Zustimmung und Zweckbindung | CIQ I.d Satz 1 | Information „from Garmin" ueber Nutzer/Aktivitaeten nur mit **ausdruecklicher vorheriger Zustimmung**, nur fuer den zugestimmten Zweck | Netz-Zustimmung je Fahrer (ein Satz, ein Klick), getrennt fuer Stufe 1 / Stufe 2 / netzweit |
+| Widerruf | CIQ I.d (ii) | nach Widerruf oder Loeschwunsch nichts mehr behalten | Widerruf wie Loeschung, Loeschmarken ins Netz (`netzweit_folgen`) |
+| **Kein Verkauf/Weitergabe** | CIQ I.d (iii) | „sell, rent, or transfer (directly or indirectly) any data concerning a user or the user's activities **you receive from Garmin**" | **mehrdeutig, s. unten** |
+| Datensparsamkeit | CIQ-RG 3.c | so wenig wie moeglich sammeln und behalten | Stufen-Modell, Ort/Startzeit/Puls getrennt abschaltbar |
+| Kennzeichnung „Garmin [Geraet]" | BRAND (falls anwendbar) | sichtbar beim Titel jeder Anzeige, auch in Listen; bei Weitergabe ueber Schnittstellen muss der Empfaenger sie erhalten, „in a partner sublicense" geregelt | `geraet` in Stufe 1; Empfaenger zeigt es **nur in den Session-Details, nie in Listen** |
+
+**Die entscheidende Frage: Ist das, was unsere App aufzeichnet, „received from Garmin"?**
+
+- **Lesart 1 (unsere):** Nein. CIQ I.a sagt selbst, dass Daten, die der App uebergeben werden, „to you and not to Garmin"
+  gehen. „From Garmin" meint Daten, die Garmin liefert (z. B. Profil, Verlauf, Garmin Connect). Dann gilt fuer unsere
+  Aufnahmen nur Zustimmung, Zweck, Widerruf und Datenschutzerklaerung — **Stufe 1 und Stufe 2 waeren mit der
+  Netz-Zustimmung erlaubt.**
+- **Lesart 2 (streng):** Ja, weil die Messwerte aus Garmins Sensor- und Positions-Schnittstellen der Uhr kommen. Dann waere
+  jede Weitergabe an einen anderen Betreiber ein „transfer" — auch mit Zustimmung, auch abgeleitete Kennzahlen (Stufe 1).
+- Garmin hat diese Frage nirgends beantwortet. Im Connect-IQ-Forum fragte ein anderer Entwickler im Dezember 2026 genau
+  das (I.d (iii) fuer selbst aufgezeichnete GPS-Daten, Unterschied Uhr vs. Garmin Connect); die Frage blieb ohne Antwort von
+  Garmin. Nur schriftlich bei Garmin klaerbar.
+
+## B. Daten aus der Kontoverknuepfung Garmin Connect (GCDP)
+
+Garmin schickt per Push die FIT-Datei der Aktivitaet (bei Aufnahmen unserer App samt Beschleunigung). Im Bestand: 545
+Sessions mit `session_uuid` `garmin…` (`herkunft = verknuepfung`). Im GCDP heisst alles, was ueber die API kommt, „Garmin
+Device Sourced Data" (GDSD) — auch wenn es eine Aufnahme unserer eigenen App ist.
+
+| Regel | Fundstelle | Was sie verlangt |
+|---|---|---|
+| Lizenzumfang | GCDP 4.1 | Daten nur nutzen, „to format, display, and use such data in Licensee Applications", im Rahmen der Zustimmung |
+| **Keine Umleitung zu Dritten** | GCDP 4.1 letzter Satz | Garmin darf den Zugang sperren, wenn GDSD „to a third-party application, website, or endpoint" umgeleitet werden |
+| **Keine eigene Schnittstelle fuer Dritte** | GCDP 5.2 (o) | verboten: „developing a Licensee application programming interface to provide End User Data to third-party websites, software applications, platforms, services, or products that have not been approved by Garmin in writing" |
+| Nur die genehmigte Anwendung | GCDP 5.1 (m) | API nur fuer die beantragte Anwendung, nicht fuer „materially different functionality or use case" |
+| Meldepflicht bei Aenderungen | GCDP 5.1 (n) | schriftliche Mitteilung bei jeder wesentlichen Aenderung, „including … infrastructure that may result in a third-party having access to Garmin Device Sourced Data" |
+| Dienstleister offenlegen | GCDP Affidavit Nr. 7 | jeden Hoster und Dienstleister der Integration nennen |
+| Kennzeichnung | GCDP 6.4 + BRAND | „Garmin [Geraet]" bei jeder Anzeige; bei Weitergabe ueber APIs muss der Empfaenger sie erhalten, vertraglich geregelt; auch fuer **abgeleitete** Werte (Analysen, Kennzahlen): „Garmin" als Quelle nennen |
+| Neue Anzeigeformen ankuendigen | GCDP 6.6 | 30 Tage vorher an connect-support@developer.garmin.com, mit Beispielen |
+| Zustimmung, Widerruf, Betroffenenrechte | GCDP 15.4 | Datenschutzerklaerung vorher, Zustimmung mit einfachem Widerruf, Auskunft/Loeschung/Export |
+| Kein Verkauf | GCDP 15.5 | nicht ohne Zustimmung |
+| KI | GCDP 15.10 / 15.11 | KI-Verarbeitung nur mit Transparenzhinweis in der Datenschutzerklaerung und ausdruecklicher Zustimmung; nie KI-Training, -Bewertung oder -Wissensbasis aus GDSD **oder daraus abgeleiteten Daten**; nichts, was mit Garmin konkurriert |
+| Personenbezug abgeleiteter Daten | GCDP Def. „Personal Data" | „includes information derived from these or other data" |
+
+**Bewertung:** Fuer Garmin-Connect-Daten ist die Lage eindeutiger als bei der App — und strenger. Ein Federation-Knoten
+eines anderen Betreibers ist ein „third-party … platform", und `/fed/v1` ist genau die Schnittstelle, die 5.2 (o) ohne
+schriftliche Genehmigung verbietet. Das gilt fuer **Stufe 2** (Spur, Laeufe, Puls) sicher und nach dem Wortlaut auch fuer
+**Stufe 1**: die Kennzahlen sind aus der Garmin-Datei abgeleitet und bleiben „End User Data" bzw. „Personal Data". Die
+Zustimmung des Fahrers ersetzt die Genehmigung durch Garmin nicht.
+
+## C. Ergebnis je Stufe
+
+| | eigene Uhren-App (CIQ) | Garmin Connect (GCDP) |
+|---|---|---|
+| **Stufe 1** (Profil, Kennzahlen, Formbild) | erlaubt nach Lesart 1, mit Netz-Zustimmung; unklar nach Lesart 2 | **nicht ohne schriftliche Genehmigung von Garmin** (5.2 o, 4.1) |
+| **Stufe 2** (Spur, Laeufe, Puls) | wie Stufe 1; Puls ist Gesundheitsdatum → zusaetzlich eigene Zustimmung (haben wir) | **nicht ohne schriftliche Genehmigung** |
+| **Stufe 5** (Ersatz desselben Betreibers) | kein Dritter → unproblematisch | kein Dritter, aber node3 als Dienstleister/Hoster Garmin melden (Affidavit 7, 5.1 n) |
+| Kennzeichnung im Netz | „Garmin [Geraet]" sichtbar beim Titel und in Listen (BRAND), falls BRAND fuer CIQ gilt | Pflicht (6.4), auch fuer abgeleitete Werte und beim Empfaenger |
+
+## D. Diskrepanzen zum heutigen Stand
+
+1. **Garmin-Connect-Importe gehen heute in Stufe 1/2.** `stufe1.py` kennt `herkunft = verknuepfung` und schliesst sie
+   nicht aus. Solange alle Partner eigene Knoten sind (heute node3, node5 — beide derselbe Betreiber), ist das kein Dritter.
+   **Vor dem ersten Knoten eines anderen Betreibers** muessen Sessions aus Garmin Connect aus allem heraus, was an fremde
+   Betreiber geht (Stufe 1, Stufe 2, Event-Daten, Relay), bis Garmin schriftlich zustimmt.
+2. **Umgekehrt:** Partner mit eigener Garmin-Connect-Lizenz duerfen uns ihre Garmin-Connect-Daten aus demselben Grund
+   nicht schicken. Das gehoert in die Netzvereinbarung (Pflicht des Absenders, `herkunft` ehrlich zu setzen; Empfaenger
+   lehnt `verknuepfung` mit `geraet` „Garmin …" ab).
+3. **Kennzeichnung beim Empfaenger:** `geraet` zeigt der Empfaenger nur in den Session-Details, nie in Listen.
+   BRAND verlangt „Garmin [Geraet]" beim Titel jeder Anzeige und in Listen (pro Eintrag oder als Kopfzeile), und dass der
+   Empfaenger sie vertraglich erhalten muss. Fuer Garmin-Connect-Daten ist das Pflicht, fuer App-Daten je nach Antwort.
+4. **Bestenlisten, Formbilder, Teilen-Bilder** aus Garmin-Daten: BRAND „Visual and social media" verlangt die Kennzeichnung
+   in jedem Bild; die Formbilder (`formbild.py`) tragen heute keine.
+5. **KI:** Der MCP-Zugang (Claude-Connector) gibt einer KI die eigenen Sessions des Fahrers — auch Garmin-Connect-Importe.
+   GCDP 15.10 verlangt dafuer einen KI-Transparenzhinweis in der Datenschutzerklaerung und eine ausdrueckliche, widerrufbare
+   Zustimmung. Pruefen, ob der heutige MCP-Freigabe-Dialog und die Datenschutzerklaerung das abdecken. (Fremd-Fahrerdaten
+   aus dem Netz gehen ohnehin nie an KI, Memory `fed-daten-nie-an-ki`.)
+6. **Unsere eigene Datenschutzerklaerung** verspricht beides schon: `imp.garmin3` sagt, Garmin-Daten gehen mit
+   Netz-Zustimmung „auch an dessen Server" — das widerspricht GCDP 5.2 (o), solange Garmin nicht zugestimmt hat.
+   `imp.garmin4` sagt, eine einzelne Garmin-Session sieht die KI-Unterstuetzung nur an, wenn der Fahrer selbst darum bittet.
+   Am 09.12.2026 hat die KI-Unterstuetzung fuer eine Frage des Betreibers zur Sprint-Anzeige eine aus Garmin Connect
+   importierte Session (und ihre beiden Teile nach dem Teilen) ausgewertet, ohne Bitte des Fahrers. Kuenftig: bei
+   `session_uuid` `garmin-…` (und daraus geteilten/zusammengefuehrten Sessions) erst nachfragen bzw. nur die Kennzahlen
+   ohne Rohdaten ansehen, oder `imp.garmin4` an die tatsaechliche Praxis anpassen (dann mit Zustimmung nach GCDP 15.10).
+7. **Meldung an Garmin:** Die Federation selbst ist eine wesentliche Aenderung im Sinn von GCDP 5.1 (n) (Infrastruktur, durch
+   die Dritte Zugriff bekommen koennten) und bringt neue Anzeigeformen (6.6, 30 Tage Vorlauf). Beides ist bisher nicht
+   gemeldet.
+
+## E. Vorschlag
+
+1. **Sofort, technisch (vor dem ersten fremden Betreiber):** Sessions aus Garmin Connect bleiben beim eigenen Betreiber
+   (Stufe 5 ja, Stufe 1/2/Events/Relay an Fremde nein). Empfangsseitig `verknuepfung` mit Garmin-Geraet ablehnen.
+2. **Kennzeichnung:** „Garmin [Geraet]" beim Empfaenger in Listen und Session-Kopf statt nur in den Details; in die
+   Formbilder ein kleiner Schriftzug. Netzvereinbarung: Empfaenger muss die Kennzeichnung erhalten.
+3. **Schriftlich bei Garmin anfragen** (Connect IQ: Developer-Kontaktformular; GCDP: connect-support@developer.garmin.com):
+   - CIQ: Ist von unserer App selbst aufgezeichnetes GPS/Sensor-Material „data you receive from Garmin" im Sinn von
+     I.d (iii)? Darf es mit ausdruecklicher Zustimmung des Fahrers an andere Betreiber eines offenen Netzes gehen?
+   - GCDP: Antrag auf schriftliche Genehmigung nach 5.2 (o) fuer die Weitergabe an Netz-Knoten mit Zustimmung, Kennzeichnung
+     und Loeschweitergabe; gleichzeitig Meldung nach 5.1 (n) und 6.6 sowie Nennung von node3 als Ersatz-Server.
+4. Bis zur Antwort: App-Aufnahmen nach Lesart 1 weiter teilen (mit Zustimmung und Kennzeichnung), Garmin-Connect-Importe
+   nicht.
