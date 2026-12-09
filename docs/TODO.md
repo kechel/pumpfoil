@@ -3047,7 +3047,15 @@ von Fahrer A und Fahrer D — nicht angefasst.
   Ebenfalls dort vermerkt: VMG/Hoehe haengen am stuendlichen Modellwind und am GPS-Tempo (gedeckelt auf
   Hoechsttempo der Analyse +20 %, nach Session E mit 3150 bzw. 77 km/h „VMG" aus GPS-Zittern einer stillen Uhr).
 
-- **19.10. — Garmin: KEINE eigenen Datenfelder (FitContributor) in der Garmin-Aktivitaet (Jan entschieden).**
+- **09.12. — AUFGEHOBEN: eigene Datenfelder in der Garmin-Aktivitaet, nur VOLL-Build (Jan: „ja lass uns das gerne mal
+  sinngebend ausbauen, bei den min-varianten lassen wir das einfach komplett weg").** Anlass: ein Fahrer sah in Garmin
+  Connect nur Puls und eine einzige Runde. Gebaut (`watch/source/FitFelder.mc`, `watch/resources-fit/`): Kurve „On foil",
+  je Lauf eine Runde (Lap-Feld „Run", Pausen = 0), Summen Laeufe / Foil-Strecke / Foil-Zeit / laengster Lauf / Hoechsttempo
+  in Laeufen. LITE + ENG: leerer Ersatz, Ressourcen per `<geraet>.resourcePath = resources` ausgeschlossen. Kommt mit dem
+  naechsten Garmin-Release; vorher im Simulator (Mac) eine Aufnahme speichern und die FIT in Garmin Connect ansehen
+  (Runden, Summen, Kurve). Ungeprueft: Anzeige in Garmin Connect, Server-Import einer FIT mit diesen Feldern (fitparse
+  kann Entwicklerfelder, unser Import liest weder Runden noch Entwicklerfelder).
+- **19.10. — Garmin: KEINE eigenen Datenfelder (FitContributor) in der Garmin-Aktivitaet (Jan entschieden; am 09.12. aufgehoben, s. o.).**
   Anlass: Suunto schreibt vier kodierte Kanaele ins Workout. Bei Garmin unnoetig: die FIT-Aktivitaet der Uhr
   enthaelt per SensorLogger schon GPS + Puls + ROHE Beschleunigung, unabhaengig von unserem Object Store
   (voll -> nur unsere Chunks fallen weg, Auto-GPS-only schaltet nur unseren Listener ab). `fitimport.py`

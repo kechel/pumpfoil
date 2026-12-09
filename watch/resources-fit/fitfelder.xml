@@ -1,0 +1,35 @@
+<!-- Eigene Datenfelder in Garmin Connect (source/FitFelder.mc). Nur im VOLL-Build: monkey.jungle setzt fuer LITE und ENG
+     den resourcePath ohne dieses Verzeichnis. IDs NIE umnummerieren (stehen in jeder gespeicherten Aktivitaet). -->
+<resources>
+    <strings>
+        <string id="fitOnFoil">On foil</string>
+        <string id="fitOnFoilChart">On foil (Pumpfoil app)</string>
+        <string id="fitRun">Run</string>
+        <string id="fitRuns">Runs</string>
+        <string id="fitFoilDistance">Foil distance</string>
+        <string id="fitFoilTime">Foil time</string>
+        <string id="fitLongestRun">Longest run</string>
+        <string id="fitMaxSpeedRuns">Max speed on foil</string>
+        <string id="fitUnitNone"> </string>
+        <string id="fitUnitKm">km</string>
+        <string id="fitUnitMin">min</string>
+        <string id="fitUnitM">m</string>
+        <string id="fitUnitKmh">km/h</string>
+    </strings>
+    <fitContributions>
+        <fitField id="0" displayInChart="true" sortOrder="0" precision="0" chartTitle="@Strings.fitOnFoilChart"
+                  dataLabel="@Strings.fitOnFoil" unitLabel="@Strings.fitUnitNone" fillColor="#22D3EE" />
+        <fitField id="1" displayInActivityLaps="true" sortOrder="1" precision="0"
+                  dataLabel="@Strings.fitRun" unitLabel="@Strings.fitUnitNone" />
+        <fitField id="2" displayInActivitySummary="true" sortOrder="2" precision="0"
+                  dataLabel="@Strings.fitRuns" unitLabel="@Strings.fitUnitNone" />
+        <fitField id="3" displayInActivitySummary="true" sortOrder="3" precision="2"
+                  dataLabel="@Strings.fitFoilDistance" unitLabel="@Strings.fitUnitKm" />
+        <fitField id="4" displayInActivitySummary="true" sortOrder="4" precision="1"
+                  dataLabel="@Strings.fitFoilTime" unitLabel="@Strings.fitUnitMin" />
+        <fitField id="5" displayInActivitySummary="true" sortOrder="5" precision="0"
+                  dataLabel="@Strings.fitLongestRun" unitLabel="@Strings.fitUnitM" />
+        <fitField id="6" displayInActivitySummary="true" sortOrder="6" precision="1"
+                  dataLabel="@Strings.fitMaxSpeedRuns" unitLabel="@Strings.fitUnitKmh" />
+    </fitContributions>
+</resources>

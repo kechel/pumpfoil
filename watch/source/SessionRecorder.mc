@@ -1542,6 +1542,7 @@ class SessionRecorder {
         } catch (e) {
             _fitSession = null;
         }
+        FitFelder.anlegen(_fitSession);   // eigene Felder in Garmin Connect (nur VOLL-Build, s. FitFelder.mc)
 
         // GPS kontinuierlich.
         enableGps();
@@ -1606,6 +1607,8 @@ class SessionRecorder {
         _saveState(true);
         // FIT-Session zuletzt schließen — schlägt das fehl, sind unsere Chunks längst sicher.
         if (_fitSession != null) {
+            var offen = !_foiling ? 0 : (_runIstFortsetzung ? _runCount : _runCount + 1);
+            FitFelder.abschluss(_runCount, allRunsDistanceM(), allRunsDurationMs(), _maxSpdSeen, offen);
             try { _fitSession.stop(); _fitSession.save(); } catch (e) {}
             _fitSession = null;
         }
@@ -1627,6 +1630,7 @@ class SessionRecorder {
         Uploader.setRecording(false);
         Uploader.setActiveSession(null);
         _purgeCurrent();
+        FitFelder.weg();
         // FIT verwerfen statt speichern (fällt bei fehlendem discard auf save+ignorieren zurück).
         if (_fitSession != null) {
             try {
@@ -1836,6 +1840,7 @@ class SessionRecorder {
             var distJetzt = distanceM();
             var tJetzt = elapsedTimeMs();
             _updateRun(speed3sMed(), spd, distJetzt, tJetzt);
+            FitFelder.sekunde(_foiling);
             if (_foiling) { _checkMarks(distJetzt, tJetzt); }
             // KEIN Live-Upload während der Aktivität: Garmin meldet sonst „Übertragung
             // während der Aktivität nicht möglich". Chunks landen laufend in Storage
@@ -2008,6 +2013,7 @@ class SessionRecorder {
                             _runIstFortsetzung = false;
                         }
                     }
+                    FitFelder.runde(0, 0.0);   // Garmin-Runde: die Pause davor endet hier
                     if (_runIstFortsetzung) {
                         // Denselben Lauf WEITERFUEHREN: Start bleibt der urspruengliche, damit
                         // Dauer und Distanz am Ende den GANZEN Lauf zeigen — nicht nur das letzte
@@ -2080,6 +2086,7 @@ class SessionRecorder {
                 _sumRunDistM += distM;
                 if (!_runIstFortsetzung) { _runCount++; }
                 _runIstFortsetzung = false;
+                FitFelder.runde(_runCount, distM);   // Garmin-Runde = dieser Lauf
                 return true;   // Lauf gerade beendet -> Live-Sync anstoßen
             }
         }
