@@ -566,7 +566,7 @@ export default function SessionDetail() {
       .catch(() => {});
   }, [id, nav]);
   const [unmerging, setUnmerging] = useState(false);
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
   const [session, setSession] = useState<SessionSummary | null>(null);
   // Fuer welche Session die Karte schon eingepasst wurde (s. Karten-Effekt).
   const gefittetFuer = useRef<number | string | null>(null);
@@ -994,14 +994,15 @@ export default function SessionDetail() {
     const v3 = searchParams.get("v3");
     // `?pumpgleit=1` (nur Admin, Server prueft): Pumps/Gleitphasen nach pg-1, nur lesend (api/pumpgleit_vorschau.py).
     const pg = searchParams.get("pumpgleit") === "1";
-    quelle.laden({ v3, pumpgleit: pg }).then((r) => {
+    // `?quelle=app` (09.12.2026): Garmin-Connect-Session mit der Auswertung der eigenen Aufnahme (Umschalter unten)
+    quelle.laden({ v3, pumpgleit: pg, quelleApp: searchParams.get("quelle") === "app" }).then((r) => {
       // Verknuepft/zusammengefuehrt: der Server leitet die alte Adresse auf die neue Session weiter (05.11.2026) —
       // dann auch die Adresszeile umstellen, sonst holen Nebenabfragen (Nachbarn, Kurven …) die alte ID.
       // Ebenso eine Partner-Session, die hier lokal liegt (Link aus einer Bestenliste des Gastgebers).
       if (r.umleiten) { nav(r.umleiten, { replace: true }); return; }
       if (r.session) setSession(r.session);
     }).catch((e) => setError(String(e)));
-  }, [quelle, searchParams.get("v3"), searchParams.get("pumpgleit")]);   // eslint-disable-line react-hooks/exhaustive-deps
+  }, [quelle, searchParams.get("v3"), searchParams.get("pumpgleit"), searchParams.get("quelle")]);   // eslint-disable-line react-hooks/exhaustive-deps
 
   // Jede Änderung an der Ansicht merken — sie gilt dann auch für die nächste Session.
   // Der automatische Rückfall auf "speed" (Modus in DIESER Session nicht verfügbar, s. unten)
@@ -3608,6 +3609,32 @@ export default function SessionDetail() {
         </div>
       )}
 
+
+      {/* Garmin Connect + eigene Aufnahme derselben Fahrt (09.12.2026, Jan: „wenn es hier wirklich unterschiede gibt einen
+          umschalter in den session-details garmin connect / pumpfoil app mit hinweis auf … part 9 legal stuff"). */}
+      {session.garmin_varianten && (session.garmin_varianten.unterschied || session.garmin_varianten.aktiv === "app") && (
+        <div className="mt-8 rounded-xl border border-slate-700 bg-slate-900/60 p-3 text-sm">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-slate-300">{t("gv.title")}</span>
+            {(["garmin", "app"] as const).map((k) => (
+              <button key={k} onClick={() => setSearchParams((alt) => {
+                  const n = new URLSearchParams(alt);
+                  if (k === "app") n.set("quelle", "app"); else n.delete("quelle");
+                  return n;
+                }, { replace: true })}
+                className={`rounded-lg px-2.5 py-1 text-xs ${session.garmin_varianten!.aktiv === k ? "bg-brand-500 font-semibold text-slate-950" : "bg-slate-800 text-slate-200 hover:bg-slate-700"}`}>
+                {t(k === "garmin" ? "gv.garmin" : "gv.app")}
+              </button>
+            ))}
+          </div>
+          {session.garmin_varianten.netz === "app" && (
+            <p className="mt-2 text-xs text-slate-400">
+              {t("gv.hint")}{" "}
+              <Link to="/nerd-analysen-9" className="text-brand-600 underline dark:text-brand-300">{t("gv.why")}</Link>
+            </p>
+          )}
+        </div>
+      )}
 
       {owned && session.split_from != null && (
         <div className="mt-8 flex flex-wrap items-center gap-2 text-sm text-slate-400">

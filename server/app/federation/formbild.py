@@ -281,7 +281,7 @@ def nachziehen(db: Session, je_takt: int = JE_TAKT) -> int:
     alt = {z.session_id: z for z in db.query(FedSessionFormbild)}
     zeilen = (db.query(S, AR).join(AR, AR.session_id == S.id)
               .options(load_only(AR.id, AR.algo_version, AR.num_runs, AR.foiling_distance_m))
-              .filter(S.deleted.isnot(True), AR.num_runs > 0)
+              .filter(S.deleted.isnot(True) | _garmin_eigene(S), AR.num_runs > 0)
               .order_by(S.started_at.desc().nullslast()).all())   # neueste zuerst: frische Sessions sofort, Altbestand danach
     n = 0
     for s, ar in zeilen:
@@ -322,6 +322,19 @@ def nachziehen(db: Session, je_takt: int = JE_TAKT) -> int:
         db.commit()
         n += 1
     return n
+
+
+def _garmin_eigene(S):
+    """Garmin Connect (09.12.2026, app/garmin_teilbar.py): das Formbild fuer das Netz kommt aus der Spur der eigenen
+    Aufnahme derselben Fahrt — die ist ausgeblendet, wird hier aber mit gerendert (nur mit Schalter)."""
+    from sqlalchemy import and_, exists, false
+    from sqlalchemy.orm import aliased
+    from .. import garmin_teilbar
+    if not garmin_teilbar.an():
+        return false()
+    G = aliased(S)
+    return and_(S.merged_into.isnot(None), ~S.session_uuid.like("garmin-%"),
+                exists().where(and_(G.id == S.merged_into, G.deleted.isnot(True), G.session_uuid.like("garmin-%"))))
 
 
 def aufraeumen(db: Session) -> int:

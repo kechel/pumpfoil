@@ -488,6 +488,8 @@ export interface SessionSummary {
   merged_count?: number;   // >0 = zusammengeführt (auflösbar)
   split_from?: number | null;   // Teil einer getrennten Session (auflösbar), s. server/app/split.py
   split_teile?: number[];       // alle Teile dieser Trennung, zeitlich sortiert
+  // Garmin Connect + eigene Aufnahme derselben Fahrt (09.12.2026, server app/garmin_teilbar.py)
+  garmin_varianten?: { garmin: number; app: number; netz: "app" | "garmin"; aktiv: "app" | "garmin"; unterschied: boolean } | null;
   owner_name?: string | null;
   owner_avatar_url?: string | null;
   place_name?: string | null;
@@ -2208,7 +2210,8 @@ export const api = {
       method: "POST",
       body: JSON.stringify({ start_ms, end_ms, keep }),
     }),
-  session: (id: number) => req<SessionSummary>(`/api/sessions/${id}`),
+  // `quelleApp` (09.12.2026): bei einer Garmin-Connect-Session die Auswertung unserer eigenen Aufnahme derselben Fahrt
+  session: (id: number, quelleApp = false) => req<SessionSummary>(`/api/sessions/${id}${quelleApp ? "?quelle=app" : ""}`),
   // Admin: dieselbe Session nach den Brett-Regeln (Vorschau, s. server/app/api/brett_vorschau.py)
   sessionBrettNeu: (id: number) => req<SessionSummary>(`/api/sessions/${id}?brett=neu`),
   sessionV3: (id: number, name: string) => req<SessionSummary>(`/api/sessions/${id}?v3=${encodeURIComponent(name)}`),

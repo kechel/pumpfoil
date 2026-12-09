@@ -679,8 +679,15 @@ def run_analysis(db: DbSession, session: "models.Session", final: bool = True,
     with aktiv(session):
         kern = modul("kern") if _hat_kern(session) else None
         if kern is not None:
-            return kern.run_analysis(db, session, final=final, erzwingen=erzwingen)
-        return _run_analysis_001(db, session, final=final, erzwingen=erzwingen)
+            erg = kern.run_analysis(db, session, final=final, erzwingen=erzwingen)
+        else:
+            erg = _run_analysis_001(db, session, final=final, erzwingen=erzwingen)
+    # Garmin Connect (09.12.2026, app/garmin_teilbar.py): die eigene Aufnahme derselben Fahrt mitrechnen — aus ihr kommen
+    # die Netz-Daten. Nur mit Schalter FED_GARMIN_NUR_EIGENE und nur fuer Sessions aus Garmin Connect.
+    if final and (getattr(session, "session_uuid", "") or "").startswith("garmin-"):
+        from .. import garmin_teilbar
+        garmin_teilbar.nachziehen(db, session)
+    return erg
 
 
 def _hat_kern(session) -> bool:

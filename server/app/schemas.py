@@ -332,6 +332,10 @@ class SessionOut(BaseModel):
     merged_count: int = 0  # >0 = aus so vielen Sessions zusammengeführt (auflösbar)
     split_from: int | None = None  # Teil einer geteilten Session (auflösbar), s. app/split.py
     split_teile: list[int] = []    # alle Teile dieser Teilung, zeitlich sortiert (Links zwischen den Teilen)
+    # Garmin Connect + eigene Aufnahme derselben Fahrt (09.12.2026, app/garmin_teilbar.py): {"garmin": id, "app": id,
+    # "netz": "app"|"garmin" (welche Fassung im Netz zaehlt), "aktiv": angezeigte Fassung, "unterschied": bool}. Nur wenn
+    # es beide gibt; ?quelle=app liefert die Auswertung der eigenen Aufnahme.
+    garmin_varianten: dict | None = None
     place_name: str | None = None  # Spot-Name (Ufer-Venue bevorzugt, sonst Gewässer)
     place_water: str | None = None  # Gewässername als Zusatz-Label (wenn place_name ein Ufer-Venue ist)
     spot_id: int | None = None      # Spot-Cluster-ID (additiv; künftige Clients gruppieren darüber)

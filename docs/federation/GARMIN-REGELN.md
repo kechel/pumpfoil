@@ -156,6 +156,28 @@ Stufe 2 = zusaetzlich ausgeduennte GPS-Positionen mit Tempo je Punkt und (option
    die Dritte Zugriff bekommen koennten) und bringt neue Anzeigeformen (6.6, 30 Tage Vorlauf). Beides ist bisher nicht
    gemeldet.
 
+## E0. Gebaut (09.12.2026) — Schalter `FED_GARMIN_NUR_EIGENE=1`
+
+`server/app/garmin_teilbar.py` (Jan 09.12.: „auf die schlechtere aufnahme umschalten … beides rechnen und speichern …
+lokale leaderboards mit der besseren aufnahme, fed-weites performance-board und events nur mit der version die geteilt
+werden darf … per globalem umschalter, easy ausschaltbar ohne neue app-releases"):
+
+- **Aus Garmin Connect** = `session_uuid` `garmin-…`, daraus geteilt (`split_from`) oder zusammengefuehrt. FIT-Uploads
+  (`fit-…`) zaehlen nicht dazu (eigene Datei des Fahrers, Jan 09.12.).
+- **Teilbare Fassung** = die eigene Aufnahme, die beim Verknuepfen in der Garmin-Session aufgegangen ist. Ohne sie geht
+  die Session nicht ins Netz (Loeschmarke, falls schon weitergegeben).
+- Wirkt in: Stufe 1 (Zahlen, Geraet, Herkunft, Formbild), Stufe 2 (Laeufe, Spur), Event-Daten an Gastgeber,
+  `stufe1.sichtbar` (Partner-Likes/Kommentare), netzweites Performance-Board (`community._perf_tageswerte`), Bestenlisten
+  globaler Events (`teams._event_zeilen`). Lokale Bestenlisten/Rekorde: weiter die bessere Aufnahme.
+  **Noch nicht:** Event-Summen (Zahl der Sessions/Laeufe im Event-Kopf) und der alte Weg ohne Wertung je Lauf.
+- **Beides gerechnet:** `run_analysis` einer Garmin-Session rechnet die eigene Aufnahme mit (Einstellungen von Hand,
+  Sportart, Ausruestung, Ort-Sichtbarkeit werden vorher uebernommen); `federation/nachrechnen.py` nimmt die eigenen
+  Aufnahmen mit auf; `formbild.py` rendert ihr Formbild.
+- **Session-Details:** `garmin_varianten` in GET /api/sessions/{id}, `?quelle=app` liefert die Auswertung der eigenen
+  Aufnahme; Web-Umschalter „Garmin Connect / Pumpfoil-App" (nur bei Unterschied), Hinweis auf Nerd Teil 9.
+- Stand 09.12.: 545 Garmin-Connect-Sessions, 138 mit eigener Aufnahme darin; in Stufe 1 (nur Fahrer mit Netz-Ja)
+  60 betroffen: 19 gehen mit App-Daten, 41 fallen weg.
+
 ## E. Vorschlag
 
 1. **Sofort, technisch (vor dem ersten fremden Betreiber):** Sessions aus Garmin Connect bleiben beim eigenen Betreiber

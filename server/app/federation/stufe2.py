@@ -375,12 +375,18 @@ def ausgeben(db: Session, sessions: dict[str, dict], hash_fn, nur_nutzer: set[in
             block = uuids[i:i + 50]
             paare = (db.query(S, AR).join(AR, AR.session_id == S.id).options(*weg)
                      .filter(S.id.in_([kennung.lokal_id(k) for k in block if kennung.lokal_id(k) is not None] or [-1])).all())
+            # Garmin Connect (09.12.2026, app/garmin_teilbar.py): Spur und Laeufe aus der eigenen Aufnahme derselben Fahrt
+            from .. import garmin_teilbar as _gt
+            _drei = _gt.paare_ersetzen(db, paare, weg)
+            _daten = {s.id: (sd, ad) for s, sd, ad in _drei}
+            paare = [(s, ar) for s, _sd, ar in _drei]
             medien = _medien(db, [s.id for s, _ in paare])
             from . import ersatzbild as _ersatz            # Ersatzzeichnung je Session, ggf. ohne GPS-Teil (03.12.2026)
             ersatz = _ersatz.je_session(db, [s.id for s, _ in paare])
             from . import nennung as _nennung              # Geraet wie in Stufe 1 statt device_model (Modell + OS)
             _nn = _nennung.je_session(db, [s.id for s, _ in paare])
             _abz = _nennung.geraete_abzeichen(db, [s for s, _ in paare])
+            _abz_d = _nennung.geraete_abzeichen(db, [sd for s, (sd, _a) in _daten.items() if sd.id != s])
             from . import fremdpumps as _fremdpumps
             _fp = _fremdpumps.je_session(db, [s.id for s, _ in paare])
             for s, ar in paare:
@@ -390,10 +396,12 @@ def ausgeben(db: Session, sessions: dict[str, dict], hash_fn, nur_nutzer: set[in
                 # (bis 01.12.2026 galt hier nur das lokale „Ort verbergen" — die echte Spur ging trotzdem an Stufe 2)
                 if s.user_id not in ort_netz:
                     ort_netz[s.user_id] = netz_privat(db.get(U, s.user_id))["ort"]
-                d = _details(s, ar, ortverbergen.ist_verborgen(s, profil[s.user_id]) or not ort_netz[s.user_id],
+                _sd = _daten[s.id][0]
+                d = _details(_sd, ar, ortverbergen.ist_verborgen(s, profil[s.user_id]) or not ort_netz[s.user_id],
                              medien.get(s.id))
+                d["session_uuid"] = kennung.netz(s.id)       # Kennung der sichtbaren Session, Zahlen ggf. der eigenen Aufnahme
                 d = _ersatz.fuer_details(d, ersatz.get(s.id))
-                d["geraet"] = (_nn.get(s.id) or {}).get("geraet") or _abz.get(s.id)
+                d["geraet"] = (_nn.get(s.id) or {}).get("geraet") or (_abz_d.get(_sd.id) if _sd.id != s.id else _abz.get(s.id))
                 if (fp := _fp.get(s.id)):                             # Pumps laut Plattform je Lauf, wo eigene fehlen
                     for l, n in zip(d.get("laeufe") or [], _fremdpumps.je_lauf(fp, d.get("laeufe") or [])):
                         if l.get("pumps") in (None, 0) and n:

@@ -529,7 +529,7 @@ def tafel_berechnen(db: Session, team: models.Team, tf: models.TeamTafel, period
     out: list[dict] = []
     strittig = strittige_sessions(db)
     if fenster is not None and EL.aktiv():
-        out = _event_zeilen(db, tf, filtern, fenster, strittig, ausgenommen)
+        out = _event_zeilen(db, tf, filtern, fenster, strittig, ausgenommen, netzweit=alle)
     elif tf.kennzahl in BEST or tf.kennzahl in SPRINT:
         valcol = _sprint_col(tf.kennzahl) if tf.kennzahl in SPRINT else C.REC_COL[tf.kennzahl][0]
         q = C._community(db.query(U.id, valcol, S.id, S.started_at, C.NAME, U.avatar_url, S.place_name,
@@ -597,8 +597,10 @@ def tafel_berechnen(db: Session, team: models.Team, tf: models.TeamTafel, period
 
 
 def _event_zeilen(db: Session, tf: models.TeamTafel, filtern, fenster, strittig: set[int],
-                  ausgenommen: frozenset | None = None) -> list[dict]:
-    """Event-Bestenliste je LAUF (app/event_laeufe.py): Sessions, die das Fenster ueberlappen, davon die zaehlenden Laeufe."""
+                  ausgenommen: frozenset | None = None, netzweit: bool = False) -> list[dict]:
+    """Event-Bestenliste je LAUF (app/event_laeufe.py): Sessions, die das Fenster ueberlappen, davon die zaehlenden Laeufe.
+    `netzweit` (globale = federationsweite Events): Sessions aus Garmin Connect zaehlen nur mit der eigenen Aufnahme
+    derselben Fahrt (app/garmin_teilbar.py, 09.12.2026) — wie im Netz; die Zeile verlinkt weiter die sichtbare Session."""
     from .api import community as C
     from . import pumpgleit_anzeige as PA
     S, U, AR = C.S, C.U, C.AR
@@ -613,6 +615,23 @@ def _event_zeilen(db: Session, tf: models.TeamTafel, filtern, fenster, strittig:
                          "detection": det, "accel_hz": hz, "spot_id": spot_id, "trim": trim})
         info[sid] = (name, av, place, lat, lon, sicht)
         info.setdefault(("u", uid), (name, av))
+    if netzweit:
+        from . import garmin_teilbar as _gt
+        ersatz = _gt.ersatz_je_session(db, db.query(S).filter(S.id.in_([x["id"] for x in sessions] or [-1])).all())
+        if ersatz:
+            eids = [e for e in ersatz.values() if e]
+            daten = {sid_: (ts_, segs_, spr_, det_, hz_, trim_) for sid_, ts_, segs_, spr_, det_, hz_, trim_ in
+                     db.query(S.id, S.started_at, AR.segments_json, AR.sprint_json, AR.detection, S.accel_hz, S.trim_start_ms)
+                     .join(AR, AR.session_id == S.id).filter(S.id.in_(eids or [-1])).all()}
+            neu = []
+            for x in sessions:
+                if x["id"] not in ersatz:
+                    neu.append(x)
+                elif (eid := ersatz[x["id"]]) in daten:
+                    ts_, segs_, spr_, det_, hz_, trim_ = daten[eid]
+                    neu.append({**x, "started_at": ts_, "segments_json": segs_, "sprint_json": spr_, "detection": det_,
+                                "accel_hz": hz_, "trim": trim_})
+            sessions = neu
     zaehl = EL.zaehlende(sessions, fenster, ausgenommen)
     out = []
     for uid, w in EL.werte(tf.kennzahl, sessions, zaehl, PA.AN).items():

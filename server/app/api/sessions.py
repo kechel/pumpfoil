@@ -667,6 +667,36 @@ def _data_version(s, zv: bool) -> int | None:
     return zeitverbergen.stempel(dv) if zv else dv   # R2-G2: Auswertungszeit verraet das Fahrtende
 
 
+def _garmin_varianten(db: Session, s: models.Session, out, quelle: str | None, owned: bool, ort_echt) -> None:
+    """Session aus Garmin Connect, in der unsere eigene Aufnahme derselben Fahrt steckt (09.12.2026, app/garmin_teilbar.py):
+    beide Fassungen sind gerechnet. Jan: „wenn es hier wirklich unterschiede gibt einen umschalter in den session-details
+    garmin connect / pumpfoil app". `?quelle=app` -> Auswertung (und Zeitachse) der eigenen Aufnahme; alles andere
+    (Likes, Fotos, Ausruestung, Einordnung) bleibt die der sichtbaren Session."""
+    from .. import garmin_teilbar as _gt
+    if not (s.session_uuid or "").startswith(_gt.PRAEFIX_GARMIN):
+        return
+    e = _gt.eigene_aufnahme(db, s)
+    if e is None:
+        return
+    a_g = db.query(models.AnalysisResult).filter_by(session_id=s.id).first()
+    a_e = db.query(models.AnalysisResult).filter_by(session_id=e.id).first()
+    if a_g is None or a_e is None:
+        return
+    d_g, d_e = float(a_g.foiling_distance_m or 0), float(a_e.foiling_distance_m or 0)
+    unterschied = (a_g.num_runs or 0) != (a_e.num_runs or 0) or abs(d_g - d_e) > 0.02 * max(d_g, d_e, 1.0)
+    aktiv = "app" if quelle == "app" else "garmin"
+    out.garmin_varianten = {"garmin": s.id, "app": e.id, "netz": "app" if _gt.an() else "garmin", "aktiv": aktiv,
+                            "unterschied": bool(unterschied)}
+    if aktiv == "app":
+        o_e = _session_out(e, with_analysis=True, owned=owned, ort_echt=ort_echt)
+        for feld in ("analysis", "started_at", "ended_at", "duration_ms", "trim_start_ms", "trim_end_ms", "accel_hz"):
+            if hasattr(o_e, feld) and hasattr(out, feld):
+                setattr(out, feld, getattr(o_e, feld))
+        for feld in ("pauses", "pausen"):
+            if hasattr(o_e, feld) and hasattr(out, feld):
+                setattr(out, feld, getattr(o_e, feld))
+
+
 def _session_out(s: models.Session, with_analysis: bool, slim: bool = False, owned: bool = True,
                  owner_name: str | None = None, owner_avatar_url: str | None = None,
                  sens: str | None = None, video_url: str | None = None, ort_echt: bool | None = None) -> SessionOut:
@@ -3090,6 +3120,7 @@ def get_session(
     brett: str | None = Query(None),
     v3: str | None = Query(None),
     pumpgleit: str | None = Query(None),
+    quelle: str | None = Query(None),
     user: models.User = Depends(current_user),
     db: Session = Depends(get_db),
 ) -> SessionOut:
@@ -3198,7 +3229,7 @@ def get_session(
     _ausr = json.dumps([_resolve_foil(db, s), _resolve_setup(db, s, s.user_id == user.id), _events,
                         (s.result.sprint_json if s.result else None)],
                        sort_keys=True, default=str)
-    etag = f'W/"{_OUT_VERSION}-{dv}-{like_count}-{int(liked)}-c{comment_count}{"k" if kommentare.aus(s.user) else ""}-{_zlib.crc32(_ausr.encode()):08x}{"-brett" if brett_neu else ""}{("-v3" + v3_name) if v3_name else ""}{"-pg" if pg_neu else ""}{PA.etag_teil()}{"-oe" if _ort_echt else ""}"'
+    etag = f'W/"{_OUT_VERSION}-{dv}-{like_count}-{int(liked)}-c{comment_count}{"k" if kommentare.aus(s.user) else ""}-{_zlib.crc32(_ausr.encode()):08x}{"-brett" if brett_neu else ""}{("-v3" + v3_name) if v3_name else ""}{"-pg" if pg_neu else ""}{PA.etag_teil()}{"-oe" if _ort_echt else ""}{"-qa" if quelle == "app" else ""}"'
     if request.headers.get("if-none-match") == etag:
         return Response(status_code=304, headers={"ETag": etag, "Cache-Control": "private, no-cache"})
     # Gewässer-Name per OSM auflösen — im HINTERGRUND (nicht blockierend). place_name is None
@@ -3250,6 +3281,7 @@ def get_session(
     out.merged_count = int(db.query(func.count()).select_from(models.Session)
                            .filter(models.Session.merged_into == s.id).scalar() or 0)
     out.split_from = s.split_from
+    _garmin_varianten(db, s, out, quelle, owned=(s.user_id == user.id), ort_echt=_ort_echt)
     if s.split_from is not None:
         out.split_teile = [x.id for x in db.query(models.Session)
                            .filter(models.Session.split_from == s.split_from, models.Session.deleted.is_(False))

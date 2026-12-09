@@ -3981,13 +3981,27 @@ def _perf_tageswerte(db: Session, sport: str, kat: str, col) -> dict:
         return hit[1]
     tag = func.date(func.timezone("UTC", S.started_at))
     agg = func.sum(col) if kat in _PERF_SUMME else func.max(col)
+    # Garmin Connect (09.12.2026, app/garmin_teilbar.py): das Performance-Board ist netzweit — Sessions aus Garmin Connect
+    # zaehlen hier nur mit der Auswertung der eigenen Aufnahme derselben Fahrt (wie im Netz), sonst gar nicht. Die
+    # lokalen Bestenlisten und Rekorde nehmen weiter die bessere Aufnahme.
+    from .. import garmin_teilbar as _gt
+    raus_ids, eigene_ids = _gt.netzweit_ersetzen(db, _community(db.query(S), None, False, sport)
+                                                 .filter(S.started_at >= PERF_AB))
     q = (_community(db.query(tag.label("tag"), S.user_id, agg), None, False, sport)
-         .filter(S.started_at >= PERF_AB)
+         .filter(S.started_at >= PERF_AB, ~S.id.in_(raus_ids or {-1}))
          .group_by(tag, S.user_id))
     aus: dict = {}
     for d, uid, v in q.all():
         if v is not None and float(v) > 0:
             aus.setdefault(d.isoformat(), {})[uid] = float(v)
+    if eigene_ids:
+        for d, uid, v in (db.query(tag.label("tag"), S.user_id, agg).select_from(AR).join(S, AR.session_id == S.id)
+                          .filter(S.id.in_(eigene_ids)).group_by(tag, S.user_id).all()):
+            if v is None or float(v) <= 0:
+                continue
+            tagwerte = aus.setdefault(d.isoformat(), {})
+            alt = tagwerte.get(uid)
+            tagwerte[uid] = (float(v) + (alt or 0.0)) if kat in _PERF_SUMME else max(float(v), alt or 0.0)
     try:   # Federation: Partner-Fahrer zaehlen im Feld mit (Stufe-1-Kennzahlen), Schluessel "fed:<p>:<id>"
         from ..federation.bestenlisten import performance_dazu
         performance_dazu(db, sport, kat, aus)

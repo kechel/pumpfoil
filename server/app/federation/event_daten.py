@@ -277,8 +277,11 @@ def soll(db: Session) -> dict[str, tuple[str, dict, str, int]]:
         S, AR = models.Session, models.AnalysisResult
         ids = [i for i in (kennung.lokal_id(k) for k in sessions) if i is not None]
         kandidaten = []
-        for s, ar in (db.query(S, AR).join(AR, AR.session_id == S.id)
-                      .filter(S.id.in_(ids or [-1]), S.started_at < ende).all()):
+        from .. import garmin_teilbar as _gt        # Garmin Connect (09.12.2026): Zahlen der eigenen Aufnahme, sonst nicht
+        _drei = _gt.paare_ersetzen(db, db.query(S, AR).join(AR, AR.session_id == S.id)
+                                   .filter(S.id.in_(ids or [-1]), S.started_at < ende).all())
+        _daten = {s.id: sd for s, sd, _a in _drei}
+        for s, ar in [(s, a) for s, _sd, a in _drei]:
             if (s.ended_at or s.started_at) < start or not _sport_passt(s.sport_class, d):
                 continue
             if grob and not (_aware(s.started_at) >= start and _aware(s.ended_at or s.started_at) < ende):
@@ -290,12 +293,14 @@ def soll(db: Session) -> dict[str, tuple[str, dict, str, int]]:
         zaehl = _zaehlende_heimat(kandidaten, uid, start, ende) if grob else {}
         for s, ar, ohne_ort in kandidaten:
             kn = kennung.netz(s.id)
-            block = sessions[kn]
+            block = sessions.get(kn)
+            if block is None:
+                continue                        # nicht im Grundaustausch (z. B. Garmin Connect ohne eigene Aufnahme)
             x = _extra(db, s, ar, ohne_ort=ohne_ort, grob=grob, zaehlt=zaehl.get(s.id))
             out[schluessel(g, eid, kn)] = ("event_session", {
                 "art": "event_session", "gastgeber": g, "event": int(eid), "nutzer": kennung.fahrer(uid),
                 "session_uuid": kn, "block": block, "beleg": stufe1.beleg(kn, block),
-                "extra": x, "details": _details(db, s, ar, x["ort_verborgen"])}, g, int(eid))
+                "extra": x, "details": {**_details(db, _daten.get(s.id, s), ar, x["ort_verborgen"]), "session_uuid": kn}}, g, int(eid))
     return out
 
 

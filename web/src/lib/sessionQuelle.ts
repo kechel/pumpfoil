@@ -17,7 +17,7 @@ export interface SessionQuelle {
   /** Fuer Effekt-Abhaengigkeiten: aendert sich, wenn eine andere Session gemeint ist. */
   schluessel: string;
   /** Session laden; `umleiten` = diese Session liegt unter einer anderen Adresse (verknuepft, oder lokal statt Partner). */
-  laden(opts?: { v3?: string | null; pumpgleit?: boolean }): Promise<{ session?: SessionSummary; umleiten?: string }>;
+  laden(opts?: { v3?: string | null; pumpgleit?: boolean; quelleApp?: boolean }): Promise<{ session?: SessionSummary; umleiten?: string }>;
   nachbarn(): Promise<{ older?: number; newer?: number }>;
   versuche(): Promise<Awaited<ReturnType<typeof api.sessionAttempts>>["attempts"]>;
   spurZeiten(): Promise<number[] | null>;
@@ -85,7 +85,7 @@ export function sessionQuelle(p: { id?: string; token?: string; uuid?: string })
   const id = Number(p.id);
   return {
     art: "lokal", schluessel: `id:${p.id}`,
-    laden: (o) => (o?.v3 ? api.sessionV3(id, o.v3) : o?.pumpgleit ? api.sessionPumpgleit(id) : api.session(id))
+    laden: (o) => (o?.v3 ? api.sessionV3(id, o.v3) : o?.pumpgleit ? api.sessionPumpgleit(id) : api.session(id, !!o?.quelleApp))
       // Verknuepft/zusammengefuehrt: der Server leitet die alte Adresse auf die neue Session weiter (05.11.2026)
       .then((s) => (s.id && s.id !== id ? { umleiten: `/sessions/${s.id}${window.location.search}` } : { session: s })),
     // Mit dem Filter der Liste, aus der man kam: „älter/neuer" bleibt in derselben Menge

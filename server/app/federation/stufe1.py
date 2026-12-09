@@ -169,6 +169,9 @@ def sichtbar(db: Session, session_id: int, partner=None) -> bool:
     u = db.get(U, z.user_id)
     if u is None or ist_jung(u) or not raus_filter(db)(z.sport_class):
         return False
+    from .. import garmin_teilbar as _gt   # 09.12.2026: Garmin Connect ohne eigene Aufnahme steht nicht im Netz
+    if _gt.an() and (_s := db.get(S, session_id)) is not None and _gt.teilbar(db, _s) is None:
+        return False
     return hat_ja(u)
 
 
@@ -199,16 +202,50 @@ def aktueller_stand(db: Session, nur_nutzer: set[int] | None = None, *, ohne_ja:
     from .sportarten import raus_filter
     sport_ok = raus_filter(db)              # Betreiber: nur diese Sportarten ins Netz (20.11.2026)
     zeilen = q.all()
+    # Garmin Connect (09.12.2026, app/garmin_teilbar.py, Schalter FED_GARMIN_NUR_EIGENE): Sessions aus Garmin Connect gehen
+    # nur mit der Auswertung der eigenen Aufnahme derselben Fahrt ins Netz; ohne eigene Aufnahme gar nicht (vorher
+    # Weitergegebenes verschwindet dann per Loeschmarke). Metadaten und Nutzerinhalte bleiben die der sichtbaren Session.
+    daten_von: dict[int, models.Session] = {}           # sichtbare id -> Session, aus der die Zahlen kommen
+    from .. import garmin_teilbar as _gt
+    _ersatz = _gt.ersatz_je_session(db, [s for s, _ in zeilen])
+    if _ersatz:
+        _eids = [e for e in _ersatz.values() if e]
+        _ar_e = ({a.session_id: a for a in db.query(AR).options(*[defer(getattr(AR, c)) for c in _AR_GROSS])
+                  .filter(AR.session_id.in_(_eids))} if _eids else {})
+        _s_e = {x.id: x for x in db.query(S).filter(S.id.in_(_eids))} if _eids else {}
+        _neu = []
+        for s, ar in zeilen:
+            if s.id not in _ersatz:
+                _neu.append((s, ar))
+                continue
+            eid = _ersatz[s.id]
+            if eid is None or eid not in _ar_e or eid not in _s_e:
+                continue
+            daten_von[s.id] = _s_e[eid]
+            _neu.append((s, _ar_e[eid]))
+        zeilen = _neu
     # Gemeinsame Auswertung (27.11.2026): womit jede Session gerechnet wurde (netzprofil) — reist signiert mit
     from . import netzprofil
-    fps = netzprofil.je_session(db, [s.id for s, _ in zeilen])
+    _dk = {s.id: daten_von[s.id].id if s.id in daten_von else s.id for s, _ in zeilen}     # Schluessel der Zahlen
+    _fps_d = netzprofil.je_session(db, list(_dk.values()))
+    fps = {sid: _fps_d[d] for sid, d in _dk.items() if d in _fps_d}
     from . import ersatzbild as _ersatz, nennung as _nennung      # Herkunft/Geraet + Ersatzzeichnung (03.12.2026)
     _sids = [s.id for s, _ in zeilen]
     nennungen = _nennung.je_session(db, _sids)
-    abzeichen = _nennung.geraete_abzeichen(db, [s for s, _ in zeilen])
+    abzeichen = _nennung.geraete_abzeichen(db, [s for s, _ in zeilen if s.id not in daten_von])
+    if daten_von:   # Geraet der eigenen Aufnahme (die Uhr, auf der unsere App lief)
+        _ab_e = _nennung.geraete_abzeichen(db, list(daten_von.values()))
+        abzeichen.update({sid: _ab_e[e.id] for sid, e in daten_von.items() if e.id in _ab_e})
     ersatz = _ersatz.je_session(db, _sids)
     from . import formbild as _formbild                          # Bild der Fahrtform in Ebenen (03.12.2026)
     formbilder = _formbild.je_session(db, _sids)
+    if daten_von:   # Formbild aus der Spur der eigenen Aufnahme (formbild.py rendert es unter deren id)
+        _fb_e = _formbild.je_session(db, [e.id for e in daten_von.values()])
+        for sid, e in daten_von.items():
+            if e.id in _fb_e:
+                formbilder[sid] = _fb_e[e.id]
+            else:
+                formbilder.pop(sid, None)
     fb_vorgabe = _formbild.knoten_vorgabe(db)
     from . import fremdpumps as _fremdpumps                      # Pumps laut Plattform (03.12.2026)
     fremd_pumps = _fremdpumps.je_session(db, _sids)
@@ -289,7 +326,8 @@ def aktueller_stand(db: Session, nur_nutzer: set[int] | None = None, *, ohne_ja:
         if s.user_id not in rest_je:
             rest_je[s.user_id] = _rest_bis(db.get(U, s.user_id))
         rb = rest_je[s.user_id]
-        d["herkunft"] = herkunft(s.session_uuid, rb is True or (type(rb) is int and 0 < s.id <= rb))
+        d["herkunft"] = herkunft((daten_von[s.id] if s.id in daten_von else s).session_uuid,
+                                 rb is True or (type(rb) is int and 0 < s.id <= rb))
         # Pumps laut Plattform nur, wenn wir selbst keine Zahl haben — gekennzeichnet (pumps_quelle)
         if not d.get("pump_count") and (fp := fremd_pumps.get(s.id)) and fp["summe"] > 0:
             d["pump_count"], d["pumps_quelle"] = fp["summe"], fp["quelle"]

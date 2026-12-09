@@ -81,6 +81,16 @@ def _utc(t):
     return t if t.tzinfo else t.replace(tzinfo=timezone.utc)
 
 
+# Garmin Connect (09.12.2026, app/garmin_teilbar.py): die ausgeblendete eigene Aufnahme in einer sichtbaren
+# Garmin-Connect-Session wird mitgerechnet — aus ihr kommen die Netz-Daten (nur mit Schalter FED_GARMIN_NUR_EIGENE).
+def _garmin_eigene_sql() -> str:
+    from .. import garmin_teilbar
+    if not garmin_teilbar.an():
+        return ""
+    return (" OR (s.merged_into IS NOT NULL AND s.session_uuid NOT LIKE 'garmin-%' AND EXISTS (SELECT 1 FROM sessions g "
+            "WHERE g.id = s.merged_into AND g.deleted = false AND g.session_uuid LIKE 'garmin-%'))")
+
+
 def offene(db, fp: str | None = None, limit: int | None = None, nur_ids=None, ohne_event: bool = False,
            nur_vor_wirkt_ab: bool = False) -> list[int]:
     """Eigene, nicht geloeschte Sessions mit Auswertung, die NICHT mit `fp` (Vorgabe: aktueller Stand) gerechnet sind und
@@ -90,6 +100,7 @@ def offene(db, fp: str | None = None, limit: int | None = None, nur_ids=None, oh
     Aeltere zaehlen aber DOCH als offen, wenn ihr Stand selbst nicht dauerhaft gueltig ist (Jan 02.12.2026: Sessions, die
     eine fruehere RUECKWIRKENDE Fassung noch nicht bekommen hatten — sonst blieben sie fuer immer auf dem uralten Stand).
     `nur_vor_wirkt_ab`: nur diese aelteren (`vorab()`)."""
+    _GARMIN_EIGENE = _garmin_eigene_sql()
     fp = fp or netzprofil.code_fingerabdruck()
     f = ziel_fassung(fp)
     w = netzprofil.wirkt_ab(f) if f else None
@@ -97,7 +108,7 @@ def offene(db, fp: str | None = None, limit: int | None = None, nur_ids=None, oh
     # Rechenwegs ist — eine Aenderung nur an Snowboard macht keine Pumpfoil-Session offen.
     sql = (f"SELECT s.id, s.started_at, j.fingerabdruck, s.sport_class FROM sessions s "
            f"JOIN analysis_results a ON a.session_id = s.id LEFT JOIN {netzprofil.TABELLE} j ON j.session_id = s.id "
-           "WHERE s.deleted = false AND (j.fingerabdruck IS NULL OR j.fingerabdruck <> :o)")
+           "WHERE (s.deleted = false" + _GARMIN_EIGENE + ") AND (j.fingerabdruck IS NULL OR j.fingerabdruck <> :o)")
     p: dict = {"o": netzprofil.OHNE_ROHDATEN}
     if nur_ids is not None:
         sql += " AND s.id = ANY(:n)"
@@ -190,8 +201,18 @@ def eine(sid: int, fp: str, sitzung=None) -> str:
     try:
         with sitzung() as db:
             s = db.get(models.Session, sid)
-            if s is None or s.deleted:
+            if s is None:
                 return "weg"
+            if s.deleted:                   # eigene Aufnahme in einer Garmin-Connect-Session (garmin_teilbar)?
+                from .. import garmin_teilbar
+                g = garmin_teilbar.ziel_von_eigener(db, s) if garmin_teilbar.an() else None
+                if g is None:
+                    return "weg"
+                garmin_teilbar.nachziehen(db, g)
+                db.refresh(s)
+                soll = netzprofil.fp_fuer(s.sport_class) if fp == netzprofil.code_fingerabdruck() else fp
+                ist = netzprofil.je_session(db, [sid]).get(sid)
+                return "ok" if ist in (soll, netzprofil.fp_fuer(s.sport_class)) else "nicht_gespeichert"
             soll = netzprofil.fp_fuer(s.sport_class) if fp == netzprofil.code_fingerabdruck() else fp
             _rechnen(db, s)
             ist = netzprofil.je_session(db, [sid]).get(sid)
