@@ -69,13 +69,61 @@ schriftliche Genehmigung verbietet. Das gilt fuer **Stufe 2** (Spur, Laeufe, Pul
 **Stufe 1**: die Kennzahlen sind aus der Garmin-Datei abgeleitet und bleiben „End User Data" bzw. „Personal Data". Die
 Zustimmung des Fahrers ersetzt die Genehmigung durch Garmin nicht.
 
+## C0. Was genau das Netz bekommt (Stand Code 09.12.2026)
+
+Arten: **M** = Metadaten (Profil, Zeit, Sportart, Ausruestung, Ortsname) · **A** = eigene Auswertung (Zahlen, die unser
+Algorithmus rechnet) · **G** = echte Positionen aus der GPS-Spur · **R** = Messreihen je Punkt bzw. Rohdateien.
+Beschleunigung (Accel/Gyro/Magnetfeld) und die Rohdateien gehen in Stufe 1 und 2 **nie** raus.
+
+**Stufe 1** (`stufe1.py`, Erlaubt-Liste `ERLAUBT`) — an jeden Partner, mit Netz-Zustimmung
+
+| Feld | Art | Bemerkung |
+|---|---|---|
+| Fahrer: Anzeigename, Land, Profilbild, Supporter, Abmeldung von Events | M | Kennung statt Konto-Nummer |
+| Start | M | UTC sekundengenau; ohne Freigabe „Uhrzeit" nur volle Stunde |
+| Sportart, Foil (Marke/Modell/Groesse/Flaeche/Spannweite), Stab, Mast, Brett, `am_brett` | M | |
+| Ortsname, Spot-Kennung, Spot-Aggregat (Name, Mittelpunkt, Zahl der Sessions) | M | ohne Freigabe „Ort" bzw. bei verborgenem Ort leer |
+| Bildunterschrift, Likes/Kommentare-Zahl, `kommentare_aus` | M | |
+| `geraet` („Garmin fēnix 8"), `quelle`, `herkunft` (app/datei/verknuepfung/…) | M | |
+| Zahl der Laeufe, Strecke und Zeit auf dem Foil, Gesamtstrecke, Hoechsttempo, bester Lauf (Strecke/Dauer/Tempo/Gleiten), Pumps (2 Zaehlungen), fliegende Sprints 100/200/300 m und 1 min, `detection`, Fassung der Auswertung | A | je Session eine Zahl; aus GPS-Tempo und Accel gerechnet |
+| `bilder`: Form der Fahrt als Bild (Linie ohne Karte, ohne Koordinaten, ohne Zeiten; bei verborgenem Ort nur die Laeufe) | aus G abgeleitet | Fahrer/Knoten kann es abschalten |
+| `ersatzbild`: Zeichnung der Plattform statt Spur | — | nur bei REST-Anbietern |
+
+**Stufe 2** (`stufe2.py`, `_details`) — nur an Partner, denen der Fahrer Stufe 2 gibt
+
+| Feld | Art | Bemerkung |
+|---|---|---|
+| Laeufe einzeln: Startsekunde, Dauer, Strecke, Hoechst-/Schnitt-/Mindesttempo (1/3/5 s), Pumps, Pump-Takt, laengstes Gleiten | A | |
+| Dauer der Session, Kadenz, Geraetemodell | M/A | |
+| `spur`: Spur der Session, ausgeduennt auf hoechstens 600 Punkte | **G** | aus unserer aufbereiteten Spur (geglaettet, zugeschnitten), nicht die Rohdatei; bei verborgenem Ort formtreu versetzt |
+| `lauf_spuren` / `lauf_tempo`: je Lauf bis 400 Punkte [Laenge, Breite, Tempo] | **G + R** | Tempo je Punkt = Uhr-Tempo (Doppler), geglaettet |
+| `pump` je Punkt (Pump-Takt) und Stellen der erkannten Pumps | A auf G | |
+| `hr` je Punkt (Puls) | **R** | nur wenn Fahrer UND Knoten Puls erlauben |
+| Sprint-Fenster als Punktfolge mit Wert | A auf G | |
+| `vorschau` (kleine Laufform), Foto-Adressen, Video-Links | — | Fotos holt der Partner als verkleinerte Kopie |
+
+**Events** (`event_daten.py`, an den Gastgeber, nur ueber Stufe-2-Verbindungen): Stufe-1-Block + Start/Ende minutengenau,
+Spot, Zuschnitt, Laufgrenzen, Sprintwerte je Lauf + Stufe-2-Details **ohne Puls**.
+
+**Was mehr als Stufe 2 an einen anderen Betreiber gibt (alles Fahrer-Wahl):**
+- **Stufe 4 „Spiegel"** (`stufe4.py`): alles unverschluesselt inkl. **Rohdateien (GPS, Accel, Puls)**, Fotos, Passwort-Hash —
+  nur wenn der Fahrer es fuer diesen Partner waehlt UND der Betreiber Stufe 4 erlaubt (Auftragsverarbeitung).
+- **Weiterleitung** (`weiterleitung.py`): wer bei einem anderen Knoten zuhause ist, bekommt seine Aufnahmen samt Rohdaten
+  an die Heimat weitergeleitet.
+- **Umzug / Zwilling**: der Fahrer nimmt sein Konto samt Rohdaten zu einem anderen Betreiber mit.
+- **Stufe 5** (eigener Ersatz): alles, aber derselbe Betreiber.
+
+**Kurz fuer die Garmin-Anfrage:** Stufe 1 = Metadaten + Zahlen unserer eigenen Auswertung + ein Formbild ohne Koordinaten.
+Stufe 2 = zusaetzlich ausgeduennte GPS-Positionen mit Tempo je Punkt und (optional) Puls je Punkt. Rohdaten der Sensoren
+(Beschleunigung) nur in Stufe 4, bei Weiterleitung und beim Umzug — immer auf ausdrueckliche Wahl des Fahrers.
+
 ## C. Ergebnis je Stufe
 
 | | eigene Uhren-App (CIQ) | Garmin Connect (GCDP) |
 |---|---|---|
 | **Stufe 1** (Profil, Kennzahlen, Formbild) | erlaubt nach Lesart 1, mit Netz-Zustimmung; unklar nach Lesart 2 | **nicht ohne schriftliche Genehmigung von Garmin** (5.2 o, 4.1) |
 | **Stufe 2** (Spur, Laeufe, Puls) | wie Stufe 1; Puls ist Gesundheitsdatum → zusaetzlich eigene Zustimmung (haben wir) | **nicht ohne schriftliche Genehmigung** |
-| **Stufe 5** (Ersatz desselben Betreibers) | kein Dritter → unproblematisch | kein Dritter, aber node3 als Dienstleister/Hoster Garmin melden (Affidavit 7, 5.1 n) |
+| **Stufe 5** (Ersatz desselben Betreibers) | kein Dritter → unproblematisch | kein Dritter; node3 liegt beim selben Hoster wie pumpfoil.org (Hetzner) — der muss Garmin ohnehin genannt sein (Affidavit 7) |
 | Kennzeichnung im Netz | „Garmin [Geraet]" sichtbar beim Titel und in Listen (BRAND), falls BRAND fuer CIQ gilt | Pflicht (6.4), auch fuer abgeleitete Werte und beim Empfaenger |
 
 ## D. Diskrepanzen zum heutigen Stand
@@ -87,9 +135,10 @@ Zustimmung des Fahrers ersetzt die Genehmigung durch Garmin nicht.
 2. **Umgekehrt:** Partner mit eigener Garmin-Connect-Lizenz duerfen uns ihre Garmin-Connect-Daten aus demselben Grund
    nicht schicken. Das gehoert in die Netzvereinbarung (Pflicht des Absenders, `herkunft` ehrlich zu setzen; Empfaenger
    lehnt `verknuepfung` mit `geraet` „Garmin …" ab).
-3. **Kennzeichnung beim Empfaenger:** `geraet` zeigt der Empfaenger nur in den Session-Details, nie in Listen.
-   BRAND verlangt „Garmin [Geraet]" beim Titel jeder Anzeige und in Listen (pro Eintrag oder als Kopfzeile), und dass der
-   Empfaenger sie vertraglich erhalten muss. Fuer Garmin-Connect-Daten ist das Pflicht, fuer App-Daten je nach Antwort.
+3. **Kennzeichnung:** Das Geraet steht bei uns und beim Empfaenger nur in den Session-Details, in Listen (Bestenlisten,
+   Feed) bewusst nicht. BRAND verlangt „Garmin [Geraet]" auch in Uebersichten und Listen (pro Eintrag oder als Kopfzeile)
+   und dass ein Empfaenger sie erhalten muss. Fuer Garmin-Connect-Daten ist das Vertragspflicht (6.4), fuer App-Daten je nach
+   Antwort von Garmin. Das betrifft auch unsere eigenen Listen, nicht nur das Netz.
 4. **Bestenlisten, Formbilder, Teilen-Bilder** aus Garmin-Daten: BRAND „Visual and social media" verlangt die Kennzeichnung
    in jedem Bild; die Formbilder (`formbild.py`) tragen heute keine.
 5. **KI:** Der MCP-Zugang (Claude-Connector) gibt einer KI die eigenen Sessions des Fahrers — auch Garmin-Connect-Importe.
