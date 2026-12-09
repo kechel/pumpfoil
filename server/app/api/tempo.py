@@ -39,6 +39,27 @@ def _hists(db: Session, rows: list, i_ar: int, i_js: int) -> list[dict | None]:
     return [w if w is not None else neu.get(r[i_ar]) for r, w in zip(rows, werte)]
 
 
+def _berechne_fahrt(speeds_1s: list, zeiten_ms: list | None, schwelle_kmh: float, luecke_s: float) -> dict:
+    """Sportarten mit `hauptzahl = "gesamt"` (SUP-Foil, Wind, eFoil …; Nutzer-Wunsch 08.12.2026): Sekunden IN BEWEGUNG
+    je Tempo-Stufe ueber die GANZE Fahrt, nicht nur in den Laeufen — wie „Ø Tempo (ganze Fahrt)" (app/sportzahlen.py):
+    ein Schritt zaehlt mit seiner echten Dauer, wenn das Tempo am Ziel ueber der Bewegt-Schwelle liegt und keine Luecke
+    dazwischen ist. Ohne Zeiten 1 s je Punkt. Kein Gleiten (g = None). Bewusst HIER und nicht in analysis/tempo_hist.py:
+    Dateien der Auswertung aendern den Fingerabdruck der Fassung (test_analyse_freigabe, 09.12.2026)."""
+    a = [0.0] * TH.STUFEN
+    n = len(speeds_1s)
+    if zeiten_ms is not None and len(zeiten_ms) != n:
+        zeiten_ms = None
+    for i in range(n - 1):
+        v = speeds_1s[i + 1]
+        if v is None or float(v) * 3.6 < schwelle_kmh:
+            continue
+        dt = 1.0 if zeiten_ms is None else (zeiten_ms[i + 1] - zeiten_ms[i]) / 1000.0
+        if not 0 < dt <= luecke_s:
+            continue
+        a[TH.stufe(float(v))] += dt
+    return {"v": TH.VERSION, "a": [round(x, 1) for x in a], "g": None}
+
+
 _fahrt_cache: dict = {}
 
 
@@ -70,7 +91,7 @@ def _fahrt_hists(db: Session, sids: list[int], sport: str) -> list[dict | None]:
                 z = None
             if len(_fahrt_cache) > 20000:
                 _fahrt_cache.clear()
-            _fahrt_cache[key] = TH.berechne_fahrt(speeds, None if z is None else z.tolist(), schwelle, LUECKE_S)
+            _fahrt_cache[key] = _berechne_fahrt(speeds, None if z is None else z.tolist(), schwelle, LUECKE_S)
         out.append(_fahrt_cache[key])
     return out
 

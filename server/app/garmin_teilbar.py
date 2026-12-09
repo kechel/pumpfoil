@@ -113,7 +113,8 @@ def ersatz_je_session(db: DbSession, sessions: list[models.Session]) -> dict[int
 
 def nachziehen(db: DbSession, g: models.Session, rechnen: bool = True) -> models.Session | None:
     """Die eigene Aufnahme einer Garmin-Connect-Session auf deren Stand bringen (Einstellungen von Hand) und neu
-    auswerten. Wird nach jeder Auswertung der sichtbaren Session gerufen; tut nichts bei ausgeschaltetem Schalter."""
+    auswerten. Ruft der Abgleich-Takt ueber faellige_nachziehen(), sobald die sichtbare Session neuer gerechnet ist; tut nichts
+    bei ausgeschaltetem Schalter."""
     if not an() or not _uuid_garmin(g.session_uuid):
         return None
     e = eigene_aufnahme(db, g)
@@ -177,3 +178,24 @@ def netzweit_ersetzen(db: DbSession, sessions_query) -> tuple[set[int], list[int
                                      S.split_from.isnot(None))).all()
     ersatz = ersatz_je_session(db, kand)
     return set(ersatz), [e for e in ersatz.values() if e]
+
+
+def faellige_nachziehen(db: DbSession, max_n: int = 5) -> int:
+    """Abgleich-Takt (federation/sync.py): eigene Aufnahmen nachrechnen, deren Auswertung aelter ist als die ihrer
+    Garmin-Connect-Session (die wurde seither neu gerechnet, z. B. nach einer Einstellung von Hand). Bewusst NICHT als
+    Haken in run_analysis: Dateien unter analysis/ aendern den Fingerabdruck der Auswertungs-Fassung (09.12.2026)."""
+    if not an():
+        return 0
+    from sqlalchemy import text
+    zeilen = db.execute(text(
+        "SELECT g.id FROM sessions g JOIN analysis_results ag ON ag.session_id = g.id "
+        "JOIN sessions e ON e.merged_into = g.id JOIN analysis_results ae ON ae.session_id = e.id "
+        "WHERE g.session_uuid LIKE 'garmin-%' AND g.deleted = false AND e.session_uuid NOT LIKE 'garmin-%' "
+        "AND e.session_uuid NOT LIKE 'merge-%' AND e.session_uuid NOT LIKE 'split-%' AND ae.created_at < ag.created_at "
+        "ORDER BY g.id DESC LIMIT :n"), {"n": max_n}).all()
+    n = 0
+    for (gid,) in zeilen:
+        g = db.get(models.Session, gid)
+        if g is not None and nachziehen(db, g) is not None:
+            n += 1
+    return n

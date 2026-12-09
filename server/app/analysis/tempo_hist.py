@@ -66,26 +66,6 @@ def berechne(segments: list, speeds_1s: list) -> dict:
     return {"v": VERSION, "a": rund(a), "g": rund(g) if mit_gleiten else None}
 
 
-def berechne_fahrt(speeds_1s: list, zeiten_ms: list | None, schwelle_kmh: float, luecke_s: float) -> dict:
-    """Sportarten mit `hauptzahl = "gesamt"` (SUP-Foil, Wind, eFoil …; Nutzer-Wunsch 08.12.2026): Sekunden IN BEWEGUNG
-    je Tempo-Stufe ueber die GANZE Fahrt, nicht nur in den Laeufen — wie „Ø Tempo (ganze Fahrt)" (app/sportzahlen.py):
-    ein Schritt zaehlt mit seiner echten Dauer, wenn das Tempo am Ziel ueber der Bewegt-Schwelle liegt und keine Luecke
-    dazwischen ist. Ohne Zeiten 1 s je Punkt. Kein Gleiten (g = None)."""
-    a = [0.0] * STUFEN
-    n = len(speeds_1s)
-    if zeiten_ms is not None and len(zeiten_ms) != n:
-        zeiten_ms = None
-    for i in range(n - 1):
-        v = speeds_1s[i + 1]
-        if v is None or float(v) * 3.6 < schwelle_kmh:
-            continue
-        dt = 1.0 if zeiten_ms is None else (zeiten_ms[i + 1] - zeiten_ms[i]) / 1000.0
-        if not 0 < dt <= luecke_s:
-            continue
-        a[stufe(float(v))] += dt
-    return {"v": VERSION, "a": [round(x, 1) for x in a], "g": None}
-
-
 def aus_ergebnis(segments_json: str | None, track_geojson: str | None) -> dict:
     try:
         segs = json.loads(segments_json or "[]")

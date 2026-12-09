@@ -77,6 +77,7 @@ def lauf(db: Session, nachrechnen: bool = True) -> dict:
         ("freunde", lambda: freunde_netz.weiterleiten(db)),   # Freundschaften + Live-Spot (mit Zustimmung)
         ("rest_nachrichten", lambda: _rest_nachrichten(db)),  # DMs/Kommentare an REST-Fahrer -> Anbieter (02.12.2026)
         ("avatare", lambda: avatare.nachziehen(db)),         # Altbestand: Profilbilder lokal (Stufe 1)
+        ("garmin_eigene", lambda: _garmin_eigene(db)),      # eigene Aufnahme in Garmin-Connect-Sessions nachrechnen (09.12.2026)
         ("formbilder", lambda: _formbilder(db)),             # Bild der Fahrtform je Session, Ebenen (Stufe 1, 03.12.2026)
         ("fotos_weg", lambda: medien.aufraeumen(db)),        # Partner-Fotos (Stufe 2) ohne Bezug loeschen
         ("bilder_weg", lambda: avatare.aufraeumen(db)),      # Profil-/Event-Bilder ohne Bezug (> 1 Tag) loeschen
@@ -103,6 +104,11 @@ def lauf(db: Session, nachrechnen: bool = True) -> dict:
     from . import ereignisse                      # REST-Webhooks anstossen (Rueckrufe aus diesem Takt, 19.11.2026)
     ereignisse.zustellen()
     return ergebnis
+
+
+def _garmin_eigene(db):
+    from .. import garmin_teilbar
+    return garmin_teilbar.faellige_nachziehen(db)
 
 
 def _formbilder(db):
