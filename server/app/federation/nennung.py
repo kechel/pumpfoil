@@ -111,13 +111,14 @@ def je_session(db: Session, session_ids) -> dict[int, dict]:
 def geraete_abzeichen(db: Session, sessions) -> dict[int, str]:
     """{session_id: Geraet} wie das Uhr-Abzeichen der Session-Seite (api/sessions.py get_session), gebuendelt."""
     from .. import models
-    from ..api.sessions import _geraet_name, import_geraet
+    from ..api.sessions import _geraet_name, import_geraet, mit_garmin_marke
     dev_ids = {s.device_id for s in sessions if getattr(s, "device_id", None)}
     devs = {}
     if dev_ids:
         for d in db.query(models.DeviceToken).filter(models.DeviceToken.id.in_(dev_ids)):
             lbl = _geraet_name(d.label, d.platform, d.part_number)
-            devs[d.id] = lbl.split("/")[0].strip() if lbl else None
+            # „Garmin [Modell]" (Garmin API Brand Guidelines, 09.12.2026) — auch im Netz
+            devs[d.id] = mit_garmin_marke(lbl.split("/")[0].strip(), d.platform) if lbl else None
     out: dict[int, str] = {}
     for s in sessions:
         g = devs.get(s.device_id) if getattr(s, "device_id", None) else import_geraet(s.session_uuid, s.device_model)

@@ -73,6 +73,21 @@ def import_geraet(session_uuid: str | None, device_model: str | None) -> str | N
     return None
 
 
+def mit_garmin_marke(name: str | None, platform: str | None) -> str | None:
+    """„Garmin [Modell]" fuer Garmin-Uhren (09.12.2026, Garmin API Brand Guidelines: Daten von Garmin-Geraeten tragen
+    „Garmin [device model]", auch bei Weitergabe). Erkannt am Plattform-Feld oder — bei alten Geraete-Eintraegen ohne
+    Plattform — am Modellnamen aus der Garmin-Part-Map. Schon mit „Garmin" beginnende Namen bleiben."""
+    if not name or name.lower().startswith("garmin"):
+        return name
+    if platform == "garmin":
+        return f"Garmin {name}"
+    if platform is None:
+        from .devices import _partmap
+        if name in {m.get("name") for m in _partmap().values() if isinstance(m, dict)}:
+            return f"Garmin {name}"
+    return name
+
+
 def _geraet_name(label: str | None, platform: str | None, part_number: str | None) -> str | None:
     """Uhr-Bezeichnung einer Aufnahme. Steht beim Geraet nur die Gattung („Garmin"), weil es sich zuletzt meldete,
     bevor `build-all.sh` seine Part-Number kannte (neue Modelle, 03.11.2026), kommt der Name frisch aus der
@@ -3296,7 +3311,7 @@ def get_session(
         # label kann eine lange partNumber-Gruppe sein (z. B. "fēnix® 6X Pro / 6X Sapphire / …").
         # Fürs Badge nur den ersten (repräsentativen) Teil vor dem "/".
         lbl = _geraet_name(dev.label, dev.platform, dev.part_number) if dev else None
-        out.device_label = lbl.split("/")[0].strip() if lbl else None
+        out.device_label = mit_garmin_marke(lbl.split("/")[0].strip(), dev.platform) if lbl else None
     elif import_geraet(s.session_uuid, s.device_model):
         out.device_label = s.device_model
     out.device_model = s.device_model  # Aufnahme-Gerät (Modell + OS) — nur zur Fehlersuche
@@ -3402,7 +3417,7 @@ def public_shared_session(token: str, request: Request, db: Session = Depends(ge
     if s.device_id:
         dev = db.get(models.DeviceToken, s.device_id)
         lbl = _geraet_name(dev.label, dev.platform, dev.part_number) if dev else None
-        out.device_label = lbl.split("/")[0].strip() if lbl else None
+        out.device_label = mit_garmin_marke(lbl.split("/")[0].strip(), dev.platform) if lbl else None
     elif import_geraet(s.session_uuid, s.device_model):
         out.device_label = s.device_model
     out.device_model = s.device_model
