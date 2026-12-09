@@ -98,8 +98,8 @@ export default function NerdAnalysen8() {
       <List items={c.loeschen.li} />
       <Bild cap={c.g.cap5}><GrafikLoeschen g={c.g} b={c.bild} /></Bild>
 
-      <H>{c.next.h}</H>
-      <Pr>{c.next.p}</Pr>
+      {/* Kein Ausblick mehr (Jan 09.12.2026: „das ist jetzt falsch / kann ganz weg, wir brauchen keinen teaser") — `next` bleibt
+          in den Texten ungenutzt stehen */}
 
       {/* Einladung an andere Plattformen: die Endcard der Werbevideos, neu gerendert NUR mit pumpfoil.org (Jan 07.12.2026: „an beide
           part 7 und 8 diese endcard am ende an mit der einladung fuer andere plattformen" — „aber ohne <Partner>!"). Englisch wie die Kachel. */}

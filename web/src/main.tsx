@@ -148,6 +148,7 @@ const NerdAnalysen5 = seite(() => import("./pages/NerdAnalysen5"));
 const NerdAnalysen6 = seite(() => import("./pages/NerdAnalysen6"));
 const NerdAnalysen7 = seite(() => import("./pages/NerdAnalysen7"));
 const NerdAnalysen8 = seite(() => import("./pages/NerdAnalysen8"));
+const NerdAnalysen9 = seite(() => import("./pages/NerdAnalysen9"));   // Entwurf 09.12.2026, nur aus dem Umschalter „Datenquelle" verlinkt
 const NerdSprints = seite(() => import("./pages/NerdSprints"));
 const OpenDiscussions = seite(() => import("./pages/OpenDiscussions"));
 const Systemarchitektur = seite(() => import("./pages/Systemarchitektur"));
@@ -286,6 +287,7 @@ const router = createBrowserRouter([
       { path: "/nerd-analysen-6", element: <NerdAnalysen6 />, handle: TEXT },
       { path: "/nerd-analysen-7", element: <NerdAnalysen7 />, handle: TEXT },
       { path: "/nerd-analysen-8", element: <NerdAnalysen8 />, handle: TEXT },
+      { path: "/nerd-analysen-9", element: <NerdAnalysen9 />, handle: TEXT },
       // Fliegende Sprints (09.11.2026, oeffentlich, nur Englisch).
       { path: "/nerd-analysen-sprints", element: <NerdSprints />, handle: TEXT },
       { path: "/systemarchitektur", element: <Systemarchitektur />, handle: TEXT },
@@ -299,6 +301,7 @@ const router = createBrowserRouter([
       { path: "/:lang/nerd-analysen-6", element: <SprachSeite slug="/nerd-analysen-6"><NerdAnalysen6 /></SprachSeite>, handle: TEXT },
       { path: "/:lang/nerd-analysen-7", element: <SprachSeite slug="/nerd-analysen-7"><NerdAnalysen7 /></SprachSeite>, handle: TEXT },
       { path: "/:lang/nerd-analysen-8", element: <SprachSeite slug="/nerd-analysen-8"><NerdAnalysen8 /></SprachSeite>, handle: TEXT },
+      { path: "/:lang/nerd-analysen-9", element: <SprachSeite slug="/nerd-analysen-9"><NerdAnalysen9 /></SprachSeite>, handle: TEXT },
       { path: "/:lang/impressum", element: <SprachSeite slug="/impressum"><ImpressumWahl standard={<Impressum />} /></SprachSeite>, handle: TEXT },
       {
         path: "/",
