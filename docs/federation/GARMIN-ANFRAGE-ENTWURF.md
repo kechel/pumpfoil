@@ -71,6 +71,11 @@ Pumpfoil — https://pumpfoil.org
 **Anhang 1 (fertig):** Flyer `PRIVAT/pitch/2026-12-09-garmin/flyer.pdf` im privaten Repo (6 Seiten, englisch, ohne
 Preise, Partnernamen und Wasserzeichen; Seite „Garmin data" mit der Datenliste). Bauen: `python3 PRIVAT/pitch/bauen.py garmin`.
 
-**Anhaenge noch vorbereiten:** Screenshots Session-Seite beim Partner (mit „Garmin [Geraet]"), Bestenliste, Feed-Kachel,
+**Anhang 2 (fertig, 09.12.2026):** Screenshots aus dem Testnetz (node1 zeigt Sessions anderer Knoten) in
+`PRIVAT/pitch/2026-12-09-garmin/screenshots/`: 1 Session-Seite beim Partner mit „Tracked with … on Garmin [Geraet]“ unter dem
+Titel, 2 Bestenliste/Rekorde (ohne Geraet je Zeile), 3 Feed mit Partner-Sessions, 4 Performance-Board. Zeilen vom Testknoten
+eines Partners sind herausgeschnitten bzw. unkenntlich.
+
+**Frueher geplant:** Screenshots Session-Seite beim Partner (mit „Garmin [Geraet]"), Bestenliste, Feed-Kachel,
 Formbild. Vor dem Senden pruefen: Link zum Repo-Ordner, Datum der GCDP-Freigabe, Satz „no advertising" (stimmt fuer
 pumpfoil.org; die Netzvereinbarung erlaubt Partnern ein Schaufenster — ggf. umformulieren).
