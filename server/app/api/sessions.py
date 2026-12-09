@@ -1655,7 +1655,7 @@ def compute_overall_stats(db: Session, user_id: int, accel_only: bool = True, se
             PA.col_pump_count(), models.AnalysisResult.metrics_json,
             models.AnalysisResult.segments_json, models.AnalysisResult.sensitivity_json,
             models.Session.id, models.Session.started_at,
-            models.Session.place_lat, models.Session.place_lon,
+            models.Session.place_lat, models.Session.place_lon, models.Session.data_quality,
         )
         .join(models.Session, models.AnalysisResult.session_id == models.Session.id)
         .filter(models.Session.user_id == user_id, models.Session.deleted.isnot(True),
@@ -1678,14 +1678,18 @@ def compute_overall_stats(db: Session, user_id: int, accel_only: bool = True, se
         q = q.filter(models.Session.foil_id == foil)
     rows = q.all()
     tot_dist = tot_time = tot_pumps = tot_runs = 0.0
-    n_sessions = 0  # nur Pumpfoil-Sessions zählen
+    # Sessions der Sportart, auch ohne Lauf (Jan 09.12.2026, Nutzermeldung: SUP-Anfaenger mit 4 Sessions sah „0 Sessions",
+    # weil nur Sessions mit Foil-Lauf zaehlten). Als Muell/Doppel/Test markierte zaehlen nicht (wie die Jahresbilanz).
+    n_sessions = 0
     rec = {k: {"session_id": None, "value": 0.0, "started_at": None, "run_idx": None, "tz": None} for k in ("distance", "duration", "speed", "runs", "glide")}
 
     def upd(key, value, sid, ts, run_idx=None, tz=None):
         if value is not None and value > rec[key]["value"]:
             rec[key] = {"session_id": sid, "value": value, "started_at": ts, "run_idx": run_idx, "tz": tz}
 
-    for fdist, ftime, pumps, mj, sj, senj, sid, ts, lat, lon in rows:
+    for fdist, ftime, pumps, mj, sj, senj, sid, ts, lat, lon, dq in rows:
+        if dq in (None, "ok"):
+            n_sessions += 1
         metrics = {}
         if mj:
             try:
@@ -1713,7 +1717,6 @@ def compute_overall_stats(db: Session, user_id: int, accel_only: bool = True, se
         # Nur Pumpfoilen zählt — angetriebenes/Nicht-Foil ignorieren.
         if not is_pump:
             continue
-        n_sessions += 1
         tot_dist += fdist or 0.0
         tot_time += ftime or 0.0
         tot_pumps += pumps or 0

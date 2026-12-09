@@ -39,17 +39,59 @@ def _hists(db: Session, rows: list, i_ar: int, i_js: int) -> list[dict | None]:
     return [w if w is not None else neu.get(r[i_ar]) for r, w in zip(rows, werte)]
 
 
+_fahrt_cache: dict = {}
+
+
+def _fahrt_hists(db: Session, sids: list[int], sport: str) -> list[dict | None]:
+    """Ganze Fahrt statt nur Laeufe (s. TH.berechne_fahrt), je Session gemerkt bis zur naechsten Auswertung
+    (Schluessel: Auswertungs-Zeitpunkt). Nur fuer die eigenen Sessions einer `gesamt`-Sportart."""
+    import json as _json
+    from ..analysis.pumpgleit import track_zeiten
+    from ..sportzahlen import BEWEGT_KMH, BEWEGT_KMH_PADDEL, LUECKE_S, NUR_TEMPO
+    from .. import sportprofil
+    schwelle = BEWEGT_KMH_PADDEL if (sport in NUR_TEMPO or sportprofil.profil(sport)["gruppe"] == "paddel") else BEWEGT_KMH
+    out: list[dict | None] = []
+    for sid in sids:
+        row = db.query(models.Session, AR.created_at, AR.track_geojson).join(AR, AR.session_id == models.Session.id) \
+            .filter(models.Session.id == sid).one_or_none()
+        if row is None:
+            out.append(None)
+            continue
+        s, erstellt, tj = row
+        key = (sid, str(erstellt))
+        if key not in _fahrt_cache:
+            try:
+                speeds = ((_json.loads(tj or "{}").get("properties") or {}).get("speeds") or {}).get("1") or []
+            except (ValueError, AttributeError):
+                speeds = []
+            try:
+                z = track_zeiten(s, len(speeds)) if speeds else None
+            except Exception:   # nur Anzeige: ohne Zeiten 1 s je Punkt
+                z = None
+            if len(_fahrt_cache) > 20000:
+                _fahrt_cache.clear()
+            _fahrt_cache[key] = TH.berechne_fahrt(speeds, None if z is None else z.tolist(), schwelle, LUECKE_S)
+        out.append(_fahrt_cache[key])
+    return out
+
+
 @router.get("/eigen")
 def eigen(user: models.User = Depends(current_user), db: Session = Depends(get_db),
           sport: str = "pumpfoil", period: str = "all", foil_id: int | None = None, spot_id: int | None = None,
           ohne_session: int | None = None) -> dict:
     """`ohne_session`: diese Session auslassen (Session-Details: „meine uebrigen Sessions mit diesem Foil")."""
-    q = _community(db.query(AR.id, AR.tempo_hist_json, S.foil_id, S.spot_id), user.id, accel_only=False, sport=sport)
+    from .. import sportprofil
+    _pr = sportprofil.profil(sport)
+    fahrt = _pr.get("hauptzahl") == "gesamt" and _pr["gruppe"] != "schnee"   # Ski/Board: die Lifte waeren „Fahrt"
+    # ganze Fahrt: auch Sessions ohne erkannten Lauf (SUP-Anfaenger paddeln nur, s. Memory sup-foil-null-laeufe-normal)
+    q = _community(db.query(AR.id, AR.tempo_hist_json, S.foil_id, S.spot_id, S.id), user.id, accel_only=False, sport=sport,
+                   nur_foiling=not fahrt)
     q = _ab(q.filter(S.user_id == user.id), _cutoff(period))
     if ohne_session is not None:
         q = q.filter(S.id != ohne_session)
     rows = q.all()
-    hists = _hists(db, rows, 0, 1)
+    # `gesamt`-Sportarten (SUP-Foil, Wind, eFoil …): ganze Fahrt in Bewegung statt nur On-Foil (Nutzer-Wunsch 08.12.2026)
+    hists = _fahrt_hists(db, [r[4] for r in rows], sport) if fahrt else _hists(db, rows, 0, 1)
 
     # Auswahl fuer die Filter: Foils und Spots mit Sekunden im Zeitraum (ohne den Foil-/Spot-Filter selbst).
     je_foil: dict[int, int] = {}
@@ -66,8 +108,16 @@ def eigen(user: models.User = Depends(current_user), db: Session = Depends(get_d
         if (foil_id is None or r[2] == foil_id) and (spot_id is None or r[3] == spot_id):
             gewaehlt.append(h)
     # Sportarten fuer den Filter (Jan 01.12.2026): alle, in denen ich ueberhaupt Sessions habe — ohne Hist-Rechnung
-    sportarten = sorted({(x or "pumpfoil") for (x,) in _community(db.query(S.sport_class), user.id, accel_only=False, sport="all")
-                         .filter(S.user_id == user.id).distinct()})
+    sportarten = {(x or "pumpfoil") for (x,) in _community(db.query(S.sport_class), user.id, accel_only=False, sport="all")
+                  .filter(S.user_id == user.id).distinct()}
+    # dazu `gesamt`-Sportarten mit Sessions OHNE Lauf (Nutzermeldung 08.12.2026: SUP-Foil fehlte in der Auswahl, weil die
+    # Sessions eines Anfaengers keinen Lauf hatten) — dort zaehlt ja die ganze Fahrt
+    for (x,) in _community(db.query(S.sport_class), user.id, accel_only=False, sport="all", nur_foiling=False) \
+            .filter(S.user_id == user.id).distinct():
+        p = sportprofil.profil(x)
+        if x and p.get("hauptzahl") == "gesamt" and p["gruppe"] != "schnee":
+            sportarten.add(x)
+    sportarten = sorted(sportarten)
     foils = {f.id: f for f in db.query(models.Foil).filter(models.Foil.id.in_(list(je_foil))).all()} if je_foil else {}
     spots = {sp.id: sp for sp in db.query(models.Spot).filter(models.Spot.id.in_(list(je_spot))).all()} if je_spot else {}
     fehlt_noch = sum(1 for h in hists if h is None)
@@ -76,6 +126,7 @@ def eigen(user: models.User = Depends(current_user), db: Session = Depends(get_d
         **TH.summe(gewaehlt),
         "sessions": len(gewaehlt),
         "sportarten": sportarten,
+        "art": "fahrt" if fahrt else "foil",   # fahrt = ganze Fahrt in Bewegung; Vergleich mit allen Fahrern nur bei foil
         "unvollstaendig": fehlt_noch,
         "foils": sorted(({"id": i, "label": " ".join(x for x in (f.brand, f.model, f.size) if x), "s": s}
                          for i, s in je_foil.items() if (f := foils.get(i))), key=lambda x: -x["s"]),

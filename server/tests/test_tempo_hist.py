@@ -18,3 +18,15 @@ def test_ohne_pg_kein_gleiten():
 def test_summe_trennt_gleit_basis():
     s = TH.summe([{"a": [1.0] + [0.0] * 79, "g": None}, {"a": [2.0] + [0.0] * 79, "g": [1.0] + [0.0] * 79}])
     assert s["a"][0] == 3.0 and s["g_basis"][0] == 2.0 and s["g"][0] == 1.0
+
+
+def test_ganze_fahrt_zaehlt_bewegung_mit_echter_dauer():
+    """Ganze Fahrt (09.12.2026, Sportarten mit Gesamtzahl vorn): Sekunden in Bewegung je Stufe, Luecken und Stillstand nicht."""
+    from app.analysis import tempo_hist as TH
+    speeds = [0.0, 1.0, 1.0, 0.2, 3.0, 3.0]
+    zeiten = [0, 1000, 3000, 4000, 30000, 31000]      # 2-s-Schritt, Stillstand, 26-s-Luecke
+    h = TH.berechne_fahrt(speeds, zeiten, 2.0, 10.0)
+    assert h["g"] is None
+    assert h["a"][TH.stufe(1.0)] == 3.0                # 1 s + 2 s
+    assert h["a"][TH.stufe(3.0)] == 1.0                # nur der Schritt nach der Luecke
+    assert sum(h["a"]) == 4.0

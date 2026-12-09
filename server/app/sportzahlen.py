@@ -53,6 +53,25 @@ def _luftlinie(a, b) -> float:
     return math.hypot(x, y)
 
 
+def _vmax_kmh(speeds: list, zeiten_ms: list[float] | None, sport: str | None) -> float | None:
+    """Hoechsttempo der GANZEN Fahrt (SUP, Nutzer-Wunsch 08.12.2026: neben dem On-Foil-Hoechsttempo auch das der Session):
+    gleitender 3-Punkt-Median gegen Einzelausreisser, nur Punkte ohne Zeit-Luecke davor, nichts ueber der Sportgrenze."""
+    from .analysis.gps import grenzen_fuer
+    grenze = grenzen_fuer(sport)[1] / 3.6
+    best = None
+    for i in range(1, len(speeds) - 1):
+        if zeiten_ms is not None and not (0 < zeiten_ms[i] - zeiten_ms[i - 1] <= LUECKE_S * 1000.0
+                                          and 0 < zeiten_ms[i + 1] - zeiten_ms[i] <= LUECKE_S * 1000.0):
+            continue
+        w = [speeds[i - 1], speeds[i], speeds[i + 1]]
+        if any(v is None for v in w):
+            continue
+        m = sorted(w)[1]
+        if m <= grenze and (best is None or m > best):
+            best = m
+    return None if best is None else round(best * 3.6, 1)
+
+
 def berechnen(gruppe: str, segments: list[dict] | None, track: dict | None,
               total_m: float | None, foil_s: float | None, sport: str | None = None,
               zeiten_ms: list[float] | None = None) -> dict | None:
@@ -89,8 +108,12 @@ def berechnen(gruppe: str, segments: list[dict] | None, track: dict | None,
         bewegt_m = sum(_schritt(coords[i], coords[i + 1]) for i in range(min(len(coords), len(speeds)) - 1) if zaehlt(i))
         if bewegt_m and fahrzeit >= 60:     # unter einer Minute ist der Schnitt GPS-Rauschen (Session A: 2 s) (Fall 2026-10-24-l)
             out["tempo_kmh"] = round(bewegt_m / fahrzeit * 3.6, 1)
+        if (nur_tempo or gruppe == "paddel") and fahrzeit >= 60:   # wie der Schnitt: kuerzer ist GPS-Rauschen
+            vmax = _vmax_kmh(speeds, zeiten_ms, sport)
+            if vmax is not None:
+                out["tempo_max_kmh"] = vmax
         if nur_tempo:
-            return {"tempo_kmh": out["tempo_kmh"]} if "tempo_kmh" in out else None
+            return {k: out[k] for k in ("tempo_kmh", "tempo_max_kmh") if k in out} or None
         if foil_s is not None:
             out["foil_anteil"] = round(min(1.0, foil_s / fahrzeit), 3)
     if sport == "surf_wave" and segments:

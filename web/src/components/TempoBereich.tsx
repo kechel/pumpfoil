@@ -24,6 +24,7 @@ function VergleichZeile({ slot, sport, period, spotId, foilId, d, merkFoils, onA
 }) {
   const t = useT();
   const { vgl, andere } = slot;
+  const fahrt = d?.art === "fahrt";
   const [vInfo, setVInfo] = useState<TempoFoil | null>(null);
   useEffect(() => {
     onReihe(slot.id, null); setVInfo(null);
@@ -58,13 +59,14 @@ function VergleichZeile({ slot, sport, period, spotId, foilId, d, merkFoils, onA
           onAendern(m ? { ...slot, andere: { id: m.id, label: m.label }, vgl: "andere" } : { ...slot, vgl: v });
         }}>
           <option value="">—</option>
-          {foilId != null && <option value="community">{t("tempo.compareCommunity")}</option>}
-          {andere && <option value="andere">{t("tempo.communityOnKurz", { foil: andere.label })}</option>}
-          {merkFoils.filter((f) => f.id !== foilId && f.id !== andere?.id).map((f) => (
+          {/* Ganze Fahrt (09.12.2026): die Werte aller Fahrer sind On-Foil-Sekunden, also kein Vergleich damit. */}
+          {foilId != null && !fahrt && <option value="community">{t("tempo.compareCommunity")}</option>}
+          {andere && !fahrt && <option value="andere">{t("tempo.communityOnKurz", { foil: andere.label })}</option>}
+          {!fahrt && merkFoils.filter((f) => f.id !== foilId && f.id !== andere?.id).map((f) => (
             <option key={`m${f.id}`} value={`merk:${f.id}`}>★ {t("tempo.communityOnKurz", { foil: f.label })}</option>))}
           {d?.foils.filter((f) => f.id !== foilId).map((f) => <option key={f.id} value={`foil:${f.id}`}>{f.label}</option>)}
         </select>
-        <TempoFoilSuche sport={sport} ohne={foilId} onWahl={(f) => onAendern({ ...slot, andere: { id: f.id, label: f.label }, vgl: "andere" })} />
+        {!fahrt && <TempoFoilSuche sport={sport} ohne={foilId} onWahl={(f) => onAendern({ ...slot, andere: { id: f.id, label: f.label }, vgl: "andere" })} />}
         {onEntfernen && <button type="button" onClick={onEntfernen} title={t("tempo.removeCompare")} aria-label={t("tempo.removeCompare")}
           className="rounded-lg border border-slate-700 px-2 py-1 text-sm leading-none text-slate-300 hover:bg-slate-800">×</button>}
       </div>
@@ -110,7 +112,7 @@ export function TempoBereich() {
   return (
     <div className="mt-8 space-y-3">
       <h2 className="text-xl font-bold">{t("tempo.title")}</h2>
-      <p className="text-sm text-slate-400">{t("tempo.intro")}</p>
+      <p className="text-sm text-slate-400">{t(d?.art === "fahrt" ? "tempo.introRide" : "tempo.intro")}</p>
       <div className="flex flex-wrap items-center gap-2">
         {(d?.sportarten?.length ?? 0) > 1 && (
           <select className={SEL} value={sport} onChange={(e) => {

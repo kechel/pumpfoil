@@ -2416,6 +2416,7 @@ struct SessionDetailView: View {
             if let f = z.fahrten { out.append(StatItem(Loc.t("sd.rides", lang), "\(f.count)")) }
             if let v = z.fahrzeit_s { out.append(StatItem(Loc.t("sd.movingTime", lang), mmssD(v))) }
             if let v = z.tempo_kmh { out.append(StatItem(Loc.t("sd.avgSpeedRide", lang), String(format: "%.1f km/h", v))) }
+            if let v = z.tempo_max_kmh { out.append(StatItem(Loc.t("sd.maxSpeedRide", lang), String(format: "%.1f km/h", v))) }
             if let v = z.foil_anteil, !ohneFoil { out.append(StatItem(Loc.t("sd.foilShare", lang), "\(Int((v * 100).rounded())) %")) }
             // Wave (19.10.2026, wie im Web): Wellen, laengste Welle, Rauspaddeln.
             if let w = z.wellen {

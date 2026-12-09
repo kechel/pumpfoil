@@ -343,6 +343,7 @@ data class Wellen(val anzahl: Int = 0, @SerialName("laengste_s") val laengsteS: 
 data class SportZahlen(
     @SerialName("fahrzeit_s") val fahrzeitS: Double? = null,
     @SerialName("tempo_kmh") val tempoKmh: Double? = null,
+    @SerialName("tempo_max_kmh") val tempoMaxKmh: Double? = null,   // SUP: Hoechsttempo der ganzen Fahrt (08.12.2026)
     @SerialName("foil_anteil") val foilAnteil: Double? = null,
     val fahrten: List<Fahrt>? = null,
     val wellen: Wellen? = null,

@@ -1440,6 +1440,7 @@ struct Wellen: Codable {
 struct SportZahlen: Codable {
     let fahrzeit_s: Double?
     let tempo_kmh: Double?
+    var tempo_max_kmh: Double? = nil   // SUP: Hoechsttempo der ganzen Fahrt (08.12.2026)
     let foil_anteil: Double?
     let fahrten: [Fahrt]?
     let wellen: Wellen?

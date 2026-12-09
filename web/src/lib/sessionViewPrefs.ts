@@ -23,6 +23,7 @@ export type SessionView = {
   showWellen: boolean;    // Ebenen ein/aus wie die Pumps (Jan, 28.11.2026): Wellen-Band,
   showKurven: boolean;    // Kurven auf der Welle,
   showManoever: boolean;  // Wenden/Halsen
+  showPaddel: boolean;    // SUP: Paddle-up-Versuche auf der Karte (Nutzermeldung 08.12.2026: verdeckten die Tempo-Faerbung)
   showGlides: boolean;   // veraltet (12.11.2026), immer false — s. ColorMode "glides"
 };
 
@@ -38,6 +39,7 @@ export const SESSION_VIEW_DEFAULT: SessionView = {
   showWellen: true,
   showKurven: true,
   showManoever: true,
+  showPaddel: true,
   showGlides: false,
 };
 
@@ -60,6 +62,7 @@ export function ladeSessionView(): SessionView {
       showWellen: typeof v.showWellen === "boolean" ? v.showWellen : SESSION_VIEW_DEFAULT.showWellen,
       showKurven: typeof v.showKurven === "boolean" ? v.showKurven : SESSION_VIEW_DEFAULT.showKurven,
       showManoever: typeof v.showManoever === "boolean" ? v.showManoever : SESSION_VIEW_DEFAULT.showManoever,
+      showPaddel: typeof v.showPaddel === "boolean" ? v.showPaddel : SESSION_VIEW_DEFAULT.showPaddel,
       showGlides: typeof v.showGlides === "boolean" ? v.showGlides : SESSION_VIEW_DEFAULT.showGlides,
     };
   } catch {

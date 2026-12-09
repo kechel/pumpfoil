@@ -336,7 +336,7 @@ export interface Analysis {
     /** Rechenfassung (18.11.2026): 7 = Mischstrecke ab 18.11. 07:00 UTC, 6 und aelter = nur Uhr-Tempo. */
     v?: number };
   sport_zahlen?: null | {
-    fahrzeit_s?: number; tempo_kmh?: number; foil_anteil?: number; fahrt_pause_s?: number;
+    fahrzeit_s?: number; tempo_kmh?: number; tempo_max_kmh?: number; foil_anteil?: number; fahrt_pause_s?: number;
     fahrten?: { laeufe: number; lauf_von: number; lauf_bis: number; t_start_ms: number; dauer_s: number; strecke_m: number; foil_m: number; foil_s: number;
       ab_m?: number; ab_kmh?: number | null; foil_anteil?: number | null }[];   // ab_*: nur Downwind
     wellen?: { anzahl: number; laengste_s: number; laengste_m: number; reiten_s: number; paddeln_s: number | null;   // nur Wave
@@ -660,6 +660,7 @@ export interface TempoEigen extends TempoHist {
   sessions: number; unvollstaendig: number;
   foils: { id: number; label: string; s: number }[]; spots: { id: number; label: string; s: number }[];
   sportarten?: string[];   // eigene Sportarten mit Sessions (01.12.2026)
+  art?: "foil" | "fahrt";  // fahrt = ganze Fahrt in Bewegung (Sportarten mit Gesamtzahl vorn, 09.12.2026)
 }
 /** Foil mit Community-Vergleich (ab min_fahrer Fahrern), fuer die Suche „Alle Fahrer auf …". */
 export interface TempoFoilEintrag { id: number; label: string; fahrer: number }

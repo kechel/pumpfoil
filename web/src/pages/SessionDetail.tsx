@@ -642,6 +642,7 @@ export default function SessionDetail() {
   const [showWellen, setShowWellen] = useState(gemerkt.showWellen);
   const [showKurven, setShowKurven] = useState(gemerkt.showKurven);
   const [showManoever, setShowManoever] = useState(gemerkt.showManoever);
+  const [showPaddel, setShowPaddel] = useState(gemerkt.showPaddel);
   // Startversuche auf der Karte (Jan, 02.09.): die Anlaeufe, aus denen KEIN Lauf wurde. Sie
   // stehen nicht in der Session-Antwort — Gespeichert sind nur ihre Distanzen; die Linien holt
   // ein eigener, rein lesender Endpunkt, und zwar erst beim ersten Einschalten.
@@ -1009,8 +1010,8 @@ export default function SessionDetail() {
     // Sportarten ohne Pump-Zahlen (Wind) merken NICHTS: ihr Rueckfall von „Pump-Faerbung" auf Tempo
     // soll die Ansicht der naechsten Pumpfoil-Session nicht verstellen (19.10.2026).
     if (!pumpzahlen) return;
-    merkeSessionView({ colorMode, win, showPumps, showAttempts, showWellen, showKurven, showManoever, showGlides: false });
-  }, [colorMode, win, showPumps, showAttempts, showWellen, showKurven, showManoever, pumpzahlen]);
+    merkeSessionView({ colorMode, win, showPumps, showAttempts, showWellen, showKurven, showManoever, showPaddel, showGlides: false });
+  }, [colorMode, win, showPumps, showAttempts, showWellen, showKurven, showManoever, showPaddel, pumpzahlen]);
 
   // Startversuche erst holen, wenn der Schalter das erste Mal angeht (die Rechnung laeuft
   // serverseitig ueber die Roh-GPS-Punkte — nichts, was man ungefragt bei jedem Aufruf machen will).
@@ -1708,7 +1709,8 @@ export default function SessionDetail() {
     }
     // SUP (20.10.2026): Paddle-up-Sprints bernsteinfarben (ganze Fahrt) bzw. in der gewaehlten Faerbung
     // (nur Foil), immer mit der Versuchsnummer aus der Tabelle.
-    if (paddel?.versuche?.length && selectedRun == null) {
+    // Ein/aus wie die anderen Ebenen (Nutzermeldung 08.12.2026: das Orange verdeckte die Tempo-Faerbung).
+    if (paddel?.versuche?.length && selectedRun == null && showPaddel) {
       paddel.versuche.forEach((v, i) => {
         const ln = v.linie ?? [];
         if (ln.length >= 2) {
@@ -1928,7 +1930,7 @@ export default function SessionDetail() {
       map.fitBounds(L.latLngBounds(coords.slice(seg.i_start, seg.i_end + 1)), { padding: [40, 40] });
     }
     lastFitRun.current = selectedRun;
-  }, [session, colorMode, selectedRun, hrRange, pumpRange, speedMin, speedMax, win, showPumps, showAttempts, showGlides, attemptSegs, fullscreen, optimalKmh, playMode, autoScaleOn, carveData, zeigeGanz, pumpzahlen, gleitenMoeglich, manoever, wellePumpen, welleOzean, wellenFenster, showWellen, showKurven, showManoever, paddel, sprintHL, indexZuSessionMs, sprintEbene, sprintEbeneDaten, carveSel]);
+  }, [session, colorMode, selectedRun, hrRange, pumpRange, speedMin, speedMax, win, showPumps, showAttempts, showGlides, attemptSegs, fullscreen, optimalKmh, playMode, autoScaleOn, carveData, zeigeGanz, pumpzahlen, gleitenMoeglich, manoever, wellePumpen, welleOzean, wellenFenster, showWellen, showKurven, showManoever, showPaddel, paddel, sprintHL, indexZuSessionMs, sprintEbene, sprintEbeneDaten, carveSel]);
   // Gewaehlten Schwung ins Bild holen (eigener Effekt: der Karten-Effekt oben zoomt nur bei Laufwechsel).
   useEffect(() => {
     const arc = carveSel != null ? carveData?.arcs?.[carveSel] : null;
@@ -2516,6 +2518,8 @@ export default function SessionDetail() {
         {a?.sport_zahlen?.fahrten && <Stat label={t("sd.rides")} value={String(a.sport_zahlen.fahrten.length)} />}
         {a?.sport_zahlen?.fahrzeit_s != null && <Stat label={t("sd.movingTime")} value={fmtMMSS(a.sport_zahlen.fahrzeit_s)} sub="min:s" />}
         {a?.sport_zahlen?.tempo_kmh != null && <Stat label={t("sd.avgSpeedRide")} value={a.sport_zahlen.tempo_kmh.toFixed(1)} sub="km/h" />}
+        {/* SUP (Nutzer-Wunsch 08.12.2026): Hoechsttempo der ganzen Fahrt neben dem On-Foil-Hoechsttempo der Laeufe. */}
+        {a?.sport_zahlen?.tempo_max_kmh != null && <Stat label={t("sd.maxSpeedRide")} value={a.sport_zahlen.tempo_max_kmh.toFixed(1)} sub="km/h" />}
         {a?.sport_zahlen?.foil_anteil != null && !ohneFoil && <Stat label={t("sd.foilShare")} value={String(Math.round(a.sport_zahlen.foil_anteil * 100))} sub="%" />}
         {/* Ski/Snowboard alpin (02.12.2026): Schwuenge aus dem GPS (server/app/analysis/schwung.py) */}
         {profil?.gruppe === "schnee" && m?.schwuenge && (() => { const w = m.schwuenge!; return <>
@@ -2778,6 +2782,7 @@ export default function SessionDetail() {
             [!!(wellePumpen?.linien ?? welleOzean?.linien)?.length && colorMode !== "welle", showWellen, setShowWellen, t("sd.waves")],
             [!!welleOzean?.kurven_liste?.length, showKurven, setShowKurven, t("sd.waveTurns")],
             [!!manoever?.items?.length, showManoever, setShowManoever, `${t("sd.tacks")}/${t("sd.jibes")}`],
+            [!!paddel?.versuche?.length, showPaddel, setShowPaddel, t("sd.attempts")],
           ] as const).map(([da, an, setze, label]) => da && (
             <button key={label} onClick={() => setze((v) => !v)}
               className={`ml-1 rounded-lg px-2.5 py-1 text-xs ${an ? "bg-brand-500 text-slate-950 font-semibold" : "bg-slate-800 text-slate-200"}`}>

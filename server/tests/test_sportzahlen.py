@@ -73,7 +73,7 @@ def test_sup_foil_nur_tempo_der_ganzen_fahrt():
     keine Fahrten/Fahrzeit/Foil-Anteil. Bewegt ab 2 km/h (Paddeln)."""
     from app.sportzahlen import berechnen
     z = berechnen("pump", [], _spur(600, v=1.0), 600.0, 0.0, "sup_paddle")   # 3,6 km/h Paddeln, kein Lauf
-    assert z == {"tempo_kmh": 3.6}
+    assert z == {"tempo_kmh": 3.6, "tempo_max_kmh": 3.6}   # Hoechsttempo der ganzen Fahrt (Nutzer-Wunsch 08.12.2026)
     assert berechnen("pump", [], _spur(30, v=1.0), 30.0, 0.0, "sup_paddle") is None   # unter einer Minute kein Schnitt
     assert berechnen("pump", [], _spur(600, v=1.0), 600.0, 0.0, "pumpfoil") is None
 
@@ -82,3 +82,14 @@ def test_sup_foil_profil_gesamt():
     from app.sportprofil import profil
     p = profil("sup_paddle")
     assert p["hauptzahl"] == "gesamt" and p["karte"] == "ganz" and p["gruppe"] == "pump" and p["pumpzahlen"] is True
+
+
+def test_sup_hoechsttempo_ganze_fahrt_ohne_ausreisser():
+    """Hoechsttempo der ganzen Fahrt (08.12.2026): 3-Punkt-Median, ein einzelner GPS-Ausreisser zaehlt nicht."""
+    from app.sportzahlen import berechnen
+    spur = _spur(600, v=1.0)
+    sp = spur["properties"]["speeds_mps"]
+    sp[100] = 20.0                       # Einzelausreisser
+    sp[300:305] = [3.0] * 5              # echte schnelle Strecke
+    z = berechnen("pump", [], spur, 600.0, 0.0, "sup_paddle")
+    assert z["tempo_max_kmh"] == 10.8

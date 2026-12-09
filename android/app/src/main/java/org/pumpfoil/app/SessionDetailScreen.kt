@@ -1354,6 +1354,7 @@ private fun DetailContent(s: SessionDetail, neighbors: Neighbors? = null, onOpen
                     z.fahrten?.let { add(StatItem(I18n.t("sd.rides"), "${it.size}")) }
                     z.fahrzeitS?.let { add(StatItem(I18n.t("sd.movingTime"), mmssD(it))) }
                     z.tempoKmh?.let { add(StatItem(I18n.t("sd.avgSpeedRide"), "%.1f km/h".format(it))) }
+                    z.tempoMaxKmh?.let { add(StatItem(I18n.t("sd.maxSpeedRide"), "%.1f km/h".format(it))) }
                     if (!ohneFoil) z.foilAnteil?.let { add(StatItem(I18n.t("sd.foilShare"), "${kotlin.math.round(it * 100).toInt()} %")) }
                     // Wave (19.10.2026, wie im Web): Wellen, laengste Welle, Rauspaddeln.
                     z.wellen?.let { w ->
