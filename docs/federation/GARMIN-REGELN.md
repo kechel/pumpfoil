@@ -156,6 +156,22 @@ Stufe 2 = zusaetzlich ausgeduennte GPS-Positionen mit Tempo je Punkt und (option
    die Dritte Zugriff bekommen koennten) und bringt neue Anzeigeformen (6.6, 30 Tage Vorlauf). Beides ist bisher nicht
    gemeldet.
 
+## E00. Antwort von Garmin (09.12.2026, Ticket N56274-3PWP7)
+
+Standardantwort des Supports: Starter Access ist Selbstbedienung, ohne technische Unterstuetzung, Pruefungen oder
+Einschaetzungen einzelner Integrationen; der Lizenznehmer ist selbst fuer die Einhaltung verantwortlich. Woertlich: „If your
+inquiry relates to Sections 6.6, 15.10, 15.11, you may proceed with the planned implementation. Garmin may follow up if
+additional information or review is needed." Dazu: die Absenderadresse ist nicht als verifizierter Entwickler der Firma
+hinterlegt (Developer Portal > Firma > Members); fuer Pruefungen Enterprise Access.
+
+Lesart:
+- **6.6 (neue Anzeigeformen):** Meldung ist erfolgt, wir duerfen weitermachen — Kennzeichnung wie beschrieben.
+- **5.2(o) (Weitergabe an Plattformen Dritter):** NICHT genehmigt (die Antwort nennt 5.2 nicht). Schalter
+  `FED_GARMIN_NUR_EIGENE` bleibt AN.
+- **5.1(n):** Meldung ist erfolgt (Ticket), keine Rueckfrage.
+- **Connect IQ I.d(iii):** nicht beantwortet (anderes Programm). Es bleibt bei Lesart 1 (eigene App-Aufnahmen mit
+  Zustimmung teilen).
+
 ## E0. Gebaut (09.12.2026) — Schalter `FED_GARMIN_NUR_EIGENE=1`, auf pumpfoil.org AN seit 09.12.2026 ~08:00
 
 `server/app/garmin_teilbar.py` (Jan 09.12.: „auf die schlechtere aufnahme umschalten … beides rechnen und speichern …
