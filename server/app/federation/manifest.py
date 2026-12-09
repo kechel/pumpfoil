@@ -12,7 +12,7 @@ Jeder Knoten veroeffentlicht mit seinem KNOTENSCHLUESSEL signiert, wer ihn betre
               "drittland": null | {"grundlage": "angemessenheit|standardvertragsklauseln|bcr|andere", "text"},
               "stufen": [1, 2],              # Stufen, die der Betreiber anbietet
               "avv_bereit": false,           # schliesst einen AVV ab (Voraussetzung fuer Stufe 3/4 bei fremden Betreibern)
-              "vereinbarung": null | {"fassung": "nv-3", "sha256": "<Text DE+EN>", "angenommen": "...Z"}}
+              "vereinbarung": null | {"fassung": "nv-4", "sha256": "<Text DE+EN>", "angenommen": "...Z"}}
 
 Regeln (Netzvereinbarung, netzvereinbarung_de.md Abschnitt 9 „Knoten ausserhalb von EU/EWR"):
   * Rechtsraum und Hosting-Land sind Pflicht. Liegt eines davon ausserhalb von EU/EWR, ist die Grundlage der
@@ -55,7 +55,7 @@ _HEX64 = re.compile(r"^[0-9a-f]{64}$")
 
 # Netzvereinbarung (Review C17): Text liegt im Paket neben diesem Modul, DE und EN. Fassung bei JEDER inhaltlichen
 # Aenderung hochzaehlen (dann muss jeder Betreiber neu annehmen; Test prueft, dass beide Dateien die Fassung nennen).
-VEREINBARUNG_FASSUNG = "nv-3"
+VEREINBARUNG_FASSUNG = "nv-4"   # nv-4 (09.12.2026): 4.4 Herkunftsangaben (Geraet/Quelle) bleiben sichtbar, Hersteller-Regeln
 _ORDNER = Path(__file__).resolve().parent
 
 

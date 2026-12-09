@@ -225,12 +225,12 @@ def test_manifest_signiert_regeln_und_annahme(client, fed):
     assert manifest.pruefen(falsch, eigen, "hier.test") is None                           # veraendert
     # Annahme: nur aktuelle Fassung mit passendem Text-Hash
     v = d["vereinbarung"]
-    assert v["fassung"] == manifest.VEREINBARUNG_FASSUNG and "nv-3" in v["de"] and "nv-3" in v["en"]
+    assert v["fassung"] == manifest.VEREINBARUNG_FASSUNG and "nv-4" in v["de"] and "nv-4" in v["en"]
     assert client.post("/api/fed/admin/manifest/annehmen", headers=h, json={"fassung": v["fassung"], "sha256": "0" * 64}).status_code == 400
     r = client.post("/api/fed/admin/manifest/annehmen", headers=h, json={"fassung": v["fassung"], "sha256": v["sha256"]})
     assert r.status_code == 200 and r.json()["fehlt"] == []
     neu = client.get("/fed/v1/manifest").json()
-    assert json.loads(neu["inhalt"])["vereinbarung"]["fassung"] == "nv-3" and manifest.hash_von(neu) != manifest.hash_von(paket)
+    assert json.loads(neu["inhalt"])["vereinbarung"]["fassung"] == "nv-4" and manifest.hash_von(neu) != manifest.hash_von(paket)
     # Speichern behaelt die Annahme; zurueck in die EU loescht die Drittland-Angabe
     r = client.put("/api/fed/admin/manifest", headers=h, json={"wert": {**GUT, "drittland_grundlage": "andere"}})
     assert r.json()["fehlt"] == [] and r.json()["signiert"]["drittland"] is None

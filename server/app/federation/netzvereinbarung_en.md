@@ -1,4 +1,4 @@
-# Network agreement of the Pumpfoil network — version nv-3 (6 Dec 2026)
+# Network agreement of the Pumpfoil network — version nv-4 (9 Dec 2026)
 
 Every operator of a node accepts this agreement before the node is added to the signed server list. The acceptance is
 recorded in the operator manifest (version, SHA-256 of this text in German and English, time), which the node signs with
@@ -43,6 +43,10 @@ its key. The German and English versions have the same content.
    or website), never third parties. It also gives the operator data from other nodes, but only for display to its
    riders under 4.1, for example leaderboards, the performance board or session pages with riders from other nodes.
 3. What arrives signed is what counts: entries are not altered and are only accepted with a valid proof from the home.
+4. Attribution stays visible: every node shows the supplied fields device and source unchanged on the session page
+   (“Recorded with … on …”) and passes them on whenever it passes data on (REST, export, images). Where it shows data
+   from a manufacturer's devices, it follows that manufacturer's attribution rules, for Garmin watches for example
+   “Garmin [device model]”. No node removes or alters these details.
 
 ## 5. Consent and technology
 

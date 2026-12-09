@@ -1,4 +1,4 @@
-# Netzvereinbarung des Pumpfoil-Netzes — Fassung nv-3 (06.12.2026)
+# Netzvereinbarung des Pumpfoil-Netzes — Fassung nv-4 (09.12.2026)
 
 Diese Vereinbarung nimmt jeder Betreiber eines Knotens an, bevor sein Knoten in die signierte Serverliste kommt. Die
 Annahme steht in seinem Betreiber-Manifest (Fassung, SHA-256 dieses Textes in Deutsch und Englisch, Zeitpunkt), das der
@@ -44,6 +44,10 @@ Knoten mit seinem Schlüssel signiert. Deutsche und englische Fassung sind inhal
    (etwa seine App oder Website), nie Dritte. Sie liefert dem Betreiber auch Daten anderer Knoten, aber nur zur Anzeige
    für seine Fahrer nach 4.1, zum Beispiel Bestenlisten, Performance-Board oder Session-Seiten mit Fahrern anderer Knoten.
 3. Es gilt, was signiert ankommt: Einträge werden nicht verändert und nur mit gültigem Beleg der Heimat angenommen.
+4. Herkunftsangaben bleiben sichtbar: Die mitgelieferten Felder Gerät und Quelle zeigt jeder Knoten unverändert auf der
+   Session-Seite („Aufgenommen mit … auf …“) und gibt sie mit, wenn er Daten weiterreicht (REST, Export, Bilder). Wo er
+   Daten von Geräten eines Herstellers zeigt, hält er dessen Regeln zur Quellenangabe ein, für Garmin-Uhren etwa
+   „Garmin [Gerät]“. Kein Knoten entfernt oder verändert diese Angaben.
 
 ## 5. Einwilligung und Technik
 
