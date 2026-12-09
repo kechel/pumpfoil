@@ -59,7 +59,8 @@ continue to share it under the rider's explicit consent as described above. If y
 in point 1. We could not find another channel for Connect IQ licensing questions — please forward this if another team is
 responsible.
 
-The software and the full list of exchanged fields are public: https://github.com/kechel/pumpfoil (folder
+A six-page overview of the network is attached ("Pumpfoil Federation — an overview for Garmin"). The software and the full
+list of exchanged fields are public: https://github.com/kechel/pumpfoil (folder
 docs/federation). I am happy to provide anything else you need.
 
 Best regards,
@@ -69,6 +70,9 @@ Pumpfoil — https://pumpfoil.org
 
 ---
 
-**Anhaenge vorbereiten:** Screenshots Session-Seite beim Partner (mit „Garmin [Geraet]"), Bestenliste, Feed-Kachel,
+**Anhang 1 (fertig):** Flyer `PRIVAT/pitch/2026-12-09-garmin/flyer.pdf` im privaten Repo (6 Seiten, englisch, ohne
+Preise, Partnernamen und Wasserzeichen; Seite „Garmin data" mit der Datenliste). Bauen: `python3 PRIVAT/pitch/bauen.py garmin`.
+
+**Anhaenge noch vorbereiten:** Screenshots Session-Seite beim Partner (mit „Garmin [Geraet]"), Bestenliste, Feed-Kachel,
 Formbild. Vor dem Senden pruefen: Link zum Repo-Ordner, Datum der GCDP-Freigabe, Satz „no advertising" (stimmt fuer
 pumpfoil.org; die Netzvereinbarung erlaubt Partnern ein Schaufenster — ggf. umformulieren).
