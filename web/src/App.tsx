@@ -24,6 +24,7 @@ import { NERD5 } from "./pages/nerd5.i18n";
 import { NERD6 } from "./pages/nerd6.i18n";
 import { NERD7 } from "./pages/nerd7.i18n";
 import { NERD8 } from "./pages/nerd8.i18n";
+import { NERD9 } from "./pages/nerd9.i18n";
 import { CHANGELOG_SEEN_KEY, abonnieren, neuestesDatum } from "./lib/changelogLatest";
 import { FeedbackWidget } from "./components/FeedbackWidget";
 import { DmWidget } from "./components/DmWidget";
@@ -69,6 +70,7 @@ const NEU_BIS_6 = Date.UTC(2026, 10, 2); // Teil 6, erschienen 24.10.2026 — He
 // (Jan 07.12.2026: „als neu highlighten und erstmal auch als einzigen artikel jetzt immer anzeigen auch wenn Info zugeklappt ist").
 const NEU_BIS_7 = Date.UTC(2026, 11, 21);
 const NEU_BIS_8 = Date.UTC(2026, 11, 21); // Teil 8 (Vertrauen ohne Zentrale), erschienen 07.12.2026 — zusammen mit Teil 7 „neu"
+const NEU_BIS_9 = Date.UTC(2026, 11, 23); // Teil 9 (Legal stuff), erschienen 09.12.2026 (Jan: „part 9 ist prima so, bitte dann verlinken im menue“)
 
 // Englisches Changelog-Datum ("July 21, 2026") -> kurzes Datum im Locale des Nutzers
 // fürs Menü-Badge (die Changelog-Seite selbst bleibt englisch). Fällt bei Fehler auf EN zurück.
@@ -214,15 +216,16 @@ export default function App({ children }: { children?: React.ReactNode } = {}) {
     try { localStorage.setItem("nav.info.offen", neu ? "1" : "0"); } catch { /* privates Fenster */ }
   };
   // Teile 7 und 8 (Federation): derselbe Eintrag in der Reihe (Info offen) und allein unter „Info" (Info zu), solange neu
-  const teilNeu = (n: 7 | 8, eingerueckt: boolean) => {
-    const neu = (n === 7 ? NEU_BIS_7 : NEU_BIS_8) > Date.now();
-    const titel = n === 7 ? (NERD7[lang]?.subtitle ?? NERD7.en?.subtitle) : (NERD8[lang]?.subtitle ?? NERD8.en?.subtitle);
+  const teilNeu = (n: 7 | 8 | 9, eingerueckt: boolean) => {
+    const neu = (n === 7 ? NEU_BIS_7 : n === 8 ? NEU_BIS_8 : NEU_BIS_9) > Date.now();
+    const titel = n === 7 ? (NERD7[lang]?.subtitle ?? NERD7.en?.subtitle) : n === 8 ? (NERD8[lang]?.subtitle ?? NERD8.en?.subtitle)
+      : (NERD9[lang]?.subtitle ?? NERD9.en?.subtitle);
     return (
       <NavLink key={n} to={`/nerd-analysen-${n}`} end title={titel}
         className={({ isActive }) => `mt-1 flex items-center gap-1.5 px-3 ${eingerueckt ? "pl-[26px]" : "ml-3"} text-xs ${
           neu ? "rounded-lg py-1 bg-brand-500/10 ring-1 ring-brand-500/25 " : ""
         }${isActive ? "font-semibold text-brand-400" : "text-slate-400 hover:text-slate-300"}`}>
-        <span className="whitespace-nowrap">{eingerueckt ? "↳ " : ""}{t("nerd.part").replace("{n}", String(n))}: {t(n === 7 ? "nav.nerd7" : "nav.nerd8")}</span>
+        <span className="whitespace-nowrap">{eingerueckt ? "↳ " : ""}{t("nerd.part").replace("{n}", String(n))}: {t(n === 7 ? "nav.nerd7" : n === 8 ? "nav.nerd8" : "nav.nerd9")}</span>
         {neu && <span title={t("badge.new")} aria-label={t("badge.new")} className="h-1.5 w-1.5 shrink-0 rounded-full bg-brand-400" />}
       </NavLink>
     );
@@ -453,6 +456,7 @@ export default function App({ children }: { children?: React.ReactNode } = {}) {
         </button>
         {!infoOffen && NEU_BIS_7 > Date.now() && teilNeu(7, false)}
         {!infoOffen && NEU_BIS_8 > Date.now() && teilNeu(8, false)}
+        {!infoOffen && NEU_BIS_9 > Date.now() && teilNeu(9, false)}
         {infoOffen && (<div className="pl-3">
         {/* Open Discussions (08.11.2026, von Jan freigegeben): Uebermenuepunkt wie die Detection, darunter je Thema ein
             Eintrag. Nur Englisch. Die Hervorhebung „neu" liegt auf dem Thema, wie bei den Nerd-Teilen. */}
@@ -537,6 +541,7 @@ export default function App({ children }: { children?: React.ReactNode } = {}) {
         </NavLink>
         {teilNeu(7, true)}
         {teilNeu(8, true)}
+        {teilNeu(9, true)}
         {/* Fliegende Sprints (09.11.2026): oeffentlich, nur Englisch; zwei Wochen als neu markiert (statt Open Discussions). */}
         <NavLink to="/nerd-analysen-sprints" end
           className={({ isActive }) => `mt-1 flex items-center gap-1.5 px-3 pl-[26px] text-xs ${

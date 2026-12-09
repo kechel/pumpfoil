@@ -1,11 +1,30 @@
 // Inhalte für die Nerd-Analysen Teil 9 (Legal stuff: Garmin-Daten im Netz). Entwurf 09.12.2026 (Jan: „den gleich neuen
-// artikel 'part 9 legal stuff'", „gern auch schoen layouted wie der flyer"); erst Deutsch + Englisch (Rückfall Englisch),
-// weitere Sprachen nach Jans OK.
+// artikel 'part 9 legal stuff'", „gern auch schoen layouted wie der flyer"); veroeffentlicht 09.12.2026 in 22 Sprachen.
 // Rich-Markup: **fett**, `code`, *kursiv*, [label](/pfad oder https://…). Keine geraden Anführungszeichen in Strings.
 //
 // INHALT belegt aus docs/federation/GARMIN-REGELN.md und server/app/garmin_teilbar.py. Keine Partnernamen; Garmin ist
 // hier Thema (Vertragstexte), nicht Partner. Keine Rechtsberatung, nur unsere Lesart — das steht im Text.
 import type { Lang } from "../i18n";
+import DeAt from "./nerd9/de-AT";
+import Gsw from "./nerd9/gsw";
+import Fr from "./nerd9/fr";
+import It from "./nerd9/it";
+import Es from "./nerd9/es";
+import Pt from "./nerd9/pt";
+import PtPt from "./nerd9/pt-PT";
+import Nl from "./nerd9/nl";
+import Nb from "./nerd9/nb";
+import Fi from "./nerd9/fi";
+import Cs from "./nerd9/cs";
+import Pl from "./nerd9/pl";
+import Ru from "./nerd9/ru";
+import Hr from "./nerd9/hr";
+import Hu from "./nerd9/hu";
+import Ja from "./nerd9/ja";
+import Zh from "./nerd9/zh";
+import Id from "./nerd9/id";
+import Da from "./nerd9/da";
+import Sv from "./nerd9/sv";
 
 export interface N9 {
   back: string;
@@ -161,4 +180,5 @@ const de: N9 = {
   },
 };
 
-export const NERD9: Partial<Record<Lang, N9>> = { en, de, "de-AT": de };
+// Uebersetzungen in nerd9/<sprache>.ts (09.12.2026); dort auch Menue- und Startseiten-Text (nav, land)
+export const NERD9: Partial<Record<Lang, N9>> = { en, de, "de-AT": DeAt, "gsw": Gsw, "fr": Fr, "it": It, "es": Es, "pt": Pt, "pt-PT": PtPt, "nl": Nl, "nb": Nb, "fi": Fi, "cs": Cs, "pl": Pl, "ru": Ru, "hr": Hr, "hu": Hu, "ja": Ja, "zh": Zh, "id": Id, "da": Da, "sv": Sv };

@@ -687,7 +687,7 @@ export default function Landing() {
           <ul className="mt-4 space-y-2">
             {[["/nerd-analysen", "land.deep1"], ["/nerd-analysen-2", "land.deep2"],
               ["/nerd-analysen-3", "land.deep3"], ["/nerd-analysen-4", "land.deep5"],
-              ["/nerd-analysen-5", "land.deep6"], ["/nerd-analysen-6", "land.deep7"], ["/nerd-analysen-7", "land.deep8"], ["/nerd-analysen-8", "land.deep9"],
+              ["/nerd-analysen-5", "land.deep6"], ["/nerd-analysen-6", "land.deep7"], ["/nerd-analysen-7", "land.deep8"], ["/nerd-analysen-8", "land.deep9"], ["/nerd-analysen-9", "land.deep10"],
               ["/systemarchitektur", "land.deep4"]].map(([zu, k]) => (
               <li key={zu}>
                 <Link to={SPRACH_SEITEN.includes(zu) ? seitenPfad(lang, zu) : zu} className="text-brand-700 hover:underline dark:text-brand-300">

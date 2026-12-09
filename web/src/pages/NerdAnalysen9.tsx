@@ -1,13 +1,14 @@
 import { Link } from "react-router-dom";
 import { FoilIcon } from "../components/Icons";
 import { NerdNav } from "../components/NerdNav";
-import { useI18n } from "../i18n";
+import { useI18n, useT } from "../i18n";
 import { NERD9, type N9 } from "./nerd9.i18n";
 import { useSprachSeite, ohneMarkup } from "../lib/seo";
 
 // Nerd-Analysen — Teil 9: Legal stuff, Garmin-Daten im Netz (Entwurf 09.12.2026, Jan: „part 9 legal stuff", „gern auch
 // schoen layouted wie der flyer ein bisschen"). Inhalt aus docs/federation/GARMIN-REGELN.md, Technik app/garmin_teilbar.py.
-// Verlinkt bisher nur aus dem Umschalter „Datenquelle" der Session-Details; Menue/Startseite/Sitemap nach Jans OK.
+// Veroeffentlicht 09.12.2026 (Jan: part 9 ist prima so, bitte dann verlinken im menue): Menue (neu), Teil-Navigation,
+// Startseite, Sitemap, llms.txt; auch aus dem Umschalter Datenquelle der Session-Details verlinkt.
 
 function H({ children }: { children: React.ReactNode }) {
   return <h2 className="mb-3 mt-10 border-b border-slate-800 pb-1 text-lg font-bold text-slate-100">{children}</h2>;
@@ -109,6 +110,7 @@ function ZweiWege({ b }: { b: N9["bild"] }) {
 
 export default function NerdAnalysen9() {
   const { lang } = useI18n();
+  const t = useT();
   const c = NERD9[lang] ?? NERD9.en!;
   useSprachSeite("/nerd-analysen-9", lang, c.h1, ohneMarkup(c.subtitle));
   return (
@@ -156,9 +158,9 @@ export default function NerdAnalysen9() {
       {/* Nachbau des Umschalters (SessionDetail.tsx, „gv.*"), nicht klickbar */}
       <div className="mt-4 rounded-xl border border-slate-700 bg-slate-900/60 p-3 text-sm" aria-hidden>
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-slate-300">{lang.startsWith("de") || lang === "gsw" ? "Datenquelle" : "Data source"}</span>
+          <span className="text-slate-300">{t("gv.title")}</span>
           <span className="rounded-lg bg-brand-500 px-2.5 py-1 text-xs font-semibold text-slate-950">Garmin Connect</span>
-          <span className="rounded-lg bg-slate-800 px-2.5 py-1 text-xs text-slate-200">{c.bild.app}</span>
+          <span className="rounded-lg bg-slate-800 px-2.5 py-1 text-xs text-slate-200">{t("gv.app")}</span>
         </div>
       </div>
       <p className="mt-2 text-xs text-slate-400">{c.umschalter.beispiel}</p>

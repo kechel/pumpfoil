@@ -148,7 +148,7 @@ const NerdAnalysen5 = seite(() => import("./pages/NerdAnalysen5"));
 const NerdAnalysen6 = seite(() => import("./pages/NerdAnalysen6"));
 const NerdAnalysen7 = seite(() => import("./pages/NerdAnalysen7"));
 const NerdAnalysen8 = seite(() => import("./pages/NerdAnalysen8"));
-const NerdAnalysen9 = seite(() => import("./pages/NerdAnalysen9"));   // Entwurf 09.12.2026, nur aus dem Umschalter „Datenquelle" verlinkt
+const NerdAnalysen9 = seite(() => import("./pages/NerdAnalysen9"));
 const NerdSprints = seite(() => import("./pages/NerdSprints"));
 const OpenDiscussions = seite(() => import("./pages/OpenDiscussions"));
 const Systemarchitektur = seite(() => import("./pages/Systemarchitektur"));
