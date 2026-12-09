@@ -51,9 +51,14 @@ BEREICHE: list[tuple[str, tuple[str, ...], tuple[str, ...], str]] = [
     ("Suunto", ("OAUTH_SUUNTO_CLIENT_ID", "OAUTH_SUUNTO_CLIENT_SECRET", "OAUTH_SUUNTO_SUBSCRIPTION_KEY"),
      ("OAUTH_SUUNTO_NOTIFICATION_SECRET", "SUUNTO_API_V3"),
      "Im Suunto-Portal das Secret bei JEDEM Speichern neu eintragen — sonst wird es still ungueltig (invalid_client)."),
-    ("COROS", ("OAUTH_COROS_CLIENT_ID", "OAUTH_COROS_CLIENT_SECRET"),
-     ("OAUTH_COROS_PUSH_CLIENT", "OAUTH_COROS_PUSH_SECRET", "COROS_API_BASE", "OAUTH_COROS_MCP_CLIENT_ID", "COROS_MCP_BASE"),
-     "Antrag bei COROS je Betreiber. Tokens gelten 30 Tage und muessen vorher erneuert werden."),
+    # COROS hat zwei Wege (09.12.2026: die Seite meldete COROS als „nicht eingerichtet", obwohl der MCP-Weg seit 04.09. laeuft —
+    # geprueft wurden nur die Werte des Partner-Wegs). Der MCP-Weg ist der aktive (app/api/coros_mcp.py).
+    ("COROS", ("OAUTH_COROS_MCP_CLIENT_ID",), ("COROS_MCP_BASE",),
+     "Ueber den MCP-Server von COROS, ohne Antrag: oeffentlicher Client (PKCE, kein Secret), einmal registriert. "
+     "Tokens gelten 30 Tage und werden vorher erneuert."),
+    ("COROS Partner-API", ("OAUTH_COROS_CLIENT_ID", "OAUTH_COROS_CLIENT_SECRET"),
+     ("OAUTH_COROS_PUSH_CLIENT", "OAUTH_COROS_PUSH_SECRET", "COROS_API_BASE"),
+     "Nur noetig fuer Webhooks/Zwei-Wege-Sync — braucht einen Partnervertrag mit COROS. Der Import laeuft auch ohne, ueber den MCP-Weg darueber."),
     ("Garmin Connect", ("GARMIN_CLIENT_ID", "GARMIN_CLIENT_SECRET"), ("GARMIN_OEFFENTLICH", "GARMIN_TESTER"),
      "Garmin-Developer-Programm je Betreiber, Push-Endpunkte bei Garmin eintragen; erst Testnutzer, dann oeffentlich."),
     ("Strava", ("OAUTH_STRAVA_CLIENT_ID", "OAUTH_STRAVA_CLIENT_SECRET"), (),
@@ -74,7 +79,8 @@ REDIRECTS = {
     "Login Facebook": "/api/auth/oauth/facebook/callback",
     "Polar": "/api/integrations/polar/callback",
     "Suunto": "/api/integrations/suunto/callback",
-    "COROS": "/api/integrations/coros/callback",
+    "COROS": "/api/integrations/coros/mcp/callback",
+    "COROS Partner-API": "/api/integrations/coros/callback",
     "Garmin Connect": "/api/integrations/garmin/callback",
     "Strava": "/api/integrations/strava/callback",
 }
