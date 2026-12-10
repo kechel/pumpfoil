@@ -16,6 +16,7 @@ Anzahl (MEHR Halsen bei gleicher Quote), dann die fruehere Session.
 from __future__ import annotations
 
 import json
+import math
 import os
 from dataclasses import dataclass
 from typing import Callable
@@ -102,7 +103,12 @@ PADDEL = (
 # Ski/Snowboard alpin (02.12.2026, analysis/schwung.py): haertester Carve (hoechste Querbeschleunigung eines Schwungs, g)
 # und meiste Schwuenge in einer Fahrt — aus metrics_json["schwuenge"] (Cache „schwung"). Gleichstand: mehr Schwuenge.
 SCHNEE = (
-    Metrik("carve_g_max", "schwung", lambda e: (e.get("g_max") or None) and (float(e["g_max"]), float(e.get("n") or 0))),
+    # 10.12.2026 (Jan: „die g-kraefte sind noch nicht ueberall richtig"): Rekord = dieselbe Max. Last wie die
+    # Session-Seite — Beschleunigung vor GPS (acc_max), sonst GPS-Last inkl. Grund-g (last_max), sonst aus Quer-g.
+    # Neuer Schluessel statt carve_g_max (das war Quer-g, alte Web-Fassungen rechneten daraus selbst die Last).
+    Metrik("carve_last_max", "schwung", lambda e: (lambda v: v and (float(v), float(e.get("n") or 0)))(
+        e.get("acc_max") or e.get("last_max")
+        or (e.get("g_max") and round(math.sqrt(1 + float(e["g_max"]) ** 2), 2)))),
     Metrik("turns_ride_max", "schwung", lambda e: (e.get("max_lauf_n") or None) and
            (float(e["max_lauf_n"]), float(e.get("n") or 0))),
 )

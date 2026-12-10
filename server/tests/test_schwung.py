@@ -181,10 +181,13 @@ def test_setzen_nur_schnee(monkeypatch):
 def test_rekorde_schnee():
     from app import sportrekorde as SR
     keys = [m.key for m in SR.JE_SPORT["ski_alpin"]]
-    assert keys == ["ride_longest", "ride_farthest", "carve_g_max", "turns_ride_max"]
+    assert keys == ["ride_longest", "ride_farthest", "carve_last_max", "turns_ride_max"]
     assert [m.key for m in SR.JE_SPORT["snowboard_alpin"]] == keys
     assert [m.key for m in SR.JE_SPORT["sup"]] == ["ride_longest", "ride_farthest"]
     m = {x.key: x for x in SR.SCHNEE}
-    e = {"n": 40, "g_max": 1.12, "max_lauf_n": 18}
-    assert m["carve_g_max"].wert(e) == (1.12, 40.0) and m["turns_ride_max"].wert(e) == (18.0, 40.0)
-    assert m["carve_g_max"].wert({"n": 0}) is None and m["turns_ride_max"].wert({"n": 0, "max_lauf_n": 0}) is None
+    # Rekord = Max. Last wie die Session-Seite: Beschleunigung vor GPS-Last vor Quer-g (10.12.2026)
+    e = {"n": 40, "g_max": 0.83, "last_max": 1.3, "acc_max": 2.56, "max_lauf_n": 18}
+    assert m["carve_last_max"].wert(e) == (2.56, 40.0) and m["turns_ride_max"].wert(e) == (18.0, 40.0)
+    assert m["carve_last_max"].wert({"n": 40, "g_max": 0.83, "last_max": 1.3}) == (1.3, 40.0)
+    assert m["carve_last_max"].wert({"n": 40, "g_max": 0.75}) == (1.25, 40.0)
+    assert m["carve_last_max"].wert({"n": 0}) is None and m["turns_ride_max"].wert({"n": 0, "max_lauf_n": 0}) is None

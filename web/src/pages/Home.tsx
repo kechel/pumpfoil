@@ -178,7 +178,7 @@ export const REC_ITEMS: { key: keyof RecordSet; labelKey: string; fmt: (v: numbe
   { key: "wave_top_speed", labelKey: "rec.waveTopSpeed", fmt: (v) => `${v.toFixed(1)} km/h` },
   { key: "waves_in_row", labelKey: "rec.wavesInRow", fmt: (v) => `${Math.round(v)}` },
   // Ski/Snowboard alpin (02.12.2026, server/app/analysis/schwung.py): haertester Carve in g, meiste Schwuenge je Fahrt
-  { key: "carve_g_max", labelKey: "rec.carveGMax", fmt: (v) => `${Math.sqrt(1 + v * v).toFixed(2)} g` },   // Last inkl. Grund-g (06.12.2026)
+  { key: "carve_last_max", labelKey: "rec.carveGMax", fmt: (v) => `${v.toFixed(2)} g` },   // Max. Last wie die Session-Seite (Beschleunigung vor GPS, 10.12.2026)
   { key: "turns_ride_max", labelKey: "rec.turnsRideMax", fmt: (v) => `${Math.round(v)}` },
   // Fliegende Sprints (Jan, 17.11.2026, Wunsch aus der Community) — nur Pumpfoil/Foil Scoot (SPORT_REC); Anzeige wie in
   // der Event-Wertung: 100 m = Zeit + Tempo, Minute = Tempo + Strecke.
@@ -220,8 +220,8 @@ export const SPORT_REC: Record<string, string[]> = {
   kitebuggy: ["vmg_best", "upwind_m", "ride_longest", "ride_farthest"],
   sup_paddle: ["paddle_success", "paddle_quote", "paddle_foil_longest"],
   sup: ["ride_longest", "ride_farthest"],
-  ski_alpin: ["ride_longest", "ride_farthest", "carve_g_max", "turns_ride_max"],
-  snowboard_alpin: ["ride_longest", "ride_farthest", "carve_g_max", "turns_ride_max"],
+  ski_alpin: ["ride_longest", "ride_farthest", "carve_last_max", "turns_ride_max"],
+  snowboard_alpin: ["ride_longest", "ride_farthest", "carve_last_max", "turns_ride_max"],
   wakethief: ["wake_longest", "wake_time"],
   surf_downwind: ["dw_ab", "dw_ab_speed"],
   surf_wave: ["waves", "wave_longest", "wave_farthest", "wave_top_speed", "waves_in_row"],

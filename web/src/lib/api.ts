@@ -616,7 +616,7 @@ export interface RecordSet {
   wake_longest?: StatRecord; wake_time?: StatRecord; dw_ab?: StatRecord; dw_ab_speed?: StatRecord;
   waves?: StatRecord; wave_longest?: StatRecord; wave_farthest?: StatRecord; wave_top_speed?: StatRecord; waves_in_row?: StatRecord;
   sprint_100m?: StatRecord; sprint_60s?: StatRecord;   // nur Pumpfoil/Foil Scoot (17.11.2026)
-  carve_g_max?: StatRecord; turns_ride_max?: StatRecord;   // nur Ski/Snowboard alpin (02.12.2026)
+  carve_last_max?: StatRecord; turns_ride_max?: StatRecord;   // nur Ski/Snowboard alpin (02.12.2026)
 }
 
 export type SyncStart = { gestartet?: boolean; laeuft?: boolean };
