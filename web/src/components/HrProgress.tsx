@@ -17,7 +17,7 @@ import { minMax as minMaxWerte } from "../lib/minmax";
 //
 // Diagramm, Hover, Datums-Ticks und Klick auf die Session kommen aus demselben `LineChart` wie die
 // übrigen Diagramme dieser Seite — kein zweiter Stil.
-export function HrProgress({ mode, domain, onPick }: { mode: Mode; domain: [number, number]; onPick: (p: Pt) => void }) {
+export function HrProgress({ mode, domain, onPick, sport }: { mode: Mode; domain: [number, number]; onPick: (p: Pt) => void; sport?: string }) {
   const t = useT();
   const [data, setData] = useState<HrProgressData | null>(null);
   // Zwei Lesarten derselben Daten (Jan, 11.09.2026): der HÖCHSTPULS nach n Sekunden, oder der
@@ -33,8 +33,8 @@ export function HrProgress({ mode, domain, onPick }: { mode: Mode; domain: [numb
   };
 
   useEffect(() => {
-    api.hrProgress(undefined, true).then(setData).catch(() => setData(null));
-  }, []);
+    api.hrProgress(sport, true).then(setData).catch(() => setData(null));
+  }, [sport]);
 
   const reihe = useMemo(() => data?.series ?? [], [data]);
   const marken = (data?.marks ?? []).filter((m) => reihe.some((x) => x[`hr${m}`] != null));

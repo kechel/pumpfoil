@@ -185,20 +185,38 @@ function SportErfolgSection({ mode, onPick }: { mode: Mode; onPick: (p: Pt) => v
 /** `eingebettet`: als Reiter „Verlauf" auf Home (02.11.2026) — ohne eigene Ueberschrift. */
 export default function History({ eingebettet = false }: { eingebettet?: boolean } = {}) {
   const t = useT();
-  const [data, setData] = useState<HistoryPoint[] | null>(null);
+  const [alle, setAlle] = useState<HistoryPoint[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [mode, setMode] = useState<Mode>("window7");
   const [name, setName] = useState<string | null>(null);
+  // Je Sportart getrennt (Jan, 10.12.2026: „schmeisst alle sportarten durcheinander, das muss man je sportart
+  // getrennt anzeigen koennen"). Voreinstellung: die Sportart mit den meisten Sessions; die Wahl bleibt gemerkt.
+  const [sportWahl, setSportWahlRoh] = useState<string | null>(() => {
+    try { return localStorage.getItem("historySport"); } catch { return null; }
+  });
+  const setSportWahl = (v: string) => {
+    setSportWahlRoh(v);
+    try { localStorage.setItem("historySport", v); } catch { /* privates Fenster */ }
+  };
   const nav = useNavigate();
   const pick = (p: Pt) => nav(`/sessions/${p.sid}${p.run != null ? `?run=${p.run}` : ""}`);
 
+  // Sportarten nach Zahl der Sessions, haeufigste zuerst
+  const sportarten = useMemo(() => {
+    const n: Record<string, number> = {};
+    for (const d of alle ?? []) n[d.sport ?? "pumpfoil"] = (n[d.sport ?? "pumpfoil"] ?? 0) + 1;
+    return Object.entries(n).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([k]) => k);
+  }, [alle]);
+  const sport = sportWahl && sportarten.includes(sportWahl) ? sportWahl : (sportarten[0] ?? "pumpfoil");
+  const data = useMemo(() => (alle ?? []).filter((d) => (d.sport ?? "pumpfoil") === sport), [alle, sport]);
+
   useEffect(() => {
-    api.history().then(setData).catch((e) => setError(String(e)));
+    api.history().then(setAlle).catch((e) => setError(String(e)));
     api.getProfile().then((p) => setName(p.display_name)).catch(() => {});
   }, []);
 
   if (error) return <ErrorBox message={error} />;
-  if (!data) return <Spinner />;
+  if (!alle) return <Spinner />;
 
   // Gemeinsame Zeitachse für ALLE Charts (gesamte Historie) — damit Lücken überall
   // gleich dargestellt werden und das Fenster-Raster auch außerhalb der jeweiligen
@@ -212,6 +230,14 @@ export default function History({ eingebettet = false }: { eingebettet?: boolean
         <div className="mb-4 flex items-center gap-2">
           <ChartIcon className="h-7 w-7 text-brand-400" />
           <h2 className="text-2xl font-bold">{t("history.title")}{name ? ` · ${name}` : ""}</h2>
+        </div>
+      )}
+
+      {sportarten.length > 1 && (
+        <div className="mb-3 flex flex-wrap gap-1">
+          {sportarten.map((sp) => (
+            <ModeBtn key={sp} active={sp === sport} onClick={() => setSportWahl(sp)}>{t(`cls.sport.${sp}`)}</ModeBtn>
+          ))}
         </div>
       )}
 
@@ -251,7 +277,7 @@ export default function History({ eingebettet = false }: { eingebettet?: boolean
           nicht auf die Startseite (Jan, 17.08.) — es ist eine Verlaufs-Aussage, keine Momentaufnahme.
           Zeigt sich selbst nur, wenn genug Sessions Puls haben. */}
       <div className="mt-8">
-        <HrProgress mode={mode} domain={domain} onPick={pick} />
+        <HrProgress mode={mode} domain={domain} onPick={pick} sport={sport} />
       </div>
 
       {/* Entwicklungs-Animation: eigene Läufe eines Spots chronologisch durchschalten */}

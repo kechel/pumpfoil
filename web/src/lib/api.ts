@@ -576,6 +576,7 @@ export interface SpotWeather {
 export interface HistoryPoint {
   session_id: number;
   started_at: string;
+  sport?: string;          // Sportart der Session (NULL = pumpfoil); fehlt bei aelteren Servern, 10.12.2026
   distance: number;
   duration: number;
   speed: number;

@@ -2587,7 +2587,7 @@ def history(
         db.query(
             models.AnalysisResult.metrics_json, models.AnalysisResult.segments_json,
             models.AnalysisResult.foiling_distance_m, PA.col_pump_count(),
-            models.Session.id, models.Session.started_at,
+            models.Session.id, models.Session.started_at, models.Session.sport_class,
         )
         .join(models.Session, models.AnalysisResult.session_id == models.Session.id)
         .filter(models.Session.user_id == user.id, models.Session.deleted.isnot(True),
@@ -2596,7 +2596,7 @@ def history(
         .all()
     )
     out = []
-    for mj, sj, fdist, pumpcnt, sid, ts in rows:
+    for mj, sj, fdist, pumpcnt, sid, ts, sport in rows:
         if ts is None:
             continue
         metrics = {}
@@ -2629,6 +2629,9 @@ def history(
         out.append({
             "session_id": sid,
             "started_at": ts.isoformat(),
+            # Sportart (NULL = Pumpfoil wie ueberall): die Seite trennt danach (Jan, 10.12.2026: „schmeisst alle
+            # sportarten durcheinander") — Feld nur ergaenzt, aeltere Apps ignorieren es.
+            "sport": sport or "pumpfoil",
             "distance": round(best["distance"][0], 1),
             "duration": round(best["duration"][0], 1),
             "speed": round(best["speed"][0], 2),
