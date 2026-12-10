@@ -8713,9 +8713,10 @@
     "size": "720",
     "span_cm": 72.0,
     "area_cm2": 801.0,
-    "thickness_mm": null,
+    "thickness_mm": 19.1,
     "is_baseline": false,
-    "specs_estimated": true
+    "specs_estimated": true,
+    "thickness_estimated": true
   },
   {
     "brand": "AXIS",
@@ -8723,9 +8724,70 @@
     "size": "1180",
     "span_cm": 118.0,
     "area_cm2": 1525.0,
-    "thickness_mm": null,
+    "thickness_mm": 22.2,
     "is_baseline": false,
-    "specs_estimated": true
+    "specs_estimated": true,
+    "thickness_estimated": true
+  },
+  {
+    "brand": "AXIS",
+    "model": "Spitfire",
+    "size": "780",
+    "span_cm": 78.0,
+    "area_cm2": 886.0,
+    "thickness_mm": 19.5,
+    "is_baseline": false,
+    "thickness_estimated": true
+  },
+  {
+    "brand": "AXIS",
+    "model": "Spitfire",
+    "size": "840",
+    "span_cm": 84.0,
+    "area_cm2": 988.0,
+    "thickness_mm": 20.2,
+    "is_baseline": false,
+    "thickness_estimated": true
+  },
+  {
+    "brand": "AXIS",
+    "model": "Spitfire",
+    "size": "900",
+    "span_cm": 90.0,
+    "area_cm2": 1080.0,
+    "thickness_mm": 20.6,
+    "is_baseline": false,
+    "thickness_estimated": true
+  },
+  {
+    "brand": "AXIS",
+    "model": "Spitfire",
+    "size": "960",
+    "span_cm": 96.0,
+    "area_cm2": 1175.0,
+    "thickness_mm": 21.0,
+    "is_baseline": false,
+    "thickness_estimated": true
+  },
+  {
+    "brand": "AXIS",
+    "model": "Spitfire",
+    "size": "1030",
+    "span_cm": 103.0,
+    "area_cm2": 1285.0,
+    "thickness_mm": 21.4,
+    "is_baseline": false,
+    "thickness_estimated": true
+  },
+  {
+    "brand": "AXIS",
+    "model": "Spitfire",
+    "size": "1100",
+    "span_cm": 110.0,
+    "area_cm2": 1398.0,
+    "thickness_mm": 21.8,
+    "is_baseline": false,
+    "thickness_estimated": true
   },
   {
     "brand": "Sroka",
