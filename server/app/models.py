@@ -303,6 +303,8 @@ class Foil(Base):
     # Nachrechnung dieser Ableitung ergab r = 0,30 bei 3,14 pp Streuung). Alle Verbraucher pruefen
     # auf leer: der Rechner laesst solche Fluegel aus, die Uhr faellt auf die manuellen
     # Alarmgrenzen zurueck, die Liste zeigt „—" statt einer erfundenen Zahl.
+    # 10.12.2026 (Jan): Luecken stattdessen per scripts/foil-dicke-schaetzen.py geschaetzt (t/c 0,12 auf die
+    # Wurzel-Chord, je Streckungsband an echten Dicken kalibriert), immer mit thickness_estimated = true.
     thickness_mm: Mapped[float | None] = mapped_column(Float, nullable=True)
     # Dicke nicht aus Quelle, sondern geschätzt (t/c-Annahme) -> in der UI markieren.
     thickness_estimated: Mapped[bool] = mapped_column(Boolean, default=False, server_default="0")
