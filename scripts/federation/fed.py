@@ -16,6 +16,8 @@
                      aus dem Spiegel uebernehmen (Konten, Sessions, Fotos, Uhren, Verknuepfungen, DMs), dann DNS umstellen
   .venv/bin/python ../scripts/federation/fed.py abgleich               eigenes Log nachziehen, anstossen, alle holen
                                                                       (das macht der Timer foil-fed-abgleich jede Minute)
+  .venv/bin/python ../scripts/federation/fed.py vollabgleich           alle teilenden Fahrer neu vergleichen (nach einem
+                                                                      Update, das die Ausgabe aendert; portioniert im Takt)
   .venv/bin/python ../scripts/federation/fed.py rest-anbieter <name> [tage]   REST-Anbieter anlegen + neuer Schluessel
                      (nur einmal sichtbar; bis zu zwei gueltig, der dritte widerruft den aeltesten) — AUFTRAG-6
   .venv/bin/python ../scripts/federation/fed.py rest-liste             REST-Anbieter + Schluessel (Praefix, zuletzt benutzt)
@@ -193,6 +195,11 @@ def main() -> int:
         from app.federation import rest
         print("widerrufen" if rest.schluessel_widerrufen(db, args[0]) else "nicht gefunden")
         db.commit()
+    elif cmd == "vollabgleich":                # 10.12.2026: nach Updates, die Stufe 1/2 aendern (z. B. Sprint-Fenster)
+        from app.federation import ausgabe
+        n = ausgabe.alle_markieren(db)
+        db.commit()
+        print(f"{n} Fahrer vorgemerkt; der Takt arbeitet sie portioniert ab")
     elif cmd == "abgleich":
         # Stufe fuer Stufe in fester Reihenfolge, jeder Schritt fuer sich (app/federation/sync.py).
         from app.federation import sync
