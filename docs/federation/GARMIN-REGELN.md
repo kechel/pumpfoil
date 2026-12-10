@@ -172,6 +172,15 @@ Lesart:
 - **Connect IQ I.d(iii):** nicht beantwortet (anderes Programm). Es bleibt bei Lesart 1 (eigene App-Aufnahmen mit
   Zustimmung teilen).
 
+**Nachfrage und zweite Antwort (09.12.2026):** Rueckfrage 09:28, ob eine Genehmigung nach 5.2(o) mit Starter Access
+ueberhaupt moeglich ist oder nur mit Enterprise Access (und Zusage: bis auf Weiteres gehen API-Aktivitaeten an keinen
+anderen Betreiber). Antwort des Supports 23:17, woertlich: „Unfortunately, your case is not approved under 5.2(o)."
+Die Frage Starter/Enterprise blieb unbeantwortet.
+- **5.2(o) ist damit ausdruecklich abgelehnt**, nicht nur offen. `FED_GARMIN_NUR_EIGENE` bleibt dauerhaft AN; ein
+  Ausschalten braucht eine neue schriftliche Genehmigung.
+- Die Datenschutzerklaerung `imp.garmin3` sagt noch, Garmin-Daten gingen mit Netz-Zustimmung „auch an dessen Server" —
+  das widerspricht der Ablehnung (Punkt 6 oben).
+
 ## E0. Gebaut (09.12.2026) — Schalter `FED_GARMIN_NUR_EIGENE=1`, auf pumpfoil.org AN seit 09.12.2026 ~08:00
 
 `server/app/garmin_teilbar.py` (Jan 09.12.: „auf die schlechtere aufnahme umschalten … beides rechnen und speichern …
