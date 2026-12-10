@@ -109,30 +109,29 @@ function videoPlatform(url: string | null | undefined): VideoPlatform {
   return null;
 }
 
-/** Kleiner Knopf neben dem Herz: klappt die Liste der Liker auf (Name -> Profil). Laedt erst beim Oeffnen. */
-function WerHatGeliked({ sessionId, anzahl }: { sessionId: number; anzahl: number }) {
+/** Liste der Liker (Name -> Profil) unter dem Herz der eigenen Session. Laedt erst beim Oeffnen. */
+function LikerListe({ sessionId, anzahl, onClose }: { sessionId: number; anzahl: number; onClose: () => void }) {
   const t = useT();
-  const [offen, setOffen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
   const [liste, setListe] = useState<{ user_id: number; name: string | null; avatar_url: string | null }[] | null>(null);
-  useEffect(() => { if (offen) api.sessionLikers(sessionId).then(setListe).catch(() => setListe([])); }, [offen, sessionId, anzahl]);
+  useEffect(() => { api.sessionLikers(sessionId).then(setListe).catch(() => setListe([])); }, [sessionId, anzahl]);
+  useEffect(() => {
+    const weg = (e: MouseEvent) => { if (!ref.current?.parentElement?.contains(e.target as Node)) onClose(); };
+    const esc = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
+    document.addEventListener("mousedown", weg);
+    document.addEventListener("keydown", esc);
+    return () => { document.removeEventListener("mousedown", weg); document.removeEventListener("keydown", esc); };
+  }, [onClose]);
   return (
-    <div className="relative">
-      <button onClick={() => setOffen((o) => !o)} aria-expanded={offen}
-        className="rounded-lg px-2 py-1.5 text-xs text-slate-400 hover:bg-slate-800 hover:text-slate-200">
-        {t("sd.whoLiked")}
-      </button>
-      {offen && (
-        <div className="absolute left-0 z-20 mt-1 max-h-64 w-56 overflow-y-auto rounded-xl border border-slate-700 bg-white p-1 shadow-lg dark:bg-slate-900">
-          {!liste ? <p className="p-2 text-xs text-slate-400">{t("common.loading")}</p>
-            : liste.length === 0 ? <p className="p-2 text-xs text-slate-400">—</p>
-            : liste.map((l) => (
-              <Link key={l.user_id} to={`/foiler/${l.user_id}`} className="flex items-center gap-2 rounded-lg px-2 py-1.5 hover:bg-slate-800">
-                <Avatar name={l.name ?? "—"} url={l.avatar_url} size={24} />
-                <span className="pf-name truncate text-sm text-slate-200">{l.name ?? "—"}</span>
-              </Link>
-            ))}
-        </div>
-      )}
+    <div ref={ref} className="absolute left-0 top-full z-20 mt-1 max-h-64 w-56 overflow-y-auto rounded-xl border border-slate-700 bg-white p-1 shadow-lg dark:bg-slate-900">
+      {!liste ? <p className="p-2 text-xs text-slate-400">{t("common.loading")}</p>
+        : liste.length === 0 ? <p className="p-2 text-xs text-slate-400">—</p>
+        : liste.map((l) => (
+          <Link key={l.user_id} to={`/foiler/${l.user_id}`} className="flex items-center gap-2 rounded-lg px-2 py-1.5 hover:bg-slate-800">
+            <Avatar name={l.name ?? "—"} url={l.avatar_url} size={24} />
+            <span className="pf-name truncate text-sm text-slate-200">{l.name ?? "—"}</span>
+          </Link>
+        ))}
     </div>
   );
 }
@@ -189,6 +188,8 @@ function SocialBar({ quelle, session, sessionId, owned, isPublic = false, ownerN
   const [s, setS] = useState<SocialData | null>(null);
   const [busy, setBusy] = useState(false);
   const [shareOpen, setShareOpen] = useState(false);
+  const [likerOffen, setLikerOffen] = useState(false);
+  const schliesseLiker = useCallback(() => setLikerOffen(false), []);
   const [lb, setLb] = useState<number | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
   const [ytOpen, setYtOpen] = useState(false);
@@ -363,12 +364,19 @@ function SocialBar({ quelle, session, sessionId, owned, isPublic = false, ownerN
       {/* Aktionszeile — im öffentlichen Link komplett aus (nur Medien read-only oben bleiben). */}
       {!isPublic && (<>
       <div className="flex flex-wrap items-center gap-2">
-        <button
-          onClick={like}
-          className={`flex items-center gap-1 rounded-lg px-3 py-1.5 text-sm ${s.liked ? "bg-rose-500/20 text-rose-600" : "bg-slate-800 text-slate-200 hover:bg-slate-700"}`}
-        >
-          <HeartIcon className={`h-4 w-4 ${s.liked ? "" : "text-rose-500"}`} filled={s.liked} /> <span className="tabular-nums">{s.like_count}</span> <span className="text-xs">{t("sd.likes")}</span>
-        </button>
+        {/* Eigene Session: das Herz zeigt, wer geliked hat, statt sich selbst zu liken (Jan, 10.12.2026 —
+            vorher eigener „Who?"-Knopf, zu versteckt). Fremde Sessions: Herz = liken, nur die Zahl. */}
+        <div className="relative">
+          <button
+            onClick={owned ? () => s.like_count > 0 && setLikerOffen((o) => !o) : like}
+            aria-expanded={owned ? likerOffen : undefined}
+            title={owned ? t("sd.whoLiked") : undefined}
+            className={`flex items-center gap-1 rounded-lg px-3 py-1.5 text-sm ${s.liked ? "bg-rose-500/20 text-rose-600" : "bg-slate-800 text-slate-200 hover:bg-slate-700"}${owned && s.like_count === 0 ? " cursor-default" : ""}`}
+          >
+            <HeartIcon className={`h-4 w-4 ${s.liked ? "" : "text-rose-500"}`} filled={s.liked} /> <span className="tabular-nums">{s.like_count}</span> <span className="text-xs">{t("sd.likes")}</span>
+          </button>
+          {owned && likerOffen && <LikerListe sessionId={sessionId} anzahl={s.like_count} onClose={schliesseLiker} />}
+        </div>
         {/* Kommentare: Zahl mit Sprung zum Abschnitt unten (02.11.2026). */}
         {kommentare != null && (
           <button
@@ -378,8 +386,6 @@ function SocialBar({ quelle, session, sessionId, owned, isPublic = false, ownerN
             <ChatBubbleIcon className="h-4 w-4 text-brand-400" /> <span className="tabular-nums">{kommentare}</span> <span className="text-xs">{t("comments.title")}</span>
           </button>
         )}
-        {/* Wer hat geliked — nur fuer den Inhaber (02.11.2026); alle anderen sehen weiter nur die Zahl. */}
-        {owned && s.like_count > 0 && <WerHatGeliked sessionId={sessionId} anzahl={s.like_count} />}
         {owned && (
           <button
             onClick={() => setShareOpen(true)}
