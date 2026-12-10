@@ -35,14 +35,27 @@ def _voll_noetig(db: Session) -> bool:
 def alle_markieren(db: Session) -> int:
     """Vollabgleich in Stuecken (12.11.2026): alle Fahrer — mit Konto ODER mit frueherer Ausgabe (auch inzwischen
     geloeschte) — in die Warteschlange. Der normale Takt arbeitet sie dann portioniert ab (geaendert.holen, max. 2000
-    Sessions je Takt); Speicher je Takt bleibt damit unabhaengig vom Bestand."""
+    Sessions je Takt); Speicher je Takt bleibt damit unabhaengig vom Bestand.
+
+    Seit 10.12.2026 (Jan: „es haben doch nur wenige bisher freigegeben, muessten da nicht 90% uebersprungen werden?")
+    nur noch, wer ueberhaupt etwas ins Netz geben kann: Konten mit Ja (fed_global), Konten mit einer Freigabe je Partner
+    (fed_freigabe, Bloecke ohne Ranglisten-Ja in Stufe 2) und alle mit frueherer Ausgabe (fuer Loeschmarken nach einem
+    Widerruf). Vorher kamen alle Konten in die Warteschlange; die ohne Ja verbrauchten das Session-Budget je Takt
+    (geaendert.holen zaehlt ALLE Sessions eines Fahrers) und fielen erst in stufe1.aktueller_stand heraus. Wer spaeter
+    zustimmt, wird ohnehin ueber die Trigger in fed_geaendert vorgemerkt."""
     from sqlalchemy import text
+    from .jugend import ohne_ja_ids
+    from .. import models
+    from .modelle import FedFreigabe
+    alle = {uid for (uid,) in db.query(models.User.id)}
+    ids = (alle - ohne_ja_ids(db)) | {uid for (uid,) in db.query(FedFreigabe.user_id).distinct()}
+    ids |= {uid for (uid,) in db.query(FedAusgabe.nutzer_id).filter(FedAusgabe.nutzer_id.isnot(None)).distinct()}
+    ids.discard(0)
+    if not ids:
+        return 0
     r = db.execute(text("""
-        INSERT INTO fed_geaendert (user_id, at)
-        SELECT id, now() FROM users
-        UNION SELECT DISTINCT nutzer_id, now() FROM fed_ausgabe WHERE nutzer_id IS NOT NULL
-        ON CONFLICT (user_id) DO NOTHING"""))
-    db.execute(text("DELETE FROM fed_geaendert WHERE user_id = 0"))
+        INSERT INTO fed_geaendert (user_id, at) SELECT x, now() FROM unnest(CAST(:ids AS integer[])) AS x
+        ON CONFLICT (user_id) DO NOTHING"""), {"ids": sorted(ids)})
     return r.rowcount or 0
 
 
