@@ -750,6 +750,18 @@ def feed_gruppen_dazu(db: Session, gruppen: list[dict], sport: str, accel_only: 
         if not nur_remote:
             return gruppen
         seit_team = datetime.now(timezone.utc) - timedelta(days=community.TEAM_FEED_TAGE)
+    # Ansicht „Freunde" (?friends=1, 10.12.2026): nur Partner-Fahrer, mit denen der Betrachter ueber ihr Schatten-Konto
+    # befreundet ist (freunde_netz.py) — vorher kamen hier ALLE Partner-Sessions dazu, wie in „Alle".
+    from ..freunde import freund_ids, nur_freunde
+    if nur_freunde():
+        fids = freund_ids(db, user.id) if user is not None else set()
+        freunde_remote = {(n.partner_id, n.remote_id) for n in
+                          db.query(FedFremdNutzer).filter(FedFremdNutzer.user_id.in_(fids or {-1}))}
+        if not freunde_remote:
+            return gruppen
+        nur_remote = freunde_remote if nur_remote is None else (nur_remote & freunde_remote)
+        if not nur_remote:
+            return gruppen
     from ..sportprofil import profil
     nutzer = {(n.partner_id, n.remote_id): n for n in db.query(FedFremdNutzer)}
     neu: dict[tuple, dict] = {}
@@ -757,8 +769,9 @@ def feed_gruppen_dazu(db: Session, gruppen: list[dict], sport: str, accel_only: 
                  .filter(FedPartner.aktiv.is_(True)).order_by(FedFremdSession.started_at.desc()).limit(2000)):
         if not _sport_passt(f.sport, sport):
             continue
-        if nur_remote is not None and ((p.id, f.remote_user_id) not in nur_remote
-                                       or f.started_at is None or f.started_at < seit_team):
+        if nur_remote is not None and (p.id, f.remote_user_id) not in nur_remote:
+            continue
+        if seit_team is not None and (f.started_at is None or f.started_at < seit_team):
             continue
         try:
             d = json.loads(f.daten_json or "{}")

@@ -36,3 +36,41 @@ def test_foil_ausruestung_und_gruppen_spur(fed):  # noqa: F811
     assert a["track_preview"]
     c = next(s for s in g["sessions"] if s["link"].endswith("kachel-c"))
     assert c["foil"] is None and c["setup"] is None and c["track_preview"] is None
+
+
+def test_freunde_ansicht_nur_befreundete_partner_fahrer(fed):  # noqa: F811
+    """10.12.2026: in „Freunde" (?friends=1) kamen ALLE Partner-Sessions in den Feed, nicht nur die von Freunden."""
+    import secrets
+
+    from app import freunde, models
+    from app.federation.bestenlisten import feed_gruppen_dazu
+    from app.federation.modelle import FedFremdNutzer, FedFremdSession
+    db, p = fed["db"], fed["partner"]
+    ich = models.User(email=f"f-{secrets.token_hex(4)}@x.de", password_hash="x", display_name=f"Ich{secrets.token_hex(2)}")
+    schatten = models.User(email=f"s-{secrets.token_hex(4)}@x.de", password_hash="x", display_name=f"Sch{secrets.token_hex(2)}")
+    db.add_all([ich, schatten])
+    db.flush()
+    db.add(FedFremdNutzer(partner_id=p.id, remote_id="kachel-1", user_id=schatten.id, display_name="Freund"))
+    db.add(FedFremdNutzer(partner_id=p.id, remote_id="fremd-2", display_name="Fremder"))
+    lo, hi = sorted((ich.id, schatten.id))
+    db.add(models.Friendship(user_lo=lo, user_hi=hi, requester_id=ich.id, status="accepted"))
+    _fremd(db, p, "freund-a", 9)
+    db.add(FedFremdSession(
+        partner_id=p.id, session_uuid="fremd-a", remote_user_id="fremd-2", sport="pumpfoil",
+        started_at=datetime(2026, 11, 20, 10, tzinfo=timezone.utc),
+        daten_json=json.dumps({"num_runs": 2, "foiling_distance_m": 500, "start": "2026-11-20T10:00:00+00:00"})))
+    db.commit()
+
+    def links(gruppen):
+        return {s["link"].rsplit("/", 1)[-1] for g in gruppen for s in g["sessions"]}
+
+    alle = links(feed_gruppen_dazu(db, [], "all", False, None, None, None, False, ich))
+    assert {"freund-a", "fremd-a"} <= alle
+    t = freunde._NUR_FREUNDE.set(True)
+    try:
+        nur = links(feed_gruppen_dazu(db, [], "all", False, None, None, None, False, ich))
+        ohne = links(feed_gruppen_dazu(db, [], "all", False, None, None, None, False, schatten))
+    finally:
+        freunde._NUR_FREUNDE.reset(t)
+    assert "freund-a" in nur and "fremd-a" not in nur
+    assert "fremd-a" not in ohne
