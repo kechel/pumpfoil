@@ -181,6 +181,11 @@ Die Frage Starter/Enterprise blieb unbeantwortet.
 - Die Datenschutzerklaerung `imp.garmin3` sagt noch, Garmin-Daten gingen mit Netz-Zustimmung „auch an dessen Server" —
   das widerspricht der Ablehnung (Punkt 6 oben).
 
+**Nachhaken und dritte Antwort (10.12.2026):** Bitte um Pruefung und Freigabe Betreiber fuer Betreiber (beginnend mit dem
+ersten Partner). Antwort 16:13: derselbe Textbaustein wie die erste Antwort (Starter Access = Selbstbedienung,
+„you may proceed" nur fuer 6.6/15.10/15.11, sonst Enterprise Access). Eine Einzelpruefung nach 5.2(o) gibt es mit Starter
+Access damit offenbar nicht. Stand unveraendert: Schalter AN.
+
 ## E0. Gebaut (09.12.2026) — Schalter `FED_GARMIN_NUR_EIGENE=1`, auf pumpfoil.org AN seit 09.12.2026 ~08:00
 
 `server/app/garmin_teilbar.py` (Jan 09.12.: „auf die schlechtere aufnahme umschalten … beides rechnen und speichern …
