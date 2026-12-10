@@ -109,7 +109,7 @@ def test_doppelaufnahme_ueberspringt_vorlage(monkeypatch):
 def test_hoehenmeter_mit_hysterese():
     from app.analysis.bausteine import schwung_003 as S3
     from app.analysis.rechenwege import datei_fuer
-    assert datei_fuer("snowboard_alpin", "schwung", None) in ("schwung_003", "schwung_004")   # 004 seit 07.12.2026
+    assert datei_fuer("snowboard_alpin", "schwung", None) in ("schwung_003", "schwung_004", "schwung_005")   # 004 seit 07.12., 005 seit 10.12.2026
     h = [2000, 2001, 1999, 2000.5, 1990, 1980, 1981, 1979, 1950, 1952, 1960]   # Rauschen +-1 m zaehlt nicht
     ab, auf = S3.hoehenmeter(h)
     assert ab == 50 and auf == 10

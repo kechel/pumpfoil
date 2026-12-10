@@ -14,6 +14,8 @@ BAUSTEINE: dict = {
     "detect_v2": [("detect_v2_002", None), ("detect_v2_003", None),
                   ("detect_v2_004", None)],   # 002 Despike + Lifte; 003 Lift per Hoehe + Halt; 004 Hoehe auch aus Gelaende
     "schwung": [("schwung_002", None), ("schwung_003", None),
-                ("schwung_004", None)],   # 002 Last je Schwung; 003 + Hoehenmeter, Presets; 004 Hoehe auch aus Gelaende
+                ("schwung_004", None),
+                ("schwung_005", None)],   # 002 Last je Schwung; 003 + Hoehenmeter, Presets; 004 Hoehe auch aus Gelaende;
+                                          # 005 ohne Schwuenge am Laufrand/vor Halt, Sensor-Anschlag -> GPS-Last
     "pumpgleit": [("pumpgleit_002", None)],   # Pumps/Gleiten aus (Jan 05.12.2026), auch die alte Zaehlung im Kern
 }

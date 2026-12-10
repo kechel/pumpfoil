@@ -191,3 +191,28 @@ def test_rekorde_schnee():
     assert m["carve_last_max"].wert({"n": 40, "g_max": 0.83, "last_max": 1.3}) == (1.3, 40.0)
     assert m["carve_last_max"].wert({"n": 40, "g_max": 0.75}) == (1.25, 40.0)
     assert m["carve_last_max"].wert({"n": 0}) is None and m["turns_ride_max"].wert({"n": 0, "max_lauf_n": 0}) is None
+
+
+def test_schwung_005_rand_halt_anschlag():
+    """Fassung 005 (10.12.2026): keine Schwuenge in den ersten/letzten 5 s des Laufs und vor einem Halt; Sensor am
+    Anschlag -> keine Sensor-Last (GPS bleibt)."""
+    from app.analysis.bausteine import schwung_003 as V3, schwung_005 as V5
+    t, lat, lon, v = _slalom(40, 20, 90, 10, gerade_s=1.0)
+    gps = [[float(a) * 1000, float(b), float(c), float(d)] for a, b, c, d in zip(t, lat, lon, v)]
+    a_ms, b_ms = gps[0][0], gps[-1][0]
+    alle = V3.lauf(gps, a_ms, b_ms)
+    neu = V5.lauf(gps, a_ms, b_ms)
+    assert len(alle) >= 9 and 0 < len(neu) < len(alle)
+    assert all(s["t0"] >= a_ms / 1000 + V5.RAND_S and s["t1"] <= b_ms / 1000 - V5.RAND_S for s in neu)
+    # Halt mitten im Lauf: nach dem 5. Schwung steht der Fahrer -> dieser Schwung zaehlt nicht
+    halt_t = alle[4]["t1"] + 1.5
+    gps_halt = [[p[0], p[1], p[2], 0.0 if abs(p[0] / 1000 - halt_t) < 0.6 else p[3]] for p in gps]
+    mit_halt = V5.lauf(gps_halt, a_ms, b_ms)
+    assert not any(abs(s["t1"] - alle[4]["t1"]) < 0.01 for s in mit_halt)
+    # Anschlag: Last-Reihe mit Marke im ersten behaltenen Schwung -> dort kein acc_max, sonst ja
+    lt = np.arange(a_ms, b_ms, 250.0)
+    lg = np.full(lt.size, 1.5)
+    an = (lt >= neu[0]["t0"] * 1000) & (lt <= neu[0]["t1"] * 1000)
+    mit = V5.lauf(gps, a_ms, b_ms, (lt, lg, an))
+    assert "acc_max" not in mit[0] and all(s.get("acc_max") == 1.5 for s in mit[1:])
+    assert all(s.get("acc_max") == 1.5 for s in V5.lauf(gps, a_ms, b_ms, (lt, lg)))
