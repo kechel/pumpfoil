@@ -209,6 +209,10 @@ def _lauf_tempo(track_geojson: str | None, segs: list, verborgen: bool, sess=Non
         try:                                        # echte Zeit je Spurpunkt (Spur ist nicht immer 1 Hz)
             from ..analysis.pumpgleit import track_zeiten
             zeiten = track_zeiten(sess, len(k))
+            # track_zeiten zaehlt ab dem Zuschnitt, Laeufe und Sprint-Fenster in Session-ms (wie pumpgleit: + trim_start).
+            # Ohne den Versatz fehlten die Sprint-Marker bei jeder zugeschnittenen Session (10.12.2026).
+            if zeiten is not None:
+                zeiten = zeiten + float(getattr(sess, "trim_start_ms", None) or 0)
         except Exception:  # noqa: BLE001 — dann linear je Lauf
             zeiten = None
     out = []
