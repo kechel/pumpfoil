@@ -31,12 +31,11 @@ AUSGABE_FASSUNG = "auftrag6-herkunft"   # 19.11.2026: herkunft, erkennung, anbie
 
 def alle_einmal_markieren(db: Session) -> int:
     import json as _json
-    from .. import models
     from .auftritt import InstEinstellung, _jetzt, _lesen
-    from .geaendert import nutzer_markieren
+    from .ausgabe import alle_markieren
     if _lesen(db, "fed_ausgabe_fassung", None) == AUSGABE_FASSUNG:
         return 0
-    n = nutzer_markieren(db, [u for (u,) in db.query(models.User.id)])
+    n = alle_markieren(db)   # nur teilende Fahrer + fruehere Ausgabe (wie Vollabgleich), nicht alle Konten
     e = db.get(InstEinstellung, "fed_ausgabe_fassung") or InstEinstellung(schluessel="fed_ausgabe_fassung", wert_json="null")
     e.wert_json, e.geaendert_at = _json.dumps(AUSGABE_FASSUNG), _jetzt()
     db.add(e)

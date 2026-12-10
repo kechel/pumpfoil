@@ -147,7 +147,8 @@ SCHLUESSEL_MERKER = "fed_ausgabe_schluessel"
 # Inhalte aendern sich fuer Fahrer, deren Daten sich sonst nicht aendern; einmal alles vergleichen (portioniert).
 # 02.12.2026: Stab, Mast, Brett als `ausruestung` in Stufe 1 (Jan „das ist lvl1") — einmal alles vergleichen.
 # 04.12.2026: Protokoll 9 — Fahrer-Kennung statt Konto-Nummer (kennung.fahrer): alles einmal neu ausgeben.
-AUSGABE_FORMAT = "2026-12-04-protokoll-9"   # vorher 2026-12-02-lauf-kennzahlen; davor 2026-12-02-ausruestung-s1; davor 2026-12-01-runde-j; davor 2026-11-22-protokoll-8: Kennung an Heimat gebunden, Belege fuer alle Arten
+# 10.12.2026: Stufe 2 Sprint-Fenster auch bei zugeschnittenen Sessions (fedae8d5c) — alte Sessions neu vergleichen.
+AUSGABE_FORMAT = "2026-12-10-sprint-trim"   # vorher 2026-12-04-protokoll-9; davor 2026-12-02-lauf-kennzahlen; davor 2026-12-02-ausruestung-s1; davor 2026-12-01-runde-j; davor 2026-11-22-protokoll-8: Kennung an Heimat gebunden, Belege fuer alle Arten
 
 
 def _schluessel_gewechselt() -> bool:
