@@ -2145,6 +2145,7 @@ const da: Record<string, string> = {
   "friends.title": "Venner",
   "act.title": "Nye kommentarer & likes",
   "act.comment": "kommenterede",
+  "act.reply": "svarede på din kommentar",
   "act.like": "liker din session",
   "act.likeMany": "og {n} mere liker din session",
   "act.session": "Session fra {d}",

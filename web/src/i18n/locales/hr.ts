@@ -2160,6 +2160,7 @@ const hr: Record<string, string> = {
   "friends.title": "Prijatelji",
   "act.title": "Novi komentari i lajkovi",
   "act.comment": "komentira",
+  "act.reply": "odgovara na tvoj komentar",
   "act.like": "lajka tvoju sesiju",
   "act.likeMany": "i još {n} lajkaju tvoju sesiju",
   "act.session": "Sesija od {d}",

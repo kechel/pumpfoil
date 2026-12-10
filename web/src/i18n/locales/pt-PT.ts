@@ -1928,6 +1928,7 @@ const ptPT: Record<string, string> = {
   "friends.title": "Amigos",
   "act.title": "Novos comentários e gostos",
   "act.comment": "comentou",
+  "act.reply": "respondeu ao teu comentário",
   "act.like": "gostou da tua sessão",
   "act.likeMany": "e mais {n} gostaram da tua sessão",
   "act.session": "Sessão de {d}",

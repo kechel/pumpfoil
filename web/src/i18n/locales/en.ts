@@ -2217,6 +2217,7 @@ const en: Record<string, string> = {
   "friends.title": "Friends",
   "act.title": "New comments & likes",
   "act.comment": "commented",
+  "act.reply": "replied to your comment",
   "act.like": "likes your session",
   "act.likeMany": "and {n} more like your session",
   "act.session": "Session from {d}",

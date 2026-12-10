@@ -550,7 +550,11 @@ def my_activity(user: models.User = Depends(require_social), db: Session = Depen
     den eigenen Sessions, neueste zuerst, hoechstens 5 aus den letzten 14 Tagen. Likes je Session zusammengefasst
     (der neueste Liker + Anzahl), Kommentare einzeln. Nicht dabei: eigene Aktionen, gesperrte/versteckte Konten,
     Sperren in beide Richtungen, ausgeblendete Kommentare, geloeschte Sessions, Kommentare bei abgeschalteten
-    Kommentaren (`comments_off`)."""
+    Kommentaren (`comments_off`).
+
+    Dazu ANTWORTEN auf eigene Kommentare, auch unter fremden Sessions (Nutzerwunsch 10.12.2026: „nicht nur likes und
+    Erstkommentare … sondern auch Antworten auf Kommentare"). Sie kommen als typ "comment" mit `antwort: true` — aeltere
+    Apps kennen nur comment/like und zeigen sie dann als Kommentar statt als Like."""
     from .. import kommentare
     cut = datetime.now(timezone.utc) - timedelta(days=AKTIVITAET_TAGE)
     gesperrt = {b for (a, b) in db.query(models.UserBlock.blocker_id, models.UserBlock.blocked_id)
@@ -581,11 +585,14 @@ def my_activity(user: models.User = Depends(require_social), db: Session = Depen
     # Kommentare: erst die juengsten in Session-Raeumen, dann auf eigene Sessions eingrenzen (wenige Zeilen).
     if not kommentare.aus(user):
         M = models.ChatMessage
-        for mid, sc, text, uid, name, av, at in (db.query(M.id, M.scope, M.text, U.id, NAME, U.avatar_url, M.created_at)
-                                                 .join(U, U.id == M.user_id)
-                                                 .filter(M.scope.like(kommentare.PRAEFIX + "%"), M.created_at >= cut,
-                                                         M.hidden.isnot(True), *sichtbar)
-                                                 .order_by(M.created_at.desc()).limit(500).all()):
+        zeilen = (db.query(M.id, M.scope, M.text, U.id, NAME, U.avatar_url, M.created_at, M.reply_to_id)
+                  .join(U, U.id == M.user_id)
+                  .filter(M.scope.like(kommentare.PRAEFIX + "%"), M.created_at >= cut,
+                          M.hidden.isnot(True), *sichtbar)
+                  .order_by(M.created_at.desc()).limit(500).all())
+        ziele = {z[7] for z in zeilen if z[7]}
+        meine = {i for (i,) in db.query(M.id).filter(M.id.in_(ziele), M.user_id == user.id)} if ziele else set()
+        for mid, sc, text, uid, name, av, at, antwort_auf in zeilen:
             if uid in gesperrt:
                 continue
             sid = kommentare.session_id(sc)
@@ -594,10 +601,12 @@ def my_activity(user: models.User = Depends(require_social), db: Session = Depen
             if sid not in sessions:
                 sessions[sid] = db.get(S, sid)
             s = sessions[sid]
-            if s is None or s.user_id != user.id or s.deleted:
+            antwort = antwort_auf in meine
+            if s is None or s.deleted or (s.user_id != user.id and not antwort):
                 continue
             ereignisse.append({"typ": "comment", "at": at, "session_id": sid, "message_id": mid,
-                               "text": (text or "")[:140], "user": {"id": uid, "name": name, "avatar_url": av}})
+                               "text": (text or "")[:140], "user": {"id": uid, "name": name, "avatar_url": av},
+                               **({"antwort": True} if antwort else {})})
 
     ereignisse.sort(key=lambda e: e["at"], reverse=True)
     ereignisse = ereignisse[:AKTIVITAET_ANZAHL]

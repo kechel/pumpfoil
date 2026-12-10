@@ -1931,6 +1931,7 @@ const id: Record<string, string> = {
   "friends.title": "Teman",
   "act.title": "Komentar & suka baru",
   "act.comment": "berkomentar",
+  "act.reply": "membalas komentarmu",
   "act.like": "menyukai sesimu",
   "act.likeMany": "dan {n} lainnya menyukai sesimu",
   "act.session": "Sesi tanggal {d}",

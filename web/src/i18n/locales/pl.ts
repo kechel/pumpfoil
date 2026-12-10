@@ -2090,6 +2090,7 @@ const pl: Record<string, string> = {
   "friends.title": "Znajomi",
   "act.title": "Nowe komentarze i polubienia",
   "act.comment": "skomentował(a)",
+  "act.reply": "odpowiedział(a) na twój komentarz",
   "act.like": "lubi twoją sesję",
   "act.likeMany": "i {n} innych lubi twoją sesję",
   "act.session": "Sesja z {d}",

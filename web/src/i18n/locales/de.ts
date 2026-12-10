@@ -2354,6 +2354,7 @@ const de: Record<string, string> = {
   "friends.title": "Freunde",
   "act.title": "Neue Kommentare & Likes",
   "act.comment": "hat kommentiert",
+  "act.reply": "hat auf deinen Kommentar geantwortet",
   "act.like": "gefällt deine Session",
   "act.likeMany": "und {n} weitere mögen deine Session",
   "act.session": "Session vom {d}",

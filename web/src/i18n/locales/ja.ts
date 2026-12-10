@@ -1931,6 +1931,7 @@ const ja: Record<string, string> = {
   "friends.title": "友だち",
   "act.title": "新着コメントといいね",
   "act.comment": "がコメントしました",
+  "act.reply": "があなたのコメントに返信しました",
   "act.like": "があなたのセッションにいいね",
   "act.likeMany": "ほか{n}人があなたのセッションにいいね",
   "act.session": "{d}のセッション",

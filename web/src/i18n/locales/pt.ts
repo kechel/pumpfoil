@@ -1931,6 +1931,7 @@ const pt: Record<string, string> = {
   "friends.title": "Amigos",
   "act.title": "Novos comentários e curtidas",
   "act.comment": "comentou",
+  "act.reply": "respondeu ao seu comentário",
   "act.like": "curtiu sua sessão",
   "act.likeMany": "e mais {n} curtiram sua sessão",
   "act.session": "Sessão de {d}",

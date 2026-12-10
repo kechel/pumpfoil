@@ -932,7 +932,8 @@ function MeineSpots({ liste, homespotId, onWahl }: { liste: MeinSpot[]; homespot
 }
 
 /** „Neu bei deinen Sessions" (Nutzer/Jan, 03.11.2026): die letzten Kommentare und Likes anderer an den eigenen
- * Sessions, hoechstens 5 aus 14 Tagen (Server). Likes je Session zusammengefasst. Leer -> gar nicht da. */
+ * Sessions, hoechstens 5 aus 14 Tagen (Server). Likes je Session zusammengefasst. Leer -> gar nicht da.
+ * Seit 10.12.2026 auch Antworten auf eigene Kommentare unter fremden Sessions (`antwort`). */
 function NeuBeiMir() {
   const t = useT();
   const [liste, setListe] = useState<Aktivitaet[] | null>(null);
@@ -958,7 +959,7 @@ function NeuBeiMir() {
                     : <HeartIcon className="mt-0.5 h-4 w-4 shrink-0 text-rose-500" filled />}
                   <span className="min-w-0">
                     <span className="pf-name font-semibold">{e.user.name}</span>{" "}
-                    {e.typ === "comment" ? t("act.comment")
+                    {e.typ === "comment" ? t(e.antwort ? "act.reply" : "act.comment")
                       : (e.anzahl ?? 1) > 1 ? t("act.likeMany", { n: (e.anzahl ?? 1) - 1 }) : t("act.like")}
                   </span>
                   <span className="ml-auto shrink-0 pt-0.5 text-xs tabular-nums text-slate-400">{wann(e.at)}</span>

@@ -1507,6 +1507,7 @@ const gsw: Record<string, string> = {
   "friends.title": "Fründe",
   "act.title": "Nöii Kommentär & Likes",
   "act.comment": "het kommentiert",
+  "act.reply": "het uf din Kommentar gantwortet",
   "act.like": "gfallt dini Session",
   "act.likeMany": "und {n} wiiteri finded dini Session guet",
   "act.session": "Session vom {d}",

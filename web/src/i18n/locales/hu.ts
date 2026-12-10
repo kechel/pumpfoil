@@ -2160,6 +2160,7 @@ const hu: Record<string, string> = {
   "friends.title": "Barátok",
   "act.title": "Új hozzászólások és kedvelések",
   "act.comment": "hozzászólt",
+  "act.reply": "válaszolt a hozzászólásodra",
   "act.like": "kedveli az edzésedet",
   "act.likeMany": "és még {n} kedveli az edzésedet",
   "act.session": "Edzés: {d}",

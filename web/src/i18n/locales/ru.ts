@@ -1931,6 +1931,7 @@ const ru: Record<string, string> = {
   "friends.title": "Друзья",
   "act.title": "Новые комментарии и лайки",
   "act.comment": "прокомментировал(а)",
+  "act.reply": "ответил(а) на ваш комментарий",
   "act.like": "нравится твоя сессия",
   "act.likeMany": "и ещё {n} отметили твою сессию",
   "act.session": "Сессия от {d}",

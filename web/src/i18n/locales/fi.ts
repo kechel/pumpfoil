@@ -2018,6 +2018,7 @@ const fi: Record<string, string> = {
   "friends.title": "Kaverit",
   "act.title": "Uudet kommentit & tykkäykset",
   "act.comment": "kommentoi",
+  "act.reply": "vastasi kommenttiisi",
   "act.like": "tykkää sessiostasi",
   "act.likeMany": "ja {n} muuta tykkäävät sessiostasi",
   "act.session": "Sessio {d}",

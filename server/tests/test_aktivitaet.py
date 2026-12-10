@@ -111,3 +111,21 @@ def test_zeitraum_gilt_fuer_kommentar_und_like_nicht_fuer_fahrt(client):
         assert sid in [x["session_id"] for x in r], pfad
         r = client.get(f"/api/community/{pfad}", params={"period": "yesterday", "limit": 20}, headers=kb).json()
         assert sid not in [x["session_id"] for x in r], pfad
+
+
+def test_antworten_auf_eigene_kommentare_auch_unter_fremden_sessions(client):
+    """Nutzerwunsch 10.12.2026: Antworten auf eigene Kommentare erscheinen mit, auch unter fremden Sessions."""
+    (a, ka), (b, kb), (c, kc) = _konto(client, "a"), _konto(client, "b"), _konto(client, "c")
+    sid = _session(b)                                   # Session von b
+    r = client.post("/api/chat", params={"scope": f"session:{sid}"}, headers=ka, json={"text": "Wie weit war das?"})
+    mid = r.json()["id"]
+    _kommentar(client, kc, sid, "anderer Kommentar")    # kein Bezug zu a -> nicht bei a
+    assert client.post("/api/chat", params={"scope": f"session:{sid}"}, headers=kb,
+                       json={"text": "2 km!", "reply_to": mid}).status_code == 200
+    akt = _aktivitaet(client, ka)
+    assert len(akt) == 1 and akt[0]["typ"] == "comment" and akt[0]["antwort"] is True
+    assert akt[0]["text"] == "2 km!" and akt[0]["user"]["id"] == b and akt[0]["session_id"] == sid
+    # b (Besitzer) sieht die Kommentare an seiner Session wie bisher, ohne Antwort-Marke fuer fremde Kommentare
+    akt_b = _aktivitaet(client, kb)
+    assert {e["text"] for e in akt_b} == {"Wie weit war das?", "anderer Kommentar"}
+    assert not any(e.get("antwort") for e in akt_b)

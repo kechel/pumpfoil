@@ -1931,6 +1931,7 @@ const zh: Record<string, string> = {
   "friends.title": "好友",
   "act.title": "新评论和点赞",
   "act.comment": "评论了",
+  "act.reply": "回复了你的评论",
   "act.like": "赞了你的训练",
   "act.likeMany": "等另外 {n} 人赞了你的训练",
   "act.session": "{d} 的训练",

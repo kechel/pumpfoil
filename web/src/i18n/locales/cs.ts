@@ -2068,6 +2068,7 @@ const cs: Record<string, string> = {
   "friends.title": "Přátelé",
   "act.title": "Nové komentáře & lajky",
   "act.comment": "okomentoval(a)",
+  "act.reply": "odpověděl(a) na tvůj komentář",
   "act.like": "se líbí tvoje session",
   "act.likeMany": "a {n} další lajkují tvoji session",
   "act.session": "Session z {d}",

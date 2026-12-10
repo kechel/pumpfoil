@@ -1966,6 +1966,7 @@ const nb: Record<string, string> = {
   "friends.title": "Venner",
   "act.title": "Nye kommentarer og likes",
   "act.comment": "kommenterte",
+  "act.reply": "svarte på kommentaren din",
   "act.like": "liker økten din",
   "act.likeMany": "og {n} til liker økten din",
   "act.session": "Økt fra {d}",

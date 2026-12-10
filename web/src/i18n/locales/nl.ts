@@ -2069,6 +2069,7 @@ const nl: Record<string, string> = {
   "friends.title": "Vrienden",
   "act.title": "Nieuwe reacties & likes",
   "act.comment": "heeft gereageerd",
+  "act.reply": "reageerde op je opmerking",
   "act.like": "vindt je sessie leuk",
   "act.likeMany": "en {n} anderen vinden je sessie leuk",
   "act.session": "Sessie van {d}",

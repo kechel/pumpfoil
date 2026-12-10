@@ -729,6 +729,7 @@ export interface Aktivitaet {
   user: { id: number; name: string; avatar_url: string | null };
   anzahl?: number;        // like: Likes im Zeitraum (der genannte ist der neueste)
   message_id?: number;    // comment
+  antwort?: boolean;      // comment: Antwort auf einen eigenen Kommentar (auch unter fremder Session), 10.12.2026
   text?: string;          // comment, gekuerzt
 }
 
