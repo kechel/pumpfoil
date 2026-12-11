@@ -3269,7 +3269,7 @@ von Fahrer A und Fahrer D — nicht angefasst.
   keiner Plattform die Pause; auf Seiten ohne eigenen Pausen-Hinweis setzt die Uhr „Paused" oben drueber und das REC
   scheint durch (Amazfit-Screenshot 09.23.51). Betraefe Garmin/Wear/Apple/Zepp/Huawei + Editor-Vorschau.
 
-- **🔲 09.10. — DNS4EU sperrt pumpfoil.org (Fehlalarm, Sinkhole 6000063). Whalebone-Ticket 58102.** Hinweis steht
+- **✅ 09.10. — DNS4EU sperrt pumpfoil.org (Fehlalarm, Sinkhole 6000063). Whalebone-Ticket 58102.** Erledigt 11.12.2026: alle DNS4EU-Resolver (.1/.11/.12/.13/.100) liefern 78.46.102.130, README-Hinweis entfernt. Hinweis stand
   oben im GitHub-README. Pruefen: `dig +short @86.54.11.1 pumpfoil.org` muss 78.46.102.130 liefern (gesperrt:
   51.15.69.11). Sobald frei: README-Hinweis entfernen. Belege: Google Safe Browsing sauber, Spamhaus DBL/ZEN nicht
   gelistet, alle anderen Filter-DNS lassen durch.
