@@ -12,6 +12,7 @@ import json
 import logging
 import threading
 
+from sqlalchemy import func
 from sqlalchemy.orm import Session
 
 from . import konfig
@@ -211,6 +212,50 @@ def _zurueck(ids: list[int]) -> None:
         s.close()
 
 
+BELEG_FENSTER = 5000   # Log-Nummern zurueck: spaeter festgeschriebene Transaktionen mit kleinerer Nummer nicht verpassen
+
+
+def loeschbelege_nachziehen(db: Session) -> int:
+    """Jede Loeschmarke im Aenderungs-Log als Beleg OHNE Schluessel festhalten (fed_loesch_beleg, 11.12.2026), bevor die
+    Verdichtung sie entfernen kann. Wiederholbar; Aufrufer committet (verdichten bzw. /changes)."""
+    from .modelle import FedLoeschBeleg
+    ab = max(0, int(db.query(func.max(FedLoeschBeleg.log_id)).scalar() or 0) - BELEG_FENSTER)
+    da = {i for (i,) in db.query(FedLoeschBeleg.log_id).filter(FedLoeschBeleg.log_id > ab)}
+    neu = [r for r in db.query(FedAenderung.id, FedAenderung.art, FedAenderung.at, FedAenderung.partner_id,
+                               FedAenderung.schluessel)
+           .filter(FedAenderung.id > ab, FedAenderung.art.like("loeschung\\_%")).order_by(FedAenderung.id)
+           if r.id not in da]
+    if not neu:
+        return 0
+    bestehend: set[int] = set()
+    konten = [r for r in neu if r.art == "loeschung_konto"]
+    if konten:                       # Widerruf vs. geloeschtes Konto — nur das Ergebnis bleibt, nicht die Kennung
+        from .. import models
+        from . import kennung
+        lid = {r.id: kennung.fahrer_lokal_id(str(r.schluessel)) for r in konten}
+        ids = {i for i in lid.values() if i is not None}
+        da_u = {u for (u,) in db.query(models.User.id).filter(models.User.id.in_(ids))} if ids else set()
+        bestehend = {k for k, v in lid.items() if v in da_u}
+    for r in neu:
+        db.add(FedLoeschBeleg(log_id=r.id, art=r.art[:32], at=r.at, partner_id=r.partner_id, widerruf=r.id in bestehend))
+    db.flush()
+    return len(neu)
+
+
+def quittung_merken(db: Session, p, alt: int, neu: int) -> None:
+    """Der Partner hat alles bis `neu` bestaetigt (vorher `alt`): liegt dazwischen eine Loeschmarke fuer ihn, den
+    Zeitpunkt festhalten (fed_quittung). Aufrufer committet."""
+    from sqlalchemy import or_
+    from .modelle import FedLoeschBeleg, FedQuittung
+    if neu <= alt:
+        return
+    loeschbelege_nachziehen(db)
+    if db.query(FedLoeschBeleg.log_id).filter(FedLoeschBeleg.log_id > alt, FedLoeschBeleg.log_id <= neu,
+                                             or_(FedLoeschBeleg.partner_id.is_(None),
+                                                 FedLoeschBeleg.partner_id == p.id)).first():
+        db.add(FedQuittung(instanz=p.instanz, bis=neu))
+
+
 VERDICHTET_BIS = "fed_aenderung_verdichtet_bis"
 
 
@@ -222,6 +267,8 @@ def verdichten(db: Session) -> int:
     Eintrag eines Schluessels faellt. Inkrementell: nur Schluessel mit neuen Zeilen seit dem letzten Lauf."""
     from sqlalchemy import text
     from .auftritt import InstEinstellung, _jetzt, _lesen
+    loeschbelege_nachziehen(db)          # Loeschmarken-Nachweis zuerst — die Verdichtung kann sie gleich entfernen
+    db.commit()
     ab = int(_lesen(db, VERDICHTET_BIS, 0) or 0)
     bis = db.query(FedAenderung.id).order_by(FedAenderung.id.desc()).limit(1).scalar() or 0
     if bis <= ab:

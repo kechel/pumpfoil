@@ -258,6 +258,7 @@ async def changes(request: Request, since: int = 0, limit: int = 500, ab: str | 
     # wirklich schon ausgeliefert haben (vorher rueckte die Angabe des Partners die Quittung beliebig weit vor)
     q = min(since, p.geliefert_bis or 0)
     if q > (p.abgeholt_bis or 0):
+        ausgabe.quittung_merken(db, p, int(p.abgeholt_bis or 0), q)   # Zeitpunkt je Loeschmarke (11.12.2026)
         p.abgeholt_bis = q
         db.commit()
     # Schwere DB-Arbeit NIE im Event-Loop (10.11.2026: sonst stehen alle Anfragen, der Verbindungspool laeuft voll).
@@ -1889,18 +1890,66 @@ def status(admin: models.User = Depends(current_admin), db: Session = Depends(ge
             # Kontoloeschungen der letzten Zeit und je aktivem Partner, ob er sie abgeholt hat (nur Log-Nummer + Zeit)
             # 03.12.2026: `geloescht` = Konto gibt es nicht mehr; sonst Widerruf bzw. kein Ja (seit 01.12. geht auch dann eine
             # Loeschmarke raus, s. stufe1.konten_stand) — die Anzeige gruppiert nach Zeitpunkt statt einer Zeile je Konto.
-            "loeschungen": _loeschungen_stand(db)}
+            "loeschungen": _loeschungen_stand(db), "loesch_eingang": _loesch_eingang(db)}
 
 
 def _loeschungen_stand(db: Session) -> list[dict]:
-    zeilen = db.query(FedAenderung).filter_by(art="loeschung_konto").order_by(FedAenderung.id.desc()).limit(200).all()
-    from . import kennung                       # Protokoll 9: Schluessel = Fahrer-Kennung
-    lid = {f.id: kennung.fahrer_lokal_id(str(f.schluessel)) for f in zeilen}
-    ids = {i for i in lid.values() if i is not None}
-    da = {uid for (uid,) in db.query(models.User.id).filter(models.User.id.in_(ids))} if ids else set()
+    """Ausgegebene Loeschmarken (alle Arten, fed_loesch_beleg — seit 11.12.2026; vorher nur Kontoloeschungen sichtbar),
+    zusammengefasst je Minute, Art und Ziel; je zustaendigem Partner: wie viele offen und wann quittiert (fed_quittung).
+    Ohne Personenbezug: keine Kennungen, nur Zahlen und Zeiten."""
+    import bisect
+    from datetime import timedelta
+    from .modelle import FedLoeschBeleg, FedQuittung
+    ausgabe.loeschbelege_nachziehen(db)
+    db.commit()
+    seit = datetime.now(timezone.utc) - timedelta(days=365)
+    zeilen = (db.query(FedLoeschBeleg).filter(FedLoeschBeleg.at >= seit)
+              .order_by(FedLoeschBeleg.log_id.desc()).limit(20000).all())
     partner = db.query(FedPartner).filter_by(aktiv=True, nur_relay=False).all()
-    return [{"log": f.id, "at": f.at, "geloescht": lid[f.id] not in da,
-             "bestaetigt": {p.instanz: (p.abgeholt_bis or 0) >= f.id for p in partner}} for f in zeilen]
+    quitt: dict[str, tuple[list[int], list]] = {}
+    for p in partner:
+        qs = db.query(FedQuittung.bis, FedQuittung.at).filter_by(instanz=p.instanz).order_by(FedQuittung.bis).all()
+        quitt[p.instanz] = ([q.bis for q in qs], [q.at for q in qs])
+    gruppen: dict[tuple, dict] = {}
+    for f in zeilen:
+        at = f.at.astimezone(timezone.utc).replace(second=0, microsecond=0) if f.at.tzinfo else f.at.replace(second=0, microsecond=0)
+        schl = (at, f.art, bool(f.widerruf), f.partner_id)
+        g = gruppen.get(schl)
+        if g is None:
+            g = gruppen[schl] = {"at": at, "art": f.art, "widerruf": bool(f.widerruf), "n": 0, "log_von": f.log_id,
+                                 "log_bis": f.log_id, "partner": {}}
+        g["n"] += 1
+        g["log_von"], g["log_bis"] = min(g["log_von"], f.log_id), max(g["log_bis"], f.log_id)
+        for p in partner:
+            if f.partner_id is not None and f.partner_id != p.id:
+                continue
+            e = g["partner"].setdefault(p.instanz, {"offen": 0, "quittiert": None, "vor_protokoll": 0})
+            if (p.abgeholt_bis or 0) < f.log_id:
+                e["offen"] += 1
+                continue
+            bis, ats = quitt[p.instanz]
+            i = bisect.bisect_left(bis, f.log_id)
+            if i < len(bis):
+                if e["quittiert"] is None or ats[i] > e["quittiert"]:
+                    e["quittiert"] = ats[i]
+            else:
+                e["vor_protokoll"] += 1          # quittiert, bevor es fed_quittung gab
+    return list(gruppen.values())
+
+
+def _loesch_eingang(db: Session) -> list[dict]:
+    """Empfangene Loeschmarken (fed_loesch_eingang, seit 11.12.2026), zusammengefasst je Minute, Herkunft, Weg, Art."""
+    from datetime import timedelta
+    from .modelle import FedLoeschEingang
+    seit = datetime.now(timezone.utc) - timedelta(days=365)
+    gruppen: dict[tuple, dict] = {}
+    for z in (db.query(FedLoeschEingang).filter(FedLoeschEingang.at >= seit)
+              .order_by(FedLoeschEingang.id.desc()).limit(20000)):
+        at = z.at.replace(second=0, microsecond=0)
+        g = gruppen.setdefault((at, z.instanz, z.weg, z.art),
+                               {"at": at, "instanz": z.instanz, "weg": z.weg, "art": z.art, "n": 0})
+        g["n"] += z.anzahl
+    return list(gruppen.values())
 
 
 @router.post("/partner")

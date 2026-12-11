@@ -621,6 +621,16 @@ def holen(db: Session, p) -> int:
             raise RuntimeError(f"Relay: HTTP {r.status_code} bzw. Antwort nicht signiert")
         j = r.json()
         n += einspielen(db, j.get("eintraege") or [], von=p)
+        # Empfangene Loeschmarken je Herkunft und Art festhalten (fed_loesch_eingang, 11.12.2026; ohne Schluessel)
+        je: dict[str, dict[str, int]] = {}
+        for e in j.get("eintraege") or []:
+            if isinstance(e, dict) and str(e.get("art") or "").startswith("loeschung_"):
+                h = str(e.get("herkunft") or p.instanz).lower()[:253]
+                je.setdefault(h, {})[e["art"]] = je.get(h, {}).get(e["art"], 0) + 1
+        if je:
+            from .abgleich import eingang_merken
+            for h, loesch in je.items():
+                eingang_merken(db, h, loesch, "relay")
         from . import durchsatz
         durchsatz.zaehlen(p.instanz, "rein", eintraege=len(j.get("eintraege") or []))
         p.relay_cursor = int(j.get("bis") or p.relay_cursor or 0)

@@ -27,6 +27,7 @@ def einspielen(db: Session, p: FedPartner, eintraege: list[dict]) -> None:
     from .relay2 import zuruecklegen
     zustaendig = {**{a: stufe1 for a in stufe1.ARTEN}, **{a: stufe2 for a in stufe2.ARTEN},
                   **{a: blockade for a in blockade.ARTEN}}      # AUFTRAG-5 E3
+    loesch: dict[str, int] = {}
     for e in eintraege:
         if not isinstance(e, dict):
             continue
@@ -41,6 +42,17 @@ def einspielen(db: Session, p: FedPartner, eintraege: list[dict]) -> None:
             continue
         modul.einspielen(db, p, art, k, d)
         db.flush()
+        if str(art).startswith("loeschung_"):
+            loesch[art] = loesch.get(art, 0) + 1
+    eingang_merken(db, p.instanz, loesch, "direkt")
+
+
+def eingang_merken(db: Session, instanz: str, loesch: dict[str, int], weg: str) -> None:
+    """Empfangene Loeschmarken je Art zusammengefasst festhalten (fed_loesch_eingang, 11.12.2026) — ohne Schluessel.
+    Aufrufer committet."""
+    from .modelle import FedLoeschEingang
+    for art, n in loesch.items():
+        db.add(FedLoeschEingang(instanz=instanz, art=art[:32], anzahl=n, weg=weg))
 
 
 def direkt_nachholen(db: Session, p: FedPartner) -> None:

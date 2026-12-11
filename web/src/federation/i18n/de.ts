@@ -299,7 +299,7 @@ const de = {
   "stufen.k.1.gespeichert.3": "Spots auf der Spot-Karte (nahe Spots zusammengeführt); Namensliste (nur Hashes) für die Namensprüfung — bei doppeltem Namen zeigt das Profil einen Hinweis",
   "stufen.k.1.gespeichert.4": "Spot-Beschreibungen der Partner erscheinen an einem eigenen Spot in der Nähe (unter 150 m), nur zum Lesen",
   "stufen.k.1.gespeichert.5": "Teams der Partner in der Team-Wertung federationsweiter Events (Wappen am Fahrer); Teams, die ihre Leitung im Netz zeigt, zusätzlich in der Teamliste und mit eigener Teamseite (nur lesen)",
-  "stufen.k.1.gespeichert.6": "Löschmarken bleiben stehen, damit nichts wieder eingespielt wird",
+  "stufen.k.1.gespeichert.6": "Löschmarken bleiben stehen, damit nichts wieder eingespielt wird; dazu ein Nachweis ohne Kennungen (nur Art, Anzahl, Log-Nummer, Zeit): je ausgegebener Löschmarke, wann welcher Partner sie quittiert hat, und je Abruf, wie viele Löschmarken welcher Art von wem hier umgesetzt wurden (Admin › Federation › Log, seit 11.12.2026)",
   "stufen.k.1.nicht.1": "Keine Spur und keine Koordinaten, keine Daten der einzelnen Läufe, keine Rohdaten, keine Fotos, kein Puls, keine E-Mail, keine Chats",
   "stufen.k.1.nicht.2": "Kein Vergleich (/vergleich) mit Partner-Sessions — der braucht die Läufe aus Stufe 2",
   "stufen.k.1.nicht.3": "Keine knoten-lokalen Events — ins Netz gehen nur federationsweite mit signiertem Paket; Kopien ohne Paket nehmen Partner nicht an",

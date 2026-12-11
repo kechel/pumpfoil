@@ -298,7 +298,7 @@ const en: Record<FedKey, string> = {
   "stufen.k.1.gespeichert.3": "Spots on the spot map (nearby spots merged); name list (hashes only) for the name check — with a duplicate name the profile shows a hint",
   "stufen.k.1.gespeichert.4": "Partners' spot descriptions appear at one's own spot nearby (under 150 m), read-only",
   "stufen.k.1.gespeichert.5": "Partners' teams in the team scoring of federation-wide events (crest on the rider); teams their leaders show in the network also in the team list and with their own team page (read-only)",
-  "stufen.k.1.gespeichert.6": "Deletion markers remain so nothing is re-imported",
+  "stufen.k.1.gespeichert.6": "Deletion markers remain so nothing is re-imported; plus a record without identifiers (only type, count, log number, time): for each deletion marker sent, when which partner confirmed it, and per fetch how many deletion markers of which type from whom were applied here (Admin › Federation › Log, since 11 Dec 2026)",
   "stufen.k.1.nicht.1": "No track and no coordinates, no data of individual runs, no raw data, no photos, no heart rate, no e-mail, no chats",
   "stufen.k.1.nicht.2": "No comparison (/vergleich) with partner sessions — it needs the runs from level 2",
   "stufen.k.1.nicht.3": "No node-local events — only federation-wide ones with a signed package go to the network; partners do not accept copies without a package",

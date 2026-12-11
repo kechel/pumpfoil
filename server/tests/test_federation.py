@@ -1604,6 +1604,47 @@ def test_loeschmarken_quittung(client, fed):
     assert db.get(FedPartner, p.id).abgeholt_bis == bis
 
 
+def test_loeschmarken_beleg_quittung_eingang_ohne_kennung(client, fed):
+    """11.12.2026: jede ausgegebene Loeschmarke bekommt einen Beleg ohne Schluessel (ueberlebt die Verdichtung), die
+    Quittung des Partners einen Zeitpunkt, und empfangene Loeschmarken werden je Art gezaehlt. /api/fed/status zeigt
+    alle Arten, nicht nur Kontoloeschungen — und nirgends die Kennung."""
+    from app.federation import abgleich, ausgabe
+    from app.federation.modelle import FedAenderung, FedLoeschBeleg, FedLoeschEingang, FedQuittung
+    db, p = fed["db"], fed["partner"]
+    for art, k in (("session", "geheim-uuid-1"), ("loeschung_session", "geheim-uuid-1"), ("loeschung_kommentar", "k-9")):
+        db.add(FedAenderung(art=art, schluessel=k, stufe=1))
+    db.commit()
+    ausgabe.verdichten(db)
+    belege = db.query(FedLoeschBeleg).order_by(FedLoeschBeleg.log_id).all()
+    assert [b.art for b in belege][-2:] == ["loeschung_session", "loeschung_kommentar"]
+    assert "geheim" not in repr([vars(b) for b in belege])
+    # derselbe Schluessel wieder ausgegeben -> Verdichtung entfernt die Loeschmarke im Log, der Beleg bleibt
+    db.add(FedAenderung(art="session", schluessel="geheim-uuid-1", stufe=1))
+    db.commit()
+    ausgabe.verdichten(db)
+    assert not db.query(FedAenderung).filter_by(art="loeschung_session", schluessel="geheim-uuid-1").first()
+    assert db.query(FedLoeschBeleg).filter_by(art="loeschung_session").count() >= 1
+    # Quittung: Abruf bis ueber die Belege hinaus -> Zeitpunkt festgehalten
+    pfad = "/fed/v1/changes?since=0&limit=500"
+    bis = client.get(pfad, headers=_signiert(fed["key"], "GET", pfad)).json()["bis"]
+    pfad = f"/fed/v1/changes?since={bis}&limit=5"
+    assert client.get(pfad, headers=_signiert(fed["key"], "GET", pfad)).status_code == 200
+    db.expire_all()
+    assert db.query(FedQuittung).filter_by(instanz=p.instanz).filter(FedQuittung.bis >= belege[-1].log_id).first()
+    # Empfang: Loeschmarken je Art gezaehlt, ohne Schluessel
+    abgleich.einspielen(db, p, [{"art": "loeschung_session", "schluessel": "fremd-uuid-a"},
+                                {"art": "loeschung_session", "schluessel": "fremd-uuid-b"}])
+    db.commit()
+    z = db.query(FedLoeschEingang).filter_by(instanz=p.instanz, art="loeschung_session").one()
+    assert z.anzahl == 2 and z.weg == "direkt"
+    # Statusausgabe: Session-Loeschungen sichtbar und quittiert, keine Kennungen
+    from app.federation.api import _loesch_eingang, _loeschungen_stand
+    stand = _loeschungen_stand(db)
+    g = [x for x in stand if x["art"] == "loeschung_session"][0]
+    assert g["partner"][p.instanz]["offen"] == 0 and g["partner"][p.instanz]["quittiert"]
+    assert "uuid" not in repr(stand) + repr(_loesch_eingang(db))
+
+
 def test_events_keine_daten_dritter_instanzen(fed):
     """node2 gibt node3 keine Zeilen/Teams von node1 weiter (kein Weiterreichen ueber Zwischenknoten)."""
     from app.federation import events as fev

@@ -113,38 +113,68 @@ function FedWebsite() {
     </div>
   );
 }
-/** Log (03.12.2026): Kontoloeschungen bei den Partnern + Aenderungslog der Partner-Einstellungen. */
+/** Loeschmarken je Art (11.12.2026, vorher nur Kontoloeschungen) — Bezeichnung fuer die Anzeige. */
+const LOESCH_ART: Record<string, [string, string]> = {
+  loeschung_session: ["Sessions", "sessions"], loeschung_details: ["Session-Details (Stufe 2)", "session details (level 2)"],
+  loeschung_konto: ["Konten", "accounts"], loeschung_nutzer: ["Fahrer-Einträge", "rider entries"],
+  loeschung_name: ["Namen", "names"], loeschung_spot: ["Spots", "spots"], loeschung_spotnotiz: ["Spot-Notizen", "spot notes"],
+  loeschung_team: ["Teams", "teams"], loeschung_team_mitglied: ["Team-Mitgliedschaften", "team memberships"],
+  loeschung_teilnahme: ["Event-Teilnahmen", "event entries"], loeschung_event_session: ["Event-Sessions", "event sessions"],
+  loeschung_event_nutzer: ["Event-Fahrer", "event riders"], loeschung_kommentar: ["Kommentare", "comments"],
+  loeschung_kommentar_in: ["Kommentare", "comments"], loeschung_like_in: ["Likes", "likes"],
+  loeschung_meldung_in: ["Meldungen", "reports"], loeschung_plattform: ["Plattform-Angaben", "platform details"],
+  loeschung_ki_nachricht: ["KI-Board-Nachrichten", "AI board messages"], loeschung_alles: ["alles eines Partners", "everything of a partner"],
+};
+const artText = (art: string, de: boolean) => (LOESCH_ART[art] ?? [art.replace("loeschung_", ""), art.replace("loeschung_", "")])[de ? 0 : 1];
+const zeit = (s: string | null | undefined) => (s ? new Date(s).toLocaleString(undefined, { dateStyle: "short", timeStyle: "short" }) : "");
+
+/** Log: Loeschmarken (ausgegeben + empfangen) und Aenderungslog der Partner-Einstellungen. Ohne Personenbezug —
+ * nur Art, Anzahl, Zeit und Partner (fed_loesch_beleg / fed_quittung / fed_loesch_eingang, 11.12.2026). */
 function FedLog() {
   const de = useFedDe();
   const [st, setSt] = useState<Status | null>(null);
   useEffect(() => { fedGet<Status>("/api/fed/status").then(setSt).catch(() => {}); }, []);
-  const loe = ((st as any)?.loeschungen ?? []) as { log: number; at: string; geloescht?: boolean; bestaetigt: Record<string, boolean> }[];
-  // 03.12.2026 (Jan: „auffaellig oft das gleiche datum/uhrzeit"): eine Zeile je Zeitpunkt und Art statt je Konto. Seit
-  // 01.12. geht die Loeschmarke auch bei Widerruf bzw. fuer Konten ohne Ja raus (beim Update einmal fuer alle ohne Ja).
-  const gruppen: { at: string; geloescht: boolean; n: number; offen: Record<string, number> }[] = [];
-  for (const l of loe) {
-    const at = String(l.at).slice(0, 16).replace("T", " "), g0 = l.geloescht !== false;
-    let g = gruppen.find((x) => x.at === at && x.geloescht === g0);
-    if (!g) { g = { at, geloescht: g0, n: 0, offen: {} }; gruppen.push(g); }
-    g.n++;
-    Object.entries(l.bestaetigt).forEach(([inst, ok]) => { g!.offen[inst] = (g!.offen[inst] ?? 0) + (ok ? 0 : 1); });
-  }
+  type Gruppe = { at: string; art: string; widerruf: boolean; n: number; log_von: number; log_bis: number;
+    partner: Record<string, { offen: number; quittiert: string | null; vor_protokoll: number }> };
+  const loe = ((st as any)?.loeschungen ?? []) as Gruppe[];
+  const ein = ((st as any)?.loesch_eingang ?? []) as { at: string; instanz: string; weg: string; art: string; n: number }[];
   return (
     <div className="space-y-4">
       <Card className="p-4">
-        <h3 className="font-semibold">{de ? "Löschmarken — bei den Partnern angekommen?" : "Deletion markers — received by the partners?"}</h3>
-        <p className="text-xs text-slate-400">{de ? "Eine Löschmarke geht raus, wenn ein Konto gelöscht wird oder sein netzweites Ja zurücknimmt (bzw. nie eines hatte — beim Update am 01.12. einmal für alle ohne Ja). Ein Partner bestätigt mit seinem nächsten Abruf alles bis dahin; dann hat er das Gast-Konto samt Nachrichten, Kommentaren, Spiegel und Sicherungen gelöscht."
-          : "A deletion marker goes out when an account is deleted or withdraws its network-wide consent (or never gave it — once for all such accounts with the update on 1 Dec). A partner confirms everything up to then with its next fetch; by then it has deleted the guest account including messages, comments, mirror and backups."}</p>
-        {!st ? <Spinner /> : gruppen.length === 0 ? <p className="mt-1 text-sm text-slate-400">{de ? "Keine." : "None."}</p> : (
+        <h3 className="font-semibold">{de ? "Ausgegebene Löschmarken — bei den Partnern angekommen?" : "Deletion markers sent — received by the partners?"}</h3>
+        <p className="text-xs text-slate-400">{de ? "Jede Löschung, die an Partner geht (Sessions, Details, Konten, Kommentare, Teams …). Ein Partner bestätigt mit seinem nächsten Abruf alles bis dahin; die Uhrzeit dieser Quittung steht dabei. Festgehalten werden nur Art, Anzahl, Log-Nummern und Zeiten — keine Kennungen. Lückenlos seit 11.12.2026; davor nur Kontolöschungen."
+          : "Every deletion that goes to partners (sessions, details, accounts, comments, teams …). A partner confirms everything up to then with its next fetch; the time of that receipt is shown. Only type, count, log numbers and times are kept — no identifiers. Complete since 11 Dec 2026; before that only account deletions."}</p>
+        {!st ? <Spinner /> : loe.length === 0 ? <p className="mt-1 text-sm text-slate-400">{de ? "Keine." : "None."}</p> : (
           <ul className="mt-2 space-y-1 text-sm">
-            {gruppen.map((g) => (
-              <li key={g.at + g.geloescht}>
-                <span className="text-slate-400">{g.at}</span>{" "}
-                <span className="font-medium">{g.n} {g.geloescht ? (de ? (g.n === 1 ? "Konto gelöscht" : "Konten gelöscht") : (g.n === 1 ? "account deleted" : "accounts deleted"))
-                  : (de ? "× Widerruf / kein Ja (Konto besteht)" : "× withdrawal / no consent (account exists)")}</span>
-                {Object.entries(g.offen).map(([inst, offen]) => (
-                  <span key={inst} className={`ml-2 rounded px-1.5 text-xs ${!offen ? "bg-emerald-500/20 text-emerald-700 dark:text-emerald-300" : "bg-amber-500/20 text-amber-700 dark:text-amber-300"}`}>{inst}: {!offen ? (de ? "angekommen" : "received") : (de ? `${offen} offen` : `${offen} pending`)}</span>
+            {loe.map((g) => (
+              <li key={g.log_von}>
+                <span className="text-slate-400">{zeit(g.at)}</span>{" "}
+                <span className="font-medium">{g.n} × {artText(g.art, de)}</span>
+                {g.art === "loeschung_konto" && <span className="text-slate-400"> {g.widerruf ? (de ? "(Widerruf / kein Ja, Konto besteht)" : "(withdrawal / no consent, account exists)") : (de ? "(gelöscht)" : "(deleted)")}</span>}
+                <span className="ml-1 text-xs text-slate-500">#{g.log_von === g.log_bis ? g.log_von : `${g.log_von}–${g.log_bis}`}</span>
+                {Object.entries(g.partner).map(([inst, e]) => (
+                  <span key={inst} className={`ml-2 rounded px-1.5 text-xs ${!e.offen ? "bg-emerald-500/20 text-emerald-700 dark:text-emerald-300" : "bg-amber-500/20 text-amber-700 dark:text-amber-300"}`}>
+                    {inst}: {e.offen ? (de ? `${e.offen} offen` : `${e.offen} pending`)
+                      : e.quittiert ? (de ? `quittiert ${zeit(e.quittiert)}` : `confirmed ${zeit(e.quittiert)}`)
+                      : (de ? "angekommen" : "received")}
+                  </span>
                 ))}
+              </li>
+            ))}
+          </ul>
+        )}
+      </Card>
+      <Card className="p-4">
+        <h3 className="font-semibold">{de ? "Empfangene Löschmarken — hier umgesetzt" : "Deletion markers received — applied here"}</h3>
+        <p className="text-xs text-slate-400">{de ? "Löschungen, die Partner (direkt oder über das Relay) geschickt haben, je Abruf zusammengefasst. Nur Herkunft, Art, Anzahl und Zeit. Seit 11.12.2026."
+          : "Deletions sent by partners (directly or via relay), grouped per fetch. Only origin, type, count and time. Since 11 Dec 2026."}</p>
+        {!st ? <Spinner /> : ein.length === 0 ? <p className="mt-1 text-sm text-slate-400">{de ? "Keine." : "None."}</p> : (
+          <ul className="mt-2 space-y-1 text-sm">
+            {ein.map((g, i) => (
+              <li key={i}>
+                <span className="text-slate-400">{zeit(g.at)}</span>{" "}
+                <span className="font-medium">{g.n} × {artText(g.art, de)}</span>{" "}
+                <span className="text-slate-400">{de ? "von" : "from"} {g.instanz}{g.weg === "relay" ? (de ? " (über Relay)" : " (via relay)") : ""}</span>
               </li>
             ))}
           </ul>

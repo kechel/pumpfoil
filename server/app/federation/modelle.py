@@ -686,6 +686,44 @@ class FedPartnerLog(Base):
     neu: Mapped[str | None] = mapped_column(String(300), nullable=True)
 
 
+class FedLoeschBeleg(Base):
+    """Nachweis je ausgegebener Loeschmarke (11.12.2026, Jan: „datenschutz-relevantes sollte lueckenlos geloggt werden —
+    aber datenschutzkonform"). OHNE Personenbezug: kein Schluessel (Session-/Fahrer-Kennung), nur Log-Nummer, Art, Zeit,
+    Ziel-Partner (Stufe 2) und bei Kontoloeschungen, ob das Konto zu dem Zeitpunkt noch bestand (Widerruf). Bleibt
+    stehen, wenn das Aenderungs-Log verdichtet wird — dort faellt eine Loeschmarke weg, sobald derselbe Schluessel neu
+    ausgegeben wird. Nur anhaengen (ausgabe.loeschbelege_nachziehen)."""
+    __tablename__ = "fed_loesch_beleg"
+    log_id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=False)   # = fed_aenderung.id
+    art: Mapped[str] = mapped_column(String(32))
+    at: Mapped[datetime] = mapped_column(DateTime(timezone=True), index=True)
+    partner_id: Mapped[int | None] = mapped_column(Integer, nullable=True)   # NULL = an alle
+    widerruf: Mapped[bool] = mapped_column(Boolean, default=False, server_default="0")   # loeschung_konto, Konto besteht
+
+
+class FedQuittung(Base):
+    """Quittungen der Partner (11.12.2026): ab wann ein Partner alles bis `bis` bestaetigt hat (sein /changes?since=…).
+    Nur geschrieben, wenn dabei eine Loeschmarke neu quittiert wird — damit steht je Loeschmarke und Partner der
+    Zeitpunkt fest, nicht nur „inzwischen angekommen". Instanz als Text (bleibt, auch wenn der Partner entfernt wird).
+    Nur anhaengen."""
+    __tablename__ = "fed_quittung"
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
+    instanz: Mapped[str] = mapped_column(String(253), index=True)
+    bis: Mapped[int] = mapped_column(BigInteger)
+    at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_jetzt)
+
+
+class FedLoeschEingang(Base):
+    """Empfangene Loeschmarken (11.12.2026), zusammengefasst je Abruf, Partner und Art — ohne Schluessel. Damit kann der
+    Empfaenger belegen, wann er wie viele Loeschungen welcher Art von wem umgesetzt hat. Nur anhaengen."""
+    __tablename__ = "fed_loesch_eingang"
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
+    instanz: Mapped[str] = mapped_column(String(253), index=True)
+    art: Mapped[str] = mapped_column(String(32))
+    anzahl: Mapped[int] = mapped_column(Integer)
+    weg: Mapped[str] = mapped_column(String(8), default="direkt", server_default="direkt")   # direkt | relay
+    at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_jetzt, index=True)
+
+
 def partner_log(db, instanz: str, admin_id: int | None, aenderungen: dict) -> None:
     """{feld: (alt, neu)} — nur echte Aenderungen werden geschrieben (Aufrufer committet)."""
     for f, (a, n) in aenderungen.items():
