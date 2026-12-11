@@ -221,3 +221,39 @@ werden darf … per globalem umschalter, easy ausschaltbar ohne neue app-release
      und Loeschweitergabe; gleichzeitig Meldung nach 5.1 (n) und 6.6 sowie Nennung von node3 als Ersatz-Server.
 4. Bis zur Antwort: App-Aufnahmen nach Lesart 1 weiter teilen (mit Zustimmung und Kennzeichnung), Garmin-Connect-Importe
    nicht.
+
+## F. Was Garmin ueberhaupt verbieten kann (Ueberlegung 11.12.2026, keine Rechtsberatung)
+
+**Woher das Verbot kommt:** nur aus dem Vertrag (GCDP), nicht aus einem Recht an den Daten. GCDP 4.3 beansprucht Eigentum an
+API und Marken, nicht an End User Data; an Fakten (Startzeit, Strecke, Tempo) gibt es kein Urheberrecht. Der Vertrag bindet
+nur uns als Lizenznehmer, nicht den Fahrer. Folge eines Verstosses: Vertrag endet automatisch (9.5), Schluessel weg — fuer
+**alle** Fahrer endet der Garmin-Connect-Import; dazu Anwaltskosten/Unterlassung (16.11, Schiedsort New York, New Yorker
+Recht 16.12).
+
+**Wie weit der Wortlaut reicht:**
+- 4.1(b): Daten aus der API nur „to format, display, and use such data in Licensee Applications" — Licensee Applications
+  sind nur Anwendungen, die wir entwickeln **und besitzen**. Ein fremder Knoten ist das nicht, auch mit unserem Code.
+- 5.2(o): Gegenstand ist „the API or any features or functionality of the API"; als Beispiel eine eigene Schnittstelle, die
+  End User Data an nicht genehmigte Dritte liefert. End User Data = was zum/vom Garmin-Connect-Konto uebertragen wird.
+  Eine enge Lesart (eigene Kennzahlen sind keine weitergereichte API-Funktion) waere vertretbar, aber Garmin hat am
+  09.12. fuer genau unsere Beschreibung (Stufe 1 und 2) „not approved under 5.2(o)" geantwortet, und die Definition
+  „Personal Data" nimmt abgeleitete Werte ausdruecklich mit.
+- Nicht erfasst: Felder, die gar nicht aus Garmin kommen (Anzeigename, Land, Bild, Ausruestung, Bildunterschrift, Likes).
+
+**Grenzen durch Gesetz:**
+- **DSGVO Art. 20 / eigener Export:** Laedt der Fahrer seine FIT-Datei selbst hoch, kam sie nicht ueber die API — der
+  Vertrag greift nicht (so schon E0: `fit-…` zaehlt nicht als Garmin Connect).
+- **Data Act (VO 2023/2854), Art. 4/5:** Der Fahrer kann von Garmin als Dateninhaber verlangen, Produktdaten der Uhr an
+  einen Dritten seiner Wahl zu geben. Fuer so erhaltene Daten gilt nicht die GCDP, sondern Art. 6 — und Art. 6(2)(c)
+  erlaubt die Weitergabe an weitere Dritte „on the basis of a contract with the user" (plus Geschaeftsgeheimnis-Schutz,
+  nie an Gatekeeper, nicht fuer ein Konkurrenzprodukt zur Uhr). Ein federationsweites Teilen mit Zustimmung des Fahrers
+  passt dazu. Praktisch bietet Garmin dafuer bisher keinen bekannten Weg an; ein Plattform-Anbieter klagt seit 11/2026 in
+  Kalifornien u. a. mit dieser Begruendung gegen Garmin (eigene Darstellung des Klaegers, offen).
+- **Data Act Art. 13 (unfaire Klauseln B2B):** einseitig gestellte Datenklauseln sind unverbindlich, wenn sie „grossly
+  deviate from good commercial practice". Die Vermutungsliste (Abs. 5 c) betrifft Daten, die die belastete Partei selbst
+  bereitstellt oder erzeugt — passt auf API-Daten von Garmin kaum. Ungeprueft: Uebergangsregeln, Durchsetzbarkeit gegen
+  New Yorker Recht/Schiedsklausel.
+
+**Ergebnis:** Fuer Daten aus der API kann Garmin die Weitergabe vertraglich verbieten und hat es getan; ein Bruch kostet den
+Import fuer alle. Nicht verbieten kann Garmin: Daten aus unserer Uhren-App (CIQ, Lesart 1, eigene Frage), Dateien, die der
+Fahrer selbst hochlaedt, Felder ohne Garmin-Herkunft, und (rechtlich) Daten, die ueber den Data-Act-Weg kommen.
