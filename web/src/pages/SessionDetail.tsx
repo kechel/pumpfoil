@@ -753,7 +753,8 @@ export default function SessionDetail() {
   // Live-Werte beim Abspielen. `hr` = Puls am aktuellen Punkt, null wenn die Session keinen hat
   // (Wunsch eines Nutzers 18.08.: sehen, wie der Puls beim Pumpen steigt — die Seite ist voll,
   // deshalb ein drittes Badge statt eines eigenen Diagramms, Jans Entscheidung 19.08.).
-  const [readout, setReadout] = useState<{ v: number; d: number; hr: number | null; i: number } | null>(null);
+  // i = GPS-Punkt vor dem Abspielkopf, j = der danach, f = Anteil dazwischen (0..1) — fuer interpolierte Werte (Schnee-Last)
+  const [readout, setReadout] = useState<{ v: number; d: number; hr: number | null; i: number; j: number; f: number } | null>(null);
   const [showReadout, setShowReadout] = useState(true);   // Overlay rechts oben ein/aus
   const playheadRef = useRef(0);                      // aktuelle (Float-)Position in der Play-Timeline
   // Abspiel-Zeitachse (ms je Listeneintrag, Luecken gedeckelt) — vom Karten-Effekt gesetzt, vom Schieberegler gelesen.
@@ -1975,7 +1976,7 @@ export default function SessionDetail() {
       prefix[k] = prefix[k - 1] + d;
     }
     // Tempo (km/h, interpoliert) + zurückgelegte Strecke (m) an der Float-Kopfposition.
-    const readoutAt = (headF: number): { v: number; d: number; hr: number | null; i: number } => {
+    const readoutAt = (headF: number): { v: number; d: number; hr: number | null; i: number; j: number; f: number } => {
       const hi = Math.min(Math.floor(headF), lastIdx), frac = headF - Math.floor(headF);
       const va = speeds[playTimeline[hi]] ?? 0;
       const vb = speeds[playTimeline[Math.min(hi + 1, lastIdx)]] ?? va;
@@ -1985,7 +1986,8 @@ export default function SessionDetail() {
       // Puls NICHT interpolieren: er kommt als ganze Schläge pro Minute und springt ohnehin nur
       // sekundenweise — ein Zwischenwert wäre erfunden. Fehlt er, bleibt das Badge weg.
       const h = hr[playTimeline[hi]];
-      return { v, d, hr: h != null && h > 0 ? h : null, i: playTimeline[hi] ?? 0 };
+      const i = playTimeline[hi] ?? 0, j = playTimeline[Math.min(hi + 1, lastIdx)] ?? i;
+      return { v, d, hr: h != null && h > 0 ? h : null, i, j: j === i + 1 ? j : i, f: j === i + 1 ? Math.min(frac, 1) : 0 };
     };
 
     /**
@@ -2882,11 +2884,18 @@ export default function SessionDetail() {
                   gefaerbt. Quer-g allein zeigte Werte unter 1 g, die es ausser bei Spruengen nicht gibt (Jan). Last kommt
                   vom Server je Track-Punkt (0 ausserhalb der Laeufe → Badge weg); fehlt sie (aeltere Fassung), aus Quer-g. */}
               {istSchnee && carveData && (() => {
-                const i = readout.i;
-                const cv = carveData.carves.find((c) => c.i0 <= i && i <= c.i1);
-                const gRoh = carveData.g[i];
-                const lastRoh = carveData.last ? carveData.last[i]
-                  : gRoh != null && gRoh > 0 ? Math.sqrt(1 + gRoh * gRoh) : null;
+                // Wie das Tempo zwischen den GPS-Punkten interpolieren (12.12.2026, Jan: „g-Kraft hinkt hinterher" — vorher
+                // stand bis zu 1 s lang der Wert des zuletzt ueberfahrenen Punkts). Radius: naechster Punkt.
+                const { i, j, f } = readout;
+                const lastAn = (k: number): number | null => {
+                  const gk = carveData.g[k];
+                  const x = carveData.last ? carveData.last[k] : gk != null && gk > 0 ? Math.sqrt(1 + gk * gk) : null;
+                  return x != null && x > 0 ? x : null;
+                };
+                const la = lastAn(i), lb = j !== i ? lastAn(j) : la;
+                const lastRoh = la != null && lb != null ? la + (lb - la) * f : f < 0.5 ? la : lb;
+                const n = f < 0.5 ? i : j;
+                const cv = carveData.carves.find((c) => c.i0 <= n && n <= c.i1);
                 const last = lastRoh != null && lastRoh > 0 ? lastRoh : null;
                 const farbe = schwungLastFarbe(last);
                 return (<>
