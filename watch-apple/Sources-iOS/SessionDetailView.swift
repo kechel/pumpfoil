@@ -2423,6 +2423,9 @@ struct SessionDetailView: View {
             if let v = z.tempo_kmh { out.append(StatItem(Loc.t("sd.avgSpeedRide", lang), String(format: "%.1f km/h", v))) }
             if let v = z.tempo_max_kmh { out.append(StatItem(Loc.t("sd.maxSpeedRide", lang), String(format: "%.1f km/h", v))) }
             if let v = z.foil_anteil, !ohneFoil { out.append(StatItem(Loc.t("sd.foilShare", lang), "\(Int((v * 100).rounded())) %")) }
+            // Downwind (12.12.2026, wie im Web): schnellster Kilometer / schnellste 10 km der Session
+            if let b = z.schnellste?["1000"] { out.append(StatItem(Loc.t("rec.dwKm1", lang), mmssD(b.s) + String(format: " · %.1f km/h", b.kmh))) }
+            if let b = z.schnellste?["10000"] { out.append(StatItem(Loc.t("rec.dwKm10", lang), mmssD(b.s) + String(format: " · %.1f km/h", b.kmh))) }
             // Wave (19.10.2026, wie im Web): Wellen, laengste Welle, Rauspaddeln.
             if let w = z.wellen {
                 out.append(StatItem(Loc.t("sd.waves", lang), "\(w.anzahl)"))
@@ -3096,6 +3099,13 @@ private struct FahrtenKarte: View {
             sp.append(SortSpalte(label: "A→B km/h", wert: { fahrten[$0].ab_kmh }, zelle: { fahrten[$0].ab_kmh.map { String(format: "%.1f", $0) } ?? "–" }))
             if !ohneFoil {
                 sp.append(SortSpalte(label: "Foil %", wert: { fahrten[$0].foil_anteil }, zelle: { fahrten[$0].foil_anteil.map { "\(Int(($0 * 100).rounded())) %" } ?? "–" }))
+            }
+        }
+        // Downwind (12.12.2026): schnellster Kilometer / schnellste 10 km je Fahrt
+        if fahrten.contains(where: { $0.schnellste_1000 != nil }) {
+            sp.append(SortSpalte(label: "1 km", wert: { fahrten[$0].schnellste_1000?.s }, zelle: { fahrten[$0].schnellste_1000.map { fmtLaufDauer($0.s) } ?? "–" }))
+            if fahrten.contains(where: { $0.schnellste_10000 != nil }) {
+                sp.append(SortSpalte(label: "10 km", wert: { fahrten[$0].schnellste_10000?.s }, zelle: { fahrten[$0].schnellste_10000.map { fmtLaufDauer($0.s) } ?? "–" }))
             }
         }
         if !jeFahrt.isEmpty {

@@ -428,6 +428,9 @@ struct PeriodRecords: Codable {
     var wake_time: CommunityRecordEntry? = nil
     var dw_ab: CommunityRecordEntry? = nil
     var dw_ab_speed: CommunityRecordEntry? = nil
+    // Downwind (12.12.2026): schnellster Kilometer / schnellste 10 km (Wert = Schnitt km/h, Anzeige als Zeit)
+    var dw_km1: CommunityRecordEntry? = nil
+    var dw_km10: CommunityRecordEntry? = nil
     var waves: CommunityRecordEntry? = nil
     var wave_longest: CommunityRecordEntry? = nil
     // Surffoil (Welle, 28.11.2026, web 6e92ddd1): aus den erkannten Wellen.
@@ -1420,6 +1423,13 @@ struct Fahrt: Codable {
     // nur Downwind (19.10.2026): Luftlinie A->B, Tempo darauf, Anteil auf dem Foil
     let ab_m: Double?; let ab_kmh: Double?; let foil_anteil: Double?
     let t_start_ms: Int?
+    // nur Downwind (12.12.2026): schnellster Kilometer / schnellste 10 km der Fahrt
+    var schnellste_1000: DwBest? = nil
+    var schnellste_10000: DwBest? = nil
+}
+/// Downwind (12.12.2026, server/app/sportzahlen.py `_schnellste`): bestes Fenster ueber eine feste Strecke.
+struct DwBest: Codable {
+    let s: Double; let kmh: Double
 }
 /// nur Wave (19.10.2026): jeder Lauf ist eine Welle
 struct Wellen: Codable {
@@ -1444,6 +1454,7 @@ struct SportZahlen: Codable {
     let foil_anteil: Double?
     let fahrten: [Fahrt]?
     let wellen: Wellen?
+    var schnellste: [String: DwBest]? = nil   // Downwind (12.12.2026): "1000" / "10000"
 }
 
 // Session-weite Kennzahlen (metrics_json) — Basis für den Stats-Block in der Liste.

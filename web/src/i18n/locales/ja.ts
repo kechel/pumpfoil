@@ -388,6 +388,8 @@ const ja: Record<string, string> = {
   "rec.wakeTime": "ウェイク上最長時間",
   "rec.dwAb": "最長ダウンウインド A→B",
   "rec.dwAbSpeed": "最速ダウンウインド A→B",
+  "rec.dwKm1": "最速 1 km",
+  "rec.dwKm10": "最速 10 km",
   "rec.waves": "最多波数",
   "rec.waveLongest": "最長の波",
   "rec.waveFarthest": "最長距離の波",

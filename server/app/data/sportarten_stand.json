@@ -1852,6 +1852,33 @@
   ],
   "verlauf": [
     {
+      "datum": "2026-12-12",
+      "sport": [
+        "surf_downwind"
+      ],
+      "merkmal": "kennzahlen",
+      "was": "Downwind: eigene Tempo-Grenzen bis 60 km/h (vorher Pumpfoil-Werte, Laeufe ueber 32 km/h fielen weg, GPS-only ueber 30 km/h galt als angetrieben), Laeufe unter 100 m = gescheiterter Paddle-up (Baustein laufstart_002), schnellster Kilometer und schnellste 10 km je Fahrt/Session mit Rekorden (sportzahlen._schnellste). Rueckmeldung eines Downwind-Fahrers.",
+      "wo": [
+        "server",
+        "web",
+        "android",
+        "ios"
+      ]
+    },
+    {
+      "datum": "2026-12-12",
+      "sport": [
+        "ski_alpin",
+        "snowboard_alpin"
+      ],
+      "merkmal": "kennzahlen",
+      "was": "Last je Schwung = 0,5-s-Vektormittel der Beschleunigung statt 1-s-Betragsmittel (schwung_006); Abspielen interpoliert die Last zwischen GPS-Punkten.",
+      "wo": [
+        "server",
+        "web"
+      ]
+    },
+    {
       "datum": "2026-12-07",
       "sport": [
         "ski_alpin",

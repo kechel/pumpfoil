@@ -1361,6 +1361,9 @@ private fun DetailContent(s: SessionDetail, neighbors: Neighbors? = null, onOpen
                     z.tempoKmh?.let { add(StatItem(I18n.t("sd.avgSpeedRide"), "%.1f km/h".format(it))) }
                     z.tempoMaxKmh?.let { add(StatItem(I18n.t("sd.maxSpeedRide"), "%.1f km/h".format(it))) }
                     if (!ohneFoil) z.foilAnteil?.let { add(StatItem(I18n.t("sd.foilShare"), "${kotlin.math.round(it * 100).toInt()} %")) }
+                    // Downwind (12.12.2026, wie im Web): schnellster Kilometer / schnellste 10 km der Session
+                    z.schnellste?.get("1000")?.let { add(StatItem(I18n.t("rec.dwKm1"), mmssD(it.s) + " · %.1f km/h".format(it.kmh))) }
+                    z.schnellste?.get("10000")?.let { add(StatItem(I18n.t("rec.dwKm10"), mmssD(it.s) + " · %.1f km/h".format(it.kmh))) }
                     // Wave (19.10.2026, wie im Web): Wellen, laengste Welle, Rauspaddeln.
                     z.wellen?.let { w ->
                         add(StatItem(I18n.t("sd.waves"), "${w.anzahl}"))
@@ -2858,6 +2861,12 @@ private fun FahrtenKarte(fahrten: List<Fahrt>, jeFahrt: List<ManoeverFahrt> = em
             add(SortSpalte("A→B km", 60, { fahrten[it].abM }, { km(fahrten[it].abM) }))
             add(SortSpalte("A→B km/h", 66, { fahrten[it].abKmh }, { fahrten[it].abKmh?.let { v -> "%.1f".format(v) } ?: "–" }))
             if (!ohneFoil) add(SortSpalte("Foil %", 50, { fahrten[it].foilAnteil }, { fahrten[it].foilAnteil?.let { v -> "${kotlin.math.round(v * 100).toInt()} %" } ?: "–" }))
+        }
+        // Downwind (12.12.2026): schnellster Kilometer / schnellste 10 km je Fahrt
+        if (fahrten.any { it.schnellste1000 != null }) {
+            add(SortSpalte("1 km", 56, { fahrten[it].schnellste1000?.s }, { fahrten[it].schnellste1000?.let { v -> fmtLaufDauer(v.s) } ?: "–" }))
+            if (fahrten.any { it.schnellste10000 != null })
+                add(SortSpalte("10 km", 64, { fahrten[it].schnellste10000?.s }, { fahrten[it].schnellste10000?.let { v -> fmtLaufDauer(v.s) } ?: "–" }))
         }
         if (mitWind) {
             // Ohne Foil nur die Anzahl (es gibt kein „auf dem Foil durchgefahren")

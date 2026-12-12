@@ -388,6 +388,8 @@ const ru: Record<string, string> = {
   "rec.wakeTime": "Больше всего времени на волне",
   "rec.dwAb": "Самый длинный даунвинд A→B",
   "rec.dwAbSpeed": "Самый быстрый даунвинд A→B",
+  "rec.dwKm1": "Самый быстрый километр",
+  "rec.dwKm10": "Самые быстрые 10 км",
   "rec.waves": "Больше всего волн",
   "rec.waveLongest": "Самая длинная волна",
   "rec.waveFarthest": "Самая дальняя волна",

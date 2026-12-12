@@ -350,6 +350,8 @@ const hr: Record<string, string> = {
   "rec.wakeTime": "Najviše vremena na valu broda",
   "rec.dwAb": "Najdulji downwind A→B",
   "rec.dwAbSpeed": "Najbrži downwind A→B",
+  "rec.dwKm1": "Najbrži kilometar",
+  "rec.dwKm10": "Najbržih 10 km",
   "rec.waves": "Najviše valova",
   "rec.waveLongest": "Najdulji val",
   "rec.waveFarthest": "Najdulji val u udaljenosti",

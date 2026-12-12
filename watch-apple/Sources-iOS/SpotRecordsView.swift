@@ -38,7 +38,7 @@ let REK_SAETZE: [String: [String]] = [
     "paddel": ["ride_longest", "ride_farthest"],
     "fahrten": ["ride_longest", "ride_farthest"],   // Ski/Snowboard alpin (01.12.2026)
     "wake": ["wake_longest", "wake_time"],
-    "downwind": ["dw_ab", "dw_ab_speed"],
+    "downwind": ["dw_ab", "dw_ab_speed", "dw_km1", "dw_km10"],
 ]
 func sportRek(_ sport: String?) -> [String] {
     // Surffoil (Welle, 28.11.2026, web 6e92ddd1): dazu weiteste Welle, Hoechsttempo auf der Welle, Wellen am Stueck.
@@ -75,6 +75,9 @@ func sportRekordZeile(_ key: String, _ r: PeriodRecords, lang: String) -> RecRow
     case "wake_time": e = r.wake_time; label = "rec.wakeTime"; fmt = dauer
     case "dw_ab": e = r.dw_ab; label = "rec.dwAb"; fmt = km
     case "dw_ab_speed": e = r.dw_ab_speed; label = "rec.dwAbSpeed"; fmt = kmh
+    // Downwind (12.12.2026): Wert = Schnitt km/h, gezeigt Zeit + Schnitt
+    case "dw_km1": e = r.dw_km1; label = "rec.dwKm1"; fmt = { fmtLaufDauer(1000 / ($0 / 3.6)) + String(format: " · %.1f km/h", $0) }
+    case "dw_km10": e = r.dw_km10; label = "rec.dwKm10"; fmt = { fmtLaufDauer(10000 / ($0 / 3.6)) + String(format: " · %.1f km/h", $0) }
     case "waves": e = r.waves; label = "rec.waves"; fmt = anz
     case "wave_longest": e = r.wave_longest; label = "rec.waveLongest"; fmt = dauer
     case "wave_farthest": e = r.wave_farthest; label = "rec.waveFarthest"; fmt = { "\(Int($0.rounded())) m" }
@@ -161,7 +164,7 @@ struct SportRekordeZeilenView: View {
         p.upwind_m = m["upwind_m"]; p.jibes_foil = m["jibes_foil"]; p.ride_longest = m["ride_longest"]
         p.ride_farthest = m["ride_farthest"]; p.paddle_success = m["paddle_success"]; p.paddle_quote = m["paddle_quote"]
         p.paddle_foil_longest = m["paddle_foil_longest"]; p.wake_longest = m["wake_longest"]; p.wake_time = m["wake_time"]
-        p.dw_ab = m["dw_ab"]; p.dw_ab_speed = m["dw_ab_speed"]; p.waves = m["waves"]; p.wave_longest = m["wave_longest"]
+        p.dw_ab = m["dw_ab"]; p.dw_ab_speed = m["dw_ab_speed"]; p.dw_km1 = m["dw_km1"]; p.dw_km10 = m["dw_km10"]; p.waves = m["waves"]; p.wave_longest = m["wave_longest"]
         p.wave_farthest = m["wave_farthest"]; p.wave_top_speed = m["wave_top_speed"]; p.waves_in_row = m["waves_in_row"]
         p.sprint_100m = m["sprint_100m"]; p.sprint_60s = m["sprint_60s"]
         return p

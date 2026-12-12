@@ -394,6 +394,8 @@ const cs: Record<string, string> = {
   "rec.wakeTime": "Nejvíc času na vlně",
   "rec.dwAb": "Nejdelší downwind A→B",
   "rec.dwAbSpeed": "Nejrychlejší downwind A→B",
+  "rec.dwKm1": "Nejrychlejší kilometr",
+  "rec.dwKm10": "Nejrychlejších 10 km",
   "rec.waves": "Nejvíc vln",
   "rec.waveLongest": "Nejdelší vlna",
   "rec.waveFarthest": "Nejdelší vlna vzdáleností",

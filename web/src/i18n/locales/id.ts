@@ -388,6 +388,8 @@ const id: Record<string, string> = {
   "rec.wakeTime": "Waktu terbanyak di gelombang",
   "rec.dwAb": "Downwind A→B terjauh",
   "rec.dwAbSpeed": "Downwind A→B tercepat",
+  "rec.dwKm1": "Km tercepat",
+  "rec.dwKm10": "10 km tercepat",
   "rec.waves": "Gelombang terbanyak",
   "rec.waveLongest": "Gelombang terpanjang",
   "rec.waveFarthest": "Ombak terjauh",

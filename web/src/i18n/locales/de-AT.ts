@@ -339,6 +339,8 @@ const deAT: Record<string, string> = {
   "rec.wakeTime": "Meiste Zeit auf der Welle",
   "rec.dwAb": "Längster Downwind A→B",
   "rec.dwAbSpeed": "Schnellster Downwind A→B",
+  "rec.dwKm1": "Schnellster Kilometer",
+  "rec.dwKm10": "Schnellste 10 km",
   "rec.waves": "Meiste Wellen",
   "rec.waveLongest": "Längste Welle",
   "rec.waveFarthest": "Weiteste Welle",

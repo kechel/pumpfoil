@@ -388,6 +388,8 @@ const zh: Record<string, string> = {
   "rec.wakeTime": "乘浪时间最多",
   "rec.dwAb": "最长顺风 A→B",
   "rec.dwAbSpeed": "最快顺风 A→B",
+  "rec.dwKm1": "最快 1 公里",
+  "rec.dwKm10": "最快 10 公里",
   "rec.waves": "最多浪数",
   "rec.waveLongest": "最长的浪",
   "rec.waveFarthest": "最远的浪",

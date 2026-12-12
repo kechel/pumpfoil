@@ -409,6 +409,8 @@ const nb: Record<string, string> = {
   "rec.wakeTime": "Mest tid på bølgen",
   "rec.dwAb": "Lengste downwind A→B",
   "rec.dwAbSpeed": "Raskeste downwind A→B",
+  "rec.dwKm1": "Raskeste kilometer",
+  "rec.dwKm10": "Raskeste 10 km",
   "rec.waves": "Flest bølger",
   "rec.waveLongest": "Lengste bølge",
   "rec.waveFarthest": "Lengste bølge i distanse",

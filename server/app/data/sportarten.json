@@ -418,6 +418,11 @@
     "rumpf"
    ],
    "uhr": "Downwind",
+   "grenzen": {
+    "band_kmh": 50.0,
+    "lauf_max_kmh": 60.0
+   },
+   "autofahrt_kmh": 65.0,
    "profil": {
     "karte": "ganz"
    },

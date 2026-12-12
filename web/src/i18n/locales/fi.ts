@@ -380,6 +380,8 @@ const fi: Record<string, string> = {
   "rec.wakeTime": "Eniten aikaa aallolla",
   "rec.dwAb": "Pisin downwind A→B",
   "rec.dwAbSpeed": "Nopein downwind A→B",
+  "rec.dwKm1": "Nopein kilometri",
+  "rec.dwKm10": "Nopeimmat 10 km",
   "rec.waves": "Eniten aaltoja",
   "rec.waveLongest": "Pisin aalto",
   "rec.waveFarthest": "Pisin aalto matkana",

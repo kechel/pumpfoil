@@ -2530,6 +2530,9 @@ export default function SessionDetail() {
         {/* SUP (Nutzer-Wunsch 08.12.2026): Hoechsttempo der ganzen Fahrt neben dem On-Foil-Hoechsttempo der Laeufe. */}
         {a?.sport_zahlen?.tempo_max_kmh != null && <Stat label={t("sd.maxSpeedRide")} value={a.sport_zahlen.tempo_max_kmh.toFixed(1)} sub="km/h" />}
         {a?.sport_zahlen?.foil_anteil != null && !ohneFoil && <Stat label={t("sd.foilShare")} value={String(Math.round(a.sport_zahlen.foil_anteil * 100))} sub="%" />}
+        {/* Downwind (12.12.2026, Rueckmeldung eines Downwind-Fahrers): schnellster Kilometer / schnellste 10 km der Session */}
+        {a?.sport_zahlen?.schnellste?.["1000"] && <Stat label={t("rec.dwKm1")} value={fmtMMSS(a.sport_zahlen.schnellste["1000"].s)} sub={`${a.sport_zahlen.schnellste["1000"].kmh.toFixed(1)} km/h`} />}
+        {a?.sport_zahlen?.schnellste?.["10000"] && <Stat label={t("rec.dwKm10")} value={fmtMMSS(a.sport_zahlen.schnellste["10000"].s)} sub={`${a.sport_zahlen.schnellste["10000"].kmh.toFixed(1)} km/h`} />}
         {/* Ski/Snowboard alpin (02.12.2026): Schwuenge aus dem GPS (server/app/analysis/schwung.py) */}
         {profil?.gruppe === "schnee" && m?.schwuenge && (() => { const w = m.schwuenge!; return <>
           <Stat label={t("sd.swTurns")} value={String(w.n)} sub={`← ${w.l} · ${w.r} →`} />
@@ -3487,6 +3490,13 @@ export default function SessionDetail() {
               { key: "ab", rechts: true, label: "A→B", wert: (f: typeof fahrten[number]) => f.ab_m, zelle: (f: typeof fahrten[number]) => (f.ab_m != null ? `${(f.ab_m / 1000).toFixed(1)} km` : "–") },
               { key: "abv", rechts: true, label: "A→B km/h", wert: (f: typeof fahrten[number]) => f.ab_kmh, zelle: (f: typeof fahrten[number]) => (f.ab_kmh != null ? f.ab_kmh.toFixed(1) : "–") },
               ...(ohneFoil ? [] : [{ key: "anteil", rechts: true, label: <><FoilIcon className="inline h-4 w-4" aria-label={t("sd.foilShare")} /> %</>, wert: (f: typeof fahrten[number]) => f.foil_anteil, zelle: (f: typeof fahrten[number]) => (f.foil_anteil != null ? `${Math.round(f.foil_anteil * 100)} %` : "–") }]),
+            ] : []),
+            // Downwind (12.12.2026): schnellster Kilometer / schnellste 10 km je Fahrt (Zeit, Schnitt im Tooltip)
+            ...(fahrten.some((f) => f.schnellste_1000) ? [
+              { key: "km1", rechts: true, label: "1 km", wert: (f: F) => f.schnellste_1000?.s ?? null, zelle: (f: F) => (f.schnellste_1000 ? <span title={`${f.schnellste_1000.kmh.toFixed(1)} km/h`}>{fmtMMSS(f.schnellste_1000.s)}</span> : "–") },
+              ...(fahrten.some((f) => f.schnellste_10000) ? [
+                { key: "km10", rechts: true, label: "10 km", wert: (f: F) => f.schnellste_10000?.s ?? null, zelle: (f: F) => (f.schnellste_10000 ? <span title={`${f.schnellste_10000.kmh.toFixed(1)} km/h`}>{fmtMMSS(f.schnellste_10000.s)}</span> : "–") },
+              ] : []),
             ] : []),
             ...(mitWind ? [
               { key: "wenden", rechts: true, label: t("sd.tacks"), wert: (f: F) => (ohneFoil ? mf(f)?.wende : mf(f)?.wende_durch), zelle: (f: F) => { const m = mf(f); return m ? (ohneFoil ? m.wende : quote(m.wende_durch, m.wende)) : "–"; } },

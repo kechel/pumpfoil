@@ -26,7 +26,8 @@ Welle (19.10.2026, Stand-Buch wellen / welle_paddeln / downwind_strecke / downwi
 - **Wave**: jeder Lauf ist eine Welle -> Zahl der Wellen, laengste Welle (Zeit + Strecke), Zeit auf
   der Welle gegen die uebrige Fahrzeit in Bewegung (= Rauspaddeln/Zurueck).
 - **Downwind**: Fahrten wie bei Wind, je Fahrt zusaetzlich die Luftlinie von A nach B, das Tempo
-  darauf und der Anteil der Strecke auf dem Foil (wie gut die Wellen verbunden wurden).
+  darauf und der Anteil der Strecke auf dem Foil (wie gut die Wellen verbunden wurden); seit 12.12.2026 auch schnellster
+  Kilometer und schnellste 10 km je Fahrt und der Session (`_schnellste`).
 """
 from __future__ import annotations
 
@@ -70,6 +71,63 @@ def _vmax_kmh(speeds: list, zeiten_ms: list[float] | None, sport: str | None) ->
         if m <= grenze and (best is None or m > best):
             best = m
     return None if best is None else round(best * 3.6, 1)
+
+
+# Schnellster Kilometer / schnellste 10 km je Downwind-Fahrt (12.12.2026, Jans OK; Rueckmeldung eines Downwind-Fahrers:
+# „Downwinders love to know their fastest km and fastest 10 km"). Ueber die ganze FAHRT (Laeufe mit Pausen <= 5 min),
+# nicht je Lauf: beim Downwind verbindet man Welle um Welle, ein kurzes Abwassern mit neuem Paddle-up gehoert zur Zeit
+# dazu (wie die Stoppuhr eines Downwind-Laufs). Strecke je Schritt wie die Sprints (analysis/sprint.py, VERSION 7): halb
+# Uhr-Tempo x Zeit, halb Positionsschritt — Positionen allein werden durch Rauschen zu lang. Ueber eine Luecke (Uhr unter
+# Wasser) zaehlt nur der Positionsschritt, die Zeit laeuft weiter. Kein Schritt und kein Fenster schneller als die
+# Lauf-Spitze der Sportart (GPS-Sprung, Motor).
+SCHNELLSTE_M = (1000, 10000)
+
+
+def _schnellste(coords: list, speeds: list, zeiten_ms: list[float] | None, i0: int, i1: int,
+                vmax_mps: float) -> dict[int, dict]:
+    """-> {Strecke m: {"s": Sekunden, "kmh": Schnitt, "i0", "i1"}} fuer die Strecken aus SCHNELLSTE_M in [i0, i1]."""
+    n = min(len(coords), i1 + 1)
+    if n - i0 < 3:
+        return {}
+    t = [(zeiten_ms[i] / 1000.0 if zeiten_ms is not None else float(i)) for i in range(i0, n)]
+    cum = [0.0]
+    for k in range(1, len(t)):
+        i = i0 + k
+        dt = t[k] - t[k - 1]
+        if dt <= 0:
+            cum.append(cum[-1])
+            continue
+        pos = _luftlinie(coords[i - 1], coords[i])
+        va = speeds[i - 1] if i - 1 < len(speeds) else None
+        vb = speeds[i] if i < len(speeds) else None
+        if dt <= LUECKE_S and va is not None and vb is not None:
+            d = 0.5 * pos + 0.5 * (va + vb) / 2.0 * dt
+        else:
+            d = pos
+        cum.append(cum[-1] + (d if d <= vmax_mps * dt else 0.0))
+    out: dict[int, dict] = {}
+    for ziel in SCHNELLSTE_M:
+        if cum[-1] < ziel:
+            continue
+        best = None
+        k = 0
+        for j in range(len(t)):
+            if k < j:
+                k = j
+            while k < len(t) and cum[k] - cum[j] < ziel:
+                k += 1
+            if k >= len(t):
+                break
+            # Ende zwischen k-1 und k interpolieren
+            seg = cum[k] - cum[k - 1]
+            f = (ziel - (cum[k - 1] - cum[j])) / seg if seg > 0 else 1.0
+            dauer = (t[k - 1] + f * (t[k] - t[k - 1])) - t[j]
+            if dauer > 0 and (best is None or dauer < best[0]):
+                best = (dauer, j, k)
+        if best is not None and ziel / best[0] <= vmax_mps:
+            out[ziel] = {"s": round(best[0], 1), "kmh": round(ziel / best[0] * 3.6, 1),
+                         "i0": i0 + best[1], "i1": i0 + best[2]}
+    return out
 
 
 def berechnen(gruppe: str, segments: list[dict] | None, track: dict | None,
@@ -155,6 +213,18 @@ def berechnen(gruppe: str, segments: list[dict] | None, track: dict | None,
                 d["ab_m"] = round(ab)
                 d["ab_kmh"] = round(ab / d["dauer_s"] * 3.6, 1) if d["dauer_s"] > 0 else None
                 d["foil_anteil"] = round(min(1.0, d["foil_m"] / strecke), 3) if strecke > 0 else None
+                from .analysis.gps import grenzen_fuer
+                for ziel, w in _schnellste(coords, speeds, zeiten_ms, i0, i1, grenzen_fuer(sport)[1] / 3.6).items():
+                    d[f"schnellste_{ziel}"] = w
+        if sport == "surf_downwind":
+            best = {}
+            for d in liste:
+                for ziel in SCHNELLSTE_M:
+                    w = d.get(f"schnellste_{ziel}")
+                    if w and (ziel not in best or w["s"] < best[ziel]["s"]):
+                        best[ziel] = w
+            if best:
+                out["schnellste"] = {str(z): w for z, w in best.items()}
         out["fahrten"] = liste
         out["fahrt_pause_s"] = int(FAHRT_PAUSE_S)
     return out or None

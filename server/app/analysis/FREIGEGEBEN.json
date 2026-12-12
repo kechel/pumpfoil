@@ -64,7 +64,7 @@
   "data/sportarten.json:snowkite": "384d10b312b32981",
   "data/sportarten.json:sup": "684674c3c0bcdab0",
   "data/sportarten.json:sup_paddle": "523305cbc27f8cd0",
-  "data/sportarten.json:surf_downwind": "52285e8866c60256",
+  "data/sportarten.json:surf_downwind": "d723bff864d2b363",
   "data/sportarten.json:surf_wave": "0d0627a37cd03bdc",
   "data/sportarten.json:towed": "8efb06389297f615",
   "data/sportarten.json:wakethief": "74d8aeb4bf9faee8",
@@ -82,6 +82,7 @@
   "analysis/bausteine/detect_v2_002.py": "2d5f397de4d0b464",
   "analysis/bausteine/detect_v2_003.py": "b8fe09154ce28090",
   "analysis/bausteine/detect_v2_004.py": "a156c5c36ea745d4",
+  "analysis/bausteine/laufstart_002.py": "613a8ba5fe26371f",
   "analysis/bausteine/pumpgleit_002.py": "edc065c3fd42747d",
   "analysis/bausteine/schwung_002.py": "8b89f48fb6c57b5f",
   "analysis/bausteine/schwung_003.py": "e731747156096109",
@@ -262,6 +263,17 @@
    ],
    "rueckwirkend_alle": [],
    "grund": null
+  },
+  {
+   "am": "2026-12-12T08:44:43Z",
+   "neu": [
+    "analysis/bausteine/laufstart_002.py"
+   ],
+   "rueckwirkend_alle": [
+    "data/sportarten.json:surf_downwind"
+   ],
+   "grund": "Downwind (Foil): eigene Tempo-Grenzen bis 60 km/h statt der Pumpfoil-Werte (Laeufe ueber 32 km/h wurden verworfen), Autofahrt erst ab 65 km/h; Laeufe unter 100 m zaehlen nur als Paddle-up-Versuch",
+   "grund_en": "Downwind (foil): own speed limits up to 60 km/h instead of the pump-foil values (runs above 32 km/h were discarded), car detection from 65 km/h; runs under 100 m only count as a paddle-up attempt"
   }
  ]
 }

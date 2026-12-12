@@ -352,6 +352,8 @@ const en: Record<string, string> = {
   "rec.wakeTime": "Most time on the wake",
   "rec.dwAb": "Longest downwind A→B",
   "rec.dwAbSpeed": "Fastest downwind A→B",
+  "rec.dwKm1": "Fastest km",
+  "rec.dwKm10": "Fastest 10 km",
   "rec.waves": "Most waves",
   "rec.waveLongest": "Longest wave",
   "rec.waveFarthest": "Farthest wave",

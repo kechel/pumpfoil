@@ -339,6 +339,8 @@ const fr: Record<string, string> = {
   "rec.wakeTime": "Le plus de temps sur la vague",
   "rec.dwAb": "Plus long downwind A→B",
   "rec.dwAbSpeed": "Downwind A→B le plus rapide",
+  "rec.dwKm1": "Km le plus rapide",
+  "rec.dwKm10": "10 km les plus rapides",
   "rec.waves": "Le plus de vagues",
   "rec.waveLongest": "Plus longue vague",
   "rec.waveFarthest": "Vague la plus longue en distance",

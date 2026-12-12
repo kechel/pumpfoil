@@ -338,7 +338,11 @@ export interface Analysis {
   sport_zahlen?: null | {
     fahrzeit_s?: number; tempo_kmh?: number; tempo_max_kmh?: number; foil_anteil?: number; fahrt_pause_s?: number;
     fahrten?: { laeufe: number; lauf_von: number; lauf_bis: number; t_start_ms: number; dauer_s: number; strecke_m: number; foil_m: number; foil_s: number;
-      ab_m?: number; ab_kmh?: number | null; foil_anteil?: number | null }[];   // ab_*: nur Downwind
+      ab_m?: number; ab_kmh?: number | null; foil_anteil?: number | null;   // ab_*: nur Downwind
+      /** Downwind (12.12.2026): schnellster Kilometer / schnellste 10 km der Fahrt — Zeit s, Schnitt km/h, Spur-Indizes. */
+      schnellste_1000?: DwBest; schnellste_10000?: DwBest }[];
+    /** Downwind: Bestwerte der Session ueber alle Fahrten, Schluessel "1000" / "10000". */
+    schnellste?: Record<string, DwBest>;
     wellen?: { anzahl: number; laengste_s: number; laengste_m: number; reiten_s: number; paddeln_s: number | null;   // nur Wave
       // Surffoil (Welle, 28.11.2026, server/app/welle_ozean.py): Wellen innerhalb der Laeufe, nur mit quelle="wellen"
       quelle?: "wellen"; laeufe_mit_welle?: number; verbunden_max?: number; vmax_kmh?: number; wellentempo_kmh?: number;
@@ -613,7 +617,7 @@ export interface RecordSet {
   jibe_quote?: StatRecord; tack_quote?: StatRecord; vmg_best?: StatRecord; upwind_m?: StatRecord;
   jibes_foil?: StatRecord; ride_longest?: StatRecord; ride_farthest?: StatRecord;
   paddle_success?: StatRecord; paddle_quote?: StatRecord; paddle_foil_longest?: StatRecord;
-  wake_longest?: StatRecord; wake_time?: StatRecord; dw_ab?: StatRecord; dw_ab_speed?: StatRecord;
+  wake_longest?: StatRecord; wake_time?: StatRecord; dw_ab?: StatRecord; dw_ab_speed?: StatRecord; dw_km1?: StatRecord; dw_km10?: StatRecord;
   waves?: StatRecord; wave_longest?: StatRecord; wave_farthest?: StatRecord; wave_top_speed?: StatRecord; waves_in_row?: StatRecord;
   sprint_100m?: StatRecord; sprint_60s?: StatRecord;   // nur Pumpfoil/Foil Scoot (17.11.2026)
   carve_last_max?: StatRecord; turns_ride_max?: StatRecord;   // nur Ski/Snowboard alpin (02.12.2026)
@@ -2955,3 +2959,6 @@ export interface AppDevice {
 /** Home › Homespot › „Meine Spots" (03.11.2026): je eigenem Spot ein paar Zahlen, zuletzt besuchte zuerst. */
 export interface MeinSpot { spot_id: number; name: string | null; water: string | null; sessions: number; first: string | null;
   last: string | null; time_s: number; distance_m: number; runs: number; pumps: number; sports: string[]; foil_sessions: number }
+
+/** Downwind (12.12.2026, server/app/sportzahlen.py `_schnellste`): bestes Fenster ueber eine feste Strecke. */
+export type DwBest = { s: number; kmh: number; i0: number; i1: number };

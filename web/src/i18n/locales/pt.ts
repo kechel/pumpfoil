@@ -388,6 +388,8 @@ const pt: Record<string, string> = {
   "rec.wakeTime": "Mais tempo na onda",
   "rec.dwAb": "Downwind A→B mais longo",
   "rec.dwAbSpeed": "Downwind A→B mais rápido",
+  "rec.dwKm1": "Km mais rápido",
+  "rec.dwKm10": "10 km mais rápidos",
   "rec.waves": "Mais ondas",
   "rec.waveLongest": "Onda mais longa",
   "rec.waveFarthest": "Onda mais longa em distância",

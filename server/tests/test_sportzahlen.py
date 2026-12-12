@@ -93,3 +93,26 @@ def test_sup_hoechsttempo_ganze_fahrt_ohne_ausreisser():
     sp[300:305] = [3.0] * 5              # echte schnelle Strecke
     z = berechnen("pump", [], spur, 600.0, 0.0, "sup_paddle")
     assert z["tempo_max_kmh"] == 10.8
+
+
+def test_downwind_schnellster_km_und_10km():
+    """Downwind (12.12.2026): schnellster Kilometer / schnellste 10 km je Fahrt und Session; ein schneller Abschnitt in der
+    Mitte bestimmt den Kilometer, die 10 km zaehlen die ganze Fahrt mit Abwassern dazwischen."""
+    from app.sportzahlen import berechnen
+    v = [6.0] * 3000
+    for i in range(1000, 1100):
+        v[i] = 10.0                                   # 100 s schnell = 1000 m in 100 s
+    lat, c = 47.0, []
+    for x in v:
+        c.append([9.0, lat])
+        lat += x / 111320.0
+    spur = {"geometry": {"coordinates": c}, "properties": {"speeds_mps": v}}
+    segs = [{"t_start_ms": 0, "duration_s": 1500, "distance_m": 9400, "i_start": 0, "i_end": 1500},
+            {"t_start_ms": 1_560_000, "duration_s": 1400, "distance_m": 8400, "i_start": 1560, "i_end": 2999}]
+    z = berechnen("welle", segs, spur, 18000.0, 2900.0, "surf_downwind")
+    f = z["fahrten"][0]
+    assert abs(f["schnellste_1000"]["s"] - 100.0) < 1.5 and f["schnellste_1000"]["kmh"] >= 35.5
+    assert f["schnellste_10000"]["s"] > 1000 and 21.6 < f["schnellste_10000"]["kmh"] < 23.5
+    assert z["schnellste"]["1000"]["s"] == f["schnellste_1000"]["s"]
+    # andere Sportarten: keine Bestwerte
+    assert "schnellste" not in (berechnen("welle", segs, spur, 18000.0, 2900.0, "surf_wave") or {})

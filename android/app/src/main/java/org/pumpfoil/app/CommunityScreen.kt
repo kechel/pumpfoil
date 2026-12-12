@@ -690,7 +690,7 @@ private val REK_SAETZE: Map<String, List<String>> = mapOf(
     "paddel" to listOf("ride_longest", "ride_farthest"),
     "fahrten" to listOf("ride_longest", "ride_farthest"),   // Ski/Snowboard alpin (01.12.2026)
     "wake" to listOf("wake_longest", "wake_time"),
-    "downwind" to listOf("dw_ab", "dw_ab_speed"),
+    "downwind" to listOf("dw_ab", "dw_ab_speed", "dw_km1", "dw_km10"),
 )
 private fun sportRek(sport: String?): List<String> {
     val basis = when (sport) {
@@ -720,6 +720,9 @@ private fun sportRecItems(r: PeriodRecords?, sport: String?): List<RecItem> {
         "paddle_foil_longest" to Triple("rec.paddleFoilLongest", dur, r.paddleFoilLongest),
         "wake_longest" to Triple("rec.wakeLongest", dur, r.wakeLongest), "wake_time" to Triple("rec.wakeTime", dur, r.wakeTime),
         "dw_ab" to Triple("rec.dwAb", km, r.dwAb), "dw_ab_speed" to Triple("rec.dwAbSpeed", kmh, r.dwAbSpeed),
+        // Downwind (12.12.2026): Wert = Schnitt km/h, gezeigt Zeit + Schnitt
+        "dw_km1" to Triple("rec.dwKm1", { v: Double -> fmtLaufDauer(1000.0 / (v / 3.6)) + " · %.1f km/h".format(v) }, r.dwKm1),
+        "dw_km10" to Triple("rec.dwKm10", { v: Double -> fmtLaufDauer(10000.0 / (v / 3.6)) + " · %.1f km/h".format(v) }, r.dwKm10),
         "waves" to Triple("rec.waves", n, r.waves), "wave_longest" to Triple("rec.waveLongest", dur, r.waveLongest),
         "wave_farthest" to Triple("rec.waveFarthest", { v: Double -> "${v.roundToInt()} m" }, r.waveFarthest),
         "wave_top_speed" to Triple("rec.waveTopSpeed", kmh, r.waveTopSpeed), "waves_in_row" to Triple("rec.wavesInRow", n, r.wavesInRow),
@@ -751,7 +754,7 @@ fun SportRekordeZeilen(zeilen: List<SportRekordeZeile>, titel: String, onOpen: (
                     val pr = PeriodRecords(jibeQuote = m["jibe_quote"], tackQuote = m["tack_quote"], vmgBest = m["vmg_best"],
                         upwindM = m["upwind_m"], jibesFoil = m["jibes_foil"], rideLongest = m["ride_longest"], rideFarthest = m["ride_farthest"],
                         paddleSuccess = m["paddle_success"], paddleQuote = m["paddle_quote"], paddleFoilLongest = m["paddle_foil_longest"],
-                        wakeLongest = m["wake_longest"], wakeTime = m["wake_time"], dwAb = m["dw_ab"], dwAbSpeed = m["dw_ab_speed"],
+                        wakeLongest = m["wake_longest"], wakeTime = m["wake_time"], dwAb = m["dw_ab"], dwAbSpeed = m["dw_ab_speed"], dwKm1 = m["dw_km1"], dwKm10 = m["dw_km10"],
                         waves = m["waves"], waveLongest = m["wave_longest"], waveFarthest = m["wave_farthest"],
                         waveTopSpeed = m["wave_top_speed"], wavesInRow = m["waves_in_row"],
                         sprint100m = m["sprint_100m"], sprint60s = m["sprint_60s"])

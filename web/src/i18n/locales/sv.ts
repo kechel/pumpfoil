@@ -350,6 +350,8 @@ const sv: Record<string, string> = {
   "rec.wakeTime": "Mest tid på svallet",
   "rec.dwAb": "Längsta downwind A→B",
   "rec.dwAbSpeed": "Snabbaste downwind A→B",
+  "rec.dwKm1": "Snabbaste km",
+  "rec.dwKm10": "Snabbaste 10 km",
   "rec.waves": "Flest vågor",
   "rec.waveLongest": "Längsta våg",
   "rec.waveFarthest": "Längsta våg i distans",

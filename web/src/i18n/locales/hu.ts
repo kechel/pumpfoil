@@ -350,6 +350,8 @@ const hu: Record<string, string> = {
   "rec.wakeTime": "Legtöbb idő a hullámon (wake)",
   "rec.dwAb": "Leghosszabb downwind A→B",
   "rec.dwAbSpeed": "Leggyorsabb downwind A→B",
+  "rec.dwKm1": "Leggyorsabb km",
+  "rec.dwKm10": "Leggyorsabb 10 km",
   "rec.waves": "Legtöbb hullám",
   "rec.waveLongest": "Leghosszabb hullám",
   "rec.waveFarthest": "Leghosszabb hullám távolságban",

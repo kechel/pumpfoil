@@ -340,6 +340,8 @@ const gsw: Record<string, string> = {
   "rec.wakeTime": "Am meischte Ziit uf dr Wälle",
   "rec.dwAb": "Längschte Downwind A→B",
   "rec.dwAbSpeed": "Schnällschte Downwind A→B",
+  "rec.dwKm1": "Schnällschte Kilometer",
+  "rec.dwKm10": "Schnällschti 10 km",
   "rec.waves": "Am meischte Wälle",
   "rec.waveLongest": "Längschti Wälle",
   "rec.waveFarthest": "Wiitischti Wälle",

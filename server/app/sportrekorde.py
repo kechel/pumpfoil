@@ -87,10 +87,19 @@ WELLE = (
     Metrik("waves_in_row", "welle_ozean", lambda e: (e.get("verbunden_max") or None) and
            (float(e["verbunden_max"]), float(e.get("anzahl") or 0))),
 )
+def _schnellste(e: dict, ziel: str) -> tuple[float, float] | None:
+    w = (e.get("schnellste") or {}).get(ziel)
+    return (float(w["kmh"]), 0.0) if w and w.get("kmh") else None
+
+
 DOWNWIND = (
     Metrik("dw_ab", "downwind", lambda e: _max(e.get("fahrten"), "ab_m")),
     Metrik("dw_ab_speed", "downwind", lambda e: _max([f for f in e.get("fahrten") or []
                                                       if (f.get("ab_m") or 0) >= MIN_DOWNWIND_M], "ab_kmh")),
+    # Schnellster Kilometer / schnellste 10 km einer Fahrt (12.12.2026, Rueckmeldung eines Downwind-Fahrers), als
+    # Schnitt in km/h (hoeher = besser); die Anzeige rechnet daraus die Zeit.
+    Metrik("dw_km1", "downwind", lambda e: _schnellste(e, "1000")),
+    Metrik("dw_km10", "downwind", lambda e: _schnellste(e, "10000")),
 )
 # Welche Sportart welchen Satz hat, steht seit 25.10.2026 in der EINEN Liste (data/sportarten.json, Feld `rekorde`).
 # Wind ohne Foil (Kitesurfen, Windsurfen, Snowkite … — 25.10.2026): ohne die Quoten und Zahlen „on foil durchgefahren".

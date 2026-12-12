@@ -84,3 +84,19 @@ def test_beschreibungen_vorhanden():
     quelle = (Path(R.__file__).parents[1] / "__init__.py").read_text()
     for name in set(re.findall(r'modul\("([a-z_0-9.]+)"\)', quelle)) - {"kern"}:
         assert name in MODULE_001, f"MODULE_001 ohne Beschreibung fuer {name}"
+
+
+def test_downwind_laufstart_002_kurze_laeufe_sind_versuche(monkeypatch):
+    """Downwind (12.12.2026): Laeufe unter 100 m fallen aus den Laeufen (bleiben als Fehlstart in den Metriken)."""
+    from app.analysis.bausteine import laufstart_002 as L2
+    monkeypatch.setattr(L2, "_verlaengern_001", lambda res, s: res)
+    res = {"segments": [{"distance_m": 80.0, "duration_s": 12.0, "t_start_ms": 0},
+                        {"distance_m": 4000.0, "duration_s": 600.0, "t_start_ms": 60_000},
+                        {"distance_m": 99.9, "duration_s": 15.0, "t_start_ms": 900_000}],
+           "foiling_time_s": 627.0, "foiling_distance_m": 4179.9, "metrics": {"num_segments": 3}}
+    out = L2.verlaengern(res, None)
+    assert [g["distance_m"] for g in out["segments"]] == [4000.0]
+    assert out["foiling_time_s"] == 600.0 and out["foiling_distance_m"] == 4000.0
+    assert out["metrics"]["num_segments"] == 1 and len(out["metrics"]["fehlstarts_kurz"]) == 2
+    assert R.datei_fuer("surf_downwind", "laufstart", None) == "laufstart_002"
+    assert R.datei_fuer("pumpfoil", "laufstart", None) is None

@@ -320,7 +320,14 @@ data class Fahrt(val laeufe: Int = 0, @SerialName("dauer_s") val dauerS: Double 
                  // nur Downwind (19.10.2026): Luftlinie A->B, Tempo darauf, Anteil auf dem Foil
                  @SerialName("ab_m") val abM: Double? = null, @SerialName("ab_kmh") val abKmh: Double? = null,
                  @SerialName("foil_anteil") val foilAnteil: Double? = null,
-                 @SerialName("t_start_ms") val tStartMs: Long = 0)
+                 @SerialName("t_start_ms") val tStartMs: Long = 0,
+                 // nur Downwind (12.12.2026): schnellster Kilometer / schnellste 10 km der Fahrt
+                 @SerialName("schnellste_1000") val schnellste1000: DwBest? = null,
+                 @SerialName("schnellste_10000") val schnellste10000: DwBest? = null)
+
+/** Downwind (12.12.2026, server/app/sportzahlen.py `_schnellste`): bestes Fenster ueber eine feste Strecke. */
+@Serializable
+data class DwBest(val s: Double = 0.0, val kmh: Double = 0.0)
 
 // nur Wave (19.10.2026): jeder Lauf ist eine Welle
 @Serializable
@@ -347,6 +354,7 @@ data class SportZahlen(
     @SerialName("foil_anteil") val foilAnteil: Double? = null,
     val fahrten: List<Fahrt>? = null,
     val wellen: Wellen? = null,
+    val schnellste: Map<String, DwBest>? = null,   // Downwind (12.12.2026): "1000" / "10000"
 )
 
 /** analysis.sprints (11.11.2026): `fenster` in Session-ms wie t_start_session_ms der Segmente. `lauf` zaehlt die normalen
@@ -962,6 +970,9 @@ data class PeriodRecords(
     @SerialName("wake_time") val wakeTime: CommunityRecordEntry? = null,
     @SerialName("dw_ab") val dwAb: CommunityRecordEntry? = null,
     @SerialName("dw_ab_speed") val dwAbSpeed: CommunityRecordEntry? = null,
+    // Downwind (12.12.2026): schnellster Kilometer / schnellste 10 km (Wert = Schnitt km/h, Anzeige als Zeit)
+    @SerialName("dw_km1") val dwKm1: CommunityRecordEntry? = null,
+    @SerialName("dw_km10") val dwKm10: CommunityRecordEntry? = null,
     @SerialName("waves") val waves: CommunityRecordEntry? = null,
     @SerialName("wave_longest") val waveLongest: CommunityRecordEntry? = null,
     // Surffoil (Welle, 28.11.2026): aus den erkannten Wellen (server/app/welle_ozean.py)

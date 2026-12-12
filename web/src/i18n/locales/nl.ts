@@ -394,6 +394,8 @@ const nl: Record<string, string> = {
   "rec.wakeTime": "Meeste tijd op de golf",
   "rec.dwAb": "Langste downwind A→B",
   "rec.dwAbSpeed": "Snelste downwind A→B",
+  "rec.dwKm1": "Snelste kilometer",
+  "rec.dwKm10": "Snelste 10 km",
   "rec.waves": "Meeste golven",
   "rec.waveLongest": "Langste golf",
   "rec.waveFarthest": "Verste golf",

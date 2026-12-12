@@ -171,6 +171,9 @@ export const REC_ITEMS: { key: keyof RecordSet; labelKey: string; fmt: (v: numbe
   { key: "wake_time", labelKey: "rec.wakeTime", fmt: (v) => fmtLaufDauer(v) },
   { key: "dw_ab", labelKey: "rec.dwAb", fmt: (v) => `${(v / 1000).toFixed(1)} km` },
   { key: "dw_ab_speed", labelKey: "rec.dwAbSpeed", fmt: (v) => `${v.toFixed(1)} km/h` },
+  // Schnellster Kilometer / schnellste 10 km (12.12.2026): der Server liefert den Schnitt (km/h), gezeigt wird die Zeit
+  { key: "dw_km1", labelKey: "rec.dwKm1", fmt: (v) => `${fmtLaufDauer(1000 / (v / 3.6))} · ${v.toFixed(1)} km/h` },
+  { key: "dw_km10", labelKey: "rec.dwKm10", fmt: (v) => `${fmtLaufDauer(10000 / (v / 3.6))} · ${v.toFixed(1)} km/h` },
   { key: "waves", labelKey: "rec.waves", fmt: (v) => `${Math.round(v)}` },
   { key: "wave_longest", labelKey: "rec.waveLongest", fmt: (v) => fmtLaufDauer(v) },
   // Surffoil (Welle, 28.11.2026): aus den erkannten Wellen (server/app/welle_ozean.py)
@@ -223,7 +226,7 @@ export const SPORT_REC: Record<string, string[]> = {
   ski_alpin: ["ride_longest", "ride_farthest", "carve_last_max", "turns_ride_max"],
   snowboard_alpin: ["ride_longest", "ride_farthest", "carve_last_max", "turns_ride_max"],
   wakethief: ["wake_longest", "wake_time"],
-  surf_downwind: ["dw_ab", "dw_ab_speed"],
+  surf_downwind: ["dw_ab", "dw_ab_speed", "dw_km1", "dw_km10"],
   surf_wave: ["waves", "wave_longest", "wave_farthest", "wave_top_speed", "waves_in_row"],
 };
 // Fliegende Sprints bei JEDER Sportart (Jan 02.12.2026), nicht bei „all" — wie der Server (community.SPRINT_METRIKEN).
