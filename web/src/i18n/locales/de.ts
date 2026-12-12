@@ -3816,6 +3816,7 @@ const de: Record<string, string> = {
   "media.el.glide": "Gleiten",
   "media.el.sprint": "Fliegende Sprints",
   "media.el.carve": "Carves",
+  "media.el.load": "G-Kraft",
   "media.el.logo": "pumpfoil.org",
   "media.el.fahrer": "Fahrer-Kästen",
   "media.mit.title": "Weitere Fahrer",
@@ -4170,6 +4171,7 @@ const de: Record<string, string> = {
   "media.l.distance": "Strecke",
   "media.l.time": "Zeit",
   "media.l.carves": "Carves",
+  "media.l.load": "G-Kraft",
   // Lesende Kopie (docs/ERSATZ-SERVER.md)
   "kopie.leiste": "{host} ist gerade nicht erreichbar. Du siehst eine Kopie (Stand vor {min} Min.). Aufnahmen werden weiter hochgeladen; Liken, Kommentieren und Einstellungen gehen wieder, sobald {host} zurück ist.",
   "kopie.nurLesen": "Gerade nur lesend — das geht wieder, sobald {host} zurück ist.",

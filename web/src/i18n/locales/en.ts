@@ -3791,6 +3791,7 @@ const en: Record<string, string> = {
   "media.el.glide": "Glide",
   "media.el.sprint": "Flying sprints",
   "media.el.carve": "Carves",
+  "media.el.load": "G-force",
   "media.el.logo": "pumpfoil.org",
   "media.el.fahrer": "Rider boxes",
   "media.mit.title": "More riders",
@@ -4145,6 +4146,7 @@ const en: Record<string, string> = {
   "media.l.distance": "Distance",
   "media.l.time": "Time",
   "media.l.carves": "Carves",
+  "media.l.load": "G-force",
   // Lesende Kopie (docs/ERSATZ-SERVER.md)
   "kopie.leiste": "{host} is unreachable right now. You're seeing a copy (as of {min} min ago). Recordings keep uploading; liking, commenting and settings work again as soon as {host} is back.",
   "kopie.nurLesen": "Read-only right now — this works again as soon as {host} is back.",

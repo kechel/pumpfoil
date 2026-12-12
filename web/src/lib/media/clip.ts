@@ -14,6 +14,7 @@ export interface ClipPunkt {
   v: number;          // km/h
   hr: number | null;
   ph: number | null;  // Pumpfrequenz Hz
+  g: number | null;   // Last in g inkl. Schwerkraft (wie die Abspiel-Anzeige der Session; null = keine Angabe)
   d: number;          // Strecke ab Clip-Beginn, Meter (nur innerhalb der Laeufe gezaehlt)
   span: number;       // Index des Abschnitts (Lauf) — zwischen Abschnitten wird keine Linie gezogen
 }
@@ -39,6 +40,7 @@ export interface Clip {
   phLo: number; phHi: number;     // Pumpfrequenz-Bereich (Hz) fuer die Farbe „Pumps"
   gMax: number;                   // groesste Kurvenlage der Carves (Farbskala wie in der Karte)
   hatPuls: boolean; hatPumps: boolean;
+  hatLast: boolean;               // Last (g) je Punkt vorhanden — Element „G-Kraft“ (Jan 12.12.2026)
   bbox: [number, number, number, number]; // minX, minY, maxX, maxY (Meter)
   lat0: number; lon0: number;     // Mittelpunkt der Projektion — fuer mehrere Fahrer auf einer Karte (mehrfach.ts)
 }
@@ -94,6 +96,13 @@ export function baueClip(session: any, trackZeiten: number[] | null, carves: Car
   const phArr: (number | null)[] = props.pump_hz ?? [];
   const segs: any[] = session.analysis.segments ?? [];
   const zeit = zeitFunktion(session, trackZeiten);
+  // Last je Punkt wie die Abspiel-Anzeige in SessionDetail: Ski/Snowboard liefert `last` (Beschleunigung, sonst GPS;
+  // 0 ausserhalb der Laeufe), sonst aus der Kurvenlage sqrt(1 + g_quer²) — Schwerkraft immer eingerechnet.
+  const lastAn = (i: number): number | null => {
+    if (carves?.last) { const x = carves.last[i]; return x != null && x > 0 ? x : null; }
+    const gk = carves?.g?.[i];
+    return gk != null && isFinite(gk) && gk >= 0 ? Math.sqrt(1 + gk * gk) : null;
+  };
 
   const gewaehlt: any[] = lauf === "alle" ? segs : (segs[lauf] ? [segs[lauf]] : []);
   const bereiche: [number, number][] = gewaehlt.length
@@ -119,7 +128,7 @@ export function baueClip(session: any, trackZeiten: number[] | null, carves: Car
       const p: ClipPunkt = {
         t: zeit(i), x, y, v: sp != null && isFinite(sp) ? sp * 3.6 : 0,
         hr: hrArr[i] != null && (hrArr[i] as number) > 0 ? hrArr[i] : null,
-        ph: phArr[i] ?? null, d, span: si,
+        ph: phArr[i] ?? null, g: lastAn(i), d, span: si,
       };
       pts.push(p);
       vorher = p;
@@ -212,7 +221,7 @@ export function baueClip(session: any, trackZeiten: number[] | null, carves: Car
     phLo: isFinite(phLo) ? phLo : 0.8, phHi: isFinite(phHi) ? phHi : 2, gMax: Math.max(gMax, 0.6),
     vLo: isFinite(vLo) ? Math.floor(vLo) : 0, vHi: isFinite(vHi) ? Math.ceil(vHi) : 30,
     hrLo: isFinite(hrLo) ? hrLo : 100, hrHi: isFinite(hrHi) ? hrHi : 170,
-    hatPuls: isFinite(hrLo), hatPumps: pumps.length > 0,
+    hatPuls: isFinite(hrLo), hatPumps: pumps.length > 0, hatLast: pts.some((p) => p.g != null),
     bbox: [minX, minY, maxX, maxY], lat0, lon0,
   };
 }

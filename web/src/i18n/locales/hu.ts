@@ -3706,6 +3706,7 @@ const hu: Record<string, string> = {
   "media.el.glide": "Siklás",
   "media.el.sprint": "Repülő sprintek",
   "media.el.carve": "Carve-ok",
+  "media.el.load": "G-erő",
   "media.el.logo": "pumpfoil.org",
   "media.el.fahrer": "Foilosdobozok",
   "media.mit.title": "További foilosok",
@@ -3977,6 +3978,7 @@ const hu: Record<string, string> = {
   "media.l.distance": "Táv",
   "media.l.time": "Idő",
   "media.l.carves": "Carve-ok",
+  "media.l.load": "G-erő",
   // Lesende Kopie (docs/ERSATZ-SERVER.md)
   "kopie.leiste": "A(z) {host} most nem érhető el. Egy másolatot látsz ({min} perccel ezelőtti állapot). A felvételek feltöltése folytatódik; a kedvelés, a hozzászólás és a beállítások újra működnek, amint a(z) {host} visszatér.",
   "kopie.nurLesen": "Most csak olvasható — újra működik, amint a(z) {host} visszatér.",

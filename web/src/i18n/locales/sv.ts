@@ -3706,6 +3706,7 @@ const sv: Record<string, string> = {
   "media.el.glide": "Glid",
   "media.el.sprint": "Flygande sprinter",
   "media.el.carve": "Carves",
+  "media.el.load": "G-kraft",
   "media.el.logo": "pumpfoil.org",
   "media.el.fahrer": "Åkarrutor",
   "media.mit.title": "Fler åkare",
@@ -3977,6 +3978,7 @@ const sv: Record<string, string> = {
   "media.l.distance": "Sträcka",
   "media.l.time": "Tid",
   "media.l.carves": "Carves",
+  "media.l.load": "G-kraft",
   // Lesende Kopie (docs/ERSATZ-SERVER.md)
   "kopie.leiste": "{host} går inte att nå just nu. Du ser en kopia (läget för {min} min sedan). Inspelningar laddas fortfarande upp; gilla, kommentera och inställningar fungerar igen så snart {host} är tillbaka.",
   "kopie.nurLesen": "Endast läsning just nu — det fungerar igen så snart {host} är tillbaka.",

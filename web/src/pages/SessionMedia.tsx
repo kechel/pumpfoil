@@ -399,7 +399,7 @@ export default function SessionMedia() {
 
   const tx: Texte = useMemo(() => ({
     speed: t("media.l.speed"), pumps: t("stat.pumps"), pumprate: t("media.l.pumprate"), hr: t("media.l.hr"),
-    distance: t("media.l.distance"), time: t("media.l.time"), carves: t("media.l.carves"),
+    distance: t("media.l.distance"), time: t("media.l.time"), carves: t("media.l.carves"), load: t("media.l.load"),
     kmh: "km/h", bpm: "bpm",
     pumpRate: (hz: number) => fmtPumpRate(hz, unit, t),
   }), [t, unit]);
@@ -692,7 +692,7 @@ export default function SessionMedia() {
   const segs: any[] = session.analysis?.segments ?? [];
   const sprintKz = Array.from(new Set((clip?.sprints ?? []).map((s) => s.kz))).sort();
   const elSichtbar = (k: ElKey) =>
-    !((k === "pumps" || k === "pumprate") && clip && !clip.hatPumps) && !(k === "hr" && clip && !clip.hatPuls)
+    !((k === "pumps" || k === "pumprate") && clip && !clip.hatPumps) && !(k === "hr" && clip && !clip.hatPuls) && !(k === "load" && clip && !clip.hatLast)
     && !(k === "sprint" && !sprintKz.length) && !(k === "carve" && !(clip?.carves.length)) && !(k === "fahrer" && !mehr?.mit.length) && !(k === "event" && !evOverlay);
   const hochkant = h > w;
   const hauptName: string = session.owner_name ?? t("media.mit.me");

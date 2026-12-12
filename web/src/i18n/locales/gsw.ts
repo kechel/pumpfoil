@@ -3472,6 +3472,7 @@ const gsw: Record<string, string> = {
   "media.el.glide": "Gleite",
   "media.el.sprint": "Flügendi Sprints",
   "media.el.carve": "Carves",
+  "media.el.load": "G-Chraft",
   "media.el.logo": "pumpfoil.org",
   "media.el.fahrer": "Fahrer-Chäschtli",
   "media.mit.title": "Wiiteri Fahrer",
@@ -3826,6 +3827,7 @@ const gsw: Record<string, string> = {
   "media.l.distance": "Strecki",
   "media.l.time": "Zyt",
   "media.l.carves": "Carves",
+  "media.l.load": "G-Chraft",
   // Lesende Kopie (docs/ERSATZ-SERVER.md)
   "kopie.leiste": "{host} isch grad nöd erreichbar. Du gsehsch e Kopie (Stand vor {min} Min.). Ufnahme wärded wiiter uffeglade; Like, Kommentiere und Iistellige gönd wieder, sobald {host} zrugg isch.",
   "kopie.nurLesen": "Grad nume läse — das gaht wieder, sobald {host} zrugg isch.",

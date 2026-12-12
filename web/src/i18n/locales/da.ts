@@ -3706,6 +3706,7 @@ const da: Record<string, string> = {
   "media.el.glide": "Glid",
   "media.el.sprint": "Flyvende sprints",
   "media.el.carve": "Carves",
+  "media.el.load": "G-kraft",
   "media.el.logo": "pumpfoil.org",
   "media.el.fahrer": "Rytterbokse",
   "media.mit.title": "Flere ryttere",
@@ -3977,6 +3978,7 @@ const da: Record<string, string> = {
   "media.l.distance": "Distance",
   "media.l.time": "Tid",
   "media.l.carves": "Carves",
+  "media.l.load": "G-kraft",
   // Lesende Kopie (docs/ERSATZ-SERVER.md)
   "kopie.leiste": "{host} kan ikke nås lige nu. Du ser en kopi (status fra for {min} min siden). Optagelser bliver stadig uploadet; likes, kommentarer og indstillinger virker igen, så snart {host} er tilbage.",
   "kopie.nurLesen": "Kun læsning lige nu — det virker igen, så snart {host} er tilbage.",

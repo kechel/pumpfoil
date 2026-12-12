@@ -3706,6 +3706,7 @@ const hr: Record<string, string> = {
   "media.el.glide": "Klizanje",
   "media.el.sprint": "Leteći sprintovi",
   "media.el.carve": "Zavoji",
+  "media.el.load": "G-sila",
   "media.el.logo": "pumpfoil.org",
   "media.el.fahrer": "Okviri vozača",
   "media.mit.title": "Više vozača",
@@ -3977,6 +3978,7 @@ const hr: Record<string, string> = {
   "media.l.distance": "Udaljenost",
   "media.l.time": "Vrijeme",
   "media.l.carves": "Zavoji",
+  "media.l.load": "G-sila",
   // Lesende Kopie (docs/ERSATZ-SERVER.md)
   "kopie.leiste": "{host} trenutno nije dostupan. Gledaš kopiju (stanje od prije {min} min). Snimke se i dalje učitavaju; lajkanje, komentiranje i postavke ponovno će raditi čim se {host} vrati.",
   "kopie.nurLesen": "Trenutno samo za čitanje — to će ponovno raditi čim se {host} vrati.",

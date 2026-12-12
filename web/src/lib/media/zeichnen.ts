@@ -15,8 +15,8 @@ export const ANKER: Anker[] = ["tl", "tc", "tr", "ml", "mc", "mr", "bl", "bc", "
 // Kein Datenfeld „Gleiten" (Jan 24.11.2026: weg) — Gleitphasen zeigt die Ebene auf der Spur.
 // „fahrer" = Kaesten je Fahrer, nur wenn weitere Fahrer dabei sind (mehrfach.ts, 25.11.2026).
 // „event" = Kopf mit Event-Titel und Kategorie, nur im Event-Video (EventOverlay, 26.11.2026).
-export type ElKey = "track" | "speed" | "pumps" | "pumprate" | "hr" | "distance" | "time" | "sprint" | "carve" | "fahrer" | "event" | "logo";
-export const EL_KEYS: ElKey[] = ["track", "speed", "pumps", "pumprate", "hr", "distance", "time", "sprint", "carve", "fahrer", "event", "logo"];
+export type ElKey = "track" | "speed" | "pumps" | "pumprate" | "hr" | "load" | "distance" | "time" | "sprint" | "carve" | "fahrer" | "event" | "logo";
+export const EL_KEYS: ElKey[] = ["track", "speed", "pumps", "pumprate", "hr", "load", "distance", "time", "sprint", "carve", "fahrer", "event", "logo"];
 
 /** Event-Video (Jan 26.11.2026): die ersten Plaetze einer Event-Kategorie fahren gegeneinander. Anders als im normalen
  *  Mehrfahrer-Video stehen hier Namen und Event-Platz IM Bild — die Bestenliste ist ohnehin veroeffentlicht, und das
@@ -72,6 +72,7 @@ export const CFG_DEFAULT: MediaCfg = {
     pumps: { an: true, pos: "bl", gr: 1 },
     pumprate: { an: false, pos: "bl", gr: 1 },
     hr: { an: false, pos: "br", gr: 1 },
+    load: { an: false, pos: "bl", gr: 1 },
     distance: { an: true, pos: "br", gr: 1 },
     time: { an: true, pos: "br", gr: 1 },
     sprint: { an: true, pos: "tl", gr: 1 },
@@ -94,6 +95,7 @@ export const CFG_EVENT: MediaCfg = {
     pumps: { an: false, pos: "bl", gr: 1 },
     pumprate: { an: false, pos: "bl", gr: 1 },
     hr: { an: false, pos: "br", gr: 1 },
+    load: { an: false, pos: "bl", gr: 1 },
     distance: { an: false, pos: "br", gr: 1 },
     time: { an: true, pos: "bl", gr: 1 },
     sprint: { an: false, pos: "tl", gr: 1 },
@@ -123,7 +125,7 @@ export function videoDauer(clip: Clip, cfg: MediaCfg, ev: EventOverlay | null = 
 
 export interface Texte {
   speed: string; pumps: string; pumprate: string; hr: string; distance: string; time: string;
-  carves: string; kmh: string; bpm: string;
+  carves: string; kmh: string; bpm: string; load: string;
   pumpRate: (hz: number) => string;       // formatiert nach der Kadenz-Einheit des Nutzers
 }
 
@@ -170,6 +172,7 @@ export interface Zustand {
   clipMs: number;        // vergangene Clip-Zeit (ms, Tempo 1)
   i: number; f: number;  // Punktindex + Anteil zum naechsten
   v: number; hr: number | null; ph: number | null; d: number;
+  g: number | null;      // Last in g, zwischen den Punkten interpoliert wie das Tempo
   nPumps: number; seitPump: number;
 }
 
@@ -191,6 +194,7 @@ export function zustandTs(clip: Clip, ts: number, clipMs = 0): Zustand {
   return {
     ts, clipMs, i: lo, f,
     v: p.v + (q.v - p.v) * f, hr: p.hr, ph: p.ph, d: p.d + (q.d - p.d) * f,
+    g: p.g != null && q.g != null ? p.g + (q.g - p.g) * f : f < 0.5 ? p.g : q.g,
     nPumps, seitPump,
   };
 }
@@ -837,7 +841,7 @@ export function zeichne(ctx: CanvasRenderingContext2D, clip: Clip, cfg: MediaCfg
     jeAnker.set(pos, l);
   };
   for (const k of [
-    "track", "event", "fahrer", "sprint", "carve", "speed", "pumps", "pumprate", "hr", "distance", "time", "logo",
+    "track", "event", "fahrer", "sprint", "carve", "speed", "pumps", "pumprate", "hr", "load", "distance", "time", "logo",
   ] as ElKey[]) {
     const e = cfg.el[k];
     if (!e.an) continue;
@@ -861,6 +865,7 @@ export function zeichne(ctx: CanvasRenderingContext2D, clip: Clip, cfg: MediaCfg
           dazu(k, statBlock(ctx, cfg, u, lz > 0 ? roh.slice(0, lz) : roh, lz > 0 ? roh.slice(lz + 1) : "", tx.pumprate));
         }
         break;
+      case "load": if (clip.hatLast) dazu(k, statBlock(ctx, cfg, u, z.g != null ? z.g.toFixed(2) : "–", "g", tx.load)); break;
       case "hr": if (clip.hatPuls) dazu(k, statBlock(ctx, cfg, u, z.hr != null ? String(Math.round(z.hr)) : "–", tx.bpm, tx.hr)); break;
       case "distance": {
         const s = fmtStrecke(z.d); const [w, e2] = s.split(" ");
