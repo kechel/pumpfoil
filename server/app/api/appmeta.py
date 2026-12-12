@@ -274,7 +274,9 @@ _APP_META: dict[str, dict[str, str]] = {
         # Ein Nutzer mit 1.1.14 bekam dadurch einen Update-Hinweis, den Play nicht einloesen konnte
         # ("update button just opens google play and does not offer nor start update"). Deshalb: erst
         # eintragen, wenn Freigabe DA und Roll-out bei 100 % — "eingereicht" genuegt nie.
-        "latest": "1.1.49",   # LIVE 2026-11-26: Play-Mail „Your update to Pumpfoil, created on Nov 19, 2026 at 10:00 AM GMT,
+        "latest": "1.1.53",   # LIVE 2026-12-12: Play-Mail „Your update to Pumpfoil, created on Dec 8, 2026 at 11:09 AM GMT,
+        # is live in the store" (Jans Meldung), Code 68. Performance-Reiter, Wellen, Ski/Snowboard, Ausruestung, 4 Sprachen, runde Wear-Uhren.
+        # ALT: "latest": "1.1.49",   # LIVE 2026-11-26: Play-Mail „Your update to Pumpfoil, created on Nov 19, 2026 at 10:00 AM GMT,
         # is live in the store" (Jans Meldung), 7 Tage Pruefung. GPS-Kunst, Mein Team einzeilig, „angetreten fuer",
         # Sprint-Lauf vom Podest, GPS-Luecke am Lauf-Ende, Gleiten-Karte, Bruecke fuer Pumpfoil GT.
         # ALT: "latest": "1.1.48",   # LIVE 2026-11-15 09:53, VOLLER Roll-out: Einreichung 62 enthielt „Vollstaendigen Roll-out starten"
@@ -499,7 +501,8 @@ _APP_META: dict[str, dict[str, str]] = {
         # 05.08. 15:06 GMT). Eingereicht war 1.2.20/1030 zusammen mit Phone 1.1.20/34.
         # Der gebaute Nachzug 1.2.21/1031 (Token-Heilung bei Config-401) ist NOCH NICHT
         # eingereicht — hier also nicht eintragen. Vorher: 1.2.18/1028, live seit 04.08.
-        "latest": "1.2.49",   # LIVE 2026-11-26, dieselbe Play-Mail wie android (1.1.49). Uhr: GPS-Luecke am Lauf-Ende.
+        "latest": "1.2.53",   # LIVE 2026-12-12, dieselbe Play-Mail wie android (1.1.53), Code 1064. Uhr: runde Uhren (Aktionsseite, Seitenpunkte, Menue).
+        # ALT: "latest": "1.2.49",   # LIVE 2026-11-26, dieselbe Play-Mail wie android (1.1.49). Uhr: GPS-Luecke am Lauf-Ende.
         # ALT: "latest": "1.2.48",   # LIVE 2026-11-15, voller Roll-out mit android 1.1.48 (s. dort). Uhr: V-max wie der Server.
         # ALT: "latest": "1.2.46",   # LIVE 2026-11-05, dieselbe Play-Mail wie android (1.1.46). Uhr: Hinweis, wenn das
         # GPS-Signal verloren ist (aus 1.2.45, die vor der Freigabe ersetzt wurde).
@@ -1015,35 +1018,7 @@ IN_REVIEW: list[dict] = [
      "items": [
          "New: HUAWEI WATCH GT, Fit and D record pump foiling sessions and upload them through the Pumpfoil app for Android.",
      ]},
-    {"name": "Android phone + Wear OS", "version": "1.1.53 / 1.2.53",
-     # Codes 68 / 1064, am 08.12.2026 eingereicht (Jans Meldung, Play: Vorabpruefungen laufen), Bau aus 8d36f6110. Traegt die
-     # Punkte der am 08.12. abgelehnten 1.1.52 / 1.2.52 weiter; Wear-Fix runde Uhren afd35d577.
-     "eingereicht": "2026-12-08",
-     "items": [
-         "Performance tab: flying 100 m, flying minute, longest run and total time on foil per day, with a Top 20 column and points per day.",
-         "Performance tab: the 2027 season score starts on 1 January, and today is shown as preliminary while riders are still uploading.",
-         "History: new curve for the average run time, so you can see whether your runs get longer over time.",
-         "See how much of your foiling time you spend at each speed, in Home › Stats › Speed and for each session in the session details.",
-         "Sort your own sessions by date, longest run, distance or time on the foil, or top speed with the filter button in Sessions › Mine.",
-         "Garmin watches have a new setting to choose whether the motion data also goes into Garmin's own activity file.",
-         "The watch quality table shows the longest complete session with motion data per watch and can be sorted by every value.",
-         "The feedback form asks you to fill in the missing foil or stabilizer details before sending.",
-         "The MCP connection settings moved to Settings › Account, and referee review requests have their own notification switch.",
-         "Pumpfoil now also speaks Croatian, Danish, Swedish and Hungarian, and dictation works in every app language.",
-         "Reporting a session is simpler: next to “Doesn’t look like pumpfoil” there is now one “Report” button for harmful, offensive or manipulated sessions, and “looks fake” is gone.",
-         "Spot pages have a “Directions” button that opens the spot in OpenStreetMap, Google Maps or Apple Maps.",
-         "Surf foil (wave) sessions show the waves inside each run, with wave speed, waves in a row, time on the wave, pumping back out, turns, and new records.",
-         "The session map has a “Wave / pumping” coloring and marks bottom turns and cutbacks on the track.",
-         "Waves, turns and tacks/jibes on the session map can each be switched on or off, and the pumps switch only appears when pumps were detected.",
-         "Your own equipment list for wings, kites, sails, paddles and more: pick the parts per session, or add them to new sessions of a sport automatically.",
-         "New tab “Fuse & tail” under Equipment for your fuselages and carbon tails.",
-         "Team pages: members, events, invite links (with QR codes) and settings are managed right in the team's tabs.",
-         "Surf foil sessions without a recognisable wave direction now say so, with a tip for the owner.",
-         "New sports Ski (alpine) and Snowboard (alpine) for tracking your days on the slopes.",
-         "Fixed: saving your default equipment per sport in the app no longer drops equipment you picked on the web.",
-         "Speed distribution: compare with all riders on any foil (search, star your favourites for the menu), filter by sport, and compare on the session page too.",
-         "On round Wear OS watches, the foil and sport menu now fits the screen: entries shrink towards the edge.",
-     ]},
+    # Android 1.1.53 / Wear 1.2.53 (68 / 1064) am 08.12. eingereicht, am 12.12. LIVE (Play-Mail; s. _APP_META["android"]/["wear"]); Punkte im Changelog mit android 1.1.53.
     {"name": "Android phone (AppGallery)", "version": "1.1.53",
      # Huawei AppGallery, erste Einreichung der Handy-App (Jans Meldung 08.12.2026: „New version - Reviewing"), APK 1.1.53 (68)
      # hochgeladen 2026-12-08 09:01:02, gebaut aus e2f93b46a (Upload-Schluessel, ohne Huawei-App-Signing). Bei der Freigabe
