@@ -216,3 +216,29 @@ def test_schwung_005_rand_halt_anschlag():
     mit = V5.lauf(gps, a_ms, b_ms, (lt, lg, an))
     assert "acc_max" not in mit[0] and all(s.get("acc_max") == 1.5 for s in mit[1:])
     assert all(s.get("acc_max") == 1.5 for s in V5.lauf(gps, a_ms, b_ms, (lt, lg)))
+
+
+def test_schwung_006_vektormittel_halbe_sekunde(monkeypatch):
+    """Fassung 006 (12.12.2026): Last = Betrag des 0,5-s-Vektormittels / Median-Betrag. Rattern (Rauschen um 1 g) hebt
+    den Betrag je Probe, das Vektormittel nicht; ein 0,6-s-Scheitel mit 2 g bleibt fast ganz erhalten (005: 1-s-Mittel)."""
+    import types as _t
+    from app.analysis import timebase as TB
+    from app.analysis.bausteine import schwung_005 as V5, schwung_006 as V6
+    hz, n = 50.0, 3000
+    rng = np.random.default_rng(1)
+    a = np.zeros((n, 3))
+    a[:, 2] = 1.0
+    a += rng.normal(0, 0.4, (n, 3))          # Rattern
+    a[1500:1530, 2] = 2.0                    # 0,6 s Scheitel mit 2 g
+    tb = _t.SimpleNamespace(accel=a, t_accel_ms=np.arange(n) * 1000.0 / hz)
+    monkeypatch.setattr(TB, "build_timebase_for_session", lambda s: tb)
+    sess = _t.SimpleNamespace(trim_start_ms=0)
+    t6, l6, an6 = V6.lastreihe(sess)
+    t5, l5, _ = V5.lastreihe(sess)
+    ruhig6 = float(np.median(l6[(t6 < 25000)]))
+    ruhig5 = float(np.median(l5[(t5 < 25000)]))
+    assert ruhig6 < ruhig5                   # Rattern zaehlt im Vektormittel weniger
+    spitze6 = float(l6.max()) * float(np.median(np.linalg.norm(a, axis=1)))   # zurueck in Rohwert-g
+    spitze5 = float(l5.max()) * float(np.median(np.linalg.norm(a, axis=1)))
+    assert spitze6 > 1.6 and spitze6 > spitze5
+    assert not an6.any() and len(t6) == len(l6) == len(an6)

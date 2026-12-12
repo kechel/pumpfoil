@@ -181,7 +181,7 @@ def test_schwung_004_hoehe_aus_gelaende(kachel, monkeypatch):
     from app import storage
     from app.analysis.bausteine import schwung_004 as S4
     from app.analysis.rechenwege import datei_fuer
-    assert datei_fuer("snowboard_alpin", "schwung", None) in ("schwung_004", "schwung_005")   # 005 seit 10.12.2026
+    assert datei_fuer("snowboard_alpin", "schwung", None) in ("schwung_004", "schwung_005", "schwung_006")   # 005 seit 10.12., 006 seit 12.12.2026
     assert datei_fuer("ski_alpin", "detect_v2", None) == "detect_v2_004"
     # nach NORDEN fahren = kleinere Zeile = tiefer in der Testebene (100 m je Zeile) -> bergab
     gps = [[t * 1000, 47.1 + t * 0.002, 13.5, 8.0] for t in range(60)]

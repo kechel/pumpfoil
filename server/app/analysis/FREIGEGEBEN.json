@@ -86,7 +86,8 @@
   "analysis/bausteine/schwung_002.py": "8b89f48fb6c57b5f",
   "analysis/bausteine/schwung_003.py": "e731747156096109",
   "analysis/bausteine/schwung_004.py": "671f4460a7adaaff",
-  "analysis/bausteine/schwung_005.py": "8d7723e6745aa084"
+  "analysis/bausteine/schwung_005.py": "8d7723e6745aa084",
+  "analysis/bausteine/schwung_006.py": "10470356d6b6fe97"
  },
  "protokoll": [
   {
@@ -250,6 +251,14 @@
    "am": "2026-12-10T16:12:10Z",
    "neu": [
     "analysis/bausteine/schwung_005.py"
+   ],
+   "rueckwirkend_alle": [],
+   "grund": null
+  },
+  {
+   "am": "2026-12-12T08:25:16Z",
+   "neu": [
+    "analysis/bausteine/schwung_006.py"
    ],
    "rueckwirkend_alle": [],
    "grund": null
