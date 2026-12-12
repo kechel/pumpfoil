@@ -1,0 +1,37 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+/* Reveal-Overlays fuers Short 1080x480, Stil wie streifen.html. Ohne Namen (allgemein je Runde verwendbar).
+   ?art=titel|p3|p2|p1&woche=1&weiss=1, sonst transparent */
+@font-face{font-family:M;src:local("Montserrat Black");font-weight:900}
+@font-face{font-family:M;src:local("Montserrat ExtraBold");font-weight:800}
+html,body{margin:0;background:transparent}
+#b{position:relative;width:1080px;height:480px;overflow:hidden;font-family:M,sans-serif;color:#fff}
+.t{position:absolute;left:64px;top:34px;right:64px;text-shadow:0 3px 22px rgba(2,6,23,.8),0 2px 5px rgba(2,6,23,.65)}
+.k{font-weight:800;font-size:27px;letter-spacing:.14em;color:#22d3ee}
+.h{font-weight:900;font-size:96px;line-height:.95;letter-spacing:-.01em;margin-top:10px}
+.h span{color:#22d3ee}
+.tag{display:inline-block;margin-top:22px;background:#22d3ee;color:#020617;font-weight:900;font-size:40px;padding:9px 26px;transform:skewX(-10deg);text-shadow:none}
+.tag i{display:inline-block;transform:skewX(10deg);font-style:normal}
+.d{display:table;margin-top:24px;text-shadow:none;font-weight:800;font-size:33px;letter-spacing:.05em;background:rgba(2,6,23,.78);padding:12px 22px;border-radius:16px}
+.d b{color:#22d3ee}
+.platz{display:flex;align-items:center;gap:30px;margin-top:18px}
+.r{width:150px;height:150px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:92px;color:#020617;flex:none;text-shadow:none;box-shadow:0 6px 26px rgba(2,6,23,.55)}
+.r.p1{background:#facc15}.r.p2{background:#cbd5e1}.r.p3{background:#d97706}
+.platz .h{margin-top:0;font-size:112px}
+.h.gross{font-size:104px}
+body.weiss #b{background:#fff;color:#020617}
+body.weiss .t{text-shadow:none}
+body.weiss .k,body.weiss .h span{color:#0891b2}
+body.weiss .d{color:#fff;background:#020617}
+body.weiss .r{box-shadow:none}
+</style></head><body><div id="b"><div class="t" id="inhalt"></div></div><script>
+const q = new URLSearchParams(location.search), art = q.get("art") || "titel", w = +(q.get("woche") || 1);
+if (q.get("weiss")) document.body.classList.add("weiss");
+const kopf = `<div class="k">GPS ART ON THE WATER · ADVENT WEEK ${w}</div>`;
+const platz = (n, wort) => kopf + `<div class="platz"><div class="r p${n}">${n}</div><div class="h">${wort}<br><span>PLACE</span></div></div>`;
+document.getElementById("inhalt").innerHTML = {
+  titel: kopf.replace(` · ADVENT WEEK ${w}`, " · ADVENT 2026") + `<div class="h">WEEK ${w}<br><span>RESULTS</span></div><div class="tag"><i>YOUR VOTES ARE IN</i></div>`,
+  p3: platz(3, "3RD"),
+  p2: platz(2, "2ND"),
+  p1: kopf + `<div class="h gross">AND THE<br><span>WINNER IS…</span></div><div class="tag"><i>MOST HEARTS IN WEEK ${w}</i></div>`,
+}[art];
+</script></body></html>
