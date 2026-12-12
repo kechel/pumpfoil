@@ -3424,6 +3424,7 @@ const hu: Record<string, string> = {
   "kunst.entfernenFrage": "Az eltávolítás oka (a foilos látja):",
   "kunst.entfernen": "Eltávolítás",
   "kunst.herzenN": "{n} ♥",
+  "kunst.herunterladen": "Kép letöltése",
   "kunst.zurSession": "az edzéshez",
   "kunst.editorTitel": "Kép a(z) {n}. fordulóhoz",
   "kunst.editorHinweis": "Válassz egy edzést ebből a fordulóból, vágd le a képet tartalmazó részre, és forgasd, amíg jó nem lesz. Mások csak a vonalat látják – térkép, hely és név nélkül.",

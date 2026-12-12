@@ -98,6 +98,33 @@ export function KunstLinie({ linie, klein = false, saat = 0, zeichnen }: { linie
   );
 }
 
+/** Bild genau wie in der Galerie (gleiche Flocken, gleiche Linie) als PNG 1080x1080 herunterladen — fuer Admins,
+ *  z. B. fuers Reveal-Short (Jan 12.12.2026: „die eingereichten bilder runterladen … so wie sie hier gerendert wurden"). */
+function kunstPngLaden(linie: KunstLinieDaten, saat: number, datei: string, px = 1080) {
+  const dick = 22;
+  const striche = alsStriche(linie).map((st) => st.map(([x, y]) => `${x},${y}`).join(" "));
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${BOX} ${BOX}" width="${px}" height="${px}">`
+    + `<rect width="${BOX}" height="${BOX}" fill="${NACHT}"/>`
+    + schnee(saat).map((f) => `<circle cx="${f.x}" cy="${f.y}" r="${f.r}" fill="#ffffff" opacity="${f.o}"/>`).join("")
+    + striche.map((pt) => `<polyline points="${pt}" fill="none" stroke="${CYAN}" stroke-opacity="0.22" stroke-width="${dick * 2.6}" stroke-linecap="round" stroke-linejoin="round"/>`).join("")
+    + striche.map((pt) => `<polyline points="${pt}" fill="none" stroke="${CYAN}" stroke-width="${dick}" stroke-linecap="round" stroke-linejoin="round"/>`).join("")
+    + "</svg>";
+  const img = new Image();
+  img.onload = () => {
+    const c = document.createElement("canvas");
+    c.width = px; c.height = px;
+    c.getContext("2d")!.drawImage(img, 0, 0, px, px);
+    c.toBlob((b) => {
+      if (!b) return;
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(b); a.download = datei;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    }, "image/png");
+  };
+  img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+}
+
 /** Vorschau wie server kunst.linie: nur Punkte in Laeufen (ein Strich je Lauf), Bildschirm-Koordinaten (Norden oben),
  *  im Uhrzeigersinn drehen, mittig einpassen. */
 function normiere(punkte: [number, number, number][], drehung: number, laeufe: [number, number][]): [number, number][][] {
@@ -364,6 +391,11 @@ function GalerieBild({ b, runde, d, neu, meldung, onOeffnen }: { b: KunstBild; r
           <Link to={`/sessions/${b.admin.session_id}`} className="hover:underline">#{b.admin.session_id}</Link>
           <Link to={`/sessions/${b.admin.session_id}/media?reiter=kunst&von=${b.admin.von_ms}&bis=${b.admin.bis_ms}`}
             className="hover:underline">{t("media.tab.art")}</Link>
+          <button type="button" onClick={() => kunstPngLaden(b.linie, b.id, `gps-art-${d.event_id}-r${runde.nr}-bild${b.id}.png`)}
+            className="inline-flex items-center hover:text-slate-200" title={t("kunst.herunterladen")} aria-label={t("kunst.herunterladen")}>
+            <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></svg>
+          </button>
         </p>
       )}
     </div>

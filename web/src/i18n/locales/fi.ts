@@ -3396,6 +3396,7 @@ const fi: Record<string, string> = {
   "kunst.entfernenFrage": "Poiston syy (ajaja näkee sen):",
   "kunst.entfernen": "Poista",
   "kunst.herzenN": "{n} ♥",
+  "kunst.herunterladen": "Lataa kuva",
   "kunst.zurSession": "sessioon",
   "kunst.editorTitel": "Kuva kierrokselle {n}",
   "kunst.editorHinweis": "Valitse tämän kierroksen sessio, rajaa kuvasi sisältävä osa ja käännä sitä, kunnes se sopii. Muut näkevät vain viivan — ei karttaa, ei paikkaa, ei nimeä.",

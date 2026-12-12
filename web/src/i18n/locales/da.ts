@@ -3424,6 +3424,7 @@ const da: Record<string, string> = {
   "kunst.entfernenFrage": "Begrundelse for fjernelse (vises for rytteren):",
   "kunst.entfernen": "Fjern",
   "kunst.herzenN": "{n} ♥",
+  "kunst.herunterladen": "Download billede",
   "kunst.zurSession": "til sessionen",
   "kunst.editorTitel": "Billede til runde {n}",
   "kunst.editorHinweis": "Vælg en session fra denne runde, beskær den til delen med dit billede, og drej den, til den passer. Andre ser kun linjen — intet kort, intet sted, intet navn.",

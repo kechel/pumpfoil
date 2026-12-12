@@ -3363,6 +3363,7 @@ const id: Record<string, string> = {
   "kunst.entfernenFrage": "Alasan penghapusan (dilihat rider):",
   "kunst.entfernen": "Hapus",
   "kunst.herzenN": "{n} ♥",
+  "kunst.herunterladen": "Unduh gambar",
   "kunst.zurSession": "ke sesi",
   "kunst.editorTitel": "Gambar untuk ronde {n}",
   "kunst.editorHinweis": "Pilih satu sesi dari ronde ini, potong bagian dengan gambarmu, lalu putar sampai pas. Orang lain hanya melihat garisnya — tanpa peta, tempat, atau nama.",

@@ -3255,6 +3255,7 @@ const deAT: Record<string, string> = {
   "kunst.entfernenFrage": "Grund fürs Entfernen (sieht der Fahrer):",
   "kunst.entfernen": "Entfernen",
   "kunst.herzenN": "{n} ♥",
+  "kunst.herunterladen": "Bild herunterladen",
   "kunst.zurSession": "zur Session",
   "kunst.editorTitel": "Bild für Runde {n}",
   "kunst.editorHinweis": "Wähl eine Session dieser Runde, schneid das Stück mit deinem Bild zu und dreh es, bis es passt. Die anderen sehen nur die Linie — keine Karte, keinen Ort, keinen Namen.",

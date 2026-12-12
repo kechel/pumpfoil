@@ -3506,6 +3506,7 @@ const en: Record<string, string> = {
   "kunst.entfernenFrage": "Reason for removal (shown to the rider):",
   "kunst.entfernen": "Remove",
   "kunst.herzenN": "{n} ♥",
+  "kunst.herunterladen": "Download picture",
   "kunst.zurSession": "to the session",
   "kunst.editorTitel": "Picture for round {n}",
   "kunst.editorHinweis": "Pick a session from this round, trim it to the part with your picture and rotate it until it fits. Others only see the line — no map, no place, no name.",

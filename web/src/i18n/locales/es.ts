@@ -3243,6 +3243,7 @@ const es: Record<string, string> = {
   "kunst.entfernenFrage": "Motivo de la eliminación (lo ve el rider):",
   "kunst.entfernen": "Eliminar",
   "kunst.herzenN": "{n} ♥",
+  "kunst.herunterladen": "Descargar imagen",
   "kunst.zurSession": "a la sesión",
   "kunst.editorTitel": "Imagen para la ronda {n}",
   "kunst.editorHinweis": "Elige una sesión de esta ronda, recorta el tramo con tu imagen y gíralo hasta que encaje. Los demás solo ven la línea — sin mapa, sin lugar, sin nombre.",

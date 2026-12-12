@@ -3416,6 +3416,7 @@ const cs: Record<string, string> = {
   "kunst.entfernenFrage": "Důvod odstranění (uvidí ho jezdec):",
   "kunst.entfernen": "Odstranit",
   "kunst.herzenN": "{n} ♥",
+  "kunst.herunterladen": "Stáhnout obrázek",
   "kunst.zurSession": "k session",
   "kunst.editorTitel": "Obrázek pro kolo {n}",
   "kunst.editorHinweis": "Vyber session z tohoto kola, ořízni část se svým obrázkem a otáčej ji, dokud nesedí. Ostatní uvidí jen čáru — žádnou mapu, místo ani jméno.",

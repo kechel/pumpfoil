@@ -3424,6 +3424,7 @@ const sv: Record<string, string> = {
   "kunst.entfernenFrage": "Skäl för borttagning (visas för åkaren):",
   "kunst.entfernen": "Ta bort",
   "kunst.herzenN": "{n} ♥",
+  "kunst.herunterladen": "Ladda ner bild",
   "kunst.zurSession": "till passet",
   "kunst.editorTitel": "Bild för omgång {n}",
   "kunst.editorHinweis": "Välj ett pass från den här omgången, trimma det till delen med din bild och rotera tills det passar. Andra ser bara linjen — ingen karta, ingen plats, inget namn.",

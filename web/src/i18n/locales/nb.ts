@@ -3334,6 +3334,7 @@ const nb: Record<string, string> = {
   "kunst.entfernenFrage": "Grunn for fjerning (føreren ser den):",
   "kunst.entfernen": "Fjern",
   "kunst.herzenN": "{n} ♥",
+  "kunst.herunterladen": "Last ned bilde",
   "kunst.zurSession": "til økten",
   "kunst.editorTitel": "Bilde til runde {n}",
   "kunst.editorHinweis": "Velg en økt fra denne runden, klipp ut stykket med bildet ditt og drei det til det passer. Andre ser bare linjen — ikke kart, sted eller navn.",

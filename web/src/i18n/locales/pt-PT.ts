@@ -3357,6 +3357,7 @@ const ptPT: Record<string, string> = {
   "kunst.entfernenFrage": "Motivo da remoção (o rider vê):",
   "kunst.entfernen": "Remover",
   "kunst.herzenN": "{n} ♥",
+  "kunst.herunterladen": "Transferir imagem",
   "kunst.zurSession": "para a sessão",
   "kunst.editorTitel": "Imagem para a ronda {n}",
   "kunst.editorHinweis": "Escolhe uma sessão desta ronda, recorta o troço com a tua imagem e roda-o até encaixar. Os outros veem só a linha — sem mapa, sem local, sem nome.",

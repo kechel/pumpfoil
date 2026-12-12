@@ -3244,6 +3244,7 @@ const it: Record<string, string> = {
   "kunst.entfernenFrage": "Motivo della rimozione (lo vede il rider):",
   "kunst.entfernen": "Rimuovi",
   "kunst.herzenN": "{n} ♥",
+  "kunst.herunterladen": "Scarica immagine",
   "kunst.zurSession": "alla sessione",
   "kunst.editorTitel": "Immagine per il round {n}",
   "kunst.editorHinweis": "Scegli una sessione di questo round, ritaglia il pezzo con la tua immagine e ruotalo finché non va bene. Gli altri vedono solo la linea — niente mappa, niente luogo, niente nome.",

@@ -3342,6 +3342,7 @@ const pl: Record<string, string> = {
   "kunst.entfernenFrage": "Powód usunięcia (zobaczy go zawodnik):",
   "kunst.entfernen": "Usuń",
   "kunst.herzenN": "{n} ♥",
+  "kunst.herunterladen": "Pobierz obraz",
   "kunst.zurSession": "do sesji",
   "kunst.editorTitel": "Obrazek do rundy {n}",
   "kunst.editorHinweis": "Wybierz sesję z tej rundy, wytnij fragment ze swoim obrazkiem i obracaj go, aż będzie pasował. Inni widzą tylko linię — bez mapy, miejsca i nazwy.",

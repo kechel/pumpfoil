@@ -3560,6 +3560,7 @@ const de: Record<string, string> = {
   "kunst.entfernenFrage": "Grund für das Entfernen (sieht der Fahrer):",
   "kunst.entfernen": "Entfernen",
   "kunst.herzenN": "{n} ♥",
+  "kunst.herunterladen": "Bild herunterladen",
   "kunst.zurSession": "zur Session",
   "kunst.editorTitel": "Bild für Runde {n}",
   "kunst.editorHinweis": "Wähle eine Session dieser Runde, schneide das Stück mit deinem Bild zu und dreh es, bis es passt. Andere sehen nur die Linie — keine Karte, keinen Ort, keinen Namen.",

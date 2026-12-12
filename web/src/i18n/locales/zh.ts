@@ -3360,6 +3360,7 @@ const zh: Record<string, string> = {
   "kunst.entfernenFrage": "移除原因（骑手可见）：",
   "kunst.entfernen": "移除",
   "kunst.herzenN": "{n} ♥",
+  "kunst.herunterladen": "下载图片",
   "kunst.zurSession": "前往 Session",
   "kunst.editorTitel": "第 {n} 轮的图",
   "kunst.editorHinweis": "选择本轮的一次 Session，裁出包含你的图的片段，并旋转到合适为止。其他人只能看到线条——没有地图、地点和名字。",

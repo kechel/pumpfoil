@@ -3424,6 +3424,7 @@ const hr: Record<string, string> = {
   "kunst.entfernenFrage": "Razlog uklanjanja (prikazuje se vozaču):",
   "kunst.entfernen": "Ukloni",
   "kunst.herzenN": "{n} ♥",
+  "kunst.herunterladen": "Preuzmi sliku",
   "kunst.zurSession": "na sesiju",
   "kunst.editorTitel": "Slika za rundu {n}",
   "kunst.editorHinweis": "Odaberi sesiju iz ove runde, skrati je na dio sa svojom slikom i okreći je dok ne bude dobro. Drugi vide samo liniju — bez karte, mjesta i imena.",

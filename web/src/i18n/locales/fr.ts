@@ -3244,6 +3244,7 @@ const fr: Record<string, string> = {
   "kunst.entfernenFrage": "Motif du retrait (visible par le rider) :",
   "kunst.entfernen": "Retirer",
   "kunst.herzenN": "{n} ♥",
+  "kunst.herunterladen": "Télécharger l’image",
   "kunst.zurSession": "vers la session",
   "kunst.editorTitel": "Image pour la manche {n}",
   "kunst.editorHinweis": "Choisis une session de cette manche, découpe la partie avec ton image et tourne-la jusqu'à ce qu'elle soit bien. Les autres ne voient que la ligne — pas de carte, pas de lieu, pas de nom.",

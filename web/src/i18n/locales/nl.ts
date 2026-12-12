@@ -3418,6 +3418,7 @@ const nl: Record<string, string> = {
   "kunst.entfernenFrage": "Reden voor verwijdering (ziet de rijder):",
   "kunst.entfernen": "Verwijderen",
   "kunst.herzenN": "{n} ♥",
+  "kunst.herunterladen": "Afbeelding downloaden",
   "kunst.zurSession": "naar de sessie",
   "kunst.editorTitel": "Plaatje voor ronde {n}",
   "kunst.editorHinweis": "Kies een sessie van deze ronde, knip het stuk met je plaatje bij en draai het tot het past. Anderen zien alleen de lijn — geen kaart, geen plek, geen naam.",

@@ -3363,6 +3363,7 @@ const pt: Record<string, string> = {
   "kunst.entfernenFrage": "Motivo da remoção (o rider vê):",
   "kunst.entfernen": "Remover",
   "kunst.herzenN": "{n} ♥",
+  "kunst.herunterladen": "Baixar imagem",
   "kunst.zurSession": "para a sessão",
   "kunst.editorTitel": "Imagem para a rodada {n}",
   "kunst.editorHinweis": "Escolha uma sessão desta rodada, recorte o trecho com a sua imagem e gire até encaixar. Os outros veem só a linha — sem mapa, sem local, sem nome.",

@@ -3359,6 +3359,7 @@ const ja: Record<string, string> = {
   "kunst.entfernenFrage": "削除の理由（ライダーに表示されます）：",
   "kunst.entfernen": "削除",
   "kunst.herzenN": "{n} ♥",
+  "kunst.herunterladen": "画像をダウンロード",
   "kunst.zurSession": "セッションへ",
   "kunst.editorTitel": "ラウンド{n}の絵",
   "kunst.editorHinweis": "このラウンドのセッションを選び、絵の部分を切り出して、ぴったり合うまで回転させてください。他の人に見えるのは線だけです — 地図も場所も名前も出ません。",

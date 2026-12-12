@@ -3363,6 +3363,7 @@ const ru: Record<string, string> = {
   "kunst.entfernenFrage": "Причина удаления (увидит райдер):",
   "kunst.entfernen": "Удалить",
   "kunst.herzenN": "{n} ♥",
+  "kunst.herunterladen": "Скачать изображение",
   "kunst.zurSession": "к сессии",
   "kunst.editorTitel": "Картинка для раунда {n}",
   "kunst.editorHinweis": "Выбери сессию этого раунда, вырежи фрагмент со своей картинкой и поворачивай, пока не подойдёт. Другие видят только линию — без карты, места и имени.",

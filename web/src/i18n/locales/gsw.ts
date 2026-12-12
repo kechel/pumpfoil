@@ -3254,6 +3254,7 @@ const gsw: Record<string, string> = {
   "kunst.entfernenFrage": "Grund fürs Entferne (gseht de Fahrer):",
   "kunst.entfernen": "Entferne",
   "kunst.herzenN": "{n} ♥",
+  "kunst.herunterladen": "Bild abelade",
   "kunst.zurSession": "zur Session",
   "kunst.editorTitel": "Bild für Rundi {n}",
   "kunst.editorHinweis": "Wähl e Session vo dere Rundi, schnid s Stück mit dim Bild zue und dreh es, bis es passt. Anderi gsehnd nume d Linie — kei Charte, kei Ort, kei Name.",
