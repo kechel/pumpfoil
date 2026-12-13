@@ -9705,5 +9705,122 @@
     "specs_estimated": false,
     "is_baseline": false,
     "aliases": "Ypra Race Micro"
+  },
+  {
+    "brand": "AK",
+    "model": "PLASMA V2",
+    "size": "880",
+    "span_cm": 98.1,
+    "area_cm2": 880,
+    "is_baseline": false,
+    "aliases": "AK Durable Supply Plasma V2|Plasma V2",
+    "thickness_mm": 15.0,
+    "thickness_estimated": true
+  },
+  {
+    "brand": "AK",
+    "model": "PLASMA V2",
+    "size": "1100",
+    "span_cm": 109.6,
+    "area_cm2": 1100,
+    "is_baseline": false,
+    "aliases": "AK Durable Supply Plasma V2|Plasma V2",
+    "thickness_mm": 16.7,
+    "thickness_estimated": true
+  },
+  {
+    "brand": "AK",
+    "model": "PLASMA V2",
+    "size": "1350",
+    "span_cm": 118.6,
+    "area_cm2": 1350,
+    "is_baseline": false,
+    "aliases": "AK Durable Supply Plasma V2|Plasma V2",
+    "thickness_mm": 19.0,
+    "thickness_estimated": true
+  },
+  {
+    "brand": "AK",
+    "model": "PLASMA V2",
+    "size": "1600",
+    "span_cm": 123.0,
+    "area_cm2": 1600,
+    "is_baseline": false,
+    "aliases": "AK Durable Supply Plasma V2|Plasma V2",
+    "thickness_mm": 19.4,
+    "thickness_estimated": true
+  },
+  {
+    "brand": "AK",
+    "model": "PLASMA V2",
+    "size": "2050",
+    "span_cm": 135.4,
+    "area_cm2": 2050,
+    "is_baseline": false,
+    "aliases": "AK Durable Supply Plasma V2|Plasma V2",
+    "thickness_mm": 22.5,
+    "thickness_estimated": true
+  },
+  {
+    "brand": "AXIS",
+    "model": "TEMPO",
+    "size": "890",
+    "span_cm": 89.0,
+    "area_cm2": 495,
+    "is_baseline": false,
+    "thickness_mm": 11.7,
+    "thickness_estimated": true
+  },
+  {
+    "brand": "AXIS",
+    "model": "TEMPO",
+    "size": "920",
+    "span_cm": 92.0,
+    "area_cm2": 528,
+    "is_baseline": false,
+    "thickness_mm": 12.1,
+    "thickness_estimated": true
+  },
+  {
+    "brand": "AXIS",
+    "model": "TEMPO",
+    "size": "960",
+    "span_cm": 96.0,
+    "area_cm2": 578,
+    "is_baseline": false,
+    "thickness_mm": 12.7,
+    "thickness_estimated": true
+  },
+  {
+    "brand": "AXIS",
+    "model": "TEMPO",
+    "size": "1020",
+    "span_cm": 102.0,
+    "area_cm2": 653,
+    "is_baseline": false,
+    "thickness_mm": 13.5,
+    "thickness_estimated": true
+  },
+  {
+    "brand": "AXIS",
+    "model": "TEMPO",
+    "size": "1090",
+    "span_cm": 109.0,
+    "area_cm2": 746,
+    "is_baseline": false,
+    "thickness_mm": 14.5,
+    "thickness_estimated": true
+  },
+  {
+    "brand": "Generic (CN)",
+    "model": "1700 V2",
+    "size": "1700",
+    "span_cm": 170,
+    "area_cm2": 2000,
+    "is_baseline": false,
+    "specs_estimated": true,
+    "aliases": "China 1700 V2|chinese 1700",
+    "thickness_mm": 24.9,
+    "thickness_estimated": true
   }
 ]
