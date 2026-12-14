@@ -1019,6 +1019,14 @@ ABGELEHNT: list[dict] = [
 # Changelog-Tabelle (`changelog_items`) uebernommen, mit `versionen = {"garmin": "1.0.86"}` —
 # genau der Weg, den der Kommentar unter `items` beschreibt.
 IN_REVIEW: list[dict] = [
+    {"name": "Android phone (AppGallery)", "version": "1.1.53",
+     # Nach der Ablehnung vom 14.12. (nur Festland-China-Vorgaben) dasselbe APK 1.1.53 (68) neu eingereicht (Jans Meldung
+     # 14.12.2026, „New version - Reviewing", Upload 2026-12-14 11:06:50), Laenderliste OHNE Chinese mainland, Remarks dazu.
+     # Bei der Freigabe `_APP_META["android-appgallery"]` latest + store_url setzen und diesen Eintrag entfernen.
+     "eingereicht": "2026-12-14",
+     "items": [
+         "New: the Pumpfoil app for Android phones is coming to Huawei AppGallery, for phones without Google Play.",
+     ]},
     {"name": "Huawei Watch GT / Fit / D", "version": "1.0.10",
      # Pumpfoil GT (Lite) 1.0.10 (1000010), am 08.12.2026 eingereicht (Jans Meldung), Mac-Bau aus 7e6b64158+ ohne Snapshot-Warnung,
      # im Simulator getestet. Fixes zum Pruefbericht 07.12. (Krone Richtung/Traegheit, Wischen, Start); Remarks mit APK-Link.
@@ -1197,11 +1205,7 @@ IN_REVIEW: list[dict] = [
 # „Coming next" = gebaut und inhaltlich fertig, aber noch NICHT hochgeladen. Sobald Jan
 # einreicht, wandert der Eintrag unveraendert nach IN_REVIEW (Regel 1 oben).
 NAECHSTES: list[dict] = [
-    {"name": "Android phone (AppGallery)", "version": "",
-     # 1.1.53 am 14.12. abgelehnt (s. ABGELEHNT) — Punkt wandert mit der naechsten AppGallery-Fassung weiter.
-     "items": [
-         "New: the Pumpfoil app for Android phones is coming to Huawei AppGallery, for phones without Google Play.",
-     ]},
+    # Android phone (AppGallery) 1.1.53 am 14.12. nach Ablehnung ohne Festland-China neu eingereicht -> IN_REVIEW.
     # Android 1.1.53 / Wear 1.2.53 am 08.12. eingereicht -> IN_REVIEW.
     # Android phone (AppGallery) 1.1.53 am 08.12.2026 eingereicht -> IN_REVIEW.
     # Huawei Watch GT / Fit / D 1.0.10 am 08.12. eingereicht -> IN_REVIEW.
