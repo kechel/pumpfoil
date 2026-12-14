@@ -925,6 +925,14 @@ BEKANNTE_PROBLEME: list[dict] = []
 
 
 ABGELEHNT: list[dict] = [
+    {"name": "Android phone (AppGallery)", "version": "1.1.53",
+     # AppGallery-Mail (Jans Meldung 14.12.2026): Einreichung 2026-12-08 16:03:56 „rejected" (App-ID 119274989); Pruefbericht
+     # (reportId 72b08b33…, Jan hat den Inhalt reingereicht). Erste Einreichung der Handy-App. Alles Vorgaben fuer Festland-China
+     # (Freigabe lief auf 200 Laender inkl. CN): Regel 4.8 Land -> „Country/Region" (Taiwan/Macau/Hongkong in Nationality),
+     # 7.1 Datenschutz auf Chinesisch, 7.5 Datenschutz-Hinweis beim ersten Start/Login, Chat -> Security Assessment Report
+     # (Internet Security Service Management Platform, setzt CN-Firma voraus).
+     "abgelehnt": "2026-12-14",
+     "grund": "the review applied the rules for mainland China; we are adjusting the release regions and resubmitting"},
     {"name": "Android phone + Wear OS", "version": "1.1.52 / 1.2.52",
      # Google Play, 08.12.2026 07:34 (Jans Meldung): erneut „Watch shapes" (Version code 1063, IN_APP_EXPERIENCE-2308.png): auf der
      # runden Uhr ragten auf der Aktionsseite (Pause/Verwerfen uebereinander) der untere Knopf und die Seitenpunkte ueber den Rand.
@@ -1019,14 +1027,7 @@ IN_REVIEW: list[dict] = [
          "New: HUAWEI WATCH GT, Fit and D record pump foiling sessions and upload them through the Pumpfoil app for Android.",
      ]},
     # Android 1.1.53 / Wear 1.2.53 (68 / 1064) am 08.12. eingereicht, am 12.12. LIVE (Play-Mail; s. _APP_META["android"]/["wear"]); Punkte im Changelog mit android 1.1.53.
-    {"name": "Android phone (AppGallery)", "version": "1.1.53",
-     # Huawei AppGallery, erste Einreichung der Handy-App (Jans Meldung 08.12.2026: „New version - Reviewing"), APK 1.1.53 (68)
-     # hochgeladen 2026-12-08 09:01:02, gebaut aus e2f93b46a (Upload-Schluessel, ohne Huawei-App-Signing). Bei der Freigabe
-     # `_APP_META["android-appgallery"]` latest + store_url setzen und diesen Eintrag entfernen.
-     "eingereicht": "2026-12-08",
-     "items": [
-         "New: the Pumpfoil app for Android phones is coming to Huawei AppGallery, for phones without Google Play.",
-     ]},
+    # Android phone (AppGallery) 1.1.53 am 08.12. eingereicht, am 14.12. ABGELEHNT -> ABGELEHNT; Punkt nach NAECHSTES.
     # Android 1.1.52 / Wear 1.2.52 am 02.12. eingereicht, am 08.12. ABGELEHNT (Wear: runde Uhr, Aktionsseite/Seitenpunkte) -> ABGELEHNT, Punkte nach NAECHSTES 1.1.53 / 1.2.53.
     # Garmin 1.0.106 am 02.12. eingereicht und FREIGEGEBEN (s. _APP_META["garmin"]); Punkt + Ereignis im Changelog mit garmin 1.0.106.
     # iPhone + Apple Watch 1.1.71 (Build 83) am 07.12. 17:07 eingereicht, am 08.12. FREIGEGEBEN (Apple-Mail; s. _APP_META["ios"]); Punkte im Changelog mit ios 1.1.71.
@@ -1196,6 +1197,11 @@ IN_REVIEW: list[dict] = [
 # „Coming next" = gebaut und inhaltlich fertig, aber noch NICHT hochgeladen. Sobald Jan
 # einreicht, wandert der Eintrag unveraendert nach IN_REVIEW (Regel 1 oben).
 NAECHSTES: list[dict] = [
+    {"name": "Android phone (AppGallery)", "version": "",
+     # 1.1.53 am 14.12. abgelehnt (s. ABGELEHNT) — Punkt wandert mit der naechsten AppGallery-Fassung weiter.
+     "items": [
+         "New: the Pumpfoil app for Android phones is coming to Huawei AppGallery, for phones without Google Play.",
+     ]},
     # Android 1.1.53 / Wear 1.2.53 am 08.12. eingereicht -> IN_REVIEW.
     # Android phone (AppGallery) 1.1.53 am 08.12.2026 eingereicht -> IN_REVIEW.
     # Huawei Watch GT / Fit / D 1.0.10 am 08.12. eingereicht -> IN_REVIEW.
