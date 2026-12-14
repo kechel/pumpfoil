@@ -26,6 +26,7 @@ import { NERD7 } from "./pages/nerd7.i18n";
 import { NERD8 } from "./pages/nerd8.i18n";
 import { NERD9 } from "./pages/nerd9.i18n";
 import { CHANGELOG_SEEN_KEY, abonnieren, neuestesDatum } from "./lib/changelogLatest";
+import { useAppUpdate } from "./lib/appUpdate";
 import { FeedbackWidget } from "./components/FeedbackWidget";
 import { DmWidget } from "./components/DmWidget";
 import { CompareBar } from "./components/CompareBar";
@@ -88,6 +89,7 @@ function shortDate(d: string, lang: string): string {
 // solange der neueste Eintrag ungesehen ist (localStorage); klärt sich beim Öffnen.
 function ChangelogLink() {
   const { t, lang } = useI18n();
+  const update = useAppUpdate();
   const loc = useLocation();
   const [seen, setSeen] = useState<string | null>(() => {
     try { return localStorage.getItem(CHANGELOG_SEEN_KEY); } catch { return null; }
@@ -121,6 +123,8 @@ function ChangelogLink() {
           {shortDate(neuestes, lang)}
         </span>
       )}
+      {/* Neue Web-Fassung liegt bereit (PwaStatus, still seit 14.12.2026): nur ein Punkt, der Knopf steht im Changelog. */}
+      {update.bereit && <span title={t("pwa.updateAvailable")} className="h-1.5 w-1.5 rounded-full bg-brand-500" />}
     </Link>
   );
 }

@@ -3,6 +3,7 @@ import { EventAbzeichen, EventHinweise, TeamEventsListe, useTeamEventAbzeichen }
 import { sortiereNachSport, sortiereSports, standardSportart, classLabelKey } from "../lib/sportClass";
 import { setLastSessionsFilter } from "../lib/lastSession";
 import { useWiederAufwachen } from "../lib/useWiederAufwachen";
+import { useAppUpdate } from "../lib/appUpdate";
 import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from "react";
 import { fmtDate } from "../lib/time";
 import { foilLabel } from "../lib/foilLabel";
@@ -108,6 +109,7 @@ function StartSuccessSection() {
 // (die Sidebar mit dem Menü-Badge ist mobil ausgeblendet). Cyan wenn ungesehen, sonst grau.
 function ChangelogBadge() {
   const { t, lang } = useI18n();
+  const update = useAppUpdate();   // neue Web-Fassung bereit -> kleiner Punkt (Knopf im Changelog)
   const [seen, setSeen] = useState<string | null>(() => {
     try { return localStorage.getItem(CHANGELOG_SEEN_KEY); } catch { return null; }
   });
@@ -122,6 +124,7 @@ function ChangelogBadge() {
     <Link to="/changelog" title={t("nav.changelog")} onClick={() => { try { localStorage.setItem(CHANGELOG_SEEN_KEY, neuestes); } catch { /* ignore */ } setSeen(neuestes); }}
       className={`ml-auto inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-sm font-medium transition ${unseen ? "bg-brand-500/15 text-brand-600 dark:text-brand-300" : "text-slate-500 hover:text-slate-600 dark:text-slate-400 dark:hover:text-slate-300"}`}>
       <SparklesIcon className="h-4 w-4" filled={unseen} /> {dateStr}
+      {update.bereit && <span title={t("pwa.updateAvailable")} className="h-1.5 w-1.5 rounded-full bg-brand-500" />}
     </Link>
   );
 }

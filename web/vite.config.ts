@@ -1,18 +1,28 @@
 import { execSync } from "node:child_process";
+import { readFileSync } from "node:fs";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import { VitePWA } from "vite-plugin-pwa";
 
-// Build-Stempel automatisch: Datum + kurzer Git-Hash. Ändert bei jedem Deploy den
-// Bundle-Hash (löst das PWA-SW-Update aus) und zeigt in den Einstellungen den echten Stand.
+// Build-Stempel: Datum + kurzer Hash des letzten Commits, der die WEB-APP selbst aendert (14.12.2026, Variante A).
+// Der Stempel steckt im Bundle -> jede Aenderung loest ein PWA-Update aus. Frueher: Tagesdatum + HEAD des ganzen
+// Repos -> jeder Server-/Doku-Commit und jeder neue Kalendertag machte aus dem naechsten Web-Build ein „Update",
+// obwohl sich an der App nichts geaendert hatte. Jetzt nur noch die Pfade, die in den Build eingehen; ein Bau aus
+// einem Stand mit uncommitteten Aenderungen darin bekommt ein „+" (der Inhalt aendert dann ohnehin die Hashes).
+const WEB_DIR = new URL(".", import.meta.url).pathname;
+const BUILD_PFADE = "src public index.html vite.config.ts package.json package-lock.json tailwind.config.js postcss.config.js";
 function buildStamp(): string {
-  const date = new Date().toISOString().slice(0, 10);
   try {
-    return `${date}·${execSync("git rev-parse --short HEAD").toString().trim()}`;
-  } catch {
-    return date;
-  }
+    const stempel = execSync(`git log -1 --format=%cs·%h -- ${BUILD_PFADE}`, { cwd: WEB_DIR }).toString().trim();
+    const dreckig = execSync(`git status --porcelain -- ${BUILD_PFADE}`, { cwd: WEB_DIR }).toString().trim() !== "";
+    if (stempel) return stempel + (dreckig ? "+" : "");
+  } catch { /* ohne git: Datum */ }
+  return new Date().toISOString().slice(0, 10);
 }
+
+// Pflicht-Stufe aus src/lib/appUpdate.ts (Variante E) — per Text gelesen, damit die Vite-Konfiguration kein
+// React-Modul laden muss. Steht in version.json; eine offene aeltere Seite vergleicht sie mit ihrer eigenen.
+const WEB_PFLICHT = Number(/export const WEB_PFLICHT = (\d+)/.exec(readFileSync(new URL("./src/lib/appUpdate.ts", import.meta.url), "utf8"))?.[1] ?? 0);
 
 // Dev-Server auf 8090 (passt zur Apache-Reverse-Proxy-Config). Im Dev wird /api
 // an den lokal laufenden FastAPI-Server (Port 8000) weitergereicht.
@@ -25,7 +35,7 @@ export default defineConfig({
   plugins: [
     { name: "emit-version",
       generateBundle() {
-        this.emitFile({ type: "asset", fileName: "version.json", source: JSON.stringify({ build: APP_BUILD }) });
+        this.emitFile({ type: "asset", fileName: "version.json", source: JSON.stringify({ build: APP_BUILD, pflicht: WEB_PFLICHT }) });
       } },
     react(),
     VitePWA({

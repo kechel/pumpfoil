@@ -5,6 +5,7 @@ import { useT } from "../i18n";
 import { api } from "../lib/api";
 import { ScrollToTop } from "../components/ScrollToTop";
 import { CHANGELOG_SEEN_KEY } from "../lib/changelogLatest";
+import { useAppUpdate } from "../lib/appUpdate";
 import { ChevronIcon } from "../components/Icons";
 import { Lightbox } from "../components/Lightbox";
 
@@ -449,6 +450,7 @@ export default function Changelog() {
          style={{ paddingTop: "calc(1.5rem + env(safe-area-inset-top))" }}>
       <ScrollToTop />
       <h1 className="mb-4 flex items-center gap-2 text-xl font-bold"><ZurueckPfeil />{t("nav.changelog")}</h1>
+      <NeueFassung />
 
       <ReleaseStatus />
       <SportStand />
@@ -490,6 +492,24 @@ export default function Changelog() {
           </section>
         ))}
       </div>
+    </div>
+  );
+}
+
+// Neue Web-Fassung liegt bereit (seit 14.12.2026 wird sie still angewandt, s. PwaStatus): hier ein kleiner Knopf
+// fuer alle, die sie sofort wollen — statt des frueheren Banners ueber der ganzen Seite.
+function NeueFassung() {
+  const t = useT();
+  const { bereit, anwenden } = useAppUpdate();
+  if (!bereit || !anwenden) return null;
+  return (
+    <div className="mb-4 flex items-center gap-3 text-sm text-slate-300">
+      <span className="h-2 w-2 rounded-full bg-brand-500" />
+      <span>{t("pwa.updateAvailable")}</span>
+      <button onClick={anwenden}
+        className="rounded-full border border-brand-500/60 px-3 py-0.5 text-sm font-medium text-brand-700 hover:bg-brand-500/10 dark:text-brand-300">
+        {t("pwa.update")}
+      </button>
     </div>
   );
 }

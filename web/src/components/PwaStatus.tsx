@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useRegisterSW } from "virtual:pwa-register/react";
 import { useT } from "../i18n";
 import { uploadsActive } from "../lib/api";
+import { WEB_PFLICHT, setzeUpdate } from "../lib/appUpdate";
 
 // GENAU EIN Reload pro Update. Ohne Guard feuerten Plugin ('controlling' -> reload) UND unser
 // eigener controllerchange-Listener + Fallback-Timer fast gleichzeitig -> die zweite Navigation
@@ -14,33 +15,77 @@ function reloadOnce() {
   window.location.reload();
 }
 
-// Offline-Indikator + Auto-Update (vite-plugin-pwa, registerType "prompt").
-// Wartet ein neuer Service-Worker, wird er beim NÄCHSTEN Routen-Wechsel automatisch angewandt
-// (sicherer Moment: die aktuelle Ansicht wird ohnehin verlassen → keine Eingabe/kein Diktat geht
-// verloren). Nie während ein Overlay offen ist (Diktat/Teilen/Galerie/Chat → __overlay-Marker).
-// Das Banner erscheint nur noch als Fallback, wenn nach einer Karenz kein sicherer Moment kam.
+// Offline-Indikator + Update der Web-App (vite-plugin-pwa, registerType "prompt", Service Worker mit skipWaiting).
+//
+// SEIT 14.12.2026 STILL (Nutzerwunsch: das Banner war zu praegnant, und das Update „zog" beim naechsten Antippen
+// einen Neuladen der Seite nach sich). Eine neue Fassung wird nur noch angewandt, wenn es niemand merkt:
+//   B  beim naechsten Kaltstart (der Service Worker ist dann schon neu — passiert von selbst, ohne Code hier),
+//   C  wenn die App nach >= HINTERGRUND_MS im Hintergrund wieder nach vorn kommt, oder nach >= UNTAETIG_MS ohne
+//      Eingabe bei sichtbarer Seite (Event-Leinwand, ewig offener Desktop-Tab) — jeweils nur, wenn kein Overlay offen
+//      ist, kein Upload laeuft und kein Textfeld etwas enthaelt; die Scroll-Position wird mitgenommen.
+//   D  oder wenn man selbst den kleinen Knopf bei „Neuerungen" drueckt (lib/appUpdate.ts, App.tsx, Changelog.tsx).
+// Bis dahin laeuft die offene Seite mit der alten Fassung weiter: fehlende alte Chunks liefert der Server aus dem
+// Asset-Archiv (30 Tage), die API bleibt abwaertskompatibel.
+//   E  PFLICHT: ist die Pflicht-Stufe in /version.json hoeher als die eigene (WEB_PFLICHT in lib/appUpdate.ts), gilt
+//      das alte Verhalten — Neuladen beim naechsten Seitenwechsel, nach 20 s das Banner.
+const HINTERGRUND_MS = 30 * 60 * 1000;
+const UNTAETIG_MS = 30 * 60 * 1000;
+const SCROLL_KEY = "pf_update_scroll";
+
+// Darf jetzt still neu geladen werden? Konservativ: im Zweifel nicht (dann eben beim naechsten Mal / Kaltstart).
+function stillSicher(): boolean {
+  const st = window.history.state as { __overlay?: unknown } | null;
+  if (st && st.__overlay) return false;                 // Diktat/Teilen/Galerie/Chat offen
+  if (uploadsActive()) return false;
+  const a = document.activeElement as HTMLElement | null;
+  if (a && (a.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))) return false;
+  // Irgendein Textfeld mit Inhalt (Entwurf, Formular, Suche) -> nicht neu laden. Vorbelegte Formulare (Profil
+  // bearbeiten) blockieren damit auch — harmlos, das Update kommt dann beim Kaltstart.
+  const felder = document.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>(
+    'textarea, input:not([type]), input[type="text"], input[type="search"], input[type="email"], input[type="url"], input[type="tel"], input[type="number"], input[type="password"]');
+  for (const f of felder) if (f.value && f.value.trim() !== "") return false;
+  for (const e of document.querySelectorAll<HTMLElement>('[contenteditable="true"]')) if ((e.textContent || "").trim() !== "") return false;
+  return true;
+}
+
+// Nach einem stillen Neuladen dieselbe Stelle wieder anfahren (die Inhalte laden asynchron nach -> einige Male
+// versuchen, bis die Seite lang genug ist; sobald der Nutzer selbst scrollt/tippt, aufhören).
+function scrollWiederherstellen() {
+  let ziel: { p: string; y: number } | null = null;
+  try { ziel = JSON.parse(sessionStorage.getItem(SCROLL_KEY) || "null"); sessionStorage.removeItem(SCROLL_KEY); } catch { /* ignore */ }
+  if (!ziel || ziel.p !== window.location.pathname + window.location.search || !(ziel.y > 0)) return;
+  const y = ziel.y;
+  let fertig = false;
+  const stopp = () => { fertig = true; };
+  for (const ev of ["wheel", "touchstart", "keydown", "pointerdown"]) window.addEventListener(ev, stopp, { once: true, passive: true });
+  const t0 = Date.now();
+  const schritt = () => {
+    if (fertig) return;
+    if (document.documentElement.scrollHeight >= y + window.innerHeight * 0.5) { window.scrollTo(0, y); fertig = true; return; }
+    if (Date.now() - t0 < 5000) setTimeout(schritt, 150);
+  };
+  schritt();
+}
+
 export function PwaStatus() {
   const t = useT();
   const [online, setOnline] = useState(typeof navigator === "undefined" ? true : navigator.onLine);
   const [updating, setUpdating] = useState(false);
-  const [newVer, setNewVer] = useState<string | null>(null);   // Build der wartenden neuen Version
-  const [graceOver, setGraceOver] = useState(false);           // Banner erst nach Karenz (Fallback)
-  // Seit 24.10.2026 wird eine neue Fassung im Service Worker SOFORT aktiv (skipWaiting, vite.config.ts).
-  // Das Plugin meldet das ueber 'controlling' -> onNeedReload. Frueher wurde dann sofort neu geladen; jetzt
-  // NICHT mehr (Jan: „ich will ja nicht aus einer laufenden Session rausfliegen"): die Seite laeuft weiter
-  // (fehlende alte Chunks liefert der Server aus dem Asset-Archiv), Reload wie beim wartenden Update erst
-  // beim naechsten Seitenwechsel oder per Banner-Knopf.
+  const [newVer, setNewVer] = useState<string | null>(null);   // Build der neuen Version
+  const [pflicht, setPflicht] = useState(false);               // E: neue Fassung ist Pflicht -> altes Verhalten
+  const [graceOver, setGraceOver] = useState(false);           // Banner (nur Pflicht) erst nach Karenz
+  // Die neue Fassung wird im Service Worker SOFORT aktiv (skipWaiting, vite.config.ts); das Plugin meldet das ueber
+  // 'controlling' -> onNeedReload. Die offene Seite laeuft trotzdem weiter (s. oben).
   const [aktiviert, setAktiviert] = useState(false);
 
   const { needRefresh: [wartet], updateServiceWorker } = useRegisterSW({
     onNeedReload: () => setAktiviert(true),
-    // Aktiv nach Updates suchen, damit das Banner ohne manuelles Neuladen auftaucht:
-    // stündlich + bei Tab-Fokus (gedrosselt).
+    // Aktiv nach Updates suchen: sofort, alle 5 min und bei Tab-Fokus (gedrosselt).
     onRegisteredSW(_swUrl, r) {
       if (!r) return;
       let last = Date.now();
-      r.update();                                                    // sofort prüfen (frischer Deploy seit letztem Load)
-      setInterval(() => { last = Date.now(); r.update(); }, 5 * 60 * 1000);   // alle 5 min
+      r.update();
+      setInterval(() => { last = Date.now(); r.update(); }, 5 * 60 * 1000);
       document.addEventListener("visibilitychange", () => {
         if (document.visibilityState === "visible" && Date.now() - last > 60 * 1000) {
           last = Date.now();
@@ -50,40 +95,73 @@ export function PwaStatus() {
     },
   });
 
-  // Update anwenden: skipWaiting anstoßen; den Reload macht reloadOnce() — regulär über
-  // onNeedReload ('controlling'-Event), sonst der Fallback-Timer (falls das Event nie kommt,
-  // hinge der Spinner ewig). Der Guard in reloadOnce verhindert Doppel-Reloads.
-  function applyUpdate() {
-    setUpdating(true);
-    if (aktiviert) { reloadOnce(); return; }   // neue Fassung laeuft schon im SW -> nur neu laden
+  // Update anwenden: laeuft die neue Fassung schon im SW, nur neu laden; sonst skipWaiting anstossen (Reload ueber
+  // onNeedReload bzw. den Fallback-Timer, falls 'controlling' nie kommt). reloadOnce verhindert Doppel-Reloads.
+  function applyUpdate(still = false) {
+    if (still) {
+      try { sessionStorage.setItem(SCROLL_KEY, JSON.stringify({ p: window.location.pathname + window.location.search, y: window.scrollY })); } catch { /* ignore */ }
+    } else {
+      setUpdating(true);
+    }
+    if (aktiviert) { reloadOnce(); return; }
     updateServiceWorker(true);
     setTimeout(reloadOnce, 4000);
   }
   const needRefresh = wartet || aktiviert;
 
-  // Sobald ein Update wartet: Build der NEUEN Version holen (frisch, ohne Cache) für den Hinweis,
-  // + Karenz starten, nach der das Fallback-Banner erscheinen darf.
+  // Nach einem stillen Neuladen: Scroll-Position zurueck.
+  useEffect(() => { scrollWiederherstellen(); }, []);
+
+  // Neue Fassung da: Build + Pflicht-Stufe frisch holen; Zustand fuer Punkt/Knopf (D) melden.
   useEffect(() => {
     if (!needRefresh) return;
     fetch("/version.json", { cache: "no-store" })
-      .then((r) => r.json()).then((d) => setNewVer(d?.build ?? null)).catch(() => {});
-    const id = setTimeout(() => setGraceOver(true), 20000);
-    return () => clearTimeout(id);
+      .then((r) => r.json()).then((d) => {
+        setNewVer(d?.build ?? null);
+        if (typeof d?.pflicht === "number" && d.pflicht > WEB_PFLICHT) setPflicht(true);
+      }).catch(() => {});
   }, [needRefresh]);
-
-  // AUTO-UPDATE beim nächsten sicheren Moment: ein Routen-Wechsel (foil:navigate aus main.tsx).
-  // Nicht anwenden, solange ein Overlay offen ist (Diktat/Teilen/Galerie/Chat setzen __overlay).
-  // Beim Tippen bleibt man auf der Seite → kein Navigations-Event → kein Reload.
   useEffect(() => {
-    if (!needRefresh) return;
+    setzeUpdate({ bereit: needRefresh, anwenden: needRefresh ? () => applyUpdate(false) : null });
+  }, [needRefresh, aktiviert]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // E (Pflicht): Neuladen beim naechsten Routen-Wechsel, Banner nach 20 s — das Verhalten bis 14.12.2026.
+  useEffect(() => {
+    if (!needRefresh || !pflicht) return;
+    const id = setTimeout(() => setGraceOver(true), 20000);
     const onNav = () => {
       const overlayOpen = !!(window.history.state && (window.history.state as { __overlay?: unknown }).__overlay);
-      // Kein Reload während ein Overlay offen ist ODER ein Datei-Upload läuft.
-      if (!updating && !overlayOpen && !uploadsActive()) applyUpdate();
+      if (!updating && !overlayOpen && !uploadsActive()) applyUpdate(false);
     };
     window.addEventListener("foil:navigate", onNav);
-    return () => window.removeEventListener("foil:navigate", onNav);
-  }, [needRefresh, updating]); // eslint-disable-line react-hooks/exhaustive-deps
+    return () => { clearTimeout(id); window.removeEventListener("foil:navigate", onNav); };
+  }, [needRefresh, pflicht, updating]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // C (still): nach langer Zeit im Hintergrund beim Zurueckkommen, oder nach langer Untaetigkeit bei sichtbarer Seite.
+  useEffect(() => {
+    if (!needRefresh || pflicht) return;
+    let versteckt = document.visibilityState === "hidden" ? Date.now() : 0;
+    let aktiv = Date.now();
+    const sichtbar = () => {
+      if (document.visibilityState === "hidden") { versteckt = Date.now(); return; }
+      const lange = versteckt && Date.now() - versteckt >= HINTERGRUND_MS;
+      versteckt = 0;
+      aktiv = Date.now();
+      if (lange && stillSicher()) applyUpdate(true);
+    };
+    const benutzt = () => { aktiv = Date.now(); };
+    const evs = ["pointerdown", "keydown", "wheel", "touchstart"];   // kein "scroll": Live-Ansichten/Chats scrollen selbst
+    document.addEventListener("visibilitychange", sichtbar);
+    evs.forEach((e) => window.addEventListener(e, benutzt, { passive: true }));
+    const id = setInterval(() => {
+      if (document.visibilityState === "visible" && Date.now() - aktiv >= UNTAETIG_MS && stillSicher()) applyUpdate(true);
+    }, 60 * 1000);
+    return () => {
+      document.removeEventListener("visibilitychange", sichtbar);
+      evs.forEach((e) => window.removeEventListener(e, benutzt));
+      clearInterval(id);
+    };
+  }, [needRefresh, pflicht]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     const on = () => setOnline(true);
@@ -100,10 +178,8 @@ export function PwaStatus() {
   // Besucher — das ist keine App-Ansicht. Der Service Worker läuft normal weiter.
   if (window.location.pathname.startsWith("/s/")) return null;
 
-  // Banner nur als FALLBACK: wenn ein Update wartet, aber (a) gerade angewandt wird, oder
-  // (b) nach der Karenz noch kein sicherer Moment (Routen-Wechsel) kam. Sonst läuft das Update
-  // still beim nächsten Navigieren.
-  if (needRefresh && (updating || graceOver)) {
+  // Banner: waehrend ein Update angewandt wird (Spinner), sonst NUR im Pflicht-Fall nach der Karenz.
+  if (needRefresh && (updating || (pflicht && graceOver))) {
     return (
       <div
         className="sticky top-0 z-[4000] flex items-center justify-center gap-3 bg-brand-500 px-3 pb-1.5 text-center text-xs font-medium text-slate-950"
@@ -118,7 +194,7 @@ export function PwaStatus() {
           <>
             <span>{newVer ? t("pwa.updateTo", { v: newVer }) : t("pwa.updateAvailable")}</span>
             <button
-              onClick={applyUpdate}
+              onClick={() => applyUpdate(false)}
               className="rounded bg-slate-950/20 px-2 py-0.5 font-semibold hover:bg-slate-950/30"
             >
               {t("pwa.update")}
