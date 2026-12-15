@@ -112,3 +112,21 @@ def test_wear_meldet_accel_neuanmeldungen(client):
     finally:
         db.close()
     assert mw == {"accel": "normal", "wach": True, "accel_neu": 12}
+
+
+def test_wear_meldet_display_an(client):
+    """Wear ab 1.2.54 (15.12.2026): Display waehrend der Aufnahme angelassen; nur bool wird uebernommen."""
+    from app import models
+    from app.db import SessionLocal
+    _, dev = _geraet(client, "messweg-display@b.de")
+    for uuid, wert, erwartet in (("messweg-uuid-disp1", True, True), ("messweg-uuid-disp2", "ja", None)):
+        client.post("/api/ingest/session", headers=dev, json={"session_uuid": uuid, "started_at": "2026-12-15T09:00:00Z"})
+        r = client.post(f"/api/ingest/session/{uuid}/complete", headers=dev, json={
+            "total_chunks": 0, "messweg": {"accel": "normal", "display_an": wert}})
+        assert r.status_code == 200, r.text
+        db = SessionLocal()
+        try:
+            mw = json.loads(db.query(models.Session).filter_by(session_uuid=uuid).one().messweg_json)
+        finally:
+            db.close()
+        assert mw.get("display_an") == erwartet

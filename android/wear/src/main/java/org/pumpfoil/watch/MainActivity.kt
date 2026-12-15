@@ -54,6 +54,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.lifecycleScope
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.Dp
@@ -118,6 +119,16 @@ class MainActivity : ComponentActivity(), AmbientLifecycleObserver.AmbientLifecy
         RecorderService.pruefeHsOrt(applicationContext)
         requestPerms()
         setContent { AppUi() }
+        // Display anlassen, wenn der Recorder es verlangt (Uhr pausiert den Sensor bei Display aus,
+        // s. RecorderService.displayAnlassen) — nur bei laufender, nicht pausierter Aufnahme.
+        lifecycleScope.launch {
+            kotlinx.coroutines.flow.combine(Recorder.state, Recorder.displayAn) { st, an ->
+                an && st.recording && !st.paused
+            }.collect { an ->
+                if (an) window.addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+                else window.clearFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+            }
+        }
     }
 
     override fun onEnterAmbient(details: AmbientLifecycleObserver.AmbientDetails) {
@@ -467,6 +478,8 @@ class MainActivity : ComponentActivity(), AmbientLifecycleObserver.AmbientLifecy
                 putString("record_mode", rm)
                 if (ab == "on" || ab == "off") putString("accel_batch", ab)
                 if (gh == "on" || gh == "off") putString("gps_hs", gh)
+                val da = c.optString("displayAn", "")
+                if (da == "auto" || da == "on" || da == "off") putString("display_an", da)
                 apply()
             }
         }

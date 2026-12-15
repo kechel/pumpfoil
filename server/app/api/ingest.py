@@ -676,8 +676,11 @@ def complete_session(
         # Sekunden) — Befund 08.12.2026, Uhr mit Zweit-Prozessor setzt den normalen Sensor trotz WakeLock aus.
         mw = {k: body.messweg[k] for k in ("gps", "gps_neu", "gps_wechsel", "accel", "puls_neu", "puls_ende", "wach",
                                            "gps_aus_s", "gps_aus_max_s", "gps_spar", "gps_neustart", "gps_modus",
-                                           "accel_neu", "accel_still_s")
+                                           "accel_neu", "accel_still_s", "display_an")
               if k in body.messweg}
+        # display_an: Wear ab 1.2.54 — Display waehrend der Aufnahme angelassen, weil der Sensor bei Display aus pausierte.
+        if "display_an" in mw and not isinstance(mw["display_an"], bool):
+            del mw["display_an"]
         for k in ("gps_aus_s", "gps_aus_max_s", "gps_spar", "gps_neustart", "gps_modus", "accel_neu", "accel_still_s"):
             if k in mw and not (isinstance(mw[k], int) and not isinstance(mw[k], bool) and -1 <= mw[k] <= 86400):
                 del mw[k]

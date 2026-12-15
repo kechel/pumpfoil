@@ -237,6 +237,23 @@ class RecorderService : Service(), SensorEventListener {
         Recorder.messwegWach = true
     }
 
+    /**
+     * DISPLAY ANLASSEN (Wear 1.2.54, 15.12.2026). Uhren mit Zweit-Prozessor (OPPO Watch X2, OnePlus Watch 3)
+     * liefern den normalen Accel nur zu 11-45 % der Aufnahme: geht das Display aus, uebernimmt der kleine Chip,
+     * und der Sensor schweigt trotz WakeLock. Mit angelassenem Display kamen beim Melder 85 % statt 35 %.
+     * Samsung/Pixel/Xiaomi/TicWatch liefern 88-100 % und sind nie betroffen. Darum: hat der Accel-Waechter
+     * einmal eingreifen muessen ("auto"), bleibt das Display fuer den Rest der Aufnahme an (Fenster-Flag in
+     * MainActivity, wirkt nur solange die App vorn steht). Server-Schalter `displayAn`: auto | on | off.
+     */
+    @Volatile private var displayAnModus = "auto"
+
+    private fun displayAnlassen() {
+        if (displayAnModus == "off" || Recorder.displayAn.value) return
+        Recorder.displayAn.value = true
+        Recorder.messwegDisplayAn = true
+        android.util.Log.i("Pumpfoil", "Display bleibt an (Modus $displayAnModus)")
+    }
+
     private fun cpuSchlafenLassen() {
         try { wachHalten?.takeIf { it.isHeld }?.release() } catch (_: RuntimeException) {}
         wachHalten = null
@@ -265,6 +282,7 @@ class RecorderService : Service(), SensorEventListener {
                     sensors.registerListener(this@RecorderService, s, accelPeriodeUs, h)
                     accelAngemeldetMs = jetzt
                     Recorder.messwegAccelNeu++
+                    if (displayAnModus == "auto") displayAnlassen()
                     android.util.Log.w("Pumpfoil", "Accel seit ${(jetzt - seit) / 1000} s still — neu angemeldet (${Recorder.messwegAccelNeu})")
                 }
                 h.postDelayed(this, ACCEL_PRUEF_MS)
@@ -295,6 +313,8 @@ class RecorderService : Service(), SensorEventListener {
                     accelAngemeldetMs = SystemClock.elapsedRealtime(); letzterAccelMs = 0L
                     h.removeCallbacks(accelPruefer)
                     h.postDelayed(accelPruefer, ACCEL_PRUEF_MS)
+                    displayAnModus = prefs.getString("display_an", "auto") ?: "auto"
+                    if (displayAnModus == "on") displayAnlassen()
                 }
                 Recorder.messwegAccel = "normal"
                 android.util.Log.i("Pumpfoil", "Accel: normale Variante (${if (batch) "keine Wake-up-Variante" else "vom Server abgeschaltet"})")
@@ -697,6 +717,7 @@ class RecorderService : Service(), SensorEventListener {
         sensors.unregisterListener(this)
         cpuSchlafenLassen()
         accelHandler?.removeCallbacks(accelPruefer); accelHandler = null; accelNormal = null
+        Recorder.displayAn.value = false
         accelThread?.quitSafely(); accelThread = null
         accelAusduenner.reset()
         waechter?.shutdownNow(); waechter = null

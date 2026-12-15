@@ -36,6 +36,15 @@ Sonder-Einstellungen der Tester stehen dabei, damit sie keinen Versionsvergleich
   Stille ab- und wieder anmelden (Uhr mit Zweit-Prozessor setzte den Sensor trotz WakeLock 10-250 s aus, GPS lueckenlos).
   Messweg `accel_neu`/`accel_still_s`, Server nimmt beide an. Kompiliert + Unit-Tests gruen; vor dem Einreichen im Wear-
   Emulator eine Aufnahme laufen lassen (Waechter darf auf normalen Uhren nie feuern: `accel_neu` = 0). Danach Feldtest beim Melder.
+  **15.12. dazu „Display anlassen“ (Jans OK):** nur OPPO Watch X2 (OWWE251) + OnePlus Watch 3 (OPWWE251) liefern den
+  Accel zu 11-45 % (Zweit-Prozessor, Sensor schweigt bei Display aus); Samsung/Pixel/Xiaomi/TicWatch seit 15.11. 88-100 %.
+  Melder-Test 09.12.: Display an -> 85 % statt 35 %. Server-Schalter `displayAn` (auto|on|off, Env `WEAR_DISPLAY_AN`,
+  Standard auto): bei auto bleibt das Display nach dem ersten Waechter-Eingriff fuer den Rest der Aufnahme an
+  (FLAG_KEEP_SCREEN_ON, nur bei laufender, nicht pausierter Aufnahme), Messweg `display_an`. **Emulator 15.12. geprueft:**
+  Debug auto 3 Aufnahmen `accel_neu` 0 / `display_an` false; on: Flag in Aufnahme 1, Pause 0, Fortsetzen 1, Stopp 0,
+  Server `display_an` true; R8-Release (debug-signiert) dasselbe ohne Absturz. NOCH NICHT gebumpt. Offen nur auf echter
+  Uhr: geht das Display beim Handgelenk-Senken trotzdem aus, kommen damit ~100 %? Nach Release: Sessions der zwei Uhren
+  (`accel_neu`, `display_an`, Abdeckung) pruefen, Melder Bescheid geben.
 - **🔲 05.12. — Naechstes App-Release vorbereitet, wartet auf die Freigabe von Android 1.1.52 (Jan: „releasen sobald das
   letzte android release freigegeben wurde").** Portiert aus dem Web (Stand 4f5ff5a42): Saison-Rangliste als Unterreiter
   „Tageswertung | Saison-Rangliste" mit Schaltern „Ø je Tag" (ab 10 Tagen) und „Punkteverteilung" (Standard aus, zwei

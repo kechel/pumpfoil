@@ -418,6 +418,7 @@ object Recorder {
         prevLat = Double.NaN; prevLon = Double.NaN; alteFixes = 0; lastHrMs = 0; letzteGpsT = -1; genauigkeit.reset()
         messwegGps = "lm"; messwegGpsNeu = 0; messwegGpsWechsel = ""; messwegAccel = "normal"; messwegWach = false
         messwegAccelNeu = 0; messwegAccelStillMs = 0L
+        messwegDisplayAn = false; displayAn.value = false
         messwegPulsNeu = 0; messwegPulsEnde = ""
         distM = 0.0; maxMps = 0.0; maxGlattWin.clear(); spdMaxGlatt = 0.0; hrSum = 0; hrCount = 0; maxHrV = 0; lastHr = 0
         val meta = JSONObject()
@@ -543,7 +544,8 @@ object Recorder {
                 .put("messweg", JSONObject().put("gps", messwegGps).put("gps_neu", messwegGpsNeu)
                     .put("gps_wechsel", messwegGpsWechsel).put("accel", messwegAccel)
                     .put("puls_neu", messwegPulsNeu).put("puls_ende", messwegPulsEnde).put("wach", messwegWach)
-                    .put("accel_neu", messwegAccelNeu).put("accel_still_s", (messwegAccelStillMs / 1000L).toInt()))
+                    .put("accel_neu", messwegAccelNeu).put("accel_still_s", (messwegAccelStillMs / 1000L).toInt())
+                    .put("display_an", messwegDisplayAn))
                 .put("hr_source", when {
                     hrCount == 0 -> "none"
                     _state.value.pulsMessung -> "active"
@@ -822,6 +824,9 @@ object Recorder {
     @Volatile var messwegWach = false        // CPU per WakeLock wach gehalten (normaler Accel, ab 1.2.44)
     @Volatile var messwegAccelNeu = 0        // normaler Accel nach Stille neu angemeldet (Accel-Waechter, 1.2.54)
     @Volatile var messwegAccelStillMs = 0L   // Summe der Accel-Stillen ueber 2 s waehrend der Aufnahme (1.2.54)
+    @Volatile var messwegDisplayAn = false   // Display waehrend der Aufnahme angelassen (Sensor-Pausen, 1.2.54)
+    /** Display anlassen, solange aufgezeichnet wird (RecorderService.displayAnlassen; MainActivity setzt das Fenster-Flag). */
+    val displayAn = MutableStateFlow(false)
     @Volatile var messwegPulsNeu = 0         // Uebung vom Puls-Waechter neu angefordert (1.2.43)
     @Volatile var messwegPulsEnde = ""       // fremdes Ende der Uebung: "ZUSTAND/endReason" (1.2.43)
 
