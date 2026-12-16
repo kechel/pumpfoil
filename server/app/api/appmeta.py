@@ -1019,6 +1019,22 @@ ABGELEHNT: list[dict] = [
 # Changelog-Tabelle (`changelog_items`) uebernommen, mit `versionen = {"garmin": "1.0.86"}` —
 # genau der Weg, den der Kommentar unter `items` beschreibt.
 IN_REVIEW: list[dict] = [
+    {"name": "Android phone", "version": "1.1.54",
+     # Code 69, am 16.12.2026 bei Google Play eingereicht (Jans Meldung, Vorabpruefungen laufen), Bau aus da63e98b0.
+     "eingereicht": "2026-12-16",
+     "items": [
+         "SUP sessions show the max speed of the whole ride next to the max speed on the foil.",
+         "Paddle-up attempts on the session map can be switched off, so you can see the speed coloring underneath.",
+         "Home › Stats › Speed: for sports where the whole ride counts, like SUP foil and wing foil, the speed distribution covers your moving time on the whole ride.",
+         "Downwind sessions and records show your fastest kilometer and fastest 10 km.",
+     ]},
+    # 08.12./15.12.2026: Accel-Waechter (4479d92ea) + Display anlassen (55f138682) fuer Uhren, die den Sensor bei Display aus pausieren.
+    {"name": "Wear OS", "version": "1.2.54",
+     # Code 1065, zusammen mit Android 1.1.54 am 16.12.2026 eingereicht (Wear-OS-Spur).
+     "eingereicht": "2026-12-16",
+     "items": [
+         "Fixes missing pumps on watches that pause the motion sensor when the screen turns off.",
+     ]},
     {"name": "Android phone (AppGallery)", "version": "1.1.53",
      # Nach der Ablehnung vom 14.12. (nur Festland-China-Vorgaben) dasselbe APK 1.1.53 (68) neu eingereicht (Jans Meldung
      # 14.12.2026, „New version - Reviewing", Upload 2026-12-14 11:06:50), Laenderliste OHNE Chinese mainland, Remarks dazu.
@@ -1278,19 +1294,7 @@ NAECHSTES: list[dict] = [
     # iPhone + Apple Watch 1.1.69 am 26.11. eingereicht -> IN_REVIEW.
     # 09.12.2026: Web-Stand der SUP-Nutzermeldungen (6922bdea7) in beide Apps, nicht gebumpt (Android 1.1.53 im Review).
     # 12.12.2026: Downwind schnellster Kilometer / schnellste 10 km (d729d60e0, Web + Android + iOS).
-    # 16.12.2026: Android 1.1.54 (69) / Wear 1.2.54 (1065) gebumpt; Phone-Punkte im Emulator durchgeklickt.
-    {"name": "Android phone", "version": "1.1.54",
-     "items": [
-         "SUP sessions show the max speed of the whole ride next to the max speed on the foil.",
-         "Paddle-up attempts on the session map can be switched off, so you can see the speed coloring underneath.",
-         "Home › Stats › Speed: for sports where the whole ride counts, like SUP foil and wing foil, the speed distribution covers your moving time on the whole ride.",
-         "Downwind sessions and records show your fastest kilometer and fastest 10 km.",
-     ]},
-    # 08.12./15.12.2026: Accel-Waechter (4479d92ea) + Display anlassen (55f138682) fuer Uhren, die den Sensor bei Display aus pausieren.
-    {"name": "Wear OS", "version": "1.2.54",
-     "items": [
-         "Fixes missing pumps on watches that pause the motion sensor when the screen turns off.",
-     ]},
+    # Android 1.1.54 / Wear 1.2.54 am 16.12. eingereicht -> IN_REVIEW.
     {"name": "iPhone + Apple Watch", "version": "1.1.72",
      "items": [
          "SUP sessions show the max speed of the whole ride next to the max speed on the foil.",
