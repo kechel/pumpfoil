@@ -694,9 +694,10 @@ _APP_META: dict[str, dict[str, str]] = {
     # Android-Handy-App in der Huawei AppGallery (Jan 08.12.2026: „im Changelog eine eigene Section … getrenntes In Review
     # und Released"). Gleicher Code wie Play (docs/ANDROID-STORES.md), eigene Einreichung und eigener Freigabe-Stand.
     "android-appgallery": {
-        "latest": "",       # erst bei der Freigabe setzen
+        "latest": "1.1.53",  # FREIGEGEBEN 2026-12-16: AppGallery-Mail „approved … successfully released" (Jans Meldung), Code 68,
+        # Einreichung vom 14.12. ohne Festland-China. Erste AppGallery-Fassung der Handy-App.
         "min_supported": "",
-        "store_url": "",    # nach der Freigabe: https://appgallery.huawei.com/app/detail?id=org.pumpfoil.app (im Browser pruefen)
+        "store_url": "https://appgallery.huawei.com/app/detail?id=org.pumpfoil.app",  # Muster wie Watch 5 (ueber den Paketnamen)
     },
     "huawei-gt": {          # watch-huawei/lite: Watch GT / Fit / D (LiteOS), braucht Wear Engine
         "latest": "",
@@ -1035,14 +1036,7 @@ IN_REVIEW: list[dict] = [
      "items": [
          "Fixes missing pumps on watches that pause the motion sensor when the screen turns off.",
      ]},
-    {"name": "Android phone (AppGallery)", "version": "1.1.53",
-     # Nach der Ablehnung vom 14.12. (nur Festland-China-Vorgaben) dasselbe APK 1.1.53 (68) neu eingereicht (Jans Meldung
-     # 14.12.2026, „New version - Reviewing", Upload 2026-12-14 11:06:50), Laenderliste OHNE Chinese mainland, Remarks dazu.
-     # Bei der Freigabe `_APP_META["android-appgallery"]` latest + store_url setzen und diesen Eintrag entfernen.
-     "eingereicht": "2026-12-14",
-     "items": [
-         "New: the Pumpfoil app for Android phones is coming to Huawei AppGallery, for phones without Google Play.",
-     ]},
+    # Android phone (AppGallery) 1.1.53 am 16.12. freigegeben -> _APP_META["android-appgallery"].
     {"name": "Huawei Watch GT / Fit / D", "version": "1.0.10",
      # Pumpfoil GT (Lite) 1.0.10 (1000010), am 08.12.2026 eingereicht (Jans Meldung), Mac-Bau aus 7e6b64158+ ohne Snapshot-Warnung,
      # im Simulator getestet. Fixes zum Pruefbericht 07.12. (Krone Richtung/Traegheit, Wischen, Start); Remarks mit APK-Link.
