@@ -32,6 +32,16 @@ Sonder-Einstellungen der Tester stehen dabei, damit sie keinen Versionsvergleich
 
 ## 🚀 App-Release-Stand
 
+- **🔲 16.12. — Android 1.1.54 (69) / Wear 1.2.54 (1065) GEBUMPT, bereit zum Bauen (Jan baut, signiert, laedt hoch).**
+  Inhalt Phone: SUP-Punkte (6922bdea7/134494864) + Downwind schnellster km / 10 km (d729d60e0). Wear: Accel-Waechter +
+  Display anlassen (unten). **Emulator 16.12. (Debug, Testkonto, lokaler Server) durchgeklickt:** Downwind-Session Kacheln
+  „Schnellster Kilometer" 2:10 · 27,6 km/h und „Schnellste 10 km" 28:32 · 21,0 km/h wie die API; Profilseite des Fahrers
+  Rekorde schnellster km / 10 km (Zeit passt zum Schnitt); SUP-Foil-Session Kachel „Max. Tempo (ganze Fahrt)" 21,8 km/h,
+  Schalter Paddle-up-Versuche blendet die orangen Marken aus, bleibt nach Neustart gemerkt; Stats › Tempo mit SUP
+  (Sportart dafuer lokal erzwungen, nicht committet) zeigt den Text „ganze Fahrt", Foil-Suche weg. Kein FATAL im Logcat.
+  `:app`/`:wear` compileReleaseKotlin + testDebugUnitTest gruen, Server test_releases/test_release_notes/test_messweg gruen.
+  appmeta NAECHSTES: Android phone 1.1.54 (4 Punkte), Wear OS 1.2.54 (1 Punkt). AppGallery: 1.1.54 erst nach Freigabe
+  von 1.1.53 dort nachreichen. Changelog-Ereignis beim Einreichen.
 - **🔲 08.12. — Wear 1.2.54: Accel-Waechter (4479d92ea), fuer das naechste Android/Wear-Release.** Normaler Accel nach 3 s
   Stille ab- und wieder anmelden (Uhr mit Zweit-Prozessor setzte den Sensor trotz WakeLock 10-250 s aus, GPS lueckenlos).
   Messweg `accel_neu`/`accel_still_s`, Server nimmt beide an. Kompiliert + Unit-Tests gruen; vor dem Einreichen im Wear-
@@ -42,18 +52,12 @@ Sonder-Einstellungen der Tester stehen dabei, damit sie keinen Versionsvergleich
   Standard auto): bei auto bleibt das Display nach dem ersten Waechter-Eingriff fuer den Rest der Aufnahme an
   (FLAG_KEEP_SCREEN_ON, nur bei laufender, nicht pausierter Aufnahme), Messweg `display_an`. **Emulator 15.12. geprueft:**
   Debug auto 3 Aufnahmen `accel_neu` 0 / `display_an` false; on: Flag in Aufnahme 1, Pause 0, Fortsetzen 1, Stopp 0,
-  Server `display_an` true; R8-Release (debug-signiert) dasselbe ohne Absturz. NOCH NICHT gebumpt. Offen nur auf echter
+  Server `display_an` true; R8-Release (debug-signiert) dasselbe ohne Absturz. 16.12. gebumpt (s. o.). Offen nur auf echter
   Uhr: geht das Display beim Handgelenk-Senken trotzdem aus, kommen damit ~100 %? Nach Release: Sessions der zwei Uhren
   (`accel_neu`, `display_an`, Abdeckung) pruefen, Melder Bescheid geben.
-- **🔲 05.12. — Naechstes App-Release vorbereitet, wartet auf die Freigabe von Android 1.1.52 (Jan: „releasen sobald das
-  letzte android release freigegeben wurde").** Portiert aus dem Web (Stand 4f5ff5a42): Saison-Rangliste als Unterreiter
-  „Tageswertung | Saison-Rangliste" mit Schaltern „Ø je Tag" (ab 10 Tagen) und „Punkteverteilung" (Standard aus, zwei
-  Farbtoene), Kachel „Ø je Tag"; Freunde unter den Top 10 der Bestenlisten; Tempo-Verteilung mit beliebig vielen Vergleichen.
-  Android 9a811c36a (`:app:compileDebugKotlin` gruen), iOS 01254ca28 (nur `swiftc -parse` sauber — Xcode-Build steht aus).
-  Noch NICHT gebumpt, kein Changelog-Eintrag; vor dem Einreichen im Emulator/Simulator durchklicken.
-  09.12.: dazu SUP-Nutzermeldungen aus dem Web (6922bdea7): Kachel „Max. Tempo (ganze Fahrt)", Paddle-up-Versuche auf der
-  Karte ein/aus, Tempo-Reiter mit Text „ganze Fahrt" und ohne Vergleich mit allen Fahrern bei `art=fahrt`. appmeta
-  NAECHSTES: „Android phone" 1.1.54 und „iPhone + Apple Watch" 1.1.72 mit drei Punkten. Android kompiliert, iOS nur -parse.
+- **🔲 05.12./09.12. — iOS 1.1.72: SUP-Punkte (134494864) + Downwind km/10 km (d729d60e0), nur `swiftc -parse`.** Die
+  Portierung vom 05.12. (Saison-Rangliste usw.) steckt schon in Android 1.1.53 und iOS 1.1.71 (beide live). Vor dem
+  Einreichen von 1.1.72 im Simulator durchklicken; appmeta NAECHSTES „iPhone + Apple Watch" 1.1.72 mit vier Punkten.
 
 - **🟡 02.12. — Garmin 1.0.106 EINGEREICHT + FREIGEGEBEN. iOS 1.1.70 (81) EINGEREICHT 08:12 (Jans Meldung). Android 1.1.50 ABGELEHNT (Watch shapes), 1.1.52 (67) / Wear 1.2.52 (1063) EINGEREICHT.**
 - **🟡 26.11. — iOS 1.1.69 (80) EINGEREICHT 13:58 (✅ FREIGEGEBEN 26.11.), Android 1.1.50 (65) / Wear 1.2.50 (1061) EINGEREICHT ~14:00, Pumpfoil GT 1.0.8 EINGEREICHT ~15:35 (Jans Meldungen).**
