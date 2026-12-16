@@ -335,6 +335,8 @@ const fr: Record<string, string> = {
   "rec.paddleSuccess": "Le plus de paddle-ups réussis",
   "rec.paddleQuote": "Meilleur taux de paddle-up",
   "rec.paddleFoilLongest": "Plus long vol après un paddle-up",
+  "rec.paddleAttempts": "Le plus de tentatives de paddle-up",
+  "rec.paddleHint": "Pas encore de paddle-up réussi — tes tentatives par session sont dans {tab} › « {kurve} ».",
   "rec.wakeLongest": "Plus long passage sur la vague",
   "rec.wakeTime": "Le plus de temps sur la vague",
   "rec.dwAb": "Plus long downwind A→B",

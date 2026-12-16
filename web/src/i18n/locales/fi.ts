@@ -376,6 +376,8 @@ const fi: Record<string, string> = {
   "rec.paddleSuccess": "Eniten onnistuneita paddle-upeja",
   "rec.paddleQuote": "Paras paddle-up-osuus",
   "rec.paddleFoilLongest": "Pisin foilaus paddle-upin jälkeen",
+  "rec.paddleAttempts": "Eniten paddle-up-yrityksiä",
+  "rec.paddleHint": "Ei vielä onnistunutta paddle-upia — yrityksesi sessioittain löydät kohdasta {tab} › ”{kurve}”.",
   "rec.wakeLongest": "Pisin pätkä aallolla",
   "rec.wakeTime": "Eniten aikaa aallolla",
   "rec.dwAb": "Pisin downwind A→B",

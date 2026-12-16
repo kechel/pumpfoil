@@ -609,7 +609,8 @@ fun RecordGrid(r: PeriodRecords?, showSpot: Boolean, onOpen: (Int) -> Unit, modi
     val items0 = if (nurSport) zusatz else alle.filter { it.label !in ohneTexte } + zusatz
     // `nurBelegt` (Spot-Ansicht, Jan 28.10.2026): nur Kacheln mit Rekord, keine Reihen aus „–".
     // Hat das Zeitfenster gar keinen Rekord, bleiben die „–"-Kacheln (statt einer leeren Flaeche).
-    val belegt = if (nurBelegt && r != null) items0.filter { it.e.value > 0.0 && (it.e.sessionId != null || it.ohneSession) } else emptyList()
+    // Quote mit Anzahl ist auch bei 0 % belegt („0 % von 75", 16.12.2026).
+    val belegt = if (nurBelegt && r != null) items0.filter { (it.e.value > 0.0 || it.e.anzahl != null) && (it.e.sessionId != null || it.ohneSession) } else emptyList()
     val items = belegt.ifEmpty { items0 }
     // Sprint-Kacheln (17.11.2026, Web Home.tsx): Session mit Lauf und hervorgehobenem Sprint wie die Event-Bestenliste.
     val oeffneLauf = LocalOpenSessionLauf.current
@@ -619,7 +620,7 @@ fun RecordGrid(r: PeriodRecords?, showSpot: Boolean, onOpen: (Int) -> Unit, modi
                 row.forEach { ri ->
                     // Wert vorhanden? Fuer die nutzerbezogenen Rekorde reicht der WERT — sie
                     // haben keine Session (s. RecItem.ohneSession).
-                    val has = ri.e.value > 0.0 && (ri.e.sessionId != null || ri.ohneSession)
+                    val has = (ri.e.value > 0.0 || ri.e.anzahl != null) && (ri.e.sessionId != null || ri.ohneSession)
                     // Verlinken nur, wenn es wirklich eine Session gibt.
                     val klickbar = has && ri.e.sessionId != null
                     Card(
@@ -686,7 +687,7 @@ private fun fmtDurC(s: Double): String = fmtLaufDauer(s)
 private val REK_SAETZE: Map<String, List<String>> = mapOf(
     "wind" to listOf("jibe_quote", "tack_quote", "vmg_best", "upwind_m", "jibes_foil", "ride_longest", "ride_farthest"),
     "wind_ohne_foil" to listOf("vmg_best", "upwind_m", "ride_longest", "ride_farthest"),
-    "sup" to listOf("paddle_success", "paddle_quote", "paddle_foil_longest"),
+    "sup" to listOf("paddle_success", "paddle_quote", "paddle_foil_longest", "paddle_attempts"),
     "paddel" to listOf("ride_longest", "ride_farthest"),
     "fahrten" to listOf("ride_longest", "ride_farthest"),   // Ski/Snowboard alpin (01.12.2026)
     "wake" to listOf("wake_longest", "wake_time"),
@@ -718,6 +719,7 @@ private fun sportRecItems(r: PeriodRecords?, sport: String?): List<RecItem> {
         "ride_farthest" to Triple("rec.rideFarthest", km, r.rideFarthest),
         "paddle_success" to Triple("rec.paddleSuccess", n, r.paddleSuccess), "paddle_quote" to Triple("rec.paddleQuote", pct, r.paddleQuote),
         "paddle_foil_longest" to Triple("rec.paddleFoilLongest", dur, r.paddleFoilLongest),
+        "paddle_attempts" to Triple("rec.paddleAttempts", n, r.paddleAttempts),   // meiste Versuche (16.12.2026)
         "wake_longest" to Triple("rec.wakeLongest", dur, r.wakeLongest), "wake_time" to Triple("rec.wakeTime", dur, r.wakeTime),
         "dw_ab" to Triple("rec.dwAb", km, r.dwAb), "dw_ab_speed" to Triple("rec.dwAbSpeed", kmh, r.dwAbSpeed),
         // Downwind (12.12.2026): Wert = Schnitt km/h, gezeigt Zeit + Schnitt
@@ -753,12 +755,18 @@ fun SportRekordeZeilen(zeilen: List<SportRekordeZeile>, titel: String, onOpen: (
                     val m = z.rekorde
                     val pr = PeriodRecords(jibeQuote = m["jibe_quote"], tackQuote = m["tack_quote"], vmgBest = m["vmg_best"],
                         upwindM = m["upwind_m"], jibesFoil = m["jibes_foil"], rideLongest = m["ride_longest"], rideFarthest = m["ride_farthest"],
-                        paddleSuccess = m["paddle_success"], paddleQuote = m["paddle_quote"], paddleFoilLongest = m["paddle_foil_longest"],
+                        paddleSuccess = m["paddle_success"], paddleQuote = m["paddle_quote"], paddleFoilLongest = m["paddle_foil_longest"], paddleAttempts = m["paddle_attempts"],
                         wakeLongest = m["wake_longest"], wakeTime = m["wake_time"], dwAb = m["dw_ab"], dwAbSpeed = m["dw_ab_speed"], dwKm1 = m["dw_km1"], dwKm10 = m["dw_km10"],
                         waves = m["waves"], waveLongest = m["wave_longest"], waveFarthest = m["wave_farthest"],
                         waveTopSpeed = m["wave_top_speed"], wavesInRow = m["waves_in_row"],
                         sprint100m = m["sprint_100m"], sprint60s = m["sprint_60s"])
                     RecordGrid(pr, showSpot = true, onOpen = onOpen, sport = z.sport, nurSport = true)
+                    // SUP-Foil ohne geschafften Paddle-up (16.12.2026, wie Web): wohin die Versuche fuehren.
+                    if (z.sport == "sup_paddle" && (m["paddle_success"]?.value ?: 0.0) <= 0.0 && (m["paddle_attempts"]?.value ?: 0.0) > 0.0) {
+                        Text(I18n.t("rec.paddleHint").replace("{tab}", I18n.t("tab.stats") + " › " + I18n.t("nav.history"))
+                            .replace("{kurve}", I18n.t("history.paddleUps")),
+                            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
                 }
             }
         }

@@ -390,6 +390,8 @@ const nl: Record<string, string> = {
   "rec.paddleSuccess": "Meeste geslaagde paddle-ups",
   "rec.paddleQuote": "Beste paddle-upquote",
   "rec.paddleFoilLongest": "Langste foil na een paddle-up",
+  "rec.paddleAttempts": "Meeste paddle-up-pogingen",
+  "rec.paddleHint": "Nog geen geslaagde paddle-up — je pogingen per sessie staan onder {tab} › ‘{kurve}’.",
   "rec.wakeLongest": "Langste stuk op de golf",
   "rec.wakeTime": "Meeste tijd op de golf",
   "rec.dwAb": "Langste downwind A→B",

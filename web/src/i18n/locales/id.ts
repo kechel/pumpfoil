@@ -384,6 +384,8 @@ const id: Record<string, string> = {
   "rec.paddleSuccess": "Paddle-up berhasil terbanyak",
   "rec.paddleQuote": "Rasio paddle-up terbaik",
   "rec.paddleFoilLongest": "Foil terlama setelah paddle-up",
+  "rec.paddleAttempts": "Percobaan paddle-up terbanyak",
+  "rec.paddleHint": "Belum ada paddle-up yang berhasil — percobaanmu per sesi ada di {tab} › “{kurve}”.",
   "rec.wakeLongest": "Bagian terlama di gelombang",
   "rec.wakeTime": "Waktu terbanyak di gelombang",
   "rec.dwAb": "Downwind A→B terjauh",

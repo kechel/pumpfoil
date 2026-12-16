@@ -1295,6 +1295,12 @@ NAECHSTES: list[dict] = [
          "Paddle-up attempts on the session map can be switched off, so you can see the speed coloring underneath.",
          "Home › Stats › Speed: for sports where the whole ride counts, like SUP foil and wing foil, the speed distribution covers your moving time on the whole ride.",
          "Downwind sessions and records show your fastest kilometer and fastest 10 km.",
+         "SUP foil records show your most paddle-up attempts in one session and your share even before the first paddle-up onto the foil.",
+     ]},
+    # 16.12.2026: Paddle-up-Versuche + 0-%-Quote in den SUP-Rekorden (Web live); Android 1.1.54 liegt im Review -> naechste Fassung.
+    {"name": "Android phone", "version": "",
+     "items": [
+         "SUP foil records show your most paddle-up attempts in one session and your share even before the first paddle-up onto the foil.",
      ]},
     {"name": "Huawei Watch 3 / 4", "version": "on hold",
      "spaeter": "not planned for now",

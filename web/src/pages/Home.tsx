@@ -167,6 +167,8 @@ export const REC_ITEMS: { key: keyof RecordSet; labelKey: string; fmt: (v: numbe
   { key: "paddle_success", labelKey: "rec.paddleSuccess", fmt: (v) => `${Math.round(v)}` },
   { key: "paddle_quote", labelKey: "rec.paddleQuote", fmt: (v) => `${Math.round(v * 100)} %` },
   { key: "paddle_foil_longest", labelKey: "rec.paddleFoilLongest", fmt: (v) => fmtLaufDauer(v) },
+  // Meiste Versuche in einer Session (16.12.2026): ohne geschafften Paddle-up blieben die SUP-Kacheln sonst alle leer.
+  { key: "paddle_attempts", labelKey: "rec.paddleAttempts", fmt: (v) => `${Math.round(v)}` },
   { key: "wake_longest", labelKey: "rec.wakeLongest", fmt: (v) => fmtLaufDauer(v) },
   { key: "wake_time", labelKey: "rec.wakeTime", fmt: (v) => fmtLaufDauer(v) },
   { key: "dw_ab", labelKey: "rec.dwAb", fmt: (v) => `${(v / 1000).toFixed(1)} km` },
@@ -204,6 +206,10 @@ export function SportRekordeZeilen({ sportarten, titel }: {
           <div key={z.sport} className="rounded-xl border border-slate-800 p-3">
             <div className="mb-2 inline-flex rounded bg-amber-500/15 px-2 py-0.5 text-sm text-amber-700 dark:text-amber-300">{t(`cls.sport.${z.sport}`)}</div>
             <RecordGrid rec={z.rekorde as RecordSet} sport={z.sport} nurSport showSpot />
+            {/* SUP-Foil ohne geschafften Paddle-up (16.12.2026): wohin die Versuche fuehren, statt nur leerer Kacheln. */}
+            {z.sport === "sup_paddle" && !(z.rekorde as RecordSet).paddle_success?.value && (z.rekorde as RecordSet).paddle_attempts?.value ? (
+              <p className="mt-2 text-sm text-slate-400">{t("rec.paddleHint", { tab: `${t("tab.stats")} › ${t("nav.history")}`, kurve: t("history.paddleUps") })}</p>
+            ) : null}
           </div>
         ))}
       </div>
@@ -221,7 +227,7 @@ export const SPORT_REC: Record<string, string[]> = {
   snowkite: ["vmg_best", "upwind_m", "ride_longest", "ride_farthest"],
   kite_atb: ["vmg_best", "upwind_m", "ride_longest", "ride_farthest"],
   kitebuggy: ["vmg_best", "upwind_m", "ride_longest", "ride_farthest"],
-  sup_paddle: ["paddle_success", "paddle_quote", "paddle_foil_longest"],
+  sup_paddle: ["paddle_success", "paddle_quote", "paddle_foil_longest", "paddle_attempts"],
   sup: ["ride_longest", "ride_farthest"],
   ski_alpin: ["ride_longest", "ride_farthest", "carve_last_max", "turns_ride_max"],
   snowboard_alpin: ["ride_longest", "ride_farthest", "carve_last_max", "turns_ride_max"],
@@ -261,7 +267,7 @@ export function RecordGrid({ rec, showSpot, sport, nurSport, nurBelegt }: { rec?
   // `nurBelegt` (Spot-Ansicht, Jan 28.10.2026): nur Kacheln mit Rekord, keine Reihen aus „–".
   // Hat das Zeitfenster gar keinen Rekord, bleiben die „–"-Kacheln (statt einer leeren Flaeche).
   const belegt = nurBelegt && rec
-    ? alleItems.filter((it) => { const r = rec[it.key]; return !!(r && r.value && (r.session_id || it.key === "carves180")); })
+    ? alleItems.filter((it) => { const r = rec[it.key]; return !!(r && (r.value || (r as any).anzahl) && (r.session_id || it.key === "carves180")); })
     : [];
   const items = belegt.length ? belegt : alleItems;
   return (
@@ -269,7 +275,8 @@ export function RecordGrid({ rec, showSpot, sport, nurSport, nurBelegt }: { rec?
       {items.map((it) => {
         const r = rec?.[it.key];
         // Der Carve-Rekord hängt an keiner Session (session_id ist null) — für ihn reicht ein Wert.
-        const has = !!(r && r.value && (r.session_id || (r as any).extern_url || it.key === "carves180"));
+        // Eine Quote mit Anzahl ist auch bei 0 % belegt („0 % von 75", 16.12.2026) — sonst zaehlt erst ein Wert ueber 0.
+        const has = !!(r && (r.value || (r as any).anzahl) && (r.session_id || (r as any).extern_url || it.key === "carves180"));
         const inner = (
           <Card className="relative isolate h-full overflow-hidden p-3">
             {/* Streckenverlauf auf JEDER Kachel (Jan, 02.11.2026: der Versuch „nur die erste" ist zurueckgenommen). */}

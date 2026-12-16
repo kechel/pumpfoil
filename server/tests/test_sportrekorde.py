@@ -30,6 +30,23 @@ def test_paddle_up_quote_und_anzahl():
     assert _bestes("paddle_foil_longest", {1: a}) == (30.0, 1)
 
 
+def test_paddle_up_ohne_erfolg_zeigt_versuche_und_null_quote():
+    # 16.12.2026: ein Fahrer ohne geschafften Paddle-up sah nur leere Kacheln. Jetzt: meiste Versuche und 0 % von N
+    # (bei Gleichstand die groessere Anzahl); ein Erfolg bleibt weiter Voraussetzung fuer „geschafft"/„laengster Flug".
+    v = lambda erg: {"ergebnis": erg, "foil_s": 30.0 if erg == "foil" else None}  # noqa: E731
+    a = {"auf_foil": 0, "versuche": [v("nein")] * 75}
+    b = {"auf_foil": 0, "versuche": [v("nein")] * 108}
+    c = {"auf_foil": 0, "versuche": [v("nein")] * 4}                           # unter der Mindestzahl
+    assert _bestes("paddle_attempts", {1: a, 2: b}) == (108.0, 2)
+    assert _bestes("paddle_quote", {1: a, 2: b, 3: c}) == (0.0, 2)
+    assert _bestes("paddle_quote", {3: c}) is None
+    assert _bestes("paddle_success", {1: a, 2: b}) is None
+    assert _bestes("paddle_foil_longest", {1: a, 2: b}) is None
+    # Ein Erfolg schlaegt jede 0-%-Quote
+    d = {"auf_foil": 1, "versuche": [v("foil")] + [v("nein")] * 9}
+    assert _bestes("paddle_quote", {2: b, 4: d}) == (0.1, 4)
+
+
 def test_downwind_tempo_erst_ab_2_km():
     e1 = {"fahrten": [{"ab_m": 1500, "ab_kmh": 30.0}]}
     e2 = {"fahrten": [{"ab_m": 5000, "ab_kmh": 18.0}]}

@@ -346,6 +346,8 @@ const sv: Record<string, string> = {
   "rec.paddleSuccess": "Flest paddle-ups upp på foilen",
   "rec.paddleQuote": "Bästa andel paddle-ups",
   "rec.paddleFoilLongest": "Längst på foilen efter en paddle-up",
+  "rec.paddleAttempts": "Flest paddle-up-försök",
+  "rec.paddleHint": "Ännu ingen paddle-up upp på foilen — dina försök per session hittar du under {tab} › ”{kurve}”.",
   "rec.wakeLongest": "Längsta sträcka på svallet",
   "rec.wakeTime": "Mest tid på svallet",
   "rec.dwAb": "Längsta downwind A→B",

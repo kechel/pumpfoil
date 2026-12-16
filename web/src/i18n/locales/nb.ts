@@ -405,6 +405,8 @@ const nb: Record<string, string> = {
   "rec.paddleSuccess": "Flest vellykkede paddle-ups",
   "rec.paddleQuote": "Beste paddle-up-andel",
   "rec.paddleFoilLongest": "Lengste foil etter paddle-up",
+  "rec.paddleAttempts": "Flest paddle-up-forsøk",
+  "rec.paddleHint": "Ingen vellykket paddle-up ennå — forsøkene dine per økt finner du under {tab} › «{kurve}».",
   "rec.wakeLongest": "Lengste strekk på bølgen",
   "rec.wakeTime": "Mest tid på bølgen",
   "rec.dwAb": "Lengste downwind A→B",

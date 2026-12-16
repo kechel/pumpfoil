@@ -70,6 +70,10 @@ SUP = (
                                                      MIN_PADDLE_UP), quote=True),
     Metrik("paddle_foil_longest", "paddel", lambda e: _max([v for v in e.get("versuche") or []
                                                             if v.get("ergebnis") == "foil"], "foil_s")),
+    # Meiste Versuche in einer Session (16.12.2026, Meldung eines Fahrers: ohne geschafften Paddle-up blieben alle
+    # SUP-Kacheln leer). Gleichstand: mehr davon aufs Foil.
+    Metrik("paddle_attempts", "paddel", lambda e: (len(e.get("versuche") or []) or None) and
+           (float(len(e["versuche"])), float(e.get("auf_foil") or 0))),
 )
 WAKE = (
     Metrik("wake_longest", "welle_pumpen", lambda e: (e.get("laengste_welle_s") or None) and
@@ -217,7 +221,9 @@ def bestes(db, metrik: Metrik, zeilen: list[tuple], merk: dict) -> tuple | None:
             w = metrik.wert(e)
         except (KeyError, TypeError, ValueError, ZeroDivisionError):
             w = None
-        if not w or w[0] is None or w[0] <= 0:
+        # Quoten zaehlen auch bei 0 % (16.12.2026): „0 % von 75" ist eine Aussage, ab der Mindestzahl Versuche;
+        # bei Gleichstand gewinnt die groessere Anzahl. Alles andere wie bisher erst ab einem Wert ueber 0.
+        if not w or w[0] is None or w[0] < 0 or (w[0] == 0 and not metrik.quote):
             continue
         if best is None or (w[0], w[1]) > (best[0][0], best[0][1]):
             best = (w, z)

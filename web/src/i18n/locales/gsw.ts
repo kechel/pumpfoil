@@ -336,6 +336,8 @@ const gsw: Record<string, string> = {
   "rec.paddleSuccess": "Am meischte Paddle-ups ufs Foil",
   "rec.paddleQuote": "Bescht Paddle-up-Quote",
   "rec.paddleFoilLongest": "Längschts Foil nach Paddle-up",
+  "rec.paddleAttempts": "Am meischte Paddle-up-Versüech",
+  "rec.paddleHint": "No kei Paddle-up ufs Foil — dini Versüech pro Session findsch under {tab} › „{kurve}“.",
   "rec.wakeLongest": "Längschts Stück uf dr Wälle",
   "rec.wakeTime": "Am meischte Ziit uf dr Wälle",
   "rec.dwAb": "Längschte Downwind A→B",

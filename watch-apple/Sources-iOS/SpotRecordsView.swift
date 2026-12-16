@@ -34,7 +34,7 @@ func rekordZiel(_ t: RecRow, _ sid: Int) -> SessionDest {
 let REK_SAETZE: [String: [String]] = [
     "wind": ["jibe_quote", "tack_quote", "vmg_best", "upwind_m", "jibes_foil", "ride_longest", "ride_farthest"],
     "wind_ohne_foil": ["vmg_best", "upwind_m", "ride_longest", "ride_farthest"],
-    "sup": ["paddle_success", "paddle_quote", "paddle_foil_longest"],
+    "sup": ["paddle_success", "paddle_quote", "paddle_foil_longest", "paddle_attempts"],
     "paddel": ["ride_longest", "ride_farthest"],
     "fahrten": ["ride_longest", "ride_farthest"],   // Ski/Snowboard alpin (01.12.2026)
     "wake": ["wake_longest", "wake_time"],
@@ -71,6 +71,7 @@ func sportRekordZeile(_ key: String, _ r: PeriodRecords, lang: String) -> RecRow
     case "paddle_success": e = r.paddle_success; label = "rec.paddleSuccess"; fmt = anz
     case "paddle_quote": e = r.paddle_quote; label = "rec.paddleQuote"; fmt = pct
     case "paddle_foil_longest": e = r.paddle_foil_longest; label = "rec.paddleFoilLongest"; fmt = dauer
+    case "paddle_attempts": e = r.paddle_attempts; label = "rec.paddleAttempts"; fmt = anz
     case "wake_longest": e = r.wake_longest; label = "rec.wakeLongest"; fmt = dauer
     case "wake_time": e = r.wake_time; label = "rec.wakeTime"; fmt = dauer
     case "dw_ab": e = r.dw_ab; label = "rec.dwAb"; fmt = km
@@ -91,7 +92,8 @@ func sportRekordZeile(_ key: String, _ r: PeriodRecords, lang: String) -> RecRow
         fmt = { kz.fmt($0, lang) }
     default: return nil
     }
-    let da: Bool = e?.session_id != nil && (e?.value ?? 0) > 0
+    // Quote mit Anzahl ist auch bei 0 % belegt („0 % von 75", 16.12.2026)
+    let da: Bool = e?.session_id != nil && ((e?.value ?? 0) > 0 || e?.anzahl != nil)
     var text: String = da ? fmt(e?.value ?? 0) : "–"
     if da, let n = e?.anzahl {   // Quoten mit Anzahl („100 % von 146", 20.10.2026)
         text = Loc.t("rec.ofN", lang).replacingOccurrences(of: "{p}", with: text).replacingOccurrences(of: "{n}", with: String(n))
@@ -131,6 +133,13 @@ struct SportRekordeZeilenView: View {
             LazyVGrid(columns: spalten, spacing: 8) {
                 ForEach(rows) { t in kachel(t) }
             }
+            // SUP-Foil ohne geschafften Paddle-up (16.12.2026, wie Web): wohin die Versuche fuehren.
+            if z.sport == "sup_paddle" && (z.rekorde["paddle_success"]?.value ?? 0) <= 0 && (z.rekorde["paddle_attempts"]?.value ?? 0) > 0 {
+                Text(Loc.t("rec.paddleHint", lang)
+                        .replacingOccurrences(of: "{tab}", with: Loc.t("tab.stats", lang) + " › " + Loc.t("nav.history", lang))
+                        .replacingOccurrences(of: "{kurve}", with: Loc.t("history.paddleUps", lang)))
+                    .font(.footnote).foregroundStyle(.secondary)
+            }
         }
         .padding(10)
         .background(RoundedRectangle(cornerRadius: 12).stroke(Color.secondary.opacity(0.3)))
@@ -163,7 +172,7 @@ struct SportRekordeZeilenView: View {
         p.jibe_quote = m["jibe_quote"]; p.tack_quote = m["tack_quote"]; p.vmg_best = m["vmg_best"]
         p.upwind_m = m["upwind_m"]; p.jibes_foil = m["jibes_foil"]; p.ride_longest = m["ride_longest"]
         p.ride_farthest = m["ride_farthest"]; p.paddle_success = m["paddle_success"]; p.paddle_quote = m["paddle_quote"]
-        p.paddle_foil_longest = m["paddle_foil_longest"]; p.wake_longest = m["wake_longest"]; p.wake_time = m["wake_time"]
+        p.paddle_foil_longest = m["paddle_foil_longest"]; p.paddle_attempts = m["paddle_attempts"]; p.wake_longest = m["wake_longest"]; p.wake_time = m["wake_time"]
         p.dw_ab = m["dw_ab"]; p.dw_ab_speed = m["dw_ab_speed"]; p.dw_km1 = m["dw_km1"]; p.dw_km10 = m["dw_km10"]; p.waves = m["waves"]; p.wave_longest = m["wave_longest"]
         p.wave_farthest = m["wave_farthest"]; p.wave_top_speed = m["wave_top_speed"]; p.waves_in_row = m["waves_in_row"]
         p.sprint_100m = m["sprint_100m"]; p.sprint_60s = m["sprint_60s"]

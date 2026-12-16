@@ -384,6 +384,8 @@ const ja: Record<string, string> = {
   "rec.paddleSuccess": "パドルアップ成功最多",
   "rec.paddleQuote": "パドルアップ成功率",
   "rec.paddleFoilLongest": "パドルアップ後の最長フォイル",
+  "rec.paddleAttempts": "パドルアップ挑戦最多",
+  "rec.paddleHint": "まだパドルアップ成功なし — セッションごとの挑戦は {tab} › 「{kurve}」 で見られます。",
   "rec.wakeLongest": "ウェイク上最長区間",
   "rec.wakeTime": "ウェイク上最長時間",
   "rec.dwAb": "最長ダウンウインド A→B",

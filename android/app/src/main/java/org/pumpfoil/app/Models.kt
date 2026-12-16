@@ -966,6 +966,7 @@ data class PeriodRecords(
     @SerialName("paddle_success") val paddleSuccess: CommunityRecordEntry? = null,
     @SerialName("paddle_quote") val paddleQuote: CommunityRecordEntry? = null,
     @SerialName("paddle_foil_longest") val paddleFoilLongest: CommunityRecordEntry? = null,
+    @SerialName("paddle_attempts") val paddleAttempts: CommunityRecordEntry? = null,   // 16.12.2026
     @SerialName("wake_longest") val wakeLongest: CommunityRecordEntry? = null,
     @SerialName("wake_time") val wakeTime: CommunityRecordEntry? = null,
     @SerialName("dw_ab") val dwAb: CommunityRecordEntry? = null,

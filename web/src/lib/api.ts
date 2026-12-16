@@ -616,7 +616,7 @@ export interface RecordSet {
   // Rekorde je Sportart (20.10.2026, server/app/sportrekorde.py) — der Server liefert nur die der Sportart.
   jibe_quote?: StatRecord; tack_quote?: StatRecord; vmg_best?: StatRecord; upwind_m?: StatRecord;
   jibes_foil?: StatRecord; ride_longest?: StatRecord; ride_farthest?: StatRecord;
-  paddle_success?: StatRecord; paddle_quote?: StatRecord; paddle_foil_longest?: StatRecord;
+  paddle_success?: StatRecord; paddle_quote?: StatRecord; paddle_foil_longest?: StatRecord; paddle_attempts?: StatRecord;
   wake_longest?: StatRecord; wake_time?: StatRecord; dw_ab?: StatRecord; dw_ab_speed?: StatRecord; dw_km1?: StatRecord; dw_km10?: StatRecord;
   waves?: StatRecord; wave_longest?: StatRecord; wave_farthest?: StatRecord; wave_top_speed?: StatRecord; waves_in_row?: StatRecord;
   sprint_100m?: StatRecord; sprint_60s?: StatRecord;   // nur Pumpfoil/Foil Scoot (17.11.2026)

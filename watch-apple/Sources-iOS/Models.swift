@@ -424,6 +424,7 @@ struct PeriodRecords: Codable {
     var paddle_success: CommunityRecordEntry? = nil
     var paddle_quote: CommunityRecordEntry? = nil
     var paddle_foil_longest: CommunityRecordEntry? = nil
+    var paddle_attempts: CommunityRecordEntry? = nil   // meiste Versuche (16.12.2026)
     var wake_longest: CommunityRecordEntry? = nil
     var wake_time: CommunityRecordEntry? = nil
     var dw_ab: CommunityRecordEntry? = nil

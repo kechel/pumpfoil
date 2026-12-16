@@ -390,6 +390,8 @@ const cs: Record<string, string> = {
   "rec.paddleSuccess": "Nejvíc povedených paddle-upů",
   "rec.paddleQuote": "Nejlepší podíl paddle-upů",
   "rec.paddleFoilLongest": "Nejdelší foil po paddle-upu",
+  "rec.paddleAttempts": "Nejvíc pokusů o paddle-up",
+  "rec.paddleHint": "Zatím žádný povedený paddle-up — tvoje pokusy v každé session najdeš v {tab} › „{kurve}“.",
   "rec.wakeLongest": "Nejdelší úsek na vlně",
   "rec.wakeTime": "Nejvíc času na vlně",
   "rec.dwAb": "Nejdelší downwind A→B",

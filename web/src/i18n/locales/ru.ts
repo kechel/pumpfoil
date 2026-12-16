@@ -384,6 +384,8 @@ const ru: Record<string, string> = {
   "rec.paddleSuccess": "Больше всего удачных paddle-up",
   "rec.paddleQuote": "Лучшая доля paddle-up",
   "rec.paddleFoilLongest": "Самый долгий фойл после paddle-up",
+  "rec.paddleAttempts": "Больше всего попыток paddle-up",
+  "rec.paddleHint": "Удачных paddle-up пока нет — твои попытки по сессиям смотри в {tab} › «{kurve}».",
   "rec.wakeLongest": "Самый долгий отрезок на волне",
   "rec.wakeTime": "Больше всего времени на волне",
   "rec.dwAb": "Самый длинный даунвинд A→B",

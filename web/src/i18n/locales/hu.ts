@@ -346,6 +346,8 @@ const hu: Record<string, string> = {
   "rec.paddleSuccess": "Legtöbb sikeres felpaddlizás a foilra",
   "rec.paddleQuote": "Legjobb felpaddlizási arány",
   "rec.paddleFoilLongest": "Leghosszabb foilozás felpaddlizás után",
+  "rec.paddleAttempts": "Legtöbb felpaddlizási kísérlet",
+  "rec.paddleHint": "Még nem sikerült felpaddlizni a foilra — a kísérleteidet sessionönként itt találod: {tab} › „{kurve}”.",
   "rec.wakeLongest": "Leghosszabb szakasz a hullámon (wake)",
   "rec.wakeTime": "Legtöbb idő a hullámon (wake)",
   "rec.dwAb": "Leghosszabb downwind A→B",

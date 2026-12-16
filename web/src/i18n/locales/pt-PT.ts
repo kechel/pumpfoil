@@ -395,6 +395,8 @@ const ptPT: Record<string, string> = {
   "rec.paddleSuccess": "Mais paddle-ups bem-sucedidos",
   "rec.paddleQuote": "Melhor taxa de paddle-up",
   "rec.paddleFoilLongest": "Foil mais longo após paddle-up",
+  "rec.paddleAttempts": "Mais tentativas de paddle-up",
+  "rec.paddleHint": "Ainda nenhum paddle-up bem-sucedido — as tuas tentativas por sessão estão em {tab} › “{kurve}”.",
   "rec.wakeLongest": "Troço mais longo na onda",
   "rec.wakeTime": "Mais tempo na onda",
   "rec.dwAb": "Downwind A→B mais longo",

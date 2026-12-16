@@ -384,6 +384,8 @@ const zh: Record<string, string> = {
   "rec.paddleSuccess": "划桨起飞成功最多",
   "rec.paddleQuote": "最佳划桨起飞成功率",
   "rec.paddleFoilLongest": "划桨起飞后最长水翼",
+  "rec.paddleAttempts": "划桨起飞尝试最多",
+  "rec.paddleHint": "还没有划桨起飞成功 — 每次的尝试次数见 {tab} › “{kurve}”。",
   "rec.wakeLongest": "乘浪最长一段",
   "rec.wakeTime": "乘浪时间最多",
   "rec.dwAb": "最长顺风 A→B",

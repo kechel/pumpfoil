@@ -346,6 +346,8 @@ const hr: Record<string, string> = {
   "rec.paddleSuccess": "Najviše ustajanja na foil veslanjem",
   "rec.paddleQuote": "Najbolji udio ustajanja veslanjem",
   "rec.paddleFoilLongest": "Najdulji foil nakon ustajanja veslanjem",
+  "rec.paddleAttempts": "Najviše pokušaja ustajanja veslanjem",
+  "rec.paddleHint": "Još nijedno ustajanje na foil veslanjem — tvoje pokušaje po sesiji naći ćeš pod {tab} › „{kurve}”.",
   "rec.wakeLongest": "Najdulja dionica na valu broda",
   "rec.wakeTime": "Najviše vremena na valu broda",
   "rec.dwAb": "Najdulji downwind A→B",
