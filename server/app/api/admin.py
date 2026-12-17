@@ -720,7 +720,7 @@ def pending(_a: models.User = Depends(current_admin), db: Session = Depends(get_
     # weil das schoene zitate sind"). Abgearbeitet wird per Loeschen; genau diese Trennung macht
     # `DELETE /feedback/all` schon, das ebenfalls nur die ungesternten nimmt.
     feedback = int(db.query(func.count()).select_from(models.Feedback)
-                   .filter(models.Feedback.starred.isnot(True)).scalar() or 0)
+                   .filter(models.Feedback.starred.isnot(True), models.Feedback.deleted_at.is_(None)).scalar() or 0)
     # Spot-Beschreibungen: eine Meldung blendet sofort aus, erst der Blick eines Admins
     # entscheidet endgueltig — bis dahin ist es eine offene Aufgabe.
     spots = int(db.query(func.count()).select_from(models.SpotNote)
@@ -1191,6 +1191,7 @@ def feedback_list(
     rows = (
         db.query(models.Feedback, models.User.display_name, models.User.email)
         .join(models.User, models.Feedback.user_id == models.User.id)
+        .filter(models.Feedback.deleted_at.is_(None))
         .order_by(models.Feedback.id.desc()).limit(min(max(limit, 1), 500)).all()
     )
     # Anhaenge in EINER Abfrage dazu (nicht je Meldung einzeln).
@@ -1252,38 +1253,14 @@ def star_feedback(
     return {"ok": True, "starred": fb.starred}
 
 
-def _anhaenge_weg(db: Session, feedback_ids: list[int]) -> int:
-    """Anhänge einer Meldung mitsamt Dateien entfernen.
-
-    Ohne das schlägt das Löschen einer Meldung mit Anhang am Fremdschlüssel fehl (beim Selbsttest
-    am 30.08. sofort passiert) — und die Dateien blieben als Waisen auf der Platte liegen."""
-    if not feedback_ids:
-        return 0
-    from ..config import get_settings
-
-    ordner = get_settings().data_dir / "feedback"
-    rows = (db.query(models.FeedbackAttachment)
-            .filter(models.FeedbackAttachment.feedback_id.in_(feedback_ids)).all())
-    for a in rows:
-        pfad = ordner / a.stored
-        if pfad.is_file():
-            try:
-                pfad.unlink()
-            except OSError:      # Datei schon weg -> der DB-Eintrag muss trotzdem verschwinden
-                pass
-        db.delete(a)
-    db.flush()
-    return len(rows)
-
-
 @router.delete("/feedback/all")
 def delete_all_feedback(_a: models.User = Depends(current_admin), db: Session = Depends(get_db)) -> dict:
     """Alle NICHT gesternten Feedback-Einträge löschen (Admin, nach Abarbeitung).
-    ⭐-Testimonials bleiben. Route VOR /{feedback_id} registriert."""
-    ids = [i for (i,) in db.query(models.Feedback.id)
-           .filter(models.Feedback.starred.isnot(True)).all()]
-    _anhaenge_weg(db, ids)
-    n = db.query(models.Feedback).filter(models.Feedback.starred.isnot(True)).delete()
+    ⭐-Testimonials bleiben. Route VOR /{feedback_id} registriert.
+    Soft-Delete seit 17.12.2026: nur `deleted_at` setzen, Zeile und Anhaenge bleiben."""
+    n = (db.query(models.Feedback)
+         .filter(models.Feedback.starred.isnot(True), models.Feedback.deleted_at.is_(None))
+         .update({models.Feedback.deleted_at: func.now()}, synchronize_session=False))
     db.commit()
     return {"ok": True, "deleted": int(n)}
 
@@ -1293,8 +1270,9 @@ def delete_feedback(feedback_id: int, _a: models.User = Depends(current_admin), 
     fb = db.get(models.Feedback, feedback_id)
     if fb is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Feedback not found")
-    _anhaenge_weg(db, [feedback_id])
-    db.delete(fb)
+    # Soft-Delete (17.12.2026): ausblenden statt loeschen, Anhaenge bleiben.
+    if fb.deleted_at is None:
+        fb.deleted_at = func.now()
     db.commit()
     return {"ok": True}
 

@@ -80,13 +80,14 @@ def main() -> int:
 
         print()
         print("=" * 78)
-        print("FEEDBACK-FORMULAR — Achtung: bearbeitete Meldungen loescht Jan, die Tabelle")
-        print("ist kein Archiv. Leer heisst 'nichts Neues'.")
+        print("FEEDBACK-FORMULAR — bearbeitete Meldungen loescht Jan (seit 17.12.2026 nur ausgeblendet,")
+        print("deleted_at). Leer heisst 'nichts Neues'.")
         print("=" * 78)
         leer = True
         for r in c.execute(text(
                 "SELECT f.id, f.created_at, f.user_id, u.display_name, f.starred, f.url, f.text "
-                "FROM feedback f LEFT JOIN users u ON u.id = f.user_id ORDER BY f.id DESC LIMIT 20")):
+                "FROM feedback f LEFT JOIN users u ON u.id = f.user_id WHERE f.deleted_at IS NULL "
+                "ORDER BY f.id DESC LIMIT 20")):
             leer = False
             marke = "markiert" if r[4] else "OFFEN   "
             if not r[4]:

@@ -1154,6 +1154,9 @@ class Feedback(Base):
     # ⭐ = fürs Testimonial-Archiv markiert (Werbe-Zitate): überlebt „Alle löschen".
     # Vor ÖFFENTLICHER Nutzung eines Zitats den Autor fragen (Privacy) — Namen nie ungefragt publizieren.
     starred: Mapped[bool] = mapped_column(Boolean, default=False, server_default="0")
+    # Geloescht = nur ausgeblendet (Jan 17.12.2026: „bau feedback loeschen mal auf soft-delete um"). Zeile und Anhaenge
+    # bleiben, Admin-Liste/Zaehler/Posteingang sehen sie nicht mehr. Die Kontoloeschung (loeschung.py) loescht weiter hart.
+    deleted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
 
 
 class SocialChannel(Base):

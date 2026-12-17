@@ -108,6 +108,7 @@ def konto_loeschen(db: Session, user: models.User) -> dict:
     """
     uid = user.id
     dateien: list[Path] = []
+    einzeldateien: list[Path] = []
     medien: list[str] = []
 
     # 1) Sessions samt Anhaengseln. Verzeichnisse nur EINSAMMELN, nicht loeschen.
@@ -142,6 +143,18 @@ def konto_loeschen(db: Session, user: models.User) -> dict:
     for p in db.query(models.ChatPhoto).filter_by(user_id=uid).all():
         medien.append(p.url)
         db.delete(p)
+
+    # 2b') Anhaenge der eigenen Feedback-Meldungen (Screenshots/Logs unter data_dir/feedback/): die Zeilen raeumt die
+    # generische Runde unten ab, die DATEIEN kannte bisher niemand — sie blieben nach der Kontoloeschung liegen. Seit
+    # Feedback-Loeschen nur noch ausblendet (17.12.2026), ist das hier der einzige Weg, auf dem sie verschwinden.
+    from .config import get_settings
+    fb_ordner = get_settings().data_dir / "feedback"
+    fb_ids = [i for (i,) in db.query(models.Feedback.id).filter_by(user_id=uid).all()]
+    anh = db.query(models.FeedbackAttachment).filter(
+        (models.FeedbackAttachment.user_id == uid) | models.FeedbackAttachment.feedback_id.in_(fb_ids or [0])).all()
+    for a in anh:
+        einzeldateien.append(fb_ordner / a.stored)
+        db.delete(a)
 
     if user.avatar_url:
         medien.append(user.avatar_url)
@@ -178,4 +191,7 @@ def konto_loeschen(db: Session, user: models.User) -> dict:
         shutil.rmtree(d, ignore_errors=True)
     for m in medien:
         delete_media(m)
+    for f in einzeldateien:
+        if f.parent == fb_ordner:      # nur Dateien direkt im Feedback-Ordner (stored ist ein Dateiname, kein Pfad)
+            f.unlink(missing_ok=True)
     return {"sessions": len(dateien), "medien": len(medien), "tabellen": geleert}
