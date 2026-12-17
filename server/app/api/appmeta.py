@@ -1024,6 +1024,13 @@ ABGELEHNT: list[dict] = [
 # Changelog-Tabelle (`changelog_items`) uebernommen, mit `versionen = {"garmin": "1.0.86"}` —
 # genau der Weg, den der Kommentar unter `items` beschreibt.
 IN_REVIEW: list[dict] = [
+    {"name": "Huawei Watch GT / Fit / D", "version": "1.0.11",
+     # Pumpfoil GT (Lite) 1.0.11 (1000011), am 17.12.2026 10:45:49 hochgeladen (Jans Meldung, „Under pre-review"), Mac-Bau aus
+     # 5985cc01d (Simulator zeigt 1.0.11). Einzige Aenderung: Kronen-Richtung zurueckgedreht (Pruefbericht 17.12. zu 1.0.10).
+     "eingereicht": "2026-12-17",
+     "items": [
+         "New: HUAWEI WATCH GT, Fit and D record pump foiling sessions and upload them through the Pumpfoil app for Android.",
+     ]},
     {"name": "Android phone", "version": "1.1.54",
      # Code 69, am 16.12.2026 bei Google Play eingereicht (Jans Meldung, Vorabpruefungen laufen), Bau aus da63e98b0.
      "eingereicht": "2026-12-16",
@@ -1213,11 +1220,6 @@ IN_REVIEW: list[dict] = [
 # „Coming next" = gebaut und inhaltlich fertig, aber noch NICHT hochgeladen. Sobald Jan
 # einreicht, wandert der Eintrag unveraendert nach IN_REVIEW (Regel 1 oben).
 NAECHSTES: list[dict] = [
-    {"name": "Huawei Watch GT / Fit / D", "version": "",
-     # 1.0.10 am 17.12. abgelehnt (s. ABGELEHNT) — Punkt wandert mit der naechsten GT-Fassung weiter.
-     "items": [
-         "New: HUAWEI WATCH GT, Fit and D record pump foiling sessions and upload them through the Pumpfoil app for Android.",
-     ]},
     # Android phone (AppGallery) 1.1.53 am 14.12. nach Ablehnung ohne Festland-China neu eingereicht -> IN_REVIEW.
     # Android 1.1.53 / Wear 1.2.53 am 08.12. eingereicht -> IN_REVIEW.
     # Android phone (AppGallery) 1.1.53 am 08.12.2026 eingereicht -> IN_REVIEW.
