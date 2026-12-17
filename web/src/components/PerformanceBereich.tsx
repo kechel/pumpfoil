@@ -1,3 +1,4 @@
+import type React from "react";
 import { FedPerfNachtrag } from "../federation/FedGlobalEtikett";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -32,7 +33,7 @@ function zielUrl(k: string, z: { session_id: number; run_idx?: number }): string
 // ersetzt durch die Zeit auf dem Foil des ganzen Tages — die Laufzeit war dem laengsten Lauf zu aehnlich.
 const KATS = ["sprint_100m", "sprint_60s", "run_distance", "foil_time_day"] as const;
 // Eigene Icons je Kategorie (Jan 20.11.2026: „zu textlastig") — Icons.tsx
-const KAT_ICON: Record<string, (p: { className?: string }) => JSX.Element> = {
+const KAT_ICON: Record<string, (p: { className?: string }) => React.JSX.Element> = {
   sprint_100m: Sprint100Icon, sprint_60s: SprintMinuteIcon, run_distance: LongestRunIcon, foil_time_day: FoilTimeIcon,
 };
 function KatIcon({ k, className = "h-4 w-4" }: { k: string; className?: string }) {

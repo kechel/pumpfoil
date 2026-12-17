@@ -38,7 +38,7 @@ import { istOffen } from "./pages/Onboarding";
 
 // `start`: Startansicht des Bereichs — dorthin fuehrt ein Tippen auf den Knopf des Bereichs, in dem man schon ist
 // (Plan docs/UX-IA.md, 02.11.2026). „Verlauf" ist seit dann ein Reiter in Home, die Leiste hat damit 5 Knoepfe.
-type NavItem = { to: string; start?: string; labelKey: string; label?: string; shortKey?: string; nurIcon?: boolean; icon: (p: { className?: string }) => JSX.Element; end: boolean };
+type NavItem = { to: string; start?: string; labelKey: string; label?: string; shortKey?: string; nurIcon?: boolean; icon: (p: { className?: string }) => React.JSX.Element; end: boolean };
 const navItems: NavItem[] = [
   { to: "/", labelKey: "nav.home", icon: HomeIcon, end: true },
   { to: "/community", start: "/community?tab=bestenliste", labelKey: "home.community", icon: CommunityIcon, end: false },

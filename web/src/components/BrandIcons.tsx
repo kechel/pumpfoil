@@ -1,3 +1,4 @@
+import type React from "react";
 // Offizielle Provider-Logos für die OAuth-Buttons (Inline-SVG, keine externe Lib).
 type P = { className?: string };
 
@@ -38,7 +39,7 @@ export const FacebookGlyphIcon = ({ className = "h-4 w-4" }: P) => (
   </svg>
 );
 
-export const PROVIDER_ICONS: Record<string, (p: P) => JSX.Element> = {
+export const PROVIDER_ICONS: Record<string, (p: P) => React.JSX.Element> = {
   google: GoogleIcon,
   apple: AppleIcon,
   facebook: FacebookIcon,
