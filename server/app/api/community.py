@@ -372,7 +372,11 @@ def _community(query, viewer_id: int | None = None, accel_only: bool = True,
         # reine GPS-Fahrten ohne Foilen die Rekorde verwaessern.
         q = q.filter(or_(AR.detection.is_(None), AR.detection != "model"), AR.num_runs > 0)
     elif accel_only:
-        q = q.filter(AR.detection == "model")
+        # Ski/Snowboard (Gruppe schnee): Fahrten/Lifte/Schwuenge kommen dort aus dem GPS, „genau" heisst nichts. Die
+        # eingebaute Garmin-Aktivitaet liefert keine Beschleunigung (gps_only) -> fiel sonst aus der Standardansicht
+        # (Rueckmeldung eines Fahrers 17.12.2026).
+        schnee = [k for k, g in sportprofil.GRUPPE.items() if g == "schnee"]
+        q = q.filter(or_(AR.detection == "model", and_(S.sport_class.in_(schnee), AR.num_runs > 0)))
     else:
         # Auch GPS-only, aber nur wenn On-Foil erkannt wurde (mind. ein Lauf) —
         # reine GPS-Fahrten ohne Foiling sollen Rekorde/Spots nicht verwässern.
