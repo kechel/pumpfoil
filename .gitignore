@@ -94,6 +94,7 @@ backups/
 # Web-Push VAPID Private Key
 vapid_private.pem
 *.pem
+*.pem.x25519
 
 watch-apple/Sources-iOS/Info.plist
 
