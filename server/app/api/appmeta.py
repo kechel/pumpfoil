@@ -940,11 +940,15 @@ ABGELEHNT: list[dict] = [
      # 1.1.50 / 1.2.50 war am 02.12. aus demselben Grund abgelehnt (anderer Bildschirm). Fix afd35d577 -> 1.1.53 / 1.2.53.
      "abgelehnt": "2026-12-08",
      "grund": "on round watches the pause and discard buttons and the page dots reached past the screen edge; fixed for the next version"},
-    {"name": "Huawei Watch GT / Fit / D", "version": "1.0.9",
-     # AppGallery-Mail 07.12.2026 (Jans Meldung): Einreichung 2026-12-01 15:14:12 „rejected"; Pruefbericht hinter dem
-     # AGC-Login (reportId c38faf36…), Inhalt noch offen. 1.0.8 war am 01.12., 1.0.7 am 26.11., 1.0.6 am 23.11. abgelehnt.
-     "abgelehnt": "2026-12-07",
-     "grund": "the store review asked for further changes; we are working on the next version"},
+    {"name": "Huawei Watch GT / Fit / D", "version": "1.0.10",
+     # AppGallery-Mail 17.12.2026 (Jans Meldung): Einreichung 2026-12-09 00:52:56 „rejected"; Pruefbericht hinter dem
+     # AGC-Login; Pruefbericht 17.12. 04:34 (Regel 3.1, WATCH D3 + WATCH GT Runner 2, rund + eckig): 1) Krone „opposite to the
+     # system" und traege — obwohl 1.0.10 die Richtung nach dem Bericht zu 1.0.9 (GT 6/Fit 5) umgedreht hatte; 2) Handy-App in
+     # der AppGallery des Pruefers nicht auffindbar (Regional restrictions) -> Testvideo der Kopplung (rund + eckig) verlangt.
+     # Start/Wischen nicht mehr bemaengelt. 1.0.9 war am 07.12., 1.0.8 am 01.12., 1.0.7 am 26.11. abgelehnt.
+     "abgelehnt": "2026-12-17",
+     "grund": "the store review found the crown still turning the wrong way and asked for a video of the phone pairing; "
+              "we are working on the next version"},
     # Huawei Watch 5 1.0.3 (abgelehnt 02.11.: Krone falsch herum, Rechtswischen) am 04.11. FREIGEGEBEN -> raus.
     {"name": "Android phone + Wear OS", "version": "1.1.40 / 1.2.40",
      # Google, 09.10.2026 (Jans Meldung): „Wear app functionality not working as described …
@@ -1037,13 +1041,7 @@ IN_REVIEW: list[dict] = [
          "Fixes missing pumps on watches that pause the motion sensor when the screen turns off.",
      ]},
     # Android phone (AppGallery) 1.1.53 am 16.12. freigegeben -> _APP_META["android-appgallery"].
-    {"name": "Huawei Watch GT / Fit / D", "version": "1.0.10",
-     # Pumpfoil GT (Lite) 1.0.10 (1000010), am 08.12.2026 eingereicht (Jans Meldung), Mac-Bau aus 7e6b64158+ ohne Snapshot-Warnung,
-     # im Simulator getestet. Fixes zum Pruefbericht 07.12. (Krone Richtung/Traegheit, Wischen, Start); Remarks mit APK-Link.
-     "eingereicht": "2026-12-08",
-     "items": [
-         "New: HUAWEI WATCH GT, Fit and D record pump foiling sessions and upload them through the Pumpfoil app for Android.",
-     ]},
+    # Pumpfoil GT 1.0.10 am 08.12. eingereicht, am 17.12. ABGELEHNT -> ABGELEHNT; Punkt nach NAECHSTES (naechste GT-Fassung).
     # Android 1.1.53 / Wear 1.2.53 (68 / 1064) am 08.12. eingereicht, am 12.12. LIVE (Play-Mail; s. _APP_META["android"]/["wear"]); Punkte im Changelog mit android 1.1.53.
     # Android phone (AppGallery) 1.1.53 am 08.12. eingereicht, am 14.12. ABGELEHNT -> ABGELEHNT; Punkt nach NAECHSTES.
     # Android 1.1.52 / Wear 1.2.52 am 02.12. eingereicht, am 08.12. ABGELEHNT (Wear: runde Uhr, Aktionsseite/Seitenpunkte) -> ABGELEHNT, Punkte nach NAECHSTES 1.1.53 / 1.2.53.
@@ -1215,6 +1213,11 @@ IN_REVIEW: list[dict] = [
 # „Coming next" = gebaut und inhaltlich fertig, aber noch NICHT hochgeladen. Sobald Jan
 # einreicht, wandert der Eintrag unveraendert nach IN_REVIEW (Regel 1 oben).
 NAECHSTES: list[dict] = [
+    {"name": "Huawei Watch GT / Fit / D", "version": "",
+     # 1.0.10 am 17.12. abgelehnt (s. ABGELEHNT) — Punkt wandert mit der naechsten GT-Fassung weiter.
+     "items": [
+         "New: HUAWEI WATCH GT, Fit and D record pump foiling sessions and upload them through the Pumpfoil app for Android.",
+     ]},
     # Android phone (AppGallery) 1.1.53 am 14.12. nach Ablehnung ohne Festland-China neu eingereicht -> IN_REVIEW.
     # Android 1.1.53 / Wear 1.2.53 am 08.12. eingereicht -> IN_REVIEW.
     # Android phone (AppGallery) 1.1.53 am 08.12.2026 eingereicht -> IN_REVIEW.
