@@ -34,7 +34,7 @@ def _event(db: Session, event_id: int, user: models.User) -> models.TeamEvent:
 def _runde(e: models.TeamEvent, nr: int) -> dict:
     r = K.runde(e, nr)
     if r is None:
-        raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, "runde")
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, "runde")
     return r
 
 
@@ -219,7 +219,7 @@ def spur(event_id: int, session_id: int, user: models.User = Depends(current_use
         raise _404()
     p = K.spur(storage.load_gps(s.session_uuid))
     if len(p) < K.MIN_PUNKTE:
-        raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, "zu_wenig_punkte")
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, "zu_wenig_punkte")
     return {"session_id": s.id, "punkte": p, "laeufe": [[a, z] for a, z in _laeufe(db, s)]}
 
 
@@ -242,16 +242,16 @@ def einreichen(event_id: int, body: BildIn, user: models.User = Depends(require_
         raise HTTPException(status.HTTP_409_CONFLICT, "runde_zu")
     s = db.get(models.Session, body.session_id)
     if not K.session_passt(s, user.id, r, e):
-        raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, "session_passt_nicht")
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, "session_passt_nicht")
     if body.bis_ms <= body.von_ms:
-        raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, "zeitraum")
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, "zeitraum")
     fenster = _laeufe(db, s)
     if not fenster:
-        raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, "keine_laeufe")
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, "keine_laeufe")
     try:
         lin = K.linie(storage.load_gps(s.session_uuid), body.von_ms, body.bis_ms, body.drehung, fenster=fenster)
     except ValueError as ex:
-        raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, str(ex))
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, str(ex))
     B = models.KunstBild
     b = db.query(B).filter(B.event_id == e.id, B.runde == body.runde, B.user_id == user.id).first()
     jetzt = datetime.now(timezone.utc)
@@ -300,7 +300,7 @@ def herz(bild_id: int, user: models.User = Depends(require_social), db: Session 
     if r["phase"] != "abstimmen":
         raise HTTPException(status.HTTP_409_CONFLICT, "keine_abstimmung")
     if b.user_id == user.id:
-        raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, "eigenes_bild")
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, "eigenes_bild")
     if b.entfernt_grund is not None:
         raise _404()
     H = models.KunstHerz
@@ -332,7 +332,7 @@ class MeldungIn(BaseModel):
 def melden(bild_id: int, body: MeldungIn, user: models.User = Depends(require_social), db: Session = Depends(get_db)) -> dict:
     b, _e = _bild(db, bild_id, user)
     if b.user_id == user.id:
-        raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, "eigenes_bild")
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, "eigenes_bild")
     M = models.KunstMeldung
     if db.query(M).filter(M.bild_id == b.id, M.user_id == user.id).first() is None:
         db.add(M(bild_id=b.id, user_id=user.id, grund=(body.grund or "").strip() or None))
@@ -404,7 +404,7 @@ def phase_setzen(event_id: int, body: PhaseIn, user: models.User = Depends(curre
         raise HTTPException(status.HTTP_409_CONFLICT, "kein_test")
     _runde(e, body.runde)
     if body.phase is not None and body.phase not in K.PHASEN:
-        raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, "phase")
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, "phase")
 
     def setzen(k: dict) -> None:
         ph = dict(k.get("phasen") or {})

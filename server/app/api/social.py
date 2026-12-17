@@ -244,10 +244,10 @@ def admin_freigeben(user_id: int, _a: models.User = Depends(current_admin),
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Keine wartende Einreichung")
     cid = kanal_id_aufloesen(k.pending_url)
     if not cid:
-        raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY,
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT,
                             "Kanal-Kennung nicht auffindbar — URL pruefen")
     if not feed_erreichbar(cid):
-        raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY,
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT,
                             f"Kein RSS-Feed zu {cid} — Kanal hat evtl. keine Videos")
     k.url, k.channel_id = k.pending_url, cid
     k.pending_url, k.pending_at, k.rejected_reason = None, None, None

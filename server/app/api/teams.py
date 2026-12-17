@@ -135,7 +135,7 @@ class NeuIn(BaseModel):
 def _name_pruefen(db: Session, name: str, team_id: int | None = None) -> str:
     name = " ".join((name or "").split())
     if not T.NAME_MIN <= len(name) <= T.NAME_MAX:
-        raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, "name_laenge")
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, "name_laenge")
     belegt = (db.query(models.Team.id)
               .filter(func.lower(models.Team.name) == name.lower(), models.Team.id != (team_id or 0),
                       models.Team.geloescht_am.is_(None)).first())
@@ -151,7 +151,7 @@ def _slug_pruefen(db: Session, slug: str, team_id: int | None = None, admin: boo
     if fehler == "slug_reserviert" and admin:
         fehler = None
     if fehler:
-        raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, fehler)
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, fehler)
     if not T.slug_frei(db, slug, team_id):
         raise HTTPException(status.HTTP_409_CONFLICT, "slug_belegt")
     return slug
@@ -666,27 +666,27 @@ def _kunst_json(body: EventIn) -> str | None:
 
 def _event_summen(body: EventIn) -> str | None:
     if any(k not in T.EVENT_SUMMEN for k in body.summen):
-        raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, "summe")
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, "summe")
     # In der festen Reihenfolge speichern, dann steht es auf der Seite immer gleich.
     return json.dumps([k for k in T.EVENT_SUMMEN if k in body.summen]) if body.summen else None
 
 
 def _event_pruefen(db: Session, body: EventIn) -> tuple[str, str | None]:
     if body.start.tzinfo is None or body.ende.tzinfo is None:
-        raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, "event_zeitzone")
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, "event_zeitzone")
     if body.ende <= body.start or body.ende - body.start > T.EVENT_MAX_DAUER:
-        raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, "event_zeitraum")
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, "event_zeitraum")
     sporte = _sportarten()
     from .. import kunst as K
     if body.vorlage == K.VORLAGE:
         body.tafeln, body.summen = [], []      # GPS-Kunst hat keine Bestenlisten, sondern Galerie + Herzen
     elif not body.tafeln and not body.summen:
-        raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, "event_leer")
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, "event_leer")
     if body.summen_sportart not in sporte:
-        raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, "tafel")
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, "tafel")
     for x in body.tafeln:
         if x.kennzahl not in T.EVENT_KENNZAHLEN or x.sportart not in sporte:
-            raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, "tafel")
+            raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, "tafel")
     ids = list(dict.fromkeys(body.spot_ids))
     if ids:
         gueltig = {i for (i,) in db.query(models.Spot.id).filter(models.Spot.id.in_(ids)).all()}
@@ -884,7 +884,7 @@ def lauf_melden(slug: str, event_id: int, body: MeldungIn, user: models.User = D
     if not R.melden_offen(e, db):
         raise HTTPException(status.HTTP_409_CONFLICT, "melden_vorbei")
     if body.grund not in R.GRUENDE:
-        raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, "grund")
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, "grund")
     if not R.in_wertung(db, t, e, user.id):
         raise HTTPException(status.HTTP_403_FORBIDDEN, "nicht_in_wertung")
     s = db.get(models.Session, body.session_id)
@@ -895,12 +895,12 @@ def lauf_melden(slug: str, event_id: int, body: MeldungIn, user: models.User = D
     # Nur Laeufe, die in einer Bestenliste des Events stehen.
     if not any(z.get("session_id") == s.id and z.get("run_idx") == body.run_idx
                for tf in T._event_voll(db, t, e) for z in tf.get("zeilen") or []):
-        raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, "kein_lauf")
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, "kein_lauf")
     laeufe = EL._laeufe(s.started_at, s.result.segments_json, s.trim_start_ms)
     g = next((g for k, _a, _b, g in laeufe if k == body.run_idx), None)
     ab = EL.lauf_ms(g, int(s.trim_start_ms or 0)) if g is not None else None
     if ab is None:
-        raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, "kein_lauf")
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, "kein_lauf")
     start_ms = int(ab[0])
     K = models.EventKorrektur
     if any(abs(k.lauf_start_ms - start_ms) <= R.TOLERANZ_MS for k in db.query(K).filter(K.event_id == e.id, K.session_id == s.id)):
@@ -938,7 +938,7 @@ def referee_anlegen(slug: str, event_id: int, body: KorrekturIn, user: models.Us
     from .. import event_laeufe as EL, referee as R
     t, e = _referee_event(db, slug, event_id, user)
     if body.grund not in R.GRUENDE:
-        raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, "grund")
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, "grund")
     s = db.get(models.Session, body.session_id)
     if s is None or s.deleted or s.result is None:
         raise _404()
@@ -946,12 +946,12 @@ def referee_anlegen(slug: str, event_id: int, body: KorrekturIn, user: models.Us
     # liegt im Zeitfenster — oder steht in einer Bestenliste des Events (Testmodus-Sessions ausserhalb des Fensters).
     # Vorher ging jede Session jedes Nutzers (Push an ihn, Name auf der Event-Seite).
     if not _session_im_event(db, t, e, s):
-        raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, "kein_lauf")
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, "kein_lauf")
     trim = int(s.trim_start_ms or 0)
     lauf = next((a for _k, a, _b, g in EL._laeufe(s.started_at, s.result.segments_json, trim)
                  if abs((EL.lauf_ms(g, trim) or (-1e12, 0))[0] - body.lauf_start_ms) <= R.TOLERANZ_MS), None)
     if lauf is None:
-        raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, "kein_lauf")
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, "kein_lauf")
     K = models.EventKorrektur
     doppelt = db.query(K).filter(K.event_id == e.id, K.session_id == s.id, K.status.in_(("entwurf", "offen", "veroeffentlicht"))).all()
     if any(abs(k.lauf_start_ms - body.lauf_start_ms) <= R.TOLERANZ_MS for k in doppelt):
@@ -987,7 +987,7 @@ def referee_aendern(slug: str, event_id: int, kid: int, body: KorrekturPatch, us
         elif k.status not in ("entwurf", "offen"):
             raise HTTPException(status.HTTP_409_CONFLICT, "nicht_mehr_aenderbar")
         if "grund" in felder and felder["grund"] not in R.GRUENDE:
-            raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, "grund")
+            raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, "grund")
         for f, v in felder.items():
             setattr(k, f, (v or "").strip() or None if f != "grund" else v)
         k.geaendert_am = jetzt
@@ -1347,7 +1347,7 @@ def rolle_setzen(slug: str, uid: int, body: RolleIn, user: models.User = Depends
     t = _leiter(db, slug, user)
     z = T.mitglied(db, t.id, uid)
     if not T.aktiv(z) or uid == user.id or body.rolle not in T.ROLLEN:
-        raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, "rolle")
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, "rolle")
     if body.rolle == "leiter":
         T.mitglied(db, t.id, user.id).rolle = "moderator"
     z.rolle = body.rolle
@@ -1390,7 +1390,7 @@ def einstellen(slug: str, body: EinstellungenIn, user: models.User = Depends(cur
         t.beschreibung = body.beschreibung.strip() or None
     if body.farbe is not None:
         if body.farbe not in T.FARBEN:
-            raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, "farbe")
+            raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, "farbe")
         t.farbe = body.farbe
     for f in ("anmeldungen_zulassen", "automatisch_akzeptieren", "oeffentlich"):
         v = getattr(body, f)
@@ -1403,10 +1403,10 @@ def einstellen(slug: str, body: EinstellungenIn, user: models.User = Depends(cur
         try:
             t.land = T.land_pruefen(body.land)
         except ValueError:
-            raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, "land") from None
+            raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, "land") from None
     if body.mitglieder_sichtbar is not None:
         if body.mitglieder_sichtbar not in ("mitglieder", "angemeldete"):
-            raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, "mitglieder_sichtbar")
+            raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, "mitglieder_sichtbar")
         t.mitglieder_sichtbar = body.mitglieder_sichtbar
     T.nach_aenderung(t)
     db.commit()
@@ -1504,13 +1504,13 @@ def tafeln_setzen(slug: str, body: list[TafelIn], sprint: bool = False, user: mo
     erlaubt = T.KENNZAHLEN + (T.SPRINT if sprint else ())
     for x in body:
         if x.kennzahl not in erlaubt or x.sportart not in sporte:
-            raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, "tafel")
+            raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, "tafel")
     bleiben = [] if sprint else [TafelIn(kennzahl=tf.kennzahl, sportart=tf.sportart, accel_only=tf.accel_only,
                                          nur_brett=tf.nur_brett, foil_band=tf.foil_band, nur_teamspots=tf.nur_teamspots)
                                  for tf in T.tafeln(db, t.id) if tf.kennzahl in T.SPRINT]
     body = list(body) + bleiben
     if len(body) > T.MAX_TAFELN:
-        raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, "zu_viele_tafeln")
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, "zu_viele_tafeln")
     db.query(models.TeamTafel).filter_by(team_id=t.id).delete()
     for i, x in enumerate(body):
         db.add(models.TeamTafel(team_id=t.id, reihenfolge=i, **x.model_dump()))
@@ -1562,7 +1562,7 @@ def loeschen(slug: str, body: LoeschenIn, user: models.User = Depends(current_us
     nur weich (`T.team_weich_loeschen`): ueberall weg, aber noch in der DB fuer einen spaeteren Papierkorb."""
     t = _leiter(db, slug, user)
     if " ".join(body.name.split()).lower() != t.name.lower():
-        raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, "name_falsch")
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, "name_falsch")
     T.events_zuordnung_sichern(db)
     betroffen = T.mitglieder_ids(db, t.id)
     T.team_weich_loeschen(t, user.id)
