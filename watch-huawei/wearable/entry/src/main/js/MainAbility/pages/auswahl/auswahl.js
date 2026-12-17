@@ -80,8 +80,8 @@ export default {
   kroneFokus() { try { this.$refs.krone.rotation({ focus: true }); } catch (e) { console.error("Pumpfoil Krone: " + e); } },
   onHide() { try { this.$refs.krone.rotation({ focus: false }); } catch (e) { /* ohne */ } },
   krone(e) {
-    // Richtung wie das System, Picker nur zum Zuruecksetzen an die Mitte neu binden (s. index.js krone)
-    var neu = e ? e.newSelected : 10, d = (this.kAlt || 10) - neu;
+    // Richtung wie index.js krone (1.0.11 zurueckgedreht), Picker nur zum Zuruecksetzen an die Mitte neu binden
+    var neu = e ? e.newSelected : 10, d = neu - (this.kAlt || 10);
     this.kAlt = neu;
     if (neu <= 3 || neu >= 17) { this.kroneStand = this.kroneStand === 10 ? 11 : 10; this.kAlt = this.kroneStand; }
     if (d) this.geheZu(this.seite + (d > 0 ? 1 : -1));

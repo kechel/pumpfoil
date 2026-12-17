@@ -291,9 +291,10 @@ export default {
   onShow() { this.kroneFokus(); },
   kroneFokus() { try { this.$refs.krone.rotation({ focus: true }); } catch (e) { /* ohne Krone */ } },
   krone(e) {
-    // AppGallery 07.12.2026 (GT 6/Fit 5): Richtung „opposite to the system" -> umgedreht; „sluggish" -> der gebundene
-    // Wert aendert sich nur noch zum Zuruecksetzen an die Mitte (vorher bei jeder Raste = Picker neu aufgebaut).
-    var neu = e ? e.newSelected : 10, d = this.kAlt - neu;
+    // Richtung: AppGallery 07.12.2026 (GT 6/Fit 5) „opposite" -> 1.0.10 umgedreht; 17.12.2026 (D3/GT Runner 2) wieder
+    // „opposite" -> 1.0.11 zurueck auf d = neu - alt (Jan). „sluggish" -> der gebundene Wert aendert sich nur noch zum
+    // Zuruecksetzen an die Mitte (vorher bei jeder Raste = Picker neu aufgebaut).
+    var neu = e ? e.newSelected : 10, d = neu - this.kAlt;
     this.kAlt = neu;
     if (neu <= 3 || neu >= 17) { this.kroneStand = this.kroneStand === 10 ? 11 : 10; this.kAlt = this.kroneStand; }
     if (!d) return;
