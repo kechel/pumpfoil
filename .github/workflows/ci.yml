@@ -59,7 +59,10 @@ jobs:
           python-version: "3.12"
           cache: pip
       # [ml] = scipy/scikit-learn/pandas — die Detektions-/ML-Tests brauchen sklearn.
-      - run: pip install -e ".[dev,ml]"
+      # -c requirements-prod.txt (17.12.2026): dieselben Versionen wie Produktion. Ohne lud scikit-learn 1.10.0
+      # (erschienen 09.12.) das mit 1.9.0 gepickelte foil_rf.pkl nicht, load_model() gab still None zurueck und die
+      # Erkennung lief ohne Modell -> test_detect_v2_lauf_in_pause_aus_gps rot seit 10.12.
+      - run: pip install -c requirements-prod.txt -e ".[dev,ml]"
       # Ausgabe mitschreiben, damit der naechste Schritt sie melden kann. `pipefail`, sonst
       # verschluckt `tee` den Rueckgabewert von pytest und ein roter Lauf saehe gruen aus.
       - name: pytest
