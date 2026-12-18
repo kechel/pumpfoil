@@ -749,25 +749,36 @@ export default function SessionMedia() {
             </div>
             {/* Legende: Namen NUR hier, nie im Video (Jan 25.11.2026: „wer namen will, baut sie selber ein"). */}
             {mehr && mehr.mit.length > 0 && (
-              <ul className="mt-3 space-y-1 text-sm">
-                {[{ nr: 1, name: hauptName, s: session, lauf: lauf === "alle" ? null : lauf },
-                  ...fahrerClips.filter(({ f }) => mehr.mit.some((m) => m.nr === f.nr)).map(({ f, session: s }) => ({
-                    nr: f.nr, name: f.name, s,
-                    lauf: modus === "start" ? (f.lauf ?? besterLauf(s?.analysis?.segments ?? [])) : null,
-                  }))].map((r) => (
-                  <li key={r.nr} className="flex items-center gap-2">
-                    <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 border-slate-900 text-[11px] font-extrabold text-slate-950"
-                      style={{ background: FAHRER_FARBEN[r.nr - 1] }}>{r.nr}</span>
-                    <span className="font-semibold text-slate-100">{r.name}</span>
-                    <span className="truncate text-xs text-slate-400">
-                      {fmtDate(r.s.started_at, r.s.tz, { day: "2-digit", month: "short", year: "numeric" })}
-                      {!r.s.zeit_verborgen && <> {fmtTime(r.s.started_at, r.s.tz)}</>}
-                      {r.s.place_name && <> · {r.s.place_name}</>}
-                      {r.lauf != null && <> · {t("media.runN", { n: String(r.lauf + 1) })}</>}
-                    </span>
-                  </li>
-                ))}
-              </ul>
+              // Spalten (Jan 18.12.2026: „ordentlich in spalten ausrichten"): Nr · Name · Datum · Uhrzeit · Ort · Lauf.
+              <div className="mt-3 overflow-x-auto">
+                <table className="text-sm">
+                  <tbody>
+                    {[{ nr: 1, name: hauptName, s: session, lauf: lauf === "alle" ? null : lauf },
+                      ...fahrerClips.filter(({ f }) => mehr.mit.some((m) => m.nr === f.nr)).map(({ f, session: s }) => ({
+                        nr: f.nr, name: f.name, s,
+                        lauf: modus === "start" ? (f.lauf ?? besterLauf(s?.analysis?.segments ?? [])) : null,
+                      }))].map((r) => (
+                      <tr key={r.nr} className="align-middle">
+                        <td className="py-0.5 pr-2">
+                          <span className="inline-flex h-5 w-5 items-center justify-center rounded-full border-2 border-slate-900 text-[11px] font-extrabold text-slate-950"
+                            style={{ background: FAHRER_FARBEN[r.nr - 1] }}>{r.nr}</span>
+                        </td>
+                        <td className="whitespace-nowrap py-0.5 pr-4 font-semibold text-slate-100">{r.name}</td>
+                        <td className="whitespace-nowrap py-0.5 pr-3 text-xs tabular-nums text-slate-400">
+                          {fmtDate(r.s.started_at, r.s.tz, { day: "2-digit", month: "short", year: "numeric" })}
+                        </td>
+                        <td className="whitespace-nowrap py-0.5 pr-4 text-xs tabular-nums text-slate-400">
+                          {!r.s.zeit_verborgen && fmtTime(r.s.started_at, r.s.tz)}
+                        </td>
+                        <td className="whitespace-nowrap py-0.5 pr-4 text-xs text-slate-400">{r.s.place_name ?? ""}</td>
+                        <td className="whitespace-nowrap py-0.5 text-xs text-slate-400">
+                          {r.lauf != null && t("media.runN", { n: String(r.lauf + 1) })}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             )}
           </Card>
 
