@@ -71,9 +71,6 @@ private let VERGLEICH_ARTEN: [(String, String)] = [
     ("pumps", "team.stat.pumps"), ("distance_m", "team.stat.strecke"), ("time_s", "team.stat.zeit"),
     ("sessions", "team.stat.sessions"), ("runs", "team.stat.laeufe"),
 ]
-private let VERGLEICH_ZEITEN: [(String, String)] = [
-    ("today", "period.today"), ("yesterday", "period.yesterday"), ("10d", "period.10d"), ("30d", "period.30d"), ("365d", "period.365d"), ("all", "period.all"),
-]
 
 func teamVergleichWert(_ v: Double, _ art: String) -> String {
     switch art {
@@ -218,7 +215,7 @@ struct TeamBestenlistenSection: View {
         df.timeStyle = .none
         let unter: String = [Loc.t("team.vergleich.titel", lang), Loc.t("cls.sport." + sport, lang),
                              Loc.t("team.vergleich.top", lang).replacingOccurrences(of: "{n}", with: String(top)),
-                             Loc.t(VERGLEICH_ZEITEN.first { $0.0 == period }?.1 ?? "period.all", lang),
+                             periodeText(period, lang),
                              df.string(from: Date())].joined(separator: " · ")
         var bz: [TeamBildZeile] = []
         for (i, z) in alle.prefix(10).enumerated() { bz.append(bildZeile(i + 1, z, a)) }

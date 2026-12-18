@@ -62,10 +62,10 @@ struct CommunityView: View {
     private var istWind: Bool { Sportarten.windArtig(sportart) }   // Gruppe aus der Server-Liste (25.10.2026)
     private var istMotor: Bool { Sportarten.motor(sportart) }
 
-    private let periods: [(String, String)] = [("today", "period.today"), ("yesterday", "period.yesterday"), ("10d", "period.10d"), ("30d", "period.30d"), ("365d", "period.365d"), ("all", "period.all")]
+    private let periods: [(String, String)] = BESTENLISTEN_ZEITRAEUME   // Kalenderjahre statt „1 Jahr" (18.12.2026, TeamView.swift)
     private let gridCols = [GridItem(.flexible(), spacing: 8), GridItem(.flexible(), spacing: 8)]
 
-    private var periodLabel: String { Loc.t(periods.first { $0.0 == period }?.1 ?? "period.all", lang) }
+    private var periodLabel: String { periodeText(period, lang) }
     private var bandSuffix: String {
         guard let b = band, b.art != "alle" else { return "" }
         return " · " + bandLabel(b)
@@ -200,7 +200,7 @@ struct CommunityView: View {
     private var zeitChips: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 6) {
-                ForEach(periods, id: \.0) { id, key in chip(Loc.t(key, lang), period == id) { periodeGewaehlt = true; period = id } }
+                ForEach(periods, id: \.0) { id, _ in chip(periodeText(id, lang), period == id) { periodeGewaehlt = true; period = id } }
             }
         }
     }

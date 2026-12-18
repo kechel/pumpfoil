@@ -10,9 +10,26 @@ import SwiftUI
 // „+ Event anlegen", Mitglieder mit Anfragen/Rollen, Einladungslinks unter Teilen, „Einstellungen" (Grunddaten, nur Leitung).
 // Zahnrad und eigener Verwaltungs-Bildschirm entfallen; „N offene Anfragen" springt in den Reiter Mitglieder.
 
-let TEAM_ZEITRAEUME: [(String, String)] = [
-    ("today", "period.today"), ("yesterday", "period.yesterday"), ("10d", "period.10d"), ("30d", "period.30d"), ("365d", "period.365d"), ("all", "period.all"),
+// Zeitraeume der Bestenlisten und Rekorde (Vorschlag eines Fahrers 18.12.2026, Jan: „direkt so implementieren"): statt
+// „1 Jahr" die Kalenderjahre — dieses und das letzte, beschriftet mit der Jahreszahl (sprachneutral, UTC wie der Server).
+// „365d" kennt der Server weiter, fuer aeltere App-Fassungen.
+let BESTENLISTEN_ZEITRAEUME: [(String, String)] = [
+    ("today", "period.today"), ("yesterday", "period.yesterday"), ("10d", "period.10d"), ("30d", "period.30d"),
+    ("year", "period.year"), ("lastyear", "period.lastyear"), ("all", "period.all"),
 ]
+let TEAM_ZEITRAEUME = BESTENLISTEN_ZEITRAEUME
+
+func periodeText(_ id: String, _ lang: String) -> String {
+    var kal = Calendar(identifier: .gregorian)
+    kal.timeZone = TimeZone(identifier: "UTC") ?? .current
+    let jahr = kal.component(.year, from: Date())
+    switch id {
+    case "year": return String(jahr)
+    case "lastyear": return String(jahr - 1)
+    case "365d": return Loc.t("period.365d", lang)
+    default: return Loc.t(BESTENLISTEN_ZEITRAEUME.first { $0.0 == id }?.1 ?? "period.all", lang)
+    }
+}
 
 struct TeamView: View {
     /// Aenderbar: die Leitung kann die Adresse im Reiter „Einstellungen" umbenennen.
@@ -530,7 +547,7 @@ struct TeamZeitraumWahl: View {
     var body: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 6) {
-                ForEach(TEAM_ZEITRAEUME, id: \.0) { z in knopf(z.0, Loc.t(z.1, lang)) }
+                ForEach(TEAM_ZEITRAEUME, id: \.0) { z in knopf(z.0, periodeText(z.0, lang)) }
             }
         }
     }

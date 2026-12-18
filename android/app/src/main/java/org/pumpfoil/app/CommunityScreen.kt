@@ -117,7 +117,7 @@ private fun leaderArten(sport: String, lb: Leaders? = null): List<Pair<String, S
 }
 
 
-private val PERIODS = listOf("today" to "period.today", "yesterday" to "period.yesterday", "10d" to "period.10d", "30d" to "period.30d", "365d" to "period.365d", "all" to "period.all")
+private val PERIODS = BESTENLISTEN_ZEITRAEUME   // Kalenderjahre statt „1 Jahr" (18.12.2026, Perioden.kt)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -300,7 +300,7 @@ fun CommunityScreen(onOpen: (Int) -> Unit, onFoilStats: () -> Unit = {}, onWatch
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
                                 PERIODS.forEach { (id, key) ->
-                                    FilterChip(selected = period == id, onClick = { period = id; periodGewaehlt = true }, label = { Text(I18n.t(key)) }, colors = cyanChipColors())
+                                    FilterChip(selected = period == id, onClick = { period = id; periodGewaehlt = true }, label = { Text(periodeText(id)) }, colors = cyanChipColors())
                                 }
                             }
                         }
@@ -365,7 +365,7 @@ fun CommunityScreen(onOpen: (Int) -> Unit, onFoilStats: () -> Unit = {}, onWatch
                             leaders?.let { lb ->
                                 BestenlistenBlock(lb, sportart, lbMetric, { lbMetric = it }, onOpen, kennzahlKnoepfe = false,
                                     unterzeile = listOfNotNull(I18n.t("cls.sport.$sportart"),
-                                        I18n.t(PERIODS.firstOrNull { it.first == period }?.second ?: "period.all"),
+                                        periodeText(period),
                                         band?.takeIf { it.art != "alle" }?.let { bandLabel(it) }))
                             }
                         }
@@ -414,12 +414,12 @@ fun CommunityScreen(onOpen: (Int) -> Unit, onFoilStats: () -> Unit = {}, onWatch
 
                         // Best bewertet (meiste Likes).
                         if (tab == "medien" && topLiked.isNotEmpty()) {
-                            item { SectionHeader("${I18n.t("community.topRated")} · ${I18n.t(PERIODS.firstOrNull { it.first == period }?.second ?: "period.all")}") }
+                            item { SectionHeader("${I18n.t("community.topRated")} · ${periodeText(period)}") }
                             items(topLiked) { c -> CommunityItemRow(c, Modifier.padding(horizontal = 12.dp, vertical = ListenAnsicht.abstand)) { onOpen(c.id) } }
                         }
                         // Meist kommentiert (Web Home.tsx), derselbe Zeitraum.
                         if (tab == "medien" && topKommentiert.isNotEmpty()) {
-                            item { SectionHeader("${I18n.t("home.topCommented")} · ${I18n.t(PERIODS.firstOrNull { it.first == period }?.second ?: "period.all")}") }
+                            item { SectionHeader("${I18n.t("home.topCommented")} · ${periodeText(period)}") }
                             items(topKommentiert, key = { "k${it.id}" }) { c -> CommunityItemRow(c, Modifier.padding(horizontal = 12.dp, vertical = ListenAnsicht.abstand)) { onOpen(c.id) } }
                         }
 

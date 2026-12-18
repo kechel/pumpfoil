@@ -69,8 +69,7 @@ import kotlinx.coroutines.launch
  * Grunddaten. Zahnrad und eigener Verwaltungs-Bildschirm entfallen; „N offene Anfragen" springt in den Reiter Mitglieder.
  */
 
-internal val TEAM_ZEITRAEUME = listOf("today" to "period.today", "yesterday" to "period.yesterday", "10d" to "period.10d", "30d" to "period.30d",
-    "365d" to "period.365d", "all" to "period.all")
+internal val TEAM_ZEITRAEUME = BESTENLISTEN_ZEITRAEUME   // Kalenderjahre statt „1 Jahr" (18.12.2026, Perioden.kt)
 
 /** Zeitraum-Chip in Teamfarbe (gewaehlt: Flaeche + passende Schrift). */
 @Composable
@@ -285,7 +284,7 @@ fun TeamScreen(
                         Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(vertical = 4.dp),
                             horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                             TEAM_ZEITRAEUME.forEach { (id, key) ->
-                                FilterChip(selected = period == id, onClick = { period = id }, label = { Text(I18n.t(key)) },
+                                FilterChip(selected = period == id, onClick = { period = id }, label = { Text(periodeText(id)) },
                                     colors = teamChipFarben(f))
                             }
                         }

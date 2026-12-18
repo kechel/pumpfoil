@@ -91,8 +91,7 @@ private val VERGLEICH_ARTEN = listOf(
     "pumps" to "team.stat.pumps", "distance_m" to "team.stat.strecke", "time_s" to "team.stat.zeit",
     "sessions" to "team.stat.sessions", "runs" to "team.stat.laeufe",
 )
-private val VERGLEICH_ZEITRAUM = listOf("today" to "period.today", "yesterday" to "period.yesterday", "10d" to "period.10d", "30d" to "period.30d",
-                                        "365d" to "period.365d", "all" to "period.all")
+private val VERGLEICH_ZEITRAUM = BESTENLISTEN_ZEITRAEUME   // Kalenderjahre statt „1 Jahr" (18.12.2026, Perioden.kt)
 
 private fun vergleichWert(art: String, v: Double): String = when (art) {
     "distance_m" -> if (v < 1000) "${v.toInt()} m" else if (v < 100000) "%.1f km".format(v / 1000) else "%.0f km".format(v / 1000)
@@ -175,7 +174,7 @@ fun TeamBestenlisten(period: String, sport: String, titel: String, onOpenTeam: (
                 TextButton(onClick = {
                     val titel = I18n.t(VERGLEICH_ARTEN.first { it.first == art }.second)
                     val unter = listOf(I18n.t("team.vergleich.titel"), I18n.t("cls.sport.$sport"), I18n.t("team.vergleich.top").replace("{n}", top.toString()),
-                        I18n.t(VERGLEICH_ZEITRAUM.firstOrNull { it.first == period }?.second ?: "period.all"),
+                        periodeText(period),
                         java.text.DateFormat.getDateInstance(java.text.DateFormat.SHORT, java.util.Locale.forLanguageTag(I18n.lang))
                             .format(java.util.Date())).joinToString(" · ")
                     val bildZeilen = zeilen.mapIndexed { i, z ->
