@@ -1377,8 +1377,7 @@ struct PerformanceBereich: View {
                 ForEach(PerformanceSaisons.liste, id: \.self) { j in
                     Text(Loc.t("perf.saisonTitel", lang).replacingOccurrences(of: "2027", with: "\(j)")).tag("s\(j)")
                 }
-                Text(Loc.t("perf.tage30", lang)).tag("30")
-                Text(Loc.t("perf.letzte25", lang)).tag("25")
+                // nur noch die Saisons (Jan 18.12.2026: „die last 25/30 days brauchen wir garnicht mehr")
             }.pickerStyle(.menu)
         }
     }

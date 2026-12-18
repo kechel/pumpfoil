@@ -260,8 +260,8 @@ private fun PerformanceInhalt(onOpenSession: (Int) -> Unit) {
         Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             // Saisons statt „Seit 1.8.2026" (Web, 18.12.2026): 2026 = Daten seit Beginn, ab 2027 je Kalenderjahr, neueste zuerst
             val bisJahr = maxOf(java.util.Calendar.getInstance(java.util.TimeZone.getTimeZone("UTC")).get(java.util.Calendar.YEAR), 2027)
-            ((bisJahr downTo 2026).map { j -> "s$j" to I18n.t("perf.saisonTitel").replace("2027", "$j") } +
-                listOf("30" to I18n.t("perf.tage30"), "25" to I18n.t("perf.letzte25"))).forEach { (id, label) ->
+            // nur noch die Saisons (Jan 18.12.2026: „die last 25/30 days brauchen wir garnicht mehr")
+            (bisJahr downTo 2026).map { j -> "s$j" to I18n.t("perf.saisonTitel").replace("2027", "$j") }.forEach { (id, label) ->
                 FilterChip(selected = zeitraum == id, onClick = { zeitraum = id }, colors = cyanChipColors(), label = { Text(label) })
             }
         }

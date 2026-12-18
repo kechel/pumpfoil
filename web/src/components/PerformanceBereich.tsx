@@ -138,7 +138,7 @@ function PerformanceInhalt() {
   const tage = [...new Set(alle.map((z) => z.tag))].sort().reverse();
 
   const zeitraumWahl = (
-          <select value={saisonAnsicht && !zeitraum.startsWith("s") ? `s${new Date().getUTCFullYear()}` : zeitraum}
+          <select value={zeitraum}
             onChange={(e) => setZeitraum(e.target.value as Zeitraum)}
             className="rounded-lg border border-slate-700 bg-slate-900 px-2 py-1.5 text-sm text-slate-100">
             {/* Saisons statt „Seit 1.8.2026" (Jan 18.12.2026): Season 2026 = die Daten seit Beginn (1.8.2026), ab 2027 je
@@ -146,11 +146,7 @@ function PerformanceInhalt() {
             {saisonListe().map((j) => (
               <option key={j} value={`s${j}`}>{t("perf.saisonTitel").replace("2027", String(j))}</option>
             ))}
-            {/* In der Saison-Rangliste nur die Saisons — die beiden anderen sind die eigenen Tage */}
-            {!saisonAnsicht && <>
-              <option value="30">{t("perf.tage30")}</option>
-              <option value="25">{t("perf.letzte25")}</option>
-            </>}
+            {/* Nur noch die Saisons (Jan 18.12.2026: „die last 25/30 days brauchen wir garnicht mehr“) */}
           </select>
   );
   return (
