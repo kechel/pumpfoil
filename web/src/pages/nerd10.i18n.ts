@@ -61,7 +61,7 @@ const en: N10 = {
   },
   tour: {
     h: "A tour of the board",
-    p: "The board sits on your home page under **Performance**, in three tabs. Each one compares you with all riders of the same sport on the same day. The pictures here are rebuilt with made-up riders.",
+    p: "The board sits on your home page under **Performance**, in three tabs. Each one compares you with all riders of the same sport on the same day. The pictures here are rebuilt with made-up riders and display names.",
     tage: {
       h: "Daily results",
       p: "Six numbers sum up your ranked days: how many there were, how many riders you beat on average, how often you won, how often you were on the podium or in the top 10 — and your season points. Above them you choose the period, for example your last 25 ranked days. A day only counts in a category once at least 5 riders took part.",
@@ -105,7 +105,7 @@ const en: N10 = {
   },
   privat: {
     h: "You race everyone — and stay private",
-    p: "Your daily places are yours alone: nobody else sees them. The season table names only the top 10 — plus you and your friends. Your data stays on pumpfoil.org.",
+    p: "Your daily places are yours alone: nobody else sees them. The season table shows only the top 10 — plus you and your friends — and what it shows is your **display name**, which you choose freely. It does not have to be your real name. Your data stays on pumpfoil.org.",
   },
   netz: {
     h: "And the network?",
@@ -144,7 +144,7 @@ const de: N10 = {
   },
   tour: {
     h: "Ein Rundgang durch das Board",
-    p: "Das Board steht auf deiner Startseite unter **Performance**, in drei Reitern. Jeder vergleicht dich mit allen Fahrern derselben Sportart am selben Tag. Die Bilder hier sind mit erfundenen Fahrern nachgebaut.",
+    p: "Das Board steht auf deiner Startseite unter **Performance**, in drei Reitern. Jeder vergleicht dich mit allen Fahrern derselben Sportart am selben Tag. Die Bilder hier sind mit erfundenen Fahrern und Anzeigenamen nachgebaut.",
     tage: {
       h: "Tagesergebnisse",
       p: "Sechs Zahlen fassen deine gewerteten Tage zusammen: wie viele es waren, wie viele Fahrer du im Schnitt hinter dir lässt, wie oft du gewonnen hast, wie oft du auf dem Podium oder in den Top 10 warst — und deine Saisonpunkte. Darüber wählst du den Zeitraum, zum Beispiel deine letzten 25 gewerteten Tage. Ein Tag zählt in einer Kategorie erst ab 5 Fahrern.",
@@ -188,7 +188,7 @@ const de: N10 = {
   },
   privat: {
     h: "Du fährst gegen alle — und bleibst privat",
-    p: "Deine Tagesplätze siehst nur du. Die Saisontabelle nennt nur die Top 10 mit Namen — dazu dich selbst und deine Freunde. Deine Daten bleiben auf pumpfoil.org.",
+    p: "Deine Tagesplätze siehst nur du. Die Saisontabelle zeigt nur die Top 10 — dazu dich selbst und deine Freunde —, und zwar mit deinem **Anzeigenamen**, den du frei wählst. Das muss nicht dein echter Name sein. Deine Daten bleiben auf pumpfoil.org.",
   },
   netz: {
     h: "Und das Netz?",

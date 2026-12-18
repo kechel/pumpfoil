@@ -78,9 +78,9 @@ function Kacheln({ c }: { c: N10["tour"]["tage"] }) {
     </Bild>
   );
 }
-// Erfunden: Spitznamen statt Vornamen (die Namenssperre fand einen erfundenen Vornamen unter den echten Konten)
-const RANG: [string, string, number, number][] = [["Glide Fox", "#7c3aed", 41, 1286], ["Pump Owl", "#ea580c", 38, 1174],
-  ["Dock Hopper", "#0891b2", 44, 1102], ["Lake Comet", "#16a34a", 29, 987], ["Foil Finch", "#db2777", 35, 912]];
+// Erkennbare Fantasienamen (Jan 18.12.2026): Mustermann-Varianten je Sprache und Spitznamen wie PumpfoilJack
+const RANG: [string, string, number, number][] = [["Max Mustermann", "#7c3aed", 41, 1286], ["Juan Pérez", "#ea580c", 38, 1174],
+  ["FoilingMarie", "#0891b2", 44, 1102], ["PumpfoilJack", "#16a34a", 29, 987], ["Erika Mustermann", "#db2777", 35, 912]];
 function Rangliste({ c, reiter }: { c: N10["tour"]["rang"]; reiter: string[] }) {
   return (
     <Bild>
