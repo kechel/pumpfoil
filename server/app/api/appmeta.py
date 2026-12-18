@@ -1295,6 +1295,11 @@ NAECHSTES: list[dict] = [
      "items": [
          "SUP foil records show your most paddle-up attempts in one session and your share even before the first paddle-up onto the foil.",
      ]},
+    # 18.12.2026: normaler Accel gebuendelt + flush, Ambient-Messweg, Rueckfall „wecken" (OPPO Watch X2, Feldtest 1.2.54).
+    {"name": "Wear OS", "version": "",
+     "items": [
+         "Watches with a second low-power processor keep recording the motion sensor while the screen is dimmed.",
+     ]},
     {"name": "Huawei Watch 3 / 4", "version": "on hold",
      "spaeter": "not planned for now",
      "items": [

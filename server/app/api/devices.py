@@ -239,7 +239,8 @@ ACCEL_BATCH_DEFAULT = os.environ.get("WEAR_ACCEL_BATCH", "on")
 GPS_HS_DEFAULT = os.environ.get("WEAR_GPS_HS", "on")
 # Display waehrend der Aufnahme anlassen (Wear ab 1.2.54, 15.12.2026): "auto" = erst, wenn der Accel-Waechter
 # einmal eingreifen musste (Uhren mit Zweit-Prozessor pausieren den Sensor bei Display aus; alle anderen nie),
-# "on" = von Anfang an, "off" = nie (Notbremse). Aeltere Uhr-Versionen ignorieren den Schluessel.
+# "on" = von Anfang an, "off" = nie (Notbremse), "wecken" (ab 1.2.55) = wie auto, und geht die Uhr ins Ambient, wird der
+# Bildschirm sofort wieder geweckt (Rueckfall fuer OPPO Watch X2, Feldtest 18.12.). Aeltere Fassungen ignorieren Unbekanntes.
 DISPLAY_AN_DEFAULT = os.environ.get("WEAR_DISPLAY_AN", "auto")
 
 
@@ -620,7 +621,7 @@ def device_config(
         "accelWakeup": _effective_accel_wakeup(device, settings),
         "accelBatch": ACCEL_BATCH_DEFAULT if ACCEL_BATCH_DEFAULT in ("on", "off") else "on",
         "gpsHs": GPS_HS_DEFAULT if GPS_HS_DEFAULT in ("on", "off") else "on",
-        "displayAn": DISPLAY_AN_DEFAULT if DISPLAY_AN_DEFAULT in ("auto", "on", "off") else "auto",
+        "displayAn": DISPLAY_AN_DEFAULT if DISPLAY_AN_DEFAULT in ("auto", "on", "off", "wecken") else "auto",
         "stopMode": settings.get("stop_mode", "hold"),
         # Aktivitätstyp der FIT-Session (Garmin-Connect-Kategorie): surfing | openwater.
         "activityType": settings.get("activity_type", "pumpfoil"),   # Rückfall wie DEFAULTS in settings.py

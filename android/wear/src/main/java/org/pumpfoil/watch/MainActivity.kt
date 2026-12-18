@@ -146,12 +146,29 @@ class MainActivity : ComponentActivity(), AmbientLifecycleObserver.AmbientLifecy
         // macht sie zu; das ist die einzige Art, sie loszuwerden.
         AmbientState.aktiv.value = true
         AmbientState.einbrennschutz.value = details.burnInProtectionRequired
+        Recorder.ambientRein()
+        // RUECKFALL „wecken" (Wear 1.2.55, Server displayAn = "wecken"): Uhren mit Zweit-Prozessor (OPPO Watch X2)
+        // pausieren den Accel im Ambient, FLAG_KEEP_SCREEN_ON verhindert das Ambient nicht (Feldtest 18.12.2026).
+        // Dann den Bildschirm sofort wieder wecken — nur wenn der Accel-Waechter schon eingreifen musste
+        // (Recorder.displayAn) und aufgezeichnet wird. Nicht dokumentiert, kostet Akku: nur per Server-Schalter.
+        val st = Recorder.state.value
+        val modus = getSharedPreferences("pumpfoil", MODE_PRIVATE).getString("display_an", "auto")
+        if (modus == "wecken" && Recorder.displayAn.value && st.recording && !st.paused) {
+            try {
+                @Suppress("DEPRECATION")
+                val wl = (getSystemService(POWER_SERVICE) as android.os.PowerManager).newWakeLock(
+                    android.os.PowerManager.SCREEN_BRIGHT_WAKE_LOCK or android.os.PowerManager.ACQUIRE_CAUSES_WAKEUP,
+                    "pumpfoil:wecken")
+                wl.acquire(1_000L)
+                Recorder.messwegGeweckt++
+            } catch (_: RuntimeException) { /* Uhr erlaubt es nicht — dann eben Ambient */ }
+        }
     }
 
     /** Systemtakt (~1/min): nur dann darf im Ambient neu gezeichnet werden. */
     override fun onUpdateAmbient() { AmbientState.takt.value += 1 }
 
-    override fun onExitAmbient() { AmbientState.aktiv.value = false }
+    override fun onExitAmbient() { AmbientState.aktiv.value = false; Recorder.ambientRaus() }
 
     /**
      * Wassersperre („Wet Mode"): sperrt die Bedienung, bis man die Krone drueckt.
@@ -479,7 +496,7 @@ class MainActivity : ComponentActivity(), AmbientLifecycleObserver.AmbientLifecy
                 if (ab == "on" || ab == "off") putString("accel_batch", ab)
                 if (gh == "on" || gh == "off") putString("gps_hs", gh)
                 val da = c.optString("displayAn", "")
-                if (da == "auto" || da == "on" || da == "off") putString("display_an", da)
+                if (da == "auto" || da == "on" || da == "off" || da == "wecken") putString("display_an", da)
                 apply()
             }
         }

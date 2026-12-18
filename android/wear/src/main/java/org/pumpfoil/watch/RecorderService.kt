@@ -71,6 +71,7 @@ class RecorderService : Service(), SensorEventListener {
     private var accelPeriodeUs = 40_000
     private var accelHandler: Handler? = null
     @Volatile private var letzterAccelMs = 0L
+    @Volatile private var letzterAccelSensorMs = 0L
     @Volatile private var accelAngemeldetMs = 0L
     /** GPS kommt aus der Health-Services-Uebung (true) oder vom LocationManager (false). */
     @Volatile private var gpsUeberHs = false
@@ -275,14 +276,17 @@ class RecorderService : Service(), SensorEventListener {
                 val s = accelNormal ?: return
                 val h = accelHandler ?: return
                 if (!st.recording || st.paused) return
+                // Gebuendelte Werte aus dem Hub-FIFO holen (1.2.55), BEVOR die Stille geprueft wird — sonst
+                // meldete sich der Sensor ab, waehrend seine Werte noch im Puffer liegen.
+                try { sensors.flush(this@RecorderService) } catch (_: RuntimeException) {}
                 val jetzt = SystemClock.elapsedRealtime()
                 val seit = maxOf(letzterAccelMs, accelAngemeldetMs)
                 if (jetzt - seit > ACCEL_STILL_MS) {
                     sensors.unregisterListener(this@RecorderService, s)
-                    sensors.registerListener(this@RecorderService, s, accelPeriodeUs, h)
+                    sensors.registerListener(this@RecorderService, s, accelPeriodeUs, ACCEL_NORMAL_LATENZ_US, h)
                     accelAngemeldetMs = jetzt
                     Recorder.messwegAccelNeu++
-                    if (displayAnModus == "auto") displayAnlassen()
+                    if (displayAnModus == "auto" || displayAnModus == "wecken") displayAnlassen()
                     android.util.Log.w("Pumpfoil", "Accel seit ${(jetzt - seit) / 1000} s still — neu angemeldet (${Recorder.messwegAccelNeu})")
                 }
                 h.postDelayed(this, ACCEL_PRUEF_MS)
@@ -308,9 +312,15 @@ class RecorderService : Service(), SensorEventListener {
                 android.util.Log.i("Pumpfoil", "Accel: Wake-up + Batching (${wake.name}), FIFO ${wake.fifoMaxEventCount}")
             } else {
                 sensors.getDefaultSensor(Sensor.TYPE_ACCELEROMETER)?.let {
-                    sensors.registerListener(this, it, 1_000_000 / hz, h)
+                    // 1.2.55 (18.12.2026): auch der normale Sensor GEBUENDELT anmelden (maxReportLatency) und im
+                    // Waechter jede Sekunde flush() — laut Android-Doku sammelt der Sensor-Hub dann in seinem FIFO
+                    // weiter, wenn der Hauptprozessor nicht zuhoert (Uhren mit Zweit-Prozessor, OPPO Watch X2:
+                    // FLAG_KEEP_SCREEN_ON half im Feldtest nicht, Ambient pausierte den Sensor). Zeitachse aus
+                    // e.timestamp, also unabhaengig vom Ankunftszeitpunkt. Puffergroesse im Messweg (`accel_fifo`).
+                    sensors.registerListener(this, it, 1_000_000 / hz, ACCEL_NORMAL_LATENZ_US, h)
+                    Recorder.messwegAccelFifo = it.fifoMaxEventCount
                     accelNormal = it; accelPeriodeUs = 1_000_000 / hz; accelHandler = h
-                    accelAngemeldetMs = SystemClock.elapsedRealtime(); letzterAccelMs = 0L
+                    accelAngemeldetMs = SystemClock.elapsedRealtime(); letzterAccelMs = 0L; letzterAccelSensorMs = 0L
                     h.removeCallbacks(accelPruefer)
                     h.postDelayed(accelPruefer, ACCEL_PRUEF_MS)
                     displayAnModus = prefs.getString("display_an", "auto") ?: "auto"
@@ -736,8 +746,12 @@ class RecorderService : Service(), SensorEventListener {
             // ausgeduennt (s. registerSensors / Messweg.kt).
             Sensor.TYPE_ACCELEROMETER -> {
                 val jetzt = SystemClock.elapsedRealtime()
-                val vorher = letzterAccelMs
-                if (accelNormal != null && vorher > 0L && jetzt - vorher > ACCEL_LUECKE_MS) Recorder.messwegAccelStillMs += jetzt - vorher
+                // Stille nach SENSOR-Zeit (1.2.55): mit Buendelung kommen Werte verspaetet, aber lueckenlos an —
+                // nach Ankunftszeit sah das wie eine Luecke aus. Ruecklaeufer (neue Anmeldung) zaehlen nicht.
+                val tMs = e.timestamp / 1_000_000L
+                val vorherT = letzterAccelSensorMs
+                if (accelNormal != null && vorherT > 0L && tMs - vorherT > ACCEL_LUECKE_MS) Recorder.messwegAccelStillMs += tMs - vorherT
+                if (tMs > vorherT) letzterAccelSensorMs = tMs
                 letzterAccelMs = jetzt
                 if (accelAusduenner.nehmen(e.timestamp)) {
                 Recorder.addAccel(e.values[0], e.values[1], e.values[2],
@@ -820,6 +834,9 @@ class RecorderService : Service(), SensorEventListener {
         const val ACCEL_STILL_MS = 3_000L
         const val ACCEL_PRUEF_MS = 1_000L
         const val ACCEL_LUECKE_MS = 2_000L
+        /** Buendelung des NORMALEN Accel (1.2.55): Werte duerfen bis zu 1 s im Hub-FIFO warten; der Waechter
+         *  holt sie jede Sekunde mit flush() und prueft erst danach auf Stille (ACCEL_STILL_MS 3 s). */
+        const val ACCEL_NORMAL_LATENZ_US = 1_000_000
         /** Uebungstyp, wenn das GPS aus Health Services kommt (s. startHeartRate). */
         val UEBUNG_MIT_ORT: ExerciseType = ExerciseType.SURFING
         /** Kann Health Services auf dieser Uhr Ortung fuer Uebungen? Einmal beim App-Start pruefen,

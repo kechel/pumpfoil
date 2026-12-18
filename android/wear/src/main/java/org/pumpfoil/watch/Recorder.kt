@@ -419,6 +419,7 @@ object Recorder {
         messwegGps = "lm"; messwegGpsNeu = 0; messwegGpsWechsel = ""; messwegAccel = "normal"; messwegWach = false
         messwegAccelNeu = 0; messwegAccelStillMs = 0L
         messwegDisplayAn = false; displayAn.value = false
+        messwegAccelFifo = -1; messwegAmbientN = 0; messwegAmbientMs = 0L; ambientSeit = 0L; messwegGeweckt = 0
         messwegPulsNeu = 0; messwegPulsEnde = ""
         distM = 0.0; maxMps = 0.0; maxGlattWin.clear(); spdMaxGlatt = 0.0; hrSum = 0; hrCount = 0; maxHrV = 0; lastHr = 0
         val meta = JSONObject()
@@ -545,7 +546,9 @@ object Recorder {
                     .put("gps_wechsel", messwegGpsWechsel).put("accel", messwegAccel)
                     .put("puls_neu", messwegPulsNeu).put("puls_ende", messwegPulsEnde).put("wach", messwegWach)
                     .put("accel_neu", messwegAccelNeu).put("accel_still_s", (messwegAccelStillMs / 1000L).toInt())
-                    .put("display_an", messwegDisplayAn))
+                    .put("display_an", messwegDisplayAn)
+                    .put("accel_fifo", messwegAccelFifo).put("ambient_n", messwegAmbientN)
+                    .put("ambient_s", ((messwegAmbientMs + ambientLaufendMs()) / 1000L).toInt()).put("geweckt", messwegGeweckt))
                 .put("hr_source", when {
                     hrCount == 0 -> "none"
                     _state.value.pulsMessung -> "active"
@@ -825,6 +828,23 @@ object Recorder {
     @Volatile var messwegAccelNeu = 0        // normaler Accel nach Stille neu angemeldet (Accel-Waechter, 1.2.54)
     @Volatile var messwegAccelStillMs = 0L   // Summe der Accel-Stillen ueber 2 s waehrend der Aufnahme (1.2.54)
     @Volatile var messwegDisplayAn = false   // Display waehrend der Aufnahme angelassen (Sensor-Pausen, 1.2.54)
+    // 1.2.55: Puffergroesse des normalen Accel (-1 = nicht angemeldet), Ambient-Phasen waehrend der Aufnahme
+    // (Anzahl, Dauer) und wie oft der Bildschirm aus dem Ambient geweckt wurde (displayAn = "wecken").
+    @Volatile var messwegAccelFifo = -1
+    @Volatile var messwegAmbientN = 0
+    @Volatile var messwegAmbientMs = 0L
+    @Volatile var messwegGeweckt = 0
+    @Volatile private var ambientSeit = 0L
+    private fun ambientLaufendMs(): Long = if (ambientSeit > 0L) android.os.SystemClock.elapsedRealtime() - ambientSeit else 0L
+    /** MainActivity.onEnterAmbient / onExitAmbient — zaehlt nur bei laufender, nicht pausierter Aufnahme. */
+    fun ambientRein() {
+        val st = _state.value
+        if (!st.recording || st.paused || ambientSeit > 0L) return
+        ambientSeit = android.os.SystemClock.elapsedRealtime(); messwegAmbientN++
+    }
+    fun ambientRaus() {
+        if (ambientSeit > 0L) { messwegAmbientMs += ambientLaufendMs(); ambientSeit = 0L }
+    }
     /** Display anlassen, solange aufgezeichnet wird (RecorderService.displayAnlassen; MainActivity setzt das Fenster-Flag). */
     val displayAn = MutableStateFlow(false)
     @Volatile var messwegPulsNeu = 0         // Uebung vom Puls-Waechter neu angefordert (1.2.43)
