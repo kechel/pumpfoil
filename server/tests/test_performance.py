@@ -199,3 +199,20 @@ def test_saison_rangliste_schnitt_je_tag_ab_min_tagen():
     assert [(z["user_id"], z["rank"], z["schnitt"]) for z in s["top"]] == [(selten_stark, 1, 12.0), (viel, 2, 10.0)]
     assert s["ich"]["user_id"] == ich and s["ich"]["rank"] is None and s["ich"]["tage"] == 4
     assert [z["user_id"] for z in r["top"]][:2] == [viel, selten_stark]          # Gesamtwertung unveraendert
+
+
+def test_saison_auswahl_jahr(client):
+    """Zeitraum-Auswahl „Season 2026/2027" (18.12.2026): `jahr` waehlt die Saison der Rangliste; 2026 = Probelauf seit
+    PERF_AB, ein ausdruecklich gewaehltes, noch nicht begonnenes Jahr hat keine Rangliste; Unsinn faellt auf den Standard."""
+    from app.api import community as C
+    _, kopf = _konto(client, "perf-jahr@example.com")
+    C._PERF_CACHE.clear(); C._SAISON_CACHE.clear()
+    std = client.get("/api/community/performance?sport=pumpfoil", headers=kopf).json()["saison"]
+    j26 = client.get("/api/community/performance?sport=pumpfoil&jahr=2026", headers=kopf).json()["saison"]
+    assert j26["jahr"] == 2026 and j26["gestartet"] is False
+    assert j26["rangliste"]["probe_ab"] == C.PERF_AB.date().isoformat()
+    quatsch = client.get("/api/community/performance?sport=pumpfoil&jahr=1999", headers=kopf).json()["saison"]
+    assert quatsch["jahr"] == std["jahr"]
+    if not std["gestartet"]:   # vor dem 1.1.2027: die kommende Saison ausdruecklich gewaehlt -> keine Probelauf-Rangliste
+        j27 = client.get(f"/api/community/performance?sport=pumpfoil&jahr={std['jahr']}", headers=kopf).json()["saison"]
+        assert "rangliste" not in j27

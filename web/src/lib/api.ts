@@ -2103,7 +2103,7 @@ export const api = {
     return req<{ n: number; pumping_here?: boolean; friends_here?: { user_id: number; name: string | null }[] }>(`/api/community/sessions-today?${q}`);
   },
   // Performance-Reiter (18.11.2026): eigene Tagesplatzierungen je Kategorie, weltweit je Sportart.
-  performance: (sport = "pumpfoil") => req<{ sport: string; min_feld: number; ab: string;
+  performance: (sport = "pumpfoil", jahr?: number) => req<{ sport: string; min_feld: number; ab: string;
     kategorien: Record<string, { tag: string; wert: number; platz: number; feld: number; perzentil: number; session_id: number }[]>;
     // Saison mit Punkten ab 1.1.2027 (fehlt bei aelteren Servern)
     saison?: { jahr: number; ab: string; bis: string; gestartet: boolean; punkte: number; platzpunkte: number; tage: number;
@@ -2115,7 +2115,7 @@ export const api = {
       rangliste?: { top: SaisonZeile[]; ich: SaisonZeile | null; freunde: SaisonZeile[]; probe_ab?: string;
         schnitt?: { top: SaisonZeile[]; ich: SaisonZeile | null; freunde: SaisonZeile[]; min_tage: number } } };
     saison_jahre?: number[] }>(
-    `/api/community/performance?sport=${encodeURIComponent(sport)}`),
+    `/api/community/performance?sport=${encodeURIComponent(sport)}${jahr ? `&jahr=${jahr}` : ""}`),
   communitySessionsGrouped: (limit = 20, offset = 0, opts: { name?: string; spot?: string; accelOnly?: boolean;
       // "all" = alle Sportarten (Liste "was ist neu"); sonst genau eine (Community-Ansichten).
       sport?: string; fresh?: boolean; board?: boolean; team?: string; foil?: number } = {}) => {

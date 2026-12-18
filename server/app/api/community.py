@@ -4080,17 +4080,26 @@ def _saison_tabelle(db: Session, sport: str, ab: str, bis: str) -> dict:
     return aus
 
 
-def _saison(db: Session, sport: str, uid: int, jahr: int = SAISON_JAHR) -> dict:
+def _saison(db: Session, sport: str, uid: int, jahr: int = SAISON_JAHR, probe: bool = True) -> dict:
+    """`probe=False`: vor dem Saisonstart KEINE Probelauf-Rangliste (ausdruecklich gewaehlte kommende Saison, 18.12.2026).
+    Jahre vor SAISON_JAHR (2026) sind der Probelauf selbst: Rangliste ueber die Daten seit PERF_AB bis Jahresende."""
     ab, bis = f"{jahr}-01-01", f"{jahr}-12-31"
     heute = datetime.now(timezone.utc).date().isoformat()
     out = {"jahr": jahr, "ab": ab, "bis": bis, "gestartet": heute >= ab, "punkte": 0, "platzpunkte": 0, "tage": 0,
            "rang": None, "fahrer": 0, "schnitt": None, "schnitt_rang": None, "schnitt_fahrer": 0,
            "regel": {"platz": list(SAISON_PUNKTE), "mitmachen": 1, "min_feld": PERF_MIN_FELD,
                      "kategorien": list(SAISON_KATS), "max_tag": 4 * SAISON_PUNKTE[0] + 1, "min_tage": SAISON_MIN_TAGE}}
+    if jahr < SAISON_JAHR:
+        # „Season 2026" in der Auswahl (18.12.2026) = der Probelauf: seit Beginn der Performance-Daten bis Jahresende
+        out["gestartet"] = False
+        p_ab = PERF_AB.date().isoformat()
+        out["rangliste"] = _saison_rangliste(db, _saison_tabelle(db, sport, p_ab, min(heute, bis)), uid)
+        out["rangliste"]["probe_ab"] = p_ab
+        return out
     if not out["gestartet"]:
         # Probelauf vor dem ersten Saisonstart (04.12.2026): dieselbe Rangliste ueber die Tage seit Beginn der
         # Performance-Daten — wie die Tagespunkte „nur zur Orientierung", zaehlt nicht.
-        if jahr == SAISON_JAHR:
+        if jahr == SAISON_JAHR and probe:
             p_ab = PERF_AB.date().isoformat()
             out["rangliste"] = _saison_rangliste(db, _saison_tabelle(db, sport, p_ab, heute), uid)
             out["rangliste"]["probe_ab"] = p_ab
@@ -4172,7 +4181,7 @@ def _saison_rangliste(db: Session, tab: dict, uid: int) -> dict:
 
 @router.get("/performance")
 def performance(
-    sport: str = "pumpfoil",
+    sport: str = "pumpfoil", jahr: int | None = None,
     user: models.User = Depends(current_user), db: Session = Depends(get_db),
 ) -> dict:
     """Eigene Tagesplatzierungen je Kategorie: [{tag, wert, platz, feld, perzentil, session_id}] (neueste zuerst).
@@ -4236,7 +4245,11 @@ def performance(
         out["kategorien"][kat] = zeilen
     # Saison = laufendes Kalenderjahr ab SAISON_JAHR; `saison_jahre` = alle schon begonnenen Saisons (Jan 21.11.2026:
     # Zeitraum-Auswahl „Seit 1.1.2027" je Saison, generisch fuer weitere Jahre)
-    jahr = max(SAISON_JAHR, datetime.now(timezone.utc).year)
-    out["saison"] = _saison(db, sport, user.id, jahr)
+    # `jahr` (18.12.2026, Zeitraum-Auswahl „Season 2026/2027"): die Saison-Rangliste dieses Jahres. Ohne Angabe wie bisher die
+    # laufende Saison (vor dem Start der Probelauf) — aeltere Apps schicken nichts. 2026 = Probelauf seit 1.8.2026.
+    standard = max(SAISON_JAHR, datetime.now(timezone.utc).year)
+    gewaehlt = jahr if jahr is not None and PERF_AB.year <= jahr <= standard else None
+    out["saison"] = _saison(db, sport, user.id, gewaehlt or standard, probe=gewaehlt is None)
+    jahr = standard
     out["saison_jahre"] = [j for j in range(SAISON_JAHR, jahr + 1) if datetime.now(timezone.utc).date().isoformat() >= f"{j}-01-01"]
     return out

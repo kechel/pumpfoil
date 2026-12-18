@@ -100,17 +100,20 @@ function PerformanceInhalt() {
   const [nachSchnitt, setNachSchnitt] = useState(() => { try { return localStorage.getItem(SCHNITT_LS) === "1"; } catch { return false; } });
   const schnittSetzen = (an: boolean) => { setNachSchnitt(an); try { localStorage.setItem(SCHNITT_LS, an ? "1" : "0"); } catch { /* egal */ } };
 
+  // Gewaehlte Saison -> Saison-Rangliste dieses Jahres vom Server (18.12.2026, Jan: „entweder ausblenden oder halt
+  // funktionsfaehig machen"); „30"/„25" betreffen nur die eigenen Tage, die Rangliste bleibt dann bei der laufenden Saison.
+  const rangJahr = zeitraum.startsWith("s") ? Number(zeitraum.slice(1)) : undefined;
   useEffect(() => {
     let aus = false;
     setDaten(null); setFehler(null);
-    api.performance(sport).then((d) => { if (!aus) setDaten(d); }).catch((e) => { if (!aus) setFehler(String(e)); });
+    api.performance(sport, rangJahr).then((d) => { if (!aus) setDaten(d); }).catch((e) => { if (!aus) setFehler(String(e)); });
     // Der laufende Tag ist vorlaeufig und wird serverseitig alle ~10 min neu gerechnet: offene Seite still nachladen
     // (nur sichtbar, Fehler beim Nachladen ignorieren — die alten Zahlen bleiben stehen).
     const iv = window.setInterval(() => {
-      if (document.visibilityState === "visible") api.performance(sport).then((d) => { if (!aus) setDaten(d); }).catch(() => {});
+      if (document.visibilityState === "visible") api.performance(sport, rangJahr).then((d) => { if (!aus) setDaten(d); }).catch(() => {});
     }, 5 * 60 * 1000);
     return () => { aus = true; window.clearInterval(iv); };
-  }, [sport]);
+  }, [sport, rangJahr]);
 
   // Ziel in der Titelzeile der Startseite (PersonalHome #home-kopf-rechts); fehlt es, steht die Auswahl ueber dem Inhalt
   const [kopf, setKopf] = useState<HTMLElement | null>(null);
@@ -135,15 +138,19 @@ function PerformanceInhalt() {
   const tage = [...new Set(alle.map((z) => z.tag))].sort().reverse();
 
   const zeitraumWahl = (
-          <select value={zeitraum} onChange={(e) => setZeitraum(e.target.value as Zeitraum)}
+          <select value={saisonAnsicht && !zeitraum.startsWith("s") ? `s${new Date().getUTCFullYear()}` : zeitraum}
+            onChange={(e) => setZeitraum(e.target.value as Zeitraum)}
             className="rounded-lg border border-slate-700 bg-slate-900 px-2 py-1.5 text-sm text-slate-100">
             {/* Saisons statt „Seit 1.8.2026" (Jan 18.12.2026): Season 2026 = die Daten seit Beginn (1.8.2026), ab 2027 je
                 Kalenderjahr; die kommende Saison steht schon zur Wahl. Titel aus perf.saisonTitel („Season 2027" in jeder Sprache). */}
             {saisonListe().map((j) => (
               <option key={j} value={`s${j}`}>{t("perf.saisonTitel").replace("2027", String(j))}</option>
             ))}
-            <option value="30">{t("perf.tage30")}</option>
-            <option value="25">{t("perf.letzte25")}</option>
+            {/* In der Saison-Rangliste nur die Saisons — die beiden anderen sind die eigenen Tage */}
+            {!saisonAnsicht && <>
+              <option value="30">{t("perf.tage30")}</option>
+              <option value="25">{t("perf.letzte25")}</option>
+            </>}
           </select>
   );
   return (
