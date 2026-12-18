@@ -144,11 +144,6 @@ export default function NerdAnalysen10() {
       <p className="mb-2 text-sm text-slate-400">{c.subtitle}</p>
       <Pr>{c.intro}</Pr>
 
-      <H>{c.warum.h}</H>
-      <Pr>{c.warum.p}</Pr>
-      <div className="mt-3 rounded-xl border border-slate-800 border-l-4 border-l-amber-500 bg-slate-900/60 p-4"><Liste items={c.warum.li} /></div>
-      <p className="mt-2 text-xs text-slate-400"><RT>{c.warum.p2}</RT></p>
-
       <H>{c.board.h}</H>
       <Pr>{c.board.p}</Pr>
       <div className="mt-3 rounded-xl border border-slate-800 border-l-4 border-l-brand-500 bg-slate-900/60 p-4"><Liste items={c.board.li} /></div>
@@ -169,6 +164,16 @@ export default function NerdAnalysen10() {
       <Pr>{c.tour.punkte.p}</Pr>
       <p className="mt-4 rounded-lg border border-slate-800 bg-slate-900/40 px-3 py-2 text-xs text-slate-400">{c.tour.spiel}</p>
 
+      <H>{c.privat.h}</H>
+      <Pr>{c.privat.p}</Pr>
+
+      <H>{c.warum.h}</H>
+      <Pr>{c.warum.p}</Pr>
+      <div className="mt-3 rounded-xl border border-slate-800 border-l-4 border-l-amber-500 bg-slate-900/60 p-4"><Liste items={c.warum.li} /></div>
+      <p className="mt-2 text-xs text-slate-400"><RT>{c.warum.p2}</RT></p>
+
+      <H>{c.netz.h}</H>
+      <Pr>{c.netz.p}</Pr>
       <H>{c.wege.h}</H>
       <Pr>{c.wege.p}</Pr>
       <div className="mt-4 grid gap-3 md:grid-cols-2">
@@ -182,11 +187,6 @@ export default function NerdAnalysen10() {
       </div>
       <Pr>{c.wege.p2}</Pr>
 
-      <H>{c.privat.h}</H>
-      <Pr>{c.privat.p}</Pr>
-
-      <H>{c.netz.h}</H>
-      <Pr>{c.netz.p}</Pr>
       <p className="mt-6 rounded-lg border border-slate-800 px-3 py-2 text-xs text-slate-400"><RT>{c.hinweis}</RT></p>
 
       <div className="mb-10" />

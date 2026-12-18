@@ -35,13 +35,13 @@ const en: N10 = {
   nav: "One board, every watch",
   back: "← Part 9: Legal stuff",
   h1: "Part 10: One board, every watch",
-  subtitle: "Why the network waits — and why everyone can still ride against everyone on pumpfoil.org",
+  subtitle: "Everyone against everyone, every day, with any watch — and why the network behind it waits",
   entwurf: "DRAFT — only linked for admins, not published yet.",
   intro:
-    "Parts 7 and 8 described a decentralized network: several pump foiling platforms, one shared leaderboard, every rider deciding what travels. I built it, it runs, the code is open. Part 9 showed where it gets stuck — and since then it has become clear that the stuck part is the important one. This part says honestly what that means, and what you get instead.",
+    "On pumpfoil.org every rider races everyone else in the same sport, every single day — no matter which watch or app recorded the ride. This part shows the Performance board in detail. And it says honestly why the bigger plan behind it, the decentralized network from Parts 7 and 8, is waiting for now.",
   warum: {
-    h: "Why the network waits",
-    p: "A shared leaderboard only works if every rider can be in it. That is exactly where the legal hurdles are:",
+    h: "Behind it: why the network waits",
+    p: "I built a decentralized platform: several pump foiling platforms, one shared leaderboard, every rider deciding what travels. It runs, the code is open. But a shared leaderboard only works if every rider can be in it. That is exactly where the legal hurdles are:",
     li: [
       "Rides that come in through a **linked account** (Garmin Connect, and most likely the same for the other services) may not be passed on to third parties — not even to a fixed, pre-agreed circle of partner platforms.",
       "Rides recorded with **our own watch apps** could travel. But a board where some riders count and others do not, depending only on how their watch talks to us, is not one board.",
@@ -50,7 +50,7 @@ const en: N10 = {
     p2: "No legal advice here, only our reading of the licence texts (details in [Part 9](/nerd-analysen-9)).",
   },
   board: {
-    h: "What you get instead: the Performance board",
+    h: "The Performance board",
     p: "Everyone rides against everyone else in the same sport on pumpfoil.org — every calendar day is its own race, no matter which watch or app recorded it.",
     li: [
       "**Four categories:** flying 100 m, flying minute, longest run and time on foil per day.",
@@ -92,7 +92,7 @@ const en: N10 = {
   },
   wege: {
     h: "Two ways in",
-    p: "You do not have to change your watch or your app.",
+    p: "So everyone can join anyway — even with other apps. You do not have to change your watch or your app.",
     app: {
       titel: "Our free watch app",
       li: ["Garmin (130+ models)", "Apple Watch", "Wear OS", "Amazfit", "Huawei Watch 5, Huawei GT / Fit / D (beta)", "or just your phone"],
@@ -118,13 +118,13 @@ const de: N10 = {
   nav: "Ein Board, jede Uhr",
   back: "← Teil 9: Legal stuff",
   h1: "Teil 10: Ein Board, jede Uhr",
-  subtitle: "Warum das Netz wartet — und warum trotzdem jeder auf pumpfoil.org gegen alle fahren kann",
+  subtitle: "Jeder gegen alle, jeden Tag, mit jeder Uhr — und warum das Netz dahinter wartet",
   entwurf: "ENTWURF — nur für Admins verlinkt, noch nicht veröffentlicht.",
   intro:
-    "Teil 7 und 8 beschreiben ein dezentrales Netz: mehrere Pumpfoil-Plattformen, eine gemeinsame Bestenliste, und jeder Fahrer entscheidet, was reist. Ich habe es gebaut, es läuft, der Code ist offen. Teil 9 hat gezeigt, wo es hakt — und inzwischen ist klar, dass genau das der entscheidende Punkt ist. Dieser Teil sagt ehrlich, was das heißt und was du stattdessen bekommst.",
+    "Auf pumpfoil.org fährt jeder gegen alle anderen derselben Sportart, jeden Tag — egal, welche Uhr oder App die Fahrt aufgenommen hat. Dieser Teil zeigt das Performance-Board im Detail. Und er sagt ehrlich, warum der größere Plan dahinter, das dezentrale Netz aus Teil 7 und 8, vorerst wartet.",
   warum: {
-    h: "Warum das Netz wartet",
-    p: "Eine gemeinsame Bestenliste funktioniert nur, wenn jeder Fahrer darin vorkommen kann. Genau da liegen die rechtlichen Hürden:",
+    h: "Dahinter: warum das Netz wartet",
+    p: "Ich habe eine dezentrale Plattform gebaut: mehrere Pumpfoil-Plattformen, eine gemeinsame Bestenliste, und jeder Fahrer entscheidet, was reist. Sie läuft, der Code ist offen. Aber eine gemeinsame Bestenliste funktioniert nur, wenn jeder Fahrer darin vorkommen kann. Genau da liegen die rechtlichen Hürden:",
     li: [
       "Fahrten, die über ein **verknüpftes Konto** kommen (Garmin Connect, und sehr wahrscheinlich genauso bei den anderen Diensten), dürfen nicht an Dritte weitergegeben werden — auch nicht an einen festen, vorab vereinbarten Kreis von Partner-Plattformen.",
       "Fahrten aus **unseren eigenen Uhren-Apps** dürften reisen. Aber eine Bestenliste, in der manche zählen und andere nicht, nur je nachdem, wie ihre Uhr mit uns spricht, ist keine gemeinsame Bestenliste.",
@@ -133,7 +133,7 @@ const de: N10 = {
     p2: "Keine Rechtsberatung, nur unsere Lesart der Lizenztexte (Einzelheiten in [Teil 9](/nerd-analysen-9)).",
   },
   board: {
-    h: "Was du stattdessen bekommst: das Performance-Board",
+    h: "Das Performance-Board",
     p: "Jeder fährt gegen alle anderen derselben Sportart auf pumpfoil.org — jeder Kalendertag ist ein eigenes Rennen, egal mit welcher Uhr oder App aufgenommen.",
     li: [
       "**Vier Kategorien:** fliegende 100 m, fliegende Minute, längster Lauf und Zeit auf dem Foil am Tag.",
@@ -175,7 +175,7 @@ const de: N10 = {
   },
   wege: {
     h: "Zwei Wege hinein",
-    p: "Du musst weder Uhr noch App wechseln.",
+    p: "Mitmachen kann trotzdem jeder — auch mit anderen Apps. Du musst weder Uhr noch App wechseln.",
     app: {
       titel: "Unsere kostenlose Uhren-App",
       li: ["Garmin (130+ Modelle)", "Apple Watch", "Wear OS", "Amazfit", "Huawei Watch 5, Huawei GT / Fit / D (Beta)", "oder einfach das Handy"],
