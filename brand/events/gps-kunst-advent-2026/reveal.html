@@ -1,6 +1,7 @@
 <!doctype html><html><head><meta charset="utf-8"><style>
 /* Reveal-Overlays fuers Short 1080x480, Stil wie streifen.html. Ohne Namen (allgemein je Runde verwendbar).
-   ?art=titel|p3|p2|p1&woche=1&weiss=1, sonst transparent */
+   ?art=titel|p3|p2|p1&woche=1&weiss=1, sonst transparent; &zusatz=<text> haengt eine schraege Zeile an (Jan 18.12.2026,
+   z. B. fuer ein gemeldetes Bild: „might be copyrighted by …"). */
 @font-face{font-family:M;src:local("Montserrat Black");font-weight:900}
 @font-face{font-family:M;src:local("Montserrat ExtraBold");font-weight:800}
 html,body{margin:0;background:transparent}
@@ -11,6 +12,7 @@ html,body{margin:0;background:transparent}
 .h span{color:#22d3ee}
 .tag{display:inline-block;margin-top:22px;background:#22d3ee;color:#020617;font-weight:900;font-size:40px;padding:9px 26px;transform:skewX(-10deg);text-shadow:none}
 .tag i{display:inline-block;transform:skewX(10deg);font-style:normal}
+.tag.zusatz{font-size:34px;margin-top:20px}
 .d{display:table;margin-top:24px;text-shadow:none;font-weight:800;font-size:33px;letter-spacing:.05em;background:rgba(2,6,23,.78);padding:12px 22px;border-radius:16px}
 .d b{color:#22d3ee}
 .platz{display:flex;align-items:center;gap:30px;margin-top:18px}
@@ -34,4 +36,10 @@ document.getElementById("inhalt").innerHTML = {
   p2: platz(2, "2ND"),
   p1: kopf + `<div class="h gross">AND THE<br><span>WINNER IS…</span></div><div class="tag"><i>MOST HEARTS IN WEEK ${w}</i></div>`,
 }[art];
+const zusatz = q.get("zusatz");
+if (zusatz) {
+  const z = document.createElement("div"); z.className = "tag zusatz";
+  const i = document.createElement("i"); i.textContent = zusatz; z.appendChild(i);
+  document.getElementById("inhalt").appendChild(z);
+}
 </script></body></html>
