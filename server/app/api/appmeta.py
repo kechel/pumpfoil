@@ -274,7 +274,9 @@ _APP_META: dict[str, dict[str, str]] = {
         # Ein Nutzer mit 1.1.14 bekam dadurch einen Update-Hinweis, den Play nicht einloesen konnte
         # ("update button just opens google play and does not offer nor start update"). Deshalb: erst
         # eintragen, wenn Freigabe DA und Roll-out bei 100 % — "eingereicht" genuegt nie.
-        "latest": "1.1.53",   # LIVE 2026-12-12: Play-Mail „Your update to Pumpfoil, created on Dec 8, 2026 at 11:09 AM GMT,
+        "latest": "1.1.54",   # LIVE 2026-12-18: Play-Mail „Your update to Pumpfoil, created on Dec 16, 2026 at 8:13 AM GMT,
+        # is live in the store" (Jans Meldung), Code 69. SUP Max. Tempo ganze Fahrt, Paddle-up-Marken abschaltbar, Tempo-Verteilung ganze Fahrt, Downwind schnellster km / 10 km.
+        # ALT: "latest": "1.1.53",   # LIVE 2026-12-12: Play-Mail „Your update to Pumpfoil, created on Dec 8, 2026 at 11:09 AM GMT,
         # is live in the store" (Jans Meldung), Code 68. Performance-Reiter, Wellen, Ski/Snowboard, Ausruestung, 4 Sprachen, runde Wear-Uhren.
         # ALT: "latest": "1.1.49",   # LIVE 2026-11-26: Play-Mail „Your update to Pumpfoil, created on Nov 19, 2026 at 10:00 AM GMT,
         # is live in the store" (Jans Meldung), 7 Tage Pruefung. GPS-Kunst, Mein Team einzeilig, „angetreten fuer",
@@ -501,7 +503,8 @@ _APP_META: dict[str, dict[str, str]] = {
         # 05.08. 15:06 GMT). Eingereicht war 1.2.20/1030 zusammen mit Phone 1.1.20/34.
         # Der gebaute Nachzug 1.2.21/1031 (Token-Heilung bei Config-401) ist NOCH NICHT
         # eingereicht — hier also nicht eintragen. Vorher: 1.2.18/1028, live seit 04.08.
-        "latest": "1.2.53",   # LIVE 2026-12-12, dieselbe Play-Mail wie android (1.1.53), Code 1064. Uhr: runde Uhren (Aktionsseite, Seitenpunkte, Menue).
+        "latest": "1.2.54",   # LIVE 2026-12-18, dieselbe Play-Mail wie android (1.1.54), Code 1065. Uhr: Accel-Waechter + Display anlassen (OPPO X2 / OnePlus Watch 3).
+        # ALT: "latest": "1.2.53",   # LIVE 2026-12-12, dieselbe Play-Mail wie android (1.1.53), Code 1064. Uhr: runde Uhren (Aktionsseite, Seitenpunkte, Menue).
         # ALT: "latest": "1.2.49",   # LIVE 2026-11-26, dieselbe Play-Mail wie android (1.1.49). Uhr: GPS-Luecke am Lauf-Ende.
         # ALT: "latest": "1.2.48",   # LIVE 2026-11-15, voller Roll-out mit android 1.1.48 (s. dort). Uhr: V-max wie der Server.
         # ALT: "latest": "1.2.46",   # LIVE 2026-11-05, dieselbe Play-Mail wie android (1.1.46). Uhr: Hinweis, wenn das
@@ -1031,22 +1034,7 @@ IN_REVIEW: list[dict] = [
      "items": [
          "New: HUAWEI WATCH GT, Fit and D record pump foiling sessions and upload them through the Pumpfoil app for Android.",
      ]},
-    {"name": "Android phone", "version": "1.1.54",
-     # Code 69, am 16.12.2026 bei Google Play eingereicht (Jans Meldung, Vorabpruefungen laufen), Bau aus da63e98b0.
-     "eingereicht": "2026-12-16",
-     "items": [
-         "SUP sessions show the max speed of the whole ride next to the max speed on the foil.",
-         "Paddle-up attempts on the session map can be switched off, so you can see the speed coloring underneath.",
-         "Home › Stats › Speed: for sports where the whole ride counts, like SUP foil and wing foil, the speed distribution covers your moving time on the whole ride.",
-         "Downwind sessions and records show your fastest kilometer and fastest 10 km.",
-     ]},
-    # 08.12./15.12.2026: Accel-Waechter (4479d92ea) + Display anlassen (55f138682) fuer Uhren, die den Sensor bei Display aus pausieren.
-    {"name": "Wear OS", "version": "1.2.54",
-     # Code 1065, zusammen mit Android 1.1.54 am 16.12.2026 eingereicht (Wear-OS-Spur).
-     "eingereicht": "2026-12-16",
-     "items": [
-         "Fixes missing pumps on watches that pause the motion sensor when the screen turns off.",
-     ]},
+    # Android 1.1.54 / Wear 1.2.54 (69 / 1065) am 16.12. eingereicht, am 18.12. LIVE (Play-Mail; s. _APP_META["android"]/["wear"]).
     # Android phone (AppGallery) 1.1.53 am 16.12. freigegeben -> _APP_META["android-appgallery"].
     # Pumpfoil GT 1.0.10 am 08.12. eingereicht, am 17.12. ABGELEHNT -> ABGELEHNT; Punkt nach NAECHSTES (naechste GT-Fassung).
     # Android 1.1.53 / Wear 1.2.53 (68 / 1064) am 08.12. eingereicht, am 12.12. LIVE (Play-Mail; s. _APP_META["android"]/["wear"]); Punkte im Changelog mit android 1.1.53.
