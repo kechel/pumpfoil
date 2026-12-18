@@ -380,7 +380,7 @@ function SaisonRangliste({ s, nachSchnitt, onSchnitt }: { s: Saison; nachSchnitt
         {hatVerteilung && <Schalter an={verteilungAn} onClick={umschalten} label={t("perf.rangliste.verteilung")} />}
       </div>
       {s.rangliste!.probe_ab && <p className="mb-2 rounded-lg bg-amber-300/40 px-3 py-1.5 text-xs text-amber-900 dark:bg-amber-400/15 dark:text-amber-200">
-        {t("perf.rangliste.probe", { ab: new Date(s.rangliste!.probe_ab).toLocaleDateString(), jahr: String(s.jahr) })}</p>}
+        {t("perf.rangliste.probe", { ab: new Date(s.rangliste!.probe_ab).toLocaleDateString(), jahr: String(Math.max(s.jahr, 2027)) })}</p>}
       {jeTag && <p className="mb-2 text-xs text-slate-400">{t("perf.rangliste.schnittInfo", { n: String(minTage) })}</p>}
       {r.top.length === 0 && !r.ich ? <p className="text-sm text-slate-400">{t("perf.rangliste.leer")}</p> : (
         <div className="space-y-1.5">
