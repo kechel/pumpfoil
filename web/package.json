@@ -14,7 +14,7 @@
     "postbuild": "node scripts/assets-archiv.mjs"
   },
   "dependencies": {
-    "@strudel/web": "^1.4.0",
+    "@strudel/web": "1.3.0",
     "leaflet": "^1.9.4",
     "mediabunny": "^1.66.8",
     "qrcode-generator": "2.0.4",

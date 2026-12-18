@@ -270,3 +270,8 @@ localStorage `pumpfoil_media_kunst`. Lauf, Tempo, Ausschnitt, Format und weitere
 
 Offen: welche Schnitt-Apps WebM mit Alpha wirklich lesen (CapCut mobil? iMovie nein) — Standard-Ausgabe danach waehlen.
 Uebersetzungen: neue Texte zuerst de/en/de-AT/gsw, die uebrigen Sprachen vor der Freigabe.
+
+**@strudel/web auf 1.3.0 festgenagelt (18.12.2026).** 1.4.0 liefert im Wirt-iframe einen Audiokontext, der direkt nach
+`initStrudel` schon `closed` ist: Live-Vorschau stumm (Seite zeigt „Turn on music"), Rendern bricht mit „Cannot close a
+closed AudioContext" ab (nachgestellt im Headless-Chromium). Vor einem Update auf ≥1.4 erst Wirt `spiele` + `rendere`
+im Browser prüfen.
