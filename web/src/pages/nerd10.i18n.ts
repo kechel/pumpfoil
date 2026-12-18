@@ -17,6 +17,14 @@ export interface N10 {
   intro: string;
   warum: { h: string; p: string; li: string[]; p2: string };
   board: { h: string; p: string; li: string[] };
+  tour: {
+    h: string; p: string;
+    tage: { h: string; p: string; kacheln: string[]; reiter: string[] };
+    rang: { h: string; p: string; li: string[]; days: string; points: string; you: string };
+    verlauf: { h: string; p: string; titel: string; kats: string[]; hint: string };
+    punkte: { h: string; p: string };
+    spiel: string;
+  };
   wege: { h: string; p: string; app: { titel: string; li: string[] }; konto: { titel: string; li: string[] }; p2: string };
   privat: { h: string; p: string };
   netz: { h: string; p: string };
@@ -43,13 +51,44 @@ const en: N10 = {
   },
   board: {
     h: "What you get instead: the Performance board",
-    p: "Everyone rides against everyone else on pumpfoil.org — every calendar day is its own race, no matter which watch or app recorded it.",
+    p: "Everyone rides against everyone else in the same sport on pumpfoil.org — every calendar day is its own race, no matter which watch or app recorded it.",
     li: [
       "**Four categories:** flying 100 m, flying minute, longest run and time on foil per day.",
       "**Points per day and category:** places 1–10 score 25, 20, 16, 13, 11, 9, 7, 5, 3, 2 — on days with at least 5 riders. Plus **1 point for every day on the water** (at least one detected run).",
       "**Season 2027 starts January 1.** Everyone starts at zero; the season is the sum of all days.",
       "The running day is provisional and is recomputed about every ten minutes. Besides your place you see how many riders you beat.",
     ],
+  },
+  tour: {
+    h: "A tour of the board",
+    p: "The board sits on your home page under **Performance**, in three tabs. Each one compares you with all riders of the same sport on the same day. The pictures here are rebuilt with made-up riders.",
+    tage: {
+      h: "Daily results",
+      p: "Six numbers sum up your ranked days: how many there were, how many riders you beat on average, how often you won, how often you were on the podium or in the top 10 — and your season points. Above them you choose the period, for example your last 25 ranked days. A day only counts in a category once at least 5 riders took part.",
+      kacheln: ["Ranked days", "Better than", "Wins", "Podium (top 3)", "Top 10", "Season 2027"],
+      reiter: ["Daily results", "Season ranking", "Points"],
+    },
+    rang: {
+      h: "Season ranking",
+      p: "All riders of the season, sorted by points. Two switches change the view:",
+      li: [
+        "**Avg per day** sorts by points per day instead of the total — so someone who rides rarely but strongly moves up. It needs at least 10 days, otherwise one great day would beat everyone.",
+        "**Points breakdown** shows where the points come from, as a coloured bar per rider: the sprints, the longest run and time on foil, and the points for showing up.",
+      ],
+      days: "days", points: "points", you: "YOU",
+    },
+    verlauf: {
+      h: "Place per day",
+      p: "Your history per category: the height is the share of riders you beat that day, the number is your place. Green means better than 80 %, yellow better than half — one look shows whether you are getting faster or just had a good day.",
+      titel: "Place per day",
+      kats: ["Flying 100 m", "Flying minute", "Longest run", "Time on foil"],
+      hint: "Height = share of riders beaten, number = place.",
+    },
+    punkte: {
+      h: "Points",
+      p: "The third tab is a grid: one row per category, one column per day, each cell your place — and below it the points that day earned under the season rules. Your best day is marked. Until January 1 the points are only for orientation; then everyone starts at zero.",
+    },
+    spiel: "Close places in the sprints are often within the measuring accuracy of the watches. Take them as a game, not a verdict.",
   },
   wege: {
     h: "Two ways in",
@@ -95,13 +134,44 @@ const de: N10 = {
   },
   board: {
     h: "Was du stattdessen bekommst: das Performance-Board",
-    p: "Jeder fährt gegen alle anderen auf pumpfoil.org — jeder Kalendertag ist ein eigenes Rennen, egal mit welcher Uhr oder App aufgenommen.",
+    p: "Jeder fährt gegen alle anderen derselben Sportart auf pumpfoil.org — jeder Kalendertag ist ein eigenes Rennen, egal mit welcher Uhr oder App aufgenommen.",
     li: [
       "**Vier Kategorien:** fliegende 100 m, fliegende Minute, längster Lauf und Zeit auf dem Foil am Tag.",
       "**Punkte je Tag und Kategorie:** Platz 1–10 bekommt 25, 20, 16, 13, 11, 9, 7, 5, 3, 2 — an Tagen mit mindestens 5 Fahrern. Dazu **1 Punkt für jeden Tag auf dem Wasser** (mindestens ein erkannter Lauf).",
       "**Die Saison 2027 beginnt am 1. Januar.** Alle starten bei null, die Saison ist die Summe aller Tage.",
       "Der laufende Tag ist vorläufig und wird etwa alle zehn Minuten neu gerechnet. Neben deinem Platz siehst du, wie viele Fahrer du hinter dir lässt.",
     ],
+  },
+  tour: {
+    h: "Ein Rundgang durch das Board",
+    p: "Das Board steht auf deiner Startseite unter **Performance**, in drei Reitern. Jeder vergleicht dich mit allen Fahrern derselben Sportart am selben Tag. Die Bilder hier sind mit erfundenen Fahrern nachgebaut.",
+    tage: {
+      h: "Tagesergebnisse",
+      p: "Sechs Zahlen fassen deine gewerteten Tage zusammen: wie viele es waren, wie viele Fahrer du im Schnitt hinter dir lässt, wie oft du gewonnen hast, wie oft du auf dem Podium oder in den Top 10 warst — und deine Saisonpunkte. Darüber wählst du den Zeitraum, zum Beispiel deine letzten 25 gewerteten Tage. Ein Tag zählt in einer Kategorie erst ab 5 Fahrern.",
+      kacheln: ["Gewertete Tage", "Besser als", "Siege", "Podium (Top 3)", "Top 10", "Saison 2027"],
+      reiter: ["Tagesergebnisse", "Saison-Rangliste", "Punkte"],
+    },
+    rang: {
+      h: "Saison-Rangliste",
+      p: "Alle Fahrer der Saison, nach Punkten sortiert. Zwei Schalter ändern die Sicht:",
+      li: [
+        "**Schnitt pro Tag** sortiert nach Punkten je Tag statt nach der Summe — so rückt nach vorn, wer selten, aber stark fährt. Dafür braucht es mindestens 10 Tage, sonst stünde ein einziger guter Tag vor allen.",
+        "**Punkteverteilung** zeigt als farbigen Balken je Fahrer, woher die Punkte kommen: aus den Sprints, aus längstem Lauf und Zeit auf dem Foil, und aus den Punkten fürs Dabeisein.",
+      ],
+      days: "Tage", points: "Punkte", you: "DU",
+    },
+    verlauf: {
+      h: "Platz je Tag",
+      p: "Dein Verlauf je Kategorie: Die Höhe ist der Anteil der Fahrer, die du an dem Tag hinter dir gelassen hast, die Zahl ist dein Platz. Grün heißt besser als 80 %, gelb besser als die Hälfte — ein Blick zeigt, ob du schneller wirst oder nur einen guten Tag hattest.",
+      titel: "Platz je Tag",
+      kats: ["Fliegende 100 m", "Fliegende Minute", "Längster Lauf", "Zeit auf dem Foil"],
+      hint: "Höhe = Anteil geschlagener Fahrer, Zahl = Platz.",
+    },
+    punkte: {
+      h: "Punkte",
+      p: "Der dritte Reiter ist ein Raster: eine Zeile je Kategorie, eine Spalte je Tag, in jeder Zelle dein Platz — und darunter die Punkte, die der Tag nach den Saisonregeln gebracht hat. Dein bester Tag ist markiert. Bis zum 1. Januar dienen die Punkte nur zur Orientierung, dann starten alle bei null.",
+    },
+    spiel: "Knappe Plätze in den Sprints liegen oft innerhalb der Messgenauigkeit der Uhren. Nimm sie als Spiel, nicht als Urteil.",
   },
   wege: {
     h: "Zwei Wege hinein",
