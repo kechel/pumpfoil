@@ -32,7 +32,8 @@ def test_ohne_period_kommen_alle_zeitraeume(client):
     auth = _konto(client, "rek-alle@example.com")
     community._rec_cache.clear()
     d = _rekorde(client, auth)
-    assert set(d) == set(community.PERIODS)
+    # ohne `period` die alten sechs (PERIODS_ALT) — die Kalenderjahre (18.12.2026) kommen nur auf Anfrage
+    assert set(d) == set(community.PERIODS_ALT)
 
 
 def test_mit_period_kommt_nur_dieser_zeitraum(client):
@@ -49,16 +50,19 @@ def test_einzelner_zeitraum_ist_inhaltlich_derselbe(client):
     auth = _konto(client, "rek-gleich@example.com")
     community._rec_cache.clear()
     voll = _rekorde(client, auth)
-    for p in community.PERIODS:
+    for p in community.PERIODS_ALT:
         community._rec_cache.clear()
         assert _rekorde(client, auth, period=p)[p] == voll[p], p
+    for p in ("year", "lastyear"):   # die neuen Zeitraeume gehen einzeln
+        community._rec_cache.clear()
+        assert list(_rekorde(client, auth, period=p)) == [p]
 
 
 def test_unbekannter_zeitraum_faellt_auf_alle_zurueck(client):
     """Kein 500 und keine leere Antwort bei Unsinn — dann eben der volle Satz."""
     auth = _konto(client, "rek-quatsch@example.com")
     community._rec_cache.clear()
-    assert set(_rekorde(client, auth, period="vorgestern")) == set(community.PERIODS)
+    assert set(_rekorde(client, auth, period="vorgestern")) == set(community.PERIODS_ALT)
 
 
 def test_cache_greift_und_trennt_die_filter(client):
