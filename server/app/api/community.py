@@ -42,7 +42,11 @@ router = APIRouter(prefix="/api/community", tags=["community"])
 # nur Chat + Schreiben (Like/Vote via require_social an den POSTs). Bleibt als eigener Router bestehen.
 spot_router = APIRouter(prefix="/api/community", tags=["community"])
 
-PERIODS = {"yesterday": 1, "today": 1, "10d": 10, "30d": 30, "365d": 365, "all": None}
+PERIODS = {"yesterday": 1, "today": 1, "10d": 10, "30d": 30, "365d": 365, "all": None, "year": 366, "lastyear": 366}
+# Kalenderjahre (Vorschlag eines Fahrers 18.12.2026, Jan: „direkt so implementieren"): „year" = laufendes Jahr ab 1.1.,
+# „lastyear" = das ganze Vorjahr (Zeitfenster mit Obergrenze). Neue Clients zeigen sie statt „365d"; „365d" bleibt fuer die
+# Apps im Feld. Ohne `period` liefern die Rekorde weiter nur die alten sechs (PERIODS_ALT) — alte Clients kennen nur die.
+PERIODS_ALT = ("yesterday", "today", "10d", "30d", "365d", "all")
 METRICS = ("distance", "duration", "speed", "runs", "glide",
            "session_distance", "session_time", "session_pumps", "max_hr", "early_bird", "night_owl",
            # Einziger Rekord, der einem NUTZER gehört statt einer Session: Summe der Carves > 180°
@@ -248,6 +252,12 @@ def _cutoff(period: str) -> datetime | None:
         v = mitternacht - timedelta(days=1)
         f = Zeitfenster(v.year, v.month, v.day, tzinfo=v.tzinfo)
         f.bis = mitternacht
+        return f
+    if period == "year":
+        return now.replace(month=1, day=1, hour=0, minute=0, second=0, microsecond=0)
+    if period == "lastyear":
+        f = Zeitfenster(now.year - 1, 1, 1, tzinfo=now.tzinfo)
+        f.bis = now.replace(month=1, day=1, hour=0, minute=0, second=0, microsecond=0)
         return f
     return now - timedelta(days=days)
 
@@ -1396,7 +1406,7 @@ def community_records(accel_only: bool = True, sport: str = "pumpfoil", foil_ban
        Ergebnis nur bei versteckten Konten (`or_(U.hidden.isnot(True), U.id == viewer_id)`),
        und die gehen deshalb am Cache vorbei statt ihn zu vergiften.
     """
-    zeitraeume = [period] if period in PERIODS else list(PERIODS)
+    zeitraeume = [period] if period in PERIODS else list(PERIODS_ALT)
     key = (accel_only, sport, foil_band, spot, tuple(zeitraeume), regionen.aktuell())
     # Versteckte Konten und die Ansicht „Freunde" (haengt am Betrachter) gehen am Cache vorbei.
     versteckt = bool(getattr(_user, "hidden", False)) or nur_freunde()

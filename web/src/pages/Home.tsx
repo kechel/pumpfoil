@@ -132,6 +132,9 @@ export const PERIODS: [string, string][] = [
   ["all", "period.all"],
 ];
 
+export { BESTENLISTEN_PERIODS, periodeText } from "../lib/perioden";
+import { BESTENLISTEN_PERIODS, periodeText } from "../lib/perioden";
+
 // Sekunden-seit-Mitternacht -> "HH:MM" (Early Bird / Night Owl, Sonnenzeit).
 const hhmm = (v: number) => `${String(Math.floor(v / 3600)).padStart(2, "0")}:${String(Math.floor((v % 3600) / 60)).padStart(2, "0")}`;
 
@@ -641,7 +644,7 @@ export function Leaderboards({ period, accelOnly, sport = "pumpfoil", band, kopf
   const k = arten.find((a) => a.key === wahl) ?? arten[0];
   // Leer: Ueberschrift und Filter bleiben stehen — man soll den Zeitraum hier auch wieder weiter stellen koennen.
   const empty = !data || (data.sessions.length === 0 && data.runs.length === 0 && data.spots.length === 0);
-  const periodLabelKey = PERIODS.find(([k]) => k === period)?.[1] ?? "";
+  const periodLabel = periodeText(period, t);
   const bildDialog = (data: Leaders) => {
     const fmtWert = (r: LeaderRow) => {
       const v = r[k.field] as number;
@@ -655,7 +658,7 @@ export function Leaderboards({ period, accelOnly, sport = "pumpfoil", band, kopf
       <BestenlisteBildDialog onClose={() => setBild(false)} titel={t("team.bild.titel")} dateiname={`pumpfoil-${k.key}.jpg`}
         daten={{
           titel: t(k.labelKey),
-          unterzeile: [sportLabel(sport, t), t(periodLabelKey), band && band.art !== "alle" ? bandLabel(band, t) : null,
+          unterzeile: [sportLabel(sport, t), periodLabel, band && band.art !== "alle" ? bandLabel(band, t) : null,
             new Date().toLocaleDateString(document.documentElement.lang || undefined)].filter(Boolean).join(" · "),
           zeilen: (data[k.key] ?? []).slice(0, 10).map((r, i) => zeile(r, i + 1)),
           eigene: eigene && eigene.rank != null ? zeile(eigene, eigene.rank) : null,
@@ -690,7 +693,7 @@ export function Leaderboards({ period, accelOnly, sport = "pumpfoil", band, kopf
     <div>
       <h3 className="mb-2 text-lg font-bold">
         {t("home.leaderboards")}
-        {periodLabelKey && <span className="ml-2 text-sm font-normal text-slate-400">· {t(periodLabelKey)}</span>}
+        {periodLabel && <span className="ml-2 text-sm font-normal text-slate-400">· {periodLabel}</span>}
         {/* Das gewählte Foil-Band gehört in die Überschrift: sonst steht hier eine Bestenliste,
             die nur einen Teil der Flotte umfasst, ohne dass man es sieht (Jans Vorgabe 01.09.). */}
         {band && band.art !== "alle" && (
@@ -741,12 +744,12 @@ function TopLiked({ period, nach = "likes", zeit }: { period: string; nach?: "li
     (nach === "kommentare" ? api.topCommented(period) : api.topLiked(period)).then(setItems).catch(() => {});
   }, [period, nach]);
   if (!items || (items.length === 0 && !zeit)) return null;
-  const periodLabelKey = PERIODS.find(([k]) => k === period)?.[1] ?? "";
+  const periodLabel = periodeText(period, t);
   return (
     <div className="mt-8">
       <h3 className="mb-2 text-lg font-bold">
         {t(nach === "kommentare" ? "home.topCommented" : "home.topRated")}
-        {!zeit && periodLabelKey && <span className="ml-2 text-sm font-normal text-slate-400">· {t(periodLabelKey)}</span>}
+        {!zeit && periodLabel && <span className="ml-2 text-sm font-normal text-slate-400">· {periodLabel}</span>}
       </h3>
       {zeit && <div className="mb-3 flex flex-wrap items-center gap-1">{zeit}</div>}
       {items.length === 0 ? <p className="text-sm text-slate-400">—</p> : (
@@ -889,13 +892,13 @@ function CommunitySection() {
   const waehlbareBaender = bands.filter((b) => b.art === "alle" || b.fahrer >= MIN_BAND_FAHRER);
   // Die Zeitknoepfe: in der Rangliste die eine Zeile oben fuer alles, im Reiter Medien ueber „Best bewertet"/„Meist
   // kommentiert", die sich nur nach dem Zeitraum richten (Sportart, Foil und accel gelten dort nicht).
-  const zeitKnoepfe = PERIODS.map(([k, labelKey]) => (
+  const zeitKnoepfe = BESTENLISTEN_PERIODS.map(([k, labelKey]) => (
     <button
       key={k}
       onClick={() => setPeriod(k)}
       className={`rounded-lg px-2.5 py-1 text-xs ${period === k ? "bg-brand-500 font-semibold text-slate-950" : "bg-slate-800 text-slate-200"}`}
     >
-      {t(labelKey)}
+      {periodeText(k, t, labelKey)}
     </button>
   ));
   // Sportart-Filter: erscheint erst, wenn es überhaupt eine zweite Sportart mit Läufen gibt
@@ -1188,7 +1191,7 @@ function TeamBestenlisten({ period, sport, region, titel }: { period: string; sp
           daten={{
             titel: t(VERGLEICH_ARTEN.find(([k]) => k === art)?.[1] ?? ""),
             unterzeile: [t("team.vergleich.titel"), sportLabel(sport, t), t("team.vergleich.top", { n: String(top) }),
-              t(PERIODS.find(([k]) => k === period)?.[1] ?? ""),
+              periodeText(period, t),
               new Date().toLocaleDateString(document.documentElement.lang || undefined)].join(" · "),
             // Wappen je Zeile und das eigene Team hervorgehoben; liegt es hinter Platz 10, steht es darunter (04.11.2026).
             zeilen: zeilen.slice(0, 10).map((z, i) => bildZeile(z, i)),

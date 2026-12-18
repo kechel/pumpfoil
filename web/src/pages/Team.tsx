@@ -31,10 +31,10 @@ import { teamFarbStil } from "../lib/teamFarben";
 import { fehlerCode, kennzahl, sportartenText } from "../lib/teamKennzahlen";
 import { KUNST_VORLAGE } from "../lib/teamEvents";
 import { useI18n } from "../i18n";
+import { BESTENLISTEN_PERIODS, periodeText } from "../lib/perioden";
 
-const ZEITRAEUME: [string, string][] = [
-  ["today", "period.today"], ["yesterday", "period.yesterday"], ["10d", "period.10d"], ["30d", "period.30d"], ["365d", "period.365d"], ["all", "period.all"],
-];
+// Kalenderjahre statt „1 Jahr" wie die Community-Bestenlisten (18.12.2026); Beschriftung ueber periodeText.
+const ZEITRAEUME = BESTENLISTEN_PERIODS;
 
 type Kopf = Pick<TeamInfo, "name" | "slug" | "beschreibung" | "logo_url" | "farbe" | "mitglieder_anzahl"> & Partial<TeamInfo>;
 
@@ -516,7 +516,7 @@ export default function Team() {
             {ZEITRAEUME.map(([k, lk]) => (
               <button key={k} onClick={() => setPeriod(k)}
                 className={`rounded-full px-3 py-1 text-sm ${period === k ? "team-knopf font-semibold" : "border border-slate-700 text-slate-300 hover:bg-slate-800"}`}>
-                {t(lk)}
+                {periodeText(k, t, lk)}
               </button>
             ))}
           </div>
@@ -524,7 +524,7 @@ export default function Team() {
           {!tafeln ? <p className="text-sm text-slate-400">{t("common.loading")}</p> : tafeln.length === 0
             ? <p className="text-sm text-slate-400">{t("team.keineTafeln")}</p>
             : <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">{tafeln.map((tf) => (
-                <Tafel key={tf.id ?? tf.kennzahl} tf={tf} gast={gast} t={t} sportZeigen={new Set(tafeln.map((x) => x.sportart)).size > 1} zurueck={{ zurueck: `/teams/${kopf.slug}`, zurueckText: kopf.name }} onBild={gast ? undefined : () => setBild({ tf, zeile: t(ZEITRAEUME.find(([k]) => k === period)?.[1] ?? "period.30d") })} />
+                <Tafel key={tf.id ?? tf.kennzahl} tf={tf} gast={gast} t={t} sportZeigen={new Set(tafeln.map((x) => x.sportart)).size > 1} zurueck={{ zurueck: `/teams/${kopf.slug}`, zurueckText: kopf.name }} onBild={gast ? undefined : () => setBild({ tf, zeile: periodeText(period, t) })} />
               ))}</div>}
         </>
       )}

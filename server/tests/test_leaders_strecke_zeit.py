@@ -225,3 +225,35 @@ def test_freunde_unter_den_top_10(client):
     # Ansicht „nur Freunde": dort stehen sie oben, `freunde` bleibt leer
     d2 = client.get("/api/community/leaders?period=all&accel_only=false&sport=pumpfoil&friends=1", headers=kopf).json()
     assert d2["freunde"]["distance"] == []
+
+
+def test_zeitraum_kalenderjahre(client):
+    # „year" = laufendes Jahr ab 1.1., „lastyear" = ganzes Vorjahr mit Obergrenze (Vorschlag eines Fahrers 18.12.2026).
+    from app.api.community import _cutoff, _drin, PERIODS, PERIODS_ALT
+    jetzt = datetime.now(timezone.utc)
+    neujahr = jetzt.replace(month=1, day=1, hour=0, minute=0, second=0, microsecond=0)
+    assert _cutoff("year") == neujahr and getattr(_cutoff("year"), "bis", None) is None
+    v = _cutoff("lastyear")
+    assert v == neujahr.replace(year=neujahr.year - 1) and v.bis == neujahr
+    assert _drin(neujahr - timedelta(days=200), v) and not _drin(neujahr + timedelta(minutes=1), v)
+    assert "year" in PERIODS and "lastyear" in PERIODS and "year" not in PERIODS_ALT   # alte Clients unveraendert
+    kopf, uid = _konto(client)
+    db = SessionLocal()
+    try:
+        basis = 5.0e13 + time.time() * 1000
+        for start, dist in ((neujahr - timedelta(days=30), basis), (neujahr + timedelta(minutes=30), basis * 3)):
+            s = models.Session(session_uuid=secrets.token_hex(16), user_id=uid, started_at=start,
+                               ended_at=start + timedelta(minutes=30), sport="pumpfoil", is_pumpfoil=True, status="done", gps_hz=1)
+            db.add(s); db.flush()
+            db.add(models.AnalysisResult(session_id=s.id, algo_version="test", detection="gps_only", num_runs=1,
+                                         foiling_distance_m=dist, foiling_time_s=60.0))
+            _ANGELEGT.append(s.id)
+        db.commit()
+    finally:
+        db.close()
+    d = client.get("/api/community/leaders?period=lastyear&accel_only=false&sport=pumpfoil", headers=kopf).json()
+    ich = next(x for x in d["distance"] if x["user_id"] == uid)
+    assert abs(ich["distance_m"] - basis) < 1                    # nur die Session aus dem Vorjahr
+    d = client.get("/api/community/leaders?period=year&accel_only=false&sport=pumpfoil", headers=kopf).json()
+    ich = next(x for x in d["distance"] if x["user_id"] == uid)
+    assert abs(ich["distance_m"] - basis * 3) < 1                # nur die aus diesem Jahr
