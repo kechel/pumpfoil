@@ -1159,7 +1159,9 @@ struct PerformanceBereich: View {
     var meineId: Int? = nil      // eigene Zeile in der Saison-Rangliste hervorheben
     // Vorgabe nach der eigenen Standard-Sportart (Web 21.11.2026): Foil-Scoot-Fahrer sehen die Mischung
     @State private var sport: String = standardSport == "foil_scoot" ? "pumpfoil+foil_scoot" : "pumpfoil"
-    @State private var zeitraum: String = "25"   // alle | 30 | 25 (letzte 25 Tage mit Wertung, Standard seit Jan 18.11.)
+    // s<Jahr> | 30 | 25; Vorgabe die Saison des laufenden Jahres (Jan 18.12.2026: „Season 2026 und Season 2027 und standard
+    // halt das aktuelle jahr", wie Web)
+    @State private var zeitraum: String = "s\(PerformanceSaisons.jahrUTC)"
     @State private var daten: PerfAntwort?
     @State private var fehler: String?
     // Unterreiter Tageswertung | Saison-Rangliste (web 4f5ff5a42, Jan 05.12.2026: „vielleicht probieren wir es doch als
@@ -1371,12 +1373,12 @@ struct PerformanceBereich: View {
     private var auswahl: some View {
         VStack(alignment: .leading, spacing: 8) {
             Picker(Loc.t("perf.tage", lang), selection: $zeitraum) {
-                Text(Loc.t("perf.seit", lang).replacingOccurrences(of: "{datum}", with: daten?.ab ?? "…")).tag("alle")
+                // Saisons statt „Seit 1.8.2026" (Web, 18.12.2026): 2026 = Daten seit Beginn, ab 2027 je Kalenderjahr
+                ForEach(PerformanceSaisons.liste, id: \.self) { j in
+                    Text(Loc.t("perf.saisonTitel", lang).replacingOccurrences(of: "2027", with: "\(j)")).tag("s\(j)")
+                }
                 Text(Loc.t("perf.tage30", lang)).tag("30")
                 Text(Loc.t("perf.letzte25", lang)).tag("25")
-                ForEach(daten?.saison_jahre ?? [], id: \.self) { j in
-                    Text(Loc.t("perf.seit", lang).replacingOccurrences(of: "{datum}", with: "1.1.\(j)")).tag("s\(j)")
-                }
             }.pickerStyle(.menu)
         }
     }
@@ -2996,3 +2998,14 @@ final class TempoMerk: ObservableObject {
 
 /// „★ Alle Fahrer auf {foil}" im Vergleichsmenue.
 func tempoMerkText(_ foil: String, _ lang: String) -> String { "★ " + tempoCommunityOnKurz(foil, lang) }
+
+
+/// Saisons der Zeitraum-Auswahl im Performance-Board (18.12.2026): 2026 bis zum laufenden Jahr, mindestens bis 2027, neueste zuerst.
+enum PerformanceSaisons {
+    static var jahrUTC: Int {
+        var kal = Calendar(identifier: .gregorian)
+        kal.timeZone = TimeZone(identifier: "UTC") ?? .current
+        return kal.component(.year, from: Date())
+    }
+    static var liste: [Int] { Array((2026...max(jahrUTC, 2027)).reversed()) }
+}

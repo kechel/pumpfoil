@@ -214,7 +214,9 @@ fun PerformanceBereich(onOpenSession: (Int) -> Unit) {
 private fun PerformanceInhalt(onOpenSession: (Int) -> Unit) {
     // Vorgabe nach der eigenen Standard-Sportart (Web 21.11.2026): Foil-Scoot-Fahrer sehen die Mischung
     var sport by rememberSaveable { mutableStateOf(if (standardSport == "foil_scoot") "pumpfoil+foil_scoot" else "pumpfoil") }
-    var zeitraum by rememberSaveable { mutableStateOf("25") }   // alle | 30 | 25; Standard „letzte 25 Tage" (Jan 18.11.)
+    // s<Jahr> | 30 | 25; Vorgabe die Saison des laufenden Jahres (Jan 18.12.2026: „Season 2026 und Season 2027 und standard halt
+    // das aktuelle jahr", wie Web)
+    var zeitraum by rememberSaveable { mutableStateOf("s${java.util.Calendar.getInstance(java.util.TimeZone.getTimeZone("UTC")).get(java.util.Calendar.YEAR)}") }
     var daten by remember { mutableStateOf<PerfAntwort?>(null) }
     var fehler by remember { mutableStateOf<String?>(null) }
     val lebenszyklus = LocalLifecycleOwner.current.lifecycle
@@ -256,9 +258,10 @@ private fun PerformanceInhalt(onOpenSession: (Int) -> Unit) {
         // Zeitraum gilt nur fuer die Tageswertung; die Saison-Rangliste hat ihren festen Zeitraum
         if (unter == "tage") {
         Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            listOf("alle" to I18n.t("perf.seit").replace("{datum}", daten?.ab ?: "…"), "30" to I18n.t("perf.tage30"),
-                "25" to I18n.t("perf.letzte25")).plus((daten?.saisonJahre ?: emptyList()).map { j ->
-                "s$j" to I18n.t("perf.seit").replace("{datum}", "1.1.$j") }).forEach { (id, label) ->
+            // Saisons statt „Seit 1.8.2026" (Web, 18.12.2026): 2026 = Daten seit Beginn, ab 2027 je Kalenderjahr, neueste zuerst
+            val bisJahr = maxOf(java.util.Calendar.getInstance(java.util.TimeZone.getTimeZone("UTC")).get(java.util.Calendar.YEAR), 2027)
+            ((bisJahr downTo 2026).map { j -> "s$j" to I18n.t("perf.saisonTitel").replace("2027", "$j") } +
+                listOf("30" to I18n.t("perf.tage30"), "25" to I18n.t("perf.letzte25"))).forEach { (id, label) ->
                 FilterChip(selected = zeitraum == id, onClick = { zeitraum = id }, colors = cyanChipColors(), label = { Text(label) })
             }
         }

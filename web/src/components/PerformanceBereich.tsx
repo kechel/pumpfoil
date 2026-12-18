@@ -80,7 +80,8 @@ function PerformanceInhalt() {
   // Vorgabe nach der eigenen Standard-Sportart (Jan 21.11.2026): wer Foil Scoot faehrt, sieht die Mischung — Foil Scoot
   // allein hat zu wenige Fahrer fuer ein Feld (18.11.2026)
   const [sport, setSport] = useState<"pumpfoil" | "pumpfoil+foil_scoot">(standardSportart() === "foil_scoot" ? "pumpfoil+foil_scoot" : "pumpfoil");
-  const [zeitraum, setZeitraum] = useState<Zeitraum>("25");
+  // Vorgabe: die Saison des laufenden Jahres (Jan 18.12.2026: „Season 2026 und Season 2027 und standard halt das aktuelle jahr")
+  const [zeitraum, setZeitraum] = useState<Zeitraum>(`s${new Date().getUTCFullYear()}`);
   const [daten, setDaten] = useState<Awaited<ReturnType<typeof api.performance>> | null>(null);
   const [fehler, setFehler] = useState<string | null>(null);
   // Saison-Rangliste als Unterreiter (Jan 05.12.2026: „vielleicht probieren wir es doch als unter-tabs unter performance";
@@ -136,12 +137,13 @@ function PerformanceInhalt() {
   const zeitraumWahl = (
           <select value={zeitraum} onChange={(e) => setZeitraum(e.target.value as Zeitraum)}
             className="rounded-lg border border-slate-700 bg-slate-900 px-2 py-1.5 text-sm text-slate-100">
-            <option value="alle">{t("perf.seit", { datum: daten?.ab ? new Date(daten.ab).toLocaleDateString() : "…" })}</option>
+            {/* Saisons statt „Seit 1.8.2026" (Jan 18.12.2026): Season 2026 = die Daten seit Beginn (1.8.2026), ab 2027 je
+                Kalenderjahr; die kommende Saison steht schon zur Wahl. Titel aus perf.saisonTitel („Season 2027" in jeder Sprache). */}
+            {saisonListe().map((j) => (
+              <option key={j} value={`s${j}`}>{t("perf.saisonTitel").replace("2027", String(j))}</option>
+            ))}
             <option value="30">{t("perf.tage30")}</option>
             <option value="25">{t("perf.letzte25")}</option>
-            {(daten?.saison_jahre ?? []).map((j) => (
-              <option key={j} value={`s${j}`}>{t("perf.seit", { datum: new Date(`${j}-01-01T12:00:00Z`).toLocaleDateString() })}</option>
-            ))}
           </select>
   );
   return (
@@ -270,6 +272,11 @@ function UmschaltSymbol({ className = "" }: { className?: string }) {
 
 const zahl1 = (v?: number | null) => (v == null ? "—" : v.toLocaleString(undefined, { minimumFractionDigits: 1, maximumFractionDigits: 1 }));
 const SCHNITT_LS = "pf.saison.schnitt";
+/** Saisons der Zeitraum-Auswahl, neueste zuerst: 2026 (Daten seit 1.8.2026) bis zum laufenden Jahr, mindestens bis 2027. */
+const saisonListe = (): number[] => {
+  const bis = Math.max(new Date().getUTCFullYear(), 2027);
+  return Array.from({ length: bis - 2026 + 1 }, (_, i) => bis - i);
+};
 
 function Schalter({ an, onClick, label }: { an: boolean; onClick: () => void; label: string }) {
   return (
