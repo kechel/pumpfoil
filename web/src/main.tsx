@@ -149,6 +149,8 @@ const NerdAnalysen6 = seite(() => import("./pages/NerdAnalysen6"));
 const NerdAnalysen7 = seite(() => import("./pages/NerdAnalysen7"));
 const NerdAnalysen8 = seite(() => import("./pages/NerdAnalysen8"));
 const NerdAnalysen9 = seite(() => import("./pages/NerdAnalysen9"));
+// Teil 10: ENTWURF (18.12.2026) — Route ja, im Menue nur fuer Admins (App.tsx), keine Sprach-Route, keine Sitemap.
+const NerdAnalysen10 = seite(() => import("./pages/NerdAnalysen10"));
 const NerdSprints = seite(() => import("./pages/NerdSprints"));
 const OpenDiscussions = seite(() => import("./pages/OpenDiscussions"));
 const Systemarchitektur = seite(() => import("./pages/Systemarchitektur"));
@@ -288,6 +290,7 @@ const router = createBrowserRouter([
       { path: "/nerd-analysen-7", element: <NerdAnalysen7 />, handle: TEXT },
       { path: "/nerd-analysen-8", element: <NerdAnalysen8 />, handle: TEXT },
       { path: "/nerd-analysen-9", element: <NerdAnalysen9 />, handle: TEXT },
+      { path: "/nerd-analysen-10", element: <NerdAnalysen10 />, handle: TEXT },
       // Fliegende Sprints (09.11.2026, oeffentlich, nur Englisch).
       { path: "/nerd-analysen-sprints", element: <NerdSprints />, handle: TEXT },
       { path: "/systemarchitektur", element: <Systemarchitektur />, handle: TEXT },

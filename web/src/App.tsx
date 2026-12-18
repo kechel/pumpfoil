@@ -25,6 +25,7 @@ import { NERD6 } from "./pages/nerd6.i18n";
 import { NERD7 } from "./pages/nerd7.i18n";
 import { NERD8 } from "./pages/nerd8.i18n";
 import { NERD9 } from "./pages/nerd9.i18n";
+import { NERD10 } from "./pages/nerd10.i18n";
 import { CHANGELOG_SEEN_KEY, abonnieren, neuestesDatum } from "./lib/changelogLatest";
 import { useAppUpdate } from "./lib/appUpdate";
 import { FeedbackWidget } from "./components/FeedbackWidget";
@@ -546,6 +547,13 @@ export default function App({ children }: { children?: React.ReactNode } = {}) {
         {teilNeu(7, true)}
         {teilNeu(8, true)}
         {teilNeu(9, true)}
+        {/* Teil 10: ENTWURF (18.12.2026, Jan: „nur fuer admins verlinken") — Menue nur fuer Admins, sonst nirgends verlinkt. */}
+        {isAdmin && (
+          <NavLink to="/nerd-analysen-10" end title={NERD10.en?.subtitle}
+            className={({ isActive }) => `mt-1 flex items-center gap-1.5 rounded-lg px-3 py-1 pl-[26px] text-xs ring-1 ring-amber-500/30 ${isActive ? "font-semibold text-brand-400" : "text-slate-400 hover:text-slate-300"}`}>
+            <span className="whitespace-nowrap">↳ {t("nerd.part").replace("{n}", "10")}: {(NERD10[lang] ?? NERD10.en)?.nav} (draft)</span>
+          </NavLink>
+        )}
         {/* Fliegende Sprints (09.11.2026): oeffentlich, nur Englisch; zwei Wochen als neu markiert (statt Open Discussions). */}
         <NavLink to="/nerd-analysen-sprints" end
           className={({ isActive }) => `mt-1 flex items-center gap-1.5 px-3 pl-[26px] text-xs ${
