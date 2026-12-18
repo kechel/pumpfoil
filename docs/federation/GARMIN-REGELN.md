@@ -197,8 +197,12 @@ werden darf … per globalem umschalter, easy ausschaltbar ohne neue app-release
 - **Teilbare Fassung** = die eigene Aufnahme, die beim Verknuepfen in der Garmin-Session aufgegangen ist. Ohne sie geht
   die Session nicht ins Netz (Loeschmarke, falls schon weitergegeben).
 - Wirkt in: Stufe 1 (Zahlen, Geraet, Herkunft, Formbild), Stufe 2 (Laeufe, Spur), Event-Daten an Gastgeber,
-  `stufe1.sichtbar` (Partner-Likes/Kommentare), netzweites Performance-Board (`community._perf_tageswerte`), Bestenlisten
-  globaler Events (`teams._event_zeilen`). Lokale Bestenlisten/Rekorde: weiter die bessere Aufnahme.
+  `stufe1.sichtbar` (Partner-Likes/Kommentare), Bestenlisten globaler Events (`teams._event_zeilen`). Lokale
+  Bestenlisten/Rekorde: weiter die bessere Aufnahme.
+- **Performance-Board seit 18.12.2026 OHNE diese Regel** (Jan: „der garmin connect filter darf jetzt schon ganz raus“): das
+  Board laeuft nur auf pumpfoil.org, Garmin-Connect-Fahrten zaehlen wie lokal. Vorher (09.–18.12.) nahm
+  `community._perf_tageswerte` sie per `garmin_teilbar.netzweit_ersetzen` heraus. **Wird das Board wieder netzweit, muss
+  dieser Filter zurueck** (Fassung vor dem Commit „Performance-Board: Garmin-Connect-Filter raus“).
   **Noch nicht:** Event-Summen (Zahl der Sessions/Laeufe im Event-Kopf) und der alte Weg ohne Wertung je Lauf.
 - **Beides gerechnet:** `run_analysis` einer Garmin-Session rechnet die eigene Aufnahme mit (Einstellungen von Hand,
   Sportart, Ausruestung, Ort-Sichtbarkeit werden vorher uebernommen); `federation/nachrechnen.py` nimmt die eigenen
