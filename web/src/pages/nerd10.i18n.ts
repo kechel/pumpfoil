@@ -41,7 +41,7 @@ const en: N10 = {
     "On pumpfoil.org every rider races everyone else in the same sport, every single day — no matter which watch or app recorded the ride. This part shows the Performance board in detail. And it says honestly why the bigger plan behind it, the decentralized network from Parts 7 and 8, is waiting for now.",
   warum: {
     h: "Behind it: why the network waits",
-    p: "I built a decentralized platform: several pump foiling platforms, one shared leaderboard, every rider deciding what travels. It runs, the code is open. But a shared leaderboard only works if every rider can be in it. That is exactly where the legal hurdles are:",
+    p: "I built a decentralized platform: several pump foiling platforms, one shared leaderboard, every rider deciding what travels. It runs, the code is open. But a shared leaderboard only works if every rider can be in it. That is exactly where the providers' terms get in the way — not a law, but the licence conditions of the services:",
     li: [
       "Rides that come in through a **linked account** (Garmin Connect, and most likely the same for the other services) may not be passed on to third parties — not even to a fixed, pre-agreed circle of partner platforms.",
       "Rides recorded with **our own watch apps** could travel. But a board where some riders count and others do not, depending only on how their watch talks to us, is not one board.",
@@ -124,7 +124,7 @@ const de: N10 = {
     "Auf pumpfoil.org fährt jeder gegen alle anderen derselben Sportart, jeden Tag — egal, welche Uhr oder App die Fahrt aufgenommen hat. Dieser Teil zeigt das Performance-Board im Detail. Und er sagt ehrlich, warum der größere Plan dahinter, das dezentrale Netz aus Teil 7 und 8, vorerst wartet.",
   warum: {
     h: "Dahinter: warum das Netz wartet",
-    p: "Ich habe eine dezentrale Plattform gebaut: mehrere Pumpfoil-Plattformen, eine gemeinsame Bestenliste, und jeder Fahrer entscheidet, was reist. Sie läuft, der Code ist offen. Aber eine gemeinsame Bestenliste funktioniert nur, wenn jeder Fahrer darin vorkommen kann. Genau da liegen die rechtlichen Hürden:",
+    p: "Ich habe eine dezentrale Plattform gebaut: mehrere Pumpfoil-Plattformen, eine gemeinsame Bestenliste, und jeder Fahrer entscheidet, was reist. Sie läuft, der Code ist offen. Aber eine gemeinsame Bestenliste funktioniert nur, wenn jeder Fahrer darin vorkommen kann. Genau da stehen die Bedingungen der Anbieter im Weg — kein Gesetz, sondern die Lizenzbedingungen der Dienste:",
     li: [
       "Fahrten, die über ein **verknüpftes Konto** kommen (Garmin Connect, und sehr wahrscheinlich genauso bei den anderen Diensten), dürfen nicht an Dritte weitergegeben werden — auch nicht an einen festen, vorab vereinbarten Kreis von Partner-Plattformen.",
       "Fahrten aus **unseren eigenen Uhren-Apps** dürften reisen. Aber eine Bestenliste, in der manche zählen und andere nicht, nur je nachdem, wie ihre Uhr mit uns spricht, ist keine gemeinsame Bestenliste.",
