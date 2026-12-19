@@ -701,7 +701,7 @@ struct FedPerformanceTor<Inhalt: View>: View {
 
     var body: some View {
         Group {
-            if fed.aktiv == true, let s = fed.stand, !(s.istGast || s.dabei) {
+            if fed.aktiv == true, let s = fed.stand, !(s.istGast || s.dabei || s.performance_tor == false) {
                 tor(s)
             } else {
                 inhalt()

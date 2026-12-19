@@ -1291,12 +1291,15 @@ NAECHSTES: list[dict] = [
          "SUP foil records show your most paddle-up attempts in one session and your share even before the first paddle-up onto the foil.",
      ]},
     # 16.12.2026: Paddle-up-Versuche + 0-%-Quote in den SUP-Rekorden (Web live); Android 1.1.54 liegt im Review -> naechste Fassung.
-    {"name": "Android phone", "version": "",
+    # 18.12.2026: Bestenlisten-Zeitraeume Kalenderjahr/Vorjahr (9b8dda6a4), Performance-Board nur Saisons (653d1f300, bd84ba066).
+    {"name": "Android phone", "version": "1.1.55",
      "items": [
          "SUP foil records show your most paddle-up attempts in one session and your share even before the first paddle-up onto the foil.",
+         "Leaderboards can show this year and last year instead of the last 365 days.",
+         "The Performance board lets you pick a whole season, and the season ranking follows your choice.",
      ]},
     # 18.12.2026: normaler Accel gebuendelt + flush, Ambient-Messweg, Rueckfall „wecken" (OPPO Watch X2, Feldtest 1.2.54).
-    {"name": "Wear OS", "version": "",
+    {"name": "Wear OS", "version": "1.2.55",
      "items": [
          "Watches with a second low-power processor keep recording the motion sensor while the screen is dimmed.",
      ]},

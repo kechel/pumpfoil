@@ -22,7 +22,9 @@ import { UebersetzungHinweis, useFt, type FtFunc } from "./i18n";
 /** `abfrage` (FED_ABFRAGE, 02.12.2026): Dialog beim Login nur, wenn true. `verbunden`: direkt verbundene Server anderer
  *  Betreiber; leer -> Hinweis OHNE_PARTNER_TEXT. Beide schickt jeder Server (seit 06.12.2026 kein Zweig mehr fuer aeltere). */
 export type NetzStand = { fed_global: boolean | null; global_events_aus: boolean; details_netzweit?: boolean; gast?: unknown;
-  abfrage: boolean; verbunden: string[] };
+  abfrage: boolean; verbunden: string[];
+  /** FED_PERFORMANCE_TOR (19.12.2026): false = Performance-Board ohne Zustimmung; fehlt = Tor wie bisher. */
+  performance_tor?: boolean };
 
 /** Hinweis „noch kein Server verbunden" (Fassung netzweit-12, unveraendert in -13) — automatisch aus der Partnerliste, nie mit festem Namen. */
 export function OhnePartner({ stand }: { stand: NetzStand }) {

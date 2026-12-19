@@ -1108,6 +1108,8 @@ def global_lesen(user: models.User = Depends(current_user), db: Session = Depend
             # Livegang (02.12.2026): FED_ABFRAGE — Dialog beim Login + Performance-Sperre nur mit 1 (konfig.abfrage_an);
             # `verbunden`: direkt verbundene Server anderer Betreiber — leer -> Hinweis „noch kein Server verbunden"
             "abfrage": konfig.abfrage_an(),
+            # 19.12.2026: FED_PERFORMANCE_TOR — false = Performance-Board ohne Zustimmung (Feld fehlt bei alten Servern = Tor)
+            "performance_tor": konfig.performance_tor_an(),
             "verbunden": [p.instanz for p in __import__("app.federation.meine_daten", fromlist=["x"]).verbundene(db)]}
 
 

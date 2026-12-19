@@ -36,6 +36,8 @@ data class NetzStand(
     val jung: Boolean = false,
     val abfrage: Boolean = false,
     val verbunden: List<String> = emptyList(),
+    /** FED_PERFORMANCE_TOR (19.12.2026): false = Performance-Board ohne Zustimmung; fehlt (alter Server) = Tor. */
+    @SerialName("performance_tor") val performanceTor: Boolean = true,
 ) {
     /** Gast eines anderen Knotens (entscheidet bei seiner Heimat) — wie im Web `!!gast`. */
     val istGast: Boolean get() = when (val g = gast) {

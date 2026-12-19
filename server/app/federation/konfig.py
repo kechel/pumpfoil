@@ -11,6 +11,10 @@
                      nicht entschieden haben (Livegang-Plan, Jan 02.12.2026: „bei umstellung noch ohne den erzwungenen
                      consent-dialog bei login"). Das Performance-Board haengt NICHT daran: es ist immer nur mit Ja sichtbar
                      (FedPerformanceTor; Jan 02.12. und 06.12.2026: „performance-board wird ohne ja gesperrt").
+  FED_PERFORMANCE_TOR  1 (Standard) = Performance-Board nur mit Ja zu den netzweiten Ranglisten (FedPerformanceTor),
+                     0 = Board fuer alle ohne Zustimmung (Jan 19.12.2026: „serverseitig steuern … ob das performance board
+                     jetzt einen consent verlangt oder nicht"). Wirkt in Web und Apps ab Android 1.1.55 / iOS 1.1.72;
+                     aeltere Apps kennen das Feld nicht und zeigen weiter das Tor. Settings › Federation bleibt so oder so.
   FED_TESTNETZ       1 = dieser Knoten gehoert zu einem TESTNETZ (06.12.2026): die drei oeffentlichen Wurzelschluessel der
                      signierten Serverliste kommen aus FED_WURZELN (durch Komma getrennt) statt aus dem Code (WURZELN),
                      auch nach dem Livegang; dazu die Testnetz-Lockerungen (Fassungen ohne 7-Tage-Vorlauf). Im echten Netz
@@ -53,6 +57,11 @@ def kopflos() -> bool:
 def testnetz() -> bool:
     """Knoten eines Testnetzes (FED_TESTNETZ=1)? Wurzeln aus FED_WURZELN statt WURZELN, Lockerungen — s. Kopf."""
     return os.environ.get("FED_TESTNETZ", "0").strip() == "1"
+
+
+def performance_tor_an() -> bool:
+    """Performance-Board nur mit Zustimmung (FED_PERFORMANCE_TOR, Standard 1)? Siehe Kopf."""
+    return os.environ.get("FED_PERFORMANCE_TOR", "1").strip() != "0"
 
 
 def abfrage_an() -> bool:

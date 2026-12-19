@@ -500,7 +500,7 @@ private fun PerformanceTor(inhalt: @Composable () -> Unit) {
     var zaehler by remember { mutableStateOf(0) }
     LaunchedEffect(zaehler) { runCatching { FedApi.global() }.getOrNull()?.let { s = it } }
     val st = s ?: run { FedLaden(); return }
-    if (st.istGast || st.fedGlobal == true) { inhalt(); return }
+    if (st.istGast || st.fedGlobal == true || !st.performanceTor) { inhalt(); return }
     FedKasten(Modifier.padding(12.dp)) {
         Text(ft("perfTor.performanceAcrossTheNetwork"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
         FedGrau(ft("perfTor.thePerformanceBoardComparesYour"), Modifier.padding(top = 4.dp, bottom = 8.dp))

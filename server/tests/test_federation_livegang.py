@@ -34,7 +34,20 @@ def test_abfrage_im_web_login_dialog_und_performance_tor():
     assert "stand.abfrage !== true) return null" in abfrage          # fehlt das Feld: kein Dialog (06.12.2026)
     tor = (WEB / "FedPerformanceTor.tsx").read_text(encoding="utf-8")
     # Board-Sperre unabhaengig von FED_ABFRAGE (Jan 02.12.2026): nur mit Stufe-1-Ja, egal ob Partner verbunden sind
-    assert "if (s.gast || s.fed_global === true) return <>{children}</>;" in tor and "abfrage" not in tor.split("function Tor")[1]
+    # 19.12.2026: dazu FED_PERFORMANCE_TOR — false oeffnet das Board ohne Ja; fehlt das Feld, bleibt das Tor
+    assert "if (s.gast || s.fed_global === true || s.performance_tor === false) return <>{children}</>;" in tor
+    assert "abfrage" not in tor.split("function Tor")[1]
+
+
+def test_performance_tor_schalter(client, fed, monkeypatch):  # noqa: F811
+    """FED_PERFORMANCE_TOR: Vorgabe 1 (Board nur mit Ja), 0 = Board ohne Zustimmung (Jan 19.12.2026)."""
+    _, h = _konto(client, "lg-perftor@example.org", "LgPerfTor")
+    monkeypatch.delenv("FED_PERFORMANCE_TOR", raising=False)
+    assert client.get("/api/fed/global", headers=h).json()["performance_tor"] is True
+    monkeypatch.setenv("FED_PERFORMANCE_TOR", "0")
+    assert client.get("/api/fed/global", headers=h).json()["performance_tor"] is False
+    monkeypatch.setenv("FED_PERFORMANCE_TOR", "1")
+    assert client.get("/api/fed/global", headers=h).json()["performance_tor"] is True
 
 
 def test_performance_board_ohne_ja_offen(client, fed, monkeypatch):  # noqa: F811

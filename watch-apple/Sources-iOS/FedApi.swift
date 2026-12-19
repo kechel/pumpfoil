@@ -112,6 +112,8 @@ struct FedNetzStand: Decodable {
     let abfrage: Bool?
     /// direkt verbundene Server anderer Betreiber; leer -> Hinweis „noch kein Server verbunden"
     let verbunden: [String]?
+    /// FED_PERFORMANCE_TOR (19.12.2026): false = Performance-Board ohne Zustimmung; fehlt (alter Server) = Tor
+    let performance_tor: Bool?
 
     var dabei: Bool { fed_global == true }
     var istGast: Bool { gast == true }

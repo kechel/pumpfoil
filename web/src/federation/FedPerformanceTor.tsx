@@ -16,7 +16,7 @@ function Tor({ children }: { children: ReactNode }) {
   if (!s) return <Spinner />;
   // Jan 02.12.2026: „das performance board ist live sichtbar wenn man lvl1 zugestimmt hat, sonst nicht. egal ob es schon
   // partner gibt oder nicht" — die Sperre haengt NICHT an FED_ABFRAGE (der steuert nur den Login-Dialog).
-  if (s.gast || s.fed_global === true) return <>{children}</>;
+  if (s.gast || s.fed_global === true || s.performance_tor === false) return <>{children}</>;
   return (
     <Card className="p-4">
       <h2 className="text-lg font-bold">{ft("perfTor.performanceAcrossTheNetwork")}</h2>
