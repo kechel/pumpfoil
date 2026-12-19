@@ -53,7 +53,8 @@ def news_banner(db: Session = Depends(get_db)) -> dict:
 _APP_META: dict[str, dict[str, str]] = {
     # --- Handy-Apps ---
     "ios": {
-        "latest": "1.1.71",   # FREIGEGEBEN 2026-12-08 (Apple-Mail eligible for distribution, Jans Meldung 08.12.), Build 83, Submission 2b9bdf9e
+        "latest": "1.1.72",   # FREIGEGEBEN 2026-12-19 (Apple-Mail eligible for distribution, Jans Meldung 19.12.), Build 84, Submission 03cb3c0c; Store-Lookup de/us 1.1.72 (released 2026-12-19T20:11:00Z)
+        # ALT: "latest": "1.1.71",   # FREIGEGEBEN 2026-12-08 (Apple-Mail eligible for distribution, Jans Meldung 08.12.), Build 83, Submission 2b9bdf9e
         # ALT: "latest": "1.1.70",   # FREIGEGEBEN 2026-12-02 23:57 (Apple-Mail eligible for distribution, Jans Meldung 07.12.), Build 81, Submission e532955f
         # ALT: "latest": "1.1.69",   # FREIGEGEBEN 2026-11-26 (Jans Meldung 27.11.), Apple-Mail eligible for distribution, 1.1.69 for iOS
         # (Submission f71e535d-4766-4cce-93cf-b36732428357, Build 80); Store-Lookup de/us 1.1.69 (released 2026-11-26T22:04:38Z).
@@ -559,7 +560,8 @@ _APP_META: dict[str, dict[str, str]] = {
     },
     "apple": {
         # Die Watch-App steckt IM iOS-Bundle und traegt dieselbe MARKETING_VERSION (project.yml).
-        "latest": "1.1.71",   # FREIGEGEBEN 2026-12-08 — dieselbe Einreichung wie "ios" (ein Bundle).
+        "latest": "1.1.72",   # FREIGEGEBEN 2026-12-19 — dieselbe Einreichung wie "ios" (ein Bundle).
+        # ALT: "latest": "1.1.71",   # FREIGEGEBEN 2026-12-08 — dieselbe Einreichung wie "ios" (ein Bundle).
         # ALT: "latest": "1.1.70",   # FREIGEGEBEN 2026-12-02 — dieselbe Einreichung wie "ios" (ein Bundle).
         # ALT: "latest": "1.1.69",   # FREIGEGEBEN 2026-11-26 — dieselbe Einreichung wie "ios" (ein Bundle).
         # ALT: "latest": "1.1.68",   # FREIGEGEBEN 2026-11-20 — dieselbe Einreichung wie "ios" (ein Bundle).
@@ -1027,21 +1029,7 @@ ABGELEHNT: list[dict] = [
 # Changelog-Tabelle (`changelog_items`) uebernommen, mit `versionen = {"garmin": "1.0.86"}` —
 # genau der Weg, den der Kommentar unter `items` beschreibt.
 IN_REVIEW: list[dict] = [
-    {"name": "iPhone + Apple Watch", "version": "1.1.72",
-     # Build 84, am 19.12.2026 08:08 eingereicht (Jans Meldung, „Warten auf Pruefung"), Submission 03cb3c0c.
-     "eingereicht": "2026-12-19",
-     "items": [
-         "SUP sessions show the max speed of the whole ride next to the max speed on the foil.",
-         "Paddle-up attempts on the session map can be switched off, so you can see the speed coloring underneath.",
-         "Home › Stats › Speed: for sports where the whole ride counts, like SUP foil and wing foil, the speed distribution covers your moving time on the whole ride.",
-         "Downwind sessions and records show your fastest kilometer and fastest 10 km.",
-         "SUP foil records show your most paddle-up attempts in one session and your share even before the first paddle-up onto the foil.",
-         "Leaderboards can show this year and last year instead of the last 365 days.",
-         "The Performance board lets you pick a whole season, and the season ranking follows your choice.",
-         "Stats › History shows one sport at a time, starting with the sport you ride most, including the heart rate curve.",
-         "On your own session, tapping the heart shows who liked it.",
-         "At the bottom of a session you can see which recordings a ride is made of and which one is shown.",
-     ]},
+    # iPhone + Apple Watch 1.1.72 (Build 84) am 19.12. 08:08 eingereicht, am 19.12. FREIGEGEBEN (Apple-Mail; s. _APP_META["ios"]); Ereignis im Changelog.
     # 18.12.2026: Bestenlisten-Zeitraeume Kalenderjahr/Vorjahr (9b8dda6a4), Performance-Board nur Saisons (653d1f300, bd84ba066).
     {"name": "Android phone", "version": "1.1.55",
      # Code 70, am 19.12.2026 bei Google Play eingereicht (Jans Meldung, Vorabpruefungen laufen).
