@@ -636,6 +636,8 @@ data class CarveCounts(val s: Int = 0, val m: Int = 0, val l: Int = 0)
 data class HistoryPoint(
     @SerialName("session_id") val sessionId: Int,
     @SerialName("started_at") val startedAt: String = "",
+    // Sportart der Session (Web bcee22b1e, 19.12.2026): der Verlauf trennt danach; fehlt bei aelteren Servern -> pumpfoil
+    val sport: String? = null,
     @SerialName("foiling_km") val foilingKm: Double = 0.0,
     val runs: Int = 0,
     val pumps: Int = 0,
@@ -1434,6 +1436,18 @@ data class SportProfil(
     val foil: Boolean = true,
 )
 
+/** Eine Aufnahme einer Fahrt (server sessions.py _aufnahmen, 09.12.2026). `art`: garmin | app | datei | verknuepfung |
+ *  zusammengefuehrt | geteilt; `quelle` nur bei verknuepfung (Suunto, Polar …). */
+@Serializable
+data class Aufnahme(
+    val id: Int = 0,
+    val art: String = "app",
+    val quelle: String? = null,
+    val geraet: String? = null,
+    val angezeigt: Boolean = false,
+    val netz: Boolean = false,
+)
+
 @Serializable
 data class SessionDetail(
     val id: Int,
@@ -1489,6 +1503,8 @@ data class SessionDetail(
     @SerialName("owner_weight_kg") val ownerWeightKg: Int? = null,
     val analysis: Analysis? = null,
     @SerialName("merged_count") val mergedCount: Int = 0,   // >0 -> aus N Sessions zusammengeführt
+    // Alle Aufnahmen dieser Fahrt (Web 576e3861a, App-Port 19.12.2026): nur bei mehr als einer; aeltere Server: null
+    val aufnahmen: List<Aufnahme>? = null,
     @SerialName("device_label") val deviceLabel: String? = null,   // Uhr-Bezeichnung der Aufnahme
     // „Ort verbergen": `ortVerborgen` = der Server hat Ort und Spur nach Point Nemo versetzt (auch
     // fuer den Besitzer); `ortSichtbarkeit` ist die EIGENE Wahl dieser Aufnahme: null/"" = wie im

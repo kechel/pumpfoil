@@ -764,8 +764,15 @@ private fun DetailContent(s: SessionDetail, neighbors: Neighbors? = null, onOpen
                     Text(s.ownerName, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
                 }
             }
+            // Eigene Session: das Herz zeigt, wer geliked hat, statt sich selbst zu liken (Web 689317cdf, 19.12.2026 —
+            // vorher eigener „Wer?"-Knopf daneben, zu versteckt). Fremde Sessions: Herz = liken, nur die Zahl.
+            var likerOffen by remember(s.id) { mutableStateOf(false) }
             FilledTonalButton(
                 onClick = {
+                    if (s.owned) {
+                        if (likeCount > 0) likerOffen = true
+                        return@FilledTonalButton
+                    }
                     val prev = liked; liked = !liked; likeCount += if (liked) 1 else -1
                     scope.launch {
                         try { val st = Api.toggleLike(s.id); liked = st.liked; likeCount = st.like_count }
@@ -783,8 +790,8 @@ private fun DetailContent(s: SessionDetail, neighbors: Neighbors? = null, onOpen
                 Spacer(Modifier.width(6.dp))
                 Text("$likeCount")
             }
-            // Nur der Inhaber sieht, wer geliked hat (web SessionDetail.tsx WerHatGeliked); laedt erst beim Oeffnen.
-            if (s.owned && likeCount > 0) WerHatGeliked(s.id, likeCount)
+            // Nur der Inhaber sieht, wer geliked hat (Web LikerListe); laedt erst beim Oeffnen.
+            if (s.owned && likerOffen) LikerListe(s.id, likeCount) { likerOffen = false }
             // Kommentar-Zahl neben dem Herz (Web SocialBar): Tipp oeffnet den Faden (im Web: Sprung zum Abschnitt unten).
             if (social && !s.commentsOff) {
                 Spacer(Modifier.width(6.dp))
@@ -1559,7 +1566,27 @@ private fun DetailContent(s: SessionDetail, neighbors: Neighbors? = null, onOpen
                 }
             }
         }
+
+        // Aufnahmen dieser Fahrt ganz unten (Web 576e3861a, App-Port 19.12.2026): welche es gibt, welche angezeigt wird
+        // und welche im Netz zaehlt. Nur Text — die App hat (noch) keinen Garmin/App-Umschalter wie das Web.
+        AufnahmenHinweis(s.aufnahmen)
     }
+}
+
+@Composable
+private fun AufnahmenHinweis(aufnahmen: List<Aufnahme>?) {
+    if (aufnahmen == null || aufnahmen.size <= 1) return
+    val teile = aufnahmen.joinToString(" · ") { a ->
+        val name = if (a.art == "verknuepfung") (a.quelle ?: "") else I18n.t("au.${a.art}")
+        val zusatz = listOfNotNull(if (a.angezeigt) I18n.t("au.shown") else null, if (a.netz) I18n.t("au.netz") else null)
+            .joinToString(", ")
+        name + (a.geraet?.takeIf { it.isNotBlank() }?.let { " · $it" } ?: "") + (if (zusatz.isNotEmpty()) " ($zusatz)" else "")
+    }
+    val ende = if (aufnahmen.none { it.netz }) " — ${I18n.t("au.nichtNetz")}" else ""
+    Spacer(Modifier.height(16.dp))
+    HorizontalDivider()
+    Text("${I18n.t("au.title")} $teile$ende", Modifier.padding(top = 8.dp),
+        style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
 }
 
 // Geparster Track: GPS-Punkte (lon,lat) + Speed je Glättungsfenster (1/3/5 s) + Puls + Pump-Hz.
@@ -3621,19 +3648,17 @@ private fun MergeLinkHinweis(sessionId: Int) {
     Spacer(Modifier.height(8.dp))
 }
 
-/** Kleiner Knopf neben dem Herz: Liste der Liker (Name -> Profil), wie WerHatGeliked im Web. */
+/** Liste der Liker (Name -> Profil), geoeffnet vom Herz der eigenen Session (Web LikerListe, 689317cdf). */
 @Composable
-private fun WerHatGeliked(sessionId: Int, anzahl: Int) {
-    var offen by remember { mutableStateOf(false) }
+private fun LikerListe(sessionId: Int, anzahl: Int, onClose: () -> Unit) {
     var liste by remember(sessionId) { mutableStateOf<List<Api.Liker>?>(null) }
     val oeffneFoiler = LocalOpenFoiler.current
-    LaunchedEffect(offen, sessionId, anzahl) {
-        if (offen) liste = try { Api.sessionLikers(sessionId) } catch (_: Exception) { emptyList() }
+    LaunchedEffect(sessionId, anzahl) {
+        liste = try { Api.sessionLikers(sessionId) } catch (_: Exception) { emptyList() }
     }
-    TextButton(onClick = { offen = true }) { Text(I18n.t("sd.whoLiked"), style = MaterialTheme.typography.labelMedium) }
-    if (offen) AlertDialog(
-        onDismissRequest = { offen = false },
-        confirmButton = { TextButton(onClick = { offen = false }) { Text(I18n.t("common.close")) } },
+    AlertDialog(
+        onDismissRequest = onClose,
+        confirmButton = { TextButton(onClick = onClose) { Text(I18n.t("common.close")) } },
         title = { Text(I18n.t("sd.whoLiked")) },
         text = {
             val l = liste
@@ -3642,7 +3667,7 @@ private fun WerHatGeliked(sessionId: Int, anzahl: Int) {
                 l.isEmpty() -> Text("—")
                 else -> Column(Modifier.heightIn(max = 360.dp).verticalScroll(rememberScrollState())) {
                     l.forEach { e ->
-                        Row(Modifier.fillMaxWidth().clickable(enabled = oeffneFoiler != null) { offen = false; oeffneFoiler?.invoke(e.user_id) }
+                        Row(Modifier.fillMaxWidth().clickable(enabled = oeffneFoiler != null) { onClose(); oeffneFoiler?.invoke(e.user_id) }
                             .padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
                             AvatarCircle(name = e.name ?: "—", avatarUrl = e.avatar_url, size = 28.dp, userId = e.user_id, link = false)
                             Spacer(Modifier.width(10.dp))

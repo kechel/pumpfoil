@@ -3,6 +3,7 @@ package org.pumpfoil.app
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.Box
@@ -170,6 +171,11 @@ fun VerlaufScreen(onOpen: (Int) -> Unit, eingebettet: Boolean = false) {
     var loading by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<String?>(null) }
     var mode by remember { mutableStateOf(Mode.W7) }
+    // Je Sportart getrennt (Web bcee22b1e, 19.12.2026): Voreinstellung die Sportart mit den meisten Sessions,
+    // die Wahl bleibt gemerkt (Web: localStorage "historySport").
+    val ctx = androidx.compose.ui.platform.LocalContext.current
+    val prefs = remember { ctx.getSharedPreferences("pumpfoil", android.content.Context.MODE_PRIVATE) }
+    var sportWahl by remember { mutableStateOf(prefs.getString("historySport", null)) }
 
     suspend fun load() {
         loading = true
@@ -179,9 +185,17 @@ fun VerlaufScreen(onOpen: (Int) -> Unit, eingebettet: Boolean = false) {
     }
     LaunchedEffect(Unit) { load() }
 
-    // Gemeinsame Zeitachse (epoch ms), chronologisch.
-    val data = remember(items) {
-        items.mapNotNull { hp -> epochMsIso(hp.startedAt)?.let { it to hp } }.sortedBy { it.first }
+    // Sportarten nach Zahl der Sessions, haeufigste zuerst (fehlt das Feld: pumpfoil)
+    val sportarten = remember(items) {
+        items.groupingBy { it.sport ?: "pumpfoil" }.eachCount().entries
+            .sortedWith(compareByDescending<Map.Entry<String, Int>> { it.value }.thenBy { it.key }).map { it.key }
+    }
+    val sport = sportWahl?.takeIf { it in sportarten } ?: sportarten.firstOrNull() ?: "pumpfoil"
+
+    // Gemeinsame Zeitachse (epoch ms), chronologisch — nur die gewaehlte Sportart.
+    val data = remember(items, sport) {
+        items.filter { (it.sport ?: "pumpfoil") == sport }
+            .mapNotNull { hp -> epochMsIso(hp.startedAt)?.let { it to hp } }.sortedBy { it.first }
     }
     val domain = remember(data) {
         if (data.isEmpty()) 0L to 1L else data.first().first to data.last().first
@@ -189,7 +203,18 @@ fun VerlaufScreen(onOpen: (Int) -> Unit, eingebettet: Boolean = false) {
 
     @Composable
     fun Umschalter(mod: Modifier = Modifier) {
-        Row(mod, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        // Sportart-Auswahl ueber den Kurven, nur wenn es mehr als eine gibt (wie Web)
+        if (sportarten.size > 1) {
+            Row(mod.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                sportarten.forEach { sp ->
+                    FilterChip(selected = sp == sport, onClick = {
+                        sportWahl = sp
+                        prefs.edit().putString("historySport", sp).apply()
+                    }, label = { Text(I18n.t("cls.sport.$sp")) }, colors = cyanChipColors())
+                }
+            }
+        }
+        Row(if (sportarten.size > 1) Modifier else mod, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             FilterChip(selected = mode == Mode.CUMULATIVE, onClick = { mode = Mode.CUMULATIVE }, label = { Text(I18n.t("verlauf.cumulative")) }, colors = cyanChipColors())
             FilterChip(selected = mode == Mode.W7, onClick = { mode = Mode.W7 }, label = { Text("7 ${I18n.t("verlauf.daysAbbr")}") }, colors = cyanChipColors())
             FilterChip(selected = mode == Mode.W30, onClick = { mode = Mode.W30 }, label = { Text("30 ${I18n.t("verlauf.daysAbbr")}") }, colors = cyanChipColors())
@@ -222,7 +247,7 @@ fun VerlaufScreen(onOpen: (Int) -> Unit, eingebettet: Boolean = false) {
         SportErfolgKarten(mode)
         // Trainingskurve: eigene Abfrage (hr-progress), deshalb eine eigene
         // Karte mit eigenem Ladezustand — sie haengt nicht am History-Zeitraum.
-        HrProgressCard()
+        HrProgressCard(sport)
         SpotProgression()
         Box(Modifier.height(8.dp))
     }
@@ -392,7 +417,7 @@ private fun SportErfolgKarten(mode: Mode) {
  * gueltigen Marken stehen in `marks`. Gezeigt werden nur Marken, fuer die es ueberhaupt Werte gibt.
  */
 @Composable
-private fun HrProgressCard() {
+private fun HrProgressCard(sport: String? = null) {
     var daten by remember { mutableStateOf<HrProgress?>(null) }
     var geladen by remember { mutableStateOf(false) }
     // Absoluter Puls oder ANSTIEG gegenueber dem Puls zu Beginn desselben Laufs. Der Server
@@ -400,8 +425,8 @@ private fun HrProgressCard() {
     // Start-Puls), bleibt die Umschaltung fuer diese Marke leer. Gleiche Umschaltung wie in der
     // PWA, dort gemerkt in localStorage "hrRise" — hier je Sitzung, das reicht fuer einen Blick.
     var anstieg by rememberSaveable { mutableStateOf(false) }
-    LaunchedEffect(Unit) {
-        daten = try { Api.hrProgress(grid = true) } catch (_: Exception) { null }
+    LaunchedEffect(sport) {
+        daten = try { Api.hrProgress(sport = sport, grid = true) } catch (_: Exception) { null }
         geladen = true
     }
     val d = daten
