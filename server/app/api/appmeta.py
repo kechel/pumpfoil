@@ -1027,6 +1027,25 @@ ABGELEHNT: list[dict] = [
 # Changelog-Tabelle (`changelog_items`) uebernommen, mit `versionen = {"garmin": "1.0.86"}` —
 # genau der Weg, den der Kommentar unter `items` beschreibt.
 IN_REVIEW: list[dict] = [
+    # 18.12.2026: Bestenlisten-Zeitraeume Kalenderjahr/Vorjahr (9b8dda6a4), Performance-Board nur Saisons (653d1f300, bd84ba066).
+    {"name": "Android phone", "version": "1.1.55",
+     # Code 70, am 19.12.2026 bei Google Play eingereicht (Jans Meldung, Vorabpruefungen laufen).
+     "eingereicht": "2026-12-19",
+     "items": [
+         "SUP foil records show your most paddle-up attempts in one session and your share even before the first paddle-up onto the foil.",
+         "Leaderboards can show this year and last year instead of the last 365 days.",
+         "The Performance board lets you pick a whole season, and the season ranking follows your choice.",
+         "Stats › History shows one sport at a time, starting with the sport you ride most, including the heart rate curve.",
+         "On your own session, tapping the heart shows who liked it.",
+         "At the bottom of a session you can see which recordings a ride is made of and which one is shown.",
+     ]},
+    # 18.12.2026: normaler Accel gebuendelt + flush, Ambient-Messweg, Rueckfall „wecken" (OPPO Watch X2, Feldtest 1.2.54).
+    {"name": "Wear OS", "version": "1.2.55",
+     # Code 1066, zusammen mit Android 1.1.55 am 19.12.2026 eingereicht.
+     "eingereicht": "2026-12-19",
+     "items": [
+         "Watches with a second low-power processor keep recording the motion sensor while the screen is dimmed.",
+     ]},
     {"name": "Huawei Watch GT / Fit / D", "version": "1.0.11",
      # Pumpfoil GT (Lite) 1.0.11 (1000011), am 17.12.2026 10:45:49 hochgeladen (Jans Meldung, „Under pre-review"), Mac-Bau aus
      # 5985cc01d (Simulator zeigt 1.0.11). Einzige Aenderung: Kronen-Richtung zurueckgedreht (Pruefbericht 17.12. zu 1.0.10).
@@ -1296,21 +1315,7 @@ NAECHSTES: list[dict] = [
          "At the bottom of a session you can see which recordings a ride is made of and which one is shown.",
      ]},
     # 16.12.2026: Paddle-up-Versuche + 0-%-Quote in den SUP-Rekorden (Web live); Android 1.1.54 liegt im Review -> naechste Fassung.
-    # 18.12.2026: Bestenlisten-Zeitraeume Kalenderjahr/Vorjahr (9b8dda6a4), Performance-Board nur Saisons (653d1f300, bd84ba066).
-    {"name": "Android phone", "version": "1.1.55",
-     "items": [
-         "SUP foil records show your most paddle-up attempts in one session and your share even before the first paddle-up onto the foil.",
-         "Leaderboards can show this year and last year instead of the last 365 days.",
-         "The Performance board lets you pick a whole season, and the season ranking follows your choice.",
-         "Stats › History shows one sport at a time, starting with the sport you ride most, including the heart rate curve.",
-         "On your own session, tapping the heart shows who liked it.",
-         "At the bottom of a session you can see which recordings a ride is made of and which one is shown.",
-     ]},
-    # 18.12.2026: normaler Accel gebuendelt + flush, Ambient-Messweg, Rueckfall „wecken" (OPPO Watch X2, Feldtest 1.2.54).
-    {"name": "Wear OS", "version": "1.2.55",
-     "items": [
-         "Watches with a second low-power processor keep recording the motion sensor while the screen is dimmed.",
-     ]},
+    # Android 1.1.55 / Wear 1.2.55 am 19.12. eingereicht -> IN_REVIEW.
     {"name": "Huawei Watch 3 / 4", "version": "on hold",
      "spaeter": "not planned for now",
      "items": [
