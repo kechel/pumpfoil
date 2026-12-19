@@ -1291,6 +1291,9 @@ NAECHSTES: list[dict] = [
          "SUP foil records show your most paddle-up attempts in one session and your share even before the first paddle-up onto the foil.",
          "Leaderboards can show this year and last year instead of the last 365 days.",
          "The Performance board lets you pick a whole season, and the season ranking follows your choice.",
+         "Stats › History shows one sport at a time, starting with the sport you ride most, including the heart rate curve.",
+         "On your own session, tapping the heart shows who liked it.",
+         "At the bottom of a session you can see which recordings a ride is made of and which one is shown.",
      ]},
     # 16.12.2026: Paddle-up-Versuche + 0-%-Quote in den SUP-Rekorden (Web live); Android 1.1.54 liegt im Review -> naechste Fassung.
     # 18.12.2026: Bestenlisten-Zeitraeume Kalenderjahr/Vorjahr (9b8dda6a4), Performance-Board nur Saisons (653d1f300, bd84ba066).
@@ -1299,6 +1302,9 @@ NAECHSTES: list[dict] = [
          "SUP foil records show your most paddle-up attempts in one session and your share even before the first paddle-up onto the foil.",
          "Leaderboards can show this year and last year instead of the last 365 days.",
          "The Performance board lets you pick a whole season, and the season ranking follows your choice.",
+         "Stats › History shows one sport at a time, starting with the sport you ride most, including the heart rate curve.",
+         "On your own session, tapping the heart shows who liked it.",
+         "At the bottom of a session you can see which recordings a ride is made of and which one is shown.",
      ]},
     # 18.12.2026: normaler Accel gebuendelt + flush, Ambient-Messweg, Rueckfall „wecken" (OPPO Watch X2, Feldtest 1.2.54).
     {"name": "Wear OS", "version": "1.2.55",
