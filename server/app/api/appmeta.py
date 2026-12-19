@@ -1289,6 +1289,8 @@ NAECHSTES: list[dict] = [
          "Home › Stats › Speed: for sports where the whole ride counts, like SUP foil and wing foil, the speed distribution covers your moving time on the whole ride.",
          "Downwind sessions and records show your fastest kilometer and fastest 10 km.",
          "SUP foil records show your most paddle-up attempts in one session and your share even before the first paddle-up onto the foil.",
+         "Leaderboards can show this year and last year instead of the last 365 days.",
+         "The Performance board lets you pick a whole season, and the season ranking follows your choice.",
      ]},
     # 16.12.2026: Paddle-up-Versuche + 0-%-Quote in den SUP-Rekorden (Web live); Android 1.1.54 liegt im Review -> naechste Fassung.
     # 18.12.2026: Bestenlisten-Zeitraeume Kalenderjahr/Vorjahr (9b8dda6a4), Performance-Board nur Saisons (653d1f300, bd84ba066).
