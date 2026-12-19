@@ -1668,9 +1668,11 @@ enum Api {
     }
 
     /// Home › Performance: eigene Tagesplatzierungen; sport "pumpfoil" oder "pumpfoil+foil_scoot" (18.11.2026).
-    static func performance(sport: String) async throws -> PerfAntwort {
+    /// `jahr` (18.12.2026): Saison der Rangliste (web api.performance); nil = laufende Saison wie bisher.
+    static func performance(sport: String, jahr: Int? = nil) async throws -> PerfAntwort {
         let s: String = queryWert(sport)
-        return try await request("/api/community/performance?sport=" + s, method: "GET", body: nil, auth: true)
+        let j: String = jahr.map { "&jahr=\($0)" } ?? ""
+        return try await request("/api/community/performance?sport=" + s + j, method: "GET", body: nil, auth: true)
     }
 
     static func watchStats() async throws -> [WatchStat] {

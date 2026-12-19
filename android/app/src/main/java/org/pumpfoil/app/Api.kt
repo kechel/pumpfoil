@@ -1746,9 +1746,11 @@ object Api {
             http("GET", "/api/tempo/foils?sport=" + java.net.URLEncoder.encode(sport, "UTF-8"), null, auth = true))
     }
 
-    suspend fun performance(sport: String): PerfAntwort = withContext(Dispatchers.IO) {
+    /** `jahr` (18.12.2026): Saison der Rangliste (Web api.performance); null = laufende Saison wie bisher. */
+    suspend fun performance(sport: String, jahr: Int? = null): PerfAntwort = withContext(Dispatchers.IO) {
         json.decodeFromString(PerfAntwort.serializer(),
-            http("GET", "/api/community/performance?sport=" + java.net.URLEncoder.encode(sport, "UTF-8"), null, auth = true))
+            http("GET", "/api/community/performance?sport=" + java.net.URLEncoder.encode(sport, "UTF-8") +
+                (if (jahr != null) "&jahr=$jahr" else ""), null, auth = true))
     }
 
     suspend fun watchStats(): List<WatchStat> = withContext(Dispatchers.IO) {

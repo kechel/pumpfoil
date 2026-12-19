@@ -1246,6 +1246,8 @@ struct PerformanceBereich: View {
             Reiterleiste(reiter: perfReiter, aktiv: Binding(get: { unterAktiv }, set: { subSetzen($0) }),
                          stufe: 2)
             if saisonAnsicht {
+                // Saison-Auswahl auch hier (wie Web; Jan 19.12.2026: Auswahl fehlte in der Saison-Rangliste)
+                auswahl
                 saisonInhalt
             } else if unterAktiv == "punkte" {
                 punkteInhalt
@@ -1263,13 +1265,13 @@ struct PerformanceBereich: View {
                 .font(.caption).foregroundStyle(.secondary)
         }
         .navigationDestination(isPresented: $linienOffen) { if let z = linienZiel { perfZiel(kat, z) } }
-        .task(id: sport) {
+        .task(id: "\(sport)|\(zeitraum)") {
             await laden()
             // Der laufende Tag ist vorlaeufig (Server rechnet alle ~10 min neu): solange offen, alle 5 min still nachladen
             while !Task.isCancelled {
                 try? await Task.sleep(nanoseconds: 300 * 1_000_000_000)
                 if Task.isCancelled { break }
-                if let neu = try? await Api.performance(sport: sport) { daten = neu }
+                if let neu = try? await Api.performance(sport: sport, jahr: saisonJahr) { daten = neu }
             }
         }
     }
@@ -1367,7 +1369,7 @@ struct PerformanceBereich: View {
 
     private func laden() async {
         daten = nil; fehler = nil
-        do { daten = try await Api.performance(sport: sport) } catch { fehler = error.localizedDescription }
+        do { daten = try await Api.performance(sport: sport, jahr: saisonJahr) } catch { fehler = error.localizedDescription }
     }
 
     private var auswahl: some View {

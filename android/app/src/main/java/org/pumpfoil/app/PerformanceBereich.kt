@@ -220,14 +220,16 @@ private fun PerformanceInhalt(onOpenSession: (Int) -> Unit) {
     var daten by remember { mutableStateOf<PerfAntwort?>(null) }
     var fehler by remember { mutableStateOf<String?>(null) }
     val lebenszyklus = LocalLifecycleOwner.current.lifecycle
-    LaunchedEffect(sport) {
+    // Die gewaehlte Saison steuert auch die Saison-Rangliste (Server ?jahr=, Web rangJahr; Jan 19.12.2026: Auswahl fehlte dort)
+    val rangJahr = if (zeitraum.startsWith("s")) zeitraum.drop(1).toIntOrNull() else null
+    LaunchedEffect(sport, rangJahr) {
         daten = null; fehler = null
-        try { daten = Api.performance(sport) } catch (e: Exception) { fehler = e.message ?: "?" }
+        try { daten = Api.performance(sport, rangJahr) } catch (e: Exception) { fehler = e.message ?: "?" }
         // Der laufende Tag ist vorlaeufig (Server rechnet alle ~10 min neu): offen und sichtbar alle 5 min still nachladen
         while (true) {
             delay(5 * 60 * 1000L)
             if (lebenszyklus.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
-                try { Api.performance(sport).let { daten = it } } catch (_: Exception) {}
+                try { Api.performance(sport, rangJahr).let { daten = it } } catch (_: Exception) {}
             }
         }
     }
@@ -255,8 +257,8 @@ private fun PerformanceInhalt(onOpenSession: (Int) -> Unit) {
         Reiterleiste(listOf(ReiterDef("tage", I18n.t("perf.tab.tage")), ReiterDef("saison", I18n.t("perf.rangliste.titel"))) +
             (if (daten?.saison != null || unter == "punkte") listOf(ReiterDef("punkte", I18n.t("perf.punkteTag"))) else emptyList()),
             unter, { unter = it }, stufe = 2, modifier = Modifier.padding(bottom = 10.dp))
-        // Zeitraum gilt nur fuer die Tageswertung; die Saison-Rangliste hat ihren festen Zeitraum
-        if (unter == "tage") {
+        // Saison-Auswahl fuer Tageswertung UND Saison-Rangliste (wie Web); nur die Regeln („Punkte") brauchen keine
+        if (unter == "tage" || unter == "saison") {
         Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             // Saisons statt „Seit 1.8.2026" (Web, 18.12.2026): 2026 = Daten seit Beginn, ab 2027 je Kalenderjahr, neueste zuerst
             val bisJahr = maxOf(java.util.Calendar.getInstance(java.util.TimeZone.getTimeZone("UTC")).get(java.util.Calendar.YEAR), 2027)
