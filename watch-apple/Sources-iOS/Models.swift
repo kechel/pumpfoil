@@ -507,6 +507,8 @@ struct HistoryPoint: Codable, Identifiable {
     let avg_pump_hz: Double?
     let run_s: Double?           // Summe der Laufzeiten (s), fuer die Ø Laufzeit (20.11.2026)
     let run_n: Int?              // Zahl der Laeufe mit Dauer
+    // Sportart der Session (web bcee22b1e, iOS 19.12.2026): der Verlauf trennt danach. Fehlt bei aelteren Servern -> pumpfoil.
+    var sport: String? = nil
     var id: Int { session_id }
 }
 
@@ -1706,6 +1708,9 @@ struct SessionDetail: Codable, Identifiable {
     let pause_windows: [[Int]]?
     /// Events, fuer die die Session zaehlt (16.11.2026, web 980d71a4); fehlt bei alten Servern und Fremd-Sessions ohne Event.
     var events: [SessionEvent]? = nil
+    /// Alle Aufnahmen dieser Fahrt (web 576e3861a, iOS 19.12.2026): die sichtbare und die darin aufgegangenen
+    /// (merged_into) — nur bei mehr als einer, sonst nil. Fehlt bei alten Servern.
+    var aufnahmen: [SessionAufnahme]? = nil
 
     var startedDate: Date? { Self.parseDate(started_at) }
     var endedDate: Date? { ended_at.flatMap(Self.parseDate) }
@@ -1717,6 +1722,18 @@ struct SessionDetail: Codable, Identifiable {
         f.formatOptions = [.withInternetDateTime]
         return f.date(from: s)
     }
+}
+
+/// Eine Aufnahme einer Fahrt (server sessions.py `_aufnahmen`, 09.12.2026). `art`: garmin | app | datei | verknuepfung
+/// (Dienst in `quelle`, z. B. "Suunto") | zusammengefuehrt | geteilt. `geraet` = Geraete-Abzeichen. `angezeigt` = diese
+/// Fassung ist gerade zu sehen, `netz` = diese zaehlt im Netz. Alles ausser `id` optional (alte Server, iOS 19.12.2026).
+struct SessionAufnahme: Codable, Identifiable {
+    let id: Int
+    let art: String?
+    let quelle: String?
+    let geraet: String?
+    let angezeigt: Bool?
+    let netz: Bool?
 }
 
 // Antwort von POST /api/chat/{id}/like.

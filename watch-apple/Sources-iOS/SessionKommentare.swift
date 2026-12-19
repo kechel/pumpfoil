@@ -7,19 +7,23 @@ import SwiftUI
 /// Ziel „Foiler-Seite oeffnen" aus einer Liste heraus (`.sheet(item:)` braucht Identifiable).
 struct ProfilZiel: Identifiable { let id: Int }
 
-/// Kleiner Knopf neben dem Herz: zeigt die Liste der Liker (Name -> Profil). Nur fuer den Inhaber; laedt erst beim Oeffnen.
+/// Herz der EIGENEN Session (web 689317cdf, iOS 19.12.2026): zeigt die Liste der Liker (Name -> Profil) statt sich selbst
+/// zu liken — vorher ein eigener kleiner „Wer hat geliked"-Knopf darunter, zu versteckt (Nutzerwunsch). Ohne Likes tut der
+/// Tipp nichts. Die Liste laedt erst beim Oeffnen.
 struct WerHatGeliktKnopf: View {
     let sessionId: Int
     let anzahl: Int
+    let liked: Bool
     @AppStorage("appLang") private var lang = "de"
     @State private var offen = false
 
     var body: some View {
-        Button { offen = true } label: {
-            Text(Loc.t("sd.whoLiked", lang)).font(.caption)
+        Button { if anzahl > 0 { offen = true } } label: {
+            Label("\(anzahl)", systemImage: liked ? "heart.fill" : "heart")
+                .foregroundStyle(liked ? Color.pink : Color.accentColor)
         }
-        .buttonStyle(.borderless)
-        .foregroundStyle(.secondary)
+        .buttonStyle(.bordered)
+        .accessibilityLabel(Loc.t("sd.whoLiked", lang))
         .sheet(isPresented: $offen) {
             LikerListe(sessionId: sessionId, anzahl: anzahl)
         }

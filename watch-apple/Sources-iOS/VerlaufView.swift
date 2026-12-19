@@ -22,10 +22,32 @@ struct VerlaufView: View {
     @State private var hrDaten: HrProgress?
     // Erfolg auf dem Foil je Sportart (20.10.2026), hier geladen aus demselben Grund wie hrDaten.
     @State private var sportVerlauf: [SportVerlaufPunkt] = []
+    // Je Sportart getrennt (web bcee22b1e, iOS 19.12.2026 — Jan: „schmeisst alle sportarten durcheinander"). Voreinstellung:
+    // die Sportart mit den meisten Sessions; die Wahl bleibt gemerkt (gleicher Schluessel wie im Web). "" = noch nichts gewaehlt.
+    @AppStorage("historySport") private var sportWahl: String = ""
+    // Fuer welche Sportart die Pulskurve geladen ist bzw. gerade laedt — verhindert doppeltes Laden beim Wechsel.
+    @State private var hrFuer: String = ""
 
-    // Gemeinsame Zeitachse (epoch s), chronologisch alt→neu.
+    /// Sportarten nach Zahl der Sessions, haeufigste zuerst (Gleichstand: alphabetisch, wie Web).
+    private var sportarten: [String] {
+        var n: [String: Int] = [:]
+        for hp in items { n[hp.sport ?? "pumpfoil", default: 0] += 1 }
+        let paare: [(key: String, value: Int)] = n.sorted { a, b in a.value != b.value ? a.value > b.value : a.key < b.key }
+        return paare.map { $0.key }
+    }
+
+    /// Angezeigte Sportart: die gemerkte, wenn es sie in den Daten gibt, sonst die haeufigste.
+    private var aktSport: String {
+        let liste: [String] = sportarten
+        if !sportWahl.isEmpty && liste.contains(sportWahl) { return sportWahl }
+        return liste.first ?? "pumpfoil"
+    }
+
+    // Gemeinsame Zeitachse (epoch s), chronologisch alt→neu — nur die gewaehlte Sportart.
     private var data: [(t: Double, h: HistoryPoint)] {
-        items.compactMap { hp in epochS(hp.started_at).map { (t: $0, h: hp) } }
+        let sp: String = aktSport
+        let gefiltert: [HistoryPoint] = items.filter { ($0.sport ?? "pumpfoil") == sp }
+        return gefiltert.compactMap { hp in epochS(hp.started_at).map { (t: $0, h: hp) } }
             .sorted { $0.t < $1.t }
     }
     private var domain: (Double, Double) {
@@ -39,8 +61,10 @@ struct VerlaufView: View {
         if eingebettet {
             eingebettetInhalt
                 .task { if items.isEmpty { await load() } }
+                .onChange(of: aktSport) { _ in Task { await ladePuls() } }
         } else {
             eigeneSeite
+                .onChange(of: aktSport) { _ in Task { await ladePuls() } }
         }
     }
 
@@ -51,6 +75,7 @@ struct VerlaufView: View {
             Text(error).foregroundStyle(.secondary)
         } else if data.count < 2 {
             VStack(alignment: .leading, spacing: 10) {
+                sportChips
                 Text(Loc.t("verlauf.empty", lang)).foregroundStyle(.secondary).padding(.vertical)
                 modeChips
                 SportErfolgView(punkte: sportVerlauf, mode: mode, lang: lang)
@@ -71,6 +96,7 @@ struct VerlaufView: View {
                     // Wer (fast) nur Wind/SUP/Wake faehrt: den Erfolg auf dem Foil trotzdem zeigen (20.10.2026).
                     ScrollView {
                         VStack(alignment: .leading, spacing: 10) {
+                            sportChips
                             Text(Loc.t("verlauf.empty", lang)).foregroundStyle(.secondary).padding(.vertical)
                             modeChips
                             SportErfolgView(punkte: sportVerlauf, mode: mode, lang: lang)
@@ -98,6 +124,7 @@ struct VerlaufView: View {
     }
 
     @ViewBuilder private var chartsInhalt: some View {
+        sportChips
         modeChips
         bestCharts
         Text(aggTitle)
@@ -117,6 +144,32 @@ struct VerlaufView: View {
             modeChip(.w30, "30 \(Loc.t("verlauf.daysAbbr", lang))")
         }
         .padding(.top, 8)
+    }
+
+    // Sportart-Auswahl ueber den Kurven (web bcee22b1e) — nur, wenn es mehr als eine gibt.
+    @ViewBuilder private var sportChips: some View {
+        let liste: [String] = sportarten
+        if liste.count > 1 {
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 8) {
+                    ForEach(liste, id: \.self) { sp in sportChip(sp) }
+                }
+            }
+            .padding(.top, 8)
+        }
+    }
+
+    private func sportChip(_ sp: String) -> some View {
+        let aktiv: Bool = sp == aktSport
+        return Button { sportWahl = sp } label: {
+            Text(Loc.t("cls.sport.\(sp)", lang))
+                .font(.subheadline)
+                .padding(.horizontal, 14).padding(.vertical, 7)
+                .background(aktiv ? Color.accentColor : Color(.secondarySystemBackground))
+                .foregroundStyle(aktiv ? Color.white : Color.primary)
+                .clipShape(Capsule())
+        }
+        .buttonStyle(.plain)
     }
 
     private var bestCharts: some View {
@@ -156,12 +209,23 @@ struct VerlaufView: View {
 
     private func load() async {
         loading = true; defer { loading = false }
+        hrFuer = ""   // Pulskurve neu laden (auch beim Herunterziehen) — VOR den Daten, die den Sportart-Wechsel ausloesen koennen
         do { items = try await Api.history(); error = nil }
         catch { self.error = error.localizedDescription }
         sportVerlauf = (try? await Api.sportVerlauf()) ?? sportVerlauf
         // Bewusst NACH den Verlaufsdaten und mit `try?`: schlaegt die Trainingskurve fehl, bleibt
         // der Rest der Ansicht heil — sie ist ein Zusatz, kein Kern.
-        hrDaten = try? await Api.hrProgress(grid: true)
+        await ladePuls()
+    }
+
+    // Trainingskurve fuer die gewaehlte Sportart (web bcee22b1e: HrProgress bekommt `sport`). Laeuft beim Laden und bei
+    // jedem Sportart-Wechsel; schon geladen bzw. unterwegs fuer diese Sportart -> nichts tun.
+    private func ladePuls() async {
+        let sp: String = aktSport
+        if hrFuer == sp { return }
+        hrFuer = sp
+        let neu: HrProgress? = try? await Api.hrProgress(sport: sp, grid: true)
+        if hrFuer == sp { hrDaten = neu }   // inzwischen gewechselt -> veraltete Antwort verwerfen
     }
 
     // ISO → epoch seconds; nicht parsbar → nil (Punkt fällt raus).

@@ -632,8 +632,46 @@ struct SessionDetailView: View {
             unmergeRow(s)
             bottomActions(s)
             reportSection(s)
+            // Ganz unten: aus welchen Aufnahmen die Fahrt besteht (web 576e3861a, iOS 19.12.2026).
+            aufnahmenHinweis(s)
         }
         .padding()
+    }
+
+    // Aufnahmen dieser Fahrt (web 576e3861a, iOS 19.12.2026): welche es gibt, welche angezeigt wird und welche im Netz
+    // zaehlt — nur bei mehr als einer. Im Web lassen sich Garmin-/App-Fassung dort anklicken (?quelle=app); die iOS-App
+    // kennt diese Umschaltung (garmin_varianten) noch nicht, deshalb hier nur der Hinweis als Text.
+    @ViewBuilder private func aufnahmenHinweis(_ s: SessionDetail) -> some View {
+        if let liste = s.aufnahmen, liste.count > 1 {
+            VStack(alignment: .leading, spacing: 6) {
+                Divider()
+                Text(aufnahmenText(liste))
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
+        }
+    }
+
+    // Satz vorab als String (nicht im ViewBuilder verketten): „Aufnahmen dieser Fahrt: A · B (angezeigt, zaehlt im Netz)".
+    private func aufnahmenText(_ liste: [SessionAufnahme]) -> String {
+        let teile: [String] = liste.map { aufnahmeTeil($0) }
+        var satz: String = Loc.t("au.title", lang) + " " + teile.joined(separator: " · ")
+        let keineImNetz: Bool = !liste.contains { $0.netz == true }
+        if keineImNetz { satz += " — " + Loc.t("au.nichtNetz", lang) }
+        return satz
+    }
+
+    private func aufnahmeTeil(_ a: SessionAufnahme) -> String {
+        let art: String = a.art ?? "app"
+        // Kontoverknuepfung: der Dienst steht schon als Name in `quelle` (Suunto, Polar, …), kein Text dafuer.
+        var name: String = art == "verknuepfung" ? (a.quelle ?? "") : Loc.t("au.\(art)", lang)
+        if let g = a.geraet, !g.isEmpty { name += " · " + g }
+        var zusatz: [String] = []
+        if a.angezeigt == true { zusatz.append(Loc.t("au.shown", lang)) }
+        if a.netz == true { zusatz.append(Loc.t("au.netz", lang)) }
+        if !zusatz.isEmpty { name += " (" + zusatz.joined(separator: ", ") + ")" }
+        return name
     }
 
     // Nur-GPS-Auswertung: OHNE diesen Satz sucht man die fehlenden Pumps in der Erkennung,
@@ -830,17 +868,21 @@ struct SessionDetailView: View {
         }
     }
 
-    // Herz, darunter fuer den Inhaber „Wer hat geliked" (PWA WerHatGeliked, 02.11.2026) — alle anderen sehen nur die Zahl.
+    // Herz: auf der EIGENEN Session zeigt es, wer geliked hat, statt sich selbst zu liken (web 689317cdf, iOS 19.12.2026 —
+    // vorher eigener „Wer hat geliked"-Knopf darunter, entfaellt). Fremde Sessions: Herz = liken, nur die Zahl.
     // Daneben die Zahl der Kommentare; ein Tipp oeffnet den Thread (im Web: Sprung zum Abschnitt).
     private func likeSpalte(_ s: SessionDetail) -> some View {
-        VStack(alignment: .trailing, spacing: 2) {
-            HStack(spacing: 6) {
-                if kommentareSichtbar && s.comments_off != true { kommentarZahlKnopf(s) }
-                likeButton(s)
-            }
-            if s.owned == true && likeCount > 0 {
-                WerHatGeliktKnopf(sessionId: s.id, anzahl: likeCount)
-            }
+        HStack(spacing: 6) {
+            if kommentareSichtbar && s.comments_off != true { kommentarZahlKnopf(s) }
+            herzKnopf(s)
+        }
+    }
+
+    @ViewBuilder private func herzKnopf(_ s: SessionDetail) -> some View {
+        if s.owned == true {
+            WerHatGeliktKnopf(sessionId: s.id, anzahl: likeCount, liked: liked)
+        } else {
+            likeButton(s)
         }
     }
 
