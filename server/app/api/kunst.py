@@ -157,7 +157,9 @@ def _aufloesung(db: Session, e: models.TeamEvent, nr: int, wer: models.User) -> 
                     "karte": s is not None and not s.deleted,
                     "session_id": z["session_id"] if s is not None and not s.deleted else None,
                     "foto": fotos.get(z["session_id"]) if s is not None and not s.deleted else None,
-                    "laeufe": _lauf_werte(db, s, b)})
+                    "laeufe": _lauf_werte(db, s, b),
+                    # Admins (Jan 20.12.2026): auch nach der Abstimmung Download, Session und Art-Reiter mit Zeitfenster
+                    **({"admin": {"von_ms": b.von_ms, "bis_ms": b.bis_ms}} if wer.is_admin else {})})
     return out
 
 

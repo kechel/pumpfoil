@@ -328,6 +328,27 @@ function HerzPuls({ an, voll }: { an: number; voll: boolean }) {
   );
 }
 
+/** Admin-Zeile je Bild (nur wenn der Server `admin` liefert): Fahrer, Session, Art-Reiter mit genau diesem Zeitfenster,
+ *  PNG herunterladen — in der Galerie und seit 20.12.2026 auch im Ergebnis einer fertigen Runde. */
+function AdminLinks({ userId, name, sessionId, von, bis, png }: { userId: number; name: string | null; sessionId: number | null;
+  von?: number; bis?: number; png: () => void }) {
+  const t = useT();
+  return (
+    <>
+      <Link to={`/foiler/${userId}`} className="font-semibold text-slate-200 hover:underline">{name ?? `#${userId}`}</Link>
+      {sessionId != null && <Link to={`/sessions/${sessionId}`} className="hover:underline">#{sessionId}</Link>}
+      {sessionId != null && von != null && bis != null && (
+        <Link to={`/sessions/${sessionId}/media?reiter=kunst&von=${von}&bis=${bis}`} className="hover:underline">{t("media.tab.art")}</Link>
+      )}
+      <button type="button" onClick={png}
+        className="inline-flex items-center hover:text-slate-200" title={t("kunst.herunterladen")} aria-label={t("kunst.herunterladen")}>
+        <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></svg>
+      </button>
+    </>
+  );
+}
+
 function GalerieBild({ b, runde, d, neu, meldung, onOeffnen }: { b: KunstBild; runde: KunstRunde; d: KunstEvent; neu: () => void;
   meldung: (x: unknown) => void; onOeffnen: () => void }) {
   const t = useT();
@@ -387,15 +408,8 @@ function GalerieBild({ b, runde, d, neu, meldung, onOeffnen }: { b: KunstBild; r
             // Herz-Zaehler schon waehrend der Abstimmung, nur fuer Admins (Jan 07.12.2026)
             <span className="font-semibold tabular-nums text-brand-700 dark:text-brand-300" >{t("kunst.herzenN", { n: String(b.admin.herzen) })}</span>
           )}
-          <Link to={`/foiler/${b.admin.user_id}`} className="font-semibold text-slate-200 hover:underline">{b.admin.name ?? `#${b.admin.user_id}`}</Link>
-          <Link to={`/sessions/${b.admin.session_id}`} className="hover:underline">#{b.admin.session_id}</Link>
-          <Link to={`/sessions/${b.admin.session_id}/media?reiter=kunst&von=${b.admin.von_ms}&bis=${b.admin.bis_ms}`}
-            className="hover:underline">{t("media.tab.art")}</Link>
-          <button type="button" onClick={() => kunstPngLaden(b.linie, b.id, `gps-art-${d.event_id}-r${runde.nr}-bild${b.id}.png`)}
-            className="inline-flex items-center hover:text-slate-200" title={t("kunst.herunterladen")} aria-label={t("kunst.herunterladen")}>
-            <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></svg>
-          </button>
+          <AdminLinks userId={b.admin.user_id} name={b.admin.name} sessionId={b.admin.session_id} von={b.admin.von_ms} bis={b.admin.bis_ms}
+            png={() => kunstPngLaden(b.linie, b.id, `gps-art-${d.event_id}-r${runde.nr}-bild${b.id}.png`)} />
         </p>
       )}
     </div>
@@ -552,6 +566,15 @@ function Herzen({ n, gross = false, hell = false }: { n: number; gross?: boolean
   );
 }
 
+function ErgebnisAdmin({ z, eventId, rundeNr }: { z: Ergebnis; eventId: number; rundeNr: number }) {
+  return (
+    <p className="flex flex-wrap items-center justify-center gap-x-2 text-xs text-slate-400">
+      <AdminLinks userId={z.user_id} name={z.name} sessionId={z.session_id} von={z.admin?.von_ms} bis={z.admin?.bis_ms}
+        png={() => kunstPngLaden(z.linie, z.bild_id, `gps-art-${eventId}-r${rundeNr}-bild${z.bild_id}.png`)} />
+    </p>
+  );
+}
+
 function Aufloesung({ runde, eventId }: { runde: KunstRunde; eventId: number }) {
   const t = useT();
   const e = runde.ergebnis ?? [];
@@ -606,14 +629,17 @@ function Aufloesung({ runde, eventId }: { runde: KunstRunde; eventId: number }) 
           <div key={p} className={`mx-auto flex w-full items-end justify-center gap-2 ${p === 1 ? "pb-10" : p === 2 ? "pb-4" : ""}`}
             style={{ maxWidth: (p === 1 ? 260 : p === 2 ? 210 : 190) * Math.min(l.length, 2) }}>
             {l.map(({ z, i }) => (
-              <button key={z.bild_id} type="button" onClick={() => setOffen(i)} className="flex min-w-0 flex-1 flex-col items-center gap-1.5 text-center">
-                <div className="w-full rounded-xl p-1.5" style={{ background: METALL[p - 1] }}>
-                  <KunstLinie linie={z.linie} saat={z.bild_id} klein={l.length > 1} />
-                </div>
-                <span className={`font-extrabold tabular-nums ${p === 1 ? "text-3xl" : "text-2xl"}`} style={{ color: METALL_TEXT[p - 1] }}>{z.platz}.</span>
-                <span className={`max-w-full truncate font-extrabold text-slate-100 ${p === 1 && l.length === 1 ? "text-lg sm:text-xl" : "text-sm sm:text-base"}`}>{z.name ?? "—"}</span>
-                <Herzen n={z.herzen} gross={p === 1 && l.length === 1} />
-              </button>
+              <div key={z.bild_id} className="flex min-w-0 flex-1 flex-col items-center gap-1">
+                <button type="button" onClick={() => setOffen(i)} className="flex w-full flex-col items-center gap-1.5 text-center">
+                  <div className="w-full rounded-xl p-1.5" style={{ background: METALL[p - 1] }}>
+                    <KunstLinie linie={z.linie} saat={z.bild_id} klein={l.length > 1} />
+                  </div>
+                  <span className={`font-extrabold tabular-nums ${p === 1 ? "text-3xl" : "text-2xl"}`} style={{ color: METALL_TEXT[p - 1] }}>{z.platz}.</span>
+                  <span className={`max-w-full truncate font-extrabold text-slate-100 ${p === 1 && l.length === 1 ? "text-lg sm:text-xl" : "text-sm sm:text-base"}`}>{z.name ?? "—"}</span>
+                  <Herzen n={z.herzen} gross={p === 1 && l.length === 1} />
+                </button>
+                {z.admin && <ErgebnisAdmin z={z} eventId={eventId} rundeNr={runde.nr} />}
+              </div>
             ))}
           </div>
         ))}
@@ -622,14 +648,17 @@ function Aufloesung({ runde, eventId }: { runde: KunstRunde; eventId: number }) 
       {e.length > n3 && (
         <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 lg:grid-cols-6">
           {e.slice(n3).map((z, k) => (
-            <button key={z.bild_id} type="button" onClick={() => setOffen(k + n3)} className="rounded-lg border border-slate-700 p-1.5 text-left hover:border-slate-500">
-              <KunstLinie linie={z.linie} saat={z.bild_id} klein />
-              <div className="mt-1 flex items-center gap-1 text-xs">
-                <span className="font-bold tabular-nums text-slate-300">{z.platz}.</span>
-                <span className="min-w-0 flex-1 truncate text-slate-300">{z.name ?? "—"}</span>
-                <Herzen n={z.herzen} />
-              </div>
-            </button>
+            <div key={z.bild_id} className="flex flex-col gap-1">
+              <button type="button" onClick={() => setOffen(k + n3)} className="rounded-lg border border-slate-700 p-1.5 text-left hover:border-slate-500">
+                <KunstLinie linie={z.linie} saat={z.bild_id} klein />
+                <div className="mt-1 flex items-center gap-1 text-xs">
+                  <span className="font-bold tabular-nums text-slate-300">{z.platz}.</span>
+                  <span className="min-w-0 flex-1 truncate text-slate-300">{z.name ?? "—"}</span>
+                  <Herzen n={z.herzen} />
+                </div>
+              </button>
+              {z.admin && <ErgebnisAdmin z={z} eventId={eventId} rundeNr={runde.nr} />}
+            </div>
           ))}
         </div>
       )}

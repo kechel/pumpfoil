@@ -188,6 +188,9 @@ def test_einreichen_galerie_herzen_aufloesung(client, monkeypatch):
     erg = client.get(f"/api/kunst/{eid}", headers=kc).json()["runden"][0]["ergebnis"]
     assert [(z["bild_id"], z["platz"], z["herzen"]) for z in erg] == [(ids[ia], 1, 2), (ids[ic], 2, 1)]
     assert erg[0]["name"] and erg[0]["session_id"]
+    assert all("admin" not in z for z in erg)                      # Teilnehmer: kein Zeitfenster
+    erg_adm = client.get(f"/api/kunst/{eid}", headers=km).json()["runden"][0]["ergebnis"]   # Admins (20.12.2026): Art-Link
+    assert {z["bild_id"]: z["admin"]["bis_ms"] for z in erg_adm} == {ids[ia]: 200000, ids[ic]: 200000}
 
 
 def test_team_event_nur_fuer_mitglieder(client):
