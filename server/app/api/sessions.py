@@ -5165,7 +5165,7 @@ def _accel_auswertung_gecacht(db, s, name: str, version: str, rechnen, nur_cache
 
 MANOEVER_LEER = {"items": [], "zahlen": None, "hoehe": None, "fahrten": [], "je_lauf": []}
 # Hochzaehlen, wenn sich die Erkennung in app/manoever.py aendert -> alle Cache-Eintraege ungueltig.
-MANOEVER_VERSION = "m11-vmg-doppler"   # m11: VMG-Tempo aus dem Doppler, bestes 3-s-Fenster (Session A); m10: Drehungen auf dem Foil je Lauf + max_je_lauf (ein Nutzer); m9: Einfahrt unter 10 km/h = Start, kein Manoever (Session B); m8: Drehrichtung ueber Kurs-Luecken (Session B, 26.10.2026); m4: Kennzahlen je Fahrt (`fahrten`, 20.10.2026); m5: + dauer_s/strecke_m (Rekorde); m6: GPS-Spruenge > 80 km/h raus; m7: Hoehe gedeckelt aufs Hoechsttempo der Analyse (Fall 2026-10-26-j)
+MANOEVER_VERSION = "m12-ohne-fremdkraft"   # m12: Fremdkraft-Fenster (Autofahrt …) raus, ohne Lauf keine Hoehe/VMG (Nutzermeldung 20.12.2026: 73 km/h VMG aus 50 s Autofahrt im Trim); m11: VMG-Tempo aus dem Doppler, bestes 3-s-Fenster (Session A); m10: Drehungen auf dem Foil je Lauf + max_je_lauf (ein Nutzer); m9: Einfahrt unter 10 km/h = Start, kein Manoever (Session B); m8: Drehrichtung ueber Kurs-Luecken (Session B, 26.10.2026); m4: Kennzahlen je Fahrt (`fahrten`, 20.10.2026); m5: + dauer_s/strecke_m (Rekorde); m6: GPS-Spruenge > 80 km/h raus; m7: Hoehe gedeckelt aufs Hoechsttempo der Analyse (Fall 2026-10-26-j)
 
 
 def _manoever_schluessel(s, res) -> str:
@@ -5214,6 +5214,14 @@ def _manoever_berechnen(db, s, res) -> dict:
     lo = s.trim_start_ms if s.trim_start_ms is not None else gps[0][0]
     hi = s.trim_end_ms if s.trim_end_ms is not None else gps[-1][0]
     gps = [r for r in gps if lo <= r[0] <= hi]
+    # Fremdkraft-Fenster (Autofahrt, Boot …, metrics.fremdkraft_laeufe, Session-ms) raus — ausser der Nutzer hat sie
+    # zurueckgeholt (fremdkraft_keep). Sonst rechnete die Autofahrt am Ende einer Aufnahme als Wenden/Halsen/VMG mit
+    # (Nutzermeldung 20.12.2026: 50 s Auto im Trim -> „beste VMG 73 km/h").
+    fremd = _fremdkraft_fenster(s, res)
+    if fremd:
+        gps = [r for r in gps if not any(a <= r[0] <= b for a, b in fremd)]
+    if not gps:
+        return leer
     t0 = s.started_at.timestamp() * 1000.0
     def wind_von(t_ms):
         return min(pkt, key=lambda p: abs(p[0] - (t0 + t_ms)))[1]
@@ -5235,6 +5243,9 @@ def _manoever_berechnen(db, s, res) -> dict:
     # Hoehe laufen (Stand-Buch: hoehe): VMG zum Wind aus derselben Spur und Windrichtung.
     # Obergrenze fuers Spur-Tempo: Hoechsttempo der Analyse (gefiltert) + 20 % + 3 km/h Spielraum.
     cap = (float(res.max_speed_mps) * 3.6 * 1.2 + 3.0) if res is not None and res.max_speed_mps else None
+    # Ohne erkannten Lauf gab es keine Foil-Zeit -> keine Hoehe/VMG (dann fehlte auch die Obergrenze `cap`, und GPS-
+    # Ausreisser oder Fahrten ohne eigene Kraft ergaben Fantasiewerte; Nutzermeldung 20.12.2026).
+    ohne_lauf = not _laeufe
     # Drehungen am Stueck je Lauf (ein Nutzer, 26.10.2026: „turns / Run will be more interesting" als pro Fahrt):
     # auf dem Foil heisst ohnehin „im Lauf, und der geht danach weiter" -> Manoever auf dem Foil je Lauf.
     # Reihenfolge wie segments_json, damit die Lauf-Tabelle per Index zuordnet.
@@ -5243,13 +5254,32 @@ def _manoever_berechnen(db, s, res) -> dict:
                for a_, b_ in _laeufe]
     zahlen["max_je_lauf"] = max((x["wende"] + x["halse"] for x in je_lauf), default=0)
     erg = {"items": items, "zahlen": zahlen, "je_lauf": je_lauf,
-           "hoehe": hoehe([r[0] for r in gps], lat, lon, wind_von, cap, [r[3] for r in gps])}
+           "hoehe": None if ohne_lauf else hoehe([r[0] for r in gps], lat, lon, wind_von, cap, [r[3] for r in gps])}
     erg["fahrten"] = _manoever_je_fahrt(s, res, gps, lat, lon, wind_von, items, wind_stunden=_wind(
-        s.id, s.place_lat, s.place_lon, s.started_at, s.ended_at), t0=t0, cap=cap)
+        s.id, s.place_lat, s.place_lon, s.started_at, s.ended_at), t0=t0, cap=cap, ohne_hoehe=ohne_lauf)
     return erg
 
 
-def _manoever_je_fahrt(s, res, gps, lat, lon, wind_von, items, wind_stunden, t0, cap=None) -> list[dict]:
+def _fremdkraft_fenster(s, res) -> list[tuple[float, float]]:
+    """Fremdkraft-Fenster der Analyse in Session-ms, ohne die vom Nutzer zurueckgeholten (fremdkraft_keep)."""
+    try:
+        fl = (json.loads(res.metrics_json) if res is not None and res.metrics_json else {}).get("fremdkraft_laeufe") or []
+    except (ValueError, TypeError, AttributeError):
+        return []
+    keep = _fremdkraft_keep(s)
+    out = []
+    for f in fl:
+        try:
+            a, b = float(f["t_start_ms"]), float(f["t_end_ms"])
+        except (KeyError, TypeError, ValueError):
+            continue
+        if any(ka <= b and kb >= a for ka, kb in keep):
+            continue
+        out.append((a, b))
+    return out
+
+
+def _manoever_je_fahrt(s, res, gps, lat, lon, wind_von, items, wind_stunden, t0, cap=None, ohne_hoehe=False) -> list[dict]:
     """Je Fahrt (sportzahlen, 5-Minuten-Regel): Wenden/Halsen auf dem Foil, gewonnene Hoehe, beste VMG und
     der Modellwind zur Zeit der Fahrt (Jan, 20.10.2026: „bau die stats so mit ein"). `t_start_ms` wie in
     `sport_zahlen.fahrten` (auf den Trim re-basiert) -> die Anzeige ordnet ueber diese Zeit zu."""
@@ -5271,7 +5301,7 @@ def _manoever_je_fahrt(s, res, gps, lat, lon, wind_von, items, wind_stunden, t0,
         im = [m for m in items if a <= m["t_ms"] <= b]
         idx = [k for k, r in enumerate(gps) if a <= r[0] <= b]
         h = hoehe([gps[k][0] for k in idx], [lat[k] for k in idx], [lon[k] for k in idx], wind_von, cap,
-                  [gps[k][3] for k in idx]) if len(idx) >= 30 else None
+                  [gps[k][3] for k in idx]) if len(idx) >= 30 and not ohne_hoehe else None
         # Modellwind: Mittel der Stunden, die in die Fahrt fallen; sonst die naechste Stunde zur Fahrtmitte.
         ea, eb = t0 + a, t0 + b
         drin = [k for t, k in std if ea - 1800e3 <= t <= eb + 1800e3]
