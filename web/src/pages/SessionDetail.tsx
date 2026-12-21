@@ -1573,15 +1573,26 @@ export default function SessionDetail() {
     // wo der Detektor nichts fand wie #427-Glide): die KOMPLETTE GPS-Spur speed-gefärbt
     // zeichnen, damit man die Fahrt trotzdem sieht. Große Lückenschwelle für grobe Trackpoints.
     if (segs.length === 0) {
+      // Leistung (21.12.2026, Session C: Handy 4,8 h ohne Lauf, 13 849 Punkte -> je Punktpaar eine SVG-Linie, Ziehen und
+      // Zoomen hingen auf einem M1): wie bei „Ganze Fahrt" Canvas statt SVG, gleiche Farben hintereinander als EINE Linie.
+      const leinwand = L.canvas({ padding: 0.5 });
+      let linie: L.LatLngExpression[] = [];
+      let farbe = "";
+      const zeichnen = () => {
+        if (linie.length >= 2) L.polyline(linie, { color: farbe, weight: 5, opacity: 0.95, interactive: false, renderer: leinwand }).addTo(lg);
+        linie = [];
+      };
       for (let i = 0; i < coords.length - 1; i++) {
-        if (map.distance(coords[i], coords[i + 1]) > 200) continue;
+        if (map.distance(coords[i], coords[i + 1]) > 200) { zeichnen(); continue; }
         let color: string;
         if (colorMode === "optimal") color = optimalColor((speeds[i + 1] ?? 0) * 3.6, optimalKmh ?? 0);
         else if (colorMode === "pump") { const v = phz[i + 1]; const [lo, hi] = pumpRange; color = v == null ? "#64748b" : rampColor((v - lo) / Math.max(hi - lo, 1e-6)); }
         else if (colorMode === "hr") color = hrColor(hr[i + 1], hrRange);
         else color = speedColor((speeds[i + 1] ?? 0) * 3.6, speedMin, speedMax);
-        L.polyline([coords[i], coords[i + 1]], { color, weight: 5, opacity: 0.95 }).addTo(lg);
+        if (color !== farbe || !linie.length) { zeichnen(); farbe = color; linie = [coords[i]]; }
+        linie.push(coords[i + 1]);
       }
+      zeichnen();
       if (coords.length) {
         L.circleMarker(coords[0], { radius: 5, color: "#052e16", weight: 1.5, fillColor: "#22c55e", fillOpacity: 1 }).addTo(lg);
         L.circleMarker(coords[coords.length - 1], { radius: 5, color: "#450a0a", weight: 1.5, fillColor: "#ef4444", fillOpacity: 1 }).addTo(lg);
