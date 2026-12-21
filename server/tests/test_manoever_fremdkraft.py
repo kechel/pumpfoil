@@ -1,4 +1,4 @@
-"""Hoehe laufen / Wenden ohne Fremdkraft und ohne Lauf (m12, Nutzermeldung 20.12.2026: 50 s Autofahrt im Trim ergaben
+"""Hoehe laufen / Wenden ohne Autofahrt und ohne Lauf (m12, Nutzermeldung 20.12.2026: 50 s Autofahrt im Trim ergaben
 „beste VMG 73 km/h", weil die Session keinen Lauf und damit keine Obergrenze hatte)."""
 import json
 import math
@@ -46,18 +46,20 @@ def test_ohne_lauf_keine_hoehe(monkeypatch):
     assert erg["hoehe"] is None
 
 
-def test_fremdkraft_fenster_raus(monkeypatch):
+def test_autofahrt_fenster_raus(monkeypatch):
     gps = _spur(200, 25.0)          # unter der Obergrenze aus max_speed_mps (8 m/s -> 37,6 km/h)
     _vorbereiten(monkeypatch, gps)
     seg = [{"t_start_session_ms": 0, "t_end_session_ms": 5000}]
-    erg = S._manoever_berechnen(None, _sitzung(), _ergebnis(seg, [{"t_start_ms": 0, "t_end_ms": 199_000}]))
-    assert erg["hoehe"] is None                       # nur Auto -> nichts uebrig
+    erg = S._manoever_berechnen(None, _sitzung(), _ergebnis(seg, [{"t_start_ms": 0, "t_end_ms": 199_000, "quelle": "fahrt"}]))
+    assert erg["hoehe"] is None                       # nur Autofahrt -> nichts uebrig
     # zurueckgeholt (fremdkraft_keep) -> zaehlt wieder
-    erg = S._manoever_berechnen(None, _sitzung(keep=[[0, 199_000]]), _ergebnis(seg, [{"t_start_ms": 0, "t_end_ms": 199_000}]))
+    erg = S._manoever_berechnen(None, _sitzung(keep=[[0, 199_000]]), _ergebnis(seg, [{"t_start_ms": 0, "t_end_ms": 199_000, "quelle": "fahrt"}]))
     assert erg["hoehe"] is not None and erg["hoehe"]["vmg_max_kmh"] > 0
 
 
-def test_fremdkraft_fenster_liste():
-    res = _ergebnis([], [{"t_start_ms": 10, "t_end_ms": 20}, {"t_start_ms": 30, "t_end_ms": 40}, {"kaputt": 1}])
-    assert S._fremdkraft_fenster(_sitzung(), res) == [(10.0, 20.0), (30.0, 40.0)]
-    assert S._fremdkraft_fenster(_sitzung(keep=[[35, 36]]), res) == [(10.0, 20.0)]
+def test_autofahrt_fenster_liste():
+    res = _ergebnis([], [{"t_start_ms": 10, "t_end_ms": 20, "quelle": "fahrt"}, {"t_start_ms": 30, "t_end_ms": 40, "quelle": "fahrt"},
+                         {"t_start_ms": 50, "t_end_ms": 60, "quelle": "v3"}, {"kaputt": 1}, "kaputt"])
+    # nur Autofahrt; Wind-/Puls-Eintraege (quelle != "fahrt") bleiben in der Spur
+    assert S._autofahrt_fenster(_sitzung(), res) == [(10.0, 20.0), (30.0, 40.0)]
+    assert S._autofahrt_fenster(_sitzung(keep=[[35, 36]]), res) == [(10.0, 20.0)]

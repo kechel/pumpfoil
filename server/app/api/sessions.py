@@ -5165,7 +5165,7 @@ def _accel_auswertung_gecacht(db, s, name: str, version: str, rechnen, nur_cache
 
 MANOEVER_LEER = {"items": [], "zahlen": None, "hoehe": None, "fahrten": [], "je_lauf": []}
 # Hochzaehlen, wenn sich die Erkennung in app/manoever.py aendert -> alle Cache-Eintraege ungueltig.
-MANOEVER_VERSION = "m12-ohne-fremdkraft"   # m12: Fremdkraft-Fenster (Autofahrt …) raus, ohne Lauf keine Hoehe/VMG (Nutzermeldung 20.12.2026: 73 km/h VMG aus 50 s Autofahrt im Trim); m11: VMG-Tempo aus dem Doppler, bestes 3-s-Fenster (Session A); m10: Drehungen auf dem Foil je Lauf + max_je_lauf (ein Nutzer); m9: Einfahrt unter 10 km/h = Start, kein Manoever (Session B); m8: Drehrichtung ueber Kurs-Luecken (Session B, 26.10.2026); m4: Kennzahlen je Fahrt (`fahrten`, 20.10.2026); m5: + dauer_s/strecke_m (Rekorde); m6: GPS-Spruenge > 80 km/h raus; m7: Hoehe gedeckelt aufs Hoechsttempo der Analyse (Fall 2026-10-26-j)
+MANOEVER_VERSION = "m12-ohne-fremdkraft"   # m12: Autofahrt-Fenster (metrics.fremdkraft_laeufe, quelle "fahrt") raus, ohne Lauf keine Hoehe/VMG (Nutzermeldung 20.12.2026: 73 km/h VMG aus 50 s Autofahrt im Trim); m11: VMG-Tempo aus dem Doppler, bestes 3-s-Fenster (Session A); m10: Drehungen auf dem Foil je Lauf + max_je_lauf (ein Nutzer); m9: Einfahrt unter 10 km/h = Start, kein Manoever (Session B); m8: Drehrichtung ueber Kurs-Luecken (Session B, 26.10.2026); m4: Kennzahlen je Fahrt (`fahrten`, 20.10.2026); m5: + dauer_s/strecke_m (Rekorde); m6: GPS-Spruenge > 80 km/h raus; m7: Hoehe gedeckelt aufs Hoechsttempo der Analyse (Fall 2026-10-26-j)
 
 
 def _manoever_schluessel(s, res) -> str:
@@ -5214,10 +5214,11 @@ def _manoever_berechnen(db, s, res) -> dict:
     lo = s.trim_start_ms if s.trim_start_ms is not None else gps[0][0]
     hi = s.trim_end_ms if s.trim_end_ms is not None else gps[-1][0]
     gps = [r for r in gps if lo <= r[0] <= hi]
-    # Fremdkraft-Fenster (Autofahrt, Boot …, metrics.fremdkraft_laeufe, Session-ms) raus — ausser der Nutzer hat sie
-    # zurueckgeholt (fremdkraft_keep). Sonst rechnete die Autofahrt am Ende einer Aufnahme als Wenden/Halsen/VMG mit
+    # Autofahrt-Fenster (metrics.fremdkraft_laeufe mit quelle "fahrt", Session-ms) raus — ausser der Nutzer hat sie
+    # zurueckgeholt (fremdkraft_keep). Nur die Autofahrt: Wind IST bei diesen Sportarten die treibende Kraft, die
+    # uebrigen Eintraege der Liste (Puls/Bewegung, fuer Muskelkraft-Sportarten) bleiben drin. Sonst rechnete die Autofahrt am Ende einer Aufnahme als Wenden/Halsen/VMG mit
     # (Nutzermeldung 20.12.2026: 50 s Auto im Trim -> „beste VMG 73 km/h").
-    fremd = _fremdkraft_fenster(s, res)
+    fremd = _autofahrt_fenster(s, res)
     if fremd:
         gps = [r for r in gps if not any(a <= r[0] <= b for a, b in fremd)]
     if not gps:
@@ -5260,8 +5261,9 @@ def _manoever_berechnen(db, s, res) -> dict:
     return erg
 
 
-def _fremdkraft_fenster(s, res) -> list[tuple[float, float]]:
-    """Fremdkraft-Fenster der Analyse in Session-ms, ohne die vom Nutzer zurueckgeholten (fremdkraft_keep)."""
+def _autofahrt_fenster(s, res) -> list[tuple[float, float]]:
+    """Autofahrt-Fenster der Analyse (fremdkraft_laeufe, quelle "fahrt") in Session-ms, ohne die vom Nutzer
+    zurueckgeholten (fremdkraft_keep)."""
     try:
         fl = (json.loads(res.metrics_json) if res is not None and res.metrics_json else {}).get("fremdkraft_laeufe") or []
     except (ValueError, TypeError, AttributeError):
@@ -5270,8 +5272,10 @@ def _fremdkraft_fenster(s, res) -> list[tuple[float, float]]:
     out = []
     for f in fl:
         try:
+            if f.get("quelle") != "fahrt":
+                continue
             a, b = float(f["t_start_ms"]), float(f["t_end_ms"])
-        except (KeyError, TypeError, ValueError):
+        except (KeyError, TypeError, ValueError, AttributeError):
             continue
         if any(ka <= b and kb >= a for ka, kb in keep):
             continue
