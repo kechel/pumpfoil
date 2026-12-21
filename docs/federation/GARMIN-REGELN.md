@@ -186,6 +186,16 @@ ersten Partner). Antwort 16:13: derselbe Textbaustein wie die erste Antwort (Sta
 „you may proceed" nur fuer 6.6/15.10/15.11, sonst Enterprise Access). Eine Einzelpruefung nach 5.2(o) gibt es mit Starter
 Access damit offenbar nicht. Stand unveraendert: Schalter AN.
 
+**Zwei weitere Garmin-Mails (21.12.2026), noch nicht eingeordnet:**
+- **Ticket Y20LLE-WKERK:** wieder der Standard-Textbaustein (Starter Access = Selbstbedienung, „you may proceed" fuer
+  6.6/15.10/15.11, Absender nicht als verifizierter Entwickler der Firma hinterlegt, sonst Enterprise Access). Unklar, auf
+  welche Anfrage er antwortet — eine neue Anfrage seit dem 10.12. ist nicht protokolliert. Am Stand aendert er nichts.
+- **„Application has hit the threshold and is ready to change its consumer type from BASIC to BASIC_PLUS":** steht in
+  keiner unserer Garmin-Unterlagen. Vermutung: die Stufe des Client-IDs im Developer Portal; Start Guide 2.0: Starter
+  Access bis 1.000 verbundene Nutzer, „new user connections may be limited until this review is complete". Stand 21.12.:
+  99 Eintraege in `garmin_links` (seit 05.11.). Offen: was BASIC_PLUS aendert (Rate-Limit? Pruefung durch Garmin?) und ob
+  wir etwas tun muessen — im Developer Portal nachsehen.
+
 ## E0. Gebaut (09.12.2026) — Schalter `FED_GARMIN_NUR_EIGENE=1`, auf pumpfoil.org AN seit 09.12.2026 ~08:00
 
 `server/app/garmin_teilbar.py` (Jan 09.12.: „auf die schlechtere aufnahme umschalten … beides rechnen und speichern …
