@@ -1787,12 +1787,12 @@ Nebenbei gefragt (kein Fehler): Uhr zeigt 2–3 Laeufe, Server 5+ — Uhr zaehlt
   <= Session-Ende + 14 Tage; `sessions.eingang_at` beim Zusammenfuehren/Teilen/Verknuepfen/Umzug, Admin-Ausnahme mit Notiz an
   der Session (`PUT /api/admin/sessions/{id}/perf-ausnahme`), Hinweis fuer den Besitzer (`perf_frist` in SessionOut).
 - 🔲 Federation: Partner-Sessions kennen keinen Eingang -> Frist dort nachruesten, falls je wieder Partner dazukommen.
-- 🔲 Apps: Hinweis `perf_frist` an der Session (naechste Android-/iOS-Fassung, noetig vor 01.07.2027).
+- ✅ 22.12. Apps (naechste Android-/iOS-Fassung, noch nicht eingereicht): Hinweis `perf_frist` an der eigenen Session (nur „zu_spaet“, ohne Admin-Knopf), Satz `perf.frist.regel` unter Punkte; Cache-Schema 24.
 - ✅ 22.12. `FED_EVENTS_NETZ=0` („Netz ruht"): globale Events wie vor der Federation (alle, ohne Zustimmung, Garmin Connect
   zaehlt, jeder Admin verwaltet), keine neuen Zustimmungen, keine Netz-Vermerke im Web, Partner sperren keine Namen und machen
   keine Tage vorlaeufig. Behoben: Abgleich rechnete alle 20 s dieselben fuenf Garmin-Sessions neu.
 - ~~Apps: Federation-Bereich ausgrauen~~ — entfaellt: im Web seit 1a09d136b (22.12. 11:04) nicht mehr ausgegraut, nur der Kasten „Netz ruht“.
-- 🔲 Einladung (perf.einladung.*) und Kasten „Netz ruht“ (ruht.*) oben in den Federation-Einstellungen der Apps (naechste Android-/iOS-Fassung).
+- ✅ 22.12. Apps: Einladung (perf.einladung.*) unter Performance › Punkte bis 1.7.2027 (Android: Konten + Datei-Import + Details; iOS: Konten + Details, Import nur unter Einstellungen) und Kasten „Netz ruht“ (ruht.*, Fed-Woerterbuecher neu erzeugt) ueber den Federation-Reitern. Android kompiliert, iOS nur `swiftc -parse`.
 - 🔲 Nerd Teil 10 in die uebrigen Sprachen, danach SPRACH_SEITEN + Sitemap.
 
 ### 18.11.2026 — Idee „Performance"-Reiter (ranglistenorientierte Leistung) — NUR GEPLANT

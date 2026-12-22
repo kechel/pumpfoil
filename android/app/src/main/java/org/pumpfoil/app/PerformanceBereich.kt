@@ -36,7 +36,9 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.Button
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -85,7 +87,9 @@ data class PerfZeile(val tag: String, val wert: Double, val platz: Int, val feld
 data class PerfRegel(val platz: List<Int> = emptyList(), val mitmachen: Int = 1, @SerialName("min_feld") val minFeld: Int = 5,
                      val kategorien: List<String> = emptyList(), @SerialName("max_tag") val maxTag: Int = 101,
                      // Ø je Tag gewertet ab so vielen Tagen (Server seit 05.12.2026; fehlt bei aelteren -> kein Ø)
-                     @SerialName("min_tage") val minTage: Int? = null)
+                     @SerialName("min_tage") val minTage: Int? = null,
+                     // Einreichfrist (Server perf_frist, 22.12.2026; fehlt bei aelteren -> kein Satz)
+                     @SerialName("frist_tage") val fristTage: Int? = null)
 
 /** Zeile der Saison-Rangliste (Server community._saison_rangliste, 04.12.2026). `rank` ist nur in der Ø-Liste null
  *  (noch zu wenige Tage); `kats` = Platzpunkte je Kategorie, `schnitt` = Punkte je Tag (aeltere Server ohne). */
@@ -276,6 +280,7 @@ private fun PerformanceInhalt(onOpenSession: (Int) -> Unit) {
             d == null -> Box(Modifier.fillMaxWidth().padding(24.dp)) { CircularProgressIndicator(Modifier.align(Alignment.Center)) }
             unter == "punkte" -> {
                 val sz = d.saison
+                if (System.currentTimeMillis() < EINLADUNG_BIS) SaisonEinladung(onOpenSession)
                 if (sz != null) SaisonRegelnTeil(sz)
                 else Card(Modifier.fillMaxWidth().padding(bottom = 8.dp)) {
                     Text(I18n.t("perf.rangliste.leer"), Modifier.fillMaxWidth().padding(16.dp), textAlign = TextAlign.Center)
@@ -739,12 +744,58 @@ private fun SaisonRegelnTeil(s: PerfSaison) {
             Spacer(Modifier.height(8.dp))
             Text(I18n.t("perf.saison.kategorien").replace("{kats}", s.regel.kategorien.joinToString(" · ") { I18n.t("perf.kat.$it") }),
                 style = MaterialTheme.typography.bodySmall)
+            s.regel.fristTage?.let { n ->
+                Spacer(Modifier.height(6.dp))
+                Text(I18n.t("perf.frist.regel").replace("{n}", "$n"), style = MaterialTheme.typography.bodySmall)
+            }
             Spacer(Modifier.height(6.dp))
             Text(I18n.t("perf.saison.regeln").replace("{n}", "${s.regel.minFeld}").replace("{max}", "${s.regel.maxTag}")
                 .replace("{jahr}", "${s.jahr}"), style = MaterialTheme.typography.bodySmall, color = grau)
             s.regel.minTage?.let { n ->
                 Spacer(Modifier.height(6.dp))
                 Text(I18n.t("perf.rangliste.schnittInfo").replace("{n}", "$n"), style = MaterialTheme.typography.bodySmall, color = grau)
+            }
+        }
+    }
+}
+
+/** Einladung zur Saison 2027 (Web SaisonEinladung, 22.12.2026): bis 1.7.2027 zaehlt alles ab 1.1. auch nachtraeglich, danach
+ *  Eingang innerhalb von 14 Tagen (server/app/perf_frist.py). Garmin Connect und Polar liefern nur ab der Verknuepfung -> vorher
+ *  verknuepfen oder Dateien importieren. Verschwindet am 1.7.2027 von selbst. */
+private const val EINLADUNG_BIS = 1814400000000L   // 2027-07-01T00:00:00Z
+
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+@Composable
+private fun SaisonEinladung(onOpenSession: (Int) -> Unit) {
+    val uri = androidx.compose.ui.platform.LocalUriHandler.current
+    val gelb = Color(0xFFF59E0B)
+    Card(Modifier.fillMaxWidth().padding(bottom = 8.dp).border(1.dp, PerfCyan.copy(alpha = 0.5f), RoundedCornerShape(12.dp))) {
+        Column(Modifier.padding(16.dp)) {
+            Text(I18n.t("perf.einladung.titel"), fontWeight = FontWeight.Bold)
+            Spacer(Modifier.height(6.dp))
+            Text(I18n.t("perf.einladung.text"), style = MaterialTheme.typography.bodyMedium)
+            Spacer(Modifier.height(8.dp))
+            Text(I18n.t("perf.einladung.konto"), style = MaterialTheme.typography.bodyMedium,
+                modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).background(gelb.copy(alpha = 0.10f))
+                    .border(1.dp, gelb.copy(alpha = 0.4f), RoundedCornerShape(8.dp)).padding(8.dp))
+            Spacer(Modifier.height(8.dp))
+            Text(I18n.t("perf.einladung.datei"), style = MaterialTheme.typography.bodyMedium)
+            Spacer(Modifier.height(8.dp))
+            androidx.compose.foundation.layout.FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                // Konten: Home › Uhren › Garmin Connect (wie web /konten?tab=garmin), derselbe Weg wie GarminBeides.garminZiel
+                Button(onClick = {
+                    ReiterSpeicher.von("konten", "uhr").value = "garmin"
+                    ReiterSpeicher.von("home", "uebersicht").value = "uhren"
+                }) { Text(I18n.t("linked.title")) }
+                ImportFileButton({ neueId -> if (neueId != null) onOpenSession(neueId) }, knopf = { start, busy, fortschritt ->
+                    OutlinedButton(onClick = start, enabled = !busy) {
+                        Text(if (busy) fortschritt.ifEmpty { "…" } else I18n.t("import.title"))
+                    }
+                })
+                TextButton(onClick = { runCatching { uri.openUri(teamWebUrl("/nerd-analysen-10")) } }) {
+                    Text("${I18n.t("perf.einladung.mehr")} →")
+                }
             }
         }
     }

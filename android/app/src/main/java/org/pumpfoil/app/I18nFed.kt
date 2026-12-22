@@ -47,6 +47,12 @@ internal fun fedText(key: String, lang: String): String? {
 
 private fun fedDE(): Map<String, String> = fedDEA() + fedDEB()
 private fun fedDEA(): Map<String, String> = mapOf(
+    "ruht.titel" to "Das Netz ruht zurzeit",
+    "ruht.text" to "Es ist keine Plattform eines anderen Betreibers verbunden. Diese Einstellungen haben deshalb keinen Einfluss auf Bestenlisten und Performance-Board: Auf pumpfoil.org ist jeder automatisch dabei, mit oder ohne Zustimmung. Der Grund sind die Lizenzbedingungen der Uhren-Anbieter.",
+    "ruht.dabei" to "Du hast früher zugestimmt. Unter „Zustimmung“ kannst du das weiterhin ändern oder beenden.",
+    "ruht.link" to "Mehr dazu: Ein Board, jede Uhr",
+    "ruht.linkFed" to "Mehr dazu: Die Federation",
+    "ruht.artikel" to "Dieser Teil beschreibt, wie das Netz funktioniert. Zurzeit läuft es nur zwischen unseren eigenen Servern, keine Plattform eines anderen Betreibers ist verbunden.",
     "consent.netzweit.titel" to "Weltweite Ranglisten?",
     "consent.netzweit.text" to "Pumpfoil ist ein Netz aus mehreren Servern. Du entscheidest, ob du über alle Server hinweg in Bestenlisten, im Performance-Board und bei federationsweiten Events dabei bist und mit Fahrern anderer Server interagieren kannst. Ohne Haken bleibt alles von dir auf diesem Server.",
     "consent.netzweit.haken" to "Ja, ich nehme an den weltweiten Ranglisten teil",
@@ -183,7 +189,7 @@ private fun fedDEA(): Map<String, String> = mapOf(
     "stufen.k.immer.weiter.7" to "Arbeitsschlüssel: die Routine — Liste der freigegebenen Knoten-Pakete und Fassungen der Auswertung — signiert ein Arbeitsschlüssel, den die Wurzel (2 von 3) in der Serverliste mit Zweck einsetzt; nur die Wurzel setzt, tauscht oder entzieht ihn. Beide Dokumente reisen eigenständig mit eigener, nur steigender Version. Wird ein Arbeitsschlüssel entzogen oder läuft er ab, gelten seine Dokumente sofort nicht mehr (bis ein neuer neu signiert)",
     "stufen.k.immer.weiter.8" to "„Eigener Betreiber“ (Grundlage für Stufe 5 und Uhren-Ausweichen) lässt sich nur setzen, wenn die Serverliste für beide Server denselben Betreiber nennt (sofern beide darin stehen)",
     "stufen.k.immer.weiter.9" to "Betreiber-Manifest: jeder Knoten veröffentlicht, mit seinem Schlüssel signiert, Betreiber, Datenschutz-Kontakt, Rechtsraum, Hosting-Land, angebotene Stufen, AVV-Bereitschaft und die angenommene Fassung der Netzvereinbarung (öffentlich /fed/v1/manifest, gepflegt unter Admin › Federation › Netz › Auftritt im Netz). Partner prüfen es gegen den Schlüssel des Knotens; die Serverliste verweist per Hash darauf und nennt das Land jedes Knotens",
-    "stufen.k.immer.weiter.10" to "Netzvereinbarung (Fassung nv-3, DE und EN im Admin lesbar): Zweck, Löschfristen, Sicherheit, Meldung von Pannen binnen 24 h, Austritt; die Annahme hält das Manifest mit Fassung, Text-Hash und Zeit fest, eine neue Fassung muss neu angenommen werden",
+    "stufen.k.immer.weiter.10" to "Netzvereinbarung (Fassung nv-4, DE und EN im Admin lesbar): Zweck, Löschfristen, Sicherheit, Meldung von Pannen binnen 24 h, Austritt; die Annahme hält das Manifest mit Fassung, Text-Hash und Zeit fest, eine neue Fassung muss neu angenommen werden",
     "stufen.k.immer.weiter.11" to "Knoten außerhalb von EU/EWR: im Manifest Pflicht ist die Grundlage der Übermittlung (Angemessenheitsbeschluss, Standardvertragsklauseln, verbindliche interne Vorschriften oder beschrieben) — ohne sie speichert der Knoten kein Manifest. Fahrer sehen in der Netz-Ansicht „Server in <Land>, außerhalb der EU“",
     "stufen.k.immer.weiter.12" to "Jede Anfrage zwischen Servern ist signiert (Ed25519, Uhrzeit ±5 min, an den Empfänger gebunden, schreibende nicht wiederholbar); Absagen (blockiert, aus der Liste genommen, Sperrliste, kein Partner) kommen signiert zurück, danach fragt der Absender nur noch alle 30 min",
     "stufen.k.immer.weiter.13" to "Neues meldet der Absender per signiertem Anstoß; abgeholt wird immer vom Empfänger",
@@ -237,7 +243,7 @@ private fun fedDEA(): Map<String, String> = mapOf(
     "stufen.k.1.gespeichert.3" to "Spots auf der Spot-Karte (nahe Spots zusammengeführt); Namensliste (nur Hashes) für die Namensprüfung — bei doppeltem Namen zeigt das Profil einen Hinweis",
     "stufen.k.1.gespeichert.4" to "Spot-Beschreibungen der Partner erscheinen an einem eigenen Spot in der Nähe (unter 150 m), nur zum Lesen",
     "stufen.k.1.gespeichert.5" to "Teams der Partner in der Team-Wertung federationsweiter Events (Wappen am Fahrer); Teams, die ihre Leitung im Netz zeigt, zusätzlich in der Teamliste und mit eigener Teamseite (nur lesen)",
-    "stufen.k.1.gespeichert.6" to "Löschmarken bleiben stehen, damit nichts wieder eingespielt wird",
+    "stufen.k.1.gespeichert.6" to "Löschmarken bleiben stehen, damit nichts wieder eingespielt wird; dazu ein Nachweis ohne Kennungen (nur Art, Anzahl, Log-Nummer, Zeit): je ausgegebener Löschmarke, wann welcher Partner sie quittiert hat, und je Abruf, wie viele Löschmarken welcher Art von wem hier umgesetzt wurden (Admin › Federation › Log, seit 11.12.2026)",
     "stufen.k.1.nicht.1" to "Keine Spur und keine Koordinaten, keine Daten der einzelnen Läufe, keine Rohdaten, keine Fotos, kein Puls, keine E-Mail, keine Chats",
     "stufen.k.1.nicht.2" to "Kein Vergleich (/vergleich) mit Partner-Sessions — der braucht die Läufe aus Stufe 2",
     "stufen.k.1.nicht.3" to "Keine knoten-lokalen Events — ins Netz gehen nur federationsweite mit signiertem Paket; Kopien ohne Paket nehmen Partner nicht an",
@@ -274,11 +280,11 @@ private fun fedDEA(): Map<String, String> = mapOf(
     "stufen.k.2.nicht.1" to "Keine Rohdaten (Beschleunigung, volles GPS), keine Lage des Bretts, keine Uhrzeit je Lauf, keine Fotos in Originalgröße, keine Zugangsdaten",
     "stufen.k.2.nicht.2" to "Nichts an Server, mit denen nur Stufe 1 gilt — auch nicht weitergereicht",
     "stufen.k.2.nicht.3" to "Keine Stufe 2 für einzelne Partner: das Web bietet keine Auswahl je Partner, API und REST nehmen je Partner nur Stufe 1 (Widerruf) an",
+)
+private fun fedDEB(): Map<String, String> = mapOf(
     "stufen.k.2.weiter.1" to "Stufe 2 setzt „Ja, ich nehme an den weltweiten Ranglisten teil“ voraus und schaltet es mit ein; wer das Ja widerruft, verliert Stufe 2 mit. Zurück auf Stufe 1 geht sofort, wieder einschalten frühestens eine Stunde nach dem letzten Widerruf; unter 16 gesperrt",
     "stufen.k.2.weiter.2" to "Netzweit: die Heimat signiert jede Kopie; direkte Partner reichen sie nur über ihre eigenen Stufe-2-Verbindungen weiter, Weiterreicher können nichts ändern",
     "stufen.k.2.weiter.3" to "Zustimmung zurück oder Session nicht mehr im Grundaustausch → signierte Löschmarke auf demselben Weg, die Details verschwinden überall (meist innerhalb von Minuten)",
-)
-private fun fedDEB(): Map<String, String> = mapOf(
     "stufen.k.2.weiter.4" to "Puls ist ein Feld der Netz-Privatsphäre (im Zustimmungsdialog, Vorgabe aus — nur mit ausdrücklichem Haken des Fahrers): wirksam nur, wenn Fahrer UND Heimat-Knoten ihn erlauben — dann geht er mit den Details überall hin. Ein Knoten mit Puls aus speichert keinen und reicht Belege mit Puls nicht weiter; Knoten nur hinter ihm bekommen diese Details dann nicht",
     "stufen.k.2.weiter.5" to "Federationsweite Events: mit Stufe 2 automatisch dabei ab Event-Start — nicht bei Events, von denen sich der Fahrer selbst abgemeldet hat; Event-Daten versiegelt an den Gastgeber, nach der Netz-Privatsphäre, nie Puls; hat die Plattform „ohne GPS“ gewählt, auch dort nur die Zeichnung statt der Spur. Zurück auf Stufe 1 beendet die automatischen Teilnahmen laufender Events",
     "stufen.k.2.weiter.6" to "Foiler-Seite live: mit „Stufe 2 netzweit“ und wirksamer Stufe 2 zum Partner nur die Abschnitte für alle; bestätigte Freunde sehen sie auch ohne Stufe 2, dann ganz (inkl. Gewicht). Live-Spot nur mit „Stufe 2 netzweit“ und wirksamer Stufe 2. Beides nie ohne Ranglisten-Ja, nie unter 16",
@@ -513,6 +519,12 @@ private fun fedDEB(): Map<String, String> = mapOf(
 
 private fun fedGSW(): Map<String, String> = fedGSWA() + fedGSWB()
 private fun fedGSWA(): Map<String, String> = mapOf(
+    "ruht.titel" to "S Netz isch grad i de Pause",
+    "ruht.text" to "Es isch kei Plattform vo eme andere Betriiber verbunde. Die Iistellige händ drum kein Iifluss uf Beschtelischte und Performance-Board: Uf pumpfoil.org isch jede automatisch debi, mit oder ohni Zuestimmig. De Grund sind d Lizänzbedingige vo de Uhre-Aabieter.",
+    "ruht.dabei" to "Du häsch früener zuegstimmt. Under „Zustimmung“ chasch das wiiterhin ändere oder beände.",
+    "ruht.link" to "Meh dezue: Ein Board, jede Uhr",
+    "ruht.linkFed" to "Meh dezue: D Federation",
+    "ruht.artikel" to "De Teil beschribt, wie s Netz funktioniert. Im Momänt laufts nur zwüsche eusne eigete Server, kei Plattform vo öpper anderem isch verbunde.",
     "einstellungen.pictureOfTheRide" to "Bild vo de Fahrt",
     "einstellungen.mapWithTrack" to "Charte mit Spur",
     "einstellungen.thisServerSDefault" to " — Vorgab vo dem Server",
@@ -577,11 +589,11 @@ private fun fedGSWA(): Map<String, String> = mapOf(
     "netzweit.pictureOfTheRide" to "Bild vo de Fahrt",
     "netzweit.toEndItSee" to "Beände gaht under ",
     "netzweit.settingsFederationConsent" to "Iistellige › Federation › Zuestimmig",
+)
+private fun fedGSWB(): Map<String, String> = mapOf(
     "netzweit.youDontTakePartIn" to "Du machsch nöd bi de wältwiite Ranglischte mit.",
     "netzweit.changeItUnder" to "Ändere under ",
     "netzweit.sichtbar" to "Was netzwiit vo dir z gseh isch:",
-)
-private fun fedGSWB(): Map<String, String> = mapOf(
     "netzweit.sperre" to "Du chasch ab {z} Uhr wider mitmache — e Stund nach dim letschte Uusstiig. Jedes Ii- und Uusschalte verteilt dini Sessions (bzw. ihri Löschig) neu a alli Server im Netz.",
     "netzweit.sperreSpeichern" to "Dini Änderig isch nöd gspeicheret worde.",
     "netzweit.jederzeit" to "Du chasch das jederziit under Iistellige › Federation ändere.",
@@ -653,13 +665,19 @@ private fun fedGSWB(): Map<String, String> = mapOf(
 
 private fun fedDEAT(): Map<String, String> = fedDEATA() + fedDEATB()
 private fun fedDEATA(): Map<String, String> = mapOf(
+    "ruht.titel" to "Das Netz ruht derzeit",
+    "ruht.text" to "Es ist keine Plattform eines anderen Betreibers verbunden. Diese Einstellungen haben deshalb keinen Einfluss auf Bestenlisten und Performance-Board: Auf pumpfoil.org ist jeder automatisch dabei, mit oder ohne Zustimmung. Der Grund sind die Lizenzbedingungen der Uhren-Anbieter.",
+    "ruht.dabei" to "Du hast früher zugestimmt. Unter „Zustimmung“ kannst du das weiterhin ändern oder beenden.",
+    "ruht.link" to "Mehr dazu: Ein Board, jede Uhr",
+    "ruht.linkFed" to "Mehr dazu: Die Federation",
+    "ruht.artikel" to "Der Teil da beschreibt, wie das Netz funktioniert. Derzeit läuft es nur zwischen unseren eigenen Servern, keine Plattform von wem anderen ist verbunden.",
     "einstellungen.keine" to "Derzeit kane.",
     "netzweitBeenden.folge5" to "Auf diesem Server bleibt alles, wie's is. Wieder zustimmen kannst du jederzeit hier oben (frühestens nach einer Stunde).",
+)
+private fun fedDEATB(): Map<String, String> = mapOf(
     "perfTor.whyOnlyWithConsentDaily" to "Warum nur mit Zustimmung? Die Tagesplätze und Saisonpunkte werden für das ganze Netz gemeinsam berechnet. Würden hier auch Fahrer ohne Zustimmung mitgezählt, ergäben sich auf diesem Server für alle andere Plätze und Punkte als im übrigen Netz — der Punktestand wär nimmer derselbe wie auf den anderen Servern.",
     "netzweit.spaeter" to "Jetzt ned, vielleicht später",
     "transparenz.viewLarge" to "Groß anschauen",
-)
-private fun fedDEATB(): Map<String, String> = mapOf(
     "transparenz.showExamplesAndDetails" to "Beispiele und Details anschauen",
     "transparenz.bild1.unter" to "Name, Bild, Datum und Kennzahlen; dazu Bildunterschrift, Ausrüstung (Foil, Stabilisator, Mast, Brett), Uhr bzw. verknüpfte Plattform, Pumps, Sprints und — wenn ein Hakerl gesetzt is — der Spot, dazu ein Bild der Fahrtform (ohne Karte). Keine Spur, keine Lauf-Daten.",
     "transparenz.bild2.unter" to "Zu Stufe 1 dazu: Spur auf der Karte, nach Tempo gefärbt, mit den erkannten Pumps (weiße Punkte) und den Sprint-Fenstern je Lauf — gezeigt ist der beste 100-m-Sprint, übertragen werden alle (100/200/300 m, schnellste Minute). Die Karte lässt sich auch nach Pump-Takt färben (nach Puls, wenn bei „Puls“ ein Hakerl gesetzt is). Jeder Lauf einzeln mit Zeit, Strecke, Tempo und Pumps. Nicht im Bild, kommen aber mit: Fotos der Session (verkleinert, ohne Metadaten) und Links zu deinen Videos.",
@@ -669,6 +687,12 @@ private fun fedDEATB(): Map<String, String> = mapOf(
 
 private fun fedEN(): Map<String, String> = fedENA() + fedENB()
 private fun fedENA(): Map<String, String> = mapOf(
+    "ruht.titel" to "The network is paused",
+    "ruht.text" to "No platform of another operator is connected. These settings therefore have no influence on the leaderboards or the Performance board: on pumpfoil.org everyone is in automatically, with or without consent. The reason is the licence terms of the watch providers.",
+    "ruht.dabei" to "You gave your consent earlier. You can still change or end it under “Consent”.",
+    "ruht.link" to "Read more: One board, every watch",
+    "ruht.linkFed" to "Read more: The Federation",
+    "ruht.artikel" to "This part describes how the network works. Right now it only runs between our own servers; no platform of another operator is connected.",
     "consent.netzweit.titel" to "Worldwide rankings?",
     "consent.netzweit.text" to "Pumpfoil is a network of several servers. You decide whether you take part in leaderboards, the performance board and federation-wide events across all servers and can interact with riders on other servers. Without the checkbox everything of yours stays on this server.",
     "consent.netzweit.haken" to "Yes, I take part in the worldwide rankings",
@@ -805,7 +829,7 @@ private fun fedENA(): Map<String, String> = mapOf(
     "stufen.k.immer.weiter.7" to "Working key: routine work — the list of released node packages and the versions of the analysis — is signed by a working key that the root (2 of 3) puts into the server list with a purpose; only the root sets, replaces or revokes it. Both documents travel on their own with their own version, which only goes up. If a working key is revoked or expires, its documents stop applying at once (until a new one signs them again)",
     "stufen.k.immer.weiter.8" to "“Same operator” (the basis for level 5 and watch fallback) can only be set if the server list names the same operator for both servers (if both are listed)",
     "stufen.k.immer.weiter.9" to "Operator manifest: every node publishes, signed with its key, operator, privacy contact, jurisdiction, hosting country, offered levels, readiness for a DPA and the accepted version of the network agreement (public at /fed/v1/manifest, maintained under Admin › Federation › Network › Presence). Partners check it against the node's key; the server list refers to it by hash and names every node's country",
-    "stufen.k.immer.weiter.10" to "Network agreement (version nv-3, readable in German and English in the admin): purpose, deletion deadlines, security, reporting incidents within 24 h, leaving; the manifest records the acceptance with version, text hash and time, and a new version has to be accepted again",
+    "stufen.k.immer.weiter.10" to "Network agreement (version nv-4, readable in German and English in the admin): purpose, deletion deadlines, security, reporting incidents within 24 h, leaving; the manifest records the acceptance with version, text hash and time, and a new version has to be accepted again",
     "stufen.k.immer.weiter.11" to "Nodes outside the EU/EEA: the manifest must state the basis for the transfer (adequacy decision, standard contractual clauses, binding corporate rules or described in words) — without it the node does not store a manifest. Riders see “server in <country>, outside the EU” in the network view",
     "stufen.k.immer.weiter.12" to "Every request between servers is signed (Ed25519, clock ±5 min, bound to the recipient, writing requests cannot be replayed); rejections (blocked, removed from the list, block list, not a partner) come back signed, after which the sender only asks every 30 min",
     "stufen.k.immer.weiter.13" to "The sender signals news with a signed nudge; the receiver always fetches",
@@ -859,7 +883,7 @@ private fun fedENA(): Map<String, String> = mapOf(
     "stufen.k.1.gespeichert.3" to "Spots on the spot map (nearby spots merged); name list (hashes only) for the name check — with a duplicate name the profile shows a hint",
     "stufen.k.1.gespeichert.4" to "Partners' spot descriptions appear at one's own spot nearby (under 150 m), read-only",
     "stufen.k.1.gespeichert.5" to "Partners' teams in the team scoring of federation-wide events (crest on the rider); teams their leaders show in the network also in the team list and with their own team page (read-only)",
-    "stufen.k.1.gespeichert.6" to "Deletion markers remain so nothing is re-imported",
+    "stufen.k.1.gespeichert.6" to "Deletion markers remain so nothing is re-imported; plus a record without identifiers (only type, count, log number, time): for each deletion marker sent, when which partner confirmed it, and per fetch how many deletion markers of which type from whom were applied here (Admin › Federation › Log, since 11 Dec 2026)",
     "stufen.k.1.nicht.1" to "No track and no coordinates, no data of individual runs, no raw data, no photos, no heart rate, no e-mail, no chats",
     "stufen.k.1.nicht.2" to "No comparison (/vergleich) with partner sessions — it needs the runs from level 2",
     "stufen.k.1.nicht.3" to "No node-local events — only federation-wide ones with a signed package go to the network; partners do not accept copies without a package",
@@ -896,11 +920,11 @@ private fun fedENA(): Map<String, String> = mapOf(
     "stufen.k.2.nicht.1" to "No raw data (acceleration, full GPS), no board attitude, no clock time per run, no full-size photos, no credentials",
     "stufen.k.2.nicht.2" to "Nothing to servers with only level 1 between them — not even relayed",
     "stufen.k.2.nicht.3" to "No level 2 for individual partners: the web offers no choice per partner, API and REST accept only level 1 (withdrawal) per partner",
+)
+private fun fedENB(): Map<String, String> = mapOf(
     "stufen.k.2.weiter.1" to "Level 2 requires “Yes, I take part in the worldwide rankings” and switches it on; withdrawing the yes also ends level 2. Back to level 1 works immediately, switching on again one hour after the last withdrawal at the earliest; blocked under 16",
     "stufen.k.2.weiter.2" to "Network-wide: the home signs every copy; direct partners pass it on only over their own level-2 links, relays cannot change anything",
     "stufen.k.2.weiter.3" to "Consent withdrawn or session no longer in the basic exchange → signed deletion marker along the same paths, the details disappear everywhere (usually within minutes)",
-)
-private fun fedENB(): Map<String, String> = mapOf(
     "stufen.k.2.weiter.4" to "Heart rate is a network-privacy field (in the consent dialog, default off — only with the rider ticking it explicitly): effective only if rider AND home node allow it — then it goes wherever the details go. A node with heart rate off stores none and does not pass on receipts with heart rate; nodes only behind it then do not get these details",
     "stufen.k.2.weiter.5" to "Federation-wide events: with level 2 automatically in from the event start — not for events the rider left themselves; event data sealed to the host, following network privacy, never heart rate; if the platform chose “without GPS”, there too only the drawing instead of the track. Back to level 1 ends the automatic participation in running events",
     "stufen.k.2.weiter.6" to "Foiler page live: with “level 2 network-wide” and effective level 2 to the partner only the sections visible to everyone; confirmed friends see it without level 2 too, then in full (incl. weight). Live spot only with “level 2 network-wide” and effective level 2. Both never without the rankings yes, never under 16",
@@ -1135,6 +1159,12 @@ private fun fedENB(): Map<String, String> = mapOf(
 
 private fun fedFR(): Map<String, String> = fedFRA() + fedFRB()
 private fun fedFRA(): Map<String, String> = mapOf(
+    "ruht.titel" to "Le réseau est en pause",
+    "ruht.text" to "Aucune plateforme d'un autre exploitant n'est connectée. Ces réglages n'ont donc aucune influence sur les classements ni sur le Performance board : sur pumpfoil.org, tout le monde participe automatiquement, avec ou sans consentement. La raison : les conditions de licence des fournisseurs de montres.",
+    "ruht.dabei" to "Tu as donné ton consentement auparavant. Tu peux toujours le modifier ou y mettre fin sous l'onglet du consentement.",
+    "ruht.link" to "En savoir plus : One board, every watch (en anglais)",
+    "ruht.linkFed" to "En savoir plus : la fédération",
+    "ruht.artikel" to "Cette partie décrit le fonctionnement du réseau. Pour l'instant, il ne tourne qu'entre nos propres serveurs ; aucune plateforme d'un autre exploitant n'est connectée.",
     "consent.netzweit.titel" to "Classements mondiaux ?",
     "consent.netzweit.text" to "Pumpfoil est un réseau de plusieurs serveurs. Tu décides si tu figures, sur l'ensemble des serveurs, dans les classements, dans le Performance Board et aux événements à l'échelle de la Federation, et si tu peux interagir avec les riders d'autres serveurs. Sans la coche, tout ce qui te concerne reste sur ce serveur.",
     "consent.netzweit.haken" to "Oui, je participe aux classements mondiaux",
@@ -1271,7 +1301,7 @@ private fun fedFRA(): Map<String, String> = mapOf(
     "stufen.k.immer.weiter.7" to "Clé de travail : la routine — liste des paquets de nœud publiés et versions de l'analyse — est signée par une clé de travail que la racine (2 sur 3) inscrit dans la liste des serveurs avec un objet ; seule la racine la pose, la remplace ou la retire. Les deux documents circulent séparément avec leur propre version, qui ne fait qu'augmenter. Si une clé de travail est retirée ou expire, ses documents cessent aussitôt de s'appliquer (jusqu'à ce qu'une nouvelle les signe à nouveau)",
     "stufen.k.immer.weiter.8" to "« Même exploitant » (base du niveau 5 et du repli de la montre) ne peut être défini que si la liste des serveurs indique le même exploitant pour les deux serveurs (si les deux y figurent)",
     "stufen.k.immer.weiter.9" to "Manifeste de l'exploitant : chaque nœud publie, signé avec sa clé, exploitant, contact protection des données, juridiction, pays d'hébergement, niveaux proposés, disponibilité pour un contrat de sous-traitance et la version acceptée de l'accord réseau (public sur /fed/v1/manifest, géré sous Admin › Federation › Réseau › Présence dans le réseau). Les partenaires le vérifient avec la clé du nœud ; la liste des serveurs y renvoie par hash et indique le pays de chaque nœud",
-    "stufen.k.immer.weiter.10" to "Accord réseau (version nv-3, lisible en allemand et en anglais dans l'admin) : objet, délais de suppression, sécurité, signalement des incidents sous 24 h, sortie ; le manifeste enregistre l'acceptation avec version, hash du texte et heure, une nouvelle version doit être acceptée à nouveau",
+    "stufen.k.immer.weiter.10" to "Accord réseau (version nv-4, lisible en allemand et en anglais dans l'admin) : objet, délais de suppression, sécurité, signalement des incidents sous 24 h, sortie ; le manifeste enregistre l'acceptation avec version, hash du texte et heure, une nouvelle version doit être acceptée à nouveau",
     "stufen.k.immer.weiter.11" to "Nœuds hors UE/EEE : le manifeste doit indiquer la base du transfert (décision d'adéquation, clauses contractuelles types, règles d'entreprise contraignantes ou description) — sans elle, le nœud n'enregistre pas de manifeste. Les riders voient dans la vue du réseau « Serveur en <pays>, hors de l'UE »",
     "stufen.k.immer.weiter.12" to "Chaque requête entre serveurs est signée (Ed25519, heure ±5 min, liée au destinataire, les requêtes d'écriture ne peuvent pas être rejouées) ; les refus (bloqué, retiré de la liste, liste de blocage, pas partenaire) reviennent signés, après quoi l'expéditeur ne demande plus que toutes les 30 min",
     "stufen.k.immer.weiter.13" to "L'expéditeur annonce les nouveautés par une impulsion signée ; c'est toujours le destinataire qui va les chercher",
@@ -1362,11 +1392,11 @@ private fun fedFRA(): Map<String, String> = mapOf(
     "stufen.k.2.nicht.1" to "Pas de données brutes (accélération, GPS complet), pas d'assiette de la planche, pas d'heure par run, pas de photos en taille originale, pas d'identifiants d'accès",
     "stufen.k.2.nicht.2" to "Rien vers les serveurs avec lesquels seul le niveau 1 s'applique — pas même par transmission",
     "stufen.k.2.nicht.3" to "Pas de niveau 2 pour des partenaires individuels : le web ne propose pas de choix par partenaire, l'API et REST n'acceptent par partenaire que le niveau 1 (retrait)",
+)
+private fun fedFRB(): Map<String, String> = mapOf(
     "stufen.k.2.weiter.1" to "Le niveau 2 suppose « Oui, je participe aux classements mondiaux » et l'active en même temps ; qui retire son oui perd aussi le niveau 2. Revenir au niveau 1 est immédiat, réactiver au plus tôt une heure après le dernier retrait ; bloqué avant 16 ans",
     "stufen.k.2.weiter.2" to "À l'échelle du réseau : le serveur d'origine signe chaque copie ; les partenaires directs ne la transmettent que via leurs propres connexions de niveau 2, les intermédiaires ne peuvent rien modifier",
     "stufen.k.2.weiter.3" to "Consentement retiré ou session qui n'est plus dans l'échange de base → marqueur de suppression signé par le même chemin, les détails disparaissent partout (généralement en quelques minutes)",
-)
-private fun fedFRB(): Map<String, String> = mapOf(
     "stufen.k.2.weiter.4" to "La fréquence cardiaque est un champ de la confidentialité réseau (dans la fenêtre de consentement, désactivée par défaut — uniquement si le rider coche expressément) : effective seulement si le rider ET le nœud d'origine l'autorisent — elle va alors partout où vont les détails. Un nœud avec fréquence cardiaque désactivée n'en stocke pas et ne transmet pas les justificatifs contenant la fréquence cardiaque ; les nœuds situés uniquement derrière lui ne reçoivent alors pas ces détails",
     "stufen.k.2.weiter.5" to "Événements à l'échelle de la Federation : avec le niveau 2, inscrit automatiquement dès le début de l'événement — pas pour les événements dont le rider s'est lui-même désinscrit ; données d'événement scellées vers l'hôte, selon la confidentialité réseau, jamais la fréquence cardiaque ; si la plateforme a choisi « sans GPS », là aussi seulement le dessin au lieu de la trace. Revenir au niveau 1 met fin aux participations automatiques aux événements en cours",
     "stufen.k.2.weiter.6" to "Page foiler en direct : avec « niveau 2 dans tout le réseau » et un niveau 2 effectif vers le partenaire, seulement les sections visibles par tous ; les amis confirmés la voient aussi sans niveau 2, alors en entier (poids compris). Spot en direct uniquement avec « niveau 2 dans tout le réseau » et un niveau 2 effectif. Les deux jamais sans le oui aux classements, jamais avant 16 ans",
@@ -1601,6 +1631,12 @@ private fun fedFRB(): Map<String, String> = mapOf(
 
 private fun fedIT(): Map<String, String> = fedITA() + fedITB()
 private fun fedITA(): Map<String, String> = mapOf(
+    "ruht.titel" to "La rete è in pausa",
+    "ruht.text" to "Non è collegata nessuna piattaforma di un altro gestore. Queste impostazioni non influiscono quindi sulle classifiche né sul Performance board: su pumpfoil.org partecipano tutti automaticamente, con o senza consenso. Il motivo sono le condizioni di licenza dei fornitori di orologi.",
+    "ruht.dabei" to "In passato hai dato il consenso. Puoi ancora modificarlo o revocarlo nella scheda del consenso.",
+    "ruht.link" to "Per saperne di più: One board, every watch (in inglese)",
+    "ruht.linkFed" to "Per saperne di più: la federazione",
+    "ruht.artikel" to "Questa parte descrive come funziona la rete. Al momento gira solo tra i nostri server; nessuna piattaforma di un altro gestore è collegata.",
     "consent.netzweit.titel" to "Classifiche mondiali?",
     "consent.netzweit.text" to "Pumpfoil è una rete di più server. Decidi tu se partecipare, su tutti i server, alle classifiche, al Performance Board e agli eventi di tutta la Federation e se poter interagire con rider di altri server. Senza spunta tutto ciò che ti riguarda resta su questo server.",
     "consent.netzweit.haken" to "Sì, partecipo alle classifiche mondiali",
@@ -1737,7 +1773,7 @@ private fun fedITA(): Map<String, String> = mapOf(
     "stufen.k.immer.weiter.7" to "Chiave operativa: la routine — elenco dei pacchetti di nodo approvati e versioni dell'analisi — è firmata da una chiave operativa che la radice (2 su 3) inserisce nell'elenco dei server con il suo scopo; solo la radice la inserisce, la sostituisce o la revoca. Entrambi i documenti viaggiano autonomamente con una propria versione, solo crescente. Se una chiave operativa viene revocata o scade, i suoi documenti smettono subito di valere (finché una nuova non li firma di nuovo)",
     "stufen.k.immer.weiter.8" to "«Stesso gestore» (base per il livello 5 e per il ripiego degli orologi) si può impostare solo se l'elenco dei server indica lo stesso gestore per entrambi i server (se entrambi vi figurano)",
     "stufen.k.immer.weiter.9" to "Manifesto del gestore: ogni nodo pubblica, firmati con la sua chiave, gestore, contatto per la privacy, giurisdizione, paese di hosting, livelli offerti, disponibilità all'AVV e la versione accettata dell'accordo di rete (pubblico /fed/v1/manifest, gestito in Admin › Federation › Rete › Presenza in rete). I partner lo verificano con la chiave del nodo; l'elenco dei server vi rimanda tramite hash e indica il paese di ogni nodo",
-    "stufen.k.immer.weiter.10" to "Accordo di rete (versione nv-3, leggibile in DE e EN nell'admin): scopo, termini di cancellazione, sicurezza, notifica di incidenti entro 24 h, uscita; il manifesto registra l'accettazione con versione, hash del testo e ora, una nuova versione va accettata di nuovo",
+    "stufen.k.immer.weiter.10" to "Accordo di rete (versione nv-4, leggibile in DE e EN nell'admin): scopo, termini di cancellazione, sicurezza, notifica di incidenti entro 24 h, uscita; il manifesto registra l'accettazione con versione, hash del testo e ora, una nuova versione va accettata di nuovo",
     "stufen.k.immer.weiter.11" to "Nodi fuori da UE/SEE: nel manifesto è obbligatoria la base del trasferimento (decisione di adeguatezza, clausole contrattuali tipo, norme vincolanti d'impresa o descritta) — senza di essa il nodo non salva alcun manifesto. I rider vedono nella vista di rete «Server in <paese>, fuori dall'UE»",
     "stufen.k.immer.weiter.12" to "Ogni richiesta tra server è firmata (Ed25519, ora ±5 min, legata al destinatario, quelle in scrittura non ripetibili); i rifiuti (bloccato, tolto dall'elenco, lista di blocco, nessun partner) tornano firmati, dopodiché il mittente chiede solo ogni 30 min",
     "stufen.k.immer.weiter.13" to "Le novità il mittente le annuncia con un impulso firmato; a ritirarle è sempre il destinatario",
@@ -1828,11 +1864,11 @@ private fun fedITA(): Map<String, String> = mapOf(
     "stufen.k.2.nicht.1" to "Nessun dato grezzo (accelerazione, GPS completo), nessun assetto della tavola, nessun orario per run, nessuna foto a grandezza originale, nessuna credenziale di accesso",
     "stufen.k.2.nicht.2" to "Nulla ai server con cui vale solo il livello 1 — nemmeno tramite inoltro",
     "stufen.k.2.nicht.3" to "Nessun livello 2 per singoli partner: il web non offre una scelta per partner, API e REST accettano per partner solo il livello 1 (revoca)",
+)
+private fun fedITB(): Map<String, String> = mapOf(
     "stufen.k.2.weiter.1" to "Il livello 2 presuppone «Sì, partecipo alle classifiche mondiali» e lo attiva insieme; chi revoca il sì perde anche il livello 2. Tornare al livello 1 è immediato, riattivare al più presto un'ora dopo l'ultima revoca; bloccato sotto i 16 anni",
     "stufen.k.2.weiter.2" to "In tutta la rete: il server di casa firma ogni copia; i partner diretti la inoltrano solo tramite le loro connessioni di livello 2, chi inoltra non può modificare nulla",
     "stufen.k.2.weiter.3" to "Consenso revocato o sessione non più nello scambio di base → marcatore di cancellazione firmato sulla stessa strada, i dettagli spariscono ovunque (di solito entro pochi minuti)",
-)
-private fun fedITB(): Map<String, String> = mapOf(
     "stufen.k.2.weiter.4" to "Il battito è un campo della privacy di rete (nella finestra di consenso, predefinito disattivato — solo con spunta esplicita del rider): vale solo se rider E nodo di casa lo consentono — allora va ovunque con i dettagli. Un nodo con battito disattivato non ne salva e non inoltra attestazioni con battito; i nodi che stanno solo dietro di lui allora non ricevono questi dettagli",
     "stufen.k.2.weiter.5" to "Eventi di tutta la Federation: con il livello 2 si partecipa automaticamente dall'inizio dell'evento — non agli eventi da cui il rider si è disiscritto da sé; dati dell'evento sigillati all'host, secondo la privacy di rete, mai il battito; se la piattaforma ha scelto «senza GPS», anche lì solo il disegno al posto della traccia. Tornare al livello 1 termina le partecipazioni automatiche agli eventi in corso",
     "stufen.k.2.weiter.6" to "Pagina foiler live: con «livello 2 in tutta la rete» e livello 2 effettivo verso il partner solo le sezioni per tutti; gli amici confermati la vedono anche senza livello 2, allora per intero (peso incluso). Spot live solo con «livello 2 in tutta la rete» e livello 2 effettivo. Entrambi mai senza il sì alle classifiche, mai sotto i 16 anni",
@@ -2067,6 +2103,12 @@ private fun fedITB(): Map<String, String> = mapOf(
 
 private fun fedES(): Map<String, String> = fedESA() + fedESB()
 private fun fedESA(): Map<String, String> = mapOf(
+    "ruht.titel" to "La red está en pausa",
+    "ruht.text" to "No hay conectada ninguna plataforma de otro operador. Por eso estos ajustes no influyen en las clasificaciones ni en el Performance board: en pumpfoil.org todos participan automáticamente, con o sin consentimiento. El motivo son las condiciones de licencia de los proveedores de relojes.",
+    "ruht.dabei" to "Diste tu consentimiento anteriormente. Puedes seguir cambiándolo o retirándolo en la pestaña de consentimiento.",
+    "ruht.link" to "Más información: One board, every watch (en inglés)",
+    "ruht.linkFed" to "Más información: la federación",
+    "ruht.artikel" to "Esta parte describe cómo funciona la red. Por ahora solo funciona entre nuestros propios servidores; no hay conectada ninguna plataforma de otro operador.",
     "consent.netzweit.titel" to "¿Clasificaciones mundiales?",
     "consent.netzweit.text" to "Pumpfoil es una red de varios servidores. Tú decides si apareces en las clasificaciones de todos los servidores, en el Performance Board y en los eventos de toda la Federation, y si puedes interactuar con riders de otros servidores. Sin la marca, todo lo tuyo se queda en este servidor.",
     "consent.netzweit.haken" to "Sí, participo en las clasificaciones mundiales",
@@ -2203,7 +2245,7 @@ private fun fedESA(): Map<String, String> = mapOf(
     "stufen.k.immer.weiter.7" to "Clave de trabajo: la rutina — lista de paquetes de nodo aprobados y versiones del análisis — la firma una clave de trabajo que la raíz (2 de 3) establece en la lista de servidores con su finalidad; solo la raíz la establece, cambia o retira. Ambos documentos viajan por separado, cada uno con su propia versión, que solo sube. Si una clave de trabajo se retira o caduca, sus documentos dejan de valer al instante (hasta que una nueva los vuelva a firmar)",
     "stufen.k.immer.weiter.8" to "«Mismo operador» (base para el nivel 5 y el desvío de relojes) solo se puede fijar si la lista de servidores indica el mismo operador para ambos servidores (siempre que ambos figuren en ella)",
     "stufen.k.immer.weiter.9" to "Manifiesto del operador: cada nodo publica, firmado con su clave, operador, contacto de protección de datos, jurisdicción, país de alojamiento, niveles ofrecidos, disposición a AVV y la versión aceptada del acuerdo de red (público en /fed/v1/manifest, mantenido en Admin › Federation › Network › Presence). Los socios lo comprueban con la clave del nodo; la lista de servidores remite a él por hash e indica el país de cada nodo",
-    "stufen.k.immer.weiter.10" to "Acuerdo de red (versión nv-3, legible en DE y EN en el admin): finalidad, plazos de borrado, seguridad, notificación de incidentes en 24 h, salida; el manifiesto registra la aceptación con versión, hash del texto y hora, y una nueva versión debe aceptarse de nuevo",
+    "stufen.k.immer.weiter.10" to "Acuerdo de red (versión nv-4, legible en DE y EN en el admin): finalidad, plazos de borrado, seguridad, notificación de incidentes en 24 h, salida; el manifiesto registra la aceptación con versión, hash del texto y hora, y una nueva versión debe aceptarse de nuevo",
     "stufen.k.immer.weiter.11" to "Nodos fuera de la UE/EEE: en el manifiesto es obligatoria la base de la transferencia (decisión de adecuación, cláusulas contractuales tipo, normas corporativas vinculantes o descrita) — sin ella el nodo no guarda ningún manifiesto. Los riders ven en la vista de red «Servidor en <país>, fuera de la UE»",
     "stufen.k.immer.weiter.12" to "Cada petición entre servidores va firmada (Ed25519, hora ±5 min, vinculada al destinatario, las de escritura no repetibles); los rechazos (bloqueado, retirado de la lista, lista de bloqueo, no es socio) vuelven firmados, y después el remitente solo pregunta cada 30 min",
     "stufen.k.immer.weiter.13" to "Lo nuevo lo anuncia el remitente con un aviso firmado; siempre lo recoge el destinatario",
@@ -2294,11 +2336,11 @@ private fun fedESA(): Map<String, String> = mapOf(
     "stufen.k.2.nicht.1" to "Sin datos en bruto (aceleración, GPS completo), sin posición de la tabla, sin hora por run, sin fotos en tamaño original, sin datos de acceso",
     "stufen.k.2.nicht.2" to "Nada a servidores con los que solo vale el nivel 1 — tampoco reenviado",
     "stufen.k.2.nicht.3" to "Sin nivel 2 para socios concretos: la web no ofrece elección por socio, API y REST solo aceptan el nivel 1 (revocación) por socio",
+)
+private fun fedESB(): Map<String, String> = mapOf(
     "stufen.k.2.weiter.1" to "El nivel 2 requiere «Sí, participo en las clasificaciones mundiales» y lo activa a la vez; quien revoca el sí pierde también el nivel 2. Volver al nivel 1 es inmediato, volver a activarlo como pronto una hora después de la última revocación; bloqueado con menos de 16 años",
     "stufen.k.2.weiter.2" to "En toda la red: el servidor de origen firma cada copia; los socios directos solo la reenvían por sus propias conexiones de nivel 2, y los servidores intermedios no pueden cambiar nada",
     "stufen.k.2.weiter.3" to "Consentimiento retirado o sesión ya no incluida en el intercambio básico → marca de borrado firmada por la misma vía, los detalles desaparecen en todas partes (normalmente en minutos)",
-)
-private fun fedESB(): Map<String, String> = mapOf(
     "stufen.k.2.weiter.4" to "El pulso es un campo de la privacidad en la red (en el diálogo de consentimiento, desactivado por defecto — solo con marca expresa del rider): solo tiene efecto si el rider Y el nodo de origen lo permiten — entonces va con los detalles a todas partes. Un nodo con el pulso desactivado no guarda ninguno y no reenvía comprobantes con pulso; los nodos que solo están detrás de él no reciben entonces esos detalles",
     "stufen.k.2.weiter.5" to "Eventos de toda la Federation: con el nivel 2, participación automática desde el inicio del evento — no en eventos de los que el rider se haya dado de baja él mismo; datos del evento sellados al anfitrión, según la privacidad en la red, nunca el pulso; si la plataforma eligió «sin GPS», también allí solo el dibujo en lugar de la traza. Volver al nivel 1 termina las participaciones automáticas en eventos en curso",
     "stufen.k.2.weiter.6" to "Página de foiler en directo: con «nivel 2 en toda la red» y nivel 2 efectivo con el socio, solo las secciones para todos; los amigos confirmados la ven también sin nivel 2, y entonces completa (incl. peso). Spot en directo solo con «nivel 2 en toda la red» y nivel 2 efectivo. Ambas cosas nunca sin el sí a las clasificaciones, nunca con menos de 16 años",
@@ -2533,6 +2575,12 @@ private fun fedESB(): Map<String, String> = mapOf(
 
 private fun fedFI(): Map<String, String> = fedFIA() + fedFIB()
 private fun fedFIA(): Map<String, String> = mapOf(
+    "ruht.titel" to "Verkko on tauolla",
+    "ruht.text" to "Yhtään toisen ylläpitäjän alustaa ei ole yhdistetty. Siksi nämä asetukset eivät vaikuta tulostauluihin eivätkä Performance boardiin: pumpfoil.orgissa kaikki ovat mukana automaattisesti, suostumuksella tai ilman. Syynä ovat kellovalmistajien lisenssiehdot.",
+    "ruht.dabei" to "Annoit aiemmin suostumuksesi. Voit yhä muuttaa sitä tai perua sen suostumusvälilehdellä.",
+    "ruht.link" to "Lue lisää: One board, every watch (englanniksi)",
+    "ruht.linkFed" to "Lue lisää: Federaatio",
+    "ruht.artikel" to "Tämä osa kuvaa, miten verkko toimii. Tällä hetkellä se toimii vain omien palvelimiemme välillä; yhtään toisen ylläpitäjän alustaa ei ole yhdistetty.",
     "consent.netzweit.titel" to "Maailmanlaajuiset rankingit?",
     "consent.netzweit.text" to "Pumpfoil on usean palvelimen verkko. Sinä päätät, oletko mukana tulostaulukoissa, Suoritus-taulussa ja Federation-laajuisissa tapahtumissa kaikilla palvelimilla ja voitko olla vuorovaikutuksessa muiden palvelimien ajajien kanssa. Ilman rastia kaikki sinun tietosi pysyvät tällä palvelimella.",
     "consent.netzweit.haken" to "Kyllä, osallistun maailmanlaajuisiin rankingeihin",
@@ -2669,7 +2717,7 @@ private fun fedFIA(): Map<String, String> = mapOf(
     "stufen.k.immer.weiter.7" to "Työavain: rutiinityöt — julkaistujen solmupakettien luettelon ja analyysin versiot — allekirjoittaa työavain, jonka juuri (2/3) lisää palvelinluetteloon käyttötarkoituksen kera; vain juuri asettaa, vaihtaa tai mitätöi sen. Molemmat asiakirjat kulkevat erikseen omalla versiollaan, joka vain kasvaa. Jos työavain mitätöidään tai vanhenee, sen asiakirjat lakkaavat heti olemasta voimassa (kunnes uusi allekirjoittaa ne uudelleen)",
     "stufen.k.immer.weiter.8" to "”Sama ylläpitäjä” (tason 5 ja kellon varareitin perusta) voidaan asettaa vain, jos palvelinluettelo nimeää molemmille palvelimille saman ylläpitäjän (jos molemmat ovat luettelossa)",
     "stufen.k.immer.weiter.9" to "Ylläpitäjän manifesti: jokainen solmu julkaisee avaimellaan allekirjoitettuna ylläpitäjän, tietosuojayhteyshenkilön, oikeudenkäyttöalueen, palvelinmaan, tarjotut tasot, valmiuden DPA:han ja hyväksytyn verkkosopimuksen version (julkinen osoitteessa /fed/v1/manifest, ylläpidetään kohdassa Admin › Federation › Network › Presence). Kumppanit tarkistavat sen solmun avainta vastaan; palvelinluettelo viittaa siihen tiivisteellä ja nimeää jokaisen solmun maan",
-    "stufen.k.immer.weiter.10" to "Verkkosopimus (versio nv-3, luettavissa adminissa saksaksi ja englanniksi): tarkoitus, poistoajat, tietoturva, häiriöiden ilmoittaminen 24 tunnin kuluessa, eroaminen; manifesti kirjaa hyväksynnän version, tekstin tiivisteen ja ajan kera, ja uusi versio on hyväksyttävä uudelleen",
+    "stufen.k.immer.weiter.10" to "Verkkosopimus (versio nv-4, luettavissa adminissa saksaksi ja englanniksi): tarkoitus, poistoajat, tietoturva, häiriöiden ilmoittaminen 24 tunnin kuluessa, eroaminen; manifesti kirjaa hyväksynnän version, tekstin tiivisteen ja ajan kera, ja uusi versio on hyväksyttävä uudelleen",
     "stufen.k.immer.weiter.11" to "Solmut EU:n/ETA:n ulkopuolella: manifestissa on ilmoitettava siirron peruste (riittävyyspäätös, vakiosopimuslausekkeet, yritystä koskevat sitovat säännöt tai sanallisesti kuvattuna) — ilman sitä solmu ei tallenna manifestia. Ajajat näkevät verkkonäkymässä ”palvelin maassa <maa>, EU:n ulkopuolella”",
     "stufen.k.immer.weiter.12" to "Jokainen palvelinten välinen pyyntö allekirjoitetaan (Ed25519, kello ±5 min, sidottu vastaanottajaan, kirjoittavia pyyntöjä ei voi toistaa); hylkäykset (estetty, poistettu luettelosta, estolista, ei kumppani) palaavat allekirjoitettuina, minkä jälkeen lähettäjä kysyy vain 30 min välein",
     "stufen.k.immer.weiter.13" to "Lähettäjä ilmoittaa uutuuksista allekirjoitetulla tönäisyllä; vastaanottaja hakee aina itse",
@@ -2760,11 +2808,11 @@ private fun fedFIA(): Map<String, String> = mapOf(
     "stufen.k.2.nicht.1" to "Ei raakadataa (kiihtyvyys, täysi GPS), ei laudan asentoa, ei kellonaikaa vedoittain, ei täysikokoisia valokuvia, ei tunnistetietoja",
     "stufen.k.2.nicht.2" to "Ei mitään palvelimille, joiden välillä on vain taso 1 — ei edes välitettynä",
     "stufen.k.2.nicht.3" to "Ei tasoa 2 yksittäisille kumppaneille: web ei tarjoa kumppanikohtaista valintaa, API ja REST hyväksyvät kumppanikohtaisesti vain tason 1 (peruutus)",
+)
+private fun fedFIB(): Map<String, String> = mapOf(
     "stufen.k.2.weiter.1" to "Taso 2 edellyttää valintaa ”Kyllä, osallistun maailmanlaajuisiin rankingeihin” ja kytkee sen päälle; kyllä-vastauksen peruminen päättää myös tason 2. Paluu tasolle 1 toimii heti, uudelleen päälle kytkeminen aikaisintaan tunnin kuluttua viimeisestä peruutuksesta; estetty alle 16-vuotiailta",
     "stufen.k.2.weiter.2" to "Verkonlaajuisesti: kotipalvelin allekirjoittaa jokaisen kopion; suorat kumppanit välittävät sen vain omia tason 2 yhteyksiään pitkin, relayt eivät voi muuttaa mitään",
     "stufen.k.2.weiter.3" to "Suostumus peruttu tai sessio ei enää perustiedonvaihdossa → allekirjoitettu poistomerkintä samoja reittejä pitkin, yksityiskohdat katoavat kaikkialta (yleensä minuuteissa)",
-)
-private fun fedFIB(): Map<String, String> = mapOf(
     "stufen.k.2.weiter.4" to "Syke on verkkoyksityisyyden kenttä (suostumusikkunassa, oletuksena pois — vain ajajan nimenomaisella rastilla): voimassa vain, jos ajaja JA kotisolmu sallivat sen — silloin se menee kaikkialle, minne yksityiskohdat menevät. Solmu, jolla syke on pois, ei tallenna sitä eikä välitä sykkeellisiä kuittauksia; vain sen takana olevat solmut eivät silloin saa näitä yksityiskohtia",
     "stufen.k.2.weiter.5" to "Federation-laajuiset tapahtumat: tasolla 2 automaattisesti mukana tapahtuman alusta — ei tapahtumissa, joista ajaja on itse poistunut; tapahtumatiedot sinetöityinä isännälle, verkkoyksityisyyden mukaisesti, ei koskaan sykettä; jos palvelu valitsi ”ilman GPS:ää”, sielläkin vain piirros reitin sijasta. Paluu tasolle 1 päättää automaattisen osallistumisen käynnissä oleviin tapahtumiin",
     "stufen.k.2.weiter.6" to "Foilaajasivu reaaliaikaisesti: valinnalla ”taso 2 verkonlaajuisesti” ja voimassa olevalla tasolla 2 kumppaniin vain kaikille näkyvät osiot; vahvistetut ystävät näkevät sen ilman tasoa 2kin, silloin kokonaan (painon kera). Live-spotti vain valinnalla ”taso 2 verkonlaajuisesti” ja voimassa olevalla tasolla 2. Kumpikaan ei koskaan ilman rankingien kyllä-vastausta, ei koskaan alle 16-vuotiaille",
@@ -2999,6 +3047,12 @@ private fun fedFIB(): Map<String, String> = mapOf(
 
 private fun fedNL(): Map<String, String> = fedNLA() + fedNLB()
 private fun fedNLA(): Map<String, String> = mapOf(
+    "ruht.titel" to "Het netwerk is gepauzeerd",
+    "ruht.text" to "Er is geen platform van een andere beheerder verbonden. Deze instellingen hebben daarom geen invloed op de ranglijsten of het Performance board: op pumpfoil.org doet iedereen automatisch mee, met of zonder toestemming. De reden zijn de licentievoorwaarden van de horlogeaanbieders.",
+    "ruht.dabei" to "Je hebt eerder toestemming gegeven. Je kunt die nog steeds wijzigen of beëindigen op het tabblad voor toestemming.",
+    "ruht.link" to "Meer lezen: One board, every watch (Engels)",
+    "ruht.linkFed" to "Meer hierover: de federatie",
+    "ruht.artikel" to "Dit deel beschrijft hoe het netwerk werkt. Op dit moment draait het alleen tussen onze eigen servers; er is geen platform van een andere beheerder verbonden.",
     "consent.netzweit.titel" to "Wereldwijde ranglijsten?",
     "consent.netzweit.text" to "Pumpfoil is een netwerk van meerdere servers. Jij beslist of je op alle servers meedoet aan ranglijsten, het performance-board en federation-brede events en contact kunt hebben met rijders op andere servers. Zonder het vinkje blijft alles van jou op deze server.",
     "consent.netzweit.haken" to "Ja, ik doe mee aan de wereldwijde ranglijsten",
@@ -3135,7 +3189,7 @@ private fun fedNLA(): Map<String, String> = mapOf(
     "stufen.k.immer.weiter.7" to "Werksleutel: routinewerk — de lijst met vrijgegeven nodepakketten en de versies van de analyse — wordt ondertekend door een werksleutel die de root (2 van 3) met een doel in de serverlijst zet; alleen de root stelt hem in, vervangt hem of trekt hem in. Beide documenten gaan zelfstandig met een eigen versie, die alleen omhoog gaat. Wordt een werksleutel ingetrokken of verloopt hij, dan gelden zijn documenten meteen niet meer (tot een nieuwe ze opnieuw ondertekent)",
     "stufen.k.immer.weiter.8" to "“Dezelfde beheerder” (de basis voor niveau 5 en horloge-uitwijk) kan alleen worden ingesteld als de serverlijst voor beide servers dezelfde beheerder noemt (als beide vermeld zijn)",
     "stufen.k.immer.weiter.9" to "Beheerdersmanifest: elke node publiceert, ondertekend met zijn sleutel, beheerder, privacycontact, jurisdictie, hostingland, aangeboden niveaus, bereidheid tot een verwerkersovereenkomst en de geaccepteerde versie van de netwerkovereenkomst (openbaar op /fed/v1/manifest, beheerd onder Admin › Federation › Network › Presence). Partners controleren het tegen de sleutel van de node; de serverlijst verwijst er per hash naar en noemt het land van elke node",
-    "stufen.k.immer.weiter.10" to "Netwerkovereenkomst (versie nv-3, leesbaar in het Duits en Engels in de admin): doel, verwijdertermijnen, beveiliging, incidenten melden binnen 24 u, uittreden; het manifest legt de acceptatie vast met versie, teksthash en tijd, en een nieuwe versie moet opnieuw worden geaccepteerd",
+    "stufen.k.immer.weiter.10" to "Netwerkovereenkomst (versie nv-4, leesbaar in het Duits en Engels in de admin): doel, verwijdertermijnen, beveiliging, incidenten melden binnen 24 u, uittreden; het manifest legt de acceptatie vast met versie, teksthash en tijd, en een nieuwe versie moet opnieuw worden geaccepteerd",
     "stufen.k.immer.weiter.11" to "Nodes buiten de EU/EER: het manifest moet de grondslag voor de doorgifte noemen (adequaatheidsbesluit, standaardcontractbepalingen, bindende bedrijfsvoorschriften of in woorden beschreven) — zonder die grondslag slaat de node geen manifest op. Rijders zien “server in <land>, buiten de EU” in de netwerkweergave",
     "stufen.k.immer.weiter.12" to "Elk verzoek tussen servers is ondertekend (Ed25519, klok ±5 min, gebonden aan de ontvanger, schrijvende verzoeken kunnen niet opnieuw worden afgespeeld); afwijzingen (geblokkeerd, van de lijst verwijderd, blokkeerlijst, geen partner) komen ondertekend terug, waarna de afzender nog maar elke 30 min vraagt",
     "stufen.k.immer.weiter.13" to "De afzender meldt nieuws met een ondertekend seintje; de ontvanger haalt altijd zelf op",
@@ -3226,11 +3280,11 @@ private fun fedNLA(): Map<String, String> = mapOf(
     "stufen.k.2.nicht.1" to "Geen ruwe data (versnelling, volledige GPS), geen boardhouding, geen kloktijd per run, geen foto's op volle grootte, geen inloggegevens",
     "stufen.k.2.nicht.2" to "Niets naar servers met alleen niveau 1 ertussen — ook niet doorgegeven",
     "stufen.k.2.nicht.3" to "Geen niveau 2 voor afzonderlijke partners: het web biedt geen keuze per partner, API en REST nemen per partner alleen niveau 1 (intrekking) aan",
+)
+private fun fedNLB(): Map<String, String> = mapOf(
     "stufen.k.2.weiter.1" to "Niveau 2 vereist “Ja, ik doe mee aan de wereldwijde ranglijsten” en zet dat aan; het ja intrekken beëindigt ook niveau 2. Terug naar niveau 1 werkt onmiddellijk, weer aanzetten op zijn vroegst een uur na de laatste intrekking; geblokkeerd onder de 16",
     "stufen.k.2.weiter.2" to "Netwerkbreed: de thuisserver ondertekent elke kopie; directe partners geven haar alleen door over hun eigen niveau-2-verbindingen, relays kunnen niets wijzigen",
     "stufen.k.2.weiter.3" to "Toestemming ingetrokken of sessie niet meer in de basisuitwisseling → ondertekende verwijdermarkering langs dezelfde wegen, de details verdwijnen overal (meestal binnen enkele minuten)",
-)
-private fun fedNLB(): Map<String, String> = mapOf(
     "stufen.k.2.weiter.4" to "Hartslag is een veld van de privacy in het netwerk (in het toestemmingsvenster, standaard uit — alleen als de rijder het uitdrukkelijk aanvinkt): werkzaam alleen als rijder EN thuisnode het toestaan — dan gaat het overal heen waar de details heen gaan. Een node met hartslag uit slaat er geen op en geeft geen bewijzen met hartslag door; nodes die alleen achter hem liggen krijgen deze details dan niet",
     "stufen.k.2.weiter.5" to "Federation-brede events: met niveau 2 automatisch mee vanaf de start van het event — niet voor events waarvoor de rijder zich zelf heeft afgemeld; eventgegevens verzegeld naar de host, volgens de privacy in het netwerk, nooit hartslag; heeft het platform “zonder GPS” gekozen, dan ook daar alleen de tekening in plaats van de route. Terug naar niveau 1 beëindigt de automatische deelname aan lopende events",
     "stufen.k.2.weiter.6" to "Foilerpagina live: met “niveau 2 netwerkbreed” en werkzaam niveau 2 naar de partner alleen de onderdelen die voor iedereen zichtbaar zijn; bevestigde vrienden zien haar ook zonder niveau 2, dan volledig (incl. gewicht). Live-spot alleen met “niveau 2 netwerkbreed” en werkzaam niveau 2. Beide nooit zonder het ja voor de ranglijsten, nooit onder de 16",
@@ -3465,6 +3519,12 @@ private fun fedNLB(): Map<String, String> = mapOf(
 
 private fun fedCS(): Map<String, String> = fedCSA() + fedCSB()
 private fun fedCSA(): Map<String, String> = mapOf(
+    "ruht.titel" to "Síť je pozastavená",
+    "ruht.text" to "Není připojena žádná platforma jiného provozovatele. Tato nastavení proto nemají vliv na žebříčky ani na Performance board: na pumpfoil.org jsou zapojeni automaticky všichni, se souhlasem i bez něj. Důvodem jsou licenční podmínky poskytovatelů hodinek.",
+    "ruht.dabei" to "Dříve byl udělen tvůj souhlas. Na kartě souhlasu ho můžeš dál změnit nebo ukončit.",
+    "ruht.link" to "Více: One board, every watch (anglicky)",
+    "ruht.linkFed" to "Více: Federace",
+    "ruht.artikel" to "Tato část popisuje, jak síť funguje. Momentálně běží jen mezi našimi vlastními servery, žádná platforma jiného provozovatele není připojena.",
     "consent.netzweit.titel" to "Celosvětové žebříčky?",
     "consent.netzweit.text" to "Pumpfoil je síť několika serverů. Ty rozhoduješ, zda budeš napříč všemi servery v žebříčcích, v Performance Boardu a na eventech v celé Federation a zda můžeš komunikovat s jezdci z jiných serverů. Bez zaškrtnutí zůstává vše od tebe na tomto serveru.",
     "consent.netzweit.haken" to "Ano, účastním se celosvětových žebříčků",
@@ -3601,7 +3661,7 @@ private fun fedCSA(): Map<String, String> = mapOf(
     "stufen.k.immer.weiter.7" to "Pracovní klíč: rutinu — seznam uvolněných balíčků uzlů a verze vyhodnocení — podepisuje pracovní klíč, který kořen (2 ze 3) dosadí v seznamu serverů s účelem; jen kořen ho dosazuje, mění nebo odebírá. Oba dokumenty putují samostatně s vlastní, jen rostoucí verzí. Když je pracovní klíč odebrán nebo vyprší, jeho dokumenty okamžitě přestanou platit (dokud je nový znovu nepodepíše)",
     "stufen.k.immer.weiter.8" to "„Vlastní provozovatel“ (základ pro úroveň 5 a záložní nahrávání hodinek) lze nastavit jen tehdy, když seznam serverů uvádí pro oba servery stejného provozovatele (pokud jsou v něm oba)",
     "stufen.k.immer.weiter.9" to "Manifest provozovatele: každý uzel zveřejňuje, podepsaný svým klíčem, provozovatele, kontakt pro ochranu údajů, právní oblast, zemi hostingu, nabízené úrovně, připravenost k AVV a přijatou verzi síťové dohody (veřejně /fed/v1/manifest, spravováno v Admin › Federation › Network › Presence). Partneři ho ověřují proti klíči uzlu; seznam serverů na něj odkazuje hashem a uvádí zemi každého uzlu",
-    "stufen.k.immer.weiter.10" to "Síťová dohoda (verze nv-3, DE a EN čitelná v adminu): účel, lhůty smazání, bezpečnost, hlášení incidentů do 24 h, vystoupení; přijetí zaznamenává manifest s verzí, hashem textu a časem, novou verzi je nutné znovu přijmout",
+    "stufen.k.immer.weiter.10" to "Síťová dohoda (verze nv-4, DE a EN čitelná v adminu): účel, lhůty smazání, bezpečnost, hlášení incidentů do 24 h, vystoupení; přijetí zaznamenává manifest s verzí, hashem textu a časem, novou verzi je nutné znovu přijmout",
     "stufen.k.immer.weiter.11" to "Uzly mimo EU/EHP: v manifestu je povinný základ předávání (rozhodnutí o odpovídající ochraně, standardní smluvní doložky, závazná podniková pravidla nebo popsáno) — bez něj uzel manifest neuloží. Jezdci vidí v zobrazení sítě „Server v <země>, mimo EU“",
     "stufen.k.immer.weiter.12" to "Každý dotaz mezi servery je podepsaný (Ed25519, čas ±5 min, vázaný na příjemce, zapisující nelze opakovat); odmítnutí (blokováno, vyřazeno ze seznamu, seznam blokovaných, žádný partner) se vracejí podepsaná, potom se odesílatel ptá už jen každých 30 min",
     "stufen.k.immer.weiter.13" to "Novinky ohlašuje odesílatel podepsaným podnětem; vyzvedává vždy příjemce",
@@ -3692,11 +3752,11 @@ private fun fedCSA(): Map<String, String> = mapOf(
     "stufen.k.2.nicht.1" to "Žádná surová data (zrychlení, plné GPS), žádná poloha prkna, žádný čas pro jednotlivé jízdy, žádné fotky v původní velikosti, žádné přístupové údaje",
     "stufen.k.2.nicht.2" to "Nic serverům, se kterými platí jen úroveň 1 — ani předáním dál",
     "stufen.k.2.nicht.3" to "Žádná úroveň 2 pro jednotlivé partnery: web nenabízí výběr pro každého partnera, API a REST přijímají pro každého partnera jen úroveň 1 (odvolání)",
+)
+private fun fedCSB(): Map<String, String> = mapOf(
     "stufen.k.2.weiter.1" to "Úroveň 2 předpokládá „Ano, účastním se celosvětových žebříčků“ a zapne ho zároveň; kdo souhlas odvolá, ztratí i úroveň 2. Návrat na úroveň 1 jde okamžitě, opětovné zapnutí nejdříve hodinu po posledním odvolání; pod 16 zablokováno",
     "stufen.k.2.weiter.2" to "V celé síti: domovský server podepisuje každou kopii; přímí partneři ji předávají jen přes svá vlastní spojení úrovně 2, předávající nemohou nic změnit",
     "stufen.k.2.weiter.3" to "Souhlas odvolán nebo vyjížďka už není v základní výměně → podepsaná značka smazání stejnou cestou, podrobnosti všude zmizí (většinou během několika minut)",
-)
-private fun fedCSB(): Map<String, String> = mapOf(
     "stufen.k.2.weiter.4" to "Tep je pole soukromí v síti (v dialogu souhlasu, výchozí vypnuto — jen s výslovným zaškrtnutím jezdce): účinný jen tehdy, když ho povolí jezdec I domovský uzel — pak jde s podrobnostmi všude. Uzel s vypnutým tepem žádný neukládá a doklady s tepem nepředává dál; uzly jen za ním pak tyto podrobnosti nedostanou",
     "stufen.k.2.weiter.5" to "Eventy v celé Federation: s úrovní 2 automaticky zapojen od startu eventu — ne u eventů, ze kterých se jezdec sám odhlásil; data eventu zapečetěně hostiteli, podle soukromí v síti, nikdy tep; pokud platforma zvolila „bez GPS“, i tam jen kresba místo trasy. Návrat na úroveň 1 ukončí automatické účasti probíhajících eventů",
     "stufen.k.2.weiter.6" to "Stránka foilera živě: s „úroveň 2 v celé síti“ a účinnou úrovní 2 k partnerovi jen části pro všechny; potvrzení přátelé ji vidí i bez úrovně 2, pak celou (včetně hmotnosti). Živý spot jen s „úroveň 2 v celé síti“ a účinnou úrovní 2. Obojí nikdy bez souhlasu s žebříčky, nikdy pod 16",
@@ -3931,6 +3991,12 @@ private fun fedCSB(): Map<String, String> = mapOf(
 
 private fun fedPL(): Map<String, String> = fedPLA() + fedPLB()
 private fun fedPLA(): Map<String, String> = mapOf(
+    "ruht.titel" to "Sieć jest wstrzymana",
+    "ruht.text" to "Nie jest podłączona żadna platforma innego operatora. Dlatego te ustawienia nie mają wpływu na rankingi ani na Performance board: na pumpfoil.org wszyscy biorą udział automatycznie, ze zgodą lub bez niej. Powodem są warunki licencyjne dostawców zegarków.",
+    "ruht.dabei" to "Twoja zgoda została udzielona wcześniej. Nadal możesz ją zmienić lub wycofać na karcie zgody.",
+    "ruht.link" to "Więcej: One board, every watch (po angielsku)",
+    "ruht.linkFed" to "Więcej: Federacja",
+    "ruht.artikel" to "Ta część opisuje, jak działa sieć. Obecnie działa ona tylko między naszymi własnymi serwerami; żadna platforma innego operatora nie jest podłączona.",
     "consent.netzweit.titel" to "Światowe rankingi?",
     "consent.netzweit.text" to "Pumpfoil to sieć wielu serwerów. Ty decydujesz, czy na wszystkich serwerach będziesz w rankingach, w Performance Board i w eventach w całej Federation oraz czy możesz wchodzić w interakcje z zawodnikami z innych serwerów. Bez zaznaczenia wszystko od ciebie zostaje na tym serwerze.",
     "consent.netzweit.haken" to "Tak, biorę udział w światowych rankingach",
@@ -4067,7 +4133,7 @@ private fun fedPLA(): Map<String, String> = mapOf(
     "stufen.k.immer.weiter.7" to "Klucz roboczy: rutynę — listę zatwierdzonych pakietów węzłów i wersji analizy — podpisuje klucz roboczy, który klucz główny (2 z 3) ustanawia na liście serwerów z określonym celem; tylko klucz główny go ustanawia, wymienia lub odbiera. Oba dokumenty podróżują samodzielnie z własną, tylko rosnącą wersją. Jeśli klucz roboczy zostanie odebrany lub wygaśnie, jego dokumenty natychmiast przestają obowiązywać (dopóki nowy nie podpisze ich ponownie)",
     "stufen.k.immer.weiter.8" to "„Własny operator” (podstawa poziomu 5 i awaryjnego przesyłania z zegarka) można ustawić tylko wtedy, gdy lista serwerów podaje dla obu serwerów tego samego operatora (o ile oba na niej są)",
     "stufen.k.immer.weiter.9" to "Manifest operatora: każdy węzeł publikuje, podpisane swoim kluczem, operatora, kontakt ds. ochrony danych, jurysdykcję, kraj hostingu, oferowane poziomy, gotowość do AVV i przyjętą wersję umowy sieciowej (publicznie /fed/v1/manifest, utrzymywane w Admin › Federation › Network › Presence). Partnerzy sprawdzają go względem klucza węzła; lista serwerów odsyła do niego przez hash i podaje kraj każdego węzła",
-    "stufen.k.immer.weiter.10" to "Umowa sieciowa (wersja nv-3, DE i EN do przeczytania w panelu admina): cel, terminy usuwania, bezpieczeństwo, zgłaszanie incydentów w ciągu 24 h, wystąpienie; przyjęcie utrwala manifest z wersją, hashem tekstu i czasem, nową wersję trzeba przyjąć ponownie",
+    "stufen.k.immer.weiter.10" to "Umowa sieciowa (wersja nv-4, DE i EN do przeczytania w panelu admina): cel, terminy usuwania, bezpieczeństwo, zgłaszanie incydentów w ciągu 24 h, wystąpienie; przyjęcie utrwala manifest z wersją, hashem tekstu i czasem, nową wersję trzeba przyjąć ponownie",
     "stufen.k.immer.weiter.11" to "Węzły spoza UE/EOG: w manifeście obowiązkowa jest podstawa przekazywania (decyzja stwierdzająca odpowiedni stopień ochrony, standardowe klauzule umowne, wiążące reguły korporacyjne lub opisana) — bez niej węzeł nie zapisuje manifestu. Zawodnicy widzą w widoku sieci „Serwer w <kraj>, poza UE”",
     "stufen.k.immer.weiter.12" to "Każde zapytanie między serwerami jest podpisane (Ed25519, czas ±5 min, powiązane z odbiorcą, zapisujące nie do powtórzenia); odmowy (zablokowany, usunięty z listy, lista blokad, brak partnera) wracają podpisane, potem nadawca pyta już tylko co 30 min",
     "stufen.k.immer.weiter.13" to "O nowościach nadawca informuje podpisanym impulsem; pobiera zawsze odbiorca",
@@ -4158,11 +4224,11 @@ private fun fedPLA(): Map<String, String> = mapOf(
     "stufen.k.2.nicht.1" to "Brak surowych danych (przyspieszenie, pełny GPS), brak położenia deski, brak godziny dla każdego przejazdu, brak zdjęć w oryginalnym rozmiarze, brak danych dostępowych",
     "stufen.k.2.nicht.2" to "Nic do serwerów, z którymi obowiązuje tylko poziom 1 — także nie przez przekazanie",
     "stufen.k.2.nicht.3" to "Brak poziomu 2 dla pojedynczych partnerów: web nie oferuje wyboru dla każdego partnera, API i REST przyjmują dla każdego partnera tylko poziom 1 (odwołanie)",
+)
+private fun fedPLB(): Map<String, String> = mapOf(
     "stufen.k.2.weiter.1" to "Poziom 2 wymaga „Tak, biorę udział w światowych rankingach” i włącza je razem z nim; kto odwoła „Tak”, traci także poziom 2. Powrót do poziomu 1 działa natychmiast, ponowne włączenie najwcześniej godzinę po ostatnim odwołaniu; poniżej 16 lat zablokowane",
     "stufen.k.2.weiter.2" to "W całej sieci: serwer macierzysty podpisuje każdą kopię; bezpośredni partnerzy przekazują ją tylko przez własne połączenia poziomu 2, pośrednicy nie mogą niczego zmienić",
     "stufen.k.2.weiter.3" to "Cofnięcie zgody lub sesja już nie w wymianie podstawowej → podpisany znacznik usunięcia tą samą drogą, szczegóły znikają wszędzie (zwykle w ciągu kilku minut)",
-)
-private fun fedPLB(): Map<String, String> = mapOf(
     "stufen.k.2.weiter.4" to "Tętno jest polem prywatności w sieci (w oknie zgody, domyślnie wyłączone — tylko z wyraźnym zaznaczeniem przez zawodnika): obowiązuje tylko wtedy, gdy zawodnik I węzeł macierzysty na nie zezwalają — wtedy idzie ze szczegółami wszędzie. Węzeł z wyłączonym tętnem nie zapisuje go i nie przekazuje dowodów z tętnem; węzły tylko za nim nie dostają wtedy tych szczegółów",
     "stufen.k.2.weiter.5" to "Eventy w całej Federation: z poziomem 2 udział automatyczny od startu eventu — nie w eventach, z których zawodnik sam się wypisał; dane eventu zapieczętowane do gospodarza, zgodnie z prywatnością w sieci, nigdy tętno; jeśli platforma wybrała „bez GPS”, także tam tylko rysunek zamiast śladu. Powrót do poziomu 1 kończy automatyczne udziały w trwających eventach",
     "stufen.k.2.weiter.6" to "Strona foilera na żywo: z „poziom 2 w całej sieci” i działającym poziomem 2 do partnera tylko sekcje dla wszystkich; potwierdzeni znajomi widzą ją także bez poziomu 2, wtedy w całości (łącznie z wagą). Spot na żywo tylko z „poziom 2 w całej sieci” i działającym poziomem 2. Jedno i drugie nigdy bez „Tak” dla rankingów, nigdy poniżej 16 lat",
@@ -4397,6 +4463,12 @@ private fun fedPLB(): Map<String, String> = mapOf(
 
 private fun fedPT(): Map<String, String> = fedPTA() + fedPTB()
 private fun fedPTA(): Map<String, String> = mapOf(
+    "ruht.titel" to "A rede está em pausa",
+    "ruht.text" to "Nenhuma plataforma de outro operador está conectada. Por isso, estas configurações não influenciam os rankings nem o Performance board: no pumpfoil.org todos participam automaticamente, com ou sem consentimento. O motivo são as condições de licença dos fornecedores de relógios.",
+    "ruht.dabei" to "Você deu seu consentimento antes. Ainda pode alterá-lo ou encerrá-lo na aba de consentimento.",
+    "ruht.link" to "Saiba mais: One board, every watch (em inglês)",
+    "ruht.linkFed" to "Saiba mais: a federação",
+    "ruht.artikel" to "Esta parte descreve como a rede funciona. No momento ela só roda entre os nossos próprios servidores; nenhuma plataforma de outro operador está conectada.",
     "consent.netzweit.titel" to "Rankings mundiais?",
     "consent.netzweit.text" to "O Pumpfoil é uma rede de vários servidores. Você decide se participa, em todos os servidores, dos rankings, do Performance Board e dos eventos em toda a Federation e se pode interagir com riders de outros servidores. Sem marcar, tudo o que é seu fica neste servidor.",
     "consent.netzweit.haken" to "Sim, participo dos rankings mundiais",
@@ -4533,7 +4605,7 @@ private fun fedPTA(): Map<String, String> = mapOf(
     "stufen.k.immer.weiter.7" to "Chave de trabalho: a rotina — lista dos pacotes de nó liberados e versões da análise — é assinada por uma chave de trabalho que a raiz (2 de 3) define na lista de servidores com finalidade; só a raiz a define, troca ou revoga. Os dois documentos viajam de forma independente, com versão própria, só crescente. Se uma chave de trabalho for revogada ou expirar, os documentos dela deixam de valer imediatamente (até uma nova assiná-los de novo)",
     "stufen.k.immer.weiter.8" to "“Mesmo operador” (base para o nível 5 e o desvio do relógio) só pode ser marcado se a lista de servidores indicar o mesmo operador para os dois servidores (desde que os dois estejam nela)",
     "stufen.k.immer.weiter.9" to "Manifesto do operador: cada nó publica, assinado com sua chave, operador, contato de privacidade, jurisdição, país de hospedagem, níveis oferecidos, disposição para AVV e a versão aceita do acordo da rede (público /fed/v1/manifest, mantido em Admin › Federation › Network › Presence). Parceiros o verificam com a chave do nó; a lista de servidores remete a ele por hash e indica o país de cada nó",
-    "stufen.k.immer.weiter.10" to "Acordo da rede (versão nv-3, legível no admin em DE e EN): finalidade, prazos de exclusão, segurança, notificação de incidentes em até 24 h, saída; a aceitação é registrada no manifesto com versão, hash do texto e horário; uma nova versão precisa ser aceita de novo",
+    "stufen.k.immer.weiter.10" to "Acordo da rede (versão nv-4, legível no admin em DE e EN): finalidade, prazos de exclusão, segurança, notificação de incidentes em até 24 h, saída; a aceitação é registrada no manifesto com versão, hash do texto e horário; uma nova versão precisa ser aceita de novo",
     "stufen.k.immer.weiter.11" to "Nós fora da UE/EEE: no manifesto é obrigatória a base da transferência (decisão de adequação, cláusulas contratuais padrão, normas corporativas vinculantes ou descrita) — sem ela o nó não salva manifesto. Riders veem na visão da rede “Servidor em <país>, fora da UE”",
     "stufen.k.immer.weiter.12" to "Toda solicitação entre servidores é assinada (Ed25519, horário ±5 min, vinculada ao destinatário, as de escrita não repetíveis); recusas (bloqueado, retirado da lista, lista de bloqueio, não é parceiro) voltam assinadas, e depois o remetente só pergunta a cada 30 min",
     "stufen.k.immer.weiter.13" to "Novidades o remetente avisa por um sinal assinado; quem busca é sempre o destinatário",
@@ -4624,11 +4696,11 @@ private fun fedPTA(): Map<String, String> = mapOf(
     "stufen.k.2.nicht.1" to "Nenhum dado bruto (aceleração, GPS completo), nenhuma posição da prancha, nenhum horário por volta, nenhuma foto em tamanho original, nenhum dado de acesso",
     "stufen.k.2.nicht.2" to "Nada para servidores com os quais só vale o nível 1 — nem repassado",
     "stufen.k.2.nicht.3" to "Nenhum nível 2 para parceiros individuais: a web não oferece escolha por parceiro, API e REST aceitam por parceiro só o nível 1 (revogação)",
+)
+private fun fedPTB(): Map<String, String> = mapOf(
     "stufen.k.2.weiter.1" to "O nível 2 pressupõe “Sim, participo dos rankings mundiais” e o liga junto; quem revoga o sim perde o nível 2 junto. Voltar ao nível 1 é imediato, ligar de novo no mínimo uma hora depois da última revogação; bloqueado abaixo de 16",
     "stufen.k.2.weiter.2" to "Em toda a rede: o servidor de origem assina cada cópia; parceiros diretos só a repassam pelas suas próprias conexões de nível 2, e quem repassa não pode mudar nada",
     "stufen.k.2.weiter.3" to "Consentimento retirado ou sessão fora da troca básica → marca de exclusão assinada pelo mesmo caminho, os detalhes desaparecem de todo lugar (geralmente em poucos minutos)",
-)
-private fun fedPTB(): Map<String, String> = mapOf(
     "stufen.k.2.weiter.4" to "A frequência cardíaca é um campo da privacidade na rede (no diálogo de consentimento, padrão desligado — só com marcação expressa do rider): vale só se o rider E o nó de origem a permitirem — então vai com os detalhes para todo lugar. Um nó com frequência cardíaca desligada não a salva e não repassa comprovantes com frequência cardíaca; nós que só estão atrás dele não recebem então esses detalhes",
     "stufen.k.2.weiter.5" to "Eventos em toda a Federation: com o nível 2, participação automática a partir do início do evento — não em eventos dos quais o próprio rider saiu; dados do evento selados para o anfitrião, conforme a privacidade na rede, nunca frequência cardíaca; se a plataforma escolheu “sem GPS”, também lá só o desenho em vez do traçado. Voltar ao nível 1 encerra as participações automáticas em eventos em andamento",
     "stufen.k.2.weiter.6" to "Página do foiler ao vivo: com “nível 2 em toda a rede” e nível 2 efetivo com o parceiro, só as seções para todos; amigos confirmados a veem também sem nível 2, e então completa (incl. peso). Spot ao vivo só com “nível 2 em toda a rede” e nível 2 efetivo. Os dois nunca sem o sim dos rankings, nunca abaixo de 16",
@@ -4863,6 +4935,12 @@ private fun fedPTB(): Map<String, String> = mapOf(
 
 private fun fedPTPT(): Map<String, String> = fedPTPTA() + fedPTPTB()
 private fun fedPTPTA(): Map<String, String> = mapOf(
+    "ruht.titel" to "A rede está em pausa",
+    "ruht.text" to "Não está ligada nenhuma plataforma de outro operador. Por isso, estas definições não influenciam as classificações nem o Performance board: no pumpfoil.org todos participam automaticamente, com ou sem consentimento. O motivo são as condições de licença dos fornecedores de relógios.",
+    "ruht.dabei" to "Deste o teu consentimento anteriormente. Podes continuar a alterá-lo ou a terminá-lo no separador do consentimento.",
+    "ruht.link" to "Saber mais: One board, every watch (em inglês)",
+    "ruht.linkFed" to "Saber mais: a federação",
+    "ruht.artikel" to "Esta parte descreve como a rede funciona. De momento, só funciona entre os nossos próprios servidores; não há nenhuma plataforma de outro operador ligada.",
     "consent.netzweit.titel" to "Rankings mundiais?",
     "consent.netzweit.text" to "O Pumpfoil é uma rede de vários servidores. Decides tu se participas, em todos os servidores, nos rankings, no Performance Board e nos eventos de toda a Federation, e se podes interagir com riders de outros servidores. Sem o visto, tudo o que é teu fica neste servidor.",
     "consent.netzweit.haken" to "Sim, participo nos rankings mundiais",
@@ -4999,7 +5077,7 @@ private fun fedPTPTA(): Map<String, String> = mapOf(
     "stufen.k.immer.weiter.7" to "Chave de trabalho: a rotina — lista dos pacotes de nó aprovados e versões da análise — é assinada por uma chave de trabalho que a raiz (2 de 3) introduz na lista de servidores com uma finalidade; só a raiz a introduz, troca ou revoga. Ambos os documentos viajam de forma independente, com versão própria, sempre crescente. Se uma chave de trabalho for revogada ou expirar, os seus documentos deixam de valer de imediato (até uma nova os assinar de novo)",
     "stufen.k.immer.weiter.8" to "«Mesmo operador» (base para o nível 5 e para o desvio dos relógios) só se pode definir se a lista de servidores indicar o mesmo operador para ambos os servidores (desde que ambos constem dela)",
     "stufen.k.immer.weiter.9" to "Manifesto do operador: cada nó publica, assinado com a sua chave, o operador, o contacto de proteção de dados, a jurisdição, o país de alojamento, os níveis oferecidos, a disponibilidade para AVV e a versão aceite do acordo de rede (público em /fed/v1/manifest, mantido em Admin › Federation › Rede › Presença na rede). Os parceiros verificam-no contra a chave do nó; a lista de servidores remete para ele por hash e indica o país de cada nó",
-    "stufen.k.immer.weiter.10" to "Acordo de rede (versão nv-3, legível no Admin em DE e EN): finalidade, prazos de eliminação, segurança, comunicação de incidentes no prazo de 24 h, saída; a aceitação fica registada no manifesto com versão, hash do texto e hora, e uma nova versão tem de ser aceite de novo",
+    "stufen.k.immer.weiter.10" to "Acordo de rede (versão nv-4, legível no Admin em DE e EN): finalidade, prazos de eliminação, segurança, comunicação de incidentes no prazo de 24 h, saída; a aceitação fica registada no manifesto com versão, hash do texto e hora, e uma nova versão tem de ser aceite de novo",
     "stufen.k.immer.weiter.11" to "Nós fora da UE/EEE: no manifesto é obrigatório o fundamento da transferência (decisão de adequação, cláusulas contratuais-tipo, regras vinculativas aplicáveis às empresas ou descrito) — sem ele, o nó não guarda nenhum manifesto. Os riders veem na vista da rede «Servidor em <país>, fora da UE»",
     "stufen.k.immer.weiter.12" to "Cada pedido entre servidores é assinado (Ed25519, hora ±5 min, ligado ao destinatário, os de escrita não repetíveis); as recusas (bloqueado, retirado da lista, lista de bloqueio, não é parceiro) voltam assinadas, e a partir daí o remetente só pergunta a cada 30 min",
     "stufen.k.immer.weiter.13" to "As novidades são anunciadas pelo remetente através de um aviso assinado; o levantamento é sempre feito pelo destinatário",
@@ -5090,11 +5168,11 @@ private fun fedPTPTA(): Map<String, String> = mapOf(
     "stufen.k.2.nicht.1" to "Nenhuns dados em bruto (aceleração, GPS completo), nenhuma posição da prancha, nenhuma hora por run, nenhumas fotos em tamanho original, nenhuns dados de acesso",
     "stufen.k.2.nicht.2" to "Nada para servidores com os quais só vale o nível 1 — nem reencaminhado",
     "stufen.k.2.nicht.3" to "Nenhum nível 2 para parceiros individuais: a web não oferece escolha por parceiro, a API e o REST só aceitam o nível 1 (revogação) por parceiro",
+)
+private fun fedPTPTB(): Map<String, String> = mapOf(
     "stufen.k.2.weiter.1" to "O nível 2 pressupõe «Sim, participo nos rankings mundiais» e ativa-o também; quem revogar o sim perde também o nível 2. Voltar ao nível 1 é imediato, voltar a ativar só no mínimo uma hora após a última revogação; com menos de 16 anos, bloqueado",
     "stufen.k.2.weiter.2" to "Em toda a rede: o servidor de origem assina cada cópia; os parceiros diretos só a reencaminham pelas suas próprias ligações de nível 2, e os servidores intermédios não podem alterar nada",
     "stufen.k.2.weiter.3" to "Consentimento retirado ou sessão já não na troca básica → marca de eliminação assinada pelo mesmo caminho, os detalhes desaparecem em todo o lado (normalmente em minutos)",
-)
-private fun fedPTPTB(): Map<String, String> = mapOf(
     "stufen.k.2.weiter.4" to "A frequência cardíaca é um campo da privacidade na rede (na janela de consentimento, predefinição desligado — só com visto expresso do rider): só produz efeito se o rider E o nó de origem a permitirem — nesse caso vai com os detalhes para todo o lado. Um nó com a frequência cardíaca desligada não guarda nenhuma e não reencaminha comprovativos com frequência cardíaca; os nós que só estão atrás dele não recebem então estes detalhes",
     "stufen.k.2.weiter.5" to "Eventos de toda a Federation: com o nível 2, participação automática a partir do início do evento — não em eventos dos quais o rider cancelou ele próprio a participação; dados do evento selados para o anfitrião, segundo a privacidade na rede, nunca frequência cardíaca; se a plataforma tiver escolhido «sem GPS», também aí só o desenho em vez do percurso. Voltar ao nível 1 termina as participações automáticas em eventos a decorrer",
     "stufen.k.2.weiter.6" to "Página do foiler ao vivo: com «nível 2 em toda a rede» e nível 2 efetivo para o parceiro, só as secções para todos; os amigos confirmados veem-na também sem nível 2, e então por inteiro (incluindo o peso). Spot ao vivo só com «nível 2 em toda a rede» e nível 2 efetivo. Ambos nunca sem o sim aos rankings, nunca com menos de 16 anos",
@@ -5329,6 +5407,12 @@ private fun fedPTPTB(): Map<String, String> = mapOf(
 
 private fun fedJA(): Map<String, String> = fedJAA() + fedJAB()
 private fun fedJAA(): Map<String, String> = mapOf(
+    "ruht.titel" to "ネットワークは休止中です",
+    "ruht.text" to "他の運営者のプラットフォームは接続されていません。そのため、この設定はランキングにもPerformance boardにも影響しません。pumpfoil.orgでは、同意の有無にかかわらず全員が自動的に参加します。理由はウォッチ提供各社のライセンス条件です。",
+    "ruht.dabei" to "以前に同意済みです。同意のタブで引き続き変更または終了できます。",
+    "ruht.link" to "詳しく：One board, every watch（英語）",
+    "ruht.linkFed" to "詳しく: フェデレーション",
+    "ruht.artikel" to "このパートではネットワークの仕組みを説明しています。現在は自分たちのサーバー間だけで動いており、他の運営者のプラットフォームは接続されていません。",
     "consent.netzweit.titel" to "世界ランキングに参加しますか？",
     "consent.netzweit.text" to "Pumpfoilは複数のサーバーからなるネットワークです。すべてのサーバーをまたいだランキング、Performance-Board、Federation全体のイベントに参加し、他のサーバーのライダーと交流できるようにするかどうかは、あなたが決めます。チェックを入れなければ、あなたのデータはすべてこのサーバーにとどまります。",
     "consent.netzweit.haken" to "はい、世界ランキングに参加します",
@@ -5465,7 +5549,7 @@ private fun fedJAA(): Map<String, String> = mapOf(
     "stufen.k.immer.weiter.7" to "作業鍵：日常業務 — 公開されたノードパッケージのリストと解析のバージョン — は、ルート（3つのうち2つ）がサーバーリストで用途付きで設定した作業鍵が署名します。設定、交換、取り消しはルートのみが行えます。両方の文書はそれぞれ独立して、上がる一方の独自バージョンで伝わります。作業鍵が取り消されるか期限切れになると、その文書は即座に無効になります（新しい鍵が再署名するまで）",
     "stufen.k.immer.weiter.8" to "「自分の運営者」（レベル5とウォッチの代替アップロードの前提）は、サーバーリストが両サーバーに同じ運営者を記載している場合のみ設定できます（両方が掲載されている場合）",
     "stufen.k.immer.weiter.9" to "運営者マニフェスト：各ノードは自分の鍵で署名して、運営者、データ保護の連絡先、法域、ホスティング国、提供するレベル、AVVへの対応可否、受け入れたネットワーク協定のバージョンを公開します（公開 /fed/v1/manifest、管理 › Federation › ネットワーク › ネットワークでの表示 で管理）。パートナーはノードの鍵と照合して検査します。サーバーリストはハッシュでそれを参照し、各ノードの国を記載します",
-    "stufen.k.immer.weiter.10" to "ネットワーク協定（バージョンnv-3、ドイツ語と英語で管理画面から閲覧可能）：目的、削除期限、セキュリティ、24時間以内の障害報告、脱退。受け入れはマニフェストにバージョン、テキストのハッシュ、時刻とともに記録され、新しいバージョンは改めて受け入れる必要があります",
+    "stufen.k.immer.weiter.10" to "ネットワーク協定（バージョンnv-4、ドイツ語と英語で管理画面から閲覧可能）：目的、削除期限、セキュリティ、24時間以内の障害報告、脱退。受け入れはマニフェストにバージョン、テキストのハッシュ、時刻とともに記録され、新しいバージョンは改めて受け入れる必要があります",
     "stufen.k.immer.weiter.11" to "EU/EEA域外のノード：マニフェストでは移転の根拠（十分性認定、標準契約条項、拘束的企業準則、または記述）が必須です — それがなければノードはマニフェストを保存しません。ライダーにはネットワーク表示で「<国>のサーバー、EU域外」と表示されます",
     "stufen.k.immer.weiter.12" to "サーバー間のすべての要求は署名されています（Ed25519、時刻±5分、受信者に結び付け、書き込み要求は再実行不可）。拒否（ブロック、リストから除外、ブロックリスト、パートナーではない）は署名付きで返され、その後送信元は30分ごとにしか問い合わせません",
     "stufen.k.immer.weiter.13" to "新しいものは送信元が署名付きの通知で知らせます。取得は常に受信側が行います",
@@ -5556,11 +5640,11 @@ private fun fedJAA(): Map<String, String> = mapOf(
     "stufen.k.2.nicht.1" to "生データ（加速度、完全なGPS）なし、ボードの姿勢なし、ランごとの時刻なし、元のサイズの写真なし、ログイン情報なし",
     "stufen.k.2.nicht.2" to "レベル1のみが適用されるサーバーには何も送りません — 転送も含めて",
     "stufen.k.2.nicht.3" to "個々のパートナーに対するレベル2はありません：Webにはパートナーごとの選択肢がなく、APIとRESTはパートナーごとにはレベル1（撤回）のみを受け付けます",
+)
+private fun fedJAB(): Map<String, String> = mapOf(
     "stufen.k.2.weiter.1" to "レベル2には「はい、世界ランキングに参加します」が前提で、それも同時にオンになります。「はい」を撤回するとレベル2も失われます。レベル1へは即座に戻せ、再度オンにできるのは最後の撤回から早くても1時間後。16歳未満は不可",
     "stufen.k.2.weiter.2" to "ネットワーク全体：ホームが各コピーに署名します。直接のパートナーは自分のレベル2接続経由でのみ転送し、中継するサーバーは何も変更できません",
     "stufen.k.2.weiter.3" to "同意の取り消し、またはセッションが基本交換の対象外になる → 同じ経路で署名付き削除マーカーが送られ、詳細はどこからも消えます（通常は数分以内）",
-)
-private fun fedJAB(): Map<String, String> = mapOf(
     "stufen.k.2.weiter.4" to "心拍数はネットワークでのプライバシーの項目です（同意ダイアログで、デフォルトはオフ — ライダーが明示的にチェックした場合のみ）：ライダーとホームノードの両方が許可した場合のみ有効 — その場合は詳細とともにどこへでも送られます。心拍数をオフにしたノードは何も保存せず、心拍数を含む証明を転送しません。その場合、そのノードの先にしかないノードはこれらの詳細を受け取りません",
     "stufen.k.2.weiter.5" to "Federation全体のイベント：レベル2ではイベント開始から自動的に参加 — ライダーが自分で登録解除したイベントを除きます。イベントデータは封印されて主催者へ、ネットワークでのプライバシーに従い、心拍数は決して含みません。プラットフォームが「GPSなし」を選んだ場合、そこでもトラックの代わりに図のみ。レベル1に戻すと進行中のイベントの自動参加は終了します",
     "stufen.k.2.weiter.6" to "フォイラーページのライブ表示：「レベル2をネットワーク全体で」とパートナーへの有効なレベル2がある場合は、全員向けのセクションのみ。確認済みフレンドはレベル2がなくても見られ、その場合は全体（体重を含む）。ライブスポットは「レベル2をネットワーク全体で」と有効なレベル2がある場合のみ。どちらもランキングへの「はい」なしでは決して不可、16歳未満は決して不可",
@@ -5795,6 +5879,12 @@ private fun fedJAB(): Map<String, String> = mapOf(
 
 private fun fedZH(): Map<String, String> = fedZHA() + fedZHB()
 private fun fedZHA(): Map<String, String> = mapOf(
+    "ruht.titel" to "网络目前暂停",
+    "ruht.text" to "目前没有连接其他运营者的平台。因此这些设置对排行榜和 Performance board 没有影响：在 pumpfoil.org 上，无论是否同意，所有人都自动参加。原因是手表厂商的许可条款。",
+    "ruht.dabei" to "你之前已表示同意。你仍可在“同意”标签页中更改或终止。",
+    "ruht.link" to "了解更多：One board, every watch（英文）",
+    "ruht.linkFed" to "了解更多:联邦",
+    "ruht.artikel" to "本篇介绍网络的工作方式。目前它只在我们自己的服务器之间运行,没有连接其他运营者的平台。",
     "consent.netzweit.titel" to "参加全球排行榜？",
     "consent.netzweit.text" to "Pumpfoil 是由多个服务器组成的网络。是否在所有服务器的排行榜、Performance-Board 和全 Federation 范围的活动中出现，并能与其他服务器的骑手互动，由你决定。不勾选时，你的一切都留在这个服务器上。",
     "consent.netzweit.haken" to "是的，我参加全球排行榜",
@@ -5931,7 +6021,7 @@ private fun fedZHA(): Map<String, String> = mapOf(
     "stufen.k.immer.weiter.7" to "工作密钥：日常事务——已发布节点软件包的列表和分析版本——由一个工作密钥签名，根（3 中取 2）在服务器列表中为其指定用途后启用它；只有根才能设置、更换或撤销它。两份文档各自独立传播，各有自己只增不减的版本号。工作密钥被撤销或过期时，其文档立即失效（直到新的密钥重新签名）",
     "stufen.k.immer.weiter.8" to "“同一运营方”（级别 5 和手表备用上传的基础）只有在服务器列表为两台服务器列出同一运营方时才能设置（如果两者都在列表中）",
     "stufen.k.immer.weiter.9" to "运营方声明：每个节点都发布一份用其密钥签名的声明，包括运营方、隐私联系人、法律管辖区、托管国家、提供的级别、AVV 意愿以及已接受的网络协议版本（公开于 /fed/v1/manifest，在 管理 › Federation › 网络 › 网络中的展示 中维护）。合作方根据节点的密钥核验它；服务器列表通过哈希引用它，并列出每个节点的国家",
-    "stufen.k.immer.weiter.10" to "网络协议（nv-3 版，可在管理后台阅读德文和英文版本）：目的、删除期限、安全、24 小时内报告事故、退出；接受情况由声明记录，包括版本、文本哈希和时间，新版本必须重新接受",
+    "stufen.k.immer.weiter.10" to "网络协议（nv-4 版，可在管理后台阅读德文和英文版本）：目的、删除期限、安全、24 小时内报告事故、退出；接受情况由声明记录，包括版本、文本哈希和时间，新版本必须重新接受",
     "stufen.k.immer.weiter.11" to "欧盟/欧洲经济区以外的节点：声明中必须填写传输依据（充分性认定、标准合同条款、具有约束力的公司规则或文字描述）——没有它，节点不会保存声明。骑手在网络视图中看到“服务器位于<国家>，在欧盟以外”",
     "stufen.k.immer.weiter.12" to "服务器之间的每个请求都已签名（Ed25519，时间 ±5 分钟，绑定到接收方，写入请求不可重放）；拒绝（被屏蔽、从列表中移除、封禁列表、不是合作方）以签名形式返回，之后发送方只每 30 分钟询问一次",
     "stufen.k.immer.weiter.13" to "有新内容时，发送方通过签名的通知告知；内容始终由接收方拉取",
@@ -6022,11 +6112,11 @@ private fun fedZHA(): Map<String, String> = mapOf(
     "stufen.k.2.nicht.1" to "没有原始数据（加速度、完整 GPS），没有板的姿态，没有每个航段的时刻，没有原尺寸照片，没有登录凭据",
     "stufen.k.2.nicht.2" to "不向仅适用级别 1 的服务器发送任何内容——转发也不行",
     "stufen.k.2.nicht.3" to "不能为单个合作方设置级别 2：网页不提供按合作方的选择，API 和 REST 对每个合作方只接受级别 1（撤回）",
+)
+private fun fedZHB(): Map<String, String> = mapOf(
     "stufen.k.2.weiter.1" to "级别 2 以“是的，我参加全球排行榜”为前提，并会同时开启它；撤回“是”的人也会失去级别 2。退回级别 1 立即生效，重新开启最早在上次撤回一小时后；16 岁以下不可用",
     "stufen.k.2.weiter.2" to "全网：主服务器对每份副本签名；直接合作方只通过它们自己的级别 2 连接转发，转发者不能更改任何内容",
     "stufen.k.2.weiter.3" to "撤回同意或记录不再属于基础交换 → 通过同一路径发送已签名的删除标记，详情在所有地方消失（通常在几分钟内）",
-)
-private fun fedZHB(): Map<String, String> = mapOf(
     "stufen.k.2.weiter.4" to "心率是网络隐私的一个字段（在同意对话框中，默认关闭——只有骑手明确勾选才开启）：只有骑手和主服务器节点都允许时才生效——之后它随详情发送到所有地方。关闭心率的节点不保存心率，也不转发含心率的凭证；只位于它后面的节点因此收不到这些详情",
     "stufen.k.2.weiter.5" to "全 Federation 范围活动：有级别 2 时，从活动开始起自动参加——骑手自己已退出的活动除外；活动数据以加密方式发送给主办方，遵循网络隐私设置，绝不含心率；如果平台选择了“无 GPS”，那里也只发送绘图而不是轨迹。退回级别 1 会结束进行中活动的自动参加",
     "stufen.k.2.weiter.6" to "Foiler 页面实时显示：有“全网级别 2”且与合作方的有效级别为 2 时，只显示面向所有人的部分；已确认的好友即使没有级别 2 也能看到，而且是完整页面（包括体重）。实时地点仅在有“全网级别 2”和有效级别 2 时。两者都绝不在没有排行榜“是”的情况下，绝不面向 16 岁以下",
@@ -6261,6 +6351,12 @@ private fun fedZHB(): Map<String, String> = mapOf(
 
 private fun fedRU(): Map<String, String> = fedRUA() + fedRUB()
 private fun fedRUA(): Map<String, String> = mapOf(
+    "ruht.titel" to "Сеть приостановлена",
+    "ruht.text" to "Платформы других операторов не подключены. Поэтому эти настройки не влияют ни на рейтинги, ни на Performance board: на pumpfoil.org все участвуют автоматически, с согласием или без него. Причина – лицензионные условия поставщиков часов.",
+    "ruht.dabei" to "Ранее согласие было дано. Его по-прежнему можно изменить или отозвать на вкладке согласия.",
+    "ruht.link" to "Подробнее: One board, every watch (на английском)",
+    "ruht.linkFed" to "Подробнее: Федерация",
+    "ruht.artikel" to "В этой части описано, как работает сеть. Сейчас она действует только между нашими собственными серверами; платформы других операторов не подключены.",
     "consent.netzweit.titel" to "Мировые рейтинги?",
     "consent.netzweit.text" to "Pumpfoil — это сеть из нескольких серверов. Ты решаешь, участвуешь ли ты по всем серверам в таблицах лидеров, в Performance Board и в событиях всей федерации и можешь ли взаимодействовать с райдерами других серверов. Без галочки всё твоё остаётся на этом сервере.",
     "consent.netzweit.haken" to "Да, я участвую в мировых рейтингах",
@@ -6397,7 +6493,7 @@ private fun fedRUA(): Map<String, String> = mapOf(
     "stufen.k.immer.weiter.7" to "Рабочий ключ: рутину — список одобренных пакетов узлов и версии анализа — подписывает рабочий ключ, который корень (2 из 3) вносит в список серверов с указанием назначения; только корень назначает, меняет или отзывает его. Оба документа передаются самостоятельно, со своей, только растущей версией. Если рабочий ключ отозван или истёк, его документы сразу перестают действовать (пока новый не подпишет заново)",
     "stufen.k.immer.weiter.8" to "«Свой оператор» (основа для уровня 5 и резерва для часов) можно задать, только если список серверов называет для обоих серверов одного и того же оператора (если оба в нём есть)",
     "stufen.k.immer.weiter.9" to "Манифест оператора: каждый узел публикует, подписав своим ключом, оператора, контакт по защите данных, юрисдикцию, страну хостинга, предлагаемые уровни, готовность к AVV и принятую версию сетевого соглашения (публично /fed/v1/manifest, ведётся в Admin › Federation › Network › Presence). Партнёры проверяют его по ключу узла; список серверов ссылается на него по хешу и указывает страну каждого узла",
-    "stufen.k.immer.weiter.10" to "Сетевое соглашение (версия nv-3, на DE и EN доступно в админке): цель, сроки удаления, безопасность, сообщение об инцидентах в течение 24 ч, выход; принятие фиксируется в манифесте с версией, хешем текста и временем, новую версию нужно принять заново",
+    "stufen.k.immer.weiter.10" to "Сетевое соглашение (версия nv-4, на DE и EN доступно в админке): цель, сроки удаления, безопасность, сообщение об инцидентах в течение 24 ч, выход; принятие фиксируется в манифесте с версией, хешем текста и временем, новую версию нужно принять заново",
     "stufen.k.immer.weiter.11" to "Узлы за пределами ЕС/ЕЭЗ: в манифесте обязательно указать основание передачи (решение об адекватности, стандартные договорные положения, обязательные корпоративные правила или описание) — без него узел не сохраняет манифест. Райдеры видят в виде сети «Сервер в <Land>, за пределами ЕС»",
     "stufen.k.immer.weiter.12" to "Каждый запрос между серверами подписан (Ed25519, время ±5 мин, привязан к получателю, записывающие — неповторяемы); отказы (заблокирован, исключён из списка, список блокировок, не партнёр) возвращаются подписанными, после чего отправитель спрашивает лишь раз в 30 мин",
     "stufen.k.immer.weiter.13" to "О новом отправитель сообщает подписанным сигналом; забирает всегда получатель",
@@ -6488,11 +6584,11 @@ private fun fedRUA(): Map<String, String> = mapOf(
     "stufen.k.2.nicht.1" to "Без сырых данных (ускорение, полный GPS), без положения доски, без времени суток для каждого заезда, без фото в исходном размере, без учётных данных",
     "stufen.k.2.nicht.2" to "Ничего серверам, с которыми действует только уровень 1, — и через передачу дальше тоже",
     "stufen.k.2.nicht.3" to "Нет уровня 2 для отдельных партнёров: веб не предлагает выбора для каждого партнёра, API и REST принимают для каждого партнёра только уровень 1 (отзыв)",
+)
+private fun fedRUB(): Map<String, String> = mapOf(
     "stufen.k.2.weiter.1" to "Уровень 2 предполагает «Да, я участвую в мировых рейтингах» и включает его заодно; кто отзывает «Да», теряет и уровень 2. Вернуться на уровень 1 можно сразу, снова включить — не раньше чем через час после последнего отзыва; младше 16 лет недоступно",
     "stufen.k.2.weiter.2" to "Во всей сети: домашний сервер подписывает каждую копию; прямые партнёры передают её дальше только через свои собственные соединения уровня 2, передающие дальше ничего не могут изменить",
     "stufen.k.2.weiter.3" to "Согласие отозвано или сессия больше не в базовом обмене → подписанная метка удаления тем же путём, подробности исчезают везде (обычно в течение минут)",
-)
-private fun fedRUB(): Map<String, String> = mapOf(
     "stufen.k.2.weiter.4" to "Пульс — поле сетевой приватности (в диалоге согласия, по умолчанию выключено — только с явной галочкой райдера): действует, только если райдер И домашний узел его разрешают, — тогда он уходит с подробностями повсюду. Узел с выключенным пульсом его не сохраняет и не передаёт дальше подтверждения с пульсом; узлы, находящиеся только за ним, тогда эти подробности не получают",
     "stufen.k.2.weiter.5" to "События на всю федерацию: с уровнем 2 участие автоматическое с начала события — кроме событий, от которых райдер сам отказался; данные события запечатаны для организатора, согласно сетевой приватности, никогда пульс; если платформа выбрала «без GPS», и там только рисунок вместо трека. Возврат на уровень 1 завершает автоматическое участие в текущих событиях",
     "stufen.k.2.weiter.6" to "Страница фойлера в реальном времени: с «Уровень 2 во всей сети» и действующим уровнем 2 к партнёру — только разделы для всех; подтверждённые друзья видят её и без уровня 2, тогда целиком (включая вес). Live-спот только с «Уровень 2 во всей сети» и действующим уровнем 2. И то и другое — никогда без «Да» для рейтингов, никогда младше 16 лет",
@@ -6727,6 +6823,12 @@ private fun fedRUB(): Map<String, String> = mapOf(
 
 private fun fedID(): Map<String, String> = fedIDA() + fedIDB()
 private fun fedIDA(): Map<String, String> = mapOf(
+    "ruht.titel" to "Jaringan sedang dijeda",
+    "ruht.text" to "Tidak ada platform operator lain yang terhubung. Karena itu, pengaturan ini tidak memengaruhi papan peringkat maupun Performance board: di pumpfoil.org semua orang otomatis ikut, dengan atau tanpa persetujuan. Alasannya adalah ketentuan lisensi penyedia jam.",
+    "ruht.dabei" to "Kamu pernah memberi persetujuan. Kamu tetap bisa mengubah atau mengakhirinya di tab persetujuan.",
+    "ruht.link" to "Selengkapnya: One board, every watch (bahasa Inggris)",
+    "ruht.linkFed" to "Selengkapnya: Federasi",
+    "ruht.artikel" to "Bagian ini menjelaskan cara kerja jaringan. Saat ini jaringan hanya berjalan di antara server kami sendiri; tidak ada platform operator lain yang terhubung.",
     "consent.netzweit.titel" to "Peringkat seluruh dunia?",
     "consent.netzweit.text" to "Pumpfoil adalah jaringan dari beberapa server. Kamu yang menentukan apakah kamu ikut di papan peringkat lintas semua server, di Performance-Board, dan di event di seluruh Federation, serta bisa berinteraksi dengan rider dari server lain. Tanpa centang, semua tentangmu tetap di server ini.",
     "consent.netzweit.haken" to "Ya, aku ikut peringkat seluruh dunia",
@@ -6863,7 +6965,7 @@ private fun fedIDA(): Map<String, String> = mapOf(
     "stufen.k.immer.weiter.7" to "Kunci kerja: rutinitas — daftar paket node yang dirilis dan versi analisis — ditandatangani oleh kunci kerja yang ditetapkan root (2 dari 3) di daftar server beserta tujuannya; hanya root yang menetapkan, menukar, atau mencabutnya. Kedua dokumen berjalan mandiri dengan versi sendiri yang hanya naik. Jika kunci kerja dicabut atau kedaluwarsa, dokumennya langsung tidak berlaku lagi (sampai kunci baru menandatanganinya ulang)",
     "stufen.k.immer.weiter.8" to "“Operator sendiri” (dasar untuk Level 5 dan pengalihan jam) hanya bisa diatur jika daftar server menyebut operator yang sama untuk kedua server (jika keduanya tercantum di sana)",
     "stufen.k.immer.weiter.9" to "Manifes operator: setiap node memublikasikan, ditandatangani dengan kuncinya, operator, kontak privasi, yurisdiksi, negara hosting, Level yang ditawarkan, kesediaan AVV, dan versi perjanjian jaringan yang diterima (publik /fed/v1/manifest, dikelola di Admin › Federation › Jaringan › Tampilan di jaringan). Mitra memeriksanya terhadap kunci node; daftar server merujuknya lewat hash dan menyebut negara setiap node",
-    "stufen.k.immer.weiter.10" to "Perjanjian jaringan (versi nv-3, bisa dibaca dalam DE dan EN di Admin): tujuan, batas waktu penghapusan, keamanan, pelaporan insiden dalam 24 jam, keluar; penerimaan dicatat manifes dengan versi, hash teks, dan waktu, versi baru harus diterima ulang",
+    "stufen.k.immer.weiter.10" to "Perjanjian jaringan (versi nv-4, bisa dibaca dalam DE dan EN di Admin): tujuan, batas waktu penghapusan, keamanan, pelaporan insiden dalam 24 jam, keluar; penerimaan dicatat manifes dengan versi, hash teks, dan waktu, versi baru harus diterima ulang",
     "stufen.k.immer.weiter.11" to "Node di luar UE/EEA: di manifes wajib dicantumkan dasar transfer (keputusan kecukupan, klausul kontrak standar, aturan perusahaan yang mengikat, atau dijelaskan) — tanpa itu node tidak menyimpan manifes. Rider melihat di tampilan jaringan “Server di <Land>, di luar UE”",
     "stufen.k.immer.weiter.12" to "Setiap permintaan antar-server ditandatangani (Ed25519, waktu ±5 menit, terikat pada penerima, permintaan tulis tidak bisa diulang); penolakan (diblokir, dikeluarkan dari daftar, daftar blokir, bukan mitra) kembali dalam keadaan bertanda tangan, setelah itu pengirim hanya bertanya setiap 30 menit",
     "stufen.k.immer.weiter.13" to "Hal baru diberitahukan pengirim lewat pemicu bertanda tangan; pengambilan selalu dilakukan oleh penerima",
@@ -6954,11 +7056,11 @@ private fun fedIDA(): Map<String, String> = mapOf(
     "stufen.k.2.nicht.1" to "Tanpa data mentah (akselerasi, GPS penuh), tanpa posisi papan, tanpa jam per run, tanpa foto ukuran asli, tanpa data akses",
     "stufen.k.2.nicht.2" to "Tidak ada apa pun ke server yang hanya berlaku Level 1 — juga tidak diteruskan",
     "stufen.k.2.nicht.3" to "Tidak ada Level 2 untuk mitra tertentu: web tidak menawarkan pilihan per mitra, API dan REST per mitra hanya menerima Level 1 (penarikan)",
+)
+private fun fedIDB(): Map<String, String> = mapOf(
     "stufen.k.2.weiter.1" to "Level 2 mensyaratkan “Ya, aku ikut peringkat seluruh dunia” dan sekaligus menyalakannya; yang menarik Ya juga kehilangan Level 2. Kembali ke Level 1 langsung bisa, menyalakan lagi paling cepat satu jam setelah penarikan terakhir; di bawah 16 tahun diblokir",
     "stufen.k.2.weiter.2" to "Di seluruh jaringan: server asal menandatangani setiap salinan; mitra langsung hanya meneruskannya lewat koneksi Level 2 mereka sendiri, penerus tidak bisa mengubah apa pun",
     "stufen.k.2.weiter.3" to "Persetujuan ditarik atau sesi tidak lagi dalam pertukaran dasar → tanda hapus bertanda tangan lewat jalur yang sama, detail menghilang di mana-mana (biasanya dalam hitungan menit)",
-)
-private fun fedIDB(): Map<String, String> = mapOf(
     "stufen.k.2.weiter.4" to "Detak jantung adalah kolom privasi jaringan (di dialog persetujuan, bawaan mati — hanya dengan centang tegas dari rider): hanya berlaku jika rider DAN node asal mengizinkannya — lalu ikut dengan detail ke mana-mana. Node dengan detak jantung mati tidak menyimpannya dan tidak meneruskan bukti yang berisi detak jantung; node yang hanya ada di belakangnya lalu tidak menerima detail tersebut",
     "stufen.k.2.weiter.5" to "Event di seluruh Federation: dengan Level 2 otomatis ikut sejak event dimulai — tidak pada event yang rider sendiri sudah keluar; data event tersegel ke tuan rumah, sesuai privasi jaringan, tidak pernah detak jantung; jika platform memilih “tanpa GPS”, di sana juga hanya gambar alih-alih jejak. Kembali ke Level 1 mengakhiri keikutsertaan otomatis di event yang sedang berjalan",
     "stufen.k.2.weiter.6" to "Halaman foiler live: dengan “Level 2 di seluruh jaringan” dan Level 2 yang berlaku ke mitra hanya bagian untuk semua orang; teman yang dikonfirmasi melihatnya juga tanpa Level 2, lalu seluruhnya (termasuk berat badan). Spot live hanya dengan “Level 2 di seluruh jaringan” dan Level 2 yang berlaku. Keduanya tidak pernah tanpa Ya peringkat, tidak pernah di bawah 16 tahun",
@@ -7193,6 +7295,12 @@ private fun fedIDB(): Map<String, String> = mapOf(
 
 private fun fedNB(): Map<String, String> = fedNBA() + fedNBB()
 private fun fedNBA(): Map<String, String> = mapOf(
+    "ruht.titel" to "Nettverket er satt på pause",
+    "ruht.text" to "Ingen plattform fra en annen operatør er tilkoblet. Disse innstillingene påvirker derfor verken topplistene eller Performance board: på pumpfoil.org er alle automatisk med, med eller uten samtykke. Årsaken er lisensvilkårene til klokkeleverandørene.",
+    "ruht.dabei" to "Du har samtykket tidligere. Du kan fortsatt endre eller avslutte det under fanen for samtykke.",
+    "ruht.link" to "Les mer: One board, every watch (engelsk)",
+    "ruht.linkFed" to "Les mer: Føderasjonen",
+    "ruht.artikel" to "Denne delen beskriver hvordan nettverket fungerer. Akkurat nå kjører det bare mellom våre egne servere; ingen plattform fra en annen operatør er tilkoblet.",
     "consent.netzweit.titel" to "Verdensomspennende rangeringer?",
     "consent.netzweit.text" to "Pumpfoil er et nettverk av flere servere. Du bestemmer om du deltar i topplister, prestasjonstavlen og federationsomfattende eventer på tvers av alle servere og kan samhandle med utøvere på andre servere. Uten haken blir alt ditt på denne serveren.",
     "consent.netzweit.haken" to "Ja, jeg deltar i de verdensomspennende rangeringene",
@@ -7329,7 +7437,7 @@ private fun fedNBA(): Map<String, String> = mapOf(
     "stufen.k.immer.weiter.7" to "Arbeidsnøkkel: rutinearbeid — listen over frigitte nodepakker og versjonene av analysen — signeres av en arbeidsnøkkel som roten (2 av 3) legger inn i serverlisten med et formål; bare roten setter, erstatter eller tilbakekaller den. Begge dokumentene går hver for seg med egen versjon, som bare går oppover. Hvis en arbeidsnøkkel tilbakekalles eller utløper, slutter dokumentene dens å gjelde straks (til en ny signerer dem igjen)",
     "stufen.k.immer.weiter.8" to "«Samme operatør» (grunnlaget for nivå 5 og reserve for klokken) kan bare settes hvis serverlisten oppgir samme operatør for begge servere (hvis begge er oppført)",
     "stufen.k.immer.weiter.9" to "Operatørmanifest: hver node publiserer, signert med nøkkelen sin, operatør, personvernkontakt, jurisdiksjon, land for hosting, tilbudte nivåer, villighet til DPA og den godtatte versjonen av nettverksavtalen (offentlig på /fed/v1/manifest, vedlikeholdes under Admin › Federation › Nettverk › Opptreden). Partnere kontrollerer det mot nodens nøkkel; serverlisten viser til det med hash og oppgir landet til hver node",
-    "stufen.k.immer.weiter.10" to "Nettverksavtale (versjon nv-3, lesbar på tysk og engelsk i admin): formål, slettefrister, sikkerhet, melding av hendelser innen 24 t, utmelding; manifestet registrerer godtakelsen med versjon, teksthash og tidspunkt, og en ny versjon må godtas på nytt",
+    "stufen.k.immer.weiter.10" to "Nettverksavtale (versjon nv-4, lesbar på tysk og engelsk i admin): formål, slettefrister, sikkerhet, melding av hendelser innen 24 t, utmelding; manifestet registrerer godtakelsen med versjon, teksthash og tidspunkt, og en ny versjon må godtas på nytt",
     "stufen.k.immer.weiter.11" to "Noder utenfor EU/EØS: manifestet må oppgi grunnlaget for overføringen (beslutning om tilstrekkelig beskyttelsesnivå, standard personvernbestemmelser, bindende virksomhetsregler eller beskrevet med ord) — uten det lagrer noden ikke noe manifest. Utøvere ser «server i <land>, utenfor EU» i nettverksvisningen",
     "stufen.k.immer.weiter.12" to "Hver forespørsel mellom servere er signert (Ed25519, klokke ±5 min, bundet til mottakeren, skrivende forespørsler kan ikke spilles av på nytt); avvisninger (sperret, fjernet fra listen, sperreliste, ikke partner) kommer signert tilbake, deretter spør avsenderen bare hvert 30. min",
     "stufen.k.immer.weiter.13" to "Avsenderen signaliserer nyheter med et signert puff; mottakeren henter alltid selv",
@@ -7420,11 +7528,11 @@ private fun fedNBA(): Map<String, String> = mapOf(
     "stufen.k.2.nicht.1" to "Ingen rådata (akselerasjon, full GPS), ingen brettstilling, ikke noe klokkeslett per runde, ingen bilder i full størrelse, ingen tilgangsdata",
     "stufen.k.2.nicht.2" to "Ingenting til servere med bare nivå 1 mellom seg — heller ikke videresendt",
     "stufen.k.2.nicht.3" to "Ikke noe nivå 2 for enkeltpartnere: nettet tilbyr ikke noe valg per partner, API og REST tar bare imot nivå 1 (tilbaketrekking) per partner",
+)
+private fun fedNBB(): Map<String, String> = mapOf(
     "stufen.k.2.weiter.1" to "Nivå 2 forutsetter «Ja, jeg deltar i de verdensomspennende rangeringene» og slår det på; trekkes jaet tilbake, avsluttes også nivå 2. Tilbake til nivå 1 virker umiddelbart, å slå på igjen tidligst én time etter siste tilbaketrekking; sperret under 16",
     "stufen.k.2.weiter.2" to "I hele nettverket: hjemmet signerer hver kopi; direkte partnere sender den videre bare over egne nivå 2-forbindelser, relayer kan ikke endre noe",
     "stufen.k.2.weiter.3" to "Samtykke trukket tilbake eller økten ikke lenger i den grunnleggende utvekslingen → signert slettemerke langs de samme veiene, detaljene forsvinner overalt (vanligvis i løpet av minutter)",
-)
-private fun fedNBB(): Map<String, String> = mapOf(
     "stufen.k.2.weiter.4" to "Puls er et felt i personvernet i nettverket (i samtykkedialogen, standard av — bare når utøveren eksplisitt huker av): virksomt bare hvis utøver OG hjemmenode tillater det — da går det overalt der detaljene går. En node med puls av lagrer ingen og sender ikke videre kvitteringer med puls; noder bare bak den får da ikke disse detaljene",
     "stufen.k.2.weiter.5" to "Federationsomfattende eventer: med nivå 2 automatisk med fra eventets start — ikke i eventer utøveren selv har forlatt; eventdata forseglet til verten, etter personvernet i nettverket, aldri puls; hvis plattformen valgte «uten GPS», også der bare tegningen i stedet for sporet. Tilbake til nivå 1 avslutter den automatiske deltakelsen i pågående eventer",
     "stufen.k.2.weiter.6" to "Foiler-siden live: med «nivå 2 i hele nettverket» og virksomt nivå 2 til partneren bare delene som er synlige for alle; bekreftede venner ser den også uten nivå 2, da fullstendig (inkl. vekt). Live-spot bare med «nivå 2 i hele nettverket» og virksomt nivå 2. Begge aldri uten ja til rangeringene, aldri under 16",
@@ -7659,6 +7767,12 @@ private fun fedNBB(): Map<String, String> = mapOf(
 
 private fun fedHR(): Map<String, String> = fedHRA() + fedHRB()
 private fun fedHRA(): Map<String, String> = mapOf(
+    "ruht.titel" to "Mreža je pauzirana",
+    "ruht.text" to "Nije povezana nijedna platforma drugog operatera. Zato ove postavke ne utječu na ljestvice ni na Performance board: na pumpfoil.org svi sudjeluju automatski, s privolom ili bez nje. Razlog su licencni uvjeti proizvođača satova.",
+    "ruht.dabei" to "Tvoja privola dana je ranije. I dalje je možeš promijeniti ili povući na kartici privole.",
+    "ruht.link" to "Više: One board, every watch (na engleskom)",
+    "ruht.linkFed" to "Više o tome: Federacija",
+    "ruht.artikel" to "Ovaj dio opisuje kako mreža radi. Trenutačno radi samo između naših vlastitih poslužitelja; nijedna platforma drugog operatera nije povezana.",
     "consent.netzweit.titel" to "Svjetske ljestvice?",
     "consent.netzweit.text" to "Pumpfoil je mreža od više poslužitelja. Ti odlučuješ hoćeš li preko svih poslužitelja biti na ljestvicama, na Performance Boardu i na događajima na razini federacije te moći komunicirati s vozačima s drugih poslužitelja. Bez kvačice sve tvoje ostaje na ovom poslužitelju.",
     "consent.netzweit.haken" to "Da, sudjelujem na svjetskim ljestvicama",
@@ -7795,7 +7909,7 @@ private fun fedHRA(): Map<String, String> = mapOf(
     "stufen.k.immer.weiter.7" to "Radni ključ: rutinu — popis odobrenih paketa čvorova i verzija analize — potpisuje radni ključ koji korijen (2 od 3) postavlja u popisu poslužitelja sa svrhom; samo ga korijen postavlja, mijenja ili oduzima. Oba dokumenta putuju samostalno s vlastitom, samo rastućom verzijom. Ako se radni ključ oduzme ili istekne, njegovi dokumenti odmah prestaju vrijediti (dok ih novi ponovno ne potpiše)",
     "stufen.k.immer.weiter.8" to "„Vlastiti operater“ (osnova za Razinu 5 i zamjenski prijenos sa sata) može se postaviti samo ako popis poslužitelja za oba poslužitelja navodi istog operatera (ako su oba na njemu)",
     "stufen.k.immer.weiter.9" to "Manifest operatera: svaki čvor objavljuje, potpisano svojim ključem, operatera, kontakt za zaštitu podataka, pravnu jurisdikciju, zemlju hostinga, ponuđene razine, spremnost na AVV i prihvaćenu verziju mrežnog sporazuma (javno /fed/v1/manifest, uređuje se pod Admin › Federation › Network › Presence). Partneri ga provjeravaju prema ključu čvora; popis poslužitelja upućuje na njega hashom i navodi zemlju svakog čvora",
-    "stufen.k.immer.weiter.10" to "Mrežni sporazum (verzija nv-3, DE i EN čitljivo u adminu): svrha, rokovi brisanja, sigurnost, prijava incidenata u roku od 24 h, izlazak; prihvaćanje manifest bilježi s verzijom, hashom teksta i vremenom, nova verzija mora se ponovno prihvatiti",
+    "stufen.k.immer.weiter.10" to "Mrežni sporazum (verzija nv-4, DE i EN čitljivo u adminu): svrha, rokovi brisanja, sigurnost, prijava incidenata u roku od 24 h, izlazak; prihvaćanje manifest bilježi s verzijom, hashom teksta i vremenom, nova verzija mora se ponovno prihvatiti",
     "stufen.k.immer.weiter.11" to "Čvorovi izvan EU/EGP-a: u manifestu je obvezna osnova prijenosa (odluka o primjerenosti, standardne ugovorne klauzule, obvezujuća korporativna pravila ili opisano) — bez nje čvor ne sprema manifest. Vozači u prikazu mreže vide „Poslužitelj u <Land>, izvan EU“",
     "stufen.k.immer.weiter.12" to "Svaki zahtjev između poslužitelja je potpisan (Ed25519, vrijeme ±5 min, vezan uz primatelja, zahtjevi za pisanje ne mogu se ponoviti); odbijanja (blokiran, uklonjen s popisa, popis zabrana, nije partner) vraćaju se potpisana, nakon toga pošiljatelj pita samo još svakih 30 min",
     "stufen.k.immer.weiter.13" to "Novosti pošiljatelj javlja potpisanim poticajem; preuzima uvijek primatelj",
@@ -7886,11 +8000,11 @@ private fun fedHRA(): Map<String, String> = mapOf(
     "stufen.k.2.nicht.1" to "Bez sirovih podataka (ubrzanje, puni GPS), bez položaja daske, bez vremena po vožnji, bez fotografija u izvornoj veličini, bez pristupnih podataka",
     "stufen.k.2.nicht.2" to "Ništa poslužiteljima s kojima vrijedi samo Razina 1 — ni proslijeđeno",
     "stufen.k.2.nicht.3" to "Nema Razine 2 za pojedine partnere: web ne nudi izbor po partneru, API i REST po partneru prihvaćaju samo Razinu 1 (opoziv)",
+)
+private fun fedHRB(): Map<String, String> = mapOf(
     "stufen.k.2.weiter.1" to "Razina 2 pretpostavlja „Da, sudjelujem na svjetskim ljestvicama“ i uključuje ga zajedno; tko opozove „da“, gubi i Razinu 2. Povratak na Razinu 1 ide odmah, ponovno uključivanje najranije jedan sat nakon posljednjeg opoziva; ispod 16 blokirano",
     "stufen.k.2.weiter.2" to "U cijeloj mreži: matični poslužitelj potpisuje svaku kopiju; izravni partneri prosljeđuju je samo preko svojih vlastitih veza Razine 2, posrednici ništa ne mogu mijenjati",
     "stufen.k.2.weiter.3" to "Privola povučena ili sesija više nije u osnovnoj razmjeni → potpisana oznaka brisanja istim putem, pojedinosti posvuda nestaju (obično u roku od nekoliko minuta)",
-)
-private fun fedHRB(): Map<String, String> = mapOf(
     "stufen.k.2.weiter.4" to "Puls je polje privatnosti u mreži (u dijalogu privole, zadano isključeno — samo uz izričitu kvačicu vozača): vrijedi samo ako ga vozač I matični čvor dopuštaju — tada ide s pojedinostima posvuda. Čvor s isključenim pulsom ne sprema ga i ne prosljeđuje dokaze s pulsom; čvorovi samo iza njega tada ne dobivaju te pojedinosti",
     "stufen.k.2.weiter.5" to "Događaji na razini federacije: uz Razinu 2 automatski sudjeluješ od početka događaja — ne na događajima s kojih se vozač sam odjavio; podaci događaja zapečaćeni domaćinu, prema privatnosti u mreži, nikad puls; ako je platforma odabrala „bez GPS-a“, i ondje samo crtež umjesto staze. Povratak na Razinu 1 završava automatska sudjelovanja u događajima u tijeku",
     "stufen.k.2.weiter.6" to "Stranica foilera uživo: uz „Razina 2 u cijeloj mreži“ i važeću Razinu 2 prema partneru samo dijelovi za sve; potvrđeni prijatelji vide je i bez Razine 2, tada cijelu (uključujući težinu). Spot uživo samo uz „Razina 2 u cijeloj mreži“ i važeću Razinu 2. Oboje nikad bez „da“ za ljestvice, nikad ispod 16",
@@ -8125,6 +8239,12 @@ private fun fedHRB(): Map<String, String> = mapOf(
 
 private fun fedDA(): Map<String, String> = fedDAA() + fedDAB()
 private fun fedDAA(): Map<String, String> = mapOf(
+    "ruht.titel" to "Netværket er sat på pause",
+    "ruht.text" to "Ingen platform fra en anden operatør er forbundet. Disse indstillinger påvirker derfor hverken ranglisterne eller Performance board: på pumpfoil.org er alle automatisk med, med eller uden samtykke. Årsagen er ur-udbydernes licensvilkår.",
+    "ruht.dabei" to "Du har tidligere givet samtykke. Du kan stadig ændre eller afslutte det under fanen for samtykke.",
+    "ruht.link" to "Læs mere: One board, every watch (engelsk)",
+    "ruht.linkFed" to "Læs mere: Føderationen",
+    "ruht.artikel" to "Denne del beskriver, hvordan netværket fungerer. Lige nu kører det kun mellem vores egne servere; ingen platform fra en anden operatør er forbundet.",
     "consent.netzweit.titel" to "Ranglister i hele verden?",
     "consent.netzweit.text" to "Pumpfoil er et netværk af flere servere. Du bestemmer selv, om du deltager i ranglister, præstationstavlen og federationsdækkende events på tværs af alle servere og kan interagere med ryttere på andre servere. Uden fluebenet bliver alt dit på denne server.",
     "consent.netzweit.haken" to "Ja, jeg deltager i ranglisterne i hele verden",
@@ -8261,7 +8381,7 @@ private fun fedDAA(): Map<String, String> = mapOf(
     "stufen.k.immer.weiter.7" to "Arbejdsnøgle: rutinearbejde — listen over frigivne nodepakker og versionerne af analysen — signeres af en arbejdsnøgle, som roden (2 af 3) sætter ind i serverlisten med et formål; kun roden sætter, erstatter eller tilbagekalder den. Begge dokumenter rejser for sig med egen version, der kun går op. Tilbagekaldes en arbejdsnøgle eller udløber den, holder dens dokumenter straks op med at gælde (indtil en ny signerer dem igen)",
     "stufen.k.immer.weiter.8" to "»Samme operatør« (grundlaget for trin 5 og reserve for uret) kan kun sættes, hvis serverlisten nævner samme operatør for begge servere (hvis begge er listet)",
     "stufen.k.immer.weiter.9" to "Operatørmanifest: hver node offentliggør, signeret med sin nøgle, operatør, privatlivskontakt, jurisdiktion, hostingland, tilbudte trin, parathed til en databehandleraftale og den accepterede version af netværksaftalen (offentligt på /fed/v1/manifest, vedligeholdes under Admin › Federation › Netværk › Fremtoning). Partnere kontrollerer det mod nodens nøgle; serverlisten henviser til det med hash og nævner hver nodes land",
-    "stufen.k.immer.weiter.10" to "Netværksaftale (version nv-3, kan læses på tysk og engelsk i admin): formål, sletningsfrister, sikkerhed, indberetning af hændelser inden for 24 timer, udtræden; manifestet registrerer accepten med version, teksthash og tidspunkt, og en ny version skal accepteres igen",
+    "stufen.k.immer.weiter.10" to "Netværksaftale (version nv-4, kan læses på tysk og engelsk i admin): formål, sletningsfrister, sikkerhed, indberetning af hændelser inden for 24 timer, udtræden; manifestet registrerer accepten med version, teksthash og tidspunkt, og en ny version skal accepteres igen",
     "stufen.k.immer.weiter.11" to "Noder uden for EU/EØS: manifestet skal angive grundlaget for overførslen (tilstrækkelighedsafgørelse, standardkontraktbestemmelser, bindende virksomhedsregler eller beskrevet med ord) — uden det gemmer noden intet manifest. Ryttere ser »server i <land>, uden for EU« i netværksvisningen",
     "stufen.k.immer.weiter.12" to "Hver forespørgsel mellem servere er signeret (Ed25519, ur ±5 min, bundet til modtageren, skrivende forespørgsler kan ikke genafspilles); afvisninger (spærret, fjernet fra listen, spærreliste, ikke partner) kommer signeret tilbage, hvorefter afsenderen kun spørger hvert 30. min",
     "stufen.k.immer.weiter.13" to "Afsenderen signalerer nyheder med et signeret puf; modtageren henter altid",
@@ -8352,11 +8472,11 @@ private fun fedDAA(): Map<String, String> = mapOf(
     "stufen.k.2.nicht.1" to "Ingen rådata (acceleration, fuld GPS), ingen brætstilling, intet klokkeslæt pr. tur, ingen fotos i fuld størrelse, ingen adgangsdata",
     "stufen.k.2.nicht.2" to "Intet til servere med kun trin 1 imellem — heller ikke videresendt",
     "stufen.k.2.nicht.3" to "Intet trin 2 for enkelte partnere: web tilbyder intet valg pr. partner, API og REST accepterer kun trin 1 (tilbagetrækning) pr. partner",
+)
+private fun fedDAB(): Map<String, String> = mapOf(
     "stufen.k.2.weiter.1" to "Trin 2 kræver »Ja, jeg deltager i ranglisterne i hele verden« og slår det til; trækkes ja'et tilbage, ophører også trin 2. Tilbage til trin 1 virker straks, at slå til igen tidligst en time efter sidste tilbagetrækning; spærret under 16 år",
     "stufen.k.2.weiter.2" to "I hele netværket: hjemmeserveren signerer hver kopi; direkte partnere sender den kun videre via egne trin 2-forbindelser, relays kan ikke ændre noget",
     "stufen.k.2.weiter.3" to "Samtykke trukket tilbage eller session ikke længere i grundudvekslingen → signeret sletningsmarkering ad de samme veje, detaljerne forsvinder overalt (som regel inden for minutter)",
-)
-private fun fedDAB(): Map<String, String> = mapOf(
     "stufen.k.2.weiter.4" to "Puls er et felt i privatliv i netværket (i samtykkedialogen, standard fra — kun hvis rytteren udtrykkeligt sætter flueben): virker kun, hvis rytter OG hjemmenode tillader det — så går den overalt, hvor detaljerne går. En node med puls slået fra gemmer ingen og sender ikke kvitteringer med puls videre; noder, der kun ligger bag den, får så ikke disse detaljer",
     "stufen.k.2.weiter.5" to "Federationsdækkende events: med trin 2 automatisk med fra eventets start — ikke ved events, rytteren selv har forladt; eventdata forseglet til værten, efter privatliv i netværket, aldrig puls; har platformen valgt »uden GPS«, også dér kun tegningen i stedet for sporet. Tilbage til trin 1 afslutter den automatiske deltagelse i igangværende events",
     "stufen.k.2.weiter.6" to "Foiler-side live: med »trin 2 i hele netværket« og gældende trin 2 til partneren kun de afsnit, der er synlige for alle; bekræftede venner ser den også uden trin 2, så fuldt ud (inkl. vægt). Live-spot kun med »trin 2 i hele netværket« og gældende trin 2. Begge aldrig uden ja til ranglisterne, aldrig under 16 år",
@@ -8591,6 +8711,12 @@ private fun fedDAB(): Map<String, String> = mapOf(
 
 private fun fedSV(): Map<String, String> = fedSVA() + fedSVB()
 private fun fedSVA(): Map<String, String> = mapOf(
+    "ruht.titel" to "Nätverket är pausat",
+    "ruht.text" to "Ingen plattform från någon annan operatör är ansluten. De här inställningarna påverkar därför varken topplistorna eller Performance board: på pumpfoil.org är alla med automatiskt, med eller utan samtycke. Orsaken är klockleverantörernas licensvillkor.",
+    "ruht.dabei" to "Du har samtyckt tidigare. Du kan fortfarande ändra eller avsluta det under fliken för samtycke.",
+    "ruht.link" to "Läs mer: One board, every watch (på engelska)",
+    "ruht.linkFed" to "Läs mer: Federationen",
+    "ruht.artikel" to "Den här delen beskriver hur nätverket fungerar. Just nu körs det bara mellan våra egna servrar; ingen plattform från en annan operatör är ansluten.",
     "consent.netzweit.titel" to "Världsomfattande rankingar?",
     "consent.netzweit.text" to "Pumpfoil är ett nätverk av flera servrar. Du bestämmer om du är med i topplistor, på Performance-Board och i federationsövergripande event över alla servrar och kan interagera med åkare på andra servrar. Utan bock stannar allt ditt på den här servern.",
     "consent.netzweit.haken" to "Ja, jag deltar i de världsomfattande rankingarna",
@@ -8727,7 +8853,7 @@ private fun fedSVA(): Map<String, String> = mapOf(
     "stufen.k.immer.weiter.7" to "Arbetsnyckel: rutinarbete — listan över släppta nodpaket och versionerna av analysen — signeras av en arbetsnyckel som roten (2 av 3) lägger in i serverlistan med ett syfte; bara roten sätter, ersätter eller återkallar den. Båda dokumenten färdas för sig med egen version, som bara går uppåt. Om en arbetsnyckel återkallas eller löper ut slutar dess dokument gälla genast (tills en ny signerar dem igen)",
     "stufen.k.immer.weiter.8" to "”Samma operatör” (grunden för nivå 5 och reservuppladdning från klockan) kan bara sättas om serverlistan anger samma operatör för båda servrarna (om båda är listade)",
     "stufen.k.immer.weiter.9" to "Operatörsmanifest: varje nod publicerar, signerat med sin nyckel, operatör, integritetskontakt, jurisdiktion, värdland, erbjudna nivåer, beredskap för PUB-avtal och den accepterade versionen av nätverksavtalet (offentligt på /fed/v1/manifest, underhålls under Admin › Federation › Network › Presence). Partner kontrollerar det mot nodens nyckel; serverlistan hänvisar till det via hash och anger varje nods land",
-    "stufen.k.immer.weiter.10" to "Nätverksavtal (version nv-3, läsbart på tyska och engelska i admin): syfte, raderingsfrister, säkerhet, rapportering av incidenter inom 24 h, utträde; manifestet registrerar godkännandet med version, texthash och tid, och en ny version måste godkännas på nytt",
+    "stufen.k.immer.weiter.10" to "Nätverksavtal (version nv-4, läsbart på tyska och engelska i admin): syfte, raderingsfrister, säkerhet, rapportering av incidenter inom 24 h, utträde; manifestet registrerar godkännandet med version, texthash och tid, och en ny version måste godkännas på nytt",
     "stufen.k.immer.weiter.11" to "Noder utanför EU/EES: manifestet måste ange grunden för överföringen (beslut om adekvat skyddsnivå, standardavtalsklausuler, bindande företagsbestämmelser eller beskrivet i ord) — utan den lagrar noden inget manifest. Åkare ser ”server i <land>, utanför EU” i nätverksvyn",
     "stufen.k.immer.weiter.12" to "Varje förfrågan mellan servrar är signerad (Ed25519, klocka ±5 min, bunden till mottagaren, skrivande förfrågningar kan inte återspelas); avslag (spärrad, borttagen från listan, spärrlista, inte partner) kommer tillbaka signerade, varefter avsändaren bara frågar var 30:e min",
     "stufen.k.immer.weiter.13" to "Avsändaren signalerar nyheter med en signerad knuff; mottagaren hämtar alltid själv",
@@ -8818,11 +8944,11 @@ private fun fedSVA(): Map<String, String> = mapOf(
     "stufen.k.2.nicht.1" to "Inga rådata (acceleration, fullständig GPS), ingen brädlutning, ingen klocktid per åk, inga foton i full storlek, inga inloggningsuppgifter",
     "stufen.k.2.nicht.2" to "Inget till servrar med bara nivå 1 emellan — inte heller vidarebefordrat",
     "stufen.k.2.nicht.3" to "Ingen nivå 2 för enskilda partner: webben erbjuder inget val per partner, API och REST accepterar bara nivå 1 (återkallelse) per partner",
+)
+private fun fedSVB(): Map<String, String> = mapOf(
     "stufen.k.2.weiter.1" to "Nivå 2 förutsätter ”Ja, jag deltar i de världsomfattande rankingarna” och slår på det; att ta tillbaka sitt ja avslutar även nivå 2. Tillbaka till nivå 1 fungerar direkt, att slå på igen tidigast en timme efter den senaste återkallelsen; spärrat under 16",
     "stufen.k.2.weiter.2" to "I hela nätverket: hemservern signerar varje kopia; direkta partner för den bara vidare över sina egna nivå 2-länkar, relays kan inte ändra något",
     "stufen.k.2.weiter.3" to "Samtycke återkallat eller passet inte längre i grundutbytet → signerad raderingsmarkör längs samma vägar, detaljerna försvinner överallt (oftast inom några minuter)",
-)
-private fun fedSVB(): Map<String, String> = mapOf(
     "stufen.k.2.weiter.4" to "Puls är ett fält för integritet i nätverket (i samtyckesdialogen, förval av — bara om åkaren uttryckligen bockar i det): gäller bara om åkare OCH hemnod tillåter det — då går det överallt dit detaljerna går. En nod med puls av lagrar ingen och för inte vidare kvitton med puls; noder som bara ligger bakom den får då inte de här detaljerna",
     "stufen.k.2.weiter.5" to "Federationsövergripande event: med nivå 2 automatiskt med från eventets start — inte i event som åkaren själv har lämnat; eventdata förseglade till värden, enligt integriteten i nätverket, aldrig puls; om plattformen valde ”utan GPS” även där bara teckningen i stället för spåret. Tillbaka till nivå 1 avslutar det automatiska deltagandet i pågående event",
     "stufen.k.2.weiter.6" to "Foilersidan live: med ”nivå 2 i hela nätverket” och gällande nivå 2 till partnern bara de avsnitt som är synliga för alla; bekräftade vänner ser den även utan nivå 2, då fullständigt (inkl. vikt). Livespot bara med ”nivå 2 i hela nätverket” och gällande nivå 2. Båda aldrig utan rankingjaet, aldrig under 16",
@@ -9057,6 +9183,12 @@ private fun fedSVB(): Map<String, String> = mapOf(
 
 private fun fedHU(): Map<String, String> = fedHUA() + fedHUB()
 private fun fedHUA(): Map<String, String> = mapOf(
+    "ruht.titel" to "A hálózat szünetel",
+    "ruht.text" to "Más üzemeltető platformja nincs csatlakoztatva. Ezért ezek a beállítások nem befolyásolják sem a ranglistákat, sem a Performance boardot: a pumpfoil.org-on mindenki automatikusan részt vesz, hozzájárulással vagy anélkül. Az ok az óraszolgáltatók licencfeltételei.",
+    "ruht.dabei" to "Korábban már hozzájárultál. A hozzájárulás fülön továbbra is módosíthatod vagy visszavonhatod.",
+    "ruht.link" to "Bővebben: One board, every watch (angolul)",
+    "ruht.linkFed" to "Bővebben: A föderáció",
+    "ruht.artikel" to "Ez a rész leírja, hogyan működik a hálózat. Jelenleg csak a saját szervereink között fut; más üzemeltető platformja nincs csatlakoztatva.",
     "consent.netzweit.titel" to "Világméretű ranglisták?",
     "consent.netzweit.text" to "A Pumpfoil több szerverből álló hálózat. Te döntöd el, hogy az összes szerveren átívelően szerepelsz-e a ranglistákon, a Performance Boardon és a Federation-szintű eseményeken, és kapcsolatba léphetsz-e más szerverek versenyzőivel. Pipa nélkül minden adatod ezen a szerveren marad.",
     "consent.netzweit.haken" to "Igen, részt veszek a világméretű ranglistákon",
@@ -9193,7 +9325,7 @@ private fun fedHUA(): Map<String, String> = mapOf(
     "stufen.k.immer.weiter.7" to "Munkakulcs: a rutint — a jóváhagyott csomópont-csomagok listáját és a kiértékelés változatait — egy munkakulcs írja alá, amelyet a gyökér (3-ból 2) a szerverlistában céllal együtt jelöl ki; csak a gyökér jelöli ki, cseréli vagy vonja vissza. Mindkét dokumentum önállóan halad, saját, csak növekvő verzióval. Ha egy munkakulcsot visszavonnak vagy lejár, a dokumentumai azonnal érvényüket vesztik (amíg egy új újra alá nem írja őket)",
     "stufen.k.immer.weiter.8" to "A „saját üzemeltető” (az 5. szint és az órakitérés alapja) csak akkor állítható be, ha a szerverlista mindkét szerverhez ugyanazt az üzemeltetőt nevezi meg (amennyiben mindkettő szerepel benne)",
     "stufen.k.immer.weiter.9" to "Üzemeltetői manifeszt: minden csomópont közzéteszi, a kulcsával aláírva, az üzemeltetőt, az adatvédelmi kapcsolattartót, a joghatóságot, a tárhely országát, a kínált szinteket, az adatfeldolgozási szerződésre való készséget és a hálózati megállapodás elfogadott változatát (nyilvános: /fed/v1/manifest, kezelése: Admin › Federation › Network › Presence). A partnerek a csomópont kulcsával ellenőrzik; a szerverlista hash-sel hivatkozik rá, és megnevezi minden csomópont országát",
-    "stufen.k.immer.weiter.10" to "Hálózati megállapodás (nv-3 változat, németül és angolul olvasható az adminban): cél, törlési határidők, biztonság, incidensek jelentése 24 órán belül, kilépés; az elfogadást a manifeszt rögzíti a változattal, a szöveg hash-ével és az időponttal, egy új változatot újra el kell fogadni",
+    "stufen.k.immer.weiter.10" to "Hálózati megállapodás (nv-4 változat, németül és angolul olvasható az adminban): cél, törlési határidők, biztonság, incidensek jelentése 24 órán belül, kilépés; az elfogadást a manifeszt rögzíti a változattal, a szöveg hash-ével és az időponttal, egy új változatot újra el kell fogadni",
     "stufen.k.immer.weiter.11" to "EU/EGT-n kívüli csomópontok: a manifesztben kötelező a továbbítás jogalapja (megfelelőségi határozat, általános szerződési feltételek, kötelező erejű szervezeti szabályok vagy leírva) — enélkül a csomópont nem ment manifesztet. A versenyzők a hálózati nézetben látják: „Szerver itt: <ország>, az EU-n kívül”",
     "stufen.k.immer.weiter.12" to "A szerverek közötti minden kérés alá van írva (Ed25519, időpont ±5 perc, a címzetthez kötve, az írók nem ismételhetők); az elutasítások (letiltva, listáról levéve, tiltólista, nem partner) aláírva érkeznek vissza, utána a küldő már csak 30 percenként kérdez",
     "stufen.k.immer.weiter.13" to "Az újdonságokat a küldő aláírt értesítéssel jelzi; az átvételt mindig a címzett végzi",
@@ -9284,11 +9416,11 @@ private fun fedHUA(): Map<String, String> = mapOf(
     "stufen.k.2.nicht.1" to "Nincsenek nyers adatok (gyorsulás, teljes GPS), nincs a deszka helyzete, nincs időpont futamonként, nincsenek eredeti méretű fotók, nincsenek hozzáférési adatok",
     "stufen.k.2.nicht.2" to "Semmi olyan szervereknek, amelyekkel csak az 1. szint érvényes — továbbadva sem",
     "stufen.k.2.nicht.3" to "Nincs 2. szint egyes partnereknek: a web nem kínál partnerenkénti választást, az API és a REST partnerenként csak az 1. szintet (visszavonás) fogadja el",
+)
+private fun fedHUB(): Map<String, String> = mapOf(
     "stufen.k.2.weiter.1" to "A 2. szint feltétele az „Igen, részt veszek a világméretű ranglistákon”, és azt is bekapcsolja; aki visszavonja az igent, a 2. szintet is elveszíti. Az 1. szintre való visszalépés azonnal megy, az újbóli bekapcsolás legkorábban egy órával az utolsó visszavonás után; 16 év alatt zárolva",
     "stufen.k.2.weiter.2" to "Hálózatszerte: az otthoni szerver minden másolatot aláír; a közvetlen partnerek csak a saját 2. szintű kapcsolataikon keresztül adják tovább, a továbbítók semmit sem tudnak megváltoztatni",
     "stufen.k.2.weiter.3" to "Hozzájárulás visszavonva, vagy az edzés már nincs az alapcserében → aláírt törlési jelölés ugyanazon az úton, a részletek mindenhonnan eltűnnek (többnyire perceken belül)",
-)
-private fun fedHUB(): Map<String, String> = mapOf(
     "stufen.k.2.weiter.4" to "A pulzus a hálózati adatvédelem egyik mezője (a hozzájárulási párbeszédablakban, alapértelmezés: ki — csak a versenyző kifejezett pipájával): csak akkor érvényes, ha a versenyző ÉS az otthoni csomópont is engedélyezi — ekkor a részletekkel együtt mindenhová eljut. Egy kikapcsolt pulzusú csomópont nem tárol pulzust, és nem adja tovább a pulzust tartalmazó igazolásokat; a csak mögötte lévő csomópontok ekkor nem kapják meg ezeket a részleteket",
     "stufen.k.2.weiter.5" to "Federation-szintű események: a 2. szinttel automatikusan részt veszel az esemény kezdetétől — kivéve azokat az eseményeket, amelyekről a versenyző maga kijelentkezett; esemény-adatok lepecsételve a házigazdához, a hálózati adatvédelem szerint, pulzus soha; ha a platform a „GPS nélkül” beállítást választotta, ott is csak a rajz a nyomvonal helyett. Az 1. szintre való visszalépés befejezi a folyamatban lévő események automatikus részvételeit",
     "stufen.k.2.weiter.6" to "Foiler-oldal élőben: „2. szint a hálózatban” beállítással és a partnerrel érvényes 2. szinttel csak a mindenkinek szóló szakaszok; a megerősített barátok 2. szint nélkül is látják, ekkor teljes egészében (a testsúllyal együtt). Élő spot csak „2. szint a hálózatban” beállítással és érvényes 2. szinttel. Mindkettő soha ranglista-igen nélkül, 16 év alatt soha",

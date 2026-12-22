@@ -26,7 +26,7 @@ enum LocFed {
     static let sprachen: [String: [String: String]] = {
         var d: [String: [String: String]] = [:]
         d["de"] = zusammen([_de0, _de1, _de2, _de3, _de4, _de5, _de6, _de7, _de8])
-        d["gsw"] = zusammen([_gsw0, _gsw1, _gsw2])
+        d["gsw"] = zusammen([_gsw0, _gsw1, _gsw2, _gsw3])
         d["de-AT"] = zusammen([_de_AT0])
         d["en"] = zusammen([_en0, _en1, _en2, _en3, _en4, _en5, _en6, _en7, _en8])
         d["fr"] = zusammen([_fr0, _fr1, _fr2, _fr3, _fr4, _fr5, _fr6, _fr7, _fr8])
@@ -213,6 +213,12 @@ enum LocFed {
         "perfTor.performanceAcrossTheNetwork": "Performance im ganzen Netz",
         "perfTor.thePerformanceBoardComparesYour": "Das Performance-Board vergleicht deine Tagesplätze mit den Fahrern aller Server im Pumpfoil-Netz. Es ist nur sichtbar, wenn du selbst mitmachst — dann zählst du dort auch im Feld der anderen mit (ohne Namen).",
         "perfTor.whyOnlyWithConsentDaily": "Warum nur mit Zustimmung? Die Tagesplätze und Saisonpunkte werden für das ganze Netz gemeinsam berechnet. Würden hier auch Fahrer ohne Zustimmung mitgezählt, ergäben sich auf diesem Server für alle andere Plätze und Punkte als im übrigen Netz — der Punktestand wäre nicht mehr derselbe wie auf den anderen Servern.",
+        "ruht.artikel": "Dieser Teil beschreibt, wie das Netz funktioniert. Zurzeit läuft es nur zwischen unseren eigenen Servern, keine Plattform eines anderen Betreibers ist verbunden.",
+        "ruht.dabei": "Du hast früher zugestimmt. Unter „Zustimmung“ kannst du das weiterhin ändern oder beenden.",
+        "ruht.link": "Mehr dazu: Ein Board, jede Uhr",
+        "ruht.linkFed": "Mehr dazu: Die Federation",
+        "ruht.text": "Es ist keine Plattform eines anderen Betreibers verbunden. Diese Einstellungen haben deshalb keinen Einfluss auf Bestenlisten und Performance-Board: Auf pumpfoil.org ist jeder automatisch dabei, mit oder ohne Zustimmung. Der Grund sind die Lizenzbedingungen der Uhren-Anbieter.",
+        "ruht.titel": "Das Netz ruht zurzeit",
         "schaufenster.next": "Weiter",
         "schaufenster.noConnectedOperatorPresentsItself": "Noch kein verbundener Betreiber stellt sich hier vor.",
         "schaufenster.previous": "Zurück",
@@ -225,7 +231,7 @@ enum LocFed {
         "stufen.k.1.gespeichert.3": "Spots auf der Spot-Karte (nahe Spots zusammengeführt); Namensliste (nur Hashes) für die Namensprüfung — bei doppeltem Namen zeigt das Profil einen Hinweis",
         "stufen.k.1.gespeichert.4": "Spot-Beschreibungen der Partner erscheinen an einem eigenen Spot in der Nähe (unter 150 m), nur zum Lesen",
         "stufen.k.1.gespeichert.5": "Teams der Partner in der Team-Wertung federationsweiter Events (Wappen am Fahrer); Teams, die ihre Leitung im Netz zeigt, zusätzlich in der Teamliste und mit eigener Teamseite (nur lesen)",
-        "stufen.k.1.gespeichert.6": "Löschmarken bleiben stehen, damit nichts wieder eingespielt wird",
+        "stufen.k.1.gespeichert.6": "Löschmarken bleiben stehen, damit nichts wieder eingespielt wird; dazu ein Nachweis ohne Kennungen (nur Art, Anzahl, Log-Nummer, Zeit): je ausgegebener Löschmarke, wann welcher Partner sie quittiert hat, und je Abruf, wie viele Löschmarken welcher Art von wem hier umgesetzt wurden (Admin › Federation › Log, seit 11.12.2026)",
         "stufen.k.1.nicht.1": "Keine Spur und keine Koordinaten, keine Daten der einzelnen Läufe, keine Rohdaten, keine Fotos, kein Puls, keine E-Mail, keine Chats",
         "stufen.k.1.nicht.2": "Kein Vergleich (/vergleich) mit Partner-Sessions — der braucht die Läufe aus Stufe 2",
         "stufen.k.1.nicht.3": "Keine knoten-lokalen Events — ins Netz gehen nur federationsweite mit signiertem Paket; Kopien ohne Paket nehmen Partner nicht an",
@@ -240,15 +246,15 @@ enum LocFed {
         "stufen.k.1.uebertragen.15": "Zeilen eigener Fahrer in diesen Bestenlisten nur mit Ja und nie unter 16, nach ihrer Netz-Privatsphäre (Ort aus → kein Spot, keine Zeitzone; Startzeit aus → nur die volle Stunde); im endgültigen Ergebnis bleibt, wer beim Mitmachen eingewilligt hat",
         "stufen.k.1.uebertragen.16": "Teilnahmen an federationsweiten Events anderer Gastgeber: Gastgeber, Event, Fahrer-Kennung, seit wann, Bedingungs-Hash — signiert, im ganzen Netz",
         "stufen.k.1.uebertragen.17": "Namensliste: gesalzener Hash des Anzeigenamens der Konten mit Ja (auch versteckter, ohne unter 16), ohne Anlagedatum — nur für netzweit eindeutige Namen; im ganzen Netz, auch über Dritte",
+    ]
+
+    private static let _de4: [String: String] = [
         "stufen.k.1.uebertragen.18": "Welche Konten es gibt (nur die Kennung; nur Konten mit Ja, nie unter 16; nur an direkte Partner) — wird ein Konto gelöscht oder das Ja zurückgenommen, löscht jeder Partner alles dazu: Gast-Konto, Nachrichten, Kommentare, Likes, Bilder, Spot-Beschreibungen, Spiegel, Sicherungen; in endgültigen Event-Ergebnissen bleiben Name und Wert, Bild und Session-Link fallen weg. Netzweit, wenn der Fahrer netzweit lief",
         "stufen.k.1.uebertragen.19": "Spots: Name, Gewässer, Mittelpunkt, Zahl der Sessions — gezählt nur Sessions von Fahrern mit Ja (ab 16), deren „Ort und Spot“ im Netz bei Fahrer und Knoten an ist, in Sportarten, die der Knoten ins Netz gibt, ohne verborgene Orte; Knoten mit Ort aus: keine Spots; im ganzen Netz",
         "stufen.k.1.uebertragen.2": "Je Session: Start (sekundengenau; nur die volle Stunde, wenn „Genaue Startzeit“ im Netz aus ist; 12:00 Ortszeit bei „Uhrzeit verbergen“), Sportart, Ort und Spot-Kennung (fehlen bei verborgenem Ort oder „Ort und Spot“ im Netz aus), Bildunterschrift (immer), Link (nicht bei kopflosen Knoten)",
         "stufen.k.1.uebertragen.20": "Spot-Beschreibungen (Text, Name und Bild des Verfassers, Spot mit Lage, Zahl der Likes, Änderungszeit; ohne Fotos), nur von Verfassern mit Ja, deren „Ort und Spot“ im Netz an ist (Fahrer und Knoten) — ausgeblendet oder gelöscht → überall weg; im ganzen Netz, auch über Dritte",
         "stufen.k.1.uebertragen.21": "Heatmap: nur die Zahl der Sessions je Kartenzelle (keine Session, keine Spur, kein Fahrer), täglich — nur Sessions von Fahrern mit Ja (ab 16) und „Ort und Spot“ im Netz an, Sportarten-Filter des Knotens; ein Knoten mit Ort aus schickt eine leere Heatmap; signiert von der Heimat, im ganzen Netz weitergereicht",
         "stufen.k.1.uebertragen.22": "Welche Spots gerade grün sind — nur ja/nein, Regel wie lokal; gezählt nur Fahrer mit Ja und „Ort und Spot“ im Netz, als „gerade dort“ nur mit genauer Startzeit im Netz; Knoten mit Ort oder Startzeit aus: keine; im ganzen Netz über die signierten Netz-Zahlen",
-    ]
-
-    private static let _de4: [String: String] = [
         "stufen.k.1.uebertragen.23": "Teams mit angenommenen Team-Bedingungen: Name, Wappen, Farbe, Land. Fassung 1 (nur für Events): nur öffentliche Teams, als Mitglieder nur, wer bei einem laufenden oder kommenden federationsweiten Event mitmacht; „Team im Netz“ (Fassung 2): dazu Beschreibung, Beitrittsart und alle Mitglieder mit Name und Rolle, die beim Beitritt zugestimmt haben — nie ohne Ja oder unter 16; im ganzen Netz",
         "stufen.k.1.uebertragen.24": "Teams anderer Server beitreten geht nur, wenn deren Server über Stufe-2-Verbindungen erreichbar ist: der Beitritt wird bei der eigenen Heimat erklärt und reist mit ihrem Beleg nur über Stufe-2-Verbindungen zur Heimat des Teams (Name, Land, Profilbild, Beitrittszeit)",
         "stufen.k.1.uebertragen.3": "Kennzahlen: Zahl der Läufe, Strecke und Zeit auf dem Foil, Höchst- und Bestwerte (Strecke, Dauer, Tempo, längstes Gleiten), Pumps (alte Zählung und pg-1), Sprints (100/200/300 m, 60 s), Gesamtstrecke, Erkennungsart",
@@ -288,15 +294,15 @@ enum LocFed {
         "stufen.k.2.uebertragen.4": "Spur je Lauf (ohne das Paddeln dazwischen), ausgedünnt (höchstens 400 Punkte, 40 Läufe) — für die Heatmap beim Partner",
         "stufen.k.2.uebertragen.5": "Fotos und Video-Links der Session (nicht gesperrt, nicht aus dem Warteraum neuer Konten); Ausrüstung steht in Stufe 1 (seit 02.12.2026)",
         "stufen.k.2.uebertragen.6": "Je Lauf (höchstens 400 Punkte): Tempo und Pump-Takt je Spurpunkt, Stellen der erkannten Pumps, alle Sprint-Fenster — die Karte beim Partner färbt danach wie lokal; Puls je Punkt nur, wenn Fahrer UND Knoten Puls im Netz erlauben",
+    ]
+
+    private static let _de5: [String: String] = [
         "stufen.k.2.uebertragen.7": "Foiler-Seite live: der Partner fragt sie bei jedem Aufruf neu bei der Heimat ab; nichts davon wird gespeichert",
         "stufen.k.2.uebertragen.8": "Live-Spot an bestätigte Freunde auf dem Partner (eigene Zustimmung je Freund)",
         "stufen.k.2.weiter.1": "Stufe 2 setzt „Ja, ich nehme an den weltweiten Ranglisten teil“ voraus und schaltet es mit ein; wer das Ja widerruft, verliert Stufe 2 mit. Zurück auf Stufe 1 geht sofort, wieder einschalten frühestens eine Stunde nach dem letzten Widerruf; unter 16 gesperrt",
         "stufen.k.2.weiter.2": "Netzweit: die Heimat signiert jede Kopie; direkte Partner reichen sie nur über ihre eigenen Stufe-2-Verbindungen weiter, Weiterreicher können nichts ändern",
         "stufen.k.2.weiter.3": "Zustimmung zurück oder Session nicht mehr im Grundaustausch → signierte Löschmarke auf demselben Weg, die Details verschwinden überall (meist innerhalb von Minuten)",
         "stufen.k.2.weiter.4": "Puls ist ein Feld der Netz-Privatsphäre (im Zustimmungsdialog, Vorgabe aus — nur mit ausdrücklichem Haken des Fahrers): wirksam nur, wenn Fahrer UND Heimat-Knoten ihn erlauben — dann geht er mit den Details überall hin. Ein Knoten mit Puls aus speichert keinen und reicht Belege mit Puls nicht weiter; Knoten nur hinter ihm bekommen diese Details dann nicht",
-    ]
-
-    private static let _de5: [String: String] = [
         "stufen.k.2.weiter.5": "Federationsweite Events: mit Stufe 2 automatisch dabei ab Event-Start — nicht bei Events, von denen sich der Fahrer selbst abgemeldet hat; Event-Daten versiegelt an den Gastgeber, nach der Netz-Privatsphäre, nie Puls; hat die Plattform „ohne GPS“ gewählt, auch dort nur die Zeichnung statt der Spur. Zurück auf Stufe 1 beendet die automatischen Teilnahmen laufender Events",
         "stufen.k.2.weiter.6": "Foiler-Seite live: mit „Stufe 2 netzweit“ und wirksamer Stufe 2 zum Partner nur die Abschnitte für alle; bestätigte Freunde sehen sie auch ohne Stufe 2, dann ganz (inkl. Gewicht). Live-Spot nur mit „Stufe 2 netzweit“ und wirksamer Stufe 2. Beides nie ohne Ranglisten-Ja, nie unter 16",
         "stufen.k.2.weiter.7": "Netz-Privatsphäre gilt auch hier: Ort aus → Foiler-Seite ohne Heimspot und Spot-Namen, Live-Spot ohne Spot; Startzeit aus → Zeiten der Foiler-Seite nur auf die volle Stunde, kein Live-Spot",
@@ -336,15 +342,15 @@ enum LocFed {
         "stufen.k.5.gespeichert.2": "Lesende Kopie: auf dem Standby läuft eine zweite Instanz nur lesend, nur lokal erreichbar (foil-node reicht /ersatz-lesen/… durch); das Original nennt ihre Adresse in /api/ersatz-lesen und in der CSP. Kein Load Balancer, kein DNS",
         "stufen.k.5.nicht.1": "Nichts vom Ersatz zum Original außer Steuerung (Quittungen, Anforderung einer Grundkopie)",
         "stufen.k.5.nicht.2": "Kein gegenseitiger Spiegel: Stufe 5 läuft nur vom Original zum Ersatz, ohne Zwilling-Ankündigung bei anderen Partnern; Spiegel-Blöcke aus der früheren Fassung löscht der Absender beim Partner",
+    ]
+
+    private static let _de6: [String: String] = [
         "stufen.k.5.titel": "Hot Swap: Ersatzserver desselben Betreibers",
         "stufen.k.5.uebertragen.1": "Vom Original zum Ersatz, laufend: die ganze Datenbank als Postgres-Standby (WAL-Pakete über HTTPS, etwa 1 Minute Verzug) — alle Konten mit Zugangsdaten und Admin-Recht, Sessions, Teams, Events, Aussehen, Partner, gleiche IDs",
         "stufen.k.5.uebertragen.2": "Zu Beginn und nach jeder Unterbrechung eine Grundkopie (pg_basebackup) auf Anforderung des Ersatzes, in 8-MB-Stücken fortsetzbar, Prüfsumme (SHA-256) geprüft",
         "stufen.k.5.uebertragen.3": "Alle Dateien aus data/ und media/ (Rohdaten, Fotos, Logos): Änderungen in jedem Abgleich-Takt, Löschungen alle 6 h",
         "stufen.k.5.uebertragen.4": "Identitätspaket des Originals (.env und Signier-Schlüssel), versiegelt an den Ersatz, alle 6 Stunden neu geholt",
         "stufen.k.5.uebertragen.5": "Uploads: Uhren und Apps weichen auch zum Partner mit Haken „Stufe 5“ aus, wenn das Original wiederholt nicht antwortet und der Partner schon — schon mit dem Haken allein, ohne Rolle und ohne Einzelwahl; nie für Fahrer unter 16. Der Partner lagert nur zwischen und liefert an die Heimat ab",
-    ]
-
-    private static let _de6: [String: String] = [
         "stufen.k.5.weiter.1": "Die Rolle des Partners gilt nur aus seiner signierten Antwort. Stehen beide in der signierten Serverliste, muss der Betreiber dort gleich sein — sonst lehnt der Server den Haken ab (409) bzw. nimmt ihn im nächsten Abgleich selbst weg; ist einer nicht gelistet, gilt die Erklärung beider Admins",
         "stufen.k.5.weiter.10": "Rolle weg, unpassend, Partner blockiert oder aus der Partnerliste genommen → Archivierung beim Original aus, Spool und Grundkopie gelöscht; beim Ersatz wird die lesende Kopie angehalten, Datenbank-Kopie, Dateien und Identitätspaket bleiben liegen (nicht mehr aktualisiert)",
         "stufen.k.5.weiter.11": "Beim ersten Einrichten startet das Original seine Datenbank einmal neu, falls die Archivierung noch nicht an war (wenige Sekunden ohne Datenbank)",
@@ -384,15 +390,15 @@ enum LocFed {
         "stufen.k.immer.uebertragen.5": "Federationsweite Events des Gastgebers samt Bestenlisten an alle Partner, auch an Stufe-1-Partner (eigene Fahrer nur mit Einwilligung, nie unter 16, mit ihrer Netz-Privatsphäre); knoten-lokale Events bleiben auf dem Knoten",
         "stufen.k.immer.uebertragen.6": "Team-Events an die Heimat von Mitgliedern anderer Server, dort nur für diese Mitglieder sichtbar: Zeilen lokaler Mitglieder nur mit Einwilligung, nie unter 16, mit ihrer Netz-Privatsphäre; Summen ohne Namen",
         "stufen.k.immer.uebertragen.7": "Kommentare (schreiben, bearbeiten, löschen, antworten) an Sessions anderer Instanzen, Likes und Meldungen an deren Spot-Beschreibungen — nur mit eigener Einwilligung, nie unter 16, nur an Inhalte von Fahrern im Netz; eigene Kommentare löschen geht immer. Likes an Sessions anderer Instanzen auch ohne Einwilligung — dann anonym, nur als Zähler (Pseudonym je Server, kein Name, kein Bild, keine Konto-ID); unter 16 gar nicht",
-        "stufen.k.immer.uebertragen.8": "Melden an Sessions anderer Instanzen — „Sieht nicht nach Pumpfoil aus“, „Unangemessen“ und Kommentare melden — geht immer (auch ohne Einwilligung des Melders, auch wenn Likes & Kommentare mit dem Partner aus sind, auch bei Sessions, die nur über Relay kamen; nicht mit Melde-Sperre, nie unter 16): die Meldung reist synchronisiert durchs ganze Netz, der Melder nur als Pseudonym, die Heimat wendet sie wie eine lokale Meldung an („nicht Pumpfoil“: aus dem Netz, bis der Fahrer zuordnet). Abstellen kann man das nicht, auch nicht auf Stufe 1",
-        "stufen.k.immer.uebertragen.9": "Freundschaften mit Fahrern direkter Partner: nur wenn beide eingewilligt haben, nie unter 16; nach einem Widerruf endet sie beim Partner (ein neues Ja stellt sie nicht wieder her). Freunde sehen die Profilseite inkl. Gewicht live von der Heimat, mit der Netz-Privatsphäre des Fahrers",
-        "stufen.k.immer.weiter.1": "Stufe gilt nur, wenn BEIDE Seiten zustimmen: jede Instanz lernt (signiert, alle 10 min bzw. sofort aus einer Ablehnung), bis zu welcher Stufe der Partner von ihr annimmt; wirksam ist der kleinere Wert, ab Stufe 3 nur mit vermerkter Vereinbarung (AVV) oder eigenem Betreiber. Admins sehen in der Partnerliste, wenn der Partner weniger annimmt",
-        "stufen.k.immer.weiter.10": "Netzvereinbarung (Fassung nv-3, DE und EN im Admin lesbar): Zweck, Löschfristen, Sicherheit, Meldung von Pannen binnen 24 h, Austritt; die Annahme hält das Manifest mit Fassung, Text-Hash und Zeit fest, eine neue Fassung muss neu angenommen werden",
-        "stufen.k.immer.weiter.11": "Knoten außerhalb von EU/EWR: im Manifest Pflicht ist die Grundlage der Übermittlung (Angemessenheitsbeschluss, Standardvertragsklauseln, verbindliche interne Vorschriften oder beschrieben) — ohne sie speichert der Knoten kein Manifest. Fahrer sehen in der Netz-Ansicht „Server in <Land>, außerhalb der EU“",
-        "stufen.k.immer.weiter.12": "Jede Anfrage zwischen Servern ist signiert (Ed25519, Uhrzeit ±5 min, an den Empfänger gebunden, schreibende nicht wiederholbar); Absagen (blockiert, aus der Liste genommen, Sperrliste, kein Partner) kommen signiert zurück, danach fragt der Absender nur noch alle 30 min",
     ]
 
     private static let _de7: [String: String] = [
+        "stufen.k.immer.uebertragen.8": "Melden an Sessions anderer Instanzen — „Sieht nicht nach Pumpfoil aus“, „Unangemessen“ und Kommentare melden — geht immer (auch ohne Einwilligung des Melders, auch wenn Likes & Kommentare mit dem Partner aus sind, auch bei Sessions, die nur über Relay kamen; nicht mit Melde-Sperre, nie unter 16): die Meldung reist synchronisiert durchs ganze Netz, der Melder nur als Pseudonym, die Heimat wendet sie wie eine lokale Meldung an („nicht Pumpfoil“: aus dem Netz, bis der Fahrer zuordnet). Abstellen kann man das nicht, auch nicht auf Stufe 1",
+        "stufen.k.immer.uebertragen.9": "Freundschaften mit Fahrern direkter Partner: nur wenn beide eingewilligt haben, nie unter 16; nach einem Widerruf endet sie beim Partner (ein neues Ja stellt sie nicht wieder her). Freunde sehen die Profilseite inkl. Gewicht live von der Heimat, mit der Netz-Privatsphäre des Fahrers",
+        "stufen.k.immer.weiter.1": "Stufe gilt nur, wenn BEIDE Seiten zustimmen: jede Instanz lernt (signiert, alle 10 min bzw. sofort aus einer Ablehnung), bis zu welcher Stufe der Partner von ihr annimmt; wirksam ist der kleinere Wert, ab Stufe 3 nur mit vermerkter Vereinbarung (AVV) oder eigenem Betreiber. Admins sehen in der Partnerliste, wenn der Partner weniger annimmt",
+        "stufen.k.immer.weiter.10": "Netzvereinbarung (Fassung nv-4, DE und EN im Admin lesbar): Zweck, Löschfristen, Sicherheit, Meldung von Pannen binnen 24 h, Austritt; die Annahme hält das Manifest mit Fassung, Text-Hash und Zeit fest, eine neue Fassung muss neu angenommen werden",
+        "stufen.k.immer.weiter.11": "Knoten außerhalb von EU/EWR: im Manifest Pflicht ist die Grundlage der Übermittlung (Angemessenheitsbeschluss, Standardvertragsklauseln, verbindliche interne Vorschriften oder beschrieben) — ohne sie speichert der Knoten kein Manifest. Fahrer sehen in der Netz-Ansicht „Server in <Land>, außerhalb der EU“",
+        "stufen.k.immer.weiter.12": "Jede Anfrage zwischen Servern ist signiert (Ed25519, Uhrzeit ±5 min, an den Empfänger gebunden, schreibende nicht wiederholbar); Absagen (blockiert, aus der Liste genommen, Sperrliste, kein Partner) kommen signiert zurück, danach fragt der Absender nur noch alle 30 min",
         "stufen.k.immer.weiter.13": "Neues meldet der Absender per signiertem Anstoß; abgeholt wird immer vom Empfänger",
         "stufen.k.immer.weiter.14": "Aufnahme: ein neuer Knoten stellt einen selbst-signierten Antrag (Betreiber, Kontakt, Impressum, Datenschutz, gewünschte Stufe); angenommen wird erst nach vermerkter Vereinbarung, die Antwort geht signiert zurück. Beim Eintragen in die Serverliste prüft das Werkzeug das Manifest des Knotens (Signatur, Pflichtangaben, aktuelle Netzvereinbarung angenommen)",
         "stufen.k.immer.weiter.15": "Federationsweite Events: neue globale Events des offiziellen Teams und angenommene Vorschläge sind standardmäßig federationsweit. Mitmachen je Event auf der eigenen Heimat mit allen Teilnahmebedingungen, nur mit Einwilligung (Stufe 1; der Klick auf „Mitmachen“ kann sie miterteilen), nie unter 16; Gäste machen auf ihrer Heimat mit",
@@ -432,15 +438,15 @@ enum LocFed {
         "stufen.k.relay.titel": "Weiterreichen über Instanzen, die keine Partner sind",
         "stufen.k.relay.uebertragen.1": "Relay-Stufe 1 „Zahlen“ (Vorgabe an): jede Instanz signiert ihre eigenen Summen — Fahrer (Konten), Sessions, Pumps, gerade am Pumpen, nur über eigene Fahrer mit Einwilligung (nie unter 16, keine Gäste) und nur als Zahl; der eigene Banner zählt lokal alle eigenen Fahrer — dazu Lagen ihrer Spots (~100 m) und gerade grüne Spots (nur ja/nein, ~10 m), diese nur aus Sessions von Fahrern mit Einwilligung und Netz-Privatsphäre „Ort“. Ergebnis: überall dieselben Netz-Anteile, je Knoten ergänzt um die eigenen Fahrer ohne Einwilligung",
         "stufen.k.relay.uebertragen.2": "Relay-Stufe 2 „Stufe-1-Daten netzweit“: Name, Bild und Session-Kennzahlen von Fahrern mit Einwilligung (Stufe 1), mit ihrem Beleg; abgelegt wird nur, wenn „netzweit“ im signierten Beleg der Heimat steht. Löschmarken ebenfalls signiert",
+    ]
+
+    private static let _de8: [String: String] = [
         "stufen.k.relay.uebertragen.3": "„Stufe 2 netzweit“ (Fahrer wählt Stufe 2): Details, von der Heimat signiert, NUR über Verbindungen mit wirksamer Stufe 2 — jede Instanz gibt sie nur an solche Partner weiter und nimmt sie nur von solchen an. Puls nur, wenn Fahrer UND Heimat ihn federationsweit erlauben. Rückruf als signierte Löschmarke auf demselben Weg",
         "stufen.k.relay.uebertragen.4": "Ebenso netzweit über das Relay: Teilnahmen an federationsweiten Events, Teams im Netz, Plattform-Kennung samt Schaufenster-Bildern, Spots und Spot-Beschreibungen (nur aus Beiträgen mit Einwilligung und Netz-Privatsphäre „Ort“), Hashes der Anzeigenamen von Fahrern mit Einwilligung, Heatmaps (nur Sessions mit Netz-Privatsphäre „Ort“)",
         "stufen.k.relay.uebertragen.5": "Nur über Stufe-2-Verbindungen: Beitritte zu Teams anderer Knoten und die Event-Daten federationsweiter Events — diese versiegelt an den Gastgeber, Weiterreicher können sie nicht lesen",
         "stufen.k.relay.uebertragen.6": "Stufe-2-Signal jeder Instanz (signiert, nur über Stufe-2-Verbindungen, 3 Tage gültig, alle 6 h neu, bei neuem Stand alle 10 min): zeigt, wer über Stufe 2 erreichbar ist (Team-Beitritt), und trägt den eigenen Abgleich-Stand — Gastgeber federationsweiter Events sehen damit auch den Stand von Knoten, die sie nur über das Relay kennen",
         "stufen.k.relay.uebertragen.7": "Federationsweite Events samt Bestenlisten über bis zu 6 Server, nie zurück zum Gastgeber oder über einen Server, über den sie schon kamen; nur Events mit signiertem Paket, vom Admin ausgeblendete nicht",
         "stufen.k.relay.uebertragen.8": "Bestandslisten: jede Heimat signiert alle 6 h eine Liste ihres Relay-Bestands (nur Kennungen und Signierzeit); Knoten holen sie stündlich bei direkten Partnern und reichen sie weiter. Was nicht draufsteht, löscht der Empfänger; Listen älter als 2 Tage gelten nicht, ohne gültige Liste seit 7 Tagen verschwinden die Relay-Daten dieser Heimat",
-    ]
-
-    private static let _de8: [String: String] = [
         "stufen.k.relay.weiter.1": "Je Instanz abschaltbar (Admin › Federation › Netz › Daten & Datenschutz oder fed.py): Zahlen, Daten (inkl. Heatmaps), Events — aus heißt: nur eigene Einträge gehen hinaus, angenommen wird weiter; bei Events-Relay aus bekommen Partner nur unsere Events und nur Zeilen von uns und von sich",
         "stufen.k.relay.weiter.2": "Abgelegt wird nur mit gültigem Heimat-Beleg; Fahrer-Einträge (Fahrer, Session, Teilnahme, Team-Beitritt) nur, wenn „netzweit“ im signierten Beleg steht, Löschmarken nur mit Heimat-Beleg genau dieser Art; ein wieder eingespielter alter Beleg bleibt ohne Wirkung und wird nicht weitergereicht",
         "stufen.k.relay.weiter.3": "Relay-Log verdichtet sich selbst: je Eintrag bleibt nur der neueste, Löschmarken bleiben",
@@ -582,6 +588,12 @@ enum LocFed {
         "perfTor.performanceAcrossTheNetwork": "Performance im ganze Netz",
         "perfTor.thePerformanceBoardComparesYour": "S Performance-Board vergliicht dini Tagesplätz mit de Fahrer vo allne Server im Pumpfoil-Netz. Es isch nur sichtbar, wänn du sälber mitmachsch — dänn zellsch du det au im Fäld vo de andere mit (ohni Name).",
         "perfTor.whyOnlyWithConsentDaily": "Wieso nur mit Zuestimmig? D Tagesplätz und Saisonpünkt wärded fürs ganze Netz zäme brechnet. Würded da au Fahrer ohni Zuestimmig mitzellt, gäbs uf dem Server für alli anderi Plätz und Pünkt als im übrige Netz — de Punktestand wär nüme de gliich wie uf de andere Server.",
+        "ruht.artikel": "De Teil beschribt, wie s Netz funktioniert. Im Momänt laufts nur zwüsche eusne eigete Server, kei Plattform vo öpper anderem isch verbunde.",
+        "ruht.dabei": "Du häsch früener zuegstimmt. Under „Zustimmung“ chasch das wiiterhin ändere oder beände.",
+        "ruht.link": "Meh dezue: Ein Board, jede Uhr",
+        "ruht.linkFed": "Meh dezue: D Federation",
+        "ruht.text": "Es isch kei Plattform vo eme andere Betriiber verbunde. Die Iistellige händ drum kein Iifluss uf Beschtelischte und Performance-Board: Uf pumpfoil.org isch jede automatisch debi, mit oder ohni Zuestimmig. De Grund sind d Lizänzbedingige vo de Uhre-Aabieter.",
+        "ruht.titel": "S Netz isch grad i de Pause",
         "schaufenster.next": "Wiiter",
         "schaufenster.noConnectedOperatorPresentsItself": "No kein verbundene Betriiber stellt sich da vor.",
         "schaufenster.previous": "Zrugg",
@@ -610,6 +622,9 @@ enum LocFed {
         "transparenz.nutzen2.titel": "Was es dir bringt: Events im ganze Netz",
         "transparenz.nutzen2.unter": "Bi jedem federationswiite Event bisch du ab em Start automatisch debi: dini Session mit Spur und Läuf zellt, und du stahsch i de Event-Beschtelischte näbe Fahrer vo andere Server. Biispil mit erfundene Näme.",
         "transparenz.share": "Freigä",
+    ]
+
+    private static let _gsw3: [String: String] = [
         "transparenz.showExamplesAndDetails": "Biispil und Details aaluege",
         "transparenz.showLess": "Weniger aazeige",
         "transparenz.viewLarge": "Gross aaluege",
@@ -622,6 +637,12 @@ enum LocFed {
         "netzweit.spaeter": "Jetzt ned, vielleicht später",
         "netzweitBeenden.folge5": "Auf diesem Server bleibt alles, wie's is. Wieder zustimmen kannst du jederzeit hier oben (frühestens nach einer Stunde).",
         "perfTor.whyOnlyWithConsentDaily": "Warum nur mit Zustimmung? Die Tagesplätze und Saisonpunkte werden für das ganze Netz gemeinsam berechnet. Würden hier auch Fahrer ohne Zustimmung mitgezählt, ergäben sich auf diesem Server für alle andere Plätze und Punkte als im übrigen Netz — der Punktestand wär nimmer derselbe wie auf den anderen Servern.",
+        "ruht.artikel": "Der Teil da beschreibt, wie das Netz funktioniert. Derzeit läuft es nur zwischen unseren eigenen Servern, keine Plattform von wem anderen ist verbunden.",
+        "ruht.dabei": "Du hast früher zugestimmt. Unter „Zustimmung“ kannst du das weiterhin ändern oder beenden.",
+        "ruht.link": "Mehr dazu: Ein Board, jede Uhr",
+        "ruht.linkFed": "Mehr dazu: Die Federation",
+        "ruht.text": "Es ist keine Plattform eines anderen Betreibers verbunden. Diese Einstellungen haben deshalb keinen Einfluss auf Bestenlisten und Performance-Board: Auf pumpfoil.org ist jeder automatisch dabei, mit oder ohne Zustimmung. Der Grund sind die Lizenzbedingungen der Uhren-Anbieter.",
+        "ruht.titel": "Das Netz ruht derzeit",
         "transparenz.bild1.unter": "Name, Bild, Datum und Kennzahlen; dazu Bildunterschrift, Ausrüstung (Foil, Stabilisator, Mast, Brett), Uhr bzw. verknüpfte Plattform, Pumps, Sprints und — wenn ein Hakerl gesetzt is — der Spot, dazu ein Bild der Fahrtform (ohne Karte). Keine Spur, keine Lauf-Daten.",
         "transparenz.bild2.unter": "Zu Stufe 1 dazu: Spur auf der Karte, nach Tempo gefärbt, mit den erkannten Pumps (weiße Punkte) und den Sprint-Fenstern je Lauf — gezeigt ist der beste 100-m-Sprint, übertragen werden alle (100/200/300 m, schnellste Minute). Die Karte lässt sich auch nach Pump-Takt färben (nach Puls, wenn bei „Puls“ ein Hakerl gesetzt is). Jeder Lauf einzeln mit Zeit, Strecke, Tempo und Pumps. Nicht im Bild, kommen aber mit: Fotos der Session (verkleinert, ohne Metadaten) und Links zu deinen Videos.",
         "transparenz.showExamplesAndDetails": "Beispiele und Details anschauen",
@@ -785,6 +806,12 @@ enum LocFed {
         "perfTor.performanceAcrossTheNetwork": "Performance across the network",
         "perfTor.thePerformanceBoardComparesYour": "The performance board compares your daily places with the riders of all servers in the Pumpfoil network. It is only visible if you take part yourself — then you also count in the others’ field (without your name).",
         "perfTor.whyOnlyWithConsentDaily": "Why only with consent? Daily places and season points are calculated together for the whole network. If riders without consent were counted here too, everyone on this server would get different places and points than in the rest of the network — the standings would no longer match those on the other servers.",
+        "ruht.artikel": "This part describes how the network works. Right now it only runs between our own servers; no platform of another operator is connected.",
+        "ruht.dabei": "You gave your consent earlier. You can still change or end it under “Consent”.",
+        "ruht.link": "Read more: One board, every watch",
+        "ruht.linkFed": "Read more: The Federation",
+        "ruht.text": "No platform of another operator is connected. These settings therefore have no influence on the leaderboards or the Performance board: on pumpfoil.org everyone is in automatically, with or without consent. The reason is the licence terms of the watch providers.",
+        "ruht.titel": "The network is paused",
         "schaufenster.next": "Next",
         "schaufenster.noConnectedOperatorPresentsItself": "No connected operator presents itself here yet.",
         "schaufenster.previous": "Previous",
@@ -797,7 +824,7 @@ enum LocFed {
         "stufen.k.1.gespeichert.3": "Spots on the spot map (nearby spots merged); name list (hashes only) for the name check — with a duplicate name the profile shows a hint",
         "stufen.k.1.gespeichert.4": "Partners' spot descriptions appear at one's own spot nearby (under 150 m), read-only",
         "stufen.k.1.gespeichert.5": "Partners' teams in the team scoring of federation-wide events (crest on the rider); teams their leaders show in the network also in the team list and with their own team page (read-only)",
-        "stufen.k.1.gespeichert.6": "Deletion markers remain so nothing is re-imported",
+        "stufen.k.1.gespeichert.6": "Deletion markers remain so nothing is re-imported; plus a record without identifiers (only type, count, log number, time): for each deletion marker sent, when which partner confirmed it, and per fetch how many deletion markers of which type from whom were applied here (Admin › Federation › Log, since 11 Dec 2026)",
         "stufen.k.1.nicht.1": "No track and no coordinates, no data of individual runs, no raw data, no photos, no heart rate, no e-mail, no chats",
         "stufen.k.1.nicht.2": "No comparison (/vergleich) with partner sessions — it needs the runs from level 2",
         "stufen.k.1.nicht.3": "No node-local events — only federation-wide ones with a signed package go to the network; partners do not accept copies without a package",
@@ -812,15 +839,15 @@ enum LocFed {
         "stufen.k.1.uebertragen.15": "Rows of own riders in these leaderboards only with consent and never under 16, following their network privacy (location off → no spot, no time zone; start time off → full hour only); the final result keeps those who agreed when joining",
         "stufen.k.1.uebertragen.16": "Participation in federation-wide events of other hosts: host, event, rider ID, since when, terms hash — signed, across the whole network",
         "stufen.k.1.uebertragen.17": "Name list: salted hash of the display name of accounts with consent (including hidden ones, not under 16), without creation date — only for network-wide unique names; across the whole network, also via third parties",
+    ]
+
+    private static let _en4: [String: String] = [
         "stufen.k.1.uebertragen.18": "Which accounts exist (ID only; only accounts with consent, never under 16; direct partners only) — if an account is deleted or the consent withdrawn, every partner deletes everything about it: guest account, messages, comments, likes, pictures, spot descriptions, mirrors, backups; final event results keep name and value, picture and session link are removed. Network-wide if the rider was network-wide",
         "stufen.k.1.uebertragen.19": "Spots: name, water, centre, number of sessions — counting only sessions of riders with consent (16+) whose “location and spot” is on in the network for rider and node, in sports the node shares, without hidden locations; node with location off: no spots; across the whole network",
         "stufen.k.1.uebertragen.2": "Per session: start (to the second; only the full hour if “exact start time” is off in the network; 12:00 local time with “hide time”), sport, place and spot ID (missing if the location is hidden or “location and spot” is off in the network), caption (always), link (not on headless nodes)",
         "stufen.k.1.uebertragen.20": "Spot descriptions (text, author's name and picture, spot with location, number of likes, time of change; without photos), only from authors with consent whose “location and spot” is on in the network (rider and node) — hidden or deleted → gone everywhere; across the whole network, also via third parties",
         "stufen.k.1.uebertragen.21": "Heatmap: only the number of sessions per map cell (no session, no track, no rider), daily — only sessions of riders with consent (16+) and “location and spot” on in the network, sport filter of the node; a node with location off sends an empty heatmap; signed by the home, passed on across the whole network",
         "stufen.k.1.uebertragen.22": "Which spots are green right now — only yes/no, same rule as locally; counting only riders with consent and “location and spot” on in the network, as “there right now” only with exact start time in the network; node with location or start time off: none; across the whole network via the signed network figures",
-    ]
-
-    private static let _en4: [String: String] = [
         "stufen.k.1.uebertragen.23": "Teams with accepted team terms: name, crest, colour, country. Version 1 (events only): public teams only, as members only those taking part in a running or upcoming federation-wide event; “team in the network” (version 2): plus description, how to join and all members with name and role who agreed when joining — never without consent or under 16; across the whole network",
         "stufen.k.1.uebertragen.24": "Joining teams on other servers only works if their server is reachable via level-2 connections: the join is declared at one's own home and travels with its receipt only via level-2 connections to the team's home (name, country, profile picture, time of joining)",
         "stufen.k.1.uebertragen.3": "Key figures: number of runs, distance and time on the foil, top and best values (distance, duration, speed, longest glide), pumps (old count and pg-1), sprints (100/200/300 m, 60 s), total distance, detection type",
@@ -860,15 +887,15 @@ enum LocFed {
         "stufen.k.2.uebertragen.4": "Track per run (without the paddling in between), thinned out (at most 400 points, 40 runs) — for the heatmap at the partner",
         "stufen.k.2.uebertragen.5": "Photos and video links of the session (not blocked, not from the waiting room for new accounts); equipment is in level 1 (since 2 Dec 2026; older nodes still send stab, mast, board, which is still shown)",
         "stufen.k.2.uebertragen.6": "Per run (at most 400 points): speed and pump rate per track point, positions of detected pumps, all sprint windows — the partner's map colours accordingly as locally; heart rate per point only if rider AND node allow heart rate in the network",
+    ]
+
+    private static let _en5: [String: String] = [
         "stufen.k.2.uebertragen.7": "Foiler page live: the partner requests it anew from the home on every visit; none of it is stored",
         "stufen.k.2.uebertragen.8": "Live spot to confirmed friends on the partner (separate consent per friend)",
         "stufen.k.2.weiter.1": "Level 2 requires “Yes, I take part in the worldwide rankings” and switches it on; withdrawing the yes also ends level 2. Back to level 1 works immediately, switching on again one hour after the last withdrawal at the earliest; blocked under 16",
         "stufen.k.2.weiter.2": "Network-wide: the home signs every copy; direct partners pass it on only over their own level-2 links, relays cannot change anything",
         "stufen.k.2.weiter.3": "Consent withdrawn or session no longer in the basic exchange → signed deletion marker along the same paths, the details disappear everywhere (usually within minutes)",
         "stufen.k.2.weiter.4": "Heart rate is a network-privacy field (in the consent dialog, default off — only with the rider ticking it explicitly): effective only if rider AND home node allow it — then it goes wherever the details go. A node with heart rate off stores none and does not pass on receipts with heart rate; nodes only behind it then do not get these details",
-    ]
-
-    private static let _en5: [String: String] = [
         "stufen.k.2.weiter.5": "Federation-wide events: with level 2 automatically in from the event start — not for events the rider left themselves; event data sealed to the host, following network privacy, never heart rate; if the platform chose “without GPS”, there too only the drawing instead of the track. Back to level 1 ends the automatic participation in running events",
         "stufen.k.2.weiter.6": "Foiler page live: with “level 2 network-wide” and effective level 2 to the partner only the sections visible to everyone; confirmed friends see it without level 2 too, then in full (incl. weight). Live spot only with “level 2 network-wide” and effective level 2. Both never without the rankings yes, never under 16",
         "stufen.k.2.weiter.7": "Network privacy applies here too: location off → foiler page without home spot and spot names, live spot without spot; start time off → foiler page times only to the full hour, no live spot",
@@ -908,15 +935,15 @@ enum LocFed {
         "stufen.k.5.gespeichert.2": "Read-only copy: a second instance runs read-only on the standby, reachable only locally (foil-node passes /ersatz-lesen/… through); the original names its address in /api/ersatz-lesen and in the CSP. No load balancer, no DNS",
         "stufen.k.5.nicht.1": "Nothing from the replacement to the original except control messages (receipts, request for a base backup)",
         "stufen.k.5.nicht.2": "No mutual mirror: level 5 runs only from the original to the replacement, without any twin announcement to other partners; mirror blocks from the earlier version are deleted at the partner by the sender",
+    ]
+
+    private static let _en6: [String: String] = [
         "stufen.k.5.titel": "Hot swap: replacement server of the same operator",
         "stufen.k.5.uebertragen.1": "From original to replacement, continuously: the whole database as a Postgres standby (WAL packets over HTTPS, about 1 minute lag) — all accounts with credentials and admin rights, sessions, teams, events, appearance, partners, same IDs",
         "stufen.k.5.uebertragen.2": "At the start and after every interruption a base backup (pg_basebackup) at the replacement's request, resumable in 8 MB chunks, checksum (SHA-256) verified",
         "stufen.k.5.uebertragen.3": "All files from data/ and media/ (raw data, photos, logos): changes in every sync cycle, deletions every 6 h",
         "stufen.k.5.uebertragen.4": "Identity package of the original (.env and signing key), sealed to the replacement, fetched anew every 6 hours",
         "stufen.k.5.uebertragen.5": "Uploads: watches and apps also fall back to the partner with the “level 5” tick when the original repeatedly fails to answer and the partner does — with the tick alone, without a role and without individual choice; never for riders under 16. The partner only parks the data and delivers it to the home",
-    ]
-
-    private static let _en6: [String: String] = [
         "stufen.k.5.weiter.1": "The partner's role counts only from its signed answer. If both are in the signed server list, the operator there must be the same — otherwise the server refuses the tick (409) or removes it itself at the next sync; if one is not listed, the declaration of both admins applies",
         "stufen.k.5.weiter.10": "Role removed, mismatched, partner blocked or removed from the partner list → archiving off at the original, spool and base backup deleted; on the replacement the read-only copy is stopped, database copy, files and identity package stay (no longer updated)",
         "stufen.k.5.weiter.11": "On first setup the original restarts its database once if archiving was not yet on (a few seconds without database)",
@@ -956,15 +983,15 @@ enum LocFed {
         "stufen.k.immer.uebertragen.5": "Federation-wide events of the host including leaderboards to all partners, level-1 partners too (own riders only with consent, never under 16, with their network privacy); node-only events stay on the node",
         "stufen.k.immer.uebertragen.6": "Team events to the home of members on other servers, visible there only to these members: rows of local members only with consent, never under 16, with their network privacy; totals without names",
         "stufen.k.immer.uebertragen.7": "Comments (write, edit, delete, reply) on sessions of other instances, likes and reports on their spot descriptions — only with one's own consent, never under 16, only on content of riders in the network; deleting one's own comments always works. Likes on sessions of other instances also without consent — then anonymous, only as a count (pseudonym per server, no name, no picture, no account ID); never under 16",
-        "stufen.k.immer.uebertragen.8": "Reporting sessions of other instances — “doesn’t look like pumpfoil”, “inappropriate” and reporting comments — always works (also without the reporter's consent, also if likes & comments are off with the partner, also for sessions that only came via relay; not with a reporting ban, never under 16): the report travels synchronised through the whole network, the reporter only as a pseudonym, and the home applies it like a local report (“not pumpfoil”: out of the network until the rider assigns it). It cannot be switched off, not even at level 1",
-        "stufen.k.immer.uebertragen.9": "Friendships with riders of direct partners: only if both have consented, never under 16; after a withdrawal it ends at the partner (a new yes does not restore it). Friends see the profile page incl. weight live from the home, with the rider's network privacy",
-        "stufen.k.immer.weiter.1": "A level only applies if BOTH sides agree: each instance learns (signed, every 10 min or immediately from a rejection) up to which level the partner accepts from it; the lower value applies, from level 3 only with a recorded agreement (DPA) or the same operator. Admins see in the partner list when the partner accepts less",
-        "stufen.k.immer.weiter.10": "Network agreement (version nv-3, readable in German and English in the admin): purpose, deletion deadlines, security, reporting incidents within 24 h, leaving; the manifest records the acceptance with version, text hash and time, and a new version has to be accepted again",
-        "stufen.k.immer.weiter.11": "Nodes outside the EU/EEA: the manifest must state the basis for the transfer (adequacy decision, standard contractual clauses, binding corporate rules or described in words) — without it the node does not store a manifest. Riders see “server in <country>, outside the EU” in the network view",
-        "stufen.k.immer.weiter.12": "Every request between servers is signed (Ed25519, clock ±5 min, bound to the recipient, writing requests cannot be replayed); rejections (blocked, removed from the list, block list, not a partner) come back signed, after which the sender only asks every 30 min",
     ]
 
     private static let _en7: [String: String] = [
+        "stufen.k.immer.uebertragen.8": "Reporting sessions of other instances — “doesn’t look like pumpfoil”, “inappropriate” and reporting comments — always works (also without the reporter's consent, also if likes & comments are off with the partner, also for sessions that only came via relay; not with a reporting ban, never under 16): the report travels synchronised through the whole network, the reporter only as a pseudonym, and the home applies it like a local report (“not pumpfoil”: out of the network until the rider assigns it). It cannot be switched off, not even at level 1",
+        "stufen.k.immer.uebertragen.9": "Friendships with riders of direct partners: only if both have consented, never under 16; after a withdrawal it ends at the partner (a new yes does not restore it). Friends see the profile page incl. weight live from the home, with the rider's network privacy",
+        "stufen.k.immer.weiter.1": "A level only applies if BOTH sides agree: each instance learns (signed, every 10 min or immediately from a rejection) up to which level the partner accepts from it; the lower value applies, from level 3 only with a recorded agreement (DPA) or the same operator. Admins see in the partner list when the partner accepts less",
+        "stufen.k.immer.weiter.10": "Network agreement (version nv-4, readable in German and English in the admin): purpose, deletion deadlines, security, reporting incidents within 24 h, leaving; the manifest records the acceptance with version, text hash and time, and a new version has to be accepted again",
+        "stufen.k.immer.weiter.11": "Nodes outside the EU/EEA: the manifest must state the basis for the transfer (adequacy decision, standard contractual clauses, binding corporate rules or described in words) — without it the node does not store a manifest. Riders see “server in <country>, outside the EU” in the network view",
+        "stufen.k.immer.weiter.12": "Every request between servers is signed (Ed25519, clock ±5 min, bound to the recipient, writing requests cannot be replayed); rejections (blocked, removed from the list, block list, not a partner) come back signed, after which the sender only asks every 30 min",
         "stufen.k.immer.weiter.13": "The sender signals news with a signed nudge; the receiver always fetches",
         "stufen.k.immer.weiter.14": "Admission: a new node submits a self-signed application (operator, contact, imprint, privacy policy, requested level); it is accepted only after an agreement has been recorded, the answer goes back signed. When adding it to the server list, the tool checks the node's manifest (signature, mandatory details, current network agreement accepted)",
         "stufen.k.immer.weiter.15": "Federation-wide events: new global events of the official team and accepted proposals are federation-wide by default. Joining per event on one's own home with all terms of participation, only with consent (level 1; the click on “Join” can grant it at the same time), never under 16; guests join on their home",
@@ -1004,15 +1031,15 @@ enum LocFed {
         "stufen.k.relay.titel": "Forwarding via instances that are not partners",
         "stufen.k.relay.uebertragen.1": "Relay level 1 “numbers” (default on): each instance signs its own totals — riders (accounts), sessions, pumps, pumping right now, only over own riders with consent (never under 16, no guests) and only as numbers; the own banner counts all own riders locally — plus the locations of its spots (~100 m) and spots green right now (yes/no only, ~10 m), these only from sessions of riders with consent and network privacy “location”. Result: the same network shares everywhere, each node adding its own riders without consent",
         "stufen.k.relay.uebertragen.2": "Relay level 2 “level-1 data network-wide”: name, picture and session key figures of riders with consent (level 1), with their receipt; stored only if “network-wide” is in the home's signed receipt. Deletion markers also signed",
+    ]
+
+    private static let _en8: [String: String] = [
         "stufen.k.relay.uebertragen.3": "“Level 2 network-wide” (rider chooses level 2): details, signed by the home, ONLY over connections with effective level 2 — each instance passes them only to such partners and accepts them only from such partners. Heart rate only if rider AND home allow it federation-wide. Recall as a signed deletion marker along the same path",
         "stufen.k.relay.uebertragen.4": "Also network-wide via the relay: participations in federation-wide events, teams in the network, platform identity incl. showcase images, spots and spot descriptions (only from contributions with consent and network privacy “location”), hashes of the display names of riders with consent, heatmaps (only sessions with network privacy “location”)",
         "stufen.k.relay.uebertragen.5": "Only over level-2 connections: joins to teams of other nodes and the event data of federation-wide events — the latter sealed to the host, forwarders cannot read them",
         "stufen.k.relay.uebertragen.6": "Level-2 signal of each instance (signed, only over level-2 connections, valid 3 days, renewed every 6 h, every 10 min with a new sync state): shows who is reachable over level 2 (team joins) and carries its own sync state — hosts of federation-wide events thus also see the state of nodes they know only via the relay",
         "stufen.k.relay.uebertragen.7": "Federation-wide events incl. leaderboards across up to 6 servers, never back to the host or via a server they already came through; only events with a signed package, not those hidden by the admin",
         "stufen.k.relay.uebertragen.8": "Inventory lists: each home signs a list of its relay inventory every 6 h (IDs and signing time only); nodes fetch them hourly from direct partners and pass them on. Anything not on it is deleted by the recipient; lists older than 2 days don't count, without a valid list for 7 days the relayed data of that home disappears",
-    ]
-
-    private static let _en8: [String: String] = [
         "stufen.k.relay.weiter.1": "Can be switched off per instance (Admin › Federation › Network › Data & privacy or fed.py): numbers, data (incl. heatmaps), events — off means only own entries go out, receiving continues; with the events relay off, partners get only our events and only rows of ours and their own",
         "stufen.k.relay.weiter.2": "Stored only with a valid home receipt; rider entries (rider, session, participation, team join) only if “network-wide” is in the signed receipt, deletion markers only with a home receipt of exactly that kind; a replayed old receipt has no effect and is not passed on",
         "stufen.k.relay.weiter.3": "Relay log compacts itself: per entry only the newest stays, deletion markers stay",
@@ -1203,6 +1230,12 @@ enum LocFed {
         "perfTor.performanceAcrossTheNetwork": "Performance dans tout le réseau",
         "perfTor.thePerformanceBoardComparesYour": "Le Performance Board compare tes rangs du jour avec les riders de tous les serveurs du réseau Pumpfoil. Il n'est visible que si tu participes toi-même — tu comptes alors aussi dans le peloton des autres (sans nom).",
         "perfTor.whyOnlyWithConsentDaily": "Pourquoi seulement avec consentement ? Les rangs du jour et les points de saison sont calculés en commun pour tout le réseau. Si des riders sans consentement étaient aussi comptés ici, tout le monde aurait sur ce serveur d'autres rangs et d'autres points que dans le reste du réseau — le score ne serait plus le même que sur les autres serveurs.",
+        "ruht.artikel": "Cette partie décrit le fonctionnement du réseau. Pour l'instant, il ne tourne qu'entre nos propres serveurs ; aucune plateforme d'un autre exploitant n'est connectée.",
+        "ruht.dabei": "Tu as donné ton consentement auparavant. Tu peux toujours le modifier ou y mettre fin sous l'onglet du consentement.",
+        "ruht.link": "En savoir plus : One board, every watch (en anglais)",
+        "ruht.linkFed": "En savoir plus : la fédération",
+        "ruht.text": "Aucune plateforme d'un autre exploitant n'est connectée. Ces réglages n'ont donc aucune influence sur les classements ni sur le Performance board : sur pumpfoil.org, tout le monde participe automatiquement, avec ou sans consentement. La raison : les conditions de licence des fournisseurs de montres.",
+        "ruht.titel": "Le réseau est en pause",
         "schaufenster.next": "Suivant",
         "schaufenster.noConnectedOperatorPresentsItself": "Aucun exploitant connecté ne se présente encore ici.",
         "schaufenster.previous": "Précédent",
@@ -1230,15 +1263,15 @@ enum LocFed {
         "stufen.k.1.uebertragen.15": "Lignes de ses propres riders dans ces classements uniquement avec un oui et jamais avant 16 ans, selon leur confidentialité réseau (lieu désactivé → pas de spot, pas de fuseau horaire ; heure de début désactivée → seulement l'heure pleine) ; dans le résultat définitif restent ceux qui ont consenti en participant",
         "stufen.k.1.uebertragen.16": "Participations à des événements à l'échelle de la Federation d'autres hôtes : hôte, événement, identifiant du rider, depuis quand, hash des conditions — signées, dans tout le réseau",
         "stufen.k.1.uebertragen.17": "Liste des noms : hash salé du nom affiché des comptes ayant dit oui (y compris masqués, sans les moins de 16 ans), sans date de création — uniquement pour des noms uniques dans tout le réseau ; dans tout le réseau, y compris via des tiers",
+    ]
+
+    private static let _fr4: [String: String] = [
         "stufen.k.1.uebertragen.18": "Quels comptes existent (uniquement l'identifiant ; uniquement les comptes ayant dit oui, jamais avant 16 ans ; uniquement aux partenaires directs) — si un compte est supprimé ou le oui retiré, chaque partenaire supprime tout ce qui s'y rapporte : compte invité, messages, commentaires, likes, images, descriptions de spot, miroirs, sauvegardes ; dans les résultats d'événement définitifs restent le nom et la valeur, l'image et le lien vers la session disparaissent. À l'échelle du réseau si le rider était dans tout le réseau",
         "stufen.k.1.uebertragen.19": "Spots : nom, plan d'eau, centre, nombre de sessions — ne comptent que les sessions de riders ayant dit oui (16 ans et plus) dont « Lieu et spot » est activé dans le réseau pour le rider et le nœud, dans les sports que le nœud partage, sans lieux masqués ; nœud avec lieu désactivé : pas de spots ; dans tout le réseau",
         "stufen.k.1.uebertragen.2": "Par session : début (à la seconde près ; seulement l'heure pleine si « Heure de début exacte » est désactivée dans le réseau ; 12:00 heure locale avec « Masquer l'heure »), sport, lieu et identifiant du spot (absents si le lieu est masqué ou si « Lieu et spot » est désactivé dans le réseau), légende (toujours), lien (pas sur les nœuds sans interface)",
         "stufen.k.1.uebertragen.20": "Descriptions de spot (texte, nom et image de l'auteur, spot avec emplacement, nombre de likes, heure de modification ; sans photos), uniquement d'auteurs ayant dit oui dont « Lieu et spot » est activé dans le réseau (rider et nœud) — masquée ou supprimée → disparaît partout ; dans tout le réseau, y compris via des tiers",
         "stufen.k.1.uebertragen.21": "Carte de chaleur : uniquement le nombre de sessions par case de carte (pas de session, pas de trace, pas de rider), chaque jour — uniquement les sessions de riders ayant dit oui (16 ans et plus) avec « Lieu et spot » activé dans le réseau, filtre de sports du nœud ; un nœud avec lieu désactivé envoie une carte de chaleur vide ; signée par le serveur d'origine, transmise dans tout le réseau",
         "stufen.k.1.uebertragen.22": "Quels spots sont verts en ce moment — uniquement oui/non, même règle qu'en local ; ne comptent que les riders ayant dit oui avec « Lieu et spot » activé dans le réseau, comme « là-bas en ce moment » uniquement avec heure de début exacte dans le réseau ; nœud avec lieu ou heure de début désactivé : aucun ; dans tout le réseau via les chiffres réseau signés",
-    ]
-
-    private static let _fr4: [String: String] = [
         "stufen.k.1.uebertragen.23": "Équipes ayant accepté les conditions d'équipe : nom, blason, couleur, pays. Version 1 (uniquement pour les événements) : uniquement les équipes publiques, comme membres seulement ceux qui participent à un événement à l'échelle de la Federation en cours ou à venir ; « Équipe dans le réseau » (version 2) : en plus description, mode d'adhésion et tous les membres avec nom et rôle qui ont accepté lors de l'adhésion — jamais sans oui ni avant 16 ans ; dans tout le réseau",
         "stufen.k.1.uebertragen.24": "Rejoindre des équipes d'autres serveurs n'est possible que si leur serveur est joignable via des connexions de niveau 2 : l'adhésion est déclarée auprès de ton propre serveur d'origine et voyage avec son justificatif uniquement via des connexions de niveau 2 jusqu'au serveur d'origine de l'équipe (nom, pays, photo de profil, heure d'adhésion)",
         "stufen.k.1.uebertragen.3": "Chiffres clés : nombre de runs, distance et temps sur le foil, valeurs maximales et records (distance, durée, vitesse, plus longue glisse), pumps (ancien comptage et pg-1), sprints (100/200/300 m, 60 s), distance totale, type de détection",
@@ -1278,15 +1311,15 @@ enum LocFed {
         "stufen.k.2.uebertragen.4": "Trace par run (sans la rame entre les runs), allégée (400 points, 40 runs au maximum) — pour la carte de chaleur chez le partenaire",
         "stufen.k.2.uebertragen.5": "Photos et liens vidéo de la session (non bloqués, pas issus de la salle d'attente des nouveaux comptes) ; le matériel figure au niveau 1 (depuis le 02.12.2026)",
         "stufen.k.2.uebertragen.6": "Par run (400 points au maximum) : vitesse et cadence de pump par point de la trace, positions des pumps détectés, toutes les fenêtres de sprint — la carte du partenaire se colore ainsi comme en local ; fréquence cardiaque par point uniquement si le rider ET le nœud autorisent la fréquence cardiaque dans le réseau",
+    ]
+
+    private static let _fr5: [String: String] = [
         "stufen.k.2.uebertragen.7": "Page foiler en direct : le partenaire la redemande au serveur d'origine à chaque consultation ; rien n'en est stocké",
         "stufen.k.2.uebertragen.8": "Spot en direct pour les amis confirmés sur le partenaire (accord séparé par ami)",
         "stufen.k.2.weiter.1": "Le niveau 2 suppose « Oui, je participe aux classements mondiaux » et l'active en même temps ; qui retire son oui perd aussi le niveau 2. Revenir au niveau 1 est immédiat, réactiver au plus tôt une heure après le dernier retrait ; bloqué avant 16 ans",
         "stufen.k.2.weiter.2": "À l'échelle du réseau : le serveur d'origine signe chaque copie ; les partenaires directs ne la transmettent que via leurs propres connexions de niveau 2, les intermédiaires ne peuvent rien modifier",
         "stufen.k.2.weiter.3": "Consentement retiré ou session qui n'est plus dans l'échange de base → marqueur de suppression signé par le même chemin, les détails disparaissent partout (généralement en quelques minutes)",
         "stufen.k.2.weiter.4": "La fréquence cardiaque est un champ de la confidentialité réseau (dans la fenêtre de consentement, désactivée par défaut — uniquement si le rider coche expressément) : effective seulement si le rider ET le nœud d'origine l'autorisent — elle va alors partout où vont les détails. Un nœud avec fréquence cardiaque désactivée n'en stocke pas et ne transmet pas les justificatifs contenant la fréquence cardiaque ; les nœuds situés uniquement derrière lui ne reçoivent alors pas ces détails",
-    ]
-
-    private static let _fr5: [String: String] = [
         "stufen.k.2.weiter.5": "Événements à l'échelle de la Federation : avec le niveau 2, inscrit automatiquement dès le début de l'événement — pas pour les événements dont le rider s'est lui-même désinscrit ; données d'événement scellées vers l'hôte, selon la confidentialité réseau, jamais la fréquence cardiaque ; si la plateforme a choisi « sans GPS », là aussi seulement le dessin au lieu de la trace. Revenir au niveau 1 met fin aux participations automatiques aux événements en cours",
         "stufen.k.2.weiter.6": "Page foiler en direct : avec « niveau 2 dans tout le réseau » et un niveau 2 effectif vers le partenaire, seulement les sections visibles par tous ; les amis confirmés la voient aussi sans niveau 2, alors en entier (poids compris). Spot en direct uniquement avec « niveau 2 dans tout le réseau » et un niveau 2 effectif. Les deux jamais sans le oui aux classements, jamais avant 16 ans",
         "stufen.k.2.weiter.7": "La confidentialité réseau s'applique ici aussi : lieu désactivé → page foiler sans spot habituel ni noms de spots, spot en direct sans spot ; heure de début désactivée → heures de la page foiler seulement à l'heure pleine, pas de spot en direct",
@@ -1326,15 +1359,15 @@ enum LocFed {
         "stufen.k.5.gespeichert.2": "Copie en lecture seule : sur le standby tourne une deuxième instance en lecture seule, joignable uniquement en local (foil-node transmet /ersatz-lesen/…) ; l'original indique son adresse dans /api/ersatz-lesen et dans la CSP. Pas de load balancer, pas de DNS",
         "stufen.k.5.nicht.1": "Rien du remplaçant vers l'original sauf le pilotage (accusés de réception, demande d'une copie de base)",
         "stufen.k.5.nicht.2": "Pas de miroir mutuel : le niveau 5 va uniquement de l'original vers le remplaçant, sans annonce de jumeau aux autres partenaires ; l'expéditeur supprime chez le partenaire les blocs miroir de l'ancienne version",
+    ]
+
+    private static let _fr6: [String: String] = [
         "stufen.k.5.titel": "Hot Swap : serveur de secours du même exploitant",
         "stufen.k.5.uebertragen.1": "De l'original vers le remplaçant, en continu : toute la base de données en standby Postgres (paquets WAL via HTTPS, environ 1 minute de retard) — tous les comptes avec identifiants et droits d'admin, sessions, équipes, événements, apparence, partenaires, mêmes ID",
         "stufen.k.5.uebertragen.2": "Au début et après chaque interruption, une copie de base (pg_basebackup) à la demande du remplaçant, reprenable par morceaux de 8 Mo, somme de contrôle (SHA-256) vérifiée",
         "stufen.k.5.uebertragen.3": "Tous les fichiers de data/ et media/ (données brutes, photos, logos) : modifications à chaque cycle de synchronisation, suppressions toutes les 6 h",
         "stufen.k.5.uebertragen.4": "Paquet d'identité de l'original (.env et clé de signature), scellé pour le remplaçant, récupéré à nouveau toutes les 6 heures",
         "stufen.k.5.uebertragen.5": "Envois : les montres et les apps se replient aussi vers le partenaire coché « niveau 5 » quand l'original ne répond pas à plusieurs reprises et que le partenaire répond — avec la seule case cochée, sans rôle et sans choix individuel ; jamais pour les riders de moins de 16 ans. Le partenaire ne fait que stocker temporairement et livre au serveur d'origine",
-    ]
-
-    private static let _fr6: [String: String] = [
         "stufen.k.5.weiter.1": "Le rôle du partenaire ne vaut que d'après sa réponse signée. Si les deux figurent dans la liste des serveurs signée, l'exploitant doit y être le même — sinon le serveur refuse la case (409) ou la retire lui-même à la synchronisation suivante ; si l'un n'est pas listé, c'est la déclaration des deux admins qui s'applique",
         "stufen.k.5.weiter.10": "Rôle retiré, incompatible, partenaire bloqué ou retiré de la liste des partenaires → archivage désactivé chez l'original, spool et copie de base supprimés ; chez le remplaçant, la copie en lecture seule est arrêtée, copie de la base de données, fichiers et paquet d'identité restent en place (plus mis à jour)",
         "stufen.k.5.weiter.11": "Lors de la première configuration, l'original redémarre une fois sa base de données si l'archivage n'était pas encore activé (quelques secondes sans base de données)",
@@ -1374,15 +1407,15 @@ enum LocFed {
         "stufen.k.immer.uebertragen.5": "Événements de l'hôte à l'échelle de la Federation, avec leurs classements, vers tous les partenaires, y compris les partenaires de niveau 1 (ses propres riders uniquement avec consentement, jamais avant 16 ans, selon leur confidentialité réseau) ; les événements locaux au nœud restent sur le nœud",
         "stufen.k.immer.uebertragen.6": "Événements d'équipe vers le serveur d'origine des membres d'autres serveurs, visibles là-bas uniquement pour ces membres : lignes des membres locaux uniquement avec consentement, jamais avant 16 ans, selon leur confidentialité réseau ; totaux sans noms",
         "stufen.k.immer.uebertragen.7": "Commentaires (écrire, modifier, supprimer, répondre) sur les sessions d'autres instances, likes et signalements sur leurs descriptions de spot — uniquement avec ton propre consentement, jamais avant 16 ans, uniquement sur du contenu de riders présents dans le réseau ; supprimer tes propres commentaires fonctionne toujours. Likes sur les sessions d'autres instances aussi sans consentement — alors anonymes, uniquement comme compteur (pseudonyme par serveur, pas de nom, pas d'image, pas d'ID de compte) ; jamais avant 16 ans",
-        "stufen.k.immer.uebertragen.8": "Signaler des sessions d'autres instances — « Ça ne ressemble pas à du pumpfoil », « Inapproprié » et signaler des commentaires — fonctionne toujours (même sans consentement de l'auteur du signalement, même si likes et commentaires sont désactivés avec le partenaire, même pour des sessions arrivées uniquement via Relay ; pas en cas d'interdiction de signaler, jamais avant 16 ans) : le signalement circule synchronisé dans tout le réseau, son auteur uniquement sous pseudonyme, et le serveur d'origine l'applique comme un signalement local (« pas du pumpfoil » : hors du réseau jusqu'à ce que le rider l'attribue). On ne peut pas le désactiver, même au niveau 1",
-        "stufen.k.immer.uebertragen.9": "Amitiés avec des riders de partenaires directs : uniquement si les deux ont consenti, jamais avant 16 ans ; après un retrait, elle prend fin chez le partenaire (un nouveau oui ne la rétablit pas). Les amis voient la page de profil, poids compris, en direct depuis le serveur d'origine, selon la confidentialité réseau du rider",
-        "stufen.k.immer.weiter.1": "Un niveau ne s'applique que si les DEUX côtés sont d'accord : chaque instance apprend (signé, toutes les 10 min ou immédiatement après un refus) jusqu'à quel niveau le partenaire accepte de sa part ; c'est la valeur la plus basse qui s'applique, à partir du niveau 3 uniquement avec un accord enregistré (contrat de sous-traitance) ou le même exploitant. Les admins voient dans la liste des partenaires quand le partenaire accepte moins",
-        "stufen.k.immer.weiter.10": "Accord réseau (version nv-3, lisible en allemand et en anglais dans l'admin) : objet, délais de suppression, sécurité, signalement des incidents sous 24 h, sortie ; le manifeste enregistre l'acceptation avec version, hash du texte et heure, une nouvelle version doit être acceptée à nouveau",
-        "stufen.k.immer.weiter.11": "Nœuds hors UE/EEE : le manifeste doit indiquer la base du transfert (décision d'adéquation, clauses contractuelles types, règles d'entreprise contraignantes ou description) — sans elle, le nœud n'enregistre pas de manifeste. Les riders voient dans la vue du réseau « Serveur en <pays>, hors de l'UE »",
-        "stufen.k.immer.weiter.12": "Chaque requête entre serveurs est signée (Ed25519, heure ±5 min, liée au destinataire, les requêtes d'écriture ne peuvent pas être rejouées) ; les refus (bloqué, retiré de la liste, liste de blocage, pas partenaire) reviennent signés, après quoi l'expéditeur ne demande plus que toutes les 30 min",
     ]
 
     private static let _fr7: [String: String] = [
+        "stufen.k.immer.uebertragen.8": "Signaler des sessions d'autres instances — « Ça ne ressemble pas à du pumpfoil », « Inapproprié » et signaler des commentaires — fonctionne toujours (même sans consentement de l'auteur du signalement, même si likes et commentaires sont désactivés avec le partenaire, même pour des sessions arrivées uniquement via Relay ; pas en cas d'interdiction de signaler, jamais avant 16 ans) : le signalement circule synchronisé dans tout le réseau, son auteur uniquement sous pseudonyme, et le serveur d'origine l'applique comme un signalement local (« pas du pumpfoil » : hors du réseau jusqu'à ce que le rider l'attribue). On ne peut pas le désactiver, même au niveau 1",
+        "stufen.k.immer.uebertragen.9": "Amitiés avec des riders de partenaires directs : uniquement si les deux ont consenti, jamais avant 16 ans ; après un retrait, elle prend fin chez le partenaire (un nouveau oui ne la rétablit pas). Les amis voient la page de profil, poids compris, en direct depuis le serveur d'origine, selon la confidentialité réseau du rider",
+        "stufen.k.immer.weiter.1": "Un niveau ne s'applique que si les DEUX côtés sont d'accord : chaque instance apprend (signé, toutes les 10 min ou immédiatement après un refus) jusqu'à quel niveau le partenaire accepte de sa part ; c'est la valeur la plus basse qui s'applique, à partir du niveau 3 uniquement avec un accord enregistré (contrat de sous-traitance) ou le même exploitant. Les admins voient dans la liste des partenaires quand le partenaire accepte moins",
+        "stufen.k.immer.weiter.10": "Accord réseau (version nv-4, lisible en allemand et en anglais dans l'admin) : objet, délais de suppression, sécurité, signalement des incidents sous 24 h, sortie ; le manifeste enregistre l'acceptation avec version, hash du texte et heure, une nouvelle version doit être acceptée à nouveau",
+        "stufen.k.immer.weiter.11": "Nœuds hors UE/EEE : le manifeste doit indiquer la base du transfert (décision d'adéquation, clauses contractuelles types, règles d'entreprise contraignantes ou description) — sans elle, le nœud n'enregistre pas de manifeste. Les riders voient dans la vue du réseau « Serveur en <pays>, hors de l'UE »",
+        "stufen.k.immer.weiter.12": "Chaque requête entre serveurs est signée (Ed25519, heure ±5 min, liée au destinataire, les requêtes d'écriture ne peuvent pas être rejouées) ; les refus (bloqué, retiré de la liste, liste de blocage, pas partenaire) reviennent signés, après quoi l'expéditeur ne demande plus que toutes les 30 min",
         "stufen.k.immer.weiter.13": "L'expéditeur annonce les nouveautés par une impulsion signée ; c'est toujours le destinataire qui va les chercher",
         "stufen.k.immer.weiter.14": "Admission : un nouveau nœud dépose une demande auto-signée (exploitant, contact, mentions légales, politique de confidentialité, niveau souhaité) ; elle n'est acceptée qu'après enregistrement d'un accord, la réponse revient signée. Lors de l'inscription dans la liste des serveurs, l'outil vérifie le manifeste du nœud (signature, mentions obligatoires, accord réseau actuel accepté)",
         "stufen.k.immer.weiter.15": "Événements à l'échelle de la Federation : les nouveaux événements globaux de l'équipe officielle et les propositions acceptées sont par défaut à l'échelle de la Federation. Participation par événement sur ton propre serveur d'origine avec toutes les conditions de participation, uniquement avec consentement (niveau 1 ; le clic sur « Participer » peut le donner en même temps), jamais avant 16 ans ; les invités participent sur leur serveur d'origine",
@@ -1422,15 +1455,15 @@ enum LocFed {
         "stufen.k.relay.titel": "Transmission via des instances qui ne sont pas partenaires",
         "stufen.k.relay.uebertragen.1": "Relay niveau 1 « Chiffres » (activé par défaut) : chaque instance signe ses propres totaux — riders (comptes), sessions, pumps, en train de pumper, uniquement sur ses propres riders ayant consenti (jamais avant 16 ans, pas d'invités) et uniquement comme nombre ; la bannière locale compte tous ses propres riders — en plus, les emplacements de ses spots (~100 m) et des spots actuellement verts (uniquement oui/non, ~10 m), ceux-ci uniquement à partir de sessions de riders ayant consenti avec la confidentialité réseau « Lieu ». Résultat : partout les mêmes parts du réseau, complétées par chaque nœud de ses propres riders sans consentement",
         "stufen.k.relay.uebertragen.2": "Relay niveau 2 « Données du niveau 1 dans tout le réseau » : nom, image et chiffres clés des sessions des riders ayant consenti (niveau 1), avec leur justificatif ; stocké uniquement si « dans tout le réseau » figure dans le justificatif signé du serveur d'origine. Marqueurs de suppression également signés",
+    ]
+
+    private static let _fr8: [String: String] = [
         "stufen.k.relay.uebertragen.3": "« Niveau 2 dans tout le réseau » (le rider choisit le niveau 2) : détails, signés par le serveur d'origine, UNIQUEMENT via des connexions avec un niveau 2 effectif — chaque instance ne les transmet qu'à de tels partenaires et ne les accepte que de tels partenaires. Fréquence cardiaque uniquement si le rider ET le serveur d'origine l'autorisent à l'échelle de la Federation. Rappel sous forme de marqueur de suppression signé par le même chemin",
         "stufen.k.relay.uebertragen.4": "De même dans tout le réseau via le Relay : participations aux événements à l'échelle de la Federation, équipes dans le réseau, identité de plateforme avec les images de vitrine, spots et descriptions de spot (uniquement à partir de contributions avec consentement et confidentialité réseau « Lieu »), hashes des noms affichés des riders ayant consenti, cartes de chaleur (uniquement les sessions avec confidentialité réseau « Lieu »)",
         "stufen.k.relay.uebertragen.5": "Uniquement via des connexions de niveau 2 : adhésions aux équipes d'autres nœuds et données d'événement des événements à l'échelle de la Federation — celles-ci scellées pour l'hôte, les intermédiaires ne peuvent pas les lire",
         "stufen.k.relay.uebertragen.6": "Signal de niveau 2 de chaque instance (signé, uniquement via des connexions de niveau 2, valable 3 jours, renouvelé toutes les 6 h, toutes les 10 min en cas de nouvel état) : montre qui est joignable via le niveau 2 (adhésion à une équipe) et porte son propre état de synchronisation — les hôtes d'événements à l'échelle de la Federation voient ainsi aussi l'état de nœuds qu'ils ne connaissent que via le Relay",
         "stufen.k.relay.uebertragen.7": "Événements à l'échelle de la Federation avec leurs classements via jusqu'à 6 serveurs, jamais en retour vers l'hôte ni via un serveur par lequel ils sont déjà passés ; uniquement les événements avec paquet signé, pas ceux masqués par l'admin",
         "stufen.k.relay.uebertragen.8": "Listes d'inventaire : chaque serveur d'origine signe toutes les 6 h une liste de son inventaire Relay (uniquement identifiants et heure de signature) ; les nœuds les récupèrent toutes les heures chez leurs partenaires directs et les transmettent. Ce qui n'y figure pas, le destinataire le supprime ; les listes de plus de 2 jours ne valent pas, sans liste valide depuis 7 jours les données Relay de ce serveur d'origine disparaissent",
-    ]
-
-    private static let _fr8: [String: String] = [
         "stufen.k.relay.weiter.1": "Désactivable par instance (Admin › Federation › Réseau › Données et confidentialité ou fed.py) : chiffres, données (y compris cartes de chaleur), événements — désactivé signifie : seules les entrées propres sortent, la réception continue ; avec le Relay d'événements désactivé, les partenaires ne reçoivent que nos événements et uniquement les lignes de chez nous et de chez eux",
         "stufen.k.relay.weiter.2": "Stocké uniquement avec un justificatif valide du serveur d'origine ; entrées de rider (rider, session, participation, adhésion à une équipe) uniquement si « dans tout le réseau » figure dans le justificatif signé, marqueurs de suppression uniquement avec un justificatif du serveur d'origine exactement de ce type ; un ancien justificatif réinjecté reste sans effet et n'est pas transmis",
         "stufen.k.relay.weiter.3": "Le journal Relay se compacte lui-même : par entrée, seule la plus récente reste, les marqueurs de suppression restent",
@@ -1621,6 +1654,12 @@ enum LocFed {
         "perfTor.performanceAcrossTheNetwork": "Performance in tutta la rete",
         "perfTor.thePerformanceBoardComparesYour": "Il Performance Board confronta i tuoi piazzamenti del giorno con i rider di tutti i server della rete Pumpfoil. È visibile solo se partecipi anche tu — allora lì conti anche nel gruppo degli altri (senza nome).",
         "perfTor.whyOnlyWithConsentDaily": "Perché solo con il consenso? I piazzamenti del giorno e i punti stagionali vengono calcolati insieme per tutta la rete. Se qui contassero anche rider senza consenso, su questo server tutti avrebbero piazzamenti e punti diversi dal resto della rete — il punteggio non sarebbe più lo stesso degli altri server.",
+        "ruht.artikel": "Questa parte descrive come funziona la rete. Al momento gira solo tra i nostri server; nessuna piattaforma di un altro gestore è collegata.",
+        "ruht.dabei": "In passato hai dato il consenso. Puoi ancora modificarlo o revocarlo nella scheda del consenso.",
+        "ruht.link": "Per saperne di più: One board, every watch (in inglese)",
+        "ruht.linkFed": "Per saperne di più: la federazione",
+        "ruht.text": "Non è collegata nessuna piattaforma di un altro gestore. Queste impostazioni non influiscono quindi sulle classifiche né sul Performance board: su pumpfoil.org partecipano tutti automaticamente, con o senza consenso. Il motivo sono le condizioni di licenza dei fornitori di orologi.",
+        "ruht.titel": "La rete è in pausa",
         "schaufenster.next": "Avanti",
         "schaufenster.noConnectedOperatorPresentsItself": "Nessun gestore collegato si presenta ancora qui.",
         "schaufenster.previous": "Indietro",
@@ -1648,15 +1687,15 @@ enum LocFed {
         "stufen.k.1.uebertragen.15": "Righe dei propri rider in queste classifiche solo con il sì e mai sotto i 16 anni, secondo la loro privacy di rete (luogo disattivato → nessuno spot, nessun fuso orario; ora di inizio disattivata → solo l'ora piena); nel risultato definitivo resta chi ha dato il consenso al momento della partecipazione",
         "stufen.k.1.uebertragen.16": "Partecipazioni a eventi di tutta la Federation di altri host: host, evento, identificativo del rider, da quando, hash delle condizioni — firmate, in tutta la rete",
         "stufen.k.1.uebertragen.17": "Elenco dei nomi: hash con salt del nome visualizzato degli account con il sì (anche nascosti, esclusi i minori di 16 anni), senza data di creazione — solo per nomi univoci in tutta la rete; in tutta la rete, anche tramite terzi",
+    ]
+
+    private static let _it4: [String: String] = [
         "stufen.k.1.uebertragen.18": "Quali account esistono (solo l'identificativo; solo account con il sì, mai sotto i 16 anni; solo ai partner diretti) — se un account viene eliminato o il sì revocato, ogni partner elimina tutto ciò che lo riguarda: account ospite, messaggi, commenti, like, immagini, descrizioni degli spot, mirror, backup; nei risultati definitivi degli eventi restano nome e valore, immagine e link alla sessione vengono meno. In tutta la rete, se il rider partecipava in tutta la rete",
         "stufen.k.1.uebertragen.19": "Spot: nome, specchio d'acqua, punto centrale, numero di sessioni — contate solo le sessioni di rider con il sì (dai 16 anni), il cui «Luogo e spot» in rete è attivo per rider e nodo, negli sport che il nodo immette in rete, senza luoghi nascosti; nodi con luogo disattivato: nessuno spot; in tutta la rete",
         "stufen.k.1.uebertragen.2": "Per sessione: inizio (al secondo; solo l'ora piena se «Ora di inizio esatta» in rete è disattivata; 12:00 ora locale con «Nascondi orario»), sport, luogo e identificativo dello spot (mancano con luogo nascosto o con «Luogo e spot» in rete disattivato), didascalia (sempre), link (non per i nodi headless)",
         "stufen.k.1.uebertragen.20": "Descrizioni degli spot (testo, nome e immagine dell'autore, spot con posizione, numero di like, ora di modifica; senza foto), solo da autori con il sì, il cui «Luogo e spot» in rete è attivo (rider e nodo) — nascoste o eliminate → sparite ovunque; in tutta la rete, anche tramite terzi",
         "stufen.k.1.uebertragen.21": "Heatmap: solo il numero di sessioni per cella della mappa (nessuna sessione, nessuna traccia, nessun rider), ogni giorno — solo sessioni di rider con il sì (dai 16 anni) e «Luogo e spot» in rete attivo, filtro degli sport del nodo; un nodo con luogo disattivato invia una heatmap vuota; firmata dal server di casa, inoltrata in tutta la rete",
         "stufen.k.1.uebertragen.22": "Quali spot sono verdi in questo momento — solo sì/no, regola come in locale; contati solo rider con il sì e «Luogo e spot» in rete, come «lì adesso» solo con ora di inizio esatta in rete; nodi con luogo o ora di inizio disattivati: nessuno; in tutta la rete tramite i numeri di rete firmati",
-    ]
-
-    private static let _it4: [String: String] = [
         "stufen.k.1.uebertragen.23": "Team con condizioni del team accettate: nome, stemma, colore, paese. Versione 1 (solo per eventi): solo team pubblici, come membri solo chi partecipa a un evento di tutta la Federation in corso o futuro; «Team in rete» (versione 2): in più descrizione, modalità di adesione e tutti i membri con nome e ruolo che hanno acconsentito all'adesione — mai senza il sì o sotto i 16 anni; in tutta la rete",
         "stufen.k.1.uebertragen.24": "Entrare in team di altri server è possibile solo se il loro server è raggiungibile tramite connessioni di livello 2: l'adesione viene dichiarata presso il proprio server di casa e viaggia con la sua attestazione solo tramite connessioni di livello 2 fino al server di casa del team (nome, paese, immagine del profilo, ora di adesione)",
         "stufen.k.1.uebertragen.3": "Valori chiave: numero di run, distanza e tempo sul foil, massimi e migliori (distanza, durata, velocità, planata più lunga), pump (conteggio vecchio e pg-1), sprint (100/200/300 m, 60 s), distanza totale, tipo di rilevamento",
@@ -1696,15 +1735,15 @@ enum LocFed {
         "stufen.k.2.uebertragen.4": "Traccia per run (senza la pagaiata tra un run e l'altro), sfoltita (al massimo 400 punti, 40 run) — per la heatmap presso il partner",
         "stufen.k.2.uebertragen.5": "Foto e link video della sessione (non bloccati, non dalla sala d'attesa dei nuovi account); l'attrezzatura è nel livello 1 (dal 02.12.2026)",
         "stufen.k.2.uebertragen.6": "Per run (al massimo 400 punti): velocità e cadenza dei pump per punto della traccia, punti dei pump rilevati, tutte le finestre di sprint — la mappa presso il partner si colora di conseguenza come in locale; battito per punto solo se rider E nodo consentono il battito in rete",
+    ]
+
+    private static let _it5: [String: String] = [
         "stufen.k.2.uebertragen.7": "Pagina foiler live: il partner la richiede di nuovo al server di casa a ogni apertura; nulla viene salvato",
         "stufen.k.2.uebertragen.8": "Spot live ad amici confermati sul partner (consenso proprio per ogni amico)",
         "stufen.k.2.weiter.1": "Il livello 2 presuppone «Sì, partecipo alle classifiche mondiali» e lo attiva insieme; chi revoca il sì perde anche il livello 2. Tornare al livello 1 è immediato, riattivare al più presto un'ora dopo l'ultima revoca; bloccato sotto i 16 anni",
         "stufen.k.2.weiter.2": "In tutta la rete: il server di casa firma ogni copia; i partner diretti la inoltrano solo tramite le loro connessioni di livello 2, chi inoltra non può modificare nulla",
         "stufen.k.2.weiter.3": "Consenso revocato o sessione non più nello scambio di base → marcatore di cancellazione firmato sulla stessa strada, i dettagli spariscono ovunque (di solito entro pochi minuti)",
         "stufen.k.2.weiter.4": "Il battito è un campo della privacy di rete (nella finestra di consenso, predefinito disattivato — solo con spunta esplicita del rider): vale solo se rider E nodo di casa lo consentono — allora va ovunque con i dettagli. Un nodo con battito disattivato non ne salva e non inoltra attestazioni con battito; i nodi che stanno solo dietro di lui allora non ricevono questi dettagli",
-    ]
-
-    private static let _it5: [String: String] = [
         "stufen.k.2.weiter.5": "Eventi di tutta la Federation: con il livello 2 si partecipa automaticamente dall'inizio dell'evento — non agli eventi da cui il rider si è disiscritto da sé; dati dell'evento sigillati all'host, secondo la privacy di rete, mai il battito; se la piattaforma ha scelto «senza GPS», anche lì solo il disegno al posto della traccia. Tornare al livello 1 termina le partecipazioni automatiche agli eventi in corso",
         "stufen.k.2.weiter.6": "Pagina foiler live: con «livello 2 in tutta la rete» e livello 2 effettivo verso il partner solo le sezioni per tutti; gli amici confermati la vedono anche senza livello 2, allora per intero (peso incluso). Spot live solo con «livello 2 in tutta la rete» e livello 2 effettivo. Entrambi mai senza il sì alle classifiche, mai sotto i 16 anni",
         "stufen.k.2.weiter.7": "La privacy di rete vale anche qui: luogo disattivato → pagina foiler senza spot di casa e nomi degli spot, spot live senza spot; ora di inizio disattivata → orari della pagina foiler solo all'ora piena, nessuno spot live",
@@ -1744,15 +1783,15 @@ enum LocFed {
         "stufen.k.5.gespeichert.2": "Copia in sola lettura: sullo standby gira una seconda istanza solo in lettura, raggiungibile solo in locale (foil-node inoltra /ersatz-lesen/…); l'originale ne indica l'indirizzo in /api/ersatz-lesen e nella CSP. Nessun load balancer, nessun DNS",
         "stufen.k.5.nicht.1": "Nulla dal sostituto all'originale tranne il controllo (conferme, richiesta di una copia di base)",
         "stufen.k.5.nicht.2": "Nessun mirror reciproco: il livello 5 va solo dall'originale al sostituto, senza annuncio di gemello presso altri partner; i blocchi mirror della versione precedente li elimina il mittente presso il partner",
+    ]
+
+    private static let _it6: [String: String] = [
         "stufen.k.5.titel": "Hot Swap: server sostitutivo dello stesso gestore",
         "stufen.k.5.uebertragen.1": "Dall'originale al sostituto, di continuo: l'intero database come standby Postgres (pacchetti WAL via HTTPS, circa 1 minuto di ritardo) — tutti gli account con credenziali e permessi admin, sessioni, team, eventi, aspetto, partner, stessi ID",
         "stufen.k.5.uebertragen.2": "All'inizio e dopo ogni interruzione una copia di base (pg_basebackup) su richiesta del sostituto, riprendibile in pezzi da 8 MB, con checksum (SHA-256) verificato",
         "stufen.k.5.uebertragen.3": "Tutti i file da data/ e media/ (dati grezzi, foto, loghi): modifiche a ogni ciclo di sincronizzazione, cancellazioni ogni 6 h",
         "stufen.k.5.uebertragen.4": "Pacchetto d'identità dell'originale (.env e chiave di firma), sigillato per il sostituto, ritirato di nuovo ogni 6 ore",
         "stufen.k.5.uebertragen.5": "Caricamenti: orologi e app ripiegano anche sul partner con la spunta «Livello 5», se l'originale ripetutamente non risponde e il partner sì — già con la sola spunta, senza ruolo e senza scelta individuale; mai per rider sotto i 16 anni. Il partner fa solo da deposito temporaneo e consegna al server di casa",
-    ]
-
-    private static let _it6: [String: String] = [
         "stufen.k.5.weiter.1": "Il ruolo del partner vale solo dalla sua risposta firmata. Se entrambi figurano nell'elenco firmato dei server, lì il gestore deve essere lo stesso — altrimenti il server rifiuta la spunta (409) o la toglie da sé alla sincronizzazione successiva; se uno dei due non è in elenco, vale la dichiarazione di entrambi gli admin",
         "stufen.k.5.weiter.10": "Ruolo rimosso, non corrispondente, partner bloccato o tolto dall'elenco dei partner → archiviazione disattivata presso l'originale, spool e copia di base eliminati; presso il sostituto la copia in sola lettura viene fermata, copia del database, file e pacchetto d'identità restano lì (non più aggiornati)",
         "stufen.k.5.weiter.11": "Alla prima configurazione l'originale riavvia una volta il suo database, se l'archiviazione non era ancora attiva (pochi secondi senza database)",
@@ -1792,15 +1831,15 @@ enum LocFed {
         "stufen.k.immer.uebertragen.5": "Eventi di tutta la Federation dell'host, con le classifiche, a tutti i partner, anche ai partner di livello 1 (i propri rider solo con consenso, mai sotto i 16 anni, con la loro privacy di rete); gli eventi locali del nodo restano sul nodo",
         "stufen.k.immer.uebertragen.6": "Eventi di team al server di casa dei membri di altri server, lì visibili solo a questi membri: righe dei membri locali solo con consenso, mai sotto i 16 anni, con la loro privacy di rete; totali senza nomi",
         "stufen.k.immer.uebertragen.7": "Commenti (scrivere, modificare, eliminare, rispondere) alle sessioni di altre istanze, like e segnalazioni alle loro descrizioni degli spot — solo con il proprio consenso, mai sotto i 16 anni, solo su contenuti di rider in rete; eliminare i propri commenti è sempre possibile. Like alle sessioni di altre istanze anche senza consenso — in quel caso anonimi, solo come contatore (pseudonimo per server, nessun nome, nessuna immagine, nessun ID account); sotto i 16 anni per niente",
-        "stufen.k.immer.uebertragen.8": "Le segnalazioni sulle sessioni di altre istanze — «Non sembra pumpfoil», «Inappropriato» e segnalazione di commenti — sono sempre possibili (anche senza consenso di chi segnala, anche se like e commenti con il partner sono disattivati, anche per sessioni arrivate solo tramite Relay; non con blocco delle segnalazioni, mai sotto i 16 anni): la segnalazione viaggia sincronizzata per tutta la rete, chi segnala solo come pseudonimo, il server di casa la applica come una segnalazione locale («non pumpfoil»: fuori dalla rete finché il rider non assegna lo sport). Non si può disattivare, nemmeno al livello 1",
-        "stufen.k.immer.uebertragen.9": "Amicizie con rider di partner diretti: solo se entrambi hanno dato il consenso, mai sotto i 16 anni; dopo una revoca l'amicizia termina presso il partner (un nuovo sì non la ripristina). Gli amici vedono la pagina del profilo, peso incluso, in tempo reale dal server di casa, con la privacy di rete del rider",
-        "stufen.k.immer.weiter.1": "Un livello vale solo se ENTRAMBE le parti acconsentono: ogni istanza apprende (con firma, ogni 10 min o subito da un rifiuto) fino a quale livello il partner accetta da lei; vale il valore più basso, dal livello 3 solo con accordo registrato (AVV) o stesso gestore. Gli admin vedono nell'elenco dei partner quando il partner accetta di meno",
-        "stufen.k.immer.weiter.10": "Accordo di rete (versione nv-3, leggibile in DE e EN nell'admin): scopo, termini di cancellazione, sicurezza, notifica di incidenti entro 24 h, uscita; il manifesto registra l'accettazione con versione, hash del testo e ora, una nuova versione va accettata di nuovo",
-        "stufen.k.immer.weiter.11": "Nodi fuori da UE/SEE: nel manifesto è obbligatoria la base del trasferimento (decisione di adeguatezza, clausole contrattuali tipo, norme vincolanti d'impresa o descritta) — senza di essa il nodo non salva alcun manifesto. I rider vedono nella vista di rete «Server in <paese>, fuori dall'UE»",
-        "stufen.k.immer.weiter.12": "Ogni richiesta tra server è firmata (Ed25519, ora ±5 min, legata al destinatario, quelle in scrittura non ripetibili); i rifiuti (bloccato, tolto dall'elenco, lista di blocco, nessun partner) tornano firmati, dopodiché il mittente chiede solo ogni 30 min",
     ]
 
     private static let _it7: [String: String] = [
+        "stufen.k.immer.uebertragen.8": "Le segnalazioni sulle sessioni di altre istanze — «Non sembra pumpfoil», «Inappropriato» e segnalazione di commenti — sono sempre possibili (anche senza consenso di chi segnala, anche se like e commenti con il partner sono disattivati, anche per sessioni arrivate solo tramite Relay; non con blocco delle segnalazioni, mai sotto i 16 anni): la segnalazione viaggia sincronizzata per tutta la rete, chi segnala solo come pseudonimo, il server di casa la applica come una segnalazione locale («non pumpfoil»: fuori dalla rete finché il rider non assegna lo sport). Non si può disattivare, nemmeno al livello 1",
+        "stufen.k.immer.uebertragen.9": "Amicizie con rider di partner diretti: solo se entrambi hanno dato il consenso, mai sotto i 16 anni; dopo una revoca l'amicizia termina presso il partner (un nuovo sì non la ripristina). Gli amici vedono la pagina del profilo, peso incluso, in tempo reale dal server di casa, con la privacy di rete del rider",
+        "stufen.k.immer.weiter.1": "Un livello vale solo se ENTRAMBE le parti acconsentono: ogni istanza apprende (con firma, ogni 10 min o subito da un rifiuto) fino a quale livello il partner accetta da lei; vale il valore più basso, dal livello 3 solo con accordo registrato (AVV) o stesso gestore. Gli admin vedono nell'elenco dei partner quando il partner accetta di meno",
+        "stufen.k.immer.weiter.10": "Accordo di rete (versione nv-4, leggibile in DE e EN nell'admin): scopo, termini di cancellazione, sicurezza, notifica di incidenti entro 24 h, uscita; il manifesto registra l'accettazione con versione, hash del testo e ora, una nuova versione va accettata di nuovo",
+        "stufen.k.immer.weiter.11": "Nodi fuori da UE/SEE: nel manifesto è obbligatoria la base del trasferimento (decisione di adeguatezza, clausole contrattuali tipo, norme vincolanti d'impresa o descritta) — senza di essa il nodo non salva alcun manifesto. I rider vedono nella vista di rete «Server in <paese>, fuori dall'UE»",
+        "stufen.k.immer.weiter.12": "Ogni richiesta tra server è firmata (Ed25519, ora ±5 min, legata al destinatario, quelle in scrittura non ripetibili); i rifiuti (bloccato, tolto dall'elenco, lista di blocco, nessun partner) tornano firmati, dopodiché il mittente chiede solo ogni 30 min",
         "stufen.k.immer.weiter.13": "Le novità il mittente le annuncia con un impulso firmato; a ritirarle è sempre il destinatario",
         "stufen.k.immer.weiter.14": "Ammissione: un nuovo nodo presenta una richiesta autofirmata (gestore, contatto, note legali, privacy, livello desiderato); viene accettata solo dopo un accordo registrato, la risposta torna firmata. All'inserimento nell'elenco dei server lo strumento verifica il manifesto del nodo (firma, dati obbligatori, accordo di rete attuale accettato)",
         "stufen.k.immer.weiter.15": "Eventi di tutta la Federation: i nuovi eventi globali del team ufficiale e le proposte accettate sono di tutta la Federation per impostazione predefinita. Partecipazione per evento sul proprio server di casa con tutte le condizioni di partecipazione, solo con consenso (livello 1; il clic su «Partecipa» può darlo contestualmente), mai sotto i 16 anni; gli ospiti partecipano sul loro server di casa",
@@ -1840,15 +1879,15 @@ enum LocFed {
         "stufen.k.relay.titel": "Inoltro tramite istanze che non sono partner",
         "stufen.k.relay.uebertragen.1": "Livello Relay 1 «Numeri» (predefinito attivo): ogni istanza firma i propri totali — rider (account), sessioni, pump, stanno pompando adesso, solo sui propri rider con consenso (mai sotto i 16 anni, nessun ospite) e solo come numero; il proprio banner conta in locale tutti i propri rider — in più le posizioni dei suoi spot (~100 m) e gli spot verdi in questo momento (solo sì/no, ~10 m), questi solo da sessioni di rider con consenso e privacy di rete «Luogo». Risultato: ovunque le stesse quote di rete, integrate per nodo con i propri rider senza consenso",
         "stufen.k.relay.uebertragen.2": "Livello Relay 2 «Dati di livello 1 in tutta la rete»: nome, immagine e valori chiave delle sessioni di rider con consenso (livello 1), con la loro attestazione; si salva solo se «in tutta la rete» figura nell'attestazione firmata del server di casa. Anche i marcatori di cancellazione sono firmati",
+    ]
+
+    private static let _it8: [String: String] = [
         "stufen.k.relay.uebertragen.3": "«Livello 2 in tutta la rete» (il rider sceglie il livello 2): dettagli, firmati dal server di casa, SOLO tramite connessioni con livello 2 effettivo — ogni istanza li inoltra solo a tali partner e li accetta solo da tali partner. Battito solo se rider E server di casa lo consentono in tutta la Federation. Richiamo come marcatore di cancellazione firmato sulla stessa strada",
         "stufen.k.relay.uebertragen.4": "Allo stesso modo in tutta la rete tramite il Relay: partecipazioni a eventi di tutta la Federation, team in rete, identità di piattaforma con le immagini della vetrina, spot e descrizioni degli spot (solo da contributi con consenso e privacy di rete «Luogo»), hash dei nomi visualizzati dei rider con consenso, heatmap (solo sessioni con privacy di rete «Luogo»)",
         "stufen.k.relay.uebertragen.5": "Solo tramite connessioni di livello 2: adesioni a team di altri nodi e i dati degli eventi di tutta la Federation — questi sigillati per l'host, chi inoltra non può leggerli",
         "stufen.k.relay.uebertragen.6": "Segnale di livello 2 di ogni istanza (firmato, solo tramite connessioni di livello 2, valido 3 giorni, rinnovato ogni 6 h, con nuovo stato ogni 10 min): mostra chi è raggiungibile tramite livello 2 (adesione ai team) e porta il proprio stato di sincronizzazione — così gli host di eventi di tutta la Federation vedono anche lo stato di nodi che conoscono solo tramite il Relay",
         "stufen.k.relay.uebertragen.7": "Eventi di tutta la Federation con le classifiche attraverso fino a 6 server, mai di ritorno all'host o attraverso un server da cui sono già passati; solo eventi con pacchetto firmato, non quelli nascosti dall'admin",
         "stufen.k.relay.uebertragen.8": "Elenchi di inventario: ogni server di casa firma ogni 6 h un elenco del suo inventario Relay (solo identificativi e ora della firma); i nodi li ritirano ogni ora dai partner diretti e li inoltrano. Ciò che non vi figura, il destinatario lo elimina; gli elenchi più vecchi di 2 giorni non valgono, senza un elenco valido da 7 giorni i dati Relay di quel server di casa spariscono",
-    ]
-
-    private static let _it8: [String: String] = [
         "stufen.k.relay.weiter.1": "Disattivabile per istanza (Admin › Federation › Rete › Dati e privacy o fed.py): numeri, dati (heatmap incluse), eventi — disattivato significa: escono solo le voci proprie, si continua ad accettare; con il Relay degli eventi disattivato i partner ricevono solo i nostri eventi e solo righe nostre e loro",
         "stufen.k.relay.weiter.2": "Si salva solo con un'attestazione valida del server di casa; voci dei rider (rider, sessione, partecipazione, adesione al team) solo se «in tutta la rete» figura nell'attestazione firmata, marcatori di cancellazione solo con attestazione del server di casa esattamente di quel tipo; un'attestazione vecchia reinserita resta senza effetto e non viene inoltrata",
         "stufen.k.relay.weiter.3": "Il log Relay si compatta da sé: per ogni voce resta solo la più recente, i marcatori di cancellazione restano",
@@ -2039,6 +2078,12 @@ enum LocFed {
         "perfTor.performanceAcrossTheNetwork": "Performance en toda la red",
         "perfTor.thePerformanceBoardComparesYour": "El Performance Board compara tus puestos diarios con los riders de todos los servidores de la red Pumpfoil. Solo es visible si participas tú también — entonces cuentas allí también en el grupo de los demás (sin nombre).",
         "perfTor.whyOnlyWithConsentDaily": "¿Por qué solo con consentimiento? Los puestos diarios y los puntos de temporada se calculan conjuntamente para toda la red. Si aquí también se contaran riders sin consentimiento, en este servidor todos tendrían puestos y puntos distintos que en el resto de la red — la puntuación ya no sería la misma que en los otros servidores.",
+        "ruht.artikel": "Esta parte describe cómo funciona la red. Por ahora solo funciona entre nuestros propios servidores; no hay conectada ninguna plataforma de otro operador.",
+        "ruht.dabei": "Diste tu consentimiento anteriormente. Puedes seguir cambiándolo o retirándolo en la pestaña de consentimiento.",
+        "ruht.link": "Más información: One board, every watch (en inglés)",
+        "ruht.linkFed": "Más información: la federación",
+        "ruht.text": "No hay conectada ninguna plataforma de otro operador. Por eso estos ajustes no influyen en las clasificaciones ni en el Performance board: en pumpfoil.org todos participan automáticamente, con o sin consentimiento. El motivo son las condiciones de licencia de los proveedores de relojes.",
+        "ruht.titel": "La red está en pausa",
         "schaufenster.next": "Siguiente",
         "schaufenster.noConnectedOperatorPresentsItself": "Todavía ningún operador conectado se presenta aquí.",
         "schaufenster.previous": "Anterior",
@@ -2066,15 +2111,15 @@ enum LocFed {
         "stufen.k.1.uebertragen.15": "Filas de riders propios en estas clasificaciones solo con sí y nunca con menos de 16 años, según su privacidad en la red (lugar desactivado → sin spot, sin zona horaria; hora de inicio desactivada → solo la hora en punto); en el resultado definitivo se queda quien dio su consentimiento al participar",
         "stufen.k.1.uebertragen.16": "Participaciones en eventos de toda la Federation de otros anfitriones: anfitrión, evento, identificador del rider, desde cuándo, hash de las condiciones — firmado, en toda la red",
         "stufen.k.1.uebertragen.17": "Lista de nombres: hash con sal del nombre visible de las cuentas con sí (también ocultas, sin menores de 16), sin fecha de creación — solo para nombres únicos en toda la red; en toda la red, también a través de terceros",
+    ]
+
+    private static let _es4: [String: String] = [
         "stufen.k.1.uebertragen.18": "Qué cuentas existen (solo el identificador; solo cuentas con sí, nunca menores de 16; solo a socios directos) — si se borra una cuenta o se retira el sí, cada socio borra todo lo relacionado: cuenta de invitado, mensajes, comentarios, «me gusta», imágenes, descripciones de spots, espejos, copias de seguridad; en los resultados definitivos de eventos se quedan el nombre y el valor, y desaparecen la imagen y el enlace a la sesión. En toda la red, si el rider participaba en toda la red",
         "stufen.k.1.uebertragen.19": "Spots: nombre, masa de agua, punto central, número de sesiones — contando solo sesiones de riders con sí (desde 16 años) cuyo «Lugar y spot» en la red está activado en el rider y en el nodo, en deportes que el nodo envía a la red, sin lugares ocultos; nodos con el lugar desactivado: sin spots; en toda la red",
         "stufen.k.1.uebertragen.2": "Por sesión: inicio (al segundo; solo la hora en punto si «Hora exacta de inicio» está desactivada en la red; 12:00 hora local con «Ocultar la hora»), deporte, lugar e identificador del spot (faltan con el lugar oculto o con «Lugar y spot» desactivado en la red), descripción (siempre), enlace (no en nodos sin interfaz)",
         "stufen.k.1.uebertragen.20": "Descripciones de spots (texto, nombre e imagen del autor, spot con ubicación, número de «me gusta», hora de modificación; sin fotos), solo de autores con sí cuyo «Lugar y spot» en la red está activado (rider y nodo) — oculta o borrada → desaparece en todas partes; en toda la red, también a través de terceros",
         "stufen.k.1.uebertragen.21": "Mapa de calor: solo el número de sesiones por celda del mapa (ninguna sesión, ninguna traza, ningún rider), a diario — solo sesiones de riders con sí (desde 16 años) y «Lugar y spot» activado en la red, con el filtro de deportes del nodo; un nodo con el lugar desactivado envía un mapa de calor vacío; firmado por el servidor de origen, reenviado por toda la red",
         "stufen.k.1.uebertragen.22": "Qué spots están en verde ahora — solo sí/no, regla como en local; contando solo riders con sí y «Lugar y spot» en la red, como «ahora allí» solo con hora exacta de inicio en la red; nodos con el lugar o la hora de inicio desactivados: ninguno; en toda la red a través de las cifras de red firmadas",
-    ]
-
-    private static let _es4: [String: String] = [
         "stufen.k.1.uebertragen.23": "Equipos con condiciones para equipos aceptadas: nombre, escudo, color, país. Versión 1 (solo para eventos): solo equipos públicos, como miembros solo quien participa en un evento de toda la Federation en curso o próximo; «Equipo en la red» (versión 2): además descripción, tipo de unión y todos los miembros con nombre y rol que lo aceptaron al unirse — nunca sin sí ni con menos de 16 años; en toda la red",
         "stufen.k.1.uebertragen.24": "Unirse a equipos de otros servidores solo es posible si su servidor es accesible por conexiones de nivel 2: la unión se declara en el propio servidor de origen y viaja con su comprobante solo por conexiones de nivel 2 al servidor de origen del equipo (nombre, país, foto de perfil, hora de unión)",
         "stufen.k.1.uebertragen.3": "Métricas: número de runs, distancia y tiempo sobre el foil, valores máximos y mejores (distancia, duración, velocidad, planeo más largo), pumps (recuento antiguo y pg-1), sprints (100/200/300 m, 60 s), distancia total, tipo de detección",
@@ -2114,15 +2159,15 @@ enum LocFed {
         "stufen.k.2.uebertragen.4": "Traza por run (sin la remada entre medias), reducida (como máximo 400 puntos, 40 runs) — para el mapa de calor en el socio",
         "stufen.k.2.uebertragen.5": "Fotos y enlaces a vídeos de la sesión (no bloqueados, no de la sala de espera de cuentas nuevas); el equipo está en el nivel 1 (desde el 02.12.2026)",
         "stufen.k.2.uebertragen.6": "Por run (como máximo 400 puntos): velocidad y cadencia de pumps por punto de la traza, posiciones de los pumps detectados, todas las ventanas de sprint — el mapa en el socio colorea según ello como en local; pulso por punto solo si el rider Y el nodo permiten el pulso en la red",
+    ]
+
+    private static let _es5: [String: String] = [
         "stufen.k.2.uebertragen.7": "Página de foiler en directo: el socio la consulta de nuevo al servidor de origen en cada visita; nada de ello se guarda",
         "stufen.k.2.uebertragen.8": "Spot en directo para amigos confirmados en el socio (consentimiento propio por amigo)",
         "stufen.k.2.weiter.1": "El nivel 2 requiere «Sí, participo en las clasificaciones mundiales» y lo activa a la vez; quien revoca el sí pierde también el nivel 2. Volver al nivel 1 es inmediato, volver a activarlo como pronto una hora después de la última revocación; bloqueado con menos de 16 años",
         "stufen.k.2.weiter.2": "En toda la red: el servidor de origen firma cada copia; los socios directos solo la reenvían por sus propias conexiones de nivel 2, y los servidores intermedios no pueden cambiar nada",
         "stufen.k.2.weiter.3": "Consentimiento retirado o sesión ya no incluida en el intercambio básico → marca de borrado firmada por la misma vía, los detalles desaparecen en todas partes (normalmente en minutos)",
         "stufen.k.2.weiter.4": "El pulso es un campo de la privacidad en la red (en el diálogo de consentimiento, desactivado por defecto — solo con marca expresa del rider): solo tiene efecto si el rider Y el nodo de origen lo permiten — entonces va con los detalles a todas partes. Un nodo con el pulso desactivado no guarda ninguno y no reenvía comprobantes con pulso; los nodos que solo están detrás de él no reciben entonces esos detalles",
-    ]
-
-    private static let _es5: [String: String] = [
         "stufen.k.2.weiter.5": "Eventos de toda la Federation: con el nivel 2, participación automática desde el inicio del evento — no en eventos de los que el rider se haya dado de baja él mismo; datos del evento sellados al anfitrión, según la privacidad en la red, nunca el pulso; si la plataforma eligió «sin GPS», también allí solo el dibujo en lugar de la traza. Volver al nivel 1 termina las participaciones automáticas en eventos en curso",
         "stufen.k.2.weiter.6": "Página de foiler en directo: con «nivel 2 en toda la red» y nivel 2 efectivo con el socio, solo las secciones para todos; los amigos confirmados la ven también sin nivel 2, y entonces completa (incl. peso). Spot en directo solo con «nivel 2 en toda la red» y nivel 2 efectivo. Ambas cosas nunca sin el sí a las clasificaciones, nunca con menos de 16 años",
         "stufen.k.2.weiter.7": "La privacidad en la red vale también aquí: lugar desactivado → página de foiler sin spot habitual ni nombres de spots, spot en directo sin spot; hora de inicio desactivada → horas de la página de foiler solo a la hora en punto, sin spot en directo",
@@ -2162,15 +2207,15 @@ enum LocFed {
         "stufen.k.5.gespeichert.2": "Copia de solo lectura: en el standby funciona una segunda instancia solo de lectura, accesible solo en local (foil-node pasa /ersatz-lesen/…); el original indica su dirección en /api/ersatz-lesen y en la CSP. Sin balanceador de carga, sin DNS",
         "stufen.k.5.nicht.1": "Nada del servidor de reserva al original salvo control (acuses de recibo, petición de una copia base)",
         "stufen.k.5.nicht.2": "Sin espejo mutuo: el nivel 5 solo va del original al de reserva, sin anuncio de gemelo a otros socios; los bloques de espejo de la versión anterior los borra el remitente en el socio",
+    ]
+
+    private static let _es6: [String: String] = [
         "stufen.k.5.titel": "Hot Swap: servidor de reserva del mismo operador",
         "stufen.k.5.uebertragen.1": "Del original al de reserva, de forma continua: toda la base de datos como standby de Postgres (paquetes WAL por HTTPS, aprox. 1 minuto de retraso) — todas las cuentas con datos de acceso y permisos de admin, sesiones, equipos, eventos, apariencia, socios, mismos IDs",
         "stufen.k.5.uebertragen.2": "Al principio y tras cada interrupción, una copia base (pg_basebackup) a petición del servidor de reserva, reanudable en trozos de 8 MB, con suma de comprobación (SHA-256) verificada",
         "stufen.k.5.uebertragen.3": "Todos los archivos de data/ y media/ (datos en bruto, fotos, logos): cambios en cada ciclo de sincronización, borrados cada 6 h",
         "stufen.k.5.uebertragen.4": "Paquete de identidad del original (.env y clave de firma), sellado para el servidor de reserva, recogido de nuevo cada 6 horas",
         "stufen.k.5.uebertragen.5": "Subidas: los relojes y las apps se desvían también al socio con la marca «Nivel 5» si el original no responde repetidamente y el socio sí — basta con la marca, sin rol y sin elección individual; nunca para riders menores de 16 años. El socio solo almacena temporalmente y entrega al servidor de origen",
-    ]
-
-    private static let _es6: [String: String] = [
         "stufen.k.5.weiter.1": "El rol del socio solo vale a partir de su respuesta firmada. Si ambos figuran en la lista de servidores firmada, el operador debe ser el mismo allí — si no, el servidor rechaza la marca (409) o la quita él mismo en la siguiente sincronización; si uno no está listado, vale la declaración de ambos admins",
         "stufen.k.5.weiter.10": "Rol retirado o no coincidente, socio bloqueado o retirado de la lista de socios → archivado en el original desactivado, spool y copia base borrados; en el servidor de reserva se detiene la copia de solo lectura, y la copia de la base de datos, los archivos y el paquete de identidad se quedan donde están (ya sin actualizar)",
         "stufen.k.5.weiter.11": "En la primera configuración, el original reinicia una vez su base de datos si el archivado aún no estaba activado (unos segundos sin base de datos)",
@@ -2210,15 +2255,15 @@ enum LocFed {
         "stufen.k.immer.uebertragen.5": "Eventos de toda la Federation del anfitrión con sus clasificaciones a todos los socios, también a socios de nivel 1 (riders propios solo con consentimiento, nunca con menos de 16 años, con su privacidad en la red); los eventos locales del nodo se quedan en el nodo",
         "stufen.k.immer.uebertragen.6": "Eventos de equipo al servidor de origen de miembros de otros servidores, visibles allí solo para esos miembros: filas de miembros locales solo con consentimiento, nunca con menos de 16 años, con su privacidad en la red; totales sin nombres",
         "stufen.k.immer.uebertragen.7": "Comentarios (escribir, editar, borrar, responder) en sesiones de otras instancias, «me gusta» y avisos en sus descripciones de spots — solo con consentimiento propio, nunca con menos de 16 años, solo en contenidos de riders en la red; borrar los comentarios propios siempre es posible. «Me gusta» en sesiones de otras instancias también sin consentimiento — entonces anónimo, solo como contador (seudónimo por servidor, sin nombre, sin imagen, sin ID de cuenta); con menos de 16 años, nada",
-        "stufen.k.immer.uebertragen.8": "Avisar en sesiones de otras instancias — «No parece pumpfoil», «Inapropiado» y avisar de comentarios — siempre es posible (también sin consentimiento de quien avisa, también si los «me gusta» y comentarios con el socio están desactivados, también en sesiones que solo llegaron por Relay; no con bloqueo de avisos, nunca con menos de 16 años): el aviso viaja sincronizado por toda la red, quien avisa solo como seudónimo, y el servidor de origen lo aplica como un aviso local («no pumpfoil»: fuera de la red hasta que el rider lo asigne). No se puede desactivar, tampoco en el nivel 1",
-        "stufen.k.immer.uebertragen.9": "Amistades con riders de socios directos: solo si ambos han dado su consentimiento, nunca con menos de 16 años; tras una revocación termina en el socio (un nuevo sí no la restablece). Los amigos ven la página de perfil, incl. el peso, en directo desde el servidor de origen, con la privacidad en la red del rider",
-        "stufen.k.immer.weiter.1": "Un nivel solo vale si AMBAS partes están de acuerdo: cada instancia sabe (firmado, cada 10 min o al instante por un rechazo) hasta qué nivel acepta el socio de ella; vale el valor menor, y a partir del nivel 3 solo con acuerdo registrado (AVV) o mismo operador. Los admins ven en la lista de socios cuándo el socio acepta menos",
-        "stufen.k.immer.weiter.10": "Acuerdo de red (versión nv-3, legible en DE y EN en el admin): finalidad, plazos de borrado, seguridad, notificación de incidentes en 24 h, salida; el manifiesto registra la aceptación con versión, hash del texto y hora, y una nueva versión debe aceptarse de nuevo",
-        "stufen.k.immer.weiter.11": "Nodos fuera de la UE/EEE: en el manifiesto es obligatoria la base de la transferencia (decisión de adecuación, cláusulas contractuales tipo, normas corporativas vinculantes o descrita) — sin ella el nodo no guarda ningún manifiesto. Los riders ven en la vista de red «Servidor en <país>, fuera de la UE»",
-        "stufen.k.immer.weiter.12": "Cada petición entre servidores va firmada (Ed25519, hora ±5 min, vinculada al destinatario, las de escritura no repetibles); los rechazos (bloqueado, retirado de la lista, lista de bloqueo, no es socio) vuelven firmados, y después el remitente solo pregunta cada 30 min",
     ]
 
     private static let _es7: [String: String] = [
+        "stufen.k.immer.uebertragen.8": "Avisar en sesiones de otras instancias — «No parece pumpfoil», «Inapropiado» y avisar de comentarios — siempre es posible (también sin consentimiento de quien avisa, también si los «me gusta» y comentarios con el socio están desactivados, también en sesiones que solo llegaron por Relay; no con bloqueo de avisos, nunca con menos de 16 años): el aviso viaja sincronizado por toda la red, quien avisa solo como seudónimo, y el servidor de origen lo aplica como un aviso local («no pumpfoil»: fuera de la red hasta que el rider lo asigne). No se puede desactivar, tampoco en el nivel 1",
+        "stufen.k.immer.uebertragen.9": "Amistades con riders de socios directos: solo si ambos han dado su consentimiento, nunca con menos de 16 años; tras una revocación termina en el socio (un nuevo sí no la restablece). Los amigos ven la página de perfil, incl. el peso, en directo desde el servidor de origen, con la privacidad en la red del rider",
+        "stufen.k.immer.weiter.1": "Un nivel solo vale si AMBAS partes están de acuerdo: cada instancia sabe (firmado, cada 10 min o al instante por un rechazo) hasta qué nivel acepta el socio de ella; vale el valor menor, y a partir del nivel 3 solo con acuerdo registrado (AVV) o mismo operador. Los admins ven en la lista de socios cuándo el socio acepta menos",
+        "stufen.k.immer.weiter.10": "Acuerdo de red (versión nv-4, legible en DE y EN en el admin): finalidad, plazos de borrado, seguridad, notificación de incidentes en 24 h, salida; el manifiesto registra la aceptación con versión, hash del texto y hora, y una nueva versión debe aceptarse de nuevo",
+        "stufen.k.immer.weiter.11": "Nodos fuera de la UE/EEE: en el manifiesto es obligatoria la base de la transferencia (decisión de adecuación, cláusulas contractuales tipo, normas corporativas vinculantes o descrita) — sin ella el nodo no guarda ningún manifiesto. Los riders ven en la vista de red «Servidor en <país>, fuera de la UE»",
+        "stufen.k.immer.weiter.12": "Cada petición entre servidores va firmada (Ed25519, hora ±5 min, vinculada al destinatario, las de escritura no repetibles); los rechazos (bloqueado, retirado de la lista, lista de bloqueo, no es socio) vuelven firmados, y después el remitente solo pregunta cada 30 min",
         "stufen.k.immer.weiter.13": "Lo nuevo lo anuncia el remitente con un aviso firmado; siempre lo recoge el destinatario",
         "stufen.k.immer.weiter.14": "Admisión: un nodo nuevo presenta una solicitud autofirmada (operador, contacto, aviso legal, protección de datos, nivel deseado); se acepta solo tras un acuerdo registrado, y la respuesta vuelve firmada. Al darlo de alta en la lista de servidores, la herramienta comprueba el manifiesto del nodo (firma, datos obligatorios, acuerdo de red vigente aceptado)",
         "stufen.k.immer.weiter.15": "Eventos de toda la Federation: los nuevos eventos globales del equipo oficial y las propuestas aceptadas son de toda la Federation por defecto. Se participa en cada evento en el propio servidor de origen con todas las condiciones de participación, solo con consentimiento (nivel 1; el clic en «Participar» puede darlo a la vez), nunca con menos de 16 años; los invitados participan en su servidor de origen",
@@ -2258,15 +2303,15 @@ enum LocFed {
         "stufen.k.relay.titel": "Reenvío a través de instancias que no son socios",
         "stufen.k.relay.uebertragen.1": "Relay nivel 1 «Cifras» (activado por defecto): cada instancia firma sus propios totales — riders (cuentas), sesiones, pumps, pumpeando ahora, solo sobre riders propios con consentimiento (nunca con menos de 16 años, sin invitados) y solo como número; el banner propio cuenta en local a todos los riders propios — además ubicaciones de sus spots (~100 m) y spots en verde ahora (solo sí/no, ~10 m), estos solo a partir de sesiones de riders con consentimiento y privacidad en la red «Lugar». Resultado: en todas partes las mismas cifras de la red, completadas en cada nodo con los riders propios sin consentimiento",
         "stufen.k.relay.uebertragen.2": "Relay nivel 2 «Datos de nivel 1 en toda la red»: nombre, imagen y métricas de sesiones de riders con consentimiento (nivel 1), con su comprobante; solo se guarda si «en toda la red» figura en el comprobante firmado del servidor de origen. Las marcas de borrado, también firmadas",
+    ]
+
+    private static let _es8: [String: String] = [
         "stufen.k.relay.uebertragen.3": "«Nivel 2 en toda la red» (el rider elige el nivel 2): detalles, firmados por el servidor de origen, SOLO por conexiones con nivel 2 efectivo — cada instancia solo los reenvía a esos socios y solo los acepta de ellos. Pulso solo si el rider Y el servidor de origen lo permiten en toda la Federation. Retirada como marca de borrado firmada por la misma vía",
         "stufen.k.relay.uebertragen.4": "Igualmente en toda la red a través del Relay: participaciones en eventos de toda la Federation, equipos en la red, identidad de plataforma con las imágenes del escaparate, spots y descripciones de spots (solo de aportaciones con consentimiento y privacidad en la red «Lugar»), hashes de los nombres visibles de riders con consentimiento, mapas de calor (solo sesiones con privacidad en la red «Lugar»)",
         "stufen.k.relay.uebertragen.5": "Solo por conexiones de nivel 2: uniones a equipos de otros nodos y los datos de eventos de toda la Federation — estos sellados para el anfitrión, los servidores intermedios no pueden leerlos",
         "stufen.k.relay.uebertragen.6": "Señal de nivel 2 de cada instancia (firmada, solo por conexiones de nivel 2, válida 3 días, renovada cada 6 h, con estado nuevo cada 10 min): muestra quién es accesible por el nivel 2 (unión a equipos) y lleva el propio estado de sincronización — así los anfitriones de eventos de toda la Federation ven también el estado de nodos que solo conocen a través del Relay",
         "stufen.k.relay.uebertragen.7": "Eventos de toda la Federation con sus clasificaciones a través de hasta 6 servidores, nunca de vuelta al anfitrión ni a través de un servidor por el que ya pasaron; solo eventos con paquete firmado, no los ocultados por el admin",
         "stufen.k.relay.uebertragen.8": "Listas de inventario: cada servidor de origen firma cada 6 h una lista de su inventario en el Relay (solo identificadores y hora de firma); los nodos las recogen cada hora de los socios directos y las reenvían. Lo que no figura, el destinatario lo borra; las listas de más de 2 días no valen, y sin lista válida durante 7 días desaparecen los datos de Relay de ese servidor de origen",
-    ]
-
-    private static let _es8: [String: String] = [
         "stufen.k.relay.weiter.1": "Desactivable por instancia (Admin › Federation › Network › Data & privacy o fed.py): cifras, datos (incl. mapas de calor), eventos — desactivado significa: solo salen las entradas propias, se sigue aceptando; con el Relay de eventos desactivado, los socios solo reciben nuestros eventos y solo filas nuestras y suyas",
         "stufen.k.relay.weiter.2": "Solo se guarda con comprobante válido del servidor de origen; entradas de riders (rider, sesión, participación, unión a equipo) solo si «en toda la red» figura en el comprobante firmado, marcas de borrado solo con comprobante del servidor de origen de exactamente ese tipo; un comprobante antiguo reintroducido no tiene efecto y no se reenvía",
         "stufen.k.relay.weiter.3": "El log de Relay se compacta solo: por entrada solo se queda la más reciente; las marcas de borrado se conservan",
@@ -2457,6 +2502,12 @@ enum LocFed {
         "perfTor.performanceAcrossTheNetwork": "Suoritus koko verkossa",
         "perfTor.thePerformanceBoardComparesYour": "Suoritus-taulu vertaa päiväsijoituksiasi kaikkien Pumpfoil-verkon palvelimien ajajiin. Se näkyy vain, jos osallistut itse — silloin lasket myös muiden kentässä (ilman nimeäsi).",
         "perfTor.whyOnlyWithConsentDaily": "Miksi vain suostumuksella? Päiväsijoitukset ja kauden pisteet lasketaan yhdessä koko verkolle. Jos tässä laskettaisiin myös ajajat ilman suostumusta, jokainen tämän palvelimen ajaja saisi eri sijoitukset ja pisteet kuin muualla verkossa — tilanne ei enää vastaisi muiden palvelimien tilannetta.",
+        "ruht.artikel": "Tämä osa kuvaa, miten verkko toimii. Tällä hetkellä se toimii vain omien palvelimiemme välillä; yhtään toisen ylläpitäjän alustaa ei ole yhdistetty.",
+        "ruht.dabei": "Annoit aiemmin suostumuksesi. Voit yhä muuttaa sitä tai perua sen suostumusvälilehdellä.",
+        "ruht.link": "Lue lisää: One board, every watch (englanniksi)",
+        "ruht.linkFed": "Lue lisää: Federaatio",
+        "ruht.text": "Yhtään toisen ylläpitäjän alustaa ei ole yhdistetty. Siksi nämä asetukset eivät vaikuta tulostauluihin eivätkä Performance boardiin: pumpfoil.orgissa kaikki ovat mukana automaattisesti, suostumuksella tai ilman. Syynä ovat kellovalmistajien lisenssiehdot.",
+        "ruht.titel": "Verkko on tauolla",
         "schaufenster.next": "Seuraava",
         "schaufenster.noConnectedOperatorPresentsItself": "Yksikään yhdistetty ylläpitäjä ei vielä esittäydy täällä.",
         "schaufenster.previous": "Edellinen",
@@ -2484,15 +2535,15 @@ enum LocFed {
         "stufen.k.1.uebertragen.15": "Omien ajajien rivit näissä tulostaulukoissa vain suostumuksella eikä koskaan alle 16-vuotiaille, heidän verkkoyksityisyytensä mukaisesti (sijainti pois → ei spottia, ei aikavyöhykettä; aloitusaika pois → vain täysi tunti); lopullinen tulos säilyttää ne, jotka hyväksyivät liittyessään",
         "stufen.k.1.uebertragen.16": "Osallistuminen muiden isäntien Federation-laajuisiin tapahtumiin: isäntä, tapahtuma, ajajan tunniste, mistä lähtien, ehtojen tiiviste — allekirjoitettuna, koko verkossa",
         "stufen.k.1.uebertragen.17": "Nimiluettelo: suolattu tiiviste suostumuksen antaneiden tilien näyttönimestä (myös piilotettujen, ei alle 16-vuotiaiden), ilman luontipäivää — vain verkonlaajuisesti yksilöllisiä nimiä varten; koko verkossa, myös kolmansien kautta",
+    ]
+
+    private static let _fi4: [String: String] = [
         "stufen.k.1.uebertragen.18": "Mitkä tilit ovat olemassa (vain tunniste; vain suostumuksen antaneet tilit, ei koskaan alle 16-vuotiaat; vain suorat kumppanit) — jos tili poistetaan tai suostumus perutaan, jokainen kumppani poistaa kaiken siitä: vierastilin, viestit, kommentit, tykkäykset, kuvat, spottikuvaukset, peilit, varmuuskopiot; lopulliset tapahtumatulokset säilyttävät nimen ja arvon, kuva ja sessiolinkki poistetaan. Verkonlaajuisesti, jos ajaja oli verkonlaajuinen",
         "stufen.k.1.uebertragen.19": "Spotit: nimi, vesistö, keskipiste, sessioiden määrä — laskien vain suostumuksen antaneiden (16+) ajajien sessiot, joilla ”sijainti ja spotti” on verkossa päällä sekä ajajalla että solmulla, lajeissa, jotka solmu jakaa, ilman piilotettuja sijainteja; solmu, jolla sijainti on pois: ei spotteja; koko verkossa",
         "stufen.k.1.uebertragen.2": "Kustakin sessiosta: alku (sekunnin tarkkuudella; vain täysi tunti, jos ”tarkka aloitusaika” on verkossa pois; klo 12.00 paikallista aikaa valinnalla ”piilota aika”), laji, paikka ja spotin tunniste (puuttuu, jos sijainti on piilotettu tai ”sijainti ja spotti” on verkossa pois), kuvateksti (aina), linkki (ei headless-solmuilla)",
         "stufen.k.1.uebertragen.20": "Spottikuvaukset (teksti, kirjoittajan nimi ja kuva, spotti sijainteineen, tykkäysten määrä, muutosaika; ilman valokuvia), vain suostumuksen antaneilta kirjoittajilta, joilla ”sijainti ja spotti” on verkossa päällä (ajaja ja solmu) — piilotettu tai poistettu → poissa kaikkialta; koko verkossa, myös kolmansien kautta",
         "stufen.k.1.uebertragen.21": "Lämpökartta: vain sessioiden määrä karttaruutua kohden (ei sessiota, ei reittiä, ei ajajaa), päivittäin — vain suostumuksen antaneiden (16+) ajajien sessiot, joilla ”sijainti ja spotti” on verkossa päällä, solmun lajisuodatin; solmu, jolla sijainti on pois, lähettää tyhjän lämpökartan; kotipalvelimen allekirjoittama, välitetään koko verkossa",
         "stufen.k.1.uebertragen.22": "Mitkä spotit ovat juuri nyt vihreitä — vain kyllä/ei, sama sääntö kuin paikallisesti; laskien vain suostumuksen antaneet ajajat, joilla ”sijainti ja spotti” on verkossa päällä, ”juuri nyt siellä” vain tarkalla aloitusajalla verkossa; solmu, jolla sijainti tai aloitusaika on pois: ei mitään; koko verkossa allekirjoitettujen verkkolukujen kautta",
-    ]
-
-    private static let _fi4: [String: String] = [
         "stufen.k.1.uebertragen.23": "Tiimit, joiden tiimiehdot on hyväksytty: nimi, vaakuna, väri, maa. Versio 1 (vain tapahtumat): vain julkiset tiimit, jäseninä vain käynnissä olevaan tai tulevaan Federation-laajuiseen tapahtumaan osallistuvat; ”tiimi verkossa” (versio 2): lisäksi kuvaus, liittymistapa ja kaikki jäsenet nimineen ja rooleineen, jotka hyväksyivät liittyessään — ei koskaan ilman suostumusta tai alle 16-vuotiaita; koko verkossa",
         "stufen.k.1.uebertragen.24": "Muiden palvelimien tiimeihin liittyminen toimii vain, jos niiden palvelin on tavoitettavissa tason 2 yhteyksien kautta: liittyminen ilmoitetaan omalla kotipalvelimella ja kulkee kuittauksineen vain tason 2 yhteyksiä pitkin tiimin kotipalvelimelle (nimi, maa, profiilikuva, liittymisaika)",
         "stufen.k.1.uebertragen.3": "Tunnusluvut: vetojen määrä, matka ja aika foililla, huippu- ja parhaat arvot (matka, kesto, nopeus, pisin liuku), pumppaukset (vanha laskenta ja pg-1), sprintit (100/200/300 m, 60 s), kokonaismatka, tunnistustapa",
@@ -2532,15 +2583,15 @@ enum LocFed {
         "stufen.k.2.uebertragen.4": "Reitti vedoittain (ilman välissä olevaa melontaa), harvennettuna (enintään 400 pistettä, 40 vetoa) — kumppanin lämpökarttaa varten",
         "stufen.k.2.uebertragen.5": "Session valokuvat ja videolinkit (ei estettyjä, ei uusien tilien odotushuoneesta); varusteet ovat tasolla 1 (2.12.2026 alkaen; vanhemmat solmut lähettävät vielä stabin, maston, laudan, mikä näytetään edelleen)",
         "stufen.k.2.uebertragen.6": "Vedoittain (enintään 400 pistettä): nopeus ja pumppaustahti reittipisteittäin, tunnistettujen pumppausten kohdat, kaikki sprintti-ikkunat — kumppanin kartta värittää vastaavasti kuin paikallisesti; syke pisteittäin vain, jos ajaja JA solmu sallivat sykkeen verkossa",
+    ]
+
+    private static let _fi5: [String: String] = [
         "stufen.k.2.uebertragen.7": "Foilaajasivu reaaliaikaisesti: kumppani pyytää sen kotipalvelimelta uudelleen jokaisella käynnillä; siitä ei tallenneta mitään",
         "stufen.k.2.uebertragen.8": "Live-spotti kumppanin vahvistetuille ystäville (erillinen suostumus ystävää kohden)",
         "stufen.k.2.weiter.1": "Taso 2 edellyttää valintaa ”Kyllä, osallistun maailmanlaajuisiin rankingeihin” ja kytkee sen päälle; kyllä-vastauksen peruminen päättää myös tason 2. Paluu tasolle 1 toimii heti, uudelleen päälle kytkeminen aikaisintaan tunnin kuluttua viimeisestä peruutuksesta; estetty alle 16-vuotiailta",
         "stufen.k.2.weiter.2": "Verkonlaajuisesti: kotipalvelin allekirjoittaa jokaisen kopion; suorat kumppanit välittävät sen vain omia tason 2 yhteyksiään pitkin, relayt eivät voi muuttaa mitään",
         "stufen.k.2.weiter.3": "Suostumus peruttu tai sessio ei enää perustiedonvaihdossa → allekirjoitettu poistomerkintä samoja reittejä pitkin, yksityiskohdat katoavat kaikkialta (yleensä minuuteissa)",
         "stufen.k.2.weiter.4": "Syke on verkkoyksityisyyden kenttä (suostumusikkunassa, oletuksena pois — vain ajajan nimenomaisella rastilla): voimassa vain, jos ajaja JA kotisolmu sallivat sen — silloin se menee kaikkialle, minne yksityiskohdat menevät. Solmu, jolla syke on pois, ei tallenna sitä eikä välitä sykkeellisiä kuittauksia; vain sen takana olevat solmut eivät silloin saa näitä yksityiskohtia",
-    ]
-
-    private static let _fi5: [String: String] = [
         "stufen.k.2.weiter.5": "Federation-laajuiset tapahtumat: tasolla 2 automaattisesti mukana tapahtuman alusta — ei tapahtumissa, joista ajaja on itse poistunut; tapahtumatiedot sinetöityinä isännälle, verkkoyksityisyyden mukaisesti, ei koskaan sykettä; jos palvelu valitsi ”ilman GPS:ää”, sielläkin vain piirros reitin sijasta. Paluu tasolle 1 päättää automaattisen osallistumisen käynnissä oleviin tapahtumiin",
         "stufen.k.2.weiter.6": "Foilaajasivu reaaliaikaisesti: valinnalla ”taso 2 verkonlaajuisesti” ja voimassa olevalla tasolla 2 kumppaniin vain kaikille näkyvät osiot; vahvistetut ystävät näkevät sen ilman tasoa 2kin, silloin kokonaan (painon kera). Live-spotti vain valinnalla ”taso 2 verkonlaajuisesti” ja voimassa olevalla tasolla 2. Kumpikaan ei koskaan ilman rankingien kyllä-vastausta, ei koskaan alle 16-vuotiaille",
         "stufen.k.2.weiter.7": "Verkkoyksityisyys pätee tässäkin: sijainti pois → foilaajasivu ilman kotispottia ja spottien nimiä, live-spotti ilman spottia; aloitusaika pois → foilaajasivun ajat vain täyden tunnin tarkkuudella, ei live-spottia",
@@ -2580,15 +2631,15 @@ enum LocFed {
         "stufen.k.5.gespeichert.2": "Vain luku -kopio: toinen instanssi toimii vain luku -tilassa valmiustilakopion päällä, tavoitettavissa vain paikallisesti (foil-node välittää polun /ersatz-lesen/… läpi); alkuperäinen ilmoittaa sen osoitteen kohdassa /api/ersatz-lesen ja CSP:ssä. Ei kuormantasainta, ei DNS:ää",
         "stufen.k.5.nicht.1": "Varapalvelimelta alkuperäiselle ei mitään paitsi ohjausviestit (kuittaukset, perusvarmuuskopion pyyntö)",
         "stufen.k.5.nicht.2": "Ei molemminpuolista peiliä: taso 5 kulkee vain alkuperäiseltä varapalvelimelle, ilman kaksosilmoitusta muille kumppaneille; aiemman version peililohkot poistaa kumppanilta lähettäjä",
+    ]
+
+    private static let _fi6: [String: String] = [
         "stufen.k.5.titel": "Hot Swap: saman ylläpitäjän varapalvelin",
         "stufen.k.5.uebertragen.1": "Alkuperäiseltä varapalvelimelle jatkuvasti: koko tietokanta Postgres-valmiustilakopiona (WAL-paketit HTTPS:n yli, noin 1 minuutin viive) — kaikki tilit tunnistetietoineen ja admin-oikeuksineen, sessiot, tiimit, tapahtumat, ulkoasu, kumppanit, samat tunnisteet",
         "stufen.k.5.uebertragen.2": "Alussa ja jokaisen katkoksen jälkeen perusvarmuuskopio (pg_basebackup) varapalvelimen pyynnöstä, jatkettavissa 8 MB:n paloina, tarkistussumma (SHA-256) tarkistettu",
         "stufen.k.5.uebertragen.3": "Kaikki tiedostot kansioista data/ ja media/ (raakadata, valokuvat, logot): muutokset jokaisella synkronointikierroksella, poistot 6 tunnin välein",
         "stufen.k.5.uebertragen.4": "Alkuperäisen identiteettipaketti (.env ja allekirjoitusavain), sinetöitynä varapalvelimelle, haetaan uudelleen 6 tunnin välein",
         "stufen.k.5.uebertragen.5": "Lataukset: kellot ja sovellukset siirtyvät myös ”taso 5” -rastilla merkittyyn kumppaniin, kun alkuperäinen ei toistuvasti vastaa ja kumppani vastaa — pelkällä rastilla, ilman roolia ja ilman yksilöllistä valintaa; ei koskaan alle 16-vuotiaille ajajille. Kumppani vain säilyttää tiedot väliaikaisesti ja toimittaa ne kotipalvelimelle",
-    ]
-
-    private static let _fi6: [String: String] = [
         "stufen.k.5.weiter.1": "Kumppanin rooli lasketaan vain sen allekirjoitetusta vastauksesta. Jos molemmat ovat allekirjoitetussa palvelinluettelossa, ylläpitäjän on oltava siellä sama — muuten palvelin hylkää rastin (409) tai poistaa sen itse seuraavassa synkronoinnissa; jos toinen ei ole luettelossa, pätee molempien adminien ilmoitus",
         "stufen.k.5.weiter.10": "Rooli poistettu, ristiriitainen, kumppani estetty tai poistettu kumppaniluettelosta → arkistointi pois alkuperäisellä, spool ja perusvarmuuskopio poistetaan; varapalvelimella vain luku -kopio pysäytetään, tietokantakopio, tiedostot ja identiteettipaketti säilyvät (ei enää päivitetä)",
         "stufen.k.5.weiter.11": "Ensimmäisessä käyttöönotossa alkuperäinen käynnistää tietokantansa kerran uudelleen, jos arkistointi ei ollut vielä päällä (muutama sekunti ilman tietokantaa)",
@@ -2628,15 +2679,15 @@ enum LocFed {
         "stufen.k.immer.uebertragen.5": "Isännän Federation-laajuiset tapahtumat tulostaulukkoineen kaikille kumppaneille, myös tason 1 kumppaneille (omat ajajat vain suostumuksella, ei koskaan alle 16-vuotiaita, heidän verkkoyksityisyytensä mukaisesti); vain solmun omat tapahtumat pysyvät solmulla",
         "stufen.k.immer.uebertragen.6": "Tiimitapahtumat muilla palvelimilla olevien jäsenten kotipalvelimelle, siellä näkyvissä vain näille jäsenille: paikallisten jäsenten rivit vain suostumuksella, ei koskaan alle 16-vuotiaita, heidän verkkoyksityisyytensä mukaisesti; summat ilman nimiä",
         "stufen.k.immer.uebertragen.7": "Kommentit (kirjoitus, muokkaus, poisto, vastaus) muiden instanssien sessioihin, tykkäykset ja ilmoitukset niiden spottikuvauksiin — vain omalla suostumuksella, ei koskaan alle 16-vuotiaille, vain verkossa olevien ajajien sisältöön; omien kommenttien poisto toimii aina. Tykkäykset muiden instanssien sessioihin myös ilman suostumusta — silloin nimettömästi, vain lukumääränä (pseudonyymi palvelimittain, ei nimeä, ei kuvaa, ei tilin tunnistetta); ei koskaan alle 16-vuotiaille",
-        "stufen.k.immer.uebertragen.8": "Muiden instanssien sessioiden ilmoittaminen — ”ei näytä pumpfoilaukselta”, ”sopimaton” ja kommenttien ilmoittaminen — toimii aina (myös ilman ilmoittajan suostumusta, myös jos tykkäykset & kommentit ovat kumppanilla pois, myös sessioille, jotka tulivat vain relayn kautta; ei ilmoituskiellon aikana, ei koskaan alle 16-vuotiaille): ilmoitus kulkee synkronoituna koko verkon läpi, ilmoittaja vain pseudonyyminä, ja kotipalvelin käsittelee sen kuten paikallisen ilmoituksen (”ei pumpfoilia”: pois verkosta, kunnes ajaja määrittää sen). Sitä ei voi kytkeä pois, ei edes tasolla 1",
-        "stufen.k.immer.uebertragen.9": "Ystävyydet suorien kumppanien ajajien kanssa: vain jos molemmat ovat antaneet suostumuksen, ei koskaan alle 16-vuotiaille; peruutuksen jälkeen se päättyy kumppanilla (uusi kyllä ei palauta sitä). Ystävät näkevät profiilisivun painon kera reaaliaikaisesti kotipalvelimelta, ajajan verkkoyksityisyyden mukaisesti",
-        "stufen.k.immer.weiter.1": "Taso pätee vain, jos MOLEMMAT osapuolet ovat samaa mieltä: jokainen instanssi saa tietää (allekirjoitettuna, 10 min välein tai heti hylkäyksestä), mihin tasoon asti kumppani hyväksyy siltä; voimassa on pienempi arvo, tasosta 3 alkaen vain kirjatulla sopimuksella (DPA) tai samalla ylläpitäjällä. Adminit näkevät kumppaniluettelossa, kun kumppani hyväksyy vähemmän",
-        "stufen.k.immer.weiter.10": "Verkkosopimus (versio nv-3, luettavissa adminissa saksaksi ja englanniksi): tarkoitus, poistoajat, tietoturva, häiriöiden ilmoittaminen 24 tunnin kuluessa, eroaminen; manifesti kirjaa hyväksynnän version, tekstin tiivisteen ja ajan kera, ja uusi versio on hyväksyttävä uudelleen",
-        "stufen.k.immer.weiter.11": "Solmut EU:n/ETA:n ulkopuolella: manifestissa on ilmoitettava siirron peruste (riittävyyspäätös, vakiosopimuslausekkeet, yritystä koskevat sitovat säännöt tai sanallisesti kuvattuna) — ilman sitä solmu ei tallenna manifestia. Ajajat näkevät verkkonäkymässä ”palvelin maassa <maa>, EU:n ulkopuolella”",
-        "stufen.k.immer.weiter.12": "Jokainen palvelinten välinen pyyntö allekirjoitetaan (Ed25519, kello ±5 min, sidottu vastaanottajaan, kirjoittavia pyyntöjä ei voi toistaa); hylkäykset (estetty, poistettu luettelosta, estolista, ei kumppani) palaavat allekirjoitettuina, minkä jälkeen lähettäjä kysyy vain 30 min välein",
     ]
 
     private static let _fi7: [String: String] = [
+        "stufen.k.immer.uebertragen.8": "Muiden instanssien sessioiden ilmoittaminen — ”ei näytä pumpfoilaukselta”, ”sopimaton” ja kommenttien ilmoittaminen — toimii aina (myös ilman ilmoittajan suostumusta, myös jos tykkäykset & kommentit ovat kumppanilla pois, myös sessioille, jotka tulivat vain relayn kautta; ei ilmoituskiellon aikana, ei koskaan alle 16-vuotiaille): ilmoitus kulkee synkronoituna koko verkon läpi, ilmoittaja vain pseudonyyminä, ja kotipalvelin käsittelee sen kuten paikallisen ilmoituksen (”ei pumpfoilia”: pois verkosta, kunnes ajaja määrittää sen). Sitä ei voi kytkeä pois, ei edes tasolla 1",
+        "stufen.k.immer.uebertragen.9": "Ystävyydet suorien kumppanien ajajien kanssa: vain jos molemmat ovat antaneet suostumuksen, ei koskaan alle 16-vuotiaille; peruutuksen jälkeen se päättyy kumppanilla (uusi kyllä ei palauta sitä). Ystävät näkevät profiilisivun painon kera reaaliaikaisesti kotipalvelimelta, ajajan verkkoyksityisyyden mukaisesti",
+        "stufen.k.immer.weiter.1": "Taso pätee vain, jos MOLEMMAT osapuolet ovat samaa mieltä: jokainen instanssi saa tietää (allekirjoitettuna, 10 min välein tai heti hylkäyksestä), mihin tasoon asti kumppani hyväksyy siltä; voimassa on pienempi arvo, tasosta 3 alkaen vain kirjatulla sopimuksella (DPA) tai samalla ylläpitäjällä. Adminit näkevät kumppaniluettelossa, kun kumppani hyväksyy vähemmän",
+        "stufen.k.immer.weiter.10": "Verkkosopimus (versio nv-4, luettavissa adminissa saksaksi ja englanniksi): tarkoitus, poistoajat, tietoturva, häiriöiden ilmoittaminen 24 tunnin kuluessa, eroaminen; manifesti kirjaa hyväksynnän version, tekstin tiivisteen ja ajan kera, ja uusi versio on hyväksyttävä uudelleen",
+        "stufen.k.immer.weiter.11": "Solmut EU:n/ETA:n ulkopuolella: manifestissa on ilmoitettava siirron peruste (riittävyyspäätös, vakiosopimuslausekkeet, yritystä koskevat sitovat säännöt tai sanallisesti kuvattuna) — ilman sitä solmu ei tallenna manifestia. Ajajat näkevät verkkonäkymässä ”palvelin maassa <maa>, EU:n ulkopuolella”",
+        "stufen.k.immer.weiter.12": "Jokainen palvelinten välinen pyyntö allekirjoitetaan (Ed25519, kello ±5 min, sidottu vastaanottajaan, kirjoittavia pyyntöjä ei voi toistaa); hylkäykset (estetty, poistettu luettelosta, estolista, ei kumppani) palaavat allekirjoitettuina, minkä jälkeen lähettäjä kysyy vain 30 min välein",
         "stufen.k.immer.weiter.13": "Lähettäjä ilmoittaa uutuuksista allekirjoitetulla tönäisyllä; vastaanottaja hakee aina itse",
         "stufen.k.immer.weiter.14": "Hyväksyminen: uusi solmu jättää itse allekirjoitetun hakemuksen (ylläpitäjä, yhteystiedot, julkaisutiedot, tietosuojaseloste, haettu taso); se hyväksytään vasta, kun sopimus on kirjattu, vastaus palaa allekirjoitettuna. Palvelinluetteloon lisättäessä työkalu tarkistaa solmun manifestin (allekirjoitus, pakolliset tiedot, voimassa oleva verkkosopimus hyväksytty)",
         "stufen.k.immer.weiter.15": "Federation-laajuiset tapahtumat: virallisen tiimin uudet globaalit tapahtumat ja hyväksytyt ehdotukset ovat oletuksena Federation-laajuisia. Osallistuminen tapahtumakohtaisesti omalla kotipalvelimella kaikkine osallistumisehtoineen, vain suostumuksella (taso 1; napsautus ”Osallistu” voi antaa sen samalla), ei koskaan alle 16-vuotiaille; vieraat osallistuvat kotipalvelimellaan",
@@ -2676,15 +2727,15 @@ enum LocFed {
         "stufen.k.relay.titel": "Välitys instanssien kautta, jotka eivät ole kumppaneita",
         "stufen.k.relay.uebertragen.1": "Relay-taso 1 ”luvut” (oletuksena päällä): kukin instanssi allekirjoittaa omat summansa — ajajat (tilit), sessiot, pumppaukset, juuri nyt pumppaavat, vain suostumuksen antaneista omista ajajista (ei koskaan alle 16-vuotiaita, ei vieraita) ja vain lukuina; oma banneri laskee paikallisesti kaikki omat ajajat — lisäksi sen spottien sijainnit (~100 m) ja juuri nyt vihreät spotit (vain kyllä/ei, ~10 m), nämä vain suostumuksen antaneiden ajajien sessioista, joilla verkkoyksityisyys ”sijainti” on päällä. Tulos: samat verkon osuudet kaikkialla, kukin solmu lisää omat suostumusta antamattomat ajajansa",
         "stufen.k.relay.uebertragen.2": "Relay-taso 2 ”tason 1 tiedot verkonlaajuisesti”: suostumuksen antaneiden (taso 1) ajajien nimi, kuva ja sessioiden tunnusluvut kuittauksineen; tallennetaan vain, jos ”verkonlaajuinen” on kotipalvelimen allekirjoitetussa kuittauksessa. Myös poistomerkinnät allekirjoitettuina",
+    ]
+
+    private static let _fi8: [String: String] = [
         "stufen.k.relay.uebertragen.3": "”Taso 2 verkonlaajuisesti” (ajaja valitsee tason 2): yksityiskohdat, kotipalvelimen allekirjoittamina, VAIN yhteyksiä pitkin, joilla on voimassa oleva taso 2 — kukin instanssi välittää ne vain tällaisille kumppaneille ja hyväksyy ne vain tällaisilta kumppaneilta. Syke vain, jos ajaja JA kotipalvelin sallivat sen Federation-laajuisesti. Peruminen allekirjoitettuna poistomerkintänä samaa reittiä",
         "stufen.k.relay.uebertragen.4": "Myös verkonlaajuisesti relayn kautta: osallistumiset Federation-laajuisiin tapahtumiin, tiimit verkossa, alustaidentiteetti esittelykuvineen, spotit ja spottikuvaukset (vain suostumuksen antaneiden ja verkkoyksityisyydellä ”sijainti” tehdyistä sisällöistä), suostumuksen antaneiden ajajien näyttönimien tiivisteet, lämpökartat (vain sessiot, joilla verkkoyksityisyys ”sijainti”)",
         "stufen.k.relay.uebertragen.5": "Vain tason 2 yhteyksiä pitkin: liittymiset muiden solmujen tiimeihin ja Federation-laajuisten tapahtumien tapahtumatiedot — jälkimmäiset sinetöityinä isännälle, välittäjät eivät voi lukea niitä",
         "stufen.k.relay.uebertragen.6": "Kunkin instanssin tason 2 signaali (allekirjoitettu, vain tason 2 yhteyksiä pitkin, voimassa 3 päivää, uusitaan 6 tunnin välein, 10 min välein uudella synkronointitilalla): näyttää, kuka on tavoitettavissa tason 2 kautta (tiimiliittymiset), ja kantaa omaa synkronointitilaansa — Federation-laajuisten tapahtumien isännät näkevät siten myös niiden solmujen tilan, jotka ne tuntevat vain relayn kautta",
         "stufen.k.relay.uebertragen.7": "Federation-laajuiset tapahtumat tulostaulukkoineen enintään 6 palvelimen yli, ei koskaan takaisin isännälle tai palvelimen kautta, jonka läpi ne jo tulivat; vain tapahtumat, joilla on allekirjoitettu paketti, eivät adminin piilottamat",
         "stufen.k.relay.uebertragen.8": "Inventaarioluettelot: kukin kotipalvelin allekirjoittaa 6 tunnin välein luettelon relay-inventaariostaan (vain tunnisteet ja allekirjoitusaika); solmut hakevat ne tunneittain suorilta kumppaneilta ja välittävät edelleen. Mitä siinä ei ole, vastaanottaja poistaa; yli 2 päivää vanhat luettelot eivät kelpaa, ilman voimassa olevaa luetteloa 7 päivään kyseisen kotipalvelimen välitetyt tiedot katoavat",
-    ]
-
-    private static let _fi8: [String: String] = [
         "stufen.k.relay.weiter.1": "Kytkettävissä pois instanssikohtaisesti (Admin › Federation › Network › Data & privacy tai fed.py): luvut, tiedot (lämpökartat mukaan lukien), tapahtumat — pois tarkoittaa, että vain omat merkinnät lähtevät, vastaanotto jatkuu; tapahtuma-relayn ollessa pois kumppanit saavat vain meidän tapahtumamme ja vain meidän ja omat rivinsä",
         "stufen.k.relay.weiter.2": "Tallennetaan vain voimassa olevalla kotipalvelimen kuittauksella; ajajamerkinnät (ajaja, sessio, osallistuminen, tiimiliittyminen) vain, jos ”verkonlaajuinen” on allekirjoitetussa kuittauksessa, poistomerkinnät vain täsmälleen sentyyppisellä kotipalvelimen kuittauksella; uudelleen toistettu vanha kuittaus ei vaikuta eikä sitä välitetä",
         "stufen.k.relay.weiter.3": "Relay-loki tiivistää itsensä: kustakin merkinnästä säilyy vain uusin, poistomerkinnät säilyvät",
@@ -2875,6 +2926,12 @@ enum LocFed {
         "perfTor.performanceAcrossTheNetwork": "Performance in het hele netwerk",
         "perfTor.thePerformanceBoardComparesYour": "Het performance-board vergelijkt je dagplaatsen met de rijders van alle servers in het Pumpfoil-netwerk. Het is alleen zichtbaar als je zelf meedoet — dan tel je ook mee in het veld van de anderen (zonder je naam).",
         "perfTor.whyOnlyWithConsentDaily": "Waarom alleen met toestemming? Dagplaatsen en seizoenspunten worden voor het hele netwerk samen berekend. Zouden rijders zonder toestemming hier ook meetellen, dan kreeg iedereen op deze server andere plaatsen en punten dan in de rest van het netwerk — de standen zouden niet meer overeenkomen met die op de andere servers.",
+        "ruht.artikel": "Dit deel beschrijft hoe het netwerk werkt. Op dit moment draait het alleen tussen onze eigen servers; er is geen platform van een andere beheerder verbonden.",
+        "ruht.dabei": "Je hebt eerder toestemming gegeven. Je kunt die nog steeds wijzigen of beëindigen op het tabblad voor toestemming.",
+        "ruht.link": "Meer lezen: One board, every watch (Engels)",
+        "ruht.linkFed": "Meer hierover: de federatie",
+        "ruht.text": "Er is geen platform van een andere beheerder verbonden. Deze instellingen hebben daarom geen invloed op de ranglijsten of het Performance board: op pumpfoil.org doet iedereen automatisch mee, met of zonder toestemming. De reden zijn de licentievoorwaarden van de horlogeaanbieders.",
+        "ruht.titel": "Het netwerk is gepauzeerd",
         "schaufenster.next": "Volgende",
         "schaufenster.noConnectedOperatorPresentsItself": "Nog geen verbonden beheerder stelt zich hier voor.",
         "schaufenster.previous": "Vorige",
@@ -2902,15 +2959,15 @@ enum LocFed {
         "stufen.k.1.uebertragen.15": "Rijen van eigen rijders in deze ranglijsten alleen met toestemming en nooit onder de 16, volgens hun privacy in het netwerk (locatie uit → geen spot, geen tijdzone; starttijd uit → alleen het hele uur); de definitieve uitslag houdt wie bij het aanmelden akkoord ging",
         "stufen.k.1.uebertragen.16": "Deelname aan federation-brede events van andere hosts: host, event, rijder-ID, sinds wanneer, hash van de voorwaarden — ondertekend, in het hele netwerk",
         "stufen.k.1.uebertragen.17": "Namenlijst: gezouten hash van de weergavenaam van accounts met toestemming (inclusief verborgen, niet onder de 16), zonder aanmaakdatum — alleen voor netwerkbreed unieke namen; in het hele netwerk, ook via derden",
+    ]
+
+    private static let _nl4: [String: String] = [
         "stufen.k.1.uebertragen.18": "Welke accounts er bestaan (alleen ID; alleen accounts met toestemming, nooit onder de 16; alleen directe partners) — wordt een account verwijderd of de toestemming ingetrokken, dan verwijdert elke partner alles daarover: gastaccount, berichten, reacties, likes, afbeeldingen, spotbeschrijvingen, mirrors, back-ups; definitieve eventuitslagen houden naam en waarde, foto en sessielink worden verwijderd. Netwerkbreed als de rijder netwerkbreed was",
         "stufen.k.1.uebertragen.19": "Spots: naam, water, middelpunt, aantal sessies — alleen gerekend over sessies van rijders met toestemming (16+) bij wie “locatie en spot” in het netwerk aan staat voor rijder en node, in sporten die de node deelt, zonder verborgen locaties; node met locatie uit: geen spots; in het hele netwerk",
         "stufen.k.1.uebertragen.2": "Per sessie: start (op de seconde; alleen het hele uur als “exacte starttijd” in het netwerk uit staat; 12:00 lokale tijd bij “tijd verbergen”), sport, plaats en spot-ID (ontbreekt als de locatie verborgen is of “locatie en spot” in het netwerk uit staat), bijschrift (altijd), link (niet bij headless nodes)",
         "stufen.k.1.uebertragen.20": "Spotbeschrijvingen (tekst, naam en foto van de auteur, spot met locatie, aantal likes, tijdstip van wijziging; zonder foto's), alleen van auteurs met toestemming bij wie “locatie en spot” in het netwerk aan staat (rijder en node) — verborgen of verwijderd → overal weg; in het hele netwerk, ook via derden",
         "stufen.k.1.uebertragen.21": "Heatmap: alleen het aantal sessies per kaartcel (geen sessie, geen route, geen rijder), dagelijks — alleen sessies van rijders met toestemming (16+) en “locatie en spot” aan in het netwerk, sportfilter van de node; een node met locatie uit stuurt een lege heatmap; ondertekend door de thuisserver, doorgegeven in het hele netwerk",
         "stufen.k.1.uebertragen.22": "Welke spots op dit moment groen zijn — alleen ja/nee, dezelfde regel als lokaal; alleen gerekend over rijders met toestemming en “locatie en spot” aan in het netwerk, als “nu daar” alleen met exacte starttijd in het netwerk; node met locatie of starttijd uit: geen; in het hele netwerk via de ondertekende netwerkcijfers",
-    ]
-
-    private static let _nl4: [String: String] = [
         "stufen.k.1.uebertragen.23": "Teams met geaccepteerde teamvoorwaarden: naam, wapen, kleur, land. Versie 1 (alleen events): alleen openbare teams, als leden alleen wie aan een lopend of komend federation-breed event meedoet; “team in het netwerk” (versie 2): plus beschrijving, hoe je lid wordt en alle leden met naam en rol die bij het lid worden akkoord gingen — nooit zonder toestemming of onder de 16; in het hele netwerk",
         "stufen.k.1.uebertragen.24": "Lid worden van teams op andere servers werkt alleen als hun server via niveau-2-verbindingen bereikbaar is: het lidmaatschap wordt bij de eigen thuisserver aangegeven en gaat met haar bewijs alleen via niveau-2-verbindingen naar de thuisserver van het team (naam, land, profielfoto, tijdstip van lid worden)",
         "stufen.k.1.uebertragen.3": "Kerncijfers: aantal runs, afstand en tijd op de foil, top- en beste waarden (afstand, duur, snelheid, langste glijfase), pompslagen (oude telling en pg-1), sprints (100/200/300 m, 60 s), totale afstand, detectietype",
@@ -2950,15 +3007,15 @@ enum LocFed {
         "stufen.k.2.uebertragen.4": "Route per run (zonder het peddelen ertussen), uitgedund (hooguit 400 punten, 40 runs) — voor de heatmap bij de partner",
         "stufen.k.2.uebertragen.5": "Foto's en videolinks van de sessie (niet geblokkeerd, niet uit de wachtkamer voor nieuwe accounts); uitrusting zit in niveau 1 (sinds 2 dec. 2026; oudere nodes sturen nog stab, mast, board, wat nog wordt getoond)",
         "stufen.k.2.uebertragen.6": "Per run (hooguit 400 punten): snelheid en pompfrequentie per routepunt, posities van gedetecteerde pompslagen, alle sprintvensters — de kaart van de partner kleurt daarnaar zoals lokaal; hartslag per punt alleen als rijder EN node hartslag in het netwerk toestaan",
+    ]
+
+    private static let _nl5: [String: String] = [
         "stufen.k.2.uebertragen.7": "Foilerpagina live: de partner vraagt haar bij elk bezoek opnieuw op bij de thuisserver; er wordt niets van opgeslagen",
         "stufen.k.2.uebertragen.8": "Live-spot naar bevestigde vrienden bij de partner (aparte toestemming per vriend)",
         "stufen.k.2.weiter.1": "Niveau 2 vereist “Ja, ik doe mee aan de wereldwijde ranglijsten” en zet dat aan; het ja intrekken beëindigt ook niveau 2. Terug naar niveau 1 werkt onmiddellijk, weer aanzetten op zijn vroegst een uur na de laatste intrekking; geblokkeerd onder de 16",
         "stufen.k.2.weiter.2": "Netwerkbreed: de thuisserver ondertekent elke kopie; directe partners geven haar alleen door over hun eigen niveau-2-verbindingen, relays kunnen niets wijzigen",
         "stufen.k.2.weiter.3": "Toestemming ingetrokken of sessie niet meer in de basisuitwisseling → ondertekende verwijdermarkering langs dezelfde wegen, de details verdwijnen overal (meestal binnen enkele minuten)",
         "stufen.k.2.weiter.4": "Hartslag is een veld van de privacy in het netwerk (in het toestemmingsvenster, standaard uit — alleen als de rijder het uitdrukkelijk aanvinkt): werkzaam alleen als rijder EN thuisnode het toestaan — dan gaat het overal heen waar de details heen gaan. Een node met hartslag uit slaat er geen op en geeft geen bewijzen met hartslag door; nodes die alleen achter hem liggen krijgen deze details dan niet",
-    ]
-
-    private static let _nl5: [String: String] = [
         "stufen.k.2.weiter.5": "Federation-brede events: met niveau 2 automatisch mee vanaf de start van het event — niet voor events waarvoor de rijder zich zelf heeft afgemeld; eventgegevens verzegeld naar de host, volgens de privacy in het netwerk, nooit hartslag; heeft het platform “zonder GPS” gekozen, dan ook daar alleen de tekening in plaats van de route. Terug naar niveau 1 beëindigt de automatische deelname aan lopende events",
         "stufen.k.2.weiter.6": "Foilerpagina live: met “niveau 2 netwerkbreed” en werkzaam niveau 2 naar de partner alleen de onderdelen die voor iedereen zichtbaar zijn; bevestigde vrienden zien haar ook zonder niveau 2, dan volledig (incl. gewicht). Live-spot alleen met “niveau 2 netwerkbreed” en werkzaam niveau 2. Beide nooit zonder het ja voor de ranglijsten, nooit onder de 16",
         "stufen.k.2.weiter.7": "Ook hier geldt de privacy in het netwerk: locatie uit → foilerpagina zonder thuisspot en spotnamen, live-spot zonder spot; starttijd uit → tijden op de foilerpagina alleen op het hele uur, geen live-spot",
@@ -2998,15 +3055,15 @@ enum LocFed {
         "stufen.k.5.gespeichert.2": "Alleen-lezen-kopie: een tweede instantie draait alleen-lezen op de standby, alleen lokaal bereikbaar (foil-node geeft /ersatz-lesen/… door); het origineel noemt het adres ervan in /api/ersatz-lesen en in de CSP. Geen load balancer, geen DNS",
         "stufen.k.5.nicht.1": "Niets van de vervanger naar het origineel behalve stuurberichten (bewijzen, verzoek om een basisback-up)",
         "stufen.k.5.nicht.2": "Geen wederzijdse mirror: niveau 5 loopt alleen van het origineel naar de vervanger, zonder enige tweelingmelding aan andere partners; mirrorblokken uit de eerdere versie worden door de afzender bij de partner verwijderd",
+    ]
+
+    private static let _nl6: [String: String] = [
         "stufen.k.5.titel": "Hot swap: vervangende server van dezelfde beheerder",
         "stufen.k.5.uebertragen.1": "Van origineel naar vervanger, doorlopend: de hele database als Postgres-standby (WAL-pakketten over HTTPS, ongeveer 1 minuut achterstand) — alle accounts met inloggegevens en adminrechten, sessies, teams, events, uiterlijk, partners, dezelfde ID's",
         "stufen.k.5.uebertragen.2": "Bij de start en na elke onderbreking een basisback-up (pg_basebackup) op verzoek van de vervanger, hervatbaar in stukken van 8 MB, controlesom (SHA-256) gecontroleerd",
         "stufen.k.5.uebertragen.3": "Alle bestanden uit data/ en media/ (ruwe data, foto's, logo's): wijzigingen in elke synchronisatiecyclus, verwijderingen elke 6 u",
         "stufen.k.5.uebertragen.4": "Identiteitspakket van het origineel (.env en ondertekeningssleutel), verzegeld voor de vervanger, elke 6 uur opnieuw opgehaald",
         "stufen.k.5.uebertragen.5": "Uploads: horloges en apps wijken ook uit naar de partner met het vinkje “niveau 5” als het origineel herhaaldelijk niet antwoordt en de partner wel — met alleen het vinkje, zonder rol en zonder eigen keuze; nooit voor rijders onder de 16. De partner parkeert de gegevens alleen en levert ze af bij de thuisserver",
-    ]
-
-    private static let _nl6: [String: String] = [
         "stufen.k.5.weiter.1": "De rol van de partner telt pas vanaf zijn ondertekende antwoord. Staan beide in de ondertekende serverlijst, dan moet de beheerder daar dezelfde zijn — anders weigert de server het vinkje (409) of verwijdert hij het zelf bij de volgende synchronisatie; staat er een niet in, dan geldt de verklaring van beide admins",
         "stufen.k.5.weiter.10": "Rol verwijderd, niet passend, partner geblokkeerd of van de partnerlijst verwijderd → archivering uit bij het origineel, spool en basisback-up verwijderd; op de vervanger wordt de alleen-lezen-kopie gestopt, databasekopie, bestanden en identiteitspakket blijven (niet meer bijgewerkt)",
         "stufen.k.5.weiter.11": "Bij de eerste inrichting herstart het origineel zijn database één keer als archivering nog niet aan stond (een paar seconden zonder database)",
@@ -3046,15 +3103,15 @@ enum LocFed {
         "stufen.k.immer.uebertragen.5": "Federation-brede events van de host inclusief ranglijsten naar alle partners, ook niveau-1-partners (eigen rijders alleen met toestemming, nooit onder de 16, met hun privacy in het netwerk); node-brede events blijven op de node",
         "stufen.k.immer.uebertragen.6": "Teamevents naar de thuisserver van leden op andere servers, daar alleen zichtbaar voor deze leden: rijen van lokale leden alleen met toestemming, nooit onder de 16, met hun privacy in het netwerk; totalen zonder namen",
         "stufen.k.immer.uebertragen.7": "Reacties (schrijven, bewerken, verwijderen, antwoorden) op sessies van andere instanties, likes en meldingen op hun spotbeschrijvingen — alleen met eigen toestemming, nooit onder de 16, alleen op inhoud van rijders in het netwerk; eigen reacties verwijderen werkt altijd. Likes op sessies van andere instanties ook zonder toestemming — dan anoniem, alleen als aantal (pseudoniem per server, geen naam, geen foto, geen account-ID); nooit onder de 16",
-        "stufen.k.immer.uebertragen.8": "Sessies van andere instanties melden — “lijkt niet op pumpfoil”, “ongepast” en reacties melden — werkt altijd (ook zonder toestemming van de melder, ook als likes & reacties bij de partner uit staan, ook voor sessies die alleen via relay kwamen; niet bij een meldverbod, nooit onder de 16): de melding gaat gesynchroniseerd door het hele netwerk, de melder alleen als pseudoniem, en de thuisserver past haar toe als een lokale melding (“geen pumpfoil”: uit het netwerk tot de rijder een sport toewijst). Niet uit te schakelen, ook niet op niveau 1",
-        "stufen.k.immer.uebertragen.9": "Vriendschappen met rijders van directe partners: alleen als beiden toestemming hebben gegeven, nooit onder de 16; na een intrekking eindigt ze bij de partner (een nieuw ja herstelt haar niet). Vrienden zien de profielpagina incl. gewicht live van de thuisserver, met de privacy in het netwerk van de rijder",
-        "stufen.k.immer.weiter.1": "Een niveau geldt alleen als BEIDE kanten akkoord zijn: elke instantie hoort (ondertekend, elke 10 min of direct uit een afwijzing) tot welk niveau de partner van haar aanneemt; de laagste waarde geldt, vanaf niveau 3 alleen met een vastgelegde overeenkomst (verwerkersovereenkomst) of dezelfde beheerder. Admins zien in de partnerlijst wanneer de partner minder aanneemt",
-        "stufen.k.immer.weiter.10": "Netwerkovereenkomst (versie nv-3, leesbaar in het Duits en Engels in de admin): doel, verwijdertermijnen, beveiliging, incidenten melden binnen 24 u, uittreden; het manifest legt de acceptatie vast met versie, teksthash en tijd, en een nieuwe versie moet opnieuw worden geaccepteerd",
-        "stufen.k.immer.weiter.11": "Nodes buiten de EU/EER: het manifest moet de grondslag voor de doorgifte noemen (adequaatheidsbesluit, standaardcontractbepalingen, bindende bedrijfsvoorschriften of in woorden beschreven) — zonder die grondslag slaat de node geen manifest op. Rijders zien “server in <land>, buiten de EU” in de netwerkweergave",
-        "stufen.k.immer.weiter.12": "Elk verzoek tussen servers is ondertekend (Ed25519, klok ±5 min, gebonden aan de ontvanger, schrijvende verzoeken kunnen niet opnieuw worden afgespeeld); afwijzingen (geblokkeerd, van de lijst verwijderd, blokkeerlijst, geen partner) komen ondertekend terug, waarna de afzender nog maar elke 30 min vraagt",
     ]
 
     private static let _nl7: [String: String] = [
+        "stufen.k.immer.uebertragen.8": "Sessies van andere instanties melden — “lijkt niet op pumpfoil”, “ongepast” en reacties melden — werkt altijd (ook zonder toestemming van de melder, ook als likes & reacties bij de partner uit staan, ook voor sessies die alleen via relay kwamen; niet bij een meldverbod, nooit onder de 16): de melding gaat gesynchroniseerd door het hele netwerk, de melder alleen als pseudoniem, en de thuisserver past haar toe als een lokale melding (“geen pumpfoil”: uit het netwerk tot de rijder een sport toewijst). Niet uit te schakelen, ook niet op niveau 1",
+        "stufen.k.immer.uebertragen.9": "Vriendschappen met rijders van directe partners: alleen als beiden toestemming hebben gegeven, nooit onder de 16; na een intrekking eindigt ze bij de partner (een nieuw ja herstelt haar niet). Vrienden zien de profielpagina incl. gewicht live van de thuisserver, met de privacy in het netwerk van de rijder",
+        "stufen.k.immer.weiter.1": "Een niveau geldt alleen als BEIDE kanten akkoord zijn: elke instantie hoort (ondertekend, elke 10 min of direct uit een afwijzing) tot welk niveau de partner van haar aanneemt; de laagste waarde geldt, vanaf niveau 3 alleen met een vastgelegde overeenkomst (verwerkersovereenkomst) of dezelfde beheerder. Admins zien in de partnerlijst wanneer de partner minder aanneemt",
+        "stufen.k.immer.weiter.10": "Netwerkovereenkomst (versie nv-4, leesbaar in het Duits en Engels in de admin): doel, verwijdertermijnen, beveiliging, incidenten melden binnen 24 u, uittreden; het manifest legt de acceptatie vast met versie, teksthash en tijd, en een nieuwe versie moet opnieuw worden geaccepteerd",
+        "stufen.k.immer.weiter.11": "Nodes buiten de EU/EER: het manifest moet de grondslag voor de doorgifte noemen (adequaatheidsbesluit, standaardcontractbepalingen, bindende bedrijfsvoorschriften of in woorden beschreven) — zonder die grondslag slaat de node geen manifest op. Rijders zien “server in <land>, buiten de EU” in de netwerkweergave",
+        "stufen.k.immer.weiter.12": "Elk verzoek tussen servers is ondertekend (Ed25519, klok ±5 min, gebonden aan de ontvanger, schrijvende verzoeken kunnen niet opnieuw worden afgespeeld); afwijzingen (geblokkeerd, van de lijst verwijderd, blokkeerlijst, geen partner) komen ondertekend terug, waarna de afzender nog maar elke 30 min vraagt",
         "stufen.k.immer.weiter.13": "De afzender meldt nieuws met een ondertekend seintje; de ontvanger haalt altijd zelf op",
         "stufen.k.immer.weiter.14": "Toelating: een nieuwe node dient een zelfondertekende aanvraag in (beheerder, contact, colofon, privacyverklaring, gevraagd niveau); die wordt pas aangenomen nadat een overeenkomst is vastgelegd, het antwoord gaat ondertekend terug. Bij het toevoegen aan de serverlijst controleert de tool het manifest van de node (handtekening, verplichte gegevens, actuele netwerkovereenkomst geaccepteerd)",
         "stufen.k.immer.weiter.15": "Federation-brede events: nieuwe globale events van het officiële team en aangenomen voorstellen zijn standaard federation-breed. Aanmelden per event op de eigen thuisserver met alle deelnamevoorwaarden, alleen met toestemming (niveau 1; de klik op “Meedoen” kan die tegelijk geven), nooit onder de 16; gasten melden zich aan op hun thuisserver",
@@ -3094,15 +3151,15 @@ enum LocFed {
         "stufen.k.relay.titel": "Doorgeven via instanties die geen partner zijn",
         "stufen.k.relay.uebertragen.1": "Relay niveau 1 “aantallen” (standaard aan): elke instantie ondertekent haar eigen totalen — rijders (accounts), sessies, pompslagen, nu aan het pompen, alleen over eigen rijders met toestemming (nooit onder de 16, geen gasten) en alleen als aantallen; de eigen banner telt alle eigen rijders lokaal — plus de locaties van haar spots (~100 m) en spots die nu groen zijn (alleen ja/nee, ~10 m), deze alleen uit sessies van rijders met toestemming en privacy in het netwerk “locatie”. Resultaat: overal dezelfde netwerkaandelen, elke node telt zijn eigen rijders zonder toestemming erbij",
         "stufen.k.relay.uebertragen.2": "Relay niveau 2 “niveau-1-gegevens netwerkbreed”: naam, foto en sessiekerncijfers van rijders met toestemming (niveau 1), met hun bewijs; alleen opgeslagen als “netwerkbreed” in het ondertekende bewijs van de thuisserver staat. Verwijdermarkeringen ook ondertekend",
+    ]
+
+    private static let _nl8: [String: String] = [
         "stufen.k.relay.uebertragen.3": "“Niveau 2 netwerkbreed” (rijder kiest niveau 2): details, ondertekend door de thuisserver, ALLEEN over verbindingen met werkzaam niveau 2 — elke instantie geeft ze alleen door aan zulke partners en neemt ze alleen van zulke partners aan. Hartslag alleen als rijder EN thuisserver het federation-breed toestaan. Terugroepen als ondertekende verwijdermarkering langs dezelfde weg",
         "stufen.k.relay.uebertragen.4": "Ook netwerkbreed via de relay: deelnames aan federation-brede events, teams in het netwerk, platformidentiteit incl. etalage-afbeeldingen, spots en spotbeschrijvingen (alleen uit bijdragen met toestemming en privacy in het netwerk “locatie”), hashes van de weergavenamen van rijders met toestemming, heatmaps (alleen sessies met privacy in het netwerk “locatie”)",
         "stufen.k.relay.uebertragen.5": "Alleen over niveau-2-verbindingen: lidmaatschappen van teams van andere nodes en de eventgegevens van federation-brede events — die laatste verzegeld voor de host, doorgevers kunnen ze niet lezen",
         "stufen.k.relay.uebertragen.6": "Niveau-2-signaal van elke instantie (ondertekend, alleen over niveau-2-verbindingen, 3 dagen geldig, elke 6 u vernieuwd, elke 10 min met een nieuwe synchronisatiestand): toont wie over niveau 2 bereikbaar is (lid worden van teams) en draagt de eigen synchronisatiestand — hosts van federation-brede events zien zo ook de stand van nodes die ze alleen via de relay kennen",
         "stufen.k.relay.uebertragen.7": "Federation-brede events incl. ranglijsten over tot 6 servers, nooit terug naar de host of via een server waar ze al langs kwamen; alleen events met een ondertekend pakket, niet de door de admin verborgen events",
         "stufen.k.relay.uebertragen.8": "Inventarislijsten: elke thuisserver ondertekent elke 6 u een lijst van haar relaybestand (alleen ID's en ondertekeningstijd); nodes halen ze elk uur bij directe partners op en geven ze door. Wat er niet op staat, verwijdert de ontvanger; lijsten ouder dan 2 dagen tellen niet, zonder geldige lijst gedurende 7 dagen verdwijnen de doorgegeven gegevens van die thuisserver",
-    ]
-
-    private static let _nl8: [String: String] = [
         "stufen.k.relay.weiter.1": "Per instantie uit te schakelen (Admin › Federation › Network › Data & privacy of fed.py): aantallen, gegevens (incl. heatmaps), events — uit betekent dat alleen eigen vermeldingen uitgaan, ontvangen gaat door; met de eventsrelay uit krijgen partners alleen onze events en alleen rijen van ons en van henzelf",
         "stufen.k.relay.weiter.2": "Alleen opgeslagen met een geldig bewijs van de thuisserver; rijdervermeldingen (rijder, sessie, deelname, lidmaatschap van een team) alleen als “netwerkbreed” in het ondertekende bewijs staat, verwijdermarkeringen alleen met een bewijs van de thuisserver van precies die soort; een opnieuw afgespeeld oud bewijs heeft geen effect en wordt niet doorgegeven",
         "stufen.k.relay.weiter.3": "Het relaylog comprimeert zichzelf: per vermelding blijft alleen de nieuwste, verwijdermarkeringen blijven",
@@ -3293,6 +3350,12 @@ enum LocFed {
         "perfTor.performanceAcrossTheNetwork": "Výkon v celé síti",
         "perfTor.thePerformanceBoardComparesYour": "Performance Board porovnává tvá denní umístění s jezdci všech serverů v síti Pumpfoil. Je viditelný jen tehdy, když se sám účastníš — pak se tam počítáš i v poli ostatních (bez jména).",
         "perfTor.whyOnlyWithConsentDaily": "Proč jen se souhlasem? Denní umístění a sezónní body se počítají společně pro celou síť. Kdyby se tady počítali i jezdci bez souhlasu, vycházela by na tomto serveru pro všechny jiná umístění a body než ve zbytku sítě — stav bodů by už nebyl stejný jako na ostatních serverech.",
+        "ruht.artikel": "Tato část popisuje, jak síť funguje. Momentálně běží jen mezi našimi vlastními servery, žádná platforma jiného provozovatele není připojena.",
+        "ruht.dabei": "Dříve byl udělen tvůj souhlas. Na kartě souhlasu ho můžeš dál změnit nebo ukončit.",
+        "ruht.link": "Více: One board, every watch (anglicky)",
+        "ruht.linkFed": "Více: Federace",
+        "ruht.text": "Není připojena žádná platforma jiného provozovatele. Tato nastavení proto nemají vliv na žebříčky ani na Performance board: na pumpfoil.org jsou zapojeni automaticky všichni, se souhlasem i bez něj. Důvodem jsou licenční podmínky poskytovatelů hodinek.",
+        "ruht.titel": "Síť je pozastavená",
         "schaufenster.next": "Další",
         "schaufenster.noConnectedOperatorPresentsItself": "Zatím se tu nepředstavuje žádný propojený provozovatel.",
         "schaufenster.previous": "Zpět",
@@ -3320,15 +3383,15 @@ enum LocFed {
         "stufen.k.1.uebertragen.15": "Řádky vlastních jezdců v těchto žebříčcích jen se souhlasem a nikdy pod 16, podle jejich soukromí v síti (místo vypnuto → žádný spot, žádné časové pásmo; čas startu vypnut → jen celá hodina); v konečném výsledku zůstává, kdo při účasti souhlasil",
         "stufen.k.1.uebertragen.16": "Účasti na eventech v celé Federation jiných hostitelů: hostitel, event, identifikátor jezdce, od kdy, hash podmínek — podepsané, v celé síti",
         "stufen.k.1.uebertragen.17": "Seznam jmen: osolený hash zobrazovaného jména účtů se souhlasem (i skrytých, bez osob pod 16), bez data založení — jen pro jména jedinečná v celé síti; v celé síti, i přes třetí strany",
+    ]
+
+    private static let _cs4: [String: String] = [
         "stufen.k.1.uebertragen.18": "Které účty existují (jen identifikátor; jen účty se souhlasem, nikdy pod 16; jen přímým partnerům) — když je účet smazán nebo souhlas odvolán, každý partner smaže vše s ním související: účet hosta, zprávy, komentáře, lajky, obrázky, popisy spotů, zrcadla, zálohy; v konečných výsledcích eventů zůstává jméno a hodnota, obrázek a odkaz na vyjížďku odpadnou. V celé síti, pokud jezdec byl v celé síti",
         "stufen.k.1.uebertragen.19": "Spoty: název, vodní plocha, střed, počet vyjížděk — počítají se jen vyjížďky jezdců se souhlasem (od 16), jejichž „Místo a spot“ v síti je u jezdce i uzlu zapnuté, ve sportech, které uzel dává do sítě, bez skrytých míst; uzly s vypnutým místem: žádné spoty; v celé síti",
         "stufen.k.1.uebertragen.2": "U každé vyjížďky: start (s přesností na sekundy; jen celá hodina, když je „Přesný čas startu“ v síti vypnutý; 12:00 místního času při „Skrýt čas“), sport, místo a identifikátor spotu (chybí při skrytém místě nebo při vypnutém „Místo a spot“ v síti), popisek (vždy), odkaz (ne u uzlů bez rozhraní)",
         "stufen.k.1.uebertragen.20": "Popisy spotů (text, jméno a obrázek autora, spot s polohou, počet lajků, čas změny; bez fotek), jen od autorů se souhlasem, jejichž „Místo a spot“ v síti je zapnuté (jezdec i uzel) — skryto nebo smazáno → všude pryč; v celé síti, i přes třetí strany",
         "stufen.k.1.uebertragen.21": "Heatmapa: jen počet vyjížděk v každé buňce mapy (žádná vyjížďka, žádná trasa, žádný jezdec), denně — jen vyjížďky jezdců se souhlasem (od 16) a se zapnutým „Místo a spot“ v síti, filtr sportů uzlu; uzel s vypnutým místem pošle prázdnou heatmapu; podepsaná domovským serverem, předávaná celou sítí",
         "stufen.k.1.uebertragen.22": "Které spoty jsou právě zelené — jen ano/ne, pravidlo jako lokálně; počítají se jen jezdci se souhlasem a „Místo a spot“ v síti, jako „právě tam“ jen s přesným časem startu v síti; uzly s vypnutým místem nebo časem startu: žádné; v celé síti přes podepsaná síťová čísla",
-    ]
-
-    private static let _cs4: [String: String] = [
         "stufen.k.1.uebertragen.23": "Týmy s přijatými týmovými podmínkami: název, erb, barva, země. Verze 1 (jen pro eventy): jen veřejné týmy, jako členové jen ti, kdo se účastní probíhajícího nebo nadcházejícího eventu v celé Federation; „Tým v síti“ (verze 2): k tomu popis, způsob vstupu a všichni členové se jménem a rolí, kteří při vstupu souhlasili — nikdy bez souhlasu nebo pod 16; v celé síti",
         "stufen.k.1.uebertragen.24": "Vstoupit do týmů jiných serverů lze jen tehdy, když je jejich server dosažitelný přes spojení úrovně 2: vstup se vyhlásí u vlastního domovského serveru a putuje s jeho dokladem jen přes spojení úrovně 2 k domovskému serveru týmu (jméno, země, profilový obrázek, čas vstupu)",
         "stufen.k.1.uebertragen.3": "Ukazatele: počet jízd, vzdálenost a čas na foilu, maximální a nejlepší hodnoty (vzdálenost, doba, rychlost, nejdelší klouzání), pumpy (staré počítání a pg-1), sprinty (100/200/300 m, 60 s), celková vzdálenost, způsob rozpoznání",
@@ -3368,15 +3431,15 @@ enum LocFed {
         "stufen.k.2.uebertragen.4": "Trasa pro každou jízdu (bez pádlování mezi nimi), prořezaná (nejvýše 400 bodů, 40 jízd) — pro heatmapu u partnera",
         "stufen.k.2.uebertragen.5": "Fotky a odkazy na videa vyjížďky (nezablokované, ne z čekárny nových účtů); vybavení je v úrovni 1 (od 02.12.2026)",
         "stufen.k.2.uebertragen.6": "Pro každou jízdu (nejvýše 400 bodů): rychlost a frekvence pumpování v každém bodě trasy, místa rozpoznaných pump, všechna okna sprintů — mapa u partnera podle toho barví jako lokálně; tep v každém bodě jen tehdy, když jezdec I uzel povolí tep v síti",
+    ]
+
+    private static let _cs5: [String: String] = [
         "stufen.k.2.uebertragen.7": "Stránka foilera živě: partner si ji při každém otevření znovu vyžádá u domovského serveru; nic z toho se neukládá",
         "stufen.k.2.uebertragen.8": "Živý spot potvrzeným přátelům u partnera (vlastní souhlas pro každého přítele)",
         "stufen.k.2.weiter.1": "Úroveň 2 předpokládá „Ano, účastním se celosvětových žebříčků“ a zapne ho zároveň; kdo souhlas odvolá, ztratí i úroveň 2. Návrat na úroveň 1 jde okamžitě, opětovné zapnutí nejdříve hodinu po posledním odvolání; pod 16 zablokováno",
         "stufen.k.2.weiter.2": "V celé síti: domovský server podepisuje každou kopii; přímí partneři ji předávají jen přes svá vlastní spojení úrovně 2, předávající nemohou nic změnit",
         "stufen.k.2.weiter.3": "Souhlas odvolán nebo vyjížďka už není v základní výměně → podepsaná značka smazání stejnou cestou, podrobnosti všude zmizí (většinou během několika minut)",
         "stufen.k.2.weiter.4": "Tep je pole soukromí v síti (v dialogu souhlasu, výchozí vypnuto — jen s výslovným zaškrtnutím jezdce): účinný jen tehdy, když ho povolí jezdec I domovský uzel — pak jde s podrobnostmi všude. Uzel s vypnutým tepem žádný neukládá a doklady s tepem nepředává dál; uzly jen za ním pak tyto podrobnosti nedostanou",
-    ]
-
-    private static let _cs5: [String: String] = [
         "stufen.k.2.weiter.5": "Eventy v celé Federation: s úrovní 2 automaticky zapojen od startu eventu — ne u eventů, ze kterých se jezdec sám odhlásil; data eventu zapečetěně hostiteli, podle soukromí v síti, nikdy tep; pokud platforma zvolila „bez GPS“, i tam jen kresba místo trasy. Návrat na úroveň 1 ukončí automatické účasti probíhajících eventů",
         "stufen.k.2.weiter.6": "Stránka foilera živě: s „úroveň 2 v celé síti“ a účinnou úrovní 2 k partnerovi jen části pro všechny; potvrzení přátelé ji vidí i bez úrovně 2, pak celou (včetně hmotnosti). Živý spot jen s „úroveň 2 v celé síti“ a účinnou úrovní 2. Obojí nikdy bez souhlasu s žebříčky, nikdy pod 16",
         "stufen.k.2.weiter.7": "Soukromí v síti platí i tady: místo vypnuto → stránka foilera bez domovského spotu a názvů spotů, živý spot bez spotu; čas startu vypnut → časy stránky foilera jen na celou hodinu, žádný živý spot",
@@ -3416,15 +3479,15 @@ enum LocFed {
         "stufen.k.5.gespeichert.2": "Kopie pro čtení: na standby běží druhá instance jen pro čtení, dosažitelná jen lokálně (foil-node propouští /ersatz-lesen/…); originál uvádí její adresu v /api/ersatz-lesen a v CSP. Žádný load balancer, žádné DNS",
         "stufen.k.5.nicht.1": "Nic z náhrady do originálu kromě řízení (potvrzení, vyžádání základní kopie)",
         "stufen.k.5.nicht.2": "Žádné vzájemné zrcadlo: úroveň 5 běží jen z originálu na náhradu, bez ohlášení dvojčete u jiných partnerů; bloky zrcadla z dřívější verze odesílatel u partnera smaže",
+    ]
+
+    private static let _cs6: [String: String] = [
         "stufen.k.5.titel": "Hot Swap: náhradní server téhož provozovatele",
         "stufen.k.5.uebertragen.1": "Z originálu na náhradu, průběžně: celá databáze jako Postgres standby (balíčky WAL přes HTTPS, zpoždění asi 1 minuta) — všechny účty s přístupovými údaji a admin právy, vyjížďky, týmy, eventy, vzhled, partneři, stejná ID",
         "stufen.k.5.uebertragen.2": "Na začátku a po každém přerušení základní kopie (pg_basebackup) na vyžádání náhrady, v 8MB kusech s možností pokračování, kontrolní součet (SHA-256) ověřen",
         "stufen.k.5.uebertragen.3": "Všechny soubory z data/ a media/ (surová data, fotky, loga): změny v každém taktu synchronizace, smazání každých 6 h",
         "stufen.k.5.uebertragen.4": "Balíček identity originálu (.env a podpisový klíč), zapečetěný pro náhradu, znovu stahovaný každých 6 hodin",
         "stufen.k.5.uebertragen.5": "Uploady: hodinky a aplikace se přesměrují i na partnera se zaškrtnutím „Úroveň 5“, když originál opakovaně neodpovídá a partner ano — už se samotným zaškrtnutím, bez role a bez jednotlivé volby; nikdy pro jezdce pod 16. Partner jen dočasně ukládá a doručuje na domovský server",
-    ]
-
-    private static let _cs6: [String: String] = [
         "stufen.k.5.weiter.1": "Role partnera platí jen z jeho podepsané odpovědi. Pokud jsou oba v podepsaném seznamu serverů, musí tam být provozovatel stejný — jinak server zaškrtnutí odmítne (409), resp. ho při příští synchronizaci sám odebere; pokud jeden uvedený není, platí prohlášení obou adminů",
         "stufen.k.5.weiter.10": "Role zrušena, nevhodná, partner zablokován nebo vyřazen ze seznamu partnerů → archivace u originálu vypnuta, spool a základní kopie smazány; u náhrady se kopie pro čtení zastaví, kopie databáze, soubory a balíček identity zůstanou ležet (už se neaktualizují)",
         "stufen.k.5.weiter.11": "Při prvním nastavení originál jednou restartuje svou databázi, pokud archivace ještě nebyla zapnutá (několik sekund bez databáze)",
@@ -3464,15 +3527,15 @@ enum LocFed {
         "stufen.k.immer.uebertragen.5": "Eventy hostitele v celé Federation včetně žebříčků všem partnerům, i partnerům úrovně 1 (vlastní jezdci jen se souhlasem, nikdy pod 16, s jejich soukromím v síti); lokální eventy uzlu zůstávají na uzlu",
         "stufen.k.immer.uebertragen.6": "Týmové eventy na domovský server členů z jiných serverů, tam viditelné jen pro tyto členy: řádky lokálních členů jen se souhlasem, nikdy pod 16, s jejich soukromím v síti; součty bez jmen",
         "stufen.k.immer.uebertragen.7": "Komentáře (psát, upravovat, mazat, odpovídat) u vyjížděk jiných instancí, lajky a nahlášení u jejich popisů spotů — jen s vlastním souhlasem, nikdy pod 16, jen u obsahu jezdců v síti; mazání vlastních komentářů jde vždy. Lajky u vyjížděk jiných instancí i bez souhlasu — pak anonymně, jen jako počítadlo (pseudonym pro každý server, žádné jméno, žádný obrázek, žádné ID účtu); pod 16 vůbec ne",
-        "stufen.k.immer.uebertragen.8": "Nahlášení vyjížděk jiných instancí — „Nevypadá jako pumpfoil“, „Nevhodné“ a nahlášení komentářů — jde vždy (i bez souhlasu nahlašovatele, i když jsou lajky & komentáře s partnerem vypnuté, i u vyjížděk, které přišly jen přes Relay; ne se zákazem nahlašování, nikdy pod 16): nahlášení putuje synchronizovaně celou sítí, nahlašovatel jen jako pseudonym, domovský server ho uplatní jako lokální nahlášení („není pumpfoil“: ze sítě, dokud jezdec nepřiřadí). Vypnout to nelze, ani na úrovni 1",
-        "stufen.k.immer.uebertragen.9": "Přátelství s jezdci přímých partnerů: jen když oba souhlasili, nikdy pod 16; po odvolání u partnera končí (nový souhlas ho neobnoví). Přátelé vidí profilovou stránku včetně hmotnosti živě z domovského serveru, se soukromím jezdce v síti",
-        "stufen.k.immer.weiter.1": "Úroveň platí jen tehdy, když souhlasí OBĚ strany: každá instance se dozví (podepsaně, každých 10 min, resp. okamžitě z odmítnutí), do jaké úrovně od ní partner přijímá; účinná je menší hodnota, od úrovně 3 jen se zaznamenanou dohodou (AVV) nebo u vlastního provozovatele. Admini vidí v seznamu partnerů, když partner přijímá méně",
-        "stufen.k.immer.weiter.10": "Síťová dohoda (verze nv-3, DE a EN čitelná v adminu): účel, lhůty smazání, bezpečnost, hlášení incidentů do 24 h, vystoupení; přijetí zaznamenává manifest s verzí, hashem textu a časem, novou verzi je nutné znovu přijmout",
-        "stufen.k.immer.weiter.11": "Uzly mimo EU/EHP: v manifestu je povinný základ předávání (rozhodnutí o odpovídající ochraně, standardní smluvní doložky, závazná podniková pravidla nebo popsáno) — bez něj uzel manifest neuloží. Jezdci vidí v zobrazení sítě „Server v <země>, mimo EU“",
-        "stufen.k.immer.weiter.12": "Každý dotaz mezi servery je podepsaný (Ed25519, čas ±5 min, vázaný na příjemce, zapisující nelze opakovat); odmítnutí (blokováno, vyřazeno ze seznamu, seznam blokovaných, žádný partner) se vracejí podepsaná, potom se odesílatel ptá už jen každých 30 min",
     ]
 
     private static let _cs7: [String: String] = [
+        "stufen.k.immer.uebertragen.8": "Nahlášení vyjížděk jiných instancí — „Nevypadá jako pumpfoil“, „Nevhodné“ a nahlášení komentářů — jde vždy (i bez souhlasu nahlašovatele, i když jsou lajky & komentáře s partnerem vypnuté, i u vyjížděk, které přišly jen přes Relay; ne se zákazem nahlašování, nikdy pod 16): nahlášení putuje synchronizovaně celou sítí, nahlašovatel jen jako pseudonym, domovský server ho uplatní jako lokální nahlášení („není pumpfoil“: ze sítě, dokud jezdec nepřiřadí). Vypnout to nelze, ani na úrovni 1",
+        "stufen.k.immer.uebertragen.9": "Přátelství s jezdci přímých partnerů: jen když oba souhlasili, nikdy pod 16; po odvolání u partnera končí (nový souhlas ho neobnoví). Přátelé vidí profilovou stránku včetně hmotnosti živě z domovského serveru, se soukromím jezdce v síti",
+        "stufen.k.immer.weiter.1": "Úroveň platí jen tehdy, když souhlasí OBĚ strany: každá instance se dozví (podepsaně, každých 10 min, resp. okamžitě z odmítnutí), do jaké úrovně od ní partner přijímá; účinná je menší hodnota, od úrovně 3 jen se zaznamenanou dohodou (AVV) nebo u vlastního provozovatele. Admini vidí v seznamu partnerů, když partner přijímá méně",
+        "stufen.k.immer.weiter.10": "Síťová dohoda (verze nv-4, DE a EN čitelná v adminu): účel, lhůty smazání, bezpečnost, hlášení incidentů do 24 h, vystoupení; přijetí zaznamenává manifest s verzí, hashem textu a časem, novou verzi je nutné znovu přijmout",
+        "stufen.k.immer.weiter.11": "Uzly mimo EU/EHP: v manifestu je povinný základ předávání (rozhodnutí o odpovídající ochraně, standardní smluvní doložky, závazná podniková pravidla nebo popsáno) — bez něj uzel manifest neuloží. Jezdci vidí v zobrazení sítě „Server v <země>, mimo EU“",
+        "stufen.k.immer.weiter.12": "Každý dotaz mezi servery je podepsaný (Ed25519, čas ±5 min, vázaný na příjemce, zapisující nelze opakovat); odmítnutí (blokováno, vyřazeno ze seznamu, seznam blokovaných, žádný partner) se vracejí podepsaná, potom se odesílatel ptá už jen každých 30 min",
         "stufen.k.immer.weiter.13": "Novinky ohlašuje odesílatel podepsaným podnětem; vyzvedává vždy příjemce",
         "stufen.k.immer.weiter.14": "Přijetí: nový uzel podá sám podepsanou žádost (provozovatel, kontakt, tiráž, ochrana údajů, požadovaná úroveň); přijímá se teprve po zaznamenané dohodě, odpověď se vrací podepsaná. Při zápisu do seznamu serverů nástroj zkontroluje manifest uzlu (podpis, povinné údaje, přijatá aktuální síťová dohoda)",
         "stufen.k.immer.weiter.15": "Eventy v celé Federation: nové globální eventy oficiálního týmu a přijaté návrhy jsou standardně v celé Federation. Účast pro každý event na vlastním domovském serveru se všemi podmínkami účasti, jen se souhlasem (úroveň 1; kliknutí na „Zúčastnit se“ ho může udělit zároveň), nikdy pod 16; hosté se účastní na svém domovském serveru",
@@ -3512,15 +3575,15 @@ enum LocFed {
         "stufen.k.relay.titel": "Předávání přes instance, které nejsou partnery",
         "stufen.k.relay.uebertragen.1": "Relay úroveň 1 „Čísla“ (výchozí zapnuto): každá instance podepisuje své vlastní součty — jezdci (účty), vyjížďky, pumpy, právě pumpující, jen o vlastních jezdcích se souhlasem (nikdy pod 16, žádní hosté) a jen jako číslo; vlastní banner počítá lokálně všechny vlastní jezdce — k tomu polohy jejích spotů (~100 m) a právě zelené spoty (jen ano/ne, ~10 m), ty jen z vyjížděk jezdců se souhlasem a soukromím v síti „Místo“. Výsledek: všude stejné síťové podíly, na každém uzlu doplněné o vlastní jezdce bez souhlasu",
         "stufen.k.relay.uebertragen.2": "Relay úroveň 2 „Data úrovně 1 v celé síti“: jméno, obrázek a ukazatele vyjížděk jezdců se souhlasem (úroveň 1), s jejich dokladem; ukládá se jen tehdy, když je v podepsaném dokladu domovského serveru „v celé síti“. Značky smazání rovněž podepsané",
+    ]
+
+    private static let _cs8: [String: String] = [
         "stufen.k.relay.uebertragen.3": "„Úroveň 2 v celé síti“ (jezdec zvolí úroveň 2): podrobnosti, podepsané domovským serverem, JEN přes spojení s účinnou úrovní 2 — každá instance je předává jen takovým partnerům a přijímá jen od takových. Tep jen tehdy, když ho jezdec I domovský server povolí v celé Federation. Stažení jako podepsaná značka smazání stejnou cestou",
         "stufen.k.relay.uebertragen.4": "Stejně tak v celé síti přes Relay: účasti na eventech v celé Federation, týmy v síti, identifikace platformy včetně obrázků výlohy, spoty a popisy spotů (jen z příspěvků se souhlasem a soukromím v síti „Místo“), hashe zobrazovaných jmen jezdců se souhlasem, heatmapy (jen vyjížďky se soukromím v síti „Místo“)",
         "stufen.k.relay.uebertragen.5": "Jen přes spojení úrovně 2: vstupy do týmů jiných uzlů a data eventů v celé Federation — ta zapečetěná pro hostitele, předávající je nemohou číst",
         "stufen.k.relay.uebertragen.6": "Signál úrovně 2 každé instance (podepsaný, jen přes spojení úrovně 2, platný 3 dny, nově každých 6 h, při novém stavu každých 10 min): ukazuje, kdo je dosažitelný přes úroveň 2 (vstup do týmu), a nese vlastní stav synchronizace — hostitelé eventů v celé Federation tak vidí i stav uzlů, které znají jen přes Relay",
         "stufen.k.relay.uebertragen.7": "Eventy v celé Federation včetně žebříčků přes až 6 serverů, nikdy zpět k hostiteli ani přes server, přes který už přišly; jen eventy s podepsaným balíčkem, ne ty, které admin skryl",
         "stufen.k.relay.uebertragen.8": "Seznamy stavu: každý domovský server podepíše každých 6 h seznam svého stavu v Relay (jen identifikátory a čas podpisu); uzly si je každou hodinu stahují u přímých partnerů a předávají dál. Co na něm není, příjemce smaže; seznamy starší než 2 dny neplatí, bez platného seznamu po 7 dnech zmizí data Relay tohoto domovského serveru",
-    ]
-
-    private static let _cs8: [String: String] = [
         "stufen.k.relay.weiter.1": "Vypnutelné pro každou instanci (Admin › Federation › Network › Data & privacy nebo fed.py): čísla, data (včetně heatmap), eventy — vypnuto znamená: ven jdou jen vlastní záznamy, přijímá se dál; při vypnutém Relay eventů dostávají partneři jen naše eventy a jen řádky od nás a od sebe",
         "stufen.k.relay.weiter.2": "Ukládá se jen s platným dokladem domovského serveru; záznamy jezdců (jezdec, vyjížďka, účast, vstup do týmu) jen tehdy, když je v podepsaném dokladu „v celé síti“, značky smazání jen s dokladem domovského serveru přesně tohoto druhu; znovu vložený starý doklad zůstane bez účinku a nepředává se dál",
         "stufen.k.relay.weiter.3": "Log Relay se sám zhušťuje: u každého záznamu zůstává jen nejnovější, značky smazání zůstávají",
@@ -3711,6 +3774,12 @@ enum LocFed {
         "perfTor.performanceAcrossTheNetwork": "Performance w całej sieci",
         "perfTor.thePerformanceBoardComparesYour": "Performance Board porównuje twoje dzienne miejsca z zawodnikami ze wszystkich serwerów w sieci Pumpfoil. Jest widoczny tylko wtedy, gdy sam bierzesz udział — wtedy liczysz się tam także w stawce innych (bez nazwy).",
         "perfTor.whyOnlyWithConsentDaily": "Dlaczego tylko za zgodą? Dzienne miejsca i punkty sezonu są obliczane wspólnie dla całej sieci. Gdyby liczyć tu także zawodników bez zgody, na tym serwerze wszyscy mieliby inne miejsca i punkty niż w reszcie sieci — stan punktów nie byłby już taki sam jak na innych serwerach.",
+        "ruht.artikel": "Ta część opisuje, jak działa sieć. Obecnie działa ona tylko między naszymi własnymi serwerami; żadna platforma innego operatora nie jest podłączona.",
+        "ruht.dabei": "Twoja zgoda została udzielona wcześniej. Nadal możesz ją zmienić lub wycofać na karcie zgody.",
+        "ruht.link": "Więcej: One board, every watch (po angielsku)",
+        "ruht.linkFed": "Więcej: Federacja",
+        "ruht.text": "Nie jest podłączona żadna platforma innego operatora. Dlatego te ustawienia nie mają wpływu na rankingi ani na Performance board: na pumpfoil.org wszyscy biorą udział automatycznie, ze zgodą lub bez niej. Powodem są warunki licencyjne dostawców zegarków.",
+        "ruht.titel": "Sieć jest wstrzymana",
         "schaufenster.next": "Dalej",
         "schaufenster.noConnectedOperatorPresentsItself": "Żaden połączony operator jeszcze się tu nie przedstawia.",
         "schaufenster.previous": "Wstecz",
@@ -3738,15 +3807,15 @@ enum LocFed {
         "stufen.k.1.uebertragen.15": "Wiersze własnych zawodników w tych rankingach tylko z „Tak” i nigdy poniżej 16 lat, zgodnie z ich prywatnością w sieci (miejsce wyłączone → brak spotu, brak strefy czasowej; godzina rozpoczęcia wyłączona → tylko pełna godzina); w ostatecznym wyniku pozostaje ten, kto wyraził zgodę przy dołączeniu",
         "stufen.k.1.uebertragen.16": "Udziały w eventach w całej Federation innych gospodarzy: gospodarz, event, identyfikator zawodnika, od kiedy, hash warunków — podpisane, w całej sieci",
         "stufen.k.1.uebertragen.17": "Lista nazw: solony hash nazwy wyświetlanej kont z „Tak” (także ukrytych, bez poniżej 16 lat), bez daty utworzenia — tylko dla nazw unikalnych w całej sieci; w całej sieci, także przez strony trzecie",
+    ]
+
+    private static let _pl4: [String: String] = [
         "stufen.k.1.uebertragen.18": "Jakie konta istnieją (tylko identyfikator; tylko konta z „Tak”, nigdy poniżej 16 lat; tylko do bezpośrednich partnerów) — jeśli konto zostanie usunięte lub „Tak” cofnięte, każdy partner usuwa wszystko, co z nim związane: konto gościa, wiadomości, komentarze, polubienia, zdjęcia, opisy spotów, lustra, kopie zapasowe; w ostatecznych wynikach eventów pozostają nazwa i wartość, zdjęcie i link do sesji znikają. W całej sieci, jeśli zawodnik działał w całej sieci",
         "stufen.k.1.uebertragen.19": "Spoty: nazwa, akwen, punkt środkowy, liczba sesji — liczone tylko sesje zawodników z „Tak” (od 16 lat), u których „Miejsce i spot” w sieci jest włączone u zawodnika i węzła, w sportach, które węzeł udostępnia w sieci, bez ukrytych miejsc; węzły z wyłączonym miejscem: brak spotów; w całej sieci",
         "stufen.k.1.uebertragen.2": "Dla każdej sesji: start (co do sekundy; tylko pełna godzina, gdy „Dokładna godzina rozpoczęcia” w sieci jest wyłączona; 12:00 czasu lokalnego przy „Ukryj godzinę”), sport, miejsce i identyfikator spotu (brak przy ukrytym miejscu lub wyłączonym w sieci „Miejsce i spot”), opis (zawsze), link (nie przy węzłach bez interfejsu)",
         "stufen.k.1.uebertragen.20": "Opisy spotów (tekst, nazwa i zdjęcie autora, spot z położeniem, liczba polubień, czas zmiany; bez zdjęć), tylko od autorów z „Tak”, u których „Miejsce i spot” w sieci jest włączone (zawodnik i węzeł) — ukryte lub usunięte → znikają wszędzie; w całej sieci, także przez strony trzecie",
         "stufen.k.1.uebertragen.21": "Mapa cieplna: tylko liczba sesji w każdej komórce mapy (żadnej sesji, żadnego śladu, żadnego zawodnika), codziennie — tylko sesje zawodników z „Tak” (od 16 lat) i włączonym w sieci „Miejsce i spot”, filtr sportów węzła; węzeł z wyłączonym miejscem wysyła pustą mapę cieplną; podpisana przez serwer macierzysty, przekazywana w całej sieci",
         "stufen.k.1.uebertragen.22": "Które spoty są właśnie zielone — tylko tak/nie, zasada jak lokalnie; liczeni tylko zawodnicy z „Tak” i „Miejsce i spot” w sieci, jako „właśnie tam” tylko z dokładną godziną rozpoczęcia w sieci; węzły z wyłączonym miejscem lub godziną rozpoczęcia: brak; w całej sieci przez podpisane liczby sieci",
-    ]
-
-    private static let _pl4: [String: String] = [
         "stufen.k.1.uebertragen.23": "Drużyny z zaakceptowanymi warunkami dla drużyn: nazwa, herb, kolor, kraj. Wersja 1 (tylko dla eventów): tylko publiczne drużyny, jako członkowie tylko ci, którzy biorą udział w trwającym lub nadchodzącym evencie w całej Federation; „Drużyna w sieci” (wersja 2): do tego opis, sposób dołączania i wszyscy członkowie z nazwą i rolą, którzy wyrazili zgodę przy dołączeniu — nigdy bez „Tak” ani poniżej 16 lat; w całej sieci",
         "stufen.k.1.uebertragen.24": "Dołączanie do drużyn innych serwerów jest możliwe tylko wtedy, gdy ich serwer jest osiągalny przez połączenia poziomu 2: dołączenie jest deklarowane na własnym serwerze macierzystym i podróżuje z jego dowodem tylko przez połączenia poziomu 2 do serwera macierzystego drużyny (nazwa, kraj, zdjęcie profilowe, czas dołączenia)",
         "stufen.k.1.uebertragen.3": "Wskaźniki: liczba przejazdów, dystans i czas na foilu, wartości maksymalne i najlepsze (dystans, czas trwania, prędkość, najdłuższy ślizg), pompy (stare liczenie i pg-1), sprinty (100/200/300 m, 60 s), dystans całkowity, rodzaj wykrywania",
@@ -3786,15 +3855,15 @@ enum LocFed {
         "stufen.k.2.uebertragen.4": "Ślad każdego przejazdu (bez wiosłowania pomiędzy), przerzedzony (najwyżej 400 punktów, 40 przejazdów) — dla mapy cieplnej u partnera",
         "stufen.k.2.uebertragen.5": "Zdjęcia i linki do filmów sesji (niezablokowane, nie z poczekalni nowych kont); sprzęt jest na poziomie 1 (od 02.12.2026)",
         "stufen.k.2.uebertragen.6": "Dla każdego przejazdu (najwyżej 400 punktów): prędkość i rytm pompowania w każdym punkcie śladu, miejsca wykrytych pomp, wszystkie okna sprintu — mapa u partnera koloruje według tego jak lokalnie; tętno w każdym punkcie tylko wtedy, gdy zawodnik I węzeł zezwalają na tętno w sieci",
+    ]
+
+    private static let _pl5: [String: String] = [
         "stufen.k.2.uebertragen.7": "Strona foilera na żywo: partner pobiera ją przy każdym wywołaniu na nowo z serwera macierzystego; nic z tego nie jest zapisywane",
         "stufen.k.2.uebertragen.8": "Spot na żywo dla potwierdzonych znajomych u partnera (własna zgoda dla każdego znajomego)",
         "stufen.k.2.weiter.1": "Poziom 2 wymaga „Tak, biorę udział w światowych rankingach” i włącza je razem z nim; kto odwoła „Tak”, traci także poziom 2. Powrót do poziomu 1 działa natychmiast, ponowne włączenie najwcześniej godzinę po ostatnim odwołaniu; poniżej 16 lat zablokowane",
         "stufen.k.2.weiter.2": "W całej sieci: serwer macierzysty podpisuje każdą kopię; bezpośredni partnerzy przekazują ją tylko przez własne połączenia poziomu 2, pośrednicy nie mogą niczego zmienić",
         "stufen.k.2.weiter.3": "Cofnięcie zgody lub sesja już nie w wymianie podstawowej → podpisany znacznik usunięcia tą samą drogą, szczegóły znikają wszędzie (zwykle w ciągu kilku minut)",
         "stufen.k.2.weiter.4": "Tętno jest polem prywatności w sieci (w oknie zgody, domyślnie wyłączone — tylko z wyraźnym zaznaczeniem przez zawodnika): obowiązuje tylko wtedy, gdy zawodnik I węzeł macierzysty na nie zezwalają — wtedy idzie ze szczegółami wszędzie. Węzeł z wyłączonym tętnem nie zapisuje go i nie przekazuje dowodów z tętnem; węzły tylko za nim nie dostają wtedy tych szczegółów",
-    ]
-
-    private static let _pl5: [String: String] = [
         "stufen.k.2.weiter.5": "Eventy w całej Federation: z poziomem 2 udział automatyczny od startu eventu — nie w eventach, z których zawodnik sam się wypisał; dane eventu zapieczętowane do gospodarza, zgodnie z prywatnością w sieci, nigdy tętno; jeśli platforma wybrała „bez GPS”, także tam tylko rysunek zamiast śladu. Powrót do poziomu 1 kończy automatyczne udziały w trwających eventach",
         "stufen.k.2.weiter.6": "Strona foilera na żywo: z „poziom 2 w całej sieci” i działającym poziomem 2 do partnera tylko sekcje dla wszystkich; potwierdzeni znajomi widzą ją także bez poziomu 2, wtedy w całości (łącznie z wagą). Spot na żywo tylko z „poziom 2 w całej sieci” i działającym poziomem 2. Jedno i drugie nigdy bez „Tak” dla rankingów, nigdy poniżej 16 lat",
         "stufen.k.2.weiter.7": "Prywatność w sieci obowiązuje także tutaj: miejsce wyłączone → strona foilera bez spotu domowego i nazw spotów, spot na żywo bez spotu; godzina rozpoczęcia wyłączona → czasy na stronie foilera tylko do pełnej godziny, brak spotu na żywo",
@@ -3834,15 +3903,15 @@ enum LocFed {
         "stufen.k.5.gespeichert.2": "Kopia tylko do odczytu: na standby działa druga instancja tylko do odczytu, osiągalna tylko lokalnie (foil-node przekazuje /ersatz-lesen/…); oryginał podaje jej adres w /api/ersatz-lesen i w CSP. Bez load balancera, bez DNS",
         "stufen.k.5.nicht.1": "Nic od zastępcy do oryginału poza sterowaniem (potwierdzenia, żądanie kopii bazowej)",
         "stufen.k.5.nicht.2": "Brak wzajemnego lustra: poziom 5 działa tylko od oryginału do zastępcy, bez ogłaszania bliźniaka u innych partnerów; bloki lustra z wcześniejszej wersji nadawca usuwa u partnera",
+    ]
+
+    private static let _pl6: [String: String] = [
         "stufen.k.5.titel": "Hot Swap: serwer zastępczy tego samego operatora",
         "stufen.k.5.uebertragen.1": "Od oryginału do zastępcy, na bieżąco: cała baza danych jako standby Postgres (pakiety WAL przez HTTPS, ok. 1 minuty opóźnienia) — wszystkie konta z danymi dostępowymi i uprawnieniami admina, sesje, drużyny, eventy, wygląd, partnerzy, te same ID",
         "stufen.k.5.uebertragen.2": "Na początku i po każdej przerwie kopia bazowa (pg_basebackup) na żądanie zastępcy, w kawałkach po 8 MB z możliwością wznowienia, sprawdzona sumą kontrolną (SHA-256)",
         "stufen.k.5.uebertragen.3": "Wszystkie pliki z data/ i media/ (surowe dane, zdjęcia, loga): zmiany w każdym takcie synchronizacji, usunięcia co 6 h",
         "stufen.k.5.uebertragen.4": "Pakiet tożsamości oryginału (.env i klucz podpisu), zapieczętowany dla zastępcy, pobierany na nowo co 6 godzin",
         "stufen.k.5.uebertragen.5": "Przesyłania: zegarki i aplikacje przechodzą awaryjnie także do partnera z polem „Poziom 5”, gdy oryginał wielokrotnie nie odpowiada, a partner tak — już z samym polem, bez roli i bez indywidualnego wyboru; nigdy dla zawodników poniżej 16 lat. Partner tylko przechowuje tymczasowo i dostarcza do serwera macierzystego",
-    ]
-
-    private static let _pl6: [String: String] = [
         "stufen.k.5.weiter.1": "Rola partnera obowiązuje tylko z jego podpisanej odpowiedzi. Jeśli obaj są na podpisanej liście serwerów, operator musi tam być ten sam — w przeciwnym razie serwer odrzuca pole (409) lub sam je usuwa przy następnej synchronizacji; jeśli któryś nie jest na liście, obowiązuje oświadczenie obu adminów",
         "stufen.k.5.weiter.10": "Rola usunięta, niepasująca, partner zablokowany lub usunięty z listy partnerów → archiwizacja u oryginału wyłączona, spool i kopia bazowa usunięte; u zastępcy kopia tylko do odczytu zostaje zatrzymana, kopia bazy danych, pliki i pakiet tożsamości zostają (już nieaktualizowane)",
         "stufen.k.5.weiter.11": "Przy pierwszej konfiguracji oryginał raz restartuje swoją bazę danych, jeśli archiwizacja nie była jeszcze włączona (kilka sekund bez bazy danych)",
@@ -3882,15 +3951,15 @@ enum LocFed {
         "stufen.k.immer.uebertragen.5": "Eventy gospodarza w całej Federation wraz z rankingami do wszystkich partnerów, także do partnerów poziomu 1 (własni zawodnicy tylko za zgodą, nigdy poniżej 16 lat, z ich prywatnością w sieci); eventy lokalne węzła zostają na węźle",
         "stufen.k.immer.uebertragen.6": "Eventy drużynowe do serwera macierzystego członków z innych serwerów, tam widoczne tylko dla tych członków: wiersze lokalnych członków tylko za zgodą, nigdy poniżej 16 lat, z ich prywatnością w sieci; sumy bez nazw",
         "stufen.k.immer.uebertragen.7": "Komentarze (pisanie, edycja, usuwanie, odpowiadanie) do sesji innych instancji, polubienia i zgłoszenia ich opisów spotów — tylko za własną zgodą, nigdy poniżej 16 lat, tylko do treści zawodników w sieci; usuwanie własnych komentarzy działa zawsze. Polubienia sesji innych instancji także bez zgody — wtedy anonimowo, tylko jako licznik (pseudonim dla każdego serwera, bez nazwy, bez zdjęcia, bez ID konta); poniżej 16 lat wcale",
-        "stufen.k.immer.uebertragen.8": "Zgłaszanie sesji innych instancji — „Nie wygląda na pumpfoil”, „Nieodpowiednie” i zgłaszanie komentarzy — działa zawsze (także bez zgody zgłaszającego, także gdy polubienia i komentarze z partnerem są wyłączone, także przy sesjach, które przyszły tylko przez Relay; nie przy blokadzie zgłaszania, nigdy poniżej 16 lat): zgłoszenie podróżuje synchronizowane przez całą sieć, zgłaszający tylko jako pseudonim, serwer macierzysty stosuje je jak lokalne zgłoszenie („nie pumpfoil”: poza siecią, dopóki zawodnik nie przypisze sportu). Nie da się tego wyłączyć, także na poziomie 1",
-        "stufen.k.immer.uebertragen.9": "Znajomości z zawodnikami bezpośrednich partnerów: tylko jeśli obaj wyrazili zgodę, nigdy poniżej 16 lat; po odwołaniu kończy się u partnera (nowe „Tak” jej nie przywraca). Znajomi widzą stronę profilu łącznie z wagą na żywo z serwera macierzystego, z prywatnością w sieci zawodnika",
-        "stufen.k.immer.weiter.1": "Poziom obowiązuje tylko wtedy, gdy OBIE strony się zgadzają: każda instancja dowiaduje się (podpisane, co 10 min lub natychmiast z odmowy), do jakiego poziomu partner od niej przyjmuje; obowiązuje mniejsza wartość, od poziomu 3 tylko z odnotowaną umową (AVV) lub własnym operatorem. Admini widzą na liście partnerów, gdy partner przyjmuje mniej",
-        "stufen.k.immer.weiter.10": "Umowa sieciowa (wersja nv-3, DE i EN do przeczytania w panelu admina): cel, terminy usuwania, bezpieczeństwo, zgłaszanie incydentów w ciągu 24 h, wystąpienie; przyjęcie utrwala manifest z wersją, hashem tekstu i czasem, nową wersję trzeba przyjąć ponownie",
-        "stufen.k.immer.weiter.11": "Węzły spoza UE/EOG: w manifeście obowiązkowa jest podstawa przekazywania (decyzja stwierdzająca odpowiedni stopień ochrony, standardowe klauzule umowne, wiążące reguły korporacyjne lub opisana) — bez niej węzeł nie zapisuje manifestu. Zawodnicy widzą w widoku sieci „Serwer w <kraj>, poza UE”",
-        "stufen.k.immer.weiter.12": "Każde zapytanie między serwerami jest podpisane (Ed25519, czas ±5 min, powiązane z odbiorcą, zapisujące nie do powtórzenia); odmowy (zablokowany, usunięty z listy, lista blokad, brak partnera) wracają podpisane, potem nadawca pyta już tylko co 30 min",
     ]
 
     private static let _pl7: [String: String] = [
+        "stufen.k.immer.uebertragen.8": "Zgłaszanie sesji innych instancji — „Nie wygląda na pumpfoil”, „Nieodpowiednie” i zgłaszanie komentarzy — działa zawsze (także bez zgody zgłaszającego, także gdy polubienia i komentarze z partnerem są wyłączone, także przy sesjach, które przyszły tylko przez Relay; nie przy blokadzie zgłaszania, nigdy poniżej 16 lat): zgłoszenie podróżuje synchronizowane przez całą sieć, zgłaszający tylko jako pseudonim, serwer macierzysty stosuje je jak lokalne zgłoszenie („nie pumpfoil”: poza siecią, dopóki zawodnik nie przypisze sportu). Nie da się tego wyłączyć, także na poziomie 1",
+        "stufen.k.immer.uebertragen.9": "Znajomości z zawodnikami bezpośrednich partnerów: tylko jeśli obaj wyrazili zgodę, nigdy poniżej 16 lat; po odwołaniu kończy się u partnera (nowe „Tak” jej nie przywraca). Znajomi widzą stronę profilu łącznie z wagą na żywo z serwera macierzystego, z prywatnością w sieci zawodnika",
+        "stufen.k.immer.weiter.1": "Poziom obowiązuje tylko wtedy, gdy OBIE strony się zgadzają: każda instancja dowiaduje się (podpisane, co 10 min lub natychmiast z odmowy), do jakiego poziomu partner od niej przyjmuje; obowiązuje mniejsza wartość, od poziomu 3 tylko z odnotowaną umową (AVV) lub własnym operatorem. Admini widzą na liście partnerów, gdy partner przyjmuje mniej",
+        "stufen.k.immer.weiter.10": "Umowa sieciowa (wersja nv-4, DE i EN do przeczytania w panelu admina): cel, terminy usuwania, bezpieczeństwo, zgłaszanie incydentów w ciągu 24 h, wystąpienie; przyjęcie utrwala manifest z wersją, hashem tekstu i czasem, nową wersję trzeba przyjąć ponownie",
+        "stufen.k.immer.weiter.11": "Węzły spoza UE/EOG: w manifeście obowiązkowa jest podstawa przekazywania (decyzja stwierdzająca odpowiedni stopień ochrony, standardowe klauzule umowne, wiążące reguły korporacyjne lub opisana) — bez niej węzeł nie zapisuje manifestu. Zawodnicy widzą w widoku sieci „Serwer w <kraj>, poza UE”",
+        "stufen.k.immer.weiter.12": "Każde zapytanie między serwerami jest podpisane (Ed25519, czas ±5 min, powiązane z odbiorcą, zapisujące nie do powtórzenia); odmowy (zablokowany, usunięty z listy, lista blokad, brak partnera) wracają podpisane, potem nadawca pyta już tylko co 30 min",
         "stufen.k.immer.weiter.13": "O nowościach nadawca informuje podpisanym impulsem; pobiera zawsze odbiorca",
         "stufen.k.immer.weiter.14": "Przyjęcie: nowy węzeł składa samodzielnie podpisany wniosek (operator, kontakt, impressum, ochrona danych, żądany poziom); przyjęcie następuje dopiero po odnotowanej umowie, odpowiedź wraca podpisana. Przy wpisywaniu na listę serwerów narzędzie sprawdza manifest węzła (podpis, dane obowiązkowe, przyjęta aktualna umowa sieciowa)",
         "stufen.k.immer.weiter.15": "Eventy w całej Federation: nowe globalne eventy oficjalnej drużyny i przyjęte propozycje są domyślnie w całej Federation. Udział w każdym evencie na własnym serwerze macierzystym ze wszystkimi warunkami udziału, tylko za zgodą (poziom 1; kliknięcie „Weź udział” może ją jednocześnie wyrazić), nigdy poniżej 16 lat; goście biorą udział na swoim serwerze macierzystym",
@@ -3930,15 +3999,15 @@ enum LocFed {
         "stufen.k.relay.titel": "Przekazywanie przez instancje, które nie są partnerami",
         "stufen.k.relay.uebertragen.1": "Relay poziom 1 „Liczby” (domyślnie włączony): każda instancja podpisuje swoje własne sumy — zawodnicy (konta), sesje, pompy, właśnie pompujący, tylko o własnych zawodnikach ze zgodą (nigdy poniżej 16 lat, bez gości) i tylko jako liczba; własny baner liczy lokalnie wszystkich własnych zawodników — do tego położenia ich spotów (~100 m) i spotów, które są właśnie zielone (tylko tak/nie, ~10 m), te tylko z sesji zawodników ze zgodą i prywatnością w sieci „Miejsce”. Wynik: wszędzie te same udziały sieci, na każdym węźle uzupełnione o własnych zawodników bez zgody",
         "stufen.k.relay.uebertragen.2": "Relay poziom 2 „Dane poziomu 1 w całej sieci”: nazwa, zdjęcie i wskaźniki sesji zawodników ze zgodą (poziom 1), z ich dowodem; zapisywane tylko wtedy, gdy „w całej sieci” widnieje w podpisanym dowodzie serwera macierzystego. Znaczniki usunięcia również podpisane",
+    ]
+
+    private static let _pl8: [String: String] = [
         "stufen.k.relay.uebertragen.3": "„Poziom 2 w całej sieci” (zawodnik wybiera poziom 2): szczegóły, podpisane przez serwer macierzysty, TYLKO przez połączenia z działającym poziomem 2 — każda instancja przekazuje je tylko takim partnerom i przyjmuje tylko od takich. Tętno tylko wtedy, gdy zawodnik I serwer macierzysty zezwalają na nie w całej Federation. Wycofanie jako podpisany znacznik usunięcia tą samą drogą",
         "stufen.k.relay.uebertragen.4": "Również w całej sieci przez Relay: udziały w eventach w całej Federation, drużyny w sieci, identyfikacja platformy wraz z obrazami witryny, spoty i opisy spotów (tylko z wpisów ze zgodą i prywatnością w sieci „Miejsce”), hashe nazw wyświetlanych zawodników ze zgodą, mapy cieplne (tylko sesje z prywatnością w sieci „Miejsce”)",
         "stufen.k.relay.uebertragen.5": "Tylko przez połączenia poziomu 2: dołączenia do drużyn innych węzłów i dane eventów w całej Federation — te zapieczętowane do gospodarza, pośrednicy nie mogą ich odczytać",
         "stufen.k.relay.uebertragen.6": "Sygnał poziomu 2 każdej instancji (podpisany, tylko przez połączenia poziomu 2, ważny 3 dni, nowy co 6 h, przy nowym stanie co 10 min): pokazuje, kto jest osiągalny przez poziom 2 (dołączenie do drużyny), i niesie własny stan synchronizacji — gospodarze eventów w całej Federation widzą dzięki temu także stan węzłów, które znają tylko przez Relay",
         "stufen.k.relay.uebertragen.7": "Eventy w całej Federation wraz z rankingami przez maksymalnie 6 serwerów, nigdy z powrotem do gospodarza ani przez serwer, przez który już przyszły; tylko eventy z podpisanym pakietem, nie te ukryte przez admina",
         "stufen.k.relay.uebertragen.8": "Listy stanu: każdy serwer macierzysty co 6 h podpisuje listę swojego zasobu Relay (tylko identyfikatory i czas podpisu); węzły pobierają je co godzinę od bezpośrednich partnerów i przekazują dalej. Czego nie ma na liście, odbiorca usuwa; listy starsze niż 2 dni nie obowiązują, bez ważnej listy od 7 dni dane Relay tego serwera macierzystego znikają",
-    ]
-
-    private static let _pl8: [String: String] = [
         "stufen.k.relay.weiter.1": "Do wyłączenia w każdej instancji (Admin › Federation › Network › Data & privacy lub fed.py): liczby, dane (łącznie z mapami cieplnymi), eventy — wyłączone oznacza: wychodzą tylko własne wpisy, przyjmowanie trwa dalej; przy wyłączonym Relay eventów partnerzy dostają tylko nasze eventy i tylko wiersze od nas i od siebie",
         "stufen.k.relay.weiter.2": "Zapisywane jest tylko z ważnym dowodem serwera macierzystego; wpisy zawodników (zawodnik, sesja, udział, dołączenie do drużyny) tylko wtedy, gdy „w całej sieci” widnieje w podpisanym dowodzie, znaczniki usunięcia tylko z dowodem serwera macierzystego dokładnie tego rodzaju; ponownie wprowadzony stary dowód pozostaje bez skutku i nie jest przekazywany dalej",
         "stufen.k.relay.weiter.3": "Log Relay sam się zagęszcza: dla każdego wpisu zostaje tylko najnowszy, znaczniki usunięcia zostają",
@@ -4129,6 +4198,12 @@ enum LocFed {
         "perfTor.performanceAcrossTheNetwork": "Performance em toda a rede",
         "perfTor.thePerformanceBoardComparesYour": "O Performance Board compara as suas colocações do dia com os riders de todos os servidores da rede Pumpfoil. Ele só é visível se você mesmo participar — então você também conta lá no grupo dos outros (sem nome).",
         "perfTor.whyOnlyWithConsentDaily": "Por que só com consentimento? As colocações do dia e os pontos da temporada são calculados em conjunto para toda a rede. Se aqui também contassem riders sem consentimento, surgiriam neste servidor, para todos, colocações e pontos diferentes do resto da rede — a pontuação não seria mais a mesma que nos outros servidores.",
+        "ruht.artikel": "Esta parte descreve como a rede funciona. No momento ela só roda entre os nossos próprios servidores; nenhuma plataforma de outro operador está conectada.",
+        "ruht.dabei": "Você deu seu consentimento antes. Ainda pode alterá-lo ou encerrá-lo na aba de consentimento.",
+        "ruht.link": "Saiba mais: One board, every watch (em inglês)",
+        "ruht.linkFed": "Saiba mais: a federação",
+        "ruht.text": "Nenhuma plataforma de outro operador está conectada. Por isso, estas configurações não influenciam os rankings nem o Performance board: no pumpfoil.org todos participam automaticamente, com ou sem consentimento. O motivo são as condições de licença dos fornecedores de relógios.",
+        "ruht.titel": "A rede está em pausa",
         "schaufenster.next": "Próximo",
         "schaufenster.noConnectedOperatorPresentsItself": "Ainda nenhum operador conectado se apresenta aqui.",
         "schaufenster.previous": "Anterior",
@@ -4156,15 +4231,15 @@ enum LocFed {
         "stufen.k.1.uebertragen.15": "Linhas de riders próprios nesses rankings só com sim e nunca abaixo de 16, conforme a privacidade na rede deles (local desligado → nenhum spot, nenhum fuso horário; horário de início desligado → só a hora cheia); no resultado definitivo fica quem consentiu ao participar",
         "stufen.k.1.uebertragen.16": "Participações em eventos em toda a Federation de outros anfitriões: anfitrião, evento, identificação do rider, desde quando, hash das condições — assinado, em toda a rede",
         "stufen.k.1.uebertragen.17": "Lista de nomes: hash com salt do nome de exibição das contas com sim (também ocultas, sem menores de 16), sem data de criação — só para nomes únicos em toda a rede; em toda a rede, também via terceiros",
+    ]
+
+    private static let _pt4: [String: String] = [
         "stufen.k.1.uebertragen.18": "Quais contas existem (só a identificação; só contas com sim, nunca abaixo de 16; só para parceiros diretos) — se uma conta for apagada ou o sim retirado, cada parceiro apaga tudo relacionado: conta de convidado, mensagens, comentários, curtidas, imagens, descrições de spot, espelhos, backups; em resultados definitivos de eventos ficam nome e valor, imagem e link da sessão somem. Em toda a rede, se o rider participava em toda a rede",
         "stufen.k.1.uebertragen.19": "Spots: nome, corpo d’água, ponto central, número de sessões — contadas só sessões de riders com sim (a partir de 16) cujo “Local e spot” na rede está ligado no rider e no nó, em esportes que o nó envia para a rede, sem locais ocultos; nós com local desligado: nenhum spot; em toda a rede",
         "stufen.k.1.uebertragen.2": "Por sessão: início (com precisão de segundo; só a hora cheia se “Horário exato de início” estiver desligado na rede; 12:00 hora local com “Ocultar horário”), esporte, local e identificação do spot (faltam com local oculto ou “Local e spot” desligado na rede), legenda (sempre), link (não em nós sem interface)",
         "stufen.k.1.uebertragen.20": "Descrições de spot (texto, nome e imagem do autor, spot com localização, número de curtidas, horário da mudança; sem fotos), só de autores com sim cujo “Local e spot” na rede está ligado (rider e nó) — ocultada ou apagada → some de todo lugar; em toda a rede, também via terceiros",
         "stufen.k.1.uebertragen.21": "Heatmap: só o número de sessões por célula do mapa (nenhuma sessão, nenhum traçado, nenhum rider), diariamente — só sessões de riders com sim (a partir de 16) e “Local e spot” ligado na rede, filtro de esportes do nó; um nó com local desligado envia um heatmap vazio; assinado pelo servidor de origem, repassado em toda a rede",
         "stufen.k.1.uebertragen.22": "Quais spots estão verdes agora — só sim/não, regra como no local; contados só riders com sim e “Local e spot” na rede, como “lá agora” só com horário exato de início na rede; nós com local ou horário de início desligado: nenhum; em toda a rede pelos números da rede assinados",
-    ]
-
-    private static let _pt4: [String: String] = [
         "stufen.k.1.uebertragen.23": "Equipes com condições para equipes aceitas: nome, brasão, cor, país. Versão 1 (só para eventos): só equipes públicas, como membros só quem participa de um evento em toda a Federation em andamento ou futuro; “Equipe na rede” (versão 2): além disso descrição, tipo de entrada e todos os membros com nome e função que concordaram ao entrar — nunca sem sim ou abaixo de 16; em toda a rede",
         "stufen.k.1.uebertragen.24": "Entrar em equipes de outros servidores só é possível se o servidor delas for alcançável via conexões de nível 2: a entrada é declarada no próprio servidor de origem e viaja com o comprovante dele só via conexões de nível 2 até o servidor de origem da equipe (nome, país, foto de perfil, horário da entrada)",
         "stufen.k.1.uebertragen.3": "Números: quantidade de voltas, distância e tempo no foil, valores máximos e recordes (distância, duração, velocidade, planeio mais longo), pumps (contagem antiga e pg-1), sprints (100/200/300 m, 60 s), distância total, tipo de detecção",
@@ -4204,15 +4279,15 @@ enum LocFed {
         "stufen.k.2.uebertragen.4": "Traçado por volta (sem a remada entre elas), simplificado (no máximo 400 pontos, 40 voltas) — para o heatmap no parceiro",
         "stufen.k.2.uebertragen.5": "Fotos e links de vídeo da sessão (não bloqueados, não da sala de espera de contas novas); o equipamento está no nível 1 (desde 02/12/2026)",
         "stufen.k.2.uebertragen.6": "Por volta (no máximo 400 pontos): velocidade e cadência de pump por ponto do traçado, posições dos pumps detectados, todas as janelas de sprint — o mapa no parceiro colore conforme isso, como no local; frequência cardíaca por ponto só se o rider E o nó permitirem frequência cardíaca na rede",
+    ]
+
+    private static let _pt5: [String: String] = [
         "stufen.k.2.uebertragen.7": "Página do foiler ao vivo: o parceiro a consulta de novo no servidor de origem a cada acesso; nada disso é salvo",
         "stufen.k.2.uebertragen.8": "Spot ao vivo para amigos confirmados no parceiro (consentimento próprio por amigo)",
         "stufen.k.2.weiter.1": "O nível 2 pressupõe “Sim, participo dos rankings mundiais” e o liga junto; quem revoga o sim perde o nível 2 junto. Voltar ao nível 1 é imediato, ligar de novo no mínimo uma hora depois da última revogação; bloqueado abaixo de 16",
         "stufen.k.2.weiter.2": "Em toda a rede: o servidor de origem assina cada cópia; parceiros diretos só a repassam pelas suas próprias conexões de nível 2, e quem repassa não pode mudar nada",
         "stufen.k.2.weiter.3": "Consentimento retirado ou sessão fora da troca básica → marca de exclusão assinada pelo mesmo caminho, os detalhes desaparecem de todo lugar (geralmente em poucos minutos)",
         "stufen.k.2.weiter.4": "A frequência cardíaca é um campo da privacidade na rede (no diálogo de consentimento, padrão desligado — só com marcação expressa do rider): vale só se o rider E o nó de origem a permitirem — então vai com os detalhes para todo lugar. Um nó com frequência cardíaca desligada não a salva e não repassa comprovantes com frequência cardíaca; nós que só estão atrás dele não recebem então esses detalhes",
-    ]
-
-    private static let _pt5: [String: String] = [
         "stufen.k.2.weiter.5": "Eventos em toda a Federation: com o nível 2, participação automática a partir do início do evento — não em eventos dos quais o próprio rider saiu; dados do evento selados para o anfitrião, conforme a privacidade na rede, nunca frequência cardíaca; se a plataforma escolheu “sem GPS”, também lá só o desenho em vez do traçado. Voltar ao nível 1 encerra as participações automáticas em eventos em andamento",
         "stufen.k.2.weiter.6": "Página do foiler ao vivo: com “nível 2 em toda a rede” e nível 2 efetivo com o parceiro, só as seções para todos; amigos confirmados a veem também sem nível 2, e então completa (incl. peso). Spot ao vivo só com “nível 2 em toda a rede” e nível 2 efetivo. Os dois nunca sem o sim dos rankings, nunca abaixo de 16",
         "stufen.k.2.weiter.7": "A privacidade na rede vale também aqui: local desligado → página do foiler sem spot de casa e nomes de spot, spot ao vivo sem spot; horário de início desligado → horários da página do foiler só na hora cheia, nenhum spot ao vivo",
@@ -4252,15 +4327,15 @@ enum LocFed {
         "stufen.k.5.gespeichert.2": "Cópia somente leitura: no standby roda uma segunda instância só de leitura, acessível só localmente (o foil-node repassa /ersatz-lesen/…); o original informa o endereço dela em /api/ersatz-lesen e na CSP. Sem load balancer, sem DNS",
         "stufen.k.5.nicht.1": "Nada do substituto para o original, exceto controle (confirmações, pedido de uma cópia base)",
         "stufen.k.5.nicht.2": "Nenhum espelho mútuo: o nível 5 corre só do original para o substituto, sem anúncio de gêmeo a outros parceiros; blocos de espelho da versão anterior o remetente apaga no parceiro",
+    ]
+
+    private static let _pt6: [String: String] = [
         "stufen.k.5.titel": "Hot Swap: servidor substituto do mesmo operador",
         "stufen.k.5.uebertragen.1": "Do original para o substituto, continuamente: o banco de dados inteiro como standby do Postgres (pacotes WAL via HTTPS, cerca de 1 minuto de atraso) — todas as contas com dados de acesso e permissão de admin, sessões, equipes, eventos, aparência, parceiros, mesmos IDs",
         "stufen.k.5.uebertragen.2": "No início e depois de cada interrupção, uma cópia base (pg_basebackup) a pedido do substituto, em partes de 8 MB retomáveis, com soma de verificação (SHA-256) conferida",
         "stufen.k.5.uebertragen.3": "Todos os arquivos de data/ e media/ (dados brutos, fotos, logos): mudanças a cada ciclo de sincronização, exclusões a cada 6 h",
         "stufen.k.5.uebertragen.4": "Pacote de identidade do original (.env e chave de assinatura), selado para o substituto, buscado de novo a cada 6 horas",
         "stufen.k.5.uebertragen.5": "Uploads: relógios e apps desviam também para o parceiro com a caixa “Nível 5” se o original repetidamente não responder e o parceiro sim — já só com a caixa, sem papel e sem escolha individual; nunca para riders abaixo de 16. O parceiro só armazena temporariamente e entrega ao servidor de origem",
-    ]
-
-    private static let _pt6: [String: String] = [
         "stufen.k.5.weiter.1": "O papel do parceiro só vale a partir da resposta assinada dele. Se os dois estiverem na lista de servidores assinada, o operador precisa ser o mesmo lá — senão o servidor recusa a caixa (409) ou a retira ele mesmo na próxima sincronização; se um não estiver listado, vale a declaração dos dois admins",
         "stufen.k.5.weiter.10": "Papel removido, incompatível, parceiro bloqueado ou retirado da lista de parceiros → arquivamento desligado no original, spool e cópia base apagados; no substituto a cópia somente leitura é parada, cópia do banco de dados, arquivos e pacote de identidade ficam guardados (sem atualização)",
         "stufen.k.5.weiter.11": "Na primeira configuração, o original reinicia o banco de dados uma vez, se o arquivamento ainda não estava ligado (alguns segundos sem banco de dados)",
@@ -4300,15 +4375,15 @@ enum LocFed {
         "stufen.k.immer.uebertragen.5": "Eventos em toda a Federation do anfitrião, com rankings, para todos os parceiros, também parceiros de nível 1 (riders próprios só com consentimento, nunca abaixo de 16, com a privacidade na rede deles); eventos locais do nó ficam no nó",
         "stufen.k.immer.uebertragen.6": "Eventos de equipe para o servidor de origem de membros de outros servidores, lá visíveis só para esses membros: linhas de membros locais só com consentimento, nunca abaixo de 16, com a privacidade na rede deles; somas sem nomes",
         "stufen.k.immer.uebertragen.7": "Comentários (escrever, editar, apagar, responder) em sessões de outras instâncias, curtidas e denúncias nas descrições de spot delas — só com consentimento próprio, nunca abaixo de 16, só em conteúdos de riders na rede; apagar os próprios comentários sempre é possível. Curtidas em sessões de outras instâncias também sem consentimento — então anônimas, só como contador (pseudônimo por servidor, sem nome, sem imagem, sem ID de conta); abaixo de 16, de jeito nenhum",
-        "stufen.k.immer.uebertragen.8": "Denunciar sessões de outras instâncias — “Não parece pumpfoil”, “Inadequado” e denunciar comentários — sempre é possível (também sem consentimento de quem denuncia, também quando curtidas e comentários com o parceiro estão desligados, também em sessões que só chegaram via Relay; não com bloqueio de denúncias, nunca abaixo de 16): a denúncia viaja sincronizada por toda a rede, quem denuncia só como pseudônimo, e o servidor de origem a aplica como uma denúncia local (“não é pumpfoil”: fora da rede até o rider atribuir um esporte). Não dá para desativar isso, nem no nível 1",
-        "stufen.k.immer.uebertragen.9": "Amizades com riders de parceiros diretos: só se os dois consentiram, nunca abaixo de 16; depois de uma revogação, a amizade termina no parceiro (um novo sim não a restaura). Amigos veem a página de perfil, incl. peso, ao vivo do servidor de origem, com a privacidade na rede do rider",
-        "stufen.k.immer.weiter.1": "O nível só vale se AMBOS os lados concordarem: cada instância aprende (assinado, a cada 10 min ou imediatamente a partir de uma recusa) até qual nível o parceiro aceita dela; vale o menor valor, a partir do nível 3 só com acordo registrado (AVV) ou mesmo operador. Admins veem na lista de parceiros quando o parceiro aceita menos",
-        "stufen.k.immer.weiter.10": "Acordo da rede (versão nv-3, legível no admin em DE e EN): finalidade, prazos de exclusão, segurança, notificação de incidentes em até 24 h, saída; a aceitação é registrada no manifesto com versão, hash do texto e horário; uma nova versão precisa ser aceita de novo",
-        "stufen.k.immer.weiter.11": "Nós fora da UE/EEE: no manifesto é obrigatória a base da transferência (decisão de adequação, cláusulas contratuais padrão, normas corporativas vinculantes ou descrita) — sem ela o nó não salva manifesto. Riders veem na visão da rede “Servidor em <país>, fora da UE”",
-        "stufen.k.immer.weiter.12": "Toda solicitação entre servidores é assinada (Ed25519, horário ±5 min, vinculada ao destinatário, as de escrita não repetíveis); recusas (bloqueado, retirado da lista, lista de bloqueio, não é parceiro) voltam assinadas, e depois o remetente só pergunta a cada 30 min",
     ]
 
     private static let _pt7: [String: String] = [
+        "stufen.k.immer.uebertragen.8": "Denunciar sessões de outras instâncias — “Não parece pumpfoil”, “Inadequado” e denunciar comentários — sempre é possível (também sem consentimento de quem denuncia, também quando curtidas e comentários com o parceiro estão desligados, também em sessões que só chegaram via Relay; não com bloqueio de denúncias, nunca abaixo de 16): a denúncia viaja sincronizada por toda a rede, quem denuncia só como pseudônimo, e o servidor de origem a aplica como uma denúncia local (“não é pumpfoil”: fora da rede até o rider atribuir um esporte). Não dá para desativar isso, nem no nível 1",
+        "stufen.k.immer.uebertragen.9": "Amizades com riders de parceiros diretos: só se os dois consentiram, nunca abaixo de 16; depois de uma revogação, a amizade termina no parceiro (um novo sim não a restaura). Amigos veem a página de perfil, incl. peso, ao vivo do servidor de origem, com a privacidade na rede do rider",
+        "stufen.k.immer.weiter.1": "O nível só vale se AMBOS os lados concordarem: cada instância aprende (assinado, a cada 10 min ou imediatamente a partir de uma recusa) até qual nível o parceiro aceita dela; vale o menor valor, a partir do nível 3 só com acordo registrado (AVV) ou mesmo operador. Admins veem na lista de parceiros quando o parceiro aceita menos",
+        "stufen.k.immer.weiter.10": "Acordo da rede (versão nv-4, legível no admin em DE e EN): finalidade, prazos de exclusão, segurança, notificação de incidentes em até 24 h, saída; a aceitação é registrada no manifesto com versão, hash do texto e horário; uma nova versão precisa ser aceita de novo",
+        "stufen.k.immer.weiter.11": "Nós fora da UE/EEE: no manifesto é obrigatória a base da transferência (decisão de adequação, cláusulas contratuais padrão, normas corporativas vinculantes ou descrita) — sem ela o nó não salva manifesto. Riders veem na visão da rede “Servidor em <país>, fora da UE”",
+        "stufen.k.immer.weiter.12": "Toda solicitação entre servidores é assinada (Ed25519, horário ±5 min, vinculada ao destinatário, as de escrita não repetíveis); recusas (bloqueado, retirado da lista, lista de bloqueio, não é parceiro) voltam assinadas, e depois o remetente só pergunta a cada 30 min",
         "stufen.k.immer.weiter.13": "Novidades o remetente avisa por um sinal assinado; quem busca é sempre o destinatário",
         "stufen.k.immer.weiter.14": "Entrada: um nó novo faz um pedido autoassinado (operador, contato, informações legais, privacidade, nível desejado); só é aceito depois de um acordo registrado, e a resposta volta assinada. Ao incluir na lista de servidores, a ferramenta verifica o manifesto do nó (assinatura, dados obrigatórios, acordo da rede atual aceito)",
         "stufen.k.immer.weiter.15": "Eventos em toda a Federation: novos eventos globais da equipe oficial e propostas aceitas são em toda a Federation por padrão. Participar, evento por evento, no próprio servidor de origem com todas as condições de participação, só com consentimento (nível 1; o clique em “Participar” pode concedê-lo junto), nunca abaixo de 16; convidados participam no servidor de origem deles",
@@ -4348,15 +4423,15 @@ enum LocFed {
         "stufen.k.relay.titel": "Repasse por instâncias que não são parceiras",
         "stufen.k.relay.uebertragen.1": "Relay nível 1 “Números” (padrão ligado): cada instância assina as próprias somas — riders (contas), sessões, pumps, fazendo pump agora, só sobre riders próprios com consentimento (nunca abaixo de 16, nenhum convidado) e só como número; o próprio banner conta localmente todos os riders próprios — além disso localizações dos seus spots (~100 m) e spots verdes no momento (só sim/não, ~10 m), estes só de sessões de riders com consentimento e privacidade na rede “Local”. Resultado: em todo lugar as mesmas partes da rede, em cada nó completadas com os riders próprios sem consentimento",
         "stufen.k.relay.uebertragen.2": "Relay nível 2 “Dados de nível 1 em toda a rede”: nome, imagem e números de sessão de riders com consentimento (nível 1), com o comprovante deles; só é guardado se “em toda a rede” constar no comprovante assinado do servidor de origem. Marcas de exclusão também assinadas",
+    ]
+
+    private static let _pt8: [String: String] = [
         "stufen.k.relay.uebertragen.3": "“Nível 2 em toda a rede” (rider escolhe o nível 2): detalhes, assinados pelo servidor de origem, SÓ via conexões com nível 2 efetivo — cada instância só os repassa a esses parceiros e só os aceita deles. Frequência cardíaca só se o rider E o servidor de origem a permitirem em toda a Federation. Retirada como marca de exclusão assinada pelo mesmo caminho",
         "stufen.k.relay.uebertragen.4": "Também em toda a rede via Relay: participações em eventos em toda a Federation, equipes na rede, identificação de plataforma com imagens de vitrine, spots e descrições de spot (só de contribuições com consentimento e privacidade na rede “Local”), hashes dos nomes de exibição de riders com consentimento, heatmaps (só sessões com privacidade na rede “Local”)",
         "stufen.k.relay.uebertragen.5": "Só via conexões de nível 2: entradas em equipes de outros nós e os dados de eventos em toda a Federation — estes selados para o anfitrião, quem repassa não consegue lê-los",
         "stufen.k.relay.uebertragen.6": "Sinal de nível 2 de cada instância (assinado, só via conexões de nível 2, válido por 3 dias, renovado a cada 6 h, com situação nova a cada 10 min): mostra quem é alcançável via nível 2 (entrada em equipe) e leva a situação de sincronização própria — anfitriões de eventos em toda a Federation veem assim também a situação de nós que só conhecem via Relay",
         "stufen.k.relay.uebertragen.7": "Eventos em toda a Federation com rankings por até 6 servidores, nunca de volta ao anfitrião nem por um servidor pelo qual já vieram; só eventos com pacote assinado, os ocultados pelo admin não",
         "stufen.k.relay.uebertragen.8": "Listas de inventário: cada servidor de origem assina a cada 6 h uma lista do seu inventário de Relay (só identificações e horário de assinatura); nós as buscam de hora em hora em parceiros diretos e as repassam. O que não estiver nela o destinatário apaga; listas com mais de 2 dias não valem, sem lista válida há 7 dias os dados de Relay desse servidor de origem desaparecem",
-    ]
-
-    private static let _pt8: [String: String] = [
         "stufen.k.relay.weiter.1": "Desativável por instância (Admin › Federation › Network › Data & privacy ou fed.py): números, dados (incl. heatmaps), eventos — desligado significa: só registros próprios saem, aceitar continua; com Relay de eventos desligado, os parceiros recebem só os nossos eventos e só linhas nossas e deles",
         "stufen.k.relay.weiter.2": "Só é guardado com comprovante válido do servidor de origem; registros de riders (rider, sessão, participação, entrada em equipe) só se “em toda a rede” constar no comprovante assinado, marcas de exclusão só com comprovante do servidor de origem exatamente desse tipo; um comprovante antigo reenviado fica sem efeito e não é repassado",
         "stufen.k.relay.weiter.3": "O log de Relay se compacta sozinho: por registro fica só o mais novo, marcas de exclusão ficam",
@@ -4547,6 +4622,12 @@ enum LocFed {
         "perfTor.performanceAcrossTheNetwork": "Performance em toda a rede",
         "perfTor.thePerformanceBoardComparesYour": "O Performance Board compara os teus lugares do dia com os riders de todos os servidores da rede Pumpfoil. Só é visível se participares tu próprio — nesse caso contas também lá no grupo dos outros (sem nome).",
         "perfTor.whyOnlyWithConsentDaily": "Porquê só com consentimento? Os lugares do dia e os pontos da época são calculados em conjunto para toda a rede. Se aqui contassem também riders sem consentimento, resultariam neste servidor, para todos, lugares e pontos diferentes dos do resto da rede — a pontuação deixaria de ser a mesma que nos outros servidores.",
+        "ruht.artikel": "Esta parte descreve como a rede funciona. De momento, só funciona entre os nossos próprios servidores; não há nenhuma plataforma de outro operador ligada.",
+        "ruht.dabei": "Deste o teu consentimento anteriormente. Podes continuar a alterá-lo ou a terminá-lo no separador do consentimento.",
+        "ruht.link": "Saber mais: One board, every watch (em inglês)",
+        "ruht.linkFed": "Saber mais: a federação",
+        "ruht.text": "Não está ligada nenhuma plataforma de outro operador. Por isso, estas definições não influenciam as classificações nem o Performance board: no pumpfoil.org todos participam automaticamente, com ou sem consentimento. O motivo são as condições de licença dos fornecedores de relógios.",
+        "ruht.titel": "A rede está em pausa",
         "schaufenster.next": "Seguinte",
         "schaufenster.noConnectedOperatorPresentsItself": "Ainda nenhum operador ligado se apresenta aqui.",
         "schaufenster.previous": "Anterior",
@@ -4574,15 +4655,15 @@ enum LocFed {
         "stufen.k.1.uebertragen.15": "Linhas de riders próprios nestes rankings só com sim e nunca com menos de 16 anos, segundo a sua privacidade na rede (local desligado → nenhum spot, nenhum fuso horário; hora de início desligada → só a hora cheia); no resultado definitivo fica quem deu consentimento ao participar",
         "stufen.k.1.uebertragen.16": "Participações em eventos de toda a Federation de outros anfitriões: anfitrião, evento, identificador do rider, desde quando, hash das condições — assinado, em toda a rede",
         "stufen.k.1.uebertragen.17": "Lista de nomes: hash com sal do nome de apresentação das contas com sim (também das ocultas, sem menores de 16), sem data de criação — só para nomes únicos em toda a rede; em toda a rede, também através de terceiros",
+    ]
+
+    private static let _pt_PT4: [String: String] = [
         "stufen.k.1.uebertragen.18": "Que contas existem (só o identificador; só contas com sim, nunca com menos de 16 anos; só para parceiros diretos) — se uma conta for eliminada ou o sim retirado, cada parceiro apaga tudo o que lhe diz respeito: conta de convidado, mensagens, comentários, gostos, imagens, descrições de spots, espelhos, cópias de segurança; nos resultados definitivos de eventos ficam o nome e o valor, a imagem e o link da sessão desaparecem. Em toda a rede, se o rider participava em toda a rede",
         "stufen.k.1.uebertragen.19": "Spots: nome, plano de água, ponto central, número de sessões — contadas só sessões de riders com sim (a partir dos 16) cujo «Local e spot» na rede esteja ligado no rider e no nó, em desportos que o nó envia para a rede, sem locais ocultos; nós com o local desligado: nenhuns spots; em toda a rede",
         "stufen.k.1.uebertragen.2": "Por sessão: início (ao segundo; só a hora cheia se «Hora exata de início» estiver desligada na rede; 12:00 hora local com «Ocultar hora»), desporto, local e identificador do spot (faltam com o local oculto ou com «Local e spot» desligado na rede), legenda (sempre), link (não em nós sem interface web)",
         "stufen.k.1.uebertragen.20": "Descrições de spots (texto, nome e imagem do autor, spot com localização, número de gostos, hora de alteração; sem fotos), só de autores com sim cujo «Local e spot» na rede esteja ligado (rider e nó) — ocultada ou eliminada → desaparece em todo o lado; em toda a rede, também através de terceiros",
         "stufen.k.1.uebertragen.21": "Heatmap: só o número de sessões por célula do mapa (nenhuma sessão, nenhum percurso, nenhum rider), diariamente — só sessões de riders com sim (a partir dos 16) e «Local e spot» ligado na rede, filtro de desportos do nó; um nó com o local desligado envia um heatmap vazio; assinado pelo servidor de origem, reencaminhado por toda a rede",
         "stufen.k.1.uebertragen.22": "Que spots estão verdes neste momento — só sim/não, regra como localmente; contados só riders com sim e «Local e spot» na rede, como «lá agora» só com hora exata de início na rede; nós com o local ou a hora de início desligados: nenhuns; em toda a rede através dos números da rede assinados",
-    ]
-
-    private static let _pt_PT4: [String: String] = [
         "stufen.k.1.uebertragen.23": "Equipas com condições da equipa aceites: nome, brasão, cor, país. Versão 1 (só para eventos): só equipas públicas, como membros só quem participa num evento de toda a Federation a decorrer ou futuro; «Equipa na rede» (versão 2): além disso, descrição, modo de adesão e todos os membros com nome e função que deram o seu consentimento ao aderir — nunca sem sim nem com menos de 16 anos; em toda a rede",
         "stufen.k.1.uebertragen.24": "Aderir a equipas de outros servidores só é possível se o servidor delas estiver acessível através de ligações de nível 2: a adesão é declarada no próprio servidor de origem e viaja com o comprovativo dele, só através de ligações de nível 2, até ao servidor de origem da equipa (nome, país, foto de perfil, hora de adesão)",
         "stufen.k.1.uebertragen.3": "Números: número de runs, distância e tempo em foil, valores máximos e melhores valores (distância, duração, velocidade, planeio mais longo), pumps (contagem antiga e pg-1), sprints (100/200/300 m, 60 s), distância total, tipo de deteção",
@@ -4622,15 +4703,15 @@ enum LocFed {
         "stufen.k.2.uebertragen.4": "Percurso por run (sem a remada entre runs), simplificado (no máximo 400 pontos, 40 runs) — para o heatmap no parceiro",
         "stufen.k.2.uebertragen.5": "Fotos e links de vídeo da sessão (não bloqueados, não da sala de espera de contas novas); o equipamento está no nível 1 (desde 02.12.2026)",
         "stufen.k.2.uebertragen.6": "Por run (no máximo 400 pontos): velocidade e cadência de pump por ponto do percurso, posições dos pumps detetados, todas as janelas de sprint — o mapa no parceiro é colorido em função disso como localmente; frequência cardíaca por ponto só se o rider E o nó permitirem a frequência cardíaca na rede",
+    ]
+
+    private static let _pt_PT5: [String: String] = [
         "stufen.k.2.uebertragen.7": "Página do foiler ao vivo: o parceiro pede-a de novo ao servidor de origem em cada visita; nada disso é guardado",
         "stufen.k.2.uebertragen.8": "Spot ao vivo para amigos confirmados no parceiro (consentimento próprio por amigo)",
         "stufen.k.2.weiter.1": "O nível 2 pressupõe «Sim, participo nos rankings mundiais» e ativa-o também; quem revogar o sim perde também o nível 2. Voltar ao nível 1 é imediato, voltar a ativar só no mínimo uma hora após a última revogação; com menos de 16 anos, bloqueado",
         "stufen.k.2.weiter.2": "Em toda a rede: o servidor de origem assina cada cópia; os parceiros diretos só a reencaminham pelas suas próprias ligações de nível 2, e os servidores intermédios não podem alterar nada",
         "stufen.k.2.weiter.3": "Consentimento retirado ou sessão já não na troca básica → marca de eliminação assinada pelo mesmo caminho, os detalhes desaparecem em todo o lado (normalmente em minutos)",
         "stufen.k.2.weiter.4": "A frequência cardíaca é um campo da privacidade na rede (na janela de consentimento, predefinição desligado — só com visto expresso do rider): só produz efeito se o rider E o nó de origem a permitirem — nesse caso vai com os detalhes para todo o lado. Um nó com a frequência cardíaca desligada não guarda nenhuma e não reencaminha comprovativos com frequência cardíaca; os nós que só estão atrás dele não recebem então estes detalhes",
-    ]
-
-    private static let _pt_PT5: [String: String] = [
         "stufen.k.2.weiter.5": "Eventos de toda a Federation: com o nível 2, participação automática a partir do início do evento — não em eventos dos quais o rider cancelou ele próprio a participação; dados do evento selados para o anfitrião, segundo a privacidade na rede, nunca frequência cardíaca; se a plataforma tiver escolhido «sem GPS», também aí só o desenho em vez do percurso. Voltar ao nível 1 termina as participações automáticas em eventos a decorrer",
         "stufen.k.2.weiter.6": "Página do foiler ao vivo: com «nível 2 em toda a rede» e nível 2 efetivo para o parceiro, só as secções para todos; os amigos confirmados veem-na também sem nível 2, e então por inteiro (incluindo o peso). Spot ao vivo só com «nível 2 em toda a rede» e nível 2 efetivo. Ambos nunca sem o sim aos rankings, nunca com menos de 16 anos",
         "stufen.k.2.weiter.7": "A privacidade na rede vale também aqui: local desligado → página do foiler sem spot habitual nem nomes de spots, spot ao vivo sem spot; hora de início desligada → horas da página do foiler só à hora cheia, nenhum spot ao vivo",
@@ -4670,15 +4751,15 @@ enum LocFed {
         "stufen.k.5.gespeichert.2": "Cópia só de leitura: no standby corre uma segunda instância só de leitura, acessível só localmente (o foil-node passa /ersatz-lesen/… adiante); o original indica o seu endereço em /api/ersatz-lesen e na CSP. Nenhum load balancer, nenhum DNS",
         "stufen.k.5.nicht.1": "Nada do servidor de reserva para o original, exceto controlo (confirmações de receção, pedido de uma cópia base)",
         "stufen.k.5.nicht.2": "Nenhum espelho mútuo: o nível 5 corre só do original para o servidor de reserva, sem anúncio de gémeo a outros parceiros; os blocos de espelho da versão anterior são apagados no parceiro pelo remetente",
+    ]
+
+    private static let _pt_PT6: [String: String] = [
         "stufen.k.5.titel": "Hot Swap: servidor de reserva do mesmo operador",
         "stufen.k.5.uebertragen.1": "Do original para o servidor de reserva, continuamente: toda a base de dados como standby Postgres (pacotes WAL por HTTPS, cerca de 1 minuto de atraso) — todas as contas com dados de acesso e direitos de admin, sessões, equipas, eventos, aspeto, parceiros, os mesmos IDs",
         "stufen.k.5.uebertragen.2": "No início e após cada interrupção, uma cópia base (pg_basebackup) a pedido do servidor de reserva, retomável em blocos de 8 MB, com soma de verificação (SHA-256) verificada",
         "stufen.k.5.uebertragen.3": "Todos os ficheiros de data/ e media/ (dados em bruto, fotos, logótipos): alterações em cada ciclo de sincronização, eliminações a cada 6 h",
         "stufen.k.5.uebertragen.4": "Pacote de identidade do original (.env e chave de assinatura), selado para o servidor de reserva, obtido de novo a cada 6 horas",
         "stufen.k.5.uebertragen.5": "Carregamentos: os relógios e as apps desviam também para o parceiro com o visto «Nível 5» se o original não responder repetidamente e o parceiro sim — basta o visto, sem papel e sem escolha individual; nunca para riders com menos de 16 anos. O parceiro só guarda temporariamente e entrega ao servidor de origem",
-    ]
-
-    private static let _pt_PT6: [String: String] = [
         "stufen.k.5.weiter.1": "O papel do parceiro só vale a partir da sua resposta assinada. Se ambos constarem da lista de servidores assinada, o operador tem de ser lá o mesmo — caso contrário, o servidor recusa o visto (409) ou retira-o ele próprio na sincronização seguinte; se um não estiver listado, vale a declaração de ambos os admins",
         "stufen.k.5.weiter.10": "Papel retirado, incompatível, parceiro bloqueado ou retirado da lista de parceiros → arquivo no original desligado, spool e cópia base apagados; no servidor de reserva, a cópia só de leitura é parada, e a cópia da base de dados, os ficheiros e o pacote de identidade ficam guardados (deixam de ser atualizados)",
         "stufen.k.5.weiter.11": "Na primeira configuração, o original reinicia a sua base de dados uma vez, se o arquivo ainda não estiver ligado (alguns segundos sem base de dados)",
@@ -4718,15 +4799,15 @@ enum LocFed {
         "stufen.k.immer.uebertragen.5": "Eventos de toda a Federation do anfitrião, incluindo rankings, para todos os parceiros, também para parceiros de nível 1 (riders próprios só com consentimento, nunca com menos de 16 anos, com a sua privacidade na rede); os eventos locais do nó ficam no nó",
         "stufen.k.immer.uebertragen.6": "Eventos de equipa para o servidor de origem de membros de outros servidores, lá visíveis só para esses membros: linhas de membros locais só com consentimento, nunca com menos de 16 anos, com a sua privacidade na rede; totais sem nomes",
         "stufen.k.immer.uebertragen.7": "Comentários (escrever, editar, apagar, responder) em sessões de outras instâncias, gostos e reportes nas suas descrições de spots — só com consentimento próprio, nunca com menos de 16 anos, só em conteúdos de riders na rede; apagar os próprios comentários é sempre possível. Gostos em sessões de outras instâncias também sem consentimento — nesse caso anónimos, só como contador (pseudónimo por servidor, sem nome, sem imagem, sem ID de conta); com menos de 16 anos, de todo",
-        "stufen.k.immer.uebertragen.8": "Reportar sessões de outras instâncias — «Não parece pumpfoil», «Inadequado» e reportar comentários — é sempre possível (também sem consentimento de quem reporta, também quando os gostos e comentários com o parceiro estão desligados, também em sessões que só chegaram por Relay; não com bloqueio de reportes, nunca com menos de 16 anos): o reporte viaja sincronizado por toda a rede, quem reporta só como pseudónimo, e o servidor de origem aplica-o como um reporte local («não é pumpfoil»: fora da rede até o rider atribuir um desporto). Isto não se pode desligar, nem no nível 1",
-        "stufen.k.immer.uebertragen.9": "Amizades com riders de parceiros diretos: só se ambos tiverem dado consentimento, nunca com menos de 16 anos; após uma revogação, a amizade termina no parceiro (um novo sim não a restabelece). Os amigos veem a página de perfil, incluindo o peso, ao vivo a partir do servidor de origem, com a privacidade na rede do rider",
-        "stufen.k.immer.weiter.1": "Um nível só vale se AMBOS os lados concordarem: cada instância fica a saber (de forma assinada, a cada 10 min ou de imediato a partir de uma recusa) até que nível o parceiro aceita dela; vale o valor mais baixo, a partir do nível 3 só com acordo registado (AVV) ou com o mesmo operador. Os admins veem na lista de parceiros quando o parceiro aceita menos",
-        "stufen.k.immer.weiter.10": "Acordo de rede (versão nv-3, legível no Admin em DE e EN): finalidade, prazos de eliminação, segurança, comunicação de incidentes no prazo de 24 h, saída; a aceitação fica registada no manifesto com versão, hash do texto e hora, e uma nova versão tem de ser aceite de novo",
-        "stufen.k.immer.weiter.11": "Nós fora da UE/EEE: no manifesto é obrigatório o fundamento da transferência (decisão de adequação, cláusulas contratuais-tipo, regras vinculativas aplicáveis às empresas ou descrito) — sem ele, o nó não guarda nenhum manifesto. Os riders veem na vista da rede «Servidor em <país>, fora da UE»",
-        "stufen.k.immer.weiter.12": "Cada pedido entre servidores é assinado (Ed25519, hora ±5 min, ligado ao destinatário, os de escrita não repetíveis); as recusas (bloqueado, retirado da lista, lista de bloqueio, não é parceiro) voltam assinadas, e a partir daí o remetente só pergunta a cada 30 min",
     ]
 
     private static let _pt_PT7: [String: String] = [
+        "stufen.k.immer.uebertragen.8": "Reportar sessões de outras instâncias — «Não parece pumpfoil», «Inadequado» e reportar comentários — é sempre possível (também sem consentimento de quem reporta, também quando os gostos e comentários com o parceiro estão desligados, também em sessões que só chegaram por Relay; não com bloqueio de reportes, nunca com menos de 16 anos): o reporte viaja sincronizado por toda a rede, quem reporta só como pseudónimo, e o servidor de origem aplica-o como um reporte local («não é pumpfoil»: fora da rede até o rider atribuir um desporto). Isto não se pode desligar, nem no nível 1",
+        "stufen.k.immer.uebertragen.9": "Amizades com riders de parceiros diretos: só se ambos tiverem dado consentimento, nunca com menos de 16 anos; após uma revogação, a amizade termina no parceiro (um novo sim não a restabelece). Os amigos veem a página de perfil, incluindo o peso, ao vivo a partir do servidor de origem, com a privacidade na rede do rider",
+        "stufen.k.immer.weiter.1": "Um nível só vale se AMBOS os lados concordarem: cada instância fica a saber (de forma assinada, a cada 10 min ou de imediato a partir de uma recusa) até que nível o parceiro aceita dela; vale o valor mais baixo, a partir do nível 3 só com acordo registado (AVV) ou com o mesmo operador. Os admins veem na lista de parceiros quando o parceiro aceita menos",
+        "stufen.k.immer.weiter.10": "Acordo de rede (versão nv-4, legível no Admin em DE e EN): finalidade, prazos de eliminação, segurança, comunicação de incidentes no prazo de 24 h, saída; a aceitação fica registada no manifesto com versão, hash do texto e hora, e uma nova versão tem de ser aceite de novo",
+        "stufen.k.immer.weiter.11": "Nós fora da UE/EEE: no manifesto é obrigatório o fundamento da transferência (decisão de adequação, cláusulas contratuais-tipo, regras vinculativas aplicáveis às empresas ou descrito) — sem ele, o nó não guarda nenhum manifesto. Os riders veem na vista da rede «Servidor em <país>, fora da UE»",
+        "stufen.k.immer.weiter.12": "Cada pedido entre servidores é assinado (Ed25519, hora ±5 min, ligado ao destinatário, os de escrita não repetíveis); as recusas (bloqueado, retirado da lista, lista de bloqueio, não é parceiro) voltam assinadas, e a partir daí o remetente só pergunta a cada 30 min",
         "stufen.k.immer.weiter.13": "As novidades são anunciadas pelo remetente através de um aviso assinado; o levantamento é sempre feito pelo destinatário",
         "stufen.k.immer.weiter.14": "Admissão: um novo nó apresenta um pedido autoassinado (operador, contacto, aviso legal, proteção de dados, nível pretendido); só é aceite após acordo registado, e a resposta volta assinada. Ao registar na lista de servidores, a ferramenta verifica o manifesto do nó (assinatura, dados obrigatórios, acordo de rede atual aceite)",
         "stufen.k.immer.weiter.15": "Eventos de toda a Federation: os novos eventos globais da equipa oficial e as propostas aceites são, por predefinição, de toda a Federation. Participação por evento no próprio servidor de origem com todas as condições de participação, só com consentimento (nível 1; o clique em «Participar» pode concedê-lo ao mesmo tempo), nunca com menos de 16 anos; os convidados participam no seu servidor de origem",
@@ -4766,15 +4847,15 @@ enum LocFed {
         "stufen.k.relay.titel": "Reencaminhamento através de instâncias que não são parceiras",
         "stufen.k.relay.uebertragen.1": "Relay nível 1 «Números» (predefinição ligado): cada instância assina os seus próprios totais — riders (contas), sessões, pumps, a pumpar neste momento, só sobre riders próprios com consentimento (nunca com menos de 16 anos, sem convidados) e só como número; o banner próprio conta localmente todos os riders próprios — além disso, localizações dos seus spots (~100 m) e spots verdes neste momento (só sim/não, ~10 m), estes só a partir de sessões de riders com consentimento e privacidade na rede «Local». Resultado: em todo o lado as mesmas quotas da rede, em cada nó complementadas pelos riders próprios sem consentimento",
         "stufen.k.relay.uebertragen.2": "Relay nível 2 «Dados de nível 1 em toda a rede»: nome, imagem e números das sessões de riders com consentimento (nível 1), com o seu comprovativo; só é guardado se «em toda a rede» constar do comprovativo assinado do servidor de origem. Marcas de eliminação igualmente assinadas",
+    ]
+
+    private static let _pt_PT8: [String: String] = [
         "stufen.k.relay.uebertragen.3": "«Nível 2 em toda a rede» (o rider escolhe o nível 2): detalhes, assinados pelo servidor de origem, SÓ através de ligações com nível 2 efetivo — cada instância só os passa a esses parceiros e só os aceita desses. Frequência cardíaca só se o rider E o servidor de origem a permitirem em toda a Federation. Retirada como marca de eliminação assinada pelo mesmo caminho",
         "stufen.k.relay.uebertragen.4": "Igualmente em toda a rede através do Relay: participações em eventos de toda a Federation, equipas na rede, identificação de plataforma incluindo imagens da montra, spots e descrições de spots (só de contribuições com consentimento e privacidade na rede «Local»), hashes dos nomes de apresentação de riders com consentimento, heatmaps (só sessões com privacidade na rede «Local»)",
         "stufen.k.relay.uebertragen.5": "Só através de ligações de nível 2: adesões a equipas de outros nós e os dados de eventos de toda a Federation — estes selados para o anfitrião, os servidores intermédios não os conseguem ler",
         "stufen.k.relay.uebertragen.6": "Sinal de nível 2 de cada instância (assinado, só através de ligações de nível 2, válido 3 dias, renovado a cada 6 h, com novo estado a cada 10 min): mostra quem está acessível através do nível 2 (adesão a equipas) e leva o próprio estado de sincronização — assim, os anfitriões de eventos de toda a Federation veem também o estado de nós que só conhecem através do Relay",
         "stufen.k.relay.uebertragen.7": "Eventos de toda a Federation, incluindo rankings, através de até 6 servidores, nunca de volta ao anfitrião nem através de um servidor por onde já tenham passado; só eventos com pacote assinado, não os ocultados pelo admin",
         "stufen.k.relay.uebertragen.8": "Listas de inventário: cada servidor de origem assina a cada 6 h uma lista do seu inventário Relay (só identificadores e hora de assinatura); os nós vão buscá-las de hora a hora aos parceiros diretos e reencaminham-nas. O que não constar da lista é apagado pelo destinatário; listas com mais de 2 dias não valem, e sem lista válida há 7 dias, os dados Relay desse servidor de origem desaparecem",
-    ]
-
-    private static let _pt_PT8: [String: String] = [
         "stufen.k.relay.weiter.1": "Pode ser desligado por instância (Admin › Federation › Rede › Dados e privacidade ou fed.py): números, dados (incluindo heatmaps), eventos — desligado significa: só saem as entradas próprias, continua-se a aceitar; com o Relay de eventos desligado, os parceiros só recebem os nossos eventos e só linhas nossas e deles",
         "stufen.k.relay.weiter.2": "Só é guardado com comprovativo de origem válido; entradas de riders (rider, sessão, participação, adesão a equipa) só se «em toda a rede» constar do comprovativo assinado, marcas de eliminação só com comprovativo de origem exatamente desse tipo; um comprovativo antigo reintroduzido fica sem efeito e não é reencaminhado",
         "stufen.k.relay.weiter.3": "O log Relay compacta-se a si próprio: por entrada fica só a mais recente, as marcas de eliminação ficam",
@@ -4965,6 +5046,12 @@ enum LocFed {
         "perfTor.performanceAcrossTheNetwork": "ネットワーク全体のPerformance",
         "perfTor.thePerformanceBoardComparesYour": "Performance-Boardは、あなたの日別順位をPumpfoilネットワーク内のすべてのサーバーのライダーと比較します。自分も参加している場合にのみ表示され、その場合はほかの人の参加者全体の中にも（名前なしで）カウントされます。",
         "perfTor.whyOnlyWithConsentDaily": "なぜ同意が必要なのですか？日別順位とシーズンポイントは、ネットワーク全体で共通に計算されます。ここで同意していないライダーもカウントすると、このサーバーでは全員の順位とポイントがネットワークの他の部分と異なってしまい、ポイントの状況が他のサーバーと同じではなくなります。",
+        "ruht.artikel": "このパートではネットワークの仕組みを説明しています。現在は自分たちのサーバー間だけで動いており、他の運営者のプラットフォームは接続されていません。",
+        "ruht.dabei": "以前に同意済みです。同意のタブで引き続き変更または終了できます。",
+        "ruht.link": "詳しく：One board, every watch（英語）",
+        "ruht.linkFed": "詳しく: フェデレーション",
+        "ruht.text": "他の運営者のプラットフォームは接続されていません。そのため、この設定はランキングにもPerformance boardにも影響しません。pumpfoil.orgでは、同意の有無にかかわらず全員が自動的に参加します。理由はウォッチ提供各社のライセンス条件です。",
+        "ruht.titel": "ネットワークは休止中です",
         "schaufenster.next": "次へ",
         "schaufenster.noConnectedOperatorPresentsItself": "接続された運営者の紹介はまだありません。",
         "schaufenster.previous": "戻る",
@@ -4992,15 +5079,15 @@ enum LocFed {
         "stufen.k.1.uebertragen.15": "これらのランキングにおける自分のライダーの行は「はい」がある場合のみ、16歳未満は決して含まず、ネットワークでのプライバシーに従って（場所オフ → スポットなし、タイムゾーンなし。開始時刻オフ → 正時のみ）。最終結果には、参加時に同意した人が残ります",
         "stufen.k.1.uebertragen.16": "他の主催者のFederation全体のイベントへの参加：主催者、イベント、ライダーID、参加開始日時、条件のハッシュ — 署名付き、ネットワーク全体で",
         "stufen.k.1.uebertragen.17": "名前リスト：「はい」を選んだアカウント（非表示のものも含み、16歳未満は除く）の表示名のソルト付きハッシュ、作成日なし — ネットワーク全体で一意な名前のためだけ。ネットワーク全体で、第三者経由でも",
+    ]
+
+    private static let _ja4: [String: String] = [
         "stufen.k.1.uebertragen.18": "どのアカウントが存在するか（IDのみ。「はい」のあるアカウントのみ、16歳未満は決して含まず、直接のパートナーにのみ）— アカウントが削除されるか「はい」が取り消されると、各パートナーは関連するものをすべて削除します：ゲストアカウント、メッセージ、コメント、いいね、画像、スポット説明、ミラー、バックアップ。確定したイベント結果には名前と値が残り、画像とセッションリンクはなくなります。ライダーがネットワーク全体で参加していた場合はネットワーク全体で",
         "stufen.k.1.uebertragen.19": "スポット：名前、水域、中心点、セッション数 — カウントするのは「はい」のある（16歳以上の）ライダーで、ライダーとノードの両方でネットワークの「場所とスポット」がオンのもの、ノードがネットワークに出すスポーツのもの、隠された場所を除くセッションのみ。場所をオフにしたノード：スポットなし。ネットワーク全体で",
         "stufen.k.1.uebertragen.2": "セッションごと：開始（秒単位。ネットワークで「正確な開始時刻」がオフの場合は正時のみ、「時刻を隠す」の場合は現地時間12:00）、スポーツ、場所とスポットID（場所を隠している場合、またはネットワークで「場所とスポット」がオフの場合はなし）、キャプション（常に）、リンク（ヘッドレスノードではなし）",
         "stufen.k.1.uebertragen.20": "スポット説明（テキスト、作成者の名前と画像、位置を含むスポット、いいね数、更新時刻。写真なし）、「はい」があり、ネットワークの「場所とスポット」がオン（ライダーとノード）の作成者のもののみ — 非表示または削除 → どこからも消えます。ネットワーク全体で、第三者経由でも",
         "stufen.k.1.uebertragen.21": "ヒートマップ：地図セルごとのセッション数のみ（セッションなし、トラックなし、ライダーなし）、毎日 — 「はい」のある（16歳以上の）ライダーで、ネットワークの「場所とスポット」がオンのセッションのみ、ノードのスポーツフィルター適用。場所をオフにしたノードは空のヒートマップを送ります。ホームが署名し、ネットワーク全体に転送されます",
         "stufen.k.1.uebertragen.22": "今グリーンのスポット — はい／いいえのみ、ルールはローカルと同じ。カウントするのは「はい」があり、ネットワークの「場所とスポット」がオンのライダーのみ、「今そこにいる」はネットワークで正確な開始時刻がある場合のみ。場所または開始時刻をオフにしたノード：なし。署名付きネットワーク数値を通じてネットワーク全体で",
-    ]
-
-    private static let _ja4: [String: String] = [
         "stufen.k.1.uebertragen.23": "チーム条件に同意したチーム：名前、エンブレム、色、国。バージョン1（イベント用のみ）：公開チームのみ、メンバーとしては進行中または今後のFederation全体のイベントに参加している人のみ。「ネットワーク上のチーム」（バージョン2）：加えて説明、参加方式、参加時に同意したすべてのメンバーの名前と役割 — 「はい」なしや16歳未満は決して含みません。ネットワーク全体で",
         "stufen.k.1.uebertragen.24": "他サーバーのチームへの参加は、そのサーバーにレベル2接続で到達できる場合のみ可能です：参加は自分のホームで表明され、その証明とともにレベル2接続経由でのみチームのホームへ伝わります（名前、国、プロフィール画像、参加時刻）",
         "stufen.k.1.uebertragen.3": "主要な数値：ラン数、フォイル上の距離と時間、最高値とベスト値（距離、時間、速度、最長グライド）、ポンプ（旧カウントとpg-1）、スプリント（100/200/300 m、60秒）、総距離、検出方式",
@@ -5040,15 +5127,15 @@ enum LocFed {
         "stufen.k.2.uebertragen.4": "ランごとのトラック（間のパドリングを除く）、間引き済み（最大400ポイント、40ラン）— パートナー側のヒートマップ用",
         "stufen.k.2.uebertragen.5": "セッションの写真と動画リンク（ブロックされていないもの、新規アカウントの待機エリアからではないもの）。装備はレベル1に含まれます（2026年12月2日以降）",
         "stufen.k.2.uebertragen.6": "ランごと（最大400ポイント）：トラックの各ポイントの速度とポンプテンポ、検出されたポンプの位置、すべてのスプリント区間 — パートナー側の地図はそれに基づいてローカルと同様に色付けします。各ポイントの心拍数は、ライダーとノードの両方がネットワークでの心拍数を許可している場合のみ",
+    ]
+
+    private static let _ja5: [String: String] = [
         "stufen.k.2.uebertragen.7": "フォイラーページのライブ表示：パートナーは表示のたびにホームへ改めて問い合わせます。その内容は何も保存されません",
         "stufen.k.2.uebertragen.8": "パートナー上の確認済みフレンドへのライブスポット（フレンドごとの自分の同意）",
         "stufen.k.2.weiter.1": "レベル2には「はい、世界ランキングに参加します」が前提で、それも同時にオンになります。「はい」を撤回するとレベル2も失われます。レベル1へは即座に戻せ、再度オンにできるのは最後の撤回から早くても1時間後。16歳未満は不可",
         "stufen.k.2.weiter.2": "ネットワーク全体：ホームが各コピーに署名します。直接のパートナーは自分のレベル2接続経由でのみ転送し、中継するサーバーは何も変更できません",
         "stufen.k.2.weiter.3": "同意の取り消し、またはセッションが基本交換の対象外になる → 同じ経路で署名付き削除マーカーが送られ、詳細はどこからも消えます（通常は数分以内）",
         "stufen.k.2.weiter.4": "心拍数はネットワークでのプライバシーの項目です（同意ダイアログで、デフォルトはオフ — ライダーが明示的にチェックした場合のみ）：ライダーとホームノードの両方が許可した場合のみ有効 — その場合は詳細とともにどこへでも送られます。心拍数をオフにしたノードは何も保存せず、心拍数を含む証明を転送しません。その場合、そのノードの先にしかないノードはこれらの詳細を受け取りません",
-    ]
-
-    private static let _ja5: [String: String] = [
         "stufen.k.2.weiter.5": "Federation全体のイベント：レベル2ではイベント開始から自動的に参加 — ライダーが自分で登録解除したイベントを除きます。イベントデータは封印されて主催者へ、ネットワークでのプライバシーに従い、心拍数は決して含みません。プラットフォームが「GPSなし」を選んだ場合、そこでもトラックの代わりに図のみ。レベル1に戻すと進行中のイベントの自動参加は終了します",
         "stufen.k.2.weiter.6": "フォイラーページのライブ表示：「レベル2をネットワーク全体で」とパートナーへの有効なレベル2がある場合は、全員向けのセクションのみ。確認済みフレンドはレベル2がなくても見られ、その場合は全体（体重を含む）。ライブスポットは「レベル2をネットワーク全体で」と有効なレベル2がある場合のみ。どちらもランキングへの「はい」なしでは決して不可、16歳未満は決して不可",
         "stufen.k.2.weiter.7": "ネットワークでのプライバシーはここでも適用されます：場所オフ → フォイラーページにホームスポットとスポット名なし、ライブスポットにスポットなし。開始時刻オフ → フォイラーページの時刻は正時のみ、ライブスポットなし",
@@ -5088,15 +5175,15 @@ enum LocFed {
         "stufen.k.5.gespeichert.2": "読み取り専用コピー：スタンバイ上で2つ目のインスタンスが読み取り専用で動作し、ローカルからのみアクセス可能です（foil-nodeが /ersatz-lesen/… を中継）。オリジナルはそのアドレスを /api/ersatz-lesen とCSPで示します。ロードバランサーなし、DNSなし",
         "stufen.k.5.nicht.1": "予備からオリジナルへは、制御（受領確認、ベースコピーの要求）以外何も送りません",
         "stufen.k.5.nicht.2": "相互ミラーはありません：レベル5はオリジナルから予備への一方向のみで、他のパートナーへのツイン告知もありません。以前のバージョンのミラーブロックは、送信元がパートナー側で削除します",
+    ]
+
+    private static let _ja6: [String: String] = [
         "stufen.k.5.titel": "Hot Swap：同じ運営者の予備サーバー",
         "stufen.k.5.uebertragen.1": "オリジナルから予備へ、継続的に：データベース全体をPostgresスタンバイとして（HTTPS経由のWALパケット、約1分の遅延）— ログイン情報と管理者権限を含むすべてのアカウント、セッション、チーム、イベント、外観、パートナー、同じID",
         "stufen.k.5.uebertragen.2": "開始時と中断のたびに、予備の要求に応じてベースコピー（pg_basebackup）を作成。8 MB単位で再開可能、チェックサム（SHA-256）で検証",
         "stufen.k.5.uebertragen.3": "data/ と media/ のすべてのファイル（生データ、写真、ロゴ）：変更は同期のサイクルごと、削除は6時間ごと",
         "stufen.k.5.uebertragen.4": "オリジナルのIDパッケージ（.envと署名鍵）、封印して予備へ、6時間ごとに再取得",
         "stufen.k.5.uebertragen.5": "アップロード：オリジナルが繰り返し応答せず、パートナーが応答する場合、ウォッチとアプリはチェック「レベル5」のあるパートナーにも代替アップロードします — チェックだけで、役割や個別の選択がなくても。16歳未満のライダーには決して行いません。パートナーは一時保管してホームに引き渡すだけです",
-    ]
-
-    private static let _ja6: [String: String] = [
         "stufen.k.5.weiter.1": "パートナーの役割は、その署名付き応答からのみ有効です。両方が署名付きサーバーリストに掲載されている場合、そこでの運営者が同じでなければなりません — そうでなければサーバーはチェックを拒否する（409）か、次の同期で自ら外します。一方が掲載されていない場合は、双方の管理者の申告が有効です",
         "stufen.k.5.weiter.10": "役割の喪失、不一致、パートナーのブロックまたはパートナーリストからの除外 → オリジナル側ではアーカイブがオフになり、スプールとベースコピーが削除されます。予備側では読み取り専用コピーが停止され、データベースのコピー、ファイル、IDパッケージはそのまま残ります（更新はされません）",
         "stufen.k.5.weiter.11": "初回設定時、アーカイブがまだオンでなければ、オリジナルはデータベースを一度再起動します（数秒間データベースなし）",
@@ -5136,15 +5223,15 @@ enum LocFed {
         "stufen.k.immer.uebertragen.5": "主催者のFederation全体のイベントとそのランキングをすべてのパートナーへ、レベル1のパートナーにも（自分のライダーは同意がある場合のみ、16歳未満は決して含まず、ネットワークでのプライバシーに従って）。ノードローカルのイベントはそのノードにとどまります",
         "stufen.k.immer.uebertragen.6": "チームイベントを他サーバーのメンバーのホームへ。そこではそのメンバーにのみ表示されます：ローカルメンバーの行は同意がある場合のみ、16歳未満は決して含まず、ネットワークでのプライバシーに従って。合計は名前なし",
         "stufen.k.immer.uebertragen.7": "他のインスタンスのセッションへのコメント（書く、編集、削除、返信）、そのスポット説明へのいいねと報告 — 自分の同意がある場合のみ、16歳未満は決して不可、ネットワークに参加しているライダーのコンテンツに対してのみ。自分のコメントの削除はいつでも可能です。他のインスタンスのセッションへのいいねは同意がなくても可能 — その場合は匿名で、カウントとしてのみ（サーバーごとの仮名、名前なし、画像なし、アカウントIDなし）。16歳未満はまったく不可",
-        "stufen.k.immer.uebertragen.8": "他のインスタンスのセッションへの報告 —「Pumpfoilに見えない」「不適切」およびコメントの報告 — はいつでも可能です（報告者の同意がなくても、パートナーとのいいね＆コメントがオフでも、Relay経由でのみ届いたセッションでも。報告禁止中は不可、16歳未満は決して不可）：報告は同期されてネットワーク全体に伝わり、報告者は仮名のみ、ホームはローカルの報告と同様に適用します（「Pumpfoilではない」：ライダーが分類するまでネットワークから外れます）。これを止めることはできず、レベル1でも同様です",
-        "stufen.k.immer.uebertragen.9": "直接のパートナーのライダーとのフレンド関係：双方が同意している場合のみ、16歳未満は決して不可。撤回するとパートナー側で関係は終了します（新たに「はい」としても復元されません）。フレンドはホームからライブで体重を含むプロフィールページを、そのライダーのネットワークでのプライバシーに従って見ることができます",
-        "stufen.k.immer.weiter.1": "レベルは双方が同意した場合のみ有効です：各インスタンスは、パートナーが自分からどのレベルまで受け入れるかを知ります（署名付き、10分ごと、または拒否があれば即時）。有効なのは小さい方の値で、レベル3以上は記録された契約（AVV）または自分の運営者の場合のみ。パートナーの受け入れが少ない場合、管理者にはパートナーリストに表示されます",
-        "stufen.k.immer.weiter.10": "ネットワーク協定（バージョンnv-3、ドイツ語と英語で管理画面から閲覧可能）：目的、削除期限、セキュリティ、24時間以内の障害報告、脱退。受け入れはマニフェストにバージョン、テキストのハッシュ、時刻とともに記録され、新しいバージョンは改めて受け入れる必要があります",
-        "stufen.k.immer.weiter.11": "EU/EEA域外のノード：マニフェストでは移転の根拠（十分性認定、標準契約条項、拘束的企業準則、または記述）が必須です — それがなければノードはマニフェストを保存しません。ライダーにはネットワーク表示で「<国>のサーバー、EU域外」と表示されます",
-        "stufen.k.immer.weiter.12": "サーバー間のすべての要求は署名されています（Ed25519、時刻±5分、受信者に結び付け、書き込み要求は再実行不可）。拒否（ブロック、リストから除外、ブロックリスト、パートナーではない）は署名付きで返され、その後送信元は30分ごとにしか問い合わせません",
     ]
 
     private static let _ja7: [String: String] = [
+        "stufen.k.immer.uebertragen.8": "他のインスタンスのセッションへの報告 —「Pumpfoilに見えない」「不適切」およびコメントの報告 — はいつでも可能です（報告者の同意がなくても、パートナーとのいいね＆コメントがオフでも、Relay経由でのみ届いたセッションでも。報告禁止中は不可、16歳未満は決して不可）：報告は同期されてネットワーク全体に伝わり、報告者は仮名のみ、ホームはローカルの報告と同様に適用します（「Pumpfoilではない」：ライダーが分類するまでネットワークから外れます）。これを止めることはできず、レベル1でも同様です",
+        "stufen.k.immer.uebertragen.9": "直接のパートナーのライダーとのフレンド関係：双方が同意している場合のみ、16歳未満は決して不可。撤回するとパートナー側で関係は終了します（新たに「はい」としても復元されません）。フレンドはホームからライブで体重を含むプロフィールページを、そのライダーのネットワークでのプライバシーに従って見ることができます",
+        "stufen.k.immer.weiter.1": "レベルは双方が同意した場合のみ有効です：各インスタンスは、パートナーが自分からどのレベルまで受け入れるかを知ります（署名付き、10分ごと、または拒否があれば即時）。有効なのは小さい方の値で、レベル3以上は記録された契約（AVV）または自分の運営者の場合のみ。パートナーの受け入れが少ない場合、管理者にはパートナーリストに表示されます",
+        "stufen.k.immer.weiter.10": "ネットワーク協定（バージョンnv-4、ドイツ語と英語で管理画面から閲覧可能）：目的、削除期限、セキュリティ、24時間以内の障害報告、脱退。受け入れはマニフェストにバージョン、テキストのハッシュ、時刻とともに記録され、新しいバージョンは改めて受け入れる必要があります",
+        "stufen.k.immer.weiter.11": "EU/EEA域外のノード：マニフェストでは移転の根拠（十分性認定、標準契約条項、拘束的企業準則、または記述）が必須です — それがなければノードはマニフェストを保存しません。ライダーにはネットワーク表示で「<国>のサーバー、EU域外」と表示されます",
+        "stufen.k.immer.weiter.12": "サーバー間のすべての要求は署名されています（Ed25519、時刻±5分、受信者に結び付け、書き込み要求は再実行不可）。拒否（ブロック、リストから除外、ブロックリスト、パートナーではない）は署名付きで返され、その後送信元は30分ごとにしか問い合わせません",
         "stufen.k.immer.weiter.13": "新しいものは送信元が署名付きの通知で知らせます。取得は常に受信側が行います",
         "stufen.k.immer.weiter.14": "加入：新しいノードは自己署名の申請（運営者、連絡先、運営者情報、データ保護、希望レベル）を提出します。契約が記録されて初めて受け入れられ、回答は署名付きで返されます。サーバーリストへの登録時に、ツールがノードのマニフェストを検査します（署名、必須項目、最新のネットワーク協定の受け入れ）",
         "stufen.k.immer.weiter.15": "Federation全体のイベント：公式チームの新しいグローバルイベントと受け入れられた提案は、デフォルトでFederation全体です。参加はイベントごとに自分のホームで、すべての参加条件付き、同意（レベル1。「参加する」のクリックで同時に与えることもできます）がある場合のみ、16歳未満は決して不可。ゲストは自分のホームで参加します",
@@ -5184,15 +5271,15 @@ enum LocFed {
         "stufen.k.relay.titel": "パートナーではないインスタンス経由の転送",
         "stufen.k.relay.uebertragen.1": "Relayレベル1「数値」（デフォルトはオン）：各インスタンスは自分の合計に署名します — ライダー（アカウント）、セッション、ポンプ、今ポンプ中の人数。同意した自分のライダーについてのみ（16歳未満は決して含まず、ゲストも含みません）、数値としてのみ。自分のバナーはローカルで自分のライダー全員をカウントします — 加えて自分のスポットの位置（約100 m）と今グリーンのスポット（はい／いいえのみ、約10 m）。これらは同意があり、ネットワークでのプライバシーが「場所」のライダーのセッションからのみ。結果：どこでも同じネットワーク分の数値に、ノードごとに同意していない自分のライダーが加わります",
         "stufen.k.relay.uebertragen.2": "Relayレベル2「レベル1データをネットワーク全体で」：同意（レベル1）したライダーの名前、画像、セッションの主要な数値を、その証明とともに。ホームの署名付き証明に「ネットワーク全体」とある場合のみ保存されます。削除マーカーも同様に署名付き",
+    ]
+
+    private static let _ja8: [String: String] = [
         "stufen.k.relay.uebertragen.3": "「レベル2をネットワーク全体で」（ライダーがレベル2を選択）：ホームが署名した詳細を、有効なレベル2のある接続経由のみで — 各インスタンスはそうしたパートナーにのみ転送し、そうしたパートナーからのみ受け付けます。心拍数は、ライダーとホームの両方がFederation全体で許可している場合のみ。取り消しは同じ経路で署名付き削除マーカーとして",
         "stufen.k.relay.uebertragen.4": "同様にRelay経由でネットワーク全体へ：Federation全体のイベントへの参加、ネットワーク上のチーム、ショーケース画像を含むプラットフォーム識別情報、スポットとスポット説明（同意があり、ネットワークでのプライバシーが「場所」の投稿のみ）、同意したライダーの表示名のハッシュ、ヒートマップ（ネットワークでのプライバシーが「場所」のセッションのみ）",
         "stufen.k.relay.uebertragen.5": "レベル2接続経由のみ：他ノードのチームへの参加と、Federation全体のイベントのイベントデータ — 後者は封印されて主催者へ送られ、中継するサーバーは読むことができません",
         "stufen.k.relay.uebertragen.6": "各インスタンスのレベル2シグナル（署名付き、レベル2接続経由のみ、3日間有効、6時間ごとに更新、状態が変わると10分ごと）：誰がレベル2経由で到達可能か（チーム参加）を示し、自分の同期状態を伝えます — これにより、Federation全体のイベントの主催者は、Relay経由でしか知らないノードの状態も確認できます",
         "stufen.k.relay.uebertragen.7": "Federation全体のイベントとそのランキングを最大6台のサーバー経由で。主催者へ戻ることも、すでに経由したサーバーを通ることも決してありません。署名付きパッケージのあるイベントのみ、管理者が非表示にしたものは除きます",
         "stufen.k.relay.uebertragen.8": "保有リスト：各ホームは6時間ごとに自分のRelay保有分のリスト（IDと署名時刻のみ）に署名します。ノードは直接のパートナーから1時間ごとに取得し、転送します。リストに載っていないものは受信側が削除します。2日より古いリストは無効で、7日間有効なリストがなければそのホームのRelayデータは消えます",
-    ]
-
-    private static let _ja8: [String: String] = [
         "stufen.k.relay.weiter.1": "インスタンスごとにオフにできます（管理 › Federation › ネットワーク › データとデータ保護 または fed.py）：数値、データ（ヒートマップを含む）、イベント — オフとは、自分のエントリのみが外に出て、受け入れは引き続き行うという意味です。イベントのRelayがオフの場合、パートナーはこちらのイベントと、こちらと自分自身の行のみを受け取ります",
         "stufen.k.relay.weiter.2": "保存はホームの有効な証明がある場合のみ。ライダーのエントリ（ライダー、セッション、参加、チーム参加）は署名付き証明に「ネットワーク全体」とある場合のみ、削除マーカーはまさにその種類のホームの証明がある場合のみ。再投入された古い証明は効果がなく、転送もされません",
         "stufen.k.relay.weiter.3": "Relayログは自動的に圧縮されます：エントリごとに最新のもののみが残り、削除マーカーは残ります",
@@ -5383,6 +5470,12 @@ enum LocFed {
         "perfTor.performanceAcrossTheNetwork": "全网 Performance",
         "perfTor.thePerformanceBoardComparesYour": "Performance-Board 将你的每日名次与 Pumpfoil 网络中所有服务器的骑手进行比较。只有你自己参加时才可见——届时你也会计入其他人的参与者整体中（不显示名字）。",
         "perfTor.whyOnlyWithConsentDaily": "为什么必须同意？每日名次和赛季积分是全网统一计算的。如果这里也计入未同意的骑手，那么本服务器上所有人的名次和积分都会与网络其他部分不同——积分情况就不再与其他服务器一致。",
+        "ruht.artikel": "本篇介绍网络的工作方式。目前它只在我们自己的服务器之间运行,没有连接其他运营者的平台。",
+        "ruht.dabei": "你之前已表示同意。你仍可在“同意”标签页中更改或终止。",
+        "ruht.link": "了解更多：One board, every watch（英文）",
+        "ruht.linkFed": "了解更多:联邦",
+        "ruht.text": "目前没有连接其他运营者的平台。因此这些设置对排行榜和 Performance board 没有影响：在 pumpfoil.org 上，无论是否同意，所有人都自动参加。原因是手表厂商的许可条款。",
+        "ruht.titel": "网络目前暂停",
         "schaufenster.next": "下一个",
         "schaufenster.noConnectedOperatorPresentsItself": "还没有相连的运营方在这里介绍自己。",
         "schaufenster.previous": "上一个",
@@ -5410,15 +5503,15 @@ enum LocFed {
         "stufen.k.1.uebertragen.15": "这些排行榜中本服务器骑手的行仅在回答“是”时、绝不面向 16 岁以下，并遵循其网络隐私设置（关闭位置 → 无地点、无时区；关闭开始时间 → 只到整点）；最终结果中保留参加时已同意的人",
         "stufen.k.1.uebertragen.16": "参加其他主办方的全 Federation 范围活动：主办方、活动、骑手标识、开始时间、条件哈希——已签名，在整个网络中",
         "stufen.k.1.uebertragen.17": "名称列表：回答“是”的账户（也包括隐藏的，不含 16 岁以下）显示名称的加盐哈希，不含创建日期——仅用于全网唯一的名称；在整个网络中，也经由第三方",
+    ]
+
+    private static let _zh4: [String: String] = [
         "stufen.k.1.uebertragen.18": "有哪些账户（仅标识；仅回答“是”的账户，绝不包括 16 岁以下；仅发送给直接合作方）——如果账户被删除或“是”被撤回，每个合作方都会删除与之相关的一切：访客账户、消息、评论、点赞、图片、地点描述、镜像、备份；在最终活动结果中保留姓名和数值，图片和记录链接被移除。如果骑手是全网参与的，则在全网范围内执行",
         "stufen.k.1.uebertragen.19": "地点：名称、水域、中心点、记录数——只计入回答“是”（16 岁起）且骑手和节点在网络中都开启了“位置和地点”的骑手的记录，限于节点向网络提供的运动，不含隐藏的位置；关闭位置的节点：没有地点；在整个网络中",
         "stufen.k.1.uebertragen.2": "每条记录：开始时间（精确到秒；如果网络中“精确开始时间”关闭则只到整点；“隐藏时间”时为当地时间 12:00）、运动、位置和地点标识（隐藏位置或网络中“位置和地点”关闭时不包含）、图片说明（始终）、链接（无界面节点不提供）",
         "stufen.k.1.uebertragen.20": "地点描述（文字、作者的姓名和头像、地点及其位置、点赞数、修改时间；不含照片），仅来自回答“是”且在网络中开启了“位置和地点”（骑手和节点）的作者——被隐藏或删除 → 所有地方都消失；在整个网络中，也经由第三方",
         "stufen.k.1.uebertragen.21": "热力图：仅每个地图格子的记录数（没有记录、没有轨迹、没有骑手），每天——仅限回答“是”（16 岁起）且网络中“位置和地点”开启的骑手的记录，并按节点的运动筛选；关闭位置的节点发送空的热力图；由主服务器签名，在整个网络中转发",
         "stufen.k.1.uebertragen.22": "哪些地点当前是绿色的——仅是/否，规则与本地相同；只计入回答“是”且网络中“位置和地点”开启的骑手，计为“当前在那里”还需网络中有精确开始时间；关闭位置或开始时间的节点：没有；通过已签名的网络数字在整个网络中传播",
-    ]
-
-    private static let _zh4: [String: String] = [
         "stufen.k.1.uebertragen.23": "已接受团队条件的团队：名称、队徽、颜色、国家。第 1 版（仅用于活动）：仅公开团队，成员只包括参加进行中或即将开始的全 Federation 范围活动的人；“网络中的团队”（第 2 版）：另加简介、加入方式，以及所有在加入时同意的成员的姓名和角色——绝不包括没有“是”或 16 岁以下的；在整个网络中",
         "stufen.k.1.uebertragen.24": "只有当其他服务器可通过级别 2 连接到达时，才能加入其团队：加入在自己的主服务器上声明，并带着它的凭证仅通过级别 2 连接传到团队的主服务器（姓名、国家、头像、加入时间）",
         "stufen.k.1.uebertragen.3": "关键数据：航段数、在水翼上的距离和时间、最高值和最佳值（距离、时长、速度、最长滑行）、泵动（旧计数和 pg-1）、冲刺（100/200/300 米、60 秒）、总距离、识别方式",
@@ -5458,15 +5551,15 @@ enum LocFed {
         "stufen.k.2.uebertragen.4": "每个航段的轨迹（不含中间的划水部分），经过抽稀（最多 400 个点、40 个航段）——用于合作方处的热力图",
         "stufen.k.2.uebertragen.5": "记录的照片和视频链接（未被屏蔽，不来自新账户的等候区）；装备属于级别 1（自 2026年12月2日起）",
         "stufen.k.2.uebertragen.6": "每个航段（最多 400 个点）：每个轨迹点的速度和泵动节奏、识别出的泵动位置、所有冲刺区间——合作方处的地图据此像本地一样着色；每个点的心率仅在骑手和节点都允许在网络中显示心率时",
+    ]
+
+    private static let _zh5: [String: String] = [
         "stufen.k.2.uebertragen.7": "Foiler 页面实时显示：合作方每次访问时都重新向主服务器查询；其中任何内容都不会被保存",
         "stufen.k.2.uebertragen.8": "向合作方上已确认的好友发送实时地点（对每位好友单独同意）",
         "stufen.k.2.weiter.1": "级别 2 以“是的，我参加全球排行榜”为前提，并会同时开启它；撤回“是”的人也会失去级别 2。退回级别 1 立即生效，重新开启最早在上次撤回一小时后；16 岁以下不可用",
         "stufen.k.2.weiter.2": "全网：主服务器对每份副本签名；直接合作方只通过它们自己的级别 2 连接转发，转发者不能更改任何内容",
         "stufen.k.2.weiter.3": "撤回同意或记录不再属于基础交换 → 通过同一路径发送已签名的删除标记，详情在所有地方消失（通常在几分钟内）",
         "stufen.k.2.weiter.4": "心率是网络隐私的一个字段（在同意对话框中，默认关闭——只有骑手明确勾选才开启）：只有骑手和主服务器节点都允许时才生效——之后它随详情发送到所有地方。关闭心率的节点不保存心率，也不转发含心率的凭证；只位于它后面的节点因此收不到这些详情",
-    ]
-
-    private static let _zh5: [String: String] = [
         "stufen.k.2.weiter.5": "全 Federation 范围活动：有级别 2 时，从活动开始起自动参加——骑手自己已退出的活动除外；活动数据以加密方式发送给主办方，遵循网络隐私设置，绝不含心率；如果平台选择了“无 GPS”，那里也只发送绘图而不是轨迹。退回级别 1 会结束进行中活动的自动参加",
         "stufen.k.2.weiter.6": "Foiler 页面实时显示：有“全网级别 2”且与合作方的有效级别为 2 时，只显示面向所有人的部分；已确认的好友即使没有级别 2 也能看到，而且是完整页面（包括体重）。实时地点仅在有“全网级别 2”和有效级别 2 时。两者都绝不在没有排行榜“是”的情况下，绝不面向 16 岁以下",
         "stufen.k.2.weiter.7": "网络隐私在这里同样适用：关闭位置 → Foiler 页面不含主地点和地点名称，实时地点不含地点；关闭开始时间 → Foiler 页面的时间只到整点，没有实时地点",
@@ -5506,15 +5599,15 @@ enum LocFed {
         "stufen.k.5.gespeichert.2": "只读副本：备库上运行第二个实例，只读、仅本地可访问（foil-node 转发 /ersatz-lesen/…）；原服务器在 /api/ersatz-lesen 和 CSP 中提供其地址。没有负载均衡器，没有 DNS",
         "stufen.k.5.nicht.1": "除控制信息（确认回执、请求基础副本）外，不从备用服务器向原服务器发送任何内容",
         "stufen.k.5.nicht.2": "没有相互镜像：级别 5 只从原服务器到备用服务器运行，不向其他合作方发布孪生服务器通告；以前版本的镜像块由发送方在合作方处删除",
+    ]
+
+    private static let _zh6: [String: String] = [
         "stufen.k.5.titel": "Hot Swap：同一运营方的备用服务器",
         "stufen.k.5.uebertragen.1": "从原服务器持续发送到备用服务器：整个数据库作为 Postgres 备库（WAL 包通过 HTTPS，延迟约 1 分钟）——所有账户连同登录凭据和管理员权限、记录、团队、活动、外观、合作方，ID 相同",
         "stufen.k.5.uebertragen.2": "开始时以及每次中断后，应备用服务器的请求生成一份基础副本（pg_basebackup），以 8 MB 分块可续传，校验和（SHA-256）经过检查",
         "stufen.k.5.uebertragen.3": "data/ 和 media/ 中的所有文件（原始数据、照片、标志）：更改在每个同步节拍中传输，删除每 6 小时一次",
         "stufen.k.5.uebertragen.4": "原服务器的身份包（.env 和签名密钥），以加密方式发送给备用服务器，每 6 小时重新获取一次",
         "stufen.k.5.uebertragen.5": "上传：如果原服务器多次没有响应而合作方有响应，手表和应用也会转而上传到勾选了“级别 5”的合作方——只要勾选即可，不需要角色，也不需要单独选择；绝不用于 16 岁以下的骑手。合作方只暂存并交付给主服务器",
-    ]
-
-    private static let _zh6: [String: String] = [
         "stufen.k.5.weiter.1": "合作方的角色仅以其签名的回复为准。如果两者都在已签名的服务器列表中，那里的运营方必须相同——否则服务器会拒绝勾选（409），或在下次同步时自行取消；如果其中一方未列出，则以双方管理员的声明为准",
         "stufen.k.5.weiter.10": "角色取消、不匹配、合作方被屏蔽或从合作方列表中移除 → 原服务器上关闭归档，删除暂存和基础副本；备用服务器上停止只读副本，数据库副本、文件和身份包保留不动（不再更新）",
         "stufen.k.5.weiter.11": "首次设置时，如果归档尚未开启，原服务器会重启一次其数据库（几秒钟没有数据库）",
@@ -5554,15 +5647,15 @@ enum LocFed {
         "stufen.k.immer.uebertragen.5": "主办方的全 Federation 范围活动连同排行榜发送给所有合作方，也包括级别 1 合作方（自己的骑手仅在同意后、绝不面向 16 岁以下，并遵循其网络隐私设置）；节点本地活动留在节点上",
         "stufen.k.immer.uebertragen.6": "团队活动发送给其他服务器成员的主服务器，在那里仅对这些成员可见：本地成员的行仅在同意后、绝不面向 16 岁以下，并遵循其网络隐私设置；汇总不含姓名",
         "stufen.k.immer.uebertragen.7": "对其他实例记录的评论（撰写、编辑、删除、回复），对其地点描述的点赞和举报——仅在本人同意后、绝不面向 16 岁以下，仅针对网络中骑手的内容；删除自己的评论始终可行。对其他实例记录的点赞即使未同意也可以——此时为匿名，仅作为计数（每个服务器一个化名，无姓名、无图片、无账户 ID）；16 岁以下完全不行",
-        "stufen.k.immer.uebertragen.8": "对其他实例的记录进行举报——“看起来不像 Pumpfoil”“不恰当”以及举报评论——始终可行（即使举报人未同意，即使与该合作方的点赞和评论已关闭，即使记录只是经 Relay 传来；被禁止举报者除外，绝不面向 16 岁以下）：举报以同步方式传遍整个网络，举报人仅以化名出现，主服务器像处理本地举报一样处理它（“不是 Pumpfoil”：从网络中移除，直到骑手重新归类）。无法关闭此功能，级别 1 也不行",
-        "stufen.k.immer.uebertragen.9": "与直接合作方骑手的好友关系：仅当双方都已同意，绝不面向 16 岁以下；撤回后，好友关系在合作方处结束（新的“是”不会恢复它）。好友可以实时从主服务器查看个人资料页（包括体重），并遵循骑手的网络隐私设置",
-        "stufen.k.immer.weiter.1": "级别只有在双方都同意时才生效：每个实例都会得知（已签名，每 10 分钟，或在被拒绝时立即）合作方从它这里最多接受到哪个级别；生效的是较小的值，级别 3 起仅在已记录协议（AVV）或同一运营方的情况下。管理员可在合作方列表中看到合作方接受的级别较低",
-        "stufen.k.immer.weiter.10": "网络协议（nv-3 版，可在管理后台阅读德文和英文版本）：目的、删除期限、安全、24 小时内报告事故、退出；接受情况由声明记录，包括版本、文本哈希和时间，新版本必须重新接受",
-        "stufen.k.immer.weiter.11": "欧盟/欧洲经济区以外的节点：声明中必须填写传输依据（充分性认定、标准合同条款、具有约束力的公司规则或文字描述）——没有它，节点不会保存声明。骑手在网络视图中看到“服务器位于<国家>，在欧盟以外”",
-        "stufen.k.immer.weiter.12": "服务器之间的每个请求都已签名（Ed25519，时间 ±5 分钟，绑定到接收方，写入请求不可重放）；拒绝（被屏蔽、从列表中移除、封禁列表、不是合作方）以签名形式返回，之后发送方只每 30 分钟询问一次",
     ]
 
     private static let _zh7: [String: String] = [
+        "stufen.k.immer.uebertragen.8": "对其他实例的记录进行举报——“看起来不像 Pumpfoil”“不恰当”以及举报评论——始终可行（即使举报人未同意，即使与该合作方的点赞和评论已关闭，即使记录只是经 Relay 传来；被禁止举报者除外，绝不面向 16 岁以下）：举报以同步方式传遍整个网络，举报人仅以化名出现，主服务器像处理本地举报一样处理它（“不是 Pumpfoil”：从网络中移除，直到骑手重新归类）。无法关闭此功能，级别 1 也不行",
+        "stufen.k.immer.uebertragen.9": "与直接合作方骑手的好友关系：仅当双方都已同意，绝不面向 16 岁以下；撤回后，好友关系在合作方处结束（新的“是”不会恢复它）。好友可以实时从主服务器查看个人资料页（包括体重），并遵循骑手的网络隐私设置",
+        "stufen.k.immer.weiter.1": "级别只有在双方都同意时才生效：每个实例都会得知（已签名，每 10 分钟，或在被拒绝时立即）合作方从它这里最多接受到哪个级别；生效的是较小的值，级别 3 起仅在已记录协议（AVV）或同一运营方的情况下。管理员可在合作方列表中看到合作方接受的级别较低",
+        "stufen.k.immer.weiter.10": "网络协议（nv-4 版，可在管理后台阅读德文和英文版本）：目的、删除期限、安全、24 小时内报告事故、退出；接受情况由声明记录，包括版本、文本哈希和时间，新版本必须重新接受",
+        "stufen.k.immer.weiter.11": "欧盟/欧洲经济区以外的节点：声明中必须填写传输依据（充分性认定、标准合同条款、具有约束力的公司规则或文字描述）——没有它，节点不会保存声明。骑手在网络视图中看到“服务器位于<国家>，在欧盟以外”",
+        "stufen.k.immer.weiter.12": "服务器之间的每个请求都已签名（Ed25519，时间 ±5 分钟，绑定到接收方，写入请求不可重放）；拒绝（被屏蔽、从列表中移除、封禁列表、不是合作方）以签名形式返回，之后发送方只每 30 分钟询问一次",
         "stufen.k.immer.weiter.13": "有新内容时，发送方通过签名的通知告知；内容始终由接收方拉取",
         "stufen.k.immer.weiter.14": "加入：新节点提交一份自签名申请（运营方、联系方式、版本说明、隐私、希望的级别）；只有在记录协议后才会接受，回复以签名形式返回。登记到服务器列表时，工具会检查节点的声明（签名、必填信息、已接受当前网络协议）",
         "stufen.k.immer.weiter.15": "全 Federation 范围活动：官方团队的新全球活动和已接受的提议默认都是全 Federation 范围的。每个活动都在自己的主服务器上参加，适用全部参加条件，仅在同意后（级别 1；点击“参加”可同时给出同意），绝不面向 16 岁以下；访客在自己的主服务器上参加",
@@ -5602,15 +5695,15 @@ enum LocFed {
         "stufen.k.relay.titel": "经由非合作方实例转发",
         "stufen.k.relay.uebertragen.1": "Relay 级别 1“数字”（默认开启）：每个实例对自己的汇总签名——骑手（账户）、记录、泵动、当前正在泵动，仅涉及本服务器已同意的骑手（绝不包括 16 岁以下，不含访客），且仅为数字；本服务器的横幅在本地统计本服务器的所有骑手——另外还有其地点的位置（约 100 米）和当前绿色地点（仅是/否，约 10 米），后者仅来自已同意且网络隐私中开启“位置”的骑手的记录。结果：各处的网络份额相同，每个节点再补上本服务器未同意的骑手",
         "stufen.k.relay.uebertragen.2": "Relay 级别 2“全网级别 1 数据”：已同意（级别 1）的骑手的姓名、头像和记录关键数据，连同其凭证；只有主服务器的签名凭证中写有“全网”时才会存放。删除标记同样已签名",
+    ]
+
+    private static let _zh8: [String: String] = [
         "stufen.k.relay.uebertragen.3": "“全网级别 2”（骑手选择级别 2）：由主服务器签名的详情，仅通过有效级别为 2 的连接——每个实例只把它转发给这样的合作方，也只从这样的合作方接收。心率仅在骑手和主服务器都允许全 Federation 范围显示时。撤回以签名删除标记的形式走同一路径",
         "stufen.k.relay.uebertragen.4": "同样经由 Relay 全网传播：参加全 Federation 范围活动的情况、网络中的团队、平台标识连同展示窗口图片、地点和地点描述（仅来自已同意且网络隐私中开启“位置”的内容）、已同意骑手的显示名称哈希、热力图（仅网络隐私中开启“位置”的记录）",
         "stufen.k.relay.uebertragen.5": "仅通过级别 2 连接：加入其他节点的团队，以及全 Federation 范围活动的活动数据——后者以加密方式发送给主办方，转发者无法读取",
         "stufen.k.relay.uebertragen.6": "每个实例的级别 2 信号（已签名，仅通过级别 2 连接，有效期 3 天，每 6 小时更新，有新状态时每 10 分钟）：显示谁可以通过级别 2 到达（加入团队），并带有自己的同步状态——这样全 Federation 范围活动的主办方也能看到只经由 Relay 认识的节点的状态",
         "stufen.k.relay.uebertragen.7": "全 Federation 范围活动连同排行榜最多经过 6 台服务器，绝不回传给主办方，也不经过已经传来过的服务器；仅限带签名活动包的活动，被管理员隐藏的除外",
         "stufen.k.relay.uebertragen.8": "库存列表：每个主服务器每 6 小时对其 Relay 库存列表签名（仅标识和签名时间）；节点每小时从直接合作方获取并继续转发。不在列表上的，接收方删除；超过 2 天的列表无效，7 天没有有效列表时，该主服务器的 Relay 数据消失",
-    ]
-
-    private static let _zh8: [String: String] = [
         "stufen.k.relay.weiter.1": "每个实例可关闭（管理 › Federation › 网络 › 数据与隐私 或 fed.py）：数字、数据（包括热力图）、活动——关闭意味着：只有自己的条目发出，接收照常；活动 Relay 关闭时，合作方只收到我们的活动，以及只来自我们和它们自己的行",
         "stufen.k.relay.weiter.2": "只有带有效主服务器凭证时才存放；骑手条目（骑手、记录、参加、团队加入）仅当签名凭证中写有“全网”，删除标记仅带有恰好这种类型的主服务器凭证；重新导入的旧凭证不产生效果，也不会被转发",
         "stufen.k.relay.weiter.3": "Relay 日志自行压缩：每个条目只保留最新的，删除标记保留",
@@ -5801,6 +5894,12 @@ enum LocFed {
         "perfTor.performanceAcrossTheNetwork": "Performance во всей сети",
         "perfTor.thePerformanceBoardComparesYour": "Performance Board сравнивает твои дневные места с райдерами всех серверов сети Pumpfoil. Он виден, только если ты сам участвуешь — тогда ты там тоже учитываешься в поле остальных (без имени).",
         "perfTor.whyOnlyWithConsentDaily": "Почему только с согласием? Дневные места и сезонные очки рассчитываются для всей сети вместе. Если бы здесь учитывались и райдеры без согласия, на этом сервере у всех получились бы другие места и очки, чем в остальной сети, — счёт уже не совпадал бы с другими серверами.",
+        "ruht.artikel": "В этой части описано, как работает сеть. Сейчас она действует только между нашими собственными серверами; платформы других операторов не подключены.",
+        "ruht.dabei": "Ранее согласие было дано. Его по-прежнему можно изменить или отозвать на вкладке согласия.",
+        "ruht.link": "Подробнее: One board, every watch (на английском)",
+        "ruht.linkFed": "Подробнее: Федерация",
+        "ruht.text": "Платформы других операторов не подключены. Поэтому эти настройки не влияют ни на рейтинги, ни на Performance board: на pumpfoil.org все участвуют автоматически, с согласием или без него. Причина – лицензионные условия поставщиков часов.",
+        "ruht.titel": "Сеть приостановлена",
         "schaufenster.next": "Далее",
         "schaufenster.noConnectedOperatorPresentsItself": "Пока ни один подключённый оператор здесь себя не представляет.",
         "schaufenster.previous": "Назад",
@@ -5828,15 +5927,15 @@ enum LocFed {
         "stufen.k.1.uebertragen.15": "Строки собственных райдеров в этих таблицах лидеров — только с «Да» и никогда младше 16 лет, согласно их сетевой приватности (место выключено → без спота, без часового пояса; время старта выключено → только полный час); в окончательном результате остаётся тот, кто дал согласие при участии",
         "stufen.k.1.uebertragen.16": "Участие в событиях на всю федерацию других организаторов: организатор, событие, идентификатор райдера, с какого времени, хеш условий — подписано, во всей сети",
         "stufen.k.1.uebertragen.17": "Список имён: хеш с солью отображаемого имени аккаунтов с «Да» (включая скрытые, без младше 16 лет), без даты создания — только для уникальных во всей сети имён; во всей сети, также через третьих",
+    ]
+
+    private static let _ru4: [String: String] = [
         "stufen.k.1.uebertragen.18": "Какие аккаунты существуют (только идентификатор; только аккаунты с «Да», никогда младше 16 лет; только прямым партнёрам) — если аккаунт удалён или «Да» отозвано, каждый партнёр удаляет всё связанное: гостевой аккаунт, сообщения, комментарии, лайки, изображения, описания спотов, зеркала, резервные копии; в окончательных результатах событий остаются имя и значение, изображение и ссылка на сессию удаляются. Во всей сети, если райдер участвовал во всей сети",
         "stufen.k.1.uebertragen.19": "Споты: название, водоём, центр, число сессий — учитываются только сессии райдеров с «Да» (от 16 лет), у которых «Место и спот» в сети включено у райдера и узла, в видах спорта, которые узел передаёт в сеть, без скрытых мест; узлы с выключенным местом: без спотов; во всей сети",
         "stufen.k.1.uebertragen.2": "Для каждой сессии: старт (с точностью до секунды; только полный час, если «Точное время старта» в сети выключено; 12:00 по местному времени при «Скрыть время»), вид спорта, место и идентификатор спота (отсутствуют при скрытом месте или выключенном в сети «Место и спот»), подпись (всегда), ссылка (не у безголовых узлов)",
         "stufen.k.1.uebertragen.20": "Описания спотов (текст, имя и изображение автора, спот с расположением, число лайков, время изменения; без фото), только от авторов с «Да», у которых «Место и спот» в сети включено (райдер и узел) — скрыто или удалено → исчезает везде; во всей сети, также через третьих",
         "stufen.k.1.uebertragen.21": "Тепловая карта: только число сессий в каждой ячейке карты (без сессии, без трека, без райдера), ежедневно — только сессии райдеров с «Да» (от 16 лет) и включённым в сети «Место и спот», фильтр видов спорта узла; узел с выключенным местом отправляет пустую тепловую карту; подписана домашним сервером, передаётся дальше по всей сети",
         "stufen.k.1.uebertragen.22": "Какие споты сейчас зелёные — только да/нет, правило как локально; учитываются только райдеры с «Да» и «Место и спот» в сети, как «сейчас там» — только с точным временем старта в сети; узлы с выключенным местом или временем старта: нет; во всей сети через подписанные сетевые цифры",
-    ]
-
-    private static let _ru4: [String: String] = [
         "stufen.k.1.uebertragen.23": "Команды с принятыми командными условиями: название, герб, цвет, страна. Версия 1 (только для событий): только публичные команды, участниками — только те, кто участвует в текущем или предстоящем событии на всю федерацию; «Команда в сети» (версия 2): плюс описание, способ вступления и все участники с именем и ролью, которые дали согласие при вступлении, — никогда без «Да» или младше 16 лет; во всей сети",
         "stufen.k.1.uebertragen.24": "Вступить в команды других серверов можно, только если их сервер доступен через соединения уровня 2: вступление объявляется на своём домашнем сервере и передаётся с его подтверждением только через соединения уровня 2 на домашний сервер команды (имя, страна, фото профиля, время вступления)",
         "stufen.k.1.uebertragen.3": "Показатели: число заездов, дистанция и время на фойле, максимальные и лучшие значения (дистанция, длительность, скорость, самое долгое скольжение), пампы (старый подсчёт и pg-1), спринты (100/200/300 м, 60 с), общая дистанция, способ распознавания",
@@ -5876,15 +5975,15 @@ enum LocFed {
         "stufen.k.2.uebertragen.4": "Трек каждого заезда (без гребли между ними), прореженный (не более 400 точек, 40 заездов) — для тепловой карты у партнёра",
         "stufen.k.2.uebertragen.5": "Фото и ссылки на видео сессии (не заблокированные, не из зоны ожидания новых аккаунтов); снаряжение входит в уровень 1 (с 02.12.2026)",
         "stufen.k.2.uebertragen.6": "Для каждого заезда (не более 400 точек): скорость и каденция пампов в каждой точке трека, места распознанных пампов, все окна спринтов — карта у партнёра окрашивается по ним, как локально; пульс в каждой точке — только если райдер И узел разрешают пульс в сети",
+    ]
+
+    private static let _ru5: [String: String] = [
         "stufen.k.2.uebertragen.7": "Страница фойлера в реальном времени: партнёр при каждом открытии заново запрашивает её у домашнего сервера; ничего из этого не сохраняется",
         "stufen.k.2.uebertragen.8": "Live-спот подтверждённым друзьям на партнёре (собственное согласие для каждого друга)",
         "stufen.k.2.weiter.1": "Уровень 2 предполагает «Да, я участвую в мировых рейтингах» и включает его заодно; кто отзывает «Да», теряет и уровень 2. Вернуться на уровень 1 можно сразу, снова включить — не раньше чем через час после последнего отзыва; младше 16 лет недоступно",
         "stufen.k.2.weiter.2": "Во всей сети: домашний сервер подписывает каждую копию; прямые партнёры передают её дальше только через свои собственные соединения уровня 2, передающие дальше ничего не могут изменить",
         "stufen.k.2.weiter.3": "Согласие отозвано или сессия больше не в базовом обмене → подписанная метка удаления тем же путём, подробности исчезают везде (обычно в течение минут)",
         "stufen.k.2.weiter.4": "Пульс — поле сетевой приватности (в диалоге согласия, по умолчанию выключено — только с явной галочкой райдера): действует, только если райдер И домашний узел его разрешают, — тогда он уходит с подробностями повсюду. Узел с выключенным пульсом его не сохраняет и не передаёт дальше подтверждения с пульсом; узлы, находящиеся только за ним, тогда эти подробности не получают",
-    ]
-
-    private static let _ru5: [String: String] = [
         "stufen.k.2.weiter.5": "События на всю федерацию: с уровнем 2 участие автоматическое с начала события — кроме событий, от которых райдер сам отказался; данные события запечатаны для организатора, согласно сетевой приватности, никогда пульс; если платформа выбрала «без GPS», и там только рисунок вместо трека. Возврат на уровень 1 завершает автоматическое участие в текущих событиях",
         "stufen.k.2.weiter.6": "Страница фойлера в реальном времени: с «Уровень 2 во всей сети» и действующим уровнем 2 к партнёру — только разделы для всех; подтверждённые друзья видят её и без уровня 2, тогда целиком (включая вес). Live-спот только с «Уровень 2 во всей сети» и действующим уровнем 2. И то и другое — никогда без «Да» для рейтингов, никогда младше 16 лет",
         "stufen.k.2.weiter.7": "Сетевая приватность действует и здесь: место выключено → страница фойлера без домашнего спота и названий спотов, live-спот без спота; время старта выключено → время на странице фойлера только с точностью до часа, без live-спота",
@@ -5924,15 +6023,15 @@ enum LocFed {
         "stufen.k.5.gespeichert.2": "Копия только для чтения: на standby работает второй инстанс только для чтения, доступный только локально (foil-node пропускает /ersatz-lesen/…); оригинал называет её адрес в /api/ersatz-lesen и в CSP. Без балансировщика нагрузки, без DNS",
         "stufen.k.5.nicht.1": "Ничего от резерва к оригиналу, кроме управления (квитанции, запрос базовой копии)",
         "stufen.k.5.nicht.2": "Никакого взаимного зеркала: уровень 5 идёт только от оригинала к резерву, без объявления близнеца другим партнёрам; блоки зеркала из прежней версии отправитель удаляет у партнёра",
+    ]
+
+    private static let _ru6: [String: String] = [
         "stufen.k.5.titel": "Hot Swap: резервный сервер того же оператора",
         "stufen.k.5.uebertragen.1": "От оригинала к резерву, постоянно: вся база данных как Postgres-standby (пакеты WAL по HTTPS, задержка около 1 минуты) — все аккаунты с учётными данными и правами админа, сессии, команды, события, оформление, партнёры, те же ID",
         "stufen.k.5.uebertragen.2": "В начале и после каждого перерыва — базовая копия (pg_basebackup) по запросу резерва, частями по 8 МБ с возможностью продолжения, с проверкой контрольной суммы (SHA-256)",
         "stufen.k.5.uebertragen.3": "Все файлы из data/ и media/ (сырые данные, фото, логотипы): изменения в каждом такте синхронизации, удаления каждые 6 ч",
         "stufen.k.5.uebertragen.4": "Пакет идентичности оригинала (.env и ключ подписи), запечатанный для резерва, забирается заново каждые 6 часов",
         "stufen.k.5.uebertragen.5": "Загрузки: часы и приложения переключаются и на партнёра с галочкой «Уровень 5», если оригинал неоднократно не отвечает, а партнёр отвечает, — уже только при наличии галочки, без роли и без отдельного выбора; никогда для райдеров младше 16 лет. Партнёр только временно хранит и передаёт на домашний сервер",
-    ]
-
-    private static let _ru6: [String: String] = [
         "stufen.k.5.weiter.1": "Роль партнёра действует только по его подписанному ответу. Если оба есть в подписанном списке серверов, оператор там должен совпадать — иначе сервер отклоняет галочку (409) или сам снимает её при следующей синхронизации; если один не внесён в список, действует заявление обоих админов",
         "stufen.k.5.weiter.10": "Роль снята, не подходит, партнёр заблокирован или исключён из списка партнёров → архивирование у оригинала выключается, спул и базовая копия удаляются; у резерва копия только для чтения останавливается, копия базы данных, файлы и пакет идентичности остаются (больше не обновляются)",
         "stufen.k.5.weiter.11": "При первой настройке оригинал один раз перезапускает свою базу данных, если архивирование ещё не было включено (несколько секунд без базы данных)",
@@ -5972,15 +6071,15 @@ enum LocFed {
         "stufen.k.immer.uebertragen.5": "События организатора на всю федерацию вместе с таблицами лидеров — всем партнёрам, включая партнёров уровня 1 (собственные райдеры только с согласием, никогда младше 16 лет, с их сетевой приватностью); события, локальные для узла, остаются на узле",
         "stufen.k.immer.uebertragen.6": "Командные события — на домашние серверы участников с других серверов, там видны только этим участникам: строки локальных участников только с согласием, никогда младше 16 лет, с их сетевой приватностью; суммы без имён",
         "stufen.k.immer.uebertragen.7": "Комментарии (писать, редактировать, удалять, отвечать) к сессиям других инстансов, лайки и жалобы на их описания спотов — только с собственным согласием, никогда младше 16 лет, только к контенту райдеров в сети; удалять собственные комментарии можно всегда. Лайки сессиям других инстансов — и без согласия, тогда анонимно, только как счётчик (псевдоним для каждого сервера, без имени, без изображения, без ID аккаунта); младше 16 лет — вообще нет",
-        "stufen.k.immer.uebertragen.8": "Жалобы на сессии других инстансов — «Не похоже на пампфойл», «Неуместно» и жалобы на комментарии — возможны всегда (и без согласия жалобщика, и когда лайки и комментарии с партнёром выключены, и для сессий, пришедших только через Relay; не при запрете жалоб, никогда младше 16 лет): жалоба синхронно проходит через всю сеть, жалобщик — только как псевдоним, домашний сервер применяет её как локальную жалобу («не пампфойл»: из сети, пока райдер не отнесёт к виду спорта). Отключить это нельзя, даже на уровне 1",
-        "stufen.k.immer.uebertragen.9": "Дружба с райдерами прямых партнёров: только если оба дали согласие, никогда младше 16 лет; после отзыва она прекращается у партнёра (новое «Да» её не восстанавливает). Друзья видят страницу профиля, включая вес, в реальном времени с домашнего сервера, с сетевой приватностью райдера",
-        "stufen.k.immer.weiter.1": "Уровень действует, только если ОБЕ стороны согласны: каждый инстанс узнаёт (с подписью, каждые 10 мин или сразу из отказа), до какого уровня партнёр от него принимает; действует меньшее значение, начиная с уровня 3 — только с отмеченным соглашением (AVV) или своим оператором. Админы видят в списке партнёров, если партнёр принимает меньше",
-        "stufen.k.immer.weiter.10": "Сетевое соглашение (версия nv-3, на DE и EN доступно в админке): цель, сроки удаления, безопасность, сообщение об инцидентах в течение 24 ч, выход; принятие фиксируется в манифесте с версией, хешем текста и временем, новую версию нужно принять заново",
-        "stufen.k.immer.weiter.11": "Узлы за пределами ЕС/ЕЭЗ: в манифесте обязательно указать основание передачи (решение об адекватности, стандартные договорные положения, обязательные корпоративные правила или описание) — без него узел не сохраняет манифест. Райдеры видят в виде сети «Сервер в <Land>, за пределами ЕС»",
-        "stufen.k.immer.weiter.12": "Каждый запрос между серверами подписан (Ed25519, время ±5 мин, привязан к получателю, записывающие — неповторяемы); отказы (заблокирован, исключён из списка, список блокировок, не партнёр) возвращаются подписанными, после чего отправитель спрашивает лишь раз в 30 мин",
     ]
 
     private static let _ru7: [String: String] = [
+        "stufen.k.immer.uebertragen.8": "Жалобы на сессии других инстансов — «Не похоже на пампфойл», «Неуместно» и жалобы на комментарии — возможны всегда (и без согласия жалобщика, и когда лайки и комментарии с партнёром выключены, и для сессий, пришедших только через Relay; не при запрете жалоб, никогда младше 16 лет): жалоба синхронно проходит через всю сеть, жалобщик — только как псевдоним, домашний сервер применяет её как локальную жалобу («не пампфойл»: из сети, пока райдер не отнесёт к виду спорта). Отключить это нельзя, даже на уровне 1",
+        "stufen.k.immer.uebertragen.9": "Дружба с райдерами прямых партнёров: только если оба дали согласие, никогда младше 16 лет; после отзыва она прекращается у партнёра (новое «Да» её не восстанавливает). Друзья видят страницу профиля, включая вес, в реальном времени с домашнего сервера, с сетевой приватностью райдера",
+        "stufen.k.immer.weiter.1": "Уровень действует, только если ОБЕ стороны согласны: каждый инстанс узнаёт (с подписью, каждые 10 мин или сразу из отказа), до какого уровня партнёр от него принимает; действует меньшее значение, начиная с уровня 3 — только с отмеченным соглашением (AVV) или своим оператором. Админы видят в списке партнёров, если партнёр принимает меньше",
+        "stufen.k.immer.weiter.10": "Сетевое соглашение (версия nv-4, на DE и EN доступно в админке): цель, сроки удаления, безопасность, сообщение об инцидентах в течение 24 ч, выход; принятие фиксируется в манифесте с версией, хешем текста и временем, новую версию нужно принять заново",
+        "stufen.k.immer.weiter.11": "Узлы за пределами ЕС/ЕЭЗ: в манифесте обязательно указать основание передачи (решение об адекватности, стандартные договорные положения, обязательные корпоративные правила или описание) — без него узел не сохраняет манифест. Райдеры видят в виде сети «Сервер в <Land>, за пределами ЕС»",
+        "stufen.k.immer.weiter.12": "Каждый запрос между серверами подписан (Ed25519, время ±5 мин, привязан к получателю, записывающие — неповторяемы); отказы (заблокирован, исключён из списка, список блокировок, не партнёр) возвращаются подписанными, после чего отправитель спрашивает лишь раз в 30 мин",
         "stufen.k.immer.weiter.13": "О новом отправитель сообщает подписанным сигналом; забирает всегда получатель",
         "stufen.k.immer.weiter.14": "Приём: новый узел подаёт самоподписанную заявку (оператор, контакт, выходные данные, защита данных, желаемый уровень); принимается только после отмеченного соглашения, ответ возвращается подписанным. При внесении в список серверов инструмент проверяет манифест узла (подпись, обязательные данные, принято актуальное сетевое соглашение)",
         "stufen.k.immer.weiter.15": "События на всю федерацию: новые глобальные события официальной команды и принятые предложения по умолчанию действуют на всю федерацию. Участие в каждом событии — на своём домашнем сервере со всеми условиями участия, только с согласием (уровень 1; клик на «Участвовать» может дать его одновременно), никогда младше 16 лет; гости участвуют на своём домашнем сервере",
@@ -6020,15 +6119,15 @@ enum LocFed {
         "stufen.k.relay.titel": "Передача дальше через инстансы, не являющиеся партнёрами",
         "stufen.k.relay.uebertragen.1": "Relay-уровень 1 «Цифры» (по умолчанию включён): каждый инстанс подписывает свои собственные суммы — райдеры (аккаунты), сессии, пампы, пампят прямо сейчас, только о собственных райдерах с согласием (никогда младше 16 лет, без гостей) и только как число; собственный баннер локально учитывает всех собственных райдеров — плюс расположение их спотов (~100 м) и споты, зелёные прямо сейчас (только да/нет, ~10 м), последние только из сессий райдеров с согласием и сетевой приватностью «Место». Результат: везде одинаковые сетевые доли, на каждом узле дополненные собственными райдерами без согласия",
         "stufen.k.relay.uebertragen.2": "Relay-уровень 2 «Данные уровня 1 во всей сети»: имя, изображение и показатели сессий райдеров с согласием (уровень 1), с их подтверждением; сохраняется только если в подписанном подтверждении домашнего сервера стоит «netzweit». Метки удаления также подписаны",
+    ]
+
+    private static let _ru8: [String: String] = [
         "stufen.k.relay.uebertragen.3": "«Уровень 2 во всей сети» (райдер выбирает уровень 2): подробности, подписанные домашним сервером, ТОЛЬКО через соединения с действующим уровнем 2 — каждый инстанс передаёт их только таким партнёрам и принимает только от таких. Пульс — только если райдер И домашний сервер разрешают его на всю федерацию. Отзыв — подписанной меткой удаления тем же путём",
         "stufen.k.relay.uebertragen.4": "Так же во всей сети через Relay: участие в событиях на всю федерацию, команды в сети, идентификация платформы вместе с изображениями витрины, споты и описания спотов (только из вкладов с согласием и сетевой приватностью «Место»), хеши отображаемых имён райдеров с согласием, тепловые карты (только сессии с сетевой приватностью «Место»)",
         "stufen.k.relay.uebertragen.5": "Только через соединения уровня 2: вступления в команды других узлов и данные событий на всю федерацию — последние запечатаны для организатора, передающие дальше не могут их прочитать",
         "stufen.k.relay.uebertragen.6": "Сигнал уровня 2 каждого инстанса (подписан, только через соединения уровня 2, действует 3 дня, обновляется каждые 6 ч, при новом состоянии каждые 10 мин): показывает, кто доступен через уровень 2 (вступление в команду), и несёт собственное состояние синхронизации — так организаторы событий на всю федерацию видят и состояние узлов, которые знают только через Relay",
         "stufen.k.relay.uebertragen.7": "События на всю федерацию вместе с таблицами лидеров — через до 6 серверов, никогда обратно к организатору или через сервер, через который они уже пришли; только события с подписанным пакетом, скрытые админом — нет",
         "stufen.k.relay.uebertragen.8": "Списки наличия: каждый домашний сервер каждые 6 ч подписывает список своего наличия в Relay (только идентификаторы и время подписи); узлы забирают их ежечасно у прямых партнёров и передают дальше. Чего нет в списке, получатель удаляет; списки старше 2 дней не действуют, без действительного списка в течение 7 дней данные Relay этого домашнего сервера исчезают",
-    ]
-
-    private static let _ru8: [String: String] = [
         "stufen.k.relay.weiter.1": "Отключается для каждого инстанса (Admin › Federation › Network › Data & privacy или fed.py): цифры, данные (включая тепловые карты), события — «выключено» означает: наружу уходят только собственные записи, приём продолжается; при выключенном Relay событий партнёры получают только наши события и только строки от нас и от себя",
         "stufen.k.relay.weiter.2": "Сохраняется только с действительным подтверждением домашнего сервера; записи райдеров (райдер, сессия, участие, вступление в команду) — только если в подписанном подтверждении стоит «netzweit», метки удаления — только с подтверждением домашнего сервера именно этого типа; повторно внесённое старое подтверждение остаётся без действия и дальше не передаётся",
         "stufen.k.relay.weiter.3": "Журнал Relay сам себя уплотняет: для каждой записи остаётся только самая новая, метки удаления остаются",
@@ -6219,6 +6318,12 @@ enum LocFed {
         "perfTor.performanceAcrossTheNetwork": "Performance di seluruh jaringan",
         "perfTor.thePerformanceBoardComparesYour": "Performance-Board membandingkan peringkat harianmu dengan rider dari semua server di jaringan Pumpfoil. Board ini hanya terlihat jika kamu sendiri ikut — maka kamu juga dihitung di sana sebagai bagian dari peserta orang lain (tanpa nama).",
         "perfTor.whyOnlyWithConsentDaily": "Kenapa hanya dengan persetujuan? Peringkat harian dan poin musim dihitung bersama untuk seluruh jaringan. Jika rider tanpa persetujuan juga ikut dihitung di sini, maka di server ini semua orang akan mendapat peringkat dan poin yang berbeda dari jaringan lainnya — skornya tidak lagi sama dengan di server lain.",
+        "ruht.artikel": "Bagian ini menjelaskan cara kerja jaringan. Saat ini jaringan hanya berjalan di antara server kami sendiri; tidak ada platform operator lain yang terhubung.",
+        "ruht.dabei": "Kamu pernah memberi persetujuan. Kamu tetap bisa mengubah atau mengakhirinya di tab persetujuan.",
+        "ruht.link": "Selengkapnya: One board, every watch (bahasa Inggris)",
+        "ruht.linkFed": "Selengkapnya: Federasi",
+        "ruht.text": "Tidak ada platform operator lain yang terhubung. Karena itu, pengaturan ini tidak memengaruhi papan peringkat maupun Performance board: di pumpfoil.org semua orang otomatis ikut, dengan atau tanpa persetujuan. Alasannya adalah ketentuan lisensi penyedia jam.",
+        "ruht.titel": "Jaringan sedang dijeda",
         "schaufenster.next": "Berikutnya",
         "schaufenster.noConnectedOperatorPresentsItself": "Belum ada operator terhubung yang memperkenalkan diri di sini.",
         "schaufenster.previous": "Sebelumnya",
@@ -6246,15 +6351,15 @@ enum LocFed {
         "stufen.k.1.uebertragen.15": "Baris rider sendiri di papan peringkat ini hanya dengan Ya dan tidak pernah di bawah 16 tahun, sesuai privasi jaringan mereka (lokasi mati → tanpa spot, tanpa zona waktu; waktu mulai mati → hanya jam bulat); di hasil akhir tetap tercantum yang memberi persetujuan saat ikut",
         "stufen.k.1.uebertragen.16": "Keikutsertaan di event di seluruh Federation tuan rumah lain: tuan rumah, event, ID rider, sejak kapan, hash syarat — bertanda tangan, di seluruh jaringan",
         "stufen.k.1.uebertragen.17": "Daftar nama: hash bergaram dari nama tampilan akun dengan Ya (juga yang disembunyikan, tanpa di bawah 16 tahun), tanpa tanggal pembuatan — hanya untuk nama yang unik di seluruh jaringan; di seluruh jaringan, juga lewat pihak ketiga",
+    ]
+
+    private static let _id4: [String: String] = [
         "stufen.k.1.uebertragen.18": "Akun apa saja yang ada (hanya ID; hanya akun dengan Ya, tidak pernah di bawah 16 tahun; hanya ke mitra langsung) — jika akun dihapus atau Ya ditarik, setiap mitra menghapus semua yang terkait: akun tamu, pesan, komentar, suka, gambar, deskripsi spot, cermin, cadangan; di hasil event final nama dan nilai tetap, foto dan tautan sesi hilang. Di seluruh jaringan, jika rider berjalan di seluruh jaringan",
         "stufen.k.1.uebertragen.19": "Spot: nama, perairan, titik tengah, jumlah sesi — hanya menghitung sesi dari rider dengan Ya (mulai 16 tahun) yang “Lokasi dan spot” di jaringannya menyala pada rider dan node, dalam olahraga yang dikirim node ke jaringan, tanpa lokasi tersembunyi; node dengan lokasi mati: tanpa spot; di seluruh jaringan",
         "stufen.k.1.uebertragen.2": "Per sesi: mulai (tepat sampai detik; hanya jam bulat jika “Waktu mulai yang tepat” di jaringan mati; 12:00 waktu setempat pada “Sembunyikan waktu”), olahraga, lokasi dan ID spot (tidak ada jika lokasi disembunyikan atau “Lokasi dan spot” di jaringan mati), keterangan foto (selalu), tautan (tidak pada node tanpa antarmuka)",
         "stufen.k.1.uebertragen.20": "Deskripsi spot (teks, nama dan foto penulis, spot beserta posisi, jumlah suka, waktu perubahan; tanpa foto), hanya dari penulis dengan Ya yang “Lokasi dan spot” di jaringannya menyala (rider dan node) — disembunyikan atau dihapus → hilang di mana-mana; di seluruh jaringan, juga lewat pihak ketiga",
         "stufen.k.1.uebertragen.21": "Peta panas: hanya jumlah sesi per sel peta (tanpa sesi, tanpa jejak, tanpa rider), harian — hanya sesi dari rider dengan Ya (mulai 16 tahun) dan “Lokasi dan spot” di jaringan menyala, filter olahraga node; node dengan lokasi mati mengirim peta panas kosong; ditandatangani server asal, diteruskan di seluruh jaringan",
         "stufen.k.1.uebertragen.22": "Spot mana yang sedang hijau — hanya ya/tidak, aturan seperti lokal; hanya menghitung rider dengan Ya dan “Lokasi dan spot” di jaringan, sebagai “sedang di sana” hanya dengan waktu mulai yang tepat di jaringan; node dengan lokasi atau waktu mulai mati: tidak ada; di seluruh jaringan lewat angka jaringan bertanda tangan",
-    ]
-
-    private static let _id4: [String: String] = [
         "stufen.k.1.uebertragen.23": "Tim dengan syarat tim yang diterima: nama, lambang, warna, negara. Versi 1 (hanya untuk event): hanya tim publik, sebagai anggota hanya yang ikut di event di seluruh Federation yang sedang berjalan atau akan datang; “Tim di jaringan” (versi 2): ditambah deskripsi, cara bergabung, dan semua anggota dengan nama dan peran yang menyetujui saat bergabung — tidak pernah tanpa Ya atau di bawah 16 tahun; di seluruh jaringan",
         "stufen.k.1.uebertragen.24": "Bergabung dengan tim server lain hanya bisa jika server mereka bisa dijangkau lewat koneksi Level 2: bergabung dinyatakan di server asal sendiri dan dikirim dengan buktinya hanya lewat koneksi Level 2 ke server asal tim (nama, negara, foto profil, waktu bergabung)",
         "stufen.k.1.uebertragen.3": "Angka utama: jumlah run, jarak dan waktu di atas foil, nilai tertinggi dan terbaik (jarak, durasi, kecepatan, glide terpanjang), pump (hitungan lama dan pg-1), sprint (100/200/300 m, 60 dtk), jarak total, jenis deteksi",
@@ -6294,15 +6399,15 @@ enum LocFed {
         "stufen.k.2.uebertragen.4": "Jejak per run (tanpa mendayung di antaranya), dijarangkan (maksimal 400 titik, 40 run) — untuk peta panas di mitra",
         "stufen.k.2.uebertragen.5": "Foto dan tautan video sesi (tidak diblokir, tidak dari ruang tunggu akun baru); peralatan ada di Level 1 (sejak 02.12.2026)",
         "stufen.k.2.uebertragen.6": "Per run (maksimal 400 titik): kecepatan dan irama pump per titik jejak, posisi pump yang terdeteksi, semua jendela sprint — peta di mitra diwarnai berdasarkan itu seperti lokal; detak jantung per titik hanya jika rider DAN node mengizinkan detak jantung di jaringan",
+    ]
+
+    private static let _id5: [String: String] = [
         "stufen.k.2.uebertragen.7": "Halaman foiler live: mitra memintanya ulang dari server asal setiap kali dibuka; tidak ada yang disimpan",
         "stufen.k.2.uebertragen.8": "Spot live ke teman yang dikonfirmasi di mitra (persetujuan sendiri per teman)",
         "stufen.k.2.weiter.1": "Level 2 mensyaratkan “Ya, aku ikut peringkat seluruh dunia” dan sekaligus menyalakannya; yang menarik Ya juga kehilangan Level 2. Kembali ke Level 1 langsung bisa, menyalakan lagi paling cepat satu jam setelah penarikan terakhir; di bawah 16 tahun diblokir",
         "stufen.k.2.weiter.2": "Di seluruh jaringan: server asal menandatangani setiap salinan; mitra langsung hanya meneruskannya lewat koneksi Level 2 mereka sendiri, penerus tidak bisa mengubah apa pun",
         "stufen.k.2.weiter.3": "Persetujuan ditarik atau sesi tidak lagi dalam pertukaran dasar → tanda hapus bertanda tangan lewat jalur yang sama, detail menghilang di mana-mana (biasanya dalam hitungan menit)",
         "stufen.k.2.weiter.4": "Detak jantung adalah kolom privasi jaringan (di dialog persetujuan, bawaan mati — hanya dengan centang tegas dari rider): hanya berlaku jika rider DAN node asal mengizinkannya — lalu ikut dengan detail ke mana-mana. Node dengan detak jantung mati tidak menyimpannya dan tidak meneruskan bukti yang berisi detak jantung; node yang hanya ada di belakangnya lalu tidak menerima detail tersebut",
-    ]
-
-    private static let _id5: [String: String] = [
         "stufen.k.2.weiter.5": "Event di seluruh Federation: dengan Level 2 otomatis ikut sejak event dimulai — tidak pada event yang rider sendiri sudah keluar; data event tersegel ke tuan rumah, sesuai privasi jaringan, tidak pernah detak jantung; jika platform memilih “tanpa GPS”, di sana juga hanya gambar alih-alih jejak. Kembali ke Level 1 mengakhiri keikutsertaan otomatis di event yang sedang berjalan",
         "stufen.k.2.weiter.6": "Halaman foiler live: dengan “Level 2 di seluruh jaringan” dan Level 2 yang berlaku ke mitra hanya bagian untuk semua orang; teman yang dikonfirmasi melihatnya juga tanpa Level 2, lalu seluruhnya (termasuk berat badan). Spot live hanya dengan “Level 2 di seluruh jaringan” dan Level 2 yang berlaku. Keduanya tidak pernah tanpa Ya peringkat, tidak pernah di bawah 16 tahun",
         "stufen.k.2.weiter.7": "Privasi jaringan juga berlaku di sini: lokasi mati → halaman foiler tanpa spot asal dan nama spot, spot live tanpa spot; waktu mulai mati → waktu di halaman foiler hanya dibulatkan ke jam, tanpa spot live",
@@ -6342,15 +6447,15 @@ enum LocFed {
         "stufen.k.5.gespeichert.2": "Salinan baca-saja: di standby berjalan instance kedua hanya baca, hanya bisa dijangkau secara lokal (foil-node meneruskan /ersatz-lesen/…); asli menyebut alamatnya di /api/ersatz-lesen dan di CSP. Tanpa load balancer, tanpa DNS",
         "stufen.k.5.nicht.1": "Tidak ada apa pun dari pengganti ke asli kecuali kontrol (tanda terima, permintaan salinan dasar)",
         "stufen.k.5.nicht.2": "Tidak ada cermin timbal balik: Level 5 hanya berjalan dari asli ke pengganti, tanpa pengumuman kembaran ke mitra lain; blok cermin dari versi sebelumnya dihapus pengirim di mitra",
+    ]
+
+    private static let _id6: [String: String] = [
         "stufen.k.5.titel": "Hot Swap: server pengganti dari operator yang sama",
         "stufen.k.5.uebertragen.1": "Dari asli ke pengganti, terus-menerus: seluruh database sebagai standby Postgres (paket WAL lewat HTTPS, keterlambatan sekitar 1 menit) — semua akun dengan data akses dan hak admin, sesi, tim, event, tampilan, mitra, ID yang sama",
         "stufen.k.5.uebertragen.2": "Di awal dan setelah setiap gangguan, salinan dasar (pg_basebackup) atas permintaan pengganti, dalam potongan 8 MB yang bisa dilanjutkan, checksum (SHA-256) diperiksa",
         "stufen.k.5.uebertragen.3": "Semua file dari data/ dan media/ (data mentah, foto, logo): perubahan di setiap siklus sinkronisasi, penghapusan setiap 6 jam",
         "stufen.k.5.uebertragen.4": "Paket identitas asli (.env dan kunci tanda tangan), tersegel ke pengganti, diambil ulang setiap 6 jam",
         "stufen.k.5.uebertragen.5": "Unggahan: jam dan aplikasi juga beralih ke mitra dengan centang “Level 5” jika asli berulang kali tidak menjawab dan mitra menjawab — cukup dengan centang saja, tanpa peran dan tanpa pilihan satu per satu; tidak pernah untuk rider di bawah 16 tahun. Mitra hanya menyimpan sementara dan menyerahkannya ke server asal",
-    ]
-
-    private static let _id6: [String: String] = [
         "stufen.k.5.weiter.1": "Peran mitra hanya berlaku dari jawabannya yang bertanda tangan. Jika keduanya ada di daftar server bertanda tangan, operator di sana harus sama — jika tidak, server menolak centang (409) atau mencabutnya sendiri pada sinkronisasi berikutnya; jika salah satu tidak terdaftar, berlaku pernyataan kedua admin",
         "stufen.k.5.weiter.10": "Peran hilang, tidak cocok, mitra diblokir, atau dikeluarkan dari daftar mitra → pengarsipan di asli mati, spool dan salinan dasar dihapus; di pengganti salinan baca-saja dihentikan, salinan database, file, dan paket identitas tetap ada (tidak lagi diperbarui)",
         "stufen.k.5.weiter.11": "Saat penyiapan pertama, asli memulai ulang database-nya sekali jika pengarsipan belum menyala (beberapa detik tanpa database)",
@@ -6390,15 +6495,15 @@ enum LocFed {
         "stufen.k.immer.uebertragen.5": "Event di seluruh Federation milik tuan rumah beserta papan peringkatnya ke semua mitra, juga ke mitra Level 1 (rider sendiri hanya dengan persetujuan, tidak pernah di bawah 16 tahun, dengan privasi jaringan mereka); event lokal node tetap di node",
         "stufen.k.immer.uebertragen.6": "Event tim ke server asal anggota dari server lain, di sana hanya terlihat oleh anggota tersebut: baris anggota lokal hanya dengan persetujuan, tidak pernah di bawah 16 tahun, dengan privasi jaringan mereka; total tanpa nama",
         "stufen.k.immer.uebertragen.7": "Komentar (menulis, mengedit, menghapus, membalas) di sesi instance lain, suka dan laporan pada deskripsi spot mereka — hanya dengan persetujuan sendiri, tidak pernah di bawah 16 tahun, hanya pada konten rider di jaringan; menghapus komentar sendiri selalu bisa. Suka pada sesi instance lain juga tanpa persetujuan — maka anonim, hanya sebagai penghitung (pseudonim per server, tanpa nama, tanpa foto, tanpa ID akun); di bawah 16 tahun sama sekali tidak",
-        "stufen.k.immer.uebertragen.8": "Melaporkan sesi instance lain — “Tidak terlihat seperti Pumpfoil”, “Tidak pantas”, dan melaporkan komentar — selalu bisa (juga tanpa persetujuan pelapor, juga jika suka & komentar dengan mitra dimatikan, juga untuk sesi yang hanya datang lewat Relay; tidak dengan blokir laporan, tidak pernah di bawah 16 tahun): laporan berjalan tersinkronisasi ke seluruh jaringan, pelapor hanya sebagai pseudonim, server asal menerapkannya seperti laporan lokal (“bukan Pumpfoil”: keluar dari jaringan sampai rider mengklasifikasikannya). Ini tidak bisa dimatikan, juga tidak di Level 1",
-        "stufen.k.immer.uebertragen.9": "Pertemanan dengan rider mitra langsung: hanya jika keduanya sudah memberi persetujuan, tidak pernah di bawah 16 tahun; setelah penarikan, pertemanan berakhir di mitra (Ya yang baru tidak memulihkannya). Teman melihat halaman profil termasuk berat badan secara live dari server asal, dengan privasi jaringan rider",
-        "stufen.k.immer.weiter.1": "Level hanya berlaku jika KEDUA pihak setuju: setiap instance mengetahui (bertanda tangan, setiap 10 menit atau langsung dari penolakan) sampai Level berapa mitra menerima darinya; yang berlaku adalah nilai yang lebih kecil, mulai Level 3 hanya dengan perjanjian yang tercatat (AVV) atau operator sendiri. Admin melihat di daftar mitra jika mitra menerima lebih sedikit",
-        "stufen.k.immer.weiter.10": "Perjanjian jaringan (versi nv-3, bisa dibaca dalam DE dan EN di Admin): tujuan, batas waktu penghapusan, keamanan, pelaporan insiden dalam 24 jam, keluar; penerimaan dicatat manifes dengan versi, hash teks, dan waktu, versi baru harus diterima ulang",
-        "stufen.k.immer.weiter.11": "Node di luar UE/EEA: di manifes wajib dicantumkan dasar transfer (keputusan kecukupan, klausul kontrak standar, aturan perusahaan yang mengikat, atau dijelaskan) — tanpa itu node tidak menyimpan manifes. Rider melihat di tampilan jaringan “Server di <Land>, di luar UE”",
-        "stufen.k.immer.weiter.12": "Setiap permintaan antar-server ditandatangani (Ed25519, waktu ±5 menit, terikat pada penerima, permintaan tulis tidak bisa diulang); penolakan (diblokir, dikeluarkan dari daftar, daftar blokir, bukan mitra) kembali dalam keadaan bertanda tangan, setelah itu pengirim hanya bertanya setiap 30 menit",
     ]
 
     private static let _id7: [String: String] = [
+        "stufen.k.immer.uebertragen.8": "Melaporkan sesi instance lain — “Tidak terlihat seperti Pumpfoil”, “Tidak pantas”, dan melaporkan komentar — selalu bisa (juga tanpa persetujuan pelapor, juga jika suka & komentar dengan mitra dimatikan, juga untuk sesi yang hanya datang lewat Relay; tidak dengan blokir laporan, tidak pernah di bawah 16 tahun): laporan berjalan tersinkronisasi ke seluruh jaringan, pelapor hanya sebagai pseudonim, server asal menerapkannya seperti laporan lokal (“bukan Pumpfoil”: keluar dari jaringan sampai rider mengklasifikasikannya). Ini tidak bisa dimatikan, juga tidak di Level 1",
+        "stufen.k.immer.uebertragen.9": "Pertemanan dengan rider mitra langsung: hanya jika keduanya sudah memberi persetujuan, tidak pernah di bawah 16 tahun; setelah penarikan, pertemanan berakhir di mitra (Ya yang baru tidak memulihkannya). Teman melihat halaman profil termasuk berat badan secara live dari server asal, dengan privasi jaringan rider",
+        "stufen.k.immer.weiter.1": "Level hanya berlaku jika KEDUA pihak setuju: setiap instance mengetahui (bertanda tangan, setiap 10 menit atau langsung dari penolakan) sampai Level berapa mitra menerima darinya; yang berlaku adalah nilai yang lebih kecil, mulai Level 3 hanya dengan perjanjian yang tercatat (AVV) atau operator sendiri. Admin melihat di daftar mitra jika mitra menerima lebih sedikit",
+        "stufen.k.immer.weiter.10": "Perjanjian jaringan (versi nv-4, bisa dibaca dalam DE dan EN di Admin): tujuan, batas waktu penghapusan, keamanan, pelaporan insiden dalam 24 jam, keluar; penerimaan dicatat manifes dengan versi, hash teks, dan waktu, versi baru harus diterima ulang",
+        "stufen.k.immer.weiter.11": "Node di luar UE/EEA: di manifes wajib dicantumkan dasar transfer (keputusan kecukupan, klausul kontrak standar, aturan perusahaan yang mengikat, atau dijelaskan) — tanpa itu node tidak menyimpan manifes. Rider melihat di tampilan jaringan “Server di <Land>, di luar UE”",
+        "stufen.k.immer.weiter.12": "Setiap permintaan antar-server ditandatangani (Ed25519, waktu ±5 menit, terikat pada penerima, permintaan tulis tidak bisa diulang); penolakan (diblokir, dikeluarkan dari daftar, daftar blokir, bukan mitra) kembali dalam keadaan bertanda tangan, setelah itu pengirim hanya bertanya setiap 30 menit",
         "stufen.k.immer.weiter.13": "Hal baru diberitahukan pengirim lewat pemicu bertanda tangan; pengambilan selalu dilakukan oleh penerima",
         "stufen.k.immer.weiter.14": "Penerimaan: node baru mengajukan permohonan bertanda tangan sendiri (operator, kontak, Impressum, privasi, Level yang diinginkan); baru diterima setelah perjanjian dicatat, jawabannya kembali bertanda tangan. Saat dimasukkan ke daftar server, alat memeriksa manifes node (tanda tangan, data wajib, perjanjian jaringan terbaru sudah diterima)",
         "stufen.k.immer.weiter.15": "Event di seluruh Federation: event global baru dari tim resmi dan usulan yang diterima secara bawaan berlaku di seluruh Federation. Ikut per event di server asal sendiri dengan semua syarat keikutsertaan, hanya dengan persetujuan (Level 1; klik “Ikut” bisa sekaligus memberikannya), tidak pernah di bawah 16 tahun; tamu ikut di server asal mereka",
@@ -6438,15 +6543,15 @@ enum LocFed {
         "stufen.k.relay.titel": "Meneruskan lewat instance yang bukan mitra",
         "stufen.k.relay.uebertragen.1": "Relay Level 1 “Angka” (bawaan nyala): setiap instance menandatangani totalnya sendiri — rider (akun), sesi, pump, sedang pumping, hanya tentang rider sendiri dengan persetujuan (tidak pernah di bawah 16 tahun, tanpa tamu) dan hanya sebagai angka; banner sendiri secara lokal menghitung semua rider sendiri — ditambah posisi spotnya (~100 m) dan spot yang sedang hijau (hanya ya/tidak, ~10 m), ini hanya dari sesi rider dengan persetujuan dan privasi jaringan “Lokasi”. Hasil: di mana-mana bagian jaringan yang sama, per node dilengkapi rider sendiri tanpa persetujuan",
         "stufen.k.relay.uebertragen.2": "Relay Level 2 “Data Level 1 di seluruh jaringan”: nama, foto, dan angka utama sesi dari rider dengan persetujuan (Level 1), dengan buktinya; hanya disimpan jika “di seluruh jaringan” tercantum di bukti bertanda tangan server asal. Tanda hapus juga bertanda tangan",
+    ]
+
+    private static let _id8: [String: String] = [
         "stufen.k.relay.uebertragen.3": "“Level 2 di seluruh jaringan” (rider memilih Level 2): detail, ditandatangani server asal, HANYA lewat koneksi dengan Level 2 yang berlaku — setiap instance hanya meneruskannya ke mitra seperti itu dan hanya menerimanya dari mitra seperti itu. Detak jantung hanya jika rider DAN server asal mengizinkannya di seluruh Federation. Penarikan sebagai tanda hapus bertanda tangan lewat jalur yang sama",
         "stufen.k.relay.uebertragen.4": "Begitu pula di seluruh jaringan lewat Relay: keikutsertaan di event di seluruh Federation, tim di jaringan, identitas platform beserta gambar etalase, spot dan deskripsi spot (hanya dari kontribusi dengan persetujuan dan privasi jaringan “Lokasi”), hash nama tampilan rider dengan persetujuan, peta panas (hanya sesi dengan privasi jaringan “Lokasi”)",
         "stufen.k.relay.uebertragen.5": "Hanya lewat koneksi Level 2: bergabung dengan tim node lain dan data event dari event di seluruh Federation — ini tersegel ke tuan rumah, penerus tidak bisa membacanya",
         "stufen.k.relay.uebertragen.6": "Sinyal Level 2 setiap instance (bertanda tangan, hanya lewat koneksi Level 2, berlaku 3 hari, diperbarui setiap 6 jam, saat ada perubahan setiap 10 menit): menunjukkan siapa yang bisa dijangkau lewat Level 2 (bergabung dengan tim), dan membawa status sinkronisasi sendiri — dengan begitu tuan rumah event di seluruh Federation juga melihat status node yang hanya mereka kenal lewat Relay",
         "stufen.k.relay.uebertragen.7": "Event di seluruh Federation beserta papan peringkat lewat hingga 6 server, tidak pernah kembali ke tuan rumah atau lewat server yang sudah dilalui; hanya event dengan paket bertanda tangan, yang disembunyikan admin tidak",
         "stufen.k.relay.uebertragen.8": "Daftar inventaris: setiap server asal setiap 6 jam menandatangani daftar inventaris Relay-nya (hanya ID dan waktu tanda tangan); node mengambilnya setiap jam dari mitra langsung dan meneruskannya. Yang tidak tercantum dihapus penerima; daftar yang lebih tua dari 2 hari tidak berlaku, tanpa daftar valid selama 7 hari data Relay server asal ini menghilang",
-    ]
-
-    private static let _id8: [String: String] = [
         "stufen.k.relay.weiter.1": "Bisa dimatikan per instance (Admin › Federation › Jaringan › Data & privasi atau fed.py): angka, data (termasuk peta panas), event — mati berarti: hanya entri sendiri yang keluar, menerima tetap berjalan; jika Relay event mati, mitra hanya mendapat event kami dan hanya baris dari kami dan dari diri mereka sendiri",
         "stufen.k.relay.weiter.2": "Disimpan hanya dengan bukti server asal yang valid; entri rider (rider, sesi, keikutsertaan, bergabung dengan tim) hanya jika “di seluruh jaringan” tercantum di bukti bertanda tangan, tanda hapus hanya dengan bukti server asal tepat untuk jenis ini; bukti lama yang diputar ulang tidak berpengaruh dan tidak diteruskan",
         "stufen.k.relay.weiter.3": "Log Relay memadatkan diri sendiri: per entri hanya yang terbaru yang tersisa, tanda hapus tetap",
@@ -6637,6 +6742,12 @@ enum LocFed {
         "perfTor.performanceAcrossTheNetwork": "Prestasjon i nettverket",
         "perfTor.thePerformanceBoardComparesYour": "Prestasjonstavlen sammenligner dagsplasseringene dine med utøverne på alle servere i Pumpfoil-nettverket. Den er bare synlig hvis du selv deltar — da teller du også med i feltet til de andre (uten navnet ditt).",
         "perfTor.whyOnlyWithConsentDaily": "Hvorfor bare med samtykke? Dagsplasseringer og sesongpoeng beregnes samlet for hele nettverket. Hvis utøvere uten samtykke også ble talt med her, ville alle på denne serveren fått andre plasser og poeng enn i resten av nettverket — stillingen ville ikke lenger stemme med den på de andre serverne.",
+        "ruht.artikel": "Denne delen beskriver hvordan nettverket fungerer. Akkurat nå kjører det bare mellom våre egne servere; ingen plattform fra en annen operatør er tilkoblet.",
+        "ruht.dabei": "Du har samtykket tidligere. Du kan fortsatt endre eller avslutte det under fanen for samtykke.",
+        "ruht.link": "Les mer: One board, every watch (engelsk)",
+        "ruht.linkFed": "Les mer: Føderasjonen",
+        "ruht.text": "Ingen plattform fra en annen operatør er tilkoblet. Disse innstillingene påvirker derfor verken topplistene eller Performance board: på pumpfoil.org er alle automatisk med, med eller uten samtykke. Årsaken er lisensvilkårene til klokkeleverandørene.",
+        "ruht.titel": "Nettverket er satt på pause",
         "schaufenster.next": "Neste",
         "schaufenster.noConnectedOperatorPresentsItself": "Ingen tilkoblet operatør presenterer seg her ennå.",
         "schaufenster.previous": "Forrige",
@@ -6664,15 +6775,15 @@ enum LocFed {
         "stufen.k.1.uebertragen.15": "Rader for egne utøvere i disse topplistene bare med samtykke og aldri under 16, etter personvernet deres i nettverket (sted av → ingen spot, ingen tidssone; starttidspunkt av → bare hel time); det endelige resultatet beholder dem som samtykket ved påmelding",
         "stufen.k.1.uebertragen.16": "Deltakelse i federationsomfattende eventer hos andre verter: vert, event, utøver-ID, siden når, vilkårshash — signert, i hele nettverket",
         "stufen.k.1.uebertragen.17": "Navneliste: saltet hash av visningsnavnet til kontoer med samtykke (inkludert skjulte, ikke under 16), uten opprettelsesdato — bare for navn som er unike i hele nettverket; i hele nettverket, også via tredjeparter",
+    ]
+
+    private static let _nb4: [String: String] = [
         "stufen.k.1.uebertragen.18": "Hvilke kontoer som finnes (bare ID; bare kontoer med samtykke, aldri under 16; bare direkte partnere) — hvis en konto slettes eller samtykket trekkes tilbake, sletter hver partner alt om den: gjestekonto, meldinger, kommentarer, likerklikk, bilder, spotbeskrivelser, speil, sikkerhetskopier; endelige eventresultater beholder navn og verdi, bilde og øktlenke fjernes. I hele nettverket hvis utøveren deltok i hele nettverket",
         "stufen.k.1.uebertragen.19": "Spots: navn, vann, midtpunkt, antall økter — teller bare økter fra utøvere med samtykke (16+) som har «sted og spot» på i nettverket for utøver og node, i sporter noden deler, uten skjulte steder; node med sted av: ingen spots; i hele nettverket",
         "stufen.k.1.uebertragen.2": "Per økt: start (på sekundet; bare hel time hvis «nøyaktig starttidspunkt» er av i nettverket; 12:00 lokal tid med «skjul tid»), sport, sted- og spot-ID (mangler hvis stedet er skjult eller «sted og spot» er av i nettverket), bildetekst (alltid), lenke (ikke på headless-noder)",
         "stufen.k.1.uebertragen.20": "Spotbeskrivelser (tekst, forfatterens navn og bilde, spot med sted, antall likerklikk, endringstidspunkt; uten bilder), bare fra forfattere med samtykke som har «sted og spot» på i nettverket (utøver og node) — skjult eller slettet → borte overalt; i hele nettverket, også via tredjeparter",
         "stufen.k.1.uebertragen.21": "Heatmap: bare antall økter per kartrute (ingen økt, ikke noe spor, ingen utøver), daglig — bare økter fra utøvere med samtykke (16+) og «sted og spot» på i nettverket, nodens sportsfilter; en node med sted av sender en tom heatmap; signert av hjemmet, sendt videre i hele nettverket",
         "stufen.k.1.uebertragen.22": "Hvilke spots som er grønne akkurat nå — bare ja/nei, samme regel som lokalt; teller bare utøvere med samtykke og «sted og spot» på i nettverket, som «der akkurat nå» bare med nøyaktig starttidspunkt i nettverket; node med sted eller starttidspunkt av: ingen; i hele nettverket via de signerte nettverkstallene",
-    ]
-
-    private static let _nb4: [String: String] = [
         "stufen.k.1.uebertragen.23": "Team med godtatte teamvilkår: navn, våpen, farge, land. Versjon 1 (bare eventer): bare offentlige team, som medlemmer bare de som deltar i et pågående eller kommende federationsomfattende event; «team i nettverket» (versjon 2): i tillegg beskrivelse, hvordan man blir med, og alle medlemmer med navn og rolle som samtykket ved påmelding — aldri uten samtykke eller under 16; i hele nettverket",
         "stufen.k.1.uebertragen.24": "Å bli med i team på andre servere fungerer bare hvis serveren deres kan nås via nivå 2-forbindelser: påmeldingen erklæres i eget hjem og går med kvitteringen sin bare via nivå 2-forbindelser til teamets hjem (navn, land, profilbilde, tidspunkt for påmelding)",
         "stufen.k.1.uebertragen.3": "Nøkkeltall: antall runder, distanse og tid på foilen, topp- og beste verdier (distanse, varighet, fart, lengste gli), pumps (gammel telling og pg-1), sprinter (100/200/300 m, 60 s), total distanse, gjenkjenningstype",
@@ -6712,15 +6823,15 @@ enum LocFed {
         "stufen.k.2.uebertragen.4": "Spor per runde (uten padlingen imellom), tynnet ut (høyst 400 punkter, 40 runder) — for heatmapen hos partneren",
         "stufen.k.2.uebertragen.5": "Bilder og videolenker for økten (ikke sperret, ikke fra venterommet for nye kontoer); utstyr er på nivå 1 (siden 2.12.2026; eldre noder sender fortsatt stab, mast, brett, som fortsatt vises)",
         "stufen.k.2.uebertragen.6": "Per runde (høyst 400 punkter): fart og pumpetakt per sporpunkt, posisjoner for gjenkjente pumps, alle sprintvinduer — partnerens kart farges tilsvarende som lokalt; puls per punkt bare hvis utøver OG node tillater puls i nettverket",
+    ]
+
+    private static let _nb5: [String: String] = [
         "stufen.k.2.uebertragen.7": "Foiler-siden live: partneren ber hjemmet om den på nytt ved hvert besøk; ingenting av den lagres",
         "stufen.k.2.uebertragen.8": "Live-spot til bekreftede venner hos partneren (eget samtykke per venn)",
         "stufen.k.2.weiter.1": "Nivå 2 forutsetter «Ja, jeg deltar i de verdensomspennende rangeringene» og slår det på; trekkes jaet tilbake, avsluttes også nivå 2. Tilbake til nivå 1 virker umiddelbart, å slå på igjen tidligst én time etter siste tilbaketrekking; sperret under 16",
         "stufen.k.2.weiter.2": "I hele nettverket: hjemmet signerer hver kopi; direkte partnere sender den videre bare over egne nivå 2-forbindelser, relayer kan ikke endre noe",
         "stufen.k.2.weiter.3": "Samtykke trukket tilbake eller økten ikke lenger i den grunnleggende utvekslingen → signert slettemerke langs de samme veiene, detaljene forsvinner overalt (vanligvis i løpet av minutter)",
         "stufen.k.2.weiter.4": "Puls er et felt i personvernet i nettverket (i samtykkedialogen, standard av — bare når utøveren eksplisitt huker av): virksomt bare hvis utøver OG hjemmenode tillater det — da går det overalt der detaljene går. En node med puls av lagrer ingen og sender ikke videre kvitteringer med puls; noder bare bak den får da ikke disse detaljene",
-    ]
-
-    private static let _nb5: [String: String] = [
         "stufen.k.2.weiter.5": "Federationsomfattende eventer: med nivå 2 automatisk med fra eventets start — ikke i eventer utøveren selv har forlatt; eventdata forseglet til verten, etter personvernet i nettverket, aldri puls; hvis plattformen valgte «uten GPS», også der bare tegningen i stedet for sporet. Tilbake til nivå 1 avslutter den automatiske deltakelsen i pågående eventer",
         "stufen.k.2.weiter.6": "Foiler-siden live: med «nivå 2 i hele nettverket» og virksomt nivå 2 til partneren bare delene som er synlige for alle; bekreftede venner ser den også uten nivå 2, da fullstendig (inkl. vekt). Live-spot bare med «nivå 2 i hele nettverket» og virksomt nivå 2. Begge aldri uten ja til rangeringene, aldri under 16",
         "stufen.k.2.weiter.7": "Personvernet i nettverket gjelder også her: sted av → foiler-side uten hjemmespot og spotnavn, live-spot uten spot; starttidspunkt av → tider på foiler-siden bare til hel time, ingen live-spot",
@@ -6760,15 +6871,15 @@ enum LocFed {
         "stufen.k.5.gespeichert.2": "Skrivebeskyttet kopi: en andre instans kjører skrivebeskyttet på standbyen, bare lokalt tilgjengelig (foil-node slipper /ersatz-lesen/… gjennom); originalen oppgir adressen i /api/ersatz-lesen og i CSP-en. Ingen lastbalanserer, ingen DNS",
         "stufen.k.5.nicht.1": "Ingenting fra erstatningen til originalen unntatt kontrollmeldinger (kvitteringer, forespørsel om basissikkerhetskopi)",
         "stufen.k.5.nicht.2": "Ikke noe gjensidig speil: nivå 5 går bare fra originalen til erstatningen, uten noen tvillingkunngjøring til andre partnere; speilblokker fra den tidligere versjonen slettes hos partneren av avsenderen",
+    ]
+
+    private static let _nb6: [String: String] = [
         "stufen.k.5.titel": "Hot swap: erstatningsserver hos samme operatør",
         "stufen.k.5.uebertragen.1": "Fra original til erstatning, fortløpende: hele databasen som Postgres-standby (WAL-pakker over HTTPS, omtrent 1 minutts forsinkelse) — alle kontoer med tilgangsdata og adminrettigheter, økter, team, eventer, utseende, partnere, samme ID-er",
         "stufen.k.5.uebertragen.2": "Ved start og etter hvert avbrudd en basissikkerhetskopi (pg_basebackup) etter forespørsel fra erstatningen, kan gjenopptas i biter på 8 MB, kontrollsum (SHA-256) verifisert",
         "stufen.k.5.uebertragen.3": "Alle filer fra data/ og media/ (rådata, bilder, logoer): endringer i hver synkroniseringssyklus, slettinger hver 6. t",
         "stufen.k.5.uebertragen.4": "Originalens identitetspakke (.env og signeringsnøkkel), forseglet til erstatningen, hentet på nytt hver 6. time",
         "stufen.k.5.uebertragen.5": "Opplastinger: klokker og apper faller også tilbake til partneren med haken «nivå 5» når originalen gjentatte ganger ikke svarer og partneren gjør det — med haken alene, uten rolle og uten individuelt valg; aldri for utøvere under 16. Partneren bare parkerer dataene og leverer dem til hjemmet",
-    ]
-
-    private static let _nb6: [String: String] = [
         "stufen.k.5.weiter.1": "Partnerens rolle teller bare fra dens signerte svar. Hvis begge står i den signerte serverlisten, må operatøren der være den samme — ellers avviser serveren haken (409) eller fjerner den selv ved neste synkronisering; hvis en ikke er oppført, gjelder erklæringen fra begge administratorer",
         "stufen.k.5.weiter.10": "Rolle fjernet, ikke samsvarende, partner sperret eller fjernet fra partnerlisten → arkivering av hos originalen, spool og basissikkerhetskopi slettet; på erstatningen stoppes den skrivebeskyttede kopien, databasekopi, filer og identitetspakke blir værende (ikke lenger oppdatert)",
         "stufen.k.5.weiter.11": "Ved første oppsett starter originalen databasen sin på nytt én gang hvis arkivering ikke allerede var på (noen sekunder uten database)",
@@ -6808,15 +6919,15 @@ enum LocFed {
         "stufen.k.immer.uebertragen.5": "Vertens federationsomfattende eventer inkludert topplister til alle partnere, også nivå 1-partnere (egne utøvere bare med samtykke, aldri under 16, med personvernet deres i nettverket); eventer bare for noden blir på noden",
         "stufen.k.immer.uebertragen.6": "Teameventer til hjemmet til medlemmer på andre servere, synlige der bare for disse medlemmene: rader for lokale medlemmer bare med samtykke, aldri under 16, med personvernet deres i nettverket; summer uten navn",
         "stufen.k.immer.uebertragen.7": "Kommentarer (skrive, redigere, slette, svare) på økter fra andre instanser, likerklikk og meldinger på spotbeskrivelsene deres — bare med eget samtykke, aldri under 16, bare på innhold fra utøvere i nettverket; å slette egne kommentarer fungerer alltid. Likerklikk på økter fra andre instanser også uten samtykke — da anonymt, bare som antall (pseudonym per server, ikke noe navn, ikke noe bilde, ingen konto-ID); aldri under 16",
-        "stufen.k.immer.uebertragen.8": "Å melde økter fra andre instanser — «ser ikke ut som pumpfoil», «upassende» og melding av kommentarer — fungerer alltid (også uten samtykke fra den som melder, også hvis likerklikk og kommentarer er av hos partneren, også for økter som bare kom via relay; ikke ved meldingsforbud, aldri under 16): meldingen går synkronisert gjennom hele nettverket, den som melder bare som pseudonym, og hjemmet behandler den som en lokal melding («ikke pumpfoil»: ut av nettverket til utøveren tildeler den). Kan ikke slås av, heller ikke på nivå 1",
-        "stufen.k.immer.uebertragen.9": "Vennskap med utøvere hos direkte partnere: bare hvis begge har samtykket, aldri under 16; etter en tilbaketrekking avsluttes det hos partneren (et nytt ja gjenoppretter det ikke). Venner ser profilsiden inkl. vekt live fra hjemmet, med utøverens personvern i nettverket",
-        "stufen.k.immer.weiter.1": "Et nivå gjelder bare hvis BEGGE sider er enige: hver instans får vite (signert, hvert 10. min eller umiddelbart fra en avvisning) opptil hvilket nivå partneren tar imot fra den; den laveste verdien gjelder, fra nivå 3 bare med registrert avtale (DPA) eller samme operatør. Administratorer ser i partnerlisten når partneren tar imot mindre",
-        "stufen.k.immer.weiter.10": "Nettverksavtale (versjon nv-3, lesbar på tysk og engelsk i admin): formål, slettefrister, sikkerhet, melding av hendelser innen 24 t, utmelding; manifestet registrerer godtakelsen med versjon, teksthash og tidspunkt, og en ny versjon må godtas på nytt",
-        "stufen.k.immer.weiter.11": "Noder utenfor EU/EØS: manifestet må oppgi grunnlaget for overføringen (beslutning om tilstrekkelig beskyttelsesnivå, standard personvernbestemmelser, bindende virksomhetsregler eller beskrevet med ord) — uten det lagrer noden ikke noe manifest. Utøvere ser «server i <land>, utenfor EU» i nettverksvisningen",
-        "stufen.k.immer.weiter.12": "Hver forespørsel mellom servere er signert (Ed25519, klokke ±5 min, bundet til mottakeren, skrivende forespørsler kan ikke spilles av på nytt); avvisninger (sperret, fjernet fra listen, sperreliste, ikke partner) kommer signert tilbake, deretter spør avsenderen bare hvert 30. min",
     ]
 
     private static let _nb7: [String: String] = [
+        "stufen.k.immer.uebertragen.8": "Å melde økter fra andre instanser — «ser ikke ut som pumpfoil», «upassende» og melding av kommentarer — fungerer alltid (også uten samtykke fra den som melder, også hvis likerklikk og kommentarer er av hos partneren, også for økter som bare kom via relay; ikke ved meldingsforbud, aldri under 16): meldingen går synkronisert gjennom hele nettverket, den som melder bare som pseudonym, og hjemmet behandler den som en lokal melding («ikke pumpfoil»: ut av nettverket til utøveren tildeler den). Kan ikke slås av, heller ikke på nivå 1",
+        "stufen.k.immer.uebertragen.9": "Vennskap med utøvere hos direkte partnere: bare hvis begge har samtykket, aldri under 16; etter en tilbaketrekking avsluttes det hos partneren (et nytt ja gjenoppretter det ikke). Venner ser profilsiden inkl. vekt live fra hjemmet, med utøverens personvern i nettverket",
+        "stufen.k.immer.weiter.1": "Et nivå gjelder bare hvis BEGGE sider er enige: hver instans får vite (signert, hvert 10. min eller umiddelbart fra en avvisning) opptil hvilket nivå partneren tar imot fra den; den laveste verdien gjelder, fra nivå 3 bare med registrert avtale (DPA) eller samme operatør. Administratorer ser i partnerlisten når partneren tar imot mindre",
+        "stufen.k.immer.weiter.10": "Nettverksavtale (versjon nv-4, lesbar på tysk og engelsk i admin): formål, slettefrister, sikkerhet, melding av hendelser innen 24 t, utmelding; manifestet registrerer godtakelsen med versjon, teksthash og tidspunkt, og en ny versjon må godtas på nytt",
+        "stufen.k.immer.weiter.11": "Noder utenfor EU/EØS: manifestet må oppgi grunnlaget for overføringen (beslutning om tilstrekkelig beskyttelsesnivå, standard personvernbestemmelser, bindende virksomhetsregler eller beskrevet med ord) — uten det lagrer noden ikke noe manifest. Utøvere ser «server i <land>, utenfor EU» i nettverksvisningen",
+        "stufen.k.immer.weiter.12": "Hver forespørsel mellom servere er signert (Ed25519, klokke ±5 min, bundet til mottakeren, skrivende forespørsler kan ikke spilles av på nytt); avvisninger (sperret, fjernet fra listen, sperreliste, ikke partner) kommer signert tilbake, deretter spør avsenderen bare hvert 30. min",
         "stufen.k.immer.weiter.13": "Avsenderen signaliserer nyheter med et signert puff; mottakeren henter alltid selv",
         "stufen.k.immer.weiter.14": "Opptak: en ny node sender inn en selvsignert søknad (operatør, kontakt, kolofon, personvernerklæring, ønsket nivå); den godtas først etter at en avtale er registrert, svaret går signert tilbake. Når den legges inn i serverlisten, kontrollerer verktøyet nodens manifest (signatur, obligatoriske opplysninger, gjeldende nettverksavtale godtatt)",
         "stufen.k.immer.weiter.15": "Federationsomfattende eventer: nye globale eventer fra det offisielle teamet og godtatte forslag er federationsomfattende som standard. Påmelding per event på eget hjem med alle deltakervilkår, bare med samtykke (nivå 1; klikket på «Bli med» kan gi det samtidig), aldri under 16; gjester melder seg på i hjemmet sitt",
@@ -6856,15 +6967,15 @@ enum LocFed {
         "stufen.k.relay.titel": "Videresending via instanser som ikke er partnere",
         "stufen.k.relay.uebertragen.1": "Relay nivå 1 «tall» (standard på): hver instans signerer sine egne summer — utøvere (kontoer), økter, pumps, pumper akkurat nå, bare over egne utøvere med samtykke (aldri under 16, ingen gjester) og bare som tall; eget banner teller alle egne utøvere lokalt — i tillegg plasseringen til spotene sine (~100 m) og spots som er grønne akkurat nå (bare ja/nei, ~10 m), disse bare fra økter fra utøvere med samtykke og personvern i nettverket «sted». Resultat: de samme nettverksandelene overalt, hver node legger til sine egne utøvere uten samtykke",
         "stufen.k.relay.uebertragen.2": "Relay nivå 2 «nivå 1-data i hele nettverket»: navn, bilde og nøkkeltall for økter fra utøvere med samtykke (nivå 1), med kvitteringen deres; lagres bare hvis «i hele nettverket» står i hjemmets signerte kvittering. Slettemerker også signert",
+    ]
+
+    private static let _nb8: [String: String] = [
         "stufen.k.relay.uebertragen.3": "«Nivå 2 i hele nettverket» (utøveren velger nivå 2): detaljer, signert av hjemmet, BARE over forbindelser med virksomt nivå 2 — hver instans sender dem bare til slike partnere og tar bare imot dem fra slike partnere. Puls bare hvis utøver OG hjem tillater det i hele federationen. Tilbakekalling som signert slettemerke langs samme vei",
         "stufen.k.relay.uebertragen.4": "Også i hele nettverket via relayet: deltakelser i federationsomfattende eventer, team i nettverket, plattformidentitet inkl. bilder til utstillingsvinduet, spots og spotbeskrivelser (bare fra bidrag med samtykke og personvern i nettverket «sted»), hasher av visningsnavnene til utøvere med samtykke, heatmaps (bare økter med personvern i nettverket «sted»)",
         "stufen.k.relay.uebertragen.5": "Bare over nivå 2-forbindelser: påmeldinger til team hos andre noder og eventdataene i federationsomfattende eventer — sistnevnte forseglet til verten, videresendere kan ikke lese dem",
         "stufen.k.relay.uebertragen.6": "Nivå 2-signal fra hver instans (signert, bare over nivå 2-forbindelser, gyldig 3 dager, fornyet hver 6. t, hvert 10. min med ny synkroniseringsstand): viser hvem som kan nås over nivå 2 (teampåmeldinger) og bærer sin egen synkroniseringsstand — verter for federationsomfattende eventer ser dermed også standen til noder de bare kjenner via relayet",
         "stufen.k.relay.uebertragen.7": "Federationsomfattende eventer inkl. topplister over opptil 6 servere, aldri tilbake til verten eller via en server de allerede har kommet gjennom; bare eventer med signert pakke, ikke dem administratoren har skjult",
         "stufen.k.relay.uebertragen.8": "Beholdningslister: hvert hjem signerer en liste over relay-beholdningen sin hver 6. t (bare ID-er og signeringstidspunkt); noder henter dem hver time fra direkte partnere og sender dem videre. Det som ikke står på den, slettes av mottakeren; lister eldre enn 2 dager teller ikke, uten gyldig liste i 7 dager forsvinner de videresendte dataene fra det hjemmet",
-    ]
-
-    private static let _nb8: [String: String] = [
         "stufen.k.relay.weiter.1": "Kan slås av per instans (Admin › Federation › Nettverk › Data og personvern eller fed.py): tall, data (inkl. heatmaps), eventer — av betyr at bare egne oppføringer går ut, mottak fortsetter; med event-relay av får partnere bare våre eventer og bare rader fra oss og dem selv",
         "stufen.k.relay.weiter.2": "Lagres bare med gyldig kvittering fra hjemmet; utøveroppføringer (utøver, økt, deltakelse, teampåmelding) bare hvis «i hele nettverket» står i den signerte kvitteringen, slettemerker bare med en hjemmekvittering av nøyaktig den typen; en gammel kvittering som spilles av på nytt, har ingen virkning og sendes ikke videre",
         "stufen.k.relay.weiter.3": "Relay-loggen komprimerer seg selv: per oppføring blir bare den nyeste værende, slettemerker blir værende",
@@ -7055,6 +7166,12 @@ enum LocFed {
         "perfTor.performanceAcrossTheNetwork": "Performance u cijeloj mreži",
         "perfTor.thePerformanceBoardComparesYour": "Performance Board uspoređuje tvoje dnevne plasmane s vozačima sa svih poslužitelja u Pumpfoil mreži. Vidljiv je samo ako i sam sudjeluješ — tada se ondje i ti računaš u polju ostalih (bez imena).",
         "perfTor.whyOnlyWithConsentDaily": "Zašto samo uz privolu? Dnevni plasmani i sezonski bodovi izračunavaju se zajednički za cijelu mrežu. Kad bi se ovdje računali i vozači bez privole, na ovom bi poslužitelju svi dobili drukčije plasmane i bodove nego u ostatku mreže — bodovno stanje više ne bi bilo isto kao na drugim poslužiteljima.",
+        "ruht.artikel": "Ovaj dio opisuje kako mreža radi. Trenutačno radi samo između naših vlastitih poslužitelja; nijedna platforma drugog operatera nije povezana.",
+        "ruht.dabei": "Tvoja privola dana je ranije. I dalje je možeš promijeniti ili povući na kartici privole.",
+        "ruht.link": "Više: One board, every watch (na engleskom)",
+        "ruht.linkFed": "Više o tome: Federacija",
+        "ruht.text": "Nije povezana nijedna platforma drugog operatera. Zato ove postavke ne utječu na ljestvice ni na Performance board: na pumpfoil.org svi sudjeluju automatski, s privolom ili bez nje. Razlog su licencni uvjeti proizvođača satova.",
+        "ruht.titel": "Mreža je pauzirana",
         "schaufenster.next": "Dalje",
         "schaufenster.noConnectedOperatorPresentsItself": "Još se nijedan povezani operater ovdje ne predstavlja.",
         "schaufenster.previous": "Natrag",
@@ -7082,15 +7199,15 @@ enum LocFed {
         "stufen.k.1.uebertragen.15": "Retci vlastitih vozača na tim ljestvicama samo uz „da“ i nikad ispod 16, prema njihovoj privatnosti u mreži (mjesto isključeno → bez spota, bez vremenske zone; vrijeme početka isključeno → samo puni sat); u konačnom rezultatu ostaje tko je pri sudjelovanju dao privolu",
         "stufen.k.1.uebertragen.16": "Sudjelovanja na događajima na razini federacije drugih domaćina: domaćin, događaj, oznaka vozača, od kada, hash uvjeta — potpisano, u cijeloj mreži",
         "stufen.k.1.uebertragen.17": "Popis imena: posoljeni hash prikaznog imena računa s „da“ (i skrivenih, bez mlađih od 16), bez datuma stvaranja — samo za jedinstvena imena u cijeloj mreži; u cijeloj mreži, i preko trećih",
+    ]
+
+    private static let _hr4: [String: String] = [
         "stufen.k.1.uebertragen.18": "Koji računi postoje (samo oznaka; samo računi s „da“, nikad ispod 16; samo izravnim partnerima) — ako se račun izbriše ili „da“ povuče, svaki partner briše sve povezano: gostujući račun, poruke, komentare, lajkove, slike, opise spotova, zrcala, sigurnosne kopije; u konačnim rezultatima događaja ostaju ime i vrijednost, slika i poveznica na sesiju otpadaju. U cijeloj mreži ako je vozač sudjelovao u cijeloj mreži",
         "stufen.k.1.uebertragen.19": "Spotovi: naziv, vodena površina, središte, broj sesija — računaju se samo sesije vozača s „da“ (od 16), kojima je „Mjesto i spot“ u mreži uključeno kod vozača i čvora, u sportovima koje čvor daje u mrežu, bez skrivenih mjesta; čvorovi s isključenim mjestom: bez spotova; u cijeloj mreži",
         "stufen.k.1.uebertragen.2": "Po sesiji: početak (na sekundu točno; samo puni sat ako je „Točno vrijeme početka“ u mreži isključeno; 12:00 lokalno vrijeme uz „Sakrij vrijeme“), sport, mjesto i oznaka spota (nedostaju uz skriveno mjesto ili isključeno „Mjesto i spot“ u mreži), opis slike (uvijek), poveznica (ne kod čvorova bez sučelja)",
         "stufen.k.1.uebertragen.20": "Opisi spotova (tekst, ime i slika autora, spot s položajem, broj lajkova, vrijeme promjene; bez fotografija), samo od autora s „da“ kojima je „Mjesto i spot“ u mreži uključeno (vozač i čvor) — sakriveno ili izbrisano → posvuda nestaje; u cijeloj mreži, i preko trećih",
         "stufen.k.1.uebertragen.21": "Toplinska karta: samo broj sesija po ćeliji karte (bez sesije, bez staze, bez vozača), dnevno — samo sesije vozača s „da“ (od 16) i uključenim „Mjesto i spot“ u mreži, filtar sportova čvora; čvor s isključenim mjestom šalje praznu toplinsku kartu; potpisano od matičnog poslužitelja, prosljeđuje se kroz cijelu mrežu",
         "stufen.k.1.uebertragen.22": "Koji su spotovi upravo zeleni — samo da/ne, pravilo kao lokalno; računaju se samo vozači s „da“ i „Mjesto i spot“ u mreži, kao „upravo ondje“ samo s točnim vremenom početka u mreži; čvorovi s isključenim mjestom ili vremenom početka: ništa; u cijeloj mreži preko potpisanih mrežnih brojki",
-    ]
-
-    private static let _hr4: [String: String] = [
         "stufen.k.1.uebertragen.23": "Timovi s prihvaćenim timskim uvjetima: ime, grb, boja, zemlja. Verzija 1 (samo za događaje): samo javni timovi, kao članovi samo oni koji sudjeluju na događaju na razini federacije u tijeku ili nadolazećem; „Tim u mreži“ (verzija 2): uz to opis, način pridruživanja i svi članovi s imenom i ulogom koji su pri pridruživanju pristali — nikad bez „da“ ili ispod 16; u cijeloj mreži",
         "stufen.k.1.uebertragen.24": "Pridruživanje timovima drugih poslužitelja moguće je samo ako je njihov poslužitelj dostupan preko veza Razine 2: pridruživanje se izjavljuje kod vlastitog matičnog poslužitelja i putuje s njegovim dokazom samo preko veza Razine 2 do matičnog poslužitelja tima (ime, zemlja, profilna slika, vrijeme pridruživanja)",
         "stufen.k.1.uebertragen.3": "Ključne brojke: broj vožnji, udaljenost i vrijeme na foilu, najviše i najbolje vrijednosti (udaljenost, trajanje, brzina, najdulje klizanje), pumpovi (staro brojanje i pg-1), sprintovi (100/200/300 m, 60 s), ukupna udaljenost, način prepoznavanja",
@@ -7130,15 +7247,15 @@ enum LocFed {
         "stufen.k.2.uebertragen.4": "Staza po vožnji (bez veslanja između), prorijeđena (najviše 400 točaka, 40 vožnji) — za toplinsku kartu kod partnera",
         "stufen.k.2.uebertragen.5": "Fotografije i poveznice na videozapise sesije (ne blokirane, ne iz čekaonice novih računa); oprema je u Razini 1 (od 02.12.2026.)",
         "stufen.k.2.uebertragen.6": "Po vožnji (najviše 400 točaka): brzina i ritam pumpanja po točki staze, mjesta prepoznatih pumpova, svi prozori sprinta — karta kod partnera boji se prema tome kao lokalno; puls po točki samo ako vozač I čvor dopuštaju puls u mreži",
+    ]
+
+    private static let _hr5: [String: String] = [
         "stufen.k.2.uebertragen.7": "Stranica foilera uživo: partner je pri svakom otvaranju iznova dohvaća s matičnog poslužitelja; ništa od toga se ne sprema",
         "stufen.k.2.uebertragen.8": "Spot uživo potvrđenim prijateljima kod partnera (vlastiti pristanak za svakog prijatelja)",
         "stufen.k.2.weiter.1": "Razina 2 pretpostavlja „Da, sudjelujem na svjetskim ljestvicama“ i uključuje ga zajedno; tko opozove „da“, gubi i Razinu 2. Povratak na Razinu 1 ide odmah, ponovno uključivanje najranije jedan sat nakon posljednjeg opoziva; ispod 16 blokirano",
         "stufen.k.2.weiter.2": "U cijeloj mreži: matični poslužitelj potpisuje svaku kopiju; izravni partneri prosljeđuju je samo preko svojih vlastitih veza Razine 2, posrednici ništa ne mogu mijenjati",
         "stufen.k.2.weiter.3": "Privola povučena ili sesija više nije u osnovnoj razmjeni → potpisana oznaka brisanja istim putem, pojedinosti posvuda nestaju (obično u roku od nekoliko minuta)",
         "stufen.k.2.weiter.4": "Puls je polje privatnosti u mreži (u dijalogu privole, zadano isključeno — samo uz izričitu kvačicu vozača): vrijedi samo ako ga vozač I matični čvor dopuštaju — tada ide s pojedinostima posvuda. Čvor s isključenim pulsom ne sprema ga i ne prosljeđuje dokaze s pulsom; čvorovi samo iza njega tada ne dobivaju te pojedinosti",
-    ]
-
-    private static let _hr5: [String: String] = [
         "stufen.k.2.weiter.5": "Događaji na razini federacije: uz Razinu 2 automatski sudjeluješ od početka događaja — ne na događajima s kojih se vozač sam odjavio; podaci događaja zapečaćeni domaćinu, prema privatnosti u mreži, nikad puls; ako je platforma odabrala „bez GPS-a“, i ondje samo crtež umjesto staze. Povratak na Razinu 1 završava automatska sudjelovanja u događajima u tijeku",
         "stufen.k.2.weiter.6": "Stranica foilera uživo: uz „Razina 2 u cijeloj mreži“ i važeću Razinu 2 prema partneru samo dijelovi za sve; potvrđeni prijatelji vide je i bez Razine 2, tada cijelu (uključujući težinu). Spot uživo samo uz „Razina 2 u cijeloj mreži“ i važeću Razinu 2. Oboje nikad bez „da“ za ljestvice, nikad ispod 16",
         "stufen.k.2.weiter.7": "Privatnost u mreži vrijedi i ovdje: mjesto isključeno → stranica foilera bez matičnog spota i naziva spotova, spot uživo bez spota; vrijeme početka isključeno → vremena na stranici foilera samo na puni sat, bez spota uživo",
@@ -7178,15 +7295,15 @@ enum LocFed {
         "stufen.k.5.gespeichert.2": "Kopija samo za čitanje: na standbyju radi druga instanca samo za čitanje, dostupna samo lokalno (foil-node prosljeđuje /ersatz-lesen/…); izvornik navodi njezinu adresu u /api/ersatz-lesen i u CSP-u. Bez load balancera, bez DNS-a",
         "stufen.k.5.nicht.1": "Ništa od zamjene prema izvorniku osim upravljanja (potvrde, zahtjev za osnovnu kopiju)",
         "stufen.k.5.nicht.2": "Bez uzajamnog zrcala: Razina 5 ide samo od izvornika prema zamjeni, bez najave blizanca drugim partnerima; blokove zrcala iz ranije verzije pošiljatelj briše kod partnera",
+    ]
+
+    private static let _hr6: [String: String] = [
         "stufen.k.5.titel": "Hot Swap: zamjenski poslužitelj istog operatera",
         "stufen.k.5.uebertragen.1": "Od izvornika prema zamjeni, kontinuirano: cijela baza podataka kao Postgres standby (WAL paketi preko HTTPS-a, kašnjenje oko 1 minute) — svi računi s pristupnim podacima i administratorskim pravom, sesije, timovi, događaji, izgled, partneri, isti ID-ovi",
         "stufen.k.5.uebertragen.2": "Na početku i nakon svakog prekida osnovna kopija (pg_basebackup) na zahtjev zamjene, u komadima od 8 MB s mogućnošću nastavka, provjerena kontrolnim zbrojem (SHA-256)",
         "stufen.k.5.uebertragen.3": "Sve datoteke iz data/ i media/ (sirovi podaci, fotografije, logotipi): promjene u svakom ciklusu usklađivanja, brisanja svakih 6 h",
         "stufen.k.5.uebertragen.4": "Paket identiteta izvornika (.env i ključ za potpisivanje), zapečaćen za zamjenu, ponovno se preuzima svakih 6 sati",
         "stufen.k.5.uebertragen.5": "Prijenosi: satovi i aplikacije prebacuju se i na partnera s kvačicom „Razina 5“ ako izvornik opetovano ne odgovara, a partner da — već samo s kvačicom, bez uloge i bez pojedinačnog izbora; nikad za vozače mlađe od 16. Partner samo privremeno pohranjuje i predaje matičnom poslužitelju",
-    ]
-
-    private static let _hr6: [String: String] = [
         "stufen.k.5.weiter.1": "Uloga partnera vrijedi samo iz njegova potpisanog odgovora. Ako su oba na potpisanom popisu poslužitelja, operater ondje mora biti isti — inače poslužitelj odbija kvačicu (409) odnosno sam je uklanja pri sljedećem usklađivanju; ako jedan nije na popisu, vrijedi izjava obaju administratora",
         "stufen.k.5.weiter.10": "Uloga nestala, neodgovarajuća, partner blokiran ili uklonjen s popisa partnera → arhiviranje kod izvornika isključeno, spool i osnovna kopija izbrisani; kod zamjene se kopija samo za čitanje zaustavlja, kopija baze, datoteke i paket identiteta ostaju (više se ne ažuriraju)",
         "stufen.k.5.weiter.11": "Pri prvom postavljanju izvornik jednom ponovno pokreće svoju bazu podataka ako arhiviranje još nije bilo uključeno (nekoliko sekundi bez baze)",
@@ -7226,15 +7343,15 @@ enum LocFed {
         "stufen.k.immer.uebertragen.5": "Događaji domaćina na razini federacije zajedno s ljestvicama svim partnerima, i partnerima Razine 1 (vlastiti vozači samo uz privolu, nikad ispod 16, s njihovom privatnošću u mreži); lokalni događaji čvora ostaju na čvoru",
         "stufen.k.immer.uebertragen.6": "Timski događaji matičnom poslužitelju članova s drugih poslužitelja, ondje vidljivi samo tim članovima: retci lokalnih članova samo uz privolu, nikad ispod 16, s njihovom privatnošću u mreži; zbrojevi bez imena",
         "stufen.k.immer.uebertragen.7": "Komentari (pisanje, uređivanje, brisanje, odgovaranje) na sesije drugih instanci, lajkovi i prijave na njihove opise spotova — samo uz vlastitu privolu, nikad ispod 16, samo na sadržaje vozača u mreži; brisanje vlastitih komentara uvijek je moguće. Lajkovi na sesije drugih instanci i bez privole — tada anonimno, samo kao brojač (pseudonim po poslužitelju, bez imena, bez slike, bez ID-a računa); ispod 16 nikako",
-        "stufen.k.immer.uebertragen.8": "Prijave na sesije drugih instanci — „Ne izgleda kao pumpfoil“, „Neprimjereno“ i prijava komentara — uvijek su moguće (i bez privole prijavitelja, i kad su lajkovi i komentari s partnerom isključeni, i kod sesija koje su stigle samo preko Relaya; ne uz zabranu prijavljivanja, nikad ispod 16): prijava putuje sinkronizirano kroz cijelu mrežu, prijavitelj samo kao pseudonim, matični poslužitelj je primjenjuje kao lokalnu prijavu („nije pumpfoil“: izvan mreže dok vozač ne dodijeli sport). To se ne može isključiti, ni na Razini 1",
-        "stufen.k.immer.uebertragen.9": "Prijateljstva s vozačima izravnih partnera: samo ako su oboje dali privolu, nikad ispod 16; nakon opoziva završava kod partnera (novo „da“ ga ne obnavlja). Prijatelji vide profilnu stranicu uključujući težinu uživo s matičnog poslužitelja, s privatnošću vozača u mreži",
-        "stufen.k.immer.weiter.1": "Razina vrijedi samo ako OBJE strane pristanu: svaka instanca saznaje (potpisano, svakih 10 min odnosno odmah iz odbijanja) do koje razine partner od nje prihvaća; vrijedi manja vrijednost, od Razine 3 samo uz zabilježeni ugovor (AVV) ili vlastitog operatera. Administratori na popisu partnera vide kad partner prihvaća manje",
-        "stufen.k.immer.weiter.10": "Mrežni sporazum (verzija nv-3, DE i EN čitljivo u adminu): svrha, rokovi brisanja, sigurnost, prijava incidenata u roku od 24 h, izlazak; prihvaćanje manifest bilježi s verzijom, hashom teksta i vremenom, nova verzija mora se ponovno prihvatiti",
-        "stufen.k.immer.weiter.11": "Čvorovi izvan EU/EGP-a: u manifestu je obvezna osnova prijenosa (odluka o primjerenosti, standardne ugovorne klauzule, obvezujuća korporativna pravila ili opisano) — bez nje čvor ne sprema manifest. Vozači u prikazu mreže vide „Poslužitelj u <Land>, izvan EU“",
-        "stufen.k.immer.weiter.12": "Svaki zahtjev između poslužitelja je potpisan (Ed25519, vrijeme ±5 min, vezan uz primatelja, zahtjevi za pisanje ne mogu se ponoviti); odbijanja (blokiran, uklonjen s popisa, popis zabrana, nije partner) vraćaju se potpisana, nakon toga pošiljatelj pita samo još svakih 30 min",
     ]
 
     private static let _hr7: [String: String] = [
+        "stufen.k.immer.uebertragen.8": "Prijave na sesije drugih instanci — „Ne izgleda kao pumpfoil“, „Neprimjereno“ i prijava komentara — uvijek su moguće (i bez privole prijavitelja, i kad su lajkovi i komentari s partnerom isključeni, i kod sesija koje su stigle samo preko Relaya; ne uz zabranu prijavljivanja, nikad ispod 16): prijava putuje sinkronizirano kroz cijelu mrežu, prijavitelj samo kao pseudonim, matični poslužitelj je primjenjuje kao lokalnu prijavu („nije pumpfoil“: izvan mreže dok vozač ne dodijeli sport). To se ne može isključiti, ni na Razini 1",
+        "stufen.k.immer.uebertragen.9": "Prijateljstva s vozačima izravnih partnera: samo ako su oboje dali privolu, nikad ispod 16; nakon opoziva završava kod partnera (novo „da“ ga ne obnavlja). Prijatelji vide profilnu stranicu uključujući težinu uživo s matičnog poslužitelja, s privatnošću vozača u mreži",
+        "stufen.k.immer.weiter.1": "Razina vrijedi samo ako OBJE strane pristanu: svaka instanca saznaje (potpisano, svakih 10 min odnosno odmah iz odbijanja) do koje razine partner od nje prihvaća; vrijedi manja vrijednost, od Razine 3 samo uz zabilježeni ugovor (AVV) ili vlastitog operatera. Administratori na popisu partnera vide kad partner prihvaća manje",
+        "stufen.k.immer.weiter.10": "Mrežni sporazum (verzija nv-4, DE i EN čitljivo u adminu): svrha, rokovi brisanja, sigurnost, prijava incidenata u roku od 24 h, izlazak; prihvaćanje manifest bilježi s verzijom, hashom teksta i vremenom, nova verzija mora se ponovno prihvatiti",
+        "stufen.k.immer.weiter.11": "Čvorovi izvan EU/EGP-a: u manifestu je obvezna osnova prijenosa (odluka o primjerenosti, standardne ugovorne klauzule, obvezujuća korporativna pravila ili opisano) — bez nje čvor ne sprema manifest. Vozači u prikazu mreže vide „Poslužitelj u <Land>, izvan EU“",
+        "stufen.k.immer.weiter.12": "Svaki zahtjev između poslužitelja je potpisan (Ed25519, vrijeme ±5 min, vezan uz primatelja, zahtjevi za pisanje ne mogu se ponoviti); odbijanja (blokiran, uklonjen s popisa, popis zabrana, nije partner) vraćaju se potpisana, nakon toga pošiljatelj pita samo još svakih 30 min",
         "stufen.k.immer.weiter.13": "Novosti pošiljatelj javlja potpisanim poticajem; preuzima uvijek primatelj",
         "stufen.k.immer.weiter.14": "Primanje: novi čvor podnosi samopotpisani zahtjev (operater, kontakt, impresum, zaštita podataka, željena razina); prihvaća se tek nakon zabilježenog sporazuma, odgovor se vraća potpisan. Pri upisu u popis poslužitelja alat provjerava manifest čvora (potpis, obvezni podaci, prihvaćen aktualni mrežni sporazum)",
         "stufen.k.immer.weiter.15": "Događaji na razini federacije: novi globalni događaji službenog tima i prihvaćeni prijedlozi standardno su na razini federacije. Sudjelovanje po događaju na vlastitom matičnom poslužitelju sa svim uvjetima sudjelovanja, samo uz privolu (Razina 1; klik na „Sudjeluj“ može je ujedno dati), nikad ispod 16; gosti sudjeluju na svom matičnom poslužitelju",
@@ -7274,15 +7391,15 @@ enum LocFed {
         "stufen.k.relay.titel": "Prosljeđivanje preko instanci koje nisu partneri",
         "stufen.k.relay.uebertragen.1": "Relay razina 1 „Brojke“ (zadano uključeno): svaka instanca potpisuje svoje vlastite zbrojeve — vozači (računi), sesije, pumpovi, upravo pumpaju, samo o vlastitim vozačima s privolom (nikad ispod 16, bez gostiju) i samo kao broj; vlastiti banner lokalno broji sve vlastite vozače — uz to položaji njezinih spotova (~100 m) i trenutno zeleni spotovi (samo da/ne, ~10 m), ovi samo iz sesija vozača s privolom i privatnošću u mreži „Mjesto“. Rezultat: posvuda isti mrežni udjeli, po čvoru dopunjeni vlastitim vozačima bez privole",
         "stufen.k.relay.uebertragen.2": "Relay razina 2 „Podaci Razine 1 u cijeloj mreži“: ime, slika i ključne brojke sesija vozača s privolom (Razina 1), s njihovim dokazom; pohranjuje se samo ako u potpisanom dokazu matičnog poslužitelja stoji „u cijeloj mreži“. Oznake brisanja također potpisane",
+    ]
+
+    private static let _hr8: [String: String] = [
         "stufen.k.relay.uebertragen.3": "„Razina 2 u cijeloj mreži“ (vozač bira Razinu 2): pojedinosti, potpisane od matičnog poslužitelja, SAMO preko veza s važećom Razinom 2 — svaka ih instanca prosljeđuje samo takvim partnerima i prima samo od takvih. Puls samo ako ga vozač I matični poslužitelj dopuštaju na razini federacije. Povlačenje kao potpisana oznaka brisanja istim putem",
         "stufen.k.relay.uebertragen.4": "Jednako u cijeloj mreži preko Relaya: sudjelovanja na događajima na razini federacije, timovi u mreži, oznaka platforme zajedno sa slikama izloga, spotovi i opisi spotova (samo iz doprinosa s privolom i privatnošću u mreži „Mjesto“), hashevi prikaznih imena vozača s privolom, toplinske karte (samo sesije s privatnošću u mreži „Mjesto“)",
         "stufen.k.relay.uebertragen.5": "Samo preko veza Razine 2: pridruživanja timovima drugih čvorova i podaci događaja na razini federacije — oni zapečaćeni za domaćina, posrednici ih ne mogu čitati",
         "stufen.k.relay.uebertragen.6": "Signal Razine 2 svake instance (potpisan, samo preko veza Razine 2, vrijedi 3 dana, iznova svakih 6 h, pri novom stanju svakih 10 min): pokazuje tko je dostupan preko Razine 2 (pridruživanje timu) i nosi vlastito stanje usklađivanja — domaćini događaja na razini federacije time vide i stanje čvorova koje poznaju samo preko Relaya",
         "stufen.k.relay.uebertragen.7": "Događaji na razini federacije zajedno s ljestvicama preko do 6 poslužitelja, nikad natrag domaćinu ili preko poslužitelja preko kojeg su već stigli; samo događaji s potpisanim paketom, ne oni koje je administrator sakrio",
         "stufen.k.relay.uebertragen.8": "Popisi stanja: svaki matični poslužitelj svakih 6 h potpisuje popis svog Relay fonda (samo oznake i vrijeme potpisa); čvorovi ih svaki sat preuzimaju od izravnih partnera i prosljeđuju. Što nije na popisu, primatelj briše; popisi stariji od 2 dana ne vrijede, bez važećeg popisa 7 dana nestaju Relay podaci tog matičnog poslužitelja",
-    ]
-
-    private static let _hr8: [String: String] = [
         "stufen.k.relay.weiter.1": "Može se isključiti po instanci (Admin › Federation › Network › Data & privacy ili fed.py): brojke, podaci (uključujući toplinske karte), događaji — isključeno znači: izlaze samo vlastiti unosi, prima se i dalje; uz isključen Relay događaja partneri dobivaju samo naše događaje i samo retke od nas i od sebe",
         "stufen.k.relay.weiter.2": "Pohranjuje se samo uz važeći dokaz matičnog poslužitelja; unosi vozača (vozač, sesija, sudjelovanje, pridruživanje timu) samo ako u potpisanom dokazu stoji „u cijeloj mreži“, oznake brisanja samo uz dokaz matičnog poslužitelja upravo te vrste; ponovno uneseni stari dokaz ostaje bez učinka i ne prosljeđuje se",
         "stufen.k.relay.weiter.3": "Relay log sam se sažima: po unosu ostaje samo najnoviji, oznake brisanja ostaju",
@@ -7473,6 +7590,12 @@ enum LocFed {
         "perfTor.performanceAcrossTheNetwork": "Præstation i netværket",
         "perfTor.thePerformanceBoardComparesYour": "Præstationstavlen sammenligner dine daglige placeringer med rytterne på alle servere i Pumpfoil-netværket. Den er kun synlig, hvis du selv deltager — så tæller du også med i de andres felt (uden dit navn).",
         "perfTor.whyOnlyWithConsentDaily": "Hvorfor kun med samtykke? Daglige placeringer og sæsonpoint beregnes samlet for hele netværket. Hvis ryttere uden samtykke også blev talt med her, ville alle på denne server få andre placeringer og point end i resten af netværket — stillingen ville ikke længere passe med den på de andre servere.",
+        "ruht.artikel": "Denne del beskriver, hvordan netværket fungerer. Lige nu kører det kun mellem vores egne servere; ingen platform fra en anden operatør er forbundet.",
+        "ruht.dabei": "Du har tidligere givet samtykke. Du kan stadig ændre eller afslutte det under fanen for samtykke.",
+        "ruht.link": "Læs mere: One board, every watch (engelsk)",
+        "ruht.linkFed": "Læs mere: Føderationen",
+        "ruht.text": "Ingen platform fra en anden operatør er forbundet. Disse indstillinger påvirker derfor hverken ranglisterne eller Performance board: på pumpfoil.org er alle automatisk med, med eller uden samtykke. Årsagen er ur-udbydernes licensvilkår.",
+        "ruht.titel": "Netværket er sat på pause",
         "schaufenster.next": "Næste",
         "schaufenster.noConnectedOperatorPresentsItself": "Endnu ingen forbundet operatør præsenterer sig her.",
         "schaufenster.previous": "Forrige",
@@ -7500,15 +7623,15 @@ enum LocFed {
         "stufen.k.1.uebertragen.15": "Rækker for egne ryttere i disse ranglister kun med samtykke og aldrig under 16 år, efter deres privatliv i netværket (sted fra → intet spot, ingen tidszone; starttidspunkt fra → kun den hele time); det endelige resultat beholder dem, der accepterede ved tilmeldingen",
         "stufen.k.1.uebertragen.16": "Deltagelse i federationsdækkende events hos andre værter: vært, event, rytter-id, siden hvornår, hash af betingelserne — signeret, i hele netværket",
         "stufen.k.1.uebertragen.17": "Navneliste: saltet hash af visningsnavnet for konti med samtykke (inkl. skjulte, ikke under 16 år), uden oprettelsesdato — kun for navne, der er unikke i hele netværket; i hele netværket, også via tredjeparter",
+    ]
+
+    private static let _da4: [String: String] = [
         "stufen.k.1.uebertragen.18": "Hvilke konti der findes (kun id; kun konti med samtykke, aldrig under 16 år; kun direkte partnere) — slettes en konto, eller trækkes samtykket tilbage, sletter hver partner alt om den: gæstekonto, beskeder, kommentarer, likes, billeder, spotbeskrivelser, spejle, backups; endelige eventresultater beholder navn og værdi, billede og sessionslink fjernes. I hele netværket, hvis rytteren deltog i hele netværket",
         "stufen.k.1.uebertragen.19": "Spots: navn, vand, midtpunkt, antal sessioner — der tælles kun sessioner fra ryttere med samtykke (16+), hvis »sted og spot« er slået til i netværket for rytter og node, i sportsgrene, som noden deler, uden skjulte steder; node med sted slået fra: ingen spots; i hele netværket",
         "stufen.k.1.uebertragen.2": "Pr. session: start (på sekundet; kun den hele time, hvis »præcist starttidspunkt« er slået fra i netværket; 12:00 lokal tid med »skjul tid«), sport, sted- og spot-id (mangler, hvis stedet er skjult, eller »sted og spot« er slået fra i netværket), billedtekst (altid), link (ikke på headless-noder)",
         "stufen.k.1.uebertragen.20": "Spotbeskrivelser (tekst, forfatterens navn og billede, spot med sted, antal likes, ændringstidspunkt; uden fotos), kun fra forfattere med samtykke, hvis »sted og spot« er slået til i netværket (rytter og node) — skjult eller slettet → væk overalt; i hele netværket, også via tredjeparter",
         "stufen.k.1.uebertragen.21": "Heatmap: kun antallet af sessioner pr. kortcelle (ingen session, intet spor, ingen rytter), dagligt — kun sessioner fra ryttere med samtykke (16+) og »sted og spot« slået til i netværket, nodens sportsfilter; en node med sted slået fra sender et tomt heatmap; signeret af hjemmeserveren, sendt videre i hele netværket",
         "stufen.k.1.uebertragen.22": "Hvilke spots der er grønne lige nu — kun ja/nej, samme regel som lokalt; der tælles kun ryttere med samtykke og »sted og spot« slået til i netværket, som »dér lige nu« kun med præcist starttidspunkt i netværket; node med sted eller starttidspunkt slået fra: ingen; i hele netværket via de signerede netværkstal",
-    ]
-
-    private static let _da4: [String: String] = [
         "stufen.k.1.uebertragen.23": "Hold med accepterede holdbetingelser: navn, våbenskjold, farve, land. Version 1 (kun events): kun offentlige hold, som medlemmer kun dem, der deltager i et igangværende eller kommende federationsdækkende event; »hold i netværket« (version 2): derudover beskrivelse, hvordan man bliver medlem, og alle medlemmer med navn og rolle, der accepterede ved tilmeldingen — aldrig uden samtykke eller under 16 år; i hele netværket",
         "stufen.k.1.uebertragen.24": "Tilmelding til hold på andre servere virker kun, hvis deres server kan nås via trin 2-forbindelser: tilmeldingen erklæres på egen hjemmeserver og rejser med dens kvittering kun via trin 2-forbindelser til holdets hjemmeserver (navn, land, profilbillede, tidspunkt for tilmelding)",
         "stufen.k.1.uebertragen.3": "Nøgletal: antal ture, distance og tid på foilen, top- og bedste værdier (distance, varighed, fart, længste glid), pumps (gammel optælling og pg-1), sprints (100/200/300 m, 60 s), samlet distance, registreringstype",
@@ -7548,15 +7671,15 @@ enum LocFed {
         "stufen.k.2.uebertragen.4": "Spor pr. tur (uden padlingen imellem), udtyndet (højst 400 punkter, 40 ture) — til heatmappet hos partneren",
         "stufen.k.2.uebertragen.5": "Fotos og videolinks fra sessionen (ikke spærrede, ikke fra venterummet for nye konti); udstyr er på trin 1 (siden 02.12.2026; ældre noder sender stadig stab, mast, bræt, som fortsat vises)",
         "stufen.k.2.uebertragen.6": "Pr. tur (højst 400 punkter): fart og pumpefrekvens pr. sporpunkt, positioner for registrerede pumps, alle sprintvinduer — partnerens kort farver tilsvarende som lokalt; puls pr. punkt kun, hvis rytter OG node tillader puls i netværket",
+    ]
+
+    private static let _da5: [String: String] = [
         "stufen.k.2.uebertragen.7": "Foiler-side live: partneren anmoder om den på ny fra hjemmeserveren ved hvert besøg; intet af det gemmes",
         "stufen.k.2.uebertragen.8": "Live-spot til bekræftede venner hos partneren (særskilt samtykke pr. ven)",
         "stufen.k.2.weiter.1": "Trin 2 kræver »Ja, jeg deltager i ranglisterne i hele verden« og slår det til; trækkes ja'et tilbage, ophører også trin 2. Tilbage til trin 1 virker straks, at slå til igen tidligst en time efter sidste tilbagetrækning; spærret under 16 år",
         "stufen.k.2.weiter.2": "I hele netværket: hjemmeserveren signerer hver kopi; direkte partnere sender den kun videre via egne trin 2-forbindelser, relays kan ikke ændre noget",
         "stufen.k.2.weiter.3": "Samtykke trukket tilbage eller session ikke længere i grundudvekslingen → signeret sletningsmarkering ad de samme veje, detaljerne forsvinder overalt (som regel inden for minutter)",
         "stufen.k.2.weiter.4": "Puls er et felt i privatliv i netværket (i samtykkedialogen, standard fra — kun hvis rytteren udtrykkeligt sætter flueben): virker kun, hvis rytter OG hjemmenode tillader det — så går den overalt, hvor detaljerne går. En node med puls slået fra gemmer ingen og sender ikke kvitteringer med puls videre; noder, der kun ligger bag den, får så ikke disse detaljer",
-    ]
-
-    private static let _da5: [String: String] = [
         "stufen.k.2.weiter.5": "Federationsdækkende events: med trin 2 automatisk med fra eventets start — ikke ved events, rytteren selv har forladt; eventdata forseglet til værten, efter privatliv i netværket, aldrig puls; har platformen valgt »uden GPS«, også dér kun tegningen i stedet for sporet. Tilbage til trin 1 afslutter den automatiske deltagelse i igangværende events",
         "stufen.k.2.weiter.6": "Foiler-side live: med »trin 2 i hele netværket« og gældende trin 2 til partneren kun de afsnit, der er synlige for alle; bekræftede venner ser den også uden trin 2, så fuldt ud (inkl. vægt). Live-spot kun med »trin 2 i hele netværket« og gældende trin 2. Begge aldrig uden ja til ranglisterne, aldrig under 16 år",
         "stufen.k.2.weiter.7": "Privatliv i netværket gælder også her: sted fra → foiler-side uden hjemmespot og spotnavne, live-spot uden spot; starttidspunkt fra → tider på foiler-siden kun på den hele time, intet live-spot",
@@ -7596,15 +7719,15 @@ enum LocFed {
         "stufen.k.5.gespeichert.2": "Skrivebeskyttet kopi: en anden instans kører skrivebeskyttet på standby'en, kun tilgængelig lokalt (foil-node sender /ersatz-lesen/… igennem); originalen nævner dens adresse i /api/ersatz-lesen og i CSP'en. Ingen load balancer, ingen DNS",
         "stufen.k.5.nicht.1": "Intet fra erstatningen til originalen undtagen styringsbeskeder (kvitteringer, anmodning om basisbackup)",
         "stufen.k.5.nicht.2": "Intet gensidigt spejl: trin 5 kører kun fra originalen til erstatningen, uden nogen tvillingmeddelelse til andre partnere; spejlblokke fra den tidligere version slettes hos partneren af afsenderen",
+    ]
+
+    private static let _da6: [String: String] = [
         "stufen.k.5.titel": "Hot swap: erstatningsserver hos samme operatør",
         "stufen.k.5.uebertragen.1": "Fra original til erstatning, løbende: hele databasen som Postgres-standby (WAL-pakker over HTTPS, ca. 1 minuts forsinkelse) — alle konti med adgangsdata og adminrettigheder, sessioner, hold, events, fremtoning, partnere, samme id'er",
         "stufen.k.5.uebertragen.2": "Ved start og efter hver afbrydelse en basisbackup (pg_basebackup) på erstatningens anmodning, kan genoptages i bidder på 8 MB, kontrolsum (SHA-256) kontrolleret",
         "stufen.k.5.uebertragen.3": "Alle filer fra data/ og media/ (rådata, fotos, logoer): ændringer i hver synkroniseringscyklus, sletninger hver 6. time",
         "stufen.k.5.uebertragen.4": "Originalens identitetspakke (.env og signeringsnøgle), forseglet til erstatningen, hentes på ny hver 6. time",
         "stufen.k.5.uebertragen.5": "Uploads: ure og apps skifter også til partneren med fluebenet »trin 5«, når originalen gentagne gange ikke svarer, og partneren gør — med fluebenet alene, uden rolle og uden individuelt valg; aldrig for ryttere under 16 år. Partneren parkerer kun dataene og leverer dem til hjemmeserveren",
-    ]
-
-    private static let _da6: [String: String] = [
         "stufen.k.5.weiter.1": "Partnerens rolle tæller først fra dens signerede svar. Står begge i den signerede serverliste, skal operatøren dér være den samme — ellers afviser serveren fluebenet (409) eller fjerner det selv ved næste synkronisering; er én ikke listet, gælder begge administratorers erklæring",
         "stufen.k.5.weiter.10": "Rolle fjernet, uoverensstemmende, partner spærret eller fjernet fra partnerlisten → arkivering fra hos originalen, spool og basisbackup slettet; på erstatningen stoppes den skrivebeskyttede kopi, databasekopi, filer og identitetspakke bliver (opdateres ikke længere)",
         "stufen.k.5.weiter.11": "Ved første opsætning genstarter originalen sin database én gang, hvis arkivering endnu ikke var slået til (nogle sekunder uden database)",
@@ -7644,15 +7767,15 @@ enum LocFed {
         "stufen.k.immer.uebertragen.5": "Værtens federationsdækkende events inkl. ranglister til alle partnere, også trin 1-partnere (egne ryttere kun med samtykke, aldrig under 16 år, med deres privatliv i netværket); events kun for noden bliver på noden",
         "stufen.k.immer.uebertragen.6": "Holdevents til hjemmeserveren for medlemmer på andre servere, dér kun synlige for disse medlemmer: rækker for lokale medlemmer kun med samtykke, aldrig under 16 år, med deres privatliv i netværket; totaler uden navne",
         "stufen.k.immer.uebertragen.7": "Kommentarer (skrive, redigere, slette, svare) på sessioner fra andre instanser, likes og anmeldelser på deres spotbeskrivelser — kun med eget samtykke, aldrig under 16 år, kun på indhold fra ryttere i netværket; at slette egne kommentarer virker altid. Likes på sessioner fra andre instanser også uden samtykke — så anonymt, kun som tal (pseudonym pr. server, intet navn, intet billede, intet konto-id); aldrig under 16 år",
-        "stufen.k.immer.uebertragen.8": "Anmeldelse af sessioner fra andre instanser — »ligner ikke pumpfoil«, »upassende« og anmeldelse af kommentarer — virker altid (også uden anmelderens samtykke, også hvis likes og kommentarer er slået fra hos partneren, også for sessioner, der kun kom via relay; ikke ved anmeldelsesforbud, aldrig under 16 år): anmeldelsen synkroniseres gennem hele netværket, anmelderen kun som pseudonym, og hjemmeserveren anvender den som en lokal anmeldelse (»ikke pumpfoil«: ude af netværket, indtil rytteren tildeler den). Den kan ikke slås fra, heller ikke på trin 1",
-        "stufen.k.immer.uebertragen.9": "Venskaber med ryttere hos direkte partnere: kun hvis begge har givet samtykke, aldrig under 16 år; efter en tilbagetrækning ophører det hos partneren (et nyt ja genopretter det ikke). Venner ser profilsiden inkl. vægt live fra hjemmeserveren, med rytterens privatliv i netværket",
-        "stufen.k.immer.weiter.1": "Et trin gælder kun, hvis BEGGE sider er enige: hver instans får at vide (signeret, hvert 10. min eller straks ved en afvisning), op til hvilket trin partneren accepterer fra den; den laveste værdi gælder, fra trin 3 kun med en registreret aftale (databehandleraftale) eller samme operatør. Administratorer ser i partnerlisten, når partneren accepterer mindre",
-        "stufen.k.immer.weiter.10": "Netværksaftale (version nv-3, kan læses på tysk og engelsk i admin): formål, sletningsfrister, sikkerhed, indberetning af hændelser inden for 24 timer, udtræden; manifestet registrerer accepten med version, teksthash og tidspunkt, og en ny version skal accepteres igen",
-        "stufen.k.immer.weiter.11": "Noder uden for EU/EØS: manifestet skal angive grundlaget for overførslen (tilstrækkelighedsafgørelse, standardkontraktbestemmelser, bindende virksomhedsregler eller beskrevet med ord) — uden det gemmer noden intet manifest. Ryttere ser »server i <land>, uden for EU« i netværksvisningen",
-        "stufen.k.immer.weiter.12": "Hver forespørgsel mellem servere er signeret (Ed25519, ur ±5 min, bundet til modtageren, skrivende forespørgsler kan ikke genafspilles); afvisninger (spærret, fjernet fra listen, spærreliste, ikke partner) kommer signeret tilbage, hvorefter afsenderen kun spørger hvert 30. min",
     ]
 
     private static let _da7: [String: String] = [
+        "stufen.k.immer.uebertragen.8": "Anmeldelse af sessioner fra andre instanser — »ligner ikke pumpfoil«, »upassende« og anmeldelse af kommentarer — virker altid (også uden anmelderens samtykke, også hvis likes og kommentarer er slået fra hos partneren, også for sessioner, der kun kom via relay; ikke ved anmeldelsesforbud, aldrig under 16 år): anmeldelsen synkroniseres gennem hele netværket, anmelderen kun som pseudonym, og hjemmeserveren anvender den som en lokal anmeldelse (»ikke pumpfoil«: ude af netværket, indtil rytteren tildeler den). Den kan ikke slås fra, heller ikke på trin 1",
+        "stufen.k.immer.uebertragen.9": "Venskaber med ryttere hos direkte partnere: kun hvis begge har givet samtykke, aldrig under 16 år; efter en tilbagetrækning ophører det hos partneren (et nyt ja genopretter det ikke). Venner ser profilsiden inkl. vægt live fra hjemmeserveren, med rytterens privatliv i netværket",
+        "stufen.k.immer.weiter.1": "Et trin gælder kun, hvis BEGGE sider er enige: hver instans får at vide (signeret, hvert 10. min eller straks ved en afvisning), op til hvilket trin partneren accepterer fra den; den laveste værdi gælder, fra trin 3 kun med en registreret aftale (databehandleraftale) eller samme operatør. Administratorer ser i partnerlisten, når partneren accepterer mindre",
+        "stufen.k.immer.weiter.10": "Netværksaftale (version nv-4, kan læses på tysk og engelsk i admin): formål, sletningsfrister, sikkerhed, indberetning af hændelser inden for 24 timer, udtræden; manifestet registrerer accepten med version, teksthash og tidspunkt, og en ny version skal accepteres igen",
+        "stufen.k.immer.weiter.11": "Noder uden for EU/EØS: manifestet skal angive grundlaget for overførslen (tilstrækkelighedsafgørelse, standardkontraktbestemmelser, bindende virksomhedsregler eller beskrevet med ord) — uden det gemmer noden intet manifest. Ryttere ser »server i <land>, uden for EU« i netværksvisningen",
+        "stufen.k.immer.weiter.12": "Hver forespørgsel mellem servere er signeret (Ed25519, ur ±5 min, bundet til modtageren, skrivende forespørgsler kan ikke genafspilles); afvisninger (spærret, fjernet fra listen, spærreliste, ikke partner) kommer signeret tilbage, hvorefter afsenderen kun spørger hvert 30. min",
         "stufen.k.immer.weiter.13": "Afsenderen signalerer nyheder med et signeret puf; modtageren henter altid",
         "stufen.k.immer.weiter.14": "Optagelse: en ny node indsender en selvsigneret ansøgning (operatør, kontakt, kolofon, privatlivspolitik, ønsket trin); den accepteres først, når en aftale er registreret, svaret går signeret tilbage. Ved optagelse i serverlisten kontrollerer værktøjet nodens manifest (signatur, obligatoriske oplysninger, aktuel netværksaftale accepteret)",
         "stufen.k.immer.weiter.15": "Federationsdækkende events: nye globale events fra det officielle hold og accepterede forslag er som standard federationsdækkende. Tilmelding pr. event på egen hjemmeserver med alle deltagelsesbetingelser, kun med samtykke (trin 1; klikket på »Deltag« kan give det samtidig), aldrig under 16 år; gæster tilmelder sig på deres hjemmeserver",
@@ -7692,15 +7815,15 @@ enum LocFed {
         "stufen.k.relay.titel": "Videresendelse via instanser, der ikke er partnere",
         "stufen.k.relay.uebertragen.1": "Relay-trin 1 »tal« (standard til): hver instans signerer sine egne totaler — ryttere (konti), sessioner, pumps, pumper lige nu, kun over egne ryttere med samtykke (aldrig under 16 år, ingen gæster) og kun som tal; eget banner tæller alle egne ryttere lokalt — derudover stedet for dens spots (~100 m) og spots, der er grønne lige nu (kun ja/nej, ~10 m), disse kun fra sessioner fra ryttere med samtykke og privatliv i netværket »sted«. Resultat: de samme netværksandele overalt, hver node lægger sine egne ryttere uden samtykke til",
         "stufen.k.relay.uebertragen.2": "Relay-trin 2 »trin 1-data i hele netværket«: navn, billede og sessionsnøgletal for ryttere med samtykke (trin 1), med deres kvittering; gemmes kun, hvis »i hele netværket« står i hjemmeserverens signerede kvittering. Sletningsmarkeringer ligeledes signeret",
+    ]
+
+    private static let _da8: [String: String] = [
         "stufen.k.relay.uebertragen.3": "»Trin 2 i hele netværket« (rytteren vælger trin 2): detaljer, signeret af hjemmeserveren, KUN via forbindelser med gældende trin 2 — hver instans sender dem kun til sådanne partnere og accepterer dem kun fra sådanne partnere. Puls kun, hvis rytter OG hjemmeserver tillader det federationsdækkende. Tilbagekaldelse som signeret sletningsmarkering ad samme vej",
         "stufen.k.relay.uebertragen.4": "Også i hele netværket via relayet: deltagelser i federationsdækkende events, hold i netværket, platformidentitet inkl. udstillingsbilleder, spots og spotbeskrivelser (kun fra bidrag med samtykke og privatliv i netværket »sted«), hashes af visningsnavnene for ryttere med samtykke, heatmaps (kun sessioner med privatliv i netværket »sted«)",
         "stufen.k.relay.uebertragen.5": "Kun via trin 2-forbindelser: tilmeldinger til hold på andre noder og eventdata for federationsdækkende events — sidstnævnte forseglet til værten, videresendere kan ikke læse dem",
         "stufen.k.relay.uebertragen.6": "Hver instans' trin 2-signal (signeret, kun via trin 2-forbindelser, gyldigt i 3 dage, fornyes hver 6. time, hvert 10. min ved ny synkroniseringsstatus): viser, hvem der kan nås via trin 2 (holdtilmeldinger), og bærer dens egen synkroniseringsstatus — værter for federationsdækkende events ser således også status for noder, de kun kender via relayet",
         "stufen.k.relay.uebertragen.7": "Federationsdækkende events inkl. ranglister over op til 6 servere, aldrig tilbage til værten eller via en server, de allerede er kommet igennem; kun events med signeret pakke, ikke dem, administratoren har skjult",
         "stufen.k.relay.uebertragen.8": "Beholdningslister: hver hjemmeserver signerer hver 6. time en liste over sin relay-beholdning (kun id'er og signeringstidspunkt); noder henter dem hver time fra direkte partnere og sender dem videre. Det, der ikke står på den, slettes af modtageren; lister ældre end 2 dage tæller ikke, uden gyldig liste i 7 dage forsvinder den hjemmeservers videresendte data",
-    ]
-
-    private static let _da8: [String: String] = [
         "stufen.k.relay.weiter.1": "Kan slås fra pr. instans (Admin › Federation › Netværk › Data og privatliv eller fed.py): tal, data (inkl. heatmaps), events — fra betyder, at kun egne poster går ud, modtagelse fortsætter; med events-relay slået fra får partnere kun vores events og kun rækker fra os og dem selv",
         "stufen.k.relay.weiter.2": "Gemmes kun med gyldig kvittering fra hjemmeserveren; rytterposter (rytter, session, deltagelse, holdtilmelding) kun, hvis »i hele netværket« står i den signerede kvittering, sletningsmarkeringer kun med en hjemmekvittering af præcis den slags; en genafspillet gammel kvittering har ingen virkning og sendes ikke videre",
         "stufen.k.relay.weiter.3": "Relay-loggen komprimerer sig selv: pr. post bliver kun den nyeste, sletningsmarkeringer bliver",
@@ -7891,6 +8014,12 @@ enum LocFed {
         "perfTor.performanceAcrossTheNetwork": "Performance i nätverket",
         "perfTor.thePerformanceBoardComparesYour": "Performance-Board jämför dina dagsplaceringar med åkarna på alla servrar i Pumpfoil-nätverket. Den syns bara om du själv deltar — då räknas du också i de andras fält (utan ditt namn).",
         "perfTor.whyOnlyWithConsentDaily": "Varför bara med samtycke? Dagsplaceringar och säsongspoäng beräknas gemensamt för hela nätverket. Om åkare utan samtycke också räknades här skulle alla på den här servern få andra placeringar och poäng än i resten av nätverket — ställningen skulle inte längre stämma med den på de andra servrarna.",
+        "ruht.artikel": "Den här delen beskriver hur nätverket fungerar. Just nu körs det bara mellan våra egna servrar; ingen plattform från en annan operatör är ansluten.",
+        "ruht.dabei": "Du har samtyckt tidigare. Du kan fortfarande ändra eller avsluta det under fliken för samtycke.",
+        "ruht.link": "Läs mer: One board, every watch (på engelska)",
+        "ruht.linkFed": "Läs mer: Federationen",
+        "ruht.text": "Ingen plattform från någon annan operatör är ansluten. De här inställningarna påverkar därför varken topplistorna eller Performance board: på pumpfoil.org är alla med automatiskt, med eller utan samtycke. Orsaken är klockleverantörernas licensvillkor.",
+        "ruht.titel": "Nätverket är pausat",
         "schaufenster.next": "Nästa",
         "schaufenster.noConnectedOperatorPresentsItself": "Ingen ansluten operatör presenterar sig här än.",
         "schaufenster.previous": "Föregående",
@@ -7918,15 +8047,15 @@ enum LocFed {
         "stufen.k.1.uebertragen.15": "Rader för egna åkare i dessa topplistor bara med samtycke och aldrig under 16, enligt deras integritet i nätverket (plats av → ingen spot, ingen tidszon; starttid av → bara hel timme); det slutgiltiga resultatet behåller dem som samtyckte när de gick med",
         "stufen.k.1.uebertragen.16": "Deltagande i federationsövergripande event hos andra värdar: värd, event, åkar-ID, sedan när, villkorshash — signerat, i hela nätverket",
         "stufen.k.1.uebertragen.17": "Namnlista: saltad hash av visningsnamnet för konton med samtycke (inklusive dolda, inte under 16), utan skapandedatum — bara för namn som är unika i hela nätverket; i hela nätverket, även via tredje part",
+    ]
+
+    private static let _sv4: [String: String] = [
         "stufen.k.1.uebertragen.18": "Vilka konton som finns (bara ID; bara konton med samtycke, aldrig under 16; bara direkta partner) — om ett konto raderas eller samtycket återkallas raderar varje partner allt om det: gästkonto, meddelanden, kommentarer, gillningar, bilder, spotbeskrivningar, speglar, backuper; slutgiltiga eventresultat behåller namn och värde, bild och länk till passet tas bort. I hela nätverket om åkaren var med i hela nätverket",
         "stufen.k.1.uebertragen.19": "Spots: namn, vatten, mittpunkt, antal pass — räknat bara på pass från åkare med samtycke (16+) vars ”plats och spot” är på i nätverket för åkare och nod, i sporter som noden delar, utan dolda platser; nod med plats av: inga spots; i hela nätverket",
         "stufen.k.1.uebertragen.2": "Per pass: start (på sekunden; bara hel timme om ”exakt starttid” är av i nätverket; 12:00 lokal tid med ”dölj tid”), sport, ort och spot-ID (saknas om platsen är dold eller ”plats och spot” är av i nätverket), bildtext (alltid), länk (inte på headless-noder)",
         "stufen.k.1.uebertragen.20": "Spotbeskrivningar (text, författarens namn och bild, spot med plats, antal gillningar, ändringstid; utan foton), bara från författare med samtycke vars ”plats och spot” är på i nätverket (åkare och nod) — dold eller raderad → borta överallt; i hela nätverket, även via tredje part",
         "stufen.k.1.uebertragen.21": "Värmekarta: bara antalet pass per kartruta (inget pass, inget spår, ingen åkare), dagligen — bara pass från åkare med samtycke (16+) och ”plats och spot” på i nätverket, nodens sportfilter; en nod med plats av skickar en tom värmekarta; signerad av hemservern, vidarebefordras i hela nätverket",
         "stufen.k.1.uebertragen.22": "Vilka spots som är gröna just nu — bara ja/nej, samma regel som lokalt; räknar bara åkare med samtycke och ”plats och spot” på i nätverket, som ”där just nu” bara med exakt starttid i nätverket; nod med plats eller starttid av: inga; i hela nätverket via de signerade nätverkssiffrorna",
-    ]
-
-    private static let _sv4: [String: String] = [
         "stufen.k.1.uebertragen.23": "Lag med godkända lagvillkor: namn, emblem, färg, land. Version 1 (bara event): bara offentliga lag, som medlemmar bara de som deltar i ett pågående eller kommande federationsövergripande event; ”lag i nätverket” (version 2): dessutom beskrivning, hur man går med och alla medlemmar med namn och roll som samtyckte när de gick med — aldrig utan samtycke eller under 16; i hela nätverket",
         "stufen.k.1.uebertragen.24": "Att gå med i lag på andra servrar fungerar bara om deras server går att nå via nivå 2-anslutningar: inträdet anmäls hos den egna hemservern och färdas med dess kvitto bara via nivå 2-anslutningar till lagets hemserver (namn, land, profilbild, tidpunkt för inträdet)",
         "stufen.k.1.uebertragen.3": "Nyckeltal: antal åk, sträcka och tid på foilen, topp- och bästa värden (sträcka, varaktighet, fart, längsta glid), pumpar (gammal räkning och pg-1), sprinter (100/200/300 m, 60 s), total sträcka, upptäcktstyp",
@@ -7966,15 +8095,15 @@ enum LocFed {
         "stufen.k.2.uebertragen.4": "Spår per åk (utan paddlingen emellan), glesat (högst 400 punkter, 40 åk) — för värmekartan hos partnern",
         "stufen.k.2.uebertragen.5": "Foton och videolänkar från passet (inte spärrade, inte från väntrummet för nya konton); utrustning ingår i nivå 1 (sedan 2 dec 2026; äldre noder skickar fortfarande stab, mast, bräda, vilket fortfarande visas)",
         "stufen.k.2.uebertragen.6": "Per åk (högst 400 punkter): fart och pumptakt per spårpunkt, positioner för upptäckta pumpar, alla sprintfönster — partnerns karta färgas därefter som lokalt; puls per punkt bara om åkare OCH nod tillåter puls i nätverket",
+    ]
+
+    private static let _sv5: [String: String] = [
         "stufen.k.2.uebertragen.7": "Foilersidan live: partnern begär den på nytt från hemservern vid varje besök; inget av den lagras",
         "stufen.k.2.uebertragen.8": "Livespot till bekräftade vänner hos partnern (separat samtycke per vän)",
         "stufen.k.2.weiter.1": "Nivå 2 förutsätter ”Ja, jag deltar i de världsomfattande rankingarna” och slår på det; att ta tillbaka sitt ja avslutar även nivå 2. Tillbaka till nivå 1 fungerar direkt, att slå på igen tidigast en timme efter den senaste återkallelsen; spärrat under 16",
         "stufen.k.2.weiter.2": "I hela nätverket: hemservern signerar varje kopia; direkta partner för den bara vidare över sina egna nivå 2-länkar, relays kan inte ändra något",
         "stufen.k.2.weiter.3": "Samtycke återkallat eller passet inte längre i grundutbytet → signerad raderingsmarkör längs samma vägar, detaljerna försvinner överallt (oftast inom några minuter)",
         "stufen.k.2.weiter.4": "Puls är ett fält för integritet i nätverket (i samtyckesdialogen, förval av — bara om åkaren uttryckligen bockar i det): gäller bara om åkare OCH hemnod tillåter det — då går det överallt dit detaljerna går. En nod med puls av lagrar ingen och för inte vidare kvitton med puls; noder som bara ligger bakom den får då inte de här detaljerna",
-    ]
-
-    private static let _sv5: [String: String] = [
         "stufen.k.2.weiter.5": "Federationsövergripande event: med nivå 2 automatiskt med från eventets start — inte i event som åkaren själv har lämnat; eventdata förseglade till värden, enligt integriteten i nätverket, aldrig puls; om plattformen valde ”utan GPS” även där bara teckningen i stället för spåret. Tillbaka till nivå 1 avslutar det automatiska deltagandet i pågående event",
         "stufen.k.2.weiter.6": "Foilersidan live: med ”nivå 2 i hela nätverket” och gällande nivå 2 till partnern bara de avsnitt som är synliga för alla; bekräftade vänner ser den även utan nivå 2, då fullständigt (inkl. vikt). Livespot bara med ”nivå 2 i hela nätverket” och gällande nivå 2. Båda aldrig utan rankingjaet, aldrig under 16",
         "stufen.k.2.weiter.7": "Integriteten i nätverket gäller även här: plats av → foilersida utan hemspot och spotnamn, livespot utan spot; starttid av → foilersidans tider bara på hel timme, ingen livespot",
@@ -8014,15 +8143,15 @@ enum LocFed {
         "stufen.k.5.gespeichert.2": "Skrivskyddad kopia: en andra instans körs skrivskyddat på standbyn, bara nåbar lokalt (foil-node släpper igenom /ersatz-lesen/…); originalet anger dess adress i /api/ersatz-lesen och i CSP. Ingen lastbalanserare, ingen DNS",
         "stufen.k.5.nicht.1": "Inget från ersättaren till originalet utom styrmeddelanden (kvitton, begäran om basbackup)",
         "stufen.k.5.nicht.2": "Ingen ömsesidig spegel: nivå 5 går bara från originalet till ersättaren, utan något tvillingbesked till andra partner; spegelblock från den tidigare versionen raderas hos partnern av avsändaren",
+    ]
+
+    private static let _sv6: [String: String] = [
         "stufen.k.5.titel": "Hot swap: ersättningsserver hos samma operatör",
         "stufen.k.5.uebertragen.1": "Från original till ersättare, kontinuerligt: hela databasen som Postgres-standby (WAL-paket över HTTPS, ca 1 minuts eftersläpning) — alla konton med inloggningsuppgifter och adminrättigheter, pass, lag, event, framträdande, partner, samma ID:n",
         "stufen.k.5.uebertragen.2": "Vid starten och efter varje avbrott en basbackup (pg_basebackup) på ersättarens begäran, återupptagbar i 8 MB-bitar, kontrollsumma (SHA-256) verifierad",
         "stufen.k.5.uebertragen.3": "Alla filer från data/ och media/ (rådata, foton, logotyper): ändringar i varje synkroniseringscykel, raderingar var 6:e h",
         "stufen.k.5.uebertragen.4": "Originalets identitetspaket (.env och signeringsnyckel), förseglat till ersättaren, hämtas på nytt var 6:e timme",
         "stufen.k.5.uebertragen.5": "Uppladdningar: klockor och appar faller också tillbaka på partnern med bocken ”nivå 5” när originalet upprepade gånger inte svarar och partnern gör det — med bara bocken, utan roll och utan individuellt val; aldrig för åkare under 16. Partnern parkerar bara data och levererar dem till hemservern",
-    ]
-
-    private static let _sv6: [String: String] = [
         "stufen.k.5.weiter.1": "Partnerns roll räknas först från dess signerade svar. Om båda finns i den signerade serverlistan måste operatören där vara densamma — annars vägrar servern bocken (409) eller tar själv bort den vid nästa synkronisering; om en inte är listad gäller båda administratörernas försäkran",
         "stufen.k.5.weiter.10": "Roll borttagen, inte matchande, partner spärrad eller borttagen från partnerlistan → arkivering av hos originalet, spool och basbackup raderade; på ersättaren stoppas den skrivskyddade kopian, databaskopia, filer och identitetspaket finns kvar (uppdateras inte längre)",
         "stufen.k.5.weiter.11": "Vid första konfigurationen startar originalet om sin databas en gång om arkivering ännu inte var på (några sekunder utan databas)",
@@ -8062,15 +8191,15 @@ enum LocFed {
         "stufen.k.immer.uebertragen.5": "Värdens federationsövergripande event inklusive topplistor till alla partner, även nivå 1-partner (egna åkare bara med samtycke, aldrig under 16, med deras integritet i nätverket); event bara för noden stannar på noden",
         "stufen.k.immer.uebertragen.6": "Lagevent till hemservern för medlemmar på andra servrar, där bara synliga för dessa medlemmar: rader för lokala medlemmar bara med samtycke, aldrig under 16, med deras integritet i nätverket; summor utan namn",
         "stufen.k.immer.uebertragen.7": "Kommentarer (skriva, redigera, radera, svara) på pass från andra instanser, gillningar och anmälningar på deras spotbeskrivningar — bara med eget samtycke, aldrig under 16, bara på innehåll från åkare i nätverket; att radera egna kommentarer fungerar alltid. Gillningar på pass från andra instanser även utan samtycke — då anonymt, bara som antal (pseudonym per server, inget namn, ingen bild, inget konto-ID); aldrig under 16",
-        "stufen.k.immer.uebertragen.8": "Anmäla pass från andra instanser — ”ser inte ut som pumpfoil”, ”olämpligt” och anmäla kommentarer — fungerar alltid (även utan anmälarens samtycke, även om gillningar & kommentarer är av hos partnern, även för pass som bara kom via relay; inte vid anmälningsspärr, aldrig under 16): anmälan färdas synkroniserat genom hela nätverket, anmälaren bara som pseudonym, och hemservern tillämpar den som en lokal anmälan (”inte pumpfoil”: ut ur nätverket tills åkaren tilldelar den). Kan inte stängas av, inte heller på nivå 1",
-        "stufen.k.immer.uebertragen.9": "Vänskaper med åkare hos direkta partner: bara om båda har samtyckt, aldrig under 16; efter en återkallelse upphör den hos partnern (ett nytt ja återställer den inte). Vänner ser profilsidan inkl. vikt live från hemservern, med åkarens integritet i nätverket",
-        "stufen.k.immer.weiter.1": "En nivå gäller bara om BÅDA sidor är överens: varje instans får veta (signerat, var 10:e min eller direkt genom ett avslag) upp till vilken nivå partnern accepterar från den; det lägre värdet gäller, från nivå 3 bara med ett registrerat avtal (PUB-avtal) eller samma operatör. Administratörer ser i partnerlistan när partnern accepterar mindre",
-        "stufen.k.immer.weiter.10": "Nätverksavtal (version nv-3, läsbart på tyska och engelska i admin): syfte, raderingsfrister, säkerhet, rapportering av incidenter inom 24 h, utträde; manifestet registrerar godkännandet med version, texthash och tid, och en ny version måste godkännas på nytt",
-        "stufen.k.immer.weiter.11": "Noder utanför EU/EES: manifestet måste ange grunden för överföringen (beslut om adekvat skyddsnivå, standardavtalsklausuler, bindande företagsbestämmelser eller beskrivet i ord) — utan den lagrar noden inget manifest. Åkare ser ”server i <land>, utanför EU” i nätverksvyn",
-        "stufen.k.immer.weiter.12": "Varje förfrågan mellan servrar är signerad (Ed25519, klocka ±5 min, bunden till mottagaren, skrivande förfrågningar kan inte återspelas); avslag (spärrad, borttagen från listan, spärrlista, inte partner) kommer tillbaka signerade, varefter avsändaren bara frågar var 30:e min",
     ]
 
     private static let _sv7: [String: String] = [
+        "stufen.k.immer.uebertragen.8": "Anmäla pass från andra instanser — ”ser inte ut som pumpfoil”, ”olämpligt” och anmäla kommentarer — fungerar alltid (även utan anmälarens samtycke, även om gillningar & kommentarer är av hos partnern, även för pass som bara kom via relay; inte vid anmälningsspärr, aldrig under 16): anmälan färdas synkroniserat genom hela nätverket, anmälaren bara som pseudonym, och hemservern tillämpar den som en lokal anmälan (”inte pumpfoil”: ut ur nätverket tills åkaren tilldelar den). Kan inte stängas av, inte heller på nivå 1",
+        "stufen.k.immer.uebertragen.9": "Vänskaper med åkare hos direkta partner: bara om båda har samtyckt, aldrig under 16; efter en återkallelse upphör den hos partnern (ett nytt ja återställer den inte). Vänner ser profilsidan inkl. vikt live från hemservern, med åkarens integritet i nätverket",
+        "stufen.k.immer.weiter.1": "En nivå gäller bara om BÅDA sidor är överens: varje instans får veta (signerat, var 10:e min eller direkt genom ett avslag) upp till vilken nivå partnern accepterar från den; det lägre värdet gäller, från nivå 3 bara med ett registrerat avtal (PUB-avtal) eller samma operatör. Administratörer ser i partnerlistan när partnern accepterar mindre",
+        "stufen.k.immer.weiter.10": "Nätverksavtal (version nv-4, läsbart på tyska och engelska i admin): syfte, raderingsfrister, säkerhet, rapportering av incidenter inom 24 h, utträde; manifestet registrerar godkännandet med version, texthash och tid, och en ny version måste godkännas på nytt",
+        "stufen.k.immer.weiter.11": "Noder utanför EU/EES: manifestet måste ange grunden för överföringen (beslut om adekvat skyddsnivå, standardavtalsklausuler, bindande företagsbestämmelser eller beskrivet i ord) — utan den lagrar noden inget manifest. Åkare ser ”server i <land>, utanför EU” i nätverksvyn",
+        "stufen.k.immer.weiter.12": "Varje förfrågan mellan servrar är signerad (Ed25519, klocka ±5 min, bunden till mottagaren, skrivande förfrågningar kan inte återspelas); avslag (spärrad, borttagen från listan, spärrlista, inte partner) kommer tillbaka signerade, varefter avsändaren bara frågar var 30:e min",
         "stufen.k.immer.weiter.13": "Avsändaren signalerar nyheter med en signerad knuff; mottagaren hämtar alltid själv",
         "stufen.k.immer.weiter.14": "Antagning: en ny nod lämnar in en självsignerad ansökan (operatör, kontakt, impressum, integritetspolicy, önskad nivå); den accepteras först efter att ett avtal har registrerats, svaret går tillbaka signerat. När den läggs till i serverlistan kontrollerar verktyget nodens manifest (signatur, obligatoriska uppgifter, gällande nätverksavtal godkänt)",
         "stufen.k.immer.weiter.15": "Federationsövergripande event: nya globala event från det officiella laget och accepterade förslag är federationsövergripande som förval. Deltagande per event på den egna hemservern med alla deltagarvillkor, bara med samtycke (nivå 1; klicket på ”Delta” kan ge det samtidigt), aldrig under 16; gäster deltar på sin hemserver",
@@ -8110,15 +8239,15 @@ enum LocFed {
         "stufen.k.relay.titel": "Vidarebefordran via instanser som inte är partner",
         "stufen.k.relay.uebertragen.1": "Relay nivå 1 ”siffror” (förval på): varje instans signerar sina egna summor — åkare (konton), pass, pumpar, pumpar just nu, bara över egna åkare med samtycke (aldrig under 16, inga gäster) och bara som siffror; den egna bannern räknar alla egna åkare lokalt — dessutom platserna för dess spots (~100 m) och spots som är gröna just nu (bara ja/nej, ~10 m), dessa bara från pass av åkare med samtycke och integritet i nätverket ”plats”. Resultat: samma nätverksandelar överallt, varje nod lägger till sina egna åkare utan samtycke",
         "stufen.k.relay.uebertragen.2": "Relay nivå 2 ”nivå 1-data i hela nätverket”: namn, bild och passnyckeltal för åkare med samtycke (nivå 1), med deras kvitto; lagras bara om ”i hela nätverket” står i hemserverns signerade kvitto. Raderingsmarkörer också signerade",
+    ]
+
+    private static let _sv8: [String: String] = [
         "stufen.k.relay.uebertragen.3": "”Nivå 2 i hela nätverket” (åkaren väljer nivå 2): detaljer, signerade av hemservern, BARA över anslutningar med gällande nivå 2 — varje instans för dem bara vidare till sådana partner och accepterar dem bara från sådana partner. Puls bara om åkare OCH hemserver tillåter det federationsövergripande. Återkallelse som signerad raderingsmarkör längs samma väg",
         "stufen.k.relay.uebertragen.4": "Även i hela nätverket via relay: deltaganden i federationsövergripande event, lag i nätverket, plattformsidentitet inkl. skyltfönsterbilder, spots och spotbeskrivningar (bara från bidrag med samtycke och integritet i nätverket ”plats”), hashar av visningsnamnen för åkare med samtycke, värmekartor (bara pass med integritet i nätverket ”plats”)",
         "stufen.k.relay.uebertragen.5": "Bara över nivå 2-anslutningar: inträden i lag på andra noder och eventdata för federationsövergripande event — de senare förseglade till värden, vidarebefordrare kan inte läsa dem",
         "stufen.k.relay.uebertragen.6": "Nivå 2-signal från varje instans (signerad, bara över nivå 2-anslutningar, giltig 3 dagar, förnyas var 6:e h, var 10:e min med nytt synkroniseringsläge): visar vem som går att nå över nivå 2 (laginträden) och bär sitt eget synkroniseringsläge — värdar för federationsövergripande event ser därmed även läget hos noder de bara känner via relay",
         "stufen.k.relay.uebertragen.7": "Federationsövergripande event inkl. topplistor över upp till 6 servrar, aldrig tillbaka till värden eller via en server de redan kommit igenom; bara event med signerat paket, inte de som administratören har dolt",
         "stufen.k.relay.uebertragen.8": "Inventarielistor: varje hemserver signerar var 6:e h en lista över sitt relay-bestånd (bara ID:n och signeringstid); noder hämtar dem varje timme från direkta partner och för dem vidare. Det som inte står på den raderas av mottagaren; listor äldre än 2 dagar räknas inte, utan giltig lista i 7 dagar försvinner de vidarebefordrade data från den hemservern",
-    ]
-
-    private static let _sv8: [String: String] = [
         "stufen.k.relay.weiter.1": "Kan stängas av per instans (Admin › Federation › Network › Data & privacy eller fed.py): siffror, data (inkl. värmekartor), event — av betyder att bara egna poster går ut, mottagandet fortsätter; med eventrelay av får partner bara våra event och bara rader från oss och dem själva",
         "stufen.k.relay.weiter.2": "Lagras bara med giltigt hemkvitto; åkarposter (åkare, pass, deltagande, laginträde) bara om ”i hela nätverket” står i det signerade kvittot, raderingsmarkörer bara med ett hemkvitto av exakt det slaget; ett återspelat gammalt kvitto har ingen verkan och förs inte vidare",
         "stufen.k.relay.weiter.3": "Relay-loggen komprimerar sig själv: per post finns bara den nyaste kvar, raderingsmarkörer finns kvar",
@@ -8309,6 +8438,12 @@ enum LocFed {
         "perfTor.performanceAcrossTheNetwork": "Performance az egész hálózatban",
         "perfTor.thePerformanceBoardComparesYour": "A Performance Board a napi helyezéseidet a Pumpfoil-hálózat összes szerverének versenyzőivel veti össze. Csak akkor látható, ha magad is részt veszel — ekkor ott a többiek mezőnyében is számítasz (név nélkül).",
         "perfTor.whyOnlyWithConsentDaily": "Miért csak hozzájárulással? A napi helyezéseket és a szezonpontokat az egész hálózatra közösen számítjuk. Ha itt hozzájárulás nélküli versenyzők is számítanának, ezen a szerveren mindenkinek más helyezések és pontok jönnének ki, mint a hálózat többi részén — a pontállás már nem lenne ugyanaz, mint a többi szerveren.",
+        "ruht.artikel": "Ez a rész leírja, hogyan működik a hálózat. Jelenleg csak a saját szervereink között fut; más üzemeltető platformja nincs csatlakoztatva.",
+        "ruht.dabei": "Korábban már hozzájárultál. A hozzájárulás fülön továbbra is módosíthatod vagy visszavonhatod.",
+        "ruht.link": "Bővebben: One board, every watch (angolul)",
+        "ruht.linkFed": "Bővebben: A föderáció",
+        "ruht.text": "Más üzemeltető platformja nincs csatlakoztatva. Ezért ezek a beállítások nem befolyásolják sem a ranglistákat, sem a Performance boardot: a pumpfoil.org-on mindenki automatikusan részt vesz, hozzájárulással vagy anélkül. Az ok az óraszolgáltatók licencfeltételei.",
+        "ruht.titel": "A hálózat szünetel",
         "schaufenster.next": "Tovább",
         "schaufenster.noConnectedOperatorPresentsItself": "Még egyetlen kapcsolódó üzemeltető sem mutatkozik be itt.",
         "schaufenster.previous": "Vissza",
@@ -8336,15 +8471,15 @@ enum LocFed {
         "stufen.k.1.uebertragen.15": "Saját versenyzők sorai ezeken a ranglistákon csak igennel, és 16 év alatt soha, a hálózati adatvédelmi beállításaik szerint (helyszín ki → nincs spot, nincs időzóna; kezdési idő ki → csak az egész óra); a végleges eredményben az marad, aki a részvételkor hozzájárult",
         "stufen.k.1.uebertragen.16": "Részvételek más házigazdák Federation-szintű eseményein: házigazda, esemény, versenyzőazonosító, mióta, feltételek hash-e — aláírva, az egész hálózatban",
         "stufen.k.1.uebertragen.17": "Névlista: az igennel rendelkező fiókok megjelenített nevének sózott hash-e (a rejtetteké is, 16 év alattiak nélkül), létrehozási dátum nélkül — csak a hálózatszerte egyedi nevekhez; az egész hálózatban, harmadik feleken keresztül is",
+    ]
+
+    private static let _hu4: [String: String] = [
         "stufen.k.1.uebertragen.18": "Mely fiókok léteznek (csak az azonosító; csak igennel rendelkező fiókok, 16 év alatt soha; csak közvetlen partnereknek) — ha egy fiókot törölnek vagy az igent visszavonják, minden partner töröl mindent, ami hozzá tartozik: vendégfiók, üzenetek, hozzászólások, lájkok, képek, spotleírások, tükrök, mentések; a végleges eseményeredményekben a név és az érték megmarad, a kép és az edzéslink eltűnik. Hálózatszerte, ha a versenyző a hálózatban szerepelt",
         "stufen.k.1.uebertragen.19": "Spotok: név, vízfelület, középpont, az edzések száma — csak az igennel rendelkező (16 év feletti) versenyzők edzéseit számolva, akiknél a „Helyszín és spot” a hálózatban a versenyzőnél és a csomópontnál is be van kapcsolva, a csomópont által a hálózatba kiadott sportágakban, rejtett helyszínek nélkül; kikapcsolt helyszínű csomópontok: nincsenek spotok; az egész hálózatban",
         "stufen.k.1.uebertragen.2": "Edzésenként: kezdés (másodpercre pontosan; csak az egész óra, ha a „Pontos kezdési időpont” a hálózatban ki van kapcsolva; 12:00 helyi idő az „Időpont elrejtése” esetén), sportág, helyszín és spotazonosító (hiányoznak rejtett helyszínnél vagy ha a „Helyszín és spot” a hálózatban ki van kapcsolva), képaláírás (mindig), link (fej nélküli csomópontoknál nem)",
         "stufen.k.1.uebertragen.20": "Spotleírások (szöveg, a szerző neve és képe, spot helyzettel, a lájkok száma, módosítás ideje; fotók nélkül), csak igennel rendelkező szerzőktől, akiknél a „Helyszín és spot” a hálózatban be van kapcsolva (versenyző és csomópont) — elrejtve vagy törölve → mindenhonnan eltűnik; az egész hálózatban, harmadik feleken keresztül is",
         "stufen.k.1.uebertragen.21": "Hőtérkép: csak az edzések száma térképcellánként (nincs edzés, nincs nyomvonal, nincs versenyző), naponta — csak az igennel rendelkező (16 év feletti) versenyzők edzései, akiknél a „Helyszín és spot” a hálózatban be van kapcsolva, a csomópont sportágszűrőjével; a kikapcsolt helyszínű csomópont üres hőtérképet küld; az otthoni szerver aláírásával, az egész hálózatban továbbadva",
         "stufen.k.1.uebertragen.22": "Mely spotok zöldek éppen — csak igen/nem, a szabály ugyanaz, mint helyben; csak az igennel és a hálózatban „Helyszín és spot” beállítással rendelkező versenyzőket számolva, „éppen ott”-ként csak a hálózatban pontos kezdési idővel; kikapcsolt helyszínű vagy kezdési idejű csomópontok: nincs; az egész hálózatban az aláírt hálózati számokon keresztül",
-    ]
-
-    private static let _hu4: [String: String] = [
         "stufen.k.1.uebertragen.23": "Elfogadott csapatfeltételekkel rendelkező csapatok: név, címer, szín, ország. 1. változat (csak eseményekhez): csak nyilvános csapatok, tagként csak az, aki egy folyamatban lévő vagy közelgő Federation-szintű eseményen részt vesz; „Csapat a hálózatban” (2. változat): ezenfelül leírás, csatlakozás módja és minden tag névvel és szereppel, aki a csatlakozáskor hozzájárult — igen nélkül vagy 16 év alatt soha; az egész hálózatban",
         "stufen.k.1.uebertragen.24": "Más szerverek csapataihoz csatlakozni csak akkor lehet, ha a szerverük 2. szintű kapcsolatokon keresztül elérhető: a csatlakozást a saját otthoni szerveren kell kijelenteni, és az az igazolásával csak 2. szintű kapcsolatokon keresztül utazik a csapat otthoni szerveréhez (név, ország, profilkép, csatlakozás ideje)",
         "stufen.k.1.uebertragen.3": "Mutatók: a futamok száma, a foilon megtett táv és idő, csúcs- és legjobb értékek (táv, időtartam, sebesség, leghosszabb siklás), pumpák (régi számolás és pg-1), sprintek (100/200/300 m, 60 s), teljes táv, felismerés módja",
@@ -8384,15 +8519,15 @@ enum LocFed {
         "stufen.k.2.uebertragen.4": "Nyomvonal futamonként (a közbeeső evezés nélkül), ritkítva (legfeljebb 400 pont, 40 futam) — a partnernél lévő hőtérképhez",
         "stufen.k.2.uebertragen.5": "Az edzés fotói és videolinkjei (nem letiltott, nem az új fiókok várótermből származó); a felszerelés az 1. szinten szerepel (2026.12.02. óta)",
         "stufen.k.2.uebertragen.6": "Futamonként (legfeljebb 400 pont): sebesség és pumpaütem nyomvonalpontonként, a felismert pumpák helyei, az összes sprintablak — a partnernél a térkép ez alapján színez, mint helyben; pulzus pontonként csak, ha a versenyző ÉS a csomópont engedélyezi a pulzust a hálózatban",
+    ]
+
+    private static let _hu5: [String: String] = [
         "stufen.k.2.uebertragen.7": "Foiler-oldal élőben: a partner minden megnyitáskor újra lekéri az otthoni szervertől; semmi sem tárolódik belőle",
         "stufen.k.2.uebertragen.8": "Élő spot a partneren lévő megerősített barátoknak (barátonkénti saját hozzájárulás)",
         "stufen.k.2.weiter.1": "A 2. szint feltétele az „Igen, részt veszek a világméretű ranglistákon”, és azt is bekapcsolja; aki visszavonja az igent, a 2. szintet is elveszíti. Az 1. szintre való visszalépés azonnal megy, az újbóli bekapcsolás legkorábban egy órával az utolsó visszavonás után; 16 év alatt zárolva",
         "stufen.k.2.weiter.2": "Hálózatszerte: az otthoni szerver minden másolatot aláír; a közvetlen partnerek csak a saját 2. szintű kapcsolataikon keresztül adják tovább, a továbbítók semmit sem tudnak megváltoztatni",
         "stufen.k.2.weiter.3": "Hozzájárulás visszavonva, vagy az edzés már nincs az alapcserében → aláírt törlési jelölés ugyanazon az úton, a részletek mindenhonnan eltűnnek (többnyire perceken belül)",
         "stufen.k.2.weiter.4": "A pulzus a hálózati adatvédelem egyik mezője (a hozzájárulási párbeszédablakban, alapértelmezés: ki — csak a versenyző kifejezett pipájával): csak akkor érvényes, ha a versenyző ÉS az otthoni csomópont is engedélyezi — ekkor a részletekkel együtt mindenhová eljut. Egy kikapcsolt pulzusú csomópont nem tárol pulzust, és nem adja tovább a pulzust tartalmazó igazolásokat; a csak mögötte lévő csomópontok ekkor nem kapják meg ezeket a részleteket",
-    ]
-
-    private static let _hu5: [String: String] = [
         "stufen.k.2.weiter.5": "Federation-szintű események: a 2. szinttel automatikusan részt veszel az esemény kezdetétől — kivéve azokat az eseményeket, amelyekről a versenyző maga kijelentkezett; esemény-adatok lepecsételve a házigazdához, a hálózati adatvédelem szerint, pulzus soha; ha a platform a „GPS nélkül” beállítást választotta, ott is csak a rajz a nyomvonal helyett. Az 1. szintre való visszalépés befejezi a folyamatban lévő események automatikus részvételeit",
         "stufen.k.2.weiter.6": "Foiler-oldal élőben: „2. szint a hálózatban” beállítással és a partnerrel érvényes 2. szinttel csak a mindenkinek szóló szakaszok; a megerősített barátok 2. szint nélkül is látják, ekkor teljes egészében (a testsúllyal együtt). Élő spot csak „2. szint a hálózatban” beállítással és érvényes 2. szinttel. Mindkettő soha ranglista-igen nélkül, 16 év alatt soha",
         "stufen.k.2.weiter.7": "A hálózati adatvédelem itt is érvényes: helyszín ki → Foiler-oldal otthoni spot és spotnevek nélkül, élő spot spot nélkül; kezdési idő ki → a Foiler-oldal időpontjai csak egész órára, nincs élő spot",
@@ -8432,15 +8567,15 @@ enum LocFed {
         "stufen.k.5.gespeichert.2": "Olvasható másolat: a standbyn egy második példány fut csak olvasásra, csak helyileg elérhetően (a foil-node továbbítja a /ersatz-lesen/… kéréseket); az eredeti megadja a címét az /api/ersatz-lesen alatt és a CSP-ben. Nincs terheléselosztó, nincs DNS",
         "stufen.k.5.nicht.1": "Semmi a tartaléktól az eredetihez, kivéve a vezérlést (nyugták, alapmásolat kérése)",
         "stufen.k.5.nicht.2": "Nincs kölcsönös tükör: az 5. szint csak az eredetitől a tartalékhoz fut, iker-bejelentés nélkül más partnereknél; a korábbi változatból származó tükörblokkokat a küldő törli a partnernél",
+    ]
+
+    private static let _hu6: [String: String] = [
         "stufen.k.5.titel": "Hot Swap: ugyanazon üzemeltető tartalék szervere",
         "stufen.k.5.uebertragen.1": "Az eredetitől a tartalékhoz, folyamatosan: a teljes adatbázis Postgres-standbyként (WAL-csomagok HTTPS-en, kb. 1 perc késéssel) — minden fiók hozzáférési adatokkal és admin-joggal, edzések, csapatok, események, megjelenés, partnerek, azonos azonosítók",
         "stufen.k.5.uebertragen.2": "Kezdetben és minden megszakítás után egy alapmásolat (pg_basebackup) a tartalék kérésére, 8 MB-os darabokban folytatható, ellenőrzőösszeggel (SHA-256) ellenőrizve",
         "stufen.k.5.uebertragen.3": "Minden fájl a data/ és media/ mappákból (nyers adatok, fotók, logók): a változások minden szinkronizálási ütemben, a törlések 6 óránként",
         "stufen.k.5.uebertragen.4": "Az eredeti identitáscsomagja (.env és aláírókulcs), lepecsételve a tartaléknak, 6 óránként újra lekérve",
         "stufen.k.5.uebertragen.5": "Feltöltések: az órák és alkalmazások az „5. szint” pipával rendelkező partnerhez is kitérnek, ha az eredeti ismételten nem válaszol, a partner viszont igen — már a pipa egyedül is elég, szerep és egyedi választás nélkül; 16 év alatti versenyzőknél soha. A partner csak átmenetileg tárol, és átadja az otthoni szervernek",
-    ]
-
-    private static let _hu6: [String: String] = [
         "stufen.k.5.weiter.1": "A partner szerepe csak az aláírt válaszából érvényes. Ha mindkettő szerepel az aláírt szerverlistán, ott az üzemeltetőnek azonosnak kell lennie — különben a szerver elutasítja a pipát (409), illetve a következő szinkronizáláskor maga kiveszi; ha az egyik nincs listázva, mindkét admin nyilatkozata érvényes",
         "stufen.k.5.weiter.10": "Szerep megszűnt, nem megfelelő, partner letiltva vagy a partnerlistáról levéve → az archiválás az eredetinél ki, a spool és az alapmásolat törölve; a tartaléknál az olvasható másolat leáll, az adatbázis-másolat, a fájlok és az identitáscsomag megmaradnak (már nem frissülnek)",
         "stufen.k.5.weiter.11": "Az első beállításkor az eredeti egyszer újraindítja az adatbázisát, ha az archiválás még nem volt bekapcsolva (néhány másodperc adatbázis nélkül)",
@@ -8480,15 +8615,15 @@ enum LocFed {
         "stufen.k.immer.uebertragen.5": "A házigazda Federation-szintű eseményei a ranglistákkal együtt minden partnerhez, az 1. szintű partnerekhez is (saját versenyzők csak hozzájárulással, 16 év alatt soha, a hálózati adatvédelmi beállításaik szerint); a csomóponton belüli események a csomóponton maradnak",
         "stufen.k.immer.uebertragen.6": "Csapatesemények más szerverek tagjainak otthoni szerveréhez, ott csak ezeknek a tagoknak láthatók: helyi tagok sorai csak hozzájárulással, 16 év alatt soha, a hálózati adatvédelmi beállításaik szerint; összegek név nélkül",
         "stufen.k.immer.uebertragen.7": "Hozzászólások (írás, szerkesztés, törlés, válasz) más példányok edzéseihez, lájkok és jelentések azok spotleírásaihoz — csak saját hozzájárulással, 16 év alatt soha, csak a hálózatban lévő versenyzők tartalmaihoz; a saját hozzászólások törlése mindig lehetséges. Lájkok más példányok edzéseire hozzájárulás nélkül is — ekkor névtelenül, csak számlálóként (szerverenkénti álnév, nincs név, nincs kép, nincs fiókazonosító); 16 év alatt egyáltalán nem",
-        "stufen.k.immer.uebertragen.8": "Más példányok edzéseinek jelentése — „Nem úgy néz ki, mint pumpfoil”, „Nem helyénvaló” és hozzászólások jelentése — mindig lehetséges (a bejelentő hozzájárulása nélkül is, akkor is, ha a lájkok és hozzászólások a partnerrel ki vannak kapcsolva, a csak Relayen keresztül érkezett edzéseknél is; jelentési tilalommal nem, 16 év alatt soha): a jelentés szinkronizálva halad végig az egész hálózaton, a bejelentő csak álnévként, az otthoni szerver úgy alkalmazza, mint egy helyi jelentést („nem pumpfoil”: ki a hálózatból, amíg a versenyző be nem sorolja). Ez nem kapcsolható ki, az 1. szinten sem",
-        "stufen.k.immer.uebertragen.9": "Barátságok közvetlen partnerek versenyzőivel: csak ha mindketten hozzájárultak, 16 év alatt soha; visszavonás után a partnernél megszűnik (egy új igen nem állítja vissza). A barátok élőben látják a profiloldalt a testsúllyal együtt az otthoni szerverről, a versenyző hálózati adatvédelmi beállításaival",
-        "stufen.k.immer.weiter.1": "Egy szint csak akkor érvényes, ha MINDKÉT fél hozzájárul: minden példány megtudja (aláírva, 10 percenként, illetve elutasításból azonnal), hogy a partner milyen szintig fogad el tőle; a kisebb érték érvényes, a 3. szinttől csak feljegyzett megállapodással (adatfeldolgozási szerződés) vagy saját üzemeltetővel. Az adminok a partnerlistában látják, ha a partner kevesebbet fogad el",
-        "stufen.k.immer.weiter.10": "Hálózati megállapodás (nv-3 változat, németül és angolul olvasható az adminban): cél, törlési határidők, biztonság, incidensek jelentése 24 órán belül, kilépés; az elfogadást a manifeszt rögzíti a változattal, a szöveg hash-ével és az időponttal, egy új változatot újra el kell fogadni",
-        "stufen.k.immer.weiter.11": "EU/EGT-n kívüli csomópontok: a manifesztben kötelező a továbbítás jogalapja (megfelelőségi határozat, általános szerződési feltételek, kötelező erejű szervezeti szabályok vagy leírva) — enélkül a csomópont nem ment manifesztet. A versenyzők a hálózati nézetben látják: „Szerver itt: <ország>, az EU-n kívül”",
-        "stufen.k.immer.weiter.12": "A szerverek közötti minden kérés alá van írva (Ed25519, időpont ±5 perc, a címzetthez kötve, az írók nem ismételhetők); az elutasítások (letiltva, listáról levéve, tiltólista, nem partner) aláírva érkeznek vissza, utána a küldő már csak 30 percenként kérdez",
     ]
 
     private static let _hu7: [String: String] = [
+        "stufen.k.immer.uebertragen.8": "Más példányok edzéseinek jelentése — „Nem úgy néz ki, mint pumpfoil”, „Nem helyénvaló” és hozzászólások jelentése — mindig lehetséges (a bejelentő hozzájárulása nélkül is, akkor is, ha a lájkok és hozzászólások a partnerrel ki vannak kapcsolva, a csak Relayen keresztül érkezett edzéseknél is; jelentési tilalommal nem, 16 év alatt soha): a jelentés szinkronizálva halad végig az egész hálózaton, a bejelentő csak álnévként, az otthoni szerver úgy alkalmazza, mint egy helyi jelentést („nem pumpfoil”: ki a hálózatból, amíg a versenyző be nem sorolja). Ez nem kapcsolható ki, az 1. szinten sem",
+        "stufen.k.immer.uebertragen.9": "Barátságok közvetlen partnerek versenyzőivel: csak ha mindketten hozzájárultak, 16 év alatt soha; visszavonás után a partnernél megszűnik (egy új igen nem állítja vissza). A barátok élőben látják a profiloldalt a testsúllyal együtt az otthoni szerverről, a versenyző hálózati adatvédelmi beállításaival",
+        "stufen.k.immer.weiter.1": "Egy szint csak akkor érvényes, ha MINDKÉT fél hozzájárul: minden példány megtudja (aláírva, 10 percenként, illetve elutasításból azonnal), hogy a partner milyen szintig fogad el tőle; a kisebb érték érvényes, a 3. szinttől csak feljegyzett megállapodással (adatfeldolgozási szerződés) vagy saját üzemeltetővel. Az adminok a partnerlistában látják, ha a partner kevesebbet fogad el",
+        "stufen.k.immer.weiter.10": "Hálózati megállapodás (nv-4 változat, németül és angolul olvasható az adminban): cél, törlési határidők, biztonság, incidensek jelentése 24 órán belül, kilépés; az elfogadást a manifeszt rögzíti a változattal, a szöveg hash-ével és az időponttal, egy új változatot újra el kell fogadni",
+        "stufen.k.immer.weiter.11": "EU/EGT-n kívüli csomópontok: a manifesztben kötelező a továbbítás jogalapja (megfelelőségi határozat, általános szerződési feltételek, kötelező erejű szervezeti szabályok vagy leírva) — enélkül a csomópont nem ment manifesztet. A versenyzők a hálózati nézetben látják: „Szerver itt: <ország>, az EU-n kívül”",
+        "stufen.k.immer.weiter.12": "A szerverek közötti minden kérés alá van írva (Ed25519, időpont ±5 perc, a címzetthez kötve, az írók nem ismételhetők); az elutasítások (letiltva, listáról levéve, tiltólista, nem partner) aláírva érkeznek vissza, utána a küldő már csak 30 percenként kérdez",
         "stufen.k.immer.weiter.13": "Az újdonságokat a küldő aláírt értesítéssel jelzi; az átvételt mindig a címzett végzi",
         "stufen.k.immer.weiter.14": "Felvétel: egy új csomópont önaláírt kérelmet nyújt be (üzemeltető, kapcsolattartó, impresszum, adatvédelem, kívánt szint); az elfogadás csak feljegyzett megállapodás után történik, a válasz aláírva érkezik vissza. A szerverlistába való felvételkor az eszköz ellenőrzi a csomópont manifesztjét (aláírás, kötelező adatok, az aktuális hálózati megállapodás elfogadva)",
         "stufen.k.immer.weiter.15": "Federation-szintű események: a hivatalos csapat új globális eseményei és az elfogadott javaslatok alapértelmezés szerint Federation-szintűek. Részvétel eseményenként a saját otthoni szerveren, az összes részvételi feltétellel, csak hozzájárulással (1. szint; a „Részt veszek” kattintás meg is adhatja), 16 év alatt soha; a vendégek az otthoni szerverükön vesznek részt",
@@ -8528,15 +8663,15 @@ enum LocFed {
         "stufen.k.relay.titel": "Továbbadás nem partner példányokon keresztül",
         "stufen.k.relay.uebertragen.1": "Relay 1. fokozat, „Számok” (alapértelmezés: be): minden példány aláírja a saját összegeit — versenyzők (fiókok), edzések, pumpák, éppen pumpálók, csak a hozzájárult saját versenyzőkről (16 év alatt soha, vendégek nem), és csak számként; a saját szalaghirdetés helyben az összes saját versenyzőt számolja — ehhez a spotjaik helyzete (~100 m) és az éppen zöld spotok (csak igen/nem, ~10 m), ezek csak hozzájárult és „Helyszín” hálózati adatvédelmi beállítású versenyzők edzéseiből. Eredmény: mindenhol ugyanazok a hálózati részek, csomópontonként kiegészítve a hozzájárulás nélküli saját versenyzőkkel",
         "stufen.k.relay.uebertragen.2": "Relay 2. fokozat, „1. szintű adatok a hálózatban”: a hozzájárult (1. szint) versenyzők neve, képe és edzésmutatói, az igazolásukkal; tárolás csak akkor, ha az otthoni szerver aláírt igazolásában szerepel a „hálózatszerte”. A törlési jelölések szintén aláírva",
+    ]
+
+    private static let _hu8: [String: String] = [
         "stufen.k.relay.uebertragen.3": "„2. szint a hálózatban” (a versenyző a 2. szintet választja): részletek az otthoni szerver aláírásával, CSAK érvényes 2. szintű kapcsolatokon keresztül — minden példány csak ilyen partnereknek adja tovább, és csak ilyenektől fogadja el. Pulzus csak, ha a versenyző ÉS az otthoni szerver Federation-szinten engedélyezi. Visszahívás aláírt törlési jelölésként ugyanazon az úton",
         "stufen.k.relay.uebertragen.4": "Szintén hálózatszerte a Relayen keresztül: részvételek Federation-szintű eseményeken, csapatok a hálózatban, platformazonosító a kirakatképekkel együtt, spotok és spotleírások (csak hozzájárult és „Helyszín” hálózati adatvédelmi beállítású hozzájárulásokból), a hozzájárult versenyzők megjelenített nevének hash-ei, hőtérképek (csak „Helyszín” hálózati adatvédelmi beállítású edzések)",
         "stufen.k.relay.uebertragen.5": "Csak 2. szintű kapcsolatokon keresztül: csatlakozások más csomópontok csapataihoz és a Federation-szintű események esemény-adatai — ezek lepecsételve a házigazdához, a továbbítók nem tudják elolvasni őket",
         "stufen.k.relay.uebertragen.6": "Minden példány 2. szintű jelzése (aláírva, csak 2. szintű kapcsolatokon keresztül, 3 napig érvényes, 6 óránként újra, új állásnál 10 percenként): mutatja, ki érhető el 2. szinten keresztül (csapatcsatlakozás), és hordozza a saját szinkronizálási állást — a Federation-szintű események házigazdái így azoknak a csomópontoknak az állását is látják, amelyeket csak a Relayen keresztül ismernek",
         "stufen.k.relay.uebertragen.7": "Federation-szintű események a ranglistákkal együtt legfeljebb 6 szerveren keresztül, soha vissza a házigazdához vagy olyan szerveren keresztül, amelyen már átjöttek; csak aláírt csomaggal rendelkező események, az admin által elrejtettek nem",
         "stufen.k.relay.uebertragen.8": "Állománylisták: minden otthoni szerver 6 óránként aláír egy listát a Relay-állományáról (csak azonosítók és aláírási idő); a csomópontok óránként lekérik a közvetlen partnerektől, és továbbadják. Amit nem tartalmaz, azt a címzett törli; a 2 napnál régebbi listák nem érvényesek, 7 napja érvényes lista nélkül az adott otthoni szerver Relay-adatai eltűnnek",
-    ]
-
-    private static let _hu8: [String: String] = [
         "stufen.k.relay.weiter.1": "Példányonként kikapcsolható (Admin › Federation › Network › Data & privacy vagy fed.py): számok, adatok (beleértve a hőtérképeket), események — a kikapcsolás azt jelenti: csak a saját bejegyzések mennek ki, a fogadás továbbra is működik; kikapcsolt esemény-Relaynél a partnerek csak a mi eseményeinket, és csak a tőlünk és a tőlük származó sorokat kapják meg",
         "stufen.k.relay.weiter.2": "Tárolás csak érvényes otthoni igazolással; versenyzői bejegyzések (versenyző, edzés, részvétel, csapatcsatlakozás) csak akkor, ha az aláírt igazolásban szerepel a „hálózatszerte”, törlési jelölések csak pontosan ilyen típusú otthoni igazolással; egy újra bejátszott régi igazolás hatástalan marad, és nem adják tovább",
         "stufen.k.relay.weiter.3": "A Relay-napló önmagát tömöríti: bejegyzésenként csak a legújabb marad meg, a törlési jelölések megmaradnak",

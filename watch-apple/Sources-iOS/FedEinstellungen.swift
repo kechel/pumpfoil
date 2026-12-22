@@ -15,6 +15,8 @@ struct FedEinstellungenView: View {
     @State private var daten: FedFreigaben?
     @State private var fehler: String?
     @State private var ftab: String = ""
+    /// Netz-Stand fuer den Kasten „Netz ruht" (web NetzRuhtHinweis, 22.12.2026); nil = unbekannt -> kein Kasten
+    @State private var stand: FedNetzStand?
 
     private static let reiterIds: [String] = ["netz", "plattformen", "zustimmung", "daten", "privat", "verlauf", "stufen"]
 
@@ -48,7 +50,10 @@ struct FedEinstellungenView: View {
                     Reiterleiste(reiter: reiter, aktiv: tabBinding, stufe: 2)
                         .padding(.horizontal).padding(.top, 6)
                     ScrollView {
-                        inhalt.padding()
+                        VStack(spacing: 12) {
+                            if let st = stand, st.performance_tor == false { netzRuht(dabei: st.dabei) }
+                            inhalt
+                        }.padding()
                     }
                 }
             }
@@ -69,6 +74,22 @@ struct FedEinstellungenView: View {
         }
     }
 
+    /// Netz ruht (web federation/NetzRuhtHinweis.tsx, wo="einstellungen"): solange der Server das Performance-Board ohne
+    /// Zustimmung oeffnet. Reiter bleiben bedienbar; Link auf Nerd-Analysen Teil 7 (was die Federation ist).
+    private func netzRuht(dabei: Bool) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text(Fed.t("ruht.titel", lang)).font(.headline)
+            Text(Fed.t("ruht.text", lang)).font(.subheadline)
+            if dabei { Text(Fed.t("ruht.dabei", lang)).font(.subheadline) }
+            if let u = URL(string: Api.baseURL + "/nerd-analysen-7") {
+                Link(Fed.t("ruht.linkFed", lang), destination: u).font(.subheadline.weight(.semibold))
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(14)
+        .overlay(RoundedRectangle(cornerRadius: 12).stroke(Color.orange.opacity(0.4), lineWidth: 1))
+    }
+
     private func gastKarte(_ g: FedGastHeimat) -> some View {
         FedKarte {
             FedWeiterleitungSchalter(lang: lang)
@@ -82,6 +103,7 @@ struct FedEinstellungenView: View {
     private func laden() async {
         if ftab.isEmpty, let s = start { ftab = s; ReiterSpeicher.setze("fed", s) }
         do { daten = try await Api.fedFreigaben() } catch { fehler = Fed.fehlerText(error, lang) }
+        stand = try? await Api.fedGlobal()
     }
 }
 

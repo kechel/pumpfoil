@@ -105,6 +105,20 @@ fun FedDialog(onZu: () -> Unit, inhalt: @Composable ColumnScope.() -> Unit) {
 
 // ---------------------------------------------------------------- Hauptseite
 
+/** Netz ruht (Web federation/NetzRuhtHinweis.tsx, wo="einstellungen"): Link auf Nerd-Analysen Teil 7 (was die Federation ist). */
+@Composable
+private fun NetzRuhtHinweis(dabei: Boolean) {
+    val uri = androidx.compose.ui.platform.LocalUriHandler.current
+    FedKasten(rand = Color(0xFFF59E0B).copy(alpha = 0.4f)) {
+        Text(ft("ruht.titel"), fontWeight = FontWeight.Bold)
+        Text(ft("ruht.text"), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 4.dp))
+        if (dabei) Text(ft("ruht.dabei"), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 8.dp))
+        Text(ft("ruht.linkFed"), color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.SemiBold,
+            textDecoration = androidx.compose.ui.text.style.TextDecoration.Underline,
+            modifier = Modifier.padding(top = 8.dp).clickable { runCatching { uri.openUri(teamWebUrl("/nerd-analysen-7")) } })
+    }
+}
+
 @Composable
 fun FedEinstellungen() {
     var d by remember { mutableStateOf<FedFreigaben?>(null) }
@@ -124,7 +138,12 @@ fun FedEinstellungen() {
     val reiter = listOf("netz", "plattformen", "zustimmung", "daten", "privat", "verlauf", "stufen")
         .map { ReiterDef(it, ft("einstellungen.reiter.$it")) }
     var tab by rememberReiter("federation", reiter.map { it.id }, "netz")
+    // Netz ruht (Web NetzRuhtHinweis, 22.12.2026): Kasten ueber den Reitern, solange der Server das Performance-Board ohne
+    // Zustimmung oeffnet (performance_tor=false). Reiter bleiben bedienbar; wer frueher zugestimmt hat, bekommt einen Satz dazu.
+    var stand by remember { mutableStateOf<NetzStand?>(null) }
+    LaunchedEffect(Unit) { stand = runCatching { FedApi.global() }.getOrNull() }
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        stand?.takeIf { !it.performanceTor }?.let { NetzRuhtHinweis(dabei = it.fedGlobal == true) }
         Reiterleiste(reiter, tab, { tab = it }, stufe = 2)
         when (tab) {
             "netz" -> FedMeshSchlicht()

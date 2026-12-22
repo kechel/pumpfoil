@@ -12,7 +12,7 @@ FED = ROOT / "web/src/federation"
 IOS = ROOT / "watch-apple/Sources-iOS"
 LANGS = ["de", "gsw", "de-AT", "en", "fr", "it", "es", "fi", "nl", "cs", "pl", "pt", "pt-PT", "ja", "zh", "ru", "id", "nb", "hr", "da", "sv", "hu"]
 # Fahrer-Seite: Zustimmung (Login-Dialog, Performance-Tor, Einstellungen › Federation mit allen Reitern)
-PRAEFIXE = ["consent.", "netzweit.", "netzweitBeenden.", "perfTor.", "einstellungen.", "meineDaten.", "mesh.status.",
+PRAEFIXE = ["ruht.", "consent.", "netzweit.", "netzweitBeenden.", "perfTor.", "einstellungen.", "meineDaten.", "mesh.status.",
             "mesh.satz.", "schaufenster.", "transparenz.", "stufen."]
 # einzelne Schluessel ausserhalb der Praefixe (mesh.* sonst teils Admin: Durchsatz)
 EXTRA = ["fed.gast", "settings.fedLink", "mesh.operatorUnderTheLawOf", "mesh.serverInEuEea", "mesh.serverInOutsideTheEu",

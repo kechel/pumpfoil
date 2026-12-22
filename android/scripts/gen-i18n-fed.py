@@ -12,7 +12,7 @@ ZIEL = ROOT / "android/app/src/main/java/org/pumpfoil/app/I18nFed.kt"
 LANGS = ["de", "gsw", "de-AT", "en", "fr", "it", "es", "fi", "nl", "cs", "pl", "pt", "pt-PT", "ja", "zh", "ru", "id", "nb",
          "hr", "da", "sv", "hu"]
 # Namensraeume der Fahrer-Seite (web: NetzweitWahl, FedGlobalAbfrage, FedPerformanceTor, FedEinstellungen und Eingebundenes)
-PRAEFIXE = ("consent.", "netzweit.", "netzweitBeenden.", "perfTor.", "einstellungen.", "meineDaten.", "mesh.",
+PRAEFIXE = ("ruht.", "consent.", "netzweit.", "netzweitBeenden.", "perfTor.", "einstellungen.", "meineDaten.", "mesh.",
             "schaufenster.", "stufen.", "transparenz.")
 EINZELN = {"fed.gast", "settings.fedLink"}
 

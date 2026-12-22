@@ -918,6 +918,14 @@ private fun DetailContent(s: SessionDetail, neighbors: Neighbors? = null, onOpen
         // Fremde können nur bitten. Der amber Kasten erscheint, solange eine Bitte offen ist.
         if (s.owned) ClassificationNotice(s, scope, onReload)
         if (s.owned && s.windVorschlag != null) WindHinweis(s, scope, onReload)
+        // Zu spaet fuers Performance-Board eingegangen (Web PerfFristHinweis, 22.12.2026) — nur der Besitzer, ohne Admin-Knopf
+        if (s.owned && s.perfFrist == "zu_spaet") {
+            val gelb = androidx.compose.ui.graphics.Color(0xFFF59E0B)
+            Text(I18n.t("sd.perfZuSpaet").replace("{n}", "14"), style = MaterialTheme.typography.bodyMedium,
+                modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)
+                    .background(gelb.copy(alpha = 0.10f), androidx.compose.foundation.shape.RoundedCornerShape(12.dp))
+                    .border(1.dp, gelb.copy(alpha = 0.4f), androidx.compose.foundation.shape.RoundedCornerShape(12.dp)).padding(12.dp))
+        }
 
         if (gesperrteMedien > 0) {
             Text(I18n.t("sd.blockedMedia").replace("{n}", "$gesperrteMedien"), style = MaterialTheme.typography.bodyMedium,

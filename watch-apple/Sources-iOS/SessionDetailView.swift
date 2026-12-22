@@ -608,6 +608,10 @@ struct SessionDetailView: View {
             // Eigene Session: Klassifikation bleibt oben (man ordnet die eigene Fahrt gleich ein).
             // Fremde Session: die MELDE-Knöpfe stehen ganz unten, s. reportSection.
             if s.owned == true { classificationNotice(s) }
+            // Zu spaet fuers Performance-Board eingegangen (web PerfFristHinweis, 22.12.2026) — nur Besitzer, ohne Admin-Knopf
+            if s.owned == true, s.perf_frist == "zu_spaet" {
+                FedHinweis(text: Loc.t("sd.perfZuSpaet", lang).replacingOccurrences(of: "{n}", with: "14"))
+            }
             if s.owned == true, let v = s.wind_vorschlag, !windHinweisWeg {
                 WindHinweisKasten(vorschlag: v, lang: lang, nimm: { sp in
                     Task { try? await Api.setClassification(sid, sport: sp); await load() }

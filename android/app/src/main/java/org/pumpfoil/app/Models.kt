@@ -1488,6 +1488,8 @@ data class SessionDetail(
     @SerialName("sport_auto") val sportAuto: SportAuto? = null,
     // Hinweis „sieht nach Wind aus" (19.10.2026): nur Besitzer; wegklickbar ohne Aenderung.
     @SerialName("wind_vorschlag") val windVorschlag: WindVorschlag? = null,
+    // Performance-Board-Frist (Server perf_frist, 22.12.2026): "zu_spaet" | "ausnahme" | null; aeltere Server: null
+    @SerialName("perf_frist") val perfFrist: String? = null,
     // Anzahl menschlicher Meldungen (nur Besitzer/Admin) — steuert, ob der Widerspruchs-Knopf
     // erscheint: beim reinen Maschinen-Urteil (flag_count == 0) wählt man einfach „Pumpfoil".
     @SerialName("flag_count") val flagCount: Int = 0,

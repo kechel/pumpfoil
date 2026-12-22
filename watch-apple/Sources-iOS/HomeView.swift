@@ -1055,6 +1055,7 @@ struct PerfRegel: Codable {
     let kategorien: [String]
     let max_tag: Int
     let min_tage: Int?      // Punkte je Tag: gewertet ab so vielen Tagen (Server seit 05.12.2026)
+    let frist_tage: Int?    // Einreichfrist (Server perf_frist, 22.12.2026; aeltere Server ohne)
 }
 
 // Eine Zeile der Saison-Rangliste (Server community._saison_rangliste, web SaisonZeile, 04.12.2026)
@@ -1307,6 +1308,31 @@ struct PerformanceBereich: View {
         .clipShape(RoundedRectangle(cornerRadius: 10))
     }
 
+    /// Einladung zur Saison 2027 (web SaisonEinladung, 22.12.2026): bis 1.7.2027 zaehlt alles ab 1.1. auch nachtraeglich, danach
+    /// Eingang innerhalb von 14 Tagen (server/app/perf_frist.py). Garmin Connect und Polar liefern nur ab der Verknuepfung.
+    /// Verschwindet am 1.7.2027 von selbst. Konten: Home › Uhren › Garmin Connect (GarminZiel, wie web /konten?tab=garmin).
+    static let einladungBis = Date(timeIntervalSince1970: 1_814_400_000)   // 2027-07-01T00:00:00Z
+
+    private var saisonEinladung: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text(Loc.t("perf.einladung.titel", lang)).font(.headline)
+            Text(Loc.t("perf.einladung.text", lang)).font(.subheadline)
+            Text(Loc.t("perf.einladung.konto", lang)).font(.subheadline)
+                .frame(maxWidth: .infinity, alignment: .leading).padding(8)
+                .background(Color.orange.opacity(0.12), in: RoundedRectangle(cornerRadius: 8))
+                .overlay(RoundedRectangle(cornerRadius: 8).stroke(Color.orange.opacity(0.4), lineWidth: 1))
+            Text(Loc.t("perf.einladung.datei", lang)).font(.subheadline)
+            HStack(spacing: 12) {
+                Button(Loc.t("linked.title", lang)) { GarminZiel.oeffnen("gc") }.buttonStyle(.borderedProminent)
+                if let u = URL(string: Api.baseURL + "/nerd-analysen-10") {
+                    Link(Loc.t("perf.einladung.mehr", lang) + " →", destination: u).font(.subheadline.weight(.semibold))
+                }
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading).padding(12)
+        .overlay(RoundedRectangle(cornerRadius: 12).stroke(perfCyan.opacity(0.5), lineWidth: 1))
+    }
+
     /// Unterreiter „Punkte" (web SaisonRegeln, Jan 07.12.2026; vorher das (i)-Blatt an der Saison-Kachel): Status,
     /// Punktetabelle und Regeln als normale Seite.
     private func saisonRegeln(_ s: PerfSaison) -> some View {
@@ -1332,6 +1358,9 @@ struct PerformanceBereich: View {
             Text(Loc.t("perf.saison.regeln", lang).replacingOccurrences(of: "{n}", with: String(s.regel.min_feld))
                 .replacingOccurrences(of: "{max}", with: String(s.regel.max_tag)).replacingOccurrences(of: "{jahr}", with: String(s.jahr)))
                 .font(.caption).foregroundStyle(.secondary)
+            if let n = s.regel.frist_tage {
+                Text(Loc.t("perf.frist.regel", lang).replacingOccurrences(of: "{n}", with: String(n))).font(.subheadline)
+            }
             if let n = s.regel.min_tage {
                 Text(Loc.t("perf.rangliste.schnittInfo", lang).replacingOccurrences(of: "{n}", with: String(n)))
                     .font(.caption).foregroundStyle(.secondary)
@@ -1347,6 +1376,7 @@ struct PerformanceBereich: View {
         } else if daten == nil {
             ProgressView().frame(maxWidth: .infinity)
         } else if let s = daten?.saison {
+            if Date() < Self.einladungBis { saisonEinladung }
             saisonRegeln(s)
         } else {
             Text(Loc.t("perf.rangliste.leer", lang)).frame(maxWidth: .infinity).padding()

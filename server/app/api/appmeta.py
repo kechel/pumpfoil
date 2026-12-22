@@ -1322,6 +1322,18 @@ NAECHSTES: list[dict] = [
     # Amazfit 1.0.16 am 13.11. eingereicht -> IN_REVIEW.
     # Amazfit 1.0.18 am 24.11. eingereicht -> IN_REVIEW.
     # 25.11.2026 (T-Rex 3 Pro: langes SELECT = System-Sprachassistenz): Sperrschirm nennt den Ort. (Fall 2026-11-10-b)
+    # 22.12.2026: Performance-Board 2027 aus dem Web (2e4233754, 1a09d136b) in beide Apps — Einladung unter Punkte, Frist-Hinweis an
+    # der Session, Kasten „Netz ruht" in Einstellungen › Federation. Android kompiliert, iOS nur swiftc -parse; nicht gebumpt.
+    {"name": "Android phone", "version": "1.1.56",
+     "items": [
+         "Performance › Points invites you to the 2027 season and explains which late rides still count.",
+         "A ride that arrived too late for the Performance board says so on the session.",
+     ]},
+    {"name": "iPhone + Apple Watch", "version": "1.1.73",
+     "items": [
+         "Performance › Points invites you to the 2027 season and explains which late rides still count.",
+         "A ride that arrived too late for the Performance board says so on the session.",
+     ]},
     {"name": "Amazfit", "version": "1.0.19",
      "items": [
          "The touch lock screen now says to hold the screen for 2 seconds to unlock, because some watches use a long button press for their own voice assistant.",

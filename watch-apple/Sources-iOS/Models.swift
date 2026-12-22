@@ -1640,6 +1640,8 @@ struct SessionDetail: Codable, Identifiable {
     let sport_auto: SportAuto?
     /// Hinweis „sieht nach Wind aus" (19.10.2026): nur Besitzer; wegklickbar ohne Aenderung.
     let wind_vorschlag: WindVorschlag?
+    /// Performance-Board-Frist (Server perf_frist, 22.12.2026): "zu_spaet" | "ausnahme" | nil; aeltere Server: nil
+    let perf_frist: String?
     // Anzahl menschlicher „nicht Pumpfoil"-Meldungen (nur Besitzer; Melder bleiben anonym).
     // 0 + sport_auto = reines Maschinen-Urteil -> Widerspruch unnötig (einfach Sportart wählen).
     let flag_count: Int?
