@@ -1046,6 +1046,13 @@ IN_REVIEW: list[dict] = [
      "items": [
          "No changes on the watch; released together with the phone app.",
      ]},
+    {"name": "iPhone + Apple Watch", "version": "1.1.73",
+     # Build 85, am 22.12.2026 16:46 eingereicht (Jans Meldung, „Warten auf Pruefung"), Submission 2cb9a637.
+     "eingereicht": "2026-12-22",
+     "items": [
+         "Performance › Points invites you to the 2027 season and explains which late rides still count.",
+         "A ride that arrived too late for the Performance board says so on the session.",
+     ]},
     # iPhone + Apple Watch 1.1.72 (Build 84) am 19.12. 08:08 eingereicht, am 19.12. FREIGEGEBEN (Apple-Mail; s. _APP_META["ios"]); Ereignis im Changelog.
     # 18.12.2026: Bestenlisten-Zeitraeume Kalenderjahr/Vorjahr (9b8dda6a4), Performance-Board nur Saisons (653d1f300, bd84ba066).
     # Android 1.1.55 / Wear 1.2.55 (70 / 1066) am 19.12. eingereicht, am 22.12. LIVE (Play-Mail; s. _APP_META["android"]/["wear"]); Punkte im Changelog mit android 1.1.55 bzw. wear 1.2.55.
@@ -1340,11 +1347,7 @@ NAECHSTES: list[dict] = [
     # der Session, Kasten „Netz ruht" in Einstellungen › Federation. Android kompiliert, iOS nur swiftc -parse.
     # Gebumpt 22.12.: Android 1.1.56 (71) / Wear 1.2.56 (1067, ohne Aenderung, geht wie immer mit) / iOS 1.1.73 (85).
     # Android 1.1.56 / Wear 1.2.56 am 22.12. eingereicht -> IN_REVIEW.
-    {"name": "iPhone + Apple Watch", "version": "1.1.73",
-     "items": [
-         "Performance › Points invites you to the 2027 season and explains which late rides still count.",
-         "A ride that arrived too late for the Performance board says so on the session.",
-     ]},
+    # iOS + Apple Watch 1.1.73 am 22.12. eingereicht -> IN_REVIEW.
     {"name": "Amazfit", "version": "1.0.19",
      "items": [
          "The touch lock screen now says to hold the screen for 2 seconds to unlock, because some watches use a long button press for their own voice assistant.",
