@@ -1791,8 +1791,8 @@ Nebenbei gefragt (kein Fehler): Uhr zeigt 2–3 Laeufe, Server 5+ — Uhr zaehlt
 - ✅ 22.12. `FED_EVENTS_NETZ=0` („Netz ruht"): globale Events wie vor der Federation (alle, ohne Zustimmung, Garmin Connect
   zaehlt, jeder Admin verwaltet), keine neuen Zustimmungen, keine Netz-Vermerke im Web, Partner sperren keine Namen und machen
   keine Tage vorlaeufig. Behoben: Abgleich rechnete alle 20 s dieselben fuenf Garmin-Sessions neu.
-- 🔲 Apps: Federation-Bereich in den Einstellungen wie im Web ausgrauen (heute nur Ablehnung durch den Server, 409).
-- 🔲 Einladung (perf.einladung.*) und Info-Kasten Federation in die Apps (naechste Android-/iOS-Fassung).
+- ~~Apps: Federation-Bereich ausgrauen~~ — entfaellt: im Web seit 1a09d136b (22.12. 11:04) nicht mehr ausgegraut, nur der Kasten „Netz ruht“.
+- 🔲 Einladung (perf.einladung.*) und Kasten „Netz ruht“ (ruht.*) oben in den Federation-Einstellungen der Apps (naechste Android-/iOS-Fassung).
 - 🔲 Nerd Teil 10 in die uebrigen Sprachen, danach SPRACH_SEITEN + Sitemap.
 
 ### 18.11.2026 — Idee „Performance"-Reiter (ranglistenorientierte Leistung) — NUR GEPLANT
