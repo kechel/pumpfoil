@@ -11,13 +11,15 @@ from __future__ import annotations
 import fnmatch
 import io
 import os
+import re
+import stat
 import struct
 import threading
 import zipfile
 from collections import OrderedDict
 from contextlib import contextmanager
 from contextvars import ContextVar
-from pathlib import Path, PurePosixPath
+from pathlib import Path
 
 ARTEN = ("gps", "accel", "gyro", "mag", "hr")
 PAKET = "roh.zip"
@@ -100,6 +102,19 @@ def paket(wurzel: str) -> Paket | None:
     return neu
 
 
+def _muster_regex(muster: str) -> re.Pattern:
+    """Suchmuster mit Ordnern (`accel/*.bin`, `**/*.json`) — PurePath.full_match gibt es erst ab Python 3.13."""
+    out = []
+    teile = [t for t in muster.split("/") if t]
+    for i, t in enumerate(teile):
+        letzter = i == len(teile) - 1
+        if t == "**":
+            out.append(".*" if letzter else "(?:[^/]+/)*")
+        else:
+            out.append(re.sub(r"(?<!\\)\.\*", "[^/]*", fnmatch.translate(t).removeprefix("(?s:").removesuffix(")\\Z").removesuffix(")\\z")) + ("" if letzter else "/"))
+    return re.compile("".join(out), re.S)
+
+
 class RohPfad(type(Path())):
     """Path mit Blick ins Paket. `_wurzel` = Session-Ordner; ohne sie ein ganz normaler Pfad."""
 
@@ -148,18 +163,25 @@ class RohPfad(type(Path())):
         l = self._lage()
         return not l or l[0] is None
 
+    def _ist(self, art, follow_symlinks: bool) -> bool:
+        # selbst gefragt statt super().is_dir(follow_symlinks=…): das Argument kennt pathlib erst ab Python 3.13
+        try:
+            return art(os.stat(os.fspath(self), follow_symlinks=follow_symlinks).st_mode)
+        except OSError:
+            return False
+
     # ------------------------------------------------------------ Fragen
     def exists(self, *, follow_symlinks=True) -> bool:
-        return (self._einzeln_sichtbar() and super().exists(follow_symlinks=follow_symlinks)) or self._im_paket() is not None
+        return (self._einzeln_sichtbar() and (os.path.exists if follow_symlinks else os.path.lexists)(os.fspath(self))) or self._im_paket() is not None
 
     def is_file(self, *, follow_symlinks=True) -> bool:
-        if self._einzeln_sichtbar() and super().is_file(follow_symlinks=follow_symlinks):
+        if self._einzeln_sichtbar() and self._ist(stat.S_ISREG, follow_symlinks):
             return True
         t = self._im_paket()
         return t is not None and t[2] is not None
 
     def is_dir(self, *, follow_symlinks=True) -> bool:
-        if self._einzeln_sichtbar() and super().is_dir(follow_symlinks=follow_symlinks):
+        if self._einzeln_sichtbar() and self._ist(stat.S_ISDIR, follow_symlinks):
             return True
         t = self._im_paket()
         return t is not None and t[2] is None
@@ -220,10 +242,10 @@ class RohPfad(type(Path())):
             except (FileNotFoundError, NotADirectoryError):
                 pass
             return
-        m = "**/" + pattern if rekursiv else pattern
+        m = _muster_regex("**/" + pattern if rekursiv else pattern)
         try:
             for rel, x in self._alle():
-                if PurePosixPath(rel).full_match(m):
+                if m.fullmatch(rel):
                     yield x
         except (FileNotFoundError, NotADirectoryError):
             pass
