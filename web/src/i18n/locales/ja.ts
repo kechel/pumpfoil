@@ -3310,6 +3310,8 @@ const ja: Record<string, string> = {
   "perf.einladung.text": "pumpfoil.orgのユーザーは全員自動的に参加します。2027年1月1日以降のセッションは、2027年7月1日より前に届けば、後から追加しても対象になります。7月1日以降は、14日以内に届いたセッションだけが対象です。",
   "perf.einladung.konto": "Garmin ConnectとPolarから届くのは、アカウント連携後の新しいセッションだけで、それ以前のものは届きません。2027年最初のセッションの前に連携してください。",
   "perf.einladung.datei": "連携が遅れた場合は、足りないセッションをGarminまたはPolarからファイルとして書き出し、2027年7月1日より前にここでインポートしてください。",
+  "perf.einladung.mehr": "詳細を見る",
+  "land.deep11": "ひとつのボード、すべてのウォッチ：Performance boardと2027年シーズン（英語）",
   "perf.frist.regel": "セッションは{n}日以内に届けば対象になります。2027年は、7月1日より前に届いたものもすべて対象です。それまでは順位が変わることがあります。",
   "sd.perfZuSpaet": "このセッションはPerformance boardの対象外です。セッション終了から{n}日を過ぎて届いたためです。それ以外では通常どおり集計されます。",
   "team.vorlage.gpskunst": "GPSアート：水面に一番クールな絵を描くのは誰？",

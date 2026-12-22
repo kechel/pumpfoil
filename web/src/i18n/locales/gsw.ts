@@ -3205,6 +3205,8 @@ const gsw: Record<string, string> = {
   "perf.einladung.text": "Jede uf pumpfoil.org isch automatisch debi. Fahrte ab em 1. Januar 2027 zelled au nachträglich, wänn si vor em 1. Juli 2027 bi eus aachömed. Ab em 1. Juli zellt e Fahrt nu no, wänn si innert 14 Täg aachunnt.",
   "perf.einladung.konto": "Garmin Connect und Polar schicked eus nu neui Fahrte ab em Moment vo de Verknüpfig, nie elteri. Verknüpf dis Konto also vor dinere erschte Fahrt im neue Jahr.",
   "perf.einladung.datei": "Z spat verknüpft? Exportier di fehlende Fahrte bi Garmin oder Polar als Datei und importier si da vor em 1. Juli 2027.",
+  "perf.einladung.mehr": "Alli Details",
+  "land.deep11": "Ein Board, jede Uhr: s Performance-Board und d Saison 2027",
   "perf.frist.regel": "E Fahrt zellt, wänn si innert {n} Täg bi eus aachunnt. 2027 zellt usserdem alles, wo vor em 1. Juli aachunnt. So lang chönd sich Plätz no ändere.",
   "sd.perfZuSpaet": "Die Fahrt zellt nöd im Performance-Board: Si isch meh als {n} Täg nach de Session bi eus aacho. Überall suscht zellt si ganz normal.",
   "team.vorlage.gpskunst": "GPS-Kunscht: Wer malt s cooluscht Bild uufs Wasser?",

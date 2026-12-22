@@ -3206,6 +3206,8 @@ const deAT: Record<string, string> = {
   "perf.einladung.text": "Jeder auf pumpfoil.org ist automatisch dabei. Fahrten ab dem 1. Jänner 2027 zählen auch nachträglich, wenn sie vor dem 1. Juli 2027 bei uns ankommen. Ab dem 1. Juli zählt eine Fahrt nur mehr, wenn sie innerhalb von 14 Tagen ankommt.",
   "perf.einladung.konto": "Garmin Connect und Polar schicken uns nur neue Fahrten ab dem Moment der Verknüpfung, nie ältere. Verknüpf dein Konto also vor deiner ersten Fahrt im neuen Jahr.",
   "perf.einladung.datei": "Zu spät verknüpft? Exportier die fehlenden Fahrten bei Garmin oder Polar als Datei und importier sie da vor dem 1. Juli 2027.",
+  "perf.einladung.mehr": "Alle Details",
+  "land.deep11": "Ein Board, jede Uhr: das Performance-Board und die Saison 2027",
   "perf.frist.regel": "Eine Fahrt zählt, wenn sie innerhalb von {n} Tagen bei uns ankommt. 2027 zählt außerdem alles, was vor dem 1. Juli ankommt. So lang können sich Plätze noch ändern.",
   "sd.perfZuSpaet": "Diese Fahrt zählt nicht im Performance-Board: Sie ist mehr als {n} Tage nach der Session bei uns angekommen. Überall sonst zählt sie ganz normal.",
   "team.vorlage.gpskunst": "GPS-Kunst: Wer malt das coolste Bild aufs Wasser?",

@@ -3372,6 +3372,8 @@ const sv: Record<string, string> = {
   "perf.einladung.text": "Alla på pumpfoil.org är med automatiskt. Pass från 1 januari 2027 räknas även om du lägger till dem senare, så länge de når oss före 1 juli 2027. Från 1 juli räknas ett pass bara om det når oss inom 14 dagar.",
   "perf.einladung.konto": "Garmin Connect och Polar skickar oss bara nya pass från det att du kopplar ditt konto, aldrig äldre. Koppla det därför före ditt första pass 2027.",
   "perf.einladung.datei": "Kopplade du för sent? Exportera passen som saknas från Garmin eller Polar som filer och importera dem här före 1 juli 2027.",
+  "perf.einladung.mehr": "Alla detaljer",
+  "land.deep11": "En tavla, alla klockor: Performance board och säsongen 2027 (engelska)",
   "perf.frist.regel": "Ett pass räknas om det når oss inom {n} dagar. Under 2027 räknas även allt som når oss före 1 juli. Fram till dess kan placeringar fortfarande ändras.",
   "sd.perfZuSpaet": "Det här passet räknas inte på Performance board: det nådde oss mer än {n} dagar efter passet. Överallt annars räknas det som vanligt.",
   "team.vorlage.gpskunst": "GPS-konst: vem ritar den coolaste bilden på vattnet?",

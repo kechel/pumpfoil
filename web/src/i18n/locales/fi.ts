@@ -3347,6 +3347,8 @@ const fi: Record<string, string> = {
   "perf.einladung.text": "Kaikki pumpfoil.orgin käyttäjät ovat mukana automaattisesti. 1. tammikuuta 2027 alkaen ajetut sessiot lasketaan jälkikäteenkin, kunhan ne saapuvat meille ennen 1. heinäkuuta 2027. Siitä alkaen sessio lasketaan vain, jos se saapuu 14 päivän kuluessa.",
   "perf.einladung.konto": "Garmin Connect ja Polar lähettävät meille vain uudet sessiot tilin yhdistämisestä alkaen, eivät koskaan vanhempia. Yhdistä tilisi siis ennen vuoden 2027 ensimmäistä sessiotasi.",
   "perf.einladung.datei": "Yhdistitkö liian myöhään? Vie puuttuvat sessiot Garminista tai Polarista tiedostoina ja tuo ne tänne ennen 1. heinäkuuta 2027.",
+  "perf.einladung.mehr": "Kaikki tiedot",
+  "land.deep11": "Yksi ranking, kaikki kellot: Performance board ja kausi 2027 (englanniksi)",
   "perf.frist.regel": "Sessio lasketaan, jos se saapuu meille {n} päivän kuluessa. Vuonna 2027 lasketaan lisäksi kaikki, mikä saapuu ennen 1. heinäkuuta. Siihen asti sijoitukset voivat vielä muuttua.",
   "sd.perfZuSpaet": "Tätä sessiota ei lasketa Performance boardiin: se saapui meille yli {n} päivää session jälkeen. Kaikkialla muualla se lasketaan normaalisti.",
   "team.vorlage.gpskunst": "GPS-taide: kuka piirtää coolimman kuvan veden päälle?",

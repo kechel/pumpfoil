@@ -3285,6 +3285,8 @@ const nb: Record<string, string> = {
   "perf.einladung.text": "Alle på pumpfoil.org er automatisk med. Økter fra 1. januar 2027 teller også om du legger dem til senere, så lenge de kommer inn til oss før 1. juli 2027. Fra 1. juli teller en økt bare hvis den kommer inn innen 14 dager.",
   "perf.einladung.konto": "Garmin Connect og Polar sender oss bare nye økter fra du kobler til kontoen, aldri eldre. Koble den derfor til før din første økt i 2027.",
   "perf.einladung.datei": "Koblet til for sent? Eksporter øktene som mangler fra Garmin eller Polar som filer, og importer dem her før 1. juli 2027.",
+  "perf.einladung.mehr": "Alle detaljer",
+  "land.deep11": "Én tavle, alle klokker: Performance board og sesongen 2027 (engelsk)",
   "perf.frist.regel": "En økt teller hvis den kommer inn til oss innen {n} dager. I 2027 teller også alt som kommer inn før 1. juli. Frem til da kan plasseringer fortsatt endre seg.",
   "sd.perfZuSpaet": "Denne økten teller ikke på Performance board: den kom inn til oss mer enn {n} dager etter økten. Alle andre steder teller den som vanlig.",
   "team.vorlage.gpskunst": "GPS-kunst: hvem tegner det kuleste bildet på vannet?",

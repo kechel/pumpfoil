@@ -3314,6 +3314,8 @@ const pt: Record<string, string> = {
   "perf.einladung.text": "Todos no pumpfoil.org participam automaticamente. As sessões a partir de 1º de janeiro de 2027 contam mesmo se você as adicionar depois, desde que cheguem até nós antes de 1º de julho de 2027. A partir de 1º de julho, uma sessão só conta se chegar em até 14 dias.",
   "perf.einladung.konto": "O Garmin Connect e a Polar só nos enviam sessões novas a partir do momento em que você vincula a conta, nunca as anteriores. Vincule-a antes da sua primeira sessão de 2027.",
   "perf.einladung.datei": "Vinculou tarde demais? Exporte as sessões que faltam da Garmin ou da Polar como arquivos e importe-as aqui antes de 1º de julho de 2027.",
+  "perf.einladung.mehr": "Todos os detalhes",
+  "land.deep11": "Um ranking, todos os relógios: o Performance board e a temporada 2027 (em inglês)",
   "perf.frist.regel": "Uma sessão conta se chegar até nós em até {n} dias. Em 2027, também conta tudo o que chegar antes de 1º de julho. Até lá, as posições ainda podem mudar.",
   "sd.perfZuSpaet": "Esta sessão não conta no Performance board: ela chegou até nós mais de {n} dias depois de realizada. Em todo o resto, conta normalmente.",
   "team.vorlage.gpskunst": "Arte GPS: quem desenha a imagem mais legal na água?",

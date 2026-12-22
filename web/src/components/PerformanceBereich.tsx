@@ -238,7 +238,11 @@ function SaisonEinladung() {
   const t = useT();
   return (
     <Card className="border-brand-500/50 p-4">
-      <h2 className="text-base font-bold text-slate-100">{t("perf.einladung.titel")}</h2>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h2 className="text-base font-bold text-slate-100">{t("perf.einladung.titel")}</h2>
+        <Link to="/nerd-analysen-10" className="rounded-xl border border-brand-500 bg-brand-500/10 px-3 py-1.5 text-sm font-semibold text-brand-700 hover:bg-brand-500/20 dark:text-brand-300">
+          {t("perf.einladung.mehr")} →</Link>
+      </div>
       <p className="mt-2 text-sm text-slate-200">{t("perf.einladung.text")}</p>
       <p className="mt-3 rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-sm text-slate-200">{t("perf.einladung.konto")}</p>
       <p className="mt-3 text-sm text-slate-300">{t("perf.einladung.datei")}</p>

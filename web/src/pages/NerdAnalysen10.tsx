@@ -3,7 +3,7 @@ import { FoilIcon } from "../components/Icons";
 import { NerdNav } from "../components/NerdNav";
 import { useI18n } from "../i18n";
 import { NERD10 } from "./nerd10.i18n";
-import { useSprachSeite, ohneMarkup } from "../lib/seo";
+import { useSeo, ohneMarkup } from "../lib/seo";
 
 // Nerd-Analysen — Teil 10: Ein Board, jede Uhr. Entwurf 18.12.2026, veroeffentlicht 22.12.2026 mit dem Performance-Board
 // fuer alle (Einstellungen › Federation verlinkt hierher). Vorerst nur Deutsch + Englisch, andere Sprachen fallen auf Englisch
@@ -60,7 +60,7 @@ export default function NerdAnalysen10() {
   const { lang } = useI18n();
   const c = NERD10[lang] ?? (lang.startsWith("de") || lang === "gsw" ? NERD10.de : undefined) ?? NERD10.en!;
   const zweiWege: Overlay = { bild: "two-ways-in", b: 964, h: 916, alt: [c.wege.app, c.wege.konto].map((w) => `${w.titel}: ${w.li.join(", ")}`).join(". ") };
-  useSprachSeite("/nerd-analysen-10", lang, c.h1, ohneMarkup(c.subtitle));
+  useSeo(c.h1, ohneMarkup(c.subtitle), "/nerd-analysen-10");
   return (
     <div className="w-full">
       <Link to="/nerd-analysen-9" className="text-sm text-brand-400 hover:underline">{c.back}</Link>
