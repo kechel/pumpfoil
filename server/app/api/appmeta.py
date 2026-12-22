@@ -275,7 +275,9 @@ _APP_META: dict[str, dict[str, str]] = {
         # Ein Nutzer mit 1.1.14 bekam dadurch einen Update-Hinweis, den Play nicht einloesen konnte
         # ("update button just opens google play and does not offer nor start update"). Deshalb: erst
         # eintragen, wenn Freigabe DA und Roll-out bei 100 % — "eingereicht" genuegt nie.
-        "latest": "1.1.54",   # LIVE 2026-12-18: Play-Mail „Your update to Pumpfoil, created on Dec 16, 2026 at 8:13 AM GMT,
+        "latest": "1.1.55",   # LIVE 2026-12-22: Play-Mail „Your update to Pumpfoil, created on Dec 19, 2026 at 6:50 AM GMT,
+        # is live in the store" (Jans Meldung), Code 70. Paddle-up-Versuche in SUP-Rekorden, Bestenlisten Jahr/Vorjahr, Performance Saisons, Verlauf je Sportart, Liker am Herz, Aufnahmen-Hinweis.
+        # ALT: "latest": "1.1.54",   # LIVE 2026-12-18: Play-Mail „Your update to Pumpfoil, created on Dec 16, 2026 at 8:13 AM GMT,
         # is live in the store" (Jans Meldung), Code 69. SUP Max. Tempo ganze Fahrt, Paddle-up-Marken abschaltbar, Tempo-Verteilung ganze Fahrt, Downwind schnellster km / 10 km.
         # ALT: "latest": "1.1.53",   # LIVE 2026-12-12: Play-Mail „Your update to Pumpfoil, created on Dec 8, 2026 at 11:09 AM GMT,
         # is live in the store" (Jans Meldung), Code 68. Performance-Reiter, Wellen, Ski/Snowboard, Ausruestung, 4 Sprachen, runde Wear-Uhren.
@@ -504,7 +506,8 @@ _APP_META: dict[str, dict[str, str]] = {
         # 05.08. 15:06 GMT). Eingereicht war 1.2.20/1030 zusammen mit Phone 1.1.20/34.
         # Der gebaute Nachzug 1.2.21/1031 (Token-Heilung bei Config-401) ist NOCH NICHT
         # eingereicht — hier also nicht eintragen. Vorher: 1.2.18/1028, live seit 04.08.
-        "latest": "1.2.54",   # LIVE 2026-12-18, dieselbe Play-Mail wie android (1.1.54), Code 1065. Uhr: Accel-Waechter + Display anlassen (OPPO X2 / OnePlus Watch 3).
+        "latest": "1.2.55",   # LIVE 2026-12-22, dieselbe Play-Mail wie android (1.1.55), Code 1066. Uhr: Accel gebuendelt + flush, Ambient-Messweg, Rueckfall wecken (OPPO Watch X2).
+        # ALT: "latest": "1.2.54",   # LIVE 2026-12-18, dieselbe Play-Mail wie android (1.1.54), Code 1065. Uhr: Accel-Waechter + Display anlassen (OPPO X2 / OnePlus Watch 3).
         # ALT: "latest": "1.2.53",   # LIVE 2026-12-12, dieselbe Play-Mail wie android (1.1.53), Code 1064. Uhr: runde Uhren (Aktionsseite, Seitenpunkte, Menue).
         # ALT: "latest": "1.2.49",   # LIVE 2026-11-26, dieselbe Play-Mail wie android (1.1.49). Uhr: GPS-Luecke am Lauf-Ende.
         # ALT: "latest": "1.2.48",   # LIVE 2026-11-15, voller Roll-out mit android 1.1.48 (s. dort). Uhr: V-max wie der Server.
@@ -1031,24 +1034,7 @@ ABGELEHNT: list[dict] = [
 IN_REVIEW: list[dict] = [
     # iPhone + Apple Watch 1.1.72 (Build 84) am 19.12. 08:08 eingereicht, am 19.12. FREIGEGEBEN (Apple-Mail; s. _APP_META["ios"]); Ereignis im Changelog.
     # 18.12.2026: Bestenlisten-Zeitraeume Kalenderjahr/Vorjahr (9b8dda6a4), Performance-Board nur Saisons (653d1f300, bd84ba066).
-    {"name": "Android phone", "version": "1.1.55",
-     # Code 70, am 19.12.2026 bei Google Play eingereicht (Jans Meldung, Vorabpruefungen laufen).
-     "eingereicht": "2026-12-19",
-     "items": [
-         "SUP foil records show your most paddle-up attempts in one session and your share even before the first paddle-up onto the foil.",
-         "Leaderboards can show this year and last year instead of the last 365 days.",
-         "The Performance board lets you pick a whole season, and the season ranking follows your choice.",
-         "Stats › History shows one sport at a time, starting with the sport you ride most, including the heart rate curve.",
-         "On your own session, tapping the heart shows who liked it.",
-         "At the bottom of a session you can see which recordings a ride is made of and which one is shown.",
-     ]},
-    # 18.12.2026: normaler Accel gebuendelt + flush, Ambient-Messweg, Rueckfall „wecken" (OPPO Watch X2, Feldtest 1.2.54).
-    {"name": "Wear OS", "version": "1.2.55",
-     # Code 1066, zusammen mit Android 1.1.55 am 19.12.2026 eingereicht.
-     "eingereicht": "2026-12-19",
-     "items": [
-         "Watches with a second low-power processor keep recording the motion sensor while the screen is dimmed.",
-     ]},
+    # Android 1.1.55 / Wear 1.2.55 (70 / 1066) am 19.12. eingereicht, am 22.12. LIVE (Play-Mail; s. _APP_META["android"]/["wear"]); Punkte im Changelog mit android 1.1.55 bzw. wear 1.2.55.
     {"name": "Huawei Watch GT / Fit / D", "version": "1.0.11",
      # Pumpfoil GT (Lite) 1.0.11 (1000011), am 17.12.2026 10:45:49 hochgeladen (Jans Meldung, „Under pre-review"), Mac-Bau aus
      # 5985cc01d (Simulator zeigt 1.0.11). Einzige Aenderung: Kronen-Richtung zurueckgedreht (Pruefbericht 17.12. zu 1.0.10).
