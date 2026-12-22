@@ -196,7 +196,8 @@ export function NetzweitErstwahl({ stand, onGeaendert }: { stand: NetzStand; onG
     <div>
       <NetzweitWahl stand={stand} onGeaendert={onGeaendert} fehlerVonAussen={fehler} frei
         entwurf={{ ja, umfang, setJa, setUmfang, felder, setFelder }} />
-      <button onClick={zustimmen} disabled={busy || !ja}
+      {/* Netz ruht: der Server nimmt keine neuen Zustimmungen an (Hinweis steht darueber) */}
+      <button onClick={zustimmen} disabled={busy || !ja || stand.performance_tor === false}
         className="mt-4 w-full rounded-xl bg-brand-500 py-2 font-semibold text-slate-950 disabled:opacity-40">
         {ft("netzweit.zustimmen")}</button>
     </div>

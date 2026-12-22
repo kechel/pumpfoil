@@ -6,6 +6,8 @@ const nb: Partial<Record<FedKey, string>> = {
   "ruht.text": "Ingen plattform fra en annen operatør er tilkoblet. Disse innstillingene påvirker derfor verken topplistene eller Performance board: på pumpfoil.org er alle automatisk med, med eller uten samtykke. Årsaken er lisensvilkårene til klokkeleverandørene.",
   "ruht.dabei": "Du har samtykket tidligere. Du kan fortsatt endre eller avslutte det under fanen for samtykke.",
   "ruht.link": "Les mer: One board, every watch (engelsk)",
+  "ruht.linkFed": "Les mer: Føderasjonen",
+  "ruht.artikel": "Denne delen beskriver hvordan nettverket fungerer. Akkurat nå kjører det bare mellom våre egne servere; ingen plattform fra en annen operatør er tilkoblet.",
   "consent.netzweit.titel": "Verdensomspennende rangeringer?",
   "consent.netzweit.text": "Pumpfoil er et nettverk av flere servere. Du bestemmer om du deltar i topplister, prestasjonstavlen og federationsomfattende eventer på tvers av alle servere og kan samhandle med utøvere på andre servere. Uten haken blir alt ditt på denne serveren.",
   "consent.netzweit.haken": "Ja, jeg deltar i de verdensomspennende rangeringene",

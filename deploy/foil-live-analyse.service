@@ -5,6 +5,7 @@ Wants=network-online.target
 
 [Service]
 Type=oneshot
+User=jan
 WorkingDirectory=/home/jan/garmin-connect-iq/server
 # Das Skript liest server/.env selbst (manueller Parser) — ohne DATABASE_URL liefe es
 # sonst gegen den SQLite-Dev-Fallback, s. CLAUDE.md.

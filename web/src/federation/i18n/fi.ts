@@ -6,6 +6,8 @@ const fi: Partial<Record<FedKey, string>> = {
   "ruht.text": "Yhtään toisen ylläpitäjän alustaa ei ole yhdistetty. Siksi nämä asetukset eivät vaikuta tulostauluihin eivätkä Performance boardiin: pumpfoil.orgissa kaikki ovat mukana automaattisesti, suostumuksella tai ilman. Syynä ovat kellovalmistajien lisenssiehdot.",
   "ruht.dabei": "Annoit aiemmin suostumuksesi. Voit yhä muuttaa sitä tai perua sen suostumusvälilehdellä.",
   "ruht.link": "Lue lisää: One board, every watch (englanniksi)",
+  "ruht.linkFed": "Lue lisää: Federaatio",
+  "ruht.artikel": "Tämä osa kuvaa, miten verkko toimii. Tällä hetkellä se toimii vain omien palvelimiemme välillä; yhtään toisen ylläpitäjän alustaa ei ole yhdistetty.",
   "consent.netzweit.titel": "Maailmanlaajuiset rankingit?",
   "consent.netzweit.text": "Pumpfoil on usean palvelimen verkko. Sinä päätät, oletko mukana tulostaulukoissa, Suoritus-taulussa ja Federation-laajuisissa tapahtumissa kaikilla palvelimilla ja voitko olla vuorovaikutuksessa muiden palvelimien ajajien kanssa. Ilman rastia kaikki sinun tietosi pysyvät tällä palvelimella.",
   "consent.netzweit.haken": "Kyllä, osallistun maailmanlaajuisiin rankingeihin",

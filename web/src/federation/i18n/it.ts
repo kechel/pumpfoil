@@ -7,6 +7,8 @@ const it: Partial<Record<FedKey, string>> = {
   "ruht.text": "Non è collegata nessuna piattaforma di un altro gestore. Queste impostazioni non influiscono quindi sulle classifiche né sul Performance board: su pumpfoil.org partecipano tutti automaticamente, con o senza consenso. Il motivo sono le condizioni di licenza dei fornitori di orologi.",
   "ruht.dabei": "In passato hai dato il consenso. Puoi ancora modificarlo o revocarlo nella scheda del consenso.",
   "ruht.link": "Per saperne di più: One board, every watch (in inglese)",
+  "ruht.linkFed": "Per saperne di più: la federazione",
+  "ruht.artikel": "Questa parte descrive come funziona la rete. Al momento gira solo tra i nostri server; nessuna piattaforma di un altro gestore è collegata.",
   "consent.netzweit.titel": "Classifiche mondiali?",
   "consent.netzweit.text": "Pumpfoil è una rete di più server. Decidi tu se partecipare, su tutti i server, alle classifiche, al Performance Board e agli eventi di tutta la Federation e se poter interagire con rider di altri server. Senza spunta tutto ciò che ti riguarda resta su questo server.",
   "consent.netzweit.haken": "Sì, partecipo alle classifiche mondiali",

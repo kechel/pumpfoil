@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { FoilIcon } from "../components/Icons";
+import { NetzRuhtHinweis } from "../federation/NetzRuhtHinweis";
 import { NerdNav } from "../components/NerdNav";
 import { useI18n } from "../i18n";
 import { NERD7 } from "./nerd7.i18n";
@@ -60,6 +61,7 @@ export default function NerdAnalysen7() {
         <FoilIcon className="h-7 w-7 text-brand-400" /> {c.h1}
       </h1>
       <p className="mb-2 text-sm text-slate-400">{c.subtitle}</p>
+      <NetzRuhtHinweis wo="artikel" />
       <Pr>{c.intro}</Pr>
       <Kachel src="/nerd7/dream.webp" alt={c.alt.dream} />
 

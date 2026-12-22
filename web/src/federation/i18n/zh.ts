@@ -6,6 +6,8 @@ const zh: Partial<Record<FedKey, string>> = {
   "ruht.text": "目前没有连接其他运营者的平台。因此这些设置对排行榜和 Performance board 没有影响：在 pumpfoil.org 上，无论是否同意，所有人都自动参加。原因是手表厂商的许可条款。",
   "ruht.dabei": "你之前已表示同意。你仍可在“同意”标签页中更改或终止。",
   "ruht.link": "了解更多：One board, every watch（英文）",
+  "ruht.linkFed": "了解更多:联邦",
+  "ruht.artikel": "本篇介绍网络的工作方式。目前它只在我们自己的服务器之间运行,没有连接其他运营者的平台。",
   "consent.netzweit.titel": "参加全球排行榜？",
   "consent.netzweit.text": "Pumpfoil 是由多个服务器组成的网络。是否在所有服务器的排行榜、Performance-Board 和全 Federation 范围的活动中出现，并能与其他服务器的骑手互动，由你决定。不勾选时，你的一切都留在这个服务器上。",
   "consent.netzweit.haken": "是的，我参加全球排行榜",

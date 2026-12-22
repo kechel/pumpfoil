@@ -6,6 +6,8 @@ const sv: Partial<Record<FedKey, string>> = {
   "ruht.text": "Ingen plattform från någon annan operatör är ansluten. De här inställningarna påverkar därför varken topplistorna eller Performance board: på pumpfoil.org är alla med automatiskt, med eller utan samtycke. Orsaken är klockleverantörernas licensvillkor.",
   "ruht.dabei": "Du har samtyckt tidigare. Du kan fortfarande ändra eller avsluta det under fliken för samtycke.",
   "ruht.link": "Läs mer: One board, every watch (på engelska)",
+  "ruht.linkFed": "Läs mer: Federationen",
+  "ruht.artikel": "Den här delen beskriver hur nätverket fungerar. Just nu körs det bara mellan våra egna servrar; ingen plattform från en annan operatör är ansluten.",
   "consent.netzweit.titel": "Världsomfattande rankingar?",
   "consent.netzweit.text": "Pumpfoil är ett nätverk av flera servrar. Du bestämmer om du är med i topplistor, på Performance-Board och i federationsövergripande event över alla servrar och kan interagera med åkare på andra servrar. Utan bock stannar allt ditt på den här servern.",
   "consent.netzweit.haken": "Ja, jag deltar i de världsomfattande rankingarna",

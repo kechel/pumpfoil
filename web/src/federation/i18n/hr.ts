@@ -6,6 +6,8 @@ const hr: Partial<Record<FedKey, string>> = {
   "ruht.text": "Nije povezana nijedna platforma drugog operatera. Zato ove postavke ne utječu na ljestvice ni na Performance board: na pumpfoil.org svi sudjeluju automatski, s privolom ili bez nje. Razlog su licencni uvjeti proizvođača satova.",
   "ruht.dabei": "Tvoja privola dana je ranije. I dalje je možeš promijeniti ili povući na kartici privole.",
   "ruht.link": "Više: One board, every watch (na engleskom)",
+  "ruht.linkFed": "Više o tome: Federacija",
+  "ruht.artikel": "Ovaj dio opisuje kako mreža radi. Trenutačno radi samo između naših vlastitih poslužitelja; nijedna platforma drugog operatera nije povezana.",
   "consent.netzweit.titel": "Svjetske ljestvice?",
   "consent.netzweit.text": "Pumpfoil je mreža od više poslužitelja. Ti odlučuješ hoćeš li preko svih poslužitelja biti na ljestvicama, na Performance Boardu i na događajima na razini federacije te moći komunicirati s vozačima s drugih poslužitelja. Bez kvačice sve tvoje ostaje na ovom poslužitelju.",
   "consent.netzweit.haken": "Da, sudjelujem na svjetskim ljestvicama",

@@ -5,5 +5,7 @@ Wants=network-online.target
 
 [Service]
 Type=oneshot
+# nie als root: sonst gehoeren die Rohdaten root, und foil-server (jan) kann sie weder aendern noch loeschen (22.12.2026)
+User=jan
 WorkingDirectory=/home/jan/garmin-connect-iq/server
 ExecStart=/home/jan/garmin-connect-iq/server/.venv/bin/python /home/jan/garmin-connect-iq/scripts/verknuepfte-konten-syncen.py
