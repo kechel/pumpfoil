@@ -134,20 +134,23 @@ def _speicher() -> dict:
 def _platten() -> list[dict]:
     """Alle echten Dateisysteme aus /proc/mounts, ohne die virtuellen (proc, sysfs, cgroup …)."""
     echte = {"ext2", "ext3", "ext4", "xfs", "btrfs", "zfs", "f2fs", "vfat", "ntfs", "overlay"}
-    gesehen: set[str] = set()
+    gesehen: set[int] = set()
     out: list[dict] = []
     for zeile in _proc_datei("/proc/mounts").splitlines():
         t = zeile.split()
         if len(t) < 3 or t[2] not in echte:
             continue
         geraet, pfad = t[0], t[1].replace("\\040", " ")
-        if pfad in gesehen:
-            continue
-        gesehen.add(pfad)
+        # Je Platte einmal (22.12.2026): der Schutz von foil-server haengt einzelne Ordner derselben Platte noch einmal ein
+        # (ReadWritePaths, PrivateTmp) — „/" stand mit denselben Zahlen sechsmal da, samt sechs Warnungen.
         try:
+            nr = os.stat(pfad).st_dev
             s = os.statvfs(pfad)
         except OSError:
             continue
+        if nr in gesehen:
+            continue
+        gesehen.add(nr)
         total = s.f_blocks * s.f_frsize
         if total < 64 * 1024 * 1024:      # Winzlinge (Boot-Häppchen, Snap-Loops) interessieren nicht
             continue
