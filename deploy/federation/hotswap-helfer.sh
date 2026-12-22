@@ -93,10 +93,12 @@ basis-erstellen)
   [ -f "$SPOOL/aktiv" ] || { echo "erst original-aktiv an"; exit 1; }
   rm -rf "$SPOOL/basis/tmp"; install -d -o postgres -g "$APPG" -m 2750 "$SPOOL/basis/tmp"
   runuser -u postgres -- pg_basebackup -p "$OPORT" -D "$SPOOL/basis/tmp" -Ft -z -X none -c fast --no-manifest
+  # erst fertig machen, dann sichtbar (22.12.2026): sonst fragt der Ersatz sie an, bevor die Rechte stimmen (HTTP 500)
+  sha256sum "$SPOOL/basis/tmp/base.tar.gz" | cut -d' ' -f1 > "$SPOOL/basis/tmp/base.tar.gz.sha256"
+  chown postgres:"$APPG" "$SPOOL"/basis/tmp/base.tar.gz*; chmod 640 "$SPOOL"/basis/tmp/base.tar.gz*
   mv "$SPOOL/basis/tmp/base.tar.gz" "$SPOOL/basis/base.tar.gz"
+  mv "$SPOOL/basis/tmp/base.tar.gz.sha256" "$SPOOL/basis/base.tar.gz.sha256"
   rm -rf "$SPOOL/basis/tmp"
-  sha256sum "$SPOOL/basis/base.tar.gz" | cut -d' ' -f1 > "$SPOOL/basis/base.tar.gz.sha256"
-  chown postgres:"$APPG" "$SPOOL"/basis/*; chmod 640 "$SPOOL"/basis/*
   echo ok ;;
 wal-weg)
   N="${2:-}"; [[ "$N" =~ ^[0-9A-F]{24}$ ]] || { echo "WAL-Name"; exit 2; }
