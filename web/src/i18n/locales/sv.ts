@@ -3995,6 +3995,7 @@ const sv: Record<string, string> = {
   "kopie.leiste": "{host} går inte att nå just nu. Du ser en kopia (läget för {min} min sedan). Inspelningar laddas fortfarande upp; gilla, kommentera och inställningar fungerar igen så snart {host} är tillbaka.",
   "kopie.nurLesen": "Endast läsning just nu — det fungerar igen så snart {host} är tillbaka.",
   "kopie.login": "Inloggning med Google, Facebook eller Apple fungerar inte just nu — logga in med e-post och lösenord.",
+  "kopie.direkt": "Skrivskyddad kopia av {host}, från för {min} min sedan. Endast administratörer kan logga in här.",
 };
 
 export default sv;

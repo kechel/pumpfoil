@@ -3544,6 +3544,7 @@ const nb: Record<string, string> = {
   "kopie.leiste": "{host} er ikke tilgjengelig akkurat nå. Du ser en kopi (status for {min} min siden). Opptak lastes fortsatt opp; liking, kommentarer og innstillinger virker igjen så snart {host} er tilbake.",
   "kopie.nurLesen": "Bare lesing akkurat nå — dette virker igjen så snart {host} er tilbake.",
   "kopie.login": "Innlogging med Google, Facebook eller Apple virker ikke akkurat nå — logg inn med e-post og passord.",
+  "kopie.direkt": "Skrivebeskyttet kopi av {host}, fra for {min} min siden. Bare administratorer kan logge inn her.",
 };
 
 export default nb;

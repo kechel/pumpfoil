@@ -29,7 +29,7 @@ RS=(rsync -az --rsync-path="sudo rsync")
 ssh "$ZIEL" 'sudo chown root:root /srv/pumpfoil/deploy/federation/hotswap-helfer.sh && sudo chmod 755 /srv/pumpfoil/deploy/federation/hotswap-helfer.sh && R="foil ALL=(root) NOPASSWD: /srv/pumpfoil/deploy/federation/hotswap-helfer.sh"; [ "$(sudo cat /etc/sudoers.d/pumpfoil-hotswap 2>/dev/null)" = "$R" ] || { echo "$R" | sudo tee /etc/sudoers.d/pumpfoil-hotswap.neu >/dev/null && sudo visudo -cf /etc/sudoers.d/pumpfoil-hotswap.neu >/dev/null && sudo chmod 440 /etc/sudoers.d/pumpfoil-hotswap.neu && sudo mv /etc/sudoers.d/pumpfoil-hotswap.neu /etc/sudoers.d/pumpfoil-hotswap; }'
 # Skripte der Zeitgeber (deploy/federation/zeitgeber) — einzeln, ohne --delete
 "${RS[@]}" scripts/haengende-sessions-abschliessen.py scripts/live-sessions-nachrechnen.py scripts/heatmap-rechnen.py \
-      scripts/speicher-messen.py scripts/health-watch.py "$ZIEL":/srv/pumpfoil/scripts/
+      scripts/speicher-messen.py scripts/health-watch.py scripts/verknuepfte-konten-syncen.py "$ZIEL":/srv/pumpfoil/scripts/
 # Offene Geodaten (GeoNames-Orte fuer Spot-Namen ohne Netz, Kueste fuer die Sportart-Regel); liegen nicht im Git,
 # also vom Arbeitsrechner. Nur diese zwei Dateien, nie den Datenordner abgleichen.
 # Frischer Knoten: den Nutzer foil legt erst node-setup.sh an (--setup), dann gleich die Ordner hier
@@ -40,7 +40,7 @@ ssh "$ZIEL" "id foil >/dev/null 2>&1 || sudo useradd --system --home /srv/pumpfo
 # Einrichtung aus dem Webinterface (20.11.2026): <DATA_DIR>/einrichtung.env NACH der .env laden (Werte dort gewinnen)
 ssh "$ZIEL" 'D=$(sudo sed -n "s/^DATA_DIR=//p" /srv/pumpfoil/server/.env); D=${D:-/srv/pumpfoil/server/data}; for u in foil-node foil-fed-abgleich foil-hotswap; do sudo install -d /etc/systemd/system/$u.service.d; printf "[Service]\nEnvironmentFile=-%s/einrichtung.env\n" "$D" | sudo tee /etc/systemd/system/$u.service.d/einrichtung.conf >/dev/null; done; sudo systemctl daemon-reload'
 # Zeitlimit des Abgleichs + eigener Hot-Swap-Takt (22.12.2026) — Letzterer nur, wo es einen Hot Swap gibt
-ssh "$ZIEL" 'D=/srv/pumpfoil/deploy/federation; if [ -f /etc/systemd/system/foil-fed-abgleich.service ]; then sudo install -m 644 $D/foil-fed-abgleich.service /etc/systemd/system/; fi; if [ -d /etc/postgresql/17/ersatz ] || ls /etc/postgresql/17/*/conf.d/pumpfoil-hotswap.conf >/dev/null 2>&1; then sudo install -m 644 $D/foil-hotswap.service $D/foil-hotswap.timer /etc/systemd/system/; sudo systemctl daemon-reload; sudo systemctl enable -q --now foil-hotswap.timer; else sudo systemctl daemon-reload; fi'
+ssh "$ZIEL" 'D=/srv/pumpfoil/deploy/federation; if [ -f /etc/systemd/system/foil-fed-abgleich.service ]; then sudo install -m 644 $D/foil-fed-abgleich.service /etc/systemd/system/; fi; if [ -d /etc/postgresql/17/ersatz ] || ls /etc/postgresql/17/*/conf.d/pumpfoil-hotswap.conf >/dev/null 2>&1; then sudo install -m 644 $D/foil-hotswap.service $D/foil-hotswap.timer /etc/systemd/system/; sudo install -m 644 $D/foil-account-sync.service $D/foil-account-sync.timer /etc/systemd/system/; sudo systemctl daemon-reload; [ "$(sudo cat /srv/pfdaten/ersatz/modus /srv/pumpfoil/ersatz/modus 2>/dev/null)" = original ] || sudo systemctl enable -q --now foil-hotswap.timer; else sudo systemctl daemon-reload; fi'
 if [ "${2:-}" = "--setup" ]; then
   ssh "$ZIEL" "sudo bash /srv/pumpfoil/deploy/federation/node-setup.sh ${3:?Instanz fehlt}"
 else

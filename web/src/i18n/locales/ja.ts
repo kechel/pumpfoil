@@ -3569,6 +3569,7 @@ const ja: Record<string, string> = {
   "kopie.leiste": "{host} に現在接続できません。表示しているのはコピーです（{min} 分前の状態）。記録のアップロードは続きます。いいね・コメント・設定は {host} が復旧しだい使えるようになります。",
   "kopie.nurLesen": "現在は閲覧のみです — {host} が復旧しだい使えるようになります。",
   "kopie.login": "現在 Google・Facebook・Apple でのログインは使えません — メールアドレスとパスワードでログインしてください。",
+  "kopie.direkt": "{host} の読み取り専用コピー({min} 分前の状態)。ここにログインできるのは管理者だけです。",
 };
 
 export default ja;

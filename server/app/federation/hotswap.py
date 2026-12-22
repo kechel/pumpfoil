@@ -75,6 +75,30 @@ def zustand(p) -> str:
     return "passt_nicht" if eigen and gegen and eigen == gegen else "wartet"
 
 
+# ------------------------------------------------------------------ Verbindung aus der .env (22.12.2026)
+# Jan, 22.12.2026: „entweder hot swap _oder_ fed-sync … aber beides gleichzeitig ist umstaendlich, unnoetig, gefaehrlich und
+# sinnlos". Ein reiner Ersatzserver ist KEIN Federation-Partner mehr: keine eigene Datenbank, kein Abgleich. Beide Seiten
+# kennen sich nur ueber eine Zeile `instanz|https://adresse|oeffentlicher Schluessel`:
+#   Original: FED_HOTSWAP_ERSATZ    Ersatz: FED_HOTSWAP_ORIGINAL
+# Die Rolle eines Partners in der Datenbank (rolle5) gilt daneben weiter.
+def _aus_env(name: str, rolle5: str):
+    from types import SimpleNamespace
+    teile = [t.strip() for t in (os.environ.get(name) or "").split("|")]
+    if len(teile) != 3 or not re.fullmatch(r"[a-z0-9.-]{1,253}", teile[0].lower()) or not teile[1].startswith("https://"):
+        return None
+    return SimpleNamespace(id=None, instanz=teile[0].lower(), basis_url=teile[1].rstrip("/"), abruf_url=None, schluessel=teile[2],
+                           aktiv=True, eigener_betreiber=True, rolle5=rolle5,
+                           rolle5_gegen="ersatz" if rolle5 == "original" else "original")
+
+
+def ersatz_aus_env():
+    return _aus_env("FED_HOTSWAP_ERSATZ", "original")
+
+
+def original_aus_env():
+    return _aus_env("FED_HOTSWAP_ORIGINAL", "ersatz")
+
+
 def helfer(*args: str, timeout: float = 900) -> str:
     r = subprocess.run(["sudo", "-n", HELFER, *args], capture_output=True, text=True, timeout=timeout)
     if r.returncode != 0:
@@ -168,7 +192,9 @@ def _basis_sha() -> str | None:
 
 
 def ersatz_partner(db: Session) -> list[FedPartner]:
-    return [p for p in db.query(FedPartner).filter(FedPartner.eigener_betreiber.is_(True)) if wirksam(p) == "original"]
+    fest = ersatz_aus_env()
+    return ([fest] if fest else []) + [p for p in db.query(FedPartner).filter(FedPartner.eigener_betreiber.is_(True))
+                                       if wirksam(p) == "original" and not (fest and p.instanz == fest.instanz)]
 
 
 def _pausieren(st: dict, grund: str) -> None:
@@ -430,7 +456,10 @@ def identitaet(empf_pub: str) -> dict:
 
 
 # ------------------------------------------------------------------ Ersatz
-def original_partner(db: Session) -> FedPartner | None:
+def original_partner(db: Session | None) -> FedPartner | None:
+    fest = original_aus_env()
+    if fest or db is None:
+        return fest
     for p in db.query(FedPartner).filter(FedPartner.eigener_betreiber.is_(True)):
         if wirksam(p) == "ersatz":
             return p
@@ -488,6 +517,10 @@ def ersatz_lauf(db: Session, budget_s: float = 45) -> dict:
         return {}
     ende = time.time() + budget_s
     E = ersatz_dir()
+    if (E / "befoerdert").exists():
+        # dieser Server IST (oder war) nach einer Uebernahme das Original: seine Datenbank nie mit einer Grundkopie
+        # ueberschreiben. Zurueck zum Ersatz nur von Hand (docs/ERSATZ-SERVER.md).
+        return {"befoerdert": True}
     auftrag = E / "uebernahme.json"
     if auftrag.is_file():
         a = _json_lesen(auftrag)
@@ -554,10 +587,10 @@ def _nurlesen(st: dict, erg: dict) -> None:
     pg = st.get("pg") or {}
     if not (st.get("basis_eingespielt") and pg.get("laeuft") and (ersatz_dir() / "identitaet" / "original.env").is_file()):
         return
-    if st.get("nurlesen_at", 0) >= st.get("identitaet_at", 0) and NURLESEN_UNIT.exists() \
+    if st.get("nurlesen_at", 0) >= st.get("identitaet_at", 0) and (NURLESEN_UNIT.exists() or original_aus_env()) \
             and time.time() - st["nurlesen_at"] < IDENTITAET_ALLE_S:
         return
-    erg["nurlesen"] = helfer("nurlesen-an", timeout=120).splitlines()[0:1]
+    erg["nurlesen"] = helfer("modus-auffrischen" if original_aus_env() else "nurlesen-an", timeout=120).splitlines()[0:1]
     st["nurlesen_at"] = time.time()
 
 
@@ -874,8 +907,8 @@ def _bericht(p: FedPartner, E: Path, st: dict) -> None:
 TIMER = Path("/etc/systemd/system/foil-hotswap.timer")
 
 
-def lauf(db: Session) -> dict:
-    """Eigener Takt (foil-hotswap.timer). Vorher letzter Schritt des Federation-Abgleichs: der hing am 20./21.12.2026
+def lauf(db: Session | None) -> dict:
+    """Eigener Takt (foil-hotswap.timer). db=None: reiner Ersatzserver ohne eigene Datenbank (FED_HOTSWAP_ORIGINAL). Vorher letzter Schritt des Federation-Abgleichs: der hing am 20./21.12.2026
     24,6 Stunden, niemand raeumte den Spool auf, der Hot Swap pausierte."""
     import fcntl
     with open(_nebendatei("sperre"), "w") as fh:
@@ -883,7 +916,7 @@ def lauf(db: Session) -> dict:
             fcntl.flock(fh, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except OSError:
             return {}
-        return {"original": original_lauf(db), "ersatz": ersatz_lauf(db)}
+        return {"original": original_lauf(db) if db is not None else {}, "ersatz": ersatz_lauf(db)}
 
 
 def meldungen(db: Session) -> list[tuple[str, str, str]]:

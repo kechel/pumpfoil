@@ -4188,6 +4188,7 @@ const de: Record<string, string> = {
   "kopie.leiste": "{host} ist gerade nicht erreichbar. Du siehst eine Kopie (Stand vor {min} Min.). Aufnahmen werden weiter hochgeladen; Liken, Kommentieren und Einstellungen gehen wieder, sobald {host} zurück ist.",
   "kopie.nurLesen": "Gerade nur lesend — das geht wieder, sobald {host} zurück ist.",
   "kopie.login": "Anmelden mit Google, Facebook oder Apple geht gerade nicht — bitte mit E-Mail und Passwort.",
+  "kopie.direkt": "Nur lesende Kopie von {host}, Stand vor {min} Min. Anmelden können sich hier nur Admins.",
 };
 
 export default de;

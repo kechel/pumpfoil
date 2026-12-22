@@ -15,11 +15,12 @@ const FRIST_MS = 20 * 1000;                  // so lange ohne Antwort = Zeituebe
 const PRUEF_MS = 60 * 1000;
 
 type Gemerkt = { liste: string[]; geholt: number };
-export type KopieZustand = { kopie: boolean; stand: string };
+/** `von` = Name des Hauptservers, wenn diese Seite SELBST die Kopie ist (Ersatzserver direkt aufgerufen, 22.12.2026). */
+export type KopieZustand = { kopie: boolean; stand: string; von: string };
 
 // Die Leiste erscheint erst, wenn der Service Worker den Modus bestaetigt (oder eine Antwort `X-Nur-Lesen` traegt). Der
 // gemerkte Modus dient nur dem Kopfzeilen-Hinweis fuer den Kaltstart, bis die erste Rueckmeldung da ist.
-let zustand: KopieZustand = { kopie: false, stand: "" };
+let zustand: KopieZustand = { kopie: false, stand: "", von: "" };
 let vermutet = lesen(MODUS_KEY) === "1";
 const hoerer = new Set<() => void>();
 let gestartet = false;
@@ -51,11 +52,11 @@ function setzen(neu: Partial<KopieZustand>) {
   vermutet = false;
   const z = { ...zustand, ...neu };
   schreiben(MODUS_KEY, z.kopie ? "1" : null);
-  if (z.kopie === zustand.kopie && z.stand === zustand.stand) return;
+  if (z.kopie === zustand.kopie && z.stand === zustand.stand && z.von === zustand.von) return;
   zustand = z;
   // Solange die Kopie gilt: jede Minute den Service Worker an die Rueckfrage beim Hauptserver erinnern (sein eigener
   // Takt endet, wenn der Browser ihn schlafen legt).
-  if (z.kopie && !pruefUhr) pruefUhr = setInterval(() => senden({ typ: "kopie-pruefen" }), PRUEF_MS);
+  if (z.kopie && !z.von && !pruefUhr) pruefUhr = setInterval(() => senden({ typ: "kopie-pruefen" }), PRUEF_MS);
   if (!z.kopie && pruefUhr) { clearInterval(pruefUhr); pruefUhr = null; }
   hoerer.forEach((h) => h());
 }
@@ -87,6 +88,7 @@ export function kopieStarten() {
   if (sw0) {
     sw0.addEventListener("message", (e: MessageEvent) => {
       const d = e.data;
+      if (zustand.von) return;                       // die Seite selbst ist die Kopie: der Service Worker weiss davon nichts
       if (d && d.typ === "kopie-zustand") setzen({ kopie: !!d.kopie, stand: typeof d.stand === "string" ? d.stand : "" });
     });
     const melden = () => {
@@ -122,7 +124,12 @@ export function kopieFehlschlag() {
 /** Eine Antwort ist da. Traegt sie `X-Nur-Lesen`, kommt sie von der Kopie; sonst hat der Hauptserver geantwortet. */
 export function kopieAntwort(res: Response) {
   const stand = res.headers.get("X-Nur-Lesen");
-  if (stand) { setzen({ kopie: true, stand: stand === "1" ? zustand.stand : stand }); return; }
+  if (stand) {
+    const von = res.headers.get("X-Nur-Lesen-Von") || "";
+    setzen({ kopie: true, stand: stand === "1" ? zustand.stand : stand, von: von && von !== window.location.host ? von : "" });
+    return;
+  }
+  if (zustand.von) setzen({ kopie: false, stand: "", von: "" });      // nach dem Umschalten: jetzt das Original
   if (res.status >= 500) { kopieFehlschlag(); return; }
   if (fehlerGemeldet) { fehlerGemeldet = false; senden({ typ: "kopie-ok" }); }
 }
@@ -135,7 +142,7 @@ export function kopieFrist(): () => void {
 
 /** Kopfzeile fuer den Kaltstart des Service Workers (s. kopie-sw.js), nur im Kopie-Modus. */
 export function kopieKopf(): Record<string, string> {
-  return zustand.kopie || vermutet ? { "X-Foil-Kopie": "1" } : {};
+  return (zustand.kopie && !zustand.von) || vermutet ? { "X-Foil-Kopie": "1" } : {};
 }
 
 /** Ist das ein von der Kopie (bzw. dem Service Worker) gesperrter Schreibversuch? */

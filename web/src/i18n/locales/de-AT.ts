@@ -3845,6 +3845,7 @@ const deAT: Record<string, string> = {
   "kopie.leiste": "{host} ist grad nicht erreichbar. Du siehst eine Kopie (Stand vor {min} Min.). Aufnahmen werden weiter raufgeladen; Liken, Kommentieren und Einstellungen gehen wieder, sobald {host} zurück ist.",
   "kopie.nurLesen": "Grad nur zum Anschauen — das geht wieder, sobald {host} zurück ist.",
   "kopie.login": "Anmelden mit Google, Facebook oder Apple geht grad nicht — bitte mit E-Mail und Passwort.",
+  "kopie.direkt": "Nur lesende Kopie von {host}, Stand vor {min} Min. Anmelden können sich da nur Admins.",
 };
 
 export default deAT

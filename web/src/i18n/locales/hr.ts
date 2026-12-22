@@ -3995,6 +3995,7 @@ const hr: Record<string, string> = {
   "kopie.leiste": "{host} trenutno nije dostupan. Gledaš kopiju (stanje od prije {min} min). Snimke se i dalje učitavaju; lajkanje, komentiranje i postavke ponovno će raditi čim se {host} vrati.",
   "kopie.nurLesen": "Trenutno samo za čitanje — to će ponovno raditi čim se {host} vrati.",
   "kopie.login": "Prijava putem Googlea, Facebooka ili Applea trenutno ne radi — prijavi se e-poštom i lozinkom.",
+  "kopie.direkt": "Kopija {host} samo za čitanje, stanje od prije {min} min. Ovdje se mogu prijaviti samo administratori.",
 };
 
 export default hr;

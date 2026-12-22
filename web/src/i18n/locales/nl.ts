@@ -3628,6 +3628,7 @@ const nl: Record<string, string> = {
   "kopie.leiste": "{host} is op dit moment niet bereikbaar. Je ziet een kopie (stand van {min} min geleden). Opnames worden gewoon verder geüpload; liken, reageren en instellingen werken weer zodra {host} terug is.",
   "kopie.nurLesen": "Op dit moment alleen lezen — dit werkt weer zodra {host} terug is.",
   "kopie.login": "Inloggen met Google, Facebook of Apple werkt op dit moment niet — log in met e-mail en wachtwoord.",
+  "kopie.direkt": "Alleen-lezen kopie van {host}, stand van {min} min geleden. Alleen admins kunnen hier inloggen.",
 };
 
 export default nl;

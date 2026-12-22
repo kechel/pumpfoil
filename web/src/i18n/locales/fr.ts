@@ -3454,6 +3454,7 @@ const fr: Record<string, string> = {
   "kopie.leiste": "{host} est momentanément injoignable. Tu vois une copie (état d'il y a {min} min). Les enregistrements continuent d'être envoyés ; les likes, commentaires et réglages fonctionneront à nouveau dès que {host} sera de retour.",
   "kopie.nurLesen": "Lecture seule pour le moment — ça refonctionnera dès que {host} sera de retour.",
   "kopie.login": "La connexion avec Google, Facebook ou Apple ne fonctionne pas pour le moment — connecte-toi avec ton e-mail et ton mot de passe.",
+  "kopie.direkt": "Copie de {host} en lecture seule, état d'il y a {min} min. Seuls les admins peuvent se connecter ici.",
 };
 
 export default fr;

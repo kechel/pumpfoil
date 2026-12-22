@@ -351,6 +351,9 @@ def _hotswap():
 # ------------------------------------------------------------------ Stufe 5 Hot Swap (hotswap.py, 01.12.2026)
 # Nur fuer den wirksamen Ersatz (gleicher Betreiber, Rollen original <-> ersatz beidseitig eingetragen).
 async def _hotswap_ersatz(request: Request, db: Session) -> FedPartner:
+    fest = _hotswap().ersatz_aus_env()               # reiner Ersatzserver, kein Partner (22.12.2026)
+    if fest is not None and (request.headers.get("fed-instanz") or "").lower() == fest.instanz:
+        return await signatur.pruefe_anfrage(request, db, fest=fest)
     p = await signatur.pruefe_anfrage(request, db)
     if _hotswap().wirksam(p) != "original":
         raise HTTPException(403, "kein wirksamer Ersatz dieses Servers")

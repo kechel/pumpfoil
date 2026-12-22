@@ -3606,6 +3606,7 @@ const fi: Record<string, string> = {
   "kopie.leiste": "{host} ei ole juuri nyt tavoitettavissa. Näet kopion (tilanne {min} min sitten). Tallenteet latautuvat edelleen; tykkääminen, kommentointi ja asetukset toimivat taas, kun {host} on palannut.",
   "kopie.nurLesen": "Juuri nyt vain luku — tämä toimii taas, kun {host} on palannut.",
   "kopie.login": "Kirjautuminen Googlella, Facebookilla tai Applella ei juuri nyt toimi — kirjaudu sähköpostilla ja salasanalla.",
+  "kopie.direkt": "Vain luku -kopio palvelusta {host}, tilanne {min} min sitten. Vain ylläpitäjät voivat kirjautua täällä.",
 };
 
 export default fi;

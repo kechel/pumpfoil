@@ -3573,6 +3573,7 @@ const pt: Record<string, string> = {
   "kopie.leiste": "{host} está fora do ar no momento. Você está vendo uma cópia (de {min} min atrás). As gravações continuam sendo enviadas; curtir, comentar e as configurações voltam a funcionar assim que {host} voltar.",
   "kopie.nurLesen": "Somente leitura no momento — isso volta a funcionar assim que {host} voltar.",
   "kopie.login": "Entrar com Google, Facebook ou Apple não funciona no momento — use e-mail e senha.",
+  "kopie.direkt": "Cópia somente leitura de {host}, de {min} min atrás. Só administradores podem entrar aqui.",
 };
 
 export default pt;

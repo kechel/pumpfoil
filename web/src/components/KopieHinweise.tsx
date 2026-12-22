@@ -12,13 +12,15 @@ function minutenSeit(stand: string, jetzt: number): string {
 
 export function KopieHinweise() {
   const t = useT();
-  const { kopie, stand } = useKopie();
-  const host = window.location.host;
+  const { kopie, stand, von } = useKopie();
+  const host = von || window.location.host;
   const [jetzt, setJetzt] = useState(Date.now());
   const [hinweis, setHinweis] = useState(false);
 
   // Text fuer gesperrte Schreibversuche in der Sprache der Seite bereitstellen (api.ts hat kein t()).
-  useEffect(() => { setzeNurLesenText(() => t("kopie.nurLesen", { host })); }, [t, host]);
+  // Direkt auf dem Ersatzserver (`von`): „nicht erreichbar" waere falsch, dort immer der eigene Satz.
+  const gesperrt = von ? t("kopie.direkt", { host, min: minutenSeit(stand, jetzt) }) : t("kopie.nurLesen", { host });
+  useEffect(() => { setzeNurLesenText(() => gesperrt); }, [gesperrt]);
 
   useEffect(() => {
     let uhr: ReturnType<typeof setTimeout> | null = null;
@@ -44,14 +46,14 @@ export function KopieHinweise() {
         <div role="status"
           className="sticky top-0 z-[3999] bg-amber-500 px-3 pb-1.5 text-center font-medium leading-snug text-slate-950"
           style={{ paddingTop: "calc(env(safe-area-inset-top) + 0.375rem)" }}>
-          {t("kopie.leiste", { host, min: minutenSeit(stand, jetzt) })}
+          {von ? gesperrt : t("kopie.leiste", { host, min: minutenSeit(stand, jetzt) })}
         </div>
       )}
       {hinweis && (
         <div role="status" aria-live="polite"
           className="fixed inset-x-0 z-[5000] mx-auto w-fit max-w-[calc(100%-2rem)] rounded-xl bg-amber-500 px-4 py-2.5 text-center font-medium text-slate-950 shadow-lg"
           style={{ bottom: "calc(env(safe-area-inset-bottom) + 1rem)" }}>
-          {t("kopie.nurLesen", { host })}
+          {gesperrt}
         </div>
       )}
     </>

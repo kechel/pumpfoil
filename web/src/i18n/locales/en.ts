@@ -4163,6 +4163,7 @@ const en: Record<string, string> = {
   "kopie.leiste": "{host} is unreachable right now. You're seeing a copy (as of {min} min ago). Recordings keep uploading; liking, commenting and settings work again as soon as {host} is back.",
   "kopie.nurLesen": "Read-only right now — this works again as soon as {host} is back.",
   "kopie.login": "Signing in with Google, Facebook or Apple doesn't work right now — please use email and password.",
+  "kopie.direkt": "Read-only copy of {host}, as of {min} min ago. Only admins can sign in here.",
 };
 
 export default en;

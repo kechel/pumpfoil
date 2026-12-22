@@ -651,3 +651,34 @@ def test_meldungen_im_systemcheck(client, fed, tmp_path, monkeypatch):
         assert any(w["schluessel"] == "hotswap:pausiert" for w in health._hotswap(db))
     finally:
         _aufraeumen(fed)
+
+
+def test_reiner_ersatzserver_aus_der_env(client, fed, tmp_path, monkeypatch):
+    """22.12.2026: der Ersatz ist kein Federation-Partner mehr; beide Seiten kennen sich nur aus der .env."""
+    from app.federation import hotswap as h
+    db, p = fed["db"], fed["partner"]
+    monkeypatch.setattr(h, "SPOOL", tmp_path)
+    (tmp_path / "wal").mkdir()
+    pub = p.schluessel
+    p.aktiv = False                                              # als Partner abgeschaltet
+    db.commit()
+    try:
+        assert _get(client, fed, "/fed/v1/hotswap/stand").status_code == 403
+        monkeypatch.setenv("FED_HOTSWAP_ERSATZ", f"{PARTNER}|https://{PARTNER}|{pub}")
+        assert _get(client, fed, "/fed/v1/hotswap/stand").status_code == 200
+        assert [x.instanz for x in h.ersatz_partner(db)] == [PARTNER] and h.lesende_kopien(db) == [f"https://{PARTNER}/ersatz-lesen"]
+        assert _get(client, fed, "/fed/v1/events").status_code == 403                  # sonst bekommt er nichts
+        monkeypatch.setenv("FED_HOTSWAP_ERSATZ", f"{PARTNER}|https://{PARTNER}|{'A' * 43}=")
+        assert _get(client, fed, "/fed/v1/hotswap/stand").status_code == 401           # falscher Schluessel
+        monkeypatch.setenv("FED_HOTSWAP_ERSATZ", "kaputt")
+        assert _get(client, fed, "/fed/v1/hotswap/stand").status_code == 403
+    finally:
+        p.aktiv = True
+        db.commit()
+    # Ersatz-Seite: ohne Datenbank; nach einer Uebernahme nie mehr ueberschreiben
+    monkeypatch.setenv("FED_HOTSWAP_ORIGINAL", f"original.test|https://original.test|{pub}")
+    q = h.original_partner(None)
+    assert q.instanz == "original.test" and h.wirksam(q) == "ersatz"
+    monkeypatch.setattr(h, "ersatz_dir", lambda: tmp_path)
+    (tmp_path / "befoerdert").write_text("")
+    assert h.ersatz_lauf(None) == {"befoerdert": True}

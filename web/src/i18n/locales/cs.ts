@@ -3626,6 +3626,7 @@ const cs: Record<string, string> = {
   "kopie.leiste": "{host} je teď nedostupný. Vidíš kopii (stav před {min} min). Záznamy se dál nahrávají; lajky, komentáře a nastavení budou zase fungovat, jakmile bude {host} zpět.",
   "kopie.nurLesen": "Teď jen pro čtení — bude to zase fungovat, jakmile bude {host} zpět.",
   "kopie.login": "Přihlášení přes Google, Facebook nebo Apple teď nefunguje — přihlas se e-mailem a heslem.",
+  "kopie.direkt": "Kopie {host} jen pro čtení, stav před {min} min. Přihlásit se tu mohou jen administrátoři.",
 };
 
 export default cs;

@@ -18,6 +18,10 @@
 #   ersatz-status          JSON: laeuft, im Recovery, letzte eingespielte Transaktion
 #   nurlesen-an            lesende Kopie (foil-nurlesen, 127.0.0.1:8091) auf dem Standby einrichten/auffrischen
 #   nurlesen-aus           lesende Kopie anhalten und entfernen
+#   modus                  reiner Ersatzserver (22.12.2026): HOTSWAP_MODUS aus der .env anwenden — kopie (nur lesend) oder
+#                          original (uebernehmen). Laeuft als ExecStartPre von foil-node, also: Zeile aendern, neu starten
+#   modus-auffrischen      Umgebung der Kopie neu schreiben, foil-node nur bei Aenderung neu starten
+#   modus-einrichten       foil-node auf diesen Betrieb umstellen (einmalig)
 #   ersatz-befoerdern      Standby befoerdern, Knoten auf DB/Dateien/Schluessel/.env des Originals umstellen, neu starten
 set -euo pipefail
 [ "$(id -u)" = 0 ] || { echo "bitte als root"; exit 1; }
@@ -51,7 +55,92 @@ env_umschreiben() {   # $1 = original.env -> stdout
   }
 }
 
+# ------------------------------------------------------------------ reiner Ersatzserver (22.12.2026)
+# Jan: „eine db-ebene gesyncte live-kopie … einfach umschalten ohne irgendwas aendern zu muessen ausser einen einzelnen
+# env-schalter". foil-node laeuft mit der Umgebung des Originals auf dem Standby; HOTSWAP_MODUS entscheidet, ob nur lesend.
+WENV=/etc/pumpfoil-ersatz.env
+TIMER_ORIGINAL="foil-fed-abgleich foil-events-einfrieren foil-haenger foil-health foil-heatmap foil-live-analyse foil-records foil-speicher foil-account-sync"
+wirk_env() {   # $1 = kopie|original -> stdout
+  local oenv="$ERSATZ/identitaet/original.env" herk weg
+  herk=$(sed -n 's/^BASE_URL=//p' "$oenv" | tail -1 | tr -d "\"'")
+  # Kopie: ohne Zugaenge nach aussen (Mail, Push, Uhren-Anbieter) — sie darf nichts verschicken und keine Zugriffs-Schluessel
+  # der Fahrer erneuern, sonst verliert das Original seine Verknuepfungen
+  [ "$1" = kopie ] && weg='^(SMTP_|VAPID_|BOT_|OAUTH_|GARMIN_CLIENT|DB_POOL_SIZE=|DB_MAX_OVERFLOW=)' || weg='^$'
+  env_umschreiben "$oenv" | sed -e 's#^\(DATABASE_URL=.*@[^:/]*\):[0-9][0-9]*/#\1:5433/#' -e 's#^\(DATABASE_URL=.*@localhost\)/#\1:5433/#' \
+    | grep -vE '^(DATA_DIR|MEDIA_DIR|FED_SCHLUESSEL|FED_ERSATZ_DIR|FED_HOTSWAP_[A-Z_]*|HOTSWAP_MODUS|FOIL_NUR_LESEN[A-Z_]*|TEST_DATABASE_URL)=' | grep -vE "$weg"
+  printf "DATA_DIR=%s\nMEDIA_DIR=%s\nFED_SCHLUESSEL=%s\n" "$ERSATZ/data" "$ERSATZ/media" "$ERSATZ/identitaet/fed-schluessel.pem"
+  [ "$1" = kopie ] && printf "DB_POOL_SIZE=5\nDB_MAX_OVERFLOW=5\nFOIL_NUR_LESEN=1\nFOIL_NUR_LESEN_HERKUNFT=%s\n" "$herk"
+  return 0
+}
+wirk_env_schreiben() {   # $1 = Modus; Rueckgabe 0 = geaendert
+  local neu; neu=$(wirk_env "$1")
+  echo "$neu" | grep -q '^DATABASE_URL=.*:5433/' || { echo "Umgebung unvollstaendig, nichts geaendert"; exit 1; }
+  [ "$(cat "$WENV" 2>/dev/null)" = "$neu" ] && return 1
+  install -m 600 /dev/null "$WENV"; echo "$neu" > "$WENV"
+}
+standby() { runuser -u postgres -- psql -p 5433 -Atc "select pg_is_in_recovery()" 2>/dev/null || true; }
+original_lebt() {   # antwortet das Original noch selbst (nicht als lesende Kopie)?
+  local url i k
+  url=$(sed -n 's/^BASE_URL=//p' "$ERSATZ/identitaet/original.env" | tail -1 | tr -d "\"'")
+  for i in 1 2 3; do
+    k=$(curl -s -m 8 -o /dev/null -D - "$url/api/health" 2>/dev/null | tr -d '\r' || true)
+    if echo "$k" | head -1 | grep -q ' 200' && ! echo "$k" | grep -qi '^x-nur-lesen:'; then return 0; fi
+    sleep 2
+  done
+  return 1
+}
+
 case "${1:-}" in
+modus)
+  [ -f "$ERSATZ/identitaet/original.env" ] && [ -f "$ERSATZ/identitaet/fed-schluessel.pem" ] || { echo "Identitaet des Originals fehlt"; exit 1; }
+  M=$(sed -n 's/^HOTSWAP_MODUS=//p' "$ENVF" | tail -1 | tr -d "\"' "); M=${M:-kopie}
+  case "$M" in kopie|original|original-erzwingen) ;; *) echo "HOTSWAP_MODUS=$M unbekannt — bleibe Kopie"; M=kopie ;; esac
+  if [ "$M" != kopie ] && [ ! -f "$ERSATZ/befoerdert" ]; then
+    if [ "$M" = original ] && original_lebt; then
+      # zwei Originale mit derselben Identitaet waeren schlimmer als eins, das fehlt
+      echo "UEBERNAHME VERWEIGERT: das Original antwortet noch. Erst dort foil-server anhalten, dann foil-node neu starten. Bleibe Kopie."
+      M=kopie
+    elif [ "$(standby)" != t ]; then
+      echo "UEBERNAHME VERWEIGERT: die Datenbank-Kopie laeuft nicht als Standby. Bleibe Kopie."; M=kopie
+    else
+      echo "UEBERNAHME: Datenbank wird befoerdert"
+      systemctl disable -q --now foil-hotswap.timer; systemctl stop foil-hotswap.service || true
+      runuser -u postgres -- psql -p 5433 -Atc "select pg_promote(true, 120)" | grep -qx t || { echo "Befoerdern fehlgeschlagen"; exit 1; }
+      date -Is > "$ERSATZ/befoerdert"
+    fi
+  fi
+  [ "$M" = kopie ] || M=original
+  wirk_env_schreiben "$M" || true
+  if [ "$M" = original ]; then
+    systemctl disable -q --now foil-hotswap.timer || true
+    for u in $TIMER_ORIGINAL; do
+      [ -f "/etc/systemd/system/$u.timer" ] || { echo "Zeitgeber $u fehlt"; continue; }
+      install -d "/etc/systemd/system/$u.service.d"
+      printf "[Service]\nEnvironmentFile=\nEnvironmentFile=%s\n" "$WENV" > "/etc/systemd/system/$u.service.d/zz-hotswap.conf"
+    done
+    systemctl daemon-reload
+    for u in $TIMER_ORIGINAL; do [ -f "/etc/systemd/system/$u.timer" ] && systemctl enable -q --now --no-block "$u.timer" || true; done
+  else
+    for u in $TIMER_ORIGINAL; do systemctl disable -q --now "$u.timer" 2>/dev/null || true; done
+    [ -f "$ERSATZ/befoerdert" ] || systemctl enable -q --now --no-block foil-hotswap.timer
+  fi
+  echo "$M" > "$ERSATZ/modus"
+  echo "Modus: $M" ;;
+modus-auffrischen)
+  if [ "$(cat "$ERSATZ/modus" 2>/dev/null)" = kopie ] && wirk_env_schreiben kopie; then systemctl restart --no-block foil-node; echo "neu gestartet"; fi
+  echo ok ;;
+modus-einrichten)
+  install -d /etc/systemd/system/foil-node.service.d
+  printf "%s\n" "# Reiner Ersatzserver (hotswap-helfer.sh modus-einrichten): Kopie bzw. Original laut HOTSWAP_MODUS in server/.env" \
+    "[Unit]" "RequiresMountsFor=$ERSATZ" "After=postgresql@$PGV-ersatz.service" \
+    "[Service]" "EnvironmentFile=" "EnvironmentFile=-$WENV" "TimeoutStartSec=15min" \
+    "ExecStartPre=+$BASIS/deploy/federation/hotswap-helfer.sh modus" "ExecStart=" \
+    "ExecStart=$BASIS/server/.venv/bin/uvicorn app.main:app --host 0.0.0.0 --port 8090 --workers 4 --proxy-headers --forwarded-allow-ips=\${FED_PROXY_IP}" \
+    "ReadWritePaths=$ERSATZ/data $ERSATZ/media" > /etc/systemd/system/foil-node.service.d/zz-hotswap.conf
+  systemctl disable -q --now foil-nurlesen 2>/dev/null || true
+  rm -f /etc/systemd/system/foil-nurlesen.service /etc/pumpfoil-nurlesen.env
+  systemctl daemon-reload
+  echo ok ;;
 original-vorbereiten)
   install -d -o postgres -g "$APPG" -m 2750 "$SPOOL" "$SPOOL/wal" "$SPOOL/basis"
   K=/etc/postgresql/$PGV/$OCL/conf.d/pumpfoil-hotswap.conf
@@ -212,5 +301,5 @@ ersatz-befoerdern-jetzt)
   systemctl restart foil-node
   echo ok ;;
 *)
-  echo "Befehle: original-vorbereiten | original-aktiv an|aus | basis-erstellen | wal-weg <name> | basis-weg | ersatz-einrichten | ersatz-basis-einspielen | ersatz-status | nurlesen-an | nurlesen-aus | ersatz-befoerdern"; exit 2 ;;
+  echo "Befehle: original-vorbereiten | original-aktiv an|aus | basis-erstellen | wal-weg <name> | basis-weg | ersatz-einrichten | ersatz-basis-einspielen | ersatz-status | nurlesen-an | nurlesen-aus | modus | modus-auffrischen | modus-einrichten | ersatz-befoerdern"; exit 2 ;;
 esac

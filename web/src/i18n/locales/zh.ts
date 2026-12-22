@@ -3570,6 +3570,7 @@ const zh: Record<string, string> = {
   "kopie.leiste": "{host} 暂时无法访问。你看到的是一份副本（{min} 分钟前的数据）。记录仍会继续上传；点赞、评论和设置将在 {host} 恢复后重新可用。",
   "kopie.nurLesen": "当前为只读模式 — {host} 恢复后即可使用。",
   "kopie.login": "目前无法通过 Google、Facebook 或 Apple 登录 — 请使用邮箱和密码登录。",
+  "kopie.direkt": "{host} 的只读副本,{min} 分钟前的状态。此处仅管理员可以登录。",
 };
 
 export default zh;

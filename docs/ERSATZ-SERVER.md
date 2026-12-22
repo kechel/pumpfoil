@@ -131,3 +131,30 @@ Hauptserver antwortet; dauerhaft merken; bei leerer Liste vergessen.
 - Android: `LesendeKopie.kt` (Regel + Coil-Umleitung der Bilder), `Api.kt`, Leiste in `MainActivity`; `KopieRegelTest`.
 - iOS: `Sources-iOS/Lesekopie.swift`, `LocLesekopie.swift`, alle Aufrufe in `Api.swift` u. a.; Xcode-Build steht aus.
 - Offen: Stand unbekannt (`X-Nur-Lesen: 1`) zeigt „?" Minuten; Übersetzungen der Apps nicht gegengelesen.
+
+## Reiner Ersatzserver: Live-Kopie mit einem Schalter (22.12.2026)
+
+Ein Ersatzserver ist kein Federation-Partner mehr: keine eigene Datenbank, kein Abgleich der Stufen 1/2. Er ist unter
+seiner eigenen Adresse die **nur lesende Live-Kopie** des Originals (Postgres-Standby per WAL, Dateien im 30-s-Takt).
+Schreibendes ist gesperrt, neu anmelden können sich nur Admins (E-Mail + Passwort); wer beim Original schon angemeldet
+ist, liest bei dessen Ausfall über die gemerkte Adresse `<Ersatz>/ersatz-lesen` weiter. `/fed/…` antwortet 404, weil die
+Kopie die Identität des Originals trägt. Uhren-Uploads nimmt sie nicht an — die Uhren behalten ihre Aufnahmen und laden
+hoch, sobald das Original (oder der umgeschaltete Ersatz) wieder da ist.
+
+- **Original, `server/.env`:** `FED_HOTSWAP_ERSATZ=<instanz>|https://<adresse>|<öffentlicher Schlüssel des Ersatzes>`
+- **Ersatz, `server/.env`:** `FED_HOTSWAP_ORIGINAL=<instanz>|https://<adresse>|<öffentlicher Schlüssel des Originals>` und
+  `HOTSWAP_MODUS=kopie`; einmalig `hotswap-helfer.sh modus-einrichten`.
+
+**Umschalten im Ernstfall:**
+1. Original anhalten (`foil-server`, und dort `foil-fed-abgleich.timer`, `foil-hotswap.timer`, `foil-account-sync.timer` aus).
+2. Auf dem Ersatz `HOTSWAP_MODUS=original` setzen und `systemctl restart foil-node`. Das befördert die Datenbank, startet
+   die App schreibend mit der Umgebung des Originals und schaltet die Zeitgeber ein. Antwortet das Original noch, wird
+   verweigert und die Kopie bleibt (`journalctl -u foil-node`).
+3. DNS umstellen.
+
+**Zurück:** Nach dem Befördern ist der Ersatz das Original, seine Datenbank wird nie mehr überschrieben (Datei
+`befoerdert` im Ersatz-Verzeichnis). Soll er wieder Kopie werden, müssen die inzwischen neuen Daten erst zum anderen
+Server; danach `HOTSWAP_MODUS=kopie`, die Datei `befoerdert` löschen, in `stand.json` den Eintrag `basis_eingespielt`
+entfernen — dann holt er eine neue Grundkopie.
+
+**Noch nicht geprobt:** das Umschalten selbst. Auf dem Ersatz fehlen Backups und die Garmin-Dateien (`watch/bin`).

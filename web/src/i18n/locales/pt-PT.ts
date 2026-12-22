@@ -3567,6 +3567,7 @@ const ptPT: Record<string, string> = {
   "kopie.leiste": "{host} está inacessível neste momento. Estás a ver uma cópia (de há {min} min). As gravações continuam a ser enviadas; gostos, comentários e definições voltam a funcionar assim que {host} regressar.",
   "kopie.nurLesen": "Apenas leitura neste momento — isto volta a funcionar assim que {host} regressar.",
   "kopie.login": "Iniciar sessão com Google, Facebook ou Apple não funciona neste momento — usa o e-mail e a palavra-passe.",
+  "kopie.direkt": "Cópia só de leitura de {host}, de há {min} min. Só os administradores podem iniciar sessão aqui.",
 };
 
 export default ptPT;

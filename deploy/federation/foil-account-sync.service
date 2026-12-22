@@ -1,0 +1,13 @@
+# Nur nach einer Uebernahme aktiv (hotswap-helfer.sh modus, HOTSWAP_MODUS=original) — sonst nie einschalten.
+[Unit]
+Description=Pumpfoil: verknuepfte Konten synchronisieren (nur als Original)
+After=postgresql.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=foil
+WorkingDirectory=/srv/pumpfoil/server
+EnvironmentFile=/srv/pumpfoil/server/.env
+Environment=PYTHONPATH=/srv/pumpfoil/server
+ExecStart=/srv/pumpfoil/server/.venv/bin/python /srv/pumpfoil/scripts/verknuepfte-konten-syncen.py

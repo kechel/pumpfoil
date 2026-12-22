@@ -105,3 +105,55 @@ def test_sw_aendert_sich_mit_der_liste(client, monkeypatch):
     r = client.get("/sw.js")
     assert r.content.startswith(vorher) and b"// lesende-kopien:" in r.content
     assert "https://ersatz.example" in r.headers["Content-Security-Policy"]
+
+
+def test_kopie_spricht_nie_fuer_das_original_und_kennt_den_alten_vorsatz(monkeypatch):
+    """22.12.2026: die Kopie ist direkt erreichbar und traegt die Identitaet des Hauptservers."""
+    from app import nurlesen
+    monkeypatch.setattr(nurlesen, "stand", lambda: "")
+    monkeypatch.setattr(nurlesen, "herkunft", lambda: "https://pumpfoil.org")
+    app = FastAPI()
+    app.middleware("http")(nurlesen.middleware)
+
+    @app.get("/fed/v1/info")
+    def info():
+        return {"instanz": "pumpfoil.org"}
+
+    @app.get("/api/x/{y}")
+    def x(y: str):
+        return {"y": y}
+
+    @app.post("/api/x/{y}")
+    def schreiben(y: str):
+        return {"y": y}
+
+    c = TestClient(app)
+    assert c.get("/fed/v1/info").status_code == 404
+    r = c.get("/ersatz-lesen/api/x/a%20b?q=1")
+    assert r.json() == {"y": "a b"} and r.headers["X-Nur-Lesen-Von"] == "pumpfoil.org" and "noindex" in r.headers["X-Robots-Tag"]
+    assert c.post("/ersatz-lesen/api/x/a").status_code == 503
+    assert c.get("/ersatz-lesen/fed/v1/info").status_code == 404
+
+
+def test_kopie_nur_admins_melden_sich_an(client, monkeypatch):
+    from app import kontensync, models, nurlesen
+    from app.security import hash_password
+    from app.db import SessionLocal
+    db = SessionLocal()
+    for mail, adm in (("kopie-a@example.com", True), ("kopie-n@example.com", False)):
+        db.add(models.User(email=mail, display_name=mail.split("@")[0], password_hash=hash_password("geheim-123"), is_admin=adm))
+    db.commit()
+    abgerufen = []
+    monkeypatch.setattr(kontensync, "fuer_nutzer", lambda uid: abgerufen.append(uid))
+    monkeypatch.setattr(nurlesen, "AKTIV", True)
+    try:
+        def an(m):
+            return client.post("/api/auth/login", json={"email": m, "password": "geheim-123"})
+        assert an("kopie-a@example.com").status_code == 200 and an("kopie-n@example.com").status_code == 403
+        assert abgerufen == []                    # Uhren-Anbieter nie von der Kopie aus fragen
+        monkeypatch.setattr(nurlesen, "AKTIV", False)
+        assert an("kopie-n@example.com").status_code == 200 and len(abgerufen) == 1
+    finally:
+        db.query(models.User).filter(models.User.email.like("kopie-%@example.com")).delete(synchronize_session=False)
+        db.commit()
+        db.close()

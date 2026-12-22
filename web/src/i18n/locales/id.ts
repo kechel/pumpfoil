@@ -3573,6 +3573,7 @@ const id: Record<string, string> = {
   "kopie.leiste": "{host} sedang tidak dapat dijangkau. Kamu melihat salinan (data {min} menit lalu). Rekaman tetap diunggah; menyukai, berkomentar, dan pengaturan akan berfungsi lagi begitu {host} kembali.",
   "kopie.nurLesen": "Saat ini hanya baca — ini akan berfungsi lagi begitu {host} kembali.",
   "kopie.login": "Masuk dengan Google, Facebook, atau Apple sedang tidak bisa — silakan masuk dengan email dan kata sandi.",
+  "kopie.direkt": "Salinan hanya-baca dari {host}, kondisi {min} menit lalu. Hanya admin yang bisa masuk di sini.",
 };
 
 export default id;

@@ -3552,6 +3552,7 @@ const pl: Record<string, string> = {
   "kopie.leiste": "{host} jest teraz niedostępny. Widzisz kopię (stan sprzed {min} min). Nagrania nadal się przesyłają; polubienia, komentarze i ustawienia znów zadziałają, gdy tylko {host} wróci.",
   "kopie.nurLesen": "Teraz tylko do odczytu — zadziała znowu, gdy tylko {host} wróci.",
   "kopie.login": "Logowanie przez Google, Facebook lub Apple teraz nie działa — zaloguj się e-mailem i hasłem.",
+  "kopie.direkt": "Kopia {host} tylko do odczytu, stan sprzed {min} min. Zalogować się tu mogą tylko administratorzy.",
 };
 
 export default pl;

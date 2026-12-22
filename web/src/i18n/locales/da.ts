@@ -3995,6 +3995,7 @@ const da: Record<string, string> = {
   "kopie.leiste": "{host} kan ikke nås lige nu. Du ser en kopi (status fra for {min} min siden). Optagelser bliver stadig uploadet; likes, kommentarer og indstillinger virker igen, så snart {host} er tilbage.",
   "kopie.nurLesen": "Kun læsning lige nu — det virker igen, så snart {host} er tilbage.",
   "kopie.login": "Login med Google, Facebook eller Apple virker ikke lige nu — log ind med e-mail og adgangskode.",
+  "kopie.direkt": "Skrivebeskyttet kopi af {host}, fra for {min} min siden. Kun administratorer kan logge ind her.",
 };
 
 export default da;

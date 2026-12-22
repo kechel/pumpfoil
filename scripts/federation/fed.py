@@ -55,6 +55,12 @@ def main() -> int:
     if not konfig.aktiv():
         print("FED_INSTANZ ist nicht gesetzt (server/.env)")
         return 1
+    if cmd == "hotswap" and os.environ.get("FED_HOTSWAP_ORIGINAL"):      # reiner Ersatzserver: keine eigene Datenbank
+        from app.federation import hotswap
+        ergebnis = hotswap.lauf(None)
+        if "-v" in args:
+            print(ergebnis)
+        return 0
     from app.db import SessionLocal, init_db
     from app.federation import abgleich, ausgabe
     from app.federation.modelle import FedPartner

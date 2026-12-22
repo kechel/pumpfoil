@@ -147,7 +147,7 @@ def absage_pruefen(partner: FedPartner, r: httpx.Response) -> str | None:
         return None
 
 
-async def pruefe_anfrage(request: Request, db: Session, loeschungen: bool = False) -> FedPartner:
+async def pruefe_anfrage(request: Request, db: Session, loeschungen: bool = False, fest=None) -> FedPartner:
     """Prueft die Signatur einer eingehenden Anfrage; gibt den Partner zurueck oder wirft 401/403.
     `loeschungen` (nur /fed/v1/changes, AUFTRAG-5 E3): ein blockierter oder entfernter Partner kommt durch, bekommt
     aber `_nur_loeschungen` — er darf nur noch Loeschmarken abholen.
@@ -158,13 +158,14 @@ async def pruefe_anfrage(request: Request, db: Session, loeschungen: bool = Fals
     from starlette.concurrency import run_in_threadpool
     body = await _body_gedeckelt(request)
     pfad = request.url.path + (f"?{request.url.query}" if request.url.query else "")
+    if fest is not None:                         # Ersatzserver aus der .env (hotswap.py): kein Partner, nur die Signatur zaehlt
+        await run_in_threadpool(_signatur_pruefen, db, fest, dict(request.headers), request.method, pfad, body)
+        return fest
     return await run_in_threadpool(_pruefe_sync, db, dict(request.headers), request.method, pfad, body, loeschungen)
 
 
 def _pruefe_sync(db: Session, headers: dict, methode: str, pfad: str, body: bytes, loeschungen: bool) -> FedPartner:
     absender = (headers.get("fed-instanz") or "").lower()
-    datum = headers.get("fed-datum") or ""
-    sig = headers.get("fed-signatur") or ""
     partner = db.query(FedPartner).filter_by(instanz=absender).first()
     if not partner:
         raise HTTPException(403, "unbekannte Instanz")
@@ -186,6 +187,13 @@ def _pruefe_sync(db: Session, headers: dict, methode: str, pfad: str, body: byte
     gepinnt = serverliste.schluessel_von(partner.instanz)
     if gepinnt and gepinnt != partner.schluessel:
         raise HTTPException(403, "Schluessel passt nicht zur Serverliste")
+    _signatur_pruefen(db, partner, headers, methode, pfad, body)
+    return partner
+
+
+def _signatur_pruefen(db: Session, partner, headers: dict, methode: str, pfad: str, body: bytes) -> None:
+    datum = headers.get("fed-datum") or ""
+    sig = headers.get("fed-signatur") or ""
     try:
         t = datetime.strptime(datum, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
     except ValueError:
@@ -207,7 +215,6 @@ def _pruefe_sync(db: Session, headers: dict, methode: str, pfad: str, body: byte
     # Faden fuer ihre eigentliche Arbeit wartet — und alle Faeden warten auf Verbindungen. expire_on_commit=False: der
     # Partner bleibt lesbar.
     db.commit()
-    return partner
 
 
 def anfrage(partner: FedPartner, methode: str, pfad: str, json_body: bytes | None = None, timeout: float = 20) -> httpx.Response:

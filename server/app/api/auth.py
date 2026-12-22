@@ -516,6 +516,11 @@ def login(
         db.commit()
     if user.blocked:
         raise HTTPException(status.HTTP_403_FORBIDDEN, "Konto gesperrt")
+    from .. import nurlesen
+    if nurlesen.AKTIV:                       # lesende Kopie: nur Admins, und nichts nebenher abrufen
+        if not user.is_admin:
+            raise HTTPException(status.HTTP_403_FORBIDDEN, "Read-only copy: only admins can sign in here.")
+        return TokenOut(access_token=create_access_token(user.id))
     # Verknuepfte Konten beim Anmelden mitnehmen (Jan, 06.09.). Im Hintergrund: die Anmeldung
     # darf davon weder zeitlich noch bei einer Stoerung des Anbieters etwas merken. `fuer_nutzer`
     # ueberspringt alles, was in den letzten 20 Stunden schon lief, und wirft nie.
