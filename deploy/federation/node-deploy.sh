@@ -19,6 +19,8 @@ NEUER=$(find web/src web/index.html web/public -newer web/dist/index.html -type 
 [ -z "$NEUER" ] || { echo "web/dist ist aelter als die Quellen ($(echo $NEUER | tr '\n' ' ')) — erst: cd web && npm run build"; exit 1; }
 ssh "$ZIEL" "command -v rsync >/dev/null || sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq rsync >/dev/null"
 ssh "$ZIEL" "sudo mkdir -p /srv/pumpfoil/server /srv/pumpfoil/web /srv/pumpfoil/scripts /srv/pumpfoil/deploy"
+if ssh "$ZIEL" "sudo test -f /srv/pfdaten/ersatz/modus -o -f /srv/pumpfoil/ersatz/modus"; then
+  echo "Reiner Ersatzserver: bekommt seinen Stand selbst vom Original (deploy/ersatz-code-abgleich.sh)"; exit 1; fi
 RS=(rsync -az --rsync-path="sudo rsync")
 "${RS[@]}" --delete --exclude /.venv --exclude /.env --exclude /data --exclude /media --exclude /scratchpad \
       --exclude __pycache__ --exclude /tests --exclude '*.pem' server/ "$ZIEL":/srv/pumpfoil/server/

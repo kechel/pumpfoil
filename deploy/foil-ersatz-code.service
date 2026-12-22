@@ -1,0 +1,10 @@
+[Unit]
+Description=pumpfoil.org: Programmstand auf den Ersatzserver spiegeln
+After=foil-server.service network-online.target
+
+[Service]
+Type=oneshot
+User=jan
+Nice=10
+TimeoutStartSec=30min
+ExecStart=/home/jan/garmin-connect-iq/deploy/ersatz-code-abgleich.sh

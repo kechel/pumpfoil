@@ -1,0 +1,9 @@
+[Unit]
+Description=pumpfoil.org: Programmstand alle 5 Minuten auf den Ersatzserver spiegeln
+
+[Timer]
+OnBootSec=3min
+OnUnitInactiveSec=5min
+
+[Install]
+WantedBy=timers.target

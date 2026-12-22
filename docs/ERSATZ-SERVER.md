@@ -157,4 +157,8 @@ hoch, sobald das Original (oder der umgeschaltete Ersatz) wieder da ist.
 Server; danach `HOTSWAP_MODUS=kopie`, die Datei `befoerdert` löschen, in `stand.json` den Eintrag `basis_eingespielt`
 entfernen — dann holt er eine neue Grundkopie.
 
-**Noch nicht geprobt:** das Umschalten selbst. Auf dem Ersatz fehlen Backups und die Garmin-Dateien (`watch/bin`).
+**Programmstand (22.12.2026):** `deploy/ersatz-code-abgleich.sh` (Zeitgeber `foil-ersatz-code`, alle 5 min) spiegelt Web,
+Garmin-Dateien, Skripte, Server-Code und die Python-Pakete in denselben Versionen; Server-Code immer nur in dem Stand, mit dem
+`foil-server` gerade läuft. Ziel: `ERSATZ_SSH` in `server/.env`. `node-deploy.sh` verweigert reine Ersatzserver.
+
+**Noch nicht geprobt:** das Umschalten selbst. Auf dem Ersatz gibt es keine Backups.

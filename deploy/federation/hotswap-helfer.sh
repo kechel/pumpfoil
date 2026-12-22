@@ -67,7 +67,7 @@ wirk_env() {   # $1 = kopie|original -> stdout
   # der Fahrer erneuern, sonst verliert das Original seine Verknuepfungen
   [ "$1" = kopie ] && weg='^(SMTP_|VAPID_|BOT_|OAUTH_|GARMIN_CLIENT|DB_POOL_SIZE=|DB_MAX_OVERFLOW=)' || weg='^$'
   env_umschreiben "$oenv" | sed -e 's#^\(DATABASE_URL=.*@[^:/]*\):[0-9][0-9]*/#\1:5433/#' -e 's#^\(DATABASE_URL=.*@localhost\)/#\1:5433/#' \
-    | grep -vE '^(DATA_DIR|MEDIA_DIR|FED_SCHLUESSEL|FED_ERSATZ_DIR|FED_HOTSWAP_[A-Z_]*|HOTSWAP_MODUS|FOIL_NUR_LESEN[A-Z_]*|TEST_DATABASE_URL)=' | grep -vE "$weg"
+    | grep -vE '^(DATA_DIR|MEDIA_DIR|FED_SCHLUESSEL|FED_ERSATZ_DIR|FED_HOTSWAP_[A-Z_]*|ERSATZ_SSH|HOTSWAP_MODUS|FOIL_NUR_LESEN[A-Z_]*|TEST_DATABASE_URL)=' | grep -vE "$weg"
   printf "DATA_DIR=%s\nMEDIA_DIR=%s\nFED_SCHLUESSEL=%s\n" "$ERSATZ/data" "$ERSATZ/media" "$ERSATZ/identitaet/fed-schluessel.pem"
   [ "$1" = kopie ] && printf "DB_POOL_SIZE=5\nDB_MAX_OVERFLOW=5\nFOIL_NUR_LESEN=1\nFOIL_NUR_LESEN_HERKUNFT=%s\n" "$herk"
   return 0

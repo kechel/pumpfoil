@@ -1751,6 +1751,9 @@ def server_commit() -> str | None:
                                           capture_output=True, text=True, timeout=5).stdout.strip() or None
         except Exception:  # noqa: BLE001
             _COMMIT["c"] = None
+        if not _COMMIT["c"]:                     # Ersatzserver ohne Git (deploy/ersatz-code-abgleich.sh schreibt die Datei)
+            f = Path(__file__).resolve().parents[1] / ".commit"
+            _COMMIT["c"] = f.read_text().strip() if f.is_file() else None
     return _COMMIT["c"]
 
 
