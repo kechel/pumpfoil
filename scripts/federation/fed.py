@@ -200,6 +200,11 @@ def main() -> int:
         n = ausgabe.alle_markieren(db)
         db.commit()
         print(f"{n} Fahrer vorgemerkt; der Takt arbeitet sie portioniert ab")
+    elif cmd == "hotswap":                     # eigener Takt (foil-hotswap.timer, 22.12.2026)
+        from app.federation import hotswap
+        ergebnis = hotswap.lauf(db)
+        if "-v" in args:
+            print(ergebnis)
     elif cmd == "abgleich":
         # Stufe fuer Stufe in fester Reihenfolge, jeder Schritt fuer sich (app/federation/sync.py).
         from app.federation import sync

@@ -59,7 +59,7 @@ const en: N10 = {
     p: "Everyone on pumpfoil.org is in automatically. And nobody has to be there on day one: rides from January 1, 2027 count even if you add them later, as long as they reach us **before July 1, 2027**.",
     li: [
       "**From July 1** a ride only counts if it reaches us within 14 days. Later uploads still work — they just do not count on the Performance board.",
-      "**Garmin Connect and Polar** only send us new rides from the moment you link your account, never older ones. So [link it](/konten) before your first session of 2027.",
+      "**Garmin Connect and Polar** only send us new rides from the moment you link your account, never older ones. So [link it](/konten?tab=garmin) before your first session of 2027.",
       "**Linked too late?** Export the missing rides from Garmin or Polar as files and [import them here](/import) before July 1, 2027.",
     ],
   },
@@ -99,7 +99,7 @@ const en: N10 = {
       titel: "Keep your app, link your account",
       li: ["Garmin Connect", "Polar", "Suunto", "COROS", "Xiaomi (through the official Suunto connection)"],
     },
-    p2: "Apple, Google and Amazfit have no account link for us — on those watches, our app is the way in. Linking is done under [Linked accounts](/konten).",
+    p2: "Apple, Google and Amazfit have no account link for us — on those watches, our app is the way in. Linking is done under [Linked accounts](/konten?tab=garmin).",
   },
   privat: {
     h: "You race everyone — and stay private",
@@ -144,7 +144,7 @@ const de: N10 = {
     p: "Auf pumpfoil.org ist jeder automatisch dabei. Und niemand muss am ersten Tag da sein: Fahrten ab dem 1. Januar 2027 zählen auch nachträglich, wenn sie **vor dem 1. Juli 2027** bei uns ankommen.",
     li: [
       "**Ab dem 1. Juli** zählt eine Fahrt nur noch, wenn sie innerhalb von 14 Tagen ankommt. Später hochladen geht weiterhin — es zählt nur nicht mehr im Performance-Board.",
-      "**Garmin Connect und Polar** schicken uns nur neue Fahrten ab dem Moment der Verknüpfung, nie ältere. [Verknüpfe dein Konto](/konten) also vor deiner ersten Fahrt im neuen Jahr.",
+      "**Garmin Connect und Polar** schicken uns nur neue Fahrten ab dem Moment der Verknüpfung, nie ältere. [Verknüpfe dein Konto](/konten?tab=garmin) also vor deiner ersten Fahrt im neuen Jahr.",
       "**Zu spät verknüpft?** Exportiere die fehlenden Fahrten bei Garmin oder Polar als Datei und [importiere sie hier](/import) vor dem 1. Juli 2027.",
     ],
   },
@@ -184,7 +184,7 @@ const de: N10 = {
       titel: "Bei deiner App bleiben, Konto verknüpfen",
       li: ["Garmin Connect", "Polar", "Suunto", "COROS", "Xiaomi (über die offizielle Suunto-Kopplung)"],
     },
-    p2: "Für Apple, Google und Amazfit gibt es keine Kontoverknüpfung für uns — auf diesen Uhren ist unsere App der Weg. Verknüpfen geht unter [Verknüpfte Konten](/konten).",
+    p2: "Für Apple, Google und Amazfit gibt es keine Kontoverknüpfung für uns — auf diesen Uhren ist unsere App der Weg. Verknüpfen geht unter [Verknüpfte Konten](/konten?tab=garmin).",
   },
   privat: {
     h: "Du fährst gegen alle — und bleibst privat",

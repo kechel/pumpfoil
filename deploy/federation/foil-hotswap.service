@@ -1,0 +1,15 @@
+# Hot Swap (Ersatzserver) in eigenem Takt, getrennt vom Federation-Abgleich (22.12.2026): der hing 24,6 h, der WAL-Puffer
+# lief voll, der Hot Swap pausierte. Mit Zeitlimit: haengt ein Lauf, beginnt danach ein neuer.
+[Unit]
+Description=Pumpfoil Hot Swap: Datenbank und Dateien auf den Ersatzserver spiegeln
+After=foil-node.service
+
+[Service]
+Type=oneshot
+User=foil
+Nice=5
+WorkingDirectory=/srv/pumpfoil/server
+EnvironmentFile=/srv/pumpfoil/server/.env
+Environment=PYTHONPATH=/srv/pumpfoil/server
+TimeoutStartSec=2h
+ExecStart=/srv/pumpfoil/server/.venv/bin/python /srv/pumpfoil/scripts/federation/fed.py hotswap

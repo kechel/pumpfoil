@@ -67,7 +67,7 @@ original-vorbereiten)
   fi
   NEU=$(printf "%s\n" "# Pumpfoil Stufe 5 Hot Swap (hotswap-helfer.sh): WAL nur archivieren, solange $SPOOL/aktiv existiert, hoechstens $MAXMB MB" \
     "wal_level = replica" "archive_mode = on" "archive_timeout = 60" \
-    "archive_command = 'test ! -f $SPOOL/aktiv || test -f $SPOOL/wal/%f || test -f $SPOOL/voll || { test \$(du -sm $SPOOL/wal | cut -f1) -ge $MAXMB && touch $SPOOL/voll; } || (cp %p $SPOOL/wal/%f.tmp && chmod 640 $SPOOL/wal/%f.tmp && mv $SPOOL/wal/%f.tmp $SPOOL/wal/%f)'")
+    "archive_command = 'test ! -f $SPOOL/aktiv || test -f $SPOOL/wal/%f || test -f $SPOOL/voll || { test \$(du -sm $SPOOL/wal | cut -f1) -ge $MAXMB && touch $SPOOL/voll; } || (cp --sparse=always %p $SPOOL/wal/%f.tmp && chmod 640 $SPOOL/wal/%f.tmp && mv $SPOOL/wal/%f.tmp $SPOOL/wal/%f)'")
   ALT=$(cat "$K" 2>/dev/null || true)
   if [ "$ALT" != "$NEU" ]; then
     echo "$NEU" > "$K"
@@ -200,7 +200,7 @@ ersatz-befoerdern-jetzt)
   printf "DATA_DIR=%s\nMEDIA_DIR=%s\nFED_SCHLUESSEL=%s\n" "$ERSATZ/data" "$ERSATZ/media" "$BASIS/fed-schluessel.pem" >> "$ENVF.neu"
   cat "$ENVF.neu" > "$ENVF"; rm -f "$ENVF.neu"      # Besitzer/Rechte der bisherigen .env bleiben
   # Einrichtung aus dem Webinterface liegt im DATA_DIR (node-deploy.sh) — Drop-ins auf den neuen Ort zeigen lassen
-  for u in foil-node foil-fed-abgleich; do
+  for u in foil-node foil-fed-abgleich foil-hotswap; do
     install -d /etc/systemd/system/$u.service.d
     printf "[Service]\nEnvironmentFile=-%s/einrichtung.env\n" "$ERSATZ/data" > /etc/systemd/system/$u.service.d/einrichtung.conf
   done

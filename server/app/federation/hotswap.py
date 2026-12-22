@@ -42,7 +42,9 @@ SPOOL = Path("/var/lib/postgresql/hotswap")
 HELFER = os.environ.get("FED_HOTSWAP_HELFER") or str(Path(__file__).resolve().parents[3] / "deploy/federation/hotswap-helfer.sh")
 STUECK = 8 * 1024 * 1024                     # Grundkopie in Stuecken (fortsetzbar)
 SEITE = 5000                                 # Dateiliste je Abruf
-VOLL_ALLE_S = 6 * 3600                       # Abgleich mit Loeschungen (volle Liste)
+VOLL_ALLE_S = 24 * 3600                      # voller Durchgang (jede Datei vergleichen, Geloeschtes entfernen)
+SEITE_VOLL = 20000                           # Dateiliste je Abruf im vollen Durchgang
+ORDNER_RUECK_S = 3600                        # schnelle Liste: Ordner so weit zurueck mit ansehen (lange Schreibvorgaenge)
 IDENTITAET_ALLE_S = 6 * 3600
 _WAL = re.compile(r"^(?:[0-9A-F]{24}|[0-9A-F]{8}\.history|[0-9A-F]{24}\.[0-9A-F]{8}\.backup)$")
 
@@ -112,7 +114,7 @@ def _json_schreiben(f: Path, d: dict) -> None:
 #      archive_command selbst (hotswap-helfer.sh), falls dieser Takt nicht laeuft: voll -> Segmente nicht mehr kopieren.
 # Die Hauptstand-Datei schreibt NUR dieser Takt (Abgleich-Prozess); der Web-Prozess legt Quittungen, Anforderung und
 # „fortsetzen" in eigene Dateien — vorher konnten sich beide Prozesse gegenseitig ueberschreiben.
-SPOOL_FASSUNG = 2                            # archive_command mit Obergrenze (original-vorbereiten laeuft dann erneut)
+SPOOL_FASSUNG = 3                            # archive_command (3 = ohne Leerraum, 22.12.2026); neu -> original-vorbereiten laeuft erneut
 GRENZE_STANDARD = 20 * 1024 ** 3
 
 
@@ -151,7 +153,7 @@ def spool_groesse() -> int:
     n = 0
     for x in w.iterdir():
         try:
-            n += x.stat().st_size
+            n += x.stat().st_blocks * 512      # belegter Platz: Segmente liegen ohne Leerraum da (cp --sparse)
         except OSError:
             pass
     return n
@@ -308,6 +310,8 @@ def quittung(d: dict, instanz: str = "") -> dict:
         q = {}
     q["kennung"] = kennung
     erg = {}
+    if isinstance(d.get("bericht"), dict) and len(json.dumps(d["bericht"])) < 4000:      # Zustand des Ersatzes (meldungen)
+        q["bericht"], q["bericht_at"] = d["bericht"], time.time()
     bis = str(d.get("wal_bis") or "")
     if re.fullmatch(r"[0-9A-F]{24}", bis):
         q["wal_bis"] = max(bis, q.get("wal_bis") or "")
@@ -341,33 +345,53 @@ def _sicher(pfad: str) -> tuple[str, Path] | None:
     return teil[0], p
 
 
-def dateien(seit: float, nach: str, n: int = SEITE) -> dict:
-    """Dateien unter data/ und media/, nach Pfad sortiert, geaendert nach `seit` (mtime), ab Pfad > `nach`."""
-    aus: list[list] = []
-    weiter = None
-    for name, w in sorted(_wurzeln().items()):
-        if not w.is_dir():
-            continue
-        for wurzel, ordner, namen in os.walk(w):
-            ordner.sort()
-            for d in sorted(namen):
-                if d.endswith(".tmp"):
-                    continue
-                voll = Path(wurzel) / d
-                rel = f"{name}/{voll.relative_to(w).as_posix()}"
-                if rel <= nach:
-                    continue
+def _geordnet(w: Path, name: str, nach: str = "", ordner_seit: float | None = None):
+    """(Pfad, stat) aller Dateien unter w in echter Pfad-Reihenfolge, ab Pfad > `nach`.
+
+    22.12.2026: vorher os.walk (Dateien vor Unterordnern) mit Vergleich `Pfad <= nach` — das ging bei JEDER Seite durch
+    alle 5,5 Mio. Dateien (Zeitueberschreitung nach 60 s, der Abgleich hing 14 Tage an derselben Stelle) und liess an
+    Seitengrenzen Dateien aus. Jetzt werden ganze Ordner uebersprungen, die vor `nach` liegen.
+    `ordner_seit`: Ordner ohne Unterordner (st_nlink == 2), an denen sich seither nichts getan hat, nur kurz ansehen."""
+    def gehe(pfad: str, rel: str):
+        if nach > rel and not nach.startswith(rel):
+            return
+        try:
+            if ordner_seit is not None:
+                o = os.stat(pfad)
+                if o.st_nlink == 2 and o.st_mtime <= ordner_seit:
+                    return
+            with os.scandir(pfad) as it:
+                eintraege = sorted((e.name + "/" if e.is_dir(follow_symlinks=False) else e.name, e) for e in it)
+        except OSError:
+            return
+        for key, e in eintraege:
+            if key.endswith("/"):
+                yield from gehe(e.path, rel + key)
+            elif rel + key > nach and not key.endswith(".tmp") and not key.startswith(".hotswap-"):
                 try:
-                    st = voll.stat()
+                    if e.is_dir():                      # Verweis auf einen Ordner: wie bisher nicht folgen
+                        continue
+                    yield rel + key, e.stat()
                 except OSError:
                     continue
-                if st.st_mtime <= seit:
-                    continue
-                if len(aus) >= n:
-                    weiter = aus[-1][0]
-                    return {"dateien": aus, "weiter": weiter}
-                aus.append([rel, st.st_size, st.st_mtime])
-    return {"dateien": aus, "weiter": None}
+    if w.is_dir():
+        yield from gehe(str(w), name + "/")
+
+
+def dateien(seit: float, nach: str, n: int = SEITE, schnell: bool = False) -> dict:
+    """Dateien unter data/ und media/, nach Pfad sortiert, geaendert nach `seit` (mtime), ab Pfad > `nach`.
+    `schnell`: nur Ordner ansehen, an denen sich seit `seit` (minus ORDNER_RUECK_S) etwas getan hat."""
+    jetzt = time.time()
+    aus: list[list] = []
+    n = max(1, min(int(n), SEITE_VOLL))
+    for name, w in sorted(_wurzeln().items()):
+        for rel, st in _geordnet(w, name, nach, seit - ORDNER_RUECK_S if schnell else None):
+            if st.st_mtime <= seit:
+                continue
+            if len(aus) >= n:
+                return {"dateien": aus, "weiter": aus[-1][0], "zeit": jetzt}
+            aus.append([rel, st.st_size, st.st_mtime])
+    return {"dateien": aus, "weiter": None, "zeit": jetzt}
 
 
 def alle_pfade(nach: str, n: int = SEITE * 4) -> dict:
@@ -514,6 +538,7 @@ def ersatz_lauf(db: Session, budget_s: float = 45) -> dict:
         st["fehler"] = str(exc)[:300]
         log.warning("Hot Swap (Ersatz von %s): %s", p.instanz, exc)
     _json_schreiben(stf, st)
+    _bericht(p, E, st)
     erg.update({k: st.get(k) for k in ("basis_eingespielt", "wal_bis", "fehler")})
     return erg
 
@@ -590,25 +615,29 @@ def _wal_holen(p: FedPartner, E: Path, st: dict, stand: dict, erg: dict, ende: f
     bis = st.get("wal_bis") or ""
     extra = set(st.get("wal_extra") or [])
     neu = 0
-    for name in stand.get("wal") or []:
-        if time.time() > ende:
-            break
-        segment = re.fullmatch(r"[0-9A-F]{24}", name) is not None
-        if (segment and name <= bis) or (not segment and name in extra):
-            continue
-        ziel = E / "wal" / name
-        tmp = ziel.with_name(name + ".tmp")
-        _herunterladen(p, f"/fed/v1/hotswap/wal/{name}", tmp)
-        os.chmod(tmp, 0o640)
-        tmp.replace(ziel)
-        neu += 1
-        if segment:
-            bis = name
-        else:
-            extra.add(name)
-    st["wal_bis"], st["wal_extra"] = bis, sorted(extra)[-50:]
-    erg["wal_neu"] = neu
-    if neu and bis:
+    try:
+        for name in stand.get("wal") or []:
+            if time.time() > ende:
+                break
+            segment = re.fullmatch(r"[0-9A-F]{24}", name) is not None
+            if (segment and name <= bis) or (not segment and name in extra):
+                continue
+            ziel = E / "wal" / name
+            tmp = ziel.with_name(name + ".tmp")
+            _herunterladen(p, f"/fed/v1/hotswap/wal/{name}", tmp, timeout=60)
+            os.chmod(tmp, 0o640)
+            tmp.replace(ziel)
+            neu += 1
+            if segment:
+                bis = name
+            else:
+                extra.add(name)
+    finally:
+        # auch wenn ein Abruf scheitert (22.12.2026): was schon liegt, gilt — sonst faengt jeder Takt von vorn an
+        st["wal_bis"], st["wal_extra"] = bis, sorted(extra)[-50:]
+        erg["wal_neu"] = neu
+    # Quittung in jedem Takt (nicht nur bei Neuem): ging eine verloren, raeumte das Original sonst nicht auf
+    if bis:
         _anfrage_json(p, "POST", "/fed/v1/hotswap/quittung", {"wal_bis": bis, "kennung": st.get("original_kennung")})
 
 
@@ -671,83 +700,234 @@ def _env_zahl(name: str, vorgabe: float) -> float:
         return vorgabe
 
 
+class _Takt:
+    """Drossel eines Takts (07.12.2026): das erste Kopieren lief ohne Pause mit ~36 Anfragen/s und machte pumpfoil.org von
+    aussen kaum erreichbar. Je Takt hoechstens FED_HOTSWAP_MB_JE_TAKT (Vorgabe 40 MB) und FED_HOTSWAP_PAUSE_MS zwischen
+    zwei Dateien (Vorgabe 100 ms)."""
+
+    def __init__(self, ende: float):
+        self.ende, self.bytes, self.geholt, self.fehler = ende, 0, 0, 0
+        self.grenze = _env_zahl("FED_HOTSWAP_MB_JE_TAKT", 40) * 1024 * 1024
+        self.pause = _env_zahl("FED_HOTSWAP_PAUSE_MS", 100) / 1000.0
+
+    def zu_ende(self) -> bool:
+        return time.time() > self.ende or self.bytes >= self.grenze
+
+
+def _datei_holen(p: FedPartner, E: Path, rel: str, groesse: int, mtime: float, takt: _Takt) -> None:
+    """Eine Datei holen, wenn sie fehlt oder abweicht. Eine einzelne kaputte Datei haelt den Rest nicht auf."""
+    from urllib.parse import quote
+    ziel = _lokal(E, rel)
+    if ziel is None:
+        return
+    try:
+        s = ziel.stat()
+        if s.st_size == groesse and abs(s.st_mtime - mtime) < 1:
+            return
+    except OSError:
+        pass
+    ziel.parent.mkdir(parents=True, exist_ok=True)
+    tmp = ziel.with_name(ziel.name + ".tmp")
+    try:
+        _herunterladen(p, f"/fed/v1/hotswap/datei?pfad={quote(rel)}", tmp, timeout=300)
+    except Exception as exc:  # noqa: BLE001
+        tmp.unlink(missing_ok=True)
+        if str(exc).endswith("HTTP 404"):        # seit der Liste beim Original geloescht
+            return
+        takt.fehler += 1
+        log.warning("Hot Swap (Ersatz): %s nicht geholt: %s", rel, exc)
+        if takt.fehler >= 5:
+            raise
+        return
+    os.utime(tmp, (mtime, mtime))
+    tmp.replace(ziel)
+    takt.geholt += 1
+    takt.bytes += int(groesse or 0)
+    if takt.pause > 0:
+        time.sleep(takt.pause)
+
+
 def _dateien_holen(p: FedPartner, E: Path, st: dict, erg: dict, ende: float) -> None:
+    """Zwei Durchgaenge (22.12.2026): `neu` jeden Takt fuer alles seit dem letzten Mal (schnelle Liste), `voll` einmal am
+    Tag Datei fuer Datei, ueber viele Takte verteilt — holt Fehlendes nach und entfernt Geloeschtes."""
+    takt = _Takt(ende)
+    st.setdefault("neu_seit", time.time() - 60)      # ab sofort; den Bestand davor bringt der volle Durchgang
+    try:
+        _dateien_neu(p, E, st, takt)
+        if not takt.zu_ende():
+            _dateien_voll(p, E, st, erg, takt)
+    finally:
+        erg["dateien_neu"] = takt.geholt
+        st["dateien_geholt"] = int(st.get("dateien_geholt") or 0) + takt.geholt
+
+
+def _dateien_neu(p: FedPartner, E: Path, st: dict, takt: _Takt) -> None:
     from urllib.parse import quote
-    seit = float(st.get("dateien_seit") or -1)
-    nach = st.get("dateien_nach") or ""
-    start = st.get("dateien_lauf_start") or time.time()
-    st["dateien_lauf_start"] = start
-    geholt = 0
-    # Drossel (07.12.2026): das erste Kopieren der Dateien (pumpfoil.org: ~31 GB, viele kleine Stuecke) lief ohne Pause mit
-    # ~36 Anfragen/s und machte pumpfoil.org von aussen kaum erreichbar. Je Takt hoechstens FED_HOTSWAP_MB_JE_TAKT
-    # (Vorgabe 40 MB, also ~2 MB/s bei 20-s-Takt) und FED_HOTSWAP_PAUSE_MS zwischen zwei Dateien (Vorgabe 100 ms).
-    grenze_b = _env_zahl("FED_HOTSWAP_MB_JE_TAKT", 40) * 1024 * 1024
-    pause_s = _env_zahl("FED_HOTSWAP_PAUSE_MS", 100) / 1000.0
-    bytes_takt = 0
-    while time.time() < ende and bytes_takt < grenze_b:
-        r = _anfrage_json(p, "GET", f"/fed/v1/hotswap/dateien?seit={seit}&nach={quote(nach)}")
+    while not takt.zu_ende():
+        nach = st.get("neu_nach") or ""
+        r = _anfrage_json(p, "GET", f"/fed/v1/hotswap/dateien?seit={float(st['neu_seit'])}&nach={quote(nach)}&schnell=1")
+        st.setdefault("neu_start", float(r.get("zeit") or time.time() - 60))        # Uhr des Originals
         for rel, groesse, mtime in r["dateien"]:
-            if time.time() > ende or bytes_takt >= grenze_b:
-                r["weiter"] = nach or None
-                break
-            ziel = _lokal(E, rel)
-            if ziel is None:
-                continue
-            try:
-                s = ziel.stat()
-                if s.st_size == groesse and abs(s.st_mtime - mtime) < 1:
-                    nach = rel
-                    continue
-            except OSError:
-                pass
-            ziel.parent.mkdir(parents=True, exist_ok=True)
-            tmp = ziel.with_name(ziel.name + ".tmp")
-            _herunterladen(p, f"/fed/v1/hotswap/datei?pfad={quote(rel)}", tmp, timeout=1800)
-            os.utime(tmp, (mtime, mtime))
-            tmp.replace(ziel)
-            geholt += 1
-            bytes_takt += int(groesse or 0)
-            nach = rel
-            if pause_s > 0:
-                time.sleep(pause_s)
+            if takt.zu_ende():
+                return
+            vorher = takt.fehler
+            _datei_holen(p, E, rel, groesse, mtime, takt)
+            if takt.fehler > vorher:
+                st["neu_fehler"] = True              # diesen Durchgang mit demselben `neu_seit` wiederholen
+            st["neu_nach"] = rel
         if not r.get("weiter"):
-            # Durchgang fertig: naechster nur noch fuer seither Geaendertes (5 s Sicherheitsabstand)
-            st["dateien_seit"] = start - 5
-            st["dateien_nach"] = ""
-            st.pop("dateien_lauf_start", None)
-            break
-        nach = r["weiter"]
-        st["dateien_nach"] = nach
-    erg["dateien_neu"] = geholt
-    st["dateien_geholt"] = int(st.get("dateien_geholt") or 0) + geholt
-    if time.time() - st.get("voll_at", 0) > VOLL_ALLE_S and time.time() < ende:
-        _loeschungen(p, E, st, erg)
+            start = st.pop("neu_start")
+            if not st.pop("neu_fehler", False):
+                st["neu_seit"] = start - 5
+            st["neu_nach"] = ""
+            st["neu_fertig_at"] = time.time()
+            return
+        st["neu_nach"] = r["weiter"]
 
 
-def _loeschungen(p: FedPartner, E: Path, st: dict, erg: dict) -> None:
+def _dateien_voll(p: FedPartner, E: Path, st: dict, erg: dict, takt: _Takt) -> None:
     from urllib.parse import quote
-    da: set[str] = set()
-    nach = ""
-    while True:
-        r = _anfrage_json(p, "GET", f"/fed/v1/hotswap/pfade?nach={quote(nach)}", timeout=120)
-        da.update(r["pfade"])
-        if not r.get("weiter"):
-            break
-        nach = r["weiter"]
-    weg = 0
-    for w in ("data", "media"):
-        basis = E / w
-        if not basis.is_dir():
+    weg_datei = E / "voll-weg.txt"
+    if not st.get("voll_start"):
+        if time.time() - st.get("voll_at", 0) < VOLL_ALLE_S:
+            return
+        weg_datei.unlink(missing_ok=True)
+        st["voll_nach"], st["voll_gesehen"], st["voll_start"] = "", 0, time.time() - 60
+    while not takt.zu_ende():
+        nach = st.get("voll_nach") or ""
+        r = _anfrage_json(p, "GET", f"/fed/v1/hotswap/dateien?seit=-1&nach={quote(nach)}&n={SEITE_VOLL}", timeout=120)
+        da, bis = set(), nach
+        for rel, groesse, mtime in r["dateien"]:
+            if takt.zu_ende():
+                break
+            _datei_holen(p, E, rel, groesse, mtime, takt)
+            da.add(rel)
+            bis = rel
+        ganz = len(da) == len(r["dateien"])
+        letzte = ganz and not r.get("weiter")
+        # was hier in diesem Abschnitt liegt, dort aber nicht (mehr): vormerken, geloescht wird erst am Ende
+        with open(weg_datei, "a", errors="surrogateescape") as fh:
+            for w in ("data", "media"):
+                for rel, _s in _geordnet(E / w, w, nach):
+                    if not letzte and rel > bis:
+                        break
+                    if rel not in da and "\n" not in rel:
+                        fh.write(rel + "\n")
+        st["voll_gesehen"] = int(st.get("voll_gesehen") or 0) + len(da)
+        st["voll_nach"] = bis
+        if letzte:
+            _loeschungen(E, st, erg, weg_datei)
+            st["voll_at"] = time.time()
+            for k in ("voll_start", "voll_nach"):
+                st.pop(k, None)
+            return
+        if not da:
+            return
+
+
+def _loeschungen(E: Path, st: dict, erg: dict, weg_datei: Path) -> None:
+    """Beim Original Geloeschtes entfernen (Kontoloeschung!). Schutz: fehlt dort ploetzlich ein grosser Teil (Platte nicht
+    eingehaengt, falscher Pfad), wird NICHTS geloescht und der Admin gewarnt — sonst waere auch die Kopie weg."""
+    weg = [z for z in weg_datei.read_text(errors="surrogateescape").split("\n") if z] if weg_datei.exists() else []
+    if len(weg) > max(2000, int(st.get("voll_gesehen") or 0) // 20):
+        st["loesch_halt"] = len(weg)
+        log.warning("Hot Swap (Ersatz): %s Dateien fehlen beim Original — zu viele, nichts geloescht, bitte pruefen", len(weg))
+        return
+    st.pop("loesch_halt", None)
+    n = 0
+    for rel in weg:
+        f = _lokal(E, rel)
+        try:
+            if f is not None and f.stat().st_mtime <= st["voll_start"]:      # sonst inzwischen neu angekommen
+                f.unlink()
+                n += 1
+        except OSError:
             continue
-        for wurzel, _o, namen in os.walk(basis):
-            for d in namen:
-                f = Path(wurzel) / d
-                rel = f"{w}/{f.relative_to(basis).as_posix()}"
-                if rel not in da and not d.endswith(".tmp"):
-                    f.unlink(missing_ok=True)
-                    weg += 1
-    st["voll_at"] = time.time()
-    erg["dateien_weg"] = weg
+    weg_datei.unlink(missing_ok=True)
+    erg["dateien_weg"] = n
+
+
+def _platte(E: Path) -> dict:
+    """Belegung der Platte des Ersatzes in Prozent: Platz und Dateizahl (Inodes)."""
+    try:
+        v = os.statvfs(E)
+        return {"platz": round(100 * (1 - v.f_bavail / v.f_blocks)), "inodes": round(100 * (1 - v.f_favail / v.f_files)) if v.f_files else 0}
+    except (OSError, ZeroDivisionError):
+        return {}
+
+
+def _bericht(p: FedPartner, E: Path, st: dict) -> None:
+    """Zustand ans Original (Alarm dort, meldungen()) — auch wenn dieser Takt einen Fehler hatte."""
+    pg = st.get("pg") or {}
+    eb = pg.get("eingespielt_bis") or 0
+    b = {"standby": bool(st.get("basis_eingespielt") and pg.get("laeuft") and pg.get("recovery")),
+         "db_verzug_s": int(time.time() - eb) if eb else None,
+         "dateien_verzug_s": int(time.time() - st["neu_seit"]) if st.get("neu_seit") else None,
+         "voll_at": st.get("voll_at"), "loesch_halt": st.get("loesch_halt"), "fehler": st.get("fehler"), "platte": _platte(E)}
+    try:
+        _anfrage_json(p, "POST", "/fed/v1/hotswap/quittung", {"bericht": b, "kennung": st.get("original_kennung")}, timeout=20)
+    except Exception as exc:  # noqa: BLE001 — bleibt der Bericht aus, schlaegt das Original von selbst Alarm
+        log.warning("Hot Swap (Ersatz): Bericht nicht zugestellt: %s", exc)
+
+
+# ------------------------------------------------------------------ Takt und Ueberwachung (22.12.2026)
+TIMER = Path("/etc/systemd/system/foil-hotswap.timer")
+
+
+def lauf(db: Session) -> dict:
+    """Eigener Takt (foil-hotswap.timer). Vorher letzter Schritt des Federation-Abgleichs: der hing am 20./21.12.2026
+    24,6 Stunden, niemand raeumte den Spool auf, der Hot Swap pausierte."""
+    import fcntl
+    with open(_nebendatei("sperre"), "w") as fh:
+        try:
+            fcntl.flock(fh, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError:
+            return {}
+        return {"original": original_lauf(db), "ersatz": ersatz_lauf(db)}
+
+
+def meldungen(db: Session) -> list[tuple[str, str, str]]:
+    """Warnungen fuer den Systemcheck (api/health.py): (Stufe, Schluessel, Text). Leer = alles gut oder kein Hot Swap."""
+    ps = ersatz_partner(db)
+    if not ps:
+        return []
+    aus: list[tuple[str, str, str]] = []
+    st = _json_lesen(_original_stand_datei())
+    if st.get("pausiert"):
+        h = (time.time() - float(st["pausiert"].get("at") or 0)) / 3600
+        aus.append(("rot", "hotswap:pausiert", f"Hot Swap seit {h:.0f} h pausiert, keine aktuelle Kopie: {st['pausiert'].get('grund')}"))
+    takt = _original_stand_datei()
+    if not takt.exists() or time.time() - takt.stat().st_mtime > 900:
+        aus.append(("rot", "hotswap:takt", "Hot Swap: der Takt auf diesem Server laeuft seit ueber 15 min nicht"))
+    voll = spool_groesse() / max(1, spool_grenze())
+    if voll > 0.25:
+        aus.append(("rot" if voll > 0.6 else "gelb", "hotswap:spool", f"Hot Swap: WAL-Puffer zu {voll * 100:.0f} % voll"))
+    for p in ps:
+        q = _json_lesen(_quittung_datei(p.instanz))
+        b, alter = q.get("bericht") or {}, time.time() - float(q.get("bericht_at") or 0)
+        n = p.instanz
+        if alter > 900:
+            aus.append(("rot", f"hotswap:stumm:{n}", f"Hot Swap: {n} meldet sich nicht" + (f" seit {alter / 60:.0f} min" if q.get("bericht_at") else "")))
+            continue
+        if st.get("pausiert"):
+            continue
+        if not b.get("standby"):
+            aus.append(("rot", f"hotswap:standby:{n}", f"Hot Swap: {n} hat keine laufende Datenbank-Kopie"))
+        elif (b.get("db_verzug_s") or 0) > 900:
+            aus.append(("rot", f"hotswap:db:{n}", f"Hot Swap: Datenbank auf {n} {b['db_verzug_s'] / 60:.0f} min zurueck"))
+        dv = b.get("dateien_verzug_s")
+        if b.get("standby") and (dv is None or dv > 3600):
+            aus.append(("rot" if dv is None or dv > 6 * 3600 else "gelb", f"hotswap:dateien:{n}",
+                        f"Hot Swap: Dateien auf {n} " + (f"{dv / 3600:.1f} h zurueck" if dv else "noch nie abgeglichen")))
+        if b.get("standby") and time.time() - float(b.get("voll_at") or 0) > 3 * 86400:
+            aus.append(("gelb", f"hotswap:voll:{n}", f"Hot Swap: letzter voller Datei-Vergleich auf {n} ueber 3 Tage her"))
+        if b.get("loesch_halt"):
+            aus.append(("rot", f"hotswap:loesch:{n}", f"Hot Swap: {b['loesch_halt']} Dateien auf {n} fehlen hier — Loeschen angehalten"))
+        for art, name in (("platz", "Platte"), ("inodes", "Dateizahl der Platte")):
+            v = (b.get("platte") or {}).get(art) or 0
+            if v >= 85:
+                aus.append(("rot" if v >= 93 else "gelb", f"hotswap:{art}:{n}", f"Hot Swap: {name} auf {n} zu {v} % belegt"))
+    return aus
 
 
 def status_ersatz() -> dict:
@@ -758,6 +938,7 @@ def status_ersatz() -> dict:
     return {"original": st.get("original"), "basis_eingespielt": bool(st.get("basis_eingespielt")),
             "basis_sha": st.get("basis_sha"), "wal_bis": st.get("wal_bis"), "pg_laeuft": pg.get("laeuft"),
             "pg_recovery": pg.get("recovery"), "verzug_s": int(time.time() - eb) if eb else None,
+            "dateien_verzug_s": int(time.time() - st["neu_seit"]) if st.get("neu_seit") else None,
             "dateien_geholt": st.get("dateien_geholt"), "dateien_voll_at": st.get("voll_at"),
             "identitaet": (E / "identitaet" / "original.env").is_file(), "zuletzt": st.get("zuletzt"),
             "fehler": st.get("fehler"), "neu_grund": st.get("neu_grund"),

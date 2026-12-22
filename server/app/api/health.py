@@ -380,6 +380,18 @@ def _warnungen(cpu: float | None, sp: dict, platten: list[dict], last: list[floa
     return w
 
 
+def _hotswap(db: Session) -> list[dict]:
+    """Ersatzserver (Hot Swap): pausiert, stumm, im Rueckstand, Platte voll. Bis 22.12.2026 meldete das niemand."""
+    try:
+        from ..federation import hotswap, konfig
+        if not konfig.aktiv():
+            return []
+        return [{"stufe": a, "schluessel": b, "text": c} for a, b, c in hotswap.meldungen(db)]
+    except Exception as exc:  # noqa: BLE001 — die uebrigen Warnungen muessen trotzdem raus
+        db.rollback()
+        return [{"stufe": "rot", "schluessel": "hotswap:pruefung", "text": f"Hot Swap laesst sich nicht pruefen: {str(exc)[:150]}"}]
+
+
 # Wie lange ein bestehendes Problem schweigt, bevor es erneut meldet. Sechs Stunden, weil eine
 # volle Platte nicht alle fuenf Minuten mitgeteilt werden muss, ein ueber Nacht gewachsenes
 # Problem aber am Morgen wieder auf dem Schirm sein soll.
@@ -481,7 +493,7 @@ def sammle(db: Session) -> dict:
         "backup": backup,
         "oom_24h": oom,
         "medien_bytes": _verzeichnis_groesse(os.path.join(os.getcwd(), "media")),
-        "warnungen": _warnungen(cpu, sp, platten, last, kerne, pg, backup, fehler, oom),
+        "warnungen": _warnungen(cpu, sp, platten, last, kerne, pg, backup, fehler, oom) + _hotswap(db),
     }
 
 

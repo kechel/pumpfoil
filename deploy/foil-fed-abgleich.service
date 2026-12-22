@@ -10,4 +10,6 @@ Nice=5
 WorkingDirectory=/home/jan/garmin-connect-iq/server
 EnvironmentFile=/home/jan/garmin-connect-iq/server/.env
 Environment=PYTHONPATH=/home/jan/garmin-connect-iq/server
+# haengt ein Lauf (20.12.2026: 24,6 h), beginnt nach einer Stunde ein neuer
+TimeoutStartSec=1h
 ExecStart=/home/jan/garmin-connect-iq/server/.venv/bin/python /home/jan/garmin-connect-iq/scripts/federation/fed.py abgleich

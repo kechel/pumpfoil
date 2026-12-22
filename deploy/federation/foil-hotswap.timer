@@ -1,0 +1,10 @@
+[Unit]
+Description=Pumpfoil Hot Swap: Takt alle 30 Sekunden
+
+[Timer]
+OnBootSec=1min
+OnUnitActiveSec=30s
+AccuracySec=5s
+
+[Install]
+WantedBy=timers.target

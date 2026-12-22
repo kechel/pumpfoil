@@ -401,9 +401,10 @@ async def hotswap_basis_anfordern(request: Request, db: Session = Depends(get_db
 
 
 @fed_router.get("/hotswap/dateien")
-async def hotswap_dateien(request: Request, seit: float = -1, nach: str = "", db: Session = Depends(get_db)) -> dict:
+async def hotswap_dateien(request: Request, seit: float = -1, nach: str = "", n: int = 5000, schnell: int = 0,
+                          db: Session = Depends(get_db)) -> dict:
     await _hotswap_ersatz(request, db)
-    return await run_in_threadpool(_hotswap().dateien, seit, nach)
+    return await run_in_threadpool(_hotswap().dateien, seit, nach, n, bool(schnell))
 
 
 @fed_router.get("/hotswap/pfade")

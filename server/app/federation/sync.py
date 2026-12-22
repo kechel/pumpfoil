@@ -53,12 +53,12 @@ def _serverliste(db: Session) -> int:
 
 def _hotswap_original(db: Session) -> dict:
     from . import hotswap
-    return hotswap.original_lauf(db)
+    return {} if hotswap.TIMER.exists() else hotswap.original_lauf(db)       # eigener Takt foil-hotswap (22.12.2026)
 
 
 def _hotswap_ersatz(db: Session) -> dict:
     from . import hotswap
-    return hotswap.ersatz_lauf(db)
+    return {} if hotswap.TIMER.exists() else hotswap.ersatz_lauf(db)
 
 
 def lauf(db: Session, nachrechnen: bool = True) -> dict:

@@ -8,4 +8,6 @@ User=foil
 WorkingDirectory=/srv/pumpfoil/server
 EnvironmentFile=/srv/pumpfoil/server/.env
 Environment=PYTHONPATH=/srv/pumpfoil/server
+# haengt ein Lauf (20.12.2026: 24,6 h), beginnt nach einer Stunde ein neuer
+TimeoutStartSec=1h
 ExecStart=/srv/pumpfoil/server/.venv/bin/python /srv/pumpfoil/scripts/federation/fed.py abgleich

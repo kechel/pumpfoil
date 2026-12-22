@@ -484,27 +484,170 @@ def test_identitaet_traegt_basis_und_dateien(tmp_path, monkeypatch):
     assert Path(E / "identitaet" / "fed-schluessel.pem").read_text() == "SCHLUESSEL"
 
 
-def test_dateien_holen_gedrosselt(tmp_path, monkeypatch):
-    """07.12.2026: Das Kopieren der Dateien holt je Takt hoechstens FED_HOTSWAP_MB_JE_TAKT und setzt beim naechsten Takt
-    an derselben Stelle fort (vorher ~36 Anfragen/s ohne Pause — pumpfoil.org war von aussen kaum erreichbar)."""
-    import time
+def _zwei_seiten(tmp_path, monkeypatch):
+    """Original (Q) und Ersatz (E) als Ordner; die Abrufe gehen direkt an die Funktionen des Originals."""
+    from urllib.parse import parse_qs, unquote, urlsplit
     from app.federation import hotswap as h
-    dateien = [[f"data/s/{i:03d}.bin", 1024 * 1024, 1000.0 + i] for i in range(10)]
-    monkeypatch.setattr(h, "_anfrage_json", lambda p, m, pfad, *a, **k: {"dateien": dateien, "weiter": None})
-    geholt = []
+    Q, E = tmp_path / "q", tmp_path / "e"
+    for w in ("data", "media"):
+        (Q / w).mkdir(parents=True)
+        (E / w).mkdir(parents=True)
+    monkeypatch.setattr(h, "_wurzeln", lambda: {"data": Q / "data", "media": Q / "media"})
+    abrufe = []
+
+    def frage(p, m, pfad, body=None, timeout=60):
+        q = {k: v[0] for k, v in parse_qs(urlsplit(pfad).query).items()}
+        return h.dateien(float(q["seit"]), q.get("nach", ""), int(q.get("n", h.SEITE)), q.get("schnell") == "1")
+
+    def herunter(p, pfad, ziel, timeout=0, anhaengen=False):
+        rel = unquote(pfad.split("pfad=")[1])
+        abrufe.append(rel)
+        ziel.write_bytes((Q / rel).read_bytes())
+
+    monkeypatch.setattr(h, "_anfrage_json", frage)
+    monkeypatch.setattr(h, "_herunterladen", herunter)
+    monkeypatch.setenv("FED_HOTSWAP_PAUSE_MS", "0")
+    return h, Q, E, abrufe
+
+
+def _inhalt(w):
+    return {f.relative_to(w).as_posix(): f.read_bytes() for f in w.rglob("*") if f.is_file() and f.name != "voll-weg.txt"}
+
+
+def test_dateiliste_seitenweise_vollstaendig_und_in_reihenfolge(tmp_path, monkeypatch):
+    """22.12.2026: Dateien neben Unterordnern gingen an Seitengrenzen verloren; jede Seite lief durch alle Dateien."""
+    h, Q, E, _ = _zwei_seiten(tmp_path, monkeypatch)
+    alle = ["data/a.json", "data/s1/accel/0.bin", "data/s1/accel/1.bin", "data/s1/gps/0.json", "data/s1/meta.json",
+            "data/s1-b/x", "data/s1.txt", "data/z", "media/a/b/c", "media/a.webp"]
+    for r in alle:
+        (Q / r).parent.mkdir(parents=True, exist_ok=True)
+        (Q / r).write_bytes(b"1")
+    for n in (1, 2, 3, 100):
+        nach, aus = "", []
+        while True:
+            r = h.dateien(-1, nach, n)
+            aus += [x[0] for x in r["dateien"]]
+            if not r["weiter"]:
+                break
+            nach = r["weiter"]
+        assert aus == sorted(alle), n
+    gelesen = []
+    echt = h.os.scandir
+    monkeypatch.setattr(h.os, "scandir", lambda d: gelesen.append(str(d)) or echt(d))
+    h.dateien(-1, "data/z", 100)
+    assert not any("/s1" in d for d in gelesen)                 # schon erledigte Ordner werden gar nicht geoeffnet
+
+
+def test_dateien_neu_voll_und_loeschen(tmp_path, monkeypatch):
+    import os
+    import time
+    h, Q, E, abrufe = _zwei_seiten(tmp_path, monkeypatch)
+    alt = time.time() - 10 * 86400
+    for i in range(6):
+        d = Q / "data" / f"s{i}" / "accel"
+        d.mkdir(parents=True)
+        (d / "0.bin").write_bytes(b"alt")
+        os.utime(d / "0.bin", (alt, alt))
+        os.utime(d, (alt, alt))
+    (E / "data" / "weg").mkdir()
+    (E / "data" / "weg" / "0.bin").write_bytes(b"x")            # beim Original geloeschtes Konto
+    os.utime(E / "data" / "weg" / "0.bin", (alt, alt))
+    st, erg = {}, {}
+    monkeypatch.setattr(h, "SEITE_VOLL", 2)
+    h._dateien_holen(None, E, st, erg, time.time() + 30)
+    assert _inhalt(E) == _inhalt(Q) and erg["dateien_weg"] == 1 and st["voll_at"] and "voll_start" not in st
+    # danach: Neues kommt ueber die schnelle Liste, ohne vollen Durchgang
+    abrufe.clear()
+    (Q / "data" / "s9").mkdir()
+    (Q / "data" / "s9" / "1.bin").write_bytes(b"neu")
+    h._dateien_holen(None, E, st, erg, time.time() + 30)
+    assert abrufe == ["data/s9/1.bin"] and _inhalt(E) == _inhalt(Q)
+    h._dateien_holen(None, E, st, erg, time.time() + 30)
+    assert len(abrufe) == 1 and time.time() - st["neu_seit"] < 10
+
+
+def test_loeschen_haelt_an_wenn_zu_viel_fehlt(tmp_path, monkeypatch):
+    import time
+    h, Q, E, _ = _zwei_seiten(tmp_path, monkeypatch)
+    for i in range(2100):
+        (E / "data" / f"{i}.bin").write_bytes(b"x")
+    st = {}
+    h._dateien_holen(None, E, st, {}, time.time() + 60)         # Original ploetzlich leer
+    assert st["loesch_halt"] == 2100 and len(list((E / "data").iterdir())) == 2100
+
+
+def test_dateien_holen_gedrosselt_und_kaputte_datei_haelt_nicht_auf(tmp_path, monkeypatch):
+    """Je Takt hoechstens FED_HOTSWAP_MB_JE_TAKT, der naechste Takt macht dort weiter; ein Fehler bei einer Datei wiederholt
+    nur den schnellen Durchgang."""
+    import time
+    h, Q, E, abrufe = _zwei_seiten(tmp_path, monkeypatch)
+    for i in range(10):
+        (Q / "data" / f"{i:03d}.bin").write_bytes(b"x" * 1024 * 1024)
+    monkeypatch.setenv("FED_HOTSWAP_MB_JE_TAKT", "3")
+    st, erg = {"voll_at": time.time()}, {}
+    h._dateien_holen(None, E, st, erg, time.time() + 30)
+    assert erg["dateien_neu"] == 3 and st["neu_nach"] == "data/002.bin"
+    echt = h._herunterladen
+
+    def kaputt(p, pfad, ziel, **k):
+        if pfad.endswith("003.bin"):
+            raise RuntimeError("HTTP 500")
+        return echt(p, pfad, ziel, **k)
+
+    monkeypatch.setattr(h, "_herunterladen", kaputt)
+    monkeypatch.setenv("FED_HOTSWAP_MB_JE_TAKT", "100")
+    seit = st["neu_seit"]
+    h._dateien_holen(None, E, st, erg, time.time() + 30)
+    assert erg["dateien_neu"] == 6 and st["neu_seit"] == seit and not list(E.rglob("*.tmp"))
+    monkeypatch.setattr(h, "_herunterladen", echt)
+    h._dateien_holen(None, E, st, erg, time.time() + 30)
+    assert _inhalt(E) == _inhalt(Q) and st["neu_seit"] > seit
+
+
+def test_wal_fortschritt_bleibt_bei_abbruch(tmp_path, monkeypatch):
+    import time
+    import pytest
+    from app.federation import hotswap as h
+    (tmp_path / "wal").mkdir()
 
     def herunter(p, pfad, ziel, timeout=0):
-        geholt.append(pfad)
-        ziel.write_bytes(b"x" * 1024 * 1024)
+        if pfad.endswith(W3):
+            raise RuntimeError("The read operation timed out")
+        ziel.write_bytes(b"w")
 
+    quittiert = []
     monkeypatch.setattr(h, "_herunterladen", herunter)
-    monkeypatch.setattr(h, "_lokal", lambda E, rel: E / rel)
-    monkeypatch.setenv("FED_HOTSWAP_MB_JE_TAKT", "3")
-    monkeypatch.setenv("FED_HOTSWAP_PAUSE_MS", "0")
-    monkeypatch.setattr(h, "VOLL_ALLE_S", 10 ** 9)
-    st, erg = {"voll_at": time.time()}, {}
-    h._dateien_holen(None, tmp_path, st, erg, time.time() + 30)
-    assert erg["dateien_neu"] == 3 and st["dateien_nach"] == "data/s/002.bin"     # Grenze erreicht, Stelle gemerkt
-    erg = {}
-    h._dateien_holen(None, tmp_path, st, erg, time.time() + 30)
-    assert erg["dateien_neu"] == 3 and len(geholt) == 6                           # schon geholte werden uebersprungen
+    monkeypatch.setattr(h, "_anfrage_json", lambda p, m, pfad, body=None, timeout=60: quittiert.append(body) or {})
+    st = {}
+    with pytest.raises(RuntimeError):
+        h._wal_holen(None, tmp_path, st, {"wal": [W1, W2, W3]}, {}, time.time() + 30)
+    assert st["wal_bis"] == W2
+    h._wal_holen(None, tmp_path, st, {"wal": [W1, W2]}, {}, time.time() + 30)
+    assert quittiert[-1]["wal_bis"] == W2                       # auch ohne Neues
+
+
+def test_meldungen_im_systemcheck(client, fed, tmp_path, monkeypatch):
+    import time
+    db = fed["db"]
+    h, hf, spool = _original_aufbauen(fed, tmp_path, monkeypatch, zweiter=False)
+    try:
+        h.original_lauf(db)
+        art = lambda: {k.split(":")[1] for _s, k, _t in h.meldungen(db)}  # noqa: E731
+        assert art() == {"stumm"}
+        k = h.stand_original(PARTNER)["kennung"]
+        gut = {"standby": True, "db_verzug_s": 40, "dateien_verzug_s": 60, "voll_at": time.time(), "platte": {"platz": 60, "inodes": 70}}
+        h.quittung({"bericht": gut, "kennung": k}, PARTNER)
+        assert art() == set()
+        h.quittung({"bericht": {**gut, "db_verzug_s": 4000, "dateien_verzug_s": 90000, "platte": {"platz": 60, "inodes": 95}},
+                    "kennung": k}, PARTNER)
+        assert art() == {"db", "dateien", "inodes"}
+        h.quittung({"bericht": {**gut, "standby": False}, "kennung": k}, PARTNER)
+        assert art() == {"standby"}
+        (spool / "voll").write_text("")
+        h.original_lauf(db)
+        assert "pausiert" in art()
+        from app.api import health
+        monkeypatch.setattr(health, "_dienste", lambda: [])
+        assert any(w["schluessel"] == "hotswap:pausiert" for w in health._hotswap(db))
+    finally:
+        _aufraeumen(fed)

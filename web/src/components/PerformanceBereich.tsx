@@ -247,7 +247,7 @@ function SaisonEinladung() {
       <p className="mt-3 rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-sm text-slate-200">{t("perf.einladung.konto")}</p>
       <p className="mt-3 text-sm text-slate-300">{t("perf.einladung.datei")}</p>
       <div className="mt-3 flex flex-wrap gap-2">
-        <Link to="/konten" className="rounded-xl bg-brand-500 px-4 py-2 text-sm font-semibold text-slate-950 hover:bg-brand-400">{t("linked.title")}</Link>
+        <Link to="/konten?tab=garmin" className="rounded-xl bg-brand-500 px-4 py-2 text-sm font-semibold text-slate-950 hover:bg-brand-400">{t("linked.title")}</Link>
         <Link to="/import" className="rounded-xl border border-slate-600 px-4 py-2 text-sm font-semibold text-slate-200 hover:bg-slate-800">{t("import.title")}</Link>
       </div>
     </Card>
