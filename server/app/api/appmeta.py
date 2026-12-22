@@ -1039,6 +1039,7 @@ IN_REVIEW: list[dict] = [
      "items": [
          "Performance › Points invites you to the 2027 season and explains which late rides still count.",
          "A ride that arrived too late for the Performance board says so on the session.",
+         "Settings › Federation shows a notice that the network is paused while the Performance board runs without it.",
      ]},
     {"name": "Wear OS", "version": "1.2.56",
      # Code 1067, ohne Aenderung, zusammen mit Android 1.1.56 am 22.12.2026 eingereicht.
@@ -1052,6 +1053,7 @@ IN_REVIEW: list[dict] = [
      "items": [
          "Performance › Points invites you to the 2027 season and explains which late rides still count.",
          "A ride that arrived too late for the Performance board says so on the session.",
+         "Settings › Federation shows a notice that the network is paused while the Performance board runs without it.",
      ]},
     # iPhone + Apple Watch 1.1.72 (Build 84) am 19.12. 08:08 eingereicht, am 19.12. FREIGEGEBEN (Apple-Mail; s. _APP_META["ios"]); Ereignis im Changelog.
     # 18.12.2026: Bestenlisten-Zeitraeume Kalenderjahr/Vorjahr (9b8dda6a4), Performance-Board nur Saisons (653d1f300, bd84ba066).
