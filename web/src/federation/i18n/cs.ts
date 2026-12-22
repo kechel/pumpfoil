@@ -2,6 +2,10 @@
 import type { FedKey } from "./de";
 
 const cs: Partial<Record<FedKey, string>> = {
+  "ruht.titel": "Síť je pozastavená",
+  "ruht.text": "Není připojena žádná platforma jiného provozovatele. Tato nastavení proto nemají vliv na žebříčky ani na Performance board: na pumpfoil.org jsou zapojeni automaticky všichni, se souhlasem i bez něj. Důvodem jsou licenční podmínky poskytovatelů hodinek.",
+  "ruht.dabei": "Dříve byl udělen tvůj souhlas. Na kartě souhlasu ho můžeš dál změnit nebo ukončit.",
+  "ruht.link": "Více: One board, every watch (anglicky)",
   "consent.netzweit.titel": "Celosvětové žebříčky?",
   "consent.netzweit.text": "Pumpfoil je síť několika serverů. Ty rozhoduješ, zda budeš napříč všemi servery v žebříčcích, v Performance Boardu a na eventech v celé Federation a zda můžeš komunikovat s jezdci z jiných serverů. Bez zaškrtnutí zůstává vše od tebe na tomto serveru.",
   "consent.netzweit.haken": "Ano, účastním se celosvětových žebříčků",

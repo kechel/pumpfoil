@@ -2,6 +2,10 @@
 import type { FedKey } from "./de";
 
 const nl: Partial<Record<FedKey, string>> = {
+  "ruht.titel": "Het netwerk is gepauzeerd",
+  "ruht.text": "Er is geen platform van een andere beheerder verbonden. Deze instellingen hebben daarom geen invloed op de ranglijsten of het Performance board: op pumpfoil.org doet iedereen automatisch mee, met of zonder toestemming. De reden zijn de licentievoorwaarden van de horlogeaanbieders.",
+  "ruht.dabei": "Je hebt eerder toestemming gegeven. Je kunt die nog steeds wijzigen of beëindigen op het tabblad voor toestemming.",
+  "ruht.link": "Meer lezen: One board, every watch (Engels)",
   "consent.netzweit.titel": "Wereldwijde ranglijsten?",
   "consent.netzweit.text": "Pumpfoil is een netwerk van meerdere servers. Jij beslist of je op alle servers meedoet aan ranglijsten, het performance-board en federation-brede events en contact kunt hebben met rijders op andere servers. Zonder het vinkje blijft alles van jou op deze server.",
   "consent.netzweit.haken": "Ja, ik doe mee aan de wereldwijde ranglijsten",

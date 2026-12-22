@@ -3,6 +3,10 @@
 // keine Kommentare darin, kein Komma nach dem letzten Eintrag. Neue Schluessel hier UND in en.ts; Zustimmungstexte
 // (consent.*, event.b.*) zusaetzlich in server/app/federation/texte/ (scripts/federation/fed-texte-sync.py).
 const de = {
+  "ruht.titel": "Das Netz ruht zurzeit",
+  "ruht.text": "Es ist keine Plattform eines anderen Betreibers verbunden. Diese Einstellungen haben deshalb keinen Einfluss auf Bestenlisten und Performance-Board: Auf pumpfoil.org ist jeder automatisch dabei, mit oder ohne Zustimmung. Der Grund sind die Lizenzbedingungen der Uhren-Anbieter.",
+  "ruht.dabei": "Du hast früher zugestimmt. Unter „Zustimmung“ kannst du das weiterhin ändern oder beenden.",
+  "ruht.link": "Mehr dazu: Ein Board, jede Uhr",
   "consent.netzweit.titel": "Weltweite Ranglisten?",
   "consent.netzweit.text": "Pumpfoil ist ein Netz aus mehreren Servern. Du entscheidest, ob du über alle Server hinweg in Bestenlisten, im Performance-Board und bei federationsweiten Events dabei bist und mit Fahrern anderer Server interagieren kannst. Ohne Haken bleibt alles von dir auf diesem Server.",
   "consent.netzweit.haken": "Ja, ich nehme an den weltweiten Ranglisten teil",

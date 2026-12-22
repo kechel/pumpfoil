@@ -2,6 +2,10 @@
 import type { FedKey } from "./de";
 
 const fi: Partial<Record<FedKey, string>> = {
+  "ruht.titel": "Verkko on tauolla",
+  "ruht.text": "Yhtään toisen ylläpitäjän alustaa ei ole yhdistetty. Siksi nämä asetukset eivät vaikuta tulostauluihin eivätkä Performance boardiin: pumpfoil.orgissa kaikki ovat mukana automaattisesti, suostumuksella tai ilman. Syynä ovat kellovalmistajien lisenssiehdot.",
+  "ruht.dabei": "Annoit aiemmin suostumuksesi. Voit yhä muuttaa sitä tai perua sen suostumusvälilehdellä.",
+  "ruht.link": "Lue lisää: One board, every watch (englanniksi)",
   "consent.netzweit.titel": "Maailmanlaajuiset rankingit?",
   "consent.netzweit.text": "Pumpfoil on usean palvelimen verkko. Sinä päätät, oletko mukana tulostaulukoissa, Suoritus-taulussa ja Federation-laajuisissa tapahtumissa kaikilla palvelimilla ja voitko olla vuorovaikutuksessa muiden palvelimien ajajien kanssa. Ilman rastia kaikki sinun tietosi pysyvät tällä palvelimella.",
   "consent.netzweit.haken": "Kyllä, osallistun maailmanlaajuisiin rankingeihin",

@@ -1779,6 +1779,15 @@ abhaengig, misst eher Handgelenkwaerme). Uhren-Apps nur Fehler beheben — beide
 Nebenbei gefragt (kein Fehler): Uhr zeigt 2–3 Laeufe, Server 5+ — Uhr zaehlt live per Tempo-Regel (MIN_RUN 5 s,
 Ø 2 m/s, neuer Lauf erst nach Stopp < 1,5 m/s), Server mit Modell; beantwortet.
 
+### 22.12.2026 — Performance-Board fuer alle, Saison 2027
+- ✅ 22.12. `FED_PERFORMANCE_TOR=0`: Board ohne Zustimmung fuer alle (Web, iOS ab 1.1.72, Android ab 1.1.55). Einladung unter
+  Home › Performance › Punkte, Datenschutzabsatz, Info-Kasten + ausgegrauter Reiter Einstellungen › Federation, Nerd Teil 10 online.
+- 🔲 **Bis 01.07.2027: Einreichfrist bauen** (so schon angekuendigt): zaehlt, wenn Eingang <= max(Session-Ende + 14 Tage,
+  01.07.2027). Eigenes Eingangs-Feld (merge.py/split.py legen neue Zeilen mit neuem `created_at` an), Filter in `_perf_tageswerte`
+  UND Mitmach-Punkt in `_saison_tabelle`, Kennzeichnung an der Session, Admin-Ausnahme mit Notiz. Upload bleibt immer moeglich.
+- 🔲 Einladung (perf.einladung.*) und Info-Kasten Federation in die Apps (naechste Android-/iOS-Fassung).
+- 🔲 Nerd Teil 10 in die uebrigen Sprachen, danach SPRACH_SEITEN + Sitemap.
+
 ### 18.11.2026 — Idee „Performance"-Reiter (ranglistenorientierte Leistung) — NUR GEPLANT
 Vorschlag eines Fahrers (DM an Jan 16.11., vier KI-Mockups): je Tag die eigene Platzierung in mehreren Kategorien
 (100 m, 1 min, 1 km, Long Distance) festhalten und daraus eine persoenliche Uebersicht bauen — Ø Platz, Rang-Haeufigkeit,

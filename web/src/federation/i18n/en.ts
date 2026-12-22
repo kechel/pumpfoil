@@ -2,6 +2,10 @@
 import type { FedKey } from "./de";
 
 const en: Record<FedKey, string> = {
+  "ruht.titel": "The network is paused",
+  "ruht.text": "No platform of another operator is connected. These settings therefore have no influence on the leaderboards or the Performance board: on pumpfoil.org everyone is in automatically, with or without consent. The reason is the licence terms of the watch providers.",
+  "ruht.dabei": "You gave your consent earlier. You can still change or end it under “Consent”.",
+  "ruht.link": "Read more: One board, every watch",
   "consent.netzweit.titel": "Worldwide rankings?",
   "consent.netzweit.text": "Pumpfoil is a network of several servers. You decide whether you take part in leaderboards, the performance board and federation-wide events across all servers and can interact with riders on other servers. Without the checkbox everything of yours stays on this server.",
   "consent.netzweit.haken": "Yes, I take part in the worldwide rankings",

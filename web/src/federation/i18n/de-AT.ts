@@ -2,6 +2,10 @@
 import type { FedKey } from "./de";
 
 const deAT: Partial<Record<FedKey, string>> = {
+  "ruht.titel": "Das Netz ruht derzeit",
+  "ruht.text": "Es ist keine Plattform eines anderen Betreibers verbunden. Diese Einstellungen haben deshalb keinen Einfluss auf Bestenlisten und Performance-Board: Auf pumpfoil.org ist jeder automatisch dabei, mit oder ohne Zustimmung. Der Grund sind die Lizenzbedingungen der Uhren-Anbieter.",
+  "ruht.dabei": "Du hast früher zugestimmt. Unter „Zustimmung“ kannst du das weiterhin ändern oder beenden.",
+  "ruht.link": "Mehr dazu: Ein Board, jede Uhr",
   "event.skipThisEvent": "Bei dem Event ned mitmachen",
   "event.stopShowing": "Nimmer zeigen",
   "einstellungen.keine": "Derzeit kane.",

@@ -2,6 +2,10 @@
 import type { FedKey } from "./de";
 
 const id: Partial<Record<FedKey, string>> = {
+  "ruht.titel": "Jaringan sedang dijeda",
+  "ruht.text": "Tidak ada platform operator lain yang terhubung. Karena itu, pengaturan ini tidak memengaruhi papan peringkat maupun Performance board: di pumpfoil.org semua orang otomatis ikut, dengan atau tanpa persetujuan. Alasannya adalah ketentuan lisensi penyedia jam.",
+  "ruht.dabei": "Kamu pernah memberi persetujuan. Kamu tetap bisa mengubah atau mengakhirinya di tab persetujuan.",
+  "ruht.link": "Selengkapnya: One board, every watch (bahasa Inggris)",
   "consent.netzweit.titel": "Peringkat seluruh dunia?",
   "consent.netzweit.text": "Pumpfoil adalah jaringan dari beberapa server. Kamu yang menentukan apakah kamu ikut di papan peringkat lintas semua server, di Performance-Board, dan di event di seluruh Federation, serta bisa berinteraksi dengan rider dari server lain. Tanpa centang, semua tentangmu tetap di server ini.",
   "consent.netzweit.haken": "Ya, aku ikut peringkat seluruh dunia",

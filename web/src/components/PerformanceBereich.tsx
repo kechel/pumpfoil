@@ -230,6 +230,26 @@ function SaisonKarte({ s, nachSchnitt, onSchnitt, onRangliste }: { s: Saison; na
   );
 }
 
+/** Einladung zur Saison 2027 (Jan 22.12.2026): bis 1.7.2027 zaehlt alles ab 1.1. auch nachtraeglich, danach Eingang innerhalb
+ *  von 14 Tagen (Frist noch zu bauen, Plan 22.12.). Garmin Connect und Polar liefern nur ab der Verknuepfung -> vorher
+ *  verknuepfen oder Dateien importieren. Verschwindet am 1.7.2027 von selbst. */
+const EINLADUNG_BIS = Date.UTC(2027, 6, 1);
+function SaisonEinladung() {
+  const t = useT();
+  return (
+    <Card className="border-brand-500/50 p-4">
+      <h2 className="text-base font-bold text-slate-100">{t("perf.einladung.titel")}</h2>
+      <p className="mt-2 text-sm text-slate-200">{t("perf.einladung.text")}</p>
+      <p className="mt-3 rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-sm text-slate-200">{t("perf.einladung.konto")}</p>
+      <p className="mt-3 text-sm text-slate-300">{t("perf.einladung.datei")}</p>
+      <div className="mt-3 flex flex-wrap gap-2">
+        <Link to="/konten" className="rounded-xl bg-brand-500 px-4 py-2 text-sm font-semibold text-slate-950 hover:bg-brand-400">{t("linked.title")}</Link>
+        <Link to="/import" className="rounded-xl border border-slate-600 px-4 py-2 text-sm font-semibold text-slate-200 hover:bg-slate-800">{t("import.title")}</Link>
+      </div>
+    </Card>
+  );
+}
+
 /** Unterreiter „Punkte" (Jan 07.12.2026): die Saison-Regeln als normale Seite — vorher das (i)-Fenster an der Saison-Kachel. */
 function SaisonRegeln({ s }: { s: Saison }) {
   const t = useT();
@@ -238,6 +258,8 @@ function SaisonRegeln({ s }: { s: Saison }) {
     : s.rang ? t("perf.saison.rang", { rang: String(s.rang), fahrer: String(s.fahrer), tage: String(s.tage) })
     : t("perf.saison.nochKeine");
   return (
+    <>
+    {Date.now() < EINLADUNG_BIS && <SaisonEinladung />}
     <Card className="p-4">
       <div className="mb-2 flex items-center gap-2 font-semibold text-slate-100"><SeasonCupIcon className="h-5 w-5 shrink-0 text-brand-700 dark:text-brand-400" />{t("perf.saisonTitel")}</div>
       <p className="text-sm text-slate-300">{t("perf.saison.infoIntro")}</p>
@@ -261,6 +283,7 @@ function SaisonRegeln({ s }: { s: Saison }) {
       <p className="mt-2 text-xs text-slate-400">{t("perf.saison.regeln", { n: String(s.regel.min_feld), max: String(s.regel.max_tag), jahr: String(s.jahr) })}</p>
       {s.schnitt !== undefined && <p className="mt-2 text-xs text-slate-400">{t("perf.rangliste.schnittInfo", { n: String(s.regel.min_tage ?? 10) })}</p>}
     </Card>
+    </>
   );
 }
 

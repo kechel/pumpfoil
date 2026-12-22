@@ -2,6 +2,7 @@
 // Seit 01.12.2026 nur: nicht teilnehmen / Stufe 1 / Stufe 2 (netzweit) + Netz-Privatsphaere. Keine Wahl je Partner mehr
 // (Stufe 3/4 sind Auftragsverarbeitung zwischen Betreibern, keine Fahrer-Wahl; Stufe 5 legt der Betreiber fest).
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { Card, Spinner } from "../components/ui";
 import { fedGet, fedPost } from "./fed";
 import { useFedTexte } from "./transparenz";
@@ -55,8 +56,23 @@ type P = { instanz: string; basis_url: string; stufe: number; stufe_max: number 
 
 type Antwort = { instanz: string; gast: { heimat: string; heimat_url: string } | null; partner: P[] };
 
+/** Netz ruht (Jan 22.12.2026: „bekommt einen info-kasten … link auf den nerd 10 artikel, von mir aus deaktivieren wir das
+ *  ganze / opacity"): solange der Server das Performance-Board ohne Zustimmung oeffnet (FED_PERFORMANCE_TOR=0). */
+function RuhtHinweis({ dabei }: { dabei: boolean }) {
+  const ft = useFt();
+  return (
+    <Card className="border-amber-500/40 p-4">
+      <h2 className="text-base font-bold text-slate-100">{ft("ruht.titel")}</h2>
+      <p className="mt-1 text-sm text-slate-300">{ft("ruht.text")}</p>
+      {dabei && <p className="mt-2 text-sm text-slate-300">{ft("ruht.dabei")}</p>}
+      <Link to="/nerd-analysen-10" className="mt-2 inline-block text-sm font-semibold text-brand-600 underline dark:text-brand-300">{ft("ruht.link")}</Link>
+    </Card>
+  );
+}
+
 export default function FedEinstellungen() {
   const ft = useFt();
+  const [netz] = useNetzStand();
   const [d, setD] = useState<Antwort | null>(null);
   const [fehler, setFehler] = useState<string | null>(null);
   // Reiter (Jan 01.12.2026: „die settings / federation seite wird auch schon zu lang, mach da auch mal tabs fuer die einzelnen
@@ -75,10 +91,15 @@ export default function FedEinstellungen() {
     { id: "stufen", label: ft("einstellungen.reiter.stufen") },
   ];
   const tab = ftab;     // alte Links auf ?ftab=server landen im ersten Reiter (useReiter kennt „server" nicht mehr)
+  const ruht = netz?.performance_tor === false;
+  // Wer schon Ja gesagt hat, muss weiter aendern und beenden koennen — nur fuer die anderen ist der Inhalt gesperrt.
+  const dabei = netz?.fed_global === true;
   return (
     <div className="space-y-4">
+    {ruht && <RuhtHinweis dabei={dabei} />}
     <Reiterleiste reiter={reiter} aktiv={tab} onWahl={setFtab} stufe={2} />
     {/* Jan 01.12.2026: „diese anzeige … fuer jeden user in settings / federation als erstes anzeigen" — erster Reiter */}
+    <div className={ruht ? "space-y-4 opacity-60" : "space-y-4"} inert={ruht && !dabei}>
     {tab === "netz" && <FedMesh schlicht />}
     {tab === "plattformen" && <FedSchaufenster />}
     {tab === "zustimmung" && <Card className="p-4">
@@ -101,6 +122,7 @@ export default function FedEinstellungen() {
         nicht teilnehmen / Stufe 1 / Stufe 2 (netzweit) und die Netz-Privatsphaere. */}
     {/* Dieselbe Erklaerung wie Admin › Federation › Partner (eine Komponente, Jan 11.11.2026) */}
     {tab === "stufen" && <FedStufen />}
+    </div>
     </div>
   );
 }

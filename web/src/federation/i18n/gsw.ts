@@ -2,6 +2,10 @@
 import type { FedKey } from "./de";
 
 const gsw: Partial<Record<FedKey, string>> = {
+  "ruht.titel": "S Netz isch grad i de Pause",
+  "ruht.text": "Es isch kei Plattform vo eme andere Betriiber verbunde. Die Iistellige händ drum kein Iifluss uf Beschtelischte und Performance-Board: Uf pumpfoil.org isch jede automatisch debi, mit oder ohni Zuestimmig. De Grund sind d Lizänzbedingige vo de Uhre-Aabieter.",
+  "ruht.dabei": "Du häsch früener zuegstimmt. Under „Zustimmung“ chasch das wiiterhin ändere oder beände.",
+  "ruht.link": "Meh dezue: Ein Board, jede Uhr",
   "event.networkWideEventOfAnother": "Federationswiits Event vo eme andere Server. Mitmache gaht nur über en Server, wo mit em Gastgäber i de Stuefe 2 verbunde isch — dä Server da zeigt s Event und d Beschtelischte nur aa.",
   "event.yourDataDoesNotReach": "Dini Date erreiched dä Gastgäber no nöd.",
   "event.theTermsJustChangedPlease": "D Bedingige händ sich grad gänderet — bitte nomal läse.",

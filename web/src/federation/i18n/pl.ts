@@ -2,6 +2,10 @@
 import type { FedKey } from "./de";
 
 const pl: Partial<Record<FedKey, string>> = {
+  "ruht.titel": "Sieć jest wstrzymana",
+  "ruht.text": "Nie jest podłączona żadna platforma innego operatora. Dlatego te ustawienia nie mają wpływu na rankingi ani na Performance board: na pumpfoil.org wszyscy biorą udział automatycznie, ze zgodą lub bez niej. Powodem są warunki licencyjne dostawców zegarków.",
+  "ruht.dabei": "Twoja zgoda została udzielona wcześniej. Nadal możesz ją zmienić lub wycofać na karcie zgody.",
+  "ruht.link": "Więcej: One board, every watch (po angielsku)",
   "consent.netzweit.titel": "Światowe rankingi?",
   "consent.netzweit.text": "Pumpfoil to sieć wielu serwerów. Ty decydujesz, czy na wszystkich serwerach będziesz w rankingach, w Performance Board i w eventach w całej Federation oraz czy możesz wchodzić w interakcje z zawodnikami z innych serwerów. Bez zaznaczenia wszystko od ciebie zostaje na tym serwerze.",
   "consent.netzweit.haken": "Tak, biorę udział w światowych rankingach",

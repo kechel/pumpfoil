@@ -1,12 +1,13 @@
 import { Link } from "react-router-dom";
 import { FoilIcon } from "../components/Icons";
+import { NerdNav } from "../components/NerdNav";
 import { useI18n } from "../i18n";
 import { NERD10, type N10 } from "./nerd10.i18n";
 import { useSprachSeite, ohneMarkup } from "../lib/seo";
 
-// Nerd-Analysen — Teil 10: Ein Board, jede Uhr (ENTWURF 18.12.2026, Jan: „einen neuen nerd-artikel passend anfangen, aber
-// nur fuer admins verlinken"). Route ohne Sprach-Variante, nicht in Sitemap/llms.txt/Startseite/NerdNav; im Menue nur fuer
-// Admins (App.tsx). Inhalt: nerd10.i18n.ts. Beim Veroeffentlichen: Sprachen, NerdNav (current 10), Sitemap, Menue fuer alle.
+// Nerd-Analysen — Teil 10: Ein Board, jede Uhr. Entwurf 18.12.2026, veroeffentlicht 22.12.2026 mit dem Performance-Board
+// fuer alle (Einstellungen › Federation verlinkt hierher). Vorerst nur Deutsch + Englisch, andere Sprachen fallen auf Englisch
+// zurueck — deshalb noch keine Sprach-Adressen und nicht in SPRACH_SEITEN/Sitemap. Inhalt: nerd10.i18n.ts.
 
 function H({ children }: { children: React.ReactNode }) {
   return <h2 className="mb-3 mt-10 border-b border-slate-800 pb-1 text-lg font-bold text-slate-100">{children}</h2>;
@@ -137,7 +138,6 @@ export default function NerdAnalysen10() {
   return (
     <div className="w-full">
       <Link to="/nerd-analysen-9" className="text-sm text-brand-400 hover:underline">{c.back}</Link>
-      <p className="mt-3 rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-xs font-semibold text-amber-700 dark:text-amber-300">{c.entwurf}</p>
       <h1 className="mb-1 mt-4 flex items-center gap-2 text-2xl font-bold">
         <FoilIcon className="h-7 w-7 text-brand-400" /> {c.h1}
       </h1>
@@ -147,6 +147,10 @@ export default function NerdAnalysen10() {
       <H>{c.board.h}</H>
       <Pr>{c.board.p}</Pr>
       <div className="mt-3 rounded-xl border border-slate-800 border-l-4 border-l-brand-500 bg-slate-900/60 p-4"><Liste items={c.board.li} /></div>
+
+      <H>{c.frist.h}</H>
+      <Pr>{c.frist.p}</Pr>
+      <div className="mt-3 rounded-xl border border-slate-800 border-l-4 border-l-brand-500 bg-slate-900/60 p-4"><Liste items={c.frist.li} /></div>
 
       <H>{c.tour.h}</H>
       <Pr>{c.tour.p}</Pr>
@@ -189,7 +193,7 @@ export default function NerdAnalysen10() {
 
       <p className="mt-6 rounded-lg border border-slate-800 px-3 py-2 text-xs text-slate-400"><RT>{c.hinweis}</RT></p>
 
-      <div className="mb-10" />
+      <NerdNav current={10} />
     </div>
   );
 }

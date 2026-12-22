@@ -51,6 +51,7 @@ export default function Impressum() {
             {li("imp.community6")}
             {li("imp.community7")}
             {li("imp.community8")}
+            {li("imp.community9")}
           </ul>
           <p className="mt-2 text-xs text-slate-400" dangerouslySetInnerHTML={{ __html: t("imp.communityNote") }} />
         </section>

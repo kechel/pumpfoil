@@ -2,6 +2,10 @@
 import type { FedKey } from "./de";
 
 const hu: Partial<Record<FedKey, string>> = {
+  "ruht.titel": "A hálózat szünetel",
+  "ruht.text": "Más üzemeltető platformja nincs csatlakoztatva. Ezért ezek a beállítások nem befolyásolják sem a ranglistákat, sem a Performance boardot: a pumpfoil.org-on mindenki automatikusan részt vesz, hozzájárulással vagy anélkül. Az ok az óraszolgáltatók licencfeltételei.",
+  "ruht.dabei": "Korábban már hozzájárultál. A hozzájárulás fülön továbbra is módosíthatod vagy visszavonhatod.",
+  "ruht.link": "Bővebben: One board, every watch (angolul)",
   "consent.netzweit.titel": "Világméretű ranglisták?",
   "consent.netzweit.text": "A Pumpfoil több szerverből álló hálózat. Te döntöd el, hogy az összes szerveren átívelően szerepelsz-e a ranglistákon, a Performance Boardon és a Federation-szintű eseményeken, és kapcsolatba léphetsz-e más szerverek versenyzőivel. Pipa nélkül minden adatod ezen a szerveren marad.",
   "consent.netzweit.haken": "Igen, részt veszek a világméretű ranglistákon",

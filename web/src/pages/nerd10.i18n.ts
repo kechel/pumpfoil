@@ -1,11 +1,7 @@
-// Inhalte fuer die Nerd-Analysen Teil 10 (ENTWURF, 18.12.2026). Jan: „du kannst schonmal einen neuen nerd-artikel passend
-// anfangen, aber nur fuer admins verlinken" — passend zur Kampagne „Performance Board" (die Federation scheitert bisher an
-// rechtlichen Huerden, trotzdem kann jeder mitmachen). Nur Englisch + Deutsch; die anderen Sprachen fallen auf Englisch
-// zurueck, bis der Text steht. Rich-Markup wie Teil 9: **fett**, `code`, *kursiv*, [label](/pfad).
+// Inhalte fuer die Nerd-Analysen Teil 10 (Performance-Board; veroeffentlicht 22.12.2026). Nur Englisch + Deutsch, die anderen
+// Sprachen fallen auf Englisch zurueck. Rich-Markup wie Teil 9: **fett**, `code`, *kursiv*, [label](/pfad).
 //
-// Zahlen belegt aus server/app/api/community.py (SAISON_PUNKTE, SAISON_KATS, PERF_MIN_FELD, Top 10 + Freunde) und
-// server/app/api/appmeta.py (Release-Stand 18.12.). Keine Partnernamen. Der Consent im Performance-Tab bleibt vorerst
-// (Jan 18.12.) — der Text legt sich dazu NICHT fest.
+// Zahlen belegt aus server/app/api/community.py (SAISON_PUNKTE, SAISON_KATS, PERF_MIN_FELD, Top 10 + Freunde). Keine Partnernamen.
 import type { Lang } from "../i18n";
 
 export interface N10 {
@@ -13,7 +9,7 @@ export interface N10 {
   back: string;
   h1: string;
   subtitle: string;
-  entwurf: string;
+  frist: { h: string; p: string; li: string[] };
   intro: string;
   warum: { h: string; p: string; li: string[]; p2: string };
   board: { h: string; p: string; li: string[] };
@@ -36,7 +32,6 @@ const en: N10 = {
   back: "← Part 9: Legal stuff",
   h1: "Part 10: One board, every watch",
   subtitle: "Everyone against everyone, every day, with any watch — and why the network behind it waits",
-  entwurf: "DRAFT — only linked for admins, not published yet.",
   intro:
     "On pumpfoil.org every rider races everyone else in the same sport, every single day — no matter which watch or app recorded the ride. This part shows the Performance board in detail. And it says honestly why the bigger plan behind it, the decentralized network from Parts 7 and 8, is waiting for now.",
   warum: {
@@ -59,12 +54,21 @@ const en: N10 = {
       "The running day is provisional and is recomputed about every ten minutes. Besides your place you see how many riders you beat.",
     ],
   },
+  frist: {
+    h: "Join any time until July 1, 2027",
+    p: "Everyone on pumpfoil.org is in automatically. And nobody has to be there on day one: rides from January 1, 2027 count even if you add them later, as long as they reach us **before July 1, 2027**.",
+    li: [
+      "**From July 1** a ride only counts if it reaches us within 14 days. Later uploads still work — they just do not count on the Performance board.",
+      "**Garmin Connect and Polar** only send us new rides from the moment you link your account, never older ones. So [link it](/konten) before your first session of 2027.",
+      "**Linked too late?** Export the missing rides from Garmin or Polar as files and [import them here](/import) before July 1, 2027.",
+    ],
+  },
   tour: {
     h: "A tour of the board",
     p: "The board sits on your home page under **Performance**, in three tabs. Each one compares you with all riders of the same sport on the same day. The pictures here are rebuilt with made-up riders and display names.",
     tage: {
       h: "Daily results",
-      p: "Six numbers sum up your ranked days: how many there were, how many riders you beat on average, how often you won, how often you were on the podium or in the top 10 — and your season points. Above them you choose the period, for example your last 25 ranked days. A day only counts in a category once at least 5 riders took part.",
+      p: "Six numbers sum up your ranked days: how many there were, how many riders you beat on average, how often you won, how often you were on the podium or in the top 10 — and your season points. Above them you choose the season. A day only counts in a category once at least 5 riders took part.",
       kacheln: ["Ranked days", "Better than", "Wins", "Podium (top 3)", "Top 10", "Season 2027"],
       reiter: ["Daily results", "Season ranking", "Points"],
     },
@@ -111,7 +115,7 @@ const en: N10 = {
     h: "And the network?",
     p: "The federation code stays open source, documented in Parts 7 and 8. It is not deleted, it is waiting. The dream is unchanged: all platforms, one leaderboard — as soon as that is possible without asking anyone to give up a right.",
   },
-  hinweis: "Numbers as of December 18, 2026, checked against the code of the board. If a rule changes, this page changes with it.",
+  hinweis: "Numbers as of December 22, 2026, checked against the code of the board. If a rule changes, this page changes with it.",
 };
 
 const de: N10 = {
@@ -119,7 +123,6 @@ const de: N10 = {
   back: "← Teil 9: Legal stuff",
   h1: "Teil 10: Ein Board, jede Uhr",
   subtitle: "Jeder gegen alle, jeden Tag, mit jeder Uhr — und warum das Netz dahinter wartet",
-  entwurf: "ENTWURF — nur für Admins verlinkt, noch nicht veröffentlicht.",
   intro:
     "Auf pumpfoil.org fährt jeder gegen alle anderen derselben Sportart, jeden Tag — egal, welche Uhr oder App die Fahrt aufgenommen hat. Dieser Teil zeigt das Performance-Board im Detail. Und er sagt ehrlich, warum der größere Plan dahinter, das dezentrale Netz aus Teil 7 und 8, vorerst wartet.",
   warum: {
@@ -142,12 +145,21 @@ const de: N10 = {
       "Der laufende Tag ist vorläufig und wird etwa alle zehn Minuten neu gerechnet. Neben deinem Platz siehst du, wie viele Fahrer du hinter dir lässt.",
     ],
   },
+  frist: {
+    h: "Einsteigen bis zum 1. Juli 2027",
+    p: "Auf pumpfoil.org ist jeder automatisch dabei. Und niemand muss am ersten Tag da sein: Fahrten ab dem 1. Januar 2027 zählen auch nachträglich, wenn sie **vor dem 1. Juli 2027** bei uns ankommen.",
+    li: [
+      "**Ab dem 1. Juli** zählt eine Fahrt nur noch, wenn sie innerhalb von 14 Tagen ankommt. Später hochladen geht weiterhin — es zählt nur nicht mehr im Performance-Board.",
+      "**Garmin Connect und Polar** schicken uns nur neue Fahrten ab dem Moment der Verknüpfung, nie ältere. [Verknüpfe dein Konto](/konten) also vor deiner ersten Fahrt im neuen Jahr.",
+      "**Zu spät verknüpft?** Exportiere die fehlenden Fahrten bei Garmin oder Polar als Datei und [importiere sie hier](/import) vor dem 1. Juli 2027.",
+    ],
+  },
   tour: {
     h: "Ein Rundgang durch das Board",
     p: "Das Board steht auf deiner Startseite unter **Performance**, in drei Reitern. Jeder vergleicht dich mit allen Fahrern derselben Sportart am selben Tag. Die Bilder hier sind mit erfundenen Fahrern und Anzeigenamen nachgebaut.",
     tage: {
       h: "Tagesergebnisse",
-      p: "Sechs Zahlen fassen deine gewerteten Tage zusammen: wie viele es waren, wie viele Fahrer du im Schnitt hinter dir lässt, wie oft du gewonnen hast, wie oft du auf dem Podium oder in den Top 10 warst — und deine Saisonpunkte. Darüber wählst du den Zeitraum, zum Beispiel deine letzten 25 gewerteten Tage. Ein Tag zählt in einer Kategorie erst ab 5 Fahrern.",
+      p: "Sechs Zahlen fassen deine gewerteten Tage zusammen: wie viele es waren, wie viele Fahrer du im Schnitt hinter dir lässt, wie oft du gewonnen hast, wie oft du auf dem Podium oder in den Top 10 warst — und deine Saisonpunkte. Darüber wählst du die Saison. Ein Tag zählt in einer Kategorie erst ab 5 Fahrern.",
       kacheln: ["Gewertete Tage", "Besser als", "Siege", "Podium (Top 3)", "Top 10", "Saison 2027"],
       reiter: ["Tagesergebnisse", "Saison-Rangliste", "Punkte"],
     },
@@ -194,7 +206,7 @@ const de: N10 = {
     h: "Und das Netz?",
     p: "Der Federation-Code bleibt Open Source, beschrieben in Teil 7 und 8. Er ist nicht gelöscht, er wartet. Der Traum bleibt derselbe: alle Plattformen, eine Bestenliste — sobald das geht, ohne dass jemand auf ein Recht verzichten muss.",
   },
-  hinweis: "Zahlen Stand 18. Dezember 2026, gegen den Code des Boards geprüft. Ändert sich eine Regel, ändert sich diese Seite mit.",
+  hinweis: "Zahlen Stand 22. Dezember 2026, gegen den Code des Boards geprüft. Ändert sich eine Regel, ändert sich diese Seite mit.",
 };
 
 export const NERD10: Partial<Record<Lang, N10>> = { en, de };
