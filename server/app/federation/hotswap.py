@@ -824,9 +824,11 @@ def _dateien_voll(p: FedPartner, E: Path, st: dict, erg: dict, takt: _Takt) -> N
     if not st.get("voll_start"):
         if time.time() - st.get("voll_at", 0) < VOLL_ALLE_S:
             return
-        weg_datei.unlink(missing_ok=True)
+        for x in (weg_datei, weg_datei.with_name("voll-weg-rest.txt")):
+            x.unlink(missing_ok=True)
+        st.pop("weg_ab", None)
         st["voll_nach"], st["voll_gesehen"], st["voll_start"] = "", 0, time.time() - 60
-    while not takt.zu_ende():
+    while not st.get("voll_weg") and not takt.zu_ende():
         nach = st.get("voll_nach") or ""
         r = _anfrage_json(p, "GET", f"/fed/v1/hotswap/dateien?seit=-1&nach={quote(nach)}&n={SEITE_VOLL}", timeout=120)
         da, bis = set(), nach
@@ -849,35 +851,88 @@ def _dateien_voll(p: FedPartner, E: Path, st: dict, erg: dict, takt: _Takt) -> N
         st["voll_gesehen"] = int(st.get("voll_gesehen") or 0) + len(da)
         st["voll_nach"] = bis
         if letzte:
-            _loeschungen(E, st, erg, weg_datei)
-            st["voll_at"] = time.time()
-            for k in ("voll_start", "voll_nach"):
-                st.pop(k, None)
-            return
+            st["voll_weg"] = True                    # Liste fertig, jetzt loeschen (kann mehrere Takte dauern)
+            break
         if not da:
             return
+    if st.get("voll_weg") and _loeschungen(E, st, erg, weg_datei, takt.ende):
+        st["voll_at"] = time.time()
+        for k in ("voll_start", "voll_nach", "voll_weg"):
+            st.pop(k, None)
 
 
-def _loeschungen(E: Path, st: dict, erg: dict, weg_datei: Path) -> None:
+def _im_eigenen_paket(E: Path, rel: str) -> bool:
+    """Steckt dieser Block mit demselben Inhalt (Groesse + CRC32) in UNSEREM roh.zip? (docs/ROHDATEN-PAKETE.md) Dann darf die
+    einzelne Datei weg, ohne dass etwas verloren geht."""
+    import zlib
+
+    from .. import rohpfad
+    t = rel.split("/")
+    if len(t) != 4 or t[0] != "data" or t[2] not in rohpfad.ARTEN:
+        return False
+    try:
+        p = rohpfad.paket(str(E / "data" / t[1]))
+        z = p.info(t[2], t[3]) if p else None
+        if z is None:
+            return False
+        roh = (E / rel).read_bytes()
+        return len(roh) == z.file_size and zlib.crc32(roh) == z.CRC
+    except Exception:  # noqa: BLE001 — kaputtes/halbes Paket: Datei behalten
+        return False
+
+
+def _loeschungen(E: Path, st: dict, erg: dict, weg_datei: Path, ende: float) -> bool:
     """Beim Original Geloeschtes entfernen (Kontoloeschung!). Schutz: fehlt dort ploetzlich ein grosser Teil (Platte nicht
-    eingehaengt, falscher Pfad), wird NICHTS geloescht und der Admin gewarnt — sonst waere auch die Kopie weg."""
-    weg = [z for z in weg_datei.read_text(errors="surrogateescape").split("\n") if z] if weg_datei.exists() else []
+    eingehaengt, falscher Pfad), wird NICHTS geloescht und der Admin gewarnt — sonst waere auch die Kopie weg. Bloecke, die in
+    unserem roh.zip stecken, zaehlen dafuer nicht. Ueber mehrere Takte verteilt; -> True, wenn fertig."""
+    rest_datei = weg_datei.with_name("voll-weg-rest.txt")
+    n = 0
+    with open(weg_datei, errors="surrogateescape", newline="\n") if weg_datei.exists() else _leer() as fh:
+        fh.seek(int(st.get("weg_ab") or 0))
+        with open(rest_datei, "a", errors="surrogateescape", newline="\n") as rest:
+            while True:
+                z = fh.readline()
+                if not z:
+                    break
+                rel = z.rstrip("\n")
+                f = _lokal(E, rel)
+                if f is not None and _im_eigenen_paket(E, rel):
+                    f.unlink(missing_ok=True)
+                    n += 1
+                    try:
+                        f.parent.rmdir()          # leerer Block-Ordner
+                    except OSError:
+                        pass
+                elif rel:
+                    rest.write(z)
+                if time.time() > ende:
+                    st["weg_ab"] = fh.tell()
+                    erg["dateien_weg"] = n
+                    return False
+    weg = [z for z in rest_datei.read_text(errors="surrogateescape").split("\n") if z]
     if len(weg) > max(2000, int(st.get("voll_gesehen") or 0) // 20):
         st["loesch_halt"] = len(weg)
         log.warning("Hot Swap (Ersatz): %s Dateien fehlen beim Original — zu viele, nichts geloescht, bitte pruefen", len(weg))
-        return
-    st.pop("loesch_halt", None)
-    n = 0
-    for rel in weg:
-        f = _lokal(E, rel)
-        try:
-            if f is not None and f.stat().st_mtime <= st["voll_start"]:      # sonst inzwischen neu angekommen
-                f.unlink()
-                n += 1
-        except OSError:
-            continue
-    weg_datei.unlink(missing_ok=True)
+    else:
+        st.pop("loesch_halt", None)
+        for rel in weg:
+            f = _lokal(E, rel)
+            try:
+                if f is not None and f.stat().st_mtime <= st["voll_start"]:      # sonst inzwischen neu angekommen
+                    f.unlink()
+                    n += 1
+            except OSError:
+                continue
+    for x in (weg_datei, rest_datei):
+        x.unlink(missing_ok=True)
+    st.pop("weg_ab", None)
     erg["dateien_weg"] = n
+    return True
+
+
+def _leer():
+    import io
+    return io.StringIO("")
 
 
 def _platte(E: Path) -> dict:

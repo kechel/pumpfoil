@@ -282,6 +282,7 @@ Puls ist das die erste Vermutung, kein Defekt der Uhr oder der App. Folgen:
 | `accel/<index>.bin` | int16 **little endian**, 3 Achsen **verschränkt** (x,y,z,x,y,z…). Samples = Dateigröße / 6. Einheit: Rohwert / `accel_scale` = g |
 | `accel/<index>.t0` | Sidecar mit `t0_ms`, **nur wenn der Client es geschickt hat** |
 | `gps/<index>.json` | JSON-Liste von Samples (s. u.) |
+| `roh.zip` | dieselben Blöcke gepackt, sobald die Aufnahme 7 Tage fertig ist; Lesen nur über `storage.session_dir` — `docs/ROHDATEN-PAKETE.md` |
 | `uhr_takt.json` | nur Suunto-Importe mit Takt: `[[t_ms, takt_pro_min], …]`, Session-ms; reine Anzeige (docs/SUUNTO.md, 16.11.2026) |
 
 **GPS-Sample = `[t_ms, lat, lon, speed_mps, hr_bpm, h_acc_m]`** — 6 Felder, bei Session A in allen (Fall 2026-08-10-f)

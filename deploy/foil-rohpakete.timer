@@ -1,0 +1,9 @@
+[Unit]
+Description=pumpfoil.org: Rohdaten taeglich packen (vor dem Backup um 03:30)
+
+[Timer]
+OnCalendar=*-*-* 02:10:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

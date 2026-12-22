@@ -3856,11 +3856,11 @@ def export_original(
         for teil in _ORIGINAL_TEILE:
             p = d / teil
             if p.is_file():
-                z.write(p, teil); n += 1
+                z.writestr(teil, p.read_bytes()); n += 1      # read_bytes: Bloecke koennen gepackt sein (rohpfad.py)
             elif p.is_dir():
                 for f in sorted(p.iterdir()):
                     if f.is_file():
-                        z.write(f, f"{teil}/{f.name}"); n += 1
+                        z.writestr(f"{teil}/{f.name}", f.read_bytes()); n += 1
         z.writestr("README.txt", (
             f"pumpfoil.org - original data of session {s.id}, unchanged.\n\n"
             "For recordings made with the Pumpfoil apps, these are the data blocks exactly as the "

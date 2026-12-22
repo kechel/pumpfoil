@@ -5,6 +5,7 @@ Layout:
     meta.json                 Session-Parameter (hz, scale, started_at)
     gps/<index>.json          eingegangene GPS-Chunks (roh, wie empfangen)
     accel/<index>.bin         eingegangene Accel-Chunks (roher int16-Bytestream)
+    roh.zip                   dieselben Chunks gepackt, sobald die Aufnahme fertig ist (docs/ROHDATEN-PAKETE.md)
 
 Beim Lesen für die Analyse werden die Chunks der Reihenfolge nach zu zwei numpy-Arrays
 zusammengesetzt. Rohdaten werden NIE verändert — jedes künftige Modell kann hier neu rechnen.
@@ -20,6 +21,7 @@ from pathlib import Path
 import numpy as np
 
 from .config import get_settings
+from .rohpfad import RohPfad
 
 settings = get_settings()
 
@@ -45,7 +47,7 @@ def uuid_erlaubt(session_uuid: str | None) -> bool:
 def session_dir(session_uuid: str) -> Path:
     if not uuid_erlaubt(session_uuid):
         raise ValueError("invalid session_uuid")
-    return settings.data_dir / session_uuid
+    return RohPfad.fuer(settings.data_dir / session_uuid)      # sieht auch ins Paket roh.zip (rohpfad.py)
 
 
 def ensure_session_dir(session_uuid: str) -> Path:

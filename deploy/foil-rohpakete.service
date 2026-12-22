@@ -1,0 +1,12 @@
+[Unit]
+Description=pumpfoil.org: Rohdaten fertiger Aufnahmen in je eine Datei packen (docs/ROHDATEN-PAKETE.md)
+After=postgresql.service
+
+[Service]
+Type=oneshot
+User=jan
+Nice=15
+IOSchedulingClass=idle
+TimeoutStartSec=2h
+WorkingDirectory=/home/jan/garmin-connect-iq/server
+ExecStart=/home/jan/garmin-connect-iq/server/.venv/bin/python /home/jan/garmin-connect-iq/scripts/rohdaten-packen.py --echt --minuten 60
