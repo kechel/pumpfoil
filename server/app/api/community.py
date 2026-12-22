@@ -618,6 +618,10 @@ def my_activity(user: models.User = Depends(require_social), db: Session = Depen
             antwort = antwort_auf in meine
             if s is None or s.deleted or (s.user_id != user.id and not antwort):
                 continue
+            # Fremde Session (Antwort auf meinen Kommentar): dieselben Riegel wie beim Oeffnen (Security-Review 22.12.2026)
+            if s.user_id != user.id and (s.user_id in gesperrt or kommentare.aus(s.user)
+                                         or kommentare.session_fuer(db, sc, user) is None):
+                continue
             ereignisse.append({"typ": "comment", "at": at, "session_id": sid, "message_id": mid,
                                "text": (text or "")[:140], "user": {"id": uid, "name": name, "avatar_url": av},
                                **({"antwort": True} if antwort else {})})
@@ -626,8 +630,16 @@ def my_activity(user: models.User = Depends(require_social), db: Session = Depen
     ereignisse = ereignisse[:AKTIVITAET_ANZAHL]
     for e in ereignisse:
         s = sessions.get(e["session_id"]) or db.get(S, e["session_id"])
-        e["started_at"] = s.started_at.isoformat() if s and s.started_at else None
-        e["spot"] = (s.place_name or None) if s else None
+        # „Ort verbergen" und „Uhrzeit verbergen" gelten auch hier (fremde Sessions kommen ueber Antworten herein)
+        from .. import ortverbergen, zeitverbergen
+        from .sessions import _ort_verborgen, _sieht_echten_ort
+        if s is not None:
+            verborgen = _ort_verborgen(s, _sieht_echten_ort(db, s, user.id))
+            name, tz = ortverbergen.ort_fuer_ausgabe(verborgen, s.place_name, s.place_lat, s.place_lon)
+            zd = zeitverbergen.verschiebung(s.started_at, tz) if zeitverbergen.gilt(s.user, user.id) else timedelta(0)
+            start = zeitverbergen.schieben(s.started_at, zd)
+        e["started_at"] = start.isoformat() if s and s.started_at else None
+        e["spot"] = (name or None) if s else None
         e["at"] = e["at"].isoformat()
     return ereignisse
 

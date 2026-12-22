@@ -326,6 +326,11 @@ def merge_sessions(db: DbSession, sessions: list[models.Session]) -> models.Sess
         # Profil-Standard.
         **uebernehmen(sessions),
         mod_ok=any(x.mod_ok for x in sessions),
+        # Strengste Einstellung der Teile gilt (Security-Review 22.12.2026): vorher stand die neue Session auf „wie im Profil" und
+        # zeigte einen einzeln verborgenen Ort allen; eine gemeldete Session wurde durch Zusammenfuehren wieder sichtbar.
+        ort_sichtbarkeit=("hide" if any(x.ort_sichtbarkeit == "hide" for x in sessions)
+                          else "show" if all(x.ort_sichtbarkeit == "show" for x in sessions) else None),
+        flagged=any(x.flagged for x in sessions),
         # youtube_url (Legacy-Spiegel) setzt sync_video_mirror nach dem Übernehmen der Video-Rows.
     )
     perf_frist.nach_zusammenfuehren(ns, sessions)
@@ -386,6 +391,12 @@ def unmerge_session(db: DbSession, merged: models.Session) -> list[models.Sessio
                .filter(models.Session.merged_into == merged.id).all())
     if not sources:
         raise ValueError("keine Zusammenfuehrung")
+    if any(s.user_id != merged.user_id for s in sources):      # nach „Session uebertragen": die Teile gehoeren noch dem Absender
+        raise ValueError("Teile gehoeren einem anderen Konto")
+    if merged.ort_sichtbarkeit == "hide" or merged.flagged:    # an der vereinten Session nachtraeglich gesetzt -> gilt weiter
+        for s in sources:
+            s.ort_sichtbarkeit = "hide" if merged.ort_sichtbarkeit == "hide" else s.ort_sichtbarkeit
+            s.flagged = bool(s.flagged or merged.flagged)
     for s in sources:
         s.deleted = False
         s.merged_into = None

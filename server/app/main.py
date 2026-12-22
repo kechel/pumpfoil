@@ -606,6 +606,8 @@ app.add_middleware(_fed_api.FedVolumen)   # Datenvolumen je /fed/v1-Schnittstell
 app.add_middleware(_fed_api.DmSofort)   # DMs an andere Instanzen sofort weitergeben
 app.add_middleware(_fed_api.HeimatFilter)   # Instanz der Fahrer nur fuer Admins
 app.add_middleware(_fed_api.Kopflos)   # FED_HEADLESS=1: nur Federation + REST-API (19.11.2026)
+if _nurlesen.AKTIV:
+    app.add_middleware(_nurlesen.OhneVorsatz)     # zuletzt = aeusserste Schicht
 from .federation import lesende_kopie as _lesende_kopie  # noqa: E402  /ersatz-lesen am Hot-Swap-Ersatz (NUR privat)
 app.include_router(_lesende_kopie.router)
 from .federation import auftritt as _auftritt  # noqa: E402  Instanz-Auftritt

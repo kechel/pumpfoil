@@ -42,7 +42,7 @@ SPOOL = Path("/var/lib/postgresql/hotswap")
 HELFER = os.environ.get("FED_HOTSWAP_HELFER") or str(Path(__file__).resolve().parents[3] / "deploy/federation/hotswap-helfer.sh")
 STUECK = 8 * 1024 * 1024                     # Grundkopie in Stuecken (fortsetzbar)
 SEITE = 5000                                 # Dateiliste je Abruf
-VOLL_ALLE_S = 24 * 3600                      # voller Durchgang (jede Datei vergleichen, Geloeschtes entfernen)
+VOLL_ALLE_S = 2 * 3600                       # (seit den Rohdaten-Paketen nur noch Minuten; Loeschungen sollen bald ankommen) voller Durchgang (jede Datei vergleichen, Geloeschtes entfernen)
 SEITE_VOLL = 20000                           # Dateiliste je Abruf im vollen Durchgang
 ORDNER_RUECK_S = 3600                        # schnelle Liste: Ordner so weit zurueck mit ansehen (lange Schreibvorgaenge)
 IDENTITAET_ALLE_S = 6 * 3600
@@ -925,6 +925,16 @@ def _loeschungen(E: Path, st: dict, erg: dict, weg_datei: Path, ende: float) -> 
                 continue
     for x in (weg_datei, rest_datei):
         x.unlink(missing_ok=True)
+    # Reste abgebrochener Abrufe: stehen in keiner Liste, blieben sonst auch nach einer Kontoloeschung liegen
+    for w in ("data", "media"):
+        for wurzel, _o, namen in os.walk(E / w):
+            for d in namen:
+                f = Path(wurzel) / d
+                try:
+                    if d.endswith(".tmp") and time.time() - f.lstat().st_mtime > 86400:
+                        f.unlink()
+                except OSError:
+                    continue
     st.pop("weg_ab", None)
     erg["dateien_weg"] = n
     return True

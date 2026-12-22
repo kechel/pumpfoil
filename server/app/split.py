@@ -37,7 +37,7 @@ _KOPIEREN = (
     "ort_sichtbarkeit", "attitude_rot_deg", "hr_source", "messweg_json", "device_model", "app_version",
     "trim_auto", "place_name", "place_water", "place_lat", "place_lon", "foil_id", "stab_id", "mast_len_cm",
     "shim_deg", "board_id", "ausruestung_json", "rider_weight_kg", "caption", "is_pumpfoil", "pumpfoil_override", "sport_class",
-    "data_quality", "sport_source", "mod_ok",
+    "data_quality", "sport_source", "mod_ok", "flagged",
 )
 
 
@@ -267,11 +267,17 @@ def unsplit_session(db: DbSession, teil: models.Session) -> models.Session:
     if orig is None:
         raise ValueError("Original nicht mehr vorhanden")
     teile = db.query(models.Session).filter(models.Session.split_from == orig.id).all()
+    # Uebertragene Teile (transfers.py) gehoeren jemand anderem: Aufheben loeschte sonst dessen Session (Security-Review 22.12.2026)
+    if orig.user_id != teil.user_id or any(t.user_id != teil.user_id for t in teile):
+        raise ValueError("Ein Teil gehoert inzwischen einem anderen Konto")
     if any(t.deleted for t in teile):
         raise ValueError("Ein Teil wurde weiter geteilt oder geloescht — bitte erst dort aufheben")
     if any(db.query(models.Session).filter(models.Session.merged_into == t.id).count() for t in teile):
         raise ValueError("Ein Teil wurde zusammengefuehrt — bitte erst dort aufloesen")
     orig.deleted = False
+    if any(t.ort_sichtbarkeit == "hide" for t in teile):
+        orig.ort_sichtbarkeit = "hide"
+    orig.flagged = bool(orig.flagged or any(t.flagged for t in teile))
     weg: list = []                      # Rohdaten-Ordner der Teile, geloescht erst NACH dem Commit
     for t in teile:
         for p in db.query(models.SessionPhoto).filter_by(session_id=t.id).all():

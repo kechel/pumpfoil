@@ -22,11 +22,14 @@ ZWEI REGELN, die daraus folgen:
 """
 from __future__ import annotations
 
+import logging
 import shutil
 from pathlib import Path
 
 from sqlalchemy import delete, select, update
 from sqlalchemy.orm import Session
+
+log = logging.getLogger(__name__)
 
 from . import models, storage
 from .media import delete_media
@@ -102,6 +105,52 @@ def session_verweise_weg(db: Session, session_id: int) -> None:
     kommentare.raum_loeschen(db, kommentare.scope(session_id))
 
 
+def ordner_weg(d: Path) -> None:
+    """Session-Ordner loeschen und nachsehen, ob er wirklich weg ist: laeuft in dem Augenblick der Packlauf (rohpaket.py), legt der sein
+    roh.zip hinein und rmtree scheitert still (Security-Review 22.12.2026)."""
+    import time
+    for _ in range(5):
+        shutil.rmtree(d, ignore_errors=True)
+        if not d.exists():
+            return
+        time.sleep(1)
+    log.error("Kontoloeschung: Ordner liess sich nicht loeschen: %s", d)
+
+
+# Zwischenstaende je Session (`<ordner>/<session_id>.json`), nachrechenbar — gehoeren trotzdem mit geloescht
+SESSION_CACHES = ("wind", "manoever", "paddel", "welle_pumpen", "welle_ozean")
+
+
+def beiwerk_weg(uid: int, session_ids: list[int]) -> int:
+    """Dateien ausserhalb der Session-Ordner, die zu diesem Konto gehoeren (Security-Review 22.12.2026): nicht lesbare Importe
+    (storage.quarantaene_ablegen), geparkte Garmin-Dateien (api/garmin.eingang_parken) und Zwischenstaende je Session."""
+    import json
+
+    from .config import get_settings
+    basis, n = get_settings().data_dir, 0
+    for zettel in (basis / storage.QUARANTAENE).glob("*.json"):
+        try:
+            if json.loads(zettel.read_text()).get("user_id") != uid:
+                continue
+        except (OSError, ValueError, AttributeError):
+            continue
+        for f in (zettel.with_suffix(".bin"), zettel):
+            f.unlink(missing_ok=True)
+        n += 1
+    from .api.garmin import EINGANG
+    eingang = basis / EINGANG / str(int(uid))
+    if eingang.exists():
+        ordner_weg(eingang)
+        n += 1
+    for name in SESSION_CACHES:
+        for sid in session_ids:
+            f = basis / name / f"{int(sid)}.json"
+            if f.exists():
+                f.unlink(missing_ok=True)
+                n += 1
+    return n
+
+
 def konto_loeschen(db: Session, user: models.User) -> dict:
     """Konto + alle Daten entfernen. Gibt eine kleine Bilanz zurueck (fuers Protokoll).
 
@@ -111,10 +160,12 @@ def konto_loeschen(db: Session, user: models.User) -> dict:
     dateien: list[Path] = []
     einzeldateien: list[Path] = []
     medien: list[str] = []
+    session_ids: list[int] = []
 
     # 1) Sessions samt Anhaengseln. Verzeichnisse nur EINSAMMELN, nicht loeschen.
     for s in db.query(models.Session).filter_by(user_id=uid).all():
         sid = s.id
+        session_ids.append(sid)
         db.query(models.AnalysisResult).filter_by(session_id=sid).delete()
         db.query(models.Label).filter_by(session_id=sid).delete()
         db.query(models.SessionLike).filter_by(session_id=sid).delete()
@@ -189,7 +240,8 @@ def konto_loeschen(db: Session, user: models.User) -> dict:
 
     # 4) ERST JETZT die Dateien — nach diesem Punkt kann nichts mehr zurueckgerollt werden.
     for d in dateien:
-        shutil.rmtree(d, ignore_errors=True)
+        ordner_weg(d)
+    beiwerk_weg(uid, session_ids)
     for m in medien:
         delete_media(m)
     for f in einzeldateien:

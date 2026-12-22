@@ -21,7 +21,7 @@ MODUS=$("${SSH[@]}" 'cat /srv/pfdaten/ersatz/modus 2>/dev/null || sudo -n cat /s
 [ "$MODUS" = kopie ] || { echo "Ersatz ist im Modus „$MODUS“ — nichts angefasst"; exit 0; }
 
 RS=(rsync -rlptz --chown=root:root --chmod=D755,Fu+rw,Fgo+r,Fgo-w --delete-delay --delay-updates --out-format=%n --rsync-path="sudo -n rsync"
-    -e "ssh -p $PORT -o BatchMode=yes -o ConnectTimeout=15" --exclude=__pycache__ --exclude=.pytest_cache --exclude='*.pem' --exclude='*.pem.x25519')
+    -e "ssh -p $PORT -o BatchMode=yes -o ConnectTimeout=15" --exclude=__pycache__ --exclude=.pytest_cache --exclude='*.pem' --exclude='*.pem.x25519' --exclude='.env*')
 "${SSH[@]}" "sudo -n mkdir -p $FERN/watch $FERN/screenshots $FERN/web/src"
 
 # sofort live
@@ -44,7 +44,7 @@ if [ "$("${SSH[@]}" "cat $FERN/server/.pakete 2>/dev/null || true")" != "$SUMME"
   echo "$PAK" | "${SSH[@]}" "sudo -n tee $FERN/pakete.txt >/dev/null; sudo -n $FERN/server/.venv/bin/python -m pip install -q --no-deps --disable-pip-version-check -r $FERN/pakete.txt && echo $SUMME | sudo -n tee $FERN/server/.pakete >/dev/null"
   NEUSTART=1
 fi
-GEAENDERT=$("${RS[@]}" --exclude=/.venv --exclude=/.env --exclude=/.pakete --exclude=/.commit --exclude=/data --exclude=/media \
+GEAENDERT=$("${RS[@]}" --exclude=/.venv --exclude=/.pakete --exclude=/.commit --exclude=/data --exclude=/media \
   --exclude=/scratchpad --exclude=/tests --exclude='*.egg-info' server/ "$Z:$FERN/server/" | grep -vE '/$|^$' || true)
 [ -z "$GEAENDERT" ] || { NEUSTART=1; echo "Server-Code: $(echo "$GEAENDERT" | wc -l) Dateien"; }
 "${RS[@]}" web/src/ "$Z:$FERN/web/src/" >/dev/null

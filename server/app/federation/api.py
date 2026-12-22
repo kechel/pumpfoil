@@ -1460,6 +1460,8 @@ def ersatzbild_anzeigen(session_id: int | None = None, fed_uuid: str | None = No
     Die Seite zeigt sie zuerst und laesst auf die Karte umschalten, solange es GPS gibt (ersatzbild.py)."""
     from . import ersatzbild, medien
     if session_id:
+        from ..api.sessions import _readable
+        _readable(db, session_id, user)              # gemeldete/gesperrte wie ueberall (Security-Review 22.12.2026)
         e = ersatzbild.je_session(db, [session_id]).get(session_id)
         return {"url": e["url"], "gps": e["gps"]} if e else {}
     if fed_uuid:
@@ -1494,6 +1496,8 @@ def nennung_anzeigen(session_id: int, user: models.User = Depends(current_user),
     s = db.get(models.Session, session_id)
     if s is None or s.deleted:
         return {}
+    from ..api.sessions import _readable
+    _readable(db, session_id, user)
     from . import fremdpumps
     out = dict(nennung.je_session(db, [session_id]).get(session_id) or {})
     if (fp := fremdpumps.je_session(db, [session_id]).get(session_id)):
@@ -2174,6 +2178,7 @@ _GAST_TRANSFER_ANNEHMEN = re.compile(r"^/api/transfers/[^/]+/accept/?$")
 class FedVolumen:
     """Datenvolumen je Knoten-Schnittstelle und anfragendem Partner (Jan 12.11.2026: „datensparsam / nicht doppelt").
     Zaehlt die Bytes aller /fed/v1-Antworten; jede Minute als JSON nach <DATA_DIR>/fed-volumen.json (fed.py volumen)."""
+    MAX = 500
     zaehler: dict = {}
     seit: float = 0.0
     zuletzt: float = 0.0
@@ -2190,14 +2195,22 @@ class FedVolumen:
         art = teile[3] if len(teile) > 3 else "?"
         wer = next((v.decode() for k, v in scope.get("headers") or [] if k == b"fed-instanz"), "?")[:60]
         n = 0
+        status = 0
 
         async def zaehlen(msg):
-            nonlocal n
+            nonlocal n, status
+            if msg.get("type") == "http.response.start":
+                status = int(msg.get("status") or 0)
             if msg.get("type") == "http.response.body":
                 n += len(msg.get("body") or b"")
             await send(msg)
         await self.app(scope, receive, zaehlen)
+        # Nur beantwortete Anfragen zaehlen, und nie unbegrenzt viele Eintraege: Pfad und Kopf kommen von aussen, ohne Anmeldung
+        # liess sich sonst der Speicher fuellen (Security-Review 22.12.2026).
         z = FedVolumen.zaehler
+        if not 200 <= status < 400 or (f"{art[:40]}|{wer}" not in z and len(z) >= FedVolumen.MAX):
+            return
+        art = art[:40]
         if not FedVolumen.seit:
             FedVolumen.seit = _t.time()
         k = f"{art}|{wer}"

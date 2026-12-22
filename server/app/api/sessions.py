@@ -244,7 +244,7 @@ _VALID_LABELS = {"pump", "glide", "not_foiling"}
 #  16 = Ski/Snowboard alpin: `analysis.metrics.schwuenge` + `segments[].sw_*` (Schwuenge/Carves, analysis/schwung.py, 02.12.2026).
 #  17 = SUP-Foil: `sport_profil.hauptzahl` = "gesamt" + `sport_zahlen.tempo_kmh` (Tempo der ganzen Fahrt, 07.12.2026) —
 #       beides ohne Aenderung der Session, ohne Bump bekamen Clients 304 mit der alten Antwort.
-_OUT_VERSION = 17
+_OUT_VERSION = 18   # 18: Ort verbergen auch bei ?quelle=app (alte Antworten nicht mehr aus dem Cache)
 
 
 def _ort_verborgen(s: models.Session, echt: bool = False) -> bool:
@@ -758,7 +758,9 @@ def _garmin_varianten(db: Session, s: models.Session, out, quelle: str | None, o
     out.garmin_varianten = {"garmin": s.id, "app": e.id, "netz": "app" if _gt.an() and events_netz() else "garmin", "aktiv": aktiv,
                             "unterschied": bool(unterschied)}
     if aktiv == "app":
-        o_e = _session_out(e, with_analysis=True, owned=owned, ort_echt=ort_echt)
+        # „Ort verbergen" haengt an der SICHTBAREN Session: `e` ist eingegliedert und hat ihre eigene (alte) Einstellung — ohne
+        # das kam ueber ?quelle=app die echte Spur heraus (Security-Review 22.12.2026).
+        o_e = _session_out(e, with_analysis=True, owned=owned, ort_echt=ort_echt, ort_wie=s)
         for feld in ("analysis", "started_at", "ended_at", "duration_ms", "trim_start_ms", "trim_end_ms", "accel_hz"):
             if hasattr(o_e, feld) and hasattr(out, feld):
                 setattr(out, feld, getattr(o_e, feld))
@@ -769,15 +771,18 @@ def _garmin_varianten(db: Session, s: models.Session, out, quelle: str | None, o
 
 def _session_out(s: models.Session, with_analysis: bool, slim: bool = False, owned: bool = True,
                  owner_name: str | None = None, owner_avatar_url: str | None = None,
-                 sens: str | None = None, video_url: str | None = None, ort_echt: bool | None = None) -> SessionOut:
+                 sens: str | None = None, video_url: str | None = None, ort_echt: bool | None = None,
+                 ort_wie: models.Session | None = None) -> SessionOut:
+    """`ort_wie`: „Ort verbergen" nach dieser Session entscheiden statt nach `s` (_garmin_varianten)."""
     # Echter Ort trotz Ort verbergen: Besitzer (owned) immer, Freunde nur, wenn der Aufrufer es sagt (Jan 18.11.2026).
     if ort_echt is None:
         ort_echt = owned
+    _os = ort_wie if ort_wie is not None else s
     # „Uhrzeit verbergen" (17.11.2026, app/zeitverbergen.py): fuer ANDERE auf 12:00 Ortszeit des Tages geschoben, Dauer
     # bleibt; der Besitzer (owned) sieht immer die echte Zeit. Ortszeit wie unten in `tz`.
     _zv = (not owned) and zeitverbergen.profil_verbirgt(getattr(s, "user", None))
     _zd = (zeitverbergen.verschiebung(s.started_at, ortverbergen.ort_fuer_ausgabe(
-        _ort_verborgen(s, ort_echt), s.place_name, s.place_lat, s.place_lon)[1]) if _zv else timedelta(0))
+        _ort_verborgen(_os, ort_echt), s.place_name, s.place_lat, s.place_lon)[1]) if _zv else timedelta(0))
     return SessionOut(
         id=s.id,
         owner_id=s.user_id,
@@ -825,15 +830,15 @@ def _session_out(s: models.Session, with_analysis: bool, slim: bool = False, own
         # ORT VERBERGEN: statt des echten Spots der Platzhalter. Kein Gewaessername (der waere
         # ein Hinweis) und keine Spot-ID (sonst haengt die Aufnahme weiter an der echten
         # Spot-Seite). Das Abzeichen „Position verborgen" setzt die Oberflaeche aus `ort_verborgen`.
-        place_name=(ortverbergen.NEMO_NAME if _ort_verborgen(s, ort_echt) else (s.place_name or None)),
-        place_water=(None if _ort_verborgen(s, ort_echt) else (s.place_water or None)),
-        spot_id=(None if _ort_verborgen(s, ort_echt) else s.spot_id),
+        place_name=(ortverbergen.NEMO_NAME if _ort_verborgen(_os, ort_echt) else (s.place_name or None)),
+        place_water=(None if _ort_verborgen(_os, ort_echt) else (s.place_water or None)),
+        spot_id=(None if _ort_verborgen(_os, ort_echt) else s.spot_id),
         # Die EINSTELLUNG (fuer andere verborgen), nicht ob DIESE Antwort versetzt ist — der Besitzer sieht seinen
         # echten Ort und trotzdem das Abzeichen „fuer andere verborgen".
         ort_verborgen=_ort_fuer_andere_verborgen(s),
         ort_sichtbarkeit=s.ort_sichtbarkeit,
         # Ortszeit des Spots — Clients formatieren damit; bei „Ort verbergen" UTC (Ortszeit = Ortsangabe).
-        tz=ortverbergen.ort_fuer_ausgabe(_ort_verborgen(s, ort_echt), s.place_name, s.place_lat, s.place_lon)[1],
+        tz=ortverbergen.ort_fuer_ausgabe(_ort_verborgen(_os, ort_echt), s.place_name, s.place_lat, s.place_lon)[1],
         caption=s.caption or None,
         youtube_url=s.youtube_url or None,
         # Erstes Video EGAL welcher Plattform (IG/TikTok/YouTube) — nur für anzeige-fähige
@@ -852,7 +857,7 @@ def _session_out(s: models.Session, with_analysis: bool, slim: bool = False, own
             sens=((sens if sens is not None else (s.user.foil_sensitivity or "normal") if (owned and s.user) else "normal")
                   if (with_analysis and owned) else "normal"),
             session=s,
-            ort_verbergen=_ort_verborgen(s, ort_echt),
+            ort_verbergen=_ort_verborgen(_os, ort_echt),
         ) if with_analysis else None,
     )
 
@@ -3601,6 +3606,10 @@ def session_neighbors(
         # „Gleiche Art" mit der IDENTISCHEN Definition wie die Liste (inkl. persönlichem
         # Empfindlichkeits-Preset) — sonst springt man im Aussortiert-Filter zu Pump-Sessions.
         # Ohne `filter` entscheidet die aktuelle Session, welche Art gemeint ist.
+        # Nur von einer EIGENEN Session aus: sonst liess sich die verborgene Uhrzeit einer fremden an den eigenen Startzeiten
+        # eingrenzen (Security-Review 22.12.2026).
+        if s.user_id != user.id:
+            return {"older": None, "newer": None}
         sens = (user.foil_sensitivity or "normal")
         andere = filter == "other" if filter in ("pump", "other") else None
         if andere is None:
@@ -4195,6 +4204,11 @@ def set_meta(
         # "" -> NULL: „wie im Profil". Das ist NICHT dasselbe wie "show", und genau darauf
         # beruht, dass eine spaetere Aenderung im Profil diese Aufnahme noch erreicht.
         s.ort_sichtbarkeit = wert or None
+        # Doppel derselben Fahrt (Garmin Connect / eigene Aufnahme) und die Teile einer Zusammenfuehrung ziehen mit, sonst
+        # taucht der Ort wieder auf, wenn eine von ihnen spaeter die sichtbare wird.
+        if s.ort_sichtbarkeit == "hide":
+            db.query(models.Session).filter(models.Session.merged_into == s.id, models.Session.user_id == s.user_id).update(
+                {models.Session.ort_sichtbarkeit: "hide"}, synchronize_session=False)
     if body.attitude_rot_deg is not None:
         # -1 = zurueck auf AUTOMATIK (NULL). Noetig, weil `None` im Body schon „nicht
         # mitgeschickt" bedeutet und deshalb nicht zum Loeschen taugt.

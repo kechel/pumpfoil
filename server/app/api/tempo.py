@@ -28,6 +28,16 @@ router = APIRouter(prefix="/api/tempo", tags=["tempo"])
 TEMPO_MIN_FAHRER = 3
 TEMPO_JE_ABRUF = 300
 _foil_cache: dict = {}
+
+
+def _sport_oder_400(sport: str) -> str:
+    """Nur bekannte Sportarten: der Text ist Teil des Cache-Schluessels, beliebige Werte fuellten sonst den Speicher (22.12.2026)."""
+    from ..sportarten import SPORTS, SPORTS_LEGACY
+    if sport not in ("all", *SPORTS, *SPORTS_LEGACY):
+        raise HTTPException(400, "sport")
+    return sport
+
+
 _liste_cache: dict = {}
 
 
@@ -160,6 +170,7 @@ def eigen(user: models.User = Depends(current_user), db: Session = Depends(get_d
 def foils(user: models.User = Depends(current_user), db: Session = Depends(get_db), sport: str = "pumpfoil") -> list[dict]:
     """Foils mit mindestens TEMPO_MIN_FAHRER Fahrern in dieser Sportart (nur Name + Fahrerzahl, 10 min gemerkt)."""
     from sqlalchemy import func
+    sport = _sport_oder_400(sport)
     hit = _liste_cache.get(sport)
     if hit and time.monotonic() - hit[0] < 600:
         return hit[1]
@@ -177,7 +188,7 @@ def foils(user: models.User = Depends(current_user), db: Session = Depends(get_d
 @router.get("/foil/{foil_id}")
 def foil(foil_id: int, user: models.User = Depends(current_user), db: Session = Depends(get_db),
          sport: str = "pumpfoil") -> dict:
-    schluessel = (foil_id, sport)
+    schluessel = (foil_id, _sport_oder_400(sport))
     hit = _foil_cache.get(schluessel)
     if hit and time.monotonic() - hit[0] < 600:
         return hit[1]

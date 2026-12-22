@@ -38,6 +38,11 @@ OPORT=$(sed -n 's#^DATABASE_URL=.*@[^:/]*:\([0-9][0-9]*\)/.*#\1#p' "$ENVF" 2>/de
 OCL=$(pg_lsclusters -h 2>/dev/null | awk -v v="$PGV" -v p="$OPORT" '$1==v && $3==p {print $2}' | head -1); OCL=${OCL:-main}
 ERSATZ=$(sed -n 's/^FED_ERSATZ_DIR=//p' "$ENVF" 2>/dev/null | tail -1)
 if [ -z "$ERSATZ" ]; then [ -d /srv/pfdaten ] && ERSATZ=/srv/pfdaten/ersatz || ERSATZ=$BASIS/ersatz; fi
+# Alles unter $ERSATZ gehoert dem App-Nutzer, dieses Skript laeuft als root (Security-Review 22.12.2026): keine Verweise statt
+# Ordnern hinnehmen (sonst schriebe root woanders hin) und Werte von dort pruefen, bevor sie in einen Befehl kommen.
+[[ "$ERSATZ" =~ ^/[A-Za-z0-9._/-]+$ && "$ERSATZ" != *..* ]] || { echo "FED_ERSATZ_DIR ungueltig"; exit 1; }
+for x in "$ERSATZ" "$ERSATZ"/{basis,data,media,identitaet,wal,pg,identitaet/dateien}; do [ ! -L "$x" ] || { echo "$x ist ein Verweis"; exit 1; }; done
+schreib() { install -m 644 /dev/stdin "$1"; }          # legt neu an, folgt keinem Verweis
 exec 9>/run/pumpfoil-hotswap.lock
 flock -w 600 9 || { echo "gesperrt"; exit 1; }
 
@@ -45,7 +50,8 @@ flock -w 600 9 || { echo "gesperrt"; exit 1; }
 # /home/jan/garmin-connect-iq -> /srv/pumpfoil) und *_FILE-Dateien aus dem Identitaetspaket ($ERSATZ/identitaet/dateien).
 env_umschreiben() {   # $1 = original.env -> stdout
   local ob dat v
-  ob=$(cat "$ERSATZ/identitaet/basis" 2>/dev/null || true)
+  ob=$(head -c 300 "$ERSATZ/identitaet/basis" 2>/dev/null || true)
+  [[ -z "$ob" || "$ob" =~ ^/[A-Za-z0-9._/-]+$ ]] || { echo "identitaet/basis ungueltig" >&2; exit 1; }
   if [ -n "$ob" ] && [ "$ob" != "$BASIS" ]; then sed "s#${ob}#${BASIS}#g" "$1"; else cat "$1"; fi | {
     dat="$ERSATZ/identitaet/dateien"
     if [ -d "$dat" ]; then
@@ -106,7 +112,7 @@ modus)
       echo "UEBERNAHME: Datenbank wird befoerdert"
       systemctl disable -q --now foil-hotswap.timer; systemctl stop foil-hotswap.service || true
       runuser -u postgres -- psql -p 5433 -Atc "select pg_promote(true, 120)" | grep -qx t || { echo "Befoerdern fehlgeschlagen"; exit 1; }
-      date -Is > "$ERSATZ/befoerdert"
+      date -Is | schreib "$ERSATZ/befoerdert"
     fi
   fi
   [ "$M" = kopie ] || M=original
@@ -124,7 +130,7 @@ modus)
     for u in $TIMER_ORIGINAL; do systemctl disable -q --now "$u.timer" 2>/dev/null || true; done
     [ -f "$ERSATZ/befoerdert" ] || systemctl enable -q --now --no-block foil-hotswap.timer
   fi
-  echo "$M" > "$ERSATZ/modus"
+  echo "$M" | schreib "$ERSATZ/modus"
   echo "Modus: $M" ;;
 modus-auffrischen)
   if [ "$(cat "$ERSATZ/modus" 2>/dev/null)" = kopie ] && wirk_env_schreiben kopie; then systemctl restart --no-block foil-node; echo "neu gestartet"; fi
@@ -291,7 +297,7 @@ ersatz-befoerdern-jetzt)
   printf "DATA_DIR=%s\nMEDIA_DIR=%s\nFED_SCHLUESSEL=%s\n" "$ERSATZ/data" "$ERSATZ/media" "$BASIS/fed-schluessel.pem" >> "$ENVF.neu"
   cat "$ENVF.neu" > "$ENVF"; rm -f "$ENVF.neu"      # Besitzer/Rechte der bisherigen .env bleiben
   # Einrichtung aus dem Webinterface liegt im DATA_DIR (node-deploy.sh) — Drop-ins auf den neuen Ort zeigen lassen
-  for u in foil-node foil-fed-abgleich foil-hotswap; do
+  for u in foil-node foil-fed-abgleich; do
     install -d /etc/systemd/system/$u.service.d
     printf "[Service]\nEnvironmentFile=-%s/einrichtung.env\n" "$ERSATZ/data" > /etc/systemd/system/$u.service.d/einrichtung.conf
   done

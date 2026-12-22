@@ -87,6 +87,20 @@ def _cors(resp: Response, request: Request) -> Response:
     return resp
 
 
+class OhneVorsatz:
+    """Aeusserste Schicht der Kopie: `/ersatz-lesen/api|media/…` -> `/api|media/…`, BEVOR irgendeine andere Schicht den Pfad sieht —
+    sonst griffen Filter, die auf den Pfad schauen (z. B. HeimatFilter), mit Vorsatz nicht (Security-Review 22.12.2026)."""
+
+    def __init__(self, app):
+        self.app = app
+
+    async def __call__(self, scope, receive, send):
+        p = scope.get("path", "")
+        if scope.get("type") == "http" and p.startswith((_VORSATZ + "/api/", _VORSATZ + "/media/")):
+            scope = dict(scope, path=p[len(_VORSATZ):], raw_path=(scope.get("raw_path") or p.encode())[len(_VORSATZ):])
+        await self.app(scope, receive, send)
+
+
 async def middleware(request: Request, call_next):
     pfad, methode = request.scope["path"], request.method.upper()
     if pfad.startswith((_VORSATZ + "/api/", _VORSATZ + "/media/")):

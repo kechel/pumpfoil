@@ -84,7 +84,9 @@ def mitfahrer(session_id: int, quelle: str = "gleichzeitig", user: models.User =
     # 06.12.2026 „blockieren soll alles, auch rueckwirkend, vom blockierte user blockieren": keine Sessions gesperrter Konten.
     from .. import blocks
     q = blocks.ohne(q, S.user_id, blocks.ids_fuer(db, user))
-    hat_spot = s.spot_id is not None
+    # Ort dieser Session fuer den Betrachter verborgen -> auch nicht ueber die anderen am selben Spot verraten (22.12.2026)
+    from .sessions import _ort_verborgen, _sieht_echten_ort
+    hat_spot = s.spot_id is not None and not _ort_verborgen(s, _sieht_echten_ort(db, s, user.id))
     am_spot = _spot_cond(str(s.spot_id), db) if hat_spot else None
     fremd_verborgen = and_(S.user_id.in_(list(zv_ids)), S.user_id != user.id) if zv_ids else None
 
