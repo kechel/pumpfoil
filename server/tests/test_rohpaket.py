@@ -247,3 +247,41 @@ def test_vereinen_verschachtelt_getrimmt_aufloesen_teilen(client, ohne_analyse, 
         assert len(lose[0]) > 20 and lose == gepackt
     finally:
         db.close()
+
+
+def test_aufloesen_trotz_rekord_und_nie_an_einer_normalen_aufnahme(client, ohne_analyse, monkeypatch):
+    """22.12.2026: Rekorde, Bloecke und Kommentare liessen das Aufloesen scheitern; an einer Aufnahme mit Garmin-Doppel haette es die
+    echte Aufnahme geloescht."""
+    from datetime import datetime, timedelta, timezone
+
+    from app import kommentare, merge, models
+    from app.db import SessionLocal
+    monkeypatch.setattr(merge, "can_merge", lambda s: (True, ""))
+    r = client.post("/api/auth/register", json={"email": "loesen@example.com", "password": "supersecret"})
+    kopf = {"Authorization": f"Bearer {r.json()['access_token']}"}
+    db = SessionLocal()
+    try:
+        uid = db.query(models.User).filter_by(email="loesen@example.com").one().id
+        t = datetime(2026, 10, 2, 8, 0, tzinfo=timezone.utc)
+        a, b, c, doppel = (_in_db(db, uid, t + timedelta(minutes=8 * i)) for i in range(4))
+        m = merge.merge_sessions(db, [a, b])
+        db.add(models.IngestChunk(session_id=m.id, kind="gps", index=0, sample_count=1))
+        db.add(models.ChatMessage(scope=kommentare.scope(m.id), user_id=uid, text="schoen"))
+        db.flush()
+        db.commit()
+        rohpaket.packen(m.session_uuid)
+        ordner, mid = storage.session_dir(m.session_uuid), m.id
+        assert client.get(f"/api/sessions/{mid}", headers=kopf).json()["merged_count"] == 2
+        assert client.post(f"/api/sessions/{mid}/unmerge", headers=kopf).status_code == 200
+        db.expire_all()
+        assert db.get(models.Session, mid) is None and not ordner.exists() and not a.deleted and not b.deleted
+        assert db.query(models.ChatMessage).filter_by(scope=kommentare.scope(a.id)).count() == 1
+        # Doppel an einer normalen Aufnahme: kein Knopf, kein Aufloesen, nichts geloescht
+        doppel.merged_into, doppel.deleted = c.id, True
+        db.commit()
+        assert client.get(f"/api/sessions/{c.id}", headers=kopf).json()["merged_count"] == 0
+        assert client.post(f"/api/sessions/{c.id}/unmerge", headers=kopf).status_code == 400
+        db.expire_all()
+        assert db.get(models.Session, c.id) is not None and storage.load_accel(c.session_uuid).shape[0] > 0
+    finally:
+        db.close()

@@ -368,11 +368,20 @@ def _end(session) -> "datetime":
     return gps_end
 
 
+def ist_zusammengefuehrt(s) -> bool:
+    """Eine von `merge_sessions` gebaute Kopie? NUR die darf das Aufloesen loeschen. `merged_into` zeigt auch auf ganz normale
+    Aufnahmen: die zweite Aufnahme derselben Fahrt (z. B. aus Garmin Connect) haengt an der eigenen (22.12.2026: 316 solche —
+    „Aufloesen" haette dort die echte Aufnahme samt Rohdaten geloescht)."""
+    return (getattr(s, "session_uuid", None) or "").startswith("merge-")
+
+
 def unmerge_session(db: DbSession, merged: models.Session) -> list[models.Session]:
     """Zusammenfuehrung aufloesen: Quell-Sessions wiederherstellen (deleted=False,
     merged_into=None), Fotos an ihre Ursprungs-Session zurueck, gemergte Session +
     Analyse + Rohdaten entfernen. -> wiederhergestellte Quellen."""
     import shutil
+    if not ist_zusammengefuehrt(merged):
+        raise ValueError("keine Zusammenfuehrung")
     sources = (db.query(models.Session)
                .filter(models.Session.merged_into == merged.id).all())
     if not sources:
@@ -389,6 +398,11 @@ def unmerge_session(db: DbSession, merged: models.Session) -> list[models.Sessio
     db.flush()
     for s in sources:
         sync_video_mirror(db, s)
+    # Kommentare unter der zusammengefuehrten Session ziehen zum ersten Teil um, statt mit ihr zu verschwinden.
+    from . import kommentare
+    erste = min(sources, key=lambda s: (s.started_at, s.id))
+    db.query(models.ChatMessage).filter_by(scope=kommentare.scope(merged.id)).update(
+        {models.ChatMessage.scope: kommentare.scope(erste.id)}, synchronize_session=False)
     db.query(models.AnalysisResult).filter_by(session_id=merged.id).delete()
     db.query(models.Label).filter_by(session_id=merged.id).delete()
     db.query(models.SessionLike).filter_by(session_id=merged.id).delete()
@@ -399,6 +413,11 @@ def unmerge_session(db: DbSession, merged: models.Session) -> list[models.Sessio
         d = storage.session_dir(merged.session_uuid)
     except ValueError:
         d = None
+    # Alle uebrigen Verweise (22.12.2026): Rekorde, Bloecke, Kunstbilder, Team-Logbuch … Bis dahin scheiterte das Aufloesen an
+    # jeder zusammengefuehrten Session, die einmal ein Rekord war oder an der Bloecke hingen (IntegrityError).
+    from .loeschung import session_verweise_weg
+    session_verweise_weg(db, merged.id)
+    db.expire(merged)
     db.delete(merged)
     db.commit()
     if d is not None and d.exists():

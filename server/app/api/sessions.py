@@ -3352,8 +3352,10 @@ def get_session(
     out.liked = liked
     out.comment_count = comment_count
     out.comments_off = kommentare.aus(s.user)
+    # nur echte Zusammenfuehrungen (sonst zeigen Web und Apps „Aufloesen" an einer normalen Aufnahme mit Doppel, s. merge.py)
+    from ..merge import ist_zusammengefuehrt
     out.merged_count = int(db.query(func.count()).select_from(models.Session)
-                           .filter(models.Session.merged_into == s.id).scalar() or 0)
+                           .filter(models.Session.merged_into == s.id).scalar() or 0) if ist_zusammengefuehrt(s) else 0
     out.split_from = s.split_from
     _garmin_varianten(db, s, out, quelle, owned=(s.user_id == user.id), ort_echt=_ort_echt)
     out.aufnahmen = _aufnahmen(db, s, out)

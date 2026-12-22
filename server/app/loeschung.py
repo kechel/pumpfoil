@@ -94,6 +94,7 @@ def session_verweise_weg(db: Session, session_id: int) -> None:
         if spalte.nullable:
             db.execute(update(tabelle).where(spalte == session_id).values({spalte.name: None}))
         else:
+            _abhaengige_weg(db, tabelle, spalte == session_id)      # z. B. Herzen an Kunstbildern dieser Session (22.12.2026)
             db.execute(delete(tabelle).where(spalte == session_id))
     # Kommentare (Chat-Raum `session:<id>`, app/kommentare.py) haengen nicht per Fremdschluessel an der Session und
     # fielen sonst als Waisen liegen. Ihre Bilder (Kommentar-Fotos sind nur Admins erlaubt) bleiben als Datei liegen.

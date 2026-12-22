@@ -147,6 +147,8 @@ def kann_teilen(s: models.Session, t_ms, merged_count: int = 0) -> tuple[bool, s
         return False, "Eigene Messung des Betreibers ohne Rohdaten"
     if (s.status or "") != "analyzed":
         return False, "Session ist noch nicht fertig hochgeladen/ausgewertet"
+    if merged_count and not (s.session_uuid or "").startswith("merge-"):
+        return False, "An dieser Aufnahme haengt eine zweite Aufnahme derselben Fahrt — Teilen geht hier nicht"
     if merged_count:
         return False, "Zusammengefuehrte Session: bitte erst die Zusammenfuehrung aufloesen"
     schnitte = sorted(int(x) for x in (t_ms if isinstance(t_ms, (list, tuple)) else [t_ms]))
