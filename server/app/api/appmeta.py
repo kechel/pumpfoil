@@ -1032,6 +1032,20 @@ ABGELEHNT: list[dict] = [
 # Changelog-Tabelle (`changelog_items`) uebernommen, mit `versionen = {"garmin": "1.0.86"}` —
 # genau der Weg, den der Kommentar unter `items` beschreibt.
 IN_REVIEW: list[dict] = [
+    # 22.12.2026: Performance-Board 2027 aus dem Web (f0fa566c2) — Einladung, Frist-Hinweis, Kasten „Netz ruht".
+    {"name": "Android phone", "version": "1.1.56",
+     # Code 71, am 22.12.2026 bei Google Play eingereicht (Jans Meldung, Vorabpruefungen laufen).
+     "eingereicht": "2026-12-22",
+     "items": [
+         "Performance › Points invites you to the 2027 season and explains which late rides still count.",
+         "A ride that arrived too late for the Performance board says so on the session.",
+     ]},
+    {"name": "Wear OS", "version": "1.2.56",
+     # Code 1067, ohne Aenderung, zusammen mit Android 1.1.56 am 22.12.2026 eingereicht.
+     "eingereicht": "2026-12-22",
+     "items": [
+         "No changes on the watch; released together with the phone app.",
+     ]},
     # iPhone + Apple Watch 1.1.72 (Build 84) am 19.12. 08:08 eingereicht, am 19.12. FREIGEGEBEN (Apple-Mail; s. _APP_META["ios"]); Ereignis im Changelog.
     # 18.12.2026: Bestenlisten-Zeitraeume Kalenderjahr/Vorjahr (9b8dda6a4), Performance-Board nur Saisons (653d1f300, bd84ba066).
     # Android 1.1.55 / Wear 1.2.55 (70 / 1066) am 19.12. eingereicht, am 22.12. LIVE (Play-Mail; s. _APP_META["android"]/["wear"]); Punkte im Changelog mit android 1.1.55 bzw. wear 1.2.55.
@@ -1325,15 +1339,7 @@ NAECHSTES: list[dict] = [
     # 22.12.2026: Performance-Board 2027 aus dem Web (2e4233754, 1a09d136b) in beide Apps — Einladung unter Punkte, Frist-Hinweis an
     # der Session, Kasten „Netz ruht" in Einstellungen › Federation. Android kompiliert, iOS nur swiftc -parse.
     # Gebumpt 22.12.: Android 1.1.56 (71) / Wear 1.2.56 (1067, ohne Aenderung, geht wie immer mit) / iOS 1.1.73 (85).
-    {"name": "Android phone", "version": "1.1.56",
-     "items": [
-         "Performance › Points invites you to the 2027 season and explains which late rides still count.",
-         "A ride that arrived too late for the Performance board says so on the session.",
-     ]},
-    {"name": "Wear OS", "version": "1.2.56",
-     "items": [
-         "No changes on the watch; released together with the phone app.",
-     ]},
+    # Android 1.1.56 / Wear 1.2.56 am 22.12. eingereicht -> IN_REVIEW.
     {"name": "iPhone + Apple Watch", "version": "1.1.73",
      "items": [
          "Performance › Points invites you to the 2027 season and explains which late rides still count.",
