@@ -3369,6 +3369,8 @@ const nl: Record<string, string> = {
   "perf.einladung.text": "Iedereen op pumpfoil.org doet automatisch mee. Ritten vanaf 1 januari 2027 tellen ook als je ze later toevoegt, zolang ze vóór 1 juli 2027 bij ons binnenkomen. Vanaf 1 juli telt een rit alleen als hij binnen 14 dagen binnenkomt.",
   "perf.einladung.konto": "Garmin Connect en Polar sturen ons alleen nieuwe ritten vanaf het moment dat je je account koppelt, nooit oudere. Koppel het dus vóór je eerste sessie van 2027.",
   "perf.einladung.datei": "Te laat gekoppeld? Exporteer de ontbrekende ritten bij Garmin of Polar als bestand en importeer ze hier vóór 1 juli 2027.",
+  "perf.frist.regel": "Een rit telt als hij binnen {n} dagen bij ons binnenkomt. In 2027 telt ook alles wat vóór 1 juli binnenkomt. Tot dan kunnen plaatsen nog veranderen.",
+  "sd.perfZuSpaet": "Deze rit telt niet mee op het Performance board: hij kwam meer dan {n} dagen na de sessie bij ons binnen. Overal elders telt hij gewoon mee.",
   "team.vorlage.gpskunst": "GPS-kunst: wie tekent het gaafste plaatje op het water?",
   "kunst.einstellungHinweis": "In plaats van ranglijsten: deelnemers sturen per ronde één plaatje uit een eigen sessie in, daarna stemt de community anoniem met hartjes. De volgende ronde loopt dan al.",
   "kunst.rundenTage": "Nieuwe ronde elke (dagen)",

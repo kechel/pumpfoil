@@ -2391,6 +2391,8 @@ export default function SessionDetail() {
         {!owned && !isPublic && <span className="inline-flex items-center rounded bg-sky-500/15 px-2 py-1 text-sky-700 dark:text-sky-300">{t("sd.communityView")}</span>}
       </div>
       {!isPublic && <ClassificationPanel session={session} owned={owned} onChange={uebernehmen} />}
+      {!isPublic && (owned || isAdmin) && session.perf_frist && (owned && session.perf_frist === "zu_spaet" || isAdmin) &&
+        <PerfFristHinweis session={session} admin={isAdmin} onChange={uebernehmen} />}
       {!isPublic && owned && session.wind_vorschlag && <WindHinweis session={session} onChange={uebernehmen} />}
         </div>
       </div>
@@ -4908,6 +4910,29 @@ function WindHinweis({ session, onChange }: { session: SessionSummary; onChange:
           {t("cls.windHintNo")}
         </button>
       </div>
+    </div>
+  );
+}
+
+/** Zu spaet fuers Performance-Board eingegangen (22.12.2026, server/app/perf_frist.py): Hinweis fuer den Besitzer, Admins
+ *  koennen die Session mit Begruendung trotzdem zaehlen lassen. */
+function PerfFristHinweis({ session, admin, onChange }: { session: SessionSummary; admin: boolean; onChange: (s: SessionSummary) => void }) {
+  const t = useT();
+  const [fehler, setFehler] = useState("");
+  const zuSpaet = session.perf_frist === "zu_spaet";
+  const setzen = (an: boolean) => {
+    const notiz = an ? window.prompt("Count this late ride on the Performance board anyway. Reason:")?.trim() : "";
+    if (an && !notiz) return;
+    setFehler("");
+    api.adminPerfAusnahme(session.id, an, notiz ?? "").then((r) => onChange({ ...session, perf_frist: r.perf_frist })).catch((e) => setFehler(String(e)));
+  };
+  return (
+    <div className="mb-4 rounded-xl border border-amber-500/40 bg-amber-500/10 p-3 text-sm text-slate-200">
+      <p>{zuSpaet ? t("sd.perfZuSpaet", { n: "14" }) : "Admin: late ride, counts on the Performance board by exception."}</p>
+      {admin && <button type="button" onClick={() => setzen(zuSpaet)}
+        className="mt-2 rounded-lg border border-slate-600 px-3 py-1.5 text-sm font-semibold text-slate-200 hover:bg-slate-800">
+        {zuSpaet ? "Admin: count anyway" : "Admin: remove exception"}</button>}
+      {fehler && <p className="mt-2 font-semibold text-red-700 dark:text-red-400">{fehler}</p>}
     </div>
   );
 }

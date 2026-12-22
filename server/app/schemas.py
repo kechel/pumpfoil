@@ -360,6 +360,7 @@ class SessionOut(BaseModel):
     # Hinweis „sieht nach Wind aus" (19.10.2026): nur fuer den Besitzer, nur Einzelansicht. {sportarten:
     # [vorgeschlagene Wind-Sportarten, beste zuerst], regel: Merkmale der Sportart-Regel} oder None.
     wind_vorschlag: dict | None = None
+    perf_frist: str | None = None            # None | zu_spaet | ausnahme (app/perf_frist.py, zaehlt nicht im Performance-Board)
     data_quality: str | None = None         # ok | false_data | duplicate | test
     sport_source: str | None = None         # default | auto | owner | admin
     needs_classification: bool = False      # 2 Melder, noch nicht zugeordnet -> in keiner Auswertung

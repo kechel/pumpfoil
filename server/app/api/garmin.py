@@ -41,7 +41,7 @@ from fastapi.responses import RedirectResponse
 from sqlalchemy import or_
 from sqlalchemy.orm import Session
 
-from .. import geheim, models
+from .. import geheim, models, perf_frist
 from ..config import get_settings
 from ..db import get_db
 from . import verknuepfung
@@ -918,6 +918,7 @@ def in_garmin_session_aufgehen(db: Session, eigene: models.Session, g: models.Se
         if eigene.started_at and g.started_at:
             tanz.umhaengen(db, eigene.id, g.id, int((eigene.started_at - g.started_at).total_seconds() * 1000))
     nutzerinhalte_uebertragen(db, eigene, g)
+    perf_frist.nach_verknuepfen(g, eigene)
     eigene.deleted = True
     eigene.merged_into = g.id
     eigene.share_token = None
@@ -972,6 +973,7 @@ def garmin_in_eigene_aufgehen(db: Session, g: models.Session, eigene: models.Ses
     nutzerinhalte_uebertragen(db, g, eigene)
     # Von Hand an der Garmin-/FIT-Session Eingestelltes (Sportart, Foil, Stab, Zuschnitt …) kommt mit (13.11.2026).
     manuell.uebernehmen(g, eigene)
+    perf_frist.nach_verknuepfen(eigene, g)
     g.deleted = True
     g.merged_into = eigene.id      # alte Links leiten weiter (sessions.get_session)
     g.share_token = None

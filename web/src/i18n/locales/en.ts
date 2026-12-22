@@ -3454,6 +3454,8 @@ const en: Record<string, string> = {
   "perf.einladung.text": "Everyone on pumpfoil.org is in automatically. Rides from January 1, 2027 count even if you add them later, as long as they reach us before July 1, 2027. From July 1, a ride only counts if it reaches us within 14 days.",
   "perf.einladung.konto": "Garmin Connect and Polar only send us new rides from the moment you link your account, never older ones. So link it before your first session of 2027.",
   "perf.einladung.datei": "Linked too late? Export the missing rides from Garmin or Polar as files and import them here before July 1, 2027.",
+  "perf.frist.regel": "A ride counts if it reaches us within {n} days. In 2027, everything that reaches us before July 1 counts too. Until then, places can still change.",
+  "sd.perfZuSpaet": "This ride doesn't count on the Performance board: it reached us more than {n} days after the session. Everywhere else it counts as usual.",
   "team.vorlage.gpskunst": "GPS art: who draws the coolest picture on the water?",
   "kunst.einstellungHinweis": "Instead of leaderboards: riders submit one picture per round from one of their sessions, then the community votes anonymously with hearts. The next round is already running meanwhile.",
   "kunst.rundenTage": "New round every (days)",

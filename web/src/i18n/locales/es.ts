@@ -3194,6 +3194,8 @@ const es: Record<string, string> = {
   "perf.einladung.text": "En pumpfoil.org todos participan automáticamente. Las salidas desde el 1 de enero de 2027 cuentan aunque las añadas más tarde, siempre que nos lleguen antes del 1 de julio de 2027. A partir del 1 de julio, una salida solo cuenta si nos llega en un plazo de 14 días.",
   "perf.einladung.konto": "Garmin Connect y Polar solo nos envían las salidas nuevas desde el momento en que vinculas tu cuenta, nunca las anteriores. Vincúlala antes de tu primera sesión de 2027.",
   "perf.einladung.datei": "¿La vinculaste demasiado tarde? Exporta las salidas que faltan desde Garmin o Polar como archivos e impórtalas aquí antes del 1 de julio de 2027.",
+  "perf.frist.regel": "Una salida cuenta si nos llega en un plazo de {n} días. En 2027 también cuenta todo lo que nos llegue antes del 1 de julio. Hasta entonces, los puestos aún pueden cambiar.",
+  "sd.perfZuSpaet": "Esta salida no cuenta en el Performance board: nos llegó más de {n} días después de la sesión. En todo lo demás cuenta con normalidad.",
   "team.vorlage.gpskunst": "Arte GPS: ¿quién dibuja la imagen más chula sobre el agua?",
   "kunst.einstellungHinweis": "En vez de clasificaciones: en cada ronda los participantes envían una imagen de una sesión propia y después la comunidad vota de forma anónima con corazones. Mientras tanto ya corre la siguiente ronda.",
   "kunst.rundenTage": "Nueva ronda cada (días)",

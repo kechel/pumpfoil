@@ -52,11 +52,12 @@ log = logging.getLogger(__name__)
 MAGIC = b"PFB1"
 MAX_BLOCK = 200 * 1024 * 1024
 # Spalten, die beim Umzug NICHT mitgehen (verweisen auf Zeilen der alten Instanz)
-_OHNE = {"id", "user_id", "device_id", "foil_id", "board_id", "stab_id", "merged_into", "spot_id", "pos_spot_id"}
+_OHNE = {"id", "user_id", "device_id", "foil_id", "board_id", "stab_id", "merged_into", "spot_id", "pos_spot_id",
+         "perf_ausnahme", "perf_ausnahme_notiz"}      # Entscheidung der Admins DIESES Servers
 # R2-F1 (Security-Review 2, 22.11.2026): der Browser schickt den Klartext — der Nutzer kann ihn frei aendern. Diese Spalten
 # uebernimmt der Import nur aus einem Block, den die Heimat signiert hat (`sig`, s. _siegeln); sonst bleiben sie leer.
 _NUR_SIGNIERT = {"share_token", "share_created_at", "flagged", "mod_ok", "appeal_text", "appeal_at", "auswertung_fest",
-                 "auswertung_fest_notiz", "split_from", "content_hash"}
+                 "auswertung_fest_notiz", "split_from", "content_hash", "eingang_at"}
 _SIG_ZWECK = b"pumpfoil-sicherung-v1\n"
 
 
@@ -267,6 +268,8 @@ def importieren(db: Session, user: models.User, klartext: dict) -> dict:
         if k in spalten and k not in _OHNE and (signiert or k not in _NUR_SIGNIERT):
             setattr(s, k, _datum(v) if "DateTime" in type(spalten[k].type).__name__ else v)
     s.session_uuid = uuid
+    if not signiert:                 # created_at kam aus dem Browser -> Einreichfrist ab jetzt (perf_frist.py)
+        s.eingang_at = datetime.now(timezone.utc)
     basis = storage.ensure_session_dir(uuid).resolve()
     for rel, b64 in (klartext.get("dateien") or {}).items():
         teile = Path(str(rel)).parts

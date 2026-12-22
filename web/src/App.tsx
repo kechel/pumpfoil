@@ -72,7 +72,7 @@ const NEU_BIS_6 = Date.UTC(2026, 10, 2); // Teil 6, erschienen 24.10.2026 — He
 // (Jan 07.12.2026: „als neu highlighten und erstmal auch als einzigen artikel jetzt immer anzeigen auch wenn Info zugeklappt ist").
 const NEU_BIS_7 = Date.UTC(2026, 11, 21);
 const NEU_BIS_8 = Date.UTC(2026, 11, 21); // Teil 8 (Vertrauen ohne Zentrale), erschienen 07.12.2026 — zusammen mit Teil 7 „neu"
-const NEU_BIS_9 = Date.UTC(2026, 11, 23); // Teil 9 (Legal stuff), erschienen 09.12.2026 (Jan: „part 9 ist prima so, bitte dann verlinken im menue“)
+const NEU_BIS_9 = Date.UTC(2026, 11, 22); // Teil 9 (Legal stuff), erschienen 09.12.2026 (Jan: „part 9 ist prima so, bitte dann verlinken im menue“)
 const NEU_BIS_10 = Date.UTC(2027, 0, 8); // Teil 10 (Performance-Board), erschienen 22.12.2026 mit dem Board fuer alle
 
 // Englisches Changelog-Datum ("July 21, 2026") -> kurzes Datum im Locale des Nutzers
@@ -232,7 +232,7 @@ export default function App({ children }: { children?: React.ReactNode } = {}) {
         className={({ isActive }) => `mt-1 flex items-center gap-1.5 px-3 ${eingerueckt ? "pl-[26px]" : "ml-3"} text-xs ${
           neu ? "rounded-lg py-1 bg-brand-500/10 ring-1 ring-brand-500/25 " : ""
         }${isActive ? "font-semibold text-brand-400" : "text-slate-400 hover:text-slate-300"}`}>
-        <span className="whitespace-nowrap">{eingerueckt ? "↳ " : ""}{t("nerd.part").replace("{n}", String(n))}: {n === 10 ? (NERD10[lang] ?? NERD10.en)?.nav : t(n === 7 ? "nav.nerd7" : n === 8 ? "nav.nerd8" : "nav.nerd9")}</span>
+        <span className="whitespace-nowrap">{eingerueckt ? "↳ " : ""}{n === 10 ? (NERD10[lang] ?? NERD10.en)?.nav : `${t("nerd.part").replace("{n}", String(n))}: ${t(n === 7 ? "nav.nerd7" : n === 8 ? "nav.nerd8" : "nav.nerd9")}`}</span>
         {neu && <span title={t("badge.new")} aria-label={t("badge.new")} className="h-1.5 w-1.5 shrink-0 rounded-full bg-brand-400" />}
       </NavLink>
     );

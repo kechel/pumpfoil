@@ -3372,6 +3372,8 @@ const da: Record<string, string> = {
   "perf.einladung.text": "Alle på pumpfoil.org er automatisk med. Sessioner fra 1. januar 2027 tæller også, hvis du tilføjer dem senere, så længe de når os før 1. juli 2027. Fra 1. juli tæller en session kun, hvis den når os inden for 14 dage.",
   "perf.einladung.konto": "Garmin Connect og Polar sender os kun nye sessioner, fra du forbinder din konto, aldrig ældre. Forbind den derfor før din første session i 2027.",
   "perf.einladung.datei": "Forbundet for sent? Eksportér de manglende sessioner fra Garmin eller Polar som filer, og importér dem her før 1. juli 2027.",
+  "perf.frist.regel": "En session tæller, hvis den når os inden for {n} dage. I 2027 tæller alt, der når os før 1. juli, også. Indtil da kan placeringer stadig ændre sig.",
+  "sd.perfZuSpaet": "Denne session tæller ikke på Performance board: den nåede os mere end {n} dage efter sessionen. Alle andre steder tæller den som normalt.",
   "team.vorlage.gpskunst": "GPS-kunst: hvem tegner det fedeste billede på vandet?",
   "kunst.einstellungHinweis": "I stedet for ranglister: ryttere indsender ét billede pr. runde fra en af deres sessioner, derefter stemmer fællesskabet anonymt med hjerter. Næste runde kører allerede imens.",
   "kunst.rundenTage": "Ny runde hver (dage)",

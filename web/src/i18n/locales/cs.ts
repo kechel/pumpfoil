@@ -3367,6 +3367,8 @@ const cs: Record<string, string> = {
   "perf.einladung.text": "Na pumpfoil.org jsou automaticky zapojeni všichni. Vyjížďky od 1. ledna 2027 se počítají i dodatečně, pokud k nám dorazí před 1. červencem 2027. Od 1. července se vyjížďka počítá, jen když k nám dorazí do 14 dnů.",
   "perf.einladung.konto": "Garmin Connect a Polar nám posílají jen nové vyjížďky od chvíle propojení účtu, nikdy starší. Propoj ho proto před svou první vyjížďkou v roce 2027.",
   "perf.einladung.datei": "Propojeno pozdě? Exportuj chybějící vyjížďky z Garminu nebo Polaru jako soubory a importuj je sem před 1. červencem 2027.",
+  "perf.frist.regel": "Vyjížďka se počítá, pokud k nám dorazí do {n} dnů. V roce 2027 se navíc počítá vše, co dorazí před 1. červencem. Do té doby se umístění ještě mohou měnit.",
+  "sd.perfZuSpaet": "Tato vyjížďka se nepočítá do Performance boardu: dorazila k nám víc než {n} dnů po jejím skončení. Všude jinde se počítá normálně.",
   "team.vorlage.gpskunst": "GPS umění: kdo nakreslí nejlepší obrázek na vodu?",
   "kunst.einstellungHinweis": "Místo žebříčků: účastníci v každém kole pošlou jeden obrázek z vlastní session, poté komunita anonymně hlasuje srdíčky. Další kolo mezitím už běží.",
   "kunst.rundenTage": "Nové kolo každých (dní)",

@@ -15,6 +15,7 @@ from datetime import datetime, timedelta, timezone
 import json
 
 from fastapi import APIRouter, Body, Depends, HTTPException, Query, status
+from pydantic import BaseModel
 from sqlalchemy import and_, case, func, literal, or_, select
 from sqlalchemy.orm import Session
 
@@ -232,6 +233,28 @@ def hide(session_id: int, admin: models.User = Depends(current_admin), db: Sessi
     _log(db, admin, "session_hide", "session", session_id)
     db.commit()
     return {"ok": True}
+
+
+class PerfAusnahmeIn(BaseModel):
+    an: bool
+    notiz: str = ""
+
+
+@router.put("/sessions/{session_id}/perf-ausnahme")
+def perf_ausnahme(session_id: int, body: PerfAusnahmeIn, admin: models.User = Depends(current_admin),
+                  db: Session = Depends(get_db)) -> dict:
+    """Zu spaet eingegangene Session trotzdem im Performance-Board zaehlen lassen (app/perf_frist.py). Wirkt nach
+    hoechstens 10 Minuten (Cache des Boards)."""
+    from .. import perf_frist
+    s = _get_session(db, session_id)
+    notiz = body.notiz.strip()[:300]
+    if body.an and not notiz:
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, "note required")
+    s.perf_ausnahme = True if body.an else None
+    s.perf_ausnahme_notiz = notiz if body.an else None
+    _log(db, admin, "session_perf_exception" if body.an else "session_perf_exception_undo", "session", session_id, detail=notiz or None)
+    db.commit()
+    return {"ok": True, "perf_frist": perf_frist.stand(s)}
 
 
 @router.post("/sessions/{session_id}/dismiss")

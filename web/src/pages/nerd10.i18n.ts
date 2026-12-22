@@ -15,9 +15,9 @@ export interface N10 {
   board: { h: string; p: string; li: string[] };
   tour: {
     h: string; p: string;
-    tage: { h: string; p: string; kacheln: string[]; reiter: string[] };
-    rang: { h: string; p: string; li: string[]; days: string; points: string; you: string };
-    verlauf: { h: string; p: string; titel: string; kats: string[]; hint: string };
+    tage: { h: string; p: string };
+    rang: { h: string; p: string; li: string[] };
+    verlauf: { h: string; p: string };
     punkte: { h: string; p: string };
     spiel: string;
   };
@@ -28,7 +28,7 @@ export interface N10 {
 }
 
 const en: N10 = {
-  nav: "One board, every watch",
+  nav: "Performance 2027",
   back: "← Part 9: Legal stuff",
   h1: "Part 10: One board, every watch",
   subtitle: "Everyone against everyone, every day, with any watch — and why the network behind it waits",
@@ -69,8 +69,6 @@ const en: N10 = {
     tage: {
       h: "Daily results",
       p: "Six numbers sum up your ranked days: how many there were, how many riders you beat on average, how often you won, how often you were on the podium or in the top 10 — and your season points. Above them you choose the season. A day only counts in a category once at least 5 riders took part.",
-      kacheln: ["Ranked days", "Better than", "Wins", "Podium (top 3)", "Top 10", "Season 2027"],
-      reiter: ["Daily results", "Season ranking", "Points"],
     },
     rang: {
       h: "Season ranking",
@@ -79,14 +77,10 @@ const en: N10 = {
         "**Avg per day** sorts by points per day instead of the total — so someone who rides rarely but strongly moves up. It needs at least 10 days, otherwise one great day would beat everyone.",
         "**Points breakdown** shows where the points come from, as a coloured bar per rider: the sprints, the longest run and time on foil, and the points for showing up.",
       ],
-      days: "days", points: "points", you: "YOU",
     },
     verlauf: {
       h: "Place per day",
       p: "Your history per category: the height is the share of riders you beat that day, the number is your place. Green means better than 80 %, yellow better than half — one look shows whether you are getting faster or just had a good day.",
-      titel: "Place per day",
-      kats: ["Flying 100 m", "Flying minute", "Longest run", "Time on foil"],
-      hint: "Height = share of riders beaten, number = place.",
     },
     punkte: {
       h: "Points",
@@ -119,7 +113,7 @@ const en: N10 = {
 };
 
 const de: N10 = {
-  nav: "Ein Board, jede Uhr",
+  nav: "Performance 2027",
   back: "← Teil 9: Legal stuff",
   h1: "Teil 10: Ein Board, jede Uhr",
   subtitle: "Jeder gegen alle, jeden Tag, mit jeder Uhr — und warum das Netz dahinter wartet",
@@ -160,8 +154,6 @@ const de: N10 = {
     tage: {
       h: "Tagesergebnisse",
       p: "Sechs Zahlen fassen deine gewerteten Tage zusammen: wie viele es waren, wie viele Fahrer du im Schnitt hinter dir lässt, wie oft du gewonnen hast, wie oft du auf dem Podium oder in den Top 10 warst — und deine Saisonpunkte. Darüber wählst du die Saison. Ein Tag zählt in einer Kategorie erst ab 5 Fahrern.",
-      kacheln: ["Gewertete Tage", "Besser als", "Siege", "Podium (Top 3)", "Top 10", "Saison 2027"],
-      reiter: ["Tagesergebnisse", "Saison-Rangliste", "Punkte"],
     },
     rang: {
       h: "Saison-Rangliste",
@@ -170,14 +162,10 @@ const de: N10 = {
         "**Schnitt pro Tag** sortiert nach Punkten je Tag statt nach der Summe — so rückt nach vorn, wer selten, aber stark fährt. Dafür braucht es mindestens 10 Tage, sonst stünde ein einziger guter Tag vor allen.",
         "**Punkteverteilung** zeigt als farbigen Balken je Fahrer, woher die Punkte kommen: aus den Sprints, aus längstem Lauf und Zeit auf dem Foil, und aus den Punkten fürs Dabeisein.",
       ],
-      days: "Tage", points: "Punkte", you: "DU",
     },
     verlauf: {
       h: "Platz je Tag",
       p: "Dein Verlauf je Kategorie: Die Höhe ist der Anteil der Fahrer, die du an dem Tag hinter dir gelassen hast, die Zahl ist dein Platz. Grün heißt besser als 80 %, gelb besser als die Hälfte — ein Blick zeigt, ob du schneller wirst oder nur einen guten Tag hattest.",
-      titel: "Platz je Tag",
-      kats: ["Fliegende 100 m", "Fliegende Minute", "Längster Lauf", "Zeit auf dem Foil"],
-      hint: "Höhe = Anteil geschlagener Fahrer, Zahl = Platz.",
     },
     punkte: {
       h: "Punkte",

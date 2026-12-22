@@ -231,7 +231,7 @@ function SaisonKarte({ s, nachSchnitt, onSchnitt, onRangliste }: { s: Saison; na
 }
 
 /** Einladung zur Saison 2027 (Jan 22.12.2026): bis 1.7.2027 zaehlt alles ab 1.1. auch nachtraeglich, danach Eingang innerhalb
- *  von 14 Tagen (Frist noch zu bauen, Plan 22.12.). Garmin Connect und Polar liefern nur ab der Verknuepfung -> vorher
+ *  von 14 Tagen (server/app/perf_frist.py). Garmin Connect und Polar liefern nur ab der Verknuepfung -> vorher
  *  verknuepfen oder Dateien importieren. Verschwindet am 1.7.2027 von selbst. */
 const EINLADUNG_BIS = Date.UTC(2027, 6, 1);
 function SaisonEinladung() {
@@ -280,6 +280,7 @@ function SaisonRegeln({ s }: { s: Saison }) {
       </table>
       <p className="mt-3 rounded-lg bg-brand-500/10 px-3 py-2 text-sm text-slate-200">{t("perf.saison.mitmachen", { n: String(s.regel.mitmachen) })}</p>
       <p className="mt-3 text-sm text-slate-300">{t("perf.saison.kategorien", { kats })}</p>
+      {s.regel.frist_tage != null && <p className="mt-3 text-sm text-slate-300">{t("perf.frist.regel", { n: String(s.regel.frist_tage) })}</p>}
       <p className="mt-2 text-xs text-slate-400">{t("perf.saison.regeln", { n: String(s.regel.min_feld), max: String(s.regel.max_tag), jahr: String(s.jahr) })}</p>
       {s.schnitt !== undefined && <p className="mt-2 text-xs text-slate-400">{t("perf.rangliste.schnittInfo", { n: String(s.regel.min_tage ?? 10) })}</p>}
     </Card>

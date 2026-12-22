@@ -3372,6 +3372,8 @@ const hu: Record<string, string> = {
   "perf.einladung.text": "A pumpfoil.org-on mindenki automatikusan részt vesz. A 2027. január 1-jétől rögzített edzések utólag hozzáadva is számítanak, ha 2027. július 1. előtt beérkeznek hozzánk. Július 1-jétől egy edzés csak akkor számít, ha 14 napon belül beérkezik.",
   "perf.einladung.konto": "A Garmin Connect és a Polar csak a fiók összekapcsolása utáni új edzéseket küldi el nekünk, régebbieket soha. Ezért kapcsold össze a 2027-es első edzésed előtt.",
   "perf.einladung.datei": "Túl későn kapcsoltad össze? Exportáld a hiányzó edzéseket a Garminból vagy a Polarból fájlként, és importáld őket itt 2027. július 1. előtt.",
+  "perf.frist.regel": "Egy edzés akkor számít, ha {n} napon belül beérkezik hozzánk. 2027-ben az is számít, ami július 1. előtt beérkezik. Addig a helyezések még változhatnak.",
+  "sd.perfZuSpaet": "Ez az edzés nem számít a Performance boardon: több mint {n} nappal a befejezése után érkezett be hozzánk. Mindenhol máshol a szokásos módon számít.",
   "team.vorlage.gpskunst": "GPS-művészet: ki rajzolja a legmenőbb képet a vízre?",
   "kunst.einstellungHinweis": "Ranglisták helyett: a foilosok fordulónként egy képet adnak be egyik edzésükből, majd a közösség névtelenül, szívecskékkel szavaz. Közben már fut a következő forduló.",
   "kunst.rundenTage": "Új forduló ennyi naponta",

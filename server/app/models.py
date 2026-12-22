@@ -694,6 +694,11 @@ class Session(Base):
     # `erzwingen`. Gesetzt per scripts/auswertung-festhalten.py, Grund in der Notiz.
     auswertung_fest: Mapped[bool | None] = mapped_column(Boolean, default=False)
     auswertung_fest_notiz: Mapped[str | None] = mapped_column(Text)
+    # Einreichfrist des Performance-Boards (22.12.2026, app/perf_frist.py): Eingang beim Server, nur gesetzt, wo die Zeile
+    # juenger ist als die Aufnahme (Zusammenfuehren/Teilen/Verknuepfen/Umzug), sonst gilt created_at. Ausnahme = Admin.
+    eingang_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    perf_ausnahme: Mapped[bool | None] = mapped_column(Boolean)
+    perf_ausnahme_notiz: Mapped[str | None] = mapped_column(Text)
     # Automatisch erkannte Autofahrten [[start_ms, end_ms, spitze_kmh], …] (Session-ms), von
     # run_analysis aus den Roh-GPS-Punkten gesetzt (analysis/autofahrt.py). Wirken wie aussortierte
     # Fenster, ausser der Nutzer hat sie per `fremdkraft_keep` zurueckgeholt (04.10.2026).

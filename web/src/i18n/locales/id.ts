@@ -3314,6 +3314,8 @@ const id: Record<string, string> = {
   "perf.einladung.text": "Semua orang di pumpfoil.org otomatis ikut. Sesi mulai 1 Januari 2027 tetap dihitung meski ditambahkan belakangan, asalkan kami terima sebelum 1 Juli 2027. Mulai 1 Juli, sesi hanya dihitung jika kami terima dalam 14 hari.",
   "perf.einladung.konto": "Garmin Connect dan Polar hanya mengirim sesi baru sejak akunmu ditautkan, tidak pernah yang lebih lama. Jadi tautkan sebelum sesi pertamamu di 2027.",
   "perf.einladung.datei": "Terlambat menautkan? Ekspor sesi yang kurang dari Garmin atau Polar sebagai file, lalu impor di sini sebelum 1 Juli 2027.",
+  "perf.frist.regel": "Sesi dihitung jika kami terima dalam {n} hari. Pada 2027, semua yang kami terima sebelum 1 Juli juga dihitung. Sampai saat itu, peringkat masih bisa berubah.",
+  "sd.perfZuSpaet": "Sesi ini tidak dihitung di Performance board: kami menerimanya lebih dari {n} hari setelah sesi selesai. Di tempat lain tetap dihitung seperti biasa.",
   "team.vorlage.gpskunst": "Seni GPS: siapa yang menggambar gambar paling keren di atas air?",
   "kunst.einstellungHinweis": "Alih-alih papan peringkat: peserta mengirim satu gambar per ronde dari sesi mereka sendiri, lalu komunitas memilih secara anonim dengan hati. Ronde berikutnya sudah berjalan selama itu.",
   "kunst.rundenTage": "Ronde baru setiap (hari)",

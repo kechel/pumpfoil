@@ -3372,6 +3372,8 @@ const hr: Record<string, string> = {
   "perf.einladung.text": "Na pumpfoil.org svi sudjeluju automatski. Sesije od 1. siječnja 2027. računaju se i ako ih dodaš kasnije, pod uvjetom da stignu do nas prije 1. srpnja 2027. Od 1. srpnja sesija se računa samo ako stigne u roku od 14 dana.",
   "perf.einladung.konto": "Garmin Connect i Polar šalju nam samo nove sesije od trenutka povezivanja računa, nikad starije. Zato ga poveži prije svoje prve sesije u 2027.",
   "perf.einladung.datei": "Račun je povezan prekasno? Izvezi sesije koje nedostaju iz Garmina ili Polara kao datoteke i uvezi ih ovdje prije 1. srpnja 2027.",
+  "perf.frist.regel": "Sesija se računa ako stigne do nas u roku od {n} dana. U 2027. računa se i sve što stigne prije 1. srpnja. Do tada se plasmani još mogu mijenjati.",
+  "sd.perfZuSpaet": "Ova se sesija ne računa na Performance boardu: stigla je do nas više od {n} dana nakon završetka. Svugdje drugdje računa se normalno.",
   "team.vorlage.gpskunst": "GPS umjetnost: tko nacrta najkul sliku na vodi?",
   "kunst.einstellungHinweis": "Umjesto ljestvica: vozači predaju jednu sliku po rundi iz jedne svoje sesije, zatim zajednica anonimno glasa srcima. Sljedeća runda u međuvremenu već traje.",
   "kunst.rundenTage": "Nova runda svakih (dana)",

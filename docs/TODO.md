@@ -1782,9 +1782,11 @@ Nebenbei gefragt (kein Fehler): Uhr zeigt 2–3 Laeufe, Server 5+ — Uhr zaehlt
 ### 22.12.2026 — Performance-Board fuer alle, Saison 2027
 - ✅ 22.12. `FED_PERFORMANCE_TOR=0`: Board ohne Zustimmung fuer alle (Web, iOS ab 1.1.72, Android ab 1.1.55). Einladung unter
   Home › Performance › Punkte, Datenschutzabsatz, Info-Kasten + ausgegrauter Reiter Einstellungen › Federation, Nerd Teil 10 online.
-- 🔲 **Bis 01.07.2027: Einreichfrist bauen** (so schon angekuendigt): zaehlt, wenn Eingang <= max(Session-Ende + 14 Tage,
-  01.07.2027). Eigenes Eingangs-Feld (merge.py/split.py legen neue Zeilen mit neuem `created_at` an), Filter in `_perf_tageswerte`
-  UND Mitmach-Punkt in `_saison_tabelle`, Kennzeichnung an der Session, Admin-Ausnahme mit Notiz. Upload bleibt immer moeglich.
+- ✅ 22.12. Einreichfrist gebaut (`server/app/perf_frist.py`, Test test_perf_frist.py): zaehlt, wenn Eingang < 01.07.2027 oder
+  <= Session-Ende + 14 Tage; `sessions.eingang_at` beim Zusammenfuehren/Teilen/Verknuepfen/Umzug, Admin-Ausnahme mit Notiz an
+  der Session (`PUT /api/admin/sessions/{id}/perf-ausnahme`), Hinweis fuer den Besitzer (`perf_frist` in SessionOut).
+- 🔲 Federation: Partner-Sessions kennen keinen Eingang -> Frist dort nachruesten, falls je wieder Partner dazukommen.
+- 🔲 Apps: Hinweis `perf_frist` an der Session (naechste Android-/iOS-Fassung, noetig vor 01.07.2027).
 - 🔲 Einladung (perf.einladung.*) und Info-Kasten Federation in die Apps (naechste Android-/iOS-Fassung).
 - 🔲 Nerd Teil 10 in die uebrigen Sprachen, danach SPRACH_SEITEN + Sitemap.
 

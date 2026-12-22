@@ -20,7 +20,7 @@ from sqlalchemy import Float, Integer, Numeric, and_, case, cast, false, func, l
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Session, joinedload
 
-from .. import blocks, models, sportmix, sportprofil, zeitverbergen
+from .. import blocks, models, perf_frist, sportmix, sportprofil, zeitverbergen
 from ..suche import bedingung_oder_alles as _such_alles, wort_bedingung as _such
 from ..accounts import is_new_account
 from ..db import get_db
@@ -4010,7 +4010,7 @@ def _perf_tageswerte(db: Session, sport: str, kat: str, col) -> dict:
     # Anlass: ein Fahrer mit Garmin-Connect-Importen sah im eigenen Raster seine Plaetze, in der Saison-Rangliste fehlten
     # 11 von 17 Tagen (Schnitt 23,2 statt 47,5). Die Regel fuer Daten, die den Server verlassen, bleibt in app/federation.
     q = (_community(db.query(tag.label("tag"), S.user_id, agg), None, False, sport)
-         .filter(S.started_at >= PERF_AB)
+         .filter(S.started_at >= PERF_AB, perf_frist.bedingung())
          .group_by(tag, S.user_id))
     aus: dict = {}
     for d, uid, v in q.all():
@@ -4062,7 +4062,7 @@ def _saison_tabelle(db: Session, sport: str, ab: str, bis: str) -> dict:
                     e["kats"][kat] = e["kats"].get(kat, 0) + SAISON_PUNKTE[platz - 1]
     tag = func.date(func.timezone("UTC", S.started_at))
     for uid, d in (_community(db.query(S.user_id, tag), None, False, sport)
-                   .filter(AR.num_runs > 0, S.started_at >= datetime.fromisoformat(ab).replace(tzinfo=timezone.utc),
+                   .filter(AR.num_runs > 0, perf_frist.bedingung(), S.started_at >= datetime.fromisoformat(ab).replace(tzinfo=timezone.utc),
                            S.started_at < datetime.fromisoformat(bis).replace(tzinfo=timezone.utc) + timedelta(days=1))
                    .distinct().all()):
         e = aus.setdefault(uid, {"punkte": 0, "platzpunkte": 0, "tage": 0, "kats": {}})
@@ -4088,7 +4088,8 @@ def _saison(db: Session, sport: str, uid: int, jahr: int = SAISON_JAHR, probe: b
     out = {"jahr": jahr, "ab": ab, "bis": bis, "gestartet": heute >= ab, "punkte": 0, "platzpunkte": 0, "tage": 0,
            "rang": None, "fahrer": 0, "schnitt": None, "schnitt_rang": None, "schnitt_fahrer": 0,
            "regel": {"platz": list(SAISON_PUNKTE), "mitmachen": 1, "min_feld": PERF_MIN_FELD,
-                     "kategorien": list(SAISON_KATS), "max_tag": 4 * SAISON_PUNKTE[0] + 1, "min_tage": SAISON_MIN_TAGE}}
+                     "kategorien": list(SAISON_KATS), "max_tag": 4 * SAISON_PUNKTE[0] + 1, "min_tage": SAISON_MIN_TAGE,
+                     "frist_tage": perf_frist.FRIST_TAGE, "kulanz_bis": perf_frist.KULANZ_BIS.date().isoformat()}}
     if jahr < SAISON_JAHR:
         # „Season 2026" in der Auswahl (18.12.2026) = der Probelauf: seit Beginn der Performance-Daten bis Jahresende
         out["gestartet"] = False
@@ -4209,7 +4210,7 @@ def performance(
         eigene: dict = {}
         summe: dict = {}
         for d, sid, v in (_community(db.query(tag, S.id, col), user.id, False, sport)
-                          .filter(S.user_id == user.id, S.started_at >= PERF_AB).all()):
+                          .filter(S.user_id == user.id, S.started_at >= PERF_AB, perf_frist.bedingung()).all()):
             if v is None or float(v) <= 0:
                 continue
             k = d.isoformat()

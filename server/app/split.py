@@ -213,6 +213,7 @@ def split_session(db: DbSession, s: models.Session, t_ms,
             fremdkraft_keep=_fenster(s.fremdkraft_keep, lo, hi),
             pause_windows=_pausen(s, lo, hi),
             split_from=s.id, analyzed_notified=True,
+            eingang_at=s.eingang_at or s.created_at, perf_ausnahme=s.perf_ausnahme, perf_ausnahme_notiz=s.perf_ausnahme_notiz,
         )
         db.add(ns)
         teile.append(ns)

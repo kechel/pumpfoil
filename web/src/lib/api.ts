@@ -464,6 +464,7 @@ export interface SessionSummary {
   // Anzeige-Profil der Sportart (server/app/sportprofil.py, 19.10.2026). Fehlt es, gilt das bisherige
   // Verhalten (= Pumpfoil): nur Laeufe auf der Karte, On-Foil-Zahlen vorn, Pump-Zahlen sichtbar.
   sport_profil?: { gruppe: string; karte: "laeufe" | "ganz"; hauptzahl: "foil" | "gesamt"; pumpzahlen: boolean; foil?: boolean } | null;
+  perf_frist?: "zu_spaet" | "ausnahme" | null;   // zaehlt nicht im Performance-Board bzw. Admin-Ausnahme (server/app/perf_frist.py)
   data_quality?: string | null;        // ok | false_data | duplicate | test
   sport_source?: string | null;        // default | auto | owner | admin
   needs_classification?: boolean;      // 2 Melder, noch nicht zugeordnet -> in keiner Auswertung
@@ -1443,6 +1444,8 @@ export const api = {
   bewertung: (sid: number) => req<{ bewertung: Bewertung | null; laeufe_jetzt: number | null }>(`/api/sessions/${sid}/bewertung`),
   bewertungSpeichern: (sid: number, antworten: BewertungAntworten, kommentar: string) =>
     req<{ bewertung: Bewertung }>(`/api/sessions/${sid}/bewertung`, { method: "PUT", body: JSON.stringify({ antworten, kommentar }) }),
+  adminPerfAusnahme: (id: number, an: boolean, notiz: string) =>
+    req<{ ok: boolean; perf_frist: "zu_spaet" | "ausnahme" | null }>(`/api/admin/sessions/${id}/perf-ausnahme`, { method: "PUT", body: JSON.stringify({ an, notiz }) }),
   adminAbstuerze: (tage = 30) => req<AdminAbstuerze>(`/api/admin/abstuerze?tage=${tage}`),
   adminBewertungen: (erledigte = false) => req<{ bewertungen: AdminBewertung[]; anzahl_erledigt: number }>(`/api/admin/bewertungen${erledigte ? "?erledigte=true" : ""}`),
   adminBewertungStatus: (id: number, status: BewertungStatus, notiz?: string, antwort?: string) =>
@@ -2110,7 +2113,7 @@ export const api = {
     // Saison mit Punkten ab 1.1.2027 (fehlt bei aelteren Servern)
     saison?: { jahr: number; ab: string; bis: string; gestartet: boolean; punkte: number; platzpunkte: number; tage: number;
       rang: number | null; fahrer: number; regel: { platz: number[]; mitmachen: number; min_feld: number; kategorien: string[]; max_tag: number;
-        min_tage?: number };
+        min_tage?: number; frist_tage?: number; kulanz_bis?: string };
       // Punkte je Tag (05.12.2026, aeltere Server ohne): eigener Schnitt, Rang ab regel.min_tage Tagen
       schnitt?: number | null; schnitt_rang?: number | null; schnitt_fahrer?: number;
       // Saison-Rangliste (04.12.2026): Top 10, eigene Zeile, Freunde; vor dem ersten Start ein Probelauf (probe_ab)

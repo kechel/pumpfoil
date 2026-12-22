@@ -22,7 +22,7 @@ from sqlalchemy.dialects.postgresql import JSONB
 from pydantic import BaseModel
 from sqlalchemy.orm import Session, joinedload, object_session
 
-from .. import export_track, media, models, storage
+from .. import export_track, media, models, perf_frist, storage
 from ..suche import bedingung_oder_alles as _such_alles, wort_bedingung as _such
 from ..analysis import EXCLUDE_MARGIN_MS, dump_excluded_windows, excluded_windows, maybe_auto_trim, run_analysis
 from ..analysis import lage
@@ -682,6 +682,15 @@ def _data_version(s, zv: bool) -> int | None:
     return zeitverbergen.stempel(dv) if zv else dv   # R2-G2: Auswertungszeit verraet das Fahrtende
 
 
+def _perf_frist(s) -> str | None:
+    """Zu spaet fuers Performance-Board? Nur, wo das Board ueberhaupt gilt (Sportart, Zeitraum)."""
+    from .community import PERF_AB, PERF_SPORTARTEN
+    if (s.sport_class or "pumpfoil") not in PERF_SPORTARTEN[-1].split("+") or s.started_at is None:
+        return None
+    start = s.started_at if s.started_at.tzinfo else s.started_at.replace(tzinfo=timezone.utc)
+    return perf_frist.stand(s) if start >= PERF_AB else None
+
+
 _VERKNUEPFUNG = ("suunto-", "polar-", "coros-", "strava-")
 
 
@@ -783,6 +792,7 @@ def _session_out(s: models.Session, with_analysis: bool, slim: bool = False, own
         sport_class=getattr(s, "sport_class", None) or "pumpfoil",
         sport_profil=sportprofil.profil(getattr(s, "sport_class", None)),
         data_quality=getattr(s, "data_quality", None) or "ok",
+        perf_frist=_perf_frist(s),
         sport_source=getattr(s, "sport_source", None) or "default",
         needs_classification=bool(getattr(s, "needs_classification", False)),
         sport_auto=(_sport_auto(s) if owned else None),

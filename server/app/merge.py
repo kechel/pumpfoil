@@ -11,7 +11,7 @@ import uuid as _uuid
 import numpy as np
 from sqlalchemy.orm import Session as DbSession
 
-from . import models, storage
+from . import models, perf_frist, storage
 from .analysis import run_analysis
 from .setup_snapshot import uebernehmen
 
@@ -328,6 +328,7 @@ def merge_sessions(db: DbSession, sessions: list[models.Session]) -> models.Sess
         mod_ok=any(x.mod_ok for x in sessions),
         # youtube_url (Legacy-Spiegel) setzt sync_video_mirror nach dem Übernehmen der Video-Rows.
     )
+    perf_frist.nach_zusammenfuehren(ns, sessions)
     db.add(ns)
     db.flush()
     # Fotos + Videos uebernehmen (mit Herkunft fuers Auflösen); Quellen archivieren.
