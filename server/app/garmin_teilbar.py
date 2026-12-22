@@ -24,6 +24,7 @@ sichtbaren Session (Zuschnitt, Sportart, Ausruestung, aussortierte Laeufe von Ha
 from __future__ import annotations
 
 import logging
+from datetime import datetime, timezone
 
 from sqlalchemy.orm import Session as DbSession
 
@@ -192,10 +193,16 @@ def faellige_nachziehen(db: DbSession, max_n: int = 5) -> int:
         "JOIN sessions e ON e.merged_into = g.id JOIN analysis_results ae ON ae.session_id = e.id "
         "WHERE g.session_uuid LIKE 'garmin-%' AND g.deleted = false AND e.session_uuid NOT LIKE 'garmin-%' "
         "AND e.session_uuid NOT LIKE 'merge-%' AND e.session_uuid NOT LIKE 'split-%' AND ae.created_at < ag.created_at "
+        # 22.12.2026: created_at aendert sich beim Neurechnen mit gleichem Ergebnis NICHT -> dieselben fuenf Sessions liefen
+        # in jedem Takt (alle 20 s) erneut, die uebrigen kamen nie dran. Erledigt = nach der Garmin-Auswertung angefasst.
+        "AND coalesce(e.updated_at, e.created_at) < ag.created_at "
         "ORDER BY g.id DESC LIMIT :n"), {"n": max_n}).all()
     n = 0
     for (gid,) in zeilen:
         g = db.get(models.Session, gid)
-        if g is not None and nachziehen(db, g) is not None:
+        e = nachziehen(db, g) if g is not None else None
+        if e is not None:
+            e.updated_at = datetime.now(timezone.utc)      # auch nach einem Fehler: sonst haengt der Takt an dieser Session
+            db.commit()
             n += 1
     return n

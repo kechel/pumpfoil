@@ -529,7 +529,7 @@ def tafel_berechnen(db: Session, team: models.Team, tf: models.TeamTafel, period
     out: list[dict] = []
     strittig = strittige_sessions(db)
     if fenster is not None and EL.aktiv():
-        out = _event_zeilen(db, tf, filtern, fenster, strittig, ausgenommen, netzweit=alle)
+        out = _event_zeilen(db, tf, filtern, fenster, strittig, ausgenommen, netzweit=alle and _events_netz())
     elif tf.kennzahl in BEST or tf.kennzahl in SPRINT:
         valcol = _sprint_col(tf.kennzahl) if tf.kennzahl in SPRINT else C.REC_COL[tf.kennzahl][0]
         q = C._community(db.query(U.id, valcol, S.id, S.started_at, C.NAME, U.avatar_url, S.place_name,
@@ -594,6 +594,16 @@ def tafel_berechnen(db: Session, team: models.Team, tf: models.TeamTafel, period
     lauf_dazu(db, tf.kennzahl, out)
     _cache_setzen(key, out)
     return out
+
+
+def _events_netz() -> bool:
+    """Federationsweite Events moeglich? Nein (FED_EVENTS_NETZ=0 oder keine Federation) -> globale Events zaehlen wie die
+    lokalen Bestenlisten, Garmin-Connect-Fahrten eingeschlossen."""
+    try:
+        from .federation.konfig import events_netz_an
+        return events_netz_an()
+    except ImportError:
+        return False
 
 
 def _event_zeilen(db: Session, tf: models.TeamTafel, filtern, fenster, strittig: set[int],
@@ -1605,7 +1615,8 @@ def event_summen(db: Session, t: models.Team, e: models.TeamEvent, nur: list[int
                "spots": int(nspots or 0), "aktive": int(aktive or 0)}
         try:  # Federation: Partner-Fahrer (globale Events: alle, Team-Events: Gaeste) dazu
             from .federation.bestenlisten import event_summen_dazu
-            event_summen_dazu(db, hit, ids, sportart, accel_only, fenster, list(spots) if spots else None, bool(e.ohne_dateien))
+            if not alle or _events_netz():
+                event_summen_dazu(db, hit, ids, sportart, accel_only, fenster, list(spots) if spots else None, bool(e.ohne_dateien))
         except Exception:  # noqa: BLE001
             import logging
             logging.getLogger(__name__).exception("Federation: Partner nicht in die Event-Summen eingerechnet")

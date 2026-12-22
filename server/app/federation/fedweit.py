@@ -84,7 +84,7 @@ def einstellung(db: Session, event_id: int) -> FedEventEinstellung | None:
 
 
 def ist_fed_weit(db: Session, e) -> bool:
-    if e is None or not getattr(e, "global_event", False) or not konfig.aktiv():
+    if e is None or not getattr(e, "global_event", False) or not konfig.events_netz_an():
         return False
     st = einstellung(db, e.id)
     return bool(st and st.fed_weit)
@@ -129,7 +129,7 @@ def wertung_stand(e) -> tuple:
 def sperre_vorher(db: Session, e) -> tuple | None:
     """VOR dem Uebernehmen der Formularwerte (api/teams.event_aendern): Vergleichswert, wenn das Event federationsweit
     und gesperrt ist — sonst None."""
-    if not konfig.aktiv():
+    if not konfig.events_netz_an():
         return None
     st = einstellung(db, e.id)
     if not st or not st.fed_weit or not gesperrt(db, e):
@@ -162,7 +162,7 @@ def standard_fed_weit(db: Session, e, von: int, an: bool = True) -> None:
     """Globale Events sind federationsweit, wenn nichts anderes eingestellt ist (Jan, 27.11.2026: „das sollte 'default'
     werden bei globalen events" — „also promoten, und bei der annahme direkt 'fed-weit akzeptieren' mit einem klick").
     Legt die Einstellung nur an, wenn es noch keine gibt; Aufrufer committet."""
-    if not konfig.aktiv() or einstellung(db, e.id) is not None:
+    if not konfig.events_netz_an() or einstellung(db, e.id) is not None:
         return
     try:
         einstellung_setzen(db, e, {"fed_weit": bool(an)}, von)
@@ -174,6 +174,8 @@ def einstellung_setzen(db: Session, e, body: dict, admin_id: int) -> dict:
     """Admin (offizielles Team, globales Event): Einstellungen setzen. Gesperrt (begonnen oder erste Teilnahme) -> keine
     Aenderung mehr, auch nicht von knoten-global auf federationsweit. `zusatz_text` wird ignoriert (immer leer)."""
     from .. import teams as T
+    if not konfig.events_netz_an():
+        raise HTTPException(403, "events_netz_aus")
     if not getattr(e, "global_event", False) or (e.team_id != T.offizielles_team_id(db) and not T.ist_promoted(e)):
         raise HTTPException(403, "nur_global")      # offizielles Team oder angenommener Vorschlag (27.11.2026)
     if e.eingefroren_am is not None:

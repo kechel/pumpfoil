@@ -34,7 +34,7 @@ def name_hash(name: str) -> str:
 
 
 def bei_partnern(db: Session, name: str) -> bool:
-    if not konfig.aktiv() or not (name or "").strip():
+    if not konfig.events_netz_an() or not (name or "").strip():      # Netz ruht: nur die Namen hier zaehlen
         return False
     # Neu: Hash (`name_klein` = Hash); Altbestand bzw. aeltere Partner: Klartext klein
     return db.query(FedFremdName.id).join(FedPartner, FedPartner.id == FedFremdName.partner_id).filter(

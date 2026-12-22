@@ -1087,7 +1087,7 @@ def admin_event_ausblenden(instanz: str, event_id: int, body: dict = Body(...),
 @router.get("/ich")
 def ich(user: models.User = Depends(current_user), db: Session = Depends(get_db)) -> dict:
     h = anmeldung.gast_heimat(db, user)
-    return {"instanz": konfig.instanz(), "gast": h is not None, **(h or {})}
+    return {"instanz": konfig.instanz(), "gast": h is not None, "events_netz": konfig.events_netz_an(), **(h or {})}
 
 
 # ------------------------------------------------------------------ Relay-Stufe 2: Zustimmung je Nutzer
@@ -1157,6 +1157,8 @@ def global_setzen(body: dict = Body(...), user: models.User = Depends(current_us
         from .jugend import sperre
         sperre(user)                         # AUFTRAG-5 E5
         if relay2.zustimmung(user) is not True:
+            if not konfig.events_netz_an():  # 22.12.2026: keine neuen Einwilligungen ohne Zweck (auch nicht aus den Apps)
+                raise HTTPException(409, "The network is paused – no consent needed. Everyone is already on the board.")
             from .register import neu_ja_pruefen
             neu_ja_pruefen(db, user.id, "netzweit")     # erneutes Ja hoechstens 1 h nach dem letzten Widerruf (21.11.2026)
     if body["fed_global"] is False and isinstance(body.get("global_events_aus"), bool):

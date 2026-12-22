@@ -39,6 +39,21 @@ export async function fedPost<T>(pfad: string, body: unknown, method: "POST" | "
   return r.json();
 }
 
+// Federationsweite Events moeglich (server FED_EVENTS_NETZ, 22.12.2026)? Aus = Events wie vor der Federation: nur „Global",
+// keine Haken, Zustimmungen oder Netz-Saetze an Events und Teams. Unbekannt (Gast, laedt noch) = aus. Einmal je Seitenaufruf.
+let eventsNetz: Promise<boolean> | undefined;
+export function useFedEvents(): boolean {
+  const [an, setAn] = useState(false);
+  useEffect(() => {
+    if (!getToken()) return;
+    eventsNetz ??= fedGet<{ events_netz?: boolean }>("/api/fed/ich").then((x) => x.events_netz !== false).catch(() => { eventsNetz = undefined; return false; });
+    let da = true;
+    eventsNetz.then((x) => { if (da) setAn(x); });
+    return () => { da = false; };
+  }, []);
+  return an;
+}
+
 // Ist auf dieser Instanz die Federation an? (/api/fed/* antwortet sonst 404) — einmal je Seitenaufruf gefragt.
 let fedAktivStand: boolean | undefined;
 export function useFedAktiv(): boolean {

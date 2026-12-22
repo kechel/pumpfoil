@@ -20,7 +20,7 @@ import { MyFoilsSubline, MySportsSubline } from "../components/MyFoilsSubline";
 import { NotificationsToggle } from "../components/NotificationsToggle";
 import { ZonesCard } from "../components/ZonesCard";
 import { PublicProfileCard } from "../components/PublicProfileCard";
-import { useFedAktiv } from "../federation/fed";   // Federation
+import { useFedAktiv, useFedEvents } from "../federation/fed";   // Federation
 import { useFt } from "../federation/i18n";   // Federation
 import { NameVerfuegbar, NamensKonflikt } from "../federation/NameVerfuegbar";
 const FedEinstellungen = lazy(() => import("../federation/FedEinstellungen"));
@@ -38,6 +38,7 @@ const SportartenTeil = lazy(() => import("./Foils").then((m) => ({ default: m.Sp
 export default function Settings() {
   const { t } = useI18n();
   const fedAktiv = useFedAktiv();   // Federation
+  const fedNetz = useFedEvents();   // Netz ruht (FED_EVENTS_NETZ=0): kein Hinweis unter Privatsphaere, der Reiter bleibt
   const ft = useFt();   // Federation-Woerterbuch
   const [ptab, setPtab] = useReiter("profil", ["uebersicht", "ich", "konten", "freunde", "team", "sportarten", "ausruestung", "fahren", "privat", "darstellung", "konto", "federation"], "uebersicht");
   const [name, setName] = useState("");
@@ -459,7 +460,7 @@ export default function Settings() {
       {ptab === "privat" && <div className="[&>*:first-child]:mt-0">
       {/* Federation (Jan 14.11.2026): Weg zu Zustimmung, Freigaben und „Meine Daten" (06.12.2026: ohne
           „Backup", das es dort nicht mehr gibt; Text aus dem Federation-Woerterbuch) */}
-      {fedAktiv && (
+      {fedAktiv && fedNetz && (
         <button type="button" onClick={() => setPtab("federation")}
           className="mb-4 block w-full rounded-xl border border-brand-500/40 bg-brand-500/10 p-3 text-left text-sm text-slate-200 hover:bg-brand-500/20">
           <b>Federation:</b> {ft("settings.fedLink")}

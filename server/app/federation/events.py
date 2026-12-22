@@ -505,7 +505,7 @@ def _kachel(db: Session, p: FedPartner, d: dict, gastgeber: str | None = None) -
 
 
 def kacheln_global(db: Session, mit_ausgeblendeten: bool = False) -> list[dict]:
-    if not konfig.aktiv():
+    if not konfig.events_netz_an():
         return []
     out = []
     for g, eid, d, p, via in globale(db, mit_ausgeblendeten):
@@ -525,7 +525,7 @@ def _ist_mitglied(uid: int, mitglieder_json: str | None) -> bool:
 
 
 def kacheln_team(db: Session, uid: int) -> list[dict]:
-    if not konfig.aktiv():
+    if not konfig.events_netz_an():
         return []
     out = []
     for e, p in (db.query(FedFremdTeamEvent, FedPartner).join(FedPartner, FedPartner.id == FedFremdTeamEvent.partner_id)

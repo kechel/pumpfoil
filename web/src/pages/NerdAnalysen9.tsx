@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { FoilIcon } from "../components/Icons";
 import { NerdNav } from "../components/NerdNav";
 import { useI18n, useT } from "../i18n";
+import { useFt } from "../federation/i18n";
 import { NERD9, type N9 } from "./nerd9.i18n";
 import { useSprachSeite, ohneMarkup } from "../lib/seo";
 
@@ -112,10 +113,16 @@ export default function NerdAnalysen9() {
   const { lang } = useI18n();
   const t = useT();
   const c = NERD9[lang] ?? NERD9.en!;
+  const ft = useFt();
   useSprachSeite("/nerd-analysen-9", lang, c.h1, ohneMarkup(c.subtitle));
   return (
     <div className="w-full">
       <Link to="/nerd-analysen-8" className="text-sm text-brand-400 hover:underline">{c.back}</Link>
+      {/* 22.12.2026: Netz ruht — Performance-Board und Events nehmen seitdem die bessere Aufnahme, nicht die teilbare */}
+      <p className="mt-3 rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-sm text-slate-200">
+        <b>{ft("ruht.titel")}.</b>{" "}
+        <Link to="/nerd-analysen-10" className="text-brand-600 underline dark:text-brand-300">{ft("ruht.link")}</Link>
+      </p>
       <h1 className="mb-1 mt-4 flex items-center gap-2 text-2xl font-bold">
         <FoilIcon className="h-7 w-7 text-brand-400" /> {c.h1}
       </h1>

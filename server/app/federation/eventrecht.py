@@ -51,7 +51,7 @@ class FedEventRecht(Base):
 
 def aktiv() -> bool:
     from . import konfig
-    return konfig.aktiv()
+    return konfig.events_netz_an()      # FED_EVENTS_NETZ=0: jeder Admin, wie ohne Federation
 
 
 def inhaber_id(db: Session) -> int | None:

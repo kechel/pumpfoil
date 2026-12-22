@@ -5,6 +5,7 @@
 //  * Gaeste (ohne Login): nur die oeffentliche Bestenliste — Rang, Name, Initialen, Wert. Keine Links.
 // Die Regeln setzt der Server (server/app/teams.py); hier wird nur gezeigt, was er liefert.
 import { Heimat } from "../federation/Heimat";
+import { useFedEvents } from "../federation/fed";
 import { FedTeamNetzHinweis, FedTeamNetzKlein, fedTeamNetzZustimmen } from "../federation/FedTeamNetz";
 import { ZurueckPfeil } from "../components/ZurueckPfeil";
 import { useEffect, useState } from "react";
@@ -44,6 +45,7 @@ export function BeitrittDialog({ name, oeffentlich, freigabeNoetig, busy, onJa, 
   name: string; oeffentlich: boolean; freigabeNoetig: boolean; busy: boolean; onJa: () => void; onNein: () => void; slug?: string;
 }) {
   const { t } = useI18n();
+  const fedEvents = useFedEvents();   // aus: Beitritt ohne Netz-Zustimmung
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4" onClick={onNein}>
       <div className="w-full max-w-md rounded-2xl border border-slate-700 bg-white p-5 dark:bg-slate-900" onClick={(e) => e.stopPropagation()}>
@@ -56,7 +58,7 @@ export function BeitrittDialog({ name, oeffentlich, freigabeNoetig, busy, onJa, 
         <FedTeamNetzKlein slug={slug} />
         <div className="flex justify-end gap-2">
           <button onClick={onNein} className="rounded-xl border border-slate-700 px-4 py-2 text-sm text-slate-200 hover:bg-slate-800">{t("common.cancel")}</button>
-          <button onClick={() => { fedTeamNetzZustimmen(slug); onJa(); }} disabled={busy} className="team-knopf rounded-xl px-4 py-2 text-sm font-semibold disabled:opacity-50">
+          <button onClick={() => { fedTeamNetzZustimmen(slug, fedEvents); onJa(); }} disabled={busy} className="team-knopf rounded-xl px-4 py-2 text-sm font-semibold disabled:opacity-50">
             {freigabeNoetig ? t("team.join.anfragen") : t("team.join.beitreten")}
           </button>
         </div>

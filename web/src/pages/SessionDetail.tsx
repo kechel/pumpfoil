@@ -80,6 +80,7 @@ import { ladeSessionView, merkeSessionView, type ColorMode } from "../lib/sessio
 import { maxVon, minMax } from "../lib/minmax";
 import { kennzahl } from "../lib/teamKennzahlen";
 import { useFt } from "../federation/i18n";
+import { useFedEvents } from "../federation/fed";
 
 // YouTube-Video-ID aus einer URL ziehen (watch?v=, youtu.be/, shorts/, embed/).
 function ytId(url: string | null | undefined): string {
@@ -1508,6 +1509,7 @@ export default function SessionDetail() {
   const nennung = useNennung(session);
   const nennungText = useNennungText(nennung);
   const ft = useFt();   // Federation-Woerterbuch
+  const fedNetz = useFedEvents();   // Netz ruht: keine „zaehlt im Netz"-Vermerke
   const geraetLabel = nennung?.geraet || session?.device_label;
 
   // Karte initialisieren (einmal je Session).
@@ -3806,7 +3808,7 @@ export default function SessionDetail() {
           <span>{t("au.title")} </span>
           {session.aufnahmen!.map((a, i) => {
             const name = a.art === "verknuepfung" ? (a.quelle ?? "") : t(`au.${a.art}`);
-            const zusatz = [a.angezeigt ? t("au.shown") : null, a.netz ? t("au.netz") : null].filter(Boolean).join(", ");
+            const zusatz = [a.angezeigt ? t("au.shown") : null, a.netz && fedNetz ? t("au.netz") : null].filter(Boolean).join(", ");
             const wechselbar = session.garmin_varianten && (a.art === "garmin" || a.art === "app") && !a.angezeigt
               && (a.id === session.garmin_varianten.garmin || a.id === session.garmin_varianten.app);
             const text = <>{name}{a.geraet ? ` · ${a.geraet}` : ""}{zusatz ? ` (${zusatz})` : ""}</>;
@@ -3823,7 +3825,7 @@ export default function SessionDetail() {
               </span>
             );
           })}
-          {!session.aufnahmen!.some((a) => a.netz) && <span> — {t("au.nichtNetz")}</span>}
+          {fedNetz && !session.aufnahmen!.some((a) => a.netz) && <span> — {t("au.nichtNetz")}</span>}
         </div>
       )}
     </div>

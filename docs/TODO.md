@@ -1787,6 +1787,10 @@ Nebenbei gefragt (kein Fehler): Uhr zeigt 2–3 Laeufe, Server 5+ — Uhr zaehlt
   der Session (`PUT /api/admin/sessions/{id}/perf-ausnahme`), Hinweis fuer den Besitzer (`perf_frist` in SessionOut).
 - 🔲 Federation: Partner-Sessions kennen keinen Eingang -> Frist dort nachruesten, falls je wieder Partner dazukommen.
 - 🔲 Apps: Hinweis `perf_frist` an der Session (naechste Android-/iOS-Fassung, noetig vor 01.07.2027).
+- ✅ 22.12. `FED_EVENTS_NETZ=0` („Netz ruht"): globale Events wie vor der Federation (alle, ohne Zustimmung, Garmin Connect
+  zaehlt, jeder Admin verwaltet), keine neuen Zustimmungen, keine Netz-Vermerke im Web, Partner sperren keine Namen und machen
+  keine Tage vorlaeufig. Behoben: Abgleich rechnete alle 20 s dieselben fuenf Garmin-Sessions neu.
+- 🔲 Apps: Federation-Bereich in den Einstellungen wie im Web ausgrauen (heute nur Ablehnung durch den Server, 409).
 - 🔲 Einladung (perf.einladung.*) und Info-Kasten Federation in die Apps (naechste Android-/iOS-Fassung).
 - 🔲 Nerd Teil 10 in die uebrigen Sprachen, danach SPRACH_SEITEN + Sitemap.
 

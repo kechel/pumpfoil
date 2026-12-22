@@ -1174,7 +1174,7 @@ def performance_vorlaeufig_ab(db: Session) -> str | None:
     """Erster UTC-Tag, der noch vorlaeufig ist, weil ein aktiver direkter Partner nicht ueber dessen Ende hinaus gemeldet
     hat (FedPartner.stand_bis, Endgueltigkeit je Knoten 21.11.2026) — None, wenn alle weiter sind als heute. Partner ohne
     jede Meldung (aeltere Fassung) zaehlen nicht."""
-    if not konfig.aktiv():
+    if not konfig.events_netz_an():          # Netz ruht: ein stiller Partner macht keine Tage vorlaeufig
         return None
     staende = [p.stand_bis for p in db.query(FedPartner).filter(FedPartner.aktiv.is_(True))
                if not getattr(p, "nur_relay", False) and p.stand_bis is not None]

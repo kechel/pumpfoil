@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useT } from "../i18n";
 import { kennzahl as kennzahlInfo } from "../lib/teamKennzahlen";
-import { fedGet, fedPost } from "./fed";
+import { fedGet, fedPost, useFedEvents } from "./fed";
 import { FtFett, UebersetzungHinweis, useFt, useFedLocale, type FtFunc } from "./i18n";
 import { useFedDe } from "./transparenz";
 
@@ -198,6 +198,7 @@ type Einst = {
 /** Admin: Abschnitt „Federationsweit" im Formular eines gespeicherten globalen Events des offiziellen Teams. */
 export function FedEventEinstellungen({ eventId }: { eventId: number }) {
   const ft = useFt();
+  const netz = useFedEvents();
   const de = useFedDe();   // Admin-Teil: bleibt Deutsch/Englisch (Entscheidung 21.11.2026)
   const [e, setE] = useState<Einst | null>(null);
   const [entwurf, setEntwurf] = useState<Partial<Einst>>({});
@@ -206,7 +207,7 @@ export function FedEventEinstellungen({ eventId }: { eventId: number }) {
   const pfad = `/api/fed/admin/event/${eventId}/einstellung`;
   const laden = () => fedGet<Einst>(pfad).then((x) => { setE(x); setEntwurf({}); }).catch(() => setE(null));
   useEffect(() => { laden(); }, [eventId]);  // eslint-disable-line react-hooks/exhaustive-deps
-  if (!e) return null;
+  if (!e || !netz) return null;
   const w = { ...e, ...entwurf };
   const speichern = async (body: Partial<Einst>) => {
     setMeldung(null);
@@ -297,10 +298,13 @@ type TeamStand = { angenommen: boolean; seit: string | null; fassung: number; an
 export function FedTeamBedingung({ slug }: { slug: string }) {
   const ft = useFt();
   const locale = useFedLocale();
+  const netz = useFedEvents();
   const [s, setS] = useState<TeamStand | null>(null);
   const pfad = `/api/fed/team/${encodeURIComponent(slug)}/bedingung`;
   useEffect(() => { fedGet<TeamStand>(pfad).then(setS).catch(() => setS(null)); }, [pfad]);
   // Offizielles (knoten-globales) Team: nie „Im Netz zeigen" (Jan 01.12.2026) — der Server lehnt es auch ab
+  // Netz ruht (FED_EVENTS_NETZ=0): keine Frage mehr; wer frueher angenommen hat, kann es weiter beenden
+  if (!netz && !(s?.angenommen && s.leiter)) return null;
   if (!s || (!s.leiter && !s.angenommen) || (s.offiziell && !s.angenommen)) return null;
   const setzen = async (an: boolean) => { setS(await fedPost<TeamStand>(pfad, { an }, "PUT")); };
   const alt = s.angenommen && (s.angenommen_fassung ?? 1) < s.fassung;

@@ -15,6 +15,12 @@
                      0 = Board fuer alle ohne Zustimmung (Jan 19.12.2026: „serverseitig steuern … ob das performance board
                      jetzt einen consent verlangt oder nicht"). Wirkt in Web und Apps ab Android 1.1.55 / iOS 1.1.72;
                      aeltere Apps kennen das Feld nicht und zeigen weiter das Tor. Settings › Federation bleibt so oder so.
+  FED_EVENTS_NETZ    1 (Standard) = globale Events koennen federationsweit sein (Vorgabe fuer neue), mit Mitmachen je Event.
+                     0 = Events wie vor der Federation (Jan 22.12.2026: „nur die normalen node globalen events … auch
+                     keine zustimmungen"): jedes globale Event gilt nur hier und fuer alle, Garmin-Connect-Fahrten zaehlen,
+                     jeder Admin verwaltet sie, keine Events von Partnern, keine Netz-Fragen an Teams. Seit 22.12.2026
+                     zugleich „das Netz ruht": keine neuen Zustimmungen (Widerruf geht immer), Partner bestimmen weder
+                     Anzeigenamen noch „vorlaeufig" im Performance-Board, keine Netz-Vermerke im Web.
   FED_TESTNETZ       1 = dieser Knoten gehoert zu einem TESTNETZ (06.12.2026): die drei oeffentlichen Wurzelschluessel der
                      signierten Serverliste kommen aus FED_WURZELN (durch Komma getrennt) statt aus dem Code (WURZELN),
                      auch nach dem Livegang; dazu die Testnetz-Lockerungen (Fassungen ohne 7-Tage-Vorlauf). Im echten Netz
@@ -62,6 +68,11 @@ def testnetz() -> bool:
 def performance_tor_an() -> bool:
     """Performance-Board nur mit Zustimmung (FED_PERFORMANCE_TOR, Standard 1)? Siehe Kopf."""
     return os.environ.get("FED_PERFORMANCE_TOR", "1").strip() != "0"
+
+
+def events_netz_an() -> bool:
+    """Federationsweite Events moeglich (FED_EVENTS_NETZ, Standard 1)? Siehe Kopf."""
+    return aktiv() and os.environ.get("FED_EVENTS_NETZ", "1").strip() != "0"
 
 
 def abfrage_an() -> bool:

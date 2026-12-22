@@ -12,7 +12,7 @@ import { Link, useParams } from "react-router-dom";
 import { Avatar, Card, Spinner } from "../components/ui";
 import { TeamHerkunft } from "../components/TeamHerkunft";
 import TeamWappen from "../components/TeamWappen";
-import { fedGet, fedPost } from "./fed";
+import { fedGet, fedPost, useFedEvents } from "./fed";
 import { PlattformIcon, PlattformZeile, type PlattformKennung } from "./Plattform";
 import { useFt } from "./i18n";
 
@@ -26,15 +26,16 @@ function useStand(slug?: string) {
 }
 
 /** Beim Klick auf Beitreten/Anfragen: Zustimmung festhalten (Register). Fehler stoppen den Beitritt nicht. */
-export function fedTeamNetzZustimmen(slug?: string): void {
-  if (slug) fedPost(pfad(slug), {}, "PUT").catch(() => {});
+export function fedTeamNetzZustimmen(slug: string | undefined, netz: boolean): void {
+  if (slug && netz) fedPost(pfad(slug), {}, "PUT").catch(() => {});
 }
 
 /** Satz im Beitritts-Dialog. Ohne Federation (404) nichts. */
 export function FedTeamNetzKlein({ slug }: { slug?: string }) {
   const ft = useFt();
   const [s] = useStand(slug);
-  if (!s || s.netzweit) return null;           // 28.11.2026: mit „netzweit" kein Satz (Jan: nie wieder ein Dialog)
+  const netz = useFedEvents();
+  if (!s || s.netzweit || !netz) return null;           // 28.11.2026: mit „netzweit" kein Satz (Jan: nie wieder ein Dialog)
   const jetzt = s.im_netz ? ft("teamNetz.currentlyYes") : ft("teamNetz.currentlyNo");
   return <div className="mb-4"><EinSatz klein satz={ft("teamNetz.byJoiningYouAppearIn")}>
     {ft("consent.teamNetz", { jetzt })}</EinSatz></div>;
@@ -44,7 +45,8 @@ export function FedTeamNetzKlein({ slug }: { slug?: string }) {
 export function FedTeamNetzHinweis({ slug }: { slug?: string }) {
   const ft = useFt();
   const [s, setS] = useStand(slug);
-  if (!s || !s.im_netz || !s.mitglied) return null;
+  const netz = useFedEvents();
+  if (!s || !s.im_netz || !s.mitglied || !netz) return null;
   if (s.zugestimmt) return (
     <p className="mb-3 text-xs text-slate-400">{ft("teamNetz.thisTeamIsShownIn")}</p>
   );

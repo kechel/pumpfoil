@@ -741,6 +741,7 @@ def _garmin_varianten(db: Session, s: models.Session, out, quelle: str | None, o
     beide Fassungen sind gerechnet. Jan: „wenn es hier wirklich unterschiede gibt einen umschalter in den session-details
     garmin connect / pumpfoil app". `?quelle=app` -> Auswertung (und Zeitachse) der eigenen Aufnahme; alles andere
     (Likes, Fotos, Ausruestung, Einordnung) bleibt die der sichtbaren Session."""
+    from ..teams import _events_netz as events_netz
     from .. import garmin_teilbar as _gt
     if not (s.session_uuid or "").startswith(_gt.PRAEFIX_GARMIN):
         return
@@ -754,7 +755,7 @@ def _garmin_varianten(db: Session, s: models.Session, out, quelle: str | None, o
     d_g, d_e = float(a_g.foiling_distance_m or 0), float(a_e.foiling_distance_m or 0)
     unterschied = (a_g.num_runs or 0) != (a_e.num_runs or 0) or abs(d_g - d_e) > 0.02 * max(d_g, d_e, 1.0)
     aktiv = "app" if quelle == "app" else "garmin"
-    out.garmin_varianten = {"garmin": s.id, "app": e.id, "netz": "app" if _gt.an() else "garmin", "aktiv": aktiv,
+    out.garmin_varianten = {"garmin": s.id, "app": e.id, "netz": "app" if _gt.an() and events_netz() else "garmin", "aktiv": aktiv,
                             "unterschied": bool(unterschied)}
     if aktiv == "app":
         o_e = _session_out(e, with_analysis=True, owned=owned, ort_echt=ort_echt)

@@ -8,7 +8,7 @@ import { BellIcon, CameraIcon, ChatBubbleIcon, CheckIcon, CloseIcon, DoubleCheck
 import { FotoStapel } from "./FotoStapel";
 import { Chat } from "./Chat";
 import { useT } from "../i18n";
-import { fedPost } from "../federation/fed";   // Partner-Fahrer in der Personensuche
+import { fedPost, useFedEvents } from "../federation/fed";   // Partner-Fahrer in der Personensuche
 import { getToken } from "../lib/api";
 import { useFt } from "../federation/i18n";
 
@@ -54,6 +54,7 @@ export function DmWidget() {
   const [fedResults, setFedResults] = useState<{ fid: number; display_name: string; avatar_url: string | null }[]>([]);
   const [fedOhneJa, setFedOhneJa] = useState(false);   // ohne „Ja … weltweite Ranglisten": Hinweis statt stummer Leere
   const ft = useFt();
+  const fedNetz = useFedEvents();   // Netz ruht: kein Hinweis auf Fahrer anderer Server
   // Verschiebbares Popup (nur Desktop; Nutzer-Feedback: verdeckt sonst Statistiken). Position NUR im
   // Speicher (kein localStorage) — Reload = zurück auf die Ausgangsposition (Rettungsanker,
   // falls man sich verschoben hat). Clamp hält die Titelzeile IMMER im Viewport (Fenster ist
@@ -459,7 +460,7 @@ export function DmWidget() {
                         {fedResults.map(fedRow)}
                       </div>
                     )}
-                    {fedOhneJa && (
+                    {fedNetz && fedOhneJa && (
                       <p className="px-3 py-2 text-sm text-slate-400">
                         {ft("dm.youFindRidersOnOther")}
                       </p>
