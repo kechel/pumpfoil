@@ -1323,11 +1323,16 @@ NAECHSTES: list[dict] = [
     # Amazfit 1.0.18 am 24.11. eingereicht -> IN_REVIEW.
     # 25.11.2026 (T-Rex 3 Pro: langes SELECT = System-Sprachassistenz): Sperrschirm nennt den Ort. (Fall 2026-11-10-b)
     # 22.12.2026: Performance-Board 2027 aus dem Web (2e4233754, 1a09d136b) in beide Apps — Einladung unter Punkte, Frist-Hinweis an
-    # der Session, Kasten „Netz ruht" in Einstellungen › Federation. Android kompiliert, iOS nur swiftc -parse; nicht gebumpt.
+    # der Session, Kasten „Netz ruht" in Einstellungen › Federation. Android kompiliert, iOS nur swiftc -parse.
+    # Gebumpt 22.12.: Android 1.1.56 (71) / Wear 1.2.56 (1067, ohne Aenderung, geht wie immer mit) / iOS 1.1.73 (85).
     {"name": "Android phone", "version": "1.1.56",
      "items": [
          "Performance › Points invites you to the 2027 season and explains which late rides still count.",
          "A ride that arrived too late for the Performance board says so on the session.",
+     ]},
+    {"name": "Wear OS", "version": "1.2.56",
+     "items": [
+         "No changes on the watch; released together with the phone app.",
      ]},
     {"name": "iPhone + Apple Watch", "version": "1.1.73",
      "items": [
