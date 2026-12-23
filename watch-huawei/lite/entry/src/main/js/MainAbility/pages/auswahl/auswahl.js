@@ -16,12 +16,12 @@ function holeRecorder() {
 
 export default {
   // eintraege: [{b: Begriff, z: Wert, n: "2/7", a: Aktion}] — eine Swiper-Seite je Eintrag, davor Seite 0 = zurueck.
-  data: { eintraege: [], seite: 1, kroneWerte: [], kroneStand: 10 },
+  data: { eintraege: [], seite: 1, kroneWerte: [], kroneStand: 0 },
   onInit() {
     R = holeRecorder();
-    // Krone nach dem ersten Bild, 21 Zeilen (s. index.js krone)
+    // Krone nach dem ersten Bild, 21 Zeilen; kroneStand erst NACH der Liste auf 10 (s. index.js weiter2)
     var t1 = this;
-    setTimeout(function () { var w = []; for (var k = 0; k <= 20; k++) w.push("" + k); t1.kroneWerte = w; t1.kAlt = 10; }, 30);
+    setTimeout(function () { var w = []; for (var k = 0; k <= 20; k++) w.push("" + k); t1.kroneWerte = w; t1.kroneStand = 10; t1.kAlt = 10; }, 30);
     var keys = ["alarm", "thresholds", "autoFoil", "manual", "layoutsShort", "lock", "autoStart", "connect", "connected", "disconnect", "pairHint", "pairNoNet", "on", "off", "auto", "sport"];
     // Texte einmal je App-Lauf am Recorder gemerkt (AppGallery 07.12.2026: Wechsel in die Einstellungen zaeh)
     this.tx = R && R.auswahlTx;
@@ -80,11 +80,11 @@ export default {
   kroneFokus() { try { this.$refs.krone.rotation({ focus: true }); } catch (e) { console.error("Pumpfoil Krone: " + e); } },
   onHide() { try { this.$refs.krone.rotation({ focus: false }); } catch (e) { /* ohne */ } },
   krone(e) {
-    // Richtung wie index.js krone (1.0.11 zurueckgedreht), Picker nur zum Zuruecksetzen an die Mitte neu binden
+    // Wie index.js krone: d bleibt neu - alt, gedreht ist die Anzeige (d > 0 = zurueck, Inhalt laeuft nach unten)
     var neu = e ? e.newSelected : 10, d = neu - (this.kAlt || 10);
     this.kAlt = neu;
     if (neu <= 3 || neu >= 17) { this.kroneStand = this.kroneStand === 10 ? 11 : 10; this.kAlt = this.kroneStand; }
-    if (d) this.geheZu(this.seite + (d > 0 ? 1 : -1));
+    if (d) this.geheZu(this.seite + (d > 0 ? -1 : 1));
   },
   geheZu(n) {
     if (n > this.eintraege.length) n = this.eintraege.length;

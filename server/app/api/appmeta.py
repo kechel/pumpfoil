@@ -951,12 +951,13 @@ ABGELEHNT: list[dict] = [
      "abgelehnt": "2026-12-08",
      "grund": "on round watches the pause and discard buttons and the page dots reached past the screen edge; fixed for the next version"},
     {"name": "Huawei Watch GT / Fit / D", "version": "1.0.11",
-     # AppGallery-Mail 23.12.2026 (Jans Meldung): Einreichung 2026-12-17 17:48:11 „rejected"; Pruefbericht hinter dem AGC-Login
-     # (reportId 436cd612…), Inhalt noch offen. 1.0.11 hatte nur die Kronen-Richtung zurueckgedreht; das zu 1.0.10 verlangte
-     # Testvideo der Kopplung (rund + eckig) lag nicht bei. 1.0.10 war am 17.12. (Krone „opposite" + traege, D3/GT Runner 2),
+     # AppGallery-Mail 23.12.2026 (Jans Meldung): Einreichung 2026-12-17 17:48:11 „rejected"; Pruefbericht (reportId
+     # 436cd612…): 1) Login in der Handy-App „connection closed", Testvideo der Kopplung (rund + eckig) verlangt; 2) Krone
+     # „opposite" + „slow". Fix 1.0.12 (Startwert des Kronen-Pickers, Anzeige andersherum), s. docs/TODO.md. 1.0.10 war am 17.12. (Krone „opposite" + traege, D3/GT Runner 2),
      # 1.0.9 am 07.12. (Krone „opposite", GT 6/Fit 5), 1.0.8 am 01.12., 1.0.7 am 26.11. abgelehnt.
      "abgelehnt": "2026-12-23",
-     "grund": "the store review asked for further changes; we are working on the next version"},
+     "grund": "the reviewers could not sign in to the phone app, asked for a video of the pairing and found the crown turning the "
+              "wrong way; we are working on the next version"},
     # Huawei Watch 5 1.0.3 (abgelehnt 02.11.: Krone falsch herum, Rechtswischen) am 04.11. FREIGEGEBEN -> raus.
     {"name": "Android phone + Wear OS", "version": "1.1.40 / 1.2.40",
      # Google, 09.10.2026 (Jans Meldung): „Wear app functionality not working as described …

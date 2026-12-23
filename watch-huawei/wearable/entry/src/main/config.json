@@ -3,8 +3,8 @@
     "bundleName": "org.pumpfoil.huawei",
     "vendor": "pumpfoil",
     "version": {
-      "code": 1000011,
-      "name": "1.0.11"
+      "code": 1000012,
+      "name": "1.0.12"
     }
   },
   "deviceConfig": {},

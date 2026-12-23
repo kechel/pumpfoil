@@ -45,7 +45,7 @@ function art(p, gesamt) {
 export default {
   data: {
     ansicht: "bereit", zeit: "", strecke: "", info: "", balken: 0, balkenZeigen: false,
-    halten: true, kroneWerte: [], kroneStand: 10, tStart: "", tPause: "", tWeg: "", tStopp: "", tFertig: "", fZeit: "", fStrecke: "", fLaeufe: ""
+    halten: true, kroneWerte: [], kroneStand: 0, tStart: "", tPause: "", tWeg: "", tStopp: "", tFertig: "", fZeit: "", fStrecke: "", fLaeufe: ""
   },
   onInit() {
     R = holeRecorder();
@@ -73,7 +73,10 @@ export default {
       R.seitenTexte = { paused: R.seitenTx.paused };
     }
     this.tx = R.seitenTx; this.tFertig = this.tx.done;
-    // Krone erst nach dem ersten Bild (AppGallery 07.12.2026: Start > 1 s) und mit 21 statt 61 Zeilen; s. krone()
+    // Krone erst nach dem ersten Bild (AppGallery 07.12.2026: Start > 1 s) und mit 21 statt 61 Zeilen; s. krone().
+    // kroneStand beginnt bei 0 und wird NACH der Liste 10: Lite verwirft `selected`, solange die Liste leer ist, und
+    // meldet gleiche Werte nicht weiter. 1.0.10/1.0.11 (10 -> 10) standen deshalb auf 0, die erste Raste je Seite lief
+    // verkehrt herum (test/krone.test.mjs).
     var w = []; for (var k = 0; k <= 20; k++) w.push("" + k);
     this.kroneWerte = w; this.kroneStand = 10; this.kAlt = 10;
     this.dw = 466; this.dh = 466; this.lite = true;
@@ -287,23 +290,23 @@ export default {
     if (aktion === "stopp") this.zeigeFertig = true;   // Verwerfen: keine Zusammenfassung (wie Zepp/Wear)
     this.zeigen();
   },
-  // --- Krone (s. index.hml): jeder Rastschritt des picker-view; vorwaerts = hoch wischen, rueckwaerts = runter.
+  // --- Krone (s. index.hml): jeder Rastschritt des picker-view.
   onShow() { this.kroneFokus(); },
   kroneFokus() { try { this.$refs.krone.rotation({ focus: true }); } catch (e) { /* ohne Krone */ } },
   krone(e) {
-    // Richtung: AppGallery 07.12.2026 (GT 6/Fit 5) „opposite" -> 1.0.10 umgedreht; 17.12.2026 (D3/GT Runner 2) wieder
-    // „opposite" -> 1.0.11 zurueck auf d = neu - alt (Jan). „sluggish" -> der gebundene Wert aendert sich nur noch zum
-    // Zuruecksetzen an die Mitte (vorher bei jeder Raste = Picker neu aufgebaut).
+    // d = Drehung der Krone, bleibt neu - alt (Jan, 23.12.2026: nicht mehr anfassen). Gedreht ist ab 1.0.12 die ANZEIGE:
+    // d > 0 = eine Seite zurueck (Inhalt laeuft nach unten), d < 0 = weiter. „opposite" kam zu 1.0.9 (Anzeige andersherum)
+    // und zu 1.0.10/1.0.11 (Startwert-Fehler, s. weiter2). Gebundener Wert aendert sich nur zum Zuruecksetzen an die Mitte.
     var neu = e ? e.newSelected : 10, d = neu - this.kAlt;
     this.kAlt = neu;
     if (neu <= 3 || neu >= 17) { this.kroneStand = this.kroneStand === 10 ? 11 : 10; this.kAlt = this.kroneStand; }
     if (!d) return;
     // Mehrere Rasten in einem Ereignis (schnell gedreht) zaehlen auch mehrfach, hoechstens 3 Seiten
     var n = Math.min(3, d > 0 ? d : -d);
-    if (R.modus === "bereit") { this.wischen({ direction: d > 0 ? "up" : "down" }); return; }
+    if (R.modus === "bereit") { this.wischen({ direction: d > 0 ? "down" : "up" }); return; }
     // Die Krone ist kein Touch: die Touch-Sperre (Wasser) gilt fuer sie nicht
     this.letzteBedienung = Date.now();
-    this.seite += d > 0 ? n : -n;
+    this.seite += d > 0 ? -n : n;
     this.zeigenBald();
   },
   wischen(e) {
