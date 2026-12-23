@@ -2,7 +2,7 @@
  * Geraete-Schicht des Huawei-Recorders: Sensoren, GPS, Dateien, Wear Engine. Fuer beide
  * SDK-Linien gleich — Lite Wearable (GT) und Wearable (Watch 3/4) kennen dieselben
  * @system-Module. Die Logik selbst steckt in kern.js (in Node getestet); hier wird nur
- * verdrahtet. Was eine Seite anzeigen soll, steht in `R.zustand()`.
+ * verdrahtet. Was eine Seite anzeigen soll, steht in common/anzeige.js `zustand`.
  *
  * Bekannte Fallen (docs/HUAWEI.md) und was hier dagegen getan wird:
  *  - Wear Engine meldet 206 u. a., wenn die App nicht im Vordergrund ist oder das Handy fehlt
@@ -21,7 +21,6 @@ import brightness from "@system.brightness";
 import device from "@system.device";
 import vibrator from "@system.vibrator";
 import K from "./kern.js";
-import M from "./maler.js";
 import S from "./lauf.js";   // nur Stand + Konfig — das Zeichnen gehoert ins Seiten-Buendel
 import C from "./konfig.js";
 // Wear Engine kommt von der SEITE herein (R.init(we)), nicht per Import: das app.js-Buendel lag mit ihr
@@ -31,7 +30,8 @@ var WE = null;   // { P2pClient, Message, Builder }
 var PLAN = "internal://app/plan.json";
 var GEGEN = "internal://app/gegenstelle.json";
 var LAUF = "internal://app/laufend.json";
-var KONFIG = "internal://app/konfig.json";
+var KONFIG = "internal://app/konfig";   // in Stuecken konfig0, konfig1 … (s. R.konfigSchreiben)
+var LOG = "internal://app/log.txt", LOG_ALT = "internal://app/log-alt.txt";
 var AUSWAHL = "internal://app/auswahl.json";   // Wahl auf der Uhr: Alarm, Foil, Layouts, Touch-Sperre
 var HALLO_ALLE_MS = 30 * 60 * 1000;   // Seiten-Konfiguration halbstuendlich neu anfragen
 
@@ -55,9 +55,22 @@ var R = {
 };
 
 function iso(ms) { return new Date(ms).toISOString(); }
-function fehler(art, text) { R.f[art]++; R.letzterFehler = text; console.error("Pumpfoil " + text); }
-// Ablauf-Log fuer die Fehlersuche (DevEco > Log, Filter „Pumpfoil"). Jede Meldung jedes Mal, nie nur einmal.
-function log(text) { console.info("Pumpfoil " + text); }
+function fehler(art, text) { R.f[art]++; R.letzterFehler = text; logEinmal("Fehler " + text); }
+// Ablauf-Protokoll (Jan, 23.12.2026: beim Pruefer war nie nachzusehen, was passiert ist): jede Zeile „<Unix-s> <Text>" an
+// eine DATEI haengen (kein Heap), mit dem naechsten Hallo ans Handy, von dort zum Server. Uebersteht App-Neustarts;
+// geloescht wird nur, was zugestellt ist. Voll (~3 KB, readText liest hoechstens 4096 Byte) -> wird zur alten Datei, davon
+// gibt es eine. Keine Orte, keine Messwerte.
+var logLen = 0, logVoll = 0, gesagt = {};
+function log(text) {
+  console.info("Pumpfoil " + text);
+  var z = K.ascii((Date.now() / 1000 | 0) + " " + text + "\n");
+  if (logLen + z.length > 3000) { file.move({ srcUri: LOG, dstUri: LOG_ALT }); logLen = 0; logVoll++; }
+  logLen += z.length;
+  file.writeText({ uri: LOG, text: z, append: true });
+}
+/** Dieselbe Meldung nur einmal je App-Lauf (Sensorfehler kommen im Takt). */
+function logEinmal(text) { if (!gesagt[text]) { gesagt[text] = 1; log(text); } }
+R.log = log; R.logEinmal = logEinmal;
 
 function schreibe(uri, obj, danach) {
   file.writeText({
@@ -115,6 +128,7 @@ function accelAn() {
       var jetzt = Date.now();
       if (R.accelLetzt > 0 && jetzt - R.accelLetzt > R.maxLuecke) R.maxLuecke = jetzt - R.accelLetzt;
       R.accelLetzt = jetzt;
+      logEinmal("erste Beschleunigung");
       var c = R.sammler.accelWert(r.x, r.y, r.z, R.achse.jetzt(jetzt));
       if (c) { chunkSchreiben(c); laufSichern(); }
     },
@@ -136,6 +150,7 @@ function gpsAn() {
       var t = R.achse.auf(g.time, jetzt);
       if (t < 0) t = R.achse.jetzt(jetzt);
       R.gpsLetzt = jetzt;
+      logEinmal("erster GPS-Punkt");
       R.fixNeu = [g.latitude, g.longitude];
       R.anzeige.fix(g.latitude, g.longitude, g.accuracy, t);
       var c = R.sammler.gpsFix(g.latitude, g.longitude, g.accuracy, t);
@@ -235,73 +250,10 @@ R.stopp = function () {
   R.letzte = { ms: aktiv, laeufe: R.stand.runCount,
     km: (R.anzeige.strecke / 1000).toFixed(2) + " km", kmh: kmh.toFixed(1) + " km/h" };
   R.modus = "bereit";
-  log("Stopp, Bloecke " + R.sammler.index);
+  log("Stopp, Bloecke " + R.sammler.index + ", Accel-Luecke " + R.maxLuecke + " ms, " + (aktiv / 1000 | 0) + " s");
+  R.halloZuletzt = 0;   // Protokoll gleich mitschicken
   bildschirmAn(false);
   abschliessen(R.id, R.sammler.index, jetzt, R.achse.pausen, R.sammler.hrAnzahl);
-};
-
-/**
- * Einmal je Sekunde im Bereit-Zustand (von der Seite): Auto-Start wie Zepp. Nur wenn das Profil es will,
- * laeuft dafuer GPS schon vor der Aufnahme (Akku) — sonst ist es aus.
- */
-R.leerlauf = function () {
-  if (R.modus !== "bereit") return false;
-  if (!(R.auswahl.start === null ? R.konfig.autoStart : R.auswahl.start)) {
-    if (R.leerGps) { try { geolocation.unsubscribe(); } catch (e) { /* war nicht an */ } R.leerGps = false; }
-    return false;
-  }
-  if (!R.leerGps) {
-    R.leerGps = true; R.auto = new K.AutoStart();
-    versuch("gps", "GPS Auto-Start", function () {
-      geolocation.subscribe({
-        coordType: "wgs84",
-        success: function (g) { if ((g.latitude || g.longitude) && R.auto && R.auto.fix(g.latitude, g.longitude, g.time || Date.now())) R.autoLos = true; },
-        fail: function (d, code) { fehler("gps", "GPS " + code); }
-      });
-    });
-  }
-  if (!R.autoLos) return false;
-  R.autoLos = false; R.auto = null;
-  try { geolocation.unsubscribe(); } catch (e) { /* gleich neu in sensorenAn */ }
-  R.leerGps = false;
-  log("Auto-Start");
-  R.start();
-  return true;
-};
-
-/**
- * Die eine Infozeile der Seite. Vorrang: Fehler > GPS > ohne Beschleunigung > verworfen > Uebertragung.
- * Fehler bleiben stehen, solange es sie gibt (nie nur einmal melden). tx = Texte der Uhr-Sprache.
- */
-R.infoZeile = function (z, tx) {
-  if (z.fehler > 0) return tx.errors + " " + z.fehler + ": " + z.letzterFehler;
-  if (z.modus === "laeuft" && !z.gpsOk) return tx.gpsWait;
-  if (z.modus !== "bereit" && z.ohneAccel) return tx.noAccel;   // Zustand, kein Fehler (s. accelAn)
-  if (z.modus === "bereit" && R.verworfen && Date.now() - R.verworfen < 10000) return tx.discarded;
-  var handy = tx.openPhone;   // ohne Fehlercode (Jan, 08.10.2026) — der steht im Log
-  // nur die Zahl, ohne „Zum Handy:" (Jan, 08.10.2026: „0/35 passt") — Platz fuer den Handy-Hinweis
-  if (z.offen > 0) return z.plan.fertig + "/" + z.plan.gesamt + (z.sendeFehler > 0 ? " · " + handy : "");
-  // Nichts offen, aber das Handy antwortet nicht (Hallo scheitert): sagen statt „Alles uebertragen" —
-  // ueber das Hallo kommen auch die Datenseiten vom Server.
-  if (z.modus === "bereit") return z.sendeFehler > 0 ? handy : tx.allSent;
-  return "";
-};
-
-/** Bild fuer die Seite. */
-R.zustand = function () {
-  var t = R.achse ? R.achse.jetzt(Date.now()) : 0;
-  return {
-    modus: R.modus, ms: t,
-    kmh: R.anzeige ? R.anzeige.tempo * 3.6 : 0,
-    m: R.anzeige ? R.anzeige.strecke : 0,
-    puls: R.sammler ? R.sammler.hr : 0,
-    gpsOk: R.gpsLetzt > 0 && Date.now() - R.gpsLetzt < 5000,
-    offen: R.plan.offen(), plan: R.plan.stand(),
-    // Fehler IN FOLGE (nach einem Erfolg wieder 0): mit fehlerGesamt blieb „Handy oeffnen" nach einem
-    // einzigen Aussetzer fuer immer stehen.
-    sendeFehler: R.schlange.fehlerFolge, sendeCode: R.schlange.letzterCode,
-    fehler: R.f.speicher + R.f.accel + R.f.gps, letzterFehler: R.letzterFehler, ohneAccel: !!R.ohneAccel
-  };
 };
 
 // --- Uebertragung zum Handy -------------------------------------------------------------
@@ -318,13 +270,16 @@ var offenDatei = null;    // { d, uri, teile, nr }
 function p2p() {
   if (!R.p2p) {
     var g = R.gegen.jetzt();
-    log("P2P an " + g[0]);
+    logEinmal("P2P an " + g[0] + " Schluessel " + g[1].substring(0, 4));
     R.p2p = new WE.P2pClient();
     R.p2p.setPeerPkgName(g[0]);
     R.p2p.setPeerFingerPrint(g[1]);
+    // Nur fuers Protokoll: 205 = App auf dem Handy installiert, 204 = nicht (Paketname, ohne Signatur)
+    try { R.p2p.ping({ onSuccess: function () {}, onFailure: function () {},
+      onPingResult: function (r) { logEinmal("Handy-App " + g[0] + ": " + r.code); } }); } catch (e) { logEinmal("ping " + e); }
     // Rueckweg Handy -> Uhr: die Seiten-Konfiguration (Antwort auf das Hallo), in Teilen wie hin.
     R.p2p.registerReceiver({
-      onSuccess: function () {},
+      onSuccess: function () { logEinmal("Empfang vom Handy angemeldet"); },
       // Kein Speicherfehler: das Handy ist nur nicht erreichbar — das sagt schon „Pumpfoil am Handy oeffnen".
       // Gezaehlt unter „sonst" (im Log, nicht als Fehler auf der Uhr).
       onFailure: function () { fehler("sonst", "Empfang Handy"); },
@@ -332,6 +287,12 @@ function p2p() {
     });
   }
   return R.p2p;
+}
+
+/** Empfaenger abmelden (Huawei: spaetestens in onDestroy) — er gehoert der Seite, die gerade geht. */
+function p2pAus() {
+  if (R.p2p) try { R.p2p.unregisterReceiver({ onSuccess: function () {}, onFailure: function () {} }); } catch (e) { /* war nicht an */ }
+  R.p2p = null;
 }
 
 /** Ein Teil `PF1|k_konfig.json|nr|anzahl|rest|inhalt` vom Handy; vollstaendig -> speichern + anwenden. */
@@ -347,7 +308,7 @@ function konfigTeil(text) {
   R.kTeile = null;
   try { R.konfigAnwenden(new S.Konfig(JSON.parse(ganz))); } catch (e) { fehler("speicher", "Konfig kaputt"); return; }
   log("Konfig vom Handy, " + n + " Teile");
-  file.writeText({ uri: KONFIG, text: ganz, fail: function (d, code) { fehler("speicher", "Speicher " + code + " Konfig"); } });
+  R.konfigSchreiben(ganz);
 }
 
 // Pause-Erinnerung alle 10 min (Jan 22.10.2026, immer an): zweimal long2, die Seite springt auf die
@@ -357,16 +318,18 @@ function senden() {
     R.mahnung++; vibrieren("long2", 0); vibrieren("long2", 1500);
   }
   if (!WE) return;   // zwischen zwei Seiten (Wechsel zur Einstellungsseite) gibt es keine Wear Engine
+  p2p();   // Empfaenger der neuen Seite gleich anmelden, nicht erst, wenn etwas zu senden ist
   if (!R.schlange.darf(Date.now())) return;
   if (offenDatei) { teilSenden(); return; }
   if (Date.now() - R.halloZuletzt > HALLO_ALLE_MS) R.halloOffen = true;
   if (R.halloOffen) {
     // Hallo zuerst: Modell + Version -> das Handy antwortet mit der Seiten-Konfiguration vom Server.
-    offenDatei = { hallo: true, teile: K.teile("h_hallo.json",
+    offenDatei = { hallo: 1, teile: K.teile("h_hallo.json",
       JSON.stringify({ device_model: R.modell, app_version: C.APP_VERSION }), 1), nr: 0 };
     teilSenden();
     return;
   }
+  if (logDran) { var lu = logDran; logDran = ""; logSenden(lu); return; }
   var d = R.plan.naechste();
   if (!d) return;
   var uri = K.dateiVon(d);
@@ -389,6 +352,25 @@ function senden() {
   });
 }
 
+// Protokoll als eigene Datei l_<Unix-s>.json gleich nach dem Hallo, erst das alte, dann das laufende. Nicht IM Hallo: alte
+// Android-Fassungen koennten Reste eines mehrteiligen Hallos mit dem naechsten mischen; diesen Namen ignorieren sie.
+var logDran = "";
+function logSenden(uri) {
+  file.readText({ uri: uri, success: function (r) {
+    var x = r.text;
+    if (!x || offenDatei) return;
+    offenDatei = { log: uri, l: x.length, voll: logVoll, teile: K.teile("l_" + (Date.now() / 1000 | 0) + ".json",
+      JSON.stringify({ device_model: R.modell, app_version: C.APP_VERSION, log: x.substring(0, x.length - 1).split("\n") }), 1), nr: 0 };
+    teilSenden();
+  }, fail: function () { if (uri === LOG_ALT) logDran = LOG; } });
+}
+/** Zugestelltes aus dem Protokoll nehmen; was seitdem dazukam, bleibt. */
+function logWeg(o) {
+  if (o.voll !== logVoll) return;   // inzwischen umgezogen: lieber doppelt senden als etwas verlieren
+  if (o.log === LOG_ALT) { file.delete({ uri: LOG_ALT }); logDran = LOG; return; }
+  file.readText({ uri: LOG, success: function (r) { var x = r.text.substring(o.l); logLen = x.length; file.writeText({ uri: LOG, text: x }); } });
+}
+
 function teilSenden() {
   var o = offenDatei;
   if (!o || !R.schlange.darf(Date.now())) return;
@@ -409,13 +391,14 @@ function teilSenden() {
       if (fertig) return;
       fertig = true;
       clearTimeout(wache);
-      log("Teil " + (o.nr + 1) + "/" + o.teile.length + (o.hallo ? " Hallo" : "") + " Code " + (r ? r.code : "-"));
+      codeLog(r ? r.code : 0, r && r.code !== 207 ? r.data : "");
       if (r && r.code === 207) {
         R.gegen.ok();
         R.schlange.laeuft = false;
         o.nr++;
         if (o.nr >= o.teile.length) {
-          if (o.hallo) { R.halloOffen = false; R.halloZuletzt = Date.now(); }
+          if (o.hallo) { R.halloOffen = false; R.halloZuletzt = Date.now(); logDran = LOG_ALT; }
+          else if (o.log) logWeg(o);
           else { R.plan.erledigt(o.d); planSichern(); file.delete({ uri: o.uri }); }
           offenDatei = null;
           R.schlange.ok();
@@ -430,29 +413,52 @@ function teilSenden() {
   });
 }
 
+/** Nur Wechsel des Ergebnisses (207 = zugestellt, 206 = Handy nicht erreichbar …), nicht jeden Teil. */
+function codeLog(code, text) { if (code !== R.sCode) { log("Senden: Code " + code + (text ? " " + text : "")); R.sCode = code; } }
 function fehlschlag(code) {
-  log("Senden scheitert, Code " + code);
+  codeLog(code);
   R.schlange.fehler(code, Date.now());
   if (R.gegen.fehler()) {
     // Andere Handy-App versuchen (Android <-> iOS); gemerkt wird, was zuletzt angenommen hat.
-    R.p2p = null;
+    p2pAus();
+    if (R.gegen.ersteRunde()) R.schlange.naechsterVersuch = Date.now() + 1000;
     schreibe(GEGEN, { i: R.gegen.i });
   }
 }
 
+/**
+ * Lange Texte in Stuecken zu 3000 Zeichen: file.readText liest auf Lite hoechstens 4096 Byte, eine groessere Konfiguration
+ * war nach dem Neustart weg (Emulator 23.12.2026). Ein Stueck unter 3000 Zeichen ist das letzte. Der Text ist ASCII
+ * (das Handy schickt Nicht-ASCII als \\uXXXX).
+ */
+R.konfigSchreiben = function (text) {
+  for (var i = 0; i * 3000 <= text.length; i++) {
+    file.writeText({ uri: KONFIG + i, text: text.substr(i * 3000, 3000) || " ", fail: function (d, code) { fehler("speicher", "Speicher " + code + " Konfig"); } });
+  }
+};
+R.konfigLesen = function (fertig, i, bisher) {
+  i = i || 0;
+  file.readText({ uri: KONFIG + i, success: function (d) {
+    var t = (bisher || "") + d.text;
+    if (d.text.length < 3000) fertig(t); else R.konfigLesen(fertig, i + 1, t);
+  } });
+};
+
 /** Einmal beim App-Start: Modell, Sendeplan laden, abgebrochene Aufnahme abschliessen. */
 R.init = function (we) {
+  p2pAus();
   WE = we;
   // Die Seite wird beim Wechsel zur Einstellungsseite neu aufgebaut (Lite kennt nur router.replace) und
   // ruft init erneut: dann nur die Wear Engine der neuen Seite uebernehmen, nicht alles doppelt starten.
-  if (R.initDone) { R.p2p = null; log("init: Wear Engine neu"); return; }
+  if (R.initDone) return;
   R.initDone = true;
+  file.readText({ uri: LOG, success: function (r) { logLen += r.text.length; } });
   log("init " + C.APP_VERSION);
   device.getInfo({
     success: function (i) {
       // Was die Uhr wirklich meldet, roh ins Log — ob `model` der Verkaufsname oder ein Code ist, ist
       // fuer echte Lite-Uhren noch offen (08.10.2026). Daraus wird der Uhrenname am Server.
-      log("Geraeteinfo brand=" + i.brand + " manufacturer=" + i.manufacturer + " model=" + i.model + " product=" + i.product);
+      log("Geraeteinfo brand=" + i.brand + " manufacturer=" + i.manufacturer + " model=" + i.model + " product=" + i.product + " " + i.windowWidth + "x" + i.windowHeight + " " + i.screenShape);
       // Kein Regex (s. kern.ascii): „HUAWEI" nicht doppelt, Leerzeichen am Ende von Hand abschneiden.
       var roh = "" + (i.model || i.product || "");
       // Simulator meldet „***" — Platzhalter nie als Uhrenname (er landet in der Uhren-Statistik)
@@ -472,10 +478,7 @@ R.init = function (we) {
     uri: AUSWAHL,
     success: function (d) { try { R.auswahl = new S.Auswahl(JSON.parse(d.text)); } catch (e) { /* neu */ } },
     complete: function () {
-      file.readText({
-        uri: KONFIG,
-        success: function (d) { try { R.konfigAnwenden(new S.Konfig(JSON.parse(d.text))); } catch (e) { /* Standard */ } }
-      });
+      R.konfigLesen(function (t) { try { R.konfigAnwenden(new S.Konfig(JSON.parse(t))); } catch (e) { log("Konfig unlesbar " + t.length); } });
     }
   });
   file.readText({
@@ -543,7 +546,7 @@ R.auswahlAnwenden = function () {
   k.layoutsOn = R.auswahl.layouts === null ? k.layoutsServer : R.auswahl.layouts;
   schreibe(AUSWAHL, R.auswahl.daten());
 };
-R.dreistufig = S.dreistufig;   // fuer die Einstellungsseite (eigenes Buendel ohne lauf.js)
+R.meter = K.meter;             // fuer common/autostart.js
 
 /** Touch-Sperre: Wahl auf der Uhr, sonst Profil (waterLock „on"). */
 R.sperreAn = function () {
@@ -575,11 +578,8 @@ R.verwerfen = function () {
   R.verworfen = Date.now();
 };
 
-/** Zeichner fuer die Datenseiten (common/maler.js), hier, damit er im app.js-Buendel liegt. */
-R.malen = M.malen;
-
 // Die Seite geht (App-Ende oder Wechsel zur Einstellungsseite): ihre Wear Engine gilt nicht mehr, bis die
 // naechste Seite init(we) ruft. Sensoren aus — gewechselt wird nur ausserhalb einer Aufnahme.
-R.ende = function () { WE = null; R.p2p = null; if (R.modus === "bereit") sensorenAus(); bildschirmAn(R.modus !== "bereit"); };
+R.ende = function () { p2pAus(); WE = null; if (R.modus === "bereit") sensorenAus(); bildschirmAn(R.modus !== "bereit"); };
 
 export default R;

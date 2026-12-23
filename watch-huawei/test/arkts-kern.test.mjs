@@ -13,6 +13,9 @@ import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import K from "../common/kern.js";
+import { register as hook } from "node:module";
+hook("./e2e/hook.mjs", import.meta.url);   // @system.* -> Attrappen
+const AS = (await import("../common/autostart.js")).default;
 
 const hier = dirname(fileURLToPath(import.meta.url));
 const TSC = join(hier, "../../web/node_modules/.bin/tsc");
@@ -108,7 +111,7 @@ test("ArkTS-Kern: Sendeplan.weg und AutoStart wie kern.js", { skip: ohneTsc }, a
   // ArkTS-Dateinamen ohne „internal://app/" (den Ordner haengt Recorder.ets an), sonst gleich
   assert.deepEqual(pt.weg("b"), pj.weg("b").map((u) => u.substring(u.lastIndexOf("/") + 1)));
   assert.deepEqual(pt.daten(), pj.daten());
-  const aj = new K.AutoStart(), at = new A.AutoStart();
+  const aj = new AS.AutoStart(K.meter), at = new A.AutoStart();
   let lat = 52.5, t = 0;
   const schritte = [0, 1, 3, 3, 1, 3, 3, 3, 3, 30, 100];
   for (let i = 0; i < schritte.length; i++) {

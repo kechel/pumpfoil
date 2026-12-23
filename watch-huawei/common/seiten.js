@@ -141,6 +141,7 @@ function mische(c, bg, f) {
 }
 
 // --- Zeichnen ----------------------------------------------------------------------------------
+//[nicht-lite
 /**
  * Zeichenbefehle fuer eine Seite. ctx: { dw, dh, s (Stand), el (aktive s), t (Texte), jetzt (Date),
  * k (Konfig), idx, anzahl, pausiert }.
@@ -149,6 +150,15 @@ function zeichne(e, ctx) {
   return e && e[0] === 1 ? layout(e, ctx) : klassik(e || [0, 1, 0, 0], ctx);
 }
 
+//nicht-lite]
+/** Ein Feld einer klassischen Seite als [Wert, Beschriftung, Farbe]; 0 = leer (Lite zeichnet diese Seiten als Texte). */
+function klassikFeld(id, c) {
+  if (!((id | 0) > 0)) return ["", "", AUTO_WERT];
+  var f = feld(c.s, id, c.el, c.t, c.jetzt);
+  return [f[0], f[1], c.k.colorByValue ? (wertFarbe(c.k, id, feldZahl(c.s, id, c.el)) || AUTO_WERT) : AUTO_WERT];
+}
+
+//[nicht-lite
 /** Klassische Seite [0,a,b,c]: drei Felder untereinander, Wert gross, Beschriftung klein. */
 function klassik(e, c) {
   var dw = c.dw, dh = c.dh, out = [{ k: "r", x: 0, y: 0, w: dw, h: dh, c: "#000000" }];
@@ -167,6 +177,7 @@ function klassik(e, c) {
   return out;
 }
 
+//nicht-lite]
 /** Seiten-Punkte (Element typ 6 bzw. unten mittig auf klassischen Seiten). */
 function punkte(out, ax, ay, fl, c, col, bg) {
   var n = Math.max(1, Math.min(12, c.anzahl | 0));
@@ -280,4 +291,8 @@ function rahmen(out, dw, dh, th, start, laenge, col) {
 }
 
 // Stand und Konfig liegen in lauf.js (eigenes Buendel mit dem Recorder, s. dort).
-export default { feld: feld, feldZahl: feldZahl, ring: ring, zeichne: zeichne, groesse: groesse };
+export default { ring: ring, klassikFeld: klassikFeld, layout: layout,
+//[nicht-lite
+  feld: feld, feldZahl: feldZahl, zeichne: zeichne, groesse: groesse,
+//nicht-lite]
+};

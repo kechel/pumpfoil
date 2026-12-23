@@ -21,12 +21,11 @@ case "$1" in
     cat > $z/index.js <<'JS'
 export default {
   data: {
-    ansicht: "bereit", zeit: "0:00", strecke: "0.00 km", info: "DIAG: JS ohne Imports", balken: 0,
-    balkenZeigen: false, halten: true, tStart: "START", tPause: "Pause", tWeg: "Discard", tStopp: "STOP"
+    fertigDa: false, info: "DIAG: JS ohne Imports", balken: 0, balkenZeigen: false, tStart: "START", tFertig: "DONE",
+    fZeit: "", fStrecke: "", fLaeufe: "", eintraege: [], ix: 0
   },
   onInit() { console.info("Pumpfoil DIAG js onInit"); },
-  starten() {}, pauseHalten() {}, pauseLang() {}, pauseTipp() {}, stoppHalten() {}, stoppLang() {},
-  stoppTipp() {}, verwerfenTipp() {}, loslassen() {}, wischen() {}
+  starten() {}, fertig() {}, tippen() {}, blatt() {}, wischen() {}
 };
 JS
     echo "DIAG js: unsere hml/css, index.js ohne Imports" ;;

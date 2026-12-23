@@ -105,7 +105,9 @@ export const SPRACHEN = [["English", 3], ["Deutsch", 0], ["Schwiizerdütsch", 1]
   ["Nederlands", 10], ["Suomi", 11], ["Čeština", 12], ["日本語", 13], ["中文", 14]];
 
 export function mainJs(debug = false) {
-  const lauf = alsVar(ohneExport(fs.readFileSync(path.join(R, "watch-huawei/common/lauf.js"), "utf8")));
+  // Markierungen fuer den Huawei-Lite-Abgleich (watch-huawei/sync-common.sh) gehen Suunto nichts an
+  const ohneMarken = (t) => t.replace(/^\/\/(\[nicht-lite|nicht-lite\])\n/gm, "");
+  const lauf = alsVar(ohneExport(ohneMarken(fs.readFileSync(path.join(R, "watch-huawei/common/lauf.js"), "utf8"))));
   // GPS-Luecke am Lauf-Ende (12.11.2026): haengt sich an Stand.prototype; `meter` liefert schon lauf.js.
   const luecke = ohneExport(fs.readFileSync(path.join(R, "watch-huawei/common/luecke.js"), "utf8"))
     .replace(/^\/\*[\s\S]*?\*\/\n/, "").replace(/^import .*\n/m, "").replace(/^function meter\([\s\S]*?\n\}\n/m, "")

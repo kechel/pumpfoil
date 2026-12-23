@@ -18,15 +18,15 @@ case "$1" in
       [ "$1" = "an-ok" ] && printf '\nSIM_SENDEN_OK = true;\n' >> "$z/wearengine/sim.js"
       [ -n "$2" ] && { printf '\nSIM_KONFIG = ' >> "$z/wearengine/sim.js"; cat "$2" >> "$z/wearengine/sim.js"; printf ';\n' >> "$z/wearengine/sim.js"; }
       cp common/sim-gps.js "$z/wearengine/sim-gps.js"
-      sed -i.bak 's|import geolocation from "@system.geolocation";|import geolocation from "../wearengine/sim-gps.js";|' "$z/common/recorder.js" && rm -f "$z/common/recorder.js.bak"
-      sed -i.bak 's|"../../wearengine/wearengine.js"|"../../wearengine/sim.js"|' "$z/pages/index/index.js" && rm -f "$z/pages/index/index.js.bak"
+      sed -i.bak 's|import geolocation from "@system.geolocation";|import geolocation from "../wearengine/sim-gps.js";|' "$z/common/recorder.js" "$z/common/autostart.js" && rm -f "$z/common/recorder.js.bak" "$z/common/autostart.js.bak"
+      for s in index aufnahme; do sed -i.bak 's|"../../wearengine/wearengine.js"|"../../wearengine/sim.js"|' "$z/pages/$s/$s.js" && rm -f "$z/pages/$s/$s.js.bak"; done
     done
     echo "Simulator AN — vor dem Commit/Uhren-Build: ./sim.sh aus" ;;
   aus)
     for p in lite wearable; do
       z="$p/entry/src/main/js/MainAbility"
       [ -d "$z" ] || continue
-      sed -i.bak 's|"../../wearengine/sim.js"|"../../wearengine/wearengine.js"|' "$z/pages/index/index.js" && rm -f "$z/pages/index/index.js.bak"
+      for s in index aufnahme; do sed -i.bak 's|"../../wearengine/sim.js"|"../../wearengine/wearengine.js"|' "$z/pages/$s/$s.js" && rm -f "$z/pages/$s/$s.js.bak"; done
     done
     ./sync-common.sh
     for p in lite wearable; do rm -f "$p/entry/src/main/js/MainAbility/wearengine/sim.js" "$p/entry/src/main/js/MainAbility/wearengine/sim-gps.js"; done

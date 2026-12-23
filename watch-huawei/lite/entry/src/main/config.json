@@ -58,7 +58,7 @@
       {
         "pages": [
           "pages/index/index",
-          "pages/auswahl/auswahl"
+          "pages/aufnahme/aufnahme"
         ],
         "name": ".MainAbility"
       }

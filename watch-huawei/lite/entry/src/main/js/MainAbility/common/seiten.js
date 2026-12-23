@@ -141,30 +141,11 @@ function mische(c, bg, f) {
 }
 
 // --- Zeichnen ----------------------------------------------------------------------------------
-/**
- * Zeichenbefehle fuer eine Seite. ctx: { dw, dh, s (Stand), el (aktive s), t (Texte), jetzt (Date),
- * k (Konfig), idx, anzahl, pausiert }.
- */
-function zeichne(e, ctx) {
-  return e && e[0] === 1 ? layout(e, ctx) : klassik(e || [0, 1, 0, 0], ctx);
-}
-
-/** Klassische Seite [0,a,b,c]: drei Felder untereinander, Wert gross, Beschriftung klein. */
-function klassik(e, c) {
-  var dw = c.dw, dh = c.dh, out = [{ k: "r", x: 0, y: 0, w: dw, h: dh, c: "#000000" }];
-  var ids = [], i;
-  for (i = 1; i < 4; i++) if ((e[i] | 0) > 0) ids.push(e[i] | 0);
-  if (!ids.length) ids = [1];
-  var zeile = dh * 0.78 / ids.length, y0 = dh * 0.12;
-  for (i = 0; i < ids.length; i++) {
-    var f = feld(c.s, ids[i], c.el, c.t, c.jetzt), y = y0 + zeile * i;
-    var col = c.k.colorByValue ? (wertFarbe(c.k, ids[i], feldZahl(c.s, ids[i], c.el)) || AUTO_WERT) : AUTO_WERT;
-    out.push(tq(dw / 2, Math.round(y + zeile * 0.42), groesse(ids.length === 1 ? 8 : 6, dw), col, "c", f[0], true));
-    out.push(tq(dw / 2, Math.round(y + zeile * 0.82), groesse(1, dw), AUTO_LABEL, "c", f[1], false));
-  }
-  if (c.pausiert) out.push(tq(dw / 2, Math.round(dh * 0.07), groesse(2, dw), CYAN, "c", c.t("paused"), true));
-  punkte(out, dw / 2, dh * 0.94, 0, c, AUTO_LABEL, "#000000");
-  return out;
+/** Ein Feld einer klassischen Seite als [Wert, Beschriftung, Farbe]; 0 = leer (Lite zeichnet diese Seiten als Texte). */
+function klassikFeld(id, c) {
+  if (!((id | 0) > 0)) return ["", "", AUTO_WERT];
+  var f = feld(c.s, id, c.el, c.t, c.jetzt);
+  return [f[0], f[1], c.k.colorByValue ? (wertFarbe(c.k, id, feldZahl(c.s, id, c.el)) || AUTO_WERT) : AUTO_WERT];
 }
 
 /** Seiten-Punkte (Element typ 6 bzw. unten mittig auf klassischen Seiten). */
@@ -280,4 +261,5 @@ function rahmen(out, dw, dh, th, start, laenge, col) {
 }
 
 // Stand und Konfig liegen in lauf.js (eigenes Buendel mit dem Recorder, s. dort).
-export default { feld: feld, feldZahl: feldZahl, ring: ring, zeichne: zeichne, groesse: groesse };
+export default { ring: ring, klassikFeld: klassikFeld, layout: layout,
+};

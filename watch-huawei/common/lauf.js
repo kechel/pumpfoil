@@ -229,6 +229,7 @@ Auswahl.prototype.foil = function (k) {
   for (var i = 0; i < k.foils.length; i++) if (k.foils[i].id === this.foilId) return k.foils[i];
   return null;
 };
+//[nicht-lite
 /** Naechstes Foil (Tippen auf die Zeile), im Kreis. */
 Auswahl.prototype.naechstesFoil = function (k) {
   var n = k.foils.length, i;
@@ -238,6 +239,7 @@ Auswahl.prototype.naechstesFoil = function (k) {
 };
 /** Auto -> An -> Aus -> Auto (wie das Garmin-Menue / Zepp). */
 function dreistufig(v) { return v === null ? true : v === true ? false : null; }
+//nicht-lite]
 Auswahl.prototype.daten = function () {
   return { gesetzt: this.gesetzt, alarm: this.alarm, quelle: this.quelle, foilId: this.foilId,
     layouts: this.layouts, sperre: this.sperre, start: this.start };
@@ -272,4 +274,7 @@ Alarm.prototype.pruefe = function (k, a, kmh, hr, s, el, jetzt) {
 };
 
 export default { Stand: Stand, Konfig: Konfig, maxKandidat: maxKandidat, Auswahl: Auswahl, Alarm: Alarm,
-  dreistufig: dreistufig };
+//[nicht-lite
+  dreistufig: dreistufig,
+//nicht-lite]
+};

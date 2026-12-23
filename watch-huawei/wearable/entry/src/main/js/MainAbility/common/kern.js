@@ -108,13 +108,11 @@ function Sammler() {
   this.accel = []; this.accelT0 = -1;
   this.gps = []; this.gpsT0 = -1; this.letzteGpsT = -1;
   this.hr = 0; this.hrAnzahl = 0;
-  this.accelAnzahl = 0; this.gpsAnzahl = 0;
 }
 /** Ein Beschleunigungswert in m/s^2; t = aktive ms. Liefert einen Chunk, wenn der Block voll ist. */
 Sammler.prototype.accelWert = function (x, y, z, t) {
   if (this.accelT0 < 0) this.accelT0 = t;
   this.accel.push(i16(x), i16(y), i16(z));
-  this.accelAnzahl++;
   return this.accel.length >= ACCEL_JE_BLOCK * 3 ? this.accelBlock() : null;
 };
 Sammler.prototype.accelBlock = function () {
@@ -141,7 +139,6 @@ Sammler.prototype.gpsFix = function (lat, lon, genauigkeit, t) {
   this.letzteGpsT = t;
   if (this.gpsT0 < 0) this.gpsT0 = t;
   this.gps.push([Math.round(t), lat, lon, -1, this.hr, genauigkeit > 0 ? genauigkeit : -1]);
-  this.gpsAnzahl++;
   return this.gps.length >= GPS_JE_BLOCK ? this.gpsBlock() : null;
 };
 Sammler.prototype.gpsBlock = function () {
@@ -188,18 +185,15 @@ function dateiEnde(id) { return PRAEFIX + "e_" + id + ".json"; }
 function Warteschlange() {
   this.laeuft = false;
   this.fehlerFolge = 0;
-  this.fehlerGesamt = 0;
-  this.gesendet = 0;
-  this.letzterCode = 0;
   this.naechsterVersuch = 0;
 }
 Warteschlange.prototype.darf = function (jetzt) { return !this.laeuft && jetzt >= this.naechsterVersuch; };
 Warteschlange.prototype.start = function () { this.laeuft = true; };
 Warteschlange.prototype.ok = function () {
-  this.laeuft = false; this.fehlerFolge = 0; this.gesendet++; this.naechsterVersuch = 0;
+  this.laeuft = false; this.fehlerFolge = 0; this.naechsterVersuch = 0;
 };
 Warteschlange.prototype.fehler = function (code, jetzt) {
-  this.laeuft = false; this.fehlerFolge++; this.fehlerGesamt++; this.letzterCode = code || 0;
+  this.laeuft = false; this.fehlerFolge++;
   var w = [5000, 15000, 30000, 60000];
   this.naechsterVersuch = jetzt + w[Math.min(this.fehlerFolge - 1, w.length - 1)];
 };
@@ -335,20 +329,22 @@ function teile(name, text, rest, max) {
 /**
  * Gegenstelle: an welche Handy-App die Uhr schickt. Android (org.pumpfoil.app) und iOS
  * (org.pumpfoil.coolwatch) haben verschiedene Kennungen, und die Uhr weiss nicht, mit welchem
- * Handy sie gekoppelt ist. Wer zuletzt angenommen hat, bleibt; nach 3 Fehlschlaegen in Folge
- * wird gewechselt.
+ * Handy sie gekoppelt ist und woher die Android-App stammt (zwei Signaturen, s. konfig.js). Wer angenommen hat,
+ * bleibt; dann wird erst nach 3 Fehlschlaegen in Folge gewechselt. Solange noch keiner angenommen hat, nach jedem.
  */
 function Gegenstelle(liste, aktiv) {
   this.liste = liste;
   this.i = aktiv > 0 && aktiv < liste.length ? aktiv : 0;
-  this.folge = 0;
+  this.folge = 0; this.versuche = 0; this.gut = false;
 }
 Gegenstelle.prototype.jetzt = function () { return this.liste[this.i]; };
-Gegenstelle.prototype.ok = function () { this.folge = 0; };
+Gegenstelle.prototype.ok = function () { this.folge = 0; this.gut = true; };
+/** Erste Runde: die uebrigen Kandidaten gleich probieren, nicht erst nach der Wartezeit. */
+Gegenstelle.prototype.ersteRunde = function () { return !this.gut && this.versuche < this.liste.length; };
 /** true = gewechselt (der Aufrufer muss die Verbindung neu einstellen). */
 Gegenstelle.prototype.fehler = function () {
-  this.folge++;
-  if (this.folge >= 3 && this.liste.length > 1) {
+  this.folge++; this.versuche++;
+  if (this.folge >= (this.gut ? 3 : 1) && this.liste.length > 1) {
     this.i = (this.i + 1) % this.liste.length; this.folge = 0; return true;
   }
   return false;
@@ -387,28 +383,6 @@ Anzeige.prototype.fix = function (lat, lon, gen, t) {
   }
 };
 
-/**
- * Auto-Start wie Zepp (AUTOSTART_SPEED 7 km/h, AUTOSTART_TICKS 3): drei Fixe in Folge schneller als
- * 7 km/h -> starten. Die Lite-API hat kein Speed-Feld, also aus Weg/Zeit zweier Fixe. Ein Fix mit mehr
- * als 5 s Abstand oder ein Sprung ueber 30 m/s (kein Fahrer) setzt den Zaehler zurueck.
- */
-var AUTOSTART_MPS = 7 / 3.6, AUTOSTART_TICKS = 3;
-function AutoStart() { this.letzter = null; this.ticks = 0; }
-/** true = jetzt starten. */
-AutoStart.prototype.fix = function (lat, lon, tMs) {
-  var p = this.letzter;
-  this.letzter = [lat, lon, tMs];
-  if (!p) return false;
-  var dt = (tMs - p[2]) / 1000;
-  var v = dt > 0 ? meter(p[0], p[1], lat, lon) / dt : 0;
-  if (dt > 0 && dt <= 5 && v > AUTOSTART_MPS && v < 30) {
-    this.ticks++;
-    return this.ticks >= AUTOSTART_TICKS;
-  }
-  this.ticks = 0;
-  return false;
-};
-
 export default {
   ACCEL_JE_BLOCK: ACCEL_JE_BLOCK, GPS_JE_BLOCK: GPS_JE_BLOCK,
   b64: b64, i16: i16, i16Bytes: i16Bytes,
@@ -416,5 +390,5 @@ export default {
   Sendeplan: Sendeplan, dateiVon: dateiVon, teile: teile, ascii: ascii, Gegenstelle: Gegenstelle,
   TEIL_MAX: TEIL_MAX,
   neueId: neueId, dateiMeta: dateiMeta, dateiChunk: dateiChunk, dateiEnde: dateiEnde,
-  meter: meter, AutoStart: AutoStart
+  meter: meter
 };

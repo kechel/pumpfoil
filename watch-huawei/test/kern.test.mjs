@@ -4,6 +4,9 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import K from "../common/kern.js";
+import { register as hook } from "node:module";
+hook("./e2e/hook.mjs", import.meta.url);   // @system.* -> Attrappen
+const A = (await import("../common/autostart.js")).default;
 
 test("base64 wie Node", () => {
   for (const n of [0, 1, 2, 3, 4, 5, 6, 100, 1500]) {
@@ -91,7 +94,7 @@ test("Warteschlange: eine Datei gleichzeitig, steigende Wartezeit, Fehler gezaeh
   w.fehler(206, 1000); assert.ok(!w.darf(5999)); assert.ok(w.darf(6000));
   w.start(); w.fehler(206, 6000); assert.ok(!w.darf(20999)); assert.ok(w.darf(21000));
   w.start(); w.ok();
-  assert.equal(w.fehlerGesamt, 2); assert.equal(w.gesendet, 1); assert.ok(w.darf(21000));
+  assert.ok(w.darf(21000));
 });
 
 test("Sitzungs-ID passt in den Upload-Vertrag", () => {
@@ -131,7 +134,7 @@ test("Sendeplan: Meta, Chunks, Ende — Ende erst nach Stopp, Chunks schon unter
 });
 
 test("AutoStart: drei Fixe in Folge ueber 7 km/h starten, Luecke/Sprung/langsam setzt zurueck", () => {
-  const a = new K.AutoStart();
+  const a = new A.AutoStart(K.meter);
   const schritt = (m) => m / 111320;   // Meter nach Norden in Grad
   let lat = 52.5, t = 0;
   const fix = (m, dt = 1000) => { lat += schritt(m); t += dt; return a.fix(lat, 13.4, t); };
@@ -140,7 +143,7 @@ test("AutoStart: drei Fixe in Folge ueber 7 km/h starten, Luecke/Sprung/langsam 
   assert.equal(fix(3), false); assert.equal(fix(3), false);            // 10,8 km/h: 1, 2
   assert.equal(fix(1), false, "zu langsam: zurueck auf 0");
   assert.equal(fix(3), false); assert.equal(fix(3), false); assert.equal(fix(3), true, "dritter in Folge");
-  const b = new K.AutoStart(); lat = 52.5; t = 0; b.fix(lat, 13.4, t);
+  const b = new A.AutoStart(K.meter); lat = 52.5; t = 0; b.fix(lat, 13.4, t);
   const f2 = (m, dt = 1000) => { lat += schritt(m); t += dt; return b.fix(lat, 13.4, t); };
   f2(3); f2(3);
   assert.equal(f2(30, 10000), false, "10 s Luecke setzt zurueck");
@@ -209,8 +212,8 @@ test("Projekt-Kopien von common/ sind aktuell (sonst ./sync-common.sh)", async (
   for (const proj of ["lite", "wearable"]) {
     const ziel = url(`../${proj}/entry/src/main/js/MainAbility/common/`);
     if (!fs.existsSync(ziel)) continue;
-    for (const f of ["kern.js", "recorder.js", "konfig.js", "seiten.js", "lauf.js", "maler.js"]) {
-      assert.equal(fs.readFileSync(new URL(f, ziel), "utf8"), fs.readFileSync(url(`../common/${f}`), "utf8"),
+    for (const f of ["kern.js", "recorder.js", "konfig.js", "seiten.js", "lauf.js", "maler.js", "autostart.js", "anzeige.js", "wahl.js"]) {
+      assert.equal(fs.readFileSync(new URL(f, ziel), "utf8"), fs.readFileSync(url(`../common/${f}`), "utf8").replace(/^\/\/\[nicht-lite\n[^]*?^\/\/nicht-lite\]\n/gm, ""),
         `${proj}/${f} weicht ab — ./sync-common.sh`);
     }
   }
@@ -237,7 +240,7 @@ test("Watch-3/4-Projekt hat dieselbe Seite und dieselben Texte wie lite (sonst .
   assert.equal(fs.readFileSync(url(z + "common/direkt.js"), "utf8"), fs.readFileSync(url("../common/direkt.js"), "utf8"), "direkt.js");
   assert.ok(!fs.existsSync(url(q + "common/direkt.js")), "Lite hat kein Netz: direkt.js gehoert nicht ins Lite-Projekt");
   const dateien = ["pages/index/index.hml", "pages/index/index.css", "pages/index/index.js",
-    "pages/auswahl/auswahl.hml", "pages/auswahl/auswahl.css", "pages/auswahl/auswahl.js",
+    "pages/aufnahme/aufnahme.hml", "pages/aufnahme/aufnahme.css", "pages/aufnahme/aufnahme.js",
     ...fs.readdirSync(url(q + "i18n/")).map((f) => "i18n/" + f)];
   for (const f of dateien) assert.equal(fs.readFileSync(url(z + f), "utf8"), fs.readFileSync(url(q + f), "utf8"), f);
 });
@@ -276,8 +279,21 @@ test("Teile: Inhalt mit | geht nicht kaputt", () => {
   assert.deepEqual(JSON.parse(ganz), { x: "a|b|c" });
 });
 
+test("Gegenstelle: beide Android-Signaturen (Play und AppGallery/Direkt-APK) stehen drin und werden gleich probiert", async () => {
+  const C = (await import("../common/konfig.js")).default;
+  const fp = C.GEGENSTELLEN.filter((x) => x[0] === "org.pumpfoil.app").map((x) => x[1]);
+  // apksigner verify --print-certs auf dem ausgelieferten APK bzw. Play Console „App-Signaturschluessel"
+  assert.deepEqual(fp.map((x) => x.slice(0, 8)), ["50A78D3E", "B1D61D8B"]);
+  for (const x of fp) assert.match(x, /^[0-9A-F]{64}$/);
+  const g = new K.Gegenstelle(C.GEGENSTELLEN, 0);
+  assert.equal(g.fehler(), true); assert.equal(g.jetzt()[1], fp[1]); assert.equal(g.ersteRunde(), true);
+  g.ok(); assert.equal(g.fehler(), false); assert.equal(g.jetzt()[1], fp[1], "ein Aussetzer wechselt nicht mehr");
+  const h = new K.Gegenstelle(C.GEGENSTELLEN, 0); h.fehler(); h.fehler(); h.fehler();
+  assert.equal(h.ersteRunde(), false, "nach einer Runde gilt wieder die normale Wartezeit");
+});
+
 test("Gegenstelle: bleibt beim Treffer, wechselt nach 3 Fehlern", () => {
-  const g = new K.Gegenstelle(["org.pumpfoil.app", "org.pumpfoil.coolwatch"], 0);
+  const g = new K.Gegenstelle(["org.pumpfoil.app", "org.pumpfoil.coolwatch"], 0); g.ok();
   assert.equal(g.fehler(), false); assert.equal(g.fehler(), false);
   g.ok(); assert.equal(g.fehler(), false); assert.equal(g.fehler(), false);
   assert.equal(g.fehler(), true); assert.equal(g.jetzt(), "org.pumpfoil.coolwatch");

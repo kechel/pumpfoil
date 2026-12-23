@@ -1,0 +1,30 @@
+# nach dem Neustart: Konfiguration da, Auto-Start, eigene Layouts, Touch-Sperre
+handy 207 80
+warte 3000
+pruefe $app.data.R.konfig.pages.length == 4
+pruefe $app.data.R.konfig.foils.length == 40
+pruefe vm.eintraege.length == 7
+fahrt 47.6 9.4 90 14 400
+puls 150
+warte 6000
+pruefe $app.data.R.modus == laeuft
+pruefe vm.gesperrt == true
+warte 8000
+bild %N-1.png
+krone -1 40 4
+warte 700
+bild %N-2.png
+wisch rechts
+warte 500
+pruefe vm.hinweisDa == true
+bild %N-3.png
+pruefe vm.seite == 3
+halte 200 200 2500
+warte 300
+pruefe vm.gesperrt == false
+pruefe $app.data.R.modus == laeuft
+warte 60000
+pruefe vm.gesperrt == true
+warte 200000
+heap
+bild %N-4.png

@@ -1,70 +1,36 @@
-<stack class="wurzel">
-    <!-- Krone (AppGallery-Pruefungen 18.11./23.11./26.11.2026, GT 6 + Fit 5): Lite gibt die Krone nur list/swiper/
-         picker-view mit Fokus. 1-px-Swiper (1.0.6): „not sensitive"; 1-px-picker-view (1.0.7): „not adapted" — bei
-         1 px Hoehe hat der Picker vermutlich keine Zeilenhoehe, ueber die er Rastschritte zaehlt. Jetzt BILDSCHIRMGROSS
-         unter der Anzeige, Schrift schwarz auf schwarz; Beruehrungen nimmt die Anzeige darueber. -->
-    <picker-view class="krone" ref="krone" type="text" range="{{ kroneWerte }}" selected="{{ kroneStand }}" onchange="krone"></picker-view>
-<div class="seite" onswipe="wischen" onlongpress="entsperren" onclick="seiteTipp">
-    <!-- Ablauf wie Zepp/Wear/Apple (Jan, 08.10.2026: „genauso von der benutzerfuehrung … wie bei
-         anderen uhren"). Waehrend der Aufnahme eine Seitenfolge, hoch/runter gewischt:
-           [Aktion] [STOPP] [Datenseiten …] [STOPP] [Aktion]   — Start auf der ersten Datenseite.
-         Aktion = Pause/Fortsetzen (2 s halten) + Verwerfen (zweimal tippen); STOPP = 2 s halten,
-         im Profil-Modus „press" ein Tipp. Rechts wischen: bereit -> App zu, Aufnahme -> STOPP-Seite. -->
-    <!-- show statt if (AppGallery 01.12.2026: schnelles Hoch/Runter flackerte): die Leinwand bleibt, statt bei jedem
-         Wechsel Daten <-> STOPP/Aktion neu angelegt zu werden. -->
-    <canvas ref="leinwand" class="leinwand" show="{{ ansicht === 'daten' }}"></canvas>
-
-    <!-- Bereit: START tippen, wie auf allen Uhren -->
-    <div class="bbereit" if="{{ ansicht === 'bereit' }}">
-        <text class="marke">PUMPFOIL 1.0.12</text>
-        <div class="kstart" onclick="starten">
-            <text class="knopftext">{{ tStart }}</text>
+<!-- Startseite UND Einstellungen in EINEM senkrechten Swiper (23.12.2026, AppGallery: Krone „opposite" und „slow").
+     Die Krone haengt mit rotation({focus:true}) direkt an diesem Swiper: der Inhalt laeuft schon waehrend des Drehens mit,
+     und die Richtung bestimmt das System. Keine eigene Auswertung der Krone mehr. Seite 0 = START bzw. Zusammenfassung,
+     ab 1 je Einstellung eine Seite. Rechts wischen: Einstellung -> START, START -> App zu. -->
+<div class="seite" onswipe="wischen">
+    <swiper class="blaetter" ref="blaetter" vertical="true" loop="false" index="{{ ix }}" onchange="blatt">
+        <div class="blatt">
+            <!-- Bereit: START tippen, wie auf allen Uhren -->
+            <div class="bbereit" if="{{ !fertigDa }}">
+                <text class="marke">PUMPFOIL 1.0.12</text>
+                <div class="kstart" onclick="starten">
+                    <text class="knopftext">{{ tStart }}</text>
+                </div>
+                <progress class="balken" type="horizontal" percent="{{ balken }}" show="{{ balkenZeigen }}"></progress>
+                <text class="klein">{{ info }}</text>
+            </div>
+            <!-- Nach dem Stopp: Zusammenfassung wie Zepp (Dauer, Strecke + Schnitt, Laeufe), Uebertragung, FERTIG -->
+            <div class="bfertig" if="{{ fertigDa }}">
+                <text class="zeit">{{ fZeit }}</text>
+                <text class="wertbreit">{{ fStrecke }}</text>
+                <text class="zeile">{{ fTempo }}</text>
+                <text class="zeile">{{ fLaeufe }}</text>
+                <div class="kstart" onclick="fertig">
+                    <text class="knopftext">{{ tFertig }}</text>
+                </div>
+                <text class="klein">{{ info }}</text>
+            </div>
         </div>
-        <progress class="balken" type="horizontal" percent="{{ balken }}" if="{{ balkenZeigen }}"></progress>
-        <text class="klein">{{ info }}</text>
-    </div>
-
-    <!-- Nach dem Stopp: Zusammenfassung wie Zepp (Dauer, Strecke + Schnitt, Laeufe), Uebertragung, FERTIG -->
-    <div class="bfertig" if="{{ ansicht === 'fertig' }}">
-        <text class="zeit">{{ fZeit }}</text>
-        <text class="wertbreit">{{ fStrecke }}</text>
-        <text class="zeile">{{ fLaeufe }}</text>
-        <div class="kstart" onclick="fertig">
-            <text class="knopftext">{{ tFertig }}</text>
+        <!-- Einstellungen: Tippen schaltet weiter -->
+        <div class="blatt" for="{{ eintraege }}" onclick="tippen">
+            <text class="begriff">{{ $item.b }}</text>
+            <text class="wert">{{ $item.z }}</text>
+            <text class="nr">{{ $item.n }}</text>
         </div>
-        <text class="klein">{{ info }}</text>
-    </div>
-
-    <!-- Aktion: Pause/Fortsetzen + Verwerfen. Halte-Knopf OHNE onclick: mit click am selben Element kam
-         im Simulator kein touchstart an; longpress ist der Ersatz (s. index.js lang). -->
-    <div class="baktion" if="{{ ansicht === 'aktion' }}">
-        <text class="zeit">{{ zeit }}</text>
-        <div class="kpause" if="{{ halten }}" ontouchstart="pauseHalten" ontouchend="loslassen" onlongpress="pauseLang" onclick="pauseTipp">
-            <text class="knopftext">{{ tPause }}</text>
-        </div>
-        <progress class="balken" type="horizontal" percent="{{ balken }}" if="{{ balkenZeigen }}"></progress>
-        <div class="kpause" if="{{ !halten }}" onclick="pauseTipp">
-            <text class="knopftext">{{ tPause }}</text>
-        </div>
-        <div class="kweg" onclick="verwerfenTipp">
-            <text class="knopftext">{{ tWeg }}</text>
-        </div>
-        <text class="klein">{{ info }}</text>
-    </div>
-
-    <!-- STOPP: Zeit, Strecke, roter Knopf -->
-    <div class="bstopp" if="{{ ansicht === 'stopp' }}">
-        <text class="zeit">{{ zeit }}</text>
-        <text class="wertbreit">{{ strecke }}</text>
-        <div class="kstopp" if="{{ halten }}" ontouchstart="stoppHalten" ontouchend="loslassen" onlongpress="stoppLang" onclick="stoppTipp">
-            <text class="knopftext">{{ tStopp }}</text>
-        </div>
-        <progress class="balken" type="horizontal" percent="{{ balken }}" if="{{ balkenZeigen }}"></progress>
-        <div class="kstopp" if="{{ !halten }}" onclick="stoppTipp">
-            <text class="knopftext">{{ tStopp }}</text>
-        </div>
-        <text class="klein">{{ info }}</text>
-    </div>
-
+    </swiper>
 </div>
-</stack>

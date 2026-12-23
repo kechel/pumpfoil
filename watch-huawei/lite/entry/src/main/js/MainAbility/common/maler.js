@@ -1,6 +1,6 @@
 /*
- * Zeichenbefehle aus seiten.js auf einer Canvas ausfuehren (Lite/JS-FA). Liegt im app.js-Buendel, nicht
- * in der Seite: die Seite reizt die 48-KB-Grenze der Lite-Uhren aus (08.10.2026, s. build-all.sh).
+ * Zeichenbefehle aus seiten.js auf einer Canvas ausfuehren (Lite/JS-FA). Seit 1.0.12 im Buendel der Aufnahmeseite
+ * (vorher app.js): die Seiten sind geteilt und haben Platz, app.js braucht ihn fuer das Protokoll.
  */
 /**
  * Zeichenbefehle ausfuehren. Lite kennt laut Doku nur die System-Schriftgroessen 30/38 px; Watch 3/4

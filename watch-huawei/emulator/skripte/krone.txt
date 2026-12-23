@@ -1,0 +1,66 @@
+# Krone und Finger in Einstellungen und Aufnahme
+handy 207 80
+warte 1500
+bild %N-1.png
+pruefe vm.seite == 0
+krone -1 40 4
+warte 800
+pruefe vm.seite == 1
+krone -1 40 4
+warte 800
+pruefe vm.seite == 2
+krone 1 40 4
+warte 800
+pruefe vm.seite == 1
+bild %N-2.png
+krone 1 40 4
+warte 800
+pruefe vm.seite == 0
+krone 1 40 4
+warte 800
+pruefe vm.seite == 0
+krone -3 40 4 300
+warte 800
+pruefe vm.seite == 3
+wisch rechts
+warte 500
+pruefe vm.seite == 0
+krone -1 40 4
+warte 800
+pruefe vm.seite == 1
+wisch runter
+warte 800
+pruefe vm.seite == 0
+wisch hoch
+warte 800
+pruefe vm.seite == 1
+js vm.gehe(0)
+warte 300
+js vm.starten()
+warte 1500
+pruefe $app.data.R.modus == laeuft
+pruefe vm.seite == 2
+fahrt 47.6 9.4 90 14 60
+puls 128
+warte 9000
+bild %N-3.png
+krone 1 40 4
+warte 800
+pruefe vm.seite == 1
+bild %N-4.png
+krone 1 40 4
+warte 800
+pruefe vm.seite == 0
+bild %N-5.png
+krone -1 40 4
+warte 700
+krone -1 40 4
+warte 700
+pruefe vm.seite == 2
+warte 3000
+pruefe vm.seite == 2
+wisch rechts
+warte 600
+pruefe vm.seite == 1
+pruefe $app.data.R.modus == laeuft
+heap

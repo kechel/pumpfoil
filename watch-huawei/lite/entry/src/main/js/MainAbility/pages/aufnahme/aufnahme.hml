@@ -1,0 +1,55 @@
+<!-- Aufnahme: alle Seiten in EINEM senkrechten Swiper, die Krone haengt direkt daran (s. index.hml). Folge wie Zepp:
+       [Aktion] [STOPP] [Datenseiten …] [STOPP] [Aktion]   — Start auf der ersten Datenseite.
+     Pause/Fortsetzen und STOPP: tippen und bestaetigen oder lang druecken, im Profil-Modus „press" ein Tipp; Verwerfen:
+     zweimal tippen. Rechts wischen -> STOPP-Seite. -->
+<stack class="wurzel">
+    <div class="seite" onswipe="wischen" onlongpress="nichts">
+        <swiper class="blaetter" ref="blaetter" vertical="true" loop="false" index="{{ ix }}" onchange="blatt">
+            <div class="blatt" for="{{ seiten }}">
+                <!-- Normale Datenseite: drei Felder als Texte. Huawei raet auf Lite von Leinwaenden ab, die oft neu gezeichnet
+                     werden; so wird nur das Feld neu gezeichnet, das sich aendert. -->
+                <div class="bfelder" if="{{ $item.t === 'k' }}">
+                    <text class="kopf">{{ $item.k }}</text>
+                    <text class="wert" style="color: {{ $item.c1 }};">{{ $item.w1 }}</text>
+                    <text class="feld">{{ $item.f1 }}</text>
+                    <text class="wert" style="color: {{ $item.c2 }};">{{ $item.w2 }}</text>
+                    <text class="feld">{{ $item.f2 }}</text>
+                    <text class="wert" style="color: {{ $item.c3 }};">{{ $item.w3 }}</text>
+                    <text class="feld">{{ $item.f3 }}</text>
+                    <text class="kopf">{{ $item.n }}</text>
+                </div>
+
+                <!-- Eigenes Layout (Boegen, Linien, freie Lage): Leinwand. Lite kann sie nicht loeschen und sammelt jeden
+                     Zeichenbefehl, deshalb wird sie immer wieder neu angelegt (an = false/true), s. aufnahme.js malen. -->
+                <canvas if="{{ $item.t === 'd' && $item.an }}" ref="{{ $item.r }}" class="leinwand"></canvas>
+
+                <!-- Knoepfe: tippen, dann bestaetigen — oder lang druecken. touchstart/touchend gibt es auf Lite laut Huawei
+                     nicht; in der Engine kommen sie nur beim Ziehen, ein Wisch ueber STOPP beendete so die Aufnahme. -->
+                <div class="baktion" if="{{ $item.t === 'a' }}">
+                    <text class="zeit">{{ zeit }}</text>
+                    <div class="kpause" onlongpress="pauseLang" onclick="pauseTipp">
+                        <text class="knopftext">{{ tPause }}</text>
+                    </div>
+                    <div class="kweg" onclick="verwerfenTipp">
+                        <text class="knopftext">{{ tWeg }}</text>
+                    </div>
+                    <text class="klein">{{ info }}</text>
+                </div>
+
+                <div class="bstopp" if="{{ $item.t === 's' }}">
+                    <text class="zeit">{{ zeit }}</text>
+                    <text class="wertbreit">{{ strecke }}</text>
+                    <div class="kstopp" onlongpress="stoppLang" onclick="stoppTipp">
+                        <text class="knopftext">{{ tStopp }}</text>
+                    </div>
+                    <text class="klein">{{ info }}</text>
+                </div>
+            </div>
+        </swiper>
+    </div>
+    <!-- Touch-Sperre: liegt durchsichtig ueber allem und schluckt die Finger; die Krone blaettert weiter -->
+    <div class="sperre" if="{{ gesperrt }}" onclick="hinweis" onswipe="hinweis" onlongpress="entsperren">
+        <text class="sperrtext" show="{{ hinweisDa }}">{{ tSperre }}</text>
+        <div class="sperrstrich" show="{{ !hinweisDa }}"></div>
+    </div>
+</stack>

@@ -26,7 +26,6 @@ import C from "./konfig.js";
 var SERVER = "https://pumpfoil.org";
 var DATEI = "internal://app/direkt.json";
 var PLAN = "internal://app/plan.json";
-var KONFIG = "internal://app/konfig.json";
 var KONFIG_ALLE_MS = 30 * 60 * 1000;
 var PAKET = 30;
 
@@ -236,22 +235,13 @@ function an(R) {
         D.laeuft = false; D.konfigZuletzt = Date.now();
         try {
           R.konfigAnwenden(new S.Konfig(JSON.parse(text)));
-          file.writeText({ uri: KONFIG, text: text });
+          R.konfigSchreiben(text);
         } catch (e) { log("Konfig kaputt"); }
       });
       return;
     }
     var x = bereit(R.plan);
     if (x) hochladen(x.id, x.n);
-  };
-
-  // Infozeile: gekoppelt spielt das Handy keine Rolle — statt „App am Handy oeffnen" der eigene Stand.
-  var alt = R.infoZeile;
-  R.infoZeile = function (z, tx) {
-    if (!D.token || z.fehler > 0 || (z.modus === "laeuft" && !z.gpsOk) || (z.modus !== "bereit" && z.ohneAccel) ||
-        (z.modus === "bereit" && R.verworfen && Date.now() - R.verworfen < 10000)) return alt(z, tx);
-    if (z.offen > 0) return z.plan.fertig + "/" + z.plan.gesamt + (D.fehler > 0 ? " · offline" : "");
-    return z.modus === "bereit" ? tx.allSent : "";
   };
 
   D.uhr = setInterval(D.takt, 3000);

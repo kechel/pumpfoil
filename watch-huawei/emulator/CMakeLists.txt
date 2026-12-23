@@ -61,7 +61,7 @@ set(UI_INC ${CMAKE_CURRENT_SOURCE_DIR}/konfig ${GU}/interfaces/innerkits ${GU}/i
   ${UI}/interfaces/innerkits/font ${UI}/interfaces/kits/animator ${UI}/interfaces/kits/common ${UI}/interfaces/kits/components ${UI}/interfaces/kits/dfx
   ${UI}/interfaces/kits/events ${UI}/interfaces/kits/font ${UI}/interfaces/kits/layout ${UI}/interfaces/kits/themes ${Q}/third_party_cJSON)
 set(PF_DEF PF_LITE_KONFIG ENABLE_OHOS_GRAPHIC_UTILS_PRODUCT_CONFIG=1 GRAPHIC_ENABLE_ELEMENT_TRANSITION_FLAG=0 GRAPHIC_ENABLE_PATH_ANIMATOR_FLAG=0
-  GRAPHIC_ENABLE_TRANSITION_ANIM_FLAG=0 GRAPHIC_ENABLE_COMPONENT_GRADIENT_FLAG=0 ENABLE_CANVAS_EXTEND=1)
+  GRAPHIC_ENABLE_TRANSITION_ANIM_FLAG=0 GRAPHIC_ENABLE_COMPONENT_GRADIENT_FLAG=0 ENABLE_CANVAS_EXTEND=0)
 add_library(ui STATIC ${GUC} ${UIC} ${Q}/third_party_cJSON/cJSON.c)
 target_include_directories(ui PUBLIC ${UI_INC})
 target_compile_definitions(ui PUBLIC ${PF_DEF})

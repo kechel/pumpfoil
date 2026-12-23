@@ -28,6 +28,7 @@ Schalter: `--schirm 466x466` `--rund|--eckig` (Fit: `408x480`, schmal `280x456`)
 | `pruefe ausdruck == text` | wie `js`, Abweichung = Fehler |
 | `gps lat lon [genau]`, `fahrt lat lon kurs kmh s`, `pumpen hz [hub]\|aus`, `puls bpm` | Sensoren |
 | `handy 207\|206\|stumm [ms]`, `vonhandy text` | Antwort der Wear Engine, Nachricht an die Uhr |
+| `handy signatur B1D61D8B` | die Handy-App ist so signiert; erwartet die Uhr eine andere, gibt es 206 |
 | `verdeckt`, `sichtbar`, `fokus`, `heap` | App in den Hintergrund/zurück, Kronenfokus, Speicher |
 
 ## Was stimmt und was nicht

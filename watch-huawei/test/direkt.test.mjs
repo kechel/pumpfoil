@@ -4,6 +4,7 @@
 // erst danach geloescht — und dass ein abgebrochener Upload ohne Doppelte weitergeht und 401 entkoppelt.
 // Gegenstueck fuer die Watch 5: Kern.ets direktBereit/direktUpload (arkts-kern.test.mjs).
 import { test } from "node:test";
+import Z from "../common/anzeige.js";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { register } from "node:module";
@@ -37,7 +38,7 @@ function uhrMitSession() {
   for (let i = 0; i < n; i++) plan.chunk(id);
   plan.ende(id);
   const R = { plan, modell: "HUAWEI Watch 3 · HarmonyOS", verworfen: 0, konfig: null,
-    konfigAnwenden(k) { this.konfig = k; }, infoZeile() { return "alt"; } };
+    konfigAnwenden(k) { this.konfig = k; }, konfigSchreiben(t) { uhr.dateien.set(PFAD + "konfig0", t); } };
   return { R, id, n };
 }
 
@@ -91,7 +92,7 @@ test("Watch 3/4 direkt: koppeln per Code, Konfiguration holen, Session vollstaen
 
     d.takt();                                        // erst die Konfiguration
     await bis(() => R.konfig !== null && !d.laeuft, "Konfiguration");
-    assert.ok(uhr.dateien.has(PFAD + "konfig.json"));
+    assert.ok(uhr.dateien.has(PFAD + "konfig0"));
     d.takt();                                        // dann die Session
     await bis(() => s.complete === 1 && !d.laeuft, "Upload");
 
@@ -106,7 +107,7 @@ test("Watch 3/4 direkt: koppeln per Code, Konfiguration holen, Session vollstaen
     assert.equal(R.plan.s.length, 0);
     assert.deepEqual(JSON.parse(uhr.dateien.get(PFAD + "plan.json")).s, []);
     // Infozeile: gekoppelt kein „App am Handy oeffnen"
-    assert.equal(R.infoZeile({ modus: "bereit", fehler: 0, offen: 0, plan: { fertig: 0, gesamt: 0 }, gpsOk: true }, TX), "Alles da");
+    assert.equal(Z.infoZeile(R, { modus: "bereit", fehler: 0, offen: 0, plan: { fertig: 0, gesamt: 0 }, gpsOk: true }, TX), "Alles da");
   } finally { clearInterval(d.uhr); }
 });
 

@@ -31,6 +31,8 @@ function wearEngine(zugestellt, protokoll) {
   function P2pClient() {}
   P2pClient.prototype.setPeerPkgName = function (p) { this.pkg = p; };
   P2pClient.prototype.setPeerFingerPrint = function () {};
+  P2pClient.prototype.unregisterReceiver = function () {};
+  P2pClient.prototype.ping = function (cb) { cb.onPingResult({ code: 205 }); };
   P2pClient.prototype.registerReceiver = function (cb) { empfaenger.cb = cb; };
   P2pClient.prototype.send = function (m, cb) {
     n++;
@@ -112,7 +114,12 @@ test("Ende-zu-Ende Uhr: Fahrt mit Pause, Verluste und Doppelte — alles kommt g
       if (/^(m|c|e)_/.test(name)) soll[name] = text;
     }
     const ist = handy(zugestellt);
-    for (const k of Object.keys(ist)) if (k.startsWith("h_")) delete ist[k];
+    // Protokoll: eigene Dateien l_<s>.json, jede Zeile kommt an, und was zugestellt ist, liegt nicht mehr auf der Uhr
+    const zeilen = Object.keys(ist).filter((k) => k.startsWith("l_")).flatMap((k) => JSON.parse(ist[k]).log);
+    for (const w of ["init 1.0.12", "Start hw-", "erste Beschleunigung", "erster GPS-Punkt", "Pause, ", "Stopp, "])
+      assert.ok(zeilen.some((z) => z.includes(w)), `Protokollzeile „${w}"`);
+    assert.ok(zeilen.every((z) => /^\d{10} \S/.test(z)), "jede Zeile: Zeit + Text");
+    for (const k of Object.keys(ist)) if (/^[hl]_/.test(k)) delete ist[k];
     assert.deepEqual(Object.keys(ist).sort(), Object.keys(soll).sort(), "dieselben Dateien");
     // Inhalt gleich, nicht Text: fuer den Funkweg schreibt kern.teile Nicht-ASCII als \uXXXX.
     for (const k of Object.keys(soll)) assert.deepEqual(JSON.parse(ist[k]), JSON.parse(soll[k]), k);
@@ -161,7 +168,7 @@ test("Ende-zu-Ende Rueckweg: Datenseiten vom Handy in Teilen (einer doppelt) lan
   assert.deepEqual(R.konfig.views, [[1, 2, 3]]);
   assert.equal(R.konfig.layoutsOn, false);
   assert.equal(R.konfig.stopMode, "press", "Ablauf-Einstellung aus dem Profil kommt an");
-  assert.equal(uhr.dateien.get("internal://app/konfig.json"), konfig, "gespeichert fuer den naechsten Start");
+  assert.equal(uhr.dateien.get("internal://app/konfig0"), konfig, "gespeichert fuer den naechsten Start");
   // Foils/Alarm: Auswahl auf der Uhr aus dem Profil vorbelegt und gespeichert (Einstellungsseite)
   assert.equal(R.auswahl.foilId, 42); assert.equal(R.auswahl.alarm, true); assert.equal(R.auswahl.quelle, "foil");
   assert.equal(JSON.parse(uhr.dateien.get("internal://app/auswahl.json")).foilId, 42);
@@ -170,4 +177,25 @@ test("Ende-zu-Ende Rueckweg: Datenseiten vom Handy in Teilen (einer doppelt) lan
   empfaenger.cb.onReceiveMessage("XYZ|irgendwas");
   await flush();
   assert.deepEqual(R.konfig.views, [[1, 2, 3]], "kaputte Konfig ueberschreibt die gute nicht");
+});
+
+test("Grosse Konfiguration (ueber 4096 Byte, Lesegrenze der Lite-Uhren) ist nach dem Neustart noch da", async () => {
+  const R = (await import("../common/recorder.js")).default;
+  for (const laenge of [2999, 3000, 3001, 6000, 9500]) {
+    const text = "x".repeat(laenge);
+    R.konfigSchreiben("y".repeat(12000)); R.konfigSchreiben(text); await flush();   // davor lag eine laengere
+    const zurueck = await new Promise((f) => R.konfigLesen(f));
+    assert.equal(zurueck.trim(), text, laenge + " Zeichen");
+  }
+});
+
+test("Protokoll: laeuft es ohne Handy voll, bleiben die juengsten zwei Dateien, keine ueber 4096 Byte", async () => {
+  const R = (await import("../common/recorder.js")).default;
+  for (let i = 0; i < 400; i++) R.log("Zeile " + i);
+  await flush();
+  const neu = uhr.dateien.get("internal://app/log.txt"), alt = uhr.dateien.get("internal://app/log-alt.txt");
+  assert.ok(neu.length <= 4096 && alt.length <= 4096);
+  assert.match(neu, /Zeile 399\n$/);
+  const z = (alt + neu).match(/Zeile (\d+)/g).map((x) => +x.slice(6));
+  assert.deepEqual(z, z.map((_, i) => z[0] + i), "lueckenlos"); assert.ok(z.length > 150);
 });

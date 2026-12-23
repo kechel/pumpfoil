@@ -1,0 +1,64 @@
+# STOPP/Pause/Verwerfen; ein Wisch ueber den Knopf darf nichts ausloesen
+handy 207 80
+warte 1500
+js vm.starten()
+warte 1500
+fahrt 47.6 9.4 90 14 60
+warte 12000
+wisch rechts
+warte 600
+pruefe vm.seite == 1
+zieh %MX %KY %MX %OY 250
+warte 3000
+pruefe $app.data.R.modus == laeuft
+js vm.gehe(1)
+warte 300
+zieh %MX %KY %MX %KK 2000
+warte 3000
+pruefe $app.data.R.modus == laeuft
+js vm.gehe(1)
+warte 300
+tipp %MX %KY
+warte 300
+bild %N-1.png
+pruefe $app.data.R.modus == laeuft
+warte 5000
+tipp %MX %KY
+warte 500
+tipp %MX %KY
+warte 1500
+pruefe $app.data.R.modus == bereit
+bild %N-2.png
+pruefe vm.fertigDa == true
+wisch rechts
+warte 500
+pruefe vm.fertigDa == false
+js vm.starten()
+warte 3000
+js vm.gehe(1)
+warte 300
+halte %MX %KY 3000
+warte 1500
+pruefe $app.data.R.modus == bereit
+pruefe vm.fertigDa == true
+js vm.fertig()
+js vm.starten()
+warte 3000
+js vm.gehe(0)
+warte 300
+js vm.pauseTipp()
+warte 200
+js vm.pauseTipp()
+warte 1500
+pruefe $app.data.R.modus == pause
+pruefe vm.seite == 2
+bild %N-3.png
+js vm.gehe(0)
+warte 1000
+bild %N-4.png
+js vm.verwerfenTipp()
+warte 200
+js vm.verwerfenTipp()
+warte 1500
+pruefe $app.data.R.modus == bereit
+pruefe vm.fertigDa == false

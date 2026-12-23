@@ -17,6 +17,7 @@ extern std::string modell;
 
 // Einspeisung
 extern bool accelDa, gpsAn, accelAn, pulsAn;
+extern std::string cert, handyCert;   // Signatur: von der Uhr erwartet / der Handy-App ("" = jede)
 extern int handyCode;        // 207 | 206 | 0 = nie eine Antwort
 extern int handyMs;          // Dauer einer Uebertragung
 

@@ -1,0 +1,149 @@
+/* Wie index.css: Breiten in Prozent, feste Hoehen (Lite zeichnet Container ohne Hoehe nicht), je Element EINE Klasse. */
+.wurzel {
+    width: 100%;
+    height: 100%;
+    background-color: #000000;
+}
+.seite {
+    width: 100%;
+    height: 100%;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: #000000;
+}
+.blaetter {
+    width: 100%;
+    height: 100%;
+}
+.blatt {
+    width: 100%;
+    height: 100%;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: #000000;
+}
+.baktion {
+    width: 100%;
+    height: 330px;
+    flex-direction: column;
+    align-items: center;
+}
+.bstopp {
+    width: 100%;
+    height: 290px;
+    flex-direction: column;
+    align-items: center;
+}
+.zeit {
+    width: 70%;
+    height: 50px;
+    font-size: 38px;
+    color: #ffffff;
+    text-align: center;
+}
+.wertbreit {
+    width: 80%;
+    height: 46px;
+    font-size: 38px;
+    color: #ffffff;
+    text-align: center;
+}
+.kpause {
+    width: 70%;
+    height: 80px;
+    margin-top: 12px;
+    border-radius: 40px;
+    justify-content: center;
+    align-items: center;
+    background-color: #334155;
+}
+.kstopp {
+    width: 70%;
+    height: 80px;
+    margin-top: 12px;
+    border-radius: 40px;
+    justify-content: center;
+    align-items: center;
+    background-color: #b91c1c;
+}
+.kweg {
+    width: 70%;
+    height: 80px;
+    margin-top: 12px;
+    border-radius: 40px;
+    justify-content: center;
+    align-items: center;
+    background-color: #b91c1c;
+}
+.knopftext {
+    width: 95%;
+    height: 46px;
+    font-size: 30px;
+    color: #ffffff;
+    text-align: center;
+}
+.klein {
+    width: 80%;
+    height: 84px;
+    margin-top: 8px;
+    font-size: 30px;
+    color: #94a3b8;
+    text-align: center;
+}
+/* Normale Datenseite: Kopfzeile (Pausiert), drei Felder, Seitenzahl — zusammen 366 px, passt auf 390 rund und 408x480 */
+.bfelder {
+    width: 100%;
+    height: 366px;
+    flex-direction: column;
+    align-items: center;
+}
+.kopf {
+    width: 60%;
+    height: 36px;
+    font-size: 30px;
+    color: #22d3ee;
+    text-align: center;
+}
+.wert {
+    width: 80%;
+    height: 50px;
+    font-size: 38px;
+    text-align: center;
+}
+.feld {
+    width: 80%;
+    height: 48px;
+    font-size: 30px;
+    color: #94a3b8;
+    text-align: center;
+}
+/* Eigene Layouts: randlos ueber das ganze Display (Promille-Koordinaten beziehen sich darauf). */
+.leinwand {
+    width: 100%;
+    height: 100%;
+}
+/* Touch-Sperre: durchsichtig ueber allem, unten gelber Strich bzw. der Hinweis */
+.sperre {
+    width: 100%;
+    height: 100%;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+}
+.sperrtext {
+    width: 100%;
+    height: 46px;
+    margin-bottom: 40px;
+    font-size: 30px;
+    color: #fbbf24;
+    background-color: #000000;
+    text-align: center;
+}
+.sperrstrich {
+    width: 20%;
+    height: 6px;
+    margin-bottom: 20px;
+    background-color: #fbbf24;
+}

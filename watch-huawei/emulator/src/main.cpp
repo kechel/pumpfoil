@@ -255,6 +255,7 @@ static void befehl(const std::string &zeile)
     else if (b == "fahrt") { double s; fahrt.an = true; z >> fahrt.lat >> fahrt.lon >> fahrt.kurs >> fahrt.kmh >> s; fahrt.naechster = emu::jetzt + 1; fahrt.bis = emu::jetzt + uint32_t(s * 1000); }
     else if (b == "pumpen") { std::string r; z >> r; pumpen.an = r != "aus"; pumpen.hz = atof(r.c_str()); pumpen.amp = 4; z >> pumpen.amp; pumpen.naechster = emu::jetzt + 1; }
     else if (b == "puls") { z >> pulsWert; pulsNaechster = emu::jetzt + 1; }
+    else if (b == "handy" && zeile.find("signatur") != std::string::npos) { std::string r; z >> r >> emu::handyCert; }
     else if (b == "handy") { std::string r; z >> r; emu::handyCode = r == "stumm" ? 0 : atoi(r.c_str()); int m; if (z >> m) emu::handyMs = m; }
     else if (b == "vonhandy") emu::vomHandy(rest());
     else if (b == "verdeckt") { app->Hide(); }

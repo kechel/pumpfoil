@@ -8,6 +8,7 @@ Recherche, Risiken und Quellen: [`docs/HUAWEI.md`](../docs/HUAWEI.md).
 ```
 common/      Quelle fuer beide Projekte (in Node getestet: node --test test/)
   kern.js      Chunks, Binaerformat, Pausen-Zeitachse, Sendeplan, Warteschlange — ohne Geraete-APIs
+  anzeige.js   was beide Lite-Seiten brauchen (Recorder holen, Infozeile), autostart.js + wahl.js nur die Startseite
   recorder.js  Sensoren, GPS, Dateien, Wear Engine (@system.* — auf beiden SDK-Linien vorhanden)
   konfig.js    Paketname + Fingerabdruck der Android-App, App-Version (auch in pages/index/index.hml „PUMPFOIL x.y.z"; Test prueft)
 lite/        DevEco-Projekt fuer Lite Wearables: Watch GT 3/4/5/6 (+Pro), Fit 3/4, D2
@@ -47,7 +48,15 @@ halbstuendlich ein Hallo (`h_hallo.json`: Modell + Version) -> Android holt mit 
 Uhr speichert `konfig.json`. Ohne Konfiguration: Standardseiten.
 Bewusste Abweichungen: Lite kennt nur die Schriftgroessen 30/38 px (Watch 3/4 und ArkTS zeichnen die
 echte Groesse); Alarme, Foil-Auswahl und Verwerfen-Seite gibt es auf Huawei (noch) nicht.
-**Lite hat ZWEI Grenzen je Buendel (app.js, pages/index), beide gemessen am 08.10.2026:** die Datei
+**Bedienung seit 1.0.12 (23.12.2026):** zwei Seiten, `pages/index` (START + Einstellungen) und `pages/aufnahme`, je EIN sichtbarer
+senkrechter Swiper mit Kronenfokus — die Krone wird nirgends mehr selbst ausgewertet. Regeln, die der Emulator belegt hat
+(`emulator/`, vor jeder Einreichung `emulator/pruefen.sh`): keine `touchstart`-Knoepfe (kommen auf Lite nur beim Ziehen), kein
+wiederholtes Zeichnen auf dieselbe Leinwand (sie sammelt alle Befehle), kein `getApp()` je Seite (verliert Referenzen, `$app`
+nehmen), Dateien ueber 4096 Byte in Stuecken, Wear-Engine-Empfaenger beim Seitenwechsel abmelden, beide Signaturen der
+Android-App erlauben (Google Play und AppGallery/Direkt-APK). Die Uhr fuehrt ein Ablauf-Protokoll (`R.log`), das mit dem
+Hallo als `l_<s>.json` zum Handy und von dort zum Server geht.
+
+**Lite hat ZWEI Grenzen je Buendel (app.js, jede Seite), beide gemessen am 08.10.2026:** die Datei
 hoechstens 48 KB (Simulator: „app.js is bigger than 48 KB") UND hoechstens 48 KB Heap beim Uebersetzen
 (JerryScript, `jerry --mem-stats`). Dazu kennt JerryScript keine Regex-Literale. Scheitert das
 Uebersetzen, warnt hvigor nur („Failed to convert … to a snapshot") — die Seite bleibt SCHWARZ, ohne Log.

@@ -13,6 +13,7 @@ namespace OHOS { namespace ACELite { void InitNativeApiFs(JSIValue exports); } }
 
 namespace emu {
 bool accelDa = true, gpsAn = false, accelAn = false, pulsAn = false;
+std::string cert, handyCert;
 int handyCode = 206, handyMs = 120;
 
 // Rueckrufe eines Abos (success/fail) festhalten
@@ -117,6 +118,15 @@ FN(WeVersion)
     JSI::ReleaseValue(v);
     return U;
 }
+FN(WeCert)
+{
+    char *c = JSI::GetStringProperty(args[0], "appCert");
+    emu::cert = c ? c : "";
+    JSI::ReleaseString(c);
+    emu::ruf(args[0], "complete", nullptr, 0);
+    return U;
+}
+FN(WeDa) { emu::ruf(args[0], "success", nullptr, 0); return U; }   // detect: Handy-App installiert
 FN(WeOk) { emu::ruf(args[0], "complete", nullptr, 0); return U; }
 FN(WeEmpfang) { emu::aMsg.setze(args[0]); sagen("WEAR", "Empfaenger angemeldet"); return U; }
 FN(WeAb) { emu::aMsg.loese(); return U; }
@@ -129,10 +139,12 @@ FN(WeSenden)
     JSI::ReleaseString(t); JSI::ReleaseString(b);
     if (emu::handyCode == 0) return U;
     JSIValue a = JSI::AcquireValue(args[0]);
-    emu::nach(emu::handyMs, [a]() {
-        if (emu::handyCode == 207) emu::ruf(a, "success", nullptr, 0);
+    bool passt = emu::cert.compare(0, emu::handyCert.size(), emu::handyCert) == 0;   // Signatur der Handy-App
+    if (!passt) sagen("WEAR", "abgewiesen: Uhr erwartet Signatur " + emu::cert.substr(0, 8) + ", Handy-App hat " + emu::handyCert);
+    emu::nach(emu::handyMs, [a, passt]() {
+        if (emu::handyCode == 207 && passt) emu::ruf(a, "success", nullptr, 0);
         else {
-            JSIValue v[2] = {JSI::CreateString("send fail"), JSI::CreateNumber(emu::handyCode)};
+            JSIValue v[2] = {JSI::CreateString("send fail"), JSI::CreateNumber(passt ? emu::handyCode : 206)};
             emu::ruf(a, "fail", v, 2);
             JSI::ReleaseValueList(v[0], v[1], ARGS_END);
         }
@@ -153,7 +165,7 @@ static void InitGeraet(JSIValue e) { JSI::SetModuleAPI(e, "getInfo", Info); }
 static void InitWear(JSIValue e)
 {
     JSI::SetModuleAPI(e, "getWearEngineVersion", WeVersion);
-    JSI::SetModuleAPI(e, "setPackageName", WeOk); JSI::SetModuleAPI(e, "setFingerprint", WeOk);
+    JSI::SetModuleAPI(e, "setPackageName", WeOk); JSI::SetModuleAPI(e, "setFingerprint", WeCert); JSI::SetModuleAPI(e, "detect", WeDa);
     JSI::SetModuleAPI(e, "subscribeMsg", WeEmpfang); JSI::SetModuleAPI(e, "unsubscribeMsg", WeAb);
     JSI::SetModuleAPI(e, "sendMsg", WeSenden);
 }

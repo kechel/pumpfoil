@@ -1,0 +1,7 @@
+# Handy-App aus der AppGallery (anderer Signierschluessel als Google Play): muss sich trotzdem verbinden
+handy signatur B1D61D8B
+handy 207 80
+warte 20000
+pruefe $app.data.R.gegen.i == 1
+pruefe $app.data.R.schlange.fehlerFolge == 0
+pruefe $app.data.R.halloOffen == false

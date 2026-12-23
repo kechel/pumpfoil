@@ -16,6 +16,8 @@ var SIM_SENDEN_OK = false;
 export function P2pClient() {}
 P2pClient.prototype.setPeerPkgName = function () {};
 P2pClient.prototype.setPeerFingerPrint = function () {};
+P2pClient.prototype.unregisterReceiver = function () {};
+P2pClient.prototype.ping = function (cb) { cb.onPingResult({ code: 205 }); };
 // Empfang ueber das Feld „Distributed Capability" des Simulators: dort eingetippte Nachrichten kommen per
 // FeatureAbility.subscribeMsg an — derselbe Weg, den wearengine.js auf Wear-Engine-Versionen < 401 nimmt.
 // Testen: Message = PF1|k_konfig.json|0|1|1|{"views":[[1,2,3]],"layoutsOn":false}  -> Datenseiten wechseln.
