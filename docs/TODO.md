@@ -32,10 +32,10 @@ Sonder-Einstellungen der Tester stehen dabei, damit sie keinen Versionsvergleich
 
 ## 🚀 App-Release-Stand
 
-- **🔲 23.12. — Amazfit 1.0.19 (code 22) gebumpt, nicht eingereicht:** Ersatztakt gegen die GPS-Luecken (Ursache der Eintraege
-  vom 22.09. und 15.11.: unser Zeitgeber steht, nicht das GPS), Bildschirm bei Armsenken/Abdecken an, Diagnose. Details
-  watch-zepp/CHANGELOG.md. **Vor der Einreichung: 20 min auf echter Uhr** (Arm senken, Display abdecken, AOD an/aus), dann
-  `messweg` und Punktdichte gegen 1.0.18 vergleichen (dort 27-69 % GPS weg).
+- **🟡 23.12. — Amazfit 1.0.19 (code 22) EINGEREICHT** (Jans Meldung): Ersatztakt gegen die GPS-Luecken (Ursache der Eintraege vom
+  22.09. und 15.11.: unser Zeitgeber steht, nicht das GPS), Bildschirm bei Armsenken/Abdecken an, Diagnose. Details
+  watch-zepp/CHANGELOG.md. Simulator ok, echte Uhr offen. **Nach der Freigabe:** erste Aufnahmen gegen 1.0.18 vergleichen (dort
+  27-69 % GPS weg), `messweg` ansehen, dann dem Melder (T-Rex 3 Pro) antworten; Changelog-Punkte eintragen.
 - **🟡 22.12. — Android 1.1.56 (71) / Wear 1.2.56 (1067) bei Google Play EINGEREICHT** (Jans Meldung; Performance-Board 2027, Wear ohne Aenderung; s. Protokoll). iOS 1.1.73 (85) seit 22.12. im App Store LIVE.
 - **🟢 22.12. — Android 1.1.55 (70) / Wear 1.2.55 (1066) bei Google Play LIVE (Play-Mail 22.12.; eingereicht 19.12., s. Protokoll).**
 - **🟢 18.12. — Android 1.1.54 (69) / Wear 1.2.54 (1065) bei Google Play LIVE (Play-Mail 18.12.); eingereicht 16.12. (16.12. ~09:10, s. Protokoll). AppGallery 1.1.53 seit 16.12. frei → 1.1.54-APK dort jetzt einreichbar.**
@@ -1459,6 +1459,7 @@ kann mit der Store-Version normal aufnehmen (siehe den Meldungs-Befund oben in d
 
 | Gemeldet | Ziel | Version | Ergebnis |
 |---|---|---|---|
+| 2026-12-23 | Amazfit / Zepp OS (Zepp-Store, appId 1118995) | 1.0.19 (22) | 🟡 **EINGEREICHT** (Jans Meldung; Konsole „Under Review (Can be Withdrawn)", daneben 1.0.18 „Approved"). Inhalt: Ersatztakt gegen GPS-Lücken, Bildschirm bei Armsenken/Abdecken an, Takt-/Display-Diagnose im `messweg`, Sperrschirm nennt den Ort (`rec.holdScreen`), Sammel-Upload-Rückfallwert 5. Simulator ok, **echte Uhr nicht getestet**. appmeta NAECHSTES → IN_REVIEW, Changelog-Ereignis; Changelog-Punkte (versionen zepp 1.0.19) erst bei der Freigabe. |
 | 2026-12-22 16:46 | iOS + Apple Watch (App Store) | 1.1.73 (85) | 🟢 **FREIGEGEBEN 22.12.** (Apple-Mail „eligible for distribution", Submission 2cb9a637; Store-Lookup de/us 1.1.73 seit 2026-12-22T21:30Z; appmeta ios/apple latest 1.1.73, IN_REVIEW raus, Changelog-Ereignis). — Davor 🟡 **EINGEREICHT** (Jans Meldung; „Warten auf Prüfung", Submission 2cb9a637). Bump 104c58fd8. Inhalt: Performance-Board 2027 aus dem Web (Einladung unter Performance › Punkte bis 1.7.2027, Satz zur Einreichfrist, Hinweis an zu spät eingegangenen Sessions, Kasten „Netz ruht" in Einstellungen › Federation). appmeta NAECHSTES → IN_REVIEW, Changelog-Ereignis. |
 | 2026-12-22 | Android Phone + Wear OS (Google Play) | 1.1.56 (71) / 1.2.56 (1067) | 🟡 **EINGEREICHT** (Jans Meldung; Play „Änderungen, die überprüft werden — Schnelle Vorabprüfungen", Produktion 71 + Wear 1067). Bump 104c58fd8. Inhalt Phone: Performance-Board 2027 aus dem Web (Einladung unter Performance › Punkte bis 1.7.2027, Satz zur Einreichfrist, Hinweis an zu spät eingegangenen Sessions, Kasten „Netz ruht" in Einstellungen › Federation). Wear ohne Änderung, geht mit. appmeta NAECHSTES → IN_REVIEW, Changelog-Ereignis. |
 | 2026-12-19 08:08 | iOS + Apple Watch (App Store) | 1.1.72 (84) | 🟢 **FREIGEGEBEN 19.12.** (Apple-Mail „eligible for distribution", Submission 03cb3c0c; Store-Lookup de/us 1.1.72 seit 2026-12-19T20:11Z; appmeta ios/apple latest 1.1.72, IN_REVIEW raus, Changelog-Ereignis). — Davor 🟡 **EINGEREICHT** (Jans Meldung; ASC „Warten auf Prüfung", Übermittlungskennung `03cb3c0c-27f8-4711-865f-095c0d1bf07a`). Bau aus 0d49571de, von Jan getestet. Inhalt: SUP (Max. Tempo ganze Fahrt, Paddle-up-Marken, Tempo ganze Fahrt, Paddle-up-Versuche in Rekorden), Downwind km/10 km, Bestenlisten Jahr/Vorjahr, Performance Saisons + Saison-Rangliste je Saison, FED_PERFORMANCE_TOR, Verlauf je Sportart, Liker am Herz, Aufnahmen-Hinweis, Cache-Schema 23. appmeta NAECHSTES → IN_REVIEW, Changelog-Ereignis. |
