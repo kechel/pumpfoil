@@ -8,7 +8,7 @@ hol() {
   [ -d "$Z/$1/.git" ] || { git init -q "$Z/$1"; git -C "$Z/$1" remote add origin "https://github.com/openharmony/$1"; }
   [ "$(git -C "$Z/$1" rev-parse HEAD 2>/dev/null)" = "$2" ] && return 0
   git -C "$Z/$1" fetch -q --depth 1 origin "$2"
-  git -C "$Z/$1" checkout -q --force "$2"
+  git -C "$Z/$1" checkout -q --force FETCH_HEAD
   echo "$1 $2"
 }
 hol arkui_ace_engine_lite 36d348404f8a331d05043e8fc2b27e5758e7c74c
