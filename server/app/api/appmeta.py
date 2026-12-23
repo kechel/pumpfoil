@@ -950,15 +950,13 @@ ABGELEHNT: list[dict] = [
      # 1.1.50 / 1.2.50 war am 02.12. aus demselben Grund abgelehnt (anderer Bildschirm). Fix afd35d577 -> 1.1.53 / 1.2.53.
      "abgelehnt": "2026-12-08",
      "grund": "on round watches the pause and discard buttons and the page dots reached past the screen edge; fixed for the next version"},
-    {"name": "Huawei Watch GT / Fit / D", "version": "1.0.10",
-     # AppGallery-Mail 17.12.2026 (Jans Meldung): Einreichung 2026-12-09 00:52:56 „rejected"; Pruefbericht hinter dem
-     # AGC-Login; Pruefbericht 17.12. 04:34 (Regel 3.1, WATCH D3 + WATCH GT Runner 2, rund + eckig): 1) Krone „opposite to the
-     # system" und traege — obwohl 1.0.10 die Richtung nach dem Bericht zu 1.0.9 (GT 6/Fit 5) umgedreht hatte; 2) Handy-App in
-     # der AppGallery des Pruefers nicht auffindbar (Regional restrictions) -> Testvideo der Kopplung (rund + eckig) verlangt.
-     # Start/Wischen nicht mehr bemaengelt. 1.0.9 war am 07.12., 1.0.8 am 01.12., 1.0.7 am 26.11. abgelehnt.
-     "abgelehnt": "2026-12-17",
-     "grund": "the store review found the crown still turning the wrong way and asked for a video of the phone pairing; "
-              "we are working on the next version"},
+    {"name": "Huawei Watch GT / Fit / D", "version": "1.0.11",
+     # AppGallery-Mail 23.12.2026 (Jans Meldung): Einreichung 2026-12-17 17:48:11 „rejected"; Pruefbericht hinter dem AGC-Login
+     # (reportId 436cd612…), Inhalt noch offen. 1.0.11 hatte nur die Kronen-Richtung zurueckgedreht; das zu 1.0.10 verlangte
+     # Testvideo der Kopplung (rund + eckig) lag nicht bei. 1.0.10 war am 17.12. (Krone „opposite" + traege, D3/GT Runner 2),
+     # 1.0.9 am 07.12. (Krone „opposite", GT 6/Fit 5), 1.0.8 am 01.12., 1.0.7 am 26.11. abgelehnt.
+     "abgelehnt": "2026-12-23",
+     "grund": "the store review asked for further changes; we are working on the next version"},
     # Huawei Watch 5 1.0.3 (abgelehnt 02.11.: Krone falsch herum, Rechtswischen) am 04.11. FREIGEGEBEN -> raus.
     {"name": "Android phone + Wear OS", "version": "1.1.40 / 1.2.40",
      # Google, 09.10.2026 (Jans Meldung): „Wear app functionality not working as described …
@@ -1062,13 +1060,7 @@ IN_REVIEW: list[dict] = [
     # iPhone + Apple Watch 1.1.72 (Build 84) am 19.12. 08:08 eingereicht, am 19.12. FREIGEGEBEN (Apple-Mail; s. _APP_META["ios"]); Ereignis im Changelog.
     # 18.12.2026: Bestenlisten-Zeitraeume Kalenderjahr/Vorjahr (9b8dda6a4), Performance-Board nur Saisons (653d1f300, bd84ba066).
     # Android 1.1.55 / Wear 1.2.55 (70 / 1066) am 19.12. eingereicht, am 22.12. LIVE (Play-Mail; s. _APP_META["android"]/["wear"]); Punkte im Changelog mit android 1.1.55 bzw. wear 1.2.55.
-    {"name": "Huawei Watch GT / Fit / D", "version": "1.0.11",
-     # Pumpfoil GT (Lite) 1.0.11 (1000011), am 17.12.2026 10:45:49 hochgeladen (Jans Meldung, „Under pre-review"), Mac-Bau aus
-     # 5985cc01d (Simulator zeigt 1.0.11). Einzige Aenderung: Kronen-Richtung zurueckgedreht (Pruefbericht 17.12. zu 1.0.10).
-     "eingereicht": "2026-12-17",
-     "items": [
-         "New: HUAWEI WATCH GT, Fit and D record pump foiling sessions and upload them through the Pumpfoil app for Android.",
-     ]},
+    # Pumpfoil GT 1.0.11 am 17.12. eingereicht, am 23.12. ABGELEHNT -> ABGELEHNT; Punkt nach NAECHSTES (naechste GT-Fassung).
     # Android 1.1.54 / Wear 1.2.54 (69 / 1065) am 16.12. eingereicht, am 18.12. LIVE (Play-Mail; s. _APP_META["android"]/["wear"]).
     # Android phone (AppGallery) 1.1.53 am 16.12. freigegeben -> _APP_META["android-appgallery"].
     # Pumpfoil GT 1.0.10 am 08.12. eingereicht, am 17.12. ABGELEHNT -> ABGELEHNT; Punkt nach NAECHSTES (naechste GT-Fassung).
@@ -1243,6 +1235,11 @@ IN_REVIEW: list[dict] = [
 # „Coming next" = gebaut und inhaltlich fertig, aber noch NICHT hochgeladen. Sobald Jan
 # einreicht, wandert der Eintrag unveraendert nach IN_REVIEW (Regel 1 oben).
 NAECHSTES: list[dict] = [
+    {"name": "Huawei Watch GT / Fit / D", "version": "",
+     # 1.0.11 am 23.12. abgelehnt (s. ABGELEHNT) — Punkt wandert mit der naechsten GT-Fassung weiter.
+     "items": [
+         "New: HUAWEI WATCH GT, Fit and D record pump foiling sessions and upload them through the Pumpfoil app for Android.",
+     ]},
     # Android phone (AppGallery) 1.1.53 am 14.12. nach Ablehnung ohne Festland-China neu eingereicht -> IN_REVIEW.
     # Android 1.1.53 / Wear 1.2.53 am 08.12. eingereicht -> IN_REVIEW.
     # Android phone (AppGallery) 1.1.53 am 08.12.2026 eingereicht -> IN_REVIEW.
