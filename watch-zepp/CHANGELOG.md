@@ -10,7 +10,7 @@ This changelog covers the Zepp OS watch app only.
 > and possibly after the upload — it is listed under 1.0.7. **Keep this file current with every
 > bump**, then nobody has to dig through commits again.
 
-## 1.0.19 — gebumpt am 23.12.2026 (code 22), Bau und Test auf echter Uhr offen
+## 1.0.19 — gebumpt am 23.12.2026 (code 22), Simulator ok, echte Uhr offen
 
 - **GPS-Luecken: Ersatztakt aus den Sensor-Rueckrufen** (23.12.2026): `setInterval` steht auf fast allen Amazfit-Uhren immer
   wieder minutenlang, Accel und Ortung laufen weiter. GPS wurde nur im Zeitgeber geschrieben, deshalb fehlten 27-69 % der
@@ -23,7 +23,11 @@ This changelog covers the Zepp OS watch app only.
   (Meldung 22.12.: 94 % der Aufnahme weg, Zifferblatt sichtbar). Kostet Akku. Ob es dort reicht, zeigt nur die echte Uhr.
 - **Diagnose in `messweg`:** `takt_still_n/_s/_max_s`, `takt_ersatz`, `app_still_s`, `gps_alt_n`, `display_aus_s`,
   `abgelegt_s`, `aod`, `uhr_modus`, `halten_arm/_hand` (Bedeutung: server/app/api/ingest.py, `ZEPP_TAKT`).
-- Test tests/takt.test.mjs (Nachbau mit kuenstlicher Zeit). Nicht im Simulator und nicht auf der Uhr gelaufen.
+- Test tests/takt.test.mjs (Nachbau mit kuenstlicher Zeit). **Simulator 23.12. (Jan, T-Rex 3, 4,5 min unberuehrt):** Zeitgeber
+  stand 11-mal, zusammen 191 s; Ersatztakt 119 Abtastungen, groesste GPS-Luecke 2,7 s (1.0.17/1.0.18 im selben Simulator:
+  rund 20 s, immer wieder). Der Accel faellt im Simulator waehrenddessen weiter auf ~1 Hz (wie vorher; echte Uhren mit
+  GPS-Luecken liefern dort volle Rate). `display_aus_s` 0: der Stillstand kam dort bei laut Sensor eingeschaltetem Bildschirm.
+  Pause/Fortsetzen und echte Uhr nicht getestet.
 
 - **Sammel-Upload: Standard 5 statt 25 Chunks je Anfrage** (25.11.2026, T-Rex 3 Pro, 1.0.18): mit 25 brach der (Fall 2026-11-25-h)
   Upload mit „Error: out of memory" ab (jeder Versuch an derselben Gruppe, einmal Uhr-Neustart); der Server schickt
