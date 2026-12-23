@@ -26,5 +26,3 @@ How to test on the watch:
 - Turn the crown or swipe up on the start screen: settings. Swipe right: back to the start screen; once more closes the app.
 - Tap START to record. Turn the crown or swipe up/down for the data pages. Swipe right jumps to the STOP page.
 - Without the phone app the watch keeps every recording and shows "open app on phone".
-
-Video of the interconnection test: [JAN: Link oder Absatz streichen]
