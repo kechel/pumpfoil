@@ -2720,6 +2720,7 @@ const de: Record<string, string> = {
   "guide.g.manualLead": "Oder manuell per Sideload (z. B. für Vorschau-Builds):",
   "garmin.beides.schritt1": "Uhr per Code koppeln – für Einstellungen, Foils und Layouts auf der Uhr.",
   "garmin.beides.schritt2": "Garmin-Connect-Konto verbinden – für zusätzliche Daten.",
+  "garmin.limit": "Wir wachsen gerade so schnell, dass Garmin mit der Prüfung nicht hinterherkommt. Neue Verknüpfungen klappen deshalb vorübergehend vielleicht nicht. Mit unserer Uhr-App oder einer FIT-Datei bist du trotzdem dabei.",
   "garmin.beides.zuGc": "Garmin Connect verbinden",
   "garmin.beides.zuCode": "Uhr per Code verbinden",
   "garmin.fehltGc": "Du kannst jetzt auch dein Garmin-Connect-Konto verbinden – für zusätzliche Daten von deiner Uhr.",

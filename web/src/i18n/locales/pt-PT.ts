@@ -2219,6 +2219,7 @@ const ptPT: Record<string, string> = {
   "guide.g.manualLead": "Ou instala manualmente por sideload (ex.: para builds de pré-visualização):",
   "garmin.beides.schritt1": "Emparelha o relógio com um código – para definições, foils e layouts no relógio.",
   "garmin.beides.schritt2": "Liga a tua conta Garmin Connect – para dados adicionais.",
+  "garmin.limit": "Estamos a crescer tão depressa que a Garmin não consegue acompanhar com a sua análise. Por isso, as novas ligações podem não funcionar de momento. Com a nossa app para relógio ou um ficheiro FIT, podes participar na mesma.",
   "garmin.beides.zuGc": "Ligar Garmin Connect",
   "garmin.beides.zuCode": "Ligar relógio com código",
   "garmin.fehltGc": "Agora também podes ligar a tua conta Garmin Connect, para dados adicionais do teu relógio.",

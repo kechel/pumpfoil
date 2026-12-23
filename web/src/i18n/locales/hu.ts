@@ -2543,6 +2543,7 @@ const hu: Record<string, string> = {
   "guide.g.manualLead": "Vagy telepítsd kézzel sideloaddal (pl. előzetes buildekhez):",
   "garmin.beides.schritt1": "Párosítsd az órádat kóddal – a beállításokhoz, foilokhoz és elrendezésekhez az órán.",
   "garmin.beides.schritt2": "Kapcsold össze a Garmin Connect-fiókodat – további adatokért.",
+  "garmin.limit": "Olyan gyorsan növekszünk, hogy a Garmin nem győzi az ellenőrzést. Ezért az új összekapcsolások átmenetileg talán nem működnek. Az óraalkalmazásunkkal vagy egy FIT-fájllal így is részt vehetsz.",
   "garmin.beides.zuGc": "Garmin Connect összekapcsolása",
   "garmin.beides.zuCode": "Csatlakoztasd az órádat kóddal",
   "garmin.fehltGc": "Most már a Garmin Connect-fiókodat is összekapcsolhatod, hogy még jobb adatokat kapj az órádról.",

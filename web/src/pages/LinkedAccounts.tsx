@@ -145,7 +145,7 @@ export default function LinkedAccounts({ eingebettet = false }: { eingebettet?: 
 // Garmins Markenvorgaben: beim Verknuepfen den vollen App-Namen „Garmin Connect" mit dem App-Symbol zeigen.
 function GarminCard() {
   const { t } = useI18n();
-  const [st, setSt] = useState<{ available: boolean; linked: boolean; last_sync_at: string | null; activity_export: boolean } | null>(null);
+  const [st, setSt] = useState<{ available: boolean; linked: boolean; limit?: boolean; last_sync_at: string | null; activity_export: boolean } | null>(null);
   const [msg, setMsg] = useState("");
   const load = () => api.garminStatus().then(setSt).catch(() => setSt(null));
   useEffect(() => { load(); }, []);
@@ -173,6 +173,10 @@ function GarminCard() {
         <p className="mb-3 rounded-lg border border-amber-400 bg-amber-500/15 px-3 py-2 text-sm font-medium text-amber-700 dark:border-amber-500/50 dark:bg-amber-500/10 dark:text-amber-300">
           {t("settings.garmin.noExport")}
         </p>
+      )}
+      {/* Verbindungslimit bei Garmin (23.12.2026), Schalter am Server: garmin.limit_erreicht */}
+      {!st.linked && st.limit && (
+        <p className="mb-3 rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-sm text-slate-200">{t("garmin.limit")}</p>
       )}
       {!st.linked
         ? <Button onClick={connect}>{t("settings.garmin.connect")}</Button>

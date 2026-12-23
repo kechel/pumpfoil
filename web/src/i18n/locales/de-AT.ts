@@ -1805,6 +1805,7 @@ const deAT: Record<string, string> = {
   "guide.g.manualLead": "Oder manuell per Sideload (z. B. für Vorschau-Builds):",
   "garmin.beides.schritt1": "Uhr per Code koppeln – für Einstellungen, Foils und Layouts auf der Uhr.",
   "garmin.beides.schritt2": "Garmin-Connect-Konto verbinden – für zusätzliche Daten.",
+  "garmin.limit": "Mir wachsn grad so gschwind, dass Garmin mit der Prüfung ned nachkummt. Neue Verknüpfungen gehn drum vorübergehend vielleicht ned. Mit unserer Uhr-App oder ana FIT-Datei bist trotzdem dabei.",
   "garmin.beides.zuGc": "Garmin Connect verbinden",
   "garmin.beides.zuCode": "Uhr per Code verbinden",
   "garmin.fehltGc": "Du kannst jetzt auch dein Garmin-Connect-Konto verbinden – für zusätzliche Daten von deiner Uhr.",

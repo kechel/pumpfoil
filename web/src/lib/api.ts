@@ -1461,7 +1461,7 @@ export const api = {
     req<TanzDaten>(`/api/sessions/${sid}/tanz`, { method: "PUT", body: JSON.stringify({ abschnitte }) }),
 
   // Garmin Connect (05.11.2026, server/app/api/garmin.py): verknuepfen, Aktivitaeten kommen per Push.
-  garminStatus: () => req<{ available: boolean; linked: boolean; last_sync_at: string | null; activity_export: boolean }>("/api/integrations/garmin/status"),
+  garminStatus: () => req<{ available: boolean; linked: boolean; limit?: boolean; last_sync_at: string | null; activity_export: boolean }>("/api/integrations/garmin/status"),
   garminConnect: () => req<{ authorize_url: string }>("/api/integrations/garmin/connect"),
   garminUnlink: () => req<{ ok: boolean }>("/api/integrations/garmin", { method: "DELETE" }),
   corosStatus: () => req<{ available: boolean; linked: boolean; last_sync_at: string | null }>("/api/integrations/coros/status"),

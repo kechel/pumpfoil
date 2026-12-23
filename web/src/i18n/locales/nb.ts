@@ -2311,6 +2311,7 @@ const nb: Record<string, string> = {
   "guide.g.manualLead": "Eller installer manuelt via sideloading (f.eks. for forhåndsversjoner):",
   "garmin.beides.schritt1": "Par klokka med en kode – for innstillinger, foiler og oppsett på klokka.",
   "garmin.beides.schritt2": "Koble til Garmin Connect-kontoen din – for ekstra data.",
+  "garmin.limit": "Vi vokser så raskt at Garmin ikke henger med på gjennomgangen. Nye tilkoblinger fungerer derfor kanskje ikke akkurat nå. Med klokkeappen vår eller en FIT-fil kan du likevel være med.",
   "garmin.beides.zuGc": "Koble til Garmin Connect",
   "garmin.beides.zuCode": "Koble klokka med kode",
   "garmin.fehltGc": "Du kan nå også koble til Garmin Connect-kontoen din – for ekstra data fra klokka.",

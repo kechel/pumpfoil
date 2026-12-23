@@ -1910,6 +1910,7 @@ const gsw: Record<string, string> = {
   "guide.g.manualLead": "Oder manuell per Sideload (z. B. für Vorschau-Builds):",
   "garmin.beides.schritt1": "Uhr per Code kopple – für Iistellige, Foils und Layouts uf de Uhr.",
   "garmin.beides.schritt2": "Garmin-Connect-Konto verbinde – für zuesätzlichi Date.",
+  "garmin.limit": "Mir wachse grad so schnäll, dass Garmin mit de Prüefig nöd nachechunnt. Neui Verknüpfige gönd drum vorübergehend villicht nöd. Mit oisere Uhr-App oder ere FIT-Datei bisch trotzdem debii.",
   "garmin.beides.zuGc": "Garmin Connect verbinde",
   "garmin.beides.zuCode": "Uhr per Code verbinde",
   "garmin.fehltGc": "Du chasch jetzt au dis Garmin-Connect-Konto verbinde – für zuesätzlichi Date vo dinere Uhr.",

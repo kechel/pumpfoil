@@ -2224,6 +2224,7 @@ const id: Record<string, string> = {
   "guide.g.manualLead": "Atau pasang manual dengan sideload (mis. untuk build pratinjau):",
   "garmin.beides.schritt1": "Pasangkan jam dengan kode – untuk pengaturan, foil, dan tata letak di jam.",
   "garmin.beides.schritt2": "Hubungkan akun Garmin Connect-mu – untuk data tambahan.",
+  "garmin.limit": "Kami tumbuh begitu cepat sampai Garmin kewalahan dengan peninjauannya. Karena itu, penautan baru mungkin belum berfungsi untuk sementara. Dengan aplikasi jam kami atau file FIT, kamu tetap bisa ikut.",
   "garmin.beides.zuGc": "Hubungkan Garmin Connect",
   "garmin.beides.zuCode": "Hubungkan jam dengan kode",
   "garmin.fehltGc": "Sekarang kamu juga bisa menghubungkan akun Garmin Connect-mu, untuk data tambahan dari jam.",

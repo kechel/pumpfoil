@@ -2345,6 +2345,7 @@ const cs: Record<string, string> = {
   "guide.g.manualLead": "Nebo ručně přes sideload (např. pro náhledové buildy):",
   "garmin.beides.schritt1": "Spáruj hodinky kódem – pro nastavení, foily a rozvržení v hodinkách.",
   "garmin.beides.schritt2": "Propoj účet Garmin Connect – pro další data.",
+  "garmin.limit": "Rosteme tak rychle, že Garmin nestíhá s kontrolou. Nová propojení proto teď možná dočasně nefungují. S naší aplikací pro hodinky nebo souborem FIT se ale můžeš zapojit i tak.",
   "garmin.beides.zuGc": "Propojit Garmin Connect",
   "garmin.beides.zuCode": "Propojit hodinky kódem",
   "garmin.fehltGc": "Teď můžeš propojit i svůj účet Garmin Connect – pro další data z hodinek.",

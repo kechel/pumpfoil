@@ -2107,6 +2107,7 @@ const es: Record<string, string> = {
   "guide.g.manualLead": "O manualmente por sideload (p. ej. para builds de vista previa):",
   "garmin.beides.schritt1": "Empareja tu reloj con un código – para ajustes, foils y diseños en el reloj.",
   "garmin.beides.schritt2": "Conecta tu cuenta de Garmin Connect – para datos adicionales.",
+  "garmin.limit": "Estamos creciendo tan rápido que Garmin no da abasto con su revisión. Por eso, es posible que de momento no funcionen las nuevas conexiones. Con nuestra app para el reloj o un archivo FIT puedes participar igualmente.",
   "garmin.beides.zuGc": "Conectar Garmin Connect",
   "garmin.beides.zuCode": "Conectar reloj con código",
   "garmin.fehltGc": "Ahora también puedes conectar tu cuenta de Garmin Connect, para obtener datos adicionales de tu reloj.",

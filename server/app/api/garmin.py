@@ -87,6 +87,13 @@ def fuer_nutzer_sichtbar(user: models.User) -> bool:
                              or str(user.id) in tester)
 
 
+def limit_erreicht() -> bool:
+    """Garmin nimmt bis zum Abschluss seiner Pruefung vermutlich keine neuen Verknuepfungen an (Mail „reached its new user
+    connection limit", gemeldet 23.12.2026, 100 Konten). Das Web zeigt dann einen Hinweis; der Knopf bleibt, falls doch
+    wieder Plaetze frei sind. Nach Garmins Freigabe den Standard auf "0" setzen (oder GARMIN_LIMIT=0 in server/.env)."""
+    return os.environ.get("GARMIN_LIMIT", "1") == "1"
+
+
 def _redirect_uri() -> str:
     return f"{get_settings().base_url}/api/integrations/garmin/callback"
 
@@ -170,6 +177,7 @@ def status_(user: models.User = Depends(current_user), db: Session = Depends(get
     return {
         "available": fuer_nutzer_sichtbar(user),
         "linked": link is not None,
+        "limit": link is None and limit_erreicht(),
         "last_sync_at": link.last_sync_at.isoformat() if link and link.last_sync_at else None,
         # Hat der Nutzer in Garmin Connect das Teilen von Aktivitaeten ausgeschaltet, kommt nichts mehr an.
         "activity_export": rechte is None or "ACTIVITY_EXPORT" in rechte,

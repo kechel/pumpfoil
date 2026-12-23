@@ -2528,6 +2528,7 @@ const sv: Record<string, string> = {
   "guide.g.manualLead": "Eller installera manuellt via sideload (t.ex. för förhandsversioner):",
   "garmin.beides.schritt1": "Parkoppla din klocka med en kod – för inställningar, foilar och layouter på klockan.",
   "garmin.beides.schritt2": "Koppla ditt Garmin Connect-konto – för ytterligare data.",
+  "garmin.limit": "Vi växer så snabbt att Garmin inte hinner med sin granskning. Nya kopplingar fungerar därför kanske inte just nu. Med vår klockapp eller en FIT-fil kan du ändå vara med.",
   "garmin.beides.zuGc": "Koppla Garmin Connect",
   "garmin.beides.zuCode": "Anslut din klocka med en kod",
   "garmin.fehltGc": "Du kan nu också koppla ditt Garmin Connect-konto, för ännu bättre data från din klocka.",

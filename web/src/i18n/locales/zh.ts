@@ -2224,6 +2224,7 @@ const zh: Record<string, string> = {
   "guide.g.manualLead": "或通过侧载手动安装（例如用于预览版）：",
   "garmin.beides.schritt1": "用代码配对手表——用于手表上的设置、水翼和布局。",
   "garmin.beides.schritt2": "连接你的 Garmin Connect 账户——获取更多数据。",
+  "garmin.limit": "我们增长太快，Garmin 的审核暂时跟不上，新的账户连接目前可能无法使用。你仍然可以通过我们的手表应用或 FIT 文件参与。",
   "garmin.beides.zuGc": "连接 Garmin Connect",
   "garmin.beides.zuCode": "用代码连接手表",
   "garmin.fehltGc": "现在你也可以连接 Garmin Connect 账户，从手表获取更多数据。",

@@ -110,6 +110,26 @@ def test_abschliessen_tauscht_mit_verifier_und_speichert(client, garmin, monkeyp
     assert st["available"] and st["linked"] and st["activity_export"]
 
 
+def test_hinweis_verbindungslimit(client, garmin, monkeypatch):
+    """Verbindungslimit bei Garmin (23.12.2026): Hinweis nur ohne Verknuepfung, per Schalter abstellbar."""
+    from app import models
+    from app.db import SessionLocal
+    uid, kopf = _konto(client)
+    limit = lambda: client.get("/api/integrations/garmin/status", headers=kopf).json()["limit"]
+    monkeypatch.setenv("GARMIN_LIMIT", "1")
+    assert limit() is True
+    monkeypatch.setenv("GARMIN_LIMIT", "0")
+    assert limit() is False
+    monkeypatch.setenv("GARMIN_LIMIT", "1")
+    db = SessionLocal()
+    try:
+        db.add(models.GarminLink(user_id=uid, garmin_user_id="g-limit", access_token="a", refresh_token="r"))
+        db.commit()
+    finally:
+        db.close()
+    assert limit() is False
+
+
 def test_fremder_state_wird_abgelehnt(client, garmin):
     _, kopf_a = _konto(client)
     _, kopf_b = _konto(client)

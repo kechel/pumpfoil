@@ -2221,6 +2221,7 @@ const ja: Record<string, string> = {
   "guide.g.manualLead": "またはサイドロードで手動インストール（例：プレビュービルド用）：",
   "garmin.beides.schritt1": "コードで時計をペアリング — 時計の設定・フォイル・レイアウトのために。",
   "garmin.beides.schritt2": "Garmin Connect アカウントを連携 — 追加データのために。",
+  "garmin.limit": "急成長中のため、Garmin の審査が追いついていません。そのため、新しい連携が一時的にできない場合があります。ウォッチアプリまたは FIT ファイルを使えば、引き続き参加できます。",
   "garmin.beides.zuGc": "Garmin Connect を連携",
   "garmin.beides.zuCode": "コードで時計を連携",
   "garmin.fehltGc": "Garmin Connect アカウントも連携できるようになりました。時計から追加データが届きます。",

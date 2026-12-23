@@ -2609,6 +2609,7 @@ const en: Record<string, string> = {
   "guide.g.manualLead": "Or install manually by sideloading (e.g. for preview builds):",
   "garmin.beides.schritt1": "Pair your watch with a code – for settings, foils and layouts on the watch.",
   "garmin.beides.schritt2": "Link your Garmin Connect account – for additional data.",
+  "garmin.limit": "We're growing so fast that Garmin can't keep up with its review. New links may not work for the moment. You can still join in with our watch app or a FIT file.",
   "garmin.beides.zuGc": "Link Garmin Connect",
   "garmin.beides.zuCode": "Connect your watch with a code",
   "garmin.fehltGc": "You can now link your Garmin Connect account too, for even better data from your watch.",

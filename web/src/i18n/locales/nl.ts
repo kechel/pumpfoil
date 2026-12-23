@@ -2346,6 +2346,7 @@ const nl: Record<string, string> = {
   "guide.g.manualLead": "Of handmatig via sideload (bijv. voor preview-builds):",
   "garmin.beides.schritt1": "Koppel je horloge met een code – voor instellingen, foils en lay-outs op het horloge.",
   "garmin.beides.schritt2": "Verbind je Garmin Connect-account – voor extra gegevens.",
+  "garmin.limit": "We groeien zo snel dat Garmin de controle niet kan bijbenen. Nieuwe koppelingen werken daarom tijdelijk misschien niet. Met onze horloge-app of een FIT-bestand doe je toch mee.",
   "garmin.beides.zuGc": "Garmin Connect koppelen",
   "garmin.beides.zuCode": "Horloge koppelen met code",
   "garmin.fehltGc": "Je kunt nu ook je Garmin Connect-account verbinden, voor extra gegevens van je horloge.",

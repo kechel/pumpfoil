@@ -2543,6 +2543,7 @@ const hr: Record<string, string> = {
   "guide.g.manualLead": "Ili instaliraj ručno (sideloading), npr. za pretpregledne verzije:",
   "garmin.beides.schritt1": "Upari sat s kodom – za postavke, foilove i rasporede na satu.",
   "garmin.beides.schritt2": "Poveži svoj Garmin Connect račun – za dodatne podatke.",
+  "garmin.limit": "Rastemo tako brzo da Garmin ne stiže s provjerom. Nova povezivanja zato trenutačno možda ne rade. S našom aplikacijom za sat ili FIT datotekom ipak možeš sudjelovati.",
   "garmin.beides.zuGc": "Poveži Garmin Connect",
   "garmin.beides.zuCode": "Poveži sat s kodom",
   "garmin.fehltGc": "Sada možeš povezati i svoj Garmin Connect račun, za još bolje podatke sa sata.",

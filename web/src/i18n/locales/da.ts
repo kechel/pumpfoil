@@ -2528,6 +2528,7 @@ const da: Record<string, string> = {
   "guide.g.manualLead": "Eller installér manuelt via sideload (fx til preview-builds):",
   "garmin.beides.schritt1": "Par dit ur med en kode – til indstillinger, foils og layouts på uret.",
   "garmin.beides.schritt2": "Forbind din Garmin Connect-konto – til ekstra data.",
+  "garmin.limit": "Vi vokser så hurtigt, at Garmin ikke kan følge med i sin gennemgang. Nye forbindelser virker derfor måske ikke lige nu. Med vores ur-app eller en FIT-fil kan du stadig være med.",
   "garmin.beides.zuGc": "Forbind Garmin Connect",
   "garmin.beides.zuCode": "Forbind dit ur med en kode",
   "garmin.fehltGc": "Du kan nu også forbinde din Garmin Connect-konto for endnu bedre data fra dit ur.",

@@ -1955,6 +1955,7 @@ const fr: Record<string, string> = {
   "guide.g.manualLead": "Ou manuellement par sideload (p. ex. pour les builds de préversion) :",
   "garmin.beides.schritt1": "Associe ta montre avec un code – pour les réglages, foils et mises en page sur la montre.",
   "garmin.beides.schritt2": "Connecte ton compte Garmin Connect – pour des données supplémentaires.",
+  "garmin.limit": "Nous grandissons si vite que Garmin n'arrive pas à suivre avec sa vérification. Les nouvelles liaisons ne fonctionnent donc peut-être pas pour le moment. Avec notre app pour montre ou un fichier FIT, tu peux quand même participer.",
   "garmin.beides.zuGc": "Connecter Garmin Connect",
   "garmin.beides.zuCode": "Connecter la montre avec un code",
   "garmin.fehltGc": "Tu peux maintenant aussi connecter ton compte Garmin Connect, pour des données supplémentaires de ta montre.",

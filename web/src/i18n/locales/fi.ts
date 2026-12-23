@@ -2295,6 +2295,7 @@ const fi: Record<string, string> = {
   "guide.g.manualLead": "Tai manuaalisesti sivulatauksella (esim. esikatselu-buildeille):",
   "garmin.beides.schritt1": "Paritä kello koodilla – asetuksia, foileja ja asetteluja varten kellossa.",
   "garmin.beides.schritt2": "Yhdistä Garmin Connect -tilisi – lisätietoja varten.",
+  "garmin.limit": "Kasvamme niin nopeasti, ettei Garmin pysy tarkastuksessaan mukana. Uudet yhdistämiset eivät siksi ehkä toimi juuri nyt. Kellosovelluksellamme tai FIT-tiedostolla pääset silti mukaan.",
   "garmin.beides.zuGc": "Yhdistä Garmin Connect",
   "garmin.beides.zuCode": "Yhdistä kello koodilla",
   "garmin.fehltGc": "Voit nyt yhdistää myös Garmin Connect -tilisi – lisätietoja kellostasi.",
