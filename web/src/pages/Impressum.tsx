@@ -82,6 +82,8 @@ export default function Impressum() {
         {fedAktiv && (
           <section className="rounded-xl border border-sky-900/50 bg-sky-950/20 p-4">
             <h3 className="mb-2 font-semibold text-sky-700 dark:text-sky-300">{t("imp.fedTitle")}</h3>
+            {/* Netz abgeschaltet (23.12.2026). Wird wieder ein fremder Betreiber verbunden: hier und in imp.garmin3 anpassen. */}
+            <p className="mb-2 text-slate-200" dangerouslySetInnerHTML={{ __html: t("imp.fedRuht") }} />
             <p className="mb-2 text-slate-300" dangerouslySetInnerHTML={{ __html: t("imp.fedIntro") }} />
             <ul className="list-disc space-y-1 pl-5 text-slate-200">
               {li("imp.fed1")}
