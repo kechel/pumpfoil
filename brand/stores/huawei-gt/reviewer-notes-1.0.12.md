@@ -1,17 +1,30 @@
 # Pumpfoil GT 1.0.12 — notes for the AppGallery reviewer
 
-Thank you for the report on 1.0.11 (2026-12-23). Changes in 1.0.12:
+Thank you for the report on 1.0.11 (2026-12-23). We found the causes and rebuilt the affected parts.
 
-1. Crown: the pages now move the other way when the crown is turned (start screen, data pages and settings). We also fixed a bug: the first crown step after opening a page was counted in the wrong direction.
+1. Connection between phone and watch: this was our mistake. The watch app only accepted the phone app signed for Google Play.
+   The phone app from AppGallery (and our direct APK) is signed with a different key, so the watch refused it every time.
+   1.0.12 accepts both.
+2. Crown: all pages are now standard swiper components that hold the crown focus themselves. The system moves the content
+   while the crown is being turned, in the system direction. We no longer interpret the crown in our own code.
+3. Slow response: during a recording the pages became slower the longer it ran. The data pages were rebuilt and stay equally
+   fast.
+4. Buttons: a swipe that started on the STOP button could end a recording. STOP and Pause now need a tap plus a confirming
+   tap, or a long press.
 
-Phone app and synchronisation:
-- "Connection closed" during login means that the encrypted connection to our server (pumpfoil.org, hosted in Germany) was interrupted before the login reached us. The login itself works: the test account signed in successfully in the phone app on 2026-12-22 at 19:24 (Beijing time). The app is not offered in mainland China; please test with a network connection outside mainland China.
-- Please enter the complete e-mail address of the test account as user name.
-- After login: open the watch page in the phone app, tap "Connect HUAWEI watch" and allow access in HUAWEI Health. Recordings are then sent through Wear Engine.
-- Test video of the synchronisation, round and square watch: [JAN: link]
-- Phone app: "Pumpfoil" for Android in AppGallery (package org.pumpfoil.app, version 1.1.53). Direct download of the same signed APK: https://pumpfoil.org/media/dl/pumpfoil-android-1.1.53.apk
-- Without the phone app the watch keeps every recording and shows "open app on phone"; recording itself works without the phone.
+How to connect:
+- Phone app: "Pumpfoil" for Android in AppGallery (package org.pumpfoil.app). [JAN: Version, sobald freigegeben]
+- HUAWEI Health must be installed and paired with the watch. On phones from other brands HMS Core is needed as well.
+- Sign in with the test account (please enter the complete e-mail address). If the connection to our server in Germany is
+  interrupted, the app says so and shows a short code. Please send us that code or a screenshot.
+- Open the watch page in the phone app, tap "Connect HUAWEI watch" and allow access. The card shows every step: HUAWEI Health,
+  permission, watch found, watch app installed, last message from the watch.
+- Open Pumpfoil on the watch and keep it open. Recordings are sent to the phone automatically.
+- The app is not offered in mainland China.
 
-How to test:
-- Tap START to record, swipe up/down (or turn the crown) to see the data pages. Hold PAUSE or STOP for 2 seconds, or tap twice; swiping right during a recording jumps to the STOP page.
-- Swiping right on the start screen closes the app; swiping up (or turning the crown) opens the settings.
+How to test on the watch:
+- Turn the crown or swipe up on the start screen: settings. Swipe right: back to the start screen; once more closes the app.
+- Tap START to record. Turn the crown or swipe up/down for the data pages. Swipe right jumps to the STOP page.
+- Without the phone app the watch keeps every recording and shows "open app on phone".
+
+Video of the interconnection test: [JAN: Link oder Absatz streichen]
