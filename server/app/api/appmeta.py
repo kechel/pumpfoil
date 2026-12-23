@@ -954,7 +954,7 @@ ABGELEHNT: list[dict] = [
     {"name": "Huawei Watch GT / Fit / D", "version": "1.0.11",
      # AppGallery-Mail 23.12.2026 (Jans Meldung): Einreichung 2026-12-17 17:48:11 „rejected"; Pruefbericht (reportId
      # 436cd612…): 1) Login in der Handy-App „connection closed", Testvideo der Kopplung (rund + eckig) verlangt; 2) Krone
-     # „opposite" + „slow". Fix 1.0.12 (Startwert des Kronen-Pickers, Anzeige andersherum), s. docs/TODO.md. 1.0.10 war am 17.12. (Krone „opposite" + traege, D3/GT Runner 2),
+     # „opposite" + „slow". 1.0.12 behebt die im Emulator belegten Ursachen (Signatur der AppGallery-App, Krone, Leinwand), s. docs/TODO.md. 1.0.10 war am 17.12. (Krone „opposite" + traege, D3/GT Runner 2),
      # 1.0.9 am 07.12. (Krone „opposite", GT 6/Fit 5), 1.0.8 am 01.12., 1.0.7 am 26.11. abgelehnt.
      "abgelehnt": "2026-12-23",
      "grund": "the reviewers could not sign in to the phone app, asked for a video of the pairing and found the crown turning the "
