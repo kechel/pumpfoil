@@ -242,6 +242,17 @@ GPS_HS_DEFAULT = os.environ.get("WEAR_GPS_HS", "on")
 # "on" = von Anfang an, "off" = nie (Notbremse), "wecken" (ab 1.2.55) = wie auto, und geht die Uhr ins Ambient, wird der
 # Bildschirm sofort wieder geweckt (Rueckfall fuer OPPO Watch X2, Feldtest 18.12.). Aeltere Fassungen ignorieren Unbekanntes.
 DISPLAY_AN_DEFAULT = os.environ.get("WEAR_DISPLAY_AN", "auto")
+# Uhren, die bei "auto" gleich "wecken" bekommen (23.12.2026): OPPO Watch X2 (OWWE251) und OnePlus Watch 3 (OPWWE251) halten den
+# Accel im Ambient an. 1.2.55 mit "auto": 34 % / 23 % Accel; in der ersten Aufnahme 246 s Ambient bei 244 s Sensor-Stille.
+# Mit 1.2.49 kam dieselbe Uhr auf ueber 80 %, als der Fahrer das Display von Hand wach hielt. Kostet dort Akku, sonst niemanden.
+DISPLAY_WECKEN_MODELLE = ("OWWE251", "OPWWE251")
+
+
+def _display_an(device: models.DeviceToken | None) -> str:
+    """Bildschirm-Verhalten waehrend der Aufnahme (nur Wear): Server-Standard, bei "auto" je Modell."""
+    modus = DISPLAY_AN_DEFAULT if DISPLAY_AN_DEFAULT in ("auto", "on", "off", "wecken") else "auto"
+    modell = (getattr(device, "label", None) or "").upper()
+    return "wecken" if modus == "auto" and modell.startswith(DISPLAY_WECKEN_MODELLE) else modus
 
 
 def _accel_wakeup_standard(settings: dict) -> str:
@@ -621,7 +632,7 @@ def device_config(
         "accelWakeup": _effective_accel_wakeup(device, settings),
         "accelBatch": ACCEL_BATCH_DEFAULT if ACCEL_BATCH_DEFAULT in ("on", "off") else "on",
         "gpsHs": GPS_HS_DEFAULT if GPS_HS_DEFAULT in ("on", "off") else "on",
-        "displayAn": DISPLAY_AN_DEFAULT if DISPLAY_AN_DEFAULT in ("auto", "on", "off", "wecken") else "auto",
+        "displayAn": _display_an(device),
         "stopMode": settings.get("stop_mode", "hold"),
         # Aktivitätstyp der FIT-Session (Garmin-Connect-Kategorie): surfing | openwater.
         "activityType": settings.get("activity_type", "pumpfoil"),   # Rückfall wie DEFAULTS in settings.py

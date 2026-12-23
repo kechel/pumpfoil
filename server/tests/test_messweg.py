@@ -134,6 +134,29 @@ def test_wear_meldet_accel_neuanmeldungen(client):
     assert mw == {"accel": "normal", "wach": True, "accel_neu": 12}
 
 
+def test_display_wecken_nur_fuer_betroffene_modelle(client, monkeypatch):
+    """OPPO Watch X2 / OnePlus Watch 3 halten den Accel im Ambient an (23.12.2026) -> "wecken", alle anderen "auto"."""
+    from app import models
+    from app.api import devices
+    from app.db import SessionLocal
+    _, dev = _geraet(client, "messweg-wecken@b.de")
+
+    def modus(label):
+        db = SessionLocal()
+        try:
+            db.query(models.DeviceToken).filter_by(token=devices.token_hash(dev["X-Device-Token"])).one().label = label
+            db.commit()
+        finally:
+            db.close()
+        return client.get("/api/devices/config?p=wear", headers=dev).json()["displayAn"]
+
+    monkeypatch.setattr(devices, "DISPLAY_AN_DEFAULT", "auto")
+    assert modus("OWWE251") == "wecken" and modus("OPWWE251") == "wecken"
+    assert modus("SM-L715F") == "auto" and modus("Pixel Watch 4") == "auto"
+    monkeypatch.setattr(devices, "DISPLAY_AN_DEFAULT", "off")   # Notbremse gilt fuer alle
+    assert modus("OWWE251") == "off"
+
+
 def test_wear_meldet_display_an(client):
     """Wear ab 1.2.54 (15.12.2026): Display waehrend der Aufnahme angelassen; nur bool wird uebernommen."""
     from app import models

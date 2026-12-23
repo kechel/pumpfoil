@@ -207,7 +207,7 @@ der Saison-Einladung, Werbung „Link your account".
 **Datenschutzerklaerung berichtigt (23.12.2026, Jans OK):** `imp.garmin3` sagt jetzt in 22 Sprachen, dass Garmin-Daten nicht an
 andere Betreiber gehen, auch nicht mit Netz-Zustimmung (Punkt 6 oben erledigt); `imp.fedRuht` stellt dem Netz-Abschnitt voran, dass
 das Netz abgeschaltet ist. Im Developer Portal ist genau diese Seite als Datenschutz-Link hinterlegt (App „Approved", Produkt
-Starter). **Apps** (Android `I18nEvents.kt`, iOS) tragen noch den alten Absatz -> naechste Fassung.
+Starter). Die Apps sagten schon vorher „niemand ausser uns" (`I18nEvents.kt`, `LocTeams.swift`) — dort nichts zu tun.
 
 ## E0. Gebaut (09.12.2026) — Schalter `FED_GARMIN_NUR_EIGENE=1`, auf pumpfoil.org AN seit 09.12.2026 ~08:00
 
