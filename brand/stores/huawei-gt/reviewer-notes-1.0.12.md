@@ -4,7 +4,7 @@ Thank you for the report on 1.0.11 (2026-12-23). We found the causes and rebuilt
 
 1. Connection between phone and watch: this was our mistake. The watch app only accepted the phone app signed for Google Play.
    The phone app from AppGallery (and our direct APK) is signed with a different key, so the watch refused it every time.
-   1.0.12 accepts both.
+   1.0.12 accepts both. The phone app also expected a wrong key from the watch app; this is fixed in phone app 1.1.57.
 2. Crown: all pages are now standard swiper components that hold the crown focus themselves. The system moves the content
    while the crown is being turned, in the system direction. We no longer interpret the crown in our own code.
 3. Slow response: during a recording the pages became slower the longer it ran. The data pages were rebuilt and stay equally
@@ -13,7 +13,7 @@ Thank you for the report on 1.0.11 (2026-12-23). We found the causes and rebuilt
    tap, or a long press.
 
 How to connect:
-- Phone app: "Pumpfoil" for Android in AppGallery (package org.pumpfoil.app). [JAN: Version, sobald freigegeben]
+- Phone app: "Pumpfoil" for Android in AppGallery (package org.pumpfoil.app), version 1.1.57 or later.
 - HUAWEI Health must be installed and paired with the watch. On phones from other brands HMS Core is needed as well.
 - Sign in with the test account (please enter the complete e-mail address). If the connection to our server in Germany is
   interrupted, the app says so and shows a short code. Please send us that code or a screenshot.

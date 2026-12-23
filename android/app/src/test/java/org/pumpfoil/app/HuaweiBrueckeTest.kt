@@ -117,4 +117,16 @@ class HuaweiBrueckeTest {
         assertEquals("Läufe", org.json.JSONObject(ganz).getJSONArray("pages").getJSONArray(0).getJSONArray(2).getJSONArray(0).getString(6))
         assertEquals(true, HuaweiBruecke.teilLesen("PF1|h_hallo.json|0|1|1|{}") != null)
     }
+
+    /** Bis 1.1.56 stand hier der Schluessel von Huaweis Stammzertifikat (P-384, 97 Byte): die Uhr passte nie. */
+    @Test fun fingerabdrueckeSindUnserP256Schluessel() {
+        val alle = HuaweiBruecke.fingerabdruecke()
+        assertEquals(2, alle.size)
+        for (fp in alle) {
+            assertEquals(true, fp.startsWith("org.pumpfoil.gt_") && fp.length <= 127)   // Grenze der Lite-Uhren
+            val roh = java.util.Base64.getDecoder().decode(fp.removePrefix("org.pumpfoil.gt_"))
+            assertEquals(65, roh.size); assertEquals(4, roh[0].toInt())   // unkomprimierter Punkt auf P-256
+        }
+        assertEquals(alle, HuaweiBruecke.fpGueltig(alle))
+    }
 }
