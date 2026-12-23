@@ -145,6 +145,35 @@ Quellen: [S1] https://consumer.huawei.com/uk/support/content/en-gb16066729 ·
 - iOS: ein `WESP2PClient` existiert in der Referenz [DOK], ob er mit Lite-Uhren Daten austauscht [UNKLAR].
   iPhone-gekoppelte Watch 3/4/5 teilen das Handy-Netz NICHT per Bluetooth [DOK, Huawei-Support].
 
+## Protokoll: was ist beim Pruefer passiert? (23.12.2026)
+
+Anlass: vier AppGallery-Ablehnungen in Folge, und hinterher war nicht nachzusehen, ob sich die Uhr je gemeldet hat.
+
+    cd server && .venv/bin/python ../scripts/huawei-protokoll.py <user-id> [--tage 14] [--ab "2026-12-22 04:00"]
+
+Oben die Kurzantwort (Wear Engine je etwas empfangen? wann zuletzt? Modell, Fassung, woran haengt es), darunter alles in
+zeitlicher Folge aus vier Quellen:
+
+- **UHR** — Protokoll der Uhren-App (ab 1.0.12), kommt nach dem Hallo als Datei `l_<Unix-Sekunden>.json` in PF1-Teilen:
+  `{"device_model", "app_version", "log": ["<Unix-Sekunden> <Text>", …]}`. Zaehlt nicht im Balken, ist keine Aufnahme.
+- **HANDY** — `Protokoll.kt` + `Ringprotokoll.kt` (hoechstens ~2000 Zeilen, ueberlebt den Neustart): Installationsquelle und
+  Anfang der eigenen Signatur, Health-/HMS-Core-Version, Berechtigung, Dienst, gekoppelte Uhren, Empfaenger je Fingerabdruck
+  (Nummer + Laenge), Uhren-App da/Version, Ping, jede Nachricht (Serien zusammengefasst), Konfig-Rueckweg, Upload, Anmeldung
+  mit Phase (DNS/connect/TLS/response). Das Skript wertet die Zeilenanfaenge aus — wer sie aendert, aendert beides.
+- **VORAB** — Handy ohne Anmeldung, nur Store-Testkonten; der Absender ist unbewiesen.
+- **SERVER** — jeder Anmeldeversuch der Store-Testkonten mit Ergebnis (auch 422/429 und vertippte Adressen), Kontakte der
+  Geraete, angekommene Aufnahmen.
+
+**Wer sendet:** nur Konten, die eine HUAWEI-Uhr verbinden oder es versucht haben, und die Store-Testkonten. Alle anderen
+nichts. Keine Orte, E-Mails, Tokens, Messwerte. 90 Tage, mit dem Konto weg (`server/app/protokoll.py`, Tabelle `app_protokoll`),
+im Datenexport als `diagnostic_log`, Datenschutzseite `imp.huawei5`. Kein Analytics.
+
+**Der Ping vom Handy OEFFNET die Uhren-App** (Huawei-Doku) — deshalb nur auf Knopfdruck (Verbinden, „Verbindung pruefen").
+
+**Neues Zertifikat der Uhren-App ohne neue Android-Fassung:** Fingerabdruck in `server/.env` als
+`HUAWEI_WATCH_FP_ZUSATZ=<wert>[,<wert>]` + Neustart. Formen: `org.pumpfoil.gt_<Base64>` oder 64 Hex. Die App holt sie ueber
+`/api/app/latest?platform=huawei-gt` (Feld `fp`), prueft das Format und behaelt ihre eingebauten.
+
 ## Import-Alternative: Health Kit (Cloud)
 `healthkit/v2/activityRecords` + Ortspunkte nur im Trainingskontext [DOK]; **keine Rohbeschleunigung**.
 Zugang: oeffentliche AppGallery-App noetig, Firmenpruefung, sensible Typen von Hand geprueft, in China

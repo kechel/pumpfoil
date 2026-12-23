@@ -19,6 +19,7 @@ from ..media import delete_media
 from ..mailer import send_email
 from .admin import _purge_session
 from ..schemas import AgeRangeIn, ForgotIn, LoginIn, PasswordChangeIn, ProfileIn, ProfileOut, RegisterIn, ResetIn, TokenOut
+from ..protokoll import AnmeldeRoute
 from ..ratelimit import fehlversuch_merken, fehlversuche_pruefen, rate_limit
 from ..security import (create_access_token, hash_password, needs_rehash, new_token, token_hash,
                         token_kandidaten, verify_password)
@@ -362,6 +363,11 @@ def export_me(user: models.User = Depends(current_user), db: Session = Depends(g
             }
             for n in db.query(models.SpotNote).filter_by(user_id=user.id).all()
         ],
+        # Technisches Protokoll der HUAWEI-Verbindung (models.AppProtokoll); bei fast allen leer
+        "diagnostic_log": [
+            {"at": z.at.isoformat(), "source": z.quelle, "app_version": z.app_version, "text": z.text}
+            for z in db.query(models.AppProtokoll).filter_by(user_id=user.id).order_by(models.AppProtokoll.id).all()
+        ],
     }
 
 
@@ -494,7 +500,11 @@ def delete_avatar(user: models.User = Depends(current_user), db: Session = Depen
                       **_profile_hinweise(db, user.id, user))
 
 
-@router.post("/login", response_model=TokenOut)
+# Eigener Router nur wegen der Route-Klasse: sie haelt die Anmeldeversuche der Store-Testkonten fest (app/protokoll.py).
+_anmelde_router = APIRouter(route_class=AnmeldeRoute)
+
+
+@_anmelde_router.post("/login", response_model=TokenOut)
 def login(
     body: LoginIn, background: BackgroundTasks, db: Session = Depends(get_db),
     _rl: None = Depends(rate_limit(10, 300, "login")),
@@ -526,3 +536,6 @@ def login(
     # ueberspringt alles, was in den letzten 20 Stunden schon lief, und wirft nie.
     background.add_task(kontensync.fuer_nutzer, user.id)
     return TokenOut(access_token=create_access_token(user.id))
+
+
+router.include_router(_anmelde_router)

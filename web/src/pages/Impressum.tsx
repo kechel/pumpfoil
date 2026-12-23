@@ -220,6 +220,7 @@ export default function Impressum() {
             {li("imp.huawei2")}
             {li("imp.huawei3")}
             {li("imp.huawei4")}
+            {li("imp.huawei5")}
           </ul>
         </section>
 

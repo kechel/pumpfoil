@@ -28,6 +28,11 @@ class HuaweiBrueckeE2ETest {
         val teile = tmp.newFolder("huawei-teile")
         val wurzel = tmp.newFolder("huawei-sessions")
 
+        // Protokoll der Uhr (l_<Sekunden>.json, ab 1.0.12): laeuft mit, gehoert aber zu keiner Aufnahme.
+        val ring = Ringprotokoll(File(tmp.root, "ring.txt"))
+        val logSoll = ArrayList<Pair<Long, String>>()
+        var logDateien = 0
+
         var fertigeSessions = 0
         var abgelegt = 0
         for (n in nachrichten) {
@@ -35,9 +40,22 @@ class HuaweiBrueckeE2ETest {
             assertTrue("Teil abgelehnt: ${n.take(60)}", t != null)
             val ganz = HuaweiBruecke.teilSpeichern(teile, t!!) ?: continue
             if (t.datei == HuaweiBruecke.HALLO) continue
+            if (HuaweiBruecke.istUhrLog(t.datei)) {
+                logDateien++
+                val zeilen = Protokoll.uhrZeilen(JSONObject(ganz).getJSONArray("log"))
+                repeat(2) {   // dieselbe Datei kann doppelt ankommen
+                    for ((zeit, text) in zeilen) if (!ring.kennt(zeit, "uhr", text)) ring.dazu(zeit, "1", "uhr", text)
+                }
+                logSoll += zeilen
+                continue
+            }
             abgelegt++
             if (HuaweiBruecke.ablegenIn(wurzel, t.datei, ganz)) fertigeSessions++
         }
+        assertTrue("Protokoll der Uhr kam an", logDateien >= 2)
+        assertEquals("jede Protokollzeile genau einmal", logSoll.map { (z, x) -> z to Ringprotokoll.sauber(x) }.distinct(),
+            ring.offen("1", 0, 10_000).map { it.t to it.text })
+        assertTrue(logSoll.any { it.second.startsWith("init ") })
         assertTrue("doppelte Teile in den Testdaten", nachrichten.size > nachrichten.toSet().size)
 
         val sessions = wurzel.listFiles()!!.filter { it.isDirectory }

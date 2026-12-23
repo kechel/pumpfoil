@@ -112,6 +112,14 @@ def _lauf(prozess_start: datetime) -> None:
             warteschlange_nachholen(prozess_start)
         except Exception:
             log.exception("Garmin-Warteschlange nach dem Neustart nicht nachgeholt")
+        # Abgelaufene Zeilen des HUAWEI-Protokolls (app/protokoll.py) — sonst nur beim naechsten Eintrag.
+        try:
+            from .protokoll import aufraeumen
+            aufraeumen(db)
+            db.commit()
+        except Exception:
+            db.rollback()
+            log.exception("HUAWEI-Protokoll nicht aufgeraeumt")
         db.execute(text("select pg_advisory_unlock(:k)"), {"k": SPERRE})
     except Exception:
         log.exception("Nachholen nach dem Neustart fehlgeschlagen")

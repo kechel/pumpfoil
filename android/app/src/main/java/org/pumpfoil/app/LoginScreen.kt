@@ -173,7 +173,7 @@ fun LoginScreen(onLoggedIn: () -> Unit) {
                                     }
                                     WatchSync.pushPairing(ctx)
                                     onLoggedIn()
-                                } catch (e: Exception) { error = e.message }
+                                } catch (e: Exception) { error = AnmeldeText.von(e) }
                                 busy = false
                             }
                         },
@@ -220,7 +220,7 @@ fun LoginScreen(onLoggedIn: () -> Unit) {
                                         try {
                                             val idToken = GoogleAuth.idToken(ctx)
                                             Api.saveToken(ctx, Api.nativeGoogle(idToken)); WatchSync.pushPairing(ctx); onLoggedIn()
-                                        } catch (e: Exception) { error = e.message }
+                                        } catch (e: Exception) { error = AnmeldeText.von(e) }
                                         busy = false
                                     }
                                 },

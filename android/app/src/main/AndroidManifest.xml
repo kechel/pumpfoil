@@ -2,6 +2,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- WLAN/Mobilfunk/VPN im Anmelde-Protokoll (Protokoll.netzArt); normale Berechtigung, Android fragt nicht danach -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <!-- HUAWEI-Uhren: Wear Engine (Dateien von der Uhr empfangen). -->
     <uses-permission android:name="com.huawei.wearengine.permission.DEVICE_MANAGER" />
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
@@ -30,6 +32,8 @@
         <intent>
             <action android:name="android.speech.RecognitionService" />
         </intent>
+        <!-- HMS Core: auf Handys anderer Marken braucht Huawei Health es fuer die Erlaubnis (HuaweiBruecke) -->
+        <package android:name="com.huawei.hwid" />
     </queries>
 
     <application

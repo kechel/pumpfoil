@@ -57,6 +57,7 @@ object Api {
     fun saveToken(ctx: Context, t: String) {
         token = t
         prefs(ctx).edit().putString("token", t).apply()
+        Protokoll.nachAnmeldung()
     }
     fun logout(ctx: Context) {
         // „Schon angeboten" ist eine Sperre je APP-LAUF; ohne das Zuruecksetzen waere die
@@ -102,13 +103,13 @@ object Api {
 
     suspend fun login(email: String, password: String): String = withContext(Dispatchers.IO) {
         val body = buildJsonObject { put("email", email); put("password", password) }.toString()
-        val resp = http("POST", "/api/auth/login", body, auth = false)
+        val resp = Protokoll.anmeldung("E-Mail", email) { http("POST", "/api/auth/login", body, auth = false) }
         json.decodeFromString(TokenResp.serializer(), resp).access_token
     }
 
     suspend fun nativeGoogle(idToken: String): String = withContext(Dispatchers.IO) {
         val body = buildJsonObject { put("id_token", idToken); put("language", I18n.lang) }.toString()
-        val resp = http("POST", "/api/auth/oauth/native/google", body, auth = false)
+        val resp = Protokoll.anmeldung("Google", null) { http("POST", "/api/auth/oauth/native/google", body, auth = false) }
         json.decodeFromString(TokenResp.serializer(), resp).access_token
     }
 
@@ -117,7 +118,7 @@ object Api {
             put("email", email); put("password", password); put("language", I18n.lang)
             if (displayName.isNotBlank()) put("display_name", displayName)
         }.toString()
-        val resp = http("POST", "/api/auth/register", body, auth = false)
+        val resp = Protokoll.anmeldung("neues Konto", email, nurVorher = true) { http("POST", "/api/auth/register", body, auth = false) }
         json.decodeFromString(TokenResp.serializer(), resp).access_token
     }
 
@@ -1548,6 +1549,12 @@ object Api {
     @kotlinx.serialization.Serializable
     data class AppLatest(val latest: String = "", val min_supported: String = "", val store_url: String = "")
 
+    /** Zusaetzliche Signatur-Fingerabdruecke der HUAWEI-Uhren-App (HuaweiBruecke.fpHolen); null = Server kennt das Feld nicht. */
+    suspend fun huaweiFp(): List<String>? = withContext(Dispatchers.IO) {
+        json.parseToJsonElement(http("GET", "/api/app/latest?platform=huawei-gt", null, auth = false)).jsonObject["fp"]
+            ?.jsonArray?.mapNotNull { it.jsonPrimitive.contentOrNull }
+    }
+
     // Neueste Store-Version (server-seitig manuell gepflegt) — fuer den In-App-Update-Hinweis.
     suspend fun appLatest(platform: String = "android"): AppLatest = withContext(Dispatchers.IO) {
         json.decodeFromString(AppLatest.serializer(), http("GET", "/api/app/latest?platform=$platform", null, auth = false))
@@ -2230,7 +2237,7 @@ object Api {
 
     // Client-Kennung: Plattform/Version -> Server gated video-Plattformen (IG/TikTok erst ab
     // App-Version mit Anzeige; bis dahin bekommt die App nur YouTube). Siehe server/app/videos.py.
-    private val CLIENT_ID = "android/" + BuildConfig.VERSION_NAME
+    internal val CLIENT_ID = "android/" + BuildConfig.VERSION_NAME
 
     /** Federation-Fahrerseite (FedApi.kt): derselbe Aufruf mit Token wie ueberall, Antwort als Text. */
     internal fun fedHttp(method: String, path: String, body: String? = null): String = http(method, path, body, auth = true)

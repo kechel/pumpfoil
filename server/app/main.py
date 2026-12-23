@@ -22,6 +22,7 @@ from . import landing
 from .api.deps import require_social
 from .api import tanz as tanz_api
 from .api import bewertung as bewertung_api
+from .api import protokoll as protokoll_api
 from .api import supporter as supporter_api
 from .api import medienmeldung as medienmeldung_api
 from .api import teams as teams_api
@@ -556,6 +557,7 @@ app.include_router(spotnotes.router)
 app.include_router(admin.router)
 app.include_router(health_api.router)
 app.include_router(feedback.router)
+app.include_router(protokoll_api.router)   # Protokoll der HUAWEI-Strecke (23.12.2026)
 app.include_router(social.router)
 app.include_router(social.admin_router)
 app.include_router(oauth.router)

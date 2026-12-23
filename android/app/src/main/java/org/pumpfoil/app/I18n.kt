@@ -106,6 +106,7 @@ object I18n {
         }
         NEU[key]?.let { m -> (m[lang] ?: (if (lang == "pt-PT") m["pt"] else null) ?: m["en"])?.let { return it } }
         NEU2[key]?.let { m -> (m[lang] ?: (if (lang == "pt-PT") m["pt"] else null) ?: m["en"])?.let { return it } }   // I18nNeu2.kt
+        NEU3[key]?.let { m -> (m[lang] ?: (if (lang == "pt-PT") m["pt"] else null) ?: m["en"])?.let { return it } }   // I18nNeu3.kt
         teamsText(key, lang)?.let { return it }
         eventsText(key, lang)?.let { return it }   // Referee, Event-Kennzeichen, Takt laut Uhr (I18nEvents.kt, aus dem Web)   // Teams & Events (I18nTeams.kt, aus den Web-Sprachdateien)
         portText(key, lang)?.let { return it }    // App-Port ab 04.11.2026 (I18nPort.kt, aus den Web-Sprachdateien)

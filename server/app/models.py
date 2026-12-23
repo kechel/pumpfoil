@@ -165,6 +165,30 @@ class DeviceContact(Base):
     app_version: Mapped[str | None] = mapped_column(String(20))
 
 
+class AppProtokoll(Base):
+    """Technisches Protokoll zur Fehlersuche an der HUAWEI-Strecke Uhr -> Handy -> Server (Jan, 23.12.2026: „ich will genau
+    wissen, ob die Wear Engine irgendwas bekommen hat, ob die Uhr sich da jemals gemeldet hat"). Ein Eintrag je Zeile.
+
+    Nur Konten, die eine HUAWEI-Uhr verbinden (oder es versucht haben), und die Store-Testkonten — die Auswahl trifft die
+    App (android/…/Protokoll.kt), niemand sonst schickt etwas. Kein Zugriffs-Protokoll: keine Orte, keine E-Mail, keine
+    Tokens. Aufbewahrung app/protokoll.TAGE, mit dem Konto weg (loeschung.py leitet das aus dem Verweis auf users ab)."""
+
+    __tablename__ = "app_protokoll"
+    # Doppelt geschickte Zeilen (Antwort ging verloren) fallen hier heraus; Zeilen des Servers haben keine Nummer.
+    __table_args__ = (UniqueConstraint("user_id", "kennung", "nr", name="uq_app_protokoll"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
+    empfangen_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow, index=True)
+    at: Mapped[datetime] = mapped_column(DateTime(timezone=True))   # Uhrzeit des Geraets (Uhr/Handy) bzw. des Servers
+    # handy | uhr | vorab (Handy ohne Anmeldung, nur Store-Testkonten: Absender unbewiesen) | server (Anmeldeversuch)
+    quelle: Mapped[str] = mapped_column(String(8))
+    kennung: Mapped[str] = mapped_column(String(16), default="")    # zufaellig je App-Installation
+    nr: Mapped[int | None] = mapped_column(BigInteger)              # laufende Nummer im Protokoll der App
+    app_version: Mapped[str | None] = mapped_column(String(20))
+    text: Mapped[str] = mapped_column(String(400))
+
+
 class DevicePairing(Base):
     """Reverse-Pairing: die UHR erzeugt einen Code (zeigt ihn an), der Web-Nutzer
     gibt ihn auf pumpfoil.org ein. Die Uhr pollt mit claim_token auf den Device-Token.

@@ -1564,6 +1564,7 @@ const cs: Record<string, string> = {
   "imp.huawei2": "<b>Přístup v telefonu:</b> jen základní údaje o spárovaných hodinkách HUAWEI (název, stav připojení, zda je v hodinkách nainstalovaná aplikace Pumpfoil). Nečteme žádná data z tvého HUAWEI ID, z HUAWEI Health ani z jiných aplikací.",
   "imp.huawei3": "Záznamy ukládáme výhradně jako tvé vlastní session a zacházíme s nimi jako s ostatními. Žádné předávání třetím stranám kromě serverů sítě Pumpfoil, pokud s tím sám souhlasíš; žádná reklama.",
   "imp.huawei4": "Přístup můžeš kdykoli odvolat: v aplikaci Pumpfoil na kartě hodinek HUAWEI („Odpojit“) nebo v HUAWEI Health. Za zpracování na straně Huawei odpovídá Huawei podle svých vlastních zásad ochrany osobních údajů.",
+  "imp.huawei5": "<b>Technický protokol:</b> Když připojíš hodinky HUAWEI nebo se o to pokusíš, pošle aplikace pro Android na pumpfoil.org technický protokol tohoto spojení: model hodinek a telefonu, verze aplikace a systému a časy a výsledky oprávnění, spojení, přenosu a přihlášení. Neobsahuje místa, naměřené hodnoty ani hesla, slouží jen k hledání chyb a smaže se po 90 dnech nebo spolu s tvým účtem.",
   "imp.ghTitle": "Zdrojový kód na GitHubu",
   "imp.ghIntro": "Pumpfoil je open source. Zdrojový kód, dokumentace a changelog jsou veřejně na GitHubu (github.com/kechel/pumpfoil, služba společnosti GitHub, Inc.):",
   "imp.gh1": "V repozitáři jsou i snímky obrazovky aplikací. Mohou ukazovat, co vidí přihlášení členové, například zobrazovaná jména jezdců v rekordech nebo jako autorů rozložení pro hodinky a názvy spotů.",

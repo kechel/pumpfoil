@@ -11,6 +11,7 @@ noch nicht verfuegbare Version).
 """
 import json
 import os
+import re
 
 from datetime import datetime, timezone
 
@@ -1824,7 +1825,21 @@ def latest(platform: str = "") -> dict:
     m = _APP_META.get(platform.lower().strip())
     if not m:
         return {"latest": "", "min_supported": "", "store_url": ""}
+    if platform.lower().strip() == "huawei-gt":
+        return {**m, "fp": huawei_fp()}
     return dict(m)
+
+
+# Signatur-Fingerabdruecke der HUAWEI-Uhren-App (Lite), die eine schon ausgelieferte Android-App noch nicht kennt — z. B. nach
+# einem neuen Zertifikat (Huawei: auf Lite-Uhren hoechstens 127 Zeichen, unser P-384-Schluessel hat 148; 23.12.2026).
+# server/.env: HUAWEI_WATCH_FP_ZUSATZ=<wert>,<wert>. Oeffentliche Werte, kein Geheimnis; die App prueft dieselben Formen
+# (HuaweiBruecke.FP_FORM) und behaelt ihre eingebauten.
+_FP_FORM = re.compile(r"org\.pumpfoil\.gt_[A-Za-z0-9+/]{40,200}={0,2}|[0-9A-Fa-f]{64}")
+
+
+def huawei_fp() -> list[str]:
+    roh = [x.strip() for x in os.environ.get("HUAWEI_WATCH_FP_ZUSATZ", "").split(",")]
+    return [x for x in roh if _FP_FORM.fullmatch(x)][:5]
 
 # Zeichenfolgen, an denen sich ein Crawler selbst zu erkennen gibt. Die Liste muss NICHT
 # vollstaendig sein und soll es auch nicht: wer sich nicht meldet, faellt ohnehin nicht auf,

@@ -64,7 +64,7 @@ fun ImpressumScreen(onBack: () -> Unit) {
             Section("imp.connTitle", "imp.connIntro", listOf("imp.conn1", "imp.conn2", "imp.conn3"), null)
             Section("imp.mcpTitle", null, listOf("imp.mcp1", "imp.mcp2", "imp.mcp3"), null)
             Section("imp.garminTitle", "imp.garminIntro", listOf("imp.garmin1", "imp.garmin2", "imp.garmin2b", "imp.garmin3", "imp.garmin4", "imp.garmin5"), null)
-            Section("imp.huaweiTitle", "imp.huaweiIntro", listOf("imp.huawei1", "imp.huawei2", "imp.huawei3", "imp.huawei4"), null)
+            Section("imp.huaweiTitle", "imp.huaweiIntro", listOf("imp.huawei1", "imp.huawei2", "imp.huawei3", "imp.huawei4", "imp.huawei5"), null)
             Section("imp.ghTitle", "imp.ghIntro", listOf("imp.gh1", "imp.gh2", "imp.gh3", "imp.gh4"), null)
             Section("imp.werteTitle", "imp.werteText", emptyList(), null)
             Section("imp.aiTitle", "imp.aiIntro", listOf("imp.ai1", "imp.ai2", "imp.ai3", "imp.ai4"), "imp.aiNote")

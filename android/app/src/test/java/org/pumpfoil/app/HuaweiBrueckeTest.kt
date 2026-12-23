@@ -38,6 +38,23 @@ class HuaweiBrueckeTest {
         assertNull(HuaweiBruecke.teilLesen("PF1|m_hw-x.json|0|1|1|" + "x".repeat(1001)))
     }
 
+    /** Protokoll der Uhr: angenommen, aber keine Aufnahme-Datei; sein Text nennt nie die Session-Kennung. */
+    @Test fun protokollDerUhr() {
+        val t = HuaweiBruecke.teilLesen("PF1|l_1766480000.json|0|2|3|{\"log\":")!!
+        assertEquals(true, HuaweiBruecke.istUhrLog(t.datei)); assertNull(HuaweiBruecke.zielName(t.datei))
+        assertNull(HuaweiBruecke.teilLesen("PF1|l_12.json|0|1|1|{}"))
+        assertNull(HuaweiBruecke.teilLesen("PF1|l_1766480000x.json|0|1|1|{}"))
+        assertEquals("Protokoll" to "Protokoll der Uhr Teil 1/2, noch 3 Dateien auf der Uhr", HuaweiBruecke.teilText(t))
+        assertEquals("Aufnahme" to "Block Teil 1/1, noch 9 Dateien auf der Uhr",
+            HuaweiBruecke.teilText(HuaweiBruecke.teilLesen("PF1|c_hw-geheim_3.json|0|1|9|{}")!!))
+    }
+
+    /** Kandidaten vom Server: nur die beiden bekannten Formen, sonst faende Unsinn seinen Weg in jede Uebertragung. */
+    @Test fun fingerabdrueckeVomServer() {
+        val a = "org.pumpfoil.gt_" + "A1b/".repeat(22) + "="; val b = "AB".repeat(32)
+        assertEquals(listOf(a, b), HuaweiBruecke.fpGueltig(listOf(" $a ", b, b, "org.fremd_" + "A".repeat(60), "kurz", "$a|x", "")))
+    }
+
     /** Balken Uhr -> Handy: zaehlt Dateien je Ladung, Teile fuellen anteilig, neue Ladung faengt bei 0 an. */
     @Test fun empfangFortschritt() {
         val e = HuaweiBruecke.Empfang()

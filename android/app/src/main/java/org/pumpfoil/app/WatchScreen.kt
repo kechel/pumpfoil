@@ -558,7 +558,7 @@ fun HuaweiKarte() {
     val ctx = LocalContext.current
     val st by HuaweiBruecke.stand.collectAsState()
     LaunchedEffect(Unit) { HuaweiBruecke.start(ctx) }
-    if (!st.healthDa && !st.verbunden) return
+    if (!HuaweiBruecke.karteZeigen(ctx, st)) return
     Card(Modifier.fillMaxWidth().padding(top = 8.dp)) {
         Column(Modifier.padding(16.dp)) {
             Text(I18n.t("huawei.title"), style = MaterialTheme.typography.titleMedium)
@@ -569,6 +569,7 @@ fun HuaweiKarte() {
                 Text(I18n.t("huawei.connected").replace("{uhren}", st.uhren.joinToString(", ")),
                     style = MaterialTheme.typography.bodyMedium)
             }
+            HuaweiSchritte(st)
             // Zwei Balken, unabhaengig voneinander und auch gleichzeitig: Uhr -> Handy (Dateien,
             // je ~5 s Aufnahme; die Uhr zeigt dieselbe Zahl) und Handy -> Server (Chunks).
             if (st.empfGesamt > 0 && st.empfFertig < st.empfGesamt) {
@@ -606,6 +607,7 @@ fun HuaweiKarte() {
                 st.fehler == "config" -> I18n.t("huawei.errConfig")
                 st.fehler == "keine-uhr" -> I18n.t("huawei.errNoWatch")
                 st.fehler == "abgelehnt" -> I18n.t("huawei.errDenied")
+                st.fehler == "scope" -> I18n.t("huawei.hint.scope")
                 else -> I18n.t("huawei.errOther").replace("{f}", st.fehler)
             }
             if (fehler.isNotEmpty()) {
@@ -620,6 +622,9 @@ fun HuaweiKarte() {
                 Spacer(Modifier.height(4.dp))
             }
             if (st.verbunden) {
+                // Fragt Handy und Uhr ab und oeffnet dabei Pumpfoil auf der Uhr (Ping) — deshalb nur auf Knopfdruck.
+                OutlinedButton(onClick = { HuaweiBruecke.pruefen(ctx) }) { Text(I18n.t("huawei.check")) }
+                Spacer(Modifier.height(4.dp))
                 OutlinedButton(onClick = { HuaweiBruecke.trennen(ctx) }) { Text(I18n.t("huawei.disconnect")) }
             } else {
                 Button(onClick = { (ctx as? android.app.Activity)?.let { HuaweiBruecke.verbinden(it) } }) {
@@ -627,6 +632,41 @@ fun HuaweiKarte() {
                 }
             }
         }
+    }
+}
+
+/**
+ * Woran haengt es? (23.12.2026: ein Pruefer meldete nur „kann das Handy nicht mit der Uhr verbinden".) Schritt fuer Schritt
+ * bis zum ersten, der fehlt — was danach kommt, kann noch gar nicht gehen und wuerde nur ablenken.
+ */
+@Composable
+private fun HuaweiSchritte(st: HuaweiBruecke.Stand) {
+    val schritte = ArrayList<Pair<Boolean?, String>>()
+    fun dazu(ok: Boolean?, ja: String, nein: String): Boolean {
+        if (ok != null) schritte.add(ok to I18n.t(if (ok) ja else nein))
+        return ok != false
+    }
+    if (dazu(st.healthDa, "huawei.st.healthOk", "huawei.st.healthNo") &&
+        (st.verbunden || dazu(if (st.hmsFehlt) false else null, "", "huawei.st.hmsNo")) &&
+        dazu(st.berechtigt ?: st.verbunden, "huawei.st.permOk", "huawei.st.permNo") && st.verbunden &&
+        dazu(st.uhrVerbunden, "huawei.st.watchOk", "huawei.st.watchNo") &&
+        dazu(st.uhrenApp, "huawei.st.appOk", "huawei.st.appNo") && st.letzteMeldungMs == 0L) {
+        schritte.add(false to I18n.t("huawei.st.neverMsg"))
+    }
+    if (st.letzteMeldungMs > 0L) {
+        val wann = java.text.DateFormat.getDateTimeInstance(java.text.DateFormat.SHORT, java.text.DateFormat.SHORT)
+            .format(java.util.Date(st.letzteMeldungMs))
+        schritte.add(true to I18n.t("huawei.st.lastMsg").replace("{t}", wann))
+    }
+    // Kein Dialog gekommen (Huawei-FAQ): Health darf auf fremden Handys oft keine Fenster aus dem Hintergrund zeigen.
+    val hinweis = if (st.dialogOffen && st.berechtigt == null && !st.verbunden) I18n.t("huawei.hint.popup") else null
+    Column(Modifier.padding(top = 8.dp)) {
+        for ((ok, text) in schritte) Row(Modifier.padding(top = 2.dp)) {
+            Text(if (ok == true) "✓" else "✗", style = MaterialTheme.typography.bodyMedium, modifier = Modifier.width(22.dp),
+                color = if (ok == true) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error)
+            Text(text, style = MaterialTheme.typography.bodyMedium)
+        }
+        hinweis?.let { Text(it, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 6.dp)) }
     }
 }
 

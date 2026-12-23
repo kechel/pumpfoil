@@ -84,6 +84,7 @@ class MainActivity : ComponentActivity() {
         )
         super.onCreate(savedInstanceState)
         Api.load(applicationContext)
+        Protokoll.start(applicationContext)   // Fehlersuche HUAWEI-Strecke; sendet nur bei HUAWEI-Nutzung/Store-Testkonto
         // Bilder: auf der lesenden Kopie vom gleichen Pfad dort holen (LesendeKopie.BildUmleitung); sonst wie bisher.
         val bildKontext = applicationContext
         coil.Coil.setImageLoader { coil.ImageLoader.Builder(bildKontext).components { add(LesendeKopie.BildUmleitung) }.build() }
@@ -267,6 +268,7 @@ fun MainScaffold(onLogout: () -> Unit) {
                 scope.launch {
                     try {
                         val p = Api.me()
+                        Protokoll.angemeldet(p.email)
                         p.language?.let { I18n.set(ctx, it) }
                         PumpUnit.set(ctx, p.pumpUnit ?: "hz")   // auf anderem Gerät geändert -> hier übernehmen
                         social = p.socialAllowed != false
