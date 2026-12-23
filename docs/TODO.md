@@ -32,6 +32,9 @@ Sonder-Einstellungen der Tester stehen dabei, damit sie keinen Versionsvergleich
 
 ## 🚀 App-Release-Stand
 
+- **🟡 23.12. — Android 1.1.57 (72) in der HUAWEI AppGallery EINGEREICHT** (Jans Meldung; ohne Festland-China): Protokoll der
+  HUAWEI-Strecke, lesbare Anmeldefehler, richtiger Fingerabdruck der Uhren-App. **Nach der Freigabe:** Pumpfoil GT 1.0.12 bauen und
+  einreichen. Google Play: 1.1.57 (72) / Wear 1.2.57 (1068) folgen, sobald 1.1.56 frei ist.
 - **🟡 23.12. — Amazfit 1.0.19 (code 22) EINGEREICHT** (Jans Meldung): Ersatztakt gegen die GPS-Luecken (Ursache der Eintraege vom
   22.09. und 15.11.: unser Zeitgeber steht, nicht das GPS), Bildschirm bei Armsenken/Abdecken an, Diagnose. Details
   watch-zepp/CHANGELOG.md. Simulator ok, echte Uhr offen. **Nach der Freigabe:** erste Aufnahmen gegen 1.0.18 vergleichen (dort
@@ -1459,6 +1462,7 @@ kann mit der Store-Version normal aufnehmen (siehe den Meldungs-Befund oben in d
 
 | Gemeldet | Ziel | Version | Ergebnis |
 |---|---|---|---|
+| 2026-12-23 14:26 | Android Phone (Huawei AppGallery, org.pumpfoil.app, App-ID 119274989) | 1.1.57 (72) | 🟡 **EINGEREICHT** (Jans Meldung; AGC „New version - Reviewing"; app-release.apk 6,62 MB, Upload 2026-12-23 14:26:07). Eine erste Einreichung vom selben Tag (Upload 13:43:52) hatte Festland-China wieder in der Laenderliste („selected last time") und wurde zurueckgezogen; jetzt ohne. Bump 883d27b80. Inhalt gegenueber 1.1.53: alles aus 1.1.54–1.1.56 + Protokoll der HUAWEI-Strecke, Anmeldefehler lesbar mit einem zweiten Versuch, HUAWEI-Karte mit Schritten, richtiger Fingerabdruck der Uhren-App (Uhr–Handy ging vorher nicht). Echte Uhr / Huawei Health ungeprueft. Voraussetzung fuer Pumpfoil GT 1.0.12. appmeta NAECHSTES → IN_REVIEW, Changelog-Ereignis. |
 | 2026-12-23 | Amazfit / Zepp OS (Zepp-Store, appId 1118995) | 1.0.19 (22) | 🟡 **EINGEREICHT** (Jans Meldung; Konsole „Under Review (Can be Withdrawn)", daneben 1.0.18 „Approved"). Inhalt: Ersatztakt gegen GPS-Lücken, Bildschirm bei Armsenken/Abdecken an, Takt-/Display-Diagnose im `messweg`, Sperrschirm nennt den Ort (`rec.holdScreen`), Sammel-Upload-Rückfallwert 5. Simulator ok, **echte Uhr nicht getestet**. appmeta NAECHSTES → IN_REVIEW, Changelog-Ereignis; Changelog-Punkte (versionen zepp 1.0.19) erst bei der Freigabe. |
 | 2026-12-22 16:46 | iOS + Apple Watch (App Store) | 1.1.73 (85) | 🟢 **FREIGEGEBEN 22.12.** (Apple-Mail „eligible for distribution", Submission 2cb9a637; Store-Lookup de/us 1.1.73 seit 2026-12-22T21:30Z; appmeta ios/apple latest 1.1.73, IN_REVIEW raus, Changelog-Ereignis). — Davor 🟡 **EINGEREICHT** (Jans Meldung; „Warten auf Prüfung", Submission 2cb9a637). Bump 104c58fd8. Inhalt: Performance-Board 2027 aus dem Web (Einladung unter Performance › Punkte bis 1.7.2027, Satz zur Einreichfrist, Hinweis an zu spät eingegangenen Sessions, Kasten „Netz ruht" in Einstellungen › Federation). appmeta NAECHSTES → IN_REVIEW, Changelog-Ereignis. |
 | 2026-12-22 | Android Phone + Wear OS (Google Play) | 1.1.56 (71) / 1.2.56 (1067) | 🟡 **EINGEREICHT** (Jans Meldung; Play „Änderungen, die überprüft werden — Schnelle Vorabprüfungen", Produktion 71 + Wear 1067). Bump 104c58fd8. Inhalt Phone: Performance-Board 2027 aus dem Web (Einladung unter Performance › Punkte bis 1.7.2027, Satz zur Einreichfrist, Hinweis an zu spät eingegangenen Sessions, Kasten „Netz ruht" in Einstellungen › Federation). Wear ohne Änderung, geht mit. appmeta NAECHSTES → IN_REVIEW, Changelog-Ereignis. |

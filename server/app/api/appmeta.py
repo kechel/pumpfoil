@@ -1034,6 +1034,15 @@ ABGELEHNT: list[dict] = [
 # Changelog-Tabelle (`changelog_items`) uebernommen, mit `versionen = {"garmin": "1.0.86"}` —
 # genau der Weg, den der Kommentar unter `items` beschreibt.
 IN_REVIEW: list[dict] = [
+    {"name": "Android phone (AppGallery)", "version": "1.1.57",
+     # Code 72, am 23.12.2026 eingereicht (Jans Meldung, „New version - Reviewing", Upload 14:26:07). Erste Einreichung 13:43 lief
+     # wieder MIT Festland-China und wurde zurueckgezogen; diese Laenderliste ist ohne. Google Play 1.1.57 / Wear 1.2.57 noch nicht
+     # eingereicht (1.1.56 in Pruefung) -> NAECHSTES. Nach der Freigabe: _APP_META["android-appgallery"], dann Pumpfoil GT 1.0.12.
+     "eingereicht": "2026-12-23",
+     "items": [
+         "Sign-in problems are explained in plain words with a short code, and a dropped connection is retried once.",
+         "The HUAWEI watch card shows step by step what is still missing before recordings can arrive.",
+     ]},
     # 23.12.2026: Ersatztakt gegen GPS-Luecken, Bildschirm bei Armsenken/Abdecken an, Diagnose. Simulator ok, echte Uhr offen.
     {"name": "Amazfit", "version": "1.0.19",
      # Code 22, am 23.12.2026 eingereicht (Jans Meldung, Konsole „Under Review (Can be Withdrawn)").
@@ -1249,11 +1258,7 @@ NAECHSTES: list[dict] = [
          "Sign-in problems are explained in plain words with a short code, and a dropped connection is retried once.",
          "The HUAWEI watch card shows step by step what is still missing before recordings can arrive.",
      ]},
-    {"name": "Android phone (AppGallery)", "version": "1.1.57",
-     "items": [
-         "Sign-in problems are explained in plain words with a short code, and a dropped connection is retried once.",
-         "The HUAWEI watch card shows step by step what is still missing before recordings can arrive.",
-     ]},
+    # Android phone (AppGallery) 1.1.57 am 23.12. eingereicht -> IN_REVIEW.
     {"name": "Wear OS", "version": "1.2.57",
      "items": [
          "No changes on the watch; released together with the phone app.",
