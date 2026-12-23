@@ -10,7 +10,20 @@ This changelog covers the Zepp OS watch app only.
 > and possibly after the upload — it is listed under 1.0.7. **Keep this file current with every
 > bump**, then nobody has to dig through commits again.
 
-## 1.0.19 — noch nicht gebumpt
+## 1.0.19 — gebumpt am 23.12.2026 (code 22), Bau und Test auf echter Uhr offen
+
+- **GPS-Luecken: Ersatztakt aus den Sensor-Rueckrufen** (23.12.2026): `setInterval` steht auf fast allen Amazfit-Uhren immer
+  wieder minutenlang, Accel und Ortung laufen weiter. GPS wurde nur im Zeitgeber geschrieben, deshalb fehlten 27-69 % der
+  Punkte. Beleg aus zwoelf Sessions mit 1.0.18: 20 631 s ohne Punkt, davon nur 1 021 s von der App als „kein Fix" gezaehlt;
+  nach Luecken beginnt der Takt mit neuer Phase, und die erste Position danach ist sofort neu. Jetzt tasten Accel- und
+  Ortungs-Rueckruf ab, sobald der Takt 1,9 s schweigt (`_ersatzTakt`), ohne Zeichnen, Alarm und Vibration. Eine im
+  Dunkeln stehengebliebene Position wird nicht eingetragen. Der GPS-Neustart aus 1.0.17 traf das Problem nicht, bleibt aber.
+- **Bildschirm bleibt auch bei gesenktem Arm und abgedecktem Display an** (`_displayHalten`: `pauseDropWristScreenOff`,
+  `pausePalmScreenOff`, duration 0): auf manchen T-Rex 3 / 3 Pro haelt Zepp sonst die ganze App an, auch den Accel
+  (Meldung 22.12.: 94 % der Aufnahme weg, Zifferblatt sichtbar). Kostet Akku. Ob es dort reicht, zeigt nur die echte Uhr.
+- **Diagnose in `messweg`:** `takt_still_n/_s/_max_s`, `takt_ersatz`, `app_still_s`, `gps_alt_n`, `display_aus_s`,
+  `abgelegt_s`, `aod`, `uhr_modus`, `halten_arm/_hand` (Bedeutung: server/app/api/ingest.py, `ZEPP_TAKT`).
+- Test tests/takt.test.mjs (Nachbau mit kuenstlicher Zeit). Nicht im Simulator und nicht auf der Uhr gelaufen.
 
 - **Sammel-Upload: Standard 5 statt 25 Chunks je Anfrage** (25.11.2026, T-Rex 3 Pro, 1.0.18): mit 25 brach der (Fall 2026-11-25-h)
   Upload mit „Error: out of memory" ab (jeder Versuch an derselben Gruppe, einmal Uhr-Neustart); der Server schickt

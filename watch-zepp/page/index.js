@@ -16,7 +16,10 @@ import { getConnectStatus } from "@zos/ble";
 // Mini-Apps beim Bildschirm-Aus, und wir haben den Gegen-Mechanismus nie aktiviert.
 // setWakeUpRelaunch(true) laesst das System beim Aufwachen UNSERE App wieder oeffnen statt
 // des Zifferblatts; recoverActive() nimmt dann die gesicherte Aufnahme wieder auf.
-import { setWakeUpRelaunch, setPageBrightTime, resetPageBrightTime } from "@zos/display";
+import { setWakeUpRelaunch, setPageBrightTime, resetPageBrightTime,
+         pauseDropWristScreenOff, resetDropWristScreenOff,
+         pausePalmScreenOff, resetPalmScreenOff } from "@zos/display";
+import { getSystemMode } from "@zos/settings";
 // `getPerformance` gibt es erst ab Zepp OS API_LEVEL 4.0; unsere app.json steht auf minVersion
 // 3.0. Deshalb KEIN statischer Import — der waere auf aelteren Uhren ein Ladefehler, und ein
 // Ladefehler beim Start ist genau der Absturz, den diese Messung eigentlich aufklaeren soll.
@@ -24,7 +27,7 @@ import { setWakeUpRelaunch, setPageBrightTime, resetPageBrightTime } from "@zos/
 let zosApp = null;
 try { zosApp = require("@zos/app"); } catch (e) { zosApp = null; }
 import { BasePage } from "@zeppos/zml/base-page";
-import { Geolocation, HeartRate, Accelerometer, Vibrator, Buzzer, FREQ_MODE_HIGH,
+import { Geolocation, HeartRate, Accelerometer, Vibrator, Buzzer, Screen, Wear, FREQ_MODE_HIGH,
          FREQ_MODE_NORMAL, VIBRATOR_SCENE_SHORT_MIDDLE, VIBRATOR_SCENE_DURATION_LONG } from "@zos/sensor";
 import { openSync, closeSync, writeSync, readSync, statSync, rmSync,
          O_RDONLY, O_RDWR, O_CREAT, O_TRUNC } from "@zos/fs";
@@ -74,6 +77,13 @@ const GEO_CACHE_MS = 3000;
 // Ob es hilft, zeigt `messweg.gps_neustart`/`gps_aus_s` am Server.
 const GEO_NEUSTART_NACH_MS = 20000;
 const GEO_NEUSTART_ABSTAND_MS = 30000;
+// ERSATZTAKT (23.12.2026): `setInterval` steht auf fast allen Amazfit-Uhren immer wieder minutenlang still, waehrend der
+// Accel-Rueckruf weiterlaeuft. Zwoelf Sessions mit 1.0.18: 20 631 Sekunden ohne Punkt, davon hatte die App nur 1 021 als
+// „kein Fix" gezaehlt — der Takt lief also gar nicht. Schweigt er laenger als TAKT_STILL_MS, tasten die Sensor-Rueckrufe
+// (Accel, Ortung) an seiner Stelle ab, hoechstens einmal je TAKT_ERSATZ_MS.
+const TAKT_STILL_MS = 1900;
+const TAKT_ERSATZ_MS = 950;
+const TAKT_DOPPELT_MS = 500;
 
 // Wie lange die Touch-Sperre nach dem Entsperren offen bleibt — und ab JEDER Bedienung neu
 // (s. `_unlockFrisch`).
@@ -274,7 +284,7 @@ import { DEV_FAKE_GPS, DEV_FAKE_LUECKE } from "./devflags.js";
 // app.json getroffen: die Uhr zeigte weiter "v1.0.3" und meldete das auch dem Server. Beim Bump auf
 // 1.0.13 passierte es noch einmal (01.10.2026, erst in Jans Testsession aufgefallen) — seitdem prueft
 // tests/version.test.mjs beide Stellen gegeneinander.
-const APP_VERSION = "1.0.18";
+const APP_VERSION = "1.0.19";
 
 // Wie lange der Stopp-Bildschirm nach einem Tastendruck stehen bleibt, bevor die vorherige
 // Seite zurueckkommt. Fuenf Sekunden reichen zum Lesen und Antippen, und ein Fehlgriff ist
@@ -1067,6 +1077,8 @@ Page(
       // GPS-Datei. `gps` bleibt als RUECKFALL bestehen: laesst sich die Datei nicht oeffnen,
       // zeichnet die Uhr wie vor 1.0.10 in den Speicher auf, statt gar nichts aufzuzeichnen.
       gpsFile: "", gpsBuffer: [], gpsCount: 0, gpsLastMs: 0, gpsFehler: 0,
+      taktMs: 0, sampleMs: 0, diag: null, screenSensor: null, screenCallback: null, wearSensor: null,
+      displayGehalten: false, haltenArm: -1, haltenHand: -1,
       _fi: 0, _flat: null, _flon: null,
     },
 
@@ -1291,6 +1303,7 @@ Page(
         s.accelSensor = new Accelerometer();
         s.accelCallback = () => {
           if (!s.recording) return;
+          this._ersatzTakt();
           try {
             const a = s.accelSensor.getCurrent();
             if (!a) return;
@@ -1335,8 +1348,43 @@ Page(
       if (s.accelSamples) console.log("[pumpfoil] accelerometer samples=" + s.accelSamples + " hz=" + this._accelHz());
     },
 
+    /**
+     * Bildschirm waehrend der Aufnahme auch bei gesenktem Arm und abgedecktem Display (Handflaeche, Wasser) anlassen.
+     * `setPageBrightTime` verlaengert nur die Zeitsperre; Armsenken und Abdecken schalten trotzdem ab, und dann haelt
+     * Zepp je nach Uhr den Zeitgeber oder die ganze App an (T-Rex 3 Pro, 22.12.2026: 94 % der Aufnahme weg, Zifferblatt
+     * in Standby-Helligkeit). duration 0 = bis zum Reset (API 2.1, keine Berechtigung).
+     */
+    _displayHalten(an) {
+      const s = this.state;
+      if (an) {
+        try { s.haltenArm = pauseDropWristScreenOff({ duration: 0 }); } catch (e) { s.haltenArm = -1; }
+        try { s.haltenHand = pausePalmScreenOff({ duration: 0 }); } catch (e) { s.haltenHand = -1; }
+        s.displayGehalten = true;
+      } else if (s.displayGehalten) {
+        try { resetDropWristScreenOff(); } catch (e) {}
+        try { resetPalmScreenOff(); } catch (e) {}
+        s.displayGehalten = false;
+      }
+    },
+
+    /** Sensoren fuer die Diagnose; geht der Bildschirm in der Aufnahme wieder an, die Bildschirmzeit sofort neu setzen. */
+    _displayBeobachten() {
+      const s = this.state;
+      try {
+        s.screenSensor = new Screen();
+        s.screenCallback = () => {
+          try {
+            if (s.recording && s.screenSensor.getStatus() === 1) this._setBrightMode("recording");
+          } catch (e) {}
+        };
+        s.screenSensor.onChange(s.screenCallback);
+      } catch (e) { s.screenCallback = null; }
+      try { s.wearSensor = new Wear(); } catch (e) { s.wearSensor = null; }
+    },
+
     _setBrightMode(mode, restartIdle) {
       const s = this.state;
+      this._displayHalten(mode === "recording");
       try {
         let result;
         if (mode === "recording" || mode === "uploading") {
@@ -1574,10 +1622,11 @@ Page(
         // soll sie auch, sonst malen wir eine Spur, die niemand gefahren ist.
         s.geoCallback = () => {
           try {
-            if (s.geo.getStatus && s.geo.getStatus() !== "A") return;
-            const la = s.geo.getLatitude(), lo = s.geo.getLongitude();
+            const gueltig = !s.geo.getStatus || s.geo.getStatus() === "A";
+            const la = gueltig ? s.geo.getLatitude() : null, lo = gueltig ? s.geo.getLongitude() : null;
             if (la != null && lo != null) s.geoLast = [la, lo, Date.now()];
           } catch (e) {}
+          this._ersatzTakt();
         };
         if (s.geo.onChange) s.geo.onChange(s.geoCallback);
       } catch (e) {}
@@ -1596,7 +1645,8 @@ Page(
         };
         s.hrSensor.onCurrentChange(s.hrCallback);
       } catch (e) { s.hrSensor = null; s.hrCallback = null; }
-      s.timer = setInterval(() => this.sample(), 1000 / GPS_HZ);
+      s.timer = setInterval(() => this._takt(), 1000 / GPS_HZ);
+      this._displayBeobachten();
       s.hbTimer = setInterval(() => this.heartbeat(), 20000);
 
       if (getTok()) s.paired = true;
@@ -3363,14 +3413,85 @@ Page(
     /** Diagnose fuer `/complete` (Server: ingest.py, `messweg`). */
     _geoMessweg() {
       const s = this.state;
-      return { gps_neustart: s.geoNeustarts || 0, gps_aus_s: Math.round(s.geoAusS || 0),
+      const mw = { gps_neustart: s.geoNeustarts || 0, gps_aus_s: Math.round(s.geoAusS || 0),
                gps_aus_max_s: Math.round(s.geoAusMaxS || 0), gps_modus: s.geoModusStart == null ? -1 : s.geoModusStart };
+      const d = s.diag;
+      if (!d) return mw;
+      const sek = (ms) => Math.round(ms / 1000);
+      mw.takt_still_n = d.stillN; mw.takt_still_s = sek(d.stillMs); mw.takt_still_max_s = sek(d.stillMaxMs);
+      mw.takt_ersatz = d.ersatz; mw.app_still_s = sek(d.appMs); mw.gps_alt_n = d.altePos;
+      mw.display_aus_s = sek(d.ausMs); mw.abgelegt_s = sek(d.abMs); mw.aod = d.aod; mw.uhr_modus = d.modus;
+      mw.halten_arm = typeof s.haltenArm === "number" ? s.haltenArm : -1;
+      mw.halten_hand = typeof s.haltenHand === "number" ? s.haltenHand : -1;
+      return mw;
+    },
+
+    // ---- Takt (s. TAKT_STILL_MS) ----
+    _diagNeu(jetzt) {
+      const s = this.state;
+      s.taktMs = jetzt; s.sampleMs = jetzt;
+      let aod = -1;
+      try { aod = s.screenSensor.getAodMode() ? 1 : 0; } catch (e) {}
+      s.diag = { stillN: 0, stillMs: 0, stillMaxMs: 0, ersatz: 0, appMs: 0, altePos: 0, ausMs: 0, abMs: 0, abMs0: jetzt,
+                 aod: aod, modus: this._systemModus() };
+    },
+
+    /** Schalter der Uhr als Bits: 1 Systemsperre, 2 Energiesparen, 4 Ultra-Energiesparen, 8 Theater, 16 Schlaf, 32 DND. */
+    _systemModus() {
+      try {
+        const m = getSystemMode();
+        return (m.systemLock ? 1 : 0) | (m.powerSaving ? 2 : 0) | (m.ultraPowerSaving ? 4 : 0)
+          | (m.theater ? 8 : 0) | (m.sleep ? 16 : 0) | (m.DND ? 32 : 0);
+      } catch (e) { return -1; }
+    },
+
+    /** Der regulaere 1-Hz-Takt aus `setInterval`. */
+    _takt() {
+      const s = this.state, jetzt = Date.now();
+      const laeuft = s.recording && !s.paused;
+      const stand = jetzt - (s.taktMs || jetzt);
+      s.taktMs = jetzt;
+      if (laeuft && s.diag && stand > TAKT_STILL_MS) {
+        s.diag.stillN++; s.diag.stillMs += stand - 1000;
+        if (stand > s.diag.stillMaxMs) s.diag.stillMaxMs = stand;
+      }
+      // Kommt der Takt zurueck, kurz nachdem der Ersatz abgetastet hat: nur zeichnen, sonst zwei Punkte je Sekunde.
+      if (laeuft && jetzt - s.sampleMs < TAKT_DOPPELT_MS) { this.renderRecording(); return; }
+      this.sample();
+    },
+
+    /** Aus den Sensor-Rueckrufen (bis 100 Hz): springt nur ein, wenn der Takt schweigt. Darf nie werfen. */
+    _ersatzTakt() {
+      const s = this.state;
+      if (!s.recording || s.paused || !s.taktMs) return;
+      const jetzt = Date.now();
+      if (jetzt - s.taktMs < TAKT_STILL_MS || jetzt - s.sampleMs < TAKT_ERSATZ_MS) return;
+      if (s.diag) s.diag.ersatz++;
+      try { this.sample(true); } catch (e) {}
+    },
+
+    /** Je Abtastung in der Aufnahme: Stillstand der ganzen App, Bildschirm aus, Uhr nicht getragen. */
+    _diagTakt(jetzt, abstand) {
+      const d = this.state.diag;
+      if (!d) return;
+      if (abstand > 2500) d.appMs += abstand - 1000;
+      try { if (this.state.screenSensor.getStatus() === 2) d.ausMs += Math.min(abstand, 2500); } catch (e) {}
+      if (jetzt - d.abMs0 < 10000) return;
+      const spanne = Math.min(jetzt - d.abMs0, 12500);
+      d.abMs0 = jetzt;
+      try { if (this.state.wearSensor.getStatus() === 0) d.abMs += spanne; } catch (e) {}
+      const m = this._systemModus();
+      if (m >= 0) d.modus = Math.max(0, d.modus) | m;
     },
 
     // ---- Sampling ----
-    sample() {
+    /** `dunkel`: aus dem Ersatztakt — nur Daten, kein Zeichnen, keine Vibration (deren Zeitgeber stehen dann auch). */
+    sample(dunkel) {
       const s = this.state;
       const sampleNow = Date.now();
+      const abstand = sampleNow - (s.sampleMs || sampleNow);
+      s.sampleMs = sampleNow;
+      if (s.recording && !s.paused) this._diagTakt(sampleNow, abstand);
       let fix = false, lat = null, lon = null, speed = 0;
       if (DEV_FAKE_GPS) {
         fix = true;
@@ -3402,6 +3523,13 @@ Page(
         }
       }
       if (!DEV_FAKE_GPS && s.recording && !s.paused) this._geoWache(fix, sampleNow);
+      // Im Dunkeln keine womoeglich stehengebliebene Position eintragen: sie saehe aus wie ein Stopp. Es zaehlt nur, was
+      // der Rueckruf eben gemeldet hat oder was sich seit dem letzten Punkt bewegt hat; sonst bleibt es eine Luecke.
+      if (dunkel && fix && !DEV_FAKE_GPS && !(s.geoLast && sampleNow - s.geoLast[2] <= 1500)
+          && s.prev && s.prev[0] === lat && s.prev[1] === lon) {
+        fix = false;
+        if (s.diag) s.diag.altePos++;
+      }
       // Geolocation has no documented getSpeed() method. Derive m/s from consecutive WGS-84
       // positions instead; this is also consistent with the distance accumulated below.
       //
@@ -3470,7 +3598,7 @@ Page(
           const gs = gw.map((x) => x[1]).sort((a, b) => a - b);
           s.spdMaxGlatt = gs[gs.length >> 1];
           this._luecke(el, lat, lon, speed, hr);
-          if (s.almOn) this._checkAlarm(speed * 3.6);   // Vibrationsalarm bei Speed-Grenzen
+          if (s.almOn && !dunkel) this._checkAlarm(speed * 3.6);   // Vibrationsalarm bei Speed-Grenzen
           // Alle zehn Punkte an die Datei anhaengen und die (winzigen) Kopfdaten sichern.
           if (s.gpsFile) {
             if (s.gpsBuffer.length >= GPS_CHUNK) { this._flushGpsBuffer(); this.persistActive(); }
@@ -3481,6 +3609,7 @@ Page(
         this._updateRun(s.sp3, s.cur, s.dist, el);
         // Session-V-max: gewertete Laeufe, dazu der laufende, sobald er die Mindestdauer hat.
         s.max = Math.max(s.maxLaeufe || 0, s.foiling && el - s.runStartMs >= MIN_RUN_MS ? s.runMaxMps : 0);
+        if (dunkel) return;   // Anzeige, Seitenwechsel und Vibration holt der naechste regulaere Takt nach
         if (s.almOn && s.foiling) this._checkMarks(s.dist, el);
         // Zustandswechsel: Ring des neuen Zustands von vorne (erste Datenseite = 1, Seite 0 ist der
         // Stopp-Screen) + eine kurze Vibration als Rückmeldung — wie RecordView._vibeSwitch bzw.
@@ -3619,6 +3748,7 @@ Page(
       s._fi = 0;
       s.geoNeustarts = 0; s.geoAusS = 0; s.geoAusMaxS = 0; s.geoAusLauf = 0; s.geoFixMs = now; s.geoNeustartMs = 0;
       s.geoModusStart = this._geoModus();
+      this._diagNeu(now);
       // Ueberleben bei Bildschirm-Aus: beim Aufwachen wieder DIESE App oeffnen. In try/catch wie
       // alles Ungetestete auf Hardware — schlaegt es fehl, laeuft die Aufnahme normal weiter.
       try { setWakeUpRelaunch({ relaunch: true }); } catch (e) {}
@@ -3752,6 +3882,7 @@ Page(
         s.pauseListe.push([Math.round(s.pauseBeiMs), Math.round(dauer)]);
       }
       s.paused = false;
+      s.taktMs = s.sampleMs = Date.now();   // die Pause ist kein Takt-Stillstand
       s._teilUploadLaeuft = false;
       // NUR abonnieren. `_startGps`/`_startAccel` legen eine Aufnahme AN und wuerden die
       // bisherige loeschen — s. _accelAbonnieren. GPS braucht hier gar nichts: die Punkte
@@ -4110,6 +4241,7 @@ Page(
         try { this.reqQ({ method: "APP_CLOSED", token: getTok() }, { timeout: 5000 }).catch(() => {}); } catch (e) {}
       }
       this._setBrightMode("system");
+      try { s.screenSensor && s.screenCallback && s.screenSensor.offChange(s.screenCallback); } catch (e) {}
       if (s.timer) clearInterval(s.timer);
       if (s.pollTimer) clearTimeout(s.pollTimer);
       if (s.hbTimer) clearInterval(s.hbTimer);

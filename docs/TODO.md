@@ -32,6 +32,10 @@ Sonder-Einstellungen der Tester stehen dabei, damit sie keinen Versionsvergleich
 
 ## 🚀 App-Release-Stand
 
+- **🔲 23.12. — Amazfit 1.0.19 (code 22) gebumpt, nicht eingereicht:** Ersatztakt gegen die GPS-Luecken (Ursache der Eintraege
+  vom 22.09. und 15.11.: unser Zeitgeber steht, nicht das GPS), Bildschirm bei Armsenken/Abdecken an, Diagnose. Details
+  watch-zepp/CHANGELOG.md. **Vor der Einreichung: 20 min auf echter Uhr** (Arm senken, Display abdecken, AOD an/aus), dann
+  `messweg` und Punktdichte gegen 1.0.18 vergleichen (dort 27-69 % GPS weg).
 - **🟡 22.12. — Android 1.1.56 (71) / Wear 1.2.56 (1067) bei Google Play EINGEREICHT** (Jans Meldung; Performance-Board 2027, Wear ohne Aenderung; s. Protokoll). iOS 1.1.73 (85) seit 22.12. im App Store LIVE.
 - **🟢 22.12. — Android 1.1.55 (70) / Wear 1.2.55 (1066) bei Google Play LIVE (Play-Mail 22.12.; eingereicht 19.12., s. Protokoll).**
 - **🟢 18.12. — Android 1.1.54 (69) / Wear 1.2.54 (1065) bei Google Play LIVE (Play-Mail 18.12.); eingereicht 16.12. (16.12. ~09:10, s. Protokoll). AppGallery 1.1.53 seit 16.12. frei → 1.1.54-APK dort jetzt einreichbar.**

@@ -357,6 +357,13 @@ def upload_chunk(
 # Hoechstzahl Chunks je Sammel-Upload. Die Uhren legen alle 10 s zwei Chunks ab (Accel + GPS);
 # 30 sind damit gut zweieinhalb Minuten Aufnahme, bei 25 Hz rund 60 KB Base64 — klein genug fuer
 # jeden Proxy, gross genug, dass eine lange Session nicht mehr tausende Anfragen braucht.
+# Messweg der Amazfit-App ab 1.0.19 (23.12.2026): takt_* = Stillstand des 1-Hz-Zeitgebers (Anzahl, Sekunden, laengster),
+# takt_ersatz = Abtastungen aus den Sensor-Rueckrufen, app_still_s = gar keine Abtastung, gps_alt_n = im Dunkeln
+# stehengebliebene Position verworfen, display_aus_s, abgelegt_s (Uhr „nicht getragen"), aod 0/1, uhr_modus = Bits
+# (1 Systemsperre, 2 Energiesparen, 4 Ultra, 8 Theater, 16 Schlaf, 32 DND), halten_* = Rueckgabe der Display-Funktionen
+# beim Armsenken/Abdecken (0 = ok). -1 = nicht lesbar.
+ZEPP_TAKT = ("takt_still_n", "takt_still_s", "takt_still_max_s", "takt_ersatz", "app_still_s", "gps_alt_n",
+             "display_aus_s", "abgelegt_s", "aod", "uhr_modus", "halten_arm", "halten_hand")
 MAX_SAMMEL_CHUNKS = 30
 
 
@@ -677,7 +684,7 @@ def complete_session(
         mw = {k: body.messweg[k] for k in ("gps", "gps_neu", "gps_wechsel", "accel", "puls_neu", "puls_ende", "wach",
                                            "gps_aus_s", "gps_aus_max_s", "gps_spar", "gps_neustart", "gps_modus",
                                            "accel_neu", "accel_still_s", "display_an",
-                                           "accel_fifo", "ambient_n", "ambient_s", "geweckt")
+                                           "accel_fifo", "ambient_n", "ambient_s", "geweckt", *ZEPP_TAKT)
               if k in body.messweg}
         # display_an: Wear ab 1.2.54 — Display waehrend der Aufnahme angelassen, weil der Sensor bei Display aus pausierte.
         if "display_an" in mw and not isinstance(mw["display_an"], bool):
@@ -685,7 +692,7 @@ def complete_session(
         # accel_fifo / ambient_n / ambient_s / geweckt: Wear ab 1.2.55 — Puffergroesse des normalen Accel, Ambient-Phasen
         # waehrend der Aufnahme (Anzahl, Sekunden), Bildschirm aus dem Ambient geweckt (Server displayAn = "wecken").
         for k in ("gps_aus_s", "gps_aus_max_s", "gps_spar", "gps_neustart", "gps_modus", "accel_neu", "accel_still_s",
-                  "accel_fifo", "ambient_n", "ambient_s", "geweckt"):
+                  "accel_fifo", "ambient_n", "ambient_s", "geweckt", *ZEPP_TAKT):
             if k in mw and not (isinstance(mw[k], int) and not isinstance(mw[k], bool) and -1 <= mw[k] <= 86400):
                 del mw[k]
         if isinstance(mw.get("gps_wechsel"), str):

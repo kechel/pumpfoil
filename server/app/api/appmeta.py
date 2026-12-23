@@ -1345,8 +1345,11 @@ NAECHSTES: list[dict] = [
     # Gebumpt 22.12.: Android 1.1.56 (71) / Wear 1.2.56 (1067, ohne Aenderung, geht wie immer mit) / iOS 1.1.73 (85).
     # Android 1.1.56 / Wear 1.2.56 am 22.12. eingereicht -> IN_REVIEW.
     # iOS + Apple Watch 1.1.73 am 22.12. eingereicht -> IN_REVIEW.
+    # 23.12.2026: Ersatztakt gegen GPS-Luecken, Bildschirm bei Armsenken/Abdecken an, Diagnose. Gebumpt (code 22), Test auf der Uhr offen.
     {"name": "Amazfit", "version": "1.0.19",
      "items": [
+         "GPS keeps recording when the app's own clock is paused by the watch, which should close the long gaps many Amazfit riders see in their tracks.",
+         "The screen should stay on while recording even when you lower your arm or cover the watch, so the watch does not stop the app.",
          "The touch lock screen now says to hold the screen for 2 seconds to unlock, because some watches use a long button press for their own voice assistant.",
      ]},
     # iPhone + Apple Watch 1.1.71 (Build 83) am 07.12. eingereicht -> IN_REVIEW.

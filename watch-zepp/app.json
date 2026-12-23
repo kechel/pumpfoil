@@ -5,8 +5,8 @@
     "appName": "Pumpfoil",
     "appType": "app",
     "version": {
-      "code": 21,
-      "name": "1.0.18"
+      "code": 22,
+      "name": "1.0.19"
     },
     "icon": "icon.png",
     "vender": "pumpfoil.org",

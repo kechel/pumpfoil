@@ -96,6 +96,26 @@ def test_amazfit_meldet_gps_neustarts_und_ortungsmodus(client):
     assert mw == {"gps_neustart": 7, "gps_aus_s": 340, "gps_aus_max_s": 61, "gps_modus": 2}
 
 
+def test_amazfit_meldet_takt_stillstand(client):
+    """Amazfit ab 1.0.19 (23.12.2026): Stillstand des Zeitgebers, Bildschirm und Trage-Zustand; Unsinn faellt raus."""
+    from app import models
+    from app.db import SessionLocal
+    from app.api.ingest import ZEPP_TAKT
+    _, dev = _geraet(client, "messweg-zepp-takt@b.de")
+    uuid = "messweg-uuid-zepp-takt"
+    client.post("/api/ingest/session", headers=dev, json={"session_uuid": uuid, "started_at": "2026-12-23T09:00:00Z"})
+    gut = {k: i for i, k in enumerate(ZEPP_TAKT)} | {"aod": -1}
+    r = client.post(f"/api/ingest/session/{uuid}/complete", headers=dev, json={
+        "total_chunks": 0, "messweg": {**gut, "takt_still_n": "x", "fremd": 1}})
+    assert r.status_code == 200, r.text
+    db = SessionLocal()
+    try:
+        mw = json.loads(db.query(models.Session).filter_by(session_uuid=uuid).one().messweg_json)
+    finally:
+        db.close()
+    assert mw == {k: v for k, v in gut.items() if k != "takt_still_n"}
+
+
 def test_wear_meldet_accel_neuanmeldungen(client):
     """Wear ab 1.2.54 (08.12.2026): Accel-Sensor nach Stille neu angemeldet + Summe der Stille; Unsinn faellt raus."""
     from app import models
