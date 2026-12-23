@@ -53,7 +53,8 @@ def news_banner(db: Session = Depends(get_db)) -> dict:
 _APP_META: dict[str, dict[str, str]] = {
     # --- Handy-Apps ---
     "ios": {
-        "latest": "1.1.72",   # FREIGEGEBEN 2026-12-19 (Apple-Mail eligible for distribution, Jans Meldung 19.12.), Build 84, Submission 03cb3c0c; Store-Lookup de/us 1.1.72 (released 2026-12-19T20:11:00Z)
+        "latest": "1.1.73",   # FREIGEGEBEN 2026-12-22 (Apple-Mail eligible for distribution, Jans Meldung 23.12.), Build 85, Submission 2cb9a637; Store-Lookup de/us 1.1.73 (released 2026-12-22T21:30:38Z)
+        # ALT: "latest": "1.1.72",   # FREIGEGEBEN 2026-12-19 (Apple-Mail eligible for distribution, Jans Meldung 19.12.), Build 84, Submission 03cb3c0c; Store-Lookup de/us 1.1.72 (released 2026-12-19T20:11:00Z)
         # ALT: "latest": "1.1.71",   # FREIGEGEBEN 2026-12-08 (Apple-Mail eligible for distribution, Jans Meldung 08.12.), Build 83, Submission 2b9bdf9e
         # ALT: "latest": "1.1.70",   # FREIGEGEBEN 2026-12-02 23:57 (Apple-Mail eligible for distribution, Jans Meldung 07.12.), Build 81, Submission e532955f
         # ALT: "latest": "1.1.69",   # FREIGEGEBEN 2026-11-26 (Jans Meldung 27.11.), Apple-Mail eligible for distribution, 1.1.69 for iOS
@@ -563,7 +564,8 @@ _APP_META: dict[str, dict[str, str]] = {
     },
     "apple": {
         # Die Watch-App steckt IM iOS-Bundle und traegt dieselbe MARKETING_VERSION (project.yml).
-        "latest": "1.1.72",   # FREIGEGEBEN 2026-12-19 — dieselbe Einreichung wie "ios" (ein Bundle).
+        "latest": "1.1.73",   # FREIGEGEBEN 2026-12-22 — dieselbe Einreichung wie "ios" (ein Bundle).
+        # ALT: "latest": "1.1.72",   # FREIGEGEBEN 2026-12-19 — dieselbe Einreichung wie "ios" (ein Bundle).
         # ALT: "latest": "1.1.71",   # FREIGEGEBEN 2026-12-08 — dieselbe Einreichung wie "ios" (ein Bundle).
         # ALT: "latest": "1.1.70",   # FREIGEGEBEN 2026-12-02 — dieselbe Einreichung wie "ios" (ein Bundle).
         # ALT: "latest": "1.1.69",   # FREIGEGEBEN 2026-11-26 — dieselbe Einreichung wie "ios" (ein Bundle).
@@ -1047,14 +1049,7 @@ IN_REVIEW: list[dict] = [
      "items": [
          "No changes on the watch; released together with the phone app.",
      ]},
-    {"name": "iPhone + Apple Watch", "version": "1.1.73",
-     # Build 85, am 22.12.2026 16:46 eingereicht (Jans Meldung, „Warten auf Pruefung"), Submission 2cb9a637.
-     "eingereicht": "2026-12-22",
-     "items": [
-         "Performance › Points invites you to the 2027 season and explains which late rides still count.",
-         "A ride that arrived too late for the Performance board says so on the session.",
-         "Settings › Federation shows a notice that the network is paused while the Performance board runs without it.",
-     ]},
+    # iPhone + Apple Watch 1.1.73 (Build 85) am 22.12. 16:46 eingereicht, am 22.12. FREIGEGEBEN (Apple-Mail; s. _APP_META["ios"]); Punkte + Ereignis im Changelog.
     # iPhone + Apple Watch 1.1.72 (Build 84) am 19.12. 08:08 eingereicht, am 19.12. FREIGEGEBEN (Apple-Mail; s. _APP_META["ios"]); Ereignis im Changelog.
     # 18.12.2026: Bestenlisten-Zeitraeume Kalenderjahr/Vorjahr (9b8dda6a4), Performance-Board nur Saisons (653d1f300, bd84ba066).
     # Android 1.1.55 / Wear 1.2.55 (70 / 1066) am 19.12. eingereicht, am 22.12. LIVE (Play-Mail; s. _APP_META["android"]/["wear"]); Punkte im Changelog mit android 1.1.55 bzw. wear 1.2.55.

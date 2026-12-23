@@ -196,6 +196,14 @@ Access damit offenbar nicht. Stand unveraendert: Schalter AN.
   99 Eintraege in `garmin_links` (seit 05.11.). Offen: was BASIC_PLUS aendert (Rate-Limit? Pruefung durch Garmin?) und ob
   wir etwas tun muessen — im Developer Portal nachsehen.
 
+**Garmin-Mail (gemeldet 23.12.2026): Verbindungslimit erreicht.** „Your app, "Pumpfoil", has reached its new user connection
+limit while it is being reviewed … We will notify you of any changes to your connected user limit." Stand 23.12.: genau
+100 Eintraege in `garmin_links`, letzte Verknuepfung 22.12. 20:44. Passt zum Start Guide 2.0 (Starter Access bis 1.000, „new
+user connections may be limited until this review is complete") und erklaert wohl die BASIC/BASIC_PLUS-Mail vom 21.12.
+Folge: neue Verknuepfungen vermutlich gesperrt, bis Garmin die Pruefung abschliesst; dass bestehende weiterlaufen, sagt die
+Mail nicht ausdruecklich. Nicht betroffen: Uhr-App (Connect IQ) und FIT-Upload. Offen: Hinweis auf der Garmin-Karte und in
+der Saison-Einladung, Werbung „Link your account".
+
 ## E0. Gebaut (09.12.2026) — Schalter `FED_GARMIN_NUR_EIGENE=1`, auf pumpfoil.org AN seit 09.12.2026 ~08:00
 
 `server/app/garmin_teilbar.py` (Jan 09.12.: „auf die schlechtere aufnahme umschalten … beides rechnen und speichern …
