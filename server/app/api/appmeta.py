@@ -1251,7 +1251,7 @@ NAECHSTES: list[dict] = [
      "items": [
          "New: HUAWEI WATCH GT, Fit and D record pump foiling sessions and upload them through the Pumpfoil app for Android.",
      ]},
-    # Gebumpt 23.12.2026: Android 1.1.57 (72) / Wear 1.2.57 (1068, ohne Aenderung) — Protokoll der HUAWEI-Strecke, Anmeldefehler
+    # Gebumpt 23.12.2026: Android 1.1.57 (72) / Wear 1.2.57 (1068) — Protokoll der HUAWEI-Strecke, Anmeldefehler
     # lesbar, richtiger Fingerabdruck der Uhren-App (bis 1.1.56 der von Huaweis Stammzertifikat). Muss in der AppGallery live sein, BEVOR Pumpfoil GT 1.0.12 eingereicht wird.
     {"name": "Android phone", "version": "1.1.57",
      "items": [
@@ -1260,8 +1260,9 @@ NAECHSTES: list[dict] = [
      ]},
     # Android phone (AppGallery) 1.1.57 am 23.12. eingereicht -> IN_REVIEW.
     {"name": "Wear OS", "version": "1.2.57",
+     # 24.12.2026: Bildschirm-Wecken (Server displayAn = "wecken", nur OWWE251/OPWWE251) ab dem Start der Aufnahme.
      "items": [
-         "No changes on the watch; released together with the phone app.",
+         "OPPO Watch X2 and OnePlus Watch 3 now keep the screen awake from the start of a recording, so motion data should no longer drop out early on.",
      ]},
     # Android phone (AppGallery) 1.1.53 am 14.12. nach Ablehnung ohne Festland-China neu eingereicht -> IN_REVIEW.
     # Android 1.1.53 / Wear 1.2.53 am 08.12. eingereicht -> IN_REVIEW.

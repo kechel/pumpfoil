@@ -35,6 +35,9 @@ Sonder-Einstellungen der Tester stehen dabei, damit sie keinen Versionsvergleich
 - **🟡 23.12. — Android 1.1.57 (72) in der HUAWEI AppGallery EINGEREICHT** (Jans Meldung; ohne Festland-China): Protokoll der
   HUAWEI-Strecke, lesbare Anmeldefehler, richtiger Fingerabdruck der Uhren-App. **Nach der Freigabe:** Pumpfoil GT 1.0.12 bauen und
   einreichen. Google Play: 1.1.57 (72) / Wear 1.2.57 (1068) folgen, sobald 1.1.56 frei ist.
+- **🟢 24.12. — Bildschirm-Wecken auf OPPO Watch X2 wirkt (App 1.2.55 + Server-Schalter `wecken`):** Test zu Hause 92 % Accel statt
+  22–38 %, 14 von 15 Ambient-Phasen geweckt, GPS ohne Luecke. Rest: 86 s Luecke am Anfang, weil erst der Accel-Waechter das Wecken scharf
+  schaltete → in Wear 1.2.57 ab dem Start scharf. 1.2.56 ist auf der Uhr identisch mit 1.2.55. Offen: Wasser, Akku, OnePlus Watch 3.
 - **🟡 23.12. — Amazfit 1.0.19 (code 22) EINGEREICHT** (Jans Meldung): Ersatztakt gegen die GPS-Luecken (Ursache der Eintraege vom
   22.09. und 15.11.: unser Zeitgeber steht, nicht das GPS), Bildschirm bei Armsenken/Abdecken an, Diagnose. Details
   watch-zepp/CHANGELOG.md. Simulator ok, echte Uhr offen. **Nach der Freigabe:** erste Aufnahmen gegen 1.0.18 vergleichen (dort

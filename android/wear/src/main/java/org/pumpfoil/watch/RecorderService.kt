@@ -244,7 +244,8 @@ class RecorderService : Service(), SensorEventListener {
      * und der Sensor schweigt trotz WakeLock. Mit angelassenem Display kamen beim Melder 85 % statt 35 %.
      * Samsung/Pixel/Xiaomi/TicWatch liefern 88-100 % und sind nie betroffen. Darum: hat der Accel-Waechter
      * einmal eingreifen muessen ("auto"), bleibt das Display fuer den Rest der Aufnahme an (Fenster-Flag in
-     * MainActivity, wirkt nur solange die App vorn steht). Server-Schalter `displayAn`: auto | on | off.
+     * MainActivity, wirkt nur solange die App vorn steht). Server-Schalter `displayAn`: auto | on | off | wecken
+     * ("on" und "wecken" gelten ab dem Start der Aufnahme).
      */
     @Volatile private var displayAnModus = "auto"
 
@@ -286,7 +287,7 @@ class RecorderService : Service(), SensorEventListener {
                     sensors.registerListener(this@RecorderService, s, accelPeriodeUs, ACCEL_NORMAL_LATENZ_US, h)
                     accelAngemeldetMs = jetzt
                     Recorder.messwegAccelNeu++
-                    if (displayAnModus == "auto" || displayAnModus == "wecken") displayAnlassen()
+                    if (displayAnModus == "auto") displayAnlassen()
                     android.util.Log.w("Pumpfoil", "Accel seit ${(jetzt - seit) / 1000} s still — neu angemeldet (${Recorder.messwegAccelNeu})")
                 }
                 h.postDelayed(this, ACCEL_PRUEF_MS)
@@ -324,7 +325,10 @@ class RecorderService : Service(), SensorEventListener {
                     h.removeCallbacks(accelPruefer)
                     h.postDelayed(accelPruefer, ACCEL_PRUEF_MS)
                     displayAnModus = prefs.getString("display_an", "auto") ?: "auto"
-                    if (displayAnModus == "on") displayAnlassen()
+                    // "wecken" (nur Uhren, die der Server dafuer kennt): ab der ersten Sekunde scharf. Bis 1.2.56 erst nach dem
+                    // ersten Waechter-Eingriff — das erste Ambient blieb darum ungeweckt (Feldtest 23.12.2026: 86 s Luecke
+                    // ab Sekunde 75, danach 14 von 14 geweckt und lueckenlos).
+                    if (displayAnModus == "on" || displayAnModus == "wecken") displayAnlassen()
                 }
                 Recorder.messwegAccel = "normal"
                 android.util.Log.i("Pumpfoil", "Accel: normale Variante (${if (batch) "keine Wake-up-Variante" else "vom Server abgeschaltet"})")

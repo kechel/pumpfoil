@@ -149,8 +149,8 @@ class MainActivity : ComponentActivity(), AmbientLifecycleObserver.AmbientLifecy
         Recorder.ambientRein()
         // RUECKFALL „wecken" (Wear 1.2.55, Server displayAn = "wecken"): Uhren mit Zweit-Prozessor (OPPO Watch X2)
         // pausieren den Accel im Ambient, FLAG_KEEP_SCREEN_ON verhindert das Ambient nicht (Feldtest 18.12.2026).
-        // Dann den Bildschirm sofort wieder wecken — nur wenn der Accel-Waechter schon eingreifen musste
-        // (Recorder.displayAn) und aufgezeichnet wird. Nicht dokumentiert, kostet Akku: nur per Server-Schalter.
+        // Dann den Bildschirm sofort wieder wecken — nur waehrend der Aufnahme mit normalem Accel (Recorder.displayAn;
+        // seit 1.2.57 ab dem Start gesetzt, vorher erst nach dem ersten Waechter-Eingriff). Nicht dokumentiert, kostet Akku: nur per Server-Schalter.
         val st = Recorder.state.value
         val modus = getSharedPreferences("pumpfoil", MODE_PRIVATE).getString("display_an", "auto")
         if (modus == "wecken" && Recorder.displayAn.value && st.recording && !st.paused) {
