@@ -3209,7 +3209,7 @@ const gsw: Record<string, string> = {
   "perf.einladung.konto": "Garmin Connect und Polar schicked eus nu neui Fahrte ab em Moment vo de Verknüpfig, nie elteri. Verknüpf dis Konto also vor dinere erschte Fahrt im neue Jahr.",
   "perf.einladung.datei": "Z spat verknüpft? Exportier di fehlende Fahrte bi Garmin oder Polar als Datei und importier si da vor em 1. Juli 2027.",
   "perf.einladung.mehr": "Alli Details",
-  "land.deep11": "Ein Board, jede Uhr: s Performance-Board und d Saison 2027",
+  "land.deep11": "Performance 2027: ei Board, jedi Uhr",
   "perf.frist.regel": "E Fahrt zellt, wänn si innert {n} Täg bi eus aachunnt. 2027 zellt usserdem alles, wo vor em 1. Juli aachunnt. So lang chönd sich Plätz no ändere.",
   "sd.perfZuSpaet": "Die Fahrt zellt nöd im Performance-Board: Si isch meh als {n} Täg nach de Session bi eus aacho. Überall suscht zellt si ganz normal.",
   "team.vorlage.gpskunst": "GPS-Kunscht: Wer malt s cooluscht Bild uufs Wasser?",

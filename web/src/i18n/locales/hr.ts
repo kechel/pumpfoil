@@ -3376,7 +3376,7 @@ const hr: Record<string, string> = {
   "perf.einladung.konto": "Garmin Connect i Polar šalju nam samo nove sesije od trenutka povezivanja računa, nikad starije. Zato ga poveži prije svoje prve sesije u 2027.",
   "perf.einladung.datei": "Račun je povezan prekasno? Izvezi sesije koje nedostaju iz Garmina ili Polara kao datoteke i uvezi ih ovdje prije 1. srpnja 2027.",
   "perf.einladung.mehr": "Svi detalji",
-  "land.deep11": "Jedna ljestvica, svaki sat: Performance board i sezona 2027. (na engleskom)",
+  "land.deep11": "Performance 2027: jedna ljestvica, svaki sat (na engleskom)",
   "perf.frist.regel": "Sesija se računa ako stigne do nas u roku od {n} dana. U 2027. računa se i sve što stigne prije 1. srpnja. Do tada se plasmani još mogu mijenjati.",
   "sd.perfZuSpaet": "Ova se sesija ne računa na Performance boardu: stigla je do nas više od {n} dana nakon završetka. Svugdje drugdje računa se normalno.",
   "team.vorlage.gpskunst": "GPS umjetnost: tko nacrta najkul sliku na vodi?",

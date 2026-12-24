@@ -5,7 +5,7 @@ const sv: Partial<Record<FedKey, string>> = {
   "ruht.titel": "Nätverket är pausat",
   "ruht.text": "Ingen plattform från någon annan operatör är ansluten. De här inställningarna påverkar därför varken topplistorna eller Performance board: på pumpfoil.org är alla med automatiskt, med eller utan samtycke. Orsaken är klockleverantörernas licensvillkor.",
   "ruht.dabei": "Du har samtyckt tidigare. Du kan fortfarande ändra eller avsluta det under fliken för samtycke.",
-  "ruht.link": "Läs mer: One board, every watch (på engelska)",
+  "ruht.link": "Läs mer: Performance 2027 (på engelska)",
   "ruht.linkFed": "Läs mer: Federationen",
   "ruht.artikel": "Den här delen beskriver hur nätverket fungerar. Just nu körs det bara mellan våra egna servrar; ingen plattform från en annan operatör är ansluten.",
   "consent.netzweit.titel": "Världsomfattande rankingar?",

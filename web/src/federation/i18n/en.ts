@@ -5,7 +5,7 @@ const en: Record<FedKey, string> = {
   "ruht.titel": "The network is paused",
   "ruht.text": "No platform of another operator is connected. These settings therefore have no influence on the leaderboards or the Performance board: on pumpfoil.org everyone is in automatically, with or without consent. The reason is the licence terms of the watch providers.",
   "ruht.dabei": "You gave your consent earlier. You can still change or end it under “Consent”.",
-  "ruht.link": "Read more: One board, every watch",
+  "ruht.link": "Read more: Performance 2027",
   "ruht.linkFed": "Read more: The Federation",
   "ruht.artikel": "This part describes how the network works. Right now it only runs between our own servers; no platform of another operator is connected.",
   "consent.netzweit.titel": "Worldwide rankings?",

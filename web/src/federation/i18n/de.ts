@@ -6,7 +6,7 @@ const de = {
   "ruht.titel": "Das Netz ruht zurzeit",
   "ruht.text": "Es ist keine Plattform eines anderen Betreibers verbunden. Diese Einstellungen haben deshalb keinen Einfluss auf Bestenlisten und Performance-Board: Auf pumpfoil.org ist jeder automatisch dabei, mit oder ohne Zustimmung. Der Grund sind die Lizenzbedingungen der Uhren-Anbieter.",
   "ruht.dabei": "Du hast früher zugestimmt. Unter „Zustimmung“ kannst du das weiterhin ändern oder beenden.",
-  "ruht.link": "Mehr dazu: Ein Board, jede Uhr",
+  "ruht.link": "Mehr dazu: Performance 2027",
   "ruht.linkFed": "Mehr dazu: Die Federation",
   "ruht.artikel": "Dieser Teil beschreibt, wie das Netz funktioniert. Zurzeit läuft es nur zwischen unseren eigenen Servern, keine Plattform eines anderen Betreibers ist verbunden.",
   "consent.netzweit.titel": "Weltweite Ranglisten?",

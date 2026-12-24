@@ -3315,7 +3315,7 @@ const zh: Record<string, string> = {
   "perf.einladung.konto": "Garmin Connect 和 Polar 只会发送关联账户之后的新记录，不会发送更早的记录。请在2027年第一次下水之前关联账户。",
   "perf.einladung.datei": "关联晚了？请从 Garmin 或 Polar 将缺少的记录导出为文件，并在2027年7月1日之前在这里导入。",
   "perf.einladung.mehr": "查看全部详情",
-  "land.deep11": "一个排行榜，所有手表：Performance board 与 2027 赛季（英文）",
+  "land.deep11": "Performance 2027：一个排行榜，所有手表（英文）",
   "perf.frist.regel": "记录在{n}天内到达我们这里即计入。2027年，7月1日之前到达的所有记录也都计入。在此之前名次仍可能变化。",
   "sd.perfZuSpaet": "此记录不计入 Performance board：它在活动结束超过{n}天后才到达我们这里。在其他地方照常计入。",
   "team.vorlage.gpskunst": "GPS 画作：谁能在水面上画出最酷的图？",

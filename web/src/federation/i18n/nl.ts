@@ -5,7 +5,7 @@ const nl: Partial<Record<FedKey, string>> = {
   "ruht.titel": "Het netwerk is gepauzeerd",
   "ruht.text": "Er is geen platform van een andere beheerder verbonden. Deze instellingen hebben daarom geen invloed op de ranglijsten of het Performance board: op pumpfoil.org doet iedereen automatisch mee, met of zonder toestemming. De reden zijn de licentievoorwaarden van de horlogeaanbieders.",
   "ruht.dabei": "Je hebt eerder toestemming gegeven. Je kunt die nog steeds wijzigen of beëindigen op het tabblad voor toestemming.",
-  "ruht.link": "Meer lezen: One board, every watch (Engels)",
+  "ruht.link": "Meer lezen: Performance 2027 (Engels)",
   "ruht.linkFed": "Meer hierover: de federatie",
   "ruht.artikel": "Dit deel beschrijft hoe het netwerk werkt. Op dit moment draait het alleen tussen onze eigen servers; er is geen platform van een andere beheerder verbonden.",
   "consent.netzweit.titel": "Wereldwijde ranglijsten?",

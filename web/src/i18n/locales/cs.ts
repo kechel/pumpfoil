@@ -3371,7 +3371,7 @@ const cs: Record<string, string> = {
   "perf.einladung.konto": "Garmin Connect a Polar nám posílají jen nové vyjížďky od chvíle propojení účtu, nikdy starší. Propoj ho proto před svou první vyjížďkou v roce 2027.",
   "perf.einladung.datei": "Propojeno pozdě? Exportuj chybějící vyjížďky z Garminu nebo Polaru jako soubory a importuj je sem před 1. červencem 2027.",
   "perf.einladung.mehr": "Všechny podrobnosti",
-  "land.deep11": "Jeden žebříček, všechny hodinky: Performance board a sezóna 2027 (anglicky)",
+  "land.deep11": "Performance 2027: jeden žebříček, všechny hodinky (anglicky)",
   "perf.frist.regel": "Vyjížďka se počítá, pokud k nám dorazí do {n} dnů. V roce 2027 se navíc počítá vše, co dorazí před 1. červencem. Do té doby se umístění ještě mohou měnit.",
   "sd.perfZuSpaet": "Tato vyjížďka se nepočítá do Performance boardu: dorazila k nám víc než {n} dnů po jejím skončení. Všude jinde se počítá normálně.",
   "team.vorlage.gpskunst": "GPS umění: kdo nakreslí nejlepší obrázek na vodu?",

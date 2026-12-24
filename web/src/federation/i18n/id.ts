@@ -5,7 +5,7 @@ const id: Partial<Record<FedKey, string>> = {
   "ruht.titel": "Jaringan sedang dijeda",
   "ruht.text": "Tidak ada platform operator lain yang terhubung. Karena itu, pengaturan ini tidak memengaruhi papan peringkat maupun Performance board: di pumpfoil.org semua orang otomatis ikut, dengan atau tanpa persetujuan. Alasannya adalah ketentuan lisensi penyedia jam.",
   "ruht.dabei": "Kamu pernah memberi persetujuan. Kamu tetap bisa mengubah atau mengakhirinya di tab persetujuan.",
-  "ruht.link": "Selengkapnya: One board, every watch (bahasa Inggris)",
+  "ruht.link": "Selengkapnya: Performance 2027 (bahasa Inggris)",
   "ruht.linkFed": "Selengkapnya: Federasi",
   "ruht.artikel": "Bagian ini menjelaskan cara kerja jaringan. Saat ini jaringan hanya berjalan di antara server kami sendiri; tidak ada platform operator lain yang terhubung.",
   "consent.netzweit.titel": "Peringkat seluruh dunia?",

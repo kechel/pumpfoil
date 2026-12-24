@@ -1800,6 +1800,7 @@ Nebenbei gefragt (kein Fehler): Uhr zeigt 2–3 Laeufe, Server 5+ — Uhr zaehlt
 ### 24.12.2026 — Performance-Board in der Community: Umzug + drei Plaene
 - ✅ 24.12. Web: Reiter „Performance“ samt Unterreitern von Home nach Community (zwischen Rekorde und Medien); alte Adresse
   `/?tab=performance[&perf=…]` wird umgeleitet, Saison-Auswahl steht in der Titelzeile (`#kopf-rechts`).
+- 🔲 Apps: Fed-Woerterbuecher neu erzeugen (`ruht.link` heisst seit 24.12. „Performance 2027“, wie der umbenannte Nerd-Artikel Teil 10).
 - 🔲 Apps nachziehen (naechste Fassung): Android `HomeScreen.kt` -> `CommunityScreen.kt`, iOS `HomeView.swift` -> `CommunityView.swift`;
   danach in nerd10.i18n.ts den Zusatz „in den Apps vorerst auf der Startseite“ streichen.
 - ✅ 24.12. Web: Zeile auf Home zwischen „Letzte Sessions“ und den neuen Kommentaren (`PerformanceZeile.tsx`, `GET

@@ -5,7 +5,7 @@ import { useI18n } from "../i18n";
 import { NERD10 } from "./nerd10.i18n";
 import { useSeo, ohneMarkup } from "../lib/seo";
 
-// Nerd-Analysen — Teil 10: Ein Board, jede Uhr. Entwurf 18.12.2026, veroeffentlicht 22.12.2026 mit dem Performance-Board
+// Nerd-Analysen — Teil 10: Performance 2027 (bis 24.12. „Ein Board, jede Uhr"). Entwurf 18.12.2026, veroeffentlicht 22.12.2026 mit dem Performance-Board
 // fuer alle (Einstellungen › Federation verlinkt hierher). Vorerst nur Deutsch + Englisch, andere Sprachen fallen auf Englisch
 // zurueck — deshalb noch keine Sprach-Adressen und nicht in SPRACH_SEITEN/Sitemap. Inhalt: nerd10.i18n.ts.
 

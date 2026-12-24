@@ -3297,7 +3297,7 @@ const pl: Record<string, string> = {
   "perf.einladung.konto": "Garmin Connect i Polar przesyłają nam tylko nowe sesje od chwili połączenia konta, nigdy starsze. Połącz je więc przed swoją pierwszą sesją w 2027 roku.",
   "perf.einladung.datei": "Za późno połączone? Wyeksportuj brakujące sesje z Garmina lub Polara jako pliki i zaimportuj je tutaj przed 1 lipca 2027.",
   "perf.einladung.mehr": "Wszystkie szczegóły",
-  "land.deep11": "Jeden ranking, każdy zegarek: Performance board i sezon 2027 (po angielsku)",
+  "land.deep11": "Performance 2027: jeden ranking, każdy zegarek (po angielsku)",
   "perf.frist.regel": "Sesja liczy się, jeśli dotrze do nas w ciągu {n} dni. W 2027 roku liczy się też wszystko, co dotrze przed 1 lipca. Do tego czasu miejsca mogą się jeszcze zmieniać.",
   "sd.perfZuSpaet": "Ta sesja nie liczy się w Performance boardzie: dotarła do nas ponad {n} dni po zakończeniu. Wszędzie indziej liczy się normalnie.",
   "team.vorlage.gpskunst": "Sztuka GPS: kto narysuje najfajniejszy obrazek na wodzie?",

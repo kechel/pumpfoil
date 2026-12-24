@@ -5,7 +5,7 @@ const ja: Partial<Record<FedKey, string>> = {
   "ruht.titel": "ネットワークは休止中です",
   "ruht.text": "他の運営者のプラットフォームは接続されていません。そのため、この設定はランキングにもPerformance boardにも影響しません。pumpfoil.orgでは、同意の有無にかかわらず全員が自動的に参加します。理由はウォッチ提供各社のライセンス条件です。",
   "ruht.dabei": "以前に同意済みです。同意のタブで引き続き変更または終了できます。",
-  "ruht.link": "詳しく：One board, every watch（英語）",
+  "ruht.link": "詳しく：Performance 2027（英語）",
   "ruht.linkFed": "詳しく: フェデレーション",
   "ruht.artikel": "このパートではネットワークの仕組みを説明しています。現在は自分たちのサーバー間だけで動いており、他の運営者のプラットフォームは接続されていません。",
   "consent.netzweit.titel": "世界ランキングに参加しますか？",

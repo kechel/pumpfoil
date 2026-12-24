@@ -3376,7 +3376,7 @@ const hu: Record<string, string> = {
   "perf.einladung.konto": "A Garmin Connect és a Polar csak a fiók összekapcsolása utáni új edzéseket küldi el nekünk, régebbieket soha. Ezért kapcsold össze a 2027-es első edzésed előtt.",
   "perf.einladung.datei": "Túl későn kapcsoltad össze? Exportáld a hiányzó edzéseket a Garminból vagy a Polarból fájlként, és importáld őket itt 2027. július 1. előtt.",
   "perf.einladung.mehr": "Minden részlet",
-  "land.deep11": "Egy rangsor, minden óra: a Performance board és a 2027-es szezon (angolul)",
+  "land.deep11": "Performance 2027: egy rangsor, minden óra (angolul)",
   "perf.frist.regel": "Egy edzés akkor számít, ha {n} napon belül beérkezik hozzánk. 2027-ben az is számít, ami július 1. előtt beérkezik. Addig a helyezések még változhatnak.",
   "sd.perfZuSpaet": "Ez az edzés nem számít a Performance boardon: több mint {n} nappal a befejezése után érkezett be hozzánk. Mindenhol máshol a szokásos módon számít.",
   "team.vorlage.gpskunst": "GPS-művészet: ki rajzolja a legmenőbb képet a vízre?",

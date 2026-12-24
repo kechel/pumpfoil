@@ -30,7 +30,7 @@ export interface N10 {
 const en: N10 = {
   nav: "Performance 2027",
   back: "← Part 9: Legal stuff",
-  h1: "Part 10: One board, every watch",
+  h1: "Part 10: Performance 2027",
   subtitle: "Everyone against everyone, every day, with any watch — and why the network behind it waits",
   intro:
     "On pumpfoil.org every rider races everyone else in the same sport, every single day — no matter which watch or app recorded the ride. This part shows the Performance board in detail. And it says honestly why the bigger plan behind it, the decentralized network from Parts 7 and 8, is waiting for now.",
@@ -115,7 +115,7 @@ const en: N10 = {
 const de: N10 = {
   nav: "Performance 2027",
   back: "← Teil 9: Legal stuff",
-  h1: "Teil 10: Ein Board, jede Uhr",
+  h1: "Teil 10: Performance 2027",
   subtitle: "Jeder gegen alle, jeden Tag, mit jeder Uhr — und warum das Netz dahinter wartet",
   intro:
     "Auf pumpfoil.org fährt jeder gegen alle anderen derselben Sportart, jeden Tag — egal, welche Uhr oder App die Fahrt aufgenommen hat. Dieser Teil zeigt das Performance-Board im Detail. Und er sagt ehrlich, warum der größere Plan dahinter, das dezentrale Netz aus Teil 7 und 8, vorerst wartet.",

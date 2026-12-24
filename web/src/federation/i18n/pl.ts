@@ -5,7 +5,7 @@ const pl: Partial<Record<FedKey, string>> = {
   "ruht.titel": "Sieć jest wstrzymana",
   "ruht.text": "Nie jest podłączona żadna platforma innego operatora. Dlatego te ustawienia nie mają wpływu na rankingi ani na Performance board: na pumpfoil.org wszyscy biorą udział automatycznie, ze zgodą lub bez niej. Powodem są warunki licencyjne dostawców zegarków.",
   "ruht.dabei": "Twoja zgoda została udzielona wcześniej. Nadal możesz ją zmienić lub wycofać na karcie zgody.",
-  "ruht.link": "Więcej: One board, every watch (po angielsku)",
+  "ruht.link": "Więcej: Performance 2027 (po angielsku)",
   "ruht.linkFed": "Więcej: Federacja",
   "ruht.artikel": "Ta część opisuje, jak działa sieć. Obecnie działa ona tylko między naszymi własnymi serwerami; żadna platforma innego operatora nie jest podłączona.",
   "consent.netzweit.titel": "Światowe rankingi?",

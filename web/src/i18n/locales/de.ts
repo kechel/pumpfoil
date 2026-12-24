@@ -3512,7 +3512,7 @@ const de: Record<string, string> = {
   "perf.einladung.konto": "Garmin Connect und Polar schicken uns nur neue Fahrten ab dem Moment der Verknüpfung, nie ältere. Verknüpfe dein Konto also vor deiner ersten Fahrt im neuen Jahr.",
   "perf.einladung.datei": "Zu spät verknüpft? Exportiere die fehlenden Fahrten bei Garmin oder Polar als Datei und importiere sie hier vor dem 1. Juli 2027.",
   "perf.einladung.mehr": "Alle Details",
-  "land.deep11": "Ein Board, jede Uhr: das Performance-Board und die Saison 2027",
+  "land.deep11": "Performance 2027: ein Board, jede Uhr",
   "perf.frist.regel": "Eine Fahrt zählt, wenn sie innerhalb von {n} Tagen bei uns ankommt. 2027 zählt außerdem alles, was vor dem 1. Juli ankommt. So lange können sich Plätze noch ändern.",
   "sd.perfZuSpaet": "Diese Fahrt zählt nicht im Performance-Board: Sie kam mehr als {n} Tage nach der Session bei uns an. Überall sonst zählt sie ganz normal.",
   "team.vorlage.gpskunst": "GPS-Kunst: Wer malt das coolste Bild aufs Wasser?",

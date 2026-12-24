@@ -5,7 +5,7 @@ const cs: Partial<Record<FedKey, string>> = {
   "ruht.titel": "Síť je pozastavená",
   "ruht.text": "Není připojena žádná platforma jiného provozovatele. Tato nastavení proto nemají vliv na žebříčky ani na Performance board: na pumpfoil.org jsou zapojeni automaticky všichni, se souhlasem i bez něj. Důvodem jsou licenční podmínky poskytovatelů hodinek.",
   "ruht.dabei": "Dříve byl udělen tvůj souhlas. Na kartě souhlasu ho můžeš dál změnit nebo ukončit.",
-  "ruht.link": "Více: One board, every watch (anglicky)",
+  "ruht.link": "Více: Performance 2027 (anglicky)",
   "ruht.linkFed": "Více: Federace",
   "ruht.artikel": "Tato část popisuje, jak síť funguje. Momentálně běží jen mezi našimi vlastními servery, žádná platforma jiného provozovatele není připojena.",
   "consent.netzweit.titel": "Celosvětové žebříčky?",
