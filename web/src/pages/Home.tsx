@@ -14,6 +14,7 @@ import { Card, Avatar } from "../components/ui";
 import { Flagge } from "../components/Flagge";
 import { SocialFeed } from "../components/SocialFeed";
 import { Reiterleiste, useReiter, type ReiterDef } from "../components/Reiter";
+import { PerformanceBereich } from "../components/PerformanceBereich";
 import BestenlisteBildDialog from "../components/BestenlisteBildDialog";
 import TeamListenKachel from "../components/TeamListenKachel";
 import TeamWappen, { teamInitialen } from "../components/TeamWappen";
@@ -773,6 +774,9 @@ function CommunitySection() {
     // Rekorde und Bestenliste in EINER Ansicht (Jan, 02.11.2026: „die kacheln passen gut ueber die leaderboards, sonst
     // werden die seiten zuuu klein"). Alte Links mit ?tab=rekorde landen ueber den Rueckfall ebenfalls hier.
     { id: "bestenliste", label: t("tab.rankings") },
+    // Performance-Board seit 24.12.2026 hier statt in Home (Jan: „das gehoert eher zu community als home … zwischen
+    // records & media").
+    { id: "performance", label: t("tab.performance") },
     { id: "medien", label: t("tab.media") },
     { id: "teams", label: t("land.teamsTitle"), badge: <EventAbzeichen {...evAbz} /> },
   ];
@@ -960,7 +964,9 @@ function CommunitySection() {
       <div className="mb-2 flex items-center gap-2">
         <CommunityIcon className="h-7 w-7 text-brand-400" />
         <h2 className="text-2xl font-bold">{t("home.community")}</h2>
-        <div className="ml-auto flex flex-wrap items-center gap-2">
+        <div className="ml-auto flex flex-wrap items-center justify-end gap-2">
+          {/* Reiter-eigene Auswahl (Performance: Saison), per Portal gefuellt */}
+          <div id="kopf-rechts" className="flex items-center empty:hidden" />
           <Link to="/foil-stats" title={t("foilStats.title")} aria-label={t("foilStats.title")}
             className="inline-flex items-center gap-1 rounded-lg bg-slate-800 px-3 py-1.5 text-xs text-brand-600 dark:text-brand-300 hover:bg-slate-700">
             <FoilIcon className="h-4 w-4" /> <span className="hidden sm:inline">{t("stats.short")}</span>
@@ -974,7 +980,7 @@ function CommunitySection() {
       <CommunityStats className="mb-3" />
       {/* Reiter (Plan docs/UX-IA.md, 02.11.2026). Die letzte Wahl merkt sich der Browser. Spots und Routen stehen jetzt
           unter der Hauptnavigation „Spots", die Uhr-Layouts unter Medien. */}
-      <Reiterleiste reiter={reiter} aktiv={tab} onWahl={setTab} />
+      <Reiterleiste reiter={reiter} aktiv={tab} onWahl={setTab} unter={tab === "performance"} />
       {/* Rangliste nach dem Entwurf eines Nutzers (05.11.2026, Jan: „das uebernehmen wir genau so vom layout her"): oben EINE Zeile
           fuer alles (Zeitraum, Sportart), darunter links die Mitglieder, rechts die Teams, jede Liste mit den Filtern, die
           nur fuer sie gelten, als Auswahlfelder; darunter die Rekord-Kacheln ueber die ganze Breite. Die Team-Listen
@@ -1013,6 +1019,7 @@ function CommunitySection() {
         <RecordGrid rec={data?.[period as keyof CommunityRecords]} showSpot sport={sport} />
         <Quellen quellen={(data?.[period as keyof CommunityRecords] as { quellen?: string[] } | undefined)?.quellen} />
       </>}
+      {tab === "performance" && <PerformanceBereich />}
       {tab === "medien" && <>
         <LatestMedia key={`m${freunde}`} />
         {/* Dieselbe Zeitwahl wie bei der Bestenliste (Jan, 03.11.2026), unter beiden Ueberschriften. */}

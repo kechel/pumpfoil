@@ -7,7 +7,7 @@ import { useAppUpdate } from "../lib/appUpdate";
 import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from "react";
 import { fmtDate } from "../lib/time";
 import { foilLabel } from "../lib/foilLabel";
-import { Link, useSearchParams } from "react-router-dom";
+import { Link, Navigate, useSearchParams } from "react-router-dom";
 import { api, Aktivitaet, CommunitySession, FoilStatsGroup, MeinSpot, OverallStats, Profile, SessionSummary, TeamKurz } from "../lib/api";
 import TeamWappen from "../components/TeamWappen";
 import { TeamHerkunft } from "../components/TeamHerkunft";
@@ -23,7 +23,6 @@ import Foiler from "./Foiler";
 import { TeamSuche } from "./Teams";
 import LinkedAccounts from "./LinkedAccounts";
 import { Reiterleiste, useReiter, useWischleiste, type ReiterDef } from "../components/Reiter";
-import { PerformanceBereich } from "../components/PerformanceBereich";
 import { TeamWahl, useTeamWahl } from "../components/TeamWahl";
 import { TeamPrimaer } from "../components/TeamPrimaer";
 import { InstallPwa } from "../components/InstallPwa";
@@ -447,10 +446,9 @@ export default function PersonalHome() {
   // zuerst hin —, deshalb ohne `merken`.
   const teamEvAbz = useTeamEventAbzeichen();
   const reiter: ReiterDef[] = [
-    // Reihenfolge (Jan 21.11.2026): Overview, Performance, Spots, Team, Records, (Stats), Watches, Profile
+    // Reihenfolge (Jan 21.11.2026): Overview, Spots, Team, Records, (Stats), Watches, Profile. Performance ist seit
+    // 24.12.2026 ein Reiter der Community (Home.tsx); alte Adressen ?tab=performance werden unten umgeleitet.
     { id: "uebersicht", label: t("tab.overview") },
-    // Tagesplatzierungen je Kategorie (Idee eines Fahrers, Jan 18.11.2026).
-    { id: "performance", label: t("tab.performance") },
     // „Spots" statt „Homespot" (Jan, 04.11.2026): darunter alle eigenen Spots, der Homespot vorgewaehlt.
     ...(homespotId != null || (meineSpots?.length ?? 0) > 0 ? [{ id: "spots", label: t("nav.spots") }] : []),
     // Abzeichen: LIVE bzw. Zahl der kommenden Events der eigenen Teams (Jan, 06.11.2026).
@@ -532,6 +530,9 @@ export default function PersonalHome() {
 
   </>;
 
+  // Das Performance-Board zog am 24.12.2026 in die Community um — alte Links und Lesezeichen samt Unterreiter (?perf=) dorthin.
+  if (altTab === "performance") return <Navigate to={`/community?${adresse}`} replace />;
+
   return (
     <div className="w-full">
       <WelcomeBanner />
@@ -543,17 +544,13 @@ export default function PersonalHome() {
         <h2 className="min-w-0 truncate text-2xl font-bold">
           {profile?.display_name ? t("phome.hello", { name: profile.display_name }) : t("nav.home")}
         </h2>
-        {/* Changelog-Knopf und rechts daneben Platz fuer Reiter-eigene Auswahl (Performance: Zeitraum, Jan 21.11.2026: „das
-            drop-down kann noch nach ganz oben mit in der titelzeile … rechts von dem changelog button") — per Portal
-            gefuellt; gemeinsamer Block, damit beide rechts bleiben, auch wenn er am Handy in die naechste Zeile rutscht */}
         <div className="ml-auto flex flex-wrap items-center justify-end gap-2">
           <ChangelogBadge />
-          <div id="home-kopf-rechts" className="flex items-center empty:hidden" />
         </div>
         <FreundePumpen />
       </div>
 
-      <Reiterleiste reiter={reiter} aktiv={tab} onWahl={setTab} unter={tab === "stats" || tab === "spots" || tab === "performance"} />
+      <Reiterleiste reiter={reiter} aktiv={tab} onWahl={setTab} unter={tab === "stats" || tab === "spots"} />
 
       {tab === "uebersicht" && <>
         {/* Laufendes oder bald beginnendes globales Event (Jan, 06.11.2026). */}
@@ -661,7 +658,6 @@ export default function PersonalHome() {
 
       {tab === "stats" && <StatsBereich rekorde={rekordeInhalt} />}
 
-      {tab === "performance" && <PerformanceBereich />}
 
       {/* Uhren und Konten in einer Ansicht mit eigenen Reitern, dieselbe wie /konten (02.11.2026). */}
       {tab === "uhr" && <LinkedAccounts eingebettet />}

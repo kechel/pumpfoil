@@ -65,7 +65,7 @@ const en: N10 = {
   },
   tour: {
     h: "A tour of the board",
-    p: "The board sits on your home page under **Performance**, in three tabs. Each one compares you with all riders of the same sport on the same day. The pictures here are rebuilt with made-up riders and display names.",
+    p: "The board sits on the Community page under **Performance** (in the apps on the home page for now), in three tabs. Each one compares you with all riders of the same sport on the same day. The pictures here are rebuilt with made-up riders and display names.",
     tage: {
       h: "Daily results",
       p: "Six numbers sum up your ranked days: how many there were, how many riders you beat on average, how often you won, how often you were on the podium or in the top 10 — and your season points. Above them you choose the season. A day only counts in a category once at least 5 riders took part.",
@@ -150,7 +150,7 @@ const de: N10 = {
   },
   tour: {
     h: "Ein Rundgang durch das Board",
-    p: "Das Board steht auf deiner Startseite unter **Performance**, in drei Reitern. Jeder vergleicht dich mit allen Fahrern derselben Sportart am selben Tag. Die Bilder hier sind mit erfundenen Fahrern und Anzeigenamen nachgebaut.",
+    p: "Das Board steht auf der Community-Seite unter **Performance** (in den Apps vorerst noch auf der Startseite), in drei Reitern. Jeder vergleicht dich mit allen Fahrern derselben Sportart am selben Tag. Die Bilder hier sind mit erfundenen Fahrern und Anzeigenamen nachgebaut.",
     tage: {
       h: "Tagesergebnisse",
       p: "Sechs Zahlen fassen deine gewerteten Tage zusammen: wie viele es waren, wie viele Fahrer du im Schnitt hinter dir lässt, wie oft du gewonnen hast, wie oft du auf dem Podium oder in den Top 10 warst — und deine Saisonpunkte. Darüber wählst du die Saison. Ein Tag zählt in einer Kategorie erst ab 5 Fahrern.",

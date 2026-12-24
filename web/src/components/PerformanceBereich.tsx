@@ -13,7 +13,7 @@ import { sportLabel, standardSportart } from "../lib/sportClass";
 import { BeatIcon, CalendarCheckIcon, DailyAverageIcon, PlaceLineIcon, PlacingGridIcon, FoilTimeIcon, LongestRunIcon, MedalIcon, PodiumIcon, SeasonCupIcon, Sprint100Icon, SprintMinuteIcon, TrophyIcon } from "./Icons";
 
 /**
- * Home › Performance (Idee eines Fahrers, DM 16.11.2026; Jan 18.11.: „so wie empfohlen umsetzen").
+ * Community › Performance (bis 24.12.2026 Home › Performance; Idee eines Fahrers, DM 16.11.2026; Jan 18.11.: „so wie empfohlen umsetzen").
  * Je Kalendertag (UTC) die EIGENE Platzierung in vier Kategorien gegen alle Fahrer weltweit derselben Sportart
  * (Server: /api/community/performance, nur die eigenen Zeilen). Platz immer mit Feldgroesse, Vergleich ueber das
  * Perzentil (Anteil geschlagener Fahrer), weil die Felder zwischen 15 und 80 Fahrern schwanken.
@@ -115,9 +115,9 @@ function PerformanceInhalt() {
     return () => { aus = true; window.clearInterval(iv); };
   }, [sport, rangJahr]);
 
-  // Ziel in der Titelzeile der Startseite (PersonalHome #home-kopf-rechts); fehlt es, steht die Auswahl ueber dem Inhalt
+  // Ziel in der Titelzeile der Community (Home.tsx #kopf-rechts); fehlt es, steht die Auswahl ueber dem Inhalt
   const [kopf, setKopf] = useState<HTMLElement | null>(null);
-  useEffect(() => { setKopf(document.getElementById("home-kopf-rechts")); }, []);
+  useEffect(() => { setKopf(document.getElementById("kopf-rechts")); }, []);
   const saisonJahr = zeitraum.startsWith("s") ? Number(zeitraum.slice(1)) : null;
   const bis = saisonJahr ? `${saisonJahr}-12-31` : "9999-12-31";
   const grenze = useMemo(() => {
@@ -154,7 +154,7 @@ function PerformanceInhalt() {
       {/* Sportart + Zeitraum rechts in der Reiterleiste (Jan 20.11.2026: „sportarten & zeitraum mit in die tab-zeile") */}
       {/* Keine Unterreiter mehr (Vorschlag eines Fahrers, 20.11.2026: „…dann koennte man den Tab Verlauf eigentlich auch raus
           nehmen. Dann braucht es keine Tabs. Einfach nur PERFORMANCE") — alles auf einer Seite, Auswahl oben rechts. */}
-      {/* Zeitraum oben in der Titelzeile der Startseite (rechts vom Changelog), sonst hier */}
+      {/* Zeitraum oben in der Titelzeile der Seite, sonst hier */}
       {kopf ? createPortal(zeitraumWahl, kopf) : <div className="mb-3 flex justify-end">{zeitraumWahl}</div>}
       <Reiterleiste stufe={2} aktiv={unter} onWahl={unterZeigen}
         reiter={[{ id: "tage", label: t("perf.tab.tage") }, { id: "saison", label: t("perf.rangliste.titel") },

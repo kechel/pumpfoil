@@ -1797,9 +1797,36 @@ abhaengig, misst eher Handgelenkwaerme). Uhren-Apps nur Fehler beheben — beide
 Nebenbei gefragt (kein Fehler): Uhr zeigt 2–3 Laeufe, Server 5+ — Uhr zaehlt live per Tempo-Regel (MIN_RUN 5 s,
 Ø 2 m/s, neuer Lauf erst nach Stopp < 1,5 m/s), Server mit Modell; beantwortet.
 
+### 24.12.2026 — Performance-Board in der Community: Umzug + drei Plaene
+- ✅ 24.12. Web: Reiter „Performance“ samt Unterreitern von Home nach Community (zwischen Rekorde und Medien); alte Adresse
+  `/?tab=performance[&perf=…]` wird umgeleitet, Saison-Auswahl steht in der Titelzeile (`#kopf-rechts`).
+- 🔲 Apps nachziehen (naechste Fassung): Android `HomeScreen.kt` -> `CommunityScreen.kt`, iOS `HomeView.swift` -> `CommunityView.swift`;
+  danach in nerd10.i18n.ts den Zusatz „in den Apps vorerst auf der Startseite“ streichen.
+- 📝 **PLAN Zeile auf Home (nicht bauen, Jan: „erstmal planen“):** eine Zeile ueber „Letzte Sessions“, Klick -> Community › Performance.
+  Letzter gewerteter Tag mit dem besten eigenen Platz + Saisonstand, z. B. „22. Dez.: Platz 3 von 41 bei Fliegende 100 m · Saison
+  2027: Platz 12 von 180, 214 Punkte →“. Heute = „vorlaeufig“. Ohne gewertete Tage keine Zeile. Dazu optional an der Session-Karte
+  des Tages ein kleines Abzeichen „Platz 3 / 41“. Eigener schlanker Endpunkt (nur eigene Werte, 10-min-Cache von
+  `_perf_tageswerte`/`_saison_tabelle` mitnutzen), nicht das ganze `/performance` auf der Startseite laden.
+- 📝 **PLAN sichtbarer machen:** (1) Abzeichen am Reiter („Saison 2027“, ab 1.1.), (2) Streifen „Sieger von gestern“ (vier Kategorien)
+  oben im Reiter Rekorde mit Verweis aufs Board, (3) Community oeffnet mit Performance statt Rekorden — erst nach (1)/(2) entscheiden.
+- 📝 **PLAN Austreten und Sperren (zwei getrennte Dinge; ueberholt „KEIN Austragen“ vom 22.12.):** Anlass: Fahrer, die regelmaessig
+  andere Sportarten als Pumpfoil aufnehmen.
+  - *Austreten* (Fahrer selbst, Schalter unter Performance › Punkte): zaehlt weder in der Rangliste noch im Tagesfeld der anderen;
+    jederzeit zurueck, dann zaehlt wieder alles. Eigene Sessions, Rekorde und Bestenlisten unberuehrt.
+  - *Sperren* (nur Admin, am Nutzer, mit Grund): dieselbe Wirkung, der Fahrer sieht Grund + Weg zurueck (Sessions richtig
+    zuordnen), kann sich aber nicht selbst wieder eintragen. Eintrag in admin_audit.
+  - Technik: zwei Felder am Konto (`perf_aus_at`, `perf_gesperrt_at` + Grund), EIN Filter in `_perf_tageswerte` und
+    `_saison_tabelle` (community.py), Caches leeren; Datenexport und Loeschung mitnehmen; aeltere Apps zeigen einfach leere Tage.
+  - Vorschlag gegen Handarbeit: keine Warteschlange, sondern automatisch — ab N gemeldeten Sessions zaehlen neue Sessions dieses
+    Fahrers erst, wenn er selbst „Pumpfoil“ bestaetigt hat (`sport_source = owner`). Sperre bleibt fuer hartnaeckige Faelle.
+  - Offen (Jan): gilt Austritt/Sperre fuer die ganze laufende Saison (Vorschlag: ja, Plaetze der anderen ruecken nach) oder ab dem
+    Tag? Wert fuer N?
+  - Gemessen 24.12. (Sessions seit 1.8., „sieht nicht nach Pumpfoil aus“): 42 Fahrer mit mindestens einer Meldung, 12 mit >= 2,
+    5 mit >= 3, 2 mit >= 5 -> N = 3 traefe heute fuenf Fahrer.
+
 ### 22.12.2026 — Performance-Board fuer alle, Saison 2027
 - ✅ 22.12. `FED_PERFORMANCE_TOR=0`: Board ohne Zustimmung fuer alle (Web, iOS ab 1.1.72, Android ab 1.1.55). Einladung unter
-  Home › Performance › Punkte, Datenschutzabsatz, Info-Kasten + ausgegrauter Reiter Einstellungen › Federation, Nerd Teil 10 online.
+  Performance › Punkte (seit 24.12. in der Community), Datenschutzabsatz, Info-Kasten + ausgegrauter Reiter Einstellungen › Federation, Nerd Teil 10 online.
 - ✅ 22.12. Einreichfrist gebaut (`server/app/perf_frist.py`, Test test_perf_frist.py): zaehlt, wenn Eingang < 01.07.2027 oder
   <= Session-Ende + 14 Tage; `sessions.eingang_at` beim Zusammenfuehren/Teilen/Verknuepfen/Umzug, Admin-Ausnahme mit Notiz an
   der Session (`PUT /api/admin/sessions/{id}/perf-ausnahme`), Hinweis fuer den Besitzer (`perf_frist` in SessionOut).
