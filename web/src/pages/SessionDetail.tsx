@@ -1,4 +1,5 @@
 import { SessionTempo } from "../components/SessionTempo";
+import { PerfSessionPunkte } from "../components/PerfSessionPunkte";
 import { SessionBewertungKachel } from "../components/SessionBewertung";
 import { glatteSpur } from "../lib/spurGlatt";
 import { ZurueckPfeil } from "../components/ZurueckPfeil";
@@ -950,6 +951,24 @@ export default function SessionDetail() {
   useEffect(() => {
     if (eventKat && selectedRun == null && sprintLauf) setSelectedRun(sprintLauf.i);
   }, [eventKat]);  // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Performance-Punkte: Lauf, in dem das gewertete Stueck einer Kategorie liegt (null = nichts zu zeigen, z. B. Tagessumme).
+  const [perfWahl, setPerfWahl] = useState<string | null>(null);
+  const perfLauf = (k: string): number | null => {
+    if (k.startsWith("sprint_")) {
+      const f = session?.analysis?.sprints?.fenster?.[k];
+      const i = f ? laufZurZeit((f[0] + f[1]) / 2) : -1;
+      return i >= 0 ? i : null;
+    }
+    if (k !== "run_distance") return null;
+    let best = -1;
+    ((session?.analysis?.segments ?? []) as any[]).forEach((g, i, alle) => {
+      if (g.distance_m != null && (best < 0 || g.distance_m > alle[best].distance_m)) best = i;
+    });
+    return best >= 0 ? best : null;
+  };
+  // Waehlt man danach von Hand einen anderen Lauf, gilt die Kategorie nicht mehr als gezeigt.
+  const perfKat = perfWahl && selectedRun != null && selectedRun === perfLauf(perfWahl) ? perfWahl : null;
 
   // Beim Aufruf über einen Rekord-Link (?run=N) den Lauf vorauswählen (einmal je Session).
   const appliedRunRef = useRef<string | null>(null);
@@ -3526,6 +3545,22 @@ export default function SessionDetail() {
 
       {owned && !isPublic && (session.sport === "dance" || session.sport_class === "other") && session.started_at && (
         <TanzAbschnitte sessionId={session.id} startedAt={session.started_at} />
+      )}
+
+      {/* Punkte im Performance-Board (Jan 24.12.2026): Klick hebt das gewertete Stueck auf der Karte hervor — die Sprints ueber
+          dieselbe Hervorhebung wie die Event-Kennzeichen, der laengste Lauf ueber die Lauf-Auswahl. */}
+      {owned && !isPublic && quelle.art === "lokal" && (
+        <PerfSessionPunkte sessionId={session.id}
+          aktiv={perfKat}
+          zeigbar={(k) => perfLauf(k) != null}
+          onZeigen={(k) => {
+            const lauf = k ? perfLauf(k) : null;
+            setPerfWahl(k);
+            setEventKat(k?.startsWith("sprint_") ? k : "");
+            setSelectedAttempt(null);
+            setSelectedRun(lauf);
+            if (lauf != null) mapRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+          }} />
       )}
 
       <RunsTable segments={a?.segments ?? []} selected={selectedRun} onSelect={setSelectedRun} win={win} powerFor={powerFor} sessionId={session.id} compareRefs={compareRefs} vergleichRef={(i) => quelle.vergleichRef(session, i)} startedAt={session.started_at} tz={session.tz} zeitVerborgen={!!session.zeit_verborgen}

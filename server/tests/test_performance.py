@@ -246,3 +246,31 @@ def test_kurzzeile_fuer_die_startseite(client, monkeypatch):
         s = client.get("/api/community/performance/kurz", headers=kopf).json()["saison"]
         assert s["gestartet"] and s["punkte"] > 0 and {x: s[x] for x in ("punkte", "tage", "rang", "fahrer")} == {x: voll[x] for x in ("punkte", "tage", "rang", "fahrer")}
     assert client.get("/api/community/performance/kurz?sport=foil_scoot", headers=kopf).json()["sport"] == "pumpfoil+foil_scoot"
+
+
+def test_punkte_je_session(client):
+    """Punkte an den Session-Kacheln (24.12.2026): je Tag gehoert eine Kategorie der Session mit dem besten Wert, der Mitmach-Punkt
+    der laengsten; die Summe ist die Punktzahl der Rangliste. Andere Fahrer bekommen nichts zu sehen."""
+    from app.api import community
+    k = secrets.token_hex(3)
+    ich, kopf = _konto(client, f"perf-pkt-{k}@t.de")
+    andere = [_nutzer(f"perf-pkt-{i}-{k}@t.de") for i in range(5)]
+    tag = datetime(2026, 10, 6, 9, tzinfo=timezone.utc)
+    schnell = _session(ich, tag, 6.2, 200.0, foil_s=300)                          # Sprint: 2. von 6
+    lang = _session(ich, tag + timedelta(hours=3), 5.0, 800.0, foil_s=900)        # Lauf: 1.; Tagessumme 1200 s: 1.
+    allein = _session(ich, tag + timedelta(days=1), 5.0, 300.0, foil_s=100)       # Feld zu klein: nur der Mitmach-Punkt
+    for i, uid in enumerate(andere):
+        _session(uid, tag, [4.0, 4.5, 5.5, 6.0, 6.5][i], 100.0 + i, foil_s=200 + i)
+    community._PERF_CACHE.clear(); community._SAISON_CACHE.clear()
+    p = client.get("/api/community/performance/sessions", headers=kopf).json()["punkte"]
+    assert p == {str(schnell): 20, str(lang): 25 + 25 + 1, str(allein): 1}
+    d = client.get(f"/api/community/performance/session/{schnell}", headers=kopf).json()
+    assert d["punkte"] == 20 and d["mitmachen"] == 0 and d["zaehlt"] is False and d["vorlaeufig"] is False
+    assert [(x["kategorie"], x["platz"], x["punkte"]) for x in d["kategorien"]] == [("sprint_100m", 2, 20)] and d["kategorien"][0]["feld"] == 6
+    d = client.get(f"/api/community/performance/session/{lang}", headers=kopf).json()
+    assert {x["kategorie"]: (x["platz"], x["wert"]) for x in d["kategorien"]} == {"run_distance": (1, 800.0), "foil_time_day": (1, 1200.0)}
+    z = client.get("/api/community/performance?jahr=2026", headers=kopf).json()["saison"]["rangliste"]
+    meine = [x for x in z["top"] + ([z["ich"]] if z["ich"] else []) if x["user_id"] == ich]
+    assert meine and meine[0]["punkte"] == sum(p.values())
+    _, fremd = _konto(client, f"perf-pkt-fremd-{k}@t.de")
+    assert client.get(f"/api/community/performance/session/{lang}", headers=fremd).json()["kategorien"] == []

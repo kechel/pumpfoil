@@ -1805,6 +1805,11 @@ Nebenbei gefragt (kein Fehler): Uhr zeigt 2–3 Laeufe, Server 5+ — Uhr zaehlt
 - ✅ 24.12. Web: Zeile auf Home zwischen „Letzte Sessions“ und den neuen Kommentaren (`PerformanceZeile.tsx`, `GET
   /api/community/performance/kurz`): bester eigener Platz am letzten gewerteten Tag + Saisonstand, Klick -> Community › Performance;
   ohne gewertete Tage nichts. 🔲 Apps nachziehen.
+- ✅ 24.12. Web: Punkte je EIGENER Session — Marke „+46“ an den Session-Kacheln (`lib/perfPunkte.ts`, `GET /performance/sessions`) und
+  aufklappbarer Abschnitt „Performance“ in den Details (`PerfSessionPunkte.tsx`, `GET /performance/session/{id}`): Platz und Punkte je
+  Kategorie, Klick hebt Sprint bzw. laengsten Lauf auf der Karte hervor. Punkte gibt es je Tag: eine Kategorie gehoert der Session mit
+  dem besten Wert, die Tageszeit der mit dem groessten Anteil, der Mitmach-Punkt der laengsten — Summe = Punktzahl der Rangliste
+  (geprueft an 60 Fahrern). Vor dem 1.1.2027 sind es die Punkte des Probelaufs. 🔲 Apps nachziehen.
 - 📝 **PLAN sichtbarer machen:** (1) Abzeichen am Reiter („Saison 2027“, ab 1.1.), (2) Streifen „Sieger von gestern“ (vier Kategorien)
   oben im Reiter Rekorde mit Verweis aufs Board, (3) Community oeffnet mit Performance statt Rekorden — erst nach (1)/(2) entscheiden.
 - 📝 **PLAN Austreten und Sperren (zwei getrennte Dinge; ueberholt „KEIN Austragen“ vom 22.12.):** Anlass: Fahrer, die regelmaessig

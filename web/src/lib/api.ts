@@ -855,6 +855,9 @@ export interface CommunityPhoto {
   my_inappropriate?: boolean;
 }
 
+export interface PerfSession { tag: string | null; punkte: number; mitmachen: number; vorlaeufig?: boolean; zaehlt?: boolean;
+  kategorien: { kategorie: string; wert: number; platz: number; feld: number; punkte: number }[] }
+
 export interface SaisonZeile { user_id: number | null; fid?: number | null; heimat?: string | null; name: string; avatar_url?: string | null; land?: string | null; punkte: number;
   platzpunkte: number; tage: number; rank: number | null;   // null nur in der Ø-Liste: noch zu wenige Tage
   kats?: Record<string, number>; schnitt?: number }   // Platzpunkte je Kategorie (04.12.2026, aeltere Server ohne)
@@ -2107,6 +2110,11 @@ export const api = {
     if (opts.board) q.set("board", "true");
     return req<{ n: number; pumping_here?: boolean; friends_here?: { user_id: number; name: string | null }[] }>(`/api/community/sessions-today?${q}`);
   },
+  // Punkte je eigener Session (24.12.2026): alle fuer die Kacheln, eine mit Aufschluesselung fuer die Details
+  performanceSessions: (sport = "pumpfoil") => req<{ sport: string; punkte: Record<string, number> }>(
+    `/api/community/performance/sessions?sport=${encodeURIComponent(sport)}`),
+  performanceSession: (id: number, sport = "pumpfoil") => req<PerfSession>(
+    `/api/community/performance/session/${id}?sport=${encodeURIComponent(sport)}`),
   // Zeile auf Home (24.12.2026): bester eigener Platz am letzten gewerteten Tag + Saisonstand; tag null = nichts zeigen
   performanceKurz: (sport = "pumpfoil") => req<{ sport: string; tag: string | null; kategorie?: string; platz?: number; feld?: number;
     wert?: number; vorlaeufig?: boolean;

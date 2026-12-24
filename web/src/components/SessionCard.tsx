@@ -1,4 +1,6 @@
 import { ReactNode, useRef, useState } from "react";
+import { usePerfPunkte } from "../lib/perfPunkte";
+import { PerfPunkteMarke } from "./PerfSessionPunkte";
 import { geraeteText } from "../lib/deviceLabel";
 import { Link } from "react-router-dom";
 import { api } from "../lib/api";
@@ -83,6 +85,7 @@ export function SessionCard({
   const [vid, setVid] = useState<string | null>(null);   // offenes Video-Popup
   const compareRefs = useCompare();
   const kompakt = useKompakteListe();
+  const punkte = usePerfPunkte(sessionId, !!ziel);   // nur eigene Sessions haben hier einen Wert
   const inCompare = compareRefs.some((r) => refKey(r) === refKey({ sessionId, runIdx: null }));
   // Federation (Review A13 01.12.2026): Likes an Partner-Sessions nur mit Einwilligung
   const fedDarf = useFedInteraktion() !== false;
@@ -190,6 +193,7 @@ export function SessionCard({
     const aktionen = (
       <span className="flex shrink-0 items-center gap-2">
         {statusBadge}
+        <PerfPunkteMarke punkte={punkte} />
         {(
         <button
           onClick={toggleLike}
@@ -380,6 +384,7 @@ export function SessionCard({
                 Beschriftung dazu — ein Balkensymbol allein hat niemandem gesagt, was es tut. */}
             <div className="flex flex-wrap items-center gap-x-4">
               {stats}
+              <PerfPunkteMarke punkte={punkte} className="mt-2" />
               {!ziel && <button
                 onClick={onCompare}
                 title={inCompare ? t("compare.remove") : t("compare.add")}

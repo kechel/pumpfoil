@@ -4279,18 +4279,23 @@ def performance(
     return out
 
 
+def _perf_offen(user: models.User) -> bool:
+    """Federation-Tor (FED_PERFORMANCE_TOR): ohne Ja gibt es das Board nicht — also auch keine Home-Zeile und keine Punkte."""
+    try:
+        from ..federation import jugend, konfig
+        return not (konfig.aktiv() and konfig.performance_tor_an()) or jugend.hat_ja(user)
+    except ImportError:
+        return True
+
+
 @router.get("/performance/kurz")
 def performance_kurz(sport: str = "pumpfoil", user: models.User = Depends(current_user), db: Session = Depends(get_db)) -> dict:
     """Eine Zeile fuer die Startseite (Jan 24.12.2026): letzter gewerteter Tag mit der besten eigenen Platzierung + Saisonstand.
     Liest nur die gemeinsamen Tageswerte (10 min gecacht), keine eigene Abfrage je Fahrer. `tag` = None: nichts zu zeigen."""
     sport = "pumpfoil+foil_scoot" if "foil_scoot" in sport else "pumpfoil"
     leer = {"sport": sport, "tag": None}
-    try:   # Federation-Tor (FED_PERFORMANCE_TOR): ohne Ja gibt es das Board nicht, also auch keine Zeile
-        from ..federation import jugend, konfig
-        if konfig.aktiv() and konfig.performance_tor_an() and not jugend.hat_ja(user):
-            return leer
-    except ImportError:
-        pass
+    if not _perf_offen(user):
+        return leer
     spalten = _perf_kategorien()
     beste = None
     for kat in SAISON_KATS:
@@ -4315,3 +4320,72 @@ def performance_kurz(sport: str = "pumpfoil", user: models.User = Depends(curren
         if mein["punkte"] > 0:
             saison["rang"] = 1 + sum(1 for e in tab.values() if e["punkte"] > mein["punkte"])
     return {"sport": sport, **beste[1], "vorlaeufig": beste[1]["tag"] >= jetzt.date().isoformat(), "saison": saison}
+
+
+def _punkte_je_session(db: Session, sport: str, user: models.User) -> dict[int, dict]:
+    """Welche eigene Session hat wie viele Punkte gebracht (Jan 24.12.2026: Punkte an den Session-Kacheln)? Punkte gibt es je TAG:
+    eine Kategorie gehoert der Session mit dem besten Wert des Tages, die Tagessumme (foil_time_day) der Session mit dem groessten
+    Anteil — wie der Verweis im Board —, der Mitmach-Punkt der laengsten Session des Tages. Die Summe ueber alle Sessions ist
+    damit die Punktzahl der Saison-Rangliste. {session_id: {tag, punkte, mitmachen, kategorien: [...]}}"""
+    spalten = _perf_kategorien()
+    tag = func.date(func.timezone("UTC", S.started_at))
+    zeilen = (_community(db.query(tag, S.id, AR.num_runs, AR.foiling_time_s, *[spalten[k] for k in SAISON_KATS]), user.id, False, sport)
+              .filter(S.user_id == user.id, S.started_at >= PERF_AB, perf_frist.bedingung()).all())
+    aus: dict[int, dict] = {}
+
+    def fach(sid: int, d: str) -> dict:
+        return aus.setdefault(sid, {"tag": d, "punkte": 0, "mitmachen": 0, "kategorien": []})
+    for i, kat in enumerate(SAISON_KATS):
+        alle = _perf_tageswerte(db, sport, kat, spalten[kat])
+        beste: dict = {}
+        summe: dict = {}
+        for z in zeilen:
+            v = float(z[4 + i] or 0)
+            if v <= 0:
+                continue
+            d = z[0].isoformat()
+            summe[d] = summe.get(d, 0.0) + v
+            if d not in beste or v > beste[d][1]:
+                beste[d] = (z[1], v)
+        for d, (sid, v) in beste.items():
+            werte = dict(alle.get(d, {}))
+            mein = werte[user.id] = max(summe[d] if kat in _PERF_SUMME else v, werte.get(user.id, 0.0))
+            if len(werte) < PERF_MIN_FELD:
+                continue
+            platz = 1 + sum(1 for x in werte.values() if x > mein)
+            punkte = SAISON_PUNKTE[platz - 1] if platz <= len(SAISON_PUNKTE) else 0
+            f = fach(sid, d)
+            f["punkte"] += punkte
+            f["kategorien"].append({"kategorie": kat, "wert": round(mein, 3), "platz": platz, "feld": len(werte), "punkte": punkte})
+    dabei: dict = {}
+    for z in zeilen:
+        if (z[2] or 0) > 0:
+            d, zeit = z[0].isoformat(), float(z[3] or 0)
+            if d not in dabei or zeit > dabei[d][1]:
+                dabei[d] = (z[1], zeit)
+    for d, (sid, _z) in dabei.items():
+        f = fach(sid, d)
+        f["punkte"] += 1
+        f["mitmachen"] = 1
+    return aus
+
+
+@router.get("/performance/sessions")
+def performance_sessions(sport: str = "pumpfoil", user: models.User = Depends(current_user), db: Session = Depends(get_db)) -> dict:
+    """Punkte je eigener Session fuer die Kacheln: {"punkte": {session_id: punkte}} (nur Sessions mit mindestens einem Punkt)."""
+    sport = "pumpfoil+foil_scoot" if "foil_scoot" in sport else "pumpfoil"
+    je = _punkte_je_session(db, sport, user) if _perf_offen(user) else {}
+    return {"sport": sport, "punkte": {str(sid): f["punkte"] for sid, f in je.items() if f["punkte"] > 0}}
+
+
+@router.get("/performance/session/{session_id}")
+def performance_session(session_id: int, sport: str = "pumpfoil", user: models.User = Depends(current_user),
+                        db: Session = Depends(get_db)) -> dict:
+    """Punkte einer eigenen Session je Kategorie (Abschnitt in den Session-Details). Fremde oder nicht gewertete: leer."""
+    sport = "pumpfoil+foil_scoot" if "foil_scoot" in sport else "pumpfoil"
+    f = _punkte_je_session(db, sport, user).get(session_id) if _perf_offen(user) else None
+    if f is None:
+        return {"sport": sport, "tag": None, "punkte": 0, "mitmachen": 0, "kategorien": []}
+    return {"sport": sport, **f, "vorlaeufig": f["tag"] >= datetime.now(timezone.utc).date().isoformat(),
+            # vor der ersten Saison nur Probelauf (zaehlt nicht), wie im Board
+            "zaehlt": int(f["tag"][:4]) >= SAISON_JAHR}
