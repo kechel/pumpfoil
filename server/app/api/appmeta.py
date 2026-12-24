@@ -277,7 +277,9 @@ _APP_META: dict[str, dict[str, str]] = {
         # Ein Nutzer mit 1.1.14 bekam dadurch einen Update-Hinweis, den Play nicht einloesen konnte
         # ("update button just opens google play and does not offer nor start update"). Deshalb: erst
         # eintragen, wenn Freigabe DA und Roll-out bei 100 % — "eingereicht" genuegt nie.
-        "latest": "1.1.55",   # LIVE 2026-12-22: Play-Mail „Your update to Pumpfoil, created on Dec 19, 2026 at 6:50 AM GMT,
+        "latest": "1.1.56",   # LIVE 2026-12-24: Play-Mail „Your update to Pumpfoil, created on Dec 22, 2026 at 3:39 PM GMT,
+        # is live in the store" (Jans Meldung), Code 71. Performance-Board 2027: Einladung, Frist-Hinweis, Kasten „Netz ruht".
+        # ALT: "latest": "1.1.55",   # LIVE 2026-12-22: Play-Mail „Your update to Pumpfoil, created on Dec 19, 2026 at 6:50 AM GMT,
         # is live in the store" (Jans Meldung), Code 70. Paddle-up-Versuche in SUP-Rekorden, Bestenlisten Jahr/Vorjahr, Performance Saisons, Verlauf je Sportart, Liker am Herz, Aufnahmen-Hinweis.
         # ALT: "latest": "1.1.54",   # LIVE 2026-12-18: Play-Mail „Your update to Pumpfoil, created on Dec 16, 2026 at 8:13 AM GMT,
         # is live in the store" (Jans Meldung), Code 69. SUP Max. Tempo ganze Fahrt, Paddle-up-Marken abschaltbar, Tempo-Verteilung ganze Fahrt, Downwind schnellster km / 10 km.
@@ -508,7 +510,8 @@ _APP_META: dict[str, dict[str, str]] = {
         # 05.08. 15:06 GMT). Eingereicht war 1.2.20/1030 zusammen mit Phone 1.1.20/34.
         # Der gebaute Nachzug 1.2.21/1031 (Token-Heilung bei Config-401) ist NOCH NICHT
         # eingereicht — hier also nicht eintragen. Vorher: 1.2.18/1028, live seit 04.08.
-        "latest": "1.2.55",   # LIVE 2026-12-22, dieselbe Play-Mail wie android (1.1.55), Code 1066. Uhr: Accel gebuendelt + flush, Ambient-Messweg, Rueckfall wecken (OPPO Watch X2).
+        "latest": "1.2.56",   # LIVE 2026-12-24, dieselbe Play-Mail wie android (1.1.56), Code 1067. Uhr ohne Aenderung gegenueber 1.2.55.
+        # ALT: "latest": "1.2.55",   # LIVE 2026-12-22, dieselbe Play-Mail wie android (1.1.55), Code 1066. Uhr: Accel gebuendelt + flush, Ambient-Messweg, Rueckfall wecken (OPPO Watch X2).
         # ALT: "latest": "1.2.54",   # LIVE 2026-12-18, dieselbe Play-Mail wie android (1.1.54), Code 1065. Uhr: Accel-Waechter + Display anlassen (OPPO X2 / OnePlus Watch 3).
         # ALT: "latest": "1.2.53",   # LIVE 2026-12-12, dieselbe Play-Mail wie android (1.1.53), Code 1064. Uhr: runde Uhren (Aktionsseite, Seitenpunkte, Menue).
         # ALT: "latest": "1.2.49",   # LIVE 2026-11-26, dieselbe Play-Mail wie android (1.1.49). Uhr: GPS-Luecke am Lauf-Ende.
@@ -1052,21 +1055,7 @@ IN_REVIEW: list[dict] = [
          "The screen should stay on while recording even when you lower your arm or cover the watch, so the watch does not stop the app.",
          "The touch lock screen now says to hold the screen for 2 seconds to unlock, because some watches use a long button press for their own voice assistant.",
      ]},
-    # 22.12.2026: Performance-Board 2027 aus dem Web (f0fa566c2) — Einladung, Frist-Hinweis, Kasten „Netz ruht".
-    {"name": "Android phone", "version": "1.1.56",
-     # Code 71, am 22.12.2026 bei Google Play eingereicht (Jans Meldung, Vorabpruefungen laufen).
-     "eingereicht": "2026-12-22",
-     "items": [
-         "Performance › Points invites you to the 2027 season and explains which late rides still count.",
-         "A ride that arrived too late for the Performance board says so on the session.",
-         "Settings › Federation shows a notice that the network is paused while the Performance board runs without it.",
-     ]},
-    {"name": "Wear OS", "version": "1.2.56",
-     # Code 1067, ohne Aenderung, zusammen mit Android 1.1.56 am 22.12.2026 eingereicht.
-     "eingereicht": "2026-12-22",
-     "items": [
-         "No changes on the watch; released together with the phone app.",
-     ]},
+    # Android 1.1.56 / Wear 1.2.56 (71 / 1067) am 22.12. eingereicht, am 24.12. LIVE (Play-Mail; s. _APP_META["android"]/["wear"]); Punkte im Changelog mit android 1.1.56.
     # iPhone + Apple Watch 1.1.73 (Build 85) am 22.12. 16:46 eingereicht, am 22.12. FREIGEGEBEN (Apple-Mail; s. _APP_META["ios"]); Punkte + Ereignis im Changelog.
     # iPhone + Apple Watch 1.1.72 (Build 84) am 19.12. 08:08 eingereicht, am 19.12. FREIGEGEBEN (Apple-Mail; s. _APP_META["ios"]); Ereignis im Changelog.
     # 18.12.2026: Bestenlisten-Zeitraeume Kalenderjahr/Vorjahr (9b8dda6a4), Performance-Board nur Saisons (653d1f300, bd84ba066).
