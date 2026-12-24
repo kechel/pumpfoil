@@ -32,3 +32,13 @@ spaetestens einem Tag ueberall neu, nicht erst nach den 90 Tagen des `/media`-Mo
 Die kleinen Fassungen sind aus den grossen herunterskaliert (Lanczos, `optimize=True`), also
 rund 110 KB statt 375 KB bei gleichem Seitenverhaeltnis. Wer eine andere Breite braucht: aus der
 1080er Fassung neu rechnen, nicht aus der 400er — zweimal skalieren kostet sichtbar Schaerfe.
+
+### Kampagne „Performance board 2027“ (24.12.2026)
+
+38 Overlays, im Admin-Bereich (Promo-Links) ein eigener Abschnitt — alles mit dem Anfang `performance-2027-` landet dort:
+
+- `performance-2027-<nr>-<motiv>.png` — eng zugeschnitten, zum Verlinken in Foren und Chats
+- `performance-2027-<nr>-<motiv>-1080x1920.png` — volle Shorts-Flaeche, transparent
+
+Nummern = Reihenfolge im Short; `13a` bis `13e` = Countdown fuer den 27. bis 31. Dezember. Es sind Kopien, die Quelle (mit
+Bauskript) liegt im privaten Repo; wird dort neu gebaut, hierher neu kopieren.

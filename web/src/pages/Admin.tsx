@@ -1257,6 +1257,10 @@ const PROMO_FEST: { name: string; pfad: string }[] = [
   { name: "App-Icon 180 (Apple)", pfad: "/apple-touch-icon.png" },
   { name: "Logo Anmeldeseiten 512", pfad: "/oauth-logo-512.png" },
 ];
+const PROMO_KAMPAGNEN: { anfang: string; titel: string; hinweis: string }[] = [
+  { anfang: "performance-2027-", titel: "Performance board 2027",
+    hinweis: "Numbers = order in the Short. 13a to 13e: countdown for December 27 to 31." },
+];
 function PromoTab() {
   const t = useT();
   const [liste, setListe] = useState<Awaited<ReturnType<typeof api.adminPromo>> | null>(null);
@@ -1283,15 +1287,34 @@ function PromoTab() {
       </li>
     );
   };
+  type Datei = NonNullable<typeof liste>[number];
+  const datei = (f: Datei) => zeile(f.name, "/promo/" + f.name,
+    [f.breite && f.hoehe ? `${f.breite}×${f.hoehe}` : "", `${Math.round(f.bytes / 1024)} KB`, f.geaendert.slice(0, 10)].filter(Boolean).join(" · "),
+    f.typ.startsWith("image/"));
+  // Kampagnen mit eigenem Abschnitt: alles mit diesem Namensanfang (Jan 24.12.2026), zugeschnitten und Shorts-Format getrennt.
+  const inKampagne = (f: Datei) => PROMO_KAMPAGNEN.some((k) => f.name.startsWith(k.anfang));
   return (
     <div className="space-y-4">
+      {PROMO_KAMPAGNEN.map((k) => {
+        const alle = liste.filter((f) => f.name.startsWith(k.anfang));
+        if (!alle.length) return null;
+        const shorts = (f: Datei) => f.name.includes("-1080x1920.");
+        return (
+          <Card key={k.anfang} className="p-4">
+            <h3 className="mb-1 font-semibold">{k.titel}</h3>
+            <p className="mb-3 text-sm text-slate-400">{k.hinweis}</p>
+            <h4 className="text-sm font-semibold text-slate-300">Cut out, for links</h4>
+            <ul className="mb-4">{alle.filter((f) => !shorts(f)).map(datei)}</ul>
+            <h4 className="text-sm font-semibold text-slate-300">1080×1920, for Shorts</h4>
+            <ul>{alle.filter(shorts).map(datei)}</ul>
+          </Card>
+        );
+      })}
       <Card className="p-4">
         <h3 className="mb-1 font-semibold">{t("adm.promo.title")}</h3>
         <p className="mb-3 text-sm text-slate-400">{t("adm.promo.hint")}</p>
         <ul>
-          {liste.map((f) => zeile(f.name, "/promo/" + f.name,
-            [f.breite && f.hoehe ? `${f.breite}×${f.hoehe}` : "", `${Math.round(f.bytes / 1024)} KB`, f.geaendert.slice(0, 10)].filter(Boolean).join(" · "),
-            f.typ.startsWith("image/")))}
+          {liste.filter((f) => !inKampagne(f)).map(datei)}
           {liste.length === 0 && <li className="py-2 text-sm text-slate-500">–</li>}
         </ul>
       </Card>
