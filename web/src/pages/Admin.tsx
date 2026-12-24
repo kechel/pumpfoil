@@ -1259,7 +1259,7 @@ const PROMO_FEST: { name: string; pfad: string }[] = [
 ];
 const PROMO_KAMPAGNEN: { anfang: string; titel: string; hinweis: string }[] = [
   { anfang: "performance-2027-", titel: "Performance board 2027",
-    hinweis: "Numbers = order in the Short. 13a to 13e: countdown for December 27 to 31." },
+    hinweis: "Numbers 01 to 12 = order in the Short. 14 and 15 = the rules (categories, deadlines)." },
 ];
 function PromoTab() {
   const t = useT();
