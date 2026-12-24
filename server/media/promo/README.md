@@ -44,3 +44,6 @@ rund 110 KB statt 375 KB bei gleichem Seitenverhaeltnis. Wer eine andere Breite 
 Nummern wie in der Quelle: 01 bis 12 = Reihenfolge im Short, 14 und 15 = die Regeln (Kategorien, Fristen); der Countdown (13)
 liegt nur im privaten Repo (Jan 24.12.). Es sind Kopien, die Quelle (mit
 Bauskript) liegt im privaten Repo; wird dort neu gebaut, hierher neu kopieren.
+
+**Nicht umbenennen oder loeschen:** Die `-300.png`-Fassungen von 02, 06, 10, 14 und 15 sind seit 24.12.2026 in einem Forumsbeitrag
+eingebunden.
