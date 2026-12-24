@@ -1299,12 +1299,15 @@ function PromoTab() {
         const alle = liste.filter((f) => f.name.startsWith(k.anfang));
         if (!alle.length) return null;
         const shorts = (f: Datei) => f.name.includes("-1080x1920.");
+        const klein = (f: Datei) => f.name.includes("-300.");
         return (
           <Card key={k.anfang} className="p-4">
             <h3 className="mb-1 font-semibold">{k.titel}</h3>
             <p className="mb-3 text-sm text-slate-400">{k.hinweis}</p>
-            <h4 className="text-sm font-semibold text-slate-300">Cut out, for links</h4>
-            <ul className="mb-4">{alle.filter((f) => !shorts(f)).map(datei)}</ul>
+            <h4 className="text-sm font-semibold text-slate-300">300 px wide, for forum posts</h4>
+            <ul className="mb-4">{alle.filter(klein).map(datei)}</ul>
+            <h4 className="text-sm font-semibold text-slate-300">Cut out, full size</h4>
+            <ul className="mb-4">{alle.filter((f) => !shorts(f) && !klein(f)).map(datei)}</ul>
             <h4 className="text-sm font-semibold text-slate-300">1080×1920, for Shorts</h4>
             <ul>{alle.filter(shorts).map(datei)}</ul>
           </Card>
