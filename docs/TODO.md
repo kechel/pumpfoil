@@ -1802,11 +1802,9 @@ Nebenbei gefragt (kein Fehler): Uhr zeigt 2–3 Laeufe, Server 5+ — Uhr zaehlt
   `/?tab=performance[&perf=…]` wird umgeleitet, Saison-Auswahl steht in der Titelzeile (`#kopf-rechts`).
 - 🔲 Apps nachziehen (naechste Fassung): Android `HomeScreen.kt` -> `CommunityScreen.kt`, iOS `HomeView.swift` -> `CommunityView.swift`;
   danach in nerd10.i18n.ts den Zusatz „in den Apps vorerst auf der Startseite“ streichen.
-- 📝 **PLAN Zeile auf Home (nicht bauen, Jan: „erstmal planen“):** eine Zeile ueber „Letzte Sessions“, Klick -> Community › Performance.
-  Letzter gewerteter Tag mit dem besten eigenen Platz + Saisonstand, z. B. „22. Dez.: Platz 3 von 41 bei Fliegende 100 m · Saison
-  2027: Platz 12 von 180, 214 Punkte →“. Heute = „vorlaeufig“. Ohne gewertete Tage keine Zeile. Dazu optional an der Session-Karte
-  des Tages ein kleines Abzeichen „Platz 3 / 41“. Eigener schlanker Endpunkt (nur eigene Werte, 10-min-Cache von
-  `_perf_tageswerte`/`_saison_tabelle` mitnutzen), nicht das ganze `/performance` auf der Startseite laden.
+- ✅ 24.12. Web: Zeile auf Home zwischen „Letzte Sessions“ und den neuen Kommentaren (`PerformanceZeile.tsx`, `GET
+  /api/community/performance/kurz`): bester eigener Platz am letzten gewerteten Tag + Saisonstand, Klick -> Community › Performance;
+  ohne gewertete Tage nichts. 🔲 Apps nachziehen.
 - 📝 **PLAN sichtbarer machen:** (1) Abzeichen am Reiter („Saison 2027“, ab 1.1.), (2) Streifen „Sieger von gestern“ (vier Kategorien)
   oben im Reiter Rekorde mit Verweis aufs Board, (3) Community oeffnet mit Performance statt Rekorden — erst nach (1)/(2) entscheiden.
 - 📝 **PLAN Austreten und Sperren (zwei getrennte Dinge; ueberholt „KEIN Austragen“ vom 22.12.):** Anlass: Fahrer, die regelmaessig
@@ -1817,12 +1815,14 @@ Nebenbei gefragt (kein Fehler): Uhr zeigt 2–3 Laeufe, Server 5+ — Uhr zaehlt
     zuordnen), kann sich aber nicht selbst wieder eintragen. Eintrag in admin_audit.
   - Technik: zwei Felder am Konto (`perf_aus_at`, `perf_gesperrt_at` + Grund), EIN Filter in `_perf_tageswerte` und
     `_saison_tabelle` (community.py), Caches leeren; Datenexport und Loeschung mitnehmen; aeltere Apps zeigen einfach leere Tage.
-  - Vorschlag gegen Handarbeit: keine Warteschlange, sondern automatisch — ab N gemeldeten Sessions zaehlen neue Sessions dieses
-    Fahrers erst, wenn er selbst „Pumpfoil“ bestaetigt hat (`sport_source = owner`). Sperre bleibt fuer hartnaeckige Faelle.
-  - Offen (Jan): gilt Austritt/Sperre fuer die ganze laufende Saison (Vorschlag: ja, Plaetze der anderen ruecken nach) oder ab dem
-    Tag? Wert fuer N?
+  - **Entschieden (Jan 24.12.):** Austritt und Sperre gelten fuer die GANZE laufende Saison. **Keine Automatik** — „niemanden
+    automatisch aus dem performance-board ausschliessen, das mache nur ich“.
+  - *Admin-Seite „Performance-Meldungen“* als Entscheidungshilfe: je Fahrer eine Zeile, sortiert nach Zahl der gemeldeten Sessions, die
+    er NICHT selbst umgestellt hat, mit Links dorthin; dazu Gesamtzahl seiner Sessions, davon gewertet / selbst umgestellt / noch offen,
+    seine Standard-Sportart (nie umgestellt?) und wie oft er selbst zuordnet (`sport_source` owner gegen default/auto) — erkennbar
+    soll sein: Standard-Sportart vergessen, oder ordnet sonst ein und hat es nur einmal vergessen. Knopf „Sperren“ dort.
   - Gemessen 24.12. (Sessions seit 1.8., „sieht nicht nach Pumpfoil aus“): 42 Fahrer mit mindestens einer Meldung, 12 mit >= 2,
-    5 mit >= 3, 2 mit >= 5 -> N = 3 traefe heute fuenf Fahrer.
+    5 mit >= 3, 2 mit >= 5.
 
 ### 22.12.2026 — Performance-Board fuer alle, Saison 2027
 - ✅ 22.12. `FED_PERFORMANCE_TOR=0`: Board ohne Zustimmung fuer alle (Web, iOS ab 1.1.72, Android ab 1.1.55). Einladung unter

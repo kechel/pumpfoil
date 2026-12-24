@@ -1,0 +1,24 @@
+import type React from "react";
+import { FoilTimeIcon, LongestRunIcon, Sprint100Icon, SprintMinuteIcon } from "./Icons";
+
+// Kategorien des Performance-Boards: Schluessel, Icon, Anzeige des Werts — fuer das Board und die Zeile auf der Startseite.
+// Zwei Tempo-, zwei Ausdauer-Kategorien (Vorschlag eines Fahrers 19.11.2026, Jan 20.11.): `run_time` (laengste Laufzeit)
+// ersetzt durch die Zeit auf dem Foil des ganzen Tages — die Laufzeit war dem laengsten Lauf zu aehnlich.
+export const KATS = ["sprint_100m", "sprint_60s", "run_distance", "foil_time_day"] as const;
+// Eigene Icons je Kategorie (Jan 20.11.2026: „zu textlastig") — Icons.tsx
+const KAT_ICON: Record<string, (p: { className?: string }) => React.JSX.Element> = {
+  sprint_100m: Sprint100Icon, sprint_60s: SprintMinuteIcon, run_distance: LongestRunIcon, foil_time_day: FoilTimeIcon,
+};
+export function KatIcon({ k, className = "h-4 w-4" }: { k: string; className?: string }) {
+  const I = KAT_ICON[k];
+  return I ? <I className={`${className} shrink-0`} /> : null;
+}
+export type Kat = typeof KATS[number];
+export function wertText(k: Kat, v: number): string {
+  if (k === "sprint_100m" || k === "sprint_60s") return `${(v * 3.6).toFixed(1)} km/h`;
+  // ab 1000 m in km (Hinweis eines Fahrers, 20.11.2026: „13199 m" -> „13.2 km")
+  if (k === "run_distance") return v >= 1000 ? `${(v / 1000).toFixed(1)} km` : `${Math.round(v)} m`;
+  const s = Math.round(v);
+  if (s >= 3600) return `${Math.floor(s / 3600)}:${String(Math.floor((s % 3600) / 60)).padStart(2, "0")} h`;
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")} min`;
+}

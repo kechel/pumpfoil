@@ -1,4 +1,3 @@
-import type React from "react";
 import { FedPerfNachtrag } from "../federation/FedGlobalEtikett";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -9,8 +8,9 @@ import { FedPerformanceTor } from "../federation/FedPerformanceTor";
 import { Avatar, Card, Spinner } from "./ui";
 import { Flagge } from "./Flagge";
 import { Reiterleiste } from "./Reiter";
+import { KATS, KatIcon, wertText, type Kat } from "./perfKats";
 import { sportLabel, standardSportart } from "../lib/sportClass";
-import { BeatIcon, CalendarCheckIcon, DailyAverageIcon, PlaceLineIcon, PlacingGridIcon, FoilTimeIcon, LongestRunIcon, MedalIcon, PodiumIcon, SeasonCupIcon, Sprint100Icon, SprintMinuteIcon, TrophyIcon } from "./Icons";
+import { BeatIcon, CalendarCheckIcon, DailyAverageIcon, PlaceLineIcon, PlacingGridIcon, MedalIcon, PodiumIcon, SeasonCupIcon, TrophyIcon } from "./Icons";
 
 /**
  * Community › Performance (bis 24.12.2026 Home › Performance; Idee eines Fahrers, DM 16.11.2026; Jan 18.11.: „so wie empfohlen umsetzen").
@@ -29,18 +29,6 @@ function zielUrl(k: string, z: { session_id: number; run_idx?: number }): string
   if (z.run_idx == null) return `/sessions/${z.session_id}`;
   return `/sessions/${z.session_id}?run=${z.run_idx}${k.startsWith("sprint_") ? `&sprint=${k}` : ""}`;
 }
-// Zwei Tempo-, zwei Ausdauer-Kategorien (Vorschlag eines Fahrers 19.11.2026, Jan 20.11.): `run_time` (laengste Laufzeit)
-// ersetzt durch die Zeit auf dem Foil des ganzen Tages — die Laufzeit war dem laengsten Lauf zu aehnlich.
-const KATS = ["sprint_100m", "sprint_60s", "run_distance", "foil_time_day"] as const;
-// Eigene Icons je Kategorie (Jan 20.11.2026: „zu textlastig") — Icons.tsx
-const KAT_ICON: Record<string, (p: { className?: string }) => React.JSX.Element> = {
-  sprint_100m: Sprint100Icon, sprint_60s: SprintMinuteIcon, run_distance: LongestRunIcon, foil_time_day: FoilTimeIcon,
-};
-function KatIcon({ k, className = "h-4 w-4" }: { k: string; className?: string }) {
-  const I = KAT_ICON[k];
-  return I ? <I className={`${className} shrink-0`} /> : null;
-}
-type Kat = typeof KATS[number];
 const BUCKETS: [string, (p: number) => boolean][] = [
   ["1", (p) => p === 1], ["2", (p) => p === 2], ["3", (p) => p === 3],
   ["4–5", (p) => p >= 4 && p <= 5], ["6–10", (p) => p >= 6 && p <= 10],
@@ -50,15 +38,6 @@ const BUCKETS: [string, (p: number) => boolean][] = [
 ];
 // `s2027` = Saison 2027 (1.1.–31.12.), je begonnener Saison ein Eintrag (Jan 21.11.2026)
 type Zeitraum = "alle" | "30" | "25" | `s${number}`;
-
-function wertText(k: Kat, v: number): string {
-  if (k === "sprint_100m" || k === "sprint_60s") return `${(v * 3.6).toFixed(1)} km/h`;
-  // ab 1000 m in km (Hinweis eines Fahrers, 20.11.2026: „13199 m" -> „13.2 km")
-  if (k === "run_distance") return v >= 1000 ? `${(v / 1000).toFixed(1)} km` : `${Math.round(v)} m`;
-  const s = Math.round(v);
-  if (s >= 3600) return `${Math.floor(s / 3600)}:${String(Math.floor((s % 3600) / 60)).padStart(2, "0")} h`;
-  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")} min`;
-}
 
 const schnitt = (xs: number[]) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : 0);
 const tagKurz = (d: string) => new Date(d + "T12:00:00Z").toLocaleDateString(undefined, { day: "numeric", month: "numeric" });

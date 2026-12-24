@@ -22,6 +22,7 @@ import History from "./History";
 import Foiler from "./Foiler";
 import { TeamSuche } from "./Teams";
 import LinkedAccounts from "./LinkedAccounts";
+import { PerformanceZeile } from "../components/PerformanceZeile";
 import { Reiterleiste, useReiter, useWischleiste, type ReiterDef } from "../components/Reiter";
 import { TeamWahl, useTeamWahl } from "../components/TeamWahl";
 import { TeamPrimaer } from "../components/TeamPrimaer";
@@ -639,6 +640,7 @@ export default function PersonalHome() {
           </div>
         )}
 
+        <PerformanceZeile />
         <NeuBeiMir />
         <FreundeLetzte />
 

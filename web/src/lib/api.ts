@@ -2107,6 +2107,11 @@ export const api = {
     if (opts.board) q.set("board", "true");
     return req<{ n: number; pumping_here?: boolean; friends_here?: { user_id: number; name: string | null }[] }>(`/api/community/sessions-today?${q}`);
   },
+  // Zeile auf Home (24.12.2026): bester eigener Platz am letzten gewerteten Tag + Saisonstand; tag null = nichts zeigen
+  performanceKurz: (sport = "pumpfoil") => req<{ sport: string; tag: string | null; kategorie?: string; platz?: number; feld?: number;
+    wert?: number; vorlaeufig?: boolean;
+    saison?: { jahr: number; gestartet: boolean; punkte: number; tage: number; rang: number | null; fahrer: number } }>(
+    `/api/community/performance/kurz?sport=${encodeURIComponent(sport)}`),
   // Performance-Reiter (18.11.2026): eigene Tagesplatzierungen je Kategorie, weltweit je Sportart.
   performance: (sport = "pumpfoil", jahr?: number) => req<{ sport: string; min_feld: number; ab: string;
     kategorien: Record<string, { tag: string; wert: number; platz: number; feld: number; perzentil: number; session_id: number }[]>;

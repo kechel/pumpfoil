@@ -216,3 +216,33 @@ def test_saison_auswahl_jahr(client):
     if not std["gestartet"]:   # vor dem 1.1.2027: die kommende Saison ausdruecklich gewaehlt -> keine Probelauf-Rangliste
         j27 = client.get(f"/api/community/performance?sport=pumpfoil&jahr={std['jahr']}", headers=kopf).json()["saison"]
         assert "rangliste" not in j27
+
+
+def test_kurzzeile_fuer_die_startseite(client, monkeypatch):
+    """/performance/kurz (24.12.2026): neuester gewerteter Tag, darin der beste eigene Platz; Tage mit zu kleinem Feld und Konten
+    ohne gewertete Tage liefern nichts; Saisonstand wie im Board."""
+    from app.api import community
+    community._PERF_CACHE.clear(); community._SAISON_CACHE.clear()
+    k = secrets.token_hex(3)
+    ich, kopf = _konto(client, f"perf-kurz-{k}@t.de")
+    andere = [_nutzer(f"perf-kurz-{i}-{k}@t.de") for i in range(5)]
+    leer = client.get("/api/community/performance/kurz", headers=kopf).json()
+    assert leer == {"sport": "pumpfoil", "tag": None}
+    alt, neu = datetime(2026, 9, 21, 10, tzinfo=timezone.utc), datetime(2026, 9, 22, 10, tzinfo=timezone.utc)
+    _session(ich, alt, 9.0, 900.0)                                   # frueher Tag: ueberall Erster — zaehlt hier nicht
+    _session(ich, neu, 5.0, 300.0)                                   # neuester: Sprint 4., Lauf 1.
+    _session(ich, neu + timedelta(days=1), 9.0, 900.0)               # allein auf dem Wasser: Feld zu klein
+    for i, uid in enumerate(andere):
+        _session(uid, alt, 4.0, 100.0)
+        _session(uid, neu, [4.0, 4.5, 5.5, 6.0, 6.5][i], 100.0 + i)
+    community._PERF_CACHE.clear(); community._SAISON_CACHE.clear()
+    d = client.get("/api/community/performance/kurz?sport=pumpfoil", headers=kopf).json()
+    assert (d["tag"], d["kategorie"], d["platz"], d["wert"], d["vorlaeufig"]) == ("2026-09-22", "run_distance", 1, 300.0, False)
+    assert d["feld"] >= 6 and d["saison"]["jahr"] >= 2027
+    # Saison laeuft: Punkte und Rang wie im Board
+    monkeypatch.setattr(community, "SAISON_JAHR", 2026)
+    voll = client.get("/api/community/performance", headers=kopf).json()["saison"]
+    if voll["jahr"] == 2026:
+        s = client.get("/api/community/performance/kurz", headers=kopf).json()["saison"]
+        assert s["gestartet"] and s["punkte"] > 0 and {x: s[x] for x in ("punkte", "tage", "rang", "fahrer")} == {x: voll[x] for x in ("punkte", "tage", "rang", "fahrer")}
+    assert client.get("/api/community/performance/kurz?sport=foil_scoot", headers=kopf).json()["sport"] == "pumpfoil+foil_scoot"

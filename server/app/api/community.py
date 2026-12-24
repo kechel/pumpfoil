@@ -4277,3 +4277,41 @@ def performance(
     jahr = standard
     out["saison_jahre"] = [j for j in range(SAISON_JAHR, jahr + 1) if datetime.now(timezone.utc).date().isoformat() >= f"{j}-01-01"]
     return out
+
+
+@router.get("/performance/kurz")
+def performance_kurz(sport: str = "pumpfoil", user: models.User = Depends(current_user), db: Session = Depends(get_db)) -> dict:
+    """Eine Zeile fuer die Startseite (Jan 24.12.2026): letzter gewerteter Tag mit der besten eigenen Platzierung + Saisonstand.
+    Liest nur die gemeinsamen Tageswerte (10 min gecacht), keine eigene Abfrage je Fahrer. `tag` = None: nichts zu zeigen."""
+    sport = "pumpfoil+foil_scoot" if "foil_scoot" in sport else "pumpfoil"
+    leer = {"sport": sport, "tag": None}
+    try:   # Federation-Tor (FED_PERFORMANCE_TOR): ohne Ja gibt es das Board nicht, also auch keine Zeile
+        from ..federation import jugend, konfig
+        if konfig.aktiv() and konfig.performance_tor_an() and not jugend.hat_ja(user):
+            return leer
+    except ImportError:
+        pass
+    spalten = _perf_kategorien()
+    beste = None
+    for kat in SAISON_KATS:
+        for tag_, werte in _perf_tageswerte(db, sport, kat, spalten[kat]).items():
+            mein = werte.get(user.id)
+            if mein is None or len(werte) < PERF_MIN_FELD:
+                continue
+            platz = 1 + sum(1 for x in werte.values() if x > mein)
+            # neuester Tag zuerst, dann der beste Platz, bei gleichem Platz das groessere Feld
+            rang = (tag_, -platz, len(werte))
+            if beste is None or rang > beste[0]:
+                beste = (rang, {"tag": tag_, "kategorie": kat, "platz": platz, "feld": len(werte), "wert": round(mein, 3)})
+    if beste is None:
+        return leer
+    jetzt = datetime.now(timezone.utc)
+    jahr = max(SAISON_JAHR, jetzt.year)
+    saison = {"jahr": jahr, "gestartet": jetzt.year >= jahr, "punkte": 0, "tage": 0, "rang": None, "fahrer": 0}
+    if saison["gestartet"]:
+        tab = _saison_tabelle(db, sport, f"{jahr}-01-01", f"{jahr}-12-31")
+        mein = tab.get(user.id) or {"punkte": 0, "tage": 0}
+        saison.update(punkte=mein["punkte"], tage=mein["tage"], fahrer=sum(1 for e in tab.values() if e["punkte"] > 0))
+        if mein["punkte"] > 0:
+            saison["rang"] = 1 + sum(1 for e in tab.values() if e["punkte"] > mein["punkte"])
+    return {"sport": sport, **beste[1], "vorlaeufig": beste[1]["tag"] >= jetzt.date().isoformat(), "saison": saison}
