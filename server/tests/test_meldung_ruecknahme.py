@@ -3,6 +3,9 @@
 Fall Session A: eine Meldung (vermutlich ein Fehlgriff) wurde zurueckgenommen und durch „fake" ersetzt; (Fall 2026-10-01-d)
 die Session blieb trotzdem verborgen, ohne dass irgendwo stand, warum. Jetzt hebt die Ruecknahme
 das Verbergen auf — aber nur, wenn es allein an Meldungen hing.
+
+Seit 24.12.2026 ist „Melden" dasselbe wie „sieht nicht nach Pumpfoil aus" (Umleitung in community.toggle_vote, damit auch die
+installierten Apps es tun). Die Ruecknahme gilt nur noch fuer Meldungen von davor — die Tests stellen sie direkt in der DB her.
 """
 from __future__ import annotations
 
@@ -41,11 +44,39 @@ def _melden(client, auth, sid, kind="inappropriate"):
     assert r.status_code == 200, r.text
 
 
+def _altmeldung(sid: int, *uids: int) -> None:
+    db = SessionLocal()
+    for uid in uids:
+        db.add(models.SessionVote(user_id=uid, session_id=sid, kind="inappropriate"))
+    db.get(models.Session, sid).flagged = True
+    db.commit(); db.close()
+
+
+def test_melden_wirkt_wie_nicht_pumpfoil(client):
+    """Alte App tippt „Melden": kein `flagged`, keine Admin-Aufgabe, sondern die Bitte um Zuordnung — einmal je Melder."""
+    besitzer, owner = _konto(client, "besitzer0@meldung.example.com")
+    melder, mid = _konto(client, "melder0@meldung.example.com")
+    admin, _ = _konto(client, "admin0@meldung.example.com", admin=True)
+    sid = _session(owner)
+    vorher = client.get("/api/admin/pending", headers=admin).json()["total"]
+    for _ in range(2):                    # zweites Tippen aendert nichts
+        j = client.post(f"/api/community/sessions/{sid}/vote?kind=inappropriate", headers=melder).json()
+        assert j["my_inappropriate"] is True and j["inappropriate_count"] == 0
+    db = SessionLocal()
+    s = db.get(models.Session, sid)
+    assert s.needs_classification is True and not s.flagged
+    assert [f.user_id for f in db.query(models.SessionFlag).filter_by(session_id=sid)] == [mid]
+    assert db.query(models.SessionVote).filter_by(session_id=sid).count() == 0
+    db.close()
+    assert client.get("/api/admin/pending", headers=admin).json()["total"] == vorher
+    assert client.post(f"/api/community/sessions/{sid}/vote?kind=inappropriate", headers=besitzer).status_code == 400  # eigene
+
+
 def test_ruecknahme_hebt_das_verbergen_auf(client):
     _, owner = _konto(client, "besitzer@meldung.example.com")
-    melder, _ = _konto(client, "melder@meldung.example.com")
+    melder, mid = _konto(client, "melder@meldung.example.com")
     sid = _session(owner)
-    _melden(client, melder, sid)
+    _altmeldung(sid, mid)
     assert _flagged(sid)
     _melden(client, melder, sid)          # zweiter Klick = Ruecknahme
     assert not _flagged(sid)
@@ -53,20 +84,20 @@ def test_ruecknahme_hebt_das_verbergen_auf(client):
 
 def test_andere_meldung_bleibt_bestehen(client):
     _, owner = _konto(client, "besitzer2@meldung.example.com")
-    a, _ = _konto(client, "melder-a@meldung.example.com")
-    b, _ = _konto(client, "melder-b@meldung.example.com")
+    a, aid = _konto(client, "melder-a@meldung.example.com")
+    b, bid = _konto(client, "melder-b@meldung.example.com")
     sid = _session(owner)
-    _melden(client, a, sid); _melden(client, b, sid)
+    _altmeldung(sid, aid, bid)
     _melden(client, a, sid)               # a nimmt zurueck, b nicht
     assert _flagged(sid)
 
 
 def test_admin_verborgen_bleibt_verborgen(client):
     _, owner = _konto(client, "besitzer3@meldung.example.com")
-    melder, _ = _konto(client, "melder3@meldung.example.com")
+    melder, mid = _konto(client, "melder3@meldung.example.com")
     admin, _ = _konto(client, "admin3@meldung.example.com", admin=True)
     sid = _session(owner)
-    _melden(client, melder, sid)
+    _altmeldung(sid, mid)
     assert client.post(f"/api/admin/sessions/{sid}/hide", headers=admin).status_code == 200
     _melden(client, melder, sid)          # Ruecknahme hebt die Admin-Entscheidung NICHT auf
     assert _flagged(sid)

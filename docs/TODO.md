@@ -32,6 +32,8 @@ Sonder-Einstellungen der Tester stehen dabei, damit sie keinen Versionsvergleich
 
 ## 🚀 App-Release-Stand
 
+- **OFFEN fuer die naechste App-Fassung (24.12.):** Knopf „Melden" an fremden Sessions in Android (`ReportRow`) und iOS (`SessionDetailView`)
+  entfernen, dazu Datenschutz-Texte `imp.community4`/`imp.owner4` aus dem Web nachziehen. Der Server leitet den Knopf schon um.
 - **🟡 23.12. — Android 1.1.57 (72) in der HUAWEI AppGallery EINGEREICHT** (Jans Meldung; ohne Festland-China): Protokoll der
   HUAWEI-Strecke, lesbare Anmeldefehler, richtiger Fingerabdruck der Uhren-App. **Nach der Freigabe:** Pumpfoil GT 1.0.12 bauen und
   einreichen. Google Play: 1.1.57 (72) / Wear 1.2.57 (1068) folgen, sobald 1.1.56 frei ist.

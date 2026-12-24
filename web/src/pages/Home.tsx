@@ -412,8 +412,8 @@ function LatestMedia() {
   const [media, setMedia] = useState<CommunityPhoto[] | null>(null);
   const [lb, setLb] = useState<number | null>(null);
   const [vid, setVid] = useState<string | null>(null);
-  // Lokaler Like-/Melde-Status je session_id (initial aus der API).
-  const [soc, setSoc] = useState<Record<number, { liked: boolean; like_count: number; my_inappropriate: boolean }>>({});
+  // Lokaler Like-Status je session_id (initial aus der API).
+  const [soc, setSoc] = useState<Record<number, { liked: boolean; like_count: number }>>({});
   const [gemeldet, setGemeldet] = useState<Set<string>>(new Set());
   useEffect(() => {
     // Erst der gespeicherte Stand (Service Worker, sofort da), dann frisch vom Netz und austauschen, sobald die Antwort
@@ -424,8 +424,8 @@ function LatestMedia() {
       if (!aktiv || (frischDa && !frisch)) return;     // kam der frische Stand zuerst, nicht mit dem alten ueberschreiben
       if (frisch) frischDa = true;
       setMedia(ps);
-      const init: Record<number, { liked: boolean; like_count: number; my_inappropriate: boolean }> = {};
-      ps.forEach((p) => { init[p.session_id] = { liked: !!p.liked, like_count: p.like_count ?? 0, my_inappropriate: !!p.my_inappropriate }; });
+      const init: Record<number, { liked: boolean; like_count: number }> = {};
+      ps.forEach((p) => { init[p.session_id] = { liked: !!p.liked, like_count: p.like_count ?? 0 }; });
       setSoc(init);
     };
     api.communityLatestPhotos(30).then((ps) => setzen(ps)).catch(() => {});
@@ -456,7 +456,7 @@ function LatestMedia() {
       {/* Eine Zeile, seitlich wischbar (Jan, 02.11.2026) — die Medien sollen den Reiter nicht fuellen. */}
       <div className="-mx-4 flex snap-x gap-3 overflow-x-auto px-4 pb-2 md:mx-0 md:px-0">
         {media.map((p) => {
-          const st = soc[p.session_id] ?? { liked: false, like_count: 0, my_inappropriate: false };
+          const st = soc[p.session_id] ?? { liked: false, like_count: 0 };
           const isVideo = p.kind === "video";
           const thumb = isVideo ? `/api/public/video-thumb/${ytId(p.youtube_url)}` : (p.thumb_url || p.url) || "";
           const openMedia = () => isVideo ? setVid(p.youtube_url || null) : setLb(photoItems.findIndex((x) => x.session_id === p.session_id && x.url === p.url));

@@ -93,12 +93,16 @@ def test_kontoloeschung_nimmt_fremde_kommentare_mit(client):
 def test_gemeldete_session_wie_beim_lesen(client):
     """R2-G6 (Security-Review 22.11.2026, S-041 vervollstaendigt): eine gemeldete Session ist fuer andere nicht lesbar —
     jetzt auch nicht ueber Kommentare, /social, Like und den Teilen-Link (Meldungen bleiben moeglich). Besitzer sieht alles, die eigene
-    Stimme zuruecknehmen geht weiter."""
+    (alte) Meldung zuruecknehmen geht weiter. Seit 24.12.2026 setzt „Melden" selbst nicht mehr `flagged` -> Altbestand gestellt."""
     from app import models
     from app.db import SessionLocal
     (a, ka), (b, kb) = _konto(client, "g6a"), _konto(client, "g6b")
     sid = _session(a)
-    assert client.post(f"/api/community/sessions/{sid}/vote", params={"kind": "inappropriate"}, headers=kb).status_code == 200
+    db = SessionLocal()
+    db.add(models.SessionVote(user_id=b, session_id=sid, kind="inappropriate"))
+    db.get(models.Session, sid).flagged = True
+    db.commit()
+    db.close()
     tok = client.post(f"/api/sessions/{sid}/share", headers=ka).json()["token"]
     db = SessionLocal()
     try:

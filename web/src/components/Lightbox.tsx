@@ -3,7 +3,7 @@ import { createPortal } from "react-dom";
 import { Link } from "react-router-dom";
 import { api } from "../lib/api";
 import { Avatar } from "./ui";
-import { HeartIcon, FlagIcon, CloseIcon, ChevronIcon } from "./Icons";
+import { HeartIcon, CloseIcon, ChevronIcon } from "./Icons";
 import { useT } from "../i18n";
 import { useCloseOnBack } from "../lib/useCloseOnBack";
 
@@ -17,22 +17,22 @@ export interface LightboxPhoto {
   started_at?: string | null;
   like_count?: number;
   liked?: boolean;
-  my_inappropriate?: boolean;
 }
 
-// Fullscreen-Galerie: durchschalten (Pfeile/Tastatur/Swipe), liken/melden, Link zur Session.
+// Fullscreen-Galerie: durchschalten (Pfeile/Tastatur/Swipe), liken, Link zur Session.
+// Kein Melden hier (24.12.2026): der Knopf meldete die SESSION, nicht das Foto; Fotos meldet man unter „Neueste Medien".
 // Schließt per Backdrop-Klick, das X oder Esc. Etwas Rand → man sieht, dass man nicht weg ist.
 export function Lightbox({ photos, index, onClose, onChange, readOnly = false }: {
   photos: LightboxPhoto[];
   index: number;
   onClose: () => void;
   onChange?: (i: number) => void;
-  readOnly?: boolean;   // öffentlicher Link: Like/Melden/Session-Link ausblenden (kein Login)
+  readOnly?: boolean;   // öffentlicher Link: Like/Session-Link ausblenden (kein Login)
 }) {
   const t = useT();
   useCloseOnBack(true, onClose);
   const [i, setI] = useState(index);
-  const [state, setState] = useState<Record<number, { liked: boolean; like_count: number; my_inappropriate: boolean }>>({});
+  const [state, setState] = useState<Record<number, { liked: boolean; like_count: number }>>({});
 
   useEffect(() => setI(index), [index]);
   const go = (next: number) => { const n = (next + photos.length) % photos.length; setI(n); onChange?.(n); };
@@ -49,17 +49,12 @@ export function Lightbox({ photos, index, onClose, onChange, readOnly = false }:
 
   const p = photos[i];
   if (!p) return null;
-  const st = state[p.session_id] ?? { liked: !!p.liked, like_count: p.like_count ?? 0, my_inappropriate: !!p.my_inappropriate };
+  const st = state[p.session_id] ?? { liked: !!p.liked, like_count: p.like_count ?? 0 };
   const setSt = (patch: Partial<typeof st>) => setState((prev) => ({ ...prev, [p.session_id]: { ...st, ...patch } }));
 
   const like = (e: React.MouseEvent) => {
     e.stopPropagation();
     api.toggleLike(p.session_id).then((r) => setSt({ liked: r.liked, like_count: r.like_count })).catch(() => {});
-  };
-  const report = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    if (!st.my_inappropriate && !confirm(t("vote.reportConfirm"))) return;
-    api.toggleVote(p.session_id, "inappropriate").then((r) => setSt({ my_inappropriate: r.my_inappropriate })).catch(() => {});
   };
 
   // PORTAL an den body: `position: fixed` bezieht sich nicht mehr auf das Ansichtsfenster, sobald
@@ -118,10 +113,6 @@ export function Lightbox({ photos, index, onClose, onChange, readOnly = false }:
           <button onClick={like}
             className={`flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-sm ${st.liked ? "bg-rose-500/20 text-rose-500" : "bg-slate-800 text-slate-200 hover:bg-slate-700"}`}>
             <HeartIcon className="h-4 w-4" filled={st.liked} /> {st.like_count > 0 && <span className="tabular-nums text-xs">{st.like_count}</span>}
-          </button>
-          <button onClick={report} title={st.my_inappropriate ? t("sd.reported") : t("sd.inappropriate")}
-            className={`rounded-lg px-2.5 py-1.5 text-sm ${st.my_inappropriate ? "bg-red-500/20 text-red-300" : "bg-slate-800 text-slate-300 hover:bg-slate-700"}`}>
-            <FlagIcon className="h-4 w-4" />
           </button>
           <Link to={`/sessions/${p.session_id}`} onClick={onClose}
             className="rounded-lg bg-brand-500 px-3 py-1.5 text-sm font-semibold text-slate-950 hover:bg-brand-400">

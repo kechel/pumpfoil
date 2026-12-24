@@ -2155,8 +2155,6 @@ export const api = {
   topCommented: (period = "all") => req<CommunitySession[]>(`/api/community/top-commented?period=${period}`),
   toggleLike: (id: number) =>
     req<{ like_count: number; liked: boolean }>(`/api/community/sessions/${id}/like`, { method: "POST" }),
-  toggleVote: (id: number, kind: "fake" | "inappropriate") =>
-    req<SessionSocial>(`/api/community/sessions/${id}/vote?kind=${kind}`, { method: "POST" }),
   sessionSocial: (id: number) => req<SessionSocial>(`/api/community/sessions/${id}/social`),
   sessionPhotos: (id: number) => req<{ id: number; url: string; thumb_url?: string | null }[]>(`/api/sessions/${id}/photos`),
   uploadSessionPhoto: async (id: number, file: File) =>

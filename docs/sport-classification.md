@@ -83,6 +83,9 @@ Jans Ergänzung) — für den Detektor sind das verschiedene Signaturen.
 - **`Session.flagged` ist die Moderation für unangemessene Inhalte** (Admin, blendet aus der
   Community aus). Die neue Klassifikation ist eine dritte Achse; verschmelzen würde „falsche
   Sportart" und „unangemessen" unentscheidbar machen.
+  **Seit 24.12.2026 (Jan) setzt nur noch der Admin `flagged`:** der Fahrer-Knopf „Melden" ist weg bzw. macht in aelteren Apps
+  genau dasselbe wie „sieht nicht nach Pumpfoil aus" (Umleitung in `community.toggle_vote`, `sozial_netz.unangemessen_umschalten`).
+  Anlass: jede Meldung musste von Hand freigegeben werden, ohne dass je etwas Anstoessiges dabei war.
 
 Gut: Community und Rekorde werden **live** gefiltert (`api/community.py:_community()`), der Ausschluss
 wirkt also sofort ohne Neuberechnung. Nur `record_snapshot.py` (täglicher Snapshot für die

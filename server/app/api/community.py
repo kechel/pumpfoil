@@ -3647,8 +3647,13 @@ def _vote_counts(db: Session, sid: int, user: models.User) -> dict:
     # „wirkt unecht" ist seit 27.11.2026 kein eigener Knopf mehr (Jan: „not pumpfoil" und „melden" reichen). Aeltere Apps
     # schicken es weiter; die Stimme landet still im Admin (Liste „fake"), die Zahl zeigt NIEMAND mehr oeffentlich an —
     # ein ungeprueftes „unecht 2" an einer fremden Session wirkte wie ein Pranger.
+    # „Melden" ist seit 24.12.2026 dasselbe wie „sieht nicht nach Pumpfoil aus" (toggle_vote): die eigene Meldung steht dann
+    # in session_flags. Aeltere Apps zeigen daran weiter „gemeldet"; die Zahl der Altmeldungen sehen nur noch Admins.
+    out["my_inappropriate"] = out["my_inappropriate"] or (
+        db.query(models.SessionFlag.id).filter_by(session_id=sid, user_id=user.id).first() is not None)
     if not getattr(user, "is_admin", False):
         out["fake_count"] = 0
+        out["inappropriate_count"] = 0
     return out
 
 
@@ -3712,21 +3717,27 @@ def toggle_vote(
     row = db.query(models.SessionVote).filter_by(user_id=user.id, session_id=session_id, kind=kind).first()
     if sess is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Session not found")
-    added = row is None
+    if kind == "inappropriate" and row is None:
+        # Jan 24.12.2026: „dann entfernen wir die reporting-funktion ganz, bzw. leiten einfach den button um so dass er genau
+        # nur dasselbe macht wie ‚doesn't look like pumpfoil‘ … wenn es wirklich mal was reportbares gibt werden die mich
+        # schon anchatten". Kein `flagged`, keine Admin-Aufgabe mehr. Die installierten Apps rufen weiter diese Route auf,
+        # darum hier und nicht nur im Web. Ein zweites Tippen aendert nichts (nicht zuruecknehmbar, wie der andere Knopf).
+        # Melden von Chat, Kommentaren, Fotos/Videos und Spot-Beschreibungen ist davon unberuehrt.
+        from .sessions import FlagIn, flag_not_pumpfoil
+        flag_not_pumpfoil(session_id, FlagIn(), user=user, db=db)
+        return _vote_counts(db, session_id, user)
     if row:
         db.delete(row)
     else:
         db.add(models.SessionVote(user_id=user.id, session_id=session_id, kind=kind))
-    # Eine NEUE "unangemessen"-Meldung blendet aus; "fake" beeinflusst die Sichtbarkeit nicht.
-    # mod_ok schützt vor Auto-Verstecken.
-    if kind == "inappropriate" and added and not sess.mod_ok:
-        sess.flagged = True
+    # Ab hier nur noch „fake" (beeinflusst die Sichtbarkeit nicht) und die Ruecknahme von „unangemessen" aus der Zeit
+    # vor dem 24.12.2026.
     # RUECKNAHME hebt das Ausblenden wieder auf — aber nur, wenn es allein an Meldungen hing:
     # keine andere "unangemessen"-Meldung mehr da und kein Admin hat die Session verborgen.
     # Bis 01.10.2026 blieb sie hier IMMER verborgen (Session A: eine Meldung, vermutlich ein (Fall 2026-10-01-c)
     # Fehlgriff, zurueckgenommen und durch „fake" ersetzt — die Session war zwei Tage still aus
     # Feed, Rekorden und Spot-Listen verschwunden, ohne dass irgendwo stand, warum).
-    if kind == "inappropriate" and not added and sess.flagged:
+    if kind == "inappropriate" and sess.flagged:
         db.flush()
         noch_gemeldet = (db.query(models.SessionVote.id)
                          .filter_by(session_id=session_id, kind="inappropriate").first())

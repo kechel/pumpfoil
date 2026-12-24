@@ -844,15 +844,12 @@ def test_rest_sozial_kommentare_likes_melden(client, rest):
     assert client.delete(f"{BASIS}/fahrer/f14/kommentare/nachricht/{antwort['id']}", headers=rest["h"]).status_code in (403, 404)
     assert client.delete(f"{BASIS}/fahrer/f13/kommentare/nachricht/{kid}", headers=rest["h"]).status_code == 200
     assert client.get(f"{BASIS}/fahrer/f13/kommentare/kein-gueltiger-wert!", headers=rest["h"]).status_code in (400, 404)
-    # 06.12.2026: Session melden per REST — unangemessen (an/aus, wiederholbar), nicht Pumpfoil (einmal, nicht zurueck)
+    # 06.12.2026: Session melden per REST — seit 24.12.2026 eine Meldung fuer beide Arten (einmal, wiederholbar, nicht zurueck)
     url = f"{BASIS}/fahrer/f14/meldungen/{sid}"
     r = client.put(url, headers=rest["h"])
     assert r.status_code == 200, r.text
     assert client.put(url, headers=rest["h"]).json() == {"gemeldet": True, "unveraendert": True}
-    assert client.delete(url, headers=rest["h"]).status_code == 200
-    assert client.delete(url, headers=rest["h"]).json() == {"gemeldet": False, "unveraendert": True}
-    r = client.put(url + "?art=nicht_pumpfoil", headers=rest["h"], json={"note": "sieht nach Laufen aus"})
-    assert r.status_code == 200, r.text
+    assert client.delete(url, headers=rest["h"]).json() == {"gemeldet": True, "unveraendert": True}
     assert client.put(url + "?art=nicht_pumpfoil", headers=rest["h"]).json()["unveraendert"] is True
     assert client.delete(url + "?art=nicht_pumpfoil", headers=rest["h"]).status_code == 405
     assert client.put(url + "?art=quatsch", headers=rest["h"]).status_code == 400

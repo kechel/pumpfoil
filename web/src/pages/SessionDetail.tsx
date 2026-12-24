@@ -15,7 +15,7 @@ import { fmtDate, fmtTime } from "../lib/time";
 import { laufUhrzeitMs, pauseVersatzMs, wanduhrMs } from "../lib/clock";
 import { Card, Stat, Spinner, ErrorBox, Avatar, InfoDialog, InfoKnopf, SELECT_SCHRUMPFT } from "../components/ui";
 import { Chat } from "../components/Chat";
-import { HeartIcon, CameraIcon, VideoIcon, PlayIcon, FlagIcon, LocationIcon, EditIcon, StarIcon, CloseIcon, KeyboardIcon, WifiOffIcon, EyeIcon, EyeOffIcon, CompareIcon, ChatBubbleIcon, ShareIcon, WatchIcon, ScissorsIcon, LinkIcon, CheckIcon, InstagramIcon, TikTokIcon, DownloadIcon } from "../components/Icons";
+import { HeartIcon, CameraIcon, VideoIcon, PlayIcon, LocationIcon, EditIcon, StarIcon, CloseIcon, KeyboardIcon, WifiOffIcon, EyeIcon, EyeOffIcon, CompareIcon, ChatBubbleIcon, ShareIcon, WatchIcon, ScissorsIcon, LinkIcon, CheckIcon, InstagramIcon, TikTokIcon, DownloadIcon } from "../components/Icons";
 import { Lightbox } from "../components/Lightbox";
 import { ShareDialog } from "../components/ShareDialog";
 import { useCloseOnBack } from "../lib/useCloseOnBack";
@@ -3570,7 +3570,7 @@ export default function SessionDetail() {
 
       {/* In der oeffentlichen Teilen-Ansicht KEINES von beiden: dort ist man evtl. nicht angemeldet,
           und beide Aktionen brauchen ein Konto (der Not-Pumpfoil-Knopf war schon vorher so gegated). */}
-      {!owned && !isPublic && <ReportButtons quelle={quelle} session={session} />}
+      {!owned && !isPublic && <ReportButtons quelle={quelle} />}
       {owned && !isPublic && (
         <div className="mt-8 border-t border-slate-800 pt-4">
           <div className="flex flex-wrap items-center gap-2">
@@ -5071,28 +5071,12 @@ function ClassificationPanel({ session, owned, onChange }: {
 // Melden einer FREMDEN Session — ganz unten unter den Lauf-Statistiken (Jan, 29.07.): oben stand es
 // im Weg, und urteilen sollte man erst, nachdem man die Session angesehen hat. Holt den Stand selbst,
 // weil die SocialBar oben nur die Session-ID kennt (gleiches Muster wie ClassPickers).
-// Reihenfolge = Schwere, mildestes links: „nicht Pumpfoil" ist nur die Bitte um Zuordnung.
-function ReportButtons({ quelle, session }: { quelle: SessionQuelle; session: SessionSummary }) {
-  const t = useT();
-  const [s, setS] = useState<SocialData | null>(null);
-  useEffect(() => { quelle.sozial(session).then(setS).catch(() => {}); }, [quelle]);   // eslint-disable-line react-hooks/exhaustive-deps
-  // Zwei Stufen (Jan, 27.11.2026): „nicht Pumpfoil" bittet um Zuordnung, „Melden" blendet Schaedliches oder
-  // Manipuliertes aus, bis ein Moderator prueft. „wirkt unecht" entfiel — es bewirkte nichts und zeigte einen
-  // ungeprueften Zaehler oeffentlich an; aeltere Apps schicken es weiter, es landet still im Admin.
-  const vote = (_kind: "inappropriate") =>
-    quelle.melden(session).then(setS).catch(() => {});
-  if (!s) return null;
+// Nur noch EIN Knopf (Jan, 24.12.2026): „Melden" entfiel — wirklich Anstoessiges kommt per Chat; Fotos, Videos, Kommentare
+// und Spot-Texte haben ihr eigenes Melden. Alte Apps haben den Knopf noch, der Server behandelt ihn wie diesen hier.
+function ReportButtons({ quelle }: { quelle: SessionQuelle }) {
   return (
     <div className="mt-8 border-t border-slate-800 pt-4">
-      <div className="flex flex-wrap items-center gap-2">
-        <NotPumpfoilButton quelle={quelle} />
-        <button
-          onClick={() => { if (!s.my_inappropriate && !confirm(t("vote.meldenConfirm"))) return; vote("inappropriate"); }}
-          className={`flex items-center gap-1 rounded-lg px-3 py-1.5 text-sm ${s.my_inappropriate ? "bg-red-500/20 text-red-800 dark:text-red-300" : "bg-slate-800 text-slate-300 hover:bg-slate-700"}`}
-        >
-          <FlagIcon className="h-4 w-4 text-red-600 dark:text-red-400" /> {s.my_inappropriate ? t("sd.reported") : t("sd.melden")} {s.inappropriate_count > 0 && <span className="tabular-nums">{s.inappropriate_count}</span>}
-        </button>
-      </div>
+      <NotPumpfoilButton quelle={quelle} />
     </div>
   );
 }

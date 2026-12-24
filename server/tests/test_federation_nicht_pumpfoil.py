@@ -39,12 +39,15 @@ def test_melder_seite_speichert_pseudonym_auch_ohne_ja(client, fed, monkeypatch)
     pseudo = sozial._melder(db.get(models.User, uid))["id"]
     st = sozial_netz.meldung_in_stand(db)
     assert st[f"{u}:np:{pseudo}"] == {"session": u, "art": "nicht_pumpfoil", "note": "Motorboot"}
-    assert st[f"{u}:un:{pseudo}"] == {"session": u, "art": "unangemessen"}
+    assert f"{u}:un:{pseudo}" not in st                # „Melden" = dieselbe Meldung (24.12.2026)
+    db.add(sozial_netz.FedMeldung(user_id=uid, session_uuid=u, art="un"))      # Altbestand von davor
+    db.commit()
     ausgabe.aktualisieren(db)
     e = db.query(FedAenderung).filter_by(art="meldung_in", schluessel=f"{u}:np:{pseudo}").one()
     assert "NpMelder" not in e.daten_json and json.loads(e.daten_json)["beleg"]
     # Zuruecknehmen „unangemessen" -> Loeschmarke
-    assert client.post(f"/api/fed/session/{u}/vote?art=inappropriate", headers=h).json()["my_inappropriate"] is False
+    assert client.post(f"/api/fed/session/{u}/vote?art=inappropriate", headers=h).status_code == 200
+    assert db.query(sozial_netz.FedMeldung).filter_by(user_id=uid, session_uuid=u, art="un").count() == 0
     ausgabe.aktualisieren(db)
     assert db.query(FedAenderung).filter_by(art="loeschung_meldung_in", schluessel=f"{u}:un:{pseudo}").count() == 1
     # Melde-Sperre: 403, und vorhandene Meldungen fallen aus dem Stand
@@ -57,7 +60,7 @@ def test_melder_seite_speichert_pseudonym_auch_ohne_ja(client, fed, monkeypatch)
 
 def test_heimat_wendet_meldung_ueber_relay_an_und_nimmt_zurueck(client, fed):  # noqa: F811
     """Wir sind Heimat: meldung_in einer Relay-Herkunft (Melder auf einem Knoten, der nicht unser Partner ist) wirkt wie
-    eine lokale Meldung — „nicht Pumpfoil" setzt needs_classification, „unangemessen" blendet aus, Kommentar-Meldung
+    eine lokale Meldung — „nicht Pumpfoil" und „unangemessen" (seit 24.12.2026 dasselbe) setzen needs_classification, Kommentar-Meldung
     zaehlt; der Melder ist ein verborgenes Konto ohne Namen; Loeschmarken nehmen Meldungen zurueck."""
     from app import models
     from app.federation import kennung, relay2
@@ -89,13 +92,14 @@ def test_heimat_wendet_meldung_ueber_relay_an_und_nimmt_zurueck(client, fed):  #
     rein("meldung_in", f"{nk}:np:{pseudo}", {"session": nk, "art": "nicht_pumpfoil", "note": "kein Foil"})
     db.expire_all()
     s = db.get(models.Session, sid)
-    assert s.needs_classification is True and s.flagged is True
+    assert s.needs_classification is True and not s.flagged
     flag = db.query(models.SessionFlag).filter_by(session_id=sid).one()
     melder = db.get(models.User, flag.user_id)
     assert melder.hidden is True and not melder.display_name and flag.note == "kein Foil"
     assert db.get(models.ChatMessage, kid).report_count == 1
     # zuruecknehmen
     rein("loeschung_meldung_in", f"{nk}:un:{pseudo}", None)
+    assert db.query(models.SessionFlag).filter_by(session_id=sid).count() == 1      # „np" desselben Melders steht noch
     rein("loeschung_meldung_in", f"{nk}:k{kid}:{pseudo}", None)
     rein("loeschung_meldung_in", f"{nk}:np:{pseudo}", None)
     db.expire_all()

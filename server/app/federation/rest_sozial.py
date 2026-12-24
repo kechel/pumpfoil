@@ -112,16 +112,22 @@ async def like(externe_id: str, session: str, request: Request, a: FedRestAnbiet
 MELDE_ARTEN = ("unangemessen", "nicht_pumpfoil")
 
 
-def _gemeldet(db: Session, u, session: str, art: str) -> bool:
+def _alt_gemeldet(db: Session, u, session: str) -> bool:
+    """„Unangemessen"-Meldung aus der Zeit vor dem 24.12.2026 — nur die laesst sich noch zuruecknehmen."""
     from .. import models
     from .sozial_netz import FedMeldung
     if session.isdigit():
-        if art == "unangemessen":
-            return db.query(models.SessionVote.id).filter_by(user_id=u.id, session_id=int(session),
-                                                             kind="inappropriate").first() is not None
+        return db.query(models.SessionVote.id).filter_by(user_id=u.id, session_id=int(session),
+                                                         kind="inappropriate").first() is not None
+    return db.query(FedMeldung.id).filter_by(user_id=u.id, session_uuid=session, art="un").first() is not None
+
+
+def _gemeldet(db: Session, u, session: str) -> bool:
+    from .. import models
+    from .sozial_netz import FedMeldung
+    if session.isdigit():
         return db.query(models.SessionFlag.id).filter_by(user_id=u.id, session_id=int(session)).first() is not None
-    code = "un" if art == "unangemessen" else "np"
-    return db.query(FedMeldung.id).filter_by(user_id=u.id, session_uuid=session, art=code).first() is not None
+    return db.query(FedMeldung.id).filter_by(user_id=u.id, session_uuid=session, art="np").first() is not None
 
 
 async def _post_json(request: Request, u, ziel: str, daten: dict | None = None) -> Response:
@@ -140,8 +146,9 @@ async def _post_json(request: Request, u, ziel: str, daten: dict | None = None) 
 async def session_melden(externe_id: str, session: str, request: Request, art: str = "unangemessen",
                          a: FedRestAnbieter = Depends(anbieter), db: Session = Depends(get_db)) -> Response:
     """Session melden wie im Web (06.12.2026; Partner: „Session melden per REST, heute nur auf der Website").
-    `?art=unangemessen` (Vorgabe): PUT meldet, DELETE nimmt zurueck. `?art=nicht_pumpfoil`: PUT mit optional
-    {"note"} — „sieht nicht nach Pumpfoil aus", einmal je Fahrer, nicht zuruecknehmbar (wie im Web). Wiederholbar: schon
+    Seit 24.12.2026 gibt es nur noch EINE Meldung: `?art=unangemessen` (Vorgabe) wirkt wie `?art=nicht_pumpfoil`. PUT mit
+    optional {"note"} — „sieht nicht nach Pumpfoil aus", einmal je Fahrer, nicht zuruecknehmbar (wie im Web). DELETE
+    ?art=unangemessen nimmt nur aeltere Meldungen zurueck, sonst 200 mit dem unveraenderten Stand. Wiederholbar: schon
     im gewuenschten Stand -> 200 {"gemeldet", "unveraendert": true}. Sonst die Antwort der Web-Route. Gleiche Regeln wie
     im Web (Melde-Sperre, Blockade, eigene Session, Rate-Limit); Partner-Sessions gehen pseudonym an ihre Heimat."""
     _f, u = _fahrer(db, a, externe_id)
@@ -152,9 +159,11 @@ async def session_melden(externe_id: str, session: str, request: Request, art: s
     soll = request.method == "PUT"
     if art == "nicht_pumpfoil" and not soll:
         raise HTTPException(405, "art=nicht_pumpfoil laesst sich nicht zuruecknehmen (wie im Web)")
-    if _gemeldet(db, u, session, art) == soll:
-        return Response(json.dumps({"gemeldet": soll, "unveraendert": True}), media_type="application/json")
-    if art == "unangemessen":
+    alt = art == "unangemessen" and _alt_gemeldet(db, u, session)
+    stand = alt or _gemeldet(db, u, session)
+    if stand == soll or (not soll and not alt):
+        return Response(json.dumps({"gemeldet": stand, "unveraendert": True}), media_type="application/json")
+    if not soll:
         ziel = (f"/api/community/sessions/{int(session)}/vote?kind=inappropriate" if session.isdigit()
                 else f"/api/fed/session/{session}/vote?art=inappropriate")
         return await _post(request, u, ziel)

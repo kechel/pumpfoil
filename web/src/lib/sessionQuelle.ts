@@ -24,7 +24,6 @@ export interface SessionQuelle {
   /** Likes/Meldungen + Medien. `s` = die geladene Session (Teilen-Link und Partner: Medien kommen mit ihr). */
   sozial(s: SessionSummary): Promise<SessionSocial>;
   like(): Promise<{ like_count: number; liked: boolean }>;
-  melden(s: SessionSummary): Promise<SessionSocial>;
   nichtPumpfoil(): Promise<unknown>;
   /** Chat-Raum der Kommentare — Partner-Sessions haben einen eigenen, netzweit synchronisierten (fed:<uuid>). */
   kommentarRaum(s: SessionSummary): string;
@@ -60,7 +59,6 @@ export function sessionQuelle(p: { id?: string; token?: string; uuid?: string })
       sozial: (s) => fedGet<FedSozial>(`${pfad}/sozial`).then((x) => ausFed(x, s))
         .catch(() => ({ ...medienNur(s), like_count: s.like_count ?? 0 })),
       like: () => fedPost<FedSozial>(`${pfad}/like`, {}).then((x) => ({ like_count: x.like_count, liked: x.liked })),
-      melden: (s) => fedPost<FedSozial>(`${pfad}/vote?art=inappropriate`, {}).then((x) => ausFed(x, s)),
       nichtPumpfoil: () => fedPost(`${pfad}/nicht-pumpfoil`, {}),
       kommentarRaum: () => `fed:${uuid}`,
       vergleichRef: (_s, runIdx) => ({ sessionId: 0, runIdx, fed: uuid }),
@@ -76,7 +74,6 @@ export function sessionQuelle(p: { id?: string; token?: string; uuid?: string })
       spurZeiten: () => Promise.resolve(null),
       sozial: (s) => Promise.resolve(medienNur(s)),
       like: () => Promise.reject(new Error("read-only")),
-      melden: (s) => Promise.resolve(medienNur(s)),
       nichtPumpfoil: () => Promise.reject(new Error("read-only")),
       kommentarRaum: (s) => `session:${s.id}`,
       vergleichRef: (s, runIdx) => ({ sessionId: s.id, runIdx }),
@@ -95,7 +92,6 @@ export function sessionQuelle(p: { id?: string; token?: string; uuid?: string })
     spurZeiten: () => api.sessionTrackTimes(id).then((r) => r.t_ms ?? null),
     sozial: () => api.sessionSocial(id),
     like: () => api.toggleLike(id),
-    melden: () => api.toggleVote(id, "inappropriate"),
     nichtPumpfoil: () => api.flagNotPumpfoil(id),
     kommentarRaum: () => `session:${id}`,
     vergleichRef: (s, runIdx) => ({ sessionId: s.id, runIdx }),

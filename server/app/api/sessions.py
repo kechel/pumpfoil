@@ -5572,8 +5572,10 @@ def flag_not_pumpfoil(
     if blocked is not None:
         raise HTTPException(status.HTTP_403_FORBIDDEN, "Nicht möglich")
     existing = db.query(models.SessionFlag).filter_by(session_id=s.id, user_id=user.id).first()
+    note = (body.note or "").strip()[:500] or None
+    if existing is not None and note and not existing.note:
+        existing.note = note                  # erst „Melden" (ohne Notiz, 24.12.2026 umgeleitet), dann mit Notiz
     if existing is None:
-        note = (body.note or "").strip()[:500] or None
         db.add(models.SessionFlag(session_id=s.id, user_id=user.id, note=note))
         db.flush()
     n = db.query(func.count(models.SessionFlag.id)).filter_by(session_id=s.id).scalar() or 0

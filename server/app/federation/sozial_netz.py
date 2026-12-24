@@ -450,11 +450,15 @@ def _meldung_in(db: Session, p, k: str, d: dict | None) -> None:
     if d is None:                                     # zurueckgenommen (Konto weg, Melde-Sperre, …)
         if z is None:
             return
-        if code == "np":
-            db.query(models.SessionFlag).filter_by(session_id=z.session_id, user_id=z.user_id).delete(synchronize_session=False)
-        elif code == "un":
-            if db.query(models.SessionVote.id).filter_by(user_id=z.user_id, session_id=z.session_id, kind="inappropriate").first():
-                community.toggle_vote(z.session_id, kind="inappropriate", user=db.get(models.User, z.user_id), db=db)
+        if code == "un" and db.query(models.SessionVote.id).filter_by(user_id=z.user_id, session_id=z.session_id,
+                                                                      kind="inappropriate").first():
+            community.toggle_vote(z.session_id, kind="inappropriate", user=db.get(models.User, z.user_id), db=db)
+        elif code in ("np", "un"):
+            # „un" wirkt seit 24.12.2026 wie „np" (community.toggle_vote): beide teilen sich EINE Meldung — sie faellt erst,
+            # wenn auch die andere Kennung dieses Melders zurueckgenommen ist
+            andere = f"{uuid}:{'un' if code == 'np' else 'np'}:{pseudo}"
+            if db.query(FedMeldungEingang.id).filter_by(herkunft=p.instanz, schluessel=andere).first() is None:
+                db.query(models.SessionFlag).filter_by(session_id=z.session_id, user_id=z.user_id).delete(synchronize_session=False)
         elif z.message_id:
             n = db.query(models.ChatReport).filter_by(message_id=z.message_id, user_id=z.user_id).delete(synchronize_session=False)
             m = db.get(models.ChatMessage, z.message_id)
@@ -609,7 +613,8 @@ def like_stand(db: Session, uuid: str, user: models.User | None) -> dict:
     fl = db.query(FedLike).filter_by(user_id=user.id, session_uuid=uuid).first() if user else None
     if fl is not None and f is not None and f.aktualisiert_at and fl.created_at and fl.created_at > f.aktualisiert_at:
         n += 1
-    un = bool(user and db.query(FedMeldung.id).filter_by(user_id=user.id, session_uuid=uuid, art="un").first())
+    un = bool(user and db.query(FedMeldung.id).filter(FedMeldung.user_id == user.id, FedMeldung.session_uuid == uuid,
+                                                      FedMeldung.art.in_(("un", "np"))).first())
     return {"like_count": n, "liked": fl is not None, "my_inappropriate": un}
 
 
@@ -644,14 +649,15 @@ def _melde_pruefung(db: Session, uuid: str, user: models.User):
 
 
 def unangemessen_umschalten(db: Session, uuid: str, user: models.User) -> dict:
-    """„Unangemessen" an einer Partner-Session an/aus: sofort hier gespeichert, netzweit im naechsten Takt (meldung_in)."""
+    """„Melden" an einer Partner-Session = „sieht nicht nach Pumpfoil aus" (Jan 24.12.2026, wie community.toggle_vote).
+    Nur eine alte „unangemessen"-Meldung laesst sich noch zuruecknehmen."""
     _melde_pruefung(db, uuid, user)
     fm = db.query(FedMeldung).filter_by(user_id=user.id, session_uuid=uuid, art="un").first()
     if fm is None:
-        db.add(FedMeldung(user_id=user.id, session_uuid=uuid, art="un"))
+        nicht_pumpfoil_melden(db, uuid, user, None)
     else:
         db.delete(fm)
-    db.commit()
+        db.commit()
     return like_stand(db, uuid, user)
 
 

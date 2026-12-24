@@ -334,8 +334,8 @@ Netz-Kennung einer Partner-Session (`session_uuid` aus den Netz-Ansichten).
 | `DELETE /fahrer/{id}/kommentare/nachricht/{nachricht_id}` | eigenen Kommentar loeschen (unter der eigenen Session auch fremde — Hausrecht) |
 | `POST /fahrer/{id}/kommentare/nachricht/{nachricht_id}/melden` | Kommentar melden |
 | `PUT` / `DELETE /fahrer/{id}/likes/{session}` | Like setzen / zuruecknehmen; wiederholbar (`unveraendert: true`) |
-| `PUT` / `DELETE /fahrer/{id}/meldungen/{session}?art=unangemessen` | Session melden / Meldung zuruecknehmen (wie im Web, Partner-Sessions pseudonym an die Heimat); wiederholbar (`unveraendert: true`) |
-| `PUT /fahrer/{id}/meldungen/{session}?art=nicht_pumpfoil` mit optional `{"note"}` | „Sieht nicht nach Pumpfoil aus“, einmal je Fahrer, nicht zuruecknehmbar |
+| `PUT /fahrer/{id}/meldungen/{session}?art=nicht_pumpfoil` mit optional `{"note"}` | „Sieht nicht nach Pumpfoil aus“ (wie im Web, Partner-Sessions pseudonym an die Heimat), einmal je Fahrer, nicht zuruecknehmbar; wiederholbar (`unveraendert: true`) |
+| `PUT` / `DELETE /fahrer/{id}/meldungen/{session}?art=unangemessen` | Seit 24.12.2026 **dasselbe** wie `nicht_pumpfoil` (die eigene Stufe „unangemessen“ gibt es nicht mehr). `DELETE` nimmt nur aeltere Meldungen zurueck, sonst 200 mit `{"gemeldet": …, "unveraendert": true}` |
 
 `GET /foils?q=&brand=&ids=` — Foil-Katalog wie im Web (Suche wortweise, `ids` = Komma-Liste).
 
