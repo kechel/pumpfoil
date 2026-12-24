@@ -38,7 +38,7 @@ rund 110 KB statt 375 KB bei gleichem Seitenverhaeltnis. Wer eine andere Breite 
 16 Motive in drei Groessen, im Admin-Bereich (Promo-Links) ein eigener Abschnitt — alles mit dem Anfang `performance-2027-` landet dort:
 
 - `performance-2027-<nr>-<motiv>.png` — eng zugeschnitten, zum Verlinken in Foren und Chats
-- `performance-2027-<nr>-<motiv>-300.png` — 300 px breit ohne Schattenrand, fuer Forumsbeitraege (Lanczos aus der zugeschnittenen)
+- `performance-2027-<nr>-<motiv>-300.png` — 300 px breit mit Schattenrand, fuer Forumsbeitraege (Lanczos aus der zugeschnittenen)
 - `performance-2027-<nr>-<motiv>-1080x1920.png` — volle Shorts-Flaeche, transparent
 
 Nummern wie in der Quelle: 01 bis 12 = Reihenfolge im Short, 14 und 15 = die Regeln (Kategorien, Fristen); der Countdown (13)
