@@ -363,6 +363,11 @@ def export_me(user: models.User = Depends(current_user), db: Session = Depends(g
             }
             for n in db.query(models.SpotNote).filter_by(user_id=user.id).all()
         ],
+        # Vom Admin fuer eine Saison aus dem Performance-Board genommen (app/perf_sperre.py)
+        "performance_board_bans": [
+            {"season": z.jahr, "reason": z.grund, "at": z.created_at.isoformat() if z.created_at else None}
+            for z in db.query(models.PerfSperre).filter_by(user_id=user.id).order_by(models.PerfSperre.jahr).all()
+        ],
         # Technisches Protokoll der HUAWEI-Verbindung (models.AppProtokoll); bei fast allen leer
         "diagnostic_log": [
             {"at": z.at.isoformat(), "source": z.quelle, "app_version": z.app_version, "text": z.text}

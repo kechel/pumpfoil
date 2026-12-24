@@ -20,7 +20,7 @@ from sqlalchemy import Float, Integer, Numeric, and_, case, cast, false, func, l
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Session, joinedload
 
-from .. import blocks, models, perf_frist, sportmix, sportprofil, zeitverbergen
+from .. import blocks, models, perf_frist, perf_sperre, sportmix, sportprofil, zeitverbergen
 from ..suche import bedingung_oder_alles as _such_alles, wort_bedingung as _such
 from ..accounts import is_new_account
 from ..db import get_db
@@ -4022,8 +4022,9 @@ _PERF_SUMME = {"foil_time_day"}
 def _perf_tageswerte(db: Session, sport: str, kat: str, col) -> dict:
     """{tag: {user_id: bester Wert}} fuer alle community-sichtbaren Sessions ab PERF_AB (10 min gecacht, fuer alle gleich)."""
     schluessel = (sport, kat)
+    sperren = perf_sperre.alle(db)
     hit = _PERF_CACHE.get(schluessel)
-    if hit and time.time() - hit[0] < _PERF_TTL_S:
+    if hit and time.time() - hit[0] < _PERF_TTL_S and hit[2] == sperren:
         return hit[1]
     tag = func.date(func.timezone("UTC", S.started_at))
     agg = func.sum(col) if kat in _PERF_SUMME else func.max(col)
@@ -4037,14 +4038,14 @@ def _perf_tageswerte(db: Session, sport: str, kat: str, col) -> dict:
          .group_by(tag, S.user_id))
     aus: dict = {}
     for d, uid, v in q.all():
-        if v is not None and float(v) > 0:
+        if v is not None and float(v) > 0 and not perf_sperre.gesperrt(sperren, uid, d.isoformat()):
             aus.setdefault(d.isoformat(), {})[uid] = float(v)
     try:   # Federation: Partner-Fahrer zaehlen im Feld mit (Stufe-1-Kennzahlen), Schluessel "fed:<p>:<id>"
         from ..federation.bestenlisten import performance_dazu
         performance_dazu(db, sport, kat, aus)
     except Exception:
         log.exception("performance federation")
-    _PERF_CACHE[schluessel] = (time.time(), aus)
+    _PERF_CACHE[schluessel] = (time.time(), aus, sperren)
     return aus
 
 
@@ -4053,7 +4054,7 @@ def _perf_tageswerte(db: Session, sport: str, kat: str, col) -> dict:
 # Fahrern, Gleichstand = gleiche Punkte), dazu 1 Punkt je Tag auf dem Wasser (mind. ein erkannter Lauf, auch an kleinen Tagen).
 # Hoechstens 4 x 25 + 1 = 101 Punkte am Tag. Alle starten am 1.1.2027 bei null; taeglich aus den GESPEICHERTEN Werten — was
 # aussortiert, korrigiert oder geloescht wird, faellt raus, nichts wird rueckwirkend neu ausgewertet.
-SAISON_JAHR = 2027
+SAISON_JAHR = perf_sperre.ERSTE_SAISON
 SAISON_PUNKTE = (25, 20, 16, 13, 11, 9, 7, 5, 3, 2)
 SAISON_KATS = ("sprint_100m", "sprint_60s", "run_distance", "foil_time_day")
 # Punkte je Tag als zweite Sicht (Vorschlag eines Fahrers 04.12.2026, Jan 05.12.: „einmal totals und einmal avg/day
@@ -4067,8 +4068,9 @@ def _saison_tabelle(db: Session, sport: str, ab: str, bis: str) -> dict:
     """{user_id: {"punkte", "platzpunkte", "tage", "kats"}} fuer alle Fahrer im Zeitraum [ab, bis] (ISO-Tage, 10 min
     gecacht). `kats` = Platzpunkte je Kategorie (Punkteverteilung in der Rangliste, Wunsch eines Fahrers 04.12.2026)."""
     k = (sport, ab, bis)
+    sperren = perf_sperre.alle(db)
     hit = _SAISON_CACHE.get(k)
-    if hit and time.time() - hit[0] < _PERF_TTL_S:
+    if hit and time.time() - hit[0] < _PERF_TTL_S and hit[2] == sperren:
         return hit[1]
     aus: dict = {}
     kats = _perf_kategorien()
@@ -4088,6 +4090,8 @@ def _saison_tabelle(db: Session, sport: str, ab: str, bis: str) -> dict:
                    .filter(AR.num_runs > 0, perf_frist.bedingung(), S.started_at >= datetime.fromisoformat(ab).replace(tzinfo=timezone.utc),
                            S.started_at < datetime.fromisoformat(bis).replace(tzinfo=timezone.utc) + timedelta(days=1))
                    .distinct().all()):
+        if perf_sperre.gesperrt(sperren, uid, d.isoformat()):
+            continue
         e = aus.setdefault(uid, {"punkte": 0, "platzpunkte": 0, "tage": 0, "kats": {}})
         e["punkte"] += 1                       # Mitmach-Punkt: einmal je Tag auf dem Wasser
         e["tage"] += 1
@@ -4099,7 +4103,7 @@ def _saison_tabelle(db: Session, sport: str, ab: str, bis: str) -> dict:
             e["tage"] += tage
     except Exception:
         log.exception("saison federation")
-    _SAISON_CACHE[k] = (time.time(), aus)
+    _SAISON_CACHE[k] = (time.time(), aus, sperren)
     return aus
 
 
@@ -4220,6 +4224,7 @@ def performance(
     tag = func.date(func.timezone("UTC", S.started_at))
     out: dict = {"sport": sport, "min_feld": PERF_MIN_FELD, "ab": PERF_AB.date().isoformat(), "kategorien": {},
                  "aktualisierung_min": _PERF_TTL_S // 60}
+    sperren = perf_sperre.alle(db)
     fed_vorl_ab = None
     try:   # Federation: Tage, fuer die noch nicht jeder Partner seinen Stand gemeldet hat, sind vorlaeufig
         from ..federation.bestenlisten import performance_vorlaeufig_ab
@@ -4234,7 +4239,7 @@ def performance(
         summe: dict = {}
         for d, sid, v in (_community(db.query(tag, S.id, col), user.id, False, sport)
                           .filter(S.user_id == user.id, S.started_at >= PERF_AB, perf_frist.bedingung()).all()):
-            if v is None or float(v) <= 0:
+            if v is None or float(v) <= 0 or perf_sperre.gesperrt(sperren, user.id, d.isoformat()):
                 continue
             k = d.isoformat()
             summe[k] = summe.get(k, 0.0) + float(v)
@@ -4274,6 +4279,7 @@ def performance(
     standard = max(SAISON_JAHR, datetime.now(timezone.utc).year)
     gewaehlt = jahr if jahr is not None and PERF_AB.year <= jahr <= standard else None
     out["saison"] = _saison(db, sport, user.id, gewaehlt or standard, probe=gewaehlt is None)
+    out["sperre"] = perf_sperre.stand(db, user.id, gewaehlt or standard)      # vom Admin aus dem Board genommen (24.12.2026)
     jahr = standard
     out["saison_jahre"] = [j for j in range(SAISON_JAHR, jahr + 1) if datetime.now(timezone.utc).date().isoformat() >= f"{j}-01-01"]
     return out
@@ -4331,6 +4337,8 @@ def _punkte_je_session(db: Session, sport: str, user: models.User) -> dict[int, 
     tag = func.date(func.timezone("UTC", S.started_at))
     zeilen = (_community(db.query(tag, S.id, AR.num_runs, AR.foiling_time_s, *[spalten[k] for k in SAISON_KATS]), user.id, False, sport)
               .filter(S.user_id == user.id, S.started_at >= PERF_AB, perf_frist.bedingung()).all())
+    sperren = perf_sperre.alle(db)
+    zeilen = [z for z in zeilen if not perf_sperre.gesperrt(sperren, user.id, z[0].isoformat())]
     aus: dict[int, dict] = {}
 
     def fach(sid: int, d: str) -> dict:

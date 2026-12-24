@@ -1813,20 +1813,19 @@ Nebenbei gefragt (kein Fehler): Uhr zeigt 2–3 Laeufe, Server 5+ — Uhr zaehlt
   (geprueft an 60 Fahrern). Vor dem 1.1.2027 sind es die Punkte des Probelaufs. 🔲 Apps nachziehen.
 - 📝 **PLAN sichtbarer machen:** (1) Abzeichen am Reiter („Saison 2027“, ab 1.1.), (2) Streifen „Sieger von gestern“ (vier Kategorien)
   oben im Reiter Rekorde mit Verweis aufs Board, (3) Community oeffnet mit Performance statt Rekorden — erst nach (1)/(2) entscheiden.
-- 📝 **PLAN Austreten und Sperren (zwei getrennte Dinge; ueberholt „KEIN Austragen“ vom 22.12.):** Anlass: Fahrer, die regelmaessig
-  andere Sportarten als Pumpfoil aufnehmen.
-  - *Austreten* (Fahrer selbst, Schalter unter Performance › Punkte): zaehlt weder in der Rangliste noch im Tagesfeld der anderen;
-    jederzeit zurueck, dann zaehlt wieder alles. Eigene Sessions, Rekorde und Bestenlisten unberuehrt.
-  - *Sperren* (nur Admin, am Nutzer, mit Grund): dieselbe Wirkung, der Fahrer sieht Grund + Weg zurueck (Sessions richtig
-    zuordnen), kann sich aber nicht selbst wieder eintragen. Eintrag in admin_audit.
-  - Technik: zwei Felder am Konto (`perf_aus_at`, `perf_gesperrt_at` + Grund), EIN Filter in `_perf_tageswerte` und
-    `_saison_tabelle` (community.py), Caches leeren; Datenexport und Loeschung mitnehmen; aeltere Apps zeigen einfach leere Tage.
-  - **Entschieden (Jan 24.12.):** Austritt und Sperre gelten fuer die GANZE laufende Saison. **Keine Automatik** — „niemanden
-    automatisch aus dem performance-board ausschliessen, das mache nur ich“.
-  - *Admin-Seite „Performance-Meldungen“* als Entscheidungshilfe: je Fahrer eine Zeile, sortiert nach Zahl der gemeldeten Sessions, die
-    er NICHT selbst umgestellt hat, mit Links dorthin; dazu Gesamtzahl seiner Sessions, davon gewertet / selbst umgestellt / noch offen,
-    seine Standard-Sportart (nie umgestellt?) und wie oft er selbst zuordnet (`sport_source` owner gegen default/auto) — erkennbar
-    soll sein: Standard-Sportart vergessen, oder ordnet sonst ein und hat es nur einmal vergessen. Knopf „Sperren“ dort.
+- ✅ 24.12. **Sperren im Performance-Board** (`server/app/perf_sperre.py`, Tabelle `perf_sperren`, Test test_perf_sperre.py): nur ein Admin,
+  von Hand, je Saison (`PUT /api/admin/users/{id}/perf-sperre`), wirkt sofort trotz der 10-min-Caches und rueckwirkend fuer die ganze
+  Saison: keine Tagesplaetze, keine Punkte, nicht in der Rangliste, nicht im Tagesfeld der anderen. Die Tage vor dem 1.1.2027
+  (Probelauf) gehoeren zur Saison 2027; mit dem Jahreswechsel endet die Sperre. Sessions, Rekorde, Bestenlisten unberuehrt. Der Fahrer
+  sieht unter Community › Performance Hinweis + Grund und kann dem Admin schreiben (22 Sprachen). Audit `perf_ban`/`perf_unban`,
+  Datenexport und Kontoloeschung beruecksichtigt. Aeltere Apps zeigen einfach leere Tage. 🔲 Apps: Hinweis (`sperre` in
+  `GET /performance`) nachziehen. 🔲 Federation: Partner kennen die Sperre nicht (Netz ruht) — nachruesten, falls das Board netzweit wird.
+- ✅ 24.12. **Admin › Performance** als Entscheidungshilfe (`GET /api/admin/performance-meldungen`): je Fahrer die gemeldeten Sessions, die er
+  nicht selbst umgestellt hat (danach sortiert), Verhaeltnis zu allen Sessions, wie viele als Pumpfoil zaehlen, Standard-Sportart (nie
+  eingestellt?), wie viele er selbst umgestellt hat, Links dorthin, Suche, Sperren/Aufheben. Keine Automatik (Jan: „niemanden
+  automatisch aus dem performance-board ausschliessen, das mache nur ich“).
+- ❌ **Kein Austritt durch den Fahrer** (Jan 24.12. abends: „eigentlich sollte das nicht gehen, die koennen mich ja dann anschreiben“).
+  Falls doch einmal: der Filter ist da (`perf_sperre.gesperrt`), es fehlte nur ein Schalter.
   - Gemessen 24.12. (Sessions seit 1.8., „sieht nicht nach Pumpfoil aus“): 42 Fahrer mit mindestens einer Meldung, 12 mit >= 2,
     5 mit >= 3, 2 mit >= 5.
 

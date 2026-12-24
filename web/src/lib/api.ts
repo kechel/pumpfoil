@@ -948,6 +948,20 @@ export interface AdminUser {
 }
 
 /** Admin: Sportart je Nutzer (docs/sport-classification.md). */
+/** Zeile in Admin › Performance (server/app/perf_sperre.py, uebersicht) */
+export interface AdminPerfFahrer {
+  id: number; name: string | null; avatar_url: string | null; blocked: boolean;
+  nicht_selbst: number;           // gemeldete Sessions, die der Fahrer nicht selbst umgestellt hat (Sortierung)
+  gemeldet: number;
+  zahl: Record<"offen" | "admin" | "selbst" | "geloescht" | "pumpfoil", number>;
+  meldungen: { id: number; tag: string | null; stand: "offen" | "admin" | "selbst" | "geloescht" | "pumpfoil"; sport: string;
+    melder: number; notiz: string | null; widerspruch: string | null }[];
+  standard: string | null;        // null = Standard-Sportart nie eingestellt (gilt als Pumpfoil)
+  sessions: number; selbst: number; selbst_andere: number; gewertet: number; ungeklaert: number;
+  sportarten: Record<string, number>;
+  sperre: { jahr: number; grund: string | null; am: string | null } | null;
+}
+
 export interface AdminUserSport {
   id: number;
   display_name: string | null;
@@ -2132,6 +2146,8 @@ export const api = {
       // Saison-Rangliste (04.12.2026): Top 10, eigene Zeile, Freunde; vor dem ersten Start ein Probelauf (probe_ab)
       rangliste?: { top: SaisonZeile[]; ich: SaisonZeile | null; freunde: SaisonZeile[]; probe_ab?: string;
         schnitt?: { top: SaisonZeile[]; ich: SaisonZeile | null; freunde: SaisonZeile[]; min_tage: number } } };
+    // von einem Admin fuer diese Saison aus dem Board genommen (24.12.2026); `von` = Admin, dem man schreiben kann
+    sperre?: { jahr: number; grund: string | null; von: number | null } | null;
     saison_jahre?: number[] }>(
     `/api/community/performance?sport=${encodeURIComponent(sport)}${jahr ? `&jahr=${jahr}` : ""}`),
   communitySessionsGrouped: (limit = 20, offset = 0, opts: { name?: string; spot?: string; accelOnly?: boolean;
@@ -2335,6 +2351,10 @@ export const api = {
   adminSportregelApply: (id: number, sport: string) =>
     req<{ ok: boolean; sport_class: string; sport_source: string }>(
       `/api/admin/sportregel/${id}/anwenden`, { method: "POST", body: JSON.stringify({ sport }) }),
+  adminPerfMeldungen: (q?: string) =>
+    req<{ saison: number; fahrer: AdminPerfFahrer[] }>(`/api/admin/performance-meldungen${q ? `?q=${encodeURIComponent(q)}` : ""}`),
+  adminPerfSperre: (uid: number, an: boolean, grund = "") =>
+    req<{ ok: boolean }>(`/api/admin/users/${uid}/perf-sperre`, { method: "PUT", body: JSON.stringify({ an, grund }) }),
   adminSessionFlags: () => req<Record<string, any>[]>("/api/admin/session-flags"),
   adminFlagBlock: (uid: number, blocked: boolean) =>
     req<{ ok: boolean; flag_blocked: boolean }>(`/api/admin/users/${uid}/flag-block?blocked=${blocked}`, { method: "POST" }),

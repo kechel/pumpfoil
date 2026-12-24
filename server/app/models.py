@@ -1764,6 +1764,21 @@ class SessionFlag(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow)
 
 
+class PerfSperre(Base):
+    """Fahrer, die ein Admin fuer eine Saison aus dem Performance-Board genommen hat (app/perf_sperre.py, 24.12.2026).
+    Aufheben = Zeile loeschen. Der Fahrer sieht `grund` und kann `admin_id` anschreiben."""
+
+    __tablename__ = "perf_sperren"
+    __table_args__ = (UniqueConstraint("user_id", "jahr", name="uq_perf_sperre_user_jahr"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
+    jahr: Mapped[int] = mapped_column(Integer)
+    grund: Mapped[str | None] = mapped_column(Text)
+    admin_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow)
+
+
 class SystemSample(Base):
     """Eine Messung der Systemgesundheit (CPU, Speicher, Platten, Last).
 

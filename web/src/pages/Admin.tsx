@@ -3,6 +3,7 @@ import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
 import { SupporterBadge } from "../components/SupporterBadge";
 import { Link, useSearchParams } from "react-router-dom";
 import { api, SystemHealth, SystemVerlauf, AdminSession, AdminUser, AdminOverview, AdminAuditEntry, AdminFeedback, OverallStats, ChatMsg, UserFilter, UserSort, AdminUserActivity, StatKey, NewsBanner, AdminBlock, AdminStatsSeries, AdminPending, AdminUserSport, AdminSocialChannel, AdminSocialItem, AdminStatsBucket, AdminBewertung, BewertungStatus, AdminTeamFreigabe, AdminEventVorschlag, AdminMediaReport, AdminMediaPending, AdminMedium, AdminAbstuerze } from "../lib/api";
+import AdminPerformance from "../components/AdminPerformance";
 import TeamWappen from "../components/TeamWappen";
 import { teamFarbStil } from "../lib/teamFarben";
 import { Card, Spinner, ErrorBox, Avatar, NewBadge } from "../components/ui";
@@ -14,7 +15,7 @@ import { demoGewuenscht, demoSetzen, demoAnzahl, demoBeobachten } from "../lib/d
 import { maxVon } from "../lib/minmax";
 import { ytId } from "../components/VideoModal";
 
-type Tab = "overview" | "classify" | "sportregel" | "flagged" | "fake" | "suspect" | "sessions" | "deleted" | "users" | "photos" | "chat" | "spots" | "teams" | "audit" | "feedback" | "bewertungen" | "supporter" | "news" | "promo" | "blocks" | "social" | "system" | "abstuerze";
+type Tab = "overview" | "classify" | "sportregel" | "flagged" | "fake" | "suspect" | "sessions" | "deleted" | "users" | "photos" | "chat" | "spots" | "teams" | "audit" | "feedback" | "bewertungen" | "supporter" | "news" | "promo" | "performance" | "blocks" | "social" | "system" | "abstuerze";
 const TABS: [Tab, string][] = [
   ["overview", "adm.tab.overview"],
   ["classify", "adm.tab.classify"],
@@ -22,6 +23,7 @@ const TABS: [Tab, string][] = [
   ["flagged", "adm.tab.flagged"],
   ["fake", "adm.tab.fake"],
   ["suspect", "adm.tab.suspect"],
+  ["performance", "adm.tab.performance"],
   ["users", "adm.tab.users"],
   ["photos", "adm.tab.photos"],
   ["chat", "adm.tab.chat"],
@@ -93,6 +95,7 @@ export default function Admin() {
       {tab === "flagged" && <SessionsTab scope="flagged" />}
       {tab === "fake" && <SessionsTab scope="fake" />}
       {tab === "suspect" && <SessionsTab scope="suspect" />}
+      {tab === "performance" && <AdminPerformance />}
       {tab === "sessions" && <SessionsTab scope="all" />}
       {tab === "deleted" && <SessionsTab scope="deleted" />}
       {tab === "users" && <UsersTab />}

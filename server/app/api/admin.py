@@ -257,6 +257,42 @@ def perf_ausnahme(session_id: int, body: PerfAusnahmeIn, admin: models.User = De
     return {"ok": True, "perf_frist": perf_frist.stand(s)}
 
 
+@router.get("/performance-meldungen")
+def performance_meldungen(q: str | None = Query(None), _a: models.User = Depends(current_admin),
+                          db: Session = Depends(get_db)) -> dict:
+    """Entscheidungshilfe fuer die Sperre im Performance-Board (Jan 24.12.2026, app/perf_sperre.py): je Fahrer die gemeldeten
+    Sessions, die er nicht selbst umgestellt hat, im Verhaeltnis zu allen seinen Sessions. Mit `q` Suche nach Anzeigename (auch
+    Fahrer ohne Meldung)."""
+    from .. import perf_sperre
+    ids = None
+    if (q or "").strip():
+        ids = [i for (i,) in db.query(models.User.id).filter(_such_alles(q.strip(), [models.User.display_name]))
+               .order_by(models.User.display_name.asc()).limit(30)]
+    return {"saison": perf_sperre.laufende_saison(), "fahrer": perf_sperre.uebersicht(db, ids)}
+
+
+class PerfSperreIn(BaseModel):
+    an: bool
+    grund: str = ""
+
+
+@router.put("/users/{uid}/perf-sperre")
+def set_perf_sperre(uid: int, body: PerfSperreIn, admin: models.User = Depends(current_admin),
+                    db: Session = Depends(get_db)) -> dict:
+    """Fahrer fuer die ganze laufende Saison aus dem Performance-Board nehmen bzw. wieder aufnehmen. Wirkt sofort."""
+    from .. import perf_sperre
+    if db.get(models.User, uid) is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Nutzer nicht gefunden")
+    jahr, grund = perf_sperre.laufende_saison(), body.grund.strip()[:300] or None
+    if body.an:
+        perf_sperre.setzen(db, uid, jahr, grund, admin.id)
+        _log(db, admin, "perf_ban", "user", uid, f"{jahr}: {grund or '-'}"[:255])
+    elif perf_sperre.aufheben(db, uid, jahr):
+        _log(db, admin, "perf_unban", "user", uid, str(jahr))
+    db.commit()
+    return {"ok": True, "sperre": perf_sperre.stand(db, uid, jahr)}
+
+
 @router.post("/sessions/{session_id}/dismiss")
 def dismiss_reports(
     session_id: int, kind: str = Query("fake"),

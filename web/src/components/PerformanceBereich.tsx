@@ -7,6 +7,7 @@ import { useT } from "../i18n";
 import { FedPerformanceTor } from "../federation/FedPerformanceTor";
 import { Avatar, Card, Spinner } from "./ui";
 import { Flagge } from "./Flagge";
+import { openDmOverlay } from "./DmWidget";
 import { Reiterleiste } from "./Reiter";
 import { KATS, KatIcon, wertText, type Kat } from "./perfKats";
 import { sportLabel, standardSportart } from "../lib/sportClass";
@@ -139,6 +140,7 @@ function PerformanceInhalt() {
         reiter={[{ id: "tage", label: t("perf.tab.tage") }, { id: "saison", label: t("perf.rangliste.titel") },
           ...(daten?.saison || unter === "punkte" ? [{ id: "punkte", label: t("perf.punkteTag") }] : [])]} />
       <div className="space-y-4">
+        {daten?.sperre && <Sperre s={daten.sperre} />}
         {fehler ? <Card className="p-4 text-sm text-red-700 dark:text-red-400">{fehler}</Card> : !daten ? <Spinner /> : unter === "punkte" ? (
           daten.saison ? <SaisonRegeln s={daten.saison} /> : <Card className="p-6 text-center text-slate-300">{t("perf.rangliste.leer")}</Card>
         ) : saisonAnsicht ? (
@@ -148,7 +150,7 @@ function PerformanceInhalt() {
           <>
             {/* Ohne gewertete Tage dasselbe Layout mit „–" bzw. 0 (Jan 07.12.2026: „kann das nicht schon die ganzen kacheln
                 und panels … anzeigen … anstelle nur so eines leeren spruchs?"); der Satz bleibt als Hinweis darueber */}
-            {alle.length === 0 && <p className="rounded-lg bg-brand-500/10 px-3 py-2 text-slate-200">{t("perf.leer")}</p>}
+            {alle.length === 0 && !daten.sperre && <p className="rounded-lg bg-brand-500/10 px-3 py-2 text-slate-200">{t("perf.leer")}</p>}
             <UebersichtTab je={je} alle={alle} tage={tage} saison={daten?.saison}
               nachSchnitt={nachSchnitt} onSchnitt={schnittSetzen}
               onRangliste={daten?.saison?.rangliste ? () => { saisonZeigen(true); window.scrollTo({ top: 0 }); } : undefined} />
@@ -169,6 +171,23 @@ function PerformanceInhalt() {
         <p className="text-xs text-slate-400">{t("perf.intro", { n: daten?.min_feld ?? 5 })}</p>
       </div>
     </div>
+  );
+}
+
+/** Von einem Admin fuer die Saison aus dem Board genommen (Jan 24.12.2026): der Fahrer sieht es samt Grund und kann schreiben.
+ *  Einen eigenen Austritt gibt es bewusst nicht. */
+function Sperre({ s }: { s: { jahr: number; grund: string | null; von: number | null } }) {
+  const t = useT();
+  return (
+    <Card className="border-amber-500/50 p-4">
+      <h3 className="font-semibold text-slate-100">{t("perf.sperre.titel", { jahr: s.jahr })}</h3>
+      <p className="mt-1 text-sm text-slate-300">{t("perf.sperre.text")}</p>
+      {s.grund && <p className="mt-2 text-sm text-slate-100">{t("perf.sperre.grund", { grund: s.grund })}</p>}
+      {s.von != null && (
+        <button type="button" onClick={() => openDmOverlay(s.von!)}
+          className="mt-3 rounded-lg bg-brand-500 px-3 py-1.5 text-sm font-semibold text-slate-950 hover:bg-brand-400">{t("perf.sperre.schreiben")}</button>
+      )}
+    </Card>
   );
 }
 
