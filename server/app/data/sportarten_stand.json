@@ -1012,12 +1012,12 @@
       "merkmale": {
         "erkennung": {
           "status": "teilweise",
-          "en": "Rides are movement on the GPS track without lift rides: lifts are recognised by their straight, even path, stops on the lift and the climb (altitude from the file or, without one, from a terrain model).",
+          "en": "Rides are movement on the GPS track without lift rides and walks (below 8 km/h): lifts are recognised by their straight, even path, stops on the lift and the climb (altitude from the file or, without one, from a terrain model).",
           "seit": "2026-12-07",
           "wo": [
             "server"
           ],
-          "notiz": "analysis/paddellauf.py-Schwellen; Bausteine detect_v2_002 (Despike, Lift-Geometrie), 003 (Lift per Hoehe, Halt im Lift), 004 (07.12.2026: Hoehe aus Gelaendemodell Copernicus DEM GLO-30 fuer Aufnahmen ohne Hoehe, app/gelaende.py). Handy-Aufnahmen trennen Lifte damit wie die Garmin-Datei derselben Fahrt."
+          "notiz": "analysis/paddellauf.py-Schwellen; Bausteine detect_v2_002 (Despike, Lift-Geometrie), 003 (Lift per Hoehe, Halt im Lift), 004 (07.12.2026: Hoehe aus Gelaendemodell Copernicus DEM GLO-30 fuer Aufnahmen ohne Hoehe, app/gelaende.py), 005 (24.12.2026: Fusswege < 8 km/h zaehlen nicht, metrics.fusswege). Handy-Aufnahmen trennen Lifte damit wie die Garmin-Datei derselben Fahrt."
         },
         "tempo": {
           "status": "live",
@@ -1851,6 +1851,18 @@
     }
   ],
   "verlauf": [
+    {
+      "datum": "2026-12-24",
+      "sport": [
+        "ski_alpin",
+        "snowboard_alpin"
+      ],
+      "merkmal": "erkennung",
+      "was": "Fusswege (z. B. Parkplatz-Lift) zaehlen nicht mehr als Abfahrt: schnellste 5 s eines Laufs unter 8 km/h (detect_v2_005). Gelaende-Kacheln fuer Suedfinnland und Avoriaz freigegeben.",
+      "wo": [
+        "server"
+      ]
+    },
     {
       "datum": "2026-12-12",
       "sport": [

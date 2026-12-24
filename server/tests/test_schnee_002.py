@@ -164,3 +164,31 @@ def test_abfahrt_bleibt_mit_hoehe():
     teile = [(4, 9.0, k, -2.5) for k in (150, 210) * 20]       # Schwuenge bergab
     t, lat, lon, v, hoehe = _spur(teile)
     assert not D3.lifte_bestimmen(t, lat, lon, v, hoehe).any()
+
+
+def test_fusswege_zaehlen_nicht_als_abfahrt():
+    """Fassung 005 (24.12.2026): Weg vom Parkplatz (5 km/h) ist keine Abfahrt; langsame Abfahrt (10 km/h) bleibt."""
+    from app.analysis.bausteine import detect_v2_004 as D4
+    from app.analysis.bausteine import detect_v2_005 as D5
+    from app.analysis.paddellauf import v2_parameter
+    from app.analysis.rechenwege import datei_fuer
+    from app.analysis.timebase import build_timebase
+
+    def spur(tempi):
+        gps, d = [], 0.0
+        for i, v in enumerate(tempi):
+            d += v
+            quer = 6.0 * math.sin(i / 6.0) if v > 3 else 0.0        # Schwuenge, sonst waere es ein Lift
+            gps.append([i * 1000, 47.0 - d / 111195.0, 13.0 + quer / 75800.0, v, 0, 4.0])
+        return gps
+    gehen, schnell, langsam = 5 / 3.6, 12.0, 10 / 3.6
+    gps = spur([0] * 20 + [gehen] * 60 + [0] * 30 + [schnell] * 80 + [0] * 30 + [langsam] * 60 + [0] * 20)
+    for D, laeufe, wege in ((D4, 3, None), (D5, 2, 1)):
+        tb = build_timebase(gps, np.zeros((0, 3), dtype=np.int16), 2048, None)
+        r = D.detect_v2(tb, judge_fremdkraft=False, max_foil_speed=80 / 3.6, run_max_kmh=130, **v2_parameter())
+        assert len(r["segments"]) == laeufe == r["metrics"]["num_segments"] == r["metrics"]["abfahrten"]
+        if wege is not None:
+            assert len(r["metrics"]["fusswege"]) == wege and r["metrics"]["fusswege"][0]["kmh"] < 8
+            assert r["foiling_time_s"] < 160 and r["segments"][0]["max_speed_mps"] > 10
+    assert datei_fuer("snowboard_alpin", "detect_v2", None) == datei_fuer("ski_alpin", "detect_v2", None) == "detect_v2_005"
+    assert datei_fuer("pumpfoil", "detect_v2", None) != "detect_v2_005"

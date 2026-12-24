@@ -10,5 +10,8 @@ Kachel = 1°x1°, benannt nach der Suedwest-Ecke (N47E013 = 47-48° N, 13-14° O
 """
 
 KACHELN: dict[str, str] = {
+    "N46E006": "43372378d9fdbcba2d8acd6a2b58c8a0d19ba7d2d49e16297bc48d9365f26493",
     "N47E013": "0c5ae70d6d58212f8ecd001c0e1a88e374ea42457a16d8ca0ac971fc2c29c680",
+    "N61E024": "8edde8d512484b6db63dca335efac43e42ac0fb988f359a5411cd1bd1e4c7d50",
+    "N61E025": "d30c76834081ababaa38794ab2a2171444deafd9808b0ca7be697cb9d33eec50",
 }
