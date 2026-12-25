@@ -179,19 +179,21 @@ private class Reihe(val name: String, val werte: List<Double>, val farbe: androi
  * faster"). Beide speisen denselben Index, damit Zeiger und Zeichnung nie auseinanderlaufen.
  */
 @Composable
-fun LageAnsicht(s: SessionDetail, run: Int?) {
+fun LageAnsicht(s: SessionDetail, run: Int?, ausschnitt: Pair<Long, Long>? = null) {
     if (s.placement != "board") return
     var fenster by remember { mutableStateOf(1.0) }
     var d by remember(s.id) { mutableStateOf<BoardAttitude?>(null) }
     var laden by remember { mutableStateOf(true) }
     // Standard: alles in EINEM Bild (Jan, 21.09.) — der Vergleich der Kurven ist der Zweck.
     var zusammen by remember { mutableStateOf(true) }
-    var pos by remember(s.id, run) { mutableStateOf(1f) }          // 0..1 auf der Zeitachse
+    var pos by remember(s.id, run, ausschnitt) { mutableStateOf(1f) }          // 0..1 auf der Zeitachse
     var spielt by remember(s.id, run) { mutableStateOf(false) }
     var gezogen by remember { mutableStateOf(false) }
-    LaunchedEffect(s.id, run, fenster) {
+    LaunchedEffect(s.id, run, fenster, ausschnitt) {
         laden = true
-        d = try { Api.boardAttitude(s.id, run = run, hz = 20, yawWindowS = fenster) } catch (_: Exception) { null }
+        d = try { Api.boardAttitude(s.id, run = run, hz = 20, yawWindowS = fenster, vonMs = ausschnitt?.first, bisMs = ausschnitt?.second) }
+            // Abgebrochen (anderer Lauf gewaehlt): nicht „keine Daten“ melden, der naechste Abruf laeuft schon
+            catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (_: Exception) { null }
         laden = false
     }
     val daten = d
@@ -305,10 +307,26 @@ private fun LageInhalt(
         Spacer(Modifier.height(10.dp))
     }
 
-    LageKurven(reihen, tMs, pos, idx, zusammen, d.auswahlVonMs, d.auswahlBisMs, onPos, onZiehen)
+    // Ausschnitt der Kurven vergroessern (Web: Bereich aufziehen). `pos` bleibt ein Bruchteil der GANZEN Reihe.
+    var bereich by remember(d) { mutableStateOf(0f..1f) }
+    val gezoomt = bereich.start > 0f || bereich.endInclusive < 1f
+    val v0 = ((tMs.size - 1) * bereich.start).roundToInt().coerceIn(0, tMs.size - 1)
+    val v1 = ((tMs.size - 1) * bereich.endInclusive).roundToInt().coerceIn(v0, tMs.size - 1)
+    if (gezoomt && v1 - v0 >= 2) {
+        val teil = remember(reihen, v0, v1) { reihen.map { r -> Reihe(r.name, r.werte.subList(v0, minOf(v1 + 1, r.werte.size)), r.farbe, r.einheit) } }
+        val n = v1 - v0
+        val p = (idx - v0) / n.toFloat()
+        LageKurven(teil, tMs.subList(v0, v1 + 1), p.coerceIn(0f, 1f), (idx - v0).coerceIn(0, n), zusammen, d.auswahlVonMs, d.auswahlBisMs,
+            { x -> onPos((v0 + x * n) / (tMs.size - 1)) }, onZiehen)
+    } else LageKurven(reihen, tMs, pos, idx, zusammen, d.auswahlVonMs, d.auswahlBisMs, onPos, onZiehen)
+    if (tMs.size > 40) {
+        androidx.compose.material3.RangeSlider(value = bereich, modifier = Modifier.fillMaxWidth(),
+            onValueChange = { if (it.endInclusive - it.start >= 0.02f) bereich = it })
+        if (gezoomt) androidx.compose.material3.TextButton(onClick = { bereich = 0f..1f }) { Text(I18n.t("board.zoomReset")) }
+    }
     Row(Modifier.fillMaxWidth().padding(top = 2.dp), horizontalArrangement = Arrangement.SpaceBetween) {
         listOf(0f, 0.5f, 1f).forEach { f ->
-            val i = ((tMs.size - 1) * f).roundToInt().coerceIn(0, tMs.size - 1)
+            val i = (v0 + (v1 - v0) * f).roundToInt().coerceIn(0, tMs.size - 1)
             Text(uhrzeit(tMs[i]), style = MaterialTheme.typography.labelSmall, color = grau)
         }
     }

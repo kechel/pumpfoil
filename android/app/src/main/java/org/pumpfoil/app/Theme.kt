@@ -88,12 +88,26 @@ private val LightColors = lightColorScheme(
     surfaceContainer = Color(0xFFF8FAFC),
 )
 
+/** Wie viele helle Leisten (Marken-Cyan) gerade hinter der Statusleiste liegen; gezaehlt, weil sich beim Seitenwechsel zwei ueberlappen. */
+object Statusleiste {
+    var helleLeisten by androidx.compose.runtime.mutableIntStateOf(0)
+    @Composable fun Hell() = androidx.compose.runtime.DisposableEffect(Unit) { helleLeisten++; onDispose { helleLeisten-- } }
+}
+
 @Composable
 fun PumpfoilTheme(content: @Composable () -> Unit) {
     val dark = when (ThemeState.mode) {
         "light" -> false
         "dark" -> true
         else -> isSystemInDarkTheme()
+    }
+    // Symbole der Statusleiste: dunkel ueber den hellen Marken-Leisten, sonst passend zum Seitenhintergrund (im Dunkelmodus hell).
+    val dunkleSymbole = !dark || (Statusleiste.helleLeisten > 0 && LesendeKopie.stand == null)
+    val view = androidx.compose.ui.platform.LocalView.current
+    androidx.compose.runtime.SideEffect {
+        (view.context as? android.app.Activity)?.window?.let {
+            androidx.core.view.WindowCompat.getInsetsController(it, view).isAppearanceLightStatusBars = dunkleSymbole
+        }
     }
     // Schriftgroesse als UNTERGRENZE wie in iOS: wer am System schon groesser eingestellt hat, behaelt das; 100 % = genau
     // die System-Einstellung. Wirkt auf alles in sp, nicht auf feste dp-Groessen (Kacheln, Teilen-Bilder).

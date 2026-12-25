@@ -164,7 +164,7 @@ fun CommunityScreen(onOpen: (Int) -> Unit, onFoilStats: () -> Unit = {}, onWatch
     // Ein reiner Filter, er gibt nichts frei (server app/freunde.py). Freunde zaehlen wie „alle".
     var freunde by remember { mutableStateOf(genauGemerkt == "freunde") }
     // Sportart wie im Web (19.10.2026): Rekorde und Bestenliste je Sportart; Standard Pumpfoil.
-    var sportart by remember { mutableStateOf(prefs.getString("foil_komm_sport", null) ?: "pumpfoil") }
+    var sportart by remember { mutableStateOf(prefs.getString("foil_komm_sport", null) ?: RanglistenSport.aktuell(ctxPrefs)) }
     var sportListe by remember { mutableStateOf<List<String>>(listOf("pumpfoil")) }
     LaunchedEffect(Unit) {
         sportListe = try { sortiereSports(Api.communitySports().map { it.sport }.filter { it.isNotEmpty() }).ifEmpty { listOf("pumpfoil") } }

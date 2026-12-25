@@ -76,6 +76,7 @@ struct UploadCardRow: View {
     /// ist die Karte ein Link, dort gehoert kein Knopf hinein.
     var abschliessen: (() -> Void)? = nil
     var busy: Bool = false
+    var fehler: Bool = false
     @AppStorage("appLang") private var lang = "de"
 
     var body: some View { rowView(s) }
@@ -102,6 +103,7 @@ struct UploadCardRow: View {
         if let abschliessen, s.has_gps {
             Button(Loc.t(busy ? "common.loading" : "upload.markFinished", lang)) { abschliessen() }
                 .buttonStyle(.borderedProminent).disabled(busy)
+            if fehler { Text(Loc.t("profile.error", lang)).font(.subheadline).foregroundColor(.red) }
         }
     }
 
@@ -161,10 +163,11 @@ struct SessionUploadCard: View {
     var nachher: (() async -> Void)? = nil
     @State private var row: InProgressSession? = nil
     @State private var busy = false
+    @State private var fehler = false
 
     var body: some View {
         Group {
-            if let row { UploadCardRow(s: row, abschliessen: { markieren() }, busy: busy) }
+            if let row { UploadCardRow(s: row, abschliessen: { markieren() }, busy: busy, fehler: fehler) }
         }
         .task { await poll() }
     }
@@ -174,11 +177,12 @@ struct SessionUploadCard: View {
     private func markieren() {
         guard !busy else { return }
         busy = true
+        fehler = false
         Task {
             if (try? await Api.finalizeSession(id)) != nil {
                 row = nil
                 await nachher?()
-            }
+            } else { fehler = true }
             busy = false
         }
     }

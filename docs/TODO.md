@@ -39,9 +39,16 @@ Sonder-Einstellungen der Tester stehen dabei, damit sie keinen Versionsvergleich
   Nummern; deren Inhalt ist mit drin. Android im Emulator durchgeklickt (Beispielpunkte ueber einen Zwischenserver), Unit-Tests + R8-Bau
   gruen. **iOS nur `swiftc -parse`:** neue Datei `PerfPunkte.swift` → `xcodegen generate`, dann in Xcode bauen und die Wege antippen.
   Nach der Freigabe beider Apps „in den Apps vorerst auf der Startseite" aus `nerd10.i18n.ts` streichen.
-- **📝 25.12. — fehlt noch in BEIDEN Apps (am Code geprueft):** Laeufe vergleichen (Web Home › Stats › Vergleich, `LaengsteLaeufe.tsx`,
-  `/api/sessions/longest-runs`) und die antippbare Carve-Liste unter der Karte (`SessionDetail.tsx`). Nebenbei gefunden: eine exakt
-  senkrechte Spur (nur kuenstliche Testsessions) zoomt die Android-Karte auf die halbe Welt.
+- **🔲 25.12. — Android 1.1.59 (74) / Wear 1.2.59 (1070, ohne Aenderung) / iOS 1.1.75 (87) GEBUMPT, noch NICHT einreichen, solange 1.1.58 / 1.1.74
+  geprueft werden.** Alle bis dahin nur im Web vorhandenen Fahrer-Funktionen in einem Release (Jan 25.12.): Laeufe vergleichen (Home ›
+  Stats, dort jetzt auch Rekorde), Session abspielen, Carve-/Gleitphasen-Liste, „vs. Optimal" + eigene Tempo-Skala, Session trennen,
+  Lauf kuerzen, Garmin-Quelle umschalten, Export CSV/Original, haengenden Upload abschliessen, Startversuch waehlen, Lage-Zoom,
+  Starthilfe fuer leere Konten, Uhr-Layout-Hinweis, Foil-Statistik „Low End", Uhrensuche, Spot-Fotos ordnen, Ranglisten-Sportart,
+  Gewicht verbergen + Verlauf. **iOS nur an Attrappen typgeprueft:** `xcodegen generate`, bauen, antippen.
+  Bewusst nicht in den Apps: Push-Meldungen (nur Web) — braucht Jans Entscheidung (Push-Dienste von Google/Apple).
+  Bekannt: eine exakt senkrechte Spur (nur kuenstliche Testsessions) zoomt die Android-Karte auf die halbe Welt.
+  Android: R8-Fassung im Emulator mit echten Daten durchgeklickt (Vergleich, Wiedergabe auch im Vollbild, Trennen-Dialog, dunkel).
+  Offen: Trennen/Aufheben/Kuerzen nur bis zur Anfrage geprueft, nicht gegen die echte Server-Antwort.
 - **🟡 23.12. — Android 1.1.57 (72) in der HUAWEI AppGallery EINGEREICHT** (Jans Meldung; ohne Festland-China): Protokoll der
   HUAWEI-Strecke, lesbare Anmeldefehler, richtiger Fingerabdruck der Uhren-App. **Nach der Freigabe:** Pumpfoil GT 1.0.12 bauen und
   einreichen. Google Play: statt 1.1.57 gleich 1.1.58 (s. oben).

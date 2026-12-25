@@ -89,6 +89,7 @@ fun FoilStatsScreen(onBack: () -> Unit, onWatchStats: () -> Unit = {},
                     "best" -> it.bestDistanceM
                     "dur" -> it.bestDurationS
                     "hz" -> it.avgPumpHz
+                    "low" -> it.lowEndKmh
                     else -> it.sessions.toDouble()
                 }
             }
@@ -120,6 +121,11 @@ fun FoilStatsScreen(onBack: () -> Unit, onWatchStats: () -> Unit = {},
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(top = 8.dp))
+                // Low End (Web 01.11.2026): was der Wert misst
+                Text(I18n.t("foilStats.lowEndHint"),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(top = 4.dp))
                 Text(I18n.t("foilStats.scootHint"),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -136,6 +142,7 @@ fun FoilStatsScreen(onBack: () -> Unit, onWatchStats: () -> Unit = {},
                     sortChip(I18n.t("foilstats.bestKm"), "best", sortKey, sortAsc, ::sel)
                     sortChip(I18n.t("rec.longestRun"), "dur", sortKey, sortAsc, ::sel)
                     sortChip("Ø ${PumpUnit.unitLabel()}", "hz", sortKey, sortAsc, ::sel)
+                    sortChip(I18n.t("foilStats.colLowEnd"), "low", sortKey, sortAsc, ::sel)
                 }
             }
             error?.let { e -> item { Text(e, color = MaterialTheme.colorScheme.error) } }
@@ -174,6 +181,12 @@ private fun statCard(s: FoilStat, onFoil: (FoilStat) -> Unit = {}) {
         Column(Modifier.padding(12.dp)) {
             Text("${s.brand} ${s.model} ${s.size}", fontWeight = FontWeight.SemiBold)
             kennzahlen(s.sessions, s.laeufe, s.users, s.avgSpeedKmh, s.metersPerPump, s.avgPumpHz, s.bestDistanceM, s.bestDurationS)
+            Column(Modifier.fillMaxWidth().padding(top = 10.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                metric(s.lowEndKmh?.let { "%.1f km/h".format(it) } ?: "–", I18n.t("foilStats.colLowEnd"))
+                if (s.lowEndKmh == null) Text(I18n.t("foilStats.lowEndWenig").replace("{fahrer}", "${s.lowEndFahrer}").replace("{laeufe}", "${s.lowEndLaeufe}"),
+                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+            }
             // Zweiter Block: dasselbe Foil am Foil Scooter (Web: zweite Tabellenzeile, Jan 18.11.2026).
             s.scoot?.let { c ->
                 HorizontalDivider(Modifier.padding(top = 12.dp))

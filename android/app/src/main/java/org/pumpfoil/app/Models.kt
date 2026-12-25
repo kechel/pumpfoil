@@ -34,6 +34,11 @@ data class PairedDevice(
     // gefahrlos entfernen darf; sonst nur ausblenden (sonst verliert die Session ihr Geraet).
     val sessions: Int = 0,
     @SerialName("hidden_at") val hiddenAt: String? = null,
+    // Eigene Layouts dieser Uhr: ob sie welche bekommt (on | off_user | off_memory | off_canary | off_model | off_nolayout)
+    // und wie oft sie nach einem Layout abgestuerzt ist (Web Account.tsx).
+    @SerialName("layout_capable") val layoutCapable: Boolean = false,
+    @SerialName("layout_state") val layoutState: String? = null,
+    @SerialName("layout_canary_count") val layoutCanaryCount: Int = 0,
     // Zahl der AUSGEBLENDETEN Eintraege desselben Nutzers — steht in jeder Antwort, damit die
     // Oberflaeche "N ausgeblendete anzeigen" anbieten kann, ohne ein zweites Mal zu fragen.
     @SerialName("hidden_total") val hiddenTotal: Int = 0,
@@ -1217,6 +1222,10 @@ data class FoilStat(
     @SerialName("best_duration_s") val bestDurationS: Double? = null,
     @SerialName("avg_pump_hz") val avgPumpHz: Double? = null,
     val laeufe: Int? = null,   // nur mit Lauf-Filter: so viele Laeufe stecken in den Zahlen
+    // Low End (Web 01.11.2026): niedrigstes gehaltenes Tempo; null = zu wenige Fahrer/Laeufe
+    @SerialName("low_end_kmh") val lowEndKmh: Double? = null,
+    @SerialName("low_end_laeufe") val lowEndLaeufe: Int = 0,
+    @SerialName("low_end_fahrer") val lowEndFahrer: Int = 0,
     val scoot: FoilStatScoot? = null,   // nur mit mitScoot: dieselben Kennzahlen aus Foil-Scoot-Sessions (18.11.2026)
 )
 
@@ -1365,7 +1374,8 @@ data class Manoever(val i: Int = 0, @SerialName("t_ms") val tMs: Long = 0, val t
 data class ManoeverZahl(val durch: Int = 0, val ab: Int = 0)
 
 @Serializable
-data class ManoeverZahlen(val wende: ManoeverZahl = ManoeverZahl(), val halse: ManoeverZahl = ManoeverZahl())
+data class ManoeverZahlen(val wende: ManoeverZahl = ManoeverZahl(), val halse: ManoeverZahl = ManoeverZahl(),
+                         @SerialName("max_je_lauf") val maxJeLauf: Int = 0)
 
 // Hoehe laufen (19.10.2026): VMG zum Wind aus Spur + Modellwind (server app/manoever.hoehe).
 @Serializable
@@ -1435,6 +1445,10 @@ data class SportProfil(
     // false = Sportart ohne On-Foil-Fahren (Kitesurfen, Windsurfen, Snowkite, SUP ohne Foil … — 25.10.2026, wie PWA)
     val foil: Boolean = true,
 )
+
+/** `aktiv` = angezeigte Fassung, `netz` = welche im Netz zaehlt: „app" | „garmin". */
+@Serializable
+data class GarminVarianten(val garmin: Int = 0, val app: Int = 0, val netz: String = "", val aktiv: String = "garmin", val unterschied: Boolean = false)
 
 /** Eine Aufnahme einer Fahrt (server sessions.py _aufnahmen, 09.12.2026). `art`: garmin | app | datei | verknuepfung |
  *  zusammengefuehrt | geteilt; `quelle` nur bei verknuepfung (Suunto, Polar …). */
@@ -1507,6 +1521,11 @@ data class SessionDetail(
     @SerialName("merged_count") val mergedCount: Int = 0,   // >0 -> aus N Sessions zusammengeführt
     // Alle Aufnahmen dieser Fahrt (Web 576e3861a, App-Port 19.12.2026): nur bei mehr als einer; aeltere Server: null
     val aufnahmen: List<Aufnahme>? = null,
+    // Teil einer getrennten Session (server/app/split.py): Original und alle Teile, zeitlich sortiert
+    @SerialName("split_from") val splitFrom: Int? = null,
+    @SerialName("split_teile") val splitTeile: List<Int> = emptyList(),
+    // Garmin Connect + eigene Aufnahme derselben Fahrt (Web 09.12.2026); aeltere Server: null
+    @SerialName("garmin_varianten") val garminVarianten: GarminVarianten? = null,
     @SerialName("device_label") val deviceLabel: String? = null,   // Uhr-Bezeichnung der Aufnahme
     // „Ort verbergen": `ortVerborgen` = der Server hat Ort und Spur nach Point Nemo versetzt (auch
     // fuer den Besitzer); `ortSichtbarkeit` ist die EIGENE Wahl dieser Aufnahme: null/"" = wie im

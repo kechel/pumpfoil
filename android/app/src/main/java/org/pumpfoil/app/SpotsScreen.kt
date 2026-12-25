@@ -196,7 +196,7 @@ fun SpotsScreen(onOpenSpot: (String) -> Unit = {}, onOpenSession: (Int) -> Unit 
     // waere ein gruenes Buendel nach dem Filtern verschwunden. Die kleinen bleiben dabei cyan.
     val sichtbar = remember(items, nurNotes, nurAktiv, aktivEinzeln, aktivGegend) {
         items.filter { s ->
-            (!nurNotes || s.notes > 0) &&
+            (!nurNotes || s.notes > 0) &&   // Haken im Reiter Liste, gilt auch fuer die Karte (wie Web)
                 (!nurAktiv || (s.spotId != null && (s.spotId in aktivEinzeln || s.spotId in aktivGegend)))
         }
     }
@@ -269,7 +269,7 @@ fun SpotsScreen(onOpenSpot: (String) -> Unit = {}, onOpenSession: (Int) -> Unit 
             )
             HeatmapLaden(karte, heat, heatArt, sport) { heatSessions = it }
             if (!karteAn) {
-                SpotsReiterInhalt(tab, items, sports, sport, { sport = it }, listeSuche, { listeSuche = it }, oeffneSpot,
+                SpotsReiterInhalt(tab, items, sports, sport, { sport = it }, nurNotes, { nurNotes = it }, listeSuche, { listeSuche = it }, oeffneSpot,
                                   onOpenSession, onOpenSpot, onOpenRoute)
                 return@Column
             }
@@ -553,6 +553,7 @@ private fun sichern(map: MapView) {
  */
 @Composable
 private fun SpotsReiterInhalt(tab: String, items: List<SpotMapItem>, sports: List<SportRuns>, sport: String, onSport: (String) -> Unit,
+                              nurNotes: Boolean, onNurNotes: (Boolean) -> Unit,
                               suche: String, onSuche: (String) -> Unit, oeffneSpot: (String) -> Unit,
                               onOpenSession: (Int) -> Unit, onOpenSpot: (String) -> Unit, onOpenRoute: (String, Int) -> Unit) {
     LazyColumn(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
@@ -570,7 +571,14 @@ private fun SpotsReiterInhalt(tab: String, items: List<SpotMapItem>, sports: Lis
                         }
                     }
                 }
-                val liste = items.filter { it.spotId != null && (suche.isBlank() || passtZu(suche, it.spot, it.water)) }
+                val mitText = items.count { it.notes > 0 }
+                if (mitText > 0 || nurNotes) item {
+                    Row(Modifier.fillMaxWidth().clickable { onNurNotes(!nurNotes) }.padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                        androidx.compose.material3.Checkbox(checked = nurNotes, onCheckedChange = { onNurNotes(it) })
+                        Text("${I18n.t("spots.onlyWithNotes")} ($mitText)", style = MaterialTheme.typography.bodyMedium)
+                    }
+                }
+                val liste = items.filter { it.spotId != null && (!nurNotes || it.notes > 0) && (suche.isBlank() || passtZu(suche, it.spot, it.water)) }
                     .sortedByDescending { it.sessions }.take(200)
                 if (liste.isEmpty()) item {
                     Text(I18n.t("spots.empty"), Modifier.padding(16.dp), color = MaterialTheme.colorScheme.onSurfaceVariant)

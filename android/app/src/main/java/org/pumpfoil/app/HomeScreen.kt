@@ -344,21 +344,22 @@ fun HomeScreen(onOpen: (Int, Long?) -> Unit, onOpenSessions: () -> Unit = {}, on
             // „Spots" nur mit Homespot oder eigenen Spots, „Profil" nur mit bekannter eigener ID (wie PersonalHome.tsx).
             // Abzeichen am Reiter „Team" (Web 06.11.2026): LIVE bzw. Zahl der kommenden Events der eigenen Teams.
             val teamEvAbz = rememberEventAbzeichen(meine = true)
-            // Reihenfolge wie im Web (Jan 21.11.2026): Overview, Spots, Team, Records, Stats, Watches, Profile. Performance ist
+            // Reihenfolge wie im Web (Jan 21.11.2026): Overview, Spots, Team, Stats, Watches, Profile (Records seit 03.12.2026 im Web unter Stats). Performance ist
             // seit 24.12.2026 ein Reiter der Community (CommunityScreen)
             val homeReiter = listOfNotNull(
                 ReiterDef("uebersicht", I18n.t("tab.overview")),
                 if (homespotId != null || !meineSpots.isNullOrEmpty()) ReiterDef("spots", I18n.t("nav.spots")) else null,
                 ReiterDef("team", I18n.t("tab.team"),
                     badge = if (teamEvAbz.live || teamEvAbz.bald > 0) ({ EventAbzeichen(teamEvAbz.live, teamEvAbz.bald) }) else null),
-                ReiterDef("rekorde", I18n.t("side.records")),
                 ReiterDef("stats", I18n.t("tab.stats")),
                 ReiterDef("uhren", I18n.t("ptab.watches")),
                 if ((profile?.id ?: 0) > 0) ReiterDef("profil", I18n.t("nav.profile")) else null)
+            // „Rekorde" war bis 25.12.2026 ein eigener Reiter und liegt jetzt wie im Web unter Stats
+            ReiterSpeicher.von("home", "uebersicht").let { if (it.value == "rekorde") { it.value = "stats"; ReiterSpeicher.von("homestats", "rekorde").value = "rekorde" } }
             var tab by rememberReiter("home", homeReiter.map { it.id }, "uebersicht")
-            // Spots und Uhren haben eine zweite Zeile darunter ->
+            // Spots, Uhren und Stats haben eine zweite Zeile darunter ->
             // den aktiven Reiter in ihrer Farbe hinterlegen.
-            val mitUnterzeile = tab == "spots" || tab == "uhren"
+            val mitUnterzeile = tab == "spots" || tab == "uhren" || tab == "stats"
             Reiterleiste(homeReiter, tab, { tab = it }, unter = mitUnterzeile)
             Spacer(Modifier.height(if (mitUnterzeile) 0.dp else 10.dp))
 
@@ -461,11 +462,7 @@ fun HomeScreen(onOpen: (Int, Long?) -> Unit, onOpenSessions: () -> Unit = {}, on
             if (latest.isEmpty() && !latestGeladen) {
                 Box(Modifier.fillMaxWidth().padding(20.dp), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
             } else if (latest.isEmpty()) {
-                Card(Modifier.fillMaxWidth()) {
-                    Text(I18n.t("sessions.empty"), Modifier.padding(20.dp).fillMaxWidth(),
-                        textAlign = androidx.compose.ui.text.style.TextAlign.Center,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant)
-                }
+                Starthilfe({ neu -> if (neu != null) onOpen(neu, null) else WatchSync.tick.value++ })
             } else {
                 latest.forEach { s ->
                     SessionRow(s, Modifier.padding(vertical = ListenAnsicht.abstand)) { onOpen(s.id, s.dataVersion) }
@@ -496,78 +493,6 @@ fun HomeScreen(onOpen: (Int, Long?) -> Unit, onOpenSessions: () -> Unit = {}, on
             }
             }   // uebersicht
 
-            if (tab == "rekorde") {
-            stats?.let { st ->
-                // Rekorde-Kopf + Accel/alle-Umschalter (zuerst, wie PWA).
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(I18n.t("side.records"), style = MaterialTheme.typography.titleMedium)
-                    Spacer(Modifier.width(8.dp))
-                    Seg(accelOnly, I18n.t("side.onlyAccel")) { accelOnly = true }
-                    Spacer(Modifier.width(4.dp))
-                    Seg(!accelOnly, I18n.t("side.all")) { accelOnly = false }
-                }
-                // Sportart der eigenen Rekorde — nur wenn es ueberhaupt mehr als eine gibt
-                // (Paritaet Punkt 7). Sonst ist ein Auswahlfeld mit einem Eintrag nur Ballast.
-                if (st.sports.size > 1) {
-                    Spacer(Modifier.height(6.dp))
-                    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
-                        horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        st.sports.forEach { sc ->
-                            val aktiv = (sportart ?: st.sport) == sc.sport
-                            Seg(aktiv, "${I18n.t("cls.sport." + sc.sport)} (${sc.sessions})") {
-                                sportart = sc.sport
-                            }
-                        }
-                    }
-                }
-                // Zeitraum: wirkt auf Rekorde UND Gesamtwerte (Paritaet Punkt 8). Waagerecht
-                // scrollbar, damit fuenf Knoepfe auch auf schmalen Geraeten alle erreichbar sind.
-                Spacer(Modifier.height(6.dp))
-                Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
-                    horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    HOME_STAT_WINDOWS.forEach { (k, lbl) ->
-                        Seg(zeitraum == k, I18n.t(lbl)) { fensterAuto = false; zeitraum = k }
-                    }
-                }
-                Spacer(Modifier.height(8.dp))
-
-                // EIN Grid: 5 Rekorde (klickbar) + 5 Gesamtwerte — Reihenfolge/Format wie PWA.
-                TileGrid(kachelListe(st), { id -> onOpen(id, null) }, columns = 3)
-
-                // Dieselben Kacheln je Foil. Erst ab ZWEI Gruppen — bei einem einzigen Foil
-                // waere der Block eine wortgleiche Wiederholung der Zahlen darueber. Welche
-                // Foils auftauchen, entscheidet das Zeitfenster (PWA 30.08.).
-                if (byFoil.size > 1) {
-                    Spacer(Modifier.height(10.dp))
-                    Text(I18n.t("phome.byFoil").uppercase(), style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    byFoil.forEach { g ->
-                        Spacer(Modifier.height(8.dp))
-                        Row(verticalAlignment = Alignment.Bottom) {
-                            Text(
-                                // brand/model/size sind nur in der Gruppe "ohne Foil" leer.
-                                if (g.foilId != null) foilLabel(g.brand, g.model, g.size, g.aspectRatio)
-                                else I18n.t("phome.noFoil"),
-                                style = MaterialTheme.typography.titleSmall,
-                                maxLines = 2, overflow = TextOverflow.Ellipsis,
-                                modifier = Modifier.weight(1f, fill = false))
-                            Spacer(Modifier.width(6.dp))
-                            Text("${g.sessions} ${I18n.t("side.sessions")}",
-                                style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        }
-                        Spacer(Modifier.height(4.dp))
-                        TileGrid(kachelListe(g.stats), { id -> onOpen(id, null) }, columns = 3)
-                    }
-                }
-            }
-
-            // Eigene Bestwerte je Sportart (20.10.2026), eine Zeile je Sportart.
-            if (sportRek.isNotEmpty()) {
-                Spacer(Modifier.height(10.dp))
-                SportRekordeZeilen(sportRek, I18n.t("phome.sportRec")) { onOpen(it, null) }
-            }
-            }   // rekorde
 
             if (tab == "spots") {
                 HomeSpotsBereich(homespotId, homespotLink, meineSpots, onOpen = { onOpen(it, null) }, onOpenSpot = onOpenSpot)
@@ -641,13 +566,86 @@ fun HomeScreen(onOpen: (Int, Long?) -> Unit, onOpenSessions: () -> Unit = {}, on
             if (tab == "stats") {
             // Zweite Reiterzeile wie Web PersonalHome `StatsBereich` (04.11.2026): Verlauf (eingebettet) · Kennzahlen
             // (Jahresbilanz, Start-Erfolgsquote, Carves, Wenden & Halsen untereinander) · Lage des Bretts.
-            val statsReiter = listOf(ReiterDef("verlauf", I18n.t("nav.history")), ReiterDef("kennzahlen", I18n.t("tab.insights")),
+            val statsReiter = listOf(ReiterDef("rekorde", I18n.t("side.records")), ReiterDef("vergleich", I18n.t("tab.compare")), ReiterDef("verlauf", I18n.t("nav.history")), ReiterDef("kennzahlen", I18n.t("tab.insights")),
                 ReiterDef("brett", I18n.t("home.boardAttitude")),
                 // Tempo-Verteilung (Web 7cbc6abf6, 24.11.2026, docs/TEMPO-VERTEILUNG.md)
                 ReiterDef("tempo", I18n.t("tempo.tab")))
-            var sub by rememberReiter("homestats", statsReiter.map { it.id }, "verlauf")
+            var sub by rememberReiter("homestats", statsReiter.map { it.id }, "rekorde")
             Reiterleiste(statsReiter, sub, { sub = it }, stufe = 2, modifier = Modifier.padding(bottom = 10.dp))
             when (sub) {
+                "rekorde" -> {
+            stats?.let { st ->
+                // Rekorde-Kopf + Accel/alle-Umschalter (zuerst, wie PWA).
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(I18n.t("side.records"), style = MaterialTheme.typography.titleMedium)
+                    Spacer(Modifier.width(8.dp))
+                    Seg(accelOnly, I18n.t("side.onlyAccel")) { accelOnly = true }
+                    Spacer(Modifier.width(4.dp))
+                    Seg(!accelOnly, I18n.t("side.all")) { accelOnly = false }
+                }
+                // Sportart der eigenen Rekorde — nur wenn es ueberhaupt mehr als eine gibt
+                // (Paritaet Punkt 7). Sonst ist ein Auswahlfeld mit einem Eintrag nur Ballast.
+                if (st.sports.size > 1) {
+                    Spacer(Modifier.height(6.dp))
+                    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                        horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        st.sports.forEach { sc ->
+                            val aktiv = (sportart ?: st.sport) == sc.sport
+                            Seg(aktiv, "${I18n.t("cls.sport." + sc.sport)} (${sc.sessions})") {
+                                sportart = sc.sport
+                            }
+                        }
+                    }
+                }
+                // Zeitraum: wirkt auf Rekorde UND Gesamtwerte (Paritaet Punkt 8). Waagerecht
+                // scrollbar, damit fuenf Knoepfe auch auf schmalen Geraeten alle erreichbar sind.
+                Spacer(Modifier.height(6.dp))
+                Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    HOME_STAT_WINDOWS.forEach { (k, lbl) ->
+                        Seg(zeitraum == k, I18n.t(lbl)) { fensterAuto = false; zeitraum = k }
+                    }
+                }
+                Spacer(Modifier.height(8.dp))
+
+                // EIN Grid: 5 Rekorde (klickbar) + 5 Gesamtwerte — Reihenfolge/Format wie PWA.
+                TileGrid(kachelListe(st), { id -> onOpen(id, null) }, columns = 3)
+
+                // Dieselben Kacheln je Foil. Erst ab ZWEI Gruppen — bei einem einzigen Foil
+                // waere der Block eine wortgleiche Wiederholung der Zahlen darueber. Welche
+                // Foils auftauchen, entscheidet das Zeitfenster (PWA 30.08.).
+                if (byFoil.size > 1) {
+                    Spacer(Modifier.height(10.dp))
+                    Text(I18n.t("phome.byFoil").uppercase(), style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    byFoil.forEach { g ->
+                        Spacer(Modifier.height(8.dp))
+                        Row(verticalAlignment = Alignment.Bottom) {
+                            Text(
+                                // brand/model/size sind nur in der Gruppe "ohne Foil" leer.
+                                if (g.foilId != null) foilLabel(g.brand, g.model, g.size, g.aspectRatio)
+                                else I18n.t("phome.noFoil"),
+                                style = MaterialTheme.typography.titleSmall,
+                                maxLines = 2, overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.weight(1f, fill = false))
+                            Spacer(Modifier.width(6.dp))
+                            Text("${g.sessions} ${I18n.t("side.sessions")}",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                        Spacer(Modifier.height(4.dp))
+                        TileGrid(kachelListe(g.stats), { id -> onOpen(id, null) }, columns = 3)
+                    }
+                }
+            }
+
+            // Eigene Bestwerte je Sportart (20.10.2026), eine Zeile je Sportart.
+            if (sportRek.isNotEmpty()) {
+                Spacer(Modifier.height(10.dp))
+                SportRekordeZeilen(sportRek, I18n.t("phome.sportRec")) { onOpen(it, null) }
+            }
+                }
+                "vergleich" -> LaeufeVergleich(onOpenSession = { onOpen(it, null) })
                 "verlauf" -> VerlaufScreen(onOpen = { onOpen(it, null) }, eingebettet = true)
                 "kennzahlen" -> {
                     var etwas = false

@@ -147,6 +147,7 @@ struct SessionDetailView: View {
     // Datei-Export (GPX/FIT): laufende Anfrage + fertige Datei fuers System-Share-Sheet.
     @State private var exportBusy = false
     @State private var exportURL: ExportItem?
+    @State private var exportFehler = false
     @State private var showLink = false        // Teilen-Link-Sheet (Besitzer)
     @State private var shareUrl: String?
     @State private var linkCopied = false
@@ -210,6 +211,7 @@ struct SessionDetailView: View {
             .sheet(isPresented: $showTrim) { trimSheet }
             .sheet(isPresented: $showShare) { shareSheet }
             .sheet(item: $exportURL) { item in ActivityView(items: [item.url]) }
+            .alert(Loc.t("sd.exportFail", lang), isPresented: $exportFehler) { Button("OK", role: .cancel) {} }
             .fullScreenCover(item: $lightbox) { start in
                 PhotoLightboxView(photos: photos, startId: start.id) { lightbox = nil }
             }
@@ -284,9 +286,9 @@ struct SessionDetailView: View {
     // @State aus einem Task heraus zu schreiben ist sonst ein Concurrency-Fehler.
     @MainActor private func exportFertig(_ daten: Data?, _ name: String) {
         exportBusy = false
-        guard let daten else { return }
+        guard let daten else { exportFehler = true; return }
         let ziel = FileManager.default.temporaryDirectory.appendingPathComponent(name)
-        do { try daten.write(to: ziel); exportURL = ExportItem(url: ziel) } catch {}
+        do { try daten.write(to: ziel); exportURL = ExportItem(url: ziel) } catch { exportFehler = true }
     }
 
     /// Dateiname wie server/app/export_track.py:dateiname — pumpfoil-<Datum>-<id>.<endung>,

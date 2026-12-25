@@ -41,6 +41,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 // Prominente Live-Upload-Karte (Home + Sessions): eigene Sessions im Zwischenzustand
 // (recording/live), sobald Chunks am Server ankommen — inkl. „GPS da"-Anzeige, Stall-Hinweis
@@ -166,7 +167,7 @@ private fun SchmaleZeile(s: InProgressSession, onOpen: (Int) -> Unit) {
 // sie wuerde auf sich selbst verlinken. Rendert nichts, sobald der Upload durch ist (dann steht
 // die Session nicht mehr in /in-progress) und die Analyse allein weiterlaeuft.
 @Composable
-fun SessionUploadCard(id: Int, modifier: Modifier = Modifier) {
+fun SessionUploadCard(id: Int, modifier: Modifier = Modifier, onFertig: () -> Unit = {}) {
     var row by remember(id) { mutableStateOf<InProgressSession?>(null) }
     LaunchedEffect(id) {
         while (true) {
@@ -174,11 +175,15 @@ fun SessionUploadCard(id: Int, modifier: Modifier = Modifier) {
             delay(if (row != null) 4000L else 20000L)
         }
     }
-    row?.let { UploadRow(it, onOpen = null, modifier = modifier) }
+    // „Als abgeschlossen markieren" (Web UploadRow abschliessen): der Server rechnet mit dem Vorhandenen final durch.
+    row?.let { UploadRow(it, onOpen = null, modifier = modifier, onFertig = { row = null; onFertig() }) }
 }
 
 @Composable
-private fun UploadRow(s: InProgressSession, onOpen: ((Int) -> Unit)?, modifier: Modifier = Modifier) {
+private fun UploadRow(s: InProgressSession, onOpen: ((Int) -> Unit)?, modifier: Modifier = Modifier, onFertig: () -> Unit = {}) {
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
+    var busy by remember(s.id) { mutableStateOf(false) }
+    var fehler by remember(s.id) { mutableStateOf(false) }
     val accent = MaterialTheme.colorScheme.primary
     val pct = s.uploadTotal?.takeIf { it > 0 }?.let {
         (s.uploadReceived.toFloat() / it).coerceIn(0f, 1f)
@@ -240,8 +245,19 @@ private fun UploadRow(s: InProgressSession, onOpen: ((Int) -> Unit)?, modifier: 
                     Icon(Icons.Filled.Info, null, tint = MaterialTheme.colorScheme.tertiary,
                         modifier = Modifier.size(16.dp))
                     Spacer(Modifier.width(6.dp))
-                    Text(I18n.t(if (s.hasGps) "upload.supersededHint" else "upload.supersededEmpty"),
+                    Text(I18n.t(if (!s.hasGps) "upload.supersededEmpty" else if (onOpen == null) "upload.supersededOwn" else "upload.supersededHint"),
                         style = MaterialTheme.typography.bodyMedium)
+                }
+                if (onOpen == null && s.hasGps) {
+                    androidx.compose.material3.Button(enabled = !busy, modifier = Modifier.padding(top = 8.dp), onClick = {
+                        busy = true; fehler = false
+                        scope.launch {
+                            try { Api.finalizeSession(s.id); onFertig() }
+                                catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (_: Exception) { fehler = true }
+                            busy = false
+                        }
+                    }) { Text(I18n.t(if (busy) "common.loading" else "upload.markFinished")) }
+                    if (fehler) Text(I18n.t("profile.error"), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium)
                 }
             } else if (stalled) {
                 Row(verticalAlignment = Alignment.Top) {

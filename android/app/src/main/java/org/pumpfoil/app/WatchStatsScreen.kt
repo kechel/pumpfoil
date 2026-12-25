@@ -50,6 +50,7 @@ fun WatchStatsScreen(onBack: () -> Unit, onFoilStats: () -> Unit = {}) {
     // bessere Wert, leere unten, Gleichstand nach Name.
     var qSortKey by remember { mutableStateOf("sessions") }
     var qSortAsc by remember { mutableStateOf(false) }
+    var suche by remember { mutableStateOf("") }
     // Welche Haelfte: 0 = Nutzung, 1 = Aufnahmequalitaet. Vorher untereinander, die Qualitaet erst
     // nach allen Modellen — Jan fand sie nicht (07.10.2026). Gleich wie iOS.
     // Seit 05.11.2026 als Reiter mit den Ueberschriften des Webs (WatchStats.tsx), gemerkt wie die anderen Reiter.
@@ -82,8 +83,10 @@ fun WatchStatsScreen(onBack: () -> Unit, onFoilStats: () -> Unit = {}) {
             Box(Modifier.padding(pad).fillMaxSize()) { CircularProgressIndicator(Modifier.align(Alignment.Center)) }
             return@Scaffold
         }
-        val sorted = remember(list, sortKey, sortAsc) {
-            sortStats(list, sortAsc, nameKey = if (sortKey == "name") ({ w: WatchStat -> w.watch.lowercase() }) else null) {
+        // Ein Suchfeld fuer beide Reiter (Web 20.09.2026); Akzente und Sonderzeichen zaehlen nicht (passtZu)
+        val gefiltert = remember(list, suche) { if (suche.isBlank()) list else list.filter { passtZu(suche, it.watch) } }
+        val sorted = remember(gefiltert, sortKey, sortAsc) {
+            sortStats(gefiltert, sortAsc, nameKey = if (sortKey == "name") ({ w: WatchStat -> w.watch.lowercase() }) else null) {
                 when (sortKey) {
                     "sessions" -> it.sessions.toDouble()
                     "users" -> it.users.toDouble()
@@ -104,6 +107,10 @@ fun WatchStatsScreen(onBack: () -> Unit, onFoilStats: () -> Unit = {}) {
                                         ReiterDef("qualitaet", I18n.t("watchQuality.title"))),
                         reiterWahl, { reiterWahl = it }, Modifier.padding(top = 8.dp))
                 }
+            }
+            item(key = "suche") {
+                androidx.compose.material3.OutlinedTextField(value = suche, onValueChange = { suche = it }, singleLine = true,
+                    placeholder = { Text(I18n.t("watchStats.search")) }, modifier = Modifier.fillMaxWidth().padding(top = 8.dp))
             }
             if (teil == 0 || !hatQuali) {
             item {
@@ -127,6 +134,9 @@ fun WatchStatsScreen(onBack: () -> Unit, onFoilStats: () -> Unit = {}) {
             error?.let { e -> item { Text(e, color = MaterialTheme.colorScheme.error) } }
             if (list.isEmpty() && error == null) {
                 item { Text(I18n.t("watchStats.none"), color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(8.dp)) }
+            }
+            else if (sorted.isEmpty() && error == null) {
+                item { Text(I18n.t("watchStats.noMatch"), color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(8.dp)) }
             }
             items(sorted, key = { it.watch }) { s -> watchCard(s) }
             }
@@ -177,7 +187,7 @@ fun WatchStatsScreen(onBack: () -> Unit, onFoilStats: () -> Unit = {}) {
                     "laengste" -> best(rs.map { it.laengsteAccelS })
                     else -> rs.sumOf { it.sessions }.toDouble()
                 }
-                val gruppen = (q.modelle + q.modelleKonto).groupBy { it.modell }.toList()
+                val gruppen = (q.modelle + q.modelleKonto).filter { suche.isBlank() || passtZu(suche, it.modell) }.groupBy { it.modell }.toList()
                     .sortedWith { (am, ars), (bm, brs) ->
                         if (qSortKey == "name") {
                             val c = am.lowercase().compareTo(bm.lowercase()); if (qSortAsc) c else -c
@@ -192,6 +202,7 @@ fun WatchStatsScreen(onBack: () -> Unit, onFoilStats: () -> Unit = {}) {
                         }
                     }
                 val mitKonto = q.modelleKonto.isNotEmpty()
+                if (gruppen.isEmpty()) item { Text(I18n.t("watchStats.noMatch"), color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(8.dp)) }
                 items(gruppen, key = { "q-" + it.first }) { (modell, rs) ->
                     qualiCard(modell, rs.sortedBy { if (it.weg == "gc") 1 else 0 }, mitKonto)
                 }

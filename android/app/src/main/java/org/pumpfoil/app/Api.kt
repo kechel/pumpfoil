@@ -890,7 +890,8 @@ object Api {
     // 5-14 s, fuer die Lauf-Tabellen (13.10.2026). Aeltere Server ignorieren den Parameter nicht: er
     // ist seit 91eb8278 da, und die App spricht nur mit pumpfoil.org.
     suspend fun boardAttitude(id: Int, run: Int? = null, jeLauf: Boolean = false, hz: Int? = null,
-                              yawWindowS: Double? = null, nurLaeufe: Boolean = false): BoardAttitude =
+                              yawWindowS: Double? = null, nurLaeufe: Boolean = false,
+                              vonMs: Long? = null, bisMs: Long? = null): BoardAttitude =
         withContext(Dispatchers.IO) {
             val q = buildList {
                 if (run != null) add("run=$run")
@@ -898,6 +899,8 @@ object Api {
                 if (nurLaeufe) add("nur_laeufe=1")
                 if (hz != null) add("hz=$hz")
                 if (yawWindowS != null) add("yaw_window_s=$yawWindowS")
+                // Freies Fenster in Session-ms — fuer Startversuche, die keine Lauf-Nummer haben
+                if (run == null && vonMs != null && bisMs != null) { add("from_ms=$vonMs"); add("to_ms=$bisMs") }
             }.joinToString("&")
             json.decodeFromString(BoardAttitude.serializer(),
                 http("GET", "/api/sessions/$id/attitude" + (if (q.isNotEmpty()) "?$q" else ""), null, auth = true))
@@ -1407,9 +1410,17 @@ object Api {
         bytes to kopf?.toFloatOrNull()
     }
 
-    /** Eigene Session als Datei: kind = "gpx" | "fit". Nur der Besitzer, der Server prueft das. */
-    suspend fun exportSession(id: Int, kind: String): ByteArray = withContext(Dispatchers.IO) {
-        httpBytes("/api/sessions/$id/export.$kind")
+    /** Eigene Session als Datei: kind = "gpx" | "fit" | "zip" (alle Rohdaten als CSV) | "original" (unveraenderte Quelldatei).
+     *  Nur der Besitzer, der Server prueft das. Zweiter Wert = Dateiname vom Server. */
+    suspend fun exportSession(id: Int, kind: String): Pair<ByteArray, String?> = withContext(Dispatchers.IO) {
+        val (b, cd) = httpBytesMitHeader(if (kind == "original") "/api/sessions/$id/export-original" else "/api/sessions/$id/export.$kind",
+            "Content-Disposition")
+        b to cd?.let { Regex("filename=\"([^\"]+)\"").find(it)?.groupValues?.get(1) }
+    }
+
+    /** Haengengebliebene Aufnahme mit dem abschliessen, was da ist (Web api.finalizeSession). */
+    suspend fun finalizeSession(id: Int): Unit = withContext(Dispatchers.IO) {
+        http("POST", "/api/sessions/$id/reanalyze", null, auth = true); Unit
     }
 
     @kotlinx.serialization.Serializable
@@ -1522,6 +1533,37 @@ object Api {
         val r = json.decodeFromString(MergeResp.serializer(), http("POST", "/api/sessions/merge", body, auth = true))
         if (r.geteilteLinks > 0) MergeHinweis.merken(r.id, r.geteilteLinks)
         r.id
+    }
+
+    /** Eigene Laeufe ueber alle Sessions nach Auswahl (Web api.longestRuns); `foilId` 0 = ohne Foil, `andere` = auch andere Fahrer mit dem Foil. */
+    suspend fun longestRuns(n: Int, nurBrett: Boolean, nach: String, foilId: Int?, stabId: Int?, aehnlich: Boolean, andere: Boolean): List<LangLauf> =
+        withContext(Dispatchers.IO) {
+            val q = "n=$n" + (if (nurBrett) "&nur_brett=true" else "") + (if (nach != "dauer") "&nach=$nach" else "") + (foilId?.let { "&foil_id=$it" } ?: "") +
+                (stabId?.let { "&stab_id=$it" } ?: "") + (if (aehnlich) "&aehnlich=true" else "") + (if (andere) "&andere=true" else "")
+            json.decodeFromString(ListSerializer(LangLauf.serializer()), http("GET", "/api/sessions/longest-runs?$q", null, auth = true))
+        }
+    suspend fun longestRunFoils(): List<LangLaufFoil> = withContext(Dispatchers.IO) {
+        json.decodeFromString(ListSerializer(LangLaufFoil.serializer()), http("GET", "/api/sessions/longest-runs/foils", null, auth = true))
+    }
+
+    /** Session an einer oder mehreren Stellen (Session-ms) trennen, je Teil eine Sportart -> IDs der Teile (Web api.splitSession). */
+    suspend fun splitSession(id: Int, cuts: List<Long>, sports: List<String>): List<Int> = withContext(Dispatchers.IO) {
+        val body = org.json.JSONObject().put("cuts", org.json.JSONArray(cuts)).put("sports", org.json.JSONArray(sports)).toString()
+        val a = org.json.JSONObject(http("POST", "/api/sessions/$id/split", body, auth = true)).getJSONArray("ids")
+        List(a.length()) { a.getInt(it) }
+    }
+    /** Trennung aufheben -> ID des wiederhergestellten Originals. */
+    suspend fun unsplitSession(id: Int): Int = withContext(Dispatchers.IO) {
+        org.json.JSONObject(http("POST", "/api/sessions/$id/unsplit", null, auth = true)).getInt("id")
+    }
+    /** Ganze Spur ohne Zuschnitt, ausgeduennt: [[t_ms, lat, lon], …] (nur Besitzer). */
+    suspend fun rawTrack(id: Int): List<List<Double>> = withContext(Dispatchers.IO) {
+        val a = org.json.JSONObject(http("GET", "/api/sessions/$id/raw-track", null, auth = true)).optJSONArray("punkte") ?: return@withContext emptyList()
+        List(a.length()) { i -> val z = a.getJSONArray(i); List(z.length()) { z.getDouble(it) } }
+    }
+    /** Garmin-Connect-Session mit der Auswertung der eigenen Aufnahme derselben Fahrt (Web ?quelle=app). */
+    suspend fun sessionQuelleApp(id: Int): SessionDetail = withContext(Dispatchers.IO) {
+        json.decodeFromString(SessionDetail.serializer(), http("GET", "/api/sessions/$id?quelle=app", null, auth = true))
     }
 
     // Zusammenführung wieder auflösen.
@@ -1657,6 +1699,11 @@ object Api {
         http("POST", "/api/community/spot/$spotId/note/photos/from-session?photo_id=$photoId",
              null, auth = true)
         Unit
+    }
+
+    suspend fun sortSpotNotePhotos(spotId: Int, ids: List<Int>): Unit = withContext(Dispatchers.IO) {
+        http("PUT", "/api/community/spot/$spotId/note/photos/order",
+            buildJsonObject { put("photo_ids", buildJsonArray { ids.forEach { add(kotlinx.serialization.json.JsonPrimitive(it)) } }) }.toString(), auth = true); Unit
     }
 
     suspend fun deleteSpotNotePhoto(spotId: Int, photoId: Int): Unit = withContext(Dispatchers.IO) {
@@ -1796,7 +1843,9 @@ object Api {
     // Settings sind ein freies Key/Value-Objekt -> als JsonObject zurückgeben, der
     // Aufrufer pickt my_foils / weight_kg heraus.
     suspend fun settings(): JsonObject = withContext(Dispatchers.IO) {
-        json.parseToJsonElement(http("GET", "/api/settings", null, auth = true)).jsonObject
+        json.parseToJsonElement(http("GET", "/api/settings", null, auth = true)).jsonObject.also { s ->
+            (s["rangliste_sport"] as? kotlinx.serialization.json.JsonPrimitive)?.contentOrNull?.let { v -> appContext?.let { c -> RanglistenSport.setze(c, v) } }
+        }
     }
 
     /** Gewicht ueber die Zeit aus den eigenen Sessions (Web api.weightHistory, 06.10.2026): nur Wechsel, `ab`/`bis` ISO. */
@@ -1816,6 +1865,11 @@ object Api {
     // Eintraege ohne Session) und Widerrufen (Token ungueltig, Sessions bleiben). Wie in der PWA.
     suspend fun hideDevice(id: Int, hidden: Boolean = true): Unit = withContext(Dispatchers.IO) {
         http("POST", "/api/devices/$id/hide?hidden=$hidden", null, auth = true)
+    }
+
+    /** Absturz-Zaehler dieser Uhr zuruecksetzen -> sie bekommt wieder eigene Layouts (Web resetLayoutCanary). */
+    suspend fun resetLayoutCanary(id: Int): Unit = withContext(Dispatchers.IO) {
+        http("POST", "/api/devices/$id/layout-canary/reset", null, auth = true); Unit
     }
 
     suspend fun forgetDevice(id: Int): Unit = withContext(Dispatchers.IO) {

@@ -1260,6 +1260,34 @@ NAECHSTES: list[dict] = [
      "items": [
          "New: HUAWEI WATCH GT, Fit and D record pump foiling sessions and upload them through the Pumpfoil app for Android.",
      ]},
+    # Gebumpt 25.12.2026: Android 1.1.59 (74) / Wear 1.2.59 (1070, ohne Aenderung, geht mit) / iOS 1.1.75 (87) — alle bis dahin nur im Web
+    # vorhandenen Fahrer-Funktionen in EINEM Release. Erst einreichen, wenn 1.1.58 / 1.1.74 durch sind.
+    {"name": "Android phone", "version": "1.1.59",
+     "items": [
+         "Compare your runs side by side: the longest, fastest or calmest ones, by foil, and against other riders on the same foil.",
+         "Play a session back on the map with live speed, distance and heart rate.",
+         "Tap a carve or a glide in the lists below the map to see where it happened.",
+         "Split a recording into parts with their own sport, and cut the start or end of a single run.",
+         "A new track colour compares your speed with the optimal speed of your foil, and you can set the speed scale yourself.",
+         "Hide your weight from other riders and see how it changed over time.",
+         "Export all raw data as CSV or the original file, and finish a recording whose upload got stuck.",
+         "Foil statistics show the lowest speed each foil can hold, and the watch statistics can be searched.",
+     ]},
+    {"name": "Wear OS", "version": "1.2.59",
+     "items": [
+         "No changes on the watch; released together with the phone app.",
+     ]},
+    {"name": "iPhone + Apple Watch", "version": "1.1.75",
+     "items": [
+         "Compare your runs side by side: the longest, fastest or calmest ones, by foil, and against other riders on the same foil.",
+         "Play a session back on the map with live speed, distance and heart rate.",
+         "Tap a carve or a glide in the lists below the map to see where it happened.",
+         "Split a recording into parts with their own sport, and cut the start or end of a single run.",
+         "A new track colour compares your speed with the optimal speed of your foil, and you can set the speed scale yourself.",
+         "Hide your weight from other riders and see how it changed over time.",
+         "Export all raw data as CSV or the original file, and finish a recording whose upload got stuck.",
+         "Foil statistics show the lowest speed each foil can hold, and the watch statistics can be searched.",
+     ]},
     # Gebumpt 23.12.2026: Android 1.1.57 (72) / Wear 1.2.57 (1068) — Protokoll der HUAWEI-Strecke, Anmeldefehler
     # lesbar, richtiger Fingerabdruck der Uhren-App (bis 1.1.56 der von Huaweis Stammzertifikat). Muss in der AppGallery live sein, BEVOR Pumpfoil GT 1.0.12 eingereicht wird.
     # 25.12.2026: Performance in der Community, Home-Zeile, Punkte je Session, Sperr-Hinweis, Garmin-Limit (wie Web 24.12.) → neu gebumpt auf

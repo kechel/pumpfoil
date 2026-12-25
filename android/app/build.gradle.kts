@@ -55,8 +55,8 @@ android {
         // nie, Handy -> Uhr konnte nicht gehen. Weitere Werte bei Bedarf vom Server (HUAWEI_WATCH_FP_ZUSATZ). Oeffentlich.
         //  1. pumpfoil-release.cer (Profil pumpfoil-gt, signiert die GT-App und die Watch 5)  2. Reserve: pumpfoil-gt-release.cer
         buildConfigField("String", "HUAWEI_WATCH_FP", "\"org.pumpfoil.gt_BPDCETf6KpgHxhb6H0tfwuYERkEJzKTockx66O1rflGZZDtFICg+wixE1/mTzwqcnfjdQtA3KiEyoxSKEnKHdRc=,org.pumpfoil.gt_BCD1R9cJcH10z+byPljwYfLCqE2r2c6ifmWRBYs/zlYMcmHylUEi+6IT54y9+Lhj0E2tEB6cep2tbVgmqGt0gDw=\"")
-        versionCode = 73
-        versionName = "1.1.58"
+        versionCode = 74
+        versionName = "1.1.59"
     }
     buildFeatures { compose = true; buildConfig = true }
     composeOptions { kotlinCompilerExtensionVersion = "1.5.14" }

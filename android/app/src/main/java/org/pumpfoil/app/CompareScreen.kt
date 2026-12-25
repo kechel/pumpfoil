@@ -49,6 +49,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
@@ -67,7 +68,7 @@ import org.osmdroid.views.MapView
 import org.osmdroid.views.overlay.Marker
 import org.osmdroid.views.overlay.Polyline
 
-private enum class CompareMode { RIDER, TRACK, SPEED, PUMP, HR }
+private enum class CompareMode { RIDER, TRACK, SPEED, OPTIMAL, PUMP, HR }
 
 // Farbpalette je Session/Fahrer (wie PWA/iOS).
 private val COMPARE_PALETTE = listOf(0x2DD4BFL, 0xF59E0BL, 0xA78BFAL, 0xF472B6L, 0x60A5FAL, 0x34D399L)
@@ -139,6 +140,7 @@ fun CompareScreen(onBack: () -> Unit, onOpen: (Int) -> Unit = {}) {
         CmpTrack(ref, s, t, compareColor(i), riderColor(s.ownerName), laeufe)
     }
     val hasPump = cmpTracks.any { it.track.pumpHz.any { v -> v != null } }
+    val optimalVon = cmpTracks.firstNotNullOfOrNull { optimalKmh(it.session.foil, FoilPhysics.gewichtFuer(it.session, weightKg)) }
     val hasHr = cmpTracks.any { it.track.hr.any { v -> v != null && v > 0 } }
     val pumpVals = cmpTracks.flatMap { it.track.pumpHz.filterNotNull() }
     val hrVals = cmpTracks.flatMap { it.track.hr.filterNotNull().filter { v -> v > 0 } }
@@ -247,16 +249,17 @@ fun CompareScreen(onBack: () -> Unit, onOpen: (Int) -> Unit = {}) {
                                 if (riders.size > 1) add(CompareMode.RIDER to I18n.t("compare.colorRider"))
                                 add(CompareMode.TRACK to I18n.t("compare.colorTrack"))
                                 add(CompareMode.SPEED to I18n.t("sd.colorSpeed"))
+                                if (optimalVon != null) add(CompareMode.OPTIMAL to I18n.t("sd.colorOptimal"))
                                 if (hasPump) add(CompareMode.PUMP to I18n.t("sd.colorPump"))
                                 if (hasHr) add(CompareMode.HR to I18n.t("sd.colorPuls"))
                             }
-                            SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().padding(horizontal = 12.dp)) {
-                                modes.forEachIndexed { i, (m, label) ->
-                                    SegmentedButton(selected = mode == m, onClick = { mode = m },
-                                        shape = SegmentedButtonDefaults.itemShape(i, modes.size)) { Text(label, maxLines = 1) }
+                            // Chips statt Segment-Knoepfe: mit „vs. Optimal“ sind es bis zu sechs, geteilt durch die Breite waeren alle abgeschnitten.
+                            Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                modes.forEach { (m, label) ->
+                                    FilterChip(selected = mode == m, onClick = { mode = m }, label = { Text(label, maxLines = 1) }, colors = cyanChipColors())
                                 }
                             }
-                            if (mode == CompareMode.SPEED) {
+                            if (mode == CompareMode.SPEED || mode == CompareMode.OPTIMAL) {
                                 SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().padding(horizontal = 12.dp)) {
                                     listOf(1, 3, 5).forEachIndexed { i, w ->
                                         SegmentedButton(selected = win == w, onClick = { win = w },
@@ -278,7 +281,7 @@ fun CompareScreen(onBack: () -> Unit, onOpen: (Int) -> Unit = {}) {
                             }
                             CompareMap(cmpTracks, mode, win, pumpRange, hrRange,
                                 Modifier.fillMaxWidth().height(240.dp).padding(horizontal = 12.dp),
-                                plan = plan, posMs = pos, spielModus = spielModus,
+                                weightKg = weightKg, plan = plan, posMs = pos, spielModus = spielModus,
                                 zeigePumps = zeigePumps, zeigeGleiten = zeigeGleiten)
                             if (plan != null) {
                                 SyncBedienzeile(
@@ -289,6 +292,7 @@ fun CompareScreen(onBack: () -> Unit, onOpen: (Int) -> Unit = {}) {
                                     onPos = { spielt = false; pos = it },
                                 )
                             }
+                            if (mode == CompareMode.OPTIMAL) optimalVon?.let { OptimalLegende(it, Modifier.padding(horizontal = 12.dp)) }
                             if (mode == CompareMode.SPEED || mode == CompareMode.PUMP || mode == CompareMode.HR) {
                                 GradientLegend(mode, pumpRange, hrRange)
                             }
@@ -337,18 +341,20 @@ private fun foilLabel(s: SessionDetail): String? {
 @Composable
 private fun CompareMap(tracks: List<CmpTrack>, mode: CompareMode, win: Int,
                        pumpRange: Pair<Double, Double>, hrRange: Pair<Int, Int>, modifier: Modifier = Modifier,
-                       plan: SyncPlan? = null, posMs: Double = 0.0, spielModus: Boolean = false,
+                       weightKg: Double = 0.0, plan: SyncPlan? = null, posMs: Double = 0.0, spielModus: Boolean = false,
                        zeigePumps: Boolean = false, zeigeGleiten: Boolean = false) {
     fun colorAt(cmp: CmpTrack, i: Int): Color = when (mode) {
         CompareMode.TRACK -> cmp.sessionColor
         CompareMode.RIDER -> cmp.riderColor
         CompareMode.SPEED -> speedColor((cmp.track.speedsFor(win).getOrNull(i) ?: 0.0) * 3.6)
+        CompareMode.OPTIMAL -> optimalColor((cmp.track.speedsFor(win).getOrNull(i) ?: 0.0) * 3.6, optimalKmh(cmp.session.foil, FoilPhysics.gewichtFuer(cmp.session, weightKg)))
         CompareMode.PUMP -> cmp.track.pumpHz.getOrNull(i)?.let { rampColor((it - pumpRange.first) / (pumpRange.second - pumpRange.first).coerceAtLeast(1e-6)) } ?: GRAY
         CompareMode.HR -> cmp.track.hr.getOrNull(i)?.takeIf { it > 0 }?.let { rampColor((it - hrRange.first).toDouble() / (hrRange.second - hrRange.first).coerceAtLeast(1).toDouble()) } ?: GRAY
     }
     MapTiles.MitUmschalter(modifier) { ebene ->
         AndroidView(
-            modifier = Modifier.fillMaxSize(),
+            // Ohne Beschnitt malt osmdroid ueber den Rahmen hinaus (Auswahlzeile verdeckt, Kacheln hinterlegt)
+            modifier = Modifier.fillMaxSize().clipToBounds(),
             // osmdroid raeumt NICHT von selbst auf: eine MapView haelt Kachel-Threads und
             // einen Kachel-Cache, und beides bleibt liegen, wenn Compose die View verwirft.
             // In einer scrollenden Liste heisst das: jedes Rein- und Rausscrollen legt eine neue

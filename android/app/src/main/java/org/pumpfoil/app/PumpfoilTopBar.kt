@@ -28,6 +28,7 @@ fun PumpfoilTopBar(
 ) {
     // Marken-Cyan über die ganze Kopfleiste (inkl. Statusleisten-Bereich) — wie iOS/PWA.
     // Dunkles Wortmark + dunkler Inhalt (Navy) für Kontrast auf Cyan.
+    Statusleiste.Hell()
     Surface(color = BRAND_CYAN, contentColor = BRAND_NAVY, tonalElevation = 0.dp) {
         Row(
             Modifier.fillMaxWidth().statusBarsPadding().padding(start = 16.dp, end = 4.dp, top = 6.dp, bottom = 6.dp),

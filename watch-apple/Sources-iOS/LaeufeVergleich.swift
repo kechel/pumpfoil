@@ -503,7 +503,24 @@ struct LaeufeVergleichView: View {
             return
         }
         let b: [LangerLauf]? = try? await Api.longestRuns(n: anzahl, nurBrett: true, nach: nach, foil: foilWirksam, stab: st, andere: a)
-        if !Task.isCancelled { brett = b ?? [] }
+        guard !Task.isCancelled else { return }
+        brett = b ?? []
+        await veralteteErneuern()
+    }
+
+    /// Seit dem Merken gekuerzt oder neu ausgewertet: die Laufnummern zeigen dann auf andere Laeufe -> neu holen.
+    private func veralteteErneuern() async {
+        let alle: [LangerLauf] = (laeufe ?? []) + brett
+        var weg: Set<Int> = []
+        for l in alle {
+            guard let x = sessions[l.session_id], let d = l.duration_s else { continue }
+            let alt: Double = x.segmente.indices.contains(l.run_idx) ? (x.segmente[l.run_idx].duration_s ?? -1) : -1
+            if abs(alt - d) > 0.5 { weg.insert(l.session_id) }
+        }
+        if weg.isEmpty { return }
+        for id in weg { sessions[id] = nil; lage[id] = nil }
+        await sessionsLaden()
+        await lageLaden()
     }
 
     private func sessionsLaden() async {

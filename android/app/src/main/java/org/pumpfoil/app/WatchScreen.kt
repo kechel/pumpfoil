@@ -1,5 +1,7 @@
 package org.pumpfoil.app
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -455,6 +457,22 @@ fun PairedDevicesCard(onSaved: () -> Unit = {}) {
                         hinweis = I18n.t("account.waterLockHint"),
                         rueck = { Rueck("${d.id}:water") },
                     ) { id -> speichern("${d.id}:water") { Api.setDeviceWaterLock(d.id, id) } }
+                }
+                // Eigene Layouts je Uhr (Web Account.tsx): warum sie gerade keine bekommt, und nach Abstuerzen der Weg zurueck.
+                if (d.layoutCapable && d.layoutState != null && d.layoutState != "on") {
+                    Text(I18n.t("account.layoutState.${d.layoutState}"), style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 10.dp))
+                }
+                if (d.layoutCanaryCount > 0) {
+                    val gelb = androidx.compose.ui.graphics.Color(0xFFF59E0B)
+                    val form = androidx.compose.foundation.shape.RoundedCornerShape(8.dp)
+                    Column(Modifier.fillMaxWidth().padding(top = 10.dp).background(gelb.copy(alpha = 0.10f), form)
+                        .border(1.dp, gelb.copy(alpha = 0.4f), form).padding(10.dp)) {
+                        Text(I18n.t("account.layoutCanary").replace("{n}", "${d.layoutCanaryCount}"), style = MaterialTheme.typography.bodyMedium)
+                        OutlinedButton(onClick = {
+                            scope.launch { try { Api.resetLayoutCanary(d.id) } catch (_: Exception) {}; neuLaden++ }
+                        }, modifier = Modifier.padding(top = 6.dp)) { Text(I18n.t("account.layoutCanaryReset")) }
+                    }
                 }
                 // Wake-up-Schalter je Uhr entfernt (06.12.2026): die Wear-App wertet ihn seit 1.2.40 nicht mehr aus (Messweg mit Batching, Server-Notschalter accelBatch); ein Nutzer schaltete ihn ein und hielt ihn fuer wirksam. Endpunkt/Feld bleiben fuer aeltere Apps.
 

@@ -15,7 +15,22 @@ FUN = {c: "texte" + c.upper().replace("-", "") for c in LANGS}
 
 # Praefixe/Schluessel ausserhalb von `team.*`, die die App braucht (Stand 16.11.2026).
 WEITERE_PRAEFIXE = ("ref.", "imp.")   # imp.*: Datenschutzseite wortgleich mit dem Web (ImpressumScreen.kt)
-WEITERE = ["sd.eventZaehlt", "sd.eventKategorieHinweis", "sd.taktUhr", "garmin.limit", "profile.weightHint", "profile.weightHide", "profile.weightHistory"]
+WEITERE = ["sd.eventZaehlt", "sd.eventKategorieHinweis", "sd.taktUhr", "garmin.limit", "profile.weightHint", "profile.weightHide", "profile.weightHistory",
+           # Nachzug aller Web-Funktionen (25.12.2026)
+           "upload.supersededOwn", "upload.markFinished", "phome.emptyTitle", "phome.emptyBody", "phome.emptyCtaWatch",
+           "phome.emptyCtaImport", "sd.exportCsv", "sd.exportOriginal", "sd.exportOriginalLabel", "sd.exportFail",
+           "account.layoutCanary", "account.layoutCanaryReset", "account.layoutState.off_user", "account.layoutState.off_memory", "account.layoutState.off_memory_optin",
+           "account.layoutState.off_canary", "account.layoutState.off_model", "account.layoutState.off_nolayout",
+           "foilStats.colLowEnd", "foilStats.lowEndHint", "foilStats.lowEndWenig", "watchStats.search", "watchStats.noMatch",
+           "sd.maxTurnsRun", "spotnote.moveLeft", "spotnote.moveRight", "spots.onlyWithNotes", "foils.rangSport", "foils.rangSportHint",
+           "sd.stop", "sd.playSpeed", "sd.playRun", "sd.playWhole", "sd.roToggle", "sd.roSpeed", "sd.roDist", "sd.roRadius", "sd.roLoad",
+           "sd.playPos", "sd.colorOptimal", "sd.optimalLegend", "sd.auto", "sd.scale", "sd.glidesTop", "sd.glidesAll", "sd.swTop",
+           "sd.attemptsLabel", "board.zoomReset",
+           "gv.title", "gv.garmin", "gv.app", "gv.hint", "gv.why", "split.info", "split.part", "split.undo", "split.undoConfirm", "split.button",
+           "split.hint", "split.tooShort", "split.at", "split.removeCut", "split.addCut", "split.busy", "split.do", "split.confirm", "split.fail",
+           "sd.trimRun", "sd.trimRunTitle", "sd.trimRunHint", "sd.trimRunNoHr", "sd.trimRunContext", "sd.trimRunStart", "sd.trimRunEnd",
+           "sd.trimRunReset", "sd.trimRunApply", "tab.compare",
+           "longest.allFoils", "longest.allStabs", "longest.by100m", "longest.byCalm", "longest.byDuration", "longest.byEfficiency", "longest.byFoilChange", "longest.byGlide", "longest.byHr", "longest.byMinute", "longest.bySpeed", "longest.calmHint", "longest.col100m", "longest.col3s", "longest.colEff", "longest.colMinute", "longest.effHint", "longest.foil", "longest.foilChangeHint", "longest.glideHint", "longest.hrHint", "longest.markHint", "longest.max", "longest.noFoil", "longest.noStab", "longest.none", "longest.othersHint", "longest.session", "longest.similarFoil", "longest.top", "longest.unmark", "longest.withOthers"]
 
 
 def lies(code):

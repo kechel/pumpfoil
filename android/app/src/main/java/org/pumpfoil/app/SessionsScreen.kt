@@ -454,7 +454,10 @@ fun SessionsScreen(onOpen: (Int, Long?) -> Unit, onCompare: () -> Unit = {}) {
                             }
                             if (empty && !loading && error == null) {
                                 val msg = if (scope == Scope.MINE && month.isNotBlank()) I18n.t("sessions.noneMonth") else I18n.t("sessions.empty")
-                                item { Text(msg, Modifier.padding(16.dp), color = MaterialTheme.colorScheme.onSurfaceVariant) }
+                                // Leer NUR im ungefilterten Fall = noch keine Session -> Starthilfe (Web Sessions.tsx)
+                                if (scope == Scope.MINE && month.isBlank() && filter == "pump" && sport == "all" && !accelOnly && !brett && foilFilter == null)
+                                    item { Starthilfe({ neu -> if (neu != null) onOpen(neu, null) else scopeC.launch { load() } }, Modifier.padding(12.dp)) }
+                                else item { Text(msg, Modifier.padding(16.dp), color = MaterialTheme.colorScheme.onSurfaceVariant) }
                             }
                             if (scope == Scope.MINE) {
                                 items(own) { s -> SessionRow(s, Modifier.padding(horizontal = 12.dp, vertical = ListenAnsicht.abstand)) { onOpen(s.id, s.dataVersion) } }

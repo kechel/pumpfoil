@@ -361,6 +361,7 @@ fun MainScaffold(onLogout: () -> Unit) {
                 ReiterSpeicher.von("community", "bestenliste").value = "performance"
                 nav.switchTab("community")
             },
+            LocalOpenAnleitung provides { nav.navigate("guide") },
             LocalOpenDm provides (if (social) ({ uid: Int -> nav.navigate("dm/$uid") }) else null),
             LocalOpenSessionLauf provides { sid: Int, lauf: Int?, sprint: String? ->
                 nav.navigate("session/$sid" + listOfNotNull(lauf?.let { "run=$it" }, sprint?.let { "sprint=${Uri.encode(it)}" })

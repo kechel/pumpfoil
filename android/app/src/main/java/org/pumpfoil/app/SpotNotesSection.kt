@@ -3,6 +3,7 @@ package org.pumpfoil.app
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -115,7 +116,13 @@ fun SpotNotesSection(spotId: Int) {
                         FotoReihe(meine, eigen = true, onOpen = { gross = it },
                             onDelete = { pid -> scope.launch { busy = true
                                 try { Api.deleteSpotNotePhoto(spotId, pid); laden() } catch (_: Exception) {}
-                                busy = false } })
+                                busy = false } },
+                            onSchieben = if (busy) null else ({ i, r -> scope.launch { busy = true
+                                val ids = meine.photos.map { it.id }.toMutableList()
+                                val z = i + r
+                                if (z in ids.indices) { ids[i] = ids[z].also { ids[z] = ids[i] }
+                                    try { Api.sortSpotNotePhotos(spotId, ids); laden() } catch (_: Exception) {} }
+                                busy = false } }))
                     }
                     // Drei Aktionen als Icon-Knoepfe in EINER Zeile (Jan, 18.10.2026). Vorher je eine Zeile mit
                     // Text, weil drei beschriftete Knoepfe nicht nebeneinander passten („Aus meinen Session-Fotos"
@@ -300,11 +307,12 @@ private fun NoteKopf(n: SpotNote, spotId: Int, onChanged: () -> Unit) {
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun FotoReihe(n: SpotNote, eigen: Boolean, onOpen: (String) -> Unit, onDelete: (Int) -> Unit) {
+private fun FotoReihe(n: SpotNote, eigen: Boolean, onOpen: (String) -> Unit, onDelete: (Int) -> Unit,
+                      onSchieben: ((Int, Int) -> Unit)? = null) {
     if (n.photos.isEmpty()) return
     FlowRow(Modifier.fillMaxWidth().padding(top = 6.dp),
         horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-        n.photos.forEach { p ->
+        n.photos.forEachIndexed { i, p ->
             Box {
                 AsyncImage(
                     model = (p.thumb_url ?: p.url).let { if (it.startsWith("http")) it else Api.BASE + it },
@@ -316,6 +324,16 @@ private fun FotoReihe(n: SpotNote, eigen: Boolean, onOpen: (String) -> Unit, onD
                     Text("×", Modifier.align(Alignment.TopEnd).padding(2.dp)
                         .clickable { onDelete(p.id) }, color = MaterialTheme.colorScheme.error,
                         fontWeight = FontWeight.Bold)
+                    // Einen Schritt nach links/rechts (Web 23.08.2026) — zuverlaessiger als Ziehen
+                    if (n.photos.size > 1) Row(Modifier.align(Alignment.BottomStart).padding(3.dp), horizontalArrangement = Arrangement.spacedBy(3.dp)) {
+                        listOf(Triple(-1, "‹", "spotnote.moveLeft"), Triple(1, "›", "spotnote.moveRight")).forEach { (r, z, k) ->
+                            val geht = onSchieben != null && (i + r) in n.photos.indices
+                            Box(Modifier.size(30.dp).clip(RoundedCornerShape(6.dp)).background(androidx.compose.ui.graphics.Color.Black.copy(alpha = if (geht) 0.6f else 0.25f))
+                                .clickable(enabled = geht, onClickLabel = I18n.t(k)) { onSchieben?.invoke(i, r) }, contentAlignment = Alignment.Center) {
+                                Text(z, color = androidx.compose.ui.graphics.Color.White, fontWeight = FontWeight.Bold)
+                            }
+                        }
+                    }
                 }
             }
         }

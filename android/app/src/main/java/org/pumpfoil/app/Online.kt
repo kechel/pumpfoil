@@ -169,6 +169,9 @@ val LocalOpenPerformance = staticCompositionLocalOf<(() -> Unit)?> { null }
 /** 1:1-Chat mit einem Nutzer; null unter 13 (dort gibt es keinen Chat). */
 val LocalOpenDm = staticCompositionLocalOf<((Int) -> Unit)?> { null }
 
+/** Weg zur Uhr-Anleitung (Starthilfe fuer Fahrer ohne Session). */
+val LocalOpenAnleitung = staticCompositionLocalOf<(() -> Unit)?> { null }
+
 private val EMERALD_500 = Color(0xFF10B981)
 
 /**

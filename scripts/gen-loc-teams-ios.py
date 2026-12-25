@@ -27,7 +27,7 @@ PRAEFIXE = ["team.event.status.", "team.err.", "team.rolle.", "team.k.", "team.a
 # sd.event*/sd.taktUhr (16.11.2026): Event-Kennzeichen der Session und Takt laut Uhr.
 EXTRA = ["sd.avgHrFoil", "leader.totalDistance", "leader.totalTime", "sd.eventZaehlt", "sd.eventKategorieHinweis", "sd.taktUhr", "garmin.limit", "chat.quoteJump",
          "upload.supersededOwn", "upload.markFinished", "phome.emptyTitle", "phome.emptyBody", "phome.emptyCtaWatch", "phome.emptyCtaImport",
-         "sd.exportCsv", "sd.exportOriginal", "sd.exportOriginalLabel", "sd.maxTurnsRun", "sd.attemptsLabel",
+         "sd.exportCsv", "sd.exportOriginal", "sd.exportOriginalLabel", "sd.exportFail", "sd.roToggle", "sd.maxTurnsRun", "sd.attemptsLabel",
          "foilStats.colLowEnd", "foilStats.lowEndHint", "foilStats.lowEndWenig", "watchStats.search", "watchStats.noMatch",
          "spotnote.moveLeft", "spotnote.moveRight", "foils.rangSport", "foils.rangSportHint",
          "account.layoutState.off_user", "account.layoutState.off_memory", "account.layoutState.off_memory_optin",

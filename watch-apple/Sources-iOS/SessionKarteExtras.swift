@@ -13,6 +13,8 @@ final class Abspieler: ObservableObject {
     /// Schon einmal gestartet: Punkt, Werte und Bedienung zeigen.
     @Published var aktiv: Bool = false
     @Published var tempo: Double = 1
+    /// Live-Werte ueber der Karte zeigen (web showReadout).
+    @Published var werte: Bool = true
     @Published private(set) var bahn: AbspielBahn = .leer
     var zuhoerer: [ObjectIdentifier: @MainActor () -> Void] = [:]
     private var lauf: Task<Void, Never>?
@@ -58,7 +60,8 @@ final class Abspieler: ObservableObject {
             ms = min(bahn.dauerMs, ms + jetzt.timeIntervalSince(vorher) * 1000 * tempo)
             vorher = jetzt
             melden()
-            if ms >= bahn.dauerMs { laeuft = false }
+            // Am Ende von vorn wie im Web (Jan 21.09.2026), z. B. fuer eine Bildschirmaufnahme
+            if ms >= bahn.dauerMs { ms = 0 }
         }
     }
 }
@@ -95,6 +98,9 @@ struct AbspielLeiste: View {
             ForEach([1.0, 2.0, 4.0, 8.0, 16.0], id: \.self) { (m: Double) in Text("\(Int(m))×").tag(m) }
         }
         .pickerStyle(.menu).labelsHidden()
+        Button { a.werte.toggle() } label: { Image(systemName: "gauge") }
+            .buttonStyle(.bordered).controlSize(.small).tint(a.werte ? Color.accentColor : Color.gray)
+            .accessibilityLabel(Loc.t("sd.roToggle", lang))
     }
 
     private var stelle: Binding<Double> {
@@ -122,7 +128,7 @@ struct AbspielWerte: View {
     let lang: String
 
     var body: some View {
-        if a.aktiv, let k = a.bahn.kopf(a.ms) {
+        if a.aktiv, a.werte, let k = a.bahn.kopf(a.ms) {
             VStack(alignment: .leading, spacing: 6) {
                 feld(Loc.t("sd.roSpeed", lang), tempoText(k), .white)
                 feld(Loc.t("sd.roDist", lang), wegText(k.weg), .white)

@@ -105,6 +105,8 @@ fun TeamEventScreen(
     var wahl by remember(slug, eventId) { mutableIntStateOf(EventAuswahlMerker.wahl[merkKey]?.first ?: 0) }
     // Wertungsklasse (Web a2081ec0, 10.11.2026): "" = alle, sonst w/m/nb; der Server bietet nur Klassen an, die es gibt.
     var klasse by remember(slug, eventId) { mutableStateOf(EventAuswahlMerker.wahl[merkKey]?.second ?: "") }
+    val gemerkteWahl = remember(merkKey) { EventAuswahlMerker.wahl[merkKey] != null }   // eine gemerkte Wahl geht vor
+    val ctxRang = androidx.compose.ui.platform.LocalContext.current
     LaunchedEffect(merkKey, wahl, klasse) { EventAuswahlMerker.wahl[merkKey] = wahl to klasse }
     var laedt by remember { mutableStateOf(false) }
     var teilBild by remember { mutableStateOf<TeamBildDaten?>(null) }
@@ -122,7 +124,13 @@ fun TeamEventScreen(
         try { team = Api.team(slug) } catch (_: Exception) { if (team == null) teamFehlt = true }
     }
     LaunchedEffect(slug, eventId, evLaden, klasse) {
-        try { ev = Api.teamEvent(slug, eventId, klasse) } catch (_: Exception) {
+        try {
+            val erst = ev == null
+            val neu = Api.teamEvent(slug, eventId, klasse)
+            // Vorauswahl nach der Standard-Ansicht der Ranglisten (Web 08.11.2026), nur beim ersten Laden
+            if (erst && !gemerkteWahl) neu.tafeln.indexOfFirst { it.sportart == RanglistenSport.aktuell(ctxRang) }.let { if (it > 0) wahl = it }
+            ev = neu
+        } catch (_: Exception) {
             // Nach dem Loeschen im Popup gibt es das Event nicht mehr -> zurueck (Web: zur Teamseite).
             if (evLaden > 0) onBack() else fehlt = true
         }

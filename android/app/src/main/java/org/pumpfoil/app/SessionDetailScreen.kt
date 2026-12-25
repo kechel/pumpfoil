@@ -2,6 +2,8 @@
 
 package org.pumpfoil.app
 
+import androidx.compose.foundation.layout.navigationBarsPadding
+import kotlinx.serialization.json.booleanOrNull
 import android.content.Intent
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -106,6 +108,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.toArgb
@@ -181,6 +184,9 @@ fun SessionDetailScreen(id: Int, onBack: () -> Unit, onLabel: (Int) -> Unit = {}
     var askExcludeRange by remember { mutableStateOf(false) }
     var excludeErr by remember { mutableStateOf<String?>(null) }
     var reloadTick by remember { mutableStateOf(0) }
+    // Auswertung der eigenen Uhr-Aufnahme statt der Garmin-Connect-Datei (Web ?quelle=app); nie im Cache
+    var quelleApp by remember(id) { mutableStateOf(false) }
+    var showSplit by remember { mutableStateOf(false) }
     // In der Detailansicht ausgewählter Lauf -> Teilen-Dialog übernimmt ihn als Vorauswahl (#37).
     var shareRun by remember(id) { mutableStateOf<Int?>(null) }
     val scope = rememberCoroutineScope()
@@ -193,19 +199,26 @@ fun SessionDetailScreen(id: Int, onBack: () -> Unit, onLabel: (Int) -> Unit = {}
         exportBusy = true
         scope.launch {
             try {
-                val bytes = Api.exportSession(sess.id, kind)
+                val (bytes, name) = Api.exportSession(sess.id, kind)
                 val dir = java.io.File(ctxExport.cacheDir, "shared").apply { mkdirs() }
-                val f = java.io.File(dir, exportDateiname(sess, kind))
+                // Original: nur der Server kennt Endung und Namen; sonst wie bisher
+                val f = java.io.File(dir, name?.substringAfterLast('/')?.takeIf { it.isNotBlank() } ?: exportDateiname(sess, kind))
                 f.writeBytes(bytes)
                 val uri = FileProvider.getUriForFile(ctxExport, "${ctxExport.packageName}.fileprovider", f)
                 val send = Intent(Intent.ACTION_SEND).apply {
                     // FIT hat einen eigenen MIME-Typ (Garmin Connect erkennt ihn), GPX ist XML.
-                    type = if (kind == "fit") "application/vnd.ant.fit" else "application/gpx+xml"
+                    type = when {
+                        f.name.endsWith(".fit", true) -> "application/vnd.ant.fit"
+                        f.name.endsWith(".zip", true) -> "application/zip"
+                        f.name.endsWith(".gpx", true) -> "application/gpx+xml"
+                        else -> "application/octet-stream"
+                    }
                     putExtra(Intent.EXTRA_STREAM, uri)
                     addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                 }
                 ctxExport.startActivity(Intent.createChooser(send, I18n.t("sd.exportFile")))
             } catch (_: Exception) {
+                android.widget.Toast.makeText(ctxExport, I18n.t("sd.exportFail"), android.widget.Toast.LENGTH_LONG).show()
             } finally { exportBusy = false }
         }
     }
@@ -222,8 +235,14 @@ fun SessionDetailScreen(id: Int, onBack: () -> Unit, onLabel: (Int) -> Unit = {}
         } else 0f
     }
 
-    LaunchedEffect(id, reloadTick) {
+    LaunchedEffect(id, reloadTick, quelleApp) {
         loading = true
+        if (quelleApp) {
+            try { session = Api.sessionQuelleApp(id); error = null }
+                catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (_: Exception) { quelleApp = false }
+            loading = false
+            return@LaunchedEffect
+        }
         // Cache-Treffer (data_version passt) -> Detail aus dem Disk-Cache, kein Netz-Fetch.
         val cached = if (session == null && reloadTick == 0) SessionCache.load(id, dataVersion) else null
         if (cached != null) {
@@ -284,6 +303,12 @@ fun SessionDetailScreen(id: Int, onBack: () -> Unit, onLabel: (Int) -> Unit = {}
     }
     fun withClock(label: String, sec: Float): String =
         label + (clockAt(sec)?.let { "   $it" } ?: "")
+    if (showSplit) session?.let { sess ->
+        SplitDialog(sess, durSec.toInt(), onClose = { showSplit = false }) { ids ->
+            showSplit = false; WatchSync.tick.value++
+            ids.firstOrNull()?.let(onOpenSession)
+        }
+    }
     if (showTrim) {
         AlertDialog(
             onDismissRequest = { showTrim = false },
@@ -294,6 +319,9 @@ fun SessionDetailScreen(id: Int, onBack: () -> Unit, onLabel: (Int) -> Unit = {}
                     Slider(value = trimStart, onValueChange = { trimStart = it.coerceIn(0f, (trimEnd - 1).coerceAtLeast(0f)) }, valueRange = 0f..durSec)
                     Text(withClock("${I18n.t("common.end")}: ${mmss(trimEnd)}", trimEnd))
                     Slider(value = trimEnd, onValueChange = { trimEnd = it.coerceIn(trimStart + 1, durSec) }, valueRange = 0f..durSec)
+                    // Wo auf der Strecke stehen die Regler? (Web ZeitSkizze)
+                    ZeitSkizze(id, { t -> if (t / 1000f in trimStart..trimEnd) Color(0xFF22D3EE) else Color(0xFF94A3B8) },
+                        listOf((trimStart * 1000).toLong() to Color(0xFF22C55E), (trimEnd * 1000).toLong() to Color(0xFFEF4444)))
                     // Denselben Bereich AUSSORTIEREN statt zuschneiden (wie PWA TrimPanel): nötig,
                     // wenn der Störteil mitten in der Aufnahme liegt — der Trim kann nur vorne/hinten weg.
                     Spacer(Modifier.height(6.dp))
@@ -436,6 +464,15 @@ fun SessionDetailScreen(id: Int, onBack: () -> Unit, onLabel: (Int) -> Unit = {}
                                     text = { Text(I18n.t("sd.exportFit")) },
                                     onClick = { showExport = false; exportiere("fit") },
                                 )
+                                // Alle Rohdaten als CSV bzw. die Originaldatei (Web 04.10.2026)
+                                DropdownMenuItem(
+                                    text = { Text("CSV: " + I18n.t("sd.exportCsv"), modifier = Modifier.padding(vertical = 6.dp)) },
+                                    onClick = { showExport = false; exportiere("zip") },
+                                )
+                                DropdownMenuItem(
+                                    text = { Text(I18n.t("sd.exportOriginalLabel") + ": " + I18n.t("sd.exportOriginal"), modifier = Modifier.padding(vertical = 6.dp)) },
+                                    onClick = { showExport = false; exportiere("original") },
+                                )
                             }
                         }
                     }
@@ -474,7 +511,7 @@ fun SessionDetailScreen(id: Int, onBack: () -> Unit, onLabel: (Int) -> Unit = {}
             when {
                 loading -> CircularProgressIndicator(Modifier.align(Alignment.Center))
                 error != null -> Text(error!!, color = MaterialTheme.colorScheme.error)
-                s != null -> DetailContent(s, neighbors = neighbors, onOpenSession = onOpenSession, onReload = { reloadTick++ },
+                s != null -> androidx.compose.runtime.key(quelleApp) { DetailContent(s, neighbors = neighbors, onOpenSession = onOpenSession, onReload = { reloadTick++ },
                     social = social,
                     onKommentare = { onKommentare(s.id, s.owned) }, onKommentareEinschalten = onKommentareEinschalten,
                     canTrim = (s.owned && durSec > 1f),
@@ -485,7 +522,8 @@ fun SessionDetailScreen(id: Int, onBack: () -> Unit, onLabel: (Int) -> Unit = {}
                         showTrim = true
                     },
                     onDelete = { confirmDelete = true },
-                    onRunSelected = { shareRun = it }, startLauf = startLauf, sprintKennzahl = sprintKennzahl)
+                    onRunSelected = { shareRun = it }, startLauf = startLauf, sprintKennzahl = sprintKennzahl,
+                    onQuelle = { quelleApp = it }, onSplit = { showSplit = true }) }
             }
         }
     }
@@ -497,7 +535,8 @@ private fun DetailContent(s: SessionDetail, neighbors: Neighbors? = null, onOpen
                           canTrim: Boolean = false, onTrim: () -> Unit = {}, onDelete: () -> Unit = {},
                           onRunSelected: (Int?) -> Unit = {}, social: Boolean = true,
                           onKommentare: () -> Unit = {}, onKommentareEinschalten: () -> Unit = {},
-                          startLauf: Int? = null, sprintKennzahl: String? = null) {
+                          startLauf: Int? = null, sprintKennzahl: String? = null,
+                          onQuelle: (Boolean) -> Unit = {}, onSplit: () -> Unit = {}) {
     val scope = rememberCoroutineScope()
     var liked by remember(s.id) { mutableStateOf(s.liked) }
     var likeCount by remember(s.id) { mutableStateOf(s.likeCount) }
@@ -509,6 +548,12 @@ private fun DetailContent(s: SessionDetail, neighbors: Neighbors? = null, onOpen
     var carve by remember(s.id) { mutableStateOf<CarveData?>(null) }
     LaunchedEffect(s.id) { carve = try { Api.sessionCarves(s.id) } catch (_: Exception) { null } }
     val hasCarves = carve?.carves?.isNotEmpty() == true
+    var carveSel by remember(s.id) { mutableStateOf<Int?>(null) }
+    // Tempo-Farbskala: automatisch aus den Laeufen oder eigene Grenzen aus den Einstellungen (Web speed_auto/speed_min/speed_max)
+    var skalaAuto by remember { mutableStateOf(true) }
+    var skalaHand by remember { mutableStateOf<Pair<Double, Double>?>(null) }
+    // Ausgewaehlter Startversuch (nur Handy am Brett, Web versuchWahl): Ausschnitt der Lage-Ansicht und der Wiedergabe
+    var versuchSel by remember(s.id) { mutableStateOf<Int?>(null) }
     // Wind am Spot + Wenden/Halsen (19.10.2026) — nur Wind-Sportarten (Profil gruppe=wind).
     val istWind = s.sportProfil?.gruppe == "wind"
     var windInfo by remember(s.id) { mutableStateOf<SessionWindInfo?>(null) }
@@ -571,7 +616,8 @@ private fun DetailContent(s: SessionDetail, neighbors: Neighbors? = null, onOpen
     var showAttempts by remember(s.id) { mutableStateOf(SessionViewPrefs.zeigeVersuche(ctxPrefs)) }
     var attempts by remember(s.id) { mutableStateOf<List<AttemptLine>?>(null) }
     LaunchedEffect(s.id, showAttempts) {
-        if (showAttempts && attempts == null) {
+        // Am Brett auch ohne den Schalter: dort sind die Versuche auswaehlbar (Lage-Ansicht, Web)
+        if ((showAttempts || s.placement == "board") && attempts == null) {
             attempts = try { Api.sessionAttempts(s.id) } catch (_: Exception) { emptyList() }
         }
     }
@@ -665,9 +711,11 @@ private fun DetailContent(s: SessionDetail, neighbors: Neighbors? = null, onOpen
         // haengt quadratisch davon ab und war damit einfach falsch (Meldung 27.08.). Erst wenn der
         // Server das Feld nicht liefert (alte Version) oder der Besitzer kein Gewicht hinterlegt
         // hat, das eigene Profil.
-        weightKg = FoilPhysics.gewichtFuer(s, try {
-            Api.settings()["weight_kg"]?.jsonPrimitive?.doubleOrNull ?: 0.0
-        } catch (_: Exception) { 0.0 })
+        val einst = try { Api.settings() } catch (_: Exception) { null }
+        weightKg = FoilPhysics.gewichtFuer(s, einst?.get("weight_kg")?.jsonPrimitive?.doubleOrNull ?: 0.0)
+        skalaAuto = einst?.get("speed_auto")?.jsonPrimitive?.booleanOrNull != false
+        val smin = einst?.get("speed_min")?.jsonPrimitive?.doubleOrNull; val smax = einst?.get("speed_max")?.jsonPrimitive?.doubleOrNull
+        if (smin != null && smax != null && smax > smin) skalaHand = smin to smax
         if (s.owned) {
             try {
                 val st = Api.settings()
@@ -690,7 +738,7 @@ private fun DetailContent(s: SessionDetail, neighbors: Neighbors? = null, onOpen
         // Eigene Session laedt noch hoch -> dieselbe Karte wie in Home/Sessions statt einer
         // eigenen Notiz (Jan, 01.09.). Verschwindet von selbst, sobald der Upload durch ist.
         if (s.owned && (s.status == "recording" || s.status == "live")) {
-            SessionUploadCard(s.id)
+            SessionUploadCard(s.id, onFertig = onReload)
         }
         // Nur-GPS-Auswertung: OHNE diesen Satz sucht man die fehlenden Pumps in der Erkennung,
         // obwohl gar keine (brauchbaren) Beschleunigungsdaten in der Aufnahme sind. Stand bisher
@@ -1101,6 +1149,23 @@ private fun DetailContent(s: SessionDetail, neighbors: Neighbors? = null, onOpen
                 // macht es genauso.
                 // SUP: keine Gleitphasen (Pumpfoil-Begriff, Jan 20.10.2026)
                 val gleitMoeglich = pumpzahlen && s.sportClass != "sup_paddle" && segs.any { it.glides.isNotEmpty() }
+                val optimal = remember(s.foil, weightKg) { optimalKmh(s.foil, weightKg) }
+                val skala = if (skalaAuto) remember(track, segs, selectedRun, win) { autoTempoSkala(track, segs, selectedRun, win) } ?: tempoSkala
+                            else skalaHand ?: tempoSkala
+                val wiedergabe = remember(track, segs, selectedRun, versuchSel, zeitenFuerLaeufe) {
+                    val n = track.points.size
+                    val v = versuchSel?.let { attempts?.getOrNull(it) }
+                    val g = selectedRun?.let { segs.getOrNull(it) }
+                    val liste = when {
+                        g != null -> (g.iStart..minOf(g.iEnd, n - 1)).toList()
+                        v != null -> (0 until n).filter { idxMs(it) >= v.tStartMs - 20000 && idxMs(it) <= v.tStartMs + v.durationS * 1000 + 20000 }
+                        segs.isNotEmpty() -> segs.flatMap { x -> (x.iStart..minOf(x.iEnd, n - 1)).toList() }
+                        else -> (0 until n).toList()
+                    }
+                    Wiedergabe(liste.toIntArray(), DoubleArray(liste.size) { idxMs(liste[it]) }, track.points.map { GeoPoint(it.second, it.first) })
+                }
+                WiedergabeTakt(wiedergabe)
+                LaunchedEffect(optimal, colorMode, weightKg) { if (colorMode == ColorMode.OPTIMAL && optimal == null && weightKg > 0) colorMode = ColorMode.SPEED }
                 LaunchedEffect(hasHr, hasPump, hasCarves, gleitMoeglich, colorMode) {
                     if ((colorMode == ColorMode.HR && !hasHr) ||
                         (colorMode == ColorMode.PUMP && (!hasPump || !pumpzahlen)) ||
@@ -1114,11 +1179,12 @@ private fun DetailContent(s: SessionDetail, neighbors: Neighbors? = null, onOpen
                     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         // Farbmodus (Speed/Puls/Pump) + Marker-Umschalter in DERSELBEN Zeile (rechts).
                         val hatWellen = wellenFenster.isNotEmpty()
-                        if (hasHr || hasPump || hasCarves || gleitMoeglich || hatWellen) {
+                        if (hasHr || hasPump || hasCarves || gleitMoeglich || hatWellen || optimal != null) {
                             Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                 FilterChip(selected = colorMode == ColorMode.SPEED, onClick = { colorMode = ColorMode.SPEED }, label = { Text(I18n.t("sd.colorSpeed")) }, colors = cyanChipColors())
                                 if (hasHr) FilterChip(selected = colorMode == ColorMode.HR, onClick = { colorMode = ColorMode.HR }, label = { Text(I18n.t("sd.colorPuls")) }, colors = cyanChipColors())
+                                if (optimal != null) FilterChip(selected = colorMode == ColorMode.OPTIMAL, onClick = { colorMode = ColorMode.OPTIMAL }, label = { Text(I18n.t("sd.colorOptimal")) }, colors = cyanChipColors())
                                 if (hasPump && pumpzahlen) FilterChip(selected = colorMode == ColorMode.PUMP, onClick = { colorMode = ColorMode.PUMP }, label = { Text(I18n.t("sd.colorPump")) }, colors = cyanChipColors())
                                 if (hasCarves) FilterChip(selected = colorMode == ColorMode.TURNS, onClick = { colorMode = ColorMode.TURNS }, label = { Text(if (istSchnee) I18n.t("sd.swTurns") else "Carves") }, colors = cyanChipColors())
                                 if (gleitMoeglich) FilterChip(selected = colorMode == ColorMode.GLIDES, onClick = { colorMode = ColorMode.GLIDES }, label = { Text(I18n.t("sd.glides")) }, colors = cyanChipColors())
@@ -1166,13 +1232,13 @@ private fun DetailContent(s: SessionDetail, neighbors: Neighbors? = null, onOpen
                             }
                         }
                         val ebenenKz = listOf("sprint_60s" to "1 min", "sprint_100m" to "100 m").filter { sprintJeLauf[it.first].orEmpty().isNotEmpty() }
-                        if (colorMode == ColorMode.SPEED || colorMode == ColorMode.GLIDES || zeigeMarker || zeigeVersuchsSchalter || ebenenKz.isNotEmpty() || ebenenSchalter.isNotEmpty()) {
+                        if (colorMode == ColorMode.SPEED || colorMode == ColorMode.OPTIMAL || colorMode == ColorMode.GLIDES || zeigeMarker || zeigeVersuchsSchalter || ebenenKz.isNotEmpty() || ebenenSchalter.isNotEmpty()) {
                             FlowRow(
                                 Modifier.fillMaxWidth(),
                                 horizontalArrangement = Arrangement.SpaceBetween,
                                 verticalArrangement = Arrangement.Center,
                             ) {
-                                if (colorMode == ColorMode.SPEED || colorMode == ColorMode.GLIDES) {
+                                if (colorMode == ColorMode.SPEED || colorMode == ColorMode.OPTIMAL || colorMode == ColorMode.GLIDES) {
                                     Row(verticalAlignment = Alignment.CenterVertically) {
                                         listOf(1, 3, 5).forEach { w ->
                                             FilterChip(selected = win == w, onClick = { win = w }, label = { Text("${w}s") },
@@ -1229,7 +1295,8 @@ private fun DetailContent(s: SessionDetail, neighbors: Neighbors? = null, onOpen
                         if (showAttempts && pumpzahlen) attempts.orEmpty() else emptyList(),
                             selectedRun, { selectedRun = if (selectedRun == it) null else it },
                             if (colorMode == ColorMode.TURNS) carve else null, carveGMax,
-                            Modifier.fillMaxWidth().height(kartenHoehe()), ganzeFahrt = zeigeGanz, tempoSkala = tempoSkala, manoever = manoever?.items.orEmpty(), sprints = if (showPaddel) paddel?.versuche?.map { it.linie }.orEmpty() else emptyList(), schlaege = (if (zeigeGanz) paddel?.schlagPkt else paddel?.versuche?.flatMap { it.schlagPkt }).orEmpty(), wellen = wellePumpen?.linien.orEmpty(), wellenFenster = wellenFenster, wellenKurven = welleOzean?.kurvenListe.orEmpty(), zeigeWellen = showWellen, zeigeKurven = showKurven, zeigeManoever = showManoever, idxMs = idxMs, sprintIdx = sprintIdx, sprintSchild = sprintSchild, ebeneIdx = ebeneIdx, ebeneSchild = ebeneSchild)
+                            Modifier.fillMaxWidth().height(kartenHoehe()), ganzeFahrt = zeigeGanz, tempoSkala = skala, wiedergabe = wiedergabe, optimal = optimal, carveAlle = carve, carveSel = carveSel, manoever = manoever?.items.orEmpty(), sprints = if (showPaddel) paddel?.versuche?.map { it.linie }.orEmpty() else emptyList(), schlaege = (if (zeigeGanz) paddel?.schlagPkt else paddel?.versuche?.flatMap { it.schlagPkt }).orEmpty(), wellen = wellePumpen?.linien.orEmpty(), wellenFenster = wellenFenster, wellenKurven = welleOzean?.kurvenListe.orEmpty(), zeigeWellen = showWellen, zeigeKurven = showKurven, zeigeManoever = showManoever, idxMs = idxMs, sprintIdx = sprintIdx, sprintSchild = sprintSchild, ebeneIdx = ebeneIdx, ebeneSchild = ebeneSchild)
+                        WiedergabeWerte(wiedergabe, track.speedsFor(win), track.hr, carve, istSchnee, Modifier.align(Alignment.TopEnd).padding(top = 48.dp, end = 6.dp))
                         // Vollbild-Karte (PWA-Paritaet: dort ein Knopf "Vollbild" ueber der Karte
                         // bzw. die Taste F). Hier ein Knopf IN der Kartenecke — dasselbe Muster,
                         // das die Vergleichskarte dieser App schon nutzt.
@@ -1248,12 +1315,15 @@ private fun DetailContent(s: SessionDetail, neighbors: Neighbors? = null, onOpen
                     // Farb-Modus wirkt weiter), nur ohne den uebrigen Seiteninhalt.
                     Dialog(onDismissRequest = { mapFull = false },
                            properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
-                        Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
+                        // Bedienung UNTER der Karte, nicht darueber: sonst verdeckt sie das untere Ende der Spur
+                        Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
+                        Box(Modifier.fillMaxWidth().weight(1f).clipToBounds()) {   // osmdroid malt sonst ueber den Rahmen
                             TrackMap(track, segs, colorMode, hrRange, pumpRange, showPumps && (pumpzahlen || s.sportClass == "sup"), showGlides && gleitMoeglich, win,
                                 if (showAttempts && pumpzahlen) attempts.orEmpty() else emptyList(),
                                 selectedRun, { selectedRun = if (selectedRun == it) null else it },
                                 if (colorMode == ColorMode.TURNS) carve else null, carveGMax,
-                                Modifier.fillMaxSize(), ganzeFahrt = zeigeGanz, tempoSkala = tempoSkala, manoever = manoever?.items.orEmpty(), sprints = if (showPaddel) paddel?.versuche?.map { it.linie }.orEmpty() else emptyList(), schlaege = (if (zeigeGanz) paddel?.schlagPkt else paddel?.versuche?.flatMap { it.schlagPkt }).orEmpty(), wellen = wellePumpen?.linien.orEmpty(), wellenFenster = wellenFenster, wellenKurven = welleOzean?.kurvenListe.orEmpty(), zeigeWellen = showWellen, zeigeKurven = showKurven, zeigeManoever = showManoever, idxMs = idxMs, sprintIdx = sprintIdx, sprintSchild = sprintSchild, ebeneIdx = ebeneIdx, ebeneSchild = ebeneSchild)
+                                Modifier.fillMaxSize(), ganzeFahrt = zeigeGanz, tempoSkala = skala, wiedergabe = wiedergabe, optimal = optimal, carveAlle = carve, carveSel = carveSel, manoever = manoever?.items.orEmpty(), sprints = if (showPaddel) paddel?.versuche?.map { it.linie }.orEmpty() else emptyList(), schlaege = (if (zeigeGanz) paddel?.schlagPkt else paddel?.versuche?.flatMap { it.schlagPkt }).orEmpty(), wellen = wellePumpen?.linien.orEmpty(), wellenFenster = wellenFenster, wellenKurven = welleOzean?.kurvenListe.orEmpty(), zeigeWellen = showWellen, zeigeKurven = showKurven, zeigeManoever = showManoever, idxMs = idxMs, sprintIdx = sprintIdx, sprintSchild = sprintSchild, ebeneIdx = ebeneIdx, ebeneSchild = ebeneSchild)
+                            WiedergabeWerte(wiedergabe, track.speedsFor(win), track.hr, carve, istSchnee, Modifier.align(Alignment.TopEnd).statusBarsPadding().padding(top = 64.dp, end = 12.dp))
                             IconButton(
                                 onClick = { mapFull = false },
                                 // Karte bleibt randlos, das X nicht — sonst liegt es unter der Statusleiste.
@@ -1264,6 +1334,9 @@ private fun DetailContent(s: SessionDetail, neighbors: Neighbors? = null, onOpen
                                 Icon(Icons.Filled.Close, contentDescription = I18n.t("sd.close"),
                                     tint = Color.White, modifier = Modifier.size(22.dp))
                             }
+                        }
+                        if (wiedergabe.liste.size >= 2) WiedergabeLeiste(wiedergabe, selectedRun != null,
+                            Modifier.padding(horizontal = 12.dp, vertical = 8.dp).navigationBarsPadding())
                         }
                     }
                 }
@@ -1344,9 +1417,38 @@ private fun DetailContent(s: SessionDetail, neighbors: Neighbors? = null, onOpen
                 }
                 // Farb-Legende (min→max) für den gewählten Modus — wie PWA.
                 if (colorMode == ColorMode.TURNS) CarveLegend(carve?.counts, carveGMax, if (istSchnee) carve else null)
+                else if (colorMode == ColorMode.OPTIMAL && optimal != null) OptimalLegende(optimal)
                 else if (colorMode == ColorMode.WELLE) WelleLegende()
                 // Glides: Gleitphasen in der Tempo-Farbe -> Tempo-Legende.
-                else ColorLegend(if (colorMode == ColorMode.GLIDES) ColorMode.SPEED else colorMode, hrRange, pumpRange, tempoSkala)
+                else ColorLegend(if (colorMode == ColorMode.GLIDES) ColorMode.SPEED else colorMode, hrRange, pumpRange, skala)
+                KartenZusatz(s, segs, colorMode, skalaAuto, skala, carve, carveSel, selectedRun, wiedergabe,
+                    gleiten = gleitMoeglich, schnee = istSchnee,
+                    onAuto = { an ->
+                        skalaAuto = an
+                        if (!an) skalaHand = skala
+                        scope.launch { try { Api.saveSettings(kotlinx.serialization.json.buildJsonObject {
+                            put("speed_auto", kotlinx.serialization.json.JsonPrimitive(an))
+                            if (!an) { put("speed_min", kotlinx.serialization.json.JsonPrimitive(skala.first.toInt())); put("speed_max", kotlinx.serialization.json.JsonPrimitive(skala.second.toInt())) }
+                        }) } catch (_: Exception) {} }
+                    },
+                    onSkala = { lo, hi ->
+                        if (hi > lo) {
+                            skalaHand = lo.toDouble() to hi.toDouble()
+                            scope.launch { try { Api.saveSettings(kotlinx.serialization.json.buildJsonObject {
+                                put("speed_min", kotlinx.serialization.json.JsonPrimitive(lo)); put("speed_max", kotlinx.serialization.json.JsonPrimitive(hi))
+                            }) } catch (_: Exception) {} }
+                        }
+                    },
+                    onGleit = { lauf -> selectedRun = lauf; colorMode = ColorMode.GLIDES; carveSel = null
+                        scope.launch { try { karteInsBild.bringIntoView() } catch (_: Exception) {} } },
+                    onCarve = { ci, lauf ->
+                        carveSel = ci
+                        if (ci != null) {
+                            colorMode = ColorMode.TURNS
+                            if (lauf != null) selectedRun = lauf
+                            scope.launch { try { karteInsBild.bringIntoView() } catch (_: Exception) {} }
+                        }
+                    })
             }
         }
         // Leistungs-Karte (theoretische Pump-Leistung bei Ø-/Top-Speed). hasSpecs: Katalog-Einträge
@@ -1481,7 +1583,12 @@ private fun DetailContent(s: SessionDetail, neighbors: Neighbors? = null, onOpen
                 }
             }
             // Lage des Bretts (Handy am Brett) — Zeichnung, Kurven, Kennzahlen; folgt dem gewaehlten Lauf.
-            LageAnsicht(s, selectedRun)
+            if (s.placement == "board" && !attempts.isNullOrEmpty()) VersuchWahl(attempts.orEmpty(), versuchSel) { i ->
+                versuchSel = if (versuchSel == i) null else i
+                if (versuchSel != null) { selectedRun = null; showAttempts = true }
+            }
+            LageAnsicht(s, selectedRun, versuchSel?.takeIf { selectedRun == null }?.let { attempts?.getOrNull(it) }
+                ?.let { it.tStartMs to it.tStartMs + (it.durationS * 1000).toLong() })
             StatGrid(stats, selectedRun) { selectedRun = if (selectedRun == it) null else it }
             // „Rate this analysis" (22.10.2026, wie Web): nur auf eigenen Sessions, halbe Breite wie eine Kachel.
             if (s.owned) {
@@ -1520,6 +1627,7 @@ private fun DetailContent(s: SessionDetail, neighbors: Neighbors? = null, onOpen
                 excluded = excluded, poweredRuns = powered, keptWindows = kept,
                 canEdit = s.owned, startedAt = s.startedAt, tz = s.tz, zeitVerborgen = s.zeitVerborgen,
                 trimStartMs = s.trimStartMs, pausen = s.pauseWindows.orEmpty(),
+                tempo = trackForRuns?.speedsFor(win).orEmpty(),
                 win = win, wattFuer = FoilPhysics.wattRechner(s.foil, weightKg, ohneGrundlast = istWind),
                 zugeklappt = istWind && !ohneFoil, schnee = istSchnee,
                 onSaved = { fresh -> selectedRun = null; SessionCache.store(fresh); onReload() },
@@ -1552,6 +1660,8 @@ private fun DetailContent(s: SessionDetail, neighbors: Neighbors? = null, onOpen
         // Session bleibt, die ist nicht sozial.
         if (s.owned) ClassificationPickers(s, scope, onReload) else if (social) ReportRow(s.id)
 
+        GarminVarianten(s.garminVarianten, onQuelle)
+        SplitInfo(s, onOpenSession)
         // Zusammenführung wieder auflösen (nur Besitzer, ganz am Ende).
         if (s.owned && s.mergedCount > 0) {
             Spacer(Modifier.height(4.dp))
@@ -1579,6 +1689,10 @@ private fun DetailContent(s: SessionDetail, neighbors: Neighbors? = null, onOpen
             Spacer(Modifier.height(8.dp))
             // „Handy war am Brett" — nur bei Handy-Aufnahmen mit Kreisel (s. LageAnsicht.kt).
             BrettSchalter(s, onReload)
+            // Trennen (Web 25.10.2026): nicht fuer zusammengefuehrte — die loest man erst auf
+            if (canTrim && s.status == "analyzed" && s.mergedCount == 0) OutlinedButton(onClick = onSplit, modifier = Modifier.fillMaxWidth()) {
+                Text(I18n.t("split.button"))
+            }
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 if (canTrim) {
                     OutlinedButton(onClick = onTrim, modifier = Modifier.weight(1f)) {
@@ -1629,7 +1743,7 @@ class Track(
 }
 
 // internal statt private: die gemerkte Karten-Ansicht (SessionViewPrefs) speichert den Modus.
-internal enum class ColorMode { SPEED, HR, PUMP, TURNS, GLIDES, WELLE }   // WELLE: Surffoil (28.11.2026)
+internal enum class ColorMode { SPEED, HR, PUMP, TURNS, GLIDES, WELLE, OPTIMAL }   // WELLE: Surffoil (28.11.2026); OPTIMAL: gegen das optimale Foil-Tempo
 
 // Kurvenlage-g -> Farbe (wie Web/turns.ts). Untere Hälfte an ABSOLUTE g gebunden (grün 0,1 →
 // gelb 0,35 → rot 0,6); oberhalb 0,6 g bis zum Lauf-Max (gMax, gedeckelt 1,0) rot → magenta → weiß.
@@ -1658,7 +1772,7 @@ private fun ColorLegend(mode: ColorMode, hrRange: Pair<Int, Int>, pumpRange: Pai
         ColorMode.SPEED -> "${tempoSkala.first.toInt()} km/h" to "${tempoSkala.second.toInt()} km/h"   // wie speedColor
         ColorMode.HR -> "${hrRange.first}" to "${hrRange.second} bpm"
         ColorMode.PUMP -> PumpUnit.fmtLegend(pumpRange.first, false) to PumpUnit.fmtLegend(pumpRange.second, true)
-        ColorMode.TURNS, ColorMode.GLIDES, ColorMode.WELLE -> "" to ""   // eigene Legenden (CarveLegend, Glides-Zeile, WelleLegende)
+        ColorMode.TURNS, ColorMode.GLIDES, ColorMode.WELLE, ColorMode.OPTIMAL -> "" to ""   // eigene Legenden (CarveLegend, Glides-Zeile, WelleLegende)
     }
     val ramp = remember { (0..12).map { rampColor(it / 12.0) } }
     Column(Modifier.fillMaxWidth().padding(top = 2.dp)) {
@@ -1877,6 +1991,12 @@ private fun TrackMap(
     ebeneIdx: List<List<Int>> = emptyList(),
     /** Schild mit dem Wert in der Mitte des Fensters, nur bei gewaehltem Lauf. */
     ebeneSchild: String? = null,
+    /** Laeuft die Wiedergabe, zeichnet nur sie (SessionWiedergabe.kt). */
+    wiedergabe: Wiedergabe? = null,
+    /** Optimales Tempo des Foils (Faerbung OPTIMAL). */
+    optimal: Double? = null,
+    /** In der Liste gewaehlter Carve: Lila-Band unter seinem Bogen, Karte zoomt hin. */
+    carveAlle: CarveData? = null, carveSel: Int? = null,
 ) {
     val pts = track.points
     val speeds = track.speedsFor(win)
@@ -1902,6 +2022,7 @@ private fun TrackMap(
             if (v == null) GRAY else rampColor((v - lo) / (hi - lo).coerceAtLeast(1e-6))
         }
         ColorMode.TURNS -> GRAY   // Basis-Track grau; die Carve-Bögen kommen farbig darüber
+        ColorMode.OPTIMAL -> optimalColor((speeds.getOrNull(i) ?: 0.0) * 3.6, optimal)
         ColorMode.GLIDES -> GRAY  // wie im Web: Track grau, nur die Gleitphasen cyan darueber
         // Surffoil: auf der Welle magenta, Rauspumpen orange (Zeitfenster der erkannten Wellen, Web b98a2783)
         ColorMode.WELLE -> { val ms = idxMs(i); if (wellenFenster.any { ms >= it.first && ms <= it.second }) WELLE_FARBE else PUMP_RAUS_FARBE }
@@ -1933,8 +2054,36 @@ private fun TrackMap(
                     setAlignBottom(true)
                     setScaleBarOffset((10 * dens).toInt(), (10 * dens).toInt())
                 })
+                if (wiedergabe?.aktiv == true) {
+                    val sel = selectedRun?.let { segments.getOrNull(it) }
+                    val pumps = if (showPumps && schlaege.isEmpty()) (sel?.let { listOf(it) } ?: segments).flatMap { it.pumpIdx }.toSet() else emptySet()
+                    map.overlays.add(WiedergabeOverlay(wiedergabe, { i ->
+                        when (mode) {
+                            ColorMode.GLIDES -> speedColor((speeds.getOrNull(i) ?: 0.0) * 3.6, tempoSkala)
+                            ColorMode.TURNS -> carveAlle?.g?.getOrNull(i)?.let { carveColor(it, carveGMax) } ?: GRAY
+                            else -> colorAt(i)
+                        }.toArgb()
+                    }, pumps, dens))
+                    wiedergabe.karten.add(map)
+                    // Ausschnitt bleibt, wie er ist — ausser die Karte ist neu (Vollbild waehrend der Wiedergabe): dann auf die abgespielte Spur
+                    if (map.tag == null && wiedergabe.liste.isNotEmpty()) {
+                        map.tag = "eingepasst"
+                        map.einpassen(BoundingBox.fromGeoPoints(wiedergabe.liste.map { wiedergabe.punkte[it] }).increaseByScale(1.3f), 48)
+                    }
+                    map.invalidate()
+                    return@AndroidView
+                }
                 val allPts = ArrayList<GeoPoint>()
                 val selPts = ArrayList<GeoPoint>()
+                val carveBogen = carveSel?.let { carveAlle?.arcs?.getOrNull(it) }?.mapNotNull { if (it.size >= 2) GeoPoint(it[0], it[1]) else null }.orEmpty()
+                if (carveBogen.size >= 2) map.overlays.add(Polyline(map).apply {
+                    setPoints(carveBogen)
+                    outlinePaint.color = Color(0xFFD946EF).copy(alpha = 0.6f).toArgb()
+                    outlinePaint.strokeWidth = 15f * dens
+                    outlinePaint.strokeCap = android.graphics.Paint.Cap.ROUND
+                    outlinePaint.strokeJoin = android.graphics.Paint.Join.ROUND
+                    infoWindow = null
+                })
                 // Ohne erkannte Laeufe (GPS-only, grobes FIT-GPS, oder der Detektor fand nichts):
                 // die KOMPLETTE Spur zeichnen, damit man die Fahrt trotzdem sieht — wie die PWA.
                 // Groessere Lueckenschwelle, weil grobe Trackpunkte weiter auseinanderliegen.
@@ -2227,10 +2376,11 @@ private fun TrackMap(
                     }
                 }
                 // Auf den ausgewählten Lauf zoomen, sonst auf alle Foiling-Läufe.
-                val fitPts = if (selectedRun != null && selPts.isNotEmpty()) selPts else allPts
+                val fitPts = if (carveBogen.size >= 2) carveBogen else if (selectedRun != null && selPts.isNotEmpty()) selPts else allPts
                 if (fitPts.isNotEmpty()) {
                     val bb = BoundingBox.fromGeoPoints(fitPts)
                     map.einpassen(bb.increaseByScale(1.3f), 48)
+                    map.tag = "eingepasst"
                 }
                 map.invalidate()
             },
@@ -2321,6 +2471,7 @@ private fun RunsTable(
     // Echte Session-ms je Trackpunkt (GET …/track-times), gleich lang wie `hr`. Ohne sie keine
     // Pulsabfall-Spalten: Auto-Pausen lassen Punkte aus, „Index + 60" ist dann nicht 60 s.
     zeiten: List<Long>? = null,
+    tempo: List<Double> = emptyList(),   // m/s je Trackpunkt, fuer das Diagramm beim Kuerzen
     excluded: List<List<Long>> = emptyList(),
     // Fremdkraft-Vorschläge der Erkennung v2 (analysis.metrics.fremdkraft_laeufe) + bereits
     // zurückgeholte Fenster (session.fremdkraft_keep). Beides Session-ms.
@@ -2356,6 +2507,12 @@ private fun RunsTable(
     val amber = if (dark) AmberOnDark else AmberOnLight
     var busy by remember(sessionId) { mutableStateOf(false) }
     var askExclude by remember(sessionId) { mutableStateOf<Int?>(null) }
+    var kuerzen by remember(sessionId) { mutableStateOf<Int?>(null) }
+    kuerzen?.let { i -> segments.getOrNull(i) }?.let { g ->
+        // Erkannte Grenzen in Session-ms; ohne die Felder (aeltere Auswertung) die Zeit der Spurpunkte
+        val von = g.tStartSessionMs?.toLong() ?: zeiten?.getOrNull(g.iStart); val bis = g.tEndSessionMs?.toLong() ?: zeiten?.getOrNull(g.iEnd)
+        if (von != null && bis != null && bis > von) LaufKuerzenDialog(sessionId, kuerzen!! + 1, von, bis, zeiten.orEmpty(), tempo, hr, onClose = { kuerzen = null }, onSaved = onSaved)
+    }
     var err by remember(sessionId) { mutableStateOf<String?>(null) }
 
     askExclude?.let { runIdx ->
@@ -2619,7 +2776,7 @@ private fun RunsTable(
                             modifier = Modifier.width(sp.breite.dp).clickable { sortBy(sp.key) }.padding(end = 6.dp))
                     }
                     // Kopf der Aussortier-Spalte: nur Platzhalter, damit die Zellen darunter passen.
-                    if (canEdit) Spacer(Modifier.width(36.dp))
+                    if (canEdit) Spacer(Modifier.width(if (zeiten != null) 72.dp else 36.dp))
                 }
                 // `i` ist der Lauf-Index (nicht die Zeilenposition) — alles in der Zeile haengt daran.
                 order.forEach { i ->
@@ -2650,6 +2807,12 @@ private fun RunsTable(
                             Text(sp.wert(seg), style = MaterialTheme.typography.bodySmall, maxLines = 1,
                                 color = if (sel) MaterialTheme.colorScheme.primary else Color.Unspecified,
                                 modifier = Modifier.width(sp.breite.dp).padding(end = 6.dp))
+                        }
+                        if (canEdit && zeiten != null) {
+                            IconButton(enabled = !busy, onClick = { kuerzen = i }, modifier = Modifier.size(36.dp)) {
+                                Icon(Icons.Filled.ContentCut, contentDescription = I18n.t("sd.trimRun"),
+                                    tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(16.dp))
+                            }
                         }
                         if (canEdit) {
                             IconButton(enabled = !busy, onClick = { askExclude = i }, modifier = Modifier.size(36.dp)) {
@@ -3037,6 +3200,8 @@ private fun WindKarte(w: WindMittel, z: ManoeverZahlen?, h: Hoehe? = null, vorhe
                     Text(if (ohneFoil) "${I18n.t("sd.jibes")} ${z.halse.durch + z.halse.ab}"
                          else "${I18n.t("sd.jibes")} ${z.halse.durch} / ${z.halse.durch + z.halse.ab} ${I18n.t("sd.onFoil")}")
                 }
+                // Drehungen am Stueck (Web 26.10.2026)
+                if (!ohneFoil && z.maxJeLauf > 1) Text(I18n.t("sd.maxTurnsRun").replace("{n}", "${z.maxJeLauf}"))
             }
             // Hoehe laufen (19.10.2026, wie im Web): VMG zum Wind, nur Anzeige.
             if (h != null) {

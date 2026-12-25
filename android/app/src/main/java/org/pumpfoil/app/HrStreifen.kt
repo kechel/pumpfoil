@@ -1,6 +1,8 @@
 package org.pumpfoil.app
 
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -13,6 +15,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.FilterChip
@@ -44,38 +47,49 @@ import androidx.compose.ui.unit.dp
  * (`duration_s`), nicht Punkt = Sekunde: Uhren mit intelligenter Aufzeichnung speichern nur etwa alle 2 s (Web a707ccb2).
  * Wie auf dem Handy im Web nur die Puls-Spalte; Finger auf dem Streifen zeigt Zeit und Werte an dieser Stelle.
  */
-private class HrZeile(val nr: Int, val hr: List<Int?>, val delta: List<Int?>)
+private class HrZeile(val label: String, val hr: List<Int?>, val delta: List<Int?>, val key: String = label, val grund: Color = Color.Transparent)
+
+/** Ein Lauf aus irgendeiner Session (Laeufe vergleichen); `hr` = Puls der ganzen Session, `grund` = Hinterlegung der Beschriftung. */
+class HrEintrag(val key: String, val label: String, val hr: List<Int?>, val seg: Segment, val grund: Color)
+
+private fun hrZeile(label: String, hr: List<Int?>, s: Segment, key: String = label, grund: Color = Color.Transparent): HrZeile? {
+    val von = s.iStart.coerceAtLeast(0)
+    val bis = minOf(s.iEnd + 1, hr.size)
+    if (bis <= von) return null
+    val werte = (von until bis).map { hr[it]?.takeIf { v -> v > 0 } }
+    if (werte.none { it != null }) return null
+    val n = werte.size
+    val dauer = Math.round(s.durationS).toInt()
+    val umrechnen = n > 1 && kotlin.math.abs(dauer - (n - 1)) > 2
+    val hrS = if (!umrechnen) werte else (0..dauer).map { sek -> werte[minOf(n - 1, Math.round(sek.toDouble() * (n - 1) / dauer).toInt())] }
+    val basis = hrS.firstOrNull { it != null }
+    return HrZeile(label, hrS, hrS.map { v -> if (v != null && basis != null) v - basis else null }, key, grund)
+}
+
+private fun pulsBereich(hr: List<Int?>): Pair<Int, Int> { val vs = hr.filterNotNull().filter { it > 0 }; return if (vs.isEmpty()) 100 to 170 else vs.min() to vs.max() }
 
 private const val ZEILE_H = 13
 private const val ZEILE_LUECKE = 8
 
 @Composable
 fun HrStreifenKarte(track: Track, segs: List<Segment>, zugeklappt: Boolean = false) {
+    val zeilen = remember(track, segs) { segs.mapIndexedNotNull { ri, s -> hrZeile("#${ri + 1}", track.hr, s) } }
+    // Rampe ueber den GANZEN Track wie die Karte (Web hrRange: Rueckfall 100…170).
+    HrStreifenAnsicht(zeilen, remember(track) { pulsBereich(track.hr) }, zugeklappt)
+}
+
+/** Laeufe aus verschiedenen Sessions untereinander; Tippen auf die Beschriftung markiert den Lauf. */
+@Composable
+fun HrStreifenLaeufe(eintraege: List<HrEintrag>, onKlick: (String) -> Unit) {
+    val zeilen = eintraege.mapNotNull { hrZeile(it.label, it.hr, it.seg, it.key, it.grund) }
+    HrStreifenAnsicht(zeilen, pulsBereich(eintraege.flatMap { it.hr }), false, onKlick)
+}
+
+@Composable
+private fun HrStreifenAnsicht(zeilen: List<HrZeile>, bereich: Pair<Int, Int>, zugeklappt: Boolean, onKlick: ((String) -> Unit)? = null) {
     // Session-Detail (Web 18.11.2026): zugeklappt starten, Tipp auf den Titel klappt auf.
     var offen by rememberSaveable { mutableStateOf(!zugeklappt) }
-    val zeilen = remember(track, segs) {
-        val out = ArrayList<HrZeile>()
-        segs.forEachIndexed { ri, s ->
-            val von = s.iStart.coerceAtLeast(0)
-            val bis = minOf(s.iEnd + 1, track.hr.size)
-            if (bis <= von) return@forEachIndexed
-            val werte = (von until bis).map { track.hr[it]?.takeIf { v -> v > 0 } }
-            if (werte.none { it != null }) return@forEachIndexed
-            val n = werte.size
-            val dauer = Math.round(s.durationS).toInt()
-            val umrechnen = n > 1 && kotlin.math.abs(dauer - (n - 1)) > 2
-            val hrS = if (!umrechnen) werte else (0..dauer).map { sek -> werte[minOf(n - 1, Math.round(sek.toDouble() * (n - 1) / dauer).toInt())] }
-            val basis = hrS.firstOrNull { it != null }
-            out.add(HrZeile(ri + 1, hrS, hrS.map { v -> if (v != null && basis != null) v - basis else null }))
-        }
-        out
-    }
     if (zeilen.isEmpty()) return
-    // Rampe ueber den GANZEN Track wie die Karte (Web hrRange: Rueckfall 100…170).
-    val bereich = remember(track) {
-        val vs = track.hr.filterNotNull().filter { it > 0 }
-        if (vs.isEmpty()) 100 to 170 else vs.min() to vs.max()
-    }
     val dBereich = remember(zeilen) {
         val alle = zeilen.flatMap { it.delta }.filterNotNull()
         if (alle.isEmpty()) 0 to 10 else { val mn = minOf(alle.min(), 0); mn to maxOf(alle.max(), mn + 10) }
@@ -128,7 +142,8 @@ fun HrStreifenKarte(track: Track, segs: List<Segment>, zugeklappt: Boolean = fal
                 Column(Modifier.padding(end = 6.dp)) {
                     zeilen.forEach { z ->
                         Box(Modifier.height(ZEILE_H.dp), contentAlignment = Alignment.CenterEnd) {
-                            Text("#${z.nr}", style = MaterialTheme.typography.labelSmall, color = grau)
+                            Text(z.label, style = MaterialTheme.typography.labelSmall, color = grau, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                                modifier = Modifier.background(z.grund).then(if (onKlick != null) Modifier.widthIn(max = 130.dp).clickable { onKlick(z.key) } else Modifier))
                         }
                         Spacer(Modifier.height(ZEILE_LUECKE.dp))
                     }
@@ -136,15 +151,21 @@ fun HrStreifenKarte(track: Track, segs: List<Segment>, zugeklappt: Boolean = fal
                 Column(Modifier.weight(1f)) {
                     Canvas(Modifier.fillMaxWidth().height((zeilen.size * (ZEILE_H + ZEILE_LUECKE)).dp)
                         .pointerInput(maxLen) {
-                            awaitPointerEventScope {
+                            // Nur waagerechtes Ziehen gehoert dem Streifen; senkrecht rollt die Seite weiter.
+                            awaitEachGesture {
+                                fun sek(x: Float) = (x / size.width * maxLen).toInt().coerceIn(0, maxLen - 1)
+                                val start = awaitFirstDown(requireUnconsumed = false).position
+                                var waagerecht = false
+                                hoverI = sek(start.x)
                                 while (true) {
-                                    val ev = awaitPointerEvent()
-                                    val p = ev.changes.firstOrNull() ?: continue
-                                    hoverI = if (p.pressed) {
-                                        p.consume()
-                                        (p.position.x / size.width * maxLen).toInt().coerceIn(0, maxLen - 1)
-                                    } else null
+                                    val p = awaitPointerEvent().changes.firstOrNull() ?: break
+                                    if (!p.pressed) break
+                                    val dx = kotlin.math.abs(p.position.x - start.x); val dy = kotlin.math.abs(p.position.y - start.y)
+                                    if (!waagerecht && maxOf(dx, dy) > viewConfiguration.touchSlop) { if (dx > dy) waagerecht = true else break }
+                                    if (waagerecht) p.consume()
+                                    hoverI = sek(p.position.x)
                                 }
+                                hoverI = null
                             }
                         }) {
                         val w = size.width

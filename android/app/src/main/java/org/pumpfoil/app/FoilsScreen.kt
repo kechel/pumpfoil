@@ -76,6 +76,8 @@ fun FoilsScreen(onBack: () -> Unit = {}, onSetup: () -> Unit = {},
     var defSport by remember { mutableStateOf("pumpfoil") }
     // Sportarten an der Uhr (19.10.2026): Standard immer dabei, die uebrigen hier anwaehlen.
     var mySports by remember { mutableStateOf<List<String>>(emptyList()) }
+    var rangSport by remember { mutableStateOf("") }
+    val ctxRang = androidx.compose.ui.platform.LocalContext.current
     val scope = rememberCoroutineScope()
     // Nur fuer den Teil „Sportarten": die Ausruestung je Sportart braucht Stabs, Boards und Mastlaengen.
     var stabs by remember { mutableStateOf<List<StabBrief>?>(null) }
@@ -92,6 +94,7 @@ fun FoilsScreen(onBack: () -> Unit = {}, onSetup: () -> Unit = {},
             def = s["foil_id"]?.jsonPrimitive?.intOrNull
             defSport = s["default_sport_class"]?.jsonPrimitive?.contentOrNull ?: "pumpfoil"
             standardSport = defSport
+            rangSport = s["rangliste_sport"]?.jsonPrimitive?.contentOrNull ?: ""
             mySports = s["my_sports"]?.jsonArray?.mapNotNull { it.jsonPrimitive.contentOrNull } ?: emptyList()
             if (teil == "sport") {
                 myStabs = s["my_stabs"]?.jsonArray?.mapNotNull { it.jsonPrimitive.intOrNull } ?: emptyList()
@@ -166,6 +169,31 @@ fun FoilsScreen(onBack: () -> Unit = {}, onSetup: () -> Unit = {},
                         }
                     }
                     Text(I18n.t("foils.defaultSportHint"), style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 4.dp))
+                    // Standard-Ansicht der Ranglisten (Web 08.11.2026): Pumpfoil, Foil Scoot oder beides gemischt.
+                    Text(I18n.t("foils.rangSport"), style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 12.dp, bottom = 4.dp))
+                    var openRang by remember { mutableStateOf(false) }
+                    Box {
+                        OutlinedButton(onClick = { openRang = true }) {
+                            Text(I18n.t("cls.sport.${rangSport.ifBlank { "pumpfoil" }}"), maxLines = 1)
+                            Icon(Icons.Filled.ArrowDropDown, contentDescription = null)
+                        }
+                        DropdownMenu(expanded = openRang, onDismissRequest = { openRang = false }) {
+                            listOf("pumpfoil", "foil_scoot", "pumpfoil+foil_scoot").forEach { sp ->
+                                DropdownMenuItem(text = { Text(I18n.t("cls.sport.$sp")) }, onClick = {
+                                    openRang = false
+                                    val v = if (sp == "pumpfoil") "" else sp
+                                    rangSport = v
+                                    scope.launch {
+                                        try { Api.saveSettings(buildJsonObject { put("rangliste_sport", v) }); RanglistenSport.setze(ctxRang, v) }
+                                        catch (_: Exception) {}
+                                    }
+                                })
+                            }
+                        }
+                    }
+                    Text(I18n.t("foils.rangSportHint"), style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 4.dp))
                     // Sportarten an der Uhr (19.10.2026, wie das Web).
                     Text(I18n.t("foils.mySports"), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 12.dp))
