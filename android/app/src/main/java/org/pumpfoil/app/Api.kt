@@ -738,10 +738,6 @@ object Api {
         json.decodeFromString(VoteState.serializer(), http("GET", "/api/community/sessions/$id/social", null, auth = true))
     }
 
-    suspend fun voteSession(id: Int, kind: String): VoteState = withContext(Dispatchers.IO) {
-        json.decodeFromString(VoteState.serializer(), http("POST", "/api/community/sessions/$id/vote?kind=$kind", null, auth = true))
-    }
-
     // Sportart-Klassifikation (docs/sport-classification.md). Drei getrennte Rollen:
     // flagNotPumpfoil = FREMDE Session melden (Server lehnt eigene mit 400 ab),
     // setClassification = Besitzer/Admin ordnet zu (409, wenn der Besitzer nach einer Meldung
@@ -1421,7 +1417,9 @@ object Api {
                                  // COROS (19.10.2026): Erneuerung abgelehnt -> „Verbindung abgelaufen“ + Neu verbinden.
                                  val expired: Boolean = false,
                                  // Garmin (05.11.2026): Teilen in Garmin Connect ausgeschaltet -> false.
-                                 val activity_export: Boolean = true)
+                                 val activity_export: Boolean = true,
+                                 // Garmin (23.12.2026): Garmin nimmt gerade vermutlich keine neuen Verknuepfungen an -> Hinweis auf der Karte.
+                                 val limit: Boolean = false)
 
     @kotlinx.serialization.Serializable
     private data class ConnectResp(val authorize_url: String = "")
@@ -1726,7 +1724,7 @@ object Api {
                 (if (minLaufS > 0) "&min_run_s=$minLaufS" else "") + (if (mitScoot) "&mit_scoot=1" else ""), null, auth = true))
     }
 
-    // Home › Performance: eigene Tagesplatzierungen (sport: "pumpfoil" oder "pumpfoil+foil_scoot", 18.11.2026).
+    // Community › Performance: eigene Tagesplatzierungen (sport: "pumpfoil" oder "pumpfoil+foil_scoot", 18.11.2026).
     /** Tempo-Verteilung der eigenen Sessions (Web api.tempoEigen, 24.11.2026): Sekunden auf dem Foil je 0,5 km/h, Gleiten
      *  getrennt. `ohneSession`: diese Session auslassen (Session-Details: „meine uebrigen Sessions mit diesem Foil"). */
     suspend fun tempoEigen(period: String = "all", foilId: Int? = null, spotId: Int? = null, sport: String? = null,
@@ -1758,6 +1756,20 @@ object Api {
         json.decodeFromString(PerfAntwort.serializer(),
             http("GET", "/api/community/performance?sport=" + java.net.URLEncoder.encode(sport, "UTF-8") +
                 (if (jahr != null) "&jahr=$jahr" else ""), null, auth = true))
+    }
+
+    // Performance ausserhalb des Reiters (Web 24.12.2026, PerfPunkte.kt): Zeile auf Home, Punkte je eigener Session.
+    private fun perfGet(pfad: String, sport: String): String =
+        http("GET", "/api/community/performance/$pfad?sport=" + java.net.URLEncoder.encode(sport, "UTF-8"), null, auth = true)
+    suspend fun performanceKurz(sport: String): PerfKurz = withContext(Dispatchers.IO) {
+        json.decodeFromString(PerfKurz.serializer(), perfGet("kurz", sport))
+    }
+    suspend fun performanceSessions(sport: String): Map<Int, Int> = withContext(Dispatchers.IO) {
+        json.decodeFromString(PerfSessions.serializer(), perfGet("sessions", sport)).punkte
+            .mapNotNull { (k, v) -> k.toIntOrNull()?.let { it to v } }.toMap()
+    }
+    suspend fun performanceSession(id: Int, sport: String): PerfSession = withContext(Dispatchers.IO) {
+        json.decodeFromString(PerfSession.serializer(), perfGet("session/$id", sport))
     }
 
     suspend fun watchStats(): List<WatchStat> = withContext(Dispatchers.IO) {

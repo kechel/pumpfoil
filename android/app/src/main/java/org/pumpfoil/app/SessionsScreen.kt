@@ -626,6 +626,7 @@ fun SessionRow(s: SessionSummary, modifier: Modifier = Modifier, avatarUserId: I
                 // um Avatar-Breite (40) + Spacer (10) einrücken.
                 Box(Modifier.padding(start = 50.dp)) { SessionStatsRow(a, m, s.sportProfil) }
             }
+            PerfPunkteMarke(s.id, Modifier.padding(start = 50.dp, top = 6.dp))
             Box(Modifier.padding(start = 50.dp)) { VergleichKnopf(s.id, inCompare) }
             // Fußzeile für Transfer-/Status-/Klassifikations-Badge (Like ist unter dem Avatar).
             // Sportart steht als gelber Chip oben — grau nur noch abweichende Datenqualität.
@@ -1034,6 +1035,7 @@ fun CommunityItemRow(c: CommunityItem, modifier: Modifier = Modifier, onClick: (
                     stats.forEach { Text(it, style = MaterialTheme.typography.bodySmall, maxLines = 1) }
                 }
             }
+            PerfPunkteMarke(c.id, Modifier.padding(top = 6.dp))   // nur an eigenen Sessions
             VergleichKnopf(c.id, inCompare)
             // Like ist jetzt unter dem Avatar (nicht mehr eigene Fußzeile).
         }

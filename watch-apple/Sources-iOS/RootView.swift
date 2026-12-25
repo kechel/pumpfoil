@@ -205,6 +205,10 @@ struct MainTabView: View {
     /// Seiten-Stapel mit dem Federation-Dialog (eigenes Sheet an einer anderen Ansicht als das des Assistenten).
     private var tabPagesMitFed: some View {
         tabPages
+            // Performance-Board (PerfPunkte.swift): Home-Zeile und Session-Details fuehren nach Community › Performance, der
+            // Konten-Knopf im Board zurueck nach Home › Uhren. selectTab baut den Tab neu auf, er liest den Reiter aus ReiterSpeicher.
+            .onReceive(NotificationCenter.default.publisher(for: .performanceZiel)) { _ in selectTab(2) }
+            .onReceive(NotificationCenter.default.publisher(for: .homeZiel)) { _ in selectTab(0) }
             .task {
                 fed.vergessen()
                 await fed.laden()

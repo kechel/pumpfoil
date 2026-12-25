@@ -1,9 +1,10 @@
 import SwiftUI
 
-// Community: Stats, darunter Reiter Rekorde & Bestenliste · Medien · Teams & Events (App-Port Phase 8, 04.11.2026;
+// Community: Stats, darunter Reiter Rekorde & Bestenliste · Performance · Medien · Teams & Events (App-Port Phase 8, 04.11.2026;
 // spiegelt web/pages/Home.tsx + Android CommunityScreen). Spots und Routen stehen unter „Spots".
 struct CommunityView: View {
     @EnvironmentObject var sync: SyncManager
+    @EnvironmentObject var session: SessionStore
     @AppStorage("appLang") private var lang = "de"
     // Programmatische Navigation: die Rekord-/Medien-Kacheln sind MEHRERE Links in EINER
     // List-Zeile — dort aktiviert die Zeile zusaetzlich einen Link und es liegen ZWEI Ziele
@@ -81,19 +82,8 @@ struct CommunityView: View {
     // dreiteiligen Ladefolge. Reihenfolge und Ladereihenfolge sind unverändert.
     var body: some View {
         NavigationStack(path: $navPath) {
-            List {
-                errorRow
-                statsHeader
-                Reiterleiste(reiter: communityReiter, aktiv: Binding(get: { tab }, set: { tab = $0; ReiterSpeicher.setze("community", $0) }))
-                    .listRowInsets(EdgeInsets(top: 0, leading: 12, bottom: 0, trailing: 12))
-                    .listRowSeparator(.hidden)
-                switch tab {
-                case "medien": medienTab
-                case "teams": teamsTab
-                default: bestenlisteTab
-                }
-            }
-            .listStyle(.plain)   // .insetGrouped hatte großen Top-Inset -> zu viel Padding oben
+            // VStack als fester Rahmen: Laden, Vollbild und Dialoge haengen an ihm und laufen beim Reiterwechsel nicht neu an.
+            VStack(spacing: 0) { seite }
             .alert(Loc.t("media.report", lang), isPresented: Binding(get: { meldeMedium != nil }, set: { if !$0 { meldeMedium = nil } }),
                    presenting: meldeMedium) { m in
                 Button(Loc.t("media.report", lang), role: .destructive) { melden(m) }
@@ -126,7 +116,7 @@ struct CommunityView: View {
             .navigationTitle(Loc.t("nav.community", lang))
             .brandToolbar(Loc.t("nav.community", lang), feedbackUrl: "/community")
             .toolbar { communityToolbar }
-            .overlay { if loading && records == nil { ProgressView() } }
+            .overlay { if loading && records == nil && tab != "performance" { ProgressView() } }
             .refreshable { await reloadAll() }
             .task { if records == nil { await reloadAll() } }
             .task { await heuteVorwaehlen() }
@@ -155,8 +145,49 @@ struct CommunityView: View {
         }
     }
 
+    // Performance scrollt als eigene Seite statt in der Liste: das Board hat viele Verweise nebeneinander, in EINER List-Zeile
+    // loeste ein Tipp mehrere davon aus (Memory swiftui-listenzeile-mehrere-knoepfe).
+    @ViewBuilder private var seite: some View {
+        if tab == "performance" { performanceSeite } else { listenSeite }
+    }
+
+    private var listenSeite: some View {
+        List {
+            errorRow
+            statsHeader
+            communityReiterleiste
+                .listRowInsets(EdgeInsets(top: 0, leading: 12, bottom: 0, trailing: 12))
+                .listRowSeparator(.hidden)
+            switch tab {
+            case "medien": medienTab
+            case "teams": teamsTab
+            default: bestenlisteTab
+            }
+        }
+        .listStyle(.plain)   // .insetGrouped hatte großen Top-Inset -> zu viel Padding oben
+    }
+
+    private var performanceSeite: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 12) {
+                if let cs = cstats { CommunityStatsText(stats: cs, lang: lang).font(.caption) }
+                communityReiterleiste
+                // Federation (07.12.2026, web FedPerformanceTor): ohne „Ja … weltweite Ranglisten" statt des Boards die Beitrittsanfrage
+                FedPerformanceTor(lang: lang) { PerformanceBereich(lang: lang, meineId: session.profile?.id) }
+            }
+            .padding(.horizontal).padding(.bottom).padding(.top, 6)
+        }
+    }
+
+    private var communityReiterleiste: some View {
+        Reiterleiste(reiter: communityReiter, aktiv: Binding(get: { tab }, set: { tab = $0; ReiterSpeicher.setze("community", $0) }),
+                     unter: tab == "performance")
+    }
+
+    // Performance seit 24.12.2026 hier statt in Home (Jan: „das gehoert eher zu community als home … zwischen records & media").
     private var communityReiter: [ReiterDef] {
-        [ReiterDef(id: "bestenliste", label: Loc.t("tab.rankings", lang)), ReiterDef(id: "medien", label: Loc.t("tab.media", lang)),
+        [ReiterDef(id: "bestenliste", label: Loc.t("tab.rankings", lang)), ReiterDef(id: "performance", label: Loc.t("tab.performance", lang)),
+         ReiterDef(id: "medien", label: Loc.t("tab.media", lang)),
          ReiterDef(id: "teams", label: Loc.t("land.teamsTitle", lang), abzeichen: eventAbzeichen)]
     }
 
@@ -720,6 +751,7 @@ struct CommunityRow: View {
 
     var body: some View {
         zeile
+            .onAppear { PerfPunkteStore.shared.laden() }
             .contextMenu {
                 Button {
                     compare.toggle(item.id)
@@ -757,7 +789,12 @@ struct CommunityRow: View {
     private var content: some View {
         VStack(alignment: .leading, spacing: 6) {
             headerRow
-            if let stats = statsText { Text(stats).font(.caption).lineLimit(1) }
+            if let stats = statsText {
+                HStack(spacing: 8) {
+                    Text(stats).font(.caption).lineLimit(1)
+                    PerfPunkteMarke(sessionId: item.id)
+                }
+            }
         }
         .padding(.vertical, 4)
     }

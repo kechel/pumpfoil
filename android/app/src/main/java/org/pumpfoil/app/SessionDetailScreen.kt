@@ -1,3 +1,5 @@
+@file:OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
+
 package org.pumpfoil.app
 
 import android.content.Intent
@@ -31,6 +33,8 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -602,6 +606,8 @@ private fun DetailContent(s: SessionDetail, neighbors: Neighbors? = null, onOpen
     // Event-Kategorie (Web 67651cf0, 16.11.2026): anklickbare Kennzeichen „<Event> · <Kategorie>" in Sessions, die fuer ein Event
     // zaehlen. null = nie angefasst (dann gilt die Kennzahl aus der Bestenliste), "" = bewusst keine.
     var eventKat by remember(s.id) { mutableStateOf<String?>(null) }
+    var perfWahl by remember(s.id) { mutableStateOf<String?>(null) }   // im Abschnitt Performance angetippte Kategorie
+    val karteInsBild = remember { BringIntoViewRequester() }
     val kzWahl = (eventKat ?: sprintKennzahl)?.takeIf { it.isNotEmpty() }
     val sprintLauf = remember(s.id, s.dataVersion, s.analysis?.sprints, kzWahl) { sprintLaufFuer(s, kzWahl) }
     // Lauf vorauswaehlen (Bestenlisten-Zeile mit run_idx), einmal je Session.
@@ -1217,7 +1223,7 @@ private fun DetailContent(s: SessionDetail, neighbors: Neighbors? = null, onOpen
                         }
                     }
                 }
-                Card(Modifier.fillMaxWidth()) {
+                Card(Modifier.fillMaxWidth().bringIntoViewRequester(karteInsBild)) {
                     Box {
                         TrackMap(track, segs, colorMode, hrRange, pumpRange, showPumps && (pumpzahlen || s.sportClass == "sup"), showGlides && gleitMoeglich, win,
                         if (showAttempts && pumpzahlen) attempts.orEmpty() else emptyList(),
@@ -1494,6 +1500,19 @@ private fun DetailContent(s: SessionDetail, neighbors: Neighbors? = null, onOpen
             val excluded = s.excludedRanges.orEmpty()
             val powered = m?.fremdkraftLaeufe.orEmpty()
             val kept = s.fremdkraftKeep.orEmpty()
+            // Punkte im Performance-Board (Web 24.12.2026): Tippen hebt das gewertete Stueck auf der Karte hervor — Sprints ueber
+            // dieselbe Hervorhebung wie die Event-Kennzeichen, der laengste Lauf ueber die Lauf-Auswahl. Waehlt man danach von Hand
+            // einen anderen Lauf, gilt die Kategorie nicht mehr als gezeigt.
+            if (s.owned) PerfSessionAbschnitt(s.id,
+                aktiv = perfWahl?.takeIf { selectedRun != null && selectedRun == perfLauf(s, it) },
+                zeigbar = { perfLauf(s, it) != null },
+                onZeigen = { k ->
+                    val lauf = k?.let { perfLauf(s, it) }
+                    perfWahl = k
+                    eventKat = k?.takeIf { it.startsWith("sprint_") } ?: ""
+                    selectedRun = lauf
+                    if (lauf != null) scope.launch { try { karteInsBild.bringIntoView() } catch (_: Exception) {} }
+                })
             if (segList.isNotEmpty() || excluded.isNotEmpty() || powered.isNotEmpty() || kept.isNotEmpty()) RunsTable(
                 segments = segList, selected = selectedRun, sessionId = s.id,
                 hr = trackForRuns?.hr.orEmpty(),
@@ -3319,11 +3338,10 @@ internal val AmberOnLight = Color(0xFF92400E)
 internal val AmberOnDark = Color(0xFFFDE68A)
 
 // ---------------------------------------------------------------------------------------------
-// Melde-Knöpfe für FREMDE Sessions — an derselben Stelle, an der bei eigenen Sessions die
+// Melde-Knopf für FREMDE Sessions — an derselben Stelle, an der bei eigenen Sessions die
 // Klassifikations-Felder stehen (wie in der PWA, web/src/pages/SessionDetail.tsx). Sich selbst zu
-// melden ist sinnlos, deshalb nur bei fremden. Reihenfolge nach Schwere, mildestes links:
-// „nicht Pumpfoil" ist nur eine Bitte um Zuordnung, „wirkt unecht" zweifelt die Daten an,
-// „unangemessen" ist die Beschwerde. Waren früher in einem Überlauf-Menü versteckt.
+// melden ist sinnlos, deshalb nur bei fremden. Seit 24.12.2026 nur noch „sieht nicht nach Pumpfoil aus" (Bitte um
+// Zuordnung); „Melden" entfiel wie im Web, der Server leitet es bei älteren Fassungen dorthin um.
 @OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
 private fun ReportRow(sessionId: Int) {
@@ -3331,12 +3349,8 @@ private fun ReportRow(sessionId: Int) {
     // NICHT isSystemInDarkTheme(): ThemeState kann Hell/Dunkel erzwingen (Theme.kt:57-60).
     val dark = MaterialTheme.colorScheme.background.luminance() < 0.5f
     val amber = if (dark) AmberOnDark else AmberOnLight
-    val red = MaterialTheme.colorScheme.error
-    var votes by remember(sessionId) { mutableStateOf<Api.VoteState?>(null) }
     var flagDone by remember(sessionId) { mutableStateOf(false) }
     var askNotPumpfoil by remember(sessionId) { mutableStateOf(false) }
-    var askInappropriate by remember(sessionId) { mutableStateOf(false) }
-    LaunchedEffect(sessionId) { votes = try { Api.sessionVotes(sessionId) } catch (_: Exception) { null } }
 
     // Melden „sieht nicht nach Pumpfoil aus": erst erklären, dann senden. Der Text sagt ausdrücklich,
     // dass niemandem etwas vorgeworfen wird und der Melder anonym bleibt.
@@ -3357,21 +3371,6 @@ private fun ReportRow(sessionId: Int) {
             dismissButton = { TextButton(onClick = { askNotPumpfoil = false }) { Text(I18n.t("common.cancel")) } },
         )
     }
-    if (askInappropriate) {
-        AlertDialog(
-            onDismissRequest = { askInappropriate = false },
-            text = { Text(I18n.t("vote.meldenConfirm")) },
-            confirmButton = {
-                TextButton(onClick = {
-                    askInappropriate = false
-                    scope.launch { try { votes = Api.voteSession(sessionId, "inappropriate") } catch (_: Exception) {} }
-                }) { Text(I18n.t("sd.report")) }
-            },
-            dismissButton = { TextButton(onClick = { askInappropriate = false }) { Text(I18n.t("common.cancel")) } },
-        )
-    }
-
-    val v = votes
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         if (flagDone) {
             Text(I18n.t("cls.thanks"), color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -3388,25 +3387,6 @@ private fun ReportRow(sessionId: Int) {
                 Spacer(Modifier.width(6.dp))
                 Text(I18n.t("cls.notPumpfoil"))
             }
-        }
-        // Zwei Stufen (Jan, 27.11.2026): „nicht Pumpfoil" + „Melden" (umschaltbar: nochmal tippen = zurueckziehen);
-        // „wirkt unecht" entfiel (wie Web).
-        FilledTonalButton(
-            onClick = {
-                // Vor dem Melden fragen — beim Zurückziehen der eigenen Meldung nicht.
-                if (v?.my_inappropriate == true) {
-                    scope.launch { try { votes = Api.voteSession(sessionId, "inappropriate") } catch (_: Exception) {} }
-                } else askInappropriate = true
-            },
-            colors = ButtonDefaults.filledTonalButtonColors(
-                containerColor = if (v?.my_inappropriate == true) red.copy(alpha = 0.18f) else MaterialTheme.colorScheme.surfaceVariant,
-                contentColor = if (v?.my_inappropriate == true) red else MaterialTheme.colorScheme.onSurfaceVariant,
-            ),
-        ) {
-            Icon(Icons.Filled.Report, contentDescription = null, modifier = Modifier.size(18.dp), tint = red)
-            Spacer(Modifier.width(6.dp))
-            Text(if (v?.my_inappropriate == true) I18n.t("sd.reported") else I18n.t("sd.melden"))
-            if ((v?.inappropriate_count ?: 0) > 0) { Spacer(Modifier.width(6.dp)); Text("${v?.inappropriate_count}") }
         }
     }
 }

@@ -39,6 +39,8 @@ struct FoilerSheet: View {
                 .navigationDestination(for: FoilerChatDest.self) { d in
                     ChatRoomView(scope: d.scope, title: d.name, otherId: d.otherId)
                 }
+                // „Community › Performance" aus einer eigenen Session: der Tab wechselt darunter, also das Sheet schliessen.
+                .onReceive(NotificationCenter.default.publisher(for: .performanceZiel)) { _ in dismiss() }
         }
     }
 

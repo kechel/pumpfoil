@@ -75,6 +75,7 @@ enum LocTeam {
         "fw.7": "km/h max",
         "fw.8": "bpm Ø",
         "fw.9": "bpm max",
+        "garmin.limit": "Wir wachsen gerade so schnell, dass Garmin mit der Prüfung nicht hinterherkommt. Neue Verknüpfungen klappen deshalb vorübergehend vielleicht nicht. Mit unserer Uhr-App oder einer FIT-Datei bist du trotzdem dabei.",
         "imp.ai1": "Analyse einzelner Sessions (Fehlersuche, Plausibilitätsprüfung)",
         "imp.ai2": "Verbesserung unserer Erkennungsmodelle (Pump- und On-Foil-Erkennung)",
         "imp.ai3": "Weiterentwicklung der App",
@@ -89,17 +90,18 @@ enum LocTeam {
         "imp.appleTitle": "Apple-Anmeldung („Mit Apple anmelden“)",
         "imp.community1": "<b>Anzeigename</b> und <b>Profilbild</b> (wenn gesetzt; ohne Anzeigename erscheint die Session ohne Namen).",
         "imp.community2": "<b>Alle Sessions mit erkanntem Foiling</b>: Datum/Uhrzeit, <b>Spot</b> (Gewässername aus OpenStreetMap), die <b>Karte/GPS-Strecke</b> (also <u>wo</u> gefoilt wurde), Anzahl Läufe, Distanz, Geschwindigkeit, Puls, Pump-/Gleitwerte und die hochgeladenen <b>Fotos</b>.",
-        "imp.community3": "<b>Rekorde &amp; Bestenlisten</b> (Name, Wert, Spot, Anzahl Sessions/Läufe/Spots).",
-        "imp.community4": "<b>Likes</b> (Anzahl) und die <b>Anzahl</b> der „wirkt unecht“/„unangemessen“-Stimmen.",
+        "imp.community3": "<b>Rekorde &amp; Bestenlisten</b> (Name, Wert, Spot, Anzahl Sessions/Läufe/Spots). In Bestenlisten und Feed stehen auch Fahrer anderer Server, die dem Pumpfoil-Netz zugestimmt haben.",
+        "imp.community4": "<b>Likes</b> (Anzahl).",
         "imp.community5": "<b>Online-Status</b>: ein grüner Punkt am Profilbild, solange du die App oder die Seite offen hast. Gespeichert wird nur der Zeitpunkt deiner letzten Aktivität (auf die Minute). Im Profil abschaltbar.",
         "imp.community6": "<b>Kommentare</b> unter Sessions mit Anzeigename, Profilbild und Zeitpunkt. Der Inhaber einer Session kann Kommentare im Profil abschalten und fremde Kommentare unter seiner Session löschen; eigene Kommentare kannst du eine Stunde lang bearbeiten oder löschen. Mit deinem Konto werden sie vollständig gelöscht.",
         "imp.community7": "<b>Teams</b>: deine Mitgliedschaften mit Rolle (wer die Mitgliederliste sieht, legt die Teamleitung fest), deine Plätze in Team-Bestenlisten und Event-Abzeichen auf deiner Profilseite. Einzelheiten unter „Teams“.",
-        "imp.community8": "<b>Chats</b>: Spot-Chats lesen alle Angemeldeten, mit Anzeigename und Profilbild. Den Team-Chat lesen nur aktive Mitglieder des Teams, Direktnachrichten nur die beiden Beteiligten. Blockieren kannst du jeden.",
-        "imp.communityIntro": "Ein Konto kann jeder anlegen. Eingeloggt sieht man von <b>allen</b> Nutzern:",
-        "imp.communityNote": "Sessions sind <b>nicht anonym</b> — sie sind der Person über ihren Anzeigenamen zugeordnet. Du kannst jede Session jederzeit einzeln löschen; nur von dir <b>ausgeblendete</b> Sessions erscheinen nicht in den Community-Listen (auch reine GPS-Sessions werden angezeigt).",
+        "imp.community8": "<b>Chats</b>: Spot-Chats lesen alle Angemeldeten, mit Anzeigename und Profilbild. Den Team-Chat lesen nur aktive Mitglieder des Teams, Direktnachrichten nur die beiden Beteiligten. Blockieren kannst du jeden. Schreibst du mit Fahrern anderer Server, liegen die Direktnachrichten auch auf deren Server.",
+        "imp.community9": "<b>Performance-Board</b>: Jeder mit Konto ist automatisch dabei. Die Saison-Rangliste zeigt allen Angemeldeten die ersten 10 mit Anzeigename, Profilbild, Land, Punkten und Tagen auf dem Wasser, dazu dir deine eigene Zeile und die deiner Freunde. Deine einzelnen Tagesplätze siehst nur du.",
     ]
 
     private static let _de1: [String: String] = [
+        "imp.communityIntro": "Ein Konto kann jeder anlegen. Fahrer anderer Server des Pumpfoil-Netzes können sich hier mit ihrem Konto anmelden und sehen dasselbe. Eingeloggt sieht man von <b>allen</b> Nutzern:",
+        "imp.communityNote": "Sessions sind <b>nicht anonym</b> — sie sind der Person über ihren Anzeigenamen zugeordnet. Du kannst jede Session jederzeit einzeln löschen; nur von dir <b>ausgeblendete</b> Sessions erscheinen nicht in den Community-Listen (auch reine GPS-Sessions werden angezeigt).",
         "imp.communityTitle": "👥 Für jede registrierte Person sichtbar (Community)",
         "imp.conn1": "Beim Verknüpfen wirst du zum jeweiligen Anbieter weitergeleitet und meldest dich dort an (OAuth). Wir erhalten ein Zugriffs-Token sowie die von dir freigegebenen Trainings-/Workout-Daten (u. a. GPS-Strecke, Zeit, Herzfrequenz).",
         "imp.conn2": "Diese Daten werden ausschließlich als deine eigenen Sessions importiert und wie deine übrigen Sessions behandelt.",
@@ -114,19 +116,38 @@ enum LocTeam {
         "imp.fbIntro": "Wenn du dich mit deinem Facebook-Konto anmeldest, verarbeiten wir ausschließlich die folgenden Daten:",
         "imp.fbNote": "Entfernst du pumpfoil.org in deinen Facebook-Einstellungen, löschen wir die Verknüpfung automatisch; dein Pumpfoil-Konto bleibt bestehen. Den Stand einer solchen Anfrage findest du unter <a href=\"/datenloeschung\" class=\"text-brand-400 hover:underline\">Datenlöschung</a>, und dein Konto vollständig löschen kannst du jederzeit selbst im Profil.",
         "imp.fbTitle": "Facebook-Anmeldung („Weiter mit Facebook“)",
-        "imp.friends1": "Freunde sehen deine ganze Profilseite, auch Abschnitte, die du im Profil ausgeblendet hast, und dein Gewicht.",
-        "imp.friends2": "Wenn du gerade pumpst, sehen sie, an welchem Spot, und bekommen eine Nachricht, auch wenn du dich auf der Spot-Karte ausgeblendet hast. In Session-Liste und Bestenlisten gibt es eine Ansicht nur mit Freunden.",
+        "imp.fed1": "Du wählst genau eine von drei Möglichkeiten: <b>nicht teilnehmen</b> (Vorgabe), <b>Stufe 1</b> oder <b>Stufe 2</b> — unter Einstellungen › Federation oder beim Beitritt zu einem federationsweiten Event. Ändern kannst du die Wahl jederzeit dort.",
+        "imp.fed10": "Jede Zustimmung und jeder Widerruf wird mit Zeitpunkt und Textfassung gespeichert (ohne IP-Adresse), damit wir die Einwilligung nachweisen können. Du siehst den Verlauf unter Einstellungen › Federation › Verlauf; er wird mit deinem Konto gelöscht. Was von dir gerade auf welchem Server liegt und wann zuletzt etwas dorthin ging, steht unter Einstellungen › Federation › Meine Daten.",
+        "imp.fed11": "<b>Ausfallsicherung:</b> Ein Ersatzserver desselben Betreibers kann eine laufende Kopie aller Daten von pumpfoil.org halten (alle Konten, unabhängig von der Federation); er nutzt sie nur, wenn pumpfoil.org ausfällt. Kann deine Uhr pumpfoil.org nicht erreichen, lädt sie eine Aufnahme dort hoch; sie wird nur zwischengelagert und nach der Ablieferung gelöscht, spätestens nach 30 Tagen.",
+        "imp.fed2": "<b>Stufe 1 — Bestenlisten und Performance-Board:</b> dein Anzeigename, Land, Profilbild und Supporter-Abzeichen; je Session Datum und Startzeit, Sportart, Ausrüstung (Foil, Stabilisator, Mastlänge, Brett), Bildunterschrift, ob das Handy am Brett war, die Kennzahlen (Läufe, Strecke, Zeit, Höchstwerte, Pumps, längstes Gleiten, Sprints) sowie die Zahl der Likes und Kommentare. Das geht signiert an alle Server im Netz, auch an solche, die später dazukommen, für ihre Bestenlisten, Rekorde, Feeds, Spot-Karten und Heatmaps; in Tagesplatzierungen zählst du nur ohne Namen als Teil des Feldes. Federationsweiten Events trittst du je Event selbst bei. Nie: Spur, einzelne Läufe, Fotos, Puls, Rohdaten, E-Mail.",
+        "imp.fed3": "<b>Stufe 2 — zusätzlich Spur und Details:</b> Läufe einzeln, Spur mit Tempo und Pump-Takt je Punkt, erkannte Pumps, Sprint-Fenster, Gerät und Dauer, Fotos (verkleinert, ohne Metadaten) und Video-Links — an alle Server, die über Stufe-2-Verbindungen erreichbar sind; Server, die nur Stufe 1 austauschen, bekommen sie nie. Mit Stufe 2 machst du bei allen federationsweiten Events ab ihrem Start automatisch mit; deine Abmeldung von einem Event bleibt bestehen.",
+        "imp.fed4": "<b>Einschränken</b> kannst du unter „Privatsphäre im Netz“ drei Angaben: <b>Ort und Spot</b> (dann kein Ort, kein Spot, nicht auf Spot-Karten und Heatmaps, die Spur der Stufe 2 liegt weit versetzt), die <b>genaue Startzeit</b> (dann nur die volle Stunde) und den <b>Puls</b>. Beim Zustimmen sind Ort und Startzeit vorausgewählt, der Puls nicht. Die Einstellungen gelten für alles, was ins Netz geht, auch für Events.",
+        "imp.fed5": "Dein <b>Puls</b> ist ein Gesundheitsdatum. Er ist nicht vorausgewählt und geht nur mit den Details der Stufe 2 hinaus, wenn du „Puls“ ausdrücklich anhakst (Art. 9 Abs. 2 lit. a DSGVO), solange der Haken gesetzt ist, und nie an Event-Gastgeber.",
+        "imp.fed6": "<b>Federationsweite Events:</b> Machst du mit, bekommt der Gastgeber — und nur er — was die Wertung braucht: Name, Land, Profilbild, Wertungsklasse und je Session im Event-Zeitraum Kennzahlen, Zeiten, Spot, Foil, Läufe und Karte, nach deinen Einschränkungen und nie mit Puls. Die Daten reisen verschlüsselt; Server dazwischen können sie nicht lesen. Event und Ergebnis sehen alle Server im Netz. Abmelden kannst du dich bis zum Ende des Events plus Wartezeit; danach bleibt das Ergebnis öffentlich stehen, auch wenn du später dein Konto löschst (Platz, Event, Datum, Name, Land, Wertungsklasse, Wert). Events, die nur pumpfoil.org veranstaltet, bleiben auf pumpfoil.org.",
+        "imp.fed7": "Nur mit Einwilligung kannst du Sessions von Fahrern anderer Server liken, kommentieren und bewerten, ihnen schreiben und dich mit ihnen befreunden. Was du dabei schreibst, liegt auch auf deren Server und wird dort moderiert. Freunde auf anderen Servern sehen deine Profilseite wie Freunde hier (siehe „Deine Freunde“). Ohne Einwilligung geht das nicht, und deine Kommentare gehen nicht an andere Server (nur ihre Anzahl).",
+        "imp.fed8": "Bist du unter 16, verlässt nichts von dir pumpfoil.org — auch nicht mit Einwilligung.",
+        "imp.fed9": "<b>Widerruf</b> jederzeit unter Einstellungen › Federation: pumpfoil.org schickt signierte Löschmarken, und alle Server löschen ihre Kopien, meist innerhalb von Minuten. Von laufenden federationsweiten Events wirst du abgemeldet, aus Teams anderer Server trittst du aus, Freundschaften mit Fahrern anderer Server enden. Zurück von Stufe 2 auf Stufe 1 löscht nur Spur und Details. Löschst du eine Session oder dein Konto, geht ebenfalls eine Löschmarke an alle Server. Wieder zustimmen geht frühestens eine Stunde nach einem Widerruf.",
+        "imp.fedIntro": "pumpfoil.org ist Teil eines Netzes unabhängiger Pumpfoil-Server. Jeder Server wird von seinem eigenen Betreiber verantwortet. Ob etwas von dir an andere Server geht, entscheidest du selbst — Vorgabe ist: nichts.",
+        "imp.fedMeldung": "<b>„Sieht nicht nach Pumpfoil aus“:</b> Meldest du so eine Session eines Fahrers eines anderen Servers, geht die Meldung an dessen Server — ohne deinen Namen, nur mit einem Pseudonym, das allein pumpfoil.org dir zuordnen kann; das geht auch ohne Einwilligung. Meldet umgekehrt jemand eine deiner Sessions, die im Netz steht, ist sie überall ausgeblendet, bis du sie hier einer Sportart zuordnest.",
+        "imp.fedNote": "Grundlage ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, für den Puls Art. 9 Abs. 2 lit. a DSGVO). Für die Daten, die ein anderer Server von dir erhalten hat, ist dessen Betreiber verantwortlich; welche Server das gerade sind, steht unter Einstellungen › Federation › Netz. Verschlüsselte Sicherungen oder Spiegel bei Servern anderer Betreiber wählst du nicht selbst: das wäre Auftragsverarbeitung zwischen den Betreibern und gibt es für pumpfoil.org derzeit nicht.",
+        "imp.fedRuht": "<b>Das Netz ist derzeit abgeschaltet.</b> Es ist kein Server eines anderen Betreibers verbunden, und von dir geht nichts an andere Betreiber. Im Folgenden steht, wie es mit deiner Zustimmung funktionieren würde.",
+        "imp.fedTitle": "Pumpfoil-Netz (Federation) — nur mit deiner Einwilligung",
+        "imp.friends1": "Freunde sehen deine ganze Profilseite, auch Abschnitte, die du im Profil ausgeblendet hast, und dein Gewicht. Das gilt auch für Freunde auf anderen Servern des Pumpfoil-Netzes, wenn ihr beide dem Netz zugestimmt habt.",
+        "imp.friends2": "Wenn du gerade pumpst, sehen sie, an welchem Spot, und bekommen eine Nachricht, auch wenn du dich auf der Spot-Karte ausgeblendet hast. In Session-Liste und Bestenlisten gibt es eine Ansicht nur mit Freunden. Freunden auf anderen Servern zeigst du das nur mit Stufe 2 und wenn du es für den jeweiligen Freund eigens einschaltest.",
         "imp.friends3": "Verborgene Orte bleiben verborgen, deine Rohdaten bleiben privat. Du siehst dasselbe von ihnen. Beendet einer von euch die Freundschaft, sieht ab sofort keiner mehr die Freundes-Angaben des anderen.",
         "imp.friendsTitle": "🤝 Deine Freunde (erst wenn beide zugestimmt haben)",
         "imp.garmin1": "<b>Welche Daten:</b> nur Aktivitäten, die du nach dem Verknüpfen aufzeichnest – Strecke, Zeit, Geschwindigkeit, Herzfrequenz und, falls die Uhr sie aufgezeichnet hat, die Beschleunigung. Aktivitäten ohne GPS verwerfen wir, außer sie gehören zu einer Aufnahme unserer eigenen Uhr-App. Welche Profile ankommen, wählst du unter „Uhr & Konten“. Ältere Aktivitäten und Gesundheitsdaten (Schlaf, Stress, Schritte …) rufen wir nicht ab.",
-        "imp.garmin2": "<b>Wozu:</b> um deine Fahrten zu erkennen und dir anzuzeigen, mit persönlichen Rekorden, Spots und den Bestenlisten der Community. Dort sind sie wie deine übrigen Sessions für angemeldete Nutzer sichtbar.",
+        "imp.garmin2": "<b>Wozu:</b> um deine Fahrten zu erkennen und dir anzuzeigen, mit persönlichen Rekorden, Spots und den Bestenlisten der Community. Dort sind sie wie deine übrigen Sessions für angemeldete Nutzer sichtbar. Stimmst du selbst dem Pumpfoil-Netz zu, gehen sie wie deine übrigen Sessions auch an dessen Server (siehe „Pumpfoil-Netz“).",
         "imp.garmin2b": "In öffentlichen Team-Bestenlisten und globalen Events erscheinen Platz, Anzeigename und Wert auch ohne Anmeldung (siehe „Öffentlich“ oben).",
-        "imp.garmin3": "<b>Wer sie bekommt:</b> niemand außer uns. Gespeichert wird auf unserem Server bei der Hetzner Online GmbH (Auftragsverarbeitung, siehe oben). Wir verkaufen Garmin-Daten nicht und geben sie nicht an Dritte weiter.",
+        "imp.garmin3": "<b>Wer sie bekommt:</b> niemand außer uns. Garmin-Daten gehen nicht an andere Betreiber, auch nicht, wenn du dem Pumpfoil-Netz zugestimmt hast. Gespeichert wird auf unserem Server bei der Hetzner Online GmbH (Auftragsverarbeitung, siehe oben). Wir verkaufen Garmin-Daten nicht und geben sie sonst nicht an Dritte weiter.",
         "imp.garmin4": "<b>Keine KI:</b> Garmin-Daten werden nicht automatisch an KI-Dienste übertragen und nicht zum Trainieren oder Bewerten von KI-Modellen genutzt. Die Auswertung läuft auf unserem Server mit eigenem Code. Nur wenn du uns ausdrücklich um Hilfe zu einer bestimmten Session bittest, kann diese eine Session im Rahmen der KI-Unterstützung (siehe unten) angesehen werden.",
         "imp.garmin5": "<b>Deine Rechte:</b> Du kannst deine Sessions jederzeit ansehen, als Datei herunterladen, einzeln löschen oder mit „Konto löschen“ alles entfernen. Die Verknüpfung trennst du unter „Uhr & Konten“ oder in Garmin Connect; dabei löschen wir das gespeicherte Zugriffs-Token.",
         "imp.garminIntro": "Wenn du dein Garmin-Connect-Konto verknüpfst (freiwillig, unter „Uhr & Konten“), gilt zusätzlich:",
         "imp.garminTitle": "Garmin Connect",
         "imp.gh1": "Im Repository liegen auch Screenshots der Apps. Sie können zeigen, was eingeloggte Mitglieder in der App sehen, zum Beispiel Anzeigenamen von Fahrern in Rekorden oder als Autoren von Uhr-Layouts sowie Spot-Namen.",
+    ]
+
+    private static let _de2: [String: String] = [
         "imp.gh2": "Wenn du deinen Namen dort nicht sehen willst, schreib uns, dann machen wir ihn in den aktuellen Dateien unkenntlich. Ältere Fassungen bleiben in der Versionsgeschichte des Repositorys erhalten, solange diese nicht umgeschrieben wird.",
         "imp.gh3": "pumpfoil.org verlinkt GitHub nur und lädt nichts von dort. Wenn du github.com öffnest, gilt die Datenschutzerklärung von GitHub.",
         "imp.gh4": "Pumpfoil wird mit Hilfe des KI-Assistenten Claude entwickelt, der Änderungen am Quelltext selbstständig auf GitHub veröffentlicht. Nutzerdaten gehören dort nicht hin und werden nie absichtlich hochgeladen; jede Veröffentlichung wird automatisch darauf geprüft. Trotzdem lässt sich nicht ausschließen, dass versehentlich Ausschnitte öffentlich werden, zum Beispiel Anzeigenamen, Orte und Zeiten von Sessions oder Sensordaten (GPS-Strecken, Bewegungsdaten, Puls). Was einmal auf GitHub stand, kann von anderen kopiert worden sein und lässt sich dann nicht mehr vollständig zurückholen. <b>Wer dieses Risiko nicht eingehen möchte, sollte mit Pumpfoil keine Sessions aufzeichnen oder hochladen.</b>",
@@ -144,14 +165,12 @@ enum LocTeam {
         "imp.hostTitle": "Server und Hosting",
         "imp.huawei1": "<b>Übertragung:</b> Die Uhren-App schickt deine Aufnahme (GPS-Strecke, Zeit, Bewegungsdaten, Herzfrequenz) über HUAWEI Health an die Pumpfoil-App auf deinem Android-Handy (HUAWEI Wear Engine), die sie zu pumpfoil.org hochlädt. HUAWEI WATCH 3, 4 und 5 können stattdessen direkt hochladen, nachdem du sie per Code verknüpft hast.",
         "imp.huawei2": "<b>Zugriff auf dem Handy:</b> nur Grunddaten deiner gekoppelten HUAWEI-Uhren (Name, Verbindungsstatus, ob die Pumpfoil-Uhren-App installiert ist). Wir lesen keine Daten aus deiner HUAWEI ID, aus HUAWEI Health oder aus anderen Apps.",
-        "imp.huawei3": "Die Aufnahmen werden ausschließlich als deine eigenen Sessions gespeichert und wie deine übrigen Sessions behandelt. Keine Weitergabe an Dritte, keine Werbung.",
-    ]
-
-    private static let _de2: [String: String] = [
+        "imp.huawei3": "Die Aufnahmen werden ausschließlich als deine eigenen Sessions gespeichert und wie deine übrigen Sessions behandelt. Keine Weitergabe an Dritte außer an Server des Pumpfoil-Netzes, wenn du dem selbst zustimmst; keine Werbung.",
         "imp.huawei4": "Du kannst den Zugriff jederzeit widerrufen: in der Pumpfoil-App auf der Karte „HUAWEI-Uhr“ („Trennen“) oder in HUAWEI Health. Für die Verarbeitung auf Huawei-Seite ist Huawei nach seiner eigenen Datenschutzrichtlinie verantwortlich.",
+        "imp.huawei5": "<b>Fehlerprotokoll:</b> Wenn du eine HUAWEI-Uhr verbindest oder es versuchst, schickt die Android-App ein technisches Protokoll dieser Verbindung an pumpfoil.org: Uhr- und Handymodell, App- und Systemversionen, Zeitpunkte und Ergebnis von Berechtigung, Verbindung, Übertragung und Anmeldung. Es enthält keine Orte, keine Messwerte und keine Passwörter, dient nur der Fehlersuche und wird nach 90 Tagen oder mit deinem Konto gelöscht.",
         "imp.huaweiIntro": "Wenn du mit der Pumpfoil-App auf einer HUAWEI-Uhr aufnimmst, kommt die Aufnahme über dein Handy zu uns:",
         "imp.huaweiTitle": "HUAWEI-Uhren (HUAWEI Health / Wear Engine)",
-        "imp.intro": "Diese App ist eine Community: Foil-Sessions werden mit anderen geteilt. Hier steht genau, welche Daten für wen sichtbar sind.",
+        "imp.intro": "Diese App ist eine Community: Foil-Sessions werden mit anderen geteilt. Hier steht genau, welche Daten für wen sichtbar sind — auf pumpfoil.org und, wenn du einwilligst, im Pumpfoil-Netz (siehe dort).",
         "imp.map1": "Die <b>Straßenkarte</b> stammt von <b>OpenStreetMap</b>. Beim Anzeigen einer Karte lädt dein Browser die Kartenausschnitte direkt von deren Servern; dabei werden deine IP-Adresse und der angezeigte Ausschnitt übertragen. Anbieter: OpenStreetMap Foundation, Vereinigtes Königreich.",
         "imp.map2": "Schaltest du mit dem Knopf auf der Karte auf <b>Satellit</b>, kommen die Luftbilder von <b>Esri</b> (Esri, Maxar, Earthstar Geographics) — ebenfalls direkt von deren Servern und ebenfalls mit deiner IP-Adresse. Das passiert <b>nur</b>, wenn du umschaltest; deine Wahl wird lokal auf deinem Gerät gemerkt.",
         "imp.mapApple": "In der <b>iPhone- und Apple-Watch-App</b> kommen Karte UND Luftbild von <b>Apple Maps</b>, nicht von OpenStreetMap oder Esri. Beim Anzeigen einer Karte überträgt dein Gerät den angezeigten Ausschnitt an Apple; verantwortlich dafür ist Apple nach deren Datenschutzrichtlinie. In der <b>Android-App</b> gilt dasselbe wie im Browser: Straßenkarte von OpenStreetMap, Luftbild von Esri.",
@@ -168,22 +187,25 @@ enum LocTeam {
         "imp.owner1": "<b>Rohdaten</b> deiner Sessions (einzelne GPS-Punkte, 25-Hz-Beschleunigung) — z. B. fürs Labeln.",
         "imp.owner2": "Labels, Trimmen, Neu-Analysieren, Fotos hochladen/löschen.",
         "imp.owner3": "Deine <b>E-Mail-Adresse</b> und Konto-Einstellungen — nie für andere Nutzer sichtbar.",
-        "imp.owner4": "Wer deine Session geliked hat, siehst nur du; andere sehen nur die Anzahl. Wer „wirkt unecht“ oder „unangemessen“ gemeldet hat, wird niemandem angezeigt.",
+        "imp.owner4": "Wer deine Session geliked hat, siehst nur du; andere sehen nur die Anzahl. Wer „Sieht nicht nach Pumpfoil aus“ gemeldet hat, wird niemandem angezeigt.",
         "imp.owner5": "<b>Laufende Aufnahmen</b>: Lädt dein Handy-Recorder live hoch (Schalter „Live hochladen“ im Profil, abschaltbar), gehen GPS- und Bewegungsdaten schon während der Aufnahme an unseren Server. Dass und seit wann aufgenommen wird, siehst du auf deinen anderen Geräten und deinen Uhren. Mit Namen sehen das außer dir nur deine bestätigten Freunde, samt Spot (siehe „Deine Freunde“); ohne Namen kann dein Spot auf der Spot-Karte grün werden (nächster Punkt). Bei Uhren leiten wir „nimmt vermutlich auf“ allein aus dem Zeitpunkt ab, zu dem sich die Uhr-App zuletzt gemeldet hat. Die Session selbst erscheint anderen erst, wenn sie abgeschlossen ist.",
-        "imp.owner6": "<b>Aktive Spots</b>: Die Spot-Karte färbt Spots grün, an denen vermutlich gerade jemand pumpt. Wir nehmen dafür den Spot im Umkreis von 1 km um deine laufende Handy-Aufnahme oder um die Position, die deine Uhr beim Start einmal meldet (gespeichert wird nur der Spot, nicht die Position), nach dem Hochladen den Spot deiner Session. Ist kein Spot in der Nähe, hat die Session keine erkannten Läufe oder löschst du sie, zählst du nicht als aktiv. Ein einzelner Spot wird nur grün, wenn dort in den letzten 180 Tagen mindestens 4 Fahrer waren; kleinere Spots färben nur ein Bündel, und nur, wenn die Spots dieser Gegend in den letzten 90 Tagen mehr als 5 Fahrer hatten. Namen werden nicht gezeigt. Abschalten kannst du das im Profil („Auf der Spot-Karte zeigen“).",
+        "imp.owner6": "<b>Aktive Spots</b>: Die Spot-Karte färbt Spots grün, an denen vermutlich gerade jemand pumpt. Wir nehmen dafür den Spot im Umkreis von 1 km um deine laufende Handy-Aufnahme oder um die Position, die deine Uhr beim Start einmal meldet (gespeichert wird nur der Spot, nicht die Position), nach dem Hochladen den Spot deiner Session. Ist kein Spot in der Nähe, hat die Session keine erkannten Läufe oder löschst du sie, zählst du nicht als aktiv. Ein einzelner Spot wird nur grün, wenn dort in den letzten 180 Tagen mindestens 4 Fahrer waren; kleinere Spots färben nur ein Bündel, und nur, wenn die Spots dieser Gegend in den letzten 90 Tagen mehr als 5 Fahrer hatten. Namen werden nicht gezeigt. Abschalten kannst du das im Profil („Auf der Spot-Karte zeigen“). Hast du dem Pumpfoil-Netz zugestimmt und Ort und Startzeit nicht eingeschränkt, zählst du auch für die grünen Spots auf den Karten anderer Server (ebenfalls ohne Namen; der Schalter im Profil gilt auch dafür).",
         "imp.ownerTitle": "🔒 Nur du selbst (Besitzer der Session)",
-        "imp.privacyText": "Alle hochgeladenen Daten werden dauerhaft gespeichert. Zum Löschen nutze bitte den Button „Konto löschen“ in deinem Profil (Web-App oder iOS-/Android-App) — er entfernt dein Konto mit allen Sessions, Rohdaten und Fotos endgültig. Die Übertragung läuft verschlüsselt (HTTPS).",
+        "imp.privacyText": "Alle hochgeladenen Daten werden dauerhaft gespeichert. Zum Löschen nutze bitte den Button „Konto löschen“ in deinem Profil (Web-App oder iOS-/Android-App) — er entfernt dein Konto mit allen Sessions, Rohdaten und Fotos endgültig. Was davon im Pumpfoil-Netz stand, löschen die anderen Server nach einer Löschmarke von pumpfoil.org, meist innerhalb von Minuten; endgültige Ergebnisse federationsweiter Events bleiben stehen (siehe „Pumpfoil-Netz“). Die Übertragung läuft verschlüsselt (HTTPS).",
         "imp.privacyTitle": "Datenlöschung",
+    ]
+
+    private static let _de3: [String: String] = [
         "imp.public1": "<b>Hochgeladene Fotos</b> und <b>Profilbilder</b>: Die Bilddateien liegen unter einem zufälligen, nicht erratbaren Link. Wer diesen Link kennt (z. B. weitergeleitet), kann das Bild auch ohne Konto öffnen. EXIF-/GPS-Daten in Fotos werden beim Upload entfernt.",
         "imp.public2": "Die Web-App selbst und der Download der Uhr-App.",
         "imp.public3": "<b>Öffentliche Team-Bestenlisten</b>: Schaltet die Leitung eines Teams dessen Bestenlisten öffentlich, sieht sie jeder ohne Anmeldung, auch über geteilte Event-Links: Platz, Anzeigename, Initialen und Wert. Sessions, Spots und Profilbilder sehen nur Angemeldete. Suchmaschinen nehmen Teamseiten nicht auf.",
-        "imp.public4": "<b>Globale Events</b> von pumpfoil.org: Daran nimmt automatisch teil, wer passende Sessions hat, ohne sich anzumelden. Ihre Bestenlisten sind über den Event-Link auch ohne Login sichtbar (Platz, Anzeigename, Initialen, Wert), und deine Werte zählen für die Team-Wertung deiner Teams. Abschalten kannst du das im Profil unter „Privatsphäre“ mit „Nicht an globalen Events teilnehmen“; dann fehlst du auch in schon beendeten Events.",
+        "imp.public4": "<b>Globale Events</b> von pumpfoil.org: Daran nimmt automatisch teil, wer passende Sessions hat, ohne sich anzumelden. Ihre Bestenlisten sind über den Event-Link auch ohne Login sichtbar (Platz, Anzeigename, Initialen, Wert), und deine Werte zählen für die Team-Wertung deiner Teams. Abschalten kannst du das im Profil unter „Privatsphäre“ mit „Nicht an globalen Events teilnehmen“; dann fehlst du auch in schon beendeten Events. Das gilt nur für Events, die pumpfoil.org allein veranstaltet. Bei federationsweiten Events machst du nur mit Einwilligung mit, und ein endgültiges Ergebnis bleibt stehen (siehe „Pumpfoil-Netz“).",
         "imp.publicTitle": "🌍 Öffentlich (jeder im Internet, ohne Login)",
         "imp.teams1": "<b>Du entscheidest</b>, ob du einem Team beitrittst; der Beitritts-Dialog sagt dir vorher, ob seine Bestenlisten gerade öffentlich sind. Austreten kannst du jederzeit, dann verschwindest du sofort aus den Bestenlisten des Teams. Nur in schon beendeten Events bleibst du im eingefrorenen Ergebnis.",
-        "imp.teams2": "<b>Die Teamleitung entscheidet</b>, ob die Bestenlisten öffentlich sind, wer die Mitgliederliste sieht (nur Mitglieder oder alle Angemeldeten) und welche Bestenlisten und Events es gibt. Mit dem Beitritt stimmst du zu, dass die Bestenlisten öffentlich sein können, auch wenn sie es gerade nicht sind; dann sind dein Anzeigename und dein Platz ohne Anmeldung sichtbar. Einzelne Mitglieder lassen sich nicht ausblenden.",
+        "imp.teams2": "<b>Die Teamleitung entscheidet</b>, ob die Bestenlisten öffentlich sind, wer die Mitgliederliste sieht (nur Mitglieder oder alle Angemeldeten) und welche Bestenlisten und Events es gibt. Mit dem Beitritt stimmst du zu, dass die Bestenlisten öffentlich sein können, auch wenn sie es gerade nicht sind; dann sind dein Anzeigename und dein Platz ohne Anmeldung sichtbar. Einzelne Mitglieder lassen sich nicht ausblenden. Sie entscheidet auch, ob das Team im Pumpfoil-Netz gezeigt wird; dort erscheinst du nur mit deiner Zustimmung (beim Beitritt oder über deine Zustimmung zum Pumpfoil-Netz).",
         "imp.teams3": "Es zählen alle deine Sessions, auch die von vor dem Beitritt, bei Events nur die im Zeitfenster. Platz 1 bis 3 eines Events bekommen ein Abzeichen auf ihrer Profilseite.",
         "imp.teams4": "Bei einer Beitrittsanfrage sehen Leitung und Moderatoren, an welchen Spots und in welchen Sportarten du bisher unterwegs warst (nur die Zahl der Sessions).",
-        "imp.teams5": "Nach außen erscheint ein Team mit Name, Beschreibung, Wappen und Bild erst nach unserer Freigabe. Wird dein Konto gelöscht, verschwindest du aus allen Teams und Bestenlisten, auch aus eingefrorenen Event-Ergebnissen.",
+        "imp.teams5": "Nach außen erscheint ein Team mit Name, Beschreibung, Wappen und Bild erst nach unserer Freigabe. Wird dein Konto gelöscht, verschwindest du aus allen Teams und Bestenlisten, auch aus eingefrorenen Event-Ergebnissen. Ausgenommen sind endgültige Ergebnisse federationsweiter Events, bei denen du mitgemacht hast: Sie bleiben stehen (siehe „Pumpfoil-Netz“).",
         "imp.teamsTitle": "🏁 Teams: was du entscheidest und was die Teamleitung festlegt",
         "imp.title": "Impressum",
         "imp.werteText": "Wir sagen genau eines zu: Auf dem Server läuft der öffentliche Quellcode von GitHub. Angezeigt wird, was er aus den hochgeladenen Daten berechnet, auch wenn das falsche oder unerwartete Zahlen sind. Dass Messwerte, Sessions, Rekorde, Bestenlisten und Events korrekt sind oder nicht manipuliert wurden, sagen wir nicht zu.",
@@ -193,9 +215,6 @@ enum LocTeam {
         "imp.yt2": "Erst wenn du ein Video <b>anklickst</b>, wird der YouTube-Player im Modus „erweiterter Datenschutz“ (youtube-nocookie.com) geladen — das gilt für die Startseite und für den Community-Feed. Dann erhält Google/YouTube deine IP-Adresse und kann Cookies setzen. Mit dem Klick willigst du darin ein.",
         "imp.ytNote": "Anbieter: Google Ireland Ltd. Näheres in der <a href=\"https://policies.google.com/privacy\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-400 hover:underline\">Datenschutzerklärung von Google</a>.",
         "imp.ytTitle": "Eingebettete YouTube-Videos",
-    ]
-
-    private static let _de3: [String: String] = [
         "leader.totalDistance": "On-Foil-Strecke gesamt",
         "leader.totalTime": "On-Foil-Zeit gesamt",
         "ref.ablehnen": "Ablehnen",
@@ -222,6 +241,9 @@ enum LocTeam {
         "ref.fehler.schon_gemeldet": "Dieser Lauf wurde schon gemeldet.",
         "ref.fehler.schon_vorhanden": "Für diesen Lauf gibt es schon eine Korrektur.",
         "ref.fehler.uebergang": "Dieser Schritt ist aus dem aktuellen Status nicht möglich.",
+    ]
+
+    private static let _de4: [String: String] = [
         "ref.fehler.zu_viele": "Zu viele Meldungen für dieses Event.",
         "ref.feldGrund": "Grund",
         "ref.feldIntern": "Interne Notiz (nur Referees)",
@@ -241,9 +263,6 @@ enum LocTeam {
         "ref.hinweis.gemeldet": "Gemeldet",
         "ref.hinweis.kurz_vor_schluss": "Kurz vor Schluss begonnen",
         "ref.kandidaten": "Spitze je Kategorie",
-    ]
-
-    private static let _de4: [String: String] = [
         "ref.kandidatenHinweis": "Die besten Plätze jeder Bestenliste mit dem Lauf, der zählt. Hinweise zeigen, wo sich ein Blick lohnen kann.",
         "ref.kommentarPlatzhalter": "Kommentar für die anderen Referees…",
         "ref.korrekturen": "Korrekturen",
@@ -270,6 +289,9 @@ enum LocTeam {
         "ref.titel": "Referee Board",
         "ref.veroeffentlichen": "Veröffentlichen",
         "ref.verwerfen": "Verwerfen",
+    ]
+
+    private static let _de5: [String: String] = [
         "ref.vonTeilnehmer": "Gemeldet von {von}",
         "ref.vorschau": "Wird öffentlich angezeigt",
         "ref.wirdGeprueft": "wird geprüft",
@@ -289,9 +311,6 @@ enum LocTeam {
         "team.adresseTeilen.oeffentlich": "Diese Adresse kannst du überall teilen und veröffentlichen, auch mit Leuten ohne Konto bei pumpfoil.org: Sie sehen dort die Bestenlisten (Platz, Name, Wert).",
         "team.adresseTeilen.titel": "Teamadresse zum Teilen",
         "team.adresseTeilen.wartet": "Die Bestenlisten sind auf öffentlich gestellt, aber der Auftritt ist noch nicht freigegeben. Bis dahin sehen Leute ohne Konto unter dieser Adresse nichts.",
-    ]
-
-    private static let _de5: [String: String] = [
         "team.aktivste": "Aktivste Teams",
         "team.alle": "Alle Teams",
         "team.alleEvents": "Alle Events",
@@ -318,6 +337,9 @@ enum LocTeam {
         "team.banner.handy": "Handy",
         "team.banner.hinweis": "Breites Bild über dem Teamkopf, am besten 1600 × 500 px (mindestens 800 px breit, deutlich breiter als hoch).",
         "team.banner.hochladen": "Teambild hochladen",
+    ]
+
+    private static let _de6: [String: String] = [
         "team.banner.rechner": "Computer",
         "team.banner.titel": "Teambild",
         "team.beitritt": "Beitreten",
@@ -337,9 +359,6 @@ enum LocTeam {
         "team.err.bild_zu_hoch": "Das Bild ist zu hoch: es muss mindestens anderthalbmal so breit wie hoch sein.",
         "team.err.bild_zu_klein": "Das Bild ist zu klein: mindestens 800 px breit.",
         "team.err.event_eingefroren": "Das Ergebnis steht schon fest, das Event lässt sich nicht mehr ändern.",
-    ]
-
-    private static let _de6: [String: String] = [
         "team.err.event_leer": "Wähle mindestens eine Bestenliste oder eine Gesamtsumme.",
         "team.err.event_vorbei": "Das Event ist schon vorbei.",
         "team.err.event_zeitraum": "Das Ende muss nach dem Beginn liegen, höchstens 62 Tage später.",
@@ -366,6 +385,9 @@ enum LocTeam {
         "team.err.vorschlag_vorlauf": "Vorschlagen geht nur bis 3 Tage vor dem Start.",
         "team.err.zu_viele_events": "Höchstens 20 laufende oder kommende Events.",
         "team.err.zu_viele_tafeln": "Höchstens 20 Bestenlisten.",
+    ]
+
+    private static let _de7: [String: String] = [
         "team.err.zu_viele_teams": "Du leitest schon die Höchstzahl an Teams.",
         "team.err.zu_viele_wartend": "Es warten schon drei deiner Teams auf Freigabe.",
         "team.event.alleSpots": "Alle Spots",
@@ -385,9 +407,6 @@ enum LocTeam {
         "team.event.endetIn": "Endet in",
         "team.event.endstand": "Endstand",
         "team.event.ergebnis": "Ergebnis",
-    ]
-
-    private static let _de7: [String: String] = [
         "team.event.gemessen": "Gemessen",
         "team.event.global": "Global",
         "team.event.globalHaken": "Globales Event – alle nehmen automatisch teil, ohne Beitritt",
@@ -395,7 +414,6 @@ enum LocTeam {
         "team.event.globalHinweisAus": "Du hast dich von globalen Events abgemeldet.",
         "team.event.globalOptIn": "Ändern unter Einstellungen › Privatsphäre.",
         "team.event.globalOptOut": "Du kannst dich unter Einstellungen › Privatsphäre abmelden.",
-        "team.event.keineAktuellen": "Gerade läuft kein Event, und in den nächsten drei Tagen beginnt auch keins.",
         "team.event.keineGlobalen": "Gerade läuft kein globales Event, und in den nächsten drei Tagen beginnt auch keins.",
         "team.event.keineTeams": "Noch kein Mitglied eines Teams in diesem Event.",
         "team.event.loeschenFrage": "Event „{titel}“ löschen?",
@@ -410,10 +428,14 @@ enum LocTeam {
         "team.event.mitTeams": "Mit:",
         "team.event.neu": "Event anlegen",
         "team.event.neuLaden": "Aktualisieren",
+        "team.event.nochKeine": "Dieses Team hat noch keine Events.",
         "team.event.nochNichts": "Die Bestenlisten erscheinen, sobald das Event läuft.",
         "team.event.ohneDateien": "Nur Aufnahmen von Uhr, App oder Kontoverknüpfung werten (keine von Hand hochgeladenen FIT-, GPX- oder TCX-Dateien)",
         "team.event.ohneDateienKurz": "Es zählen nur Aufnahmen von Uhr, App oder Kontoverknüpfung, keine hochgeladenen Dateien.",
         "team.event.ohneVorlage": "Ohne Vorlage",
+    ]
+
+    private static let _de8: [String: String] = [
         "team.event.promotedBy": "promoted by {team}",
         "team.event.regelnTitel": "Event-Regeln",
         "team.event.sekunden": "Sek.",
@@ -433,9 +455,6 @@ enum LocTeam {
         "team.event.stand.titelVorschau": "Wird ausgewertet mit",
         "team.event.stand.vorschau": "Wird beim Festschreiben gespeichert.",
         "team.event.standUm": "Stand {zeit}",
-    ]
-
-    private static let _de8: [String: String] = [
         "team.event.start": "Beginn",
         "team.event.startIn": "Startet in",
         "team.event.status.auswertung": "Auswertung",
@@ -462,6 +481,9 @@ enum LocTeam {
         "team.event.vorlage": "Vorlage",
         "team.event.vorschlag.abgelehnt": "Abgelehnt.",
         "team.event.vorschlag.angenommen": "Dieses Event ist jetzt global und zeigt „promoted by“ mit eurem Team.",
+    ]
+
+    private static let _de9: [String: String] = [
         "team.event.vorschlag.gesperrt": "Titel, Zeitraum und Wertung ändert nur noch pumpfoil.org; Beschreibung und Bild pflegt ihr weiter.",
         "team.event.vorschlag.hinweis": "pumpfoil.org prüft den Vorschlag. Wird er angenommen, zählt jeder mit passenden Sessions, und das Event zeigt „promoted by“ mit eurem Team. Titel, Zeitraum und Wertung ändert danach nur noch pumpfoil.org. Möglich bis 3 Tage vor dem Start.",
         "team.event.vorschlag.knopf": "Vorschlagen",
@@ -481,9 +503,6 @@ enum LocTeam {
         "team.events": "Events",
         "team.eventsGlobal": "Globale Events",
         "team.eventsMeineTeams": "Events deiner Teams",
-    ]
-
-    private static let _de9: [String: String] = [
         "team.farbe": "Teamfarbe",
         "team.finden": "Team finden",
         "team.findenPlatzhalter": "Teamname suchen …",
@@ -510,6 +529,9 @@ enum LocTeam {
         "team.ics.titel": "Alle globalen Events im Kalender abonnieren – neue und geänderte Events erscheinen von selbst",
         "team.join.anfrage": "Deine Anfrage geht an die Teamleitung, sie entscheidet.",
         "team.join.anfrageProfil": "Zur Prüfung sieht sie, an welchen Spots und in welchen Sportarten du bisher unterwegs warst (nur die Zahl der Sessions).",
+    ]
+
+    private static let _de10: [String: String] = [
         "team.join.anfragen": "Anfrage senden",
         "team.join.angefragt": "Anfrage gesendet.",
         "team.join.beitreten": "Beitreten",
@@ -529,9 +551,6 @@ enum LocTeam {
         "team.k.sprint_60s": "Schnellste fliegende Minute",
         "team.k.sum_distance": "On-Foil-Strecke gesamt",
         "team.k.sum_pumps": "Pumps gesamt",
-    ]
-
-    private static let _de10: [String: String] = [
         "team.k.sum_runs": "Läufe gesamt",
         "team.k.sum_sessions": "Sessions",
         "team.k.sum_spots": "Spots",
@@ -558,6 +577,9 @@ enum LocTeam {
         "team.logbuchHinweis": "Wer wann welchen Teamrekord gebrochen hat. Wird jede Nacht nachgeführt.",
         "team.logbuchLeer": "Noch keine Einträge. Der erste Stand kommt in der Nacht nach dem Anlegen der Bestenlisten.",
         "team.logoHochladen": "Wappen hochladen",
+    ]
+
+    private static let _de11: [String: String] = [
         "team.meine": "Meine Teams",
         "team.mitglieder": "Mitglieder",
         "team.mitgliederAnzahl": "{n} Mitglieder",
@@ -577,9 +599,6 @@ enum LocTeam {
         "team.podest.stumm": "Stumm",
         "team.podest.ton": "Siegerton abspielen",
         "team.primaer": "Primäres Team",
-    ]
-
-    private static let _de11: [String: String] = [
         "team.primaerHinweis": "In globalen Events zählst du nur für ein Team: dein primäres, außer du wählst auf der Eventseite ein anderes.",
         "team.primaerSetzen": "Als primäres Team festlegen",
         "team.profilHinweis": "Teams gründen, beitreten und eigene Bestenlisten führen.",
@@ -606,6 +625,9 @@ enum LocTeam {
         "team.regeln.loeschen.titel": "Team löschen",
         "team.regeln.logbuch.text": "Das Logbuch hält fest, wer wann welchen Teamrekord gebrochen hat. Es wird jede Nacht nachgeführt.\nDer erste Eintrag einer Bestenliste ist der Stand in der ersten Nacht nach dem Anlegen.\nBei Bestwerten zählt jede Steigerung, auch die eigene. Bei Summen zählt nur, wenn jemand die Spitze übernimmt.\nSinkt ein Rekord, weil eine Session gelöscht wurde oder jemand ausgetreten ist, wird das still nachgezogen, ohne Eintrag.",
         "team.regeln.logbuch.titel": "Logbuch",
+    ]
+
+    private static let _de12: [String: String] = [
         "team.regeln.oeffentlich.text": "Intern darf ein Team alles. Nach außen erscheint es erst, wenn wir Name, Adresse, Beschreibung, Wappen und Farbe einmal angesehen und freigegeben haben.\nDas Teambild läuft durch dieselbe Freigabe wie das Wappen. Welchen Ausschnitt man sieht, wählt die Leitung ohne neue Freigabe; entfernt sie das Bild, verschwindet es sofort auch nach außen.\nÄndert ein freigegebenes Team seinen Auftritt, gilt das im Team sofort, nach außen erst nach erneuter Freigabe.\nFreigegebene Teams stehen auf der Seite „Alle Teams“. Ihre Events stehen auf der Teamseite; in der Community stehen nur die globalen Events von pumpfoil.org.\nSchaltet die Leitung die Bestenlisten öffentlich, sieht sie jeder, auch ohne Anmeldung, aber nur Platz, Anzeigename, Initialen und Wert. Sessions, Spots, Daten und Profilbilder sehen nur angemeldete Nutzer.\nSuchmaschinen nehmen Teamseiten nicht auf.\nWer die Mitgliederliste sieht, legt die Leitung fest: nur Mitglieder oder alle Angemeldeten.",
         "team.regeln.oeffentlich.titel": "Was öffentlich ist",
         "team.regeln.referee.text": "Team-Leitung und Moderatoren sind die Referees, bei globalen Events pumpfoil.org und bei einem vorgeschlagenen Event auch das vorschlagende Team. Im Referee Board können sie einzelne Läufe aus der Wertung eines Events nehmen, z. B. bei anderer Sportart, Messfehler, doppelt aufgezeichneter Fahrt oder Fremdkraft.\nJede Korrektur läuft in kontrollierten Schritten: Entwurf, zur Prüfung, veröffentlicht. Nur veröffentlichte Korrekturen wirken. Sie stehen mit Grund und öffentlichem Kommentar auf der Eventseite, und der Fahrer wird benachrichtigt.\nBis zum Festschreiben (4 Stunden nach dem Ende) kann jeder Fahrer, der in der Wertung steht, einen Lauf eines anderen den Referees zur Prüfung melden. Jeder Lauf kann nur einmal gemeldet werden.\nReferees können Korrekturen bis 24 Stunden nach dem Festschreiben veröffentlichen oder aufheben; das Ergebnis wird dann neu berechnet. Danach steht es endgültig fest.\nNicht erkannte Läufe lassen sich im Referee Board nicht hinzufügen.",
@@ -625,9 +647,6 @@ enum LocTeam {
         "team.sichtbar.angemeldete": "Alle angemeldeten Nutzer",
         "team.sichtbar.mitglieder": "Nur Mitglieder",
         "team.sichtbarkeit": "Sichtbarkeit",
-    ]
-
-    private static let _de12: [String: String] = [
         "team.spotHinzu": "Hinzufügen",
         "team.spotWaehlen": "Spot wählen …",
         "team.spots": "Teamspots",
@@ -638,8 +657,6 @@ enum LocTeam {
         "team.stat.sessions": "Sessions",
         "team.stat.strecke": "On-Foil-Strecke",
         "team.stat.zeit": "On-Foil-Zeit",
-        "team.tab.grunddaten": "Grundeinstellungen",
-        "team.tab.verwalten": "Verwaltung",
         "team.tafel.alleFoils": "Alle Foils",
         "team.tafel.gpsAlle": "Die Bestenlisten zählen auch Läufe, die nur mit GPS aufgezeichnet wurden (ohne Bewegungsdaten).",
         "team.tafel.gpsEinige": "Einige Bestenlisten zählen auch Läufe, die nur mit GPS aufgezeichnet wurden (ohne Bewegungsdaten).",
@@ -656,6 +673,9 @@ enum LocTeam {
         "team.uebergebenFrage": "Die Leitung an {name} übergeben? Du wirst dann Moderator.",
         "team.vergleich.ausFahrern": "aus {n} Fahrern",
         "team.vergleich.ausFahrern1": "aus 1 Fahrer",
+    ]
+
+    private static let _de13: [String: String] = [
         "team.vergleich.hinweis": "Je Team zählt die Summe seiner besten {n} Fahrer. {sport}, auch Läufe ohne Bewegungsdaten; nur Teams mit öffentlichen Bestenlisten.",
         "team.vergleich.leer": "In diesem Zeitraum hat noch kein Team eine Session.",
         "team.vergleich.titel": "Team-Bestenlisten",
@@ -673,9 +693,6 @@ enum LocTeam {
         "wk.filter": "Wertung",
         "wk.hint": "Freiwillig und nur für den Filter in Event-Bestenlisten (z. B. Frauen-Wertung). Wer eine Klasse wählt, steht sichtbar in der gefilterten Liste; mit „Keine Angabe“ nur in der Gesamtwertung.",
         "wk.m": "Männer",
-    ]
-
-    private static let _de13: [String: String] = [
         "wk.nb": "Nicht-binär / divers",
         "wk.none": "Keine Angabe",
         "wk.title": "Wertungsklasse",
@@ -706,6 +723,7 @@ enum LocTeam {
         "fw.7": "km/h max",
         "fw.8": "bpm Ø",
         "fw.9": "bpm max",
+        "garmin.limit": "Mir wachse grad so schnäll, dass Garmin mit de Prüefig nöd nachechunnt. Neui Verknüpfige gönd drum vorübergehend villicht nöd. Mit oisere Uhr-App oder ere FIT-Datei bisch trotzdem debii.",
         "imp.ai1": "Analyse vo einzelne Sessions (Fählersuechi, Plausibilitätsprüefig)",
         "imp.ai2": "Verbesserig vo üsne Erkennigsmodell (Pump- und On-Foil-Erkennig)",
         "imp.ai3": "Wiiterentwicklig vo de App",
@@ -720,17 +738,18 @@ enum LocTeam {
         "imp.appleTitle": "Apple-Aameldig („Mit Apple aamälde“)",
         "imp.community1": "<b>Aazeigename</b> und <b>Profilbild</b> (wenn gsetzt; ohni Aazeigename erschynt d Session ohni Name).",
         "imp.community2": "<b>Alli Sessions mit erkanntem Foiling</b>: Datum/Ziit, <b>Spot</b> (Gwässername us OpenStreetMap), d <b>Charte/GPS-Strecki</b> (also <u>wo</u> gfoilt worde isch), Aazahl Läuf, Distanz, Gschwindigkeit, Puls, Pump-/Gleitwärt und die uufglade <b>Föteli</b>.",
-        "imp.community3": "<b>Rekord &amp; Beschtelischte</b> (Name, Wärt, Spot, Aazahl Sessions/Läuf/Spots).",
-        "imp.community4": "<b>Likes</b> (Aazahl) und d <b>Aazahl</b> vo de „wirkt unecht“/„unaagmässe“-Stimme.",
+        "imp.community3": "<b>Rekord &amp; Beschtelischte</b> (Name, Wärt, Spot, Aazahl Sessions/Läuf/Spots). I de Bestelischte und im Feed stönd au Fahrer vo andere Server, wo em Pumpfoil-Netz zuegstimmt händ.",
+        "imp.community4": "<b>Likes</b> (Aazahl).",
         "imp.community5": "<b>Online-Status</b>: es grüens Pünktli am Profilbild, solang du d App oder d Siite offe hesch. Gspeicheret wird nur de Zitpunkt vo dinere letschte Aktivität (uf d Minute). Im Profil abschaltbar.",
         "imp.community6": "<b>Kommentär</b> under Sessions mit Aazeigname, Profilbild und Ziitpunkt. De Inhaber vonere Session cha Kommentär im Profil abschalte und frömdi Kommentär under sinere Session lösche; eigeni Kommentär chasch e Stund lang bearbeite oder lösche. Mit dim Konto wärded si vollständig glöscht.",
         "imp.community7": "<b>Teams</b>: dini Mitgliedschafte mit Rolle (wär d Mitgliederlischte gseht, leit d Teamleitig fescht), dini Plätz i Team-Bestelischte und Event-Abzeiche uf dinere Profilsiite. Details under „Teams“.",
-        "imp.community8": "<b>Chats</b>: Spot-Chats läsed alli Aagmäldete, mit Aazeigname und Profilbild. De Team-Chat läsed nur aktivi Mitglieder vom Team, Direktnachrichte nur di beide Beteiligte. Blockiere chasch jede.",
-        "imp.communityIntro": "Es Konto cha jede aalege. Iiglogged gseht mer vo <b>allne</b> Nutzer:",
-        "imp.communityNote": "Sessions sind <b>nöd anonym</b> — si sind de Person über ihre Aazeigename zuegordnet. Du chasch jedi Session jederziit einzeln lösche; nu vo dir <b>usgblendeti</b> Sessions erschiined nöd i de Community-Lischte (au reini GPS-Sessions wärded aazeigt).",
+        "imp.community8": "<b>Chats</b>: Spot-Chats läsed alli Aagmäldete, mit Aazeigname und Profilbild. De Team-Chat läsed nur aktivi Mitglieder vom Team, Direktnachrichte nur di beide Beteiligte. Blockiere chasch jede. Schriibsch du mit Fahrer vo andere Server, liged d Direktnachrichte au uf ihrem Server.",
+        "imp.community9": "<b>Performance-Board</b>: Jede mit Konto isch automatisch debi. D Saison-Ranglischte zeigt allne Aagmäldete di erschte 10 mit Aazeigname, Profilbild, Land, Pünkt und Täg uf em Wasser, dezue dir dini eigeti Ziile und die vo dine Fründe. Dini einzelne Tagesplätz gsehsch nu du.",
     ]
 
     private static let _gsw1: [String: String] = [
+        "imp.communityIntro": "Es Konto cha jede aalege. Fahrer vo andere Server vom Pumpfoil-Netz chönd sich da mit ihrem Konto aamälde und gsehnd s Glyche. Iiglogged gseht mer vo <b>allne</b> Nutzer:",
+        "imp.communityNote": "Sessions sind <b>nöd anonym</b> — si sind de Person über ihre Aazeigename zuegordnet. Du chasch jedi Session jederziit einzeln lösche; nu vo dir <b>usgblendeti</b> Sessions erschiined nöd i de Community-Lischte (au reini GPS-Sessions wärded aazeigt).",
         "imp.communityTitle": "👥 Für jedi registrierti Person sichtbar (Community)",
         "imp.conn1": "Bim Verchnüpfe wirsch zum jewilige Aabieter wytergleitet und mäldsch di det aa (OAuth). Mir überchömed es Zuegriffs-Token sowie die vo dir freiggäne Trainings-/Workout-Date (u. a. GPS-Strecki, Ziit, Härzfrequänz).",
         "imp.conn2": "Die Date werdet ussschliesslich als dini eigene Sessions importiert und wie dini übrige Sessions behandlet.",
@@ -745,19 +764,38 @@ enum LocTeam {
         "imp.fbIntro": "Wänn du di mit dim Facebook-Konto aamäldisch, verarbeited mir usschliesslich die folgende Date:",
         "imp.fbNote": "Wänn du pumpfoil.org i dine Facebook-Iistellige entfernsch, lösche mir d Verknüpfig automatisch; dis Pumpfoil-Konto bliibt. De Stand vo so ere Aafrog findsch under <a href=\"/datenloeschung\" class=\"text-brand-400 hover:underline\">Datelöschig</a>, und dis Konto ganz lösche chasch jederziit sälber im Profil.",
         "imp.fbTitle": "Facebook-Aameldig („Wiiter mit Facebook“)",
-        "imp.friends1": "Fründe gsehnd dini ganzi Profilsiite, au Abschnitt, wo du im Profil uusbländet häsch, und dis Gwicht.",
-        "imp.friends2": "Wänn du grad pumpsch, gsehnd si, a welem Spot, und überchömed e Nachricht, au wänn du dich uf de Spot-Charte uusbländet häsch. I de Session-Lischte und de Bestelischte gits e Aasicht nur mit Fründe.",
+        "imp.fed1": "Du wählsch genau eini vo drü Möglichkeite: <b>nöd mitmache</b> (Vorgab), <b>Stuefe 1</b> oder <b>Stuefe 2</b> — under Iistellige › Federation oder bim Biitritt zu eme federationswiite Event. Ändere chasch d Wahl jederziit det.",
+        "imp.fed10": "Jedi Zuestimmig und jede Widerruef wird mit Ziitpunkt und Textfassig gspeicheret (ohni IP-Adrässe), dass mir d Iiwilligung chönd nachwiise. Du gsehsch de Verlauf under Iistellige › Federation › Verlauf; er wird mit dim Konto glöscht. Was vo dir grad uf welem Server liit und wänn s letscht Mal öppis det ane gange isch, staht under Iistellige › Federation › Mini Date.",
+        "imp.fed11": "<b>Uusfallsicherig:</b> En Ersatzserver vom gliiche Betriiber cha e laufendi Kopie vo allne Date vo pumpfoil.org ha (alli Konte, unabhängig vo de Federation); er bruucht si nur, wänn pumpfoil.org uusfallt. Chan dini Uhr pumpfoil.org nöd erreiche, ladet si e Ufnahm det ue; si wird nur zwüschegspeicheret und nach de Abliferig glöscht, spöteschtens nach 30 Täg.",
+        "imp.fed2": "<b>Stuefe 1 — Beschtelischte und Performance-Board:</b> din Aazeigename, Land, Profilbild und Supporter-Abzeiche; pro Session Datum und Startziit, Sportart, Uusruestig (Foil, Stabilisator, Mastlängi, Brätt), Bildunderschrift, öb s Handy am Brätt gsi isch, d Kennzahle (Läuf, Strecki, Ziit, Höchstwärt, Pumps, längschts Gleite, Sprints) und d Zahl vo de Likes und Kommentär. Das gaht signiert a alli Server im Netz, au a die, wo spöter dezuechömed, für ihri Beschtelischte, Rekord, Feeds, Spot-Charte und Heatmaps; i de Tagesplatzierige zellsch du nur ohni Name als Teil vom Fäld. Federationswiite Events trittsch du pro Event sälber bi. Nie: Spur, einzelni Läuf, Föteli, Puls, Rohdate, E-Mail.",
+        "imp.fed3": "<b>Stuefe 2 — zuesätzlich Spur und Details:</b> Läuf einzeln, Spur mit Tempo und Pump-Takt pro Punkt, erkannti Pumps, Sprint-Fänschter, Grät und Duur, Föteli (verchlineret, ohni Metadate) und Video-Links — a alli Server, wo über Stuefe-2-Verbindige erreichbar sind; Server, wo nur Stuefe 1 uustuusched, überchömed si nie. Mit Stuefe 2 machsch du bi allne federationswiite Events ab ihrem Start automatisch mit; dini Abmäldig vo eme Event blibt bestah.",
+        "imp.fed4": "<b>Iischränke</b> chasch du under „Privatsphäre im Netz“ drü Aagabe: <b>Ort und Spot</b> (dänn kei Ort, kei Spot, nöd uf Spot-Charte und Heatmaps, d Spur vo de Stuefe 2 liit wiit versetzt), di <b>genaui Startziit</b> (dänn nur di voll Stund) und de <b>Puls</b>. Bim Zuestimme sind Ort und Startziit vorusgwählt, de Puls nöd. D Iistellige gälted für alles, wo is Netz gaht, au für Events.",
+        "imp.fed5": "Din <b>Puls</b> isch es Gsundheitsdatum. Er isch nöd vorusgwählt und gaht nur mit de Details vo de Stuefe 2 use, wänn du bi „Puls“ usdrücklich es Hääggli setzisch (Art. 9 Abs. 2 lit. a DSGVO), solang s Hääggli gsetzt isch, und nie a Event-Gastgäber.",
+        "imp.fed6": "<b>Federationswiiti Events:</b> Machsch du mit, überchunnt de Gastgäber — und nur er — was d Wertig bruucht: Name, Land, Profilbild, Wertigsklass und pro Session im Event-Ziitruum Kennzahle, Ziite, Spot, Foil, Läuf und Charte, nach dine Iischränkige und nie mit Puls. D Date reised verschlüsslet; Server dezwüsche chönd si nöd läse. Event und Ergebnis gsehnd alli Server im Netz. Abmälde chasch di bis zum Änd vom Event plus Wartziit; dänn blibt s Ergebnis öffentlich stah, au wänn du spöter dis Konto löschisch (Platz, Event, Datum, Name, Land, Wertigsklass, Wärt). Events, wo nur pumpfoil.org veranstaltet, blibed uf pumpfoil.org.",
+        "imp.fed7": "Nur mit Iiwilligung chasch du Sessions vo Fahrer vo andere Server like, kommentiere und bewärte, ihne schriibe und di mit ihne befründe. Was du debi schriibsch, liit au uf ihrem Server und wird det moderiert. Fründe uf andere Server gsehnd dini Profilsiite wie Fründe da (lueg „Dini Fründe“). Ohni Iiwilligung gaht das nöd, und dini Kommentär gönd nöd a anderi Server (nur ihri Aazahl).",
+        "imp.fed8": "Bisch du under 16, verlaht nüt vo dir pumpfoil.org — au nöd mit Iiwilligung.",
+        "imp.fed9": "<b>Widerruef</b> jederziit under Iistellige › Federation: pumpfoil.org schickt signierti Löschmarke, und alli Server lösched ihri Kopie, meischtens innert Minute. Vo laufende federationswiite Events wirsch du abgmäldet, us Teams vo andere Server trittsch du uus, Fründschafte mit Fahrer vo andere Server höred uf. Zrugg vo Stuefe 2 uf Stuefe 1 löscht nur Spur und Details. Löschisch du e Session oder dis Konto, gaht au e Löschmarke a alli Server. Wider zuestimme gaht früehschtens e Stund nach eme Widerruef.",
+        "imp.fedIntro": "pumpfoil.org isch en Teil vomene Netz vo unabhängige Pumpfoil-Server. Für jede Server isch sin eigete Betriiber verantwortlich. Öb öppis vo dir a anderi Server gaht, entscheidisch du sälber — Vorgab isch: nüt.",
+        "imp.fedMeldung": "<b>„Gseht nöd nach Pumpfoil us“:</b> Mäldisch du so e Session vo eme Fahrer vo eme andere Server, gaht d Mäldig a dä sin Server — ohni din Name, nur mit eme Pseudonym, wo nur pumpfoil.org dir cha zueordne; das gaht au ohni Iiwilligung. Mäldet umgekehrt öpper eini vo dine Sessions, wo im Netz staht, isch si überall uusbländet, bis du si da ere Sportart zueordnisch.",
+        "imp.fedNote": "Grundlag isch dini Iiwilligung (Art. 6 Abs. 1 lit. a DSGVO, für de Puls Art. 9 Abs. 2 lit. a DSGVO). Für d Date, wo en andere Server vo dir übercho hät, isch dä sin Betriiber verantwortlich; weli Server das grad sind, staht under Iistellige › Federation › Netz. Verschlüssleti Sicherige oder Spiegel bi Server vo andere Betriiber wählsch du nöd sälber: das wär Uftragsverarbeitig zwüsche de Betriiber und gits für pumpfoil.org im Moment nöd.",
+        "imp.fedRuht": "<b>S Netz isch im Moment abgschaltet.</b> Es isch kei Server vomene andere Betriiber verbunde, und vo dir gaht nüt a anderi Betriiber. Da une staht, wie s mit dinere Zuestimmig würd laufe.",
+        "imp.fedTitle": "Pumpfoil-Netz (Federation) — nur mit dinere Iiwilligung",
+        "imp.friends1": "Fründe gsehnd dini ganzi Profilsiite, au Abschnitt, wo du im Profil uusbländet häsch, und dis Gwicht. Das gilt au für Fründe uf andere Server vom Pumpfoil-Netz, wänn ihr beidi em Netz zuegstimmt händ.",
+        "imp.friends2": "Wänn du grad pumpsch, gsehnd si, a welem Spot, und überchömed e Nachricht, au wänn du dich uf de Spot-Charte uusbländet häsch. I de Session-Lischte und de Bestelischte gits e Aasicht nur mit Fründe. Fründe uf andere Server zeigsch du das nur mit Stuefe 2 und wänn du's für de jewiilig Fründ extra iischaltisch.",
         "imp.friends3": "Verborgeni Ort blibed verborge, dini Rohdate blibed privat. Du gsehsch s Gliiche vo ihne. Beändet eine vo eu d Fründschaft, gseht ab sofort keine meh d Fründes-Aagabe vom andere.",
         "imp.friendsTitle": "🤝 Dini Fründe (ersch wänn beidi zuegstimmt händ)",
         "imp.garmin1": "<b>Weli Date:</b> nur Aktivitäte, wo du nach em Verknüpfe ufzeichnisch – Strecki, Ziit, Gschwindigkeit, Herzfrequenz und, falls d Uhr si ufzeichnet het, d Beschleunigung. Aktivitäte ohni GPS verwärfed mir, usser si ghöred zu nere Ufnahm vo eusere eigete Uhr-App. Weli Profil achömed, wählsch under „Uhr & Konte“. Älteri Aktivitäte und Gsundheitsdate (Schlaf, Stress, Schritt …) rüefed mir nöd ab.",
-        "imp.garmin2": "<b>Für was:</b> zum dini Fahrte erkenne und dir aazeige, mit persönliche Rekord, Spots und de Bestelischte vo de Community. Det sind si wie dini andere Sessions für aagmeldeti Nutzer sichtbar.",
+        "imp.garmin2": "<b>Für was:</b> zum dini Fahrte erkenne und dir aazeige, mit persönliche Rekord, Spots und de Bestelischte vo de Community. Det sind si wie dini andere Sessions für aagmeldeti Nutzer sichtbar. Stimmsch du sälber em Pumpfoil-Netz zue, gönd si wie dini andere Sessions au a sini Server (lueg „Pumpfoil-Netz“).",
         "imp.garmin2b": "I öffentliche Team-Bestelischte und globale Events erschiined Platz, Aazeigname und Wärt au ohni Aamäldig (lueg „Öffentlich“ obe).",
-        "imp.garmin3": "<b>Wer sie überchunnt:</b> niemer usser eus. Gspeicheret wird uf eusem Server bi de Hetzner Online GmbH (Uftragsverarbeitig, lueg obe). Mir verchaufed Garmin-Date nöd und gänd si nöd a Dritti wiiter.",
+        "imp.garmin3": "<b>Wer sie überchunnt:</b> niemer usser eus. Garmin-Date gönd nöd a anderi Betriiber, au nöd, wenn du em Pumpfoil-Netz zuegstimmt häsch. Gspeicheret wird uf eusem Server bi de Hetzner Online GmbH (Uftragsverarbeitig, lueg obe). Mir verchaufed Garmin-Date nöd und gänd si susch nöd a Dritti wiiter.",
         "imp.garmin4": "<b>Kei KI:</b> Garmin-Date werdet nöd automatisch a KI-Dienscht übertreit und nöd zum Trainiere oder Bewerte vo KI-Modell bruucht. D Uswertig lauft uf eusem Server mit eigetem Code. Nur wenn du eus usdrücklich um Hilf zu einere bestimmte Session bittisch, cha die eint Session im Rahme vo de KI-Unterstützig (lueg une) aagluegt werde.",
         "imp.garmin5": "<b>Dini Recht:</b> Du chasch dini Sessions jederziit aaluege, als Datei abelade, einzeln lösche oder mit „Konto lösche“ alles entferne. D Verknüpfig trennsch du under „Uhr & Konte“ oder i Garmin Connect; debi lösched mir s gspeicherete Zuegriffs-Token.",
         "imp.garminIntro": "Wenn du dis Garmin-Connect-Konto verknüpfsch (freiwillig, under „Uhr & Konte“), gilt zuesätzlich:",
         "imp.garminTitle": "Garmin Connect",
         "imp.gh1": "Im Repository ligged au Screenshots vo de Apps. Die chönd zeige, was iigloggti Mitglieder i de App gsehnd, zum Bispiel Aazeigenäme vo Fahrer i Rekord oder als Autore vo Uhr-Layouts, und Spot-Näme.",
+    ]
+
+    private static let _gsw2: [String: String] = [
         "imp.gh2": "Wenn du din Name det nöd wotsch gseh, schriib üs, denn machemer en i de aktuelle Dateie unkenntlich. Elteri Fassige bliibed i de Versionsgschicht vom Repository erhalte, solang die nöd umgschribe wird.",
         "imp.gh3": "pumpfoil.org verlinkt GitHub nume und ladet nüt vo det. Wenn du github.com uftuesch, gilt d Dateschutzerklärig vo GitHub.",
         "imp.gh4": "Pumpfoil wird mit Hilf vom KI-Assistänt Claude entwicklet, wo Änderige am Quelltext sälbständig uf GitHub veröffentlicht. Nutzerdate ghöred det nöd ane und wärded nie absichtlich ufeglade; jedi Veröffentlichung wird automatisch druf prüeft. Trotzdem chamer nöd usschliesse, dass us Versehe Usschnitt öffentlich wärded, zum Biispiel Aazeigenäme, Ort und Ziite vo Sessions oder Sensordate (GPS-Strecke, Bewegigsdate, Puls). Was emal uf GitHub gstande isch, chönd anderi kopiert ha, und das lönd sich denn nüme ganz zruggholle. <b>Wer das Risiko nöd wott iigah, sött mit Pumpfoil kei Sessions ufzeichne oder ufelade.</b>",
@@ -775,14 +813,12 @@ enum LocTeam {
         "imp.hostTitle": "Server und Hosting",
         "imp.huawei1": "<b>Übertragig:</b> D Uhre-App schickt dini Ufnahm (GPS-Strecki, Ziit, Bewegigsdate, Härzfrequänz) über HUAWEI Health a d Pumpfoil-App uf dim Android-Handy (HUAWEI Wear Engine), und die lädt sie uf pumpfoil.org ue. HUAWEI WATCH 3, 4 und 5 chönd stattdesse direkt uelade, wenn du sie per Code verchnüpft häsch.",
         "imp.huawei2": "<b>Zuegriff uf em Handy:</b> nume Grunddate vo dine kopplete HUAWEI-Uhre (Name, Verbindigsstatus, öb d Pumpfoil-Uhre-App installiert isch). Mir läsed kei Date us dinere HUAWEI ID, us HUAWEI Health oder us andere Apps.",
-        "imp.huawei3": "D Ufnahme werdet nume als dini eigete Sessions gspycheret und wie dini andere Sessions behandlet. Kei Wytergab a Dritti, kei Wärbig.",
-    ]
-
-    private static let _gsw2: [String: String] = [
+        "imp.huawei3": "D Ufnahme werdet nume als dini eigete Sessions gspycheret und wie dini andere Sessions behandlet. Kei Wytergab a Dritti usser a Server vom Pumpfoil-Netz, wänn du sälber zuestimmsch; kei Wärbig.",
         "imp.huawei4": "Du chasch de Zuegriff jederziit widerruefe: i de Pumpfoil-App uf de Charte „HUAWEI-Uhr“ („Trenne“) oder i HUAWEI Health. Für d Verarbeitig uf de Huawei-Syte isch Huawei nach sinere eigete Dateschutz-Richtlinie zueständig.",
+        "imp.huawei5": "<b>Fählerprotokoll:</b> Wenn du e HUAWEI-Uhr verbindisch oder es probiersch, schickt d Android-App es technischs Protokoll vo dere Verbindig a pumpfoil.org: Uhr- und Handymodäll, App- und Systemversione, Ziitpünkt und Ergäbnis vo Berächtigung, Verbindig, Überträgig und Aamäldig. Es enthaltet kei Ort, kei Mässwärt und kei Passwörter, dient nur de Fählersuechi und wird nach 90 Täg oder mit dim Konto glöscht.",
         "imp.huaweiIntro": "Wenn du mit de Pumpfoil-App uf ere HUAWEI-Uhr ufnimmsch, chunnt d Ufnahm über dis Handy zu üs:",
         "imp.huaweiTitle": "HUAWEI-Uhre (HUAWEI Health / Wear Engine)",
-        "imp.intro": "Die App isch e Community: Foil-Sessions werdet mit andere teilt. Da staht gnau, weli Date für wän sichtbar sind.",
+        "imp.intro": "Die App isch e Community: Foil-Sessions werdet mit andere teilt. Da staht gnau, weli Date für wän sichtbar sind — uf pumpfoil.org und, wänn du iiwilligsch, im Pumpfoil-Netz (lueg det).",
         "imp.map1": "D <b>Strassecharte</b> chunnt vo <b>OpenStreetMap</b>. Wenn e Charte azeigt wird, ladet din Browser d Charteuusschnitt direkt vo dene ihrne Server; debii wärded dini IP-Adrässe und de azeigt Uusschnitt übermittlet. Aabieter: OpenStreetMap Foundation, Vereinigts Königriich.",
         "imp.map2": "Wenn du mit em Chnopf uf de Charte uf <b>Satellit</b> umschaltisch, chömed d Luftbilder vo <b>Esri</b> (Esri, Maxar, Earthstar Geographics) — au direkt vo dene ihrne Server und au mit dinere IP-Adrässe. Das passiert <b>nur</b>, wenn du umschaltisch; dini Wahl wird lokal uf dim Grät gmerkt.",
         "imp.mapApple": "I de <b>iPhone- und Apple-Watch-App</b> chömed Charte UND Luftbild vo <b>Apple Maps</b>, nöd vo OpenStreetMap oder Esri. Bim Azeige vonere Charte übermittlet din Grät de azeigt Uusschnitt a Apple; verantwortlich defür isch Apple nach ihrere Datenschutzrichtlinie. I de <b>Android-App</b> giltet s Gliiche wie im Browser: Strassecharte vo OpenStreetMap, Luftbild vo Esri.",
@@ -799,22 +835,25 @@ enum LocTeam {
         "imp.owner1": "<b>Rohdate</b> vo dine Sessions (einzelni GPS-Pünkt, 25-Hz-Beschlünigung) — z. B. fürs Labele.",
         "imp.owner2": "Labels, Trimme, Neu-Analysiere, Föteli uuflade/lösche.",
         "imp.owner3": "Dini <b>E-Mail-Adrässe</b> und d Konto-Yystellige — nie für anderi Nutzer sichtbar.",
-        "imp.owner4": "Wär dini Session gliked hät, gsehsch nur du; anderi gsehnd nur d Aazahl. Wär „wirkt unecht“ oder „unaagmässe“ gmäldet hät, wird niemertem aazeigt.",
+        "imp.owner4": "Wär dini Session gliked hät, gsehsch nur du; anderi gsehnd nur d Aazahl. Wär „Gseht nöd nach Pumpfoil us“ gmäldet hät, wird niemertem aazeigt.",
         "imp.owner5": "<b>Laufendi Ufnahme</b>: Ladt din Handy-Recorder live ue (Schalter „Live uelade“ im Profil, abschaltbar), gönd GPS- und Bewegigsdate scho während de Ufnahm an üse Server. Dass und sit wänn ufgnoo wird, gsehsch du uf dine andere Gerät und dine Uhre. Mit Name gsehnd das usser dir nur dini bestätigte Fründe, mitsamt Spot (lueg „Dini Fründe“); ohni Name cha din Spot uf de Spot-Charte grüen wärde (nächschte Punkt). Bi Uhre leited mir „nimmt wahrschiinlich uf“ nur us em Ziitpunkt ab, wo sich d Uhre-App zletscht gmäldet hät. D Session sälber gsehnd anderi ersch, wänn si abgschlosse isch.",
-        "imp.owner6": "<b>Aktive Spots</b>: Die Spot-Karte färbt Spots grün, an denen vermutlich gerade jemand pumpt. Wir nehmen dafür den Spot im Umkreis von 1 km um deine laufende Handy-Aufnahme oder um die Position, die deine Uhr beim Start einmal meldet (gespeichert wird nur der Spot, nicht die Position), nach dem Hochladen den Spot deiner Session. Ist kein Spot in der Nähe, hat die Session keine erkannten Läufe oder löschst du sie, zählst du nicht als aktiv. Ein einzelner Spot wird nur grün, wenn dort in den letzten 180 Tagen mindestens 4 Fahrer waren; kleinere Spots färben nur ein Bündel, und nur, wenn die Spots dieser Gegend in den letzten 90 Tagen mehr als 5 Fahrer hatten. Namen werden nicht gezeigt. Abschalten kannst du das im Profil („Auf der Spot-Karte zeigen“).",
+        "imp.owner6": "<b>Aktive Spots</b>: Die Spot-Karte färbt Spots grün, an denen vermutlich gerade jemand pumpt. Wir nehmen dafür den Spot im Umkreis von 1 km um deine laufende Handy-Aufnahme oder um die Position, die deine Uhr beim Start einmal meldet (gespeichert wird nur der Spot, nicht die Position), nach dem Hochladen den Spot deiner Session. Ist kein Spot in der Nähe, hat die Session keine erkannten Läufe oder löschst du sie, zählst du nicht als aktiv. Ein einzelner Spot wird nur grün, wenn dort in den letzten 180 Tagen mindestens 4 Fahrer waren; kleinere Spots färben nur ein Bündel, und nur, wenn die Spots dieser Gegend in den letzten 90 Tagen mehr als 5 Fahrer hatten. Namen werden nicht gezeigt. Abschalten kannst du das im Profil („Auf der Spot-Karte zeigen“). Häsch du em Pumpfoil-Netz zuegstimmt und Ort und Startziit nöd iigschränkt, zellsch du au für d grüene Spots uf de Charte vo andere Server (au ohni Name; de Schalter im Profil gilt au defür).",
         "imp.ownerTitle": "🔒 Nur du sälber (Bsitzer vo de Session)",
-        "imp.privacyText": "Alli uufglade Date werdet duurhaft gspycheret. Zum Lösche bruuch bitte de Chnopf „Konto lösche“ i dim Profil (Web-App oder iOS-/Android-App) — er entfernt dis Konto mit allne Sessions, Rohdate und Föteli ändgültig. D Übertragig lauft verschlüsselt (HTTPS).",
+        "imp.privacyText": "Alli uufglade Date werdet duurhaft gspycheret. Zum Lösche bruuch bitte de Chnopf „Konto lösche“ i dim Profil (Web-App oder iOS-/Android-App) — er entfernt dis Konto mit allne Sessions, Rohdate und Föteli ändgültig. Was devo im Pumpfoil-Netz gstande isch, lösched di andere Server nach ere Löschmarke vo pumpfoil.org, meischtens innert Minute; endgültigi Ergebnis vo federationswiite Events bliibed stah (lueg „Pumpfoil-Netz“). D Übertragig lauft verschlüsselt (HTTPS).",
         "imp.privacyTitle": "Datelöschig",
+    ]
+
+    private static let _gsw3: [String: String] = [
         "imp.public1": "<b>Uufglade Föteli</b> und <b>Profilbilder</b>: Die Bilddateie liged unter eme zuefällige, nöd erratbare Link. Wär de Link kennt (z. B. wytergleitet), cha s Bild au ohni Konto uufmache. EXIF-/GPS-Date i Föteli werdet bim Upload entfernt.",
         "imp.public2": "D Web-App sälber und de Download vo de Uhr-App.",
         "imp.public3": "<b>Öffentlichi Team-Bestelischte</b>: Schaltet d Leitig vomene Team sini Bestelischte öffentlich, gseht si jede ohni Aamäldig, au über teilti Event-Links: Platz, Aazeigname, Initiale und Wärt. Sessions, Spots und Profilbilder gsehnd nur Aagmäldeti. Suechmaschine nämed Teamsiite nöd uf.",
-        "imp.public4": "<b>Globali Events</b> vo pumpfoil.org: Det macht automatisch mit, wär passendi Sessions hät, ohni sich aazmälde. Ihri Bestelischte sind über de Event-Link au ohni Login sichtbar (Platz, Aazeigname, Initiale, Wärt), und dini Wärt zelled für d Team-Wärtig vo dine Teams. Abschalte chasch das im Profil under „Privatsphäre“ mit „Nöd a globale Events teilneh“; dänn fehlsch au i scho beändete Events.",
+        "imp.public4": "<b>Globali Events</b> vo pumpfoil.org: Det macht automatisch mit, wär passendi Sessions hät, ohni sich aazmälde. Ihri Bestelischte sind über de Event-Link au ohni Login sichtbar (Platz, Aazeigname, Initiale, Wärt), und dini Wärt zelled für d Team-Wärtig vo dine Teams. Abschalte chasch das im Profil under „Privatsphäre“ mit „Nöd a globale Events teilneh“; dänn fehlsch au i scho beändete Events. Das gilt nur für Events, wo pumpfoil.org ellei veranstaltet. Bi federationswiite Events machsch du nur mit Iiwilligung mit, und es endgültigs Ergebnis bliibt stah (lueg „Pumpfoil-Netz“).",
         "imp.publicTitle": "🌍 Öffentlich (jede im Internet, ohni Login)",
         "imp.teams1": "<b>Du entscheidsch</b>, öb du emene Team biitrittsch; de Biitritts-Dialog seit dir vorher, öb sini Bestelischte grad öffentlich sind. Uustrete chasch jederziit, dänn verschwindsch sofort us de Bestelischte vom Team. Nur i scho beändete Events blibsch im iigfrorne Ergebnis.",
-        "imp.teams2": "<b>D Teamleitig entscheidet</b>, öb d Bestelischte öffentlich sind, wär d Mitgliederlischte gseht (nur Mitglieder oder alli Aagmäldete) und weli Bestelischte und Events es git. Mit em Biitritt stimmsch zue, dass d Bestelischte öffentlich si chönd, au wänn sis grad nöd sind; dänn sind din Aazeigname und din Platz ohni Aamäldig sichtbar. Einzelni Mitglieder chönd nöd uusbländet wärde.",
+        "imp.teams2": "<b>D Teamleitig entscheidet</b>, öb d Bestelischte öffentlich sind, wär d Mitgliederlischte gseht (nur Mitglieder oder alli Aagmäldete) und weli Bestelischte und Events es git. Mit em Biitritt stimmsch zue, dass d Bestelischte öffentlich si chönd, au wänn sis grad nöd sind; dänn sind din Aazeigname und din Platz ohni Aamäldig sichtbar. Einzelni Mitglieder chönd nöd uusbländet wärde. Si entscheidet au, öb s Team im Pumpfoil-Netz zeigt wird; det erschiinsch du nur mit dinere Zuestimmig (bim Biitritt oder über dini Zuestimmig zum Pumpfoil-Netz).",
         "imp.teams3": "Es zelled alli dini Sessions, au die vo vor em Biitritt, bi Events nur die im Ziitfänschter. Platz 1 bis 3 vomene Event überchömed es Abzeiche uf ihrere Profilsiite.",
         "imp.teams4": "Bi nere Biitrittsaafrog gsehnd Leitig und Moderatore, a wele Spots und i wele Sportarte du bisher unterwägs gsi bisch (nur d Zahl vo de Sessions).",
-        "imp.teams5": "Gege usse erschiint es Team mit Name, Beschriibig, Wappe und Bild ersch nach üsere Freigab. Wird dis Konto glöscht, verschwindsch us allne Teams und Bestelischte, au us iigfrorne Event-Ergebnis.",
+        "imp.teams5": "Gege usse erschiint es Team mit Name, Beschriibig, Wappe und Bild ersch nach üsere Freigab. Wird dis Konto glöscht, verschwindsch us allne Teams und Bestelischte, au us iigfrorne Event-Ergebnis. Usgnoh sind endgültigi Ergebnis vo federationswiite Events, wo du mitgmacht häsch: Die bliibed stah (lueg „Pumpfoil-Netz“).",
         "imp.teamsTitle": "🏁 Teams: was du entscheidsch und was d Teamleitig feschtleit",
         "imp.title": "Impressum",
         "imp.werteText": "Mir säged genau eis zue: Uf em Server lauft de öffentlich Quellcode vo GitHub. Aazeigt wird, was er us de ueglade Date rächnet, au wänn das falschi oder unerwarteti Zahle sind. Dass Mässwärt, Sessions, Rekord, Bestelischte und Events stimmed oder nöd manipuliert worde sind, säged mir nöd zue.",
@@ -824,9 +863,6 @@ enum LocTeam {
         "imp.yt2": "Erscht wenn du es Video <b>aaklicksch</b>, wird de YouTube-Player (Modus „erwytertete Dateschutz“, youtube-nocookie.com) glade. Denn überchunnt Google/YouTube dini IP-Adrässe und cha Cookies setze. Mit em Klick willigsch da y.",
         "imp.ytNote": "Aabieter: Google Ireland Ltd. Näheres i de <a href=\"https://policies.google.com/privacy\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-400 hover:underline\">Dateschutzerklärig vo Google</a>.",
         "imp.ytTitle": "Yybetteti YouTube-Videos",
-    ]
-
-    private static let _gsw3: [String: String] = [
         "leader.totalDistance": "On-Foil-Strecki total",
         "leader.totalTime": "On-Foil-Ziit total",
         "ref.ablehnen": "Ablehnen",
@@ -853,6 +889,9 @@ enum LocTeam {
         "ref.fehler.schon_gemeldet": "Dieser Lauf wurde schon gemeldet.",
         "ref.fehler.schon_vorhanden": "Für diesen Lauf gibt es schon eine Korrektur.",
         "ref.fehler.uebergang": "Dieser Schritt ist aus dem aktuellen Status nicht möglich.",
+    ]
+
+    private static let _gsw4: [String: String] = [
         "ref.fehler.zu_viele": "Zu viele Meldungen für dieses Event.",
         "ref.feldGrund": "Grund",
         "ref.feldIntern": "Interne Notiz (nur Referees)",
@@ -872,9 +911,6 @@ enum LocTeam {
         "ref.hinweis.gemeldet": "Gemeldet",
         "ref.hinweis.kurz_vor_schluss": "Kurz vor Schluss begonnen",
         "ref.kandidaten": "Spitze je Kategorie",
-    ]
-
-    private static let _gsw4: [String: String] = [
         "ref.kandidatenHinweis": "Die besten Plätze jeder Bestenliste mit dem Lauf, der zählt. Hinweise zeigen, wo sich ein Blick lohnen kann.",
         "ref.kommentarPlatzhalter": "Kommentar für die anderen Referees…",
         "ref.korrekturen": "Korrekturen",
@@ -901,6 +937,9 @@ enum LocTeam {
         "ref.titel": "Referee Board",
         "ref.veroeffentlichen": "Veröffentlichen",
         "ref.verwerfen": "Verwerfe",
+    ]
+
+    private static let _gsw5: [String: String] = [
         "ref.vonTeilnehmer": "Gemeldet von {von}",
         "ref.vorschau": "Wird öffentlich angezeigt",
         "ref.wirdGeprueft": "wird geprüft",
@@ -920,9 +959,6 @@ enum LocTeam {
         "team.adresseTeilen.oeffentlich": "Die Adrässe chasch überall teile und veröffentliche, au mit Lüüt ohni Konto bi pumpfoil.org: Sie gsehnd det d Bestelischte (Platz, Name, Wert).",
         "team.adresseTeilen.titel": "Teamadrässe zum Teile",
         "team.adresseTeilen.wartet": "D Bestelischte sind uf öffentlich gstellt, aber de Uftritt isch no nöd freigä. Bis denn gsehnd Lüüt ohni Konto under dere Adrässe nüt.",
-    ]
-
-    private static let _gsw5: [String: String] = [
         "team.aktivste": "Aktivschti Teams",
         "team.alle": "Alli Teams",
         "team.alleEvents": "Alli Events",
@@ -949,6 +985,9 @@ enum LocTeam {
         "team.banner.handy": "Handy",
         "team.banner.hinweis": "Breits Bild überem Teamchopf, am beschte 1600 × 500 px (mindeschtens 800 px breit, viel breiter als höch).",
         "team.banner.hochladen": "Teambild ufelade",
+    ]
+
+    private static let _gsw6: [String: String] = [
         "team.banner.rechner": "Computer",
         "team.banner.titel": "Teambild",
         "team.beitritt": "Biitrete",
@@ -968,9 +1007,6 @@ enum LocTeam {
         "team.err.bild_zu_hoch": "S Bild isch z höch: es mues mindeschtens anderthalbmal so breit wie höch sii.",
         "team.err.bild_zu_klein": "S Bild isch z chli: mindeschtens 800 px breit.",
         "team.err.event_eingefroren": "S Resultat staht scho fescht, s Event lat sich nüm ändere.",
-    ]
-
-    private static let _gsw6: [String: String] = [
         "team.err.event_leer": "Wähl mindestens e Bestelischte oder e Gsamtsumme.",
         "team.err.event_vorbei": "S Event isch scho verbii.",
         "team.err.event_zeitraum": "S Änd mues nach em Aafang sii, höchschtens 62 Täg spöter.",
@@ -997,6 +1033,9 @@ enum LocTeam {
         "team.err.vorschlag_vorlauf": "Vorschlaa gaht nume bis 3 Täg vor em Start.",
         "team.err.zu_viele_events": "Höchschtens 20 laufendi oder chömendi Events.",
         "team.err.zu_viele_tafeln": "Höchschtens 20 Bestelischte.",
+    ]
+
+    private static let _gsw7: [String: String] = [
         "team.err.zu_viele_teams": "Du leitisch scho d Höchschtzahl a Teams.",
         "team.err.zu_viele_wartend": "Es warted scho drü vo dine Teams uf d Freigab.",
         "team.event.alleSpots": "Alli Spots",
@@ -1016,9 +1055,6 @@ enum LocTeam {
         "team.event.endetIn": "Hört uf in",
         "team.event.endstand": "Schlussstand",
         "team.event.ergebnis": "Ergebnis",
-    ]
-
-    private static let _gsw7: [String: String] = [
         "team.event.gemessen": "Gmässe",
         "team.event.global": "Global",
         "team.event.globalHaken": "Globals Event – alli mached automatisch mit, ohni Biitritt",
@@ -1026,7 +1062,6 @@ enum LocTeam {
         "team.event.globalHinweisAus": "Du häsch di vo de globale Events abgmäldet.",
         "team.event.globalOptIn": "Ändere under Iistellige › Privatsphäre.",
         "team.event.globalOptOut": "Du chasch di under Iistellige › Privatsphäre abmälde.",
-        "team.event.keineAktuellen": "Grad lauft kei Event, und i de nöchschte drei Täg fangt au keis aa.",
         "team.event.keineGlobalen": "Grad lauft kei globals Event, und i de nöchschte drei Täg fangt au keis aa.",
         "team.event.keineTeams": "No kei Mitglied vomne Team i dem Event.",
         "team.event.loeschenFrage": "Event „{titel}“ lösche?",
@@ -1041,10 +1076,14 @@ enum LocTeam {
         "team.event.mitTeams": "Mit:",
         "team.event.neu": "Event aalege",
         "team.event.neuLaden": "Aktualisiere",
+        "team.event.nochKeine": "Das Team het no kei Events.",
         "team.event.nochNichts": "D Bestelischte chömed, sobald s Event lauft.",
         "team.event.ohneDateien": "Nur Ufnahme vo Uhr, App oder Kontoverchnüpfig werte (kei vo Hand uegladeni FIT-, GPX- oder TCX-Dateie)",
         "team.event.ohneDateienKurz": "Es zelled nur Ufnahme vo Uhr, App oder Kontoverchnüpfig, kei uegladeni Dateie.",
         "team.event.ohneVorlage": "Ohni Vorlag",
+    ]
+
+    private static let _gsw8: [String: String] = [
         "team.event.promotedBy": "promoted by {team}",
         "team.event.regelnTitel": "Event-Regle",
         "team.event.sekunden": "Sek.",
@@ -1064,9 +1103,6 @@ enum LocTeam {
         "team.event.stand.titelVorschau": "Wird ausgewertet mit",
         "team.event.stand.vorschau": "Wird beim Festschreiben gespeichert.",
         "team.event.standUm": "Stand {zeit}",
-    ]
-
-    private static let _gsw8: [String: String] = [
         "team.event.start": "Aafang",
         "team.event.startIn": "Startet in",
         "team.event.status.auswertung": "Uswärtig",
@@ -1093,6 +1129,9 @@ enum LocTeam {
         "team.event.vorlage": "Vorlag",
         "team.event.vorschlag.abgelehnt": "Abglehnt.",
         "team.event.vorschlag.angenommen": "Das Event isch jetzt global und zeigt «promoted by» mit euem Team.",
+    ]
+
+    private static let _gsw9: [String: String] = [
         "team.event.vorschlag.gesperrt": "Titel, Ziitruum und Wertig änderet nume no pumpfoil.org; Beschriibig und Bild pfleged ihr wiiter.",
         "team.event.vorschlag.hinweis": "pumpfoil.org prüeft de Vorschlag. Wird er aagnoh, zellt jede mit passende Sessions, und s Event zeigt «promoted by» mit euem Team. Titel, Ziitruum und Wertig änderet denn nume no pumpfoil.org. Gaht bis 3 Täg vor em Start.",
         "team.event.vorschlag.knopf": "Vorschlaa",
@@ -1112,9 +1151,6 @@ enum LocTeam {
         "team.events": "Events",
         "team.eventsGlobal": "Globali Events",
         "team.eventsMeineTeams": "Events vo dine Teams",
-    ]
-
-    private static let _gsw9: [String: String] = [
         "team.farbe": "Teamfarb",
         "team.finden": "Team finde",
         "team.findenPlatzhalter": "Teamname sueche …",
@@ -1141,6 +1177,9 @@ enum LocTeam {
         "team.ics.titel": "Alli globale Events im Kaländer abonniere – neui und gänderti Events chömed vo sälber",
         "team.join.anfrage": "Dini Aafrog gaht a d Teamleitig, die entscheidet.",
         "team.join.anfrageProfil": "Zum Prüefe gseht si, a wele Spots und i wele Sportarte du bis jetzt unterwägs gsi bisch (nur d Zahl vo de Sessions).",
+    ]
+
+    private static let _gsw10: [String: String] = [
         "team.join.anfragen": "Aafrog schicke",
         "team.join.angefragt": "Aafrog gschickt.",
         "team.join.beitreten": "Biitrete",
@@ -1160,9 +1199,6 @@ enum LocTeam {
         "team.k.sprint_60s": "Schnällschti flügendi Minute",
         "team.k.sum_distance": "On-Foil-Strecki total",
         "team.k.sum_pumps": "Pumps total",
-    ]
-
-    private static let _gsw10: [String: String] = [
         "team.k.sum_runs": "Läuf total",
         "team.k.sum_sessions": "Sessions",
         "team.k.sum_spots": "Spots",
@@ -1189,6 +1225,9 @@ enum LocTeam {
         "team.logbuchHinweis": "Wer wänn welle Teamrekord broche het. Wird jedi Nacht nachgfüehrt.",
         "team.logbuchLeer": "No kei Iiträg. De erscht Stand chunnt i de Nacht nach em Aalege vo de Bestelischte.",
         "team.logoHochladen": "Wappe uelade",
+    ]
+
+    private static let _gsw11: [String: String] = [
         "team.meine": "Mini Teams",
         "team.mitglieder": "Mitglieder",
         "team.mitgliederAnzahl": "{n} Mitglieder",
@@ -1208,9 +1247,6 @@ enum LocTeam {
         "team.podest.stumm": "Stumm",
         "team.podest.ton": "Siegerton abspiele",
         "team.primaer": "Primärs Team",
-    ]
-
-    private static let _gsw11: [String: String] = [
         "team.primaerHinweis": "I globale Events zellsch du nur für eis Team: dis primäre, usser du wählsch uf de Eventsiite es anders.",
         "team.primaerSetzen": "Als primärs Team feschtlegge",
         "team.profilHinweis": "Teams gründe, biitrete und eigeni Bestelischte füehre.",
@@ -1237,6 +1273,9 @@ enum LocTeam {
         "team.regeln.loeschen.titel": "Team lösche",
         "team.regeln.logbuch.text": "S Logbuech hebt fescht, wer wänn welle Teamrekord broche het. Es wird jedi Nacht nachgfüehrt.\nDe erscht Iitrag vo einere Bestelischte isch de Stand i de erschte Nacht nach em Aalege.\nBi Beschtwärt zählt jedi Steigerig, au di eige. Bi Summe zählt's nume, wenn öpper d Spitze übernimmt.\nSinkt en Rekord, will e Session glöscht worde isch oder öpper uustrete isch, wird das still nachzoge, ohni Iitrag.",
         "team.regeln.logbuch.titel": "Logbuech",
+    ]
+
+    private static let _gsw12: [String: String] = [
         "team.regeln.oeffentlich.text": "Intern dörf es Team alles. Gäge usse taucht's erscht uf, wenn mir Name, Adrässe, Beschriibig, Wappe und Farb eimal aagluegt und freigä händ.\nS Teambild gaht dur di glich Freigab wie s Wappe. Weli Usschnitt mer gseht, wählt d Leitig ohni neui Freigab; nimmt si s Bild use, isch es sofort au usse wäg.\nÄnderet es freigäs Team sin Uftritt, gilt das im Team sofort, gäge usse erscht nach erneuter Freigab.\nFreigäni Teams stönd uf de Siite „Alli Teams“. Ihri Events stönd uf de Teamsiite; i de Community stönd nur di globale Events vo pumpfoil.org.\nSchaltet d Leitig d Bestelischte öffentlich, gseht sie jede, au ohni Aamäldig, aber nume Platz, Aazeigname, Initiale und Wert. Sessions, Spots, Datum und Profilbilder gsehnd nume Aagmeldeti.\nSuechmaschine nämed Teamsiite nöd uf.\nWer d Mitgliederlischte gseht, bestimmt d Leitig: nume Mitglieder oder alli Aagmeldete.",
         "team.regeln.oeffentlich.titel": "Was öffentlich isch",
         "team.regeln.referee.text": "D Team-Leitig und d Moderatore sind d Referees, bi globale Events pumpfoil.org und bi emne vorgschlagne Event au s Team, wo s vorgschlage hät. Im Referee Board chönd si einzelni Läuf us de Wertig vom Event näh, z. B. bi andere Sportart, Mässfähler, doppelt ufzeichneter Fahrt oder Fremdchraft.\nJedi Korrektur lauft in kontrollierte Schritt: Entwurf, zur Prüefig, veröffentlicht. Nur veröffentlichti Korrekture wirked. Si stönd mit Grund und öffentlichem Kommentar uf de Eventsiite, und de Fahrer wird benachrichtigt.\nBis zum Feschtschriibe (4 Stund nach em Änd) cha jede Fahrer, wo in de Wertig staht, en Lauf vo emene andere de Referees zur Prüefig mälde. Jede Lauf cha nur eimal gmäldet wärde.\nReferees chönd Korrekture bis 24 Stund nach em Feschtschriibe veröffentliche oder ufhebe; s Resultat wird dänn neu grächnet. Dänach staht s definitiv.\nNöd erkannti Läuf chasch im Referee Board nöd dezue tue.",
@@ -1256,9 +1295,6 @@ enum LocTeam {
         "team.sichtbar.angemeldete": "Alli Aagmeldete",
         "team.sichtbar.mitglieder": "Nume Mitglieder",
         "team.sichtbarkeit": "Sichtbarkeit",
-    ]
-
-    private static let _gsw12: [String: String] = [
         "team.spotHinzu": "Dezuefüege",
         "team.spotWaehlen": "Spot wähle …",
         "team.spots": "Teamspots",
@@ -1269,8 +1305,6 @@ enum LocTeam {
         "team.stat.sessions": "Sessions",
         "team.stat.strecke": "On-Foil-Strecki",
         "team.stat.zeit": "On-Foil-Ziit",
-        "team.tab.grunddaten": "Grundiistellige",
-        "team.tab.verwalten": "Verwaltig",
         "team.tafel.alleFoils": "Alli Foils",
         "team.tafel.gpsAlle": "D Bestelischte zelled au Läuf, wo nur mit GPS ufgnoh worde sind (ohni Bewegigsdate).",
         "team.tafel.gpsEinige": "Es paar Bestelischte zelled au Läuf, wo nur mit GPS ufgnoh worde sind (ohni Bewegigsdate).",
@@ -1287,6 +1321,9 @@ enum LocTeam {
         "team.uebergebenFrage": "D Leitig a {name} übergä? Du wirsch denn Moderator.",
         "team.vergleich.ausFahrern": "us {n} Fahrer",
         "team.vergleich.ausFahrern1": "us 1 Fahrer",
+    ]
+
+    private static let _gsw13: [String: String] = [
         "team.vergleich.hinweis": "Pro Team zellt d Summe vo sine beschte {n} Fahrer. {sport}, au Läuf ohni Bewegigsdate; nur Teams mit öffentliche Bestelischte.",
         "team.vergleich.leer": "I däm Ziitruum het no kes Team e Session.",
         "team.vergleich.titel": "Team-Bestelischte",
@@ -1304,9 +1341,6 @@ enum LocTeam {
         "wk.filter": "Wertig",
         "wk.hint": "Freiwillig und nur für de Filter i de Event-Bestelischte (z. B. Fraue-Wertig). Wer e Klass wählt, staht sichtbar i de gfilterete Lischte; mit „Kei Aagab“ nur i de Gsamtwertig.",
         "wk.m": "Manne",
-    ]
-
-    private static let _gsw13: [String: String] = [
         "wk.nb": "Nöd-binär / divers",
         "wk.none": "Kei Aagab",
         "wk.title": "Wertigsklass",
@@ -1337,6 +1371,7 @@ enum LocTeam {
         "fw.7": "km/h max",
         "fw.8": "bpm Ø",
         "fw.9": "bpm max",
+        "garmin.limit": "Mir wachsn grad so gschwind, dass Garmin mit der Prüfung ned nachkummt. Neue Verknüpfungen gehn drum vorübergehend vielleicht ned. Mit unserer Uhr-App oder ana FIT-Datei bist trotzdem dabei.",
         "imp.ai1": "Analyse einzelner Sessions (Fehlersuche, Plausibilitätsprüfung)",
         "imp.ai2": "Verbesserung unserer Erkennungsmodelle (Pump- und On-Foil-Erkennung)",
         "imp.ai3": "Weiterentwicklung der App",
@@ -1351,17 +1386,18 @@ enum LocTeam {
         "imp.appleTitle": "Apple-Anmeldung („Mit Apple anmelden“)",
         "imp.community1": "<b>Anzeigename</b> und <b>Profilbild</b> (wenn gesetzt; ohne Anzeigename erscheint die Session ohne Namen).",
         "imp.community2": "<b>Alle Sessions mit erkanntem Foiling</b>: Datum/Uhrzeit, <b>Spot</b> (Gewässername aus OpenStreetMap), die <b>Karte/GPS-Strecke</b> (also <u>wo</u> gefoilt wurde), Anzahl Läufe, Distanz, Geschwindigkeit, Puls, Pump-/Gleitwerte und die hochgeladenen <b>Fotos</b>.",
-        "imp.community3": "<b>Rekorde &amp; Bestenlisten</b> (Name, Wert, Spot, Anzahl Sessions/Läufe/Spots).",
-        "imp.community4": "<b>Likes</b> (Anzahl) und die <b>Anzahl</b> der „wirkt unecht“/„unangemessen“-Stimmen.",
+        "imp.community3": "<b>Rekorde &amp; Bestenlisten</b> (Name, Wert, Spot, Anzahl Sessions/Läufe/Spots). In Bestenlisten und Feed stehen auch Fahrer anderer Server, die dem Pumpfoil-Netz zugestimmt haben.",
+        "imp.community4": "<b>Likes</b> (Anzahl).",
         "imp.community5": "<b>Online-Status</b>: ein grüner Punkt am Profilbild, solange du die App oder die Seite offen hast. Gespeichert wird nur der Zeitpunkt deiner letzten Aktivität (auf die Minute). Im Profil abschaltbar.",
         "imp.community6": "<b>Kommentare</b> unter Sessions mit Anzeigename, Profilbild und Zeitpunkt. Der Inhaber einer Session kann Kommentare im Profil ausschalten und fremde Kommentare unter seiner Session löschen; eigene Kommentare kannst du eine Stunde lang bearbeiten oder löschen. Mit deinem Konto werden sie vollständig gelöscht.",
         "imp.community7": "<b>Teams</b>: deine Mitgliedschaften mit Rolle (wer die Mitgliederliste sieht, legt die Teamleitung fest), deine Plätze in Team-Bestenlisten und Event-Abzeichen auf deiner Profilseite. Einzelheiten unter „Teams“.",
-        "imp.community8": "<b>Chats</b>: Spot-Chats lesen alle Angemeldeten, mit Anzeigename und Profilbild. Den Team-Chat lesen nur aktive Mitglieder des Teams, Direktnachrichten nur die beiden Beteiligten. Blockieren kannst du jeden.",
-        "imp.communityIntro": "Ein Konto kann jeder anlegen. Eingeloggt sieht man von <b>allen</b> Nutzern:",
-        "imp.communityNote": "Sessions sind <b>nicht anonym</b> — sie sind der Person über ihren Anzeigenamen zugeordnet. Du kannst jede Session jederzeit einzeln löschen; nur von dir <b>ausgeblendete</b> Sessions scheinen nicht in den Community-Listen auf (auch reine GPS-Sessions werden angezeigt).",
+        "imp.community8": "<b>Chats</b>: Spot-Chats lesen alle Angemeldeten, mit Anzeigename und Profilbild. Den Team-Chat lesen nur aktive Mitglieder des Teams, Direktnachrichten nur die beiden Beteiligten. Blockieren kannst du jeden. Schreibst du mit Fahrern anderer Server, liegen die Direktnachrichten auch auf deren Server.",
+        "imp.community9": "<b>Performance-Board</b>: Jeder mit Konto ist automatisch dabei. Die Saison-Rangliste zeigt allen Angemeldeten die ersten 10 mit Anzeigename, Profilbild, Land, Punkten und Tagen auf dem Wasser, dazu dir deine eigene Zeile und die deiner Freunde. Deine einzelnen Tagesplätze siehst nur du.",
     ]
 
     private static let _de_AT1: [String: String] = [
+        "imp.communityIntro": "Ein Konto kann jeder anlegen. Fahrer anderer Server des Pumpfoil-Netzes können sich hier mit ihrem Konto anmelden und sehen dasselbe. Eingeloggt sieht man von <b>allen</b> Nutzern:",
+        "imp.communityNote": "Sessions sind <b>nicht anonym</b> — sie sind der Person über ihren Anzeigenamen zugeordnet. Du kannst jede Session jederzeit einzeln löschen; nur von dir <b>ausgeblendete</b> Sessions scheinen nicht in den Community-Listen auf (auch reine GPS-Sessions werden angezeigt).",
         "imp.communityTitle": "👥 Für jede registrierte Person sichtbar (Community)",
         "imp.conn1": "Beim Verknüpfen wirst du zum jeweiligen Anbieter weitergeleitet und meldest dich dort an (OAuth). Wir erhalten ein Zugriffs-Token sowie die von dir freigegebenen Trainings-/Workout-Daten (u. a. GPS-Strecke, Zeit, Herzfrequenz).",
         "imp.conn2": "Diese Daten werden ausschließlich als deine eigenen Sessions importiert und wie deine übrigen Sessions behandelt.",
@@ -1376,19 +1412,38 @@ enum LocTeam {
         "imp.fbIntro": "Wenn du dich mit deinem Facebook-Konto anmeldest, verarbeiten wir ausschließlich die folgenden Daten:",
         "imp.fbNote": "Entfernst du pumpfoil.org in deinen Facebook-Einstellungen, löschen wir die Verknüpfung automatisch; dein Pumpfoil-Konto bleibt. Den Stand von so einer Anfrage findest du unter <a href=\"/datenloeschung\" class=\"text-brand-400 hover:underline\">Datenlöschung</a>, und dein Konto ganz löschen kannst du jederzeit selber im Profil.",
         "imp.fbTitle": "Facebook-Anmeldung („Weiter mit Facebook“)",
-        "imp.friends1": "Freunde sehen deine ganze Profilseite, auch Abschnitte, die du im Profil ausgeblendet hast, und dein Gewicht.",
-        "imp.friends2": "Wenn du gerade pumpst, sehen sie, an welchem Spot, und bekommen eine Nachricht, auch wenn du dich auf der Spot-Karte ausgeblendet hast. In Session-Liste und Bestenlisten gibt es eine Ansicht nur mit Freunden.",
+        "imp.fed1": "Du wählst genau eine von drei Möglichkeiten: <b>nicht teilnehmen</b> (Vorgabe), <b>Stufe 1</b> oder <b>Stufe 2</b> — unter Einstellungen › Federation oder beim Beitritt zu einem federationsweiten Event. Ändern kannst du die Wahl jederzeit dort.",
+        "imp.fed10": "Jede Zustimmung und jeder Widerruf wird mit Zeitpunkt und Textfassung gespeichert (ohne IP-Adresse), damit wir die Einwilligung nachweisen können. Du siehst den Verlauf unter Einstellungen › Federation › Verlauf; er wird mit deinem Konto gelöscht. Was von dir gerade auf welchem Server liegt und wann zuletzt etwas dorthin ging, steht unter Einstellungen › Federation › Meine Daten.",
+        "imp.fed11": "<b>Ausfallsicherung:</b> Ein Ersatzserver desselben Betreibers kann eine laufende Kopie aller Daten von pumpfoil.org halten (alle Konten, unabhängig von der Federation); er nutzt sie nur, wenn pumpfoil.org ausfällt. Kann deine Uhr pumpfoil.org nicht erreichen, lädt sie eine Aufnahme dort hoch; sie wird nur zwischengelagert und nach der Ablieferung gelöscht, spätestens nach 30 Tagen.",
+        "imp.fed2": "<b>Stufe 1 — Bestenlisten und Performance-Board:</b> dein Anzeigename, Land, Profilbild und Supporter-Abzeichen; je Session Datum und Startzeit, Sportart, Ausrüstung (Foil, Stabilisator, Mastlänge, Brett), Bildunterschrift, ob das Handy am Brett war, die Kennzahlen (Läufe, Strecke, Zeit, Höchstwerte, Pumps, längstes Gleiten, Sprints) sowie die Zahl der Likes und Kommentare. Das geht signiert an alle Server im Netz, auch an solche, die später dazukommen, für ihre Bestenlisten, Rekorde, Feeds, Spot-Karten und Heatmaps; in Tagesplatzierungen zählst du nur ohne Namen als Teil des Feldes. Federationsweiten Events trittst du je Event selbst bei. Nie: Spur, einzelne Läufe, Fotos, Puls, Rohdaten, E-Mail.",
+        "imp.fed3": "<b>Stufe 2 — zusätzlich Spur und Details:</b> Läufe einzeln, Spur mit Tempo und Pump-Takt je Punkt, erkannte Pumps, Sprint-Fenster, Gerät und Dauer, Fotos (verkleinert, ohne Metadaten) und Video-Links — an alle Server, die über Stufe-2-Verbindungen erreichbar sind; Server, die nur Stufe 1 austauschen, bekommen sie nie. Mit Stufe 2 machst du bei allen federationsweiten Events ab ihrem Start automatisch mit; deine Abmeldung von einem Event bleibt bestehen.",
+        "imp.fed4": "<b>Einschränken</b> kannst du unter „Privatsphäre im Netz“ drei Angaben: <b>Ort und Spot</b> (dann kein Ort, kein Spot, nicht auf Spot-Karten und Heatmaps, die Spur der Stufe 2 liegt weit versetzt), die <b>genaue Startzeit</b> (dann nur die volle Stunde) und den <b>Puls</b>. Beim Zustimmen sind Ort und Startzeit vorausgewählt, der Puls nicht. Die Einstellungen gelten für alles, was ins Netz geht, auch für Events.",
+        "imp.fed5": "Dein <b>Puls</b> ist ein Gesundheitsdatum. Er ist nicht vorausgewählt und geht nur mit den Details der Stufe 2 hinaus, wenn du bei „Puls“ ausdrücklich ein Hakerl setzt (Art. 9 Abs. 2 lit. a DSGVO), solange das Hakerl gesetzt ist, und nie an Event-Gastgeber.",
+        "imp.fed6": "<b>Federationsweite Events:</b> Machst du mit, bekommt der Gastgeber — und nur er — was die Wertung braucht: Name, Land, Profilbild, Wertungsklasse und je Session im Event-Zeitraum Kennzahlen, Zeiten, Spot, Foil, Läufe und Karte, nach deinen Einschränkungen und nie mit Puls. Die Daten reisen verschlüsselt; Server dazwischen können sie nicht lesen. Event und Ergebnis sehen alle Server im Netz. Abmelden kannst du dich bis zum Ende des Events plus Wartezeit; danach bleibt das Ergebnis öffentlich stehen, auch wenn du später dein Konto löschst (Platz, Event, Datum, Name, Land, Wertungsklasse, Wert). Events, die nur pumpfoil.org veranstaltet, bleiben auf pumpfoil.org.",
+        "imp.fed7": "Nur mit Einwilligung kannst du Sessions von Fahrern anderer Server liken, kommentieren und bewerten, ihnen schreiben und dich mit ihnen befreunden. Was du dabei schreibst, liegt auch auf deren Server und wird dort moderiert. Freunde auf anderen Servern sehen deine Profilseite wie Freunde hier (siehe „Deine Freunde“). Ohne Einwilligung geht das nicht, und deine Kommentare gehen nicht an andere Server (nur ihre Anzahl).",
+        "imp.fed8": "Bist du unter 16, verlässt nichts von dir pumpfoil.org — auch nicht mit Einwilligung.",
+        "imp.fed9": "<b>Widerruf</b> jederzeit unter Einstellungen › Federation: pumpfoil.org schickt signierte Löschmarken, und alle Server löschen ihre Kopien, meist innerhalb von Minuten. Von laufenden federationsweiten Events wirst du abgemeldet, aus Teams anderer Server trittst du aus, Freundschaften mit Fahrern anderer Server enden. Zurück von Stufe 2 auf Stufe 1 löscht nur Spur und Details. Löschst du eine Session oder dein Konto, geht ebenfalls eine Löschmarke an alle Server. Wieder zustimmen geht frühestens eine Stunde nach einem Widerruf.",
+        "imp.fedIntro": "pumpfoil.org ist Teil eines Netzes unabhängiger Pumpfoil-Server. Jeder Server wird von seinem eigenen Betreiber verantwortet. Ob etwas von dir an andere Server geht, entscheidest du selbst — Vorgabe ist: nichts.",
+        "imp.fedMeldung": "<b>„Sieht nicht nach Pumpfoil aus“:</b> Meldest du so eine Session eines Fahrers eines anderen Servers, geht die Meldung an dessen Server — ohne deinen Namen, nur mit einem Pseudonym, das allein pumpfoil.org dir zuordnen kann; das geht auch ohne Einwilligung. Meldet umgekehrt jemand eine deiner Sessions, die im Netz steht, ist sie überall ausgeblendet, bis du sie hier einer Sportart zuordnest.",
+        "imp.fedNote": "Grundlage ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, für den Puls Art. 9 Abs. 2 lit. a DSGVO). Für die Daten, die ein anderer Server von dir erhalten hat, ist dessen Betreiber verantwortlich; welche Server das gerade sind, steht unter Einstellungen › Federation › Netz. Verschlüsselte Sicherungen oder Spiegel bei Servern anderer Betreiber wählst du nicht selbst: das wäre Auftragsverarbeitung zwischen den Betreibern und gibt es für pumpfoil.org derzeit nicht.",
+        "imp.fedRuht": "<b>Das Netz ist derzeit abgeschaltet.</b> Es ist kein Server eines anderen Betreibers verbunden, und von dir geht nichts an andere Betreiber. Im Folgenden steht, wie es mit deiner Zustimmung funktionieren würde.",
+        "imp.fedTitle": "Pumpfoil-Netz (Federation) — nur mit deiner Einwilligung",
+        "imp.friends1": "Freunde sehen deine ganze Profilseite, auch Abschnitte, die du im Profil ausgeblendet hast, und dein Gewicht. Das gilt auch für Freunde auf anderen Servern des Pumpfoil-Netzes, wenn ihr beide dem Netz zugestimmt habt.",
+        "imp.friends2": "Wenn du gerade pumpst, sehen sie, an welchem Spot, und bekommen eine Nachricht, auch wenn du dich auf der Spot-Karte ausgeblendet hast. In Session-Liste und Bestenlisten gibt es eine Ansicht nur mit Freunden. Freunden auf anderen Servern zeigst du das nur mit Stufe 2 und wenn du es für den jeweiligen Freund eigens einschaltest.",
         "imp.friends3": "Verborgene Orte bleiben verborgen, deine Rohdaten bleiben privat. Du siehst dasselbe von ihnen. Beendet einer von euch die Freundschaft, sieht ab sofort keiner mehr die Freundes-Angaben des anderen.",
         "imp.friendsTitle": "🤝 Deine Freunde (erst wenn beide zugestimmt haben)",
         "imp.garmin1": "<b>Welche Daten:</b> nur Aktivitäten, die du nach dem Verknüpfen aufzeichnest – Strecke, Zeit, Geschwindigkeit, Herzfrequenz und, falls die Uhr sie aufgezeichnet hat, die Beschleunigung. Aktivitäten ohne GPS verwerfen wir, außer sie gehören zu einer Aufnahme unserer eigenen Uhr-App. Welche Profile ankommen, wählst du unter „Uhr & Konten“. Ältere Aktivitäten und Gesundheitsdaten (Schlaf, Stress, Schritte …) rufen wir nicht ab.",
-        "imp.garmin2": "<b>Wozu:</b> um deine Fahrten zu erkennen und dir anzuzeigen, mit persönlichen Rekorden, Spots und den Bestenlisten der Community. Dort sind sie wie deine übrigen Sessions für angemeldete Nutzer sichtbar.",
+        "imp.garmin2": "<b>Wozu:</b> um deine Fahrten zu erkennen und dir anzuzeigen, mit persönlichen Rekorden, Spots und den Bestenlisten der Community. Dort sind sie wie deine übrigen Sessions für angemeldete Nutzer sichtbar. Stimmst du selbst dem Pumpfoil-Netz zu, gehen sie wie deine übrigen Sessions auch an dessen Server (siehe „Pumpfoil-Netz“).",
         "imp.garmin2b": "In öffentlichen Team-Bestenlisten und globalen Events erscheinen Platz, Anzeigename und Wert auch ohne Anmeldung (siehe „Öffentlich“ oben).",
-        "imp.garmin3": "<b>Wer sie bekommt:</b> niemand außer uns. Gespeichert wird auf unserem Server bei der Hetzner Online GmbH (Auftragsverarbeitung, siehe oben). Wir verkaufen Garmin-Daten nicht und geben sie nicht an Dritte weiter.",
+        "imp.garmin3": "<b>Wer sie bekommt:</b> niemand außer uns. Garmin-Daten gehen nicht an andere Betreiber, auch nicht, wenn du dem Pumpfoil-Netz zugestimmt hast. Gespeichert wird auf unserem Server bei der Hetzner Online GmbH (Auftragsverarbeitung, siehe oben). Wir verkaufen Garmin-Daten nicht und geben sie sonst nicht an Dritte weiter.",
         "imp.garmin4": "<b>Keine KI:</b> Garmin-Daten werden nicht automatisch an KI-Dienste übertragen und nicht zum Trainieren oder Bewerten von KI-Modellen genutzt. Die Auswertung läuft auf unserem Server mit eigenem Code. Nur wenn du uns ausdrücklich um Hilfe zu einer bestimmten Session bittest, kann diese eine Session im Rahmen der KI-Unterstützung (siehe unten) angesehen werden.",
         "imp.garmin5": "<b>Deine Rechte:</b> Du kannst deine Sessions jederzeit ansehen, als Datei herunterladen, einzeln löschen oder mit „Konto löschn“ alles entfernen. Die Verknüpfung trennst du unter „Uhr & Konten“ oder in Garmin Connect; dabei löschen wir das gespeicherte Zugriffs-Token.",
         "imp.garminIntro": "Wenn du dein Garmin-Connect-Konto verknüpfst (freiwillig, unter „Uhr & Konten“), gilt zusätzlich:",
         "imp.garminTitle": "Garmin Connect",
         "imp.gh1": "Im Repository liegen auch Screenshots der Apps. Sie können zeigen, was eingeloggte Mitglieder in der App sehen, zum Beispiel Anzeigenamen von Fahrern in Rekorden oder als Autoren von Uhr-Layouts sowie Spot-Namen.",
+    ]
+
+    private static let _de_AT2: [String: String] = [
         "imp.gh2": "Wenn du deinen Namen dort nicht sehen willst, schreib uns, dann machen wir ihn in den aktuellen Dateien unkenntlich. Ältere Fassungen bleiben in der Versionsgeschichte des Repositorys erhalten, solange diese nicht umgeschrieben wird.",
         "imp.gh3": "pumpfoil.org verlinkt GitHub nur und lädt nichts von dort. Wenn du github.com öffnest, gilt die Datenschutzerklärung von GitHub.",
         "imp.gh4": "Pumpfoil wird mit Hilfe des KI-Assistenten Claude entwickelt, der Änderungen am Quelltext selbstständig auf GitHub veröffentlicht. Nutzerdaten gehören dort nicht hin und werden nie absichtlich hochgeladen; jede Veröffentlichung wird automatisch darauf geprüft. Trotzdem lässt sich nicht ausschließen, dass versehentlich Ausschnitte öffentlich werden, zum Beispiel Anzeigenamen, Orte und Zeiten von Sessions oder Sensordaten (GPS-Strecken, Bewegungsdaten, Puls). Was einmal auf GitHub stand, kann von anderen kopiert worden sein und lässt sich dann nicht mehr vollständig zurückholen. <b>Wer dieses Risiko nicht eingehen möchte, sollte mit Pumpfoil keine Sessions aufzeichnen oder hochladen.</b>",
@@ -1406,14 +1461,12 @@ enum LocTeam {
         "imp.hostTitle": "Server und Hosting",
         "imp.huawei1": "<b>Übertragung:</b> Die Uhren-App schickt deine Aufnahme (GPS-Strecke, Zeit, Bewegungsdaten, Herzfrequenz) über HUAWEI Health an die Pumpfoil-App auf deinem Android-Handy (HUAWEI Wear Engine), die sie zu pumpfoil.org hochlädt. HUAWEI WATCH 3, 4 und 5 können stattdessen direkt hochladen, nachdem du sie per Code verknüpft hast.",
         "imp.huawei2": "<b>Zugriff auf dem Handy:</b> nur Grunddaten deiner gekoppelten HUAWEI-Uhren (Name, Verbindungsstatus, ob die Pumpfoil-Uhren-App installiert ist). Wir lesen keine Daten aus deiner HUAWEI ID, aus HUAWEI Health oder aus anderen Apps.",
-        "imp.huawei3": "Die Aufnahmen werden ausschließlich als deine eigenen Sessions gespeichert und wie deine übrigen Sessions behandelt. Keine Weitergabe an Dritte, keine Werbung.",
-    ]
-
-    private static let _de_AT2: [String: String] = [
+        "imp.huawei3": "Die Aufnahmen werden ausschließlich als deine eigenen Sessions gespeichert und wie deine übrigen Sessions behandelt. Keine Weitergabe an Dritte außer an Server des Pumpfoil-Netzes, wenn du dem selbst zustimmst; keine Werbung.",
         "imp.huawei4": "Du kannst den Zugriff jederzeit widerrufen: in der Pumpfoil-App auf der Karte „HUAWEI-Uhr“ („Trennen“) oder in HUAWEI Health. Für die Verarbeitung auf Huawei-Seite ist Huawei nach seiner eigenen Datenschutzrichtlinie verantwortlich.",
+        "imp.huawei5": "<b>Fehlerprotokoll:</b> Wenn du eine HUAWEI-Uhr verbindest oder es versuchst, schickt die Android-App ein technisches Protokoll dieser Verbindung an pumpfoil.org: Uhr- und Handymodell, App- und Systemversionen, Zeitpunkte und Ergebnis von Berechtigung, Verbindung, Übertragung und Anmeldung. Es enthält keine Orte, keine Messwerte und keine Passwörter, dient nur der Fehlersuche und wird nach 90 Tagen oder mit deinem Konto gelöscht.",
         "imp.huaweiIntro": "Wenn du mit der Pumpfoil-App auf einer HUAWEI-Uhr aufnimmst, kommt die Aufnahme über dein Handy zu uns:",
         "imp.huaweiTitle": "HUAWEI-Uhren (HUAWEI Health / Wear Engine)",
-        "imp.intro": "Diese App ist eine Community: Foil-Sessions werden mit anderen geteilt. Hier steht genau, welche Daten für wen sichtbar sind.",
+        "imp.intro": "Diese App ist eine Community: Foil-Sessions werden mit anderen geteilt. Hier steht genau, welche Daten für wen sichtbar sind — auf pumpfoil.org und, wenn du einwilligst, im Pumpfoil-Netz (siehe dort).",
         "imp.map1": "Die <b>Straßenkarte</b> stammt von <b>OpenStreetMap</b>. Beim Anzeigen einer Karte lädt dein Browser die Kartenausschnitte direkt von deren Servern; dabei werden deine IP-Adresse und der angezeigte Ausschnitt übertragen. Anbieter: OpenStreetMap Foundation, Vereinigtes Königreich.",
         "imp.map2": "Schaltest du oben rechts auf <b>Satellit</b>, kommen die Luftbilder von <b>Esri</b> (Esri, Maxar, Earthstar Geographics) — ebenfalls direkt von deren Servern und ebenfalls mit deiner IP-Adresse. Das passiert <b>nur</b>, wenn du umschaltest; deine Wahl wird lokal in deinem Browser gemerkt.",
         "imp.mapApple": "In der <b>iPhone- und Apple-Watch-App</b> kommen Karte UND Luftbild von <b>Apple Maps</b>, nicht von OpenStreetMap oder Esri. Beim Anzeigen einer Karte überträgt dein Gerät den angezeigten Ausschnitt an Apple; verantwortlich dafür ist Apple nach deren Datenschutzrichtlinie. In der <b>Android-App</b> gilt dasselbe wie im Browser: Straßenkarte von OpenStreetMap, Luftbild von Esri.",
@@ -1430,22 +1483,25 @@ enum LocTeam {
         "imp.owner1": "<b>Rohdaten</b> deiner Sessions (einzelne GPS-Punkte, 25-Hz-Beschleunigung) — z. B. fürs Labeln.",
         "imp.owner2": "Labels, Trimmen, Neu-Analysieren, Fotos hochladen/löschen.",
         "imp.owner3": "Deine <b>E-Mail-Adresse</b> und Konto-Einstellungen — nie für andere Nutzer sichtbar.",
-        "imp.owner4": "Wer deine Session geliked hat, siehst nur du; andere sehen nur die Anzahl. Wer „wirkt unecht“ oder „unangemessen“ gemeldet hat, wird niemandem angezeigt.",
+        "imp.owner4": "Wer deine Session geliked hat, siehst nur du; andere sehen nur die Anzahl. Wer „Schaut nicht nach Pumpfoil aus“ gemeldet hat, wird niemandem angezeigt.",
         "imp.owner5": "<b>Laufende Aufnahmen</b>: Lädt dein Handy-Recorder live hoch (Schalter „Live hochladen“ im Profil, abschaltbar), gehen GPS- und Bewegungsdaten schon während der Aufnahme an unseren Server. Dass und seit wann aufgenommen wird, siehst du auf deinen anderen Geräten und deinen Uhren. Mit Namen sehen das außer dir nur deine bestätigten Freunde, samt Spot (siehe „Deine Freunde“); ohne Namen kann dein Spot auf der Spot-Karte grün werden (nächster Punkt). Bei Uhren leiten wir „nimmt vermutlich auf“ allein aus dem Zeitpunkt ab, zu dem sich die Uhr-App zuletzt gemeldet hat. Die Session selbst erscheint anderen erst, wenn sie abgeschlossen ist.",
-        "imp.owner6": "<b>Aktive Spots</b>: Die Spot-Karte färbt Spots grün, an denen vermutlich gerade jemand pumpt. Wir nehmen dafür den Spot im Umkreis von 1 km um deine laufende Handy-Aufnahme oder um die Position, die deine Uhr beim Start einmal meldet (gespeichert wird nur der Spot, nicht die Position), nach dem Hochladen den Spot deiner Session. Ist kein Spot in der Nähe, hat die Session keine erkannten Läufe oder löschst du sie, zählst du nicht als aktiv. Ein einzelner Spot wird nur grün, wenn dort in den letzten 180 Tagen mindestens 4 Fahrer waren; kleinere Spots färben nur ein Bündel, und nur, wenn die Spots dieser Gegend in den letzten 90 Tagen mehr als 5 Fahrer hatten. Namen werden nicht gezeigt. Abschalten kannst du das im Profil („Auf der Spot-Karte zeigen“).",
+        "imp.owner6": "<b>Aktive Spots</b>: Die Spot-Karte färbt Spots grün, an denen vermutlich gerade jemand pumpt. Wir nehmen dafür den Spot im Umkreis von 1 km um deine laufende Handy-Aufnahme oder um die Position, die deine Uhr beim Start einmal meldet (gespeichert wird nur der Spot, nicht die Position), nach dem Hochladen den Spot deiner Session. Ist kein Spot in der Nähe, hat die Session keine erkannten Läufe oder löschst du sie, zählst du nicht als aktiv. Ein einzelner Spot wird nur grün, wenn dort in den letzten 180 Tagen mindestens 4 Fahrer waren; kleinere Spots färben nur ein Bündel, und nur, wenn die Spots dieser Gegend in den letzten 90 Tagen mehr als 5 Fahrer hatten. Namen werden nicht gezeigt. Abschalten kannst du das im Profil („Auf der Spot-Karte zeigen“). Hast du dem Pumpfoil-Netz zugestimmt und Ort und Startzeit nicht eingeschränkt, zählst du auch für die grünen Spots auf den Karten anderer Server (ebenfalls ohne Namen; der Schalter im Profil gilt auch dafür).",
         "imp.ownerTitle": "🔒 Nur du selbst (Besitzer der Session)",
-        "imp.privacyText": "Alle hochgeladenen Daten werden dauerhaft gespeichert. Zum Löschen nutze bitte den Button „Konto löschen“ in deinem Profil (Web-App oder iOS-/Android-App) — er entfernt dein Konto mit allen Sessions, Rohdaten und Fotos endgültig. Die Übertragung läuft verschlüsselt (HTTPS).",
+        "imp.privacyText": "Alle hochgeladenen Daten werden dauerhaft gespeichert. Zum Löschen nutze bitte den Button „Konto löschen“ in deinem Profil (Web-App oder iOS-/Android-App) — er entfernt dein Konto mit allen Sessions, Rohdaten und Fotos endgültig. Was davon im Pumpfoil-Netz stand, löschen die anderen Server nach einer Löschmarke von pumpfoil.org, meist innerhalb von Minuten; endgültige Ergebnisse federationsweiter Events bleiben stehen (siehe „Pumpfoil-Netz“). Die Übertragung läuft verschlüsselt (HTTPS).",
         "imp.privacyTitle": "Datenlöschung",
+    ]
+
+    private static let _de_AT3: [String: String] = [
         "imp.public1": "<b>Hochgeladene Fotos</b> und <b>Profilbilder</b>: Die Bilddateien liegen unter einem zufälligen, nicht erratbaren Link. Wer diesen Link kennt (z. B. weitergeleitet), kann das Bild auch ohne Konto öffnen. EXIF-/GPS-Daten in Fotos werden beim Upload entfernt.",
         "imp.public2": "Die Web-App selbst und der Download der Uhr-App.",
         "imp.public3": "<b>Öffentliche Team-Bestenlisten</b>: Schaltet die Leitung eines Teams dessen Bestenlisten öffentlich, sieht sie jeder ohne Anmeldung, auch über geteilte Event-Links: Platz, Anzeigename, Initialen und Wert. Sessions, Spots und Profilbilder sehen nur Angemeldete. Suchmaschinen nehmen Teamseiten nicht auf.",
-        "imp.public4": "<b>Globale Events</b> von pumpfoil.org: Daran nimmt automatisch teil, wer passende Sessions hat, ohne sich anzumelden. Ihre Bestenlisten sind über den Event-Link auch ohne Login sichtbar (Platz, Anzeigename, Initialen, Wert), und deine Werte zählen für die Team-Wertung deiner Teams. Abschalten kannst du das im Profil unter „Privatsphäre“ mit „Nicht an globalen Events teilnehmen“; dann fehlst du auch in schon beendeten Events.",
+        "imp.public4": "<b>Globale Events</b> von pumpfoil.org: Daran nimmt automatisch teil, wer passende Sessions hat, ohne sich anzumelden. Ihre Bestenlisten sind über den Event-Link auch ohne Login sichtbar (Platz, Anzeigename, Initialen, Wert), und deine Werte zählen für die Team-Wertung deiner Teams. Abschalten kannst du das im Profil unter „Privatsphäre“ mit „Nicht an globalen Events teilnehmen“; dann fehlst du auch in schon beendeten Events. Das gilt nur für Events, die pumpfoil.org allein veranstaltet. Bei federationsweiten Events machst du nur mit Einwilligung mit, und ein endgültiges Ergebnis bleibt stehen (siehe „Pumpfoil-Netz“).",
         "imp.publicTitle": "🌍 Öffentlich (jeder im Internet, ohne Login)",
         "imp.teams1": "<b>Du entscheidest</b>, ob du einem Team beitrittst; der Beitritts-Dialog sagt dir vorher, ob seine Bestenlisten gerade öffentlich sind. Austreten kannst du jederzeit, dann verschwindest du sofort aus den Bestenlisten des Teams. Nur in schon beendeten Events bleibst du im eingefrorenen Ergebnis.",
-        "imp.teams2": "<b>Die Teamleitung entscheidet</b>, ob die Bestenlisten öffentlich sind, wer die Mitgliederliste sieht (nur Mitglieder oder alle Angemeldeten) und welche Bestenlisten und Events es gibt. Mit dem Beitritt stimmst du zu, dass die Bestenlisten öffentlich sein können, auch wenn sie es gerade nicht sind; dann sind dein Anzeigename und dein Platz ohne Anmeldung sichtbar. Einzelne Mitglieder lassen sich nicht ausblenden.",
+        "imp.teams2": "<b>Die Teamleitung entscheidet</b>, ob die Bestenlisten öffentlich sind, wer die Mitgliederliste sieht (nur Mitglieder oder alle Angemeldeten) und welche Bestenlisten und Events es gibt. Mit dem Beitritt stimmst du zu, dass die Bestenlisten öffentlich sein können, auch wenn sie es gerade nicht sind; dann sind dein Anzeigename und dein Platz ohne Anmeldung sichtbar. Einzelne Mitglieder lassen sich nicht ausblenden. Sie entscheidet auch, ob das Team im Pumpfoil-Netz gezeigt wird; dort erscheinst du nur mit deiner Zustimmung (beim Beitritt oder über deine Zustimmung zum Pumpfoil-Netz).",
         "imp.teams3": "Es zählen alle deine Sessions, auch die von vor dem Beitritt, bei Events nur die im Zeitfenster. Platz 1 bis 3 eines Events bekommen ein Abzeichen auf ihrer Profilseite.",
         "imp.teams4": "Bei einer Beitrittsanfrage sehen Leitung und Moderatoren, an welchen Spots und in welchen Sportarten du bisher unterwegs warst (nur die Zahl der Sessions).",
-        "imp.teams5": "Nach außen erscheint ein Team mit Name, Beschreibung, Wappen und Bild erst nach unserer Freigabe. Wird dein Konto gelöscht, verschwindest du aus allen Teams und Bestenlisten, auch aus eingefrorenen Event-Ergebnissen.",
+        "imp.teams5": "Nach außen erscheint ein Team mit Name, Beschreibung, Wappen und Bild erst nach unserer Freigabe. Wird dein Konto gelöscht, verschwindest du aus allen Teams und Bestenlisten, auch aus eingefrorenen Event-Ergebnissen. Ausgenommen sind endgültige Ergebnisse federationsweiter Events, bei denen du mitgemacht hast: Sie bleiben stehen (siehe „Pumpfoil-Netz“).",
         "imp.teamsTitle": "🏁 Teams: was du entscheidest und was die Teamleitung festlegt",
         "imp.title": "Impressum",
         "imp.werteText": "Wir sagen genau eines zu: Auf dem Server läuft der öffentliche Quellcode von GitHub. Angezeigt wird, was er aus den hochgeladenen Daten berechnet, auch wenn das falsche oder unerwartete Zahlen sind. Dass Messwerte, Sessions, Rekorde, Bestenlisten und Events korrekt sind oder ned manipuliert wurden, sagen wir ned zu.",
@@ -1455,9 +1511,6 @@ enum LocTeam {
         "imp.yt2": "Erst wenn du ein Video <b>anklickst</b>, wird der YouTube-Player im Modus „erweiterter Datenschutz“ (youtube-nocookie.com) geladen — das gilt für die Startseite und für den Community-Feed. Dann erhält Google/YouTube deine IP-Adresse und kann Cookies setzen. Mit dem Klick willigst du darin ein.",
         "imp.ytNote": "Anbieter: Google Ireland Ltd. Näheres in der <a href=\"https://policies.google.com/privacy\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-400 hover:underline\">Datenschutzerklärung von Google</a>.",
         "imp.ytTitle": "Eingebettete YouTube-Videos",
-    ]
-
-    private static let _de_AT3: [String: String] = [
         "leader.totalDistance": "On-Foil-Strecke gesamt",
         "leader.totalTime": "On-Foil-Zeit gesamt",
         "ref.ablehnen": "Ablehnen",
@@ -1484,6 +1537,9 @@ enum LocTeam {
         "ref.fehler.schon_gemeldet": "Dieser Lauf wurde schon gemeldet.",
         "ref.fehler.schon_vorhanden": "Für diesen Lauf gibt es schon eine Korrektur.",
         "ref.fehler.uebergang": "Dieser Schritt ist aus dem aktuellen Status nicht möglich.",
+    ]
+
+    private static let _de_AT4: [String: String] = [
         "ref.fehler.zu_viele": "Zu viele Meldungen für dieses Event.",
         "ref.feldGrund": "Grund",
         "ref.feldIntern": "Interne Notiz (nur Referees)",
@@ -1503,9 +1559,6 @@ enum LocTeam {
         "ref.hinweis.gemeldet": "Gemeldet",
         "ref.hinweis.kurz_vor_schluss": "Kurz vor Schluss begonnen",
         "ref.kandidaten": "Spitze je Kategorie",
-    ]
-
-    private static let _de_AT4: [String: String] = [
         "ref.kandidatenHinweis": "Die besten Plätze jeder Bestenliste mit dem Lauf, der zählt. Hinweise zeigen, wo sich ein Blick lohnen kann.",
         "ref.kommentarPlatzhalter": "Kommentar für die anderen Referees…",
         "ref.korrekturen": "Korrekturen",
@@ -1532,6 +1585,9 @@ enum LocTeam {
         "ref.titel": "Referee Board",
         "ref.veroeffentlichen": "Veröffentlichen",
         "ref.verwerfen": "Verwerfen",
+    ]
+
+    private static let _de_AT5: [String: String] = [
         "ref.vonTeilnehmer": "Gemeldet von {von}",
         "ref.vorschau": "Wird öffentlich angezeigt",
         "ref.wirdGeprueft": "wird geprüft",
@@ -1551,9 +1607,6 @@ enum LocTeam {
         "team.adresseTeilen.oeffentlich": "Die Adresse kannst überall teilen und veröffentlichen, a mit Leut ohne Konto bei pumpfoil.org: Die sehn dort die Bestenlisten (Platz, Nam, Wert).",
         "team.adresseTeilen.titel": "Teamadresse zum Teilen",
         "team.adresseTeilen.wartet": "Die Bestenlisten san auf öffentlich g'stellt, aber der Auftritt is no ned freigeben. Bis dahin sehn Leut ohne Konto unter der Adresse nix.",
-    ]
-
-    private static let _de_AT5: [String: String] = [
         "team.aktivste": "Aktivste Teams",
         "team.alle": "Alle Teams",
         "team.alleEvents": "Alle Events",
@@ -1580,6 +1633,9 @@ enum LocTeam {
         "team.banner.handy": "Handy",
         "team.banner.hinweis": "Breites Bild über dem Teamkopf, am besten 1600 × 500 px (mindestens 800 px breit, deutlich breiter als hoch).",
         "team.banner.hochladen": "Teambild hochladen",
+    ]
+
+    private static let _de_AT6: [String: String] = [
         "team.banner.rechner": "Computer",
         "team.banner.titel": "Teambild",
         "team.beitritt": "Beitreten",
@@ -1599,9 +1655,6 @@ enum LocTeam {
         "team.err.bild_zu_hoch": "Das Bild ist zu hoch: es muss mindestens eineinhalbmal so breit wie hoch sein.",
         "team.err.bild_zu_klein": "Das Bild ist zu klein: mindestens 800 px breit.",
         "team.err.event_eingefroren": "Des Ergebnis steht schon fest, des Event lasst si nimma ändern.",
-    ]
-
-    private static let _de_AT6: [String: String] = [
         "team.err.event_leer": "Wähl mindestens eine Bestenliste oder eine Gesamtsumme.",
         "team.err.event_vorbei": "Das Event ist schon vorbei.",
         "team.err.event_zeitraum": "Des Ende muss nachm Anfang sein, höchstens 62 Tag später.",
@@ -1628,6 +1681,9 @@ enum LocTeam {
         "team.err.vorschlag_vorlauf": "Vorschlagen geht nur bis 3 Tage vor dem Start.",
         "team.err.zu_viele_events": "Höchstens 20 laufende oder kommende Events.",
         "team.err.zu_viele_tafeln": "Höchstens 20 Bestenlisten.",
+    ]
+
+    private static let _de_AT7: [String: String] = [
         "team.err.zu_viele_teams": "Du leitest schon die Höchstzahl an Teams.",
         "team.err.zu_viele_wartend": "Es warten schon drei von deine Teams auf die Freigabe.",
         "team.event.alleSpots": "Alle Spots",
@@ -1647,9 +1703,6 @@ enum LocTeam {
         "team.event.endetIn": "Endet in",
         "team.event.endstand": "Endstand",
         "team.event.ergebnis": "Ergebnis",
-    ]
-
-    private static let _de_AT7: [String: String] = [
         "team.event.gemessen": "Gemessen",
         "team.event.global": "Global",
         "team.event.globalHaken": "Globales Event – alle nehmen automatisch teil, ohne Beitritt",
@@ -1657,7 +1710,6 @@ enum LocTeam {
         "team.event.globalHinweisAus": "Du hast dich von globalen Events abgemeldet.",
         "team.event.globalOptIn": "Ändern unter Einstellungen › Privatsphäre.",
         "team.event.globalOptOut": "Du kannst dich unter Einstellungen › Privatsphäre abmelden.",
-        "team.event.keineAktuellen": "Gerade läuft kein Event, und in den nächsten drei Tagen beginnt auch keins.",
         "team.event.keineGlobalen": "Grad läuft ka globales Event, und in den nächsten drei Tagen fangt a kans an.",
         "team.event.keineTeams": "Noch ka Mitglied von an Team in dem Event.",
         "team.event.loeschenFrage": "Event „{titel}“ löschen?",
@@ -1672,10 +1724,14 @@ enum LocTeam {
         "team.event.mitTeams": "Mit:",
         "team.event.neu": "Event anlegen",
         "team.event.neuLaden": "Aktualisieren",
+        "team.event.nochKeine": "Dieses Team hat noch keine Events.",
         "team.event.nochNichts": "Die Bestenlisten tauchen auf, sobald das Event läuft.",
         "team.event.ohneDateien": "Nur Aufnahmen von Uhr, App oder Kontoverknüpfung werten (keine von Hand hochgeladenen FIT-, GPX- oder TCX-Dateien)",
         "team.event.ohneDateienKurz": "Es zählen nur Aufnahmen von Uhr, App oder Kontoverknüpfung, keine hochgeladenen Dateien.",
         "team.event.ohneVorlage": "Ohne Vorlage",
+    ]
+
+    private static let _de_AT8: [String: String] = [
         "team.event.promotedBy": "promoted by {team}",
         "team.event.regelnTitel": "Event-Regeln",
         "team.event.sekunden": "Sek.",
@@ -1695,9 +1751,6 @@ enum LocTeam {
         "team.event.stand.titelVorschau": "Wird ausgewertet mit",
         "team.event.stand.vorschau": "Wird beim Festschreiben gespeichert.",
         "team.event.standUm": "Stand {zeit}",
-    ]
-
-    private static let _de_AT8: [String: String] = [
         "team.event.start": "Anfang",
         "team.event.startIn": "Startet in",
         "team.event.status.auswertung": "Auswertung",
@@ -1724,6 +1777,9 @@ enum LocTeam {
         "team.event.vorlage": "Vorlage",
         "team.event.vorschlag.abgelehnt": "Abgelehnt.",
         "team.event.vorschlag.angenommen": "Dieses Event ist jetzt global und zeigt „promoted by“ mit eurem Team.",
+    ]
+
+    private static let _de_AT9: [String: String] = [
         "team.event.vorschlag.gesperrt": "Titel, Zeitraum und Wertung ändert nur noch pumpfoil.org; Beschreibung und Bild pflegt ihr weiter.",
         "team.event.vorschlag.hinweis": "pumpfoil.org prüft den Vorschlag. Wird er angenommen, zählt jeder mit passenden Sessions, und das Event zeigt „promoted by“ mit eurem Team. Titel, Zeitraum und Wertung ändert danach nur noch pumpfoil.org. Möglich bis 3 Tage vor dem Start.",
         "team.event.vorschlag.knopf": "Vorschlagen",
@@ -1743,9 +1799,6 @@ enum LocTeam {
         "team.events": "Events",
         "team.eventsGlobal": "Globale Events",
         "team.eventsMeineTeams": "Events deiner Teams",
-    ]
-
-    private static let _de_AT9: [String: String] = [
         "team.farbe": "Teamfarb",
         "team.finden": "Team finden",
         "team.findenPlatzhalter": "Teamname suchen …",
@@ -1772,6 +1825,9 @@ enum LocTeam {
         "team.ics.titel": "Alle globalen Events im Kalender abonnieren – neue und geänderte Events erscheinen von selbst",
         "team.join.anfrage": "Deine Anfrage geht an die Teamleitung, die entscheidet.",
         "team.join.anfrageProfil": "Zum Prüfen sieht sie, an welchen Spots und in welchen Sportarten du bisher unterwegs warst (nur die Zahl der Sessions).",
+    ]
+
+    private static let _de_AT10: [String: String] = [
         "team.join.anfragen": "Anfrage schicken",
         "team.join.angefragt": "Anfrage g'schickt.",
         "team.join.beitreten": "Beitreten",
@@ -1791,9 +1847,6 @@ enum LocTeam {
         "team.k.sprint_60s": "Schnellste fliegende Minut'n",
         "team.k.sum_distance": "On-Foil-Strecke insgesamt",
         "team.k.sum_pumps": "Pumps insgesamt",
-    ]
-
-    private static let _de_AT10: [String: String] = [
         "team.k.sum_runs": "Läufe insgesamt",
         "team.k.sum_sessions": "Sessions",
         "team.k.sum_spots": "Spots",
@@ -1820,6 +1873,9 @@ enum LocTeam {
         "team.logbuchHinweis": "Wer wann welchen Teamrekord brochen hat. Wird jede Nacht nachtragen.",
         "team.logbuchLeer": "No ka Einträge. Der erste Stand kommt in der Nacht nachm Anlegen der Bestenlisten.",
         "team.logoHochladen": "Wappen raufladen",
+    ]
+
+    private static let _de_AT11: [String: String] = [
         "team.meine": "Meine Teams",
         "team.mitglieder": "Mitglieder",
         "team.mitgliederAnzahl": "{n} Mitglieder",
@@ -1839,9 +1895,6 @@ enum LocTeam {
         "team.podest.stumm": "Stumm",
         "team.podest.ton": "Siegerton abspielen",
         "team.primaer": "Primäres Team",
-    ]
-
-    private static let _de_AT11: [String: String] = [
         "team.primaerHinweis": "In globalen Events zählst du nur für ein Team: dein primäres, außer du wählst auf der Eventseite ein anderes.",
         "team.primaerSetzen": "Als primäres Team festlegen",
         "team.profilHinweis": "Teams gründen, beitreten und eigene Bestenlisten führen.",
@@ -1868,6 +1921,9 @@ enum LocTeam {
         "team.regeln.loeschen.titel": "Team löschen",
         "team.regeln.logbuch.text": "Des Logbuch hält fest, wer wann welchen Teamrekord brochen hat. Es wird jede Nacht nachtragen.\nDer erste Eintrag von aner Bestenliste is der Stand in der ersten Nacht nachm Anlegen.\nBei Bestwerten zählt jede Steigerung, a die eigene. Bei Summen zählt's nur, wenn wer die Spitze übernimmt.\nSinkt a Rekord, weil a Session g'löscht worden oder wer ausgetreten is, wird des still nachzogen, ohne Eintrag.",
         "team.regeln.logbuch.titel": "Logbuch",
+    ]
+
+    private static let _de_AT12: [String: String] = [
         "team.regeln.oeffentlich.text": "Intern darf a Team alles. Nach außen taucht's erst auf, wenn ma Nam, Adresse, Beschreibung, Wappen und Farb amal ang'schaut und freigeben ham.\nDas Teambild geht durch dieselbe Freigabe wie das Wappen. Welchen Ausschnitt man sieht, sucht sich die Leitung ohne neue Freigabe aus; nimmt sie das Bild raus, ist es sofort auch nach außen weg.\nÄndert a freigebenes Team sein' Auftritt, gilt des im Team sofort, nach außen erst nach neuer Freigabe.\nFreigegebene Teams stehen auf der Seite „Alle Teams“. Ihre Events stehen auf der Teamseite; in der Community stehen nur die globalen Events von pumpfoil.org.\nSchaltet die Leitung die Bestenlisten öffentlich, sieht s' jeder, a ohne Anmeldung, aber nur Platz, Anzeigenam, Initialen und Wert. Sessions, Spots, Datum und Profilbilder sehn nur Ang'meldete.\nSuchmaschinen nehmen Teamseiten ned auf.\nWer die Mitgliederliste sieht, bestimmt die Leitung: nur Mitglieder oder alle Ang'meldeten.",
         "team.regeln.oeffentlich.titel": "Was öffentlich is",
         "team.regeln.referee.text": "Team-Leitung und Moderatoren sind die Referees, bei globalen Events pumpfoil.org und bei einem vorgeschlagenen Event auch das vorschlagende Team. Im Referee Board können sie einzelne Läufe aus der Wertung eines Events nehmen, z. B. bei anderer Sportart, Messfehler, doppelt aufgezeichneter Fahrt oder Fremdkraft.\nJede Korrektur läuft in kontrollierten Schritten: Entwurf, zur Prüfung, veröffentlicht. Nur veröffentlichte Korrekturen wirken. Sie stehen mit Grund und öffentlichem Kommentar auf der Eventseite, und der Fahrer wird benachrichtigt.\nBis zum Festschreiben (4 Stunden nach dem Ende) kann jeder Fahrer, der in der Wertung steht, einen Lauf eines anderen den Referees zur Prüfung melden. Jeder Lauf kann nur einmal gemeldet werden.\nReferees können Korrekturen bis 24 Stunden nach dem Festschreiben veröffentlichen oder aufheben; das Ergebnis wird dann neu berechnet. Danach steht es endgültig fest.\nNicht erkannte Läufe lassen sich im Referee Board nicht hinzufügen.",
@@ -1887,9 +1943,6 @@ enum LocTeam {
         "team.sichtbar.angemeldete": "Alle Ang'meldeten",
         "team.sichtbar.mitglieder": "Nur Mitglieder",
         "team.sichtbarkeit": "Sichtbarkeit",
-    ]
-
-    private static let _de_AT12: [String: String] = [
         "team.spotHinzu": "Dazugeben",
         "team.spotWaehlen": "Spot auswählen …",
         "team.spots": "Teamspots",
@@ -1900,8 +1953,6 @@ enum LocTeam {
         "team.stat.sessions": "Sessions",
         "team.stat.strecke": "On-Foil-Strecke",
         "team.stat.zeit": "On-Foil-Zeit",
-        "team.tab.grunddaten": "Grundeinstellungen",
-        "team.tab.verwalten": "Verwaltung",
         "team.tafel.alleFoils": "Alle Foils",
         "team.tafel.gpsAlle": "Die Bestenlisten zählen auch Läufe, die nur mit GPS aufgezeichnet wurden (ohne Bewegungsdaten).",
         "team.tafel.gpsEinige": "Einige Bestenlisten zählen auch Läufe, die nur mit GPS aufgezeichnet wurden (ohne Bewegungsdaten).",
@@ -1918,6 +1969,9 @@ enum LocTeam {
         "team.uebergebenFrage": "Die Leitung an {name} übergeben? Du wirst dann Moderator.",
         "team.vergleich.ausFahrern": "aus {n} Fahrern",
         "team.vergleich.ausFahrern1": "aus 1 Fahrer",
+    ]
+
+    private static let _de_AT13: [String: String] = [
         "team.vergleich.hinweis": "Je Team zählt die Summe seiner besten {n} Fahrer. {sport}, auch Läufe ohne Bewegungsdaten; nur Teams mit öffentlichen Bestenlisten.",
         "team.vergleich.leer": "In dem Zeitraum hat no ka Team a Session.",
         "team.vergleich.titel": "Team-Bestenlisten",
@@ -1935,9 +1989,6 @@ enum LocTeam {
         "wk.filter": "Wertung",
         "wk.hint": "Freiwillig und nur fürn Filter in de Event-Bestenlistn (z. B. Fraun-Wertung). Wer a Klass wählt, steht sichtbar in da gfiltertn Listn; mit „Ka Angab“ nur in da Gesamtwertung.",
         "wk.m": "Manna",
-    ]
-
-    private static let _de_AT13: [String: String] = [
         "wk.nb": "Nicht-binär / divers",
         "wk.none": "Ka Angab",
         "wk.title": "Wertungsklasse",
@@ -1968,6 +2019,7 @@ enum LocTeam {
         "fw.7": "km/h max",
         "fw.8": "bpm avg",
         "fw.9": "bpm max",
+        "garmin.limit": "We're growing so fast that Garmin can't keep up with its review. New links may not work for the moment. You can still join in with our watch app or a FIT file.",
         "imp.ai1": "Analysing individual sessions (troubleshooting, plausibility checks)",
         "imp.ai2": "Improving our detection models (pump and on-foil detection)",
         "imp.ai3": "Developing the app further",
@@ -1982,17 +2034,18 @@ enum LocTeam {
         "imp.appleTitle": "Apple sign-in (“Sign in with Apple”)",
         "imp.community1": "<b>Display name</b> and <b>profile picture</b> (if set; without a display name the session appears without a name).",
         "imp.community2": "<b>All sessions with detected foiling</b>: date/time, <b>spot</b> (water name from OpenStreetMap), the <b>map/GPS track</b> (i.e. <u>where</u> you foiled), number of runs, distance, speed, heart rate, pump/glide values and the uploaded <b>photos</b>.",
-        "imp.community3": "<b>Records &amp; leaderboards</b> (name, value, spot, number of sessions/runs/spots).",
-        "imp.community4": "<b>Likes</b> (count) and the <b>number</b> of “looks fake”/“inappropriate” votes.",
+        "imp.community3": "<b>Records &amp; leaderboards</b> (name, value, spot, number of sessions/runs/spots). Leaderboards and the feed also include riders from other servers who have consented to the Pumpfoil network.",
+        "imp.community4": "<b>Likes</b> (count).",
         "imp.community5": "<b>Online status</b>: a green dot on your profile picture while you have the app or the website open. Only the time of your last activity is stored (to the minute). You can turn it off in your profile.",
         "imp.community6": "<b>Comments</b> on sessions, with display name, profile picture and time. The owner of a session can switch comments off in their profile and delete other people's comments on their session; you can edit or delete your own comments for one hour. They are deleted completely together with your account.",
         "imp.community7": "<b>Teams</b>: your memberships and role (who sees the member list is set by the team's leaders), your ranks in team leaderboards and event badges on your profile page. Details under “Teams”.",
-        "imp.community8": "<b>Chats</b>: spot chats can be read by all logged-in users, with display name and profile picture. Team chats are read only by active members of the team, direct messages only by the two people involved. You can block anyone.",
-        "imp.communityIntro": "Anyone can create an account. Once logged in, you see from <b>all</b> users:",
-        "imp.communityNote": "Sessions are <b>not anonymous</b> — they are linked to the person via their display name. You can delete any session individually at any time; only sessions you <b>hide</b> don't appear in the community lists (GPS-only sessions are shown too).",
+        "imp.community8": "<b>Chats</b>: spot chats can be read by all logged-in users, with display name and profile picture. Team chats are read only by active members of the team, direct messages only by the two people involved. You can block anyone. If you write with riders on other servers, the direct messages are also stored on their server.",
+        "imp.community9": "<b>Performance board</b>: everyone with an account is in automatically. The season ranking shows all logged-in users the top 10 with display name, profile picture, country, points and days on the water, and shows you your own row and those of your friends. Only you see your individual daily places.",
     ]
 
     private static let _en1: [String: String] = [
+        "imp.communityIntro": "Anyone can create an account. Riders from other servers of the Pumpfoil network can sign in here with their account and see the same. Once logged in, you see from <b>all</b> users:",
+        "imp.communityNote": "Sessions are <b>not anonymous</b> — they are linked to the person via their display name. You can delete any session individually at any time; only sessions you <b>hide</b> don't appear in the community lists (GPS-only sessions are shown too).",
         "imp.communityTitle": "👥 Visible to every registered person (community)",
         "imp.conn1": "When linking, you are redirected to the respective provider and sign in there (OAuth). We receive an access token and the training/workout data you share (including GPS track, time, heart rate).",
         "imp.conn2": "This data is imported solely as your own sessions and treated like your other sessions.",
@@ -2007,19 +2060,38 @@ enum LocTeam {
         "imp.fbIntro": "If you sign in with your Facebook account, we process only the following data:",
         "imp.fbNote": "If you remove pumpfoil.org in your Facebook settings, we delete the link automatically; your Pumpfoil account stays. You can check the status of such a request at <a href=\"/datenloeschung\" class=\"text-brand-400 hover:underline\">Data deletion</a>, and you can delete your account entirely yourself at any time in your profile.",
         "imp.fbTitle": "Facebook sign-in (“Continue with Facebook”)",
-        "imp.friends1": "Friends see your whole profile page, including sections you have hidden in your profile, and your weight.",
-        "imp.friends2": "When you are pumping, they see at which spot and get a notification, even if you have hidden yourself on the spot map. Session list and leaderboards have a friends-only view.",
+        "imp.fed1": "You choose exactly one of three options: <b>don't take part</b> (default), <b>level 1</b> or <b>level 2</b> — under Settings › Federation or when joining a federation-wide event. You can change your choice there at any time.",
+        "imp.fed10": "Every consent and every withdrawal is stored with time and text version (without IP address) so that we can prove the consent. You see the history under Settings › Federation › History; it is deleted with your account. What of yours is currently on which server and when something last went there is shown under Settings › Federation › My data.",
+        "imp.fed11": "<b>Failover:</b> a backup server of the same operator may keep a running copy of all pumpfoil.org data (all accounts, regardless of the federation); it only uses it if pumpfoil.org fails. If your watch cannot reach pumpfoil.org, it uploads a recording there; it is only stored temporarily and deleted after delivery, after 30 days at the latest.",
+        "imp.fed2": "<b>Level 1 — leaderboards and performance board:</b> your display name, country, profile picture and supporter badge; per session date and start time, sport, equipment (foil, stabilizer, mast length, board), caption, whether the phone was on the board, the figures (runs, distance, time, top values, pumps, longest glide, sprints) and the number of likes and comments. This goes, signed, to all servers in the network, including ones that join later, for their leaderboards, records, feeds, spot maps and heatmaps; in daily placings you only count without your name as part of the field. You join federation-wide events one by one yourself. Never: track, individual runs, photos, heart rate, raw data, email.",
+        "imp.fed3": "<b>Level 2 — also track and details:</b> individual runs, track with speed and pump rate per point, detected pumps, sprint windows, device and duration, photos (downsized, without metadata) and video links — to all servers reachable over level-2 connections; servers that only exchange level 1 never get them. With level 2 you automatically take part in all federation-wide events from their start; leaving an event stays in force.",
+        "imp.fed4": "Under “Privacy across the network” you can <b>restrict</b> three things: <b>location and spot</b> (then no location, no spot, not on spot maps and heatmaps, the level-2 track is shifted far away), the <b>exact start time</b> (then only the full hour) and <b>heart rate</b>. When you consent, location and start time are preselected, heart rate is not. The settings apply to everything that goes into the network, including events.",
+        "imp.fed5": "Your <b>heart rate</b> is health data. It is not preselected and only goes out with the level-2 details if you tick “heart rate” explicitly (Art. 9(2)(a) GDPR), only while it is ticked, and never to event hosts.",
+        "imp.fed6": "<b>Federation-wide events:</b> if you take part, the host — and only the host — gets what the scoring needs: name, country, profile picture, class and, per session within the event period, figures, times, spot, foil, runs and map, following your restrictions and never with heart rate. The data travels encrypted; servers in between cannot read it. The event and its result are visible on all servers in the network. You can leave until the end of the event plus the grace period; after that the result stays public, even if you later delete your account (rank, event, date, name, country, class, value). Events run by pumpfoil.org alone stay on pumpfoil.org.",
+        "imp.fed7": "Only with consent can you like, comment on and rate sessions of riders on other servers, message them and become friends. What you write is also stored on their server and moderated there. Friends on other servers see your profile page like friends here (see “Your friends”). Without consent this is not possible, and your comments do not go to other servers (only their number).",
+        "imp.fed8": "If you are under 16, nothing of yours leaves pumpfoil.org — not even with consent.",
+        "imp.fed9": "<b>Withdraw</b> at any time under Settings › Federation: pumpfoil.org sends signed deletion markers and all servers delete their copies, usually within minutes. You leave running federation-wide events and teams on other servers, and friendships with riders on other servers end. Going back from level 2 to level 1 only deletes track and details. If you delete a session or your account, a deletion marker goes to all servers as well. You can consent again one hour after a withdrawal at the earliest.",
+        "imp.fedIntro": "pumpfoil.org is part of a network of independent pumpfoil servers. Each server is the responsibility of its own operator. You decide yourself whether anything of yours goes to other servers — by default: nothing.",
+        "imp.fedMeldung": "<b>“Doesn't look like pumpfoil”:</b> if you report a session of a rider on another server this way, the report goes to their server — without your name, only with a pseudonym that only pumpfoil.org can link to you; this works without consent too. Conversely, if someone reports one of your sessions that is in the network, it is hidden everywhere until you assign it a sport here.",
+        "imp.fedNote": "The legal basis is your consent (Art. 6(1)(a) GDPR, for heart rate Art. 9(2)(a) GDPR). For the data another server has received from you, its operator is responsible; which servers these currently are is shown under Settings › Federation › Network. Encrypted backups or mirrors on servers of other operators are not your choice: that would be data processing between the operators and does not exist for pumpfoil.org at the moment.",
+        "imp.fedRuht": "<b>The network is currently switched off.</b> No server of another operator is connected, and nothing of yours goes to other operators. The following describes how it would work with your consent.",
+        "imp.fedTitle": "Pumpfoil network (federation) — only with your consent",
+        "imp.friends1": "Friends see your whole profile page, including sections you have hidden in your profile, and your weight. This also applies to friends on other servers of the Pumpfoil network if you have both consented to the network.",
+        "imp.friends2": "When you are pumping, they see at which spot and get a notification, even if you have hidden yourself on the spot map. Session list and leaderboards have a friends-only view. Friends on other servers only see this if you have level 2 and switch it on specifically for that friend.",
         "imp.friends3": "Hidden locations stay hidden, your raw data stays private. You see the same about them. If either of you ends the friendship, neither sees the other's friend details from then on.",
         "imp.friendsTitle": "🤝 Your friends (only once both of you have agreed)",
         "imp.garmin1": "<b>Which data:</b> only activities you record after linking – route, time, speed, heart rate and, if the watch recorded it, acceleration. We discard activities without GPS unless they belong to a recording from our own watch app. You choose which profiles come in under “Watch & accounts”. We do not fetch older activities or health data (sleep, stress, steps …).",
-        "imp.garmin2": "<b>What for:</b> to detect your rides and show them to you, with personal records, spots and the community leaderboards. There they are visible to signed-in users like your other sessions.",
+        "imp.garmin2": "<b>What for:</b> to detect your rides and show them to you, with personal records, spots and the community leaderboards. There they are visible to signed-in users like your other sessions. If you consent to the Pumpfoil network yourself, they also go to its servers like your other sessions (see “Pumpfoil network”).",
         "imp.garmin2b": "In public team leaderboards and global events, rank, display name and value also appear without logging in (see “Public” above).",
-        "imp.garmin3": "<b>Who receives them:</b> nobody but us. They are stored on our server at Hetzner Online GmbH (data processing agreement, see above). We do not sell Garmin data and do not pass it on to third parties.",
+        "imp.garmin3": "<b>Who receives them:</b> nobody but us. Garmin data does not go to other operators, not even if you have consented to the Pumpfoil network. It is stored on our server at Hetzner Online GmbH (data processing agreement, see above). We do not sell Garmin data and do not otherwise pass it on to third parties.",
         "imp.garmin4": "<b>No AI:</b> Garmin data is not automatically sent to AI services and is not used to train or evaluate AI models. The analysis runs on our server with our own code. Only if you explicitly ask us for help with a particular session can that one session be looked at as part of the AI support (see below).",
         "imp.garmin5": "<b>Your rights:</b> you can view your sessions at any time, download them as a file, delete them one by one or remove everything with “Delete account”. You unlink the account under “Watch & accounts” or in Garmin Connect; we then delete the stored access token.",
         "imp.garminIntro": "If you link your Garmin Connect account (optional, under “Watch & accounts”), the following also applies:",
         "imp.garminTitle": "Garmin Connect",
         "imp.gh1": "The repository also contains screenshots of the apps. They can show what logged-in members see in the app, for example riders' display names in records or as authors of watch layouts, and spot names.",
+    ]
+
+    private static let _en2: [String: String] = [
         "imp.gh2": "If you don't want your name to appear there, write to us and we will make it unrecognisable in the current files. Older versions stay in the repository history unless that history is rewritten.",
         "imp.gh3": "pumpfoil.org only links to GitHub and loads nothing from there. When you open github.com, GitHub's own privacy statement applies.",
         "imp.gh4": "Pumpfoil is developed with the help of the AI assistant Claude, which publishes changes to the source code on GitHub on its own. User data does not belong there and is never uploaded on purpose; every publication is checked for it automatically. Even so, it cannot be ruled out that parts of it become public by mistake, for example display names, places and times of sessions or sensor data (GPS tracks, motion data, heart rate). Anything that was once on GitHub may have been copied by others and can then no longer be fully taken back. <b>If you do not want to take this risk, please do not record or upload sessions with Pumpfoil.</b>",
@@ -2037,14 +2109,12 @@ enum LocTeam {
         "imp.hostTitle": "Server and hosting",
         "imp.huawei1": "<b>Transfer:</b> the watch app sends your recording (GPS track, time, motion data, heart rate) through HUAWEI Health to the Pumpfoil app on your Android phone (HUAWEI Wear Engine), which uploads it to pumpfoil.org. HUAWEI WATCH 3, 4 and 5 can instead upload directly after you link them with a code.",
         "imp.huawei2": "<b>Access on the phone:</b> only basic information about your paired HUAWEI watches (name, connection status, whether the Pumpfoil watch app is installed). We do not read any data from your HUAWEI ID, from HUAWEI Health or from other apps.",
-        "imp.huawei3": "The recordings are stored solely as your own sessions and treated like your other sessions. No sharing with third parties, no advertising.",
-    ]
-
-    private static let _en2: [String: String] = [
+        "imp.huawei3": "The recordings are stored solely as your own sessions and treated like your other sessions. No sharing with third parties except servers of the Pumpfoil network if you consent to it yourself; no advertising.",
         "imp.huawei4": "You can revoke access at any time: in the Pumpfoil app on the HUAWEI watch card (“Disconnect”) or in HUAWEI Health. Huawei is responsible for the processing on Huawei's side under its own privacy policy.",
+        "imp.huawei5": "<b>Diagnostic log:</b> When you connect a HUAWEI watch, or try to, the Android app sends a technical log of this connection to pumpfoil.org: watch and phone model, app and system versions, and the times and results of permission, connection, transfer and sign-in. It contains no locations, no measurements and no passwords, is used only for troubleshooting, and is deleted after 90 days or together with your account.",
         "imp.huaweiIntro": "If you record with the Pumpfoil app on a HUAWEI watch, the recording reaches us via your phone:",
         "imp.huaweiTitle": "HUAWEI watches (HUAWEI Health / Wear Engine)",
-        "imp.intro": "This app is a community: foil sessions are shared with others. Here's exactly which data is visible to whom.",
+        "imp.intro": "This app is a community: foil sessions are shared with others. Here's exactly which data is visible to whom — on pumpfoil.org and, if you consent, in the Pumpfoil network (see there).",
         "imp.map1": "The <b>street map</b> comes from <b>OpenStreetMap</b>. When a map is shown, your browser loads the map tiles directly from their servers, which transmits your IP address and the section you are viewing. Provider: OpenStreetMap Foundation, United Kingdom.",
         "imp.map2": "If you switch to <b>Satellite</b> using the button on the map, the aerial imagery comes from <b>Esri</b> (Esri, Maxar, Earthstar Geographics) — again directly from their servers and again with your IP address. This happens <b>only</b> if you switch; your choice is remembered locally on your device.",
         "imp.mapApple": "In the <b>iPhone and Apple Watch app</b>, both the map and the aerial imagery come from <b>Apple Maps</b>, not from OpenStreetMap or Esri. Showing a map sends the displayed area to Apple; Apple is responsible for that under their privacy policy. The <b>Android app</b> works like the browser: street map from OpenStreetMap, aerial imagery from Esri.",
@@ -2061,22 +2131,25 @@ enum LocTeam {
         "imp.owner1": "<b>Raw data</b> of your sessions (individual GPS points, 25 Hz acceleration) — e.g. for labeling.",
         "imp.owner2": "Labels, trimming, re-analyzing, uploading/deleting photos.",
         "imp.owner3": "Your <b>email address</b> and account settings — never visible to other users.",
-        "imp.owner4": "Only you can see who liked your session; others only see the count. Who reported “looks fake” or “inappropriate” is not shown to anyone.",
+        "imp.owner4": "Only you can see who liked your session; others only see the count. Who reported “Doesn’t look like pumpfoil” is not shown to anyone.",
         "imp.owner5": "<b>Recordings in progress</b>: if your phone recorder uploads live (“Upload live” switch in your profile, can be turned off), GPS and motion data reach our server while you are still recording. You see that and since when it is recording on your other devices and your watches. Apart from you, only your confirmed friends see this with your name, including the spot (see “Your friends”); without names, your spot can turn green on the spot map (next point). For watches, “probably recording” is derived solely from when the watch app last checked in. The session itself only appears to others once it is finished.",
-        "imp.owner6": "<b>Active spots</b>: the spot map colours spots green where someone is probably pumping right now. We take the spot within 1 km of your phone recording in progress or of the position your watch reports once when you start it (only the spot is stored, not the position), and after the upload the spot of your session. If there is no spot nearby, the session has no detected runs or you delete it, you do not count as active. A single spot only turns green with at least 4 riders in the last 180 days; smaller spots only colour a group, and only if the spots in that area had more than 5 riders in the last 90 days. No names are shown. You can switch this off in your profile (\"Show me on the spot map\").",
+        "imp.owner6": "<b>Active spots</b>: the spot map colours spots green where someone is probably pumping right now. We take the spot within 1 km of your phone recording in progress or of the position your watch reports once when you start it (only the spot is stored, not the position), and after the upload the spot of your session. If there is no spot nearby, the session has no detected runs or you delete it, you do not count as active. A single spot only turns green with at least 4 riders in the last 180 days; smaller spots only colour a group, and only if the spots in that area had more than 5 riders in the last 90 days. No names are shown. You can switch this off in your profile (\"Show me on the spot map\"). If you have consented to the Pumpfoil network and not restricted location and start time, you also count towards the green spots on the maps of other servers (again without names; the profile switch applies there too).",
         "imp.ownerTitle": "🔒 Only you (the session owner)",
-        "imp.privacyText": "All uploaded data is stored permanently. To delete it, use the “Delete account” button in your profile (web app or iOS/Android app) — it permanently removes your account with all sessions, raw data and photos. Transmission is encrypted (HTTPS).",
+        "imp.privacyText": "All uploaded data is stored permanently. To delete it, use the “Delete account” button in your profile (web app or iOS/Android app) — it permanently removes your account with all sessions, raw data and photos. Whatever of it was in the Pumpfoil network is deleted by the other servers after a deletion marker from pumpfoil.org, usually within minutes; final results of federation-wide events stay (see “Pumpfoil network”). Transmission is encrypted (HTTPS).",
         "imp.privacyTitle": "Data deletion",
+    ]
+
+    private static let _en3: [String: String] = [
         "imp.public1": "<b>Uploaded photos</b> and <b>profile pictures</b>: the image files live under a random, unguessable link. Anyone who knows that link (e.g. forwarded) can open the image without an account. EXIF/GPS data in photos is stripped on upload.",
         "imp.public2": "The web app itself and the watch app download.",
         "imp.public3": "<b>Public team leaderboards</b>: if a team's leaders make its leaderboards public, anyone can see them without logging in, including via shared event links: rank, display name, initials and value. Sessions, spots and profile pictures are only visible to logged-in users. Search engines do not index team pages.",
-        "imp.public4": "<b>Global events</b> by pumpfoil.org: everyone with matching sessions takes part automatically, without signing up. Their leaderboards are visible via the event link without logging in (rank, display name, initials, value), and your values count towards the team ranking of your teams. You can turn this off in your profile under “Privacy” with “Don't take part in global events”; you then also disappear from events that have already ended.",
+        "imp.public4": "<b>Global events</b> by pumpfoil.org: everyone with matching sessions takes part automatically, without signing up. Their leaderboards are visible via the event link without logging in (rank, display name, initials, value), and your values count towards the team ranking of your teams. You can turn this off in your profile under “Privacy” with “Don't take part in global events”; you then also disappear from events that have already ended. This only applies to events run by pumpfoil.org alone. You only take part in federation-wide events with your consent, and a final result stays (see “Pumpfoil network”).",
         "imp.publicTitle": "🌍 Public (anyone on the internet, no login)",
         "imp.teams1": "<b>You decide</b> whether to join a team; the join dialog tells you beforehand whether its leaderboards are currently public. You can leave at any time and then disappear from the team's leaderboards immediately. Only in events that have already ended do you stay in the frozen result.",
-        "imp.teams2": "<b>The team's leaders decide</b> whether the leaderboards are public, who sees the member list (members only or all logged-in users) and which leaderboards and events exist. By joining, you agree that the leaderboards may be public, even if they are not at the moment; your display name and rank are then visible without logging in. Individual members cannot be hidden.",
+        "imp.teams2": "<b>The team's leaders decide</b> whether the leaderboards are public, who sees the member list (members only or all logged-in users) and which leaderboards and events exist. By joining, you agree that the leaderboards may be public, even if they are not at the moment; your display name and rank are then visible without logging in. Individual members cannot be hidden. They also decide whether the team is shown in the Pumpfoil network; you only appear there with your consent (when joining or through your consent to the Pumpfoil network).",
         "imp.teams3": "All your sessions count, including those from before you joined; for events only those within the time window. Places 1 to 3 of an event get a badge on their profile page.",
         "imp.teams4": "When you request to join, leaders and moderators see at which spots and in which sports you have been active so far (only the number of sessions).",
-        "imp.teams5": "A team appears publicly with name, description, crest and picture only after our approval. If your account is deleted, you disappear from all teams and leaderboards, including frozen event results.",
+        "imp.teams5": "A team appears publicly with name, description, crest and picture only after our approval. If your account is deleted, you disappear from all teams and leaderboards, including frozen event results. Final results of federation-wide events you took part in are an exception: they stay (see “Pumpfoil network”).",
         "imp.teamsTitle": "🏁 Teams: what you decide and what the team's leaders decide",
         "imp.title": "Imprint",
         "imp.werteText": "We promise exactly one thing: the server runs the public source code from GitHub. What it calculates from the uploaded data is what is shown, even if the numbers are wrong or unexpected. We make no promise that measurements, sessions, records, leaderboards and events are correct or have not been manipulated.",
@@ -2086,9 +2159,6 @@ enum LocTeam {
         "imp.yt2": "Only when you <b>click</b> a video does the YouTube player load, in privacy-enhanced mode (youtube-nocookie.com) — on the home page and in the community feed alike. Google/YouTube then receives your IP address and may set cookies. By clicking you consent to this.",
         "imp.ytNote": "Provider: Google Ireland Ltd. More in <a href=\"https://policies.google.com/privacy\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-400 hover:underline\">Google's privacy policy</a>.",
         "imp.ytTitle": "Embedded YouTube videos",
-    ]
-
-    private static let _en3: [String: String] = [
         "leader.totalDistance": "Total on-foil distance",
         "leader.totalTime": "Total on-foil time",
         "ref.ablehnen": "Reject",
@@ -2115,6 +2185,9 @@ enum LocTeam {
         "ref.fehler.schon_gemeldet": "This run has already been reported.",
         "ref.fehler.schon_vorhanden": "There is already a correction for this run.",
         "ref.fehler.uebergang": "This step is not possible from the current status.",
+    ]
+
+    private static let _en4: [String: String] = [
         "ref.fehler.zu_viele": "Too many requests for this event.",
         "ref.feldGrund": "Reason",
         "ref.feldIntern": "Internal note (referees only)",
@@ -2134,9 +2207,6 @@ enum LocTeam {
         "ref.hinweis.gemeldet": "Reported",
         "ref.hinweis.kurz_vor_schluss": "Started shortly before the end",
         "ref.kandidaten": "Top places per category",
-    ]
-
-    private static let _en4: [String: String] = [
         "ref.kandidatenHinweis": "The best places of each ranking with the run that counts. Notes point out what might be worth a look.",
         "ref.kommentarPlatzhalter": "Comment for the other referees…",
         "ref.korrekturen": "Corrections",
@@ -2163,6 +2233,9 @@ enum LocTeam {
         "ref.titel": "Referee Board",
         "ref.veroeffentlichen": "Publish",
         "ref.verwerfen": "Discard",
+    ]
+
+    private static let _en5: [String: String] = [
         "ref.vonTeilnehmer": "Reported by {von}",
         "ref.vorschau": "Shown publicly",
         "ref.wirdGeprueft": "in review",
@@ -2182,9 +2255,6 @@ enum LocTeam {
         "team.adresseTeilen.oeffentlich": "You can share and publish this address anywhere, including with people who don't have a pumpfoil.org account: they'll see the leaderboards (rank, name, value).",
         "team.adresseTeilen.titel": "Team address to share",
         "team.adresseTeilen.wartet": "The leaderboards are set to public, but the appearance isn't approved yet. Until then, people without an account see nothing at this address.",
-    ]
-
-    private static let _en5: [String: String] = [
         "team.aktivste": "Most active teams",
         "team.alle": "All teams",
         "team.alleEvents": "All events",
@@ -2211,6 +2281,9 @@ enum LocTeam {
         "team.banner.handy": "Phone",
         "team.banner.hinweis": "Wide image above the team header, ideally 1600 × 500 px (at least 800 px wide, clearly wider than tall).",
         "team.banner.hochladen": "Upload team banner",
+    ]
+
+    private static let _en6: [String: String] = [
         "team.banner.rechner": "Computer",
         "team.banner.titel": "Team banner",
         "team.beitritt": "Joining",
@@ -2230,9 +2303,6 @@ enum LocTeam {
         "team.err.bild_zu_hoch": "The image is too tall: it must be at least one and a half times as wide as it is tall.",
         "team.err.bild_zu_klein": "The image is too small: at least 800 px wide.",
         "team.err.event_eingefroren": "The result is already final; the event can no longer be changed.",
-    ]
-
-    private static let _en6: [String: String] = [
         "team.err.event_leer": "Pick at least one leaderboard or one total.",
         "team.err.event_vorbei": "The event is already over.",
         "team.err.event_zeitraum": "The end must come after the start, at most 62 days later.",
@@ -2259,6 +2329,9 @@ enum LocTeam {
         "team.err.vorschlag_vorlauf": "Events can only be proposed until 3 days before the start.",
         "team.err.zu_viele_events": "At most 20 live or upcoming events.",
         "team.err.zu_viele_tafeln": "20 leaderboards at most.",
+    ]
+
+    private static let _en7: [String: String] = [
         "team.err.zu_viele_teams": "You already lead the maximum number of teams.",
         "team.err.zu_viele_wartend": "Three of your teams are already awaiting approval.",
         "team.event.alleSpots": "All spots",
@@ -2278,9 +2351,6 @@ enum LocTeam {
         "team.event.endetIn": "Ends in",
         "team.event.endstand": "Final standings",
         "team.event.ergebnis": "Results",
-    ]
-
-    private static let _en7: [String: String] = [
         "team.event.gemessen": "Measured",
         "team.event.global": "Global",
         "team.event.globalHaken": "Global event – everyone takes part automatically, no joining",
@@ -2288,7 +2358,6 @@ enum LocTeam {
         "team.event.globalHinweisAus": "You have opted out of global events.",
         "team.event.globalOptIn": "Change under Settings › Privacy.",
         "team.event.globalOptOut": "You can opt out under Settings › Privacy.",
-        "team.event.keineAktuellen": "No event is running right now, and none starts in the next three days.",
         "team.event.keineGlobalen": "No global event is running right now, and none starts in the next three days.",
         "team.event.keineTeams": "No team member in this event yet.",
         "team.event.loeschenFrage": "Delete the event “{titel}”?",
@@ -2303,10 +2372,14 @@ enum LocTeam {
         "team.event.mitTeams": "With:",
         "team.event.neu": "Create event",
         "team.event.neuLaden": "Refresh",
+        "team.event.nochKeine": "This team has no events yet.",
         "team.event.nochNichts": "The leaderboards appear once the event is running.",
         "team.event.ohneDateien": "Only count recordings from a watch, the app or a linked account (no manually uploaded FIT, GPX or TCX files)",
         "team.event.ohneDateienKurz": "Only recordings from a watch, the app or a linked account count, no uploaded files.",
         "team.event.ohneVorlage": "No template",
+    ]
+
+    private static let _en8: [String: String] = [
         "team.event.promotedBy": "promoted by {team}",
         "team.event.regelnTitel": "Event rules",
         "team.event.sekunden": "sec",
@@ -2326,9 +2399,6 @@ enum LocTeam {
         "team.event.stand.titelVorschau": "Will be evaluated with",
         "team.event.stand.vorschau": "Saved when the result is frozen.",
         "team.event.standUm": "As of {zeit}",
-    ]
-
-    private static let _en8: [String: String] = [
         "team.event.start": "Start",
         "team.event.startIn": "Starts in",
         "team.event.status.auswertung": "results pending",
@@ -2355,6 +2425,9 @@ enum LocTeam {
         "team.event.vorlage": "Template",
         "team.event.vorschlag.abgelehnt": "Declined.",
         "team.event.vorschlag.angenommen": "This event is now global and shows “promoted by” with your team.",
+    ]
+
+    private static let _en9: [String: String] = [
         "team.event.vorschlag.gesperrt": "Only pumpfoil.org changes the title, time window and scoring; you can still edit the description and image.",
         "team.event.vorschlag.hinweis": "pumpfoil.org reviews the proposal. If it is accepted, everyone with matching sessions counts and the event shows “promoted by” with your team. After that, only pumpfoil.org changes the title, time window and scoring. Possible until 3 days before the start.",
         "team.event.vorschlag.knopf": "Propose",
@@ -2374,9 +2447,6 @@ enum LocTeam {
         "team.events": "Events",
         "team.eventsGlobal": "Global events",
         "team.eventsMeineTeams": "Your teams' events",
-    ]
-
-    private static let _en9: [String: String] = [
         "team.farbe": "Team colour",
         "team.finden": "Find a team",
         "team.findenPlatzhalter": "Search team name …",
@@ -2403,6 +2473,9 @@ enum LocTeam {
         "team.ics.titel": "Subscribe to all global events in your calendar - new and changed events appear automatically",
         "team.join.anfrage": "Your request goes to the team lead, who decides.",
         "team.join.anfrageProfil": "To review it, they see which spots and sports you have been out on so far (only the number of sessions).",
+    ]
+
+    private static let _en10: [String: String] = [
         "team.join.anfragen": "Send request",
         "team.join.angefragt": "Request sent.",
         "team.join.beitreten": "Join",
@@ -2422,9 +2495,6 @@ enum LocTeam {
         "team.k.sprint_60s": "Fastest flying minute",
         "team.k.sum_distance": "Total on-foil distance",
         "team.k.sum_pumps": "Total pumps",
-    ]
-
-    private static let _en10: [String: String] = [
         "team.k.sum_runs": "Total runs",
         "team.k.sum_sessions": "Sessions",
         "team.k.sum_spots": "Spots",
@@ -2451,6 +2521,9 @@ enum LocTeam {
         "team.logbuchHinweis": "Who broke which team record, and when. Updated every night.",
         "team.logbuchLeer": "No entries yet. The first standings appear the night after the leaderboards are set up.",
         "team.logoHochladen": "Upload crest",
+    ]
+
+    private static let _en11: [String: String] = [
         "team.meine": "My teams",
         "team.mitglieder": "Members",
         "team.mitgliederAnzahl": "{n} members",
@@ -2470,9 +2543,6 @@ enum LocTeam {
         "team.podest.stumm": "Mute",
         "team.podest.ton": "Play winner sound",
         "team.primaer": "Primary team",
-    ]
-
-    private static let _en11: [String: String] = [
         "team.primaerHinweis": "In global events you count for one team only: your primary team, unless you pick another one on the event page.",
         "team.primaerSetzen": "Make primary team",
         "team.profilHinweis": "Start or join teams with their own leaderboards.",
@@ -2499,6 +2569,9 @@ enum LocTeam {
         "team.regeln.loeschen.titel": "Deleting a team",
         "team.regeln.logbuch.text": "The logbook records who broke which team record, and when. It's updated every night.\nThe first entry of a leaderboard is the standing on the first night after it was set up.\nFor best values every improvement counts, including your own. For totals it only counts when someone takes the lead.\nIf a record drops because a session was deleted or someone left, it's adjusted quietly, without an entry.",
         "team.regeln.logbuch.titel": "Logbook",
+    ]
+
+    private static let _en12: [String: String] = [
         "team.regeln.oeffentlich.text": "Inside, a team can do anything. It only appears to others once we've looked at and approved its name, address, description, crest and colour.\nThe team banner goes through the same approval as the crest. The team lead chooses which part is visible without a new approval; if they remove the banner, it disappears from the public page right away too.\nIf an approved team changes its appearance, that applies inside the team right away, and to the public after a new approval.\nApproved teams are listed on the “All teams” page. Their events are on the team page; the community only shows the global events by pumpfoil.org.\nIf the lead makes the leaderboards public, everyone can see them, even without signing in, but only rank, display name, initials and value. Sessions, spots, dates and profile pictures are visible to signed-in users only.\nSearch engines don't index team pages.\nThe lead decides who sees the member list: members only, or all signed-in users.",
         "team.regeln.oeffentlich.titel": "What is public",
         "team.regeln.referee.text": "Team leads and moderators act as referees; for global events it is pumpfoil.org, and for a proposed event also the team that proposed it. In the referee board they can take single runs out of an event ranking, e.g. a different sport, a measurement error, the same ride recorded twice or outside help.\nEvery correction goes through controlled steps: draft, under review, published. Only published corrections take effect. They appear on the event page with the reason and a public comment, and the rider is notified.\nUntil the result is frozen (4 hours after the end), every rider in the ranking can ask the referees to review someone else's run. Each run can only be reported once.\nReferees can publish or withdraw corrections until 24 hours after the result was frozen; the result is then recalculated. After that it is final.\nRuns that were not recognised can't be added in the referee board.",
@@ -2518,9 +2591,6 @@ enum LocTeam {
         "team.sichtbar.angemeldete": "All signed-in users",
         "team.sichtbar.mitglieder": "Members only",
         "team.sichtbarkeit": "Visibility",
-    ]
-
-    private static let _en12: [String: String] = [
         "team.spotHinzu": "Add",
         "team.spotWaehlen": "Choose a spot …",
         "team.spots": "Team spots",
@@ -2531,8 +2601,6 @@ enum LocTeam {
         "team.stat.sessions": "Sessions",
         "team.stat.strecke": "On-foil distance",
         "team.stat.zeit": "On-foil time",
-        "team.tab.grunddaten": "Basic settings",
-        "team.tab.verwalten": "Management",
         "team.tafel.alleFoils": "All foils",
         "team.tafel.gpsAlle": "The leaderboards also count runs recorded with GPS only (no motion data).",
         "team.tafel.gpsEinige": "Some leaderboards also count runs recorded with GPS only (no motion data).",
@@ -2549,6 +2617,9 @@ enum LocTeam {
         "team.uebergebenFrage": "Hand the lead over to {name}? You'll become a moderator.",
         "team.vergleich.ausFahrern": "from {n} riders",
         "team.vergleich.ausFahrern1": "from 1 rider",
+    ]
+
+    private static let _en13: [String: String] = [
         "team.vergleich.hinweis": "Each team counts the sum of its best {n} riders. {sport}, including runs without motion data; only teams with public leaderboards.",
         "team.vergleich.leer": "No team has a session in this period yet.",
         "team.vergleich.titel": "Team leaderboards",
@@ -2566,9 +2637,6 @@ enum LocTeam {
         "wk.filter": "Category",
         "wk.hint": "Optional, used only to filter event leaderboards (e.g. a women's ranking). If you pick a category, you appear in the filtered list; with “Not specified” you only appear in the overall ranking.",
         "wk.m": "Men",
-    ]
-
-    private static let _en13: [String: String] = [
         "wk.nb": "Non-binary",
         "wk.none": "Not specified",
         "wk.title": "Competition category",
@@ -2599,6 +2667,7 @@ enum LocTeam {
         "fw.7": "km/h max",
         "fw.8": "bpm moy",
         "fw.9": "bpm max",
+        "garmin.limit": "Nous grandissons si vite que Garmin n'arrive pas à suivre avec sa vérification. Les nouvelles liaisons ne fonctionnent donc peut-être pas pour le moment. Avec notre app pour montre ou un fichier FIT, tu peux quand même participer.",
         "imp.ai1": "analyse de sessions individuelles (dépannage, vérification de plausibilité)",
         "imp.ai2": "amélioration de nos modèles de détection (pump et on-foil)",
         "imp.ai3": "développement de l'application",
@@ -2613,17 +2682,18 @@ enum LocTeam {
         "imp.appleTitle": "Connexion Apple (« Se connecter avec Apple »)",
         "imp.community1": "<b>Nom d'affichage</b> et <b>photo de profil</b> (si définis ; sans nom d'affichage, la session apparaît sans nom).",
         "imp.community2": "<b>Toutes les sessions avec foil détecté</b> : date/heure, <b>spot</b> (nom du plan d'eau depuis OpenStreetMap), la <b>carte/trace GPS</b> (donc <u>où</u> tu as foilé), nombre de runs, distance, vitesse, pouls, valeurs de pump/glisse et les <b>photos</b> importées.",
-        "imp.community3": "<b>Records &amp; classements</b> (nom, valeur, spot, nombre de sessions/runs/spots).",
-        "imp.community4": "<b>Likes</b> (nombre) et le <b>nombre</b> de votes « semble faux »/« inapproprié ».",
+        "imp.community3": "<b>Records &amp; classements</b> (nom, valeur, spot, nombre de sessions/runs/spots). Les classements et le fil incluent aussi des riders d'autres serveurs qui ont consenti au réseau Pumpfoil.",
+        "imp.community4": "<b>Likes</b> (nombre).",
         "imp.community5": "<b>Statut en ligne</b> : un point vert sur ta photo de profil tant que l'appli ou le site est ouvert. Seule l'heure de ta dernière activité est enregistrée (à la minute). Désactivable dans ton profil.",
         "imp.community6": "Les <b>commentaires</b> sous les sessions, avec nom affiché, photo de profil et heure. Le propriétaire d'une session peut désactiver les commentaires dans son profil et supprimer ceux des autres sous sa session ; tu peux modifier ou supprimer tes propres commentaires pendant une heure. Ils sont entièrement supprimés avec ton compte.",
         "imp.community7": "<b>Équipes</b> : tes adhésions avec ton rôle (qui voit la liste des membres, c'est la direction de l'équipe qui le décide), tes rangs dans les classements d'équipe et les badges d'événement sur ta page de profil. Détails sous « Équipes ».",
-        "imp.community8": "<b>Chats</b> : les chats de spot sont lisibles par tous les utilisateurs connectés, avec nom affiché et photo de profil. Le chat d'équipe n'est lu que par les membres actifs de l'équipe, les messages privés uniquement par les deux personnes concernées. Tu peux bloquer n'importe qui.",
-        "imp.communityIntro": "Tout le monde peut créer un compte. Une fois connecté, on voit de <b>tous</b> les utilisateurs :",
-        "imp.communityNote": "Les sessions ne sont <b>pas anonymes</b> — elles sont associées à la personne via son nom d'affichage. Tu peux supprimer chaque session individuellement à tout moment ; seules les sessions que tu <b>masques</b> n'apparaissent pas dans les listes de la communauté (les sessions GPS seules sont aussi affichées).",
+        "imp.community8": "<b>Chats</b> : les chats de spot sont lisibles par tous les utilisateurs connectés, avec nom affiché et photo de profil. Le chat d'équipe n'est lu que par les membres actifs de l'équipe, les messages privés uniquement par les deux personnes concernées. Tu peux bloquer n'importe qui. Si tu écris avec des riders d'autres serveurs, les messages directs se trouvent aussi sur leur serveur.",
+        "imp.community9": "<b>Performance board</b> : toute personne ayant un compte participe automatiquement. Le classement de la saison montre à tous les utilisateurs connectés les 10 premiers avec nom affiché, photo de profil, pays, points et jours sur l'eau, et te montre ta propre ligne et celles de tes amis. Toi seul vois tes classements quotidiens.",
     ]
 
     private static let _fr1: [String: String] = [
+        "imp.communityIntro": "Tout le monde peut créer un compte. Les riders d'autres serveurs du réseau Pumpfoil peuvent se connecter ici avec leur compte et voient la même chose. Une fois connecté, on voit de <b>tous</b> les utilisateurs :",
+        "imp.communityNote": "Les sessions ne sont <b>pas anonymes</b> — elles sont associées à la personne via son nom d'affichage. Tu peux supprimer chaque session individuellement à tout moment ; seules les sessions que tu <b>masques</b> n'apparaissent pas dans les listes de la communauté (les sessions GPS seules sont aussi affichées).",
         "imp.communityTitle": "👥 Visible par toute personne inscrite (communauté)",
         "imp.conn1": "Lors de la liaison, tu es redirigé vers le fournisseur concerné et tu t'y connectes (OAuth). Nous recevons un jeton d'accès ainsi que les données d'entraînement/workout que tu partages (notamment trace GPS, temps, fréquence cardiaque).",
         "imp.conn2": "Ces données sont importées uniquement comme tes propres sessions et traitées comme tes autres sessions.",
@@ -2638,19 +2708,38 @@ enum LocTeam {
         "imp.fbIntro": "Si tu te connectes avec ton compte Facebook, nous traitons uniquement les données suivantes :",
         "imp.fbNote": "Si tu retires pumpfoil.org dans tes paramètres Facebook, nous supprimons automatiquement le lien ; ton compte Pumpfoil reste. Tu trouveras l’état d’une telle demande sur <a href=\"/datenloeschung\" class=\"text-brand-400 hover:underline\">Suppression des données</a>, et tu peux supprimer entièrement ton compte toi-même à tout moment dans ton profil.",
         "imp.fbTitle": "Connexion Facebook (« Continuer avec Facebook »)",
-        "imp.friends1": "Tes amis voient toute ta page de profil, y compris les sections que tu as masquées dans ton profil, et ton poids.",
-        "imp.friends2": "Quand tu pompes, ils voient sur quel spot et reçoivent une notification, même si tu t'es masqué sur la carte des spots. La liste des sessions et les classements ont une vue réservée aux amis.",
+        "imp.fed1": "Tu choisis exactement une option parmi trois : <b>ne pas participer</b> (par défaut), <b>niveau 1</b> ou <b>niveau 2</b> — sous Réglages › Federation ou en rejoignant un événement à l'échelle de la Federation. Tu peux modifier ce choix à tout moment à cet endroit.",
+        "imp.fed10": "Chaque consentement et chaque retrait est enregistré avec l'horodatage et la version du texte (sans adresse IP), afin que nous puissions prouver le consentement. Tu vois l'historique sous Réglages › Federation › Historique ; il est supprimé avec ton compte. Ce qui se trouve actuellement de toi sur quel serveur et quand quelque chose y a été envoyé pour la dernière fois figure sous Réglages › Federation › Mes données.",
+        "imp.fed11": "<b>Protection contre les pannes :</b> un serveur de secours du même exploitant peut tenir une copie à jour de toutes les données de pumpfoil.org (tous les comptes, indépendamment de la Federation) ; il ne l'utilise que si pumpfoil.org tombe en panne. Si ta montre ne peut pas joindre pumpfoil.org, elle y téléverse un enregistrement ; celui-ci est seulement stocké temporairement et supprimé après la livraison, au plus tard après 30 jours.",
+        "imp.fed2": "<b>Niveau 1 — classements et Performance Board :</b> ton nom affiché, ton pays, ta photo de profil et ton badge de supporter ; pour chaque session la date et l'heure de départ, le sport, le matériel (foil, stabilisateur, longueur du mât, planche), la légende, si le téléphone était sur la planche, les chiffres clés (runs, distance, temps, valeurs max, pumps, plus longue glisse, sprints) ainsi que le nombre de J'aime et de commentaires. Cela part signé vers tous les serveurs du réseau, y compris ceux qui s'ajouteront plus tard, pour leurs classements, records, fils, cartes des spots et cartes de chaleur ; dans les classements du jour, tu ne comptes que sans nom, comme partie du peloton. Tu rejoins toi-même les événements à l'échelle de la Federation, événement par événement. Jamais : trace, runs individuels, photos, fréquence cardiaque, données brutes, e-mail.",
+        "imp.fed3": "<b>Niveau 2 — en plus trace et détails :</b> runs individuels, trace avec vitesse et cadence de pump par point, pumps détectés, fenêtres de sprint, appareil et durée, photos (réduites, sans métadonnées) et liens vidéo — vers tous les serveurs joignables via des connexions de niveau 2 ; les serveurs qui n'échangent qu'au niveau 1 ne les reçoivent jamais. Avec le niveau 2, tu participes automatiquement à tous les événements à l'échelle de la Federation dès leur début ; ta désinscription d'un événement est maintenue.",
+        "imp.fed4": "Tu peux <b>restreindre</b> trois informations sous « Confidentialité dans le réseau » : <b>lieu et spot</b> (alors pas de lieu, pas de spot, absent des cartes des spots et des cartes de chaleur, la trace du niveau 2 est fortement décalée), l'<b>heure de départ exacte</b> (alors seulement l'heure pleine) et la <b>fréquence cardiaque</b>. Lors du consentement, le lieu et l'heure de départ sont présélectionnés, la fréquence cardiaque non. Ces réglages s'appliquent à tout ce qui part dans le réseau, y compris les événements.",
+        "imp.fed5": "Ta <b>fréquence cardiaque</b> est une donnée de santé. Elle n'est pas présélectionnée et ne part avec les détails du niveau 2 que si tu coches expressément « Fréquence cardiaque » (art. 9, par. 2, point a du RGPD), tant que la coche est mise, et jamais vers les hôtes d'événements.",
+        "imp.fed6": "<b>Événements à l'échelle de la Federation :</b> si tu participes, l'hôte — et lui seul — reçoit ce dont le classement a besoin : nom, pays, photo de profil, catégorie de classement et, pour chaque session de la période de l'événement, chiffres clés, heures, spot, foil, runs et carte, selon tes restrictions et jamais avec la fréquence cardiaque. Les données voyagent chiffrées ; les serveurs intermédiaires ne peuvent pas les lire. Tous les serveurs du réseau voient l'événement et le résultat. Tu peux te désinscrire jusqu'à la fin de l'événement plus le délai d'attente ; ensuite, le résultat reste public, même si tu supprimes ton compte plus tard (rang, événement, date, nom, pays, catégorie de classement, valeur). Les événements organisés uniquement par pumpfoil.org restent sur pumpfoil.org.",
+        "imp.fed7": "Ce n'est qu'avec ton consentement que tu peux aimer, commenter et évaluer les sessions de riders d'autres serveurs, leur écrire et devenir ami avec eux. Ce que tu écris alors se trouve aussi sur leur serveur et y est modéré. Les amis sur d'autres serveurs voient ta page de profil comme les amis d'ici (voir « Tes amis »). Sans consentement, ce n'est pas possible, et tes commentaires ne partent pas vers d'autres serveurs (seulement leur nombre).",
+        "imp.fed8": "Si tu as moins de 16 ans, rien de toi ne quitte pumpfoil.org — même avec consentement.",
+        "imp.fed9": "<b>Retrait</b> à tout moment sous Réglages › Federation : pumpfoil.org envoie des marqueurs de suppression signés, et tous les serveurs suppriment leurs copies, généralement en quelques minutes. Tu es désinscrit des événements en cours à l'échelle de la Federation, tu quittes les équipes d'autres serveurs, les amitiés avec des riders d'autres serveurs prennent fin. Revenir du niveau 2 au niveau 1 supprime seulement la trace et les détails. Si tu supprimes une session ou ton compte, un marqueur de suppression part également vers tous les serveurs. Redonner ton consentement n'est possible qu'une heure au plus tôt après un retrait.",
+        "imp.fedIntro": "pumpfoil.org fait partie d'un réseau de serveurs Pumpfoil indépendants. Chaque serveur est sous la responsabilité de son propre exploitant. C'est toi qui décides si quelque chose de toi part vers d'autres serveurs — par défaut : rien.",
+        "imp.fedMeldung": "<b>« Ne ressemble pas à du pumpfoil » :</b> si tu signales ainsi une session d'un rider d'un autre serveur, le signalement part vers son serveur — sans ton nom, seulement avec un pseudonyme que seul pumpfoil.org peut associer à toi ; c'est possible aussi sans consentement. À l'inverse, si quelqu'un signale une de tes sessions présentes dans le réseau, elle est masquée partout jusqu'à ce que tu l'attribues ici à un sport.",
+        "imp.fedNote": "La base est ton consentement (art. 6, par. 1, point a du RGPD ; pour la fréquence cardiaque, art. 9, par. 2, point a du RGPD). Pour les données qu'un autre serveur a reçues de toi, c'est son exploitant qui est responsable ; quels serveurs sont concernés actuellement figure sous Réglages › Federation › Réseau. Les sauvegardes chiffrées ou miroirs chez des serveurs d'autres exploitants ne sont pas ton choix : ce serait de la sous-traitance entre exploitants, et cela n'existe pas actuellement pour pumpfoil.org.",
+        "imp.fedRuht": "<b>Le réseau est actuellement désactivé.</b> Aucun serveur d'un autre exploitant n'est connecté et rien de ce qui te concerne n'est transmis à d'autres exploitants. La suite décrit comment il fonctionnerait avec ton consentement.",
+        "imp.fedTitle": "Réseau Pumpfoil (Federation) — uniquement avec ton consentement",
+        "imp.friends1": "Tes amis voient toute ta page de profil, y compris les sections que tu as masquées dans ton profil, et ton poids. Cela vaut aussi pour les amis sur d'autres serveurs du réseau Pumpfoil, si vous avez tous les deux consenti au réseau.",
+        "imp.friends2": "Quand tu pompes, ils voient sur quel spot et reçoivent une notification, même si tu t'es masqué sur la carte des spots. La liste des sessions et les classements ont une vue réservée aux amis. Aux amis d'autres serveurs, tu ne le montres qu'avec le niveau 2 et si tu l'actives expressément pour chacun d'eux.",
         "imp.friends3": "Les lieux masqués restent masqués, tes données brutes restent privées. Tu vois la même chose d'eux. Si l'un de vous met fin à l'amitié, plus personne ne voit les informations d'ami de l'autre.",
         "imp.friendsTitle": "🤝 Tes amis (seulement quand vous avez accepté tous les deux)",
         "imp.garmin1": "<b>Quelles données :</b> uniquement les activités que tu enregistres après la liaison – parcours, durée, vitesse, fréquence cardiaque et, si la montre l'a enregistrée, l'accélération. Nous écartons les activités sans GPS, sauf si elles appartiennent à un enregistrement de notre propre app montre. Tu choisis les profils transmis sous « Montre et comptes ». Nous ne récupérons ni les activités antérieures ni les données de santé (sommeil, stress, pas …).",
-        "imp.garmin2": "<b>Dans quel but :</b> détecter tes sorties et te les afficher, avec tes records personnels, les spots et les classements de la communauté. Comme tes autres sessions, elles y sont visibles par les utilisateurs connectés.",
+        "imp.garmin2": "<b>Dans quel but :</b> détecter tes sorties et te les afficher, avec tes records personnels, les spots et les classements de la communauté. Comme tes autres sessions, elles y sont visibles par les utilisateurs connectés. Si tu consens toi-même au réseau Pumpfoil, elles vont aussi à ses serveurs, comme tes autres sessions (voir « Réseau Pumpfoil »).",
         "imp.garmin2b": "Dans les classements d'équipe publics et les événements globaux, le rang, le nom affiché et la valeur apparaissent aussi sans connexion (voir « Public » plus haut).",
-        "imp.garmin3": "<b>Qui les reçoit :</b> personne d'autre que nous. Elles sont stockées sur notre serveur chez Hetzner Online GmbH (contrat de sous-traitance, voir plus haut). Nous ne vendons pas les données Garmin et ne les transmettons à aucun tiers.",
+        "imp.garmin3": "<b>Qui les reçoit :</b> personne d'autre que nous. Les données Garmin ne vont pas à d'autres exploitants, même si tu as consenti au réseau Pumpfoil. Elles sont stockées sur notre serveur chez Hetzner Online GmbH (contrat de sous-traitance, voir plus haut). Nous ne vendons pas les données Garmin et ne les transmettons à aucun autre tiers.",
         "imp.garmin4": "<b>Pas d'IA :</b> les données Garmin ne sont pas envoyées automatiquement à des services d'IA et ne servent pas à entraîner ni à évaluer des modèles d'IA. L'analyse tourne sur notre serveur avec notre propre code. Seulement si tu nous demandes expressément de l'aide pour une session précise, cette seule session peut être examinée dans le cadre de l'assistance IA (voir plus bas).",
         "imp.garmin5": "<b>Tes droits :</b> tu peux consulter tes sessions à tout moment, les télécharger sous forme de fichier, les supprimer une par une ou tout effacer avec « Supprimer le compte ». Tu délies le compte sous « Montre et comptes » ou dans Garmin Connect ; nous supprimons alors le jeton d'accès enregistré.",
         "imp.garminIntro": "Si tu relies ton compte Garmin Connect (facultatif, sous « Montre et comptes »), les points suivants s'appliquent en plus :",
         "imp.garminTitle": "Garmin Connect",
         "imp.gh1": "Le dépôt contient aussi des captures d’écran des apps. Elles peuvent montrer ce que voient les membres connectés, par exemple les noms d’affichage de riders dans les records ou comme auteurs de layouts de montre, ainsi que des noms de spots.",
+    ]
+
+    private static let _fr2: [String: String] = [
         "imp.gh2": "Si tu ne veux pas que ton nom y apparaisse, écris-nous et nous le rendrons méconnaissable dans les fichiers actuels. Les anciennes versions restent dans l’historique du dépôt tant que celui-ci n’est pas réécrit.",
         "imp.gh3": "pumpfoil.org se contente de renvoyer vers GitHub et n’en charge rien. Sur github.com, c’est la politique de confidentialité de GitHub qui s’applique.",
         "imp.gh4": "Pumpfoil est développé avec l'aide de l'assistant IA Claude, qui publie lui-même les modifications du code source sur GitHub. Les données des utilisateurs n'y ont pas leur place et ne sont jamais publiées volontairement ; chaque publication est vérifiée automatiquement. On ne peut cependant pas exclure que des extraits deviennent publics par erreur, par exemple des noms d'affichage, des lieux et heures de sessions ou des données de capteurs (traces GPS, données de mouvement, fréquence cardiaque). Ce qui a été publié sur GitHub a pu être copié par d'autres et ne peut alors plus être entièrement retiré. <b>Si tu ne veux pas prendre ce risque, n'enregistre ni n'envoie de sessions avec Pumpfoil.</b>",
@@ -2668,14 +2757,12 @@ enum LocTeam {
         "imp.hostTitle": "Serveur et hébergement",
         "imp.huawei1": "<b>Transfert :</b> l’app de la montre envoie ton enregistrement (trace GPS, heure, données de mouvement, fréquence cardiaque) via HUAWEI Health à l’app Pumpfoil sur ton téléphone Android (HUAWEI Wear Engine), qui le télécharge sur pumpfoil.org. Les HUAWEI WATCH 3, 4 et 5 peuvent aussi l’envoyer directement après liaison par code.",
         "imp.huawei2": "<b>Accès sur le téléphone :</b> uniquement les informations de base de tes montres HUAWEI appairées (nom, état de connexion, installation de l’app Pumpfoil sur la montre). Nous ne lisons aucune donnée de ton HUAWEI ID, de HUAWEI Health ni d’autres apps.",
-        "imp.huawei3": "Les enregistrements sont conservés uniquement comme tes propres sessions et traités comme tes autres sessions. Aucun partage avec des tiers, aucune publicité.",
-    ]
-
-    private static let _fr2: [String: String] = [
+        "imp.huawei3": "Les enregistrements sont conservés uniquement comme tes propres sessions et traités comme tes autres sessions. Aucun partage avec des tiers, sauf avec les serveurs du réseau Pumpfoil si tu y consens toi-même ; aucune publicité.",
         "imp.huawei4": "Tu peux révoquer l’accès à tout moment : dans l’app Pumpfoil sur la carte de la montre HUAWEI (« Déconnecter ») ou dans HUAWEI Health. Huawei est responsable du traitement de son côté selon sa propre politique de confidentialité.",
+        "imp.huawei5": "<b>Journal technique :</b> Quand tu connectes une montre HUAWEI, ou que tu essaies, l’app Android envoie à pumpfoil.org un journal technique de cette connexion : modèles de la montre et du téléphone, versions de l’app et du système, heures et résultats de l’autorisation, de la connexion, du transfert et de l’identification. Il ne contient ni lieux, ni mesures, ni mots de passe, sert uniquement à la recherche d’erreurs et est supprimé après 90 jours ou avec ton compte.",
         "imp.huaweiIntro": "Si tu enregistres avec l’app Pumpfoil sur une montre HUAWEI, l’enregistrement nous parvient via ton téléphone :",
         "imp.huaweiTitle": "Montres HUAWEI (HUAWEI Health / Wear Engine)",
-        "imp.intro": "Cette app est une communauté : les sessions de foil sont partagées avec les autres. Voici précisément quelles données sont visibles et par qui.",
+        "imp.intro": "Cette app est une communauté : les sessions de foil sont partagées avec les autres. Voici précisément quelles données sont visibles et par qui. Ce qui, avec ton consentement, est aussi visible dans le réseau Pumpfoil est décrit sous « Réseau Pumpfoil ».",
         "imp.map1": "La <b>carte routière</b> provient d'<b>OpenStreetMap</b>. Lorsqu'une carte s'affiche, ton navigateur charge les tuiles directement depuis leurs serveurs, ce qui transmet ton adresse IP et la zone affichée. Fournisseur : OpenStreetMap Foundation, Royaume-Uni.",
         "imp.map2": "Si tu passes en <b>Satellite</b> avec le bouton sur la carte, les images aériennes proviennent d'<b>Esri</b> (Esri, Maxar, Earthstar Geographics) — là aussi directement depuis leurs serveurs et là aussi avec ton adresse IP. Cela n'arrive <b>que</b> si tu changes de vue ; ton choix est mémorisé localement sur ton appareil.",
         "imp.mapApple": "Dans l'<b>application iPhone et Apple Watch</b>, la carte ET les images aériennes proviennent d'<b>Apple Plans</b>, et non d'OpenStreetMap ou d'Esri. L'affichage d'une carte transmet la zone affichée à Apple ; Apple en est responsable selon sa politique de confidentialité. L'<b>application Android</b> fonctionne comme le navigateur : carte routière d'OpenStreetMap, images aériennes d'Esri.",
@@ -2692,22 +2779,25 @@ enum LocTeam {
         "imp.owner1": "<b>Données brutes</b> de tes sessions (points GPS individuels, accélération 25 Hz) — p. ex. pour le labeling.",
         "imp.owner2": "Labels, rognage, ré-analyse, importer/supprimer des photos.",
         "imp.owner3": "Ton <b>adresse e-mail</b> et les réglages du compte — jamais visibles par les autres utilisateurs.",
-        "imp.owner4": "Toi seul vois qui a aimé ta session ; les autres ne voient que le nombre. Qui a signalé « semble faux » ou « inapproprié » n'est montré à personne.",
+        "imp.owner4": "Toi seul vois qui a aimé ta session ; les autres ne voient que le nombre. Qui a signalé « Ne ressemble pas à du pumpfoil » n'est montré à personne.",
         "imp.owner5": "<b>Enregistrements en cours</b> : si ton enregistreur téléphone envoie en direct (interrupteur « Envoi en direct » dans le profil, désactivable), les données GPS et de mouvement arrivent sur notre serveur pendant l'enregistrement. Tu vois qu'il enregistre et depuis quand sur tes autres appareils et tes montres. Avec ton nom, seuls tes amis confirmés le voient en plus de toi, avec le spot (voir « Tes amis ») ; sans nom, ton spot peut devenir vert sur la carte des spots (point suivant). Pour les montres, « enregistre probablement » se déduit uniquement du moment où l'app de la montre s'est manifestée pour la dernière fois. La session elle-même n'apparaît aux autres qu'une fois terminée.",
-        "imp.owner6": "<b>Spots actifs</b> : la carte colore en vert les spots où quelqu'un pumpe probablement en ce moment. Nous prenons le spot situé à moins de 1 km de ton enregistrement téléphone en cours ou de la position que ta montre envoie une fois au démarrage (seul le spot est enregistré, pas la position), puis après l'envoi le spot de ta session. S'il n'y a aucun spot à proximité, si la session n'a aucun run détecté ou si tu la supprimes, tu ne comptes pas comme actif. Un spot seul ne devient vert qu'avec au moins 4 riders ces 180 derniers jours ; les petits spots ne colorent qu'un groupe, et seulement si les spots de la zone ont eu plus de 5 riders ces 90 derniers jours. Aucun nom n'est affiché. Tu peux le désactiver dans ton profil (« M'afficher sur la carte des spots »).",
+        "imp.owner6": "<b>Spots actifs</b> : la carte colore en vert les spots où quelqu'un pumpe probablement en ce moment. Nous prenons le spot situé à moins de 1 km de ton enregistrement téléphone en cours ou de la position que ta montre envoie une fois au démarrage (seul le spot est enregistré, pas la position), puis après l'envoi le spot de ta session. S'il n'y a aucun spot à proximité, si la session n'a aucun run détecté ou si tu la supprimes, tu ne comptes pas comme actif. Un spot seul ne devient vert qu'avec au moins 4 riders ces 180 derniers jours ; les petits spots ne colorent qu'un groupe, et seulement si les spots de la zone ont eu plus de 5 riders ces 90 derniers jours. Aucun nom n'est affiché. Tu peux le désactiver dans ton profil (« M'afficher sur la carte des spots »). Si tu as consenti au réseau Pumpfoil sans restreindre le lieu et l'heure de départ, tu comptes aussi pour les spots verts sur les cartes d'autres serveurs (là aussi sans nom ; l'interrupteur du profil s'applique également).",
         "imp.ownerTitle": "🔒 Toi seul (propriétaire de la session)",
-        "imp.privacyText": "Toutes les données importées sont conservées durablement. Pour supprimer, utilise le bouton « Supprimer le compte » dans ton profil (app web ou app iOS/Android) — il supprime définitivement ton compte avec toutes les sessions, données brutes et photos. Le transfert est chiffré (HTTPS).",
+        "imp.privacyText": "Toutes les données importées sont conservées durablement. Pour supprimer, utilise le bouton « Supprimer le compte » dans ton profil (app web ou app iOS/Android) — il supprime définitivement ton compte avec toutes les sessions, données brutes et photos. Ce qui se trouvait dans le réseau Pumpfoil est supprimé par les autres serveurs après un marqueur de suppression de pumpfoil.org, généralement en quelques minutes ; les résultats définitifs des événements à l'échelle de la Federation restent (voir « Réseau Pumpfoil »). Le transfert est chiffré (HTTPS).",
         "imp.privacyTitle": "Suppression des données",
+    ]
+
+    private static let _fr3: [String: String] = [
         "imp.public1": "<b>Photos importées</b> et <b>photos de profil</b> : les fichiers image se trouvent sous un lien aléatoire non devinable. Quiconque connaît ce lien (p. ex. transféré) peut ouvrir l'image même sans compte. Les données EXIF/GPS des photos sont supprimées à l'import.",
         "imp.public2": "L'app web elle-même et le téléchargement de l'app de la montre.",
         "imp.public3": "<b>Classements d'équipe publics</b> : si la direction d'une équipe rend ses classements publics, tout le monde les voit sans connexion, y compris via les liens d'événement partagés : rang, nom affiché, initiales et valeur. Les sessions, spots et photos de profil ne sont visibles que pour les utilisateurs connectés. Les moteurs de recherche n'indexent pas les pages d'équipe.",
-        "imp.public4": "<b>Événements globaux</b> de pumpfoil.org : toute personne ayant des sessions correspondantes y participe automatiquement, sans inscription. Leurs classements sont visibles via le lien de l'événement sans connexion (rang, nom affiché, initiales, valeur), et tes valeurs comptent pour le classement de tes équipes. Tu peux désactiver cela dans ton profil sous « Confidentialité » avec « Ne pas participer aux événements globaux » ; tu disparais alors aussi des événements déjà terminés.",
+        "imp.public4": "<b>Événements globaux</b> de pumpfoil.org : toute personne ayant des sessions correspondantes y participe automatiquement, sans inscription. Leurs classements sont visibles via le lien de l'événement sans connexion (rang, nom affiché, initiales, valeur), et tes valeurs comptent pour le classement de tes équipes. Tu peux désactiver cela dans ton profil sous « Confidentialité » avec « Ne pas participer aux événements globaux » ; tu disparais alors aussi des événements déjà terminés. Cela ne vaut que pour les événements organisés par pumpfoil.org seul. Aux événements à l'échelle de la Federation, tu ne participes qu'avec ton consentement, et un résultat définitif reste affiché (voir « Réseau Pumpfoil »).",
         "imp.publicTitle": "🌍 Public (tout le monde sur Internet, sans connexion)",
         "imp.teams1": "<b>Tu décides</b> si tu rejoins une équipe ; la fenêtre d'adhésion t'indique avant si ses classements sont actuellement publics. Tu peux partir à tout moment et disparais alors immédiatement des classements de l'équipe. Tu ne restes dans le résultat figé que pour les événements déjà terminés.",
-        "imp.teams2": "<b>La direction de l'équipe décide</b> si les classements sont publics, qui voit la liste des membres (membres seulement ou tous les utilisateurs connectés) et quels classements et événements existent. En rejoignant l'équipe, tu acceptes que les classements puissent être publics, même s'ils ne le sont pas actuellement ; ton nom affiché et ton rang sont alors visibles sans connexion. Il n'est pas possible de masquer des membres individuellement.",
+        "imp.teams2": "<b>La direction de l'équipe décide</b> si les classements sont publics, qui voit la liste des membres (membres seulement ou tous les utilisateurs connectés) et quels classements et événements existent. En rejoignant l'équipe, tu acceptes que les classements puissent être publics, même s'ils ne le sont pas actuellement ; ton nom affiché et ton rang sont alors visibles sans connexion. Il n'est pas possible de masquer des membres individuellement. Elle décide aussi si l'équipe est affichée dans le réseau Pumpfoil ; tu n'y apparais qu'avec ton consentement (à l'adhésion ou par ton consentement au réseau Pumpfoil).",
         "imp.teams3": "Toutes tes sessions comptent, y compris celles d'avant ton adhésion ; pour les événements, seulement celles dans la période. Les places 1 à 3 d'un événement reçoivent un badge sur leur page de profil.",
         "imp.teams4": "Quand tu demandes à rejoindre une équipe, la direction et les modérateurs voient sur quels spots et dans quels sports tu as été actif jusqu'ici (seulement le nombre de sessions).",
-        "imp.teams5": "Une équipe n'apparaît publiquement avec nom, description, blason et image qu'après notre validation. Si ton compte est supprimé, tu disparais de toutes les équipes et de tous les classements, y compris des résultats d'événement figés.",
+        "imp.teams5": "Une équipe n'apparaît publiquement avec nom, description, blason et image qu'après notre validation. Si ton compte est supprimé, tu disparais de toutes les équipes et de tous les classements, y compris des résultats d'événement figés. Font exception les résultats définitifs des événements à l'échelle de la Federation auxquels tu as participé : ils restent (voir « Réseau Pumpfoil »).",
         "imp.teamsTitle": "🏁 Équipes : ce que tu décides et ce que décide la direction de l'équipe",
         "imp.title": "Mentions légales",
         "imp.werteText": "Nous ne garantissons qu'une seule chose : le serveur exécute le code source public publié sur GitHub. Ce qu'il calcule à partir des données envoyées est affiché, même si les chiffres sont faux ou inattendus. Nous ne garantissons pas que les mesures, sessions, records, classements et événements soient exacts ou non manipulés.",
@@ -2717,9 +2807,6 @@ enum LocTeam {
         "imp.yt2": "Ce n'est que lorsque tu <b>cliques</b> sur une vidéo que le lecteur YouTube (mode « confidentialité renforcée », youtube-nocookie.com) est chargé. Google/YouTube reçoit alors ton adresse IP et peut déposer des cookies. En cliquant, tu y consens.",
         "imp.ytNote": "Fournisseur : Google Ireland Ltd. Plus d'infos dans la <a href=\"https://policies.google.com/privacy\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-400 hover:underline\">politique de confidentialité de Google</a>.",
         "imp.ytTitle": "Vidéos YouTube intégrées",
-    ]
-
-    private static let _fr3: [String: String] = [
         "leader.totalDistance": "Distance on-foil totale",
         "leader.totalTime": "Temps on-foil total",
         "ref.ablehnen": "Rejeter",
@@ -2746,6 +2833,9 @@ enum LocTeam {
         "ref.fehler.schon_gemeldet": "Ce run a déjà été signalé.",
         "ref.fehler.schon_vorhanden": "Il existe déjà une correction pour ce run.",
         "ref.fehler.uebergang": "Cette étape n'est pas possible depuis le statut actuel.",
+    ]
+
+    private static let _fr4: [String: String] = [
         "ref.fehler.zu_viele": "Trop de demandes pour cet événement.",
         "ref.feldGrund": "Motif",
         "ref.feldIntern": "Note interne (referees uniquement)",
@@ -2765,9 +2855,6 @@ enum LocTeam {
         "ref.hinweis.gemeldet": "Signalé",
         "ref.hinweis.kurz_vor_schluss": "Commencé peu avant la fin",
         "ref.kandidaten": "Tête de chaque catégorie",
-    ]
-
-    private static let _fr4: [String: String] = [
         "ref.kandidatenHinweis": "Les meilleures places de chaque classement avec le run qui compte. Les remarques signalent ce qui mérite un coup d'œil.",
         "ref.kommentarPlatzhalter": "Commentaire pour les autres referees…",
         "ref.korrekturen": "Corrections",
@@ -2794,6 +2881,9 @@ enum LocTeam {
         "ref.titel": "Referee Board",
         "ref.veroeffentlichen": "Publier",
         "ref.verwerfen": "Abandonner",
+    ]
+
+    private static let _fr5: [String: String] = [
         "ref.vonTeilnehmer": "Signalé par {von}",
         "ref.vorschau": "Affiché publiquement",
         "ref.wirdGeprueft": "en revue",
@@ -2813,9 +2903,6 @@ enum LocTeam {
         "team.adresseTeilen.oeffentlich": "Tu peux partager et publier cette adresse partout, y compris avec des personnes sans compte pumpfoil.org : elles y verront les classements (rang, nom, valeur).",
         "team.adresseTeilen.titel": "Adresse de l'équipe à partager",
         "team.adresseTeilen.wartet": "Les classements sont réglés sur public, mais l'apparence n'est pas encore validée. D'ici là, les personnes sans compte ne voient rien à cette adresse.",
-    ]
-
-    private static let _fr5: [String: String] = [
         "team.aktivste": "Équipes les plus actives",
         "team.alle": "Toutes les équipes",
         "team.alleEvents": "Tous les événements",
@@ -2842,6 +2929,9 @@ enum LocTeam {
         "team.banner.handy": "Téléphone",
         "team.banner.hinweis": "Image large au-dessus de l'en-tête de l'équipe, idéalement 1600 × 500 px (au moins 800 px de large, nettement plus large que haute).",
         "team.banner.hochladen": "Importer la bannière",
+    ]
+
+    private static let _fr6: [String: String] = [
         "team.banner.rechner": "Ordinateur",
         "team.banner.titel": "Bannière de l'équipe",
         "team.beitritt": "Adhésion",
@@ -2861,9 +2951,6 @@ enum LocTeam {
         "team.err.bild_zu_hoch": "L'image est trop haute : elle doit être au moins une fois et demie plus large que haute.",
         "team.err.bild_zu_klein": "L'image est trop petite : au moins 800 px de large.",
         "team.err.event_eingefroren": "Le résultat est déjà définitif, l'événement ne peut plus être modifié.",
-    ]
-
-    private static let _fr6: [String: String] = [
         "team.err.event_leer": "Choisis au moins un classement ou un total.",
         "team.err.event_vorbei": "L'événement est déjà terminé.",
         "team.err.event_zeitraum": "La fin doit être après le début, au plus 62 jours plus tard.",
@@ -2890,6 +2977,9 @@ enum LocTeam {
         "team.err.vorschlag_vorlauf": "On ne peut proposer que jusqu'à 3 jours avant le début.",
         "team.err.zu_viele_events": "20 événements en cours ou à venir maximum.",
         "team.err.zu_viele_tafeln": "20 classements maximum.",
+    ]
+
+    private static let _fr7: [String: String] = [
         "team.err.zu_viele_teams": "Tu diriges déjà le nombre maximal d'équipes.",
         "team.err.zu_viele_wartend": "Trois de tes équipes attendent déjà une validation.",
         "team.event.alleSpots": "Tous les spots",
@@ -2909,9 +2999,6 @@ enum LocTeam {
         "team.event.endetIn": "Se termine dans",
         "team.event.endstand": "Classement final",
         "team.event.ergebnis": "Résultats",
-    ]
-
-    private static let _fr7: [String: String] = [
         "team.event.gemessen": "Mesuré",
         "team.event.global": "Global",
         "team.event.globalHaken": "Événement global – tout le monde participe automatiquement, sans inscription",
@@ -2919,7 +3006,6 @@ enum LocTeam {
         "team.event.globalHinweisAus": "Tu t'es désinscrit des événements globaux.",
         "team.event.globalOptIn": "Modifier dans Réglages › Confidentialité.",
         "team.event.globalOptOut": "Tu peux te désinscrire dans Réglages › Confidentialité.",
-        "team.event.keineAktuellen": "Aucun événement en cours, et aucun ne commence dans les trois prochains jours.",
         "team.event.keineGlobalen": "Aucun événement global en cours, et aucun ne commence dans les trois prochains jours.",
         "team.event.keineTeams": "Aucun membre d'équipe dans cet événement pour l'instant.",
         "team.event.loeschenFrage": "Supprimer l'événement « {titel} » ?",
@@ -2934,10 +3020,14 @@ enum LocTeam {
         "team.event.mitTeams": "Avec :",
         "team.event.neu": "Créer un événement",
         "team.event.neuLaden": "Actualiser",
+        "team.event.nochKeine": "Cette équipe n’a pas encore d’événement.",
         "team.event.nochNichts": "Les classements apparaissent dès que l'événement a commencé.",
         "team.event.ohneDateien": "Ne compter que les enregistrements de montre, de l'app ou d'un compte lié (pas de fichiers FIT, GPX ou TCX importés à la main)",
         "team.event.ohneDateienKurz": "Seuls comptent les enregistrements de montre, de l'app ou d'un compte lié, pas les fichiers importés.",
         "team.event.ohneVorlage": "Sans modèle",
+    ]
+
+    private static let _fr8: [String: String] = [
         "team.event.promotedBy": "promoted by {team}",
         "team.event.regelnTitel": "Règles de l'événement",
         "team.event.sekunden": "s",
@@ -2957,9 +3047,6 @@ enum LocTeam {
         "team.event.stand.titelVorschau": "Sera évalué avec",
         "team.event.stand.vorschau": "Enregistré quand le classement est figé.",
         "team.event.standUm": "État à {zeit}",
-    ]
-
-    private static let _fr8: [String: String] = [
         "team.event.start": "Début",
         "team.event.startIn": "Commence dans",
         "team.event.status.auswertung": "résultats en attente",
@@ -2986,6 +3073,9 @@ enum LocTeam {
         "team.event.vorlage": "Modèle",
         "team.event.vorschlag.abgelehnt": "Refusé.",
         "team.event.vorschlag.angenommen": "Cet événement est maintenant global et affiche « promoted by » avec ton équipe.",
+    ]
+
+    private static let _fr9: [String: String] = [
         "team.event.vorschlag.gesperrt": "Seul pumpfoil.org modifie le titre, la période et le classement ; vous gardez la main sur la description et l'image.",
         "team.event.vorschlag.hinweis": "pumpfoil.org examine la proposition. Si elle est acceptée, toute personne ayant des sessions correspondantes compte et l'événement affiche « promoted by » avec ton équipe. Ensuite, seul pumpfoil.org modifie le titre, la période et le classement. Possible jusqu'à 3 jours avant le début.",
         "team.event.vorschlag.knopf": "Proposer",
@@ -3005,9 +3095,6 @@ enum LocTeam {
         "team.events": "Événements",
         "team.eventsGlobal": "Événements globaux",
         "team.eventsMeineTeams": "Événements de tes équipes",
-    ]
-
-    private static let _fr9: [String: String] = [
         "team.farbe": "Couleur de l'équipe",
         "team.finden": "Trouver une équipe",
         "team.findenPlatzhalter": "Chercher une équipe …",
@@ -3034,6 +3121,9 @@ enum LocTeam {
         "team.ics.titel": "S'abonner à tous les événements globaux dans votre calendrier – les nouveautés et changements apparaissent automatiquement",
         "team.join.anfrage": "Ta demande est envoyée au responsable de l'équipe, qui décide.",
         "team.join.anfrageProfil": "Pour l'examiner, elle voit sur quels spots et dans quels sports tu as été actif jusqu'ici (seulement le nombre de sessions).",
+    ]
+
+    private static let _fr10: [String: String] = [
         "team.join.anfragen": "Envoyer la demande",
         "team.join.angefragt": "Demande envoyée.",
         "team.join.beitreten": "Rejoindre",
@@ -3053,9 +3143,6 @@ enum LocTeam {
         "team.k.sprint_60s": "Minute lancée la plus rapide",
         "team.k.sum_distance": "Distance on-foil totale",
         "team.k.sum_pumps": "Pumps au total",
-    ]
-
-    private static let _fr10: [String: String] = [
         "team.k.sum_runs": "Runs au total",
         "team.k.sum_sessions": "Sessions",
         "team.k.sum_spots": "Spots",
@@ -3082,6 +3169,9 @@ enum LocTeam {
         "team.logbuchHinweis": "Qui a battu quel record de l'équipe, et quand. Mis à jour chaque nuit.",
         "team.logbuchLeer": "Aucune entrée pour l'instant. Le premier état arrive la nuit qui suit la création des classements.",
         "team.logoHochladen": "Importer un blason",
+    ]
+
+    private static let _fr11: [String: String] = [
         "team.meine": "Mes équipes",
         "team.mitglieder": "Membres",
         "team.mitgliederAnzahl": "{n} membres",
@@ -3101,9 +3191,6 @@ enum LocTeam {
         "team.podest.stumm": "Muet",
         "team.podest.ton": "Jouer le son du vainqueur",
         "team.primaer": "Équipe principale",
-    ]
-
-    private static let _fr11: [String: String] = [
         "team.primaerHinweis": "Dans les événements globaux, tu ne comptes que pour une équipe : ton équipe principale, sauf si tu en choisis une autre sur la page de l’événement.",
         "team.primaerSetzen": "Définir comme équipe principale",
         "team.profilHinweis": "Crée ou rejoins des équipes avec leurs propres classements.",
@@ -3130,6 +3217,9 @@ enum LocTeam {
         "team.regeln.loeschen.titel": "Supprimer une équipe",
         "team.regeln.logbuch.text": "Le journal note qui a battu quel record de l'équipe, et quand. Il est mis à jour chaque nuit.\nLa première entrée d'un classement est l'état lors de la première nuit après sa création.\nPour les meilleures valeurs, chaque amélioration compte, même la sienne propre. Pour les totaux, cela ne compte que lorsque quelqu'un prend la tête.\nSi un record baisse parce qu'une session a été supprimée ou que quelqu'un a quitté l'équipe, il est ajusté discrètement, sans entrée.",
         "team.regeln.logbuch.titel": "Journal",
+    ]
+
+    private static let _fr12: [String: String] = [
         "team.regeln.oeffentlich.text": "En interne, une équipe peut tout faire. Elle n'apparaît à l'extérieur qu'une fois que nous avons vérifié et validé son nom, son adresse, sa description, son blason et sa couleur.\nLa bannière passe par la même validation que le blason. Les responsables choisissent la partie visible sans nouvelle validation ; s'ils retirent la bannière, elle disparaît aussitôt de la page publique aussi.\nSi une équipe validée modifie son apparence, cela s'applique tout de suite dans l'équipe, et en public après une nouvelle validation.\nLes équipes validées figurent sur la page « Toutes les équipes ». Leurs événements sont sur la page de l'équipe ; la communauté n'affiche que les événements globaux de pumpfoil.org.\nSi le responsable rend les classements publics, tout le monde les voit, même sans connexion, mais seulement le rang, le nom affiché, les initiales et la valeur. Les sessions, spots, dates et photos de profil ne sont visibles que pour les utilisateurs connectés.\nLes moteurs de recherche n'indexent pas les pages d'équipe.\nLe responsable décide qui voit la liste des membres : seulement les membres, ou tous les utilisateurs connectés.",
         "team.regeln.oeffentlich.titel": "Ce qui est public",
         "team.regeln.referee.text": "Les responsables et modérateurs de l'équipe sont les referees ; pour les événements globaux, c'est pumpfoil.org et, pour un événement proposé, aussi l'équipe qui l'a proposé. Dans le referee board, ils peuvent retirer des runs du classement d'un événement, par ex. autre sport, erreur de mesure, même sortie enregistrée deux fois ou aide extérieure.\nChaque correction suit des étapes contrôlées : brouillon, en revue, publiée. Seules les corrections publiées s'appliquent. Elles apparaissent sur la page de l'événement avec le motif et un commentaire public, et le rider est prévenu.\nJusqu'à ce que le résultat soit figé (4 heures après la fin), chaque rider classé peut demander aux referees de vérifier le run de quelqu'un d'autre. Chaque run ne peut être signalé qu'une fois.\nLes referees peuvent publier ou annuler des corrections jusqu'à 24 heures après que le résultat a été figé ; il est alors recalculé. Ensuite, il est définitif.\nLes runs non reconnus ne peuvent pas être ajoutés via le referee board.",
@@ -3149,9 +3239,6 @@ enum LocTeam {
         "team.sichtbar.angemeldete": "Tous les utilisateurs connectés",
         "team.sichtbar.mitglieder": "Membres uniquement",
         "team.sichtbarkeit": "Visibilité",
-    ]
-
-    private static let _fr12: [String: String] = [
         "team.spotHinzu": "Ajouter",
         "team.spotWaehlen": "Choisir un spot …",
         "team.spots": "Spots de l'équipe",
@@ -3162,8 +3249,6 @@ enum LocTeam {
         "team.stat.sessions": "Sessions",
         "team.stat.strecke": "Distance on-foil",
         "team.stat.zeit": "Temps on-foil",
-        "team.tab.grunddaten": "Réglages de base",
-        "team.tab.verwalten": "Gestion",
         "team.tafel.alleFoils": "Tous les foils",
         "team.tafel.gpsAlle": "Les classements comptent aussi les runs enregistrés uniquement au GPS (sans données de mouvement).",
         "team.tafel.gpsEinige": "Certains classements comptent aussi les runs enregistrés uniquement au GPS (sans données de mouvement).",
@@ -3180,6 +3265,9 @@ enum LocTeam {
         "team.uebergebenFrage": "Transmettre la responsabilité à {name} ? Tu deviendras modérateur.",
         "team.vergleich.ausFahrern": "sur {n} riders",
         "team.vergleich.ausFahrern1": "sur 1 rider",
+    ]
+
+    private static let _fr13: [String: String] = [
         "team.vergleich.hinweis": "Chaque équipe compte la somme de ses {n} meilleurs riders. {sport}, y compris les sorties sans données de mouvement ; seulement les équipes aux classements publics.",
         "team.vergleich.leer": "Aucune équipe n'a encore de session sur cette période.",
         "team.vergleich.titel": "Classements des équipes",
@@ -3197,9 +3285,6 @@ enum LocTeam {
         "wk.filter": "Catégorie",
         "wk.hint": "Facultatif, sert uniquement à filtrer les classements des événements (p. ex. classement féminin). Si tu choisis une catégorie, tu apparais dans la liste filtrée ; avec « Non précisé », seulement dans le classement général.",
         "wk.m": "Hommes",
-    ]
-
-    private static let _fr13: [String: String] = [
         "wk.nb": "Non-binaire",
         "wk.none": "Non précisé",
         "wk.title": "Catégorie de classement",
@@ -3230,6 +3315,7 @@ enum LocTeam {
         "fw.7": "km/h max",
         "fw.8": "bpm media",
         "fw.9": "bpm max",
+        "garmin.limit": "Stiamo crescendo così in fretta che Garmin non riesce a stare al passo con la verifica. Per il momento i nuovi collegamenti potrebbero quindi non funzionare. Con la nostra app per l'orologio o un file FIT puoi partecipare comunque.",
         "imp.ai1": "analisi di singole sessioni (ricerca errori, controlli di plausibilità)",
         "imp.ai2": "miglioramento dei nostri modelli di rilevamento (pump e on-foil)",
         "imp.ai3": "sviluppo dell'app",
@@ -3244,17 +3330,18 @@ enum LocTeam {
         "imp.appleTitle": "Accesso Apple (« Accedi con Apple »)",
         "imp.community1": "<b>Nome visualizzato</b> e <b>foto profilo</b> (se impostati; senza nome visualizzato la sessione appare senza nome).",
         "imp.community2": "<b>Tutte le sessioni con foil rilevato</b>: data/ora, <b>spot</b> (nome dello specchio d'acqua da OpenStreetMap), la <b>mappa/traccia GPS</b> (quindi <u>dove</u> hai foilato), numero di run, distanza, velocità, battito, valori di pump/planata e le <b>foto</b> caricate.",
-        "imp.community3": "<b>Record &amp; classifiche</b> (nome, valore, spot, numero di sessioni/run/spot).",
-        "imp.community4": "<b>Like</b> (numero) e il <b>numero</b> di voti « sembra falso »/« inappropriato ».",
+        "imp.community3": "<b>Record &amp; classifiche</b> (nome, valore, spot, numero di sessioni/run/spot). Nelle classifiche e nel feed compaiono anche rider di altri server che hanno dato il consenso alla rete Pumpfoil.",
+        "imp.community4": "<b>Like</b> (numero).",
         "imp.community5": "<b>Stato online</b>: un punto verde sulla foto profilo finché hai l'app o il sito aperti. Viene salvato solo l'orario della tua ultima attività (al minuto). Disattivabile nel profilo.",
         "imp.community6": "I <b>commenti</b> sotto le sessioni, con nome visualizzato, immagine del profilo e ora. Il proprietario di una sessione può disattivare i commenti nel profilo ed eliminare quelli altrui sotto la sua sessione; puoi modificare o eliminare i tuoi commenti per un'ora. Vengono eliminati completamente insieme al tuo account.",
         "imp.community7": "<b>Team</b>: le tue iscrizioni con il tuo ruolo (chi vede l'elenco dei membri lo decide la guida del team), le tue posizioni nelle classifiche di team e i badge degli eventi sulla tua pagina profilo. Dettagli sotto «Team».",
-        "imp.community8": "<b>Chat</b>: le chat degli spot le leggono tutti gli utenti che hanno effettuato l'accesso, con nome visualizzato e immagine del profilo. La chat del team la leggono solo i membri attivi del team, i messaggi diretti solo le due persone coinvolte. Puoi bloccare chiunque.",
-        "imp.communityIntro": "Chiunque può creare un account. Una volta effettuato l'accesso, di <b>tutti</b> gli utenti si vede:",
-        "imp.communityNote": "Le sessioni <b>non sono anonime</b> — sono associate alla persona tramite il nome visualizzato. Puoi eliminare ogni sessione singolarmente in qualsiasi momento; solo le sessioni che <b>nascondi</b> non compaiono negli elenchi della community (vengono mostrate anche le sessioni solo GPS).",
+        "imp.community8": "<b>Chat</b>: le chat degli spot le leggono tutti gli utenti che hanno effettuato l'accesso, con nome visualizzato e immagine del profilo. La chat del team la leggono solo i membri attivi del team, i messaggi diretti solo le due persone coinvolte. Puoi bloccare chiunque. Se scrivi con rider di altri server, i messaggi diretti si trovano anche sul loro server.",
+        "imp.community9": "<b>Performance board</b>: chi ha un account partecipa automaticamente. La classifica stagionale mostra a tutti gli utenti connessi i primi 10 con nome visualizzato, immagine del profilo, paese, punti e giorni in acqua, e a te mostra la tua riga e quelle dei tuoi amici. Solo tu vedi i tuoi singoli piazzamenti giornalieri.",
     ]
 
     private static let _it1: [String: String] = [
+        "imp.communityIntro": "Chiunque può creare un account. I rider di altri server della rete Pumpfoil possono accedere qui con il proprio account e vedono le stesse cose. Una volta effettuato l'accesso, di <b>tutti</b> gli utenti si vede:",
+        "imp.communityNote": "Le sessioni <b>non sono anonime</b> — sono associate alla persona tramite il nome visualizzato. Puoi eliminare ogni sessione singolarmente in qualsiasi momento; solo le sessioni che <b>nascondi</b> non compaiono negli elenchi della community (vengono mostrate anche le sessioni solo GPS).",
         "imp.communityTitle": "👥 Visibile a ogni persona registrata (community)",
         "imp.conn1": "Al momento del collegamento vieni reindirizzato al rispettivo provider e accedi lì (OAuth). Riceviamo un token di accesso e i dati di allenamento/workout che condividi (tra cui traccia GPS, tempo, frequenza cardiaca).",
         "imp.conn2": "Questi dati vengono importati esclusivamente come tue sessioni e trattati come le tue altre sessioni.",
@@ -3269,19 +3356,38 @@ enum LocTeam {
         "imp.fbIntro": "Se accedi con il tuo account Facebook, trattiamo esclusivamente i dati seguenti:",
         "imp.fbNote": "Se rimuovi pumpfoil.org nelle impostazioni di Facebook, cancelliamo automaticamente il collegamento; il tuo account Pumpfoil resta. Lo stato di una richiesta del genere lo trovi su <a href=\"/datenloeschung\" class=\"text-brand-400 hover:underline\">Cancellazione dei dati</a>, e puoi eliminare del tutto il tuo account quando vuoi dal profilo.",
         "imp.fbTitle": "Accesso con Facebook (“Continua con Facebook”)",
-        "imp.friends1": "Gli amici vedono tutta la tua pagina profilo, anche le sezioni che hai nascosto nel profilo, e il tuo peso.",
-        "imp.friends2": "Quando stai pompando, vedono in quale spot e ricevono una notifica, anche se ti sei nascosto sulla mappa degli spot. L'elenco delle sessioni e le classifiche hanno una vista solo con gli amici.",
+        "imp.fed1": "Scegli esattamente una di tre possibilità: <b>non partecipare</b> (predefinito), <b>livello 1</b> o <b>livello 2</b> — in Impostazioni › Federation o all'iscrizione a un evento di tutta la Federation. Puoi cambiare la scelta lì in qualsiasi momento.",
+        "imp.fed10": "Ogni consenso e ogni revoca viene salvato con momento e versione del testo (senza indirizzo IP), così possiamo dimostrare il consenso. Vedi la cronologia in Impostazioni › Federation › Cronologia; viene cancellata con il tuo account. Cosa di tuo si trova al momento su quale server e quando è stato inviato l'ultima volta qualcosa lì è indicato in Impostazioni › Federation › I miei dati.",
+        "imp.fed11": "<b>Protezione da guasti:</b> un server di riserva dello stesso gestore può tenere una copia sempre aggiornata di tutti i dati di pumpfoil.org (tutti gli account, indipendentemente dalla Federation); la usa solo se pumpfoil.org va fuori servizio. Se il tuo orologio non riesce a raggiungere pumpfoil.org, carica lì una registrazione; essa viene solo conservata temporaneamente e cancellata dopo la consegna, al più tardi dopo 30 giorni.",
+        "imp.fed2": "<b>Livello 1 — classifiche e Performance Board:</b> il tuo nome visualizzato, paese, immagine del profilo e badge di supporter; per ogni sessione data e ora di inizio, sport, attrezzatura (foil, stabilizzatore, lunghezza dell'albero, tavola), didascalia, se il telefono era sulla tavola, i valori chiave (run, distanza, tempo, valori massimi, pump, planata più lunga, sprint) e il numero di Mi piace e commenti. Questo va firmato a tutti i server della rete, anche a quelli che si aggiungeranno in futuro, per le loro classifiche, record, feed, mappe degli spot e heatmap; nei piazzamenti del giorno conti solo senza nome, come parte del gruppo. Agli eventi di tutta la Federation ti iscrivi tu, evento per evento. Mai: traccia, singoli run, foto, battito, dati grezzi, e-mail.",
+        "imp.fed3": "<b>Livello 2 — in più traccia e dettagli:</b> singoli run, traccia con velocità e cadenza di pump per ogni punto, pump rilevati, finestre di sprint, dispositivo e durata, foto (ridotte, senza metadati) e link ai video — a tutti i server raggiungibili tramite connessioni di livello 2; i server che scambiano solo il livello 1 non li ricevono mai. Con il livello 2 partecipi automaticamente a tutti gli eventi di tutta la Federation dal loro inizio; il tuo ritiro da un evento resta valido.",
+        "imp.fed4": "In «Privacy nella rete» puoi <b>limitare</b> tre informazioni: <b>luogo e spot</b> (allora nessun luogo, nessuno spot, non sulle mappe degli spot e sulle heatmap, la traccia del livello 2 è molto spostata), l'<b>ora di inizio esatta</b> (allora solo l'ora intera) e il <b>battito</b>. Al momento del consenso luogo e ora di inizio sono preselezionati, il battito no. Le impostazioni valgono per tutto ciò che va nella rete, anche per gli eventi.",
+        "imp.fed5": "Il tuo <b>battito</b> è un dato sanitario. Non è preselezionato ed esce solo con i dettagli del livello 2 se spunti espressamente «Battito» (art. 9 par. 2 lett. a GDPR), finché la spunta è attiva, e mai verso gli host degli eventi.",
+        "imp.fed6": "<b>Eventi di tutta la Federation:</b> se partecipi, l'host — e solo lui — riceve ciò che serve per la classifica: nome, paese, immagine del profilo, categoria di classifica e, per ogni sessione nel periodo dell'evento, valori chiave, tempi, spot, foil, run e mappa, secondo le tue limitazioni e mai con il battito. I dati viaggiano cifrati; i server intermedi non possono leggerli. Evento e risultato li vedono tutti i server della rete. Puoi ritirarti fino alla fine dell'evento più il tempo di attesa; dopo il risultato resta pubblico, anche se in seguito cancelli il tuo account (posizione, evento, data, nome, paese, categoria di classifica, valore). Gli eventi organizzati solo da pumpfoil.org restano su pumpfoil.org.",
+        "imp.fed7": "Solo con il consenso puoi mettere Mi piace, commentare e valutare sessioni di rider di altri server, scrivere loro e diventare loro amico. Ciò che scrivi si trova anche sul loro server e viene moderato lì. Gli amici su altri server vedono la tua pagina profilo come gli amici qui (vedi «I tuoi amici»). Senza consenso non è possibile, e i tuoi commenti non vanno ad altri server (solo il loro numero).",
+        "imp.fed8": "Se hai meno di 16 anni, nulla di tuo lascia pumpfoil.org — nemmeno con il consenso.",
+        "imp.fed9": "<b>Revoca</b> in qualsiasi momento in Impostazioni › Federation: pumpfoil.org invia marcatori di cancellazione firmati e tutti i server cancellano le loro copie, di solito entro pochi minuti. Vieni ritirato dagli eventi di tutta la Federation in corso, esci dai team di altri server, le amicizie con rider di altri server terminano. Il ritorno dal livello 2 al livello 1 cancella solo traccia e dettagli. Se cancelli una sessione o il tuo account, anche in questo caso un marcatore di cancellazione va a tutti i server. Puoi dare di nuovo il consenso non prima di un'ora dopo una revoca.",
+        "imp.fedIntro": "pumpfoil.org fa parte di una rete di server Pumpfoil indipendenti. Ogni server è sotto la responsabilità del proprio gestore. Se qualcosa di tuo va ad altri server lo decidi tu — il predefinito è: nulla.",
+        "imp.fedMeldung": "<b>«Non sembra pumpfoil»:</b> se segnali così una sessione di un rider di un altro server, la segnalazione va al suo server — senza il tuo nome, solo con uno pseudonimo che solo pumpfoil.org può ricondurre a te; questo è possibile anche senza consenso. Se al contrario qualcuno segnala una delle tue sessioni presenti nella rete, essa è nascosta ovunque finché qui non la assegni a uno sport.",
+        "imp.fedNote": "La base è il tuo consenso (art. 6 par. 1 lett. a GDPR, per il battito art. 9 par. 2 lett. a GDPR). Per i dati che un altro server ha ricevuto da te è responsabile il suo gestore; quali server siano al momento è indicato in Impostazioni › Federation › Rete. Backup cifrati o mirror presso server di altri gestori non li scegli tu: sarebbe un trattamento per conto tra i gestori e per pumpfoil.org al momento non esiste.",
+        "imp.fedRuht": "<b>La rete è attualmente disattivata.</b> Nessun server di un altro gestore è collegato e nulla di tuo va ad altri gestori. Di seguito è descritto come funzionerebbe con il tuo consenso.",
+        "imp.fedTitle": "Rete Pumpfoil (Federation) — solo con il tuo consenso",
+        "imp.friends1": "Gli amici vedono tutta la tua pagina profilo, anche le sezioni che hai nascosto nel profilo, e il tuo peso. Questo vale anche per gli amici su altri server della rete Pumpfoil, se entrambi avete dato il consenso alla rete.",
+        "imp.friends2": "Quando stai pompando, vedono in quale spot e ricevono una notifica, anche se ti sei nascosto sulla mappa degli spot. L'elenco delle sessioni e le classifiche hanno una vista solo con gli amici. Agli amici su altri server lo mostri solo con il livello 2 e se lo attivi espressamente per quel singolo amico.",
         "imp.friends3": "I luoghi nascosti restano nascosti, i tuoi dati grezzi restano privati. Tu vedi lo stesso di loro. Se uno di voi termina l'amicizia, da quel momento nessuno vede più i dati da amico dell'altro.",
         "imp.friendsTitle": "🤝 I tuoi amici (solo quando avete accettato entrambi)",
         "imp.garmin1": "<b>Quali dati:</b> solo le attività che registri dopo il collegamento – percorso, tempo, velocità, frequenza cardiaca e, se l'orologio l'ha registrata, l'accelerazione. Scartiamo le attività senza GPS, a meno che non appartengano a una registrazione della nostra app per orologio. Quali profili arrivano lo scegli in «Orologio e account». Non recuperiamo attività precedenti né dati sulla salute (sonno, stress, passi …).",
-        "imp.garmin2": "<b>A che scopo:</b> riconoscere le tue uscite e mostrartele, con record personali, spot e classifiche della community. Lì sono visibili agli utenti registrati come le tue altre sessioni.",
+        "imp.garmin2": "<b>A che scopo:</b> riconoscere le tue uscite e mostrartele, con record personali, spot e classifiche della community. Lì sono visibili agli utenti registrati come le tue altre sessioni. Se dai tu stesso il consenso alla rete Pumpfoil, vanno anche ai suoi server, come le tue altre sessioni (vedi «Rete Pumpfoil»).",
         "imp.garmin2b": "Nelle classifiche di team pubbliche e negli eventi globali, posizione, nome visualizzato e valore compaiono anche senza accesso (vedi «Pubblico» sopra).",
-        "imp.garmin3": "<b>Chi li riceve:</b> nessuno oltre a noi. Sono salvati sul nostro server presso Hetzner Online GmbH (accordo sul trattamento dei dati, vedi sopra). Non vendiamo i dati Garmin e non li cediamo a terzi.",
+        "imp.garmin3": "<b>Chi li riceve:</b> nessuno oltre a noi. I dati Garmin non vanno ad altri gestori, nemmeno se hai dato il consenso alla rete Pumpfoil. Sono salvati sul nostro server presso Hetzner Online GmbH (accordo sul trattamento dei dati, vedi sopra). Non vendiamo i dati Garmin e non li cediamo altrimenti a terzi.",
         "imp.garmin4": "<b>Nessuna IA:</b> i dati Garmin non vengono inviati automaticamente a servizi di IA e non vengono usati per addestrare o valutare modelli di IA. L'analisi avviene sul nostro server con il nostro codice. Solo se ci chiedi espressamente aiuto per una determinata sessione, quella singola sessione può essere esaminata nell'ambito del supporto IA (vedi sotto).",
         "imp.garmin5": "<b>I tuoi diritti:</b> puoi vedere le tue sessioni in qualsiasi momento, scaricarle come file, eliminarle una per una o rimuovere tutto con «Elimina account». Scolleghi l'account in «Orologio e account» o in Garmin Connect; in quel caso eliminiamo il token di accesso salvato.",
         "imp.garminIntro": "Se colleghi il tuo account Garmin Connect (facoltativo, in «Orologio e account»), vale inoltre quanto segue:",
         "imp.garminTitle": "Garmin Connect",
         "imp.gh1": "Il repository contiene anche screenshot delle app. Possono mostrare ciò che vedono i membri registrati, ad esempio i nomi visualizzati dei rider nei record o come autori di layout per orologi, e i nomi degli spot.",
+    ]
+
+    private static let _it2: [String: String] = [
         "imp.gh2": "Se non vuoi che il tuo nome compaia, scrivici e lo renderemo irriconoscibile nei file attuali. Le versioni precedenti restano nella cronologia del repository finché questa non viene riscritta.",
         "imp.gh3": "pumpfoil.org si limita a collegare GitHub e non carica nulla da lì. Su github.com vale l’informativa sulla privacy di GitHub.",
         "imp.gh4": "Pumpfoil è sviluppato con l'aiuto dell'assistente IA Claude, che pubblica autonomamente su GitHub le modifiche al codice sorgente. I dati degli utenti non devono finire lì e non vengono mai caricati di proposito; ogni pubblicazione viene controllata automaticamente. Non si può comunque escludere che parti di essi diventino pubbliche per errore, ad esempio nomi visualizzati, luoghi e orari delle sessioni o dati dei sensori (tracce GPS, dati di movimento, frequenza cardiaca). Ciò che è stato su GitHub può essere stato copiato da altri e non può più essere ritirato del tutto. <b>Se non vuoi correre questo rischio, non registrare né caricare sessioni con Pumpfoil.</b>",
@@ -3299,14 +3405,12 @@ enum LocTeam {
         "imp.hostTitle": "Server e hosting",
         "imp.huawei1": "<b>Trasferimento:</b> l’app dell’orologio invia la registrazione (traccia GPS, orario, dati di movimento, frequenza cardiaca) tramite HUAWEI Health all’app Pumpfoil sul tuo telefono Android (HUAWEI Wear Engine), che la carica su pumpfoil.org. HUAWEI WATCH 3, 4 e 5 possono invece caricarla direttamente dopo il collegamento con un codice.",
         "imp.huawei2": "<b>Accesso sul telefono:</b> solo informazioni di base sui tuoi orologi HUAWEI associati (nome, stato della connessione, se l’app Pumpfoil è installata sull’orologio). Non leggiamo dati dal tuo HUAWEI ID, da HUAWEI Health o da altre app.",
-        "imp.huawei3": "Le registrazioni vengono salvate solo come tue sessioni e trattate come le altre. Nessuna cessione a terzi, nessuna pubblicità.",
-    ]
-
-    private static let _it2: [String: String] = [
+        "imp.huawei3": "Le registrazioni vengono salvate solo come tue sessioni e trattate come le altre. Nessuna cessione a terzi, tranne ai server della rete Pumpfoil se dai tu stesso il consenso; nessuna pubblicità.",
         "imp.huawei4": "Puoi revocare l’accesso in qualsiasi momento: nell’app Pumpfoil sulla scheda dell’orologio HUAWEI («Scollega») o in HUAWEI Health. Huawei è responsabile del trattamento dal suo lato secondo la propria informativa sulla privacy.",
+        "imp.huawei5": "<b>Registro tecnico:</b> Quando colleghi un orologio HUAWEI, o ci provi, l’app Android invia a pumpfoil.org un registro tecnico di questa connessione: modello di orologio e telefono, versioni dell’app e del sistema, orari ed esiti di autorizzazione, connessione, trasferimento e accesso. Non contiene luoghi, misurazioni né password, serve solo alla ricerca di errori e viene cancellato dopo 90 giorni o insieme al tuo account.",
         "imp.huaweiIntro": "Se registri con l’app Pumpfoil su un orologio HUAWEI, la registrazione ci arriva tramite il tuo telefono:",
         "imp.huaweiTitle": "Orologi HUAWEI (HUAWEI Health / Wear Engine)",
-        "imp.intro": "Questa app è una community: le sessioni di foil vengono condivise con gli altri. Qui è indicato esattamente quali dati sono visibili e a chi.",
+        "imp.intro": "Questa app è una community: le sessioni di foil vengono condivise con gli altri. Qui è indicato esattamente quali dati sono visibili e a chi. Ciò che, con il tuo consenso, è visibile anche nella rete Pumpfoil è descritto in «Rete Pumpfoil».",
         "imp.map1": "La <b>mappa stradale</b> proviene da <b>OpenStreetMap</b>. Quando viene mostrata una mappa, il tuo browser carica i riquadri direttamente dai loro server, trasmettendo il tuo indirizzo IP e la porzione visualizzata. Fornitore: OpenStreetMap Foundation, Regno Unito.",
         "imp.map2": "Se passi a <b>Satellite</b> con il pulsante sulla mappa, le immagini aeree arrivano da <b>Esri</b> (Esri, Maxar, Earthstar Geographics) — anche in questo caso direttamente dai loro server e con il tuo indirizzo IP. Succede <b>solo</b> se cambi vista; la tua scelta viene ricordata localmente sul tuo dispositivo.",
         "imp.mapApple": "Nell'<b>app per iPhone e Apple Watch</b> sia la mappa SIA le immagini aeree provengono da <b>Apple Mappe</b>, non da OpenStreetMap o Esri. Mostrare una mappa invia ad Apple la porzione visualizzata; Apple ne è responsabile secondo la propria informativa sulla privacy. L'<b>app Android</b> funziona come il browser: mappa stradale da OpenStreetMap, immagini aeree da Esri.",
@@ -3323,22 +3427,25 @@ enum LocTeam {
         "imp.owner1": "<b>Dati grezzi</b> delle tue sessioni (singoli punti GPS, accelerazione 25 Hz) — es. per l'etichettatura.",
         "imp.owner2": "Etichette, taglio, ri-analisi, caricare/eliminare foto.",
         "imp.owner3": "Il tuo <b>indirizzo e-mail</b> e le impostazioni dell'account — mai visibili ad altri utenti.",
-        "imp.owner4": "Solo tu vedi chi ha messo mi piace alla tua sessione; gli altri vedono solo il numero. Chi ha segnalato «sembra falso» o «inappropriato» non viene mostrato a nessuno.",
+        "imp.owner4": "Solo tu vedi chi ha messo mi piace alla tua sessione; gli altri vedono solo il numero. Chi ha segnalato «Non sembra pumpfoil» non viene mostrato a nessuno.",
         "imp.owner5": "<b>Registrazioni in corso</b>: se il registratore del telefono carica in diretta (interruttore «Carica in diretta» nel profilo, disattivabile), i dati GPS e di movimento arrivano al nostro server già durante la registrazione. Vedi che sta registrando e da quando sugli altri tuoi dispositivi e sui tuoi orologi. Con il tuo nome, oltre a te lo vedono solo i tuoi amici confermati, insieme allo spot (vedi «I tuoi amici»); senza nome, il tuo spot può diventare verde sulla mappa degli spot (punto seguente). Per gli orologi, «probabilmente sta registrando» si ricava solo dal momento in cui l'app dell'orologio si è fatta sentire l'ultima volta. La sessione stessa compare agli altri solo quando è conclusa.",
-        "imp.owner6": "<b>Spot attivi</b>: la mappa colora di verde gli spot dove probabilmente qualcuno sta pompando adesso. Usiamo lo spot entro 1 km dalla tua registrazione col telefono in corso o dalla posizione che il tuo orologio invia una volta all'avvio (salviamo solo lo spot, non la posizione) e, dopo il caricamento, lo spot della tua sessione. Se non c'è nessuno spot vicino, la sessione non ha run riconosciuti o la elimini, non conti come attivo. Uno spot singolo diventa verde solo con almeno 4 rider negli ultimi 180 giorni; gli spot piccoli colorano solo un gruppo, e solo se gli spot della zona hanno avuto più di 5 rider negli ultimi 90 giorni. Nessun nome viene mostrato. Puoi disattivarlo nel profilo («Mostrami sulla mappa degli spot»).",
+        "imp.owner6": "<b>Spot attivi</b>: la mappa colora di verde gli spot dove probabilmente qualcuno sta pompando adesso. Usiamo lo spot entro 1 km dalla tua registrazione col telefono in corso o dalla posizione che il tuo orologio invia una volta all'avvio (salviamo solo lo spot, non la posizione) e, dopo il caricamento, lo spot della tua sessione. Se non c'è nessuno spot vicino, la sessione non ha run riconosciuti o la elimini, non conti come attivo. Uno spot singolo diventa verde solo con almeno 4 rider negli ultimi 180 giorni; gli spot piccoli colorano solo un gruppo, e solo se gli spot della zona hanno avuto più di 5 rider negli ultimi 90 giorni. Nessun nome viene mostrato. Puoi disattivarlo nel profilo («Mostrami sulla mappa degli spot»). Se hai dato il consenso alla rete Pumpfoil senza limitare luogo e ora di inizio, conti anche per gli spot verdi sulle mappe di altri server (anche lì senza nomi; l'interruttore nel profilo vale anche per questo).",
         "imp.ownerTitle": "🔒 Solo tu (proprietario della sessione)",
-        "imp.privacyText": "Tutti i dati caricati vengono conservati in modo permanente. Per eliminarli usa il pulsante « Elimina account » nel tuo profilo (app web o app iOS/Android) — rimuove definitivamente il tuo account con tutte le sessioni, i dati grezzi e le foto. Il trasferimento è cifrato (HTTPS).",
+        "imp.privacyText": "Tutti i dati caricati vengono conservati in modo permanente. Per eliminarli usa il pulsante « Elimina account » nel tuo profilo (app web o app iOS/Android) — rimuove definitivamente il tuo account con tutte le sessioni, i dati grezzi e le foto. Ciò che era nella rete Pumpfoil viene cancellato dagli altri server dopo un marcatore di cancellazione di pumpfoil.org, di solito entro pochi minuti; i risultati definitivi degli eventi di tutta la Federation restano (vedi «Rete Pumpfoil»). Il trasferimento è cifrato (HTTPS).",
         "imp.privacyTitle": "Eliminazione dei dati",
+    ]
+
+    private static let _it3: [String: String] = [
         "imp.public1": "<b>Foto caricate</b> e <b>foto profilo</b>: i file immagine si trovano sotto un link casuale non indovinabile. Chi conosce questo link (es. inoltrato) può aprire l'immagine anche senza account. I dati EXIF/GPS nelle foto vengono rimossi al caricamento.",
         "imp.public2": "L'app web stessa e il download dell'app per l'orologio.",
         "imp.public3": "<b>Classifiche di team pubbliche</b>: se la guida di un team rende pubbliche le sue classifiche, chiunque può vederle senza accedere, anche tramite link di evento condivisi: posizione, nome visualizzato, iniziali e valore. Sessioni, spot e immagini del profilo li vedono solo gli utenti che hanno effettuato l'accesso. I motori di ricerca non indicizzano le pagine dei team.",
-        "imp.public4": "<b>Eventi globali</b> di pumpfoil.org: partecipa automaticamente chi ha sessioni adatte, senza iscriversi. Le loro classifiche sono visibili tramite il link dell'evento anche senza accesso (posizione, nome visualizzato, iniziali, valore), e i tuoi valori contano per la classifica dei tuoi team. Puoi disattivarlo nel profilo sotto «Privacy» con «Non partecipare agli eventi globali»; allora sparisci anche dagli eventi già conclusi.",
+        "imp.public4": "<b>Eventi globali</b> di pumpfoil.org: partecipa automaticamente chi ha sessioni adatte, senza iscriversi. Le loro classifiche sono visibili tramite il link dell'evento anche senza accesso (posizione, nome visualizzato, iniziali, valore), e i tuoi valori contano per la classifica dei tuoi team. Puoi disattivarlo nel profilo sotto «Privacy» con «Non partecipare agli eventi globali»; allora sparisci anche dagli eventi già conclusi. Questo vale solo per gli eventi organizzati soltanto da pumpfoil.org. Agli eventi di tutta la Federation partecipi solo con il tuo consenso, e un risultato definitivo resta (vedi «Rete Pumpfoil»).",
         "imp.publicTitle": "🌍 Pubblico (chiunque su Internet, senza login)",
         "imp.teams1": "<b>Decidi tu</b> se entrare in un team; la finestra di adesione ti dice prima se le sue classifiche sono pubbliche in quel momento. Puoi uscire in qualsiasi momento e sparisci subito dalle classifiche del team. Solo negli eventi già conclusi resti nel risultato congelato.",
-        "imp.teams2": "<b>La guida del team decide</b> se le classifiche sono pubbliche, chi vede l'elenco dei membri (solo i membri o tutti gli utenti che hanno effettuato l'accesso) e quali classifiche ed eventi esistono. Entrando accetti che le classifiche possano essere pubbliche, anche se ora non lo sono; allora il tuo nome visualizzato e la tua posizione sono visibili senza accesso. Non è possibile nascondere singoli membri.",
+        "imp.teams2": "<b>La guida del team decide</b> se le classifiche sono pubbliche, chi vede l'elenco dei membri (solo i membri o tutti gli utenti che hanno effettuato l'accesso) e quali classifiche ed eventi esistono. Entrando accetti che le classifiche possano essere pubbliche, anche se ora non lo sono; allora il tuo nome visualizzato e la tua posizione sono visibili senza accesso. Non è possibile nascondere singoli membri. Decide anche se il team viene mostrato nella rete Pumpfoil; lì compari solo con il tuo consenso (all'iscrizione o tramite il tuo consenso alla rete Pumpfoil).",
         "imp.teams3": "Contano tutte le tue sessioni, anche quelle di prima dell'adesione; per gli eventi solo quelle nel periodo dell'evento. I primi tre posti di un evento ricevono un badge sulla loro pagina profilo.",
         "imp.teams4": "Se chiedi di entrare, la guida e i moderatori vedono in quali spot e in quali sport sei stato attivo finora (solo il numero di sessioni).",
-        "imp.teams5": "Un team compare pubblicamente con nome, descrizione, stemma e immagine solo dopo la nostra approvazione. Se il tuo account viene eliminato, sparisci da tutti i team e da tutte le classifiche, anche dai risultati di eventi congelati.",
+        "imp.teams5": "Un team compare pubblicamente con nome, descrizione, stemma e immagine solo dopo la nostra approvazione. Se il tuo account viene eliminato, sparisci da tutti i team e da tutte le classifiche, anche dai risultati di eventi congelati. Fanno eccezione i risultati definitivi degli eventi di tutta la Federation a cui hai partecipato: restano (vedi «Rete Pumpfoil»).",
         "imp.teamsTitle": "🏁 Team: cosa decidi tu e cosa decide la guida del team",
         "imp.title": "Note legali",
         "imp.werteText": "Promettiamo una sola cosa: sul server gira il codice sorgente pubblico di GitHub. Viene mostrato ciò che calcola dai dati caricati, anche se i numeri sono sbagliati o inattesi. Non promettiamo che misure, sessioni, record, classifiche ed eventi siano corretti o non manipolati.",
@@ -3348,9 +3455,6 @@ enum LocTeam {
         "imp.yt2": "Solo quando <b>clicchi</b> un video viene caricato il player YouTube (modalità « privacy avanzata », youtube-nocookie.com). Google/YouTube riceve allora il tuo indirizzo IP e può impostare cookie. Cliccando acconsenti a ciò.",
         "imp.ytNote": "Fornitore: Google Ireland Ltd. Maggiori dettagli nell'<a href=\"https://policies.google.com/privacy\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-400 hover:underline\">informativa sulla privacy di Google</a>.",
         "imp.ytTitle": "Video YouTube incorporati",
-    ]
-
-    private static let _it3: [String: String] = [
         "leader.totalDistance": "Distanza on-foil totale",
         "leader.totalTime": "Tempo on-foil totale",
         "ref.ablehnen": "Respingi",
@@ -3377,6 +3481,9 @@ enum LocTeam {
         "ref.fehler.schon_gemeldet": "Questo run è già stato segnalato.",
         "ref.fehler.schon_vorhanden": "Esiste già una correzione per questo run.",
         "ref.fehler.uebergang": "Questo passo non è possibile dallo stato attuale.",
+    ]
+
+    private static let _it4: [String: String] = [
         "ref.fehler.zu_viele": "Troppe richieste per questo evento.",
         "ref.feldGrund": "Motivo",
         "ref.feldIntern": "Nota interna (solo referee)",
@@ -3396,9 +3503,6 @@ enum LocTeam {
         "ref.hinweis.gemeldet": "Segnalata",
         "ref.hinweis.kurz_vor_schluss": "Iniziato poco prima della fine",
         "ref.kandidaten": "Primi posti per categoria",
-    ]
-
-    private static let _it4: [String: String] = [
         "ref.kandidatenHinweis": "I migliori posti di ogni classifica con il run che conta. Le note segnalano cosa vale la pena controllare.",
         "ref.kommentarPlatzhalter": "Commento per gli altri referee…",
         "ref.korrekturen": "Correzioni",
@@ -3425,6 +3529,9 @@ enum LocTeam {
         "ref.titel": "Referee Board",
         "ref.veroeffentlichen": "Pubblica",
         "ref.verwerfen": "Scarta",
+    ]
+
+    private static let _it5: [String: String] = [
         "ref.vonTeilnehmer": "Segnalato da {von}",
         "ref.vorschau": "Mostrato pubblicamente",
         "ref.wirdGeprueft": "in revisione",
@@ -3444,9 +3551,6 @@ enum LocTeam {
         "team.adresseTeilen.oeffentlich": "Puoi condividere e pubblicare questo indirizzo ovunque, anche con chi non ha un account pumpfoil.org: vedrà le classifiche (posizione, nome, valore).",
         "team.adresseTeilen.titel": "Indirizzo del team da condividere",
         "team.adresseTeilen.wartet": "Le classifiche sono impostate come pubbliche, ma l'aspetto non è ancora approvato. Fino ad allora chi non ha un account non vede nulla a questo indirizzo.",
-    ]
-
-    private static let _it5: [String: String] = [
         "team.aktivste": "Team più attivi",
         "team.alle": "Tutti i team",
         "team.alleEvents": "Tutti gli eventi",
@@ -3473,6 +3577,9 @@ enum LocTeam {
         "team.banner.handy": "Telefono",
         "team.banner.hinweis": "Immagine larga sopra l'intestazione del team, ideale 1600 × 500 px (almeno 800 px di larghezza, molto più larga che alta).",
         "team.banner.hochladen": "Carica immagine del team",
+    ]
+
+    private static let _it6: [String: String] = [
         "team.banner.rechner": "Computer",
         "team.banner.titel": "Immagine del team",
         "team.beitritt": "Adesione",
@@ -3492,9 +3599,6 @@ enum LocTeam {
         "team.err.bild_zu_hoch": "L'immagine è troppo alta: deve essere larga almeno una volta e mezza l'altezza.",
         "team.err.bild_zu_klein": "L'immagine è troppo piccola: almeno 800 px di larghezza.",
         "team.err.event_eingefroren": "Il risultato è già definitivo, l'evento non si può più modificare.",
-    ]
-
-    private static let _it6: [String: String] = [
         "team.err.event_leer": "Scegli almeno una classifica o un totale.",
         "team.err.event_vorbei": "L'evento è già finito.",
         "team.err.event_zeitraum": "La fine deve essere dopo l'inizio, al massimo 62 giorni dopo.",
@@ -3521,6 +3625,9 @@ enum LocTeam {
         "team.err.vorschlag_vorlauf": "Si può proporre solo fino a 3 giorni prima dell'inizio.",
         "team.err.zu_viele_events": "Al massimo 20 eventi in corso o in arrivo.",
         "team.err.zu_viele_tafeln": "Al massimo 20 classifiche.",
+    ]
+
+    private static let _it7: [String: String] = [
         "team.err.zu_viele_teams": "Guidi già il numero massimo di team.",
         "team.err.zu_viele_wartend": "Tre dei tuoi team sono già in attesa di approvazione.",
         "team.event.alleSpots": "Tutti gli spot",
@@ -3540,9 +3647,6 @@ enum LocTeam {
         "team.event.endetIn": "Termina tra",
         "team.event.endstand": "Classifica finale",
         "team.event.ergebnis": "Risultati",
-    ]
-
-    private static let _it7: [String: String] = [
         "team.event.gemessen": "Misurato",
         "team.event.global": "Globale",
         "team.event.globalHaken": "Evento globale – partecipano tutti automaticamente, senza iscrizione",
@@ -3550,7 +3654,6 @@ enum LocTeam {
         "team.event.globalHinweisAus": "Hai rinunciato agli eventi globali.",
         "team.event.globalOptIn": "Modifica in Impostazioni › Privacy.",
         "team.event.globalOptOut": "Puoi rinunciare in Impostazioni › Privacy.",
-        "team.event.keineAktuellen": "Nessun evento in corso e nessuno inizia nei prossimi tre giorni.",
         "team.event.keineGlobalen": "Al momento non c'è nessun evento globale e nessuno inizia nei prossimi tre giorni.",
         "team.event.keineTeams": "Ancora nessun membro di un team in questo evento.",
         "team.event.loeschenFrage": "Eliminare l'evento «{titel}»?",
@@ -3565,10 +3668,14 @@ enum LocTeam {
         "team.event.mitTeams": "Con:",
         "team.event.neu": "Crea evento",
         "team.event.neuLaden": "Aggiorna",
+        "team.event.nochKeine": "Questa squadra non ha ancora eventi.",
         "team.event.nochNichts": "Le classifiche compaiono non appena l'evento è in corso.",
         "team.event.ohneDateien": "Conta solo registrazioni da orologio, app o account collegato (niente file FIT, GPX o TCX caricati a mano)",
         "team.event.ohneDateienKurz": "Contano solo registrazioni da orologio, app o account collegato, nessun file caricato.",
         "team.event.ohneVorlage": "Senza modello",
+    ]
+
+    private static let _it8: [String: String] = [
         "team.event.promotedBy": "promoted by {team}",
         "team.event.regelnTitel": "Regole dell'evento",
         "team.event.sekunden": "sec",
@@ -3588,9 +3695,6 @@ enum LocTeam {
         "team.event.stand.titelVorschau": "Sarà valutato con",
         "team.event.stand.vorschau": "Salvato quando la classifica diventa definitiva.",
         "team.event.standUm": "Aggiornato alle {zeit}",
-    ]
-
-    private static let _it8: [String: String] = [
         "team.event.start": "Inizio",
         "team.event.startIn": "Inizia tra",
         "team.event.status.auswertung": "risultati in attesa",
@@ -3617,6 +3721,9 @@ enum LocTeam {
         "team.event.vorlage": "Modello",
         "team.event.vorschlag.abgelehnt": "Rifiutato.",
         "team.event.vorschlag.angenommen": "Questo evento ora è globale e mostra «promoted by» con il tuo team.",
+    ]
+
+    private static let _it9: [String: String] = [
         "team.event.vorschlag.gesperrt": "Titolo, periodo e classifica li cambia solo pumpfoil.org; descrizione e immagine restano a voi.",
         "team.event.vorschlag.hinweis": "pumpfoil.org valuta la proposta. Se viene accettata, conta chiunque abbia sessioni adatte e l'evento mostra «promoted by» con il tuo team. Da quel momento titolo, periodo e classifica li cambia solo pumpfoil.org. Possibile fino a 3 giorni prima dell'inizio.",
         "team.event.vorschlag.knopf": "Proponi",
@@ -3636,9 +3743,6 @@ enum LocTeam {
         "team.events": "Eventi",
         "team.eventsGlobal": "Eventi globali",
         "team.eventsMeineTeams": "Eventi dei tuoi team",
-    ]
-
-    private static let _it9: [String: String] = [
         "team.farbe": "Colore del team",
         "team.finden": "Trova un team",
         "team.findenPlatzhalter": "Cerca il nome del team …",
@@ -3665,6 +3769,9 @@ enum LocTeam {
         "team.ics.titel": "Iscriviti a tutti gli eventi globali nel tuo calendario – quelli nuovi e modificati compaiono da soli",
         "team.join.anfrage": "La tua richiesta va al responsabile del team, che decide.",
         "team.join.anfrageProfil": "Per valutarla, vede in quali spot e in quali sport sei stato finora (solo il numero di sessioni).",
+    ]
+
+    private static let _it10: [String: String] = [
         "team.join.anfragen": "Invia richiesta",
         "team.join.angefragt": "Richiesta inviata.",
         "team.join.beitreten": "Unisciti",
@@ -3684,9 +3791,6 @@ enum LocTeam {
         "team.k.sprint_60s": "Minuto lanciato più veloce",
         "team.k.sum_distance": "Distanza on-foil totale",
         "team.k.sum_pumps": "Pump totali",
-    ]
-
-    private static let _it10: [String: String] = [
         "team.k.sum_runs": "Run totali",
         "team.k.sum_sessions": "Sessioni",
         "team.k.sum_spots": "Spot",
@@ -3713,6 +3817,9 @@ enum LocTeam {
         "team.logbuchHinweis": "Chi ha battuto quale record del team, e quando. Aggiornato ogni notte.",
         "team.logbuchLeer": "Ancora nessuna voce. Il primo stato arriva la notte dopo la creazione delle classifiche.",
         "team.logoHochladen": "Carica stemma",
+    ]
+
+    private static let _it11: [String: String] = [
         "team.meine": "I miei team",
         "team.mitglieder": "Membri",
         "team.mitgliederAnzahl": "{n} membri",
@@ -3732,9 +3839,6 @@ enum LocTeam {
         "team.podest.stumm": "Muto",
         "team.podest.ton": "Riproduci suono del vincitore",
         "team.primaer": "Team principale",
-    ]
-
-    private static let _it11: [String: String] = [
         "team.primaerHinweis": "Negli eventi globali conti per un solo team: il tuo team principale, a meno che tu non ne scelga un altro nella pagina dell’evento.",
         "team.primaerSetzen": "Imposta come team principale",
         "team.profilHinweis": "Crea team o unisciti, con classifiche proprie.",
@@ -3761,6 +3865,9 @@ enum LocTeam {
         "team.regeln.loeschen.titel": "Eliminare un team",
         "team.regeln.logbuch.text": "Il diario di bordo registra chi ha battuto quale record del team, e quando. Viene aggiornato ogni notte.\nLa prima voce di una classifica è la situazione nella prima notte dopo la sua creazione.\nPer i migliori valori conta ogni miglioramento, anche il proprio. Per i totali conta solo quando qualcuno passa in testa.\nSe un record scende perché è stata eliminata una sessione o qualcuno è uscito, viene adeguato in silenzio, senza una voce.",
         "team.regeln.logbuch.titel": "Diario di bordo",
+    ]
+
+    private static let _it12: [String: String] = [
         "team.regeln.oeffentlich.text": "All'interno un team può fare tutto. All'esterno compare solo dopo che abbiamo controllato e approvato nome, indirizzo, descrizione, stemma e colore.\nL'immagine del team passa per la stessa approvazione dello stemma. Quale parte si vede lo sceglie il responsabile senza nuova approvazione; se la rimuove, sparisce subito anche dalla pagina pubblica.\nSe un team approvato cambia il suo aspetto, la modifica vale subito all'interno del team, all'esterno solo dopo una nuova approvazione.\nI team approvati sono elencati nella pagina «Tutti i team». I loro eventi sono sulla pagina del team; nella community compaiono solo gli eventi globali di pumpfoil.org.\nSe il responsabile rende pubbliche le classifiche, tutti le vedono, anche senza accesso, ma solo posizione, nome visualizzato, iniziali e valore. Sessioni, spot, date e foto profilo sono visibili solo agli utenti che hanno effettuato l'accesso.\nI motori di ricerca non indicizzano le pagine dei team.\nIl responsabile decide chi vede l'elenco dei membri: solo i membri o tutti gli utenti con accesso.",
         "team.regeln.oeffentlich.titel": "Cosa è pubblico",
         "team.regeln.referee.text": "I leader e i moderatori del team sono i referee; per gli eventi globali è pumpfoil.org e, per un evento proposto, anche il team che l'ha proposto. Nel referee board possono togliere singoli run dalla classifica di un evento, ad es. per altro sport, errore di misura, stessa uscita registrata due volte o aiuto esterno.\nOgni correzione segue passi controllati: bozza, in revisione, pubblicata. Hanno effetto solo quelle pubblicate. Compaiono nella pagina dell'evento con motivo e commento pubblico, e il rider viene avvisato.\nFinché la classifica non è definitiva (4 ore dopo la fine), ogni rider in classifica può chiedere ai referee di controllare il run di un altro. Ogni run può essere segnalato una sola volta.\nI referee possono pubblicare o ritirare correzioni fino a 24 ore dopo che la classifica è definitiva; viene poi ricalcolata. Dopo è finale.\nI run non riconosciuti non si possono aggiungere nel referee board.",
@@ -3780,9 +3887,6 @@ enum LocTeam {
         "team.sichtbar.angemeldete": "Tutti gli utenti con accesso",
         "team.sichtbar.mitglieder": "Solo i membri",
         "team.sichtbarkeit": "Visibilità",
-    ]
-
-    private static let _it12: [String: String] = [
         "team.spotHinzu": "Aggiungi",
         "team.spotWaehlen": "Scegli uno spot …",
         "team.spots": "Spot del team",
@@ -3793,8 +3897,6 @@ enum LocTeam {
         "team.stat.sessions": "Sessioni",
         "team.stat.strecke": "Distanza on-foil",
         "team.stat.zeit": "Tempo on-foil",
-        "team.tab.grunddaten": "Impostazioni di base",
-        "team.tab.verwalten": "Gestione",
         "team.tafel.alleFoils": "Tutti i foil",
         "team.tafel.gpsAlle": "Le classifiche contano anche le corse registrate solo con GPS (senza dati di movimento).",
         "team.tafel.gpsEinige": "Alcune classifiche contano anche le corse registrate solo con GPS (senza dati di movimento).",
@@ -3811,6 +3913,9 @@ enum LocTeam {
         "team.uebergebenFrage": "Cedere la guida a {name}? Diventerai moderatore.",
         "team.vergleich.ausFahrern": "da {n} rider",
         "team.vergleich.ausFahrern1": "da 1 rider",
+    ]
+
+    private static let _it13: [String: String] = [
         "team.vergleich.hinweis": "Ogni squadra conta la somma dei suoi {n} migliori rider. {sport}, anche uscite senza dati di movimento; solo squadre con classifiche pubbliche.",
         "team.vergleich.leer": "Nessuna squadra ha ancora una sessione in questo periodo.",
         "team.vergleich.titel": "Classifiche delle squadre",
@@ -3828,9 +3933,6 @@ enum LocTeam {
         "wk.filter": "Categoria",
         "wk.hint": "Facoltativo, serve solo a filtrare le classifiche degli eventi (p. es. classifica femminile). Se scegli una categoria compari nella lista filtrata; con «Non specificato» solo nella classifica generale.",
         "wk.m": "Uomini",
-    ]
-
-    private static let _it13: [String: String] = [
         "wk.nb": "Non binario",
         "wk.none": "Non specificato",
         "wk.title": "Categoria di classifica",
@@ -3861,6 +3963,7 @@ enum LocTeam {
         "fw.7": "km/h máx",
         "fw.8": "bpm med",
         "fw.9": "bpm máx",
+        "garmin.limit": "Estamos creciendo tan rápido que Garmin no da abasto con su revisión. Por eso, es posible que de momento no funcionen las nuevas conexiones. Con nuestra app para el reloj o un archivo FIT puedes participar igualmente.",
         "imp.ai1": "análisis de sesiones concretas (diagnóstico, comprobación de plausibilidad)",
         "imp.ai2": "mejora de nuestros modelos de detección (pump y on-foil)",
         "imp.ai3": "desarrollo de la aplicación",
@@ -3875,17 +3978,18 @@ enum LocTeam {
         "imp.appleTitle": "Inicio de sesión con Apple (« Iniciar sesión con Apple »)",
         "imp.community1": "<b>Nombre visible</b> y <b>foto de perfil</b> (si están definidos; sin nombre visible la sesión aparece sin nombre).",
         "imp.community2": "<b>Todas las sesiones con foil detectado</b>: fecha/hora, <b>spot</b> (nombre de la masa de agua de OpenStreetMap), el <b>mapa/traza GPS</b> (es decir, <u>dónde</u> has foileado), número de runs, distancia, velocidad, pulso, valores de pump/planeo y las <b>fotos</b> subidas.",
-        "imp.community3": "<b>Récords y clasificaciones</b> (nombre, valor, spot, número de sesiones/runs/spots).",
-        "imp.community4": "<b>Me gusta</b> (número) y el <b>número</b> de votos « parece falso »/« inapropiado ».",
+        "imp.community3": "<b>Récords y clasificaciones</b> (nombre, valor, spot, número de sesiones/runs/spots). En las clasificaciones y en el feed aparecen también riders de otros servidores que han dado su consentimiento a la red Pumpfoil.",
+        "imp.community4": "<b>Me gusta</b> (número).",
         "imp.community5": "<b>Estado en línea</b>: un punto verde en tu foto de perfil mientras tengas la app o la web abiertas. Solo se guarda la hora de tu última actividad (al minuto). Se puede desactivar en el perfil.",
         "imp.community6": "Los <b>comentarios</b> en las sesiones, con nombre visible, foto de perfil y hora. El propietario de una sesión puede desactivar los comentarios en su perfil y borrar los de otros en su sesión; puedes editar o borrar tus propios comentarios durante una hora. Se eliminan por completo junto con tu cuenta.",
         "imp.community7": "<b>Equipos</b>: tus membresías con tu rol (quién ve la lista de miembros lo decide la dirección del equipo), tus puestos en las clasificaciones de equipo y las insignias de eventos en tu página de perfil. Detalles en «Equipos».",
-        "imp.community8": "<b>Chats</b>: los chats de spot los pueden leer todos los usuarios con sesión iniciada, con nombre visible y foto de perfil. El chat de equipo solo lo leen los miembros activos del equipo; los mensajes directos, solo las dos personas implicadas. Puedes bloquear a cualquiera.",
-        "imp.communityIntro": "Cualquiera puede crear una cuenta. Con la sesión iniciada, de <b>todos</b> los usuarios se ve:",
-        "imp.communityNote": "Las sesiones <b>no son anónimas</b> — están asociadas a la persona mediante su nombre visible. Puedes eliminar cada sesión individualmente en cualquier momento; solo las sesiones que <b>ocultas</b> no aparecen en las listas de la comunidad (las sesiones solo GPS también se muestran).",
+        "imp.community8": "<b>Chats</b>: los chats de spot los pueden leer todos los usuarios con sesión iniciada, con nombre visible y foto de perfil. El chat de equipo solo lo leen los miembros activos del equipo; los mensajes directos, solo las dos personas implicadas. Puedes bloquear a cualquiera. Si escribes con riders de otros servidores, los mensajes directos quedan también en su servidor.",
+        "imp.community9": "<b>Performance board</b>: todas las personas con cuenta participan automáticamente. La clasificación de la temporada muestra a todos los usuarios con sesión iniciada los 10 primeros con nombre visible, foto de perfil, país, puntos y días en el agua, y a ti te muestra tu propia fila y las de tus amigos. Solo tú ves tus puestos diarios.",
     ]
 
     private static let _es1: [String: String] = [
+        "imp.communityIntro": "Cualquiera puede crear una cuenta. Los riders de otros servidores de la red Pumpfoil pueden iniciar sesión aquí con su cuenta y ven lo mismo. Con la sesión iniciada, de <b>todos</b> los usuarios se ve:",
+        "imp.communityNote": "Las sesiones <b>no son anónimas</b> — están asociadas a la persona mediante su nombre visible. Puedes eliminar cada sesión individualmente en cualquier momento; solo las sesiones que <b>ocultas</b> no aparecen en las listas de la comunidad (las sesiones solo GPS también se muestran).",
         "imp.communityTitle": "👥 Visible para cada persona registrada (comunidad)",
         "imp.conn1": "Al vincular se te redirige al proveedor correspondiente y accedes allí (OAuth). Recibimos un token de acceso y los datos de entrenamiento/workout que compartes (entre otros traza GPS, tiempo, frecuencia cardíaca).",
         "imp.conn2": "Estos datos se importan exclusivamente como tus propias sesiones y se tratan como tus demás sesiones.",
@@ -3900,19 +4004,38 @@ enum LocTeam {
         "imp.fbIntro": "Si inicias sesión con tu cuenta de Facebook, tratamos exclusivamente los siguientes datos:",
         "imp.fbNote": "Si eliminas pumpfoil.org en los ajustes de Facebook, borramos el vínculo automáticamente; tu cuenta de Pumpfoil se mantiene. Puedes consultar el estado de esa solicitud en <a href=\"/datenloeschung\" class=\"text-brand-400 hover:underline\">Eliminación de datos</a>, y puedes borrar tu cuenta por completo tú mismo en cualquier momento desde el perfil.",
         "imp.fbTitle": "Inicio de sesión con Facebook (“Continuar con Facebook”)",
-        "imp.friends1": "Tus amigos ven toda tu página de perfil, también las secciones que has ocultado en tu perfil, y tu peso.",
-        "imp.friends2": "Cuando estás pumpeando, ven en qué spot y reciben un aviso, aunque te hayas ocultado en el mapa de spots. La lista de sesiones y las clasificaciones tienen una vista solo con amigos.",
+        "imp.fed1": "Eliges exactamente una de tres opciones: <b>no participar</b> (por defecto), <b>nivel 1</b> o <b>nivel 2</b> — en Ajustes › Federation o al unirte a un evento de toda la Federation. Puedes cambiar la elección allí en cualquier momento.",
+        "imp.fed10": "Cada consentimiento y cada revocación se guarda con fecha y hora y versión del texto (sin dirección IP), para que podamos demostrar el consentimiento. Ves el historial en Ajustes › Federation › Historial; se borra con tu cuenta. Qué hay tuyo ahora en qué servidor y cuándo se envió algo allí por última vez figura en Ajustes › Federation › Mis datos.",
+        "imp.fed11": "<b>Protección ante fallos:</b> un servidor de reserva del mismo operador puede mantener una copia en curso de todos los datos de pumpfoil.org (todas las cuentas, independientemente de la Federation); solo la usa si pumpfoil.org falla. Si tu reloj no puede llegar a pumpfoil.org, sube allí la grabación; solo se almacena temporalmente y se borra tras la entrega, como muy tarde después de 30 días.",
+        "imp.fed2": "<b>Nivel 1 — clasificaciones y Performance Board:</b> tu nombre visible, país, foto de perfil e insignia de supporter; por sesión: fecha y hora de inicio, deporte, equipo (foil, stab, longitud del mástil, tabla), descripción, si el móvil iba en la tabla, las métricas (runs, distancia, tiempo, valores máximos, pumps, planeo más largo, sprints) y el número de «me gusta» y comentarios. Esto va firmado a todos los servidores de la red, también a los que se unan más adelante, para sus clasificaciones, récords, feeds, mapas de spots y mapas de calor; en las clasificaciones diarias cuentas solo sin nombre, como parte del grupo. A los eventos de toda la Federation te unes tú mismo en cada evento. Nunca: traza, runs individuales, fotos, pulso, datos en bruto, correo electrónico.",
+        "imp.fed3": "<b>Nivel 2 — además traza y detalles:</b> runs individuales, traza con velocidad y cadencia de pumps por punto, pumps detectados, ventanas de sprint, dispositivo y duración, fotos (reducidas, sin metadatos) y enlaces a vídeos — a todos los servidores accesibles por conexiones de nivel 2; los servidores que solo intercambian el nivel 1 nunca los reciben. Con el nivel 2 participas automáticamente en todos los eventos de toda la Federation desde su inicio; tu baja de un evento se mantiene.",
+        "imp.fed4": "En «Privacidad en la red» puedes <b>limitar</b> tres datos: <b>lugar y spot</b> (entonces sin lugar, sin spot, no aparece en mapas de spots ni mapas de calor, la traza del nivel 2 aparece muy desplazada), la <b>hora exacta de inicio</b> (entonces solo la hora en punto) y el <b>pulso</b>. Al dar el consentimiento, el lugar y la hora de inicio están preseleccionados, el pulso no. Los ajustes valen para todo lo que sale a la red, también para los eventos.",
+        "imp.fed5": "Tu <b>pulso</b> es un dato de salud. No está preseleccionado y solo sale con los detalles del nivel 2 si marcas «Pulso» expresamente (art. 9, apdo. 2, letra a RGPD), mientras la marca esté puesta, y nunca a anfitriones de eventos.",
+        "imp.fed6": "<b>Eventos de toda la Federation:</b> si participas, el anfitrión — y solo él — recibe lo que necesita la clasificación: nombre, país, foto de perfil, categoría de clasificación y, por sesión dentro del periodo del evento, métricas, tiempos, spot, foil, runs y mapa, según tus limitaciones y nunca con pulso. Los datos viajan cifrados; los servidores intermedios no pueden leerlos. El evento y el resultado los ven todos los servidores de la red. Puedes darte de baja hasta el final del evento más el tiempo de espera; después el resultado queda público, aunque más adelante borres tu cuenta (puesto, evento, fecha, nombre, país, categoría de clasificación, valor). Los eventos que organiza solo pumpfoil.org se quedan en pumpfoil.org.",
+        "imp.fed7": "Solo con consentimiento puedes dar «me gusta», comentar y valorar sesiones de riders de otros servidores, escribirles y hacerte su amigo. Lo que escribas queda también en su servidor y se modera allí. Los amigos en otros servidores ven tu página de perfil como los amigos de aquí (ver «Tus amigos»). Sin consentimiento esto no es posible, y tus comentarios no van a otros servidores (solo su número).",
+        "imp.fed8": "Si tienes menos de 16 años, nada tuyo sale de pumpfoil.org — tampoco con consentimiento.",
+        "imp.fed9": "<b>Revocación</b> en cualquier momento en Ajustes › Federation: pumpfoil.org envía marcas de borrado firmadas y todos los servidores borran sus copias, normalmente en minutos. Se te da de baja de los eventos de toda la Federation en curso, sales de los equipos de otros servidores y las amistades con riders de otros servidores terminan. Volver del nivel 2 al nivel 1 solo borra la traza y los detalles. Si borras una sesión o tu cuenta, también va una marca de borrado a todos los servidores. Volver a dar el consentimiento es posible como pronto una hora después de una revocación.",
+        "imp.fedIntro": "pumpfoil.org forma parte de una red de servidores Pumpfoil independientes. Cada servidor está bajo la responsabilidad de su propio operador. Si algo tuyo va a otros servidores lo decides tú — por defecto: nada.",
+        "imp.fedMeldung": "<b>«No parece pumpfoil»:</b> si marcas así una sesión de un rider de otro servidor, el aviso va a su servidor — sin tu nombre, solo con un seudónimo que únicamente pumpfoil.org puede asociar contigo; esto es posible también sin consentimiento. A la inversa, si alguien marca una de tus sesiones que está en la red, queda oculta en todas partes hasta que tú la asignes aquí a un deporte.",
+        "imp.fedNote": "La base es tu consentimiento (art. 6, apdo. 1, letra a RGPD; para el pulso, art. 9, apdo. 2, letra a RGPD). De los datos que otro servidor ha recibido de ti es responsable su operador; qué servidores son en este momento figura en Ajustes › Federation › Red. Las copias de seguridad cifradas o espejos en servidores de otros operadores no los eliges tú: eso sería un encargo de tratamiento entre los operadores y actualmente no existe para pumpfoil.org.",
+        "imp.fedRuht": "<b>La red está desactivada actualmente.</b> No hay conectado ningún servidor de otro operador y nada tuyo se envía a otros operadores. A continuación se describe cómo funcionaría con tu consentimiento.",
+        "imp.fedTitle": "Red Pumpfoil (Federation) — solo con tu consentimiento",
+        "imp.friends1": "Tus amigos ven toda tu página de perfil, también las secciones que has ocultado en tu perfil, y tu peso. Esto también vale para amigos en otros servidores de la red Pumpfoil, si ambos habéis dado vuestro consentimiento a la red.",
+        "imp.friends2": "Cuando estás pumpeando, ven en qué spot y reciben un aviso, aunque te hayas ocultado en el mapa de spots. La lista de sesiones y las clasificaciones tienen una vista solo con amigos. A los amigos de otros servidores solo se lo muestras con el nivel 2 y si lo activas expresamente para cada amigo.",
         "imp.friends3": "Los lugares ocultos siguen ocultos y tus datos en bruto siguen siendo privados. Tú ves lo mismo de ellos. Si uno de los dos termina la amistad, a partir de ese momento ninguno ve los datos de amigo del otro.",
         "imp.friendsTitle": "🤝 Tus amigos (solo cuando ambos habéis aceptado)",
         "imp.garmin1": "<b>Qué datos:</b> solo las actividades que grabes después de vincular la cuenta – recorrido, tiempo, velocidad, frecuencia cardíaca y, si el reloj la grabó, la aceleración. Descartamos las actividades sin GPS, salvo que pertenezcan a una grabación de nuestra propia app de reloj. Qué perfiles llegan lo eliges en «Reloj y cuentas». No obtenemos actividades anteriores ni datos de salud (sueño, estrés, pasos …).",
-        "imp.garmin2": "<b>Para qué:</b> para detectar tus tandas y mostrártelas, con tus récords personales, los spots y las clasificaciones de la comunidad. Allí son visibles para los usuarios registrados como tus demás sesiones.",
+        "imp.garmin2": "<b>Para qué:</b> para detectar tus tandas y mostrártelas, con tus récords personales, los spots y las clasificaciones de la comunidad. Allí son visibles para los usuarios registrados como tus demás sesiones. Si tú mismo das tu consentimiento a la red Pumpfoil, van también a sus servidores, como el resto de tus sesiones (ver «Red Pumpfoil»).",
         "imp.garmin2b": "En las clasificaciones de equipo públicas y en los eventos globales, el puesto, el nombre visible y el valor también aparecen sin iniciar sesión (ver «Público» arriba).",
-        "imp.garmin3": "<b>Quién los recibe:</b> nadie más que nosotros. Se guardan en nuestro servidor en Hetzner Online GmbH (contrato de encargo de tratamiento, ver arriba). No vendemos los datos de Garmin ni los cedemos a terceros.",
+        "imp.garmin3": "<b>Quién los recibe:</b> nadie más que nosotros. Los datos de Garmin no van a otros operadores, ni siquiera si has dado tu consentimiento a la red Pumpfoil. Se guardan en nuestro servidor en Hetzner Online GmbH (contrato de encargo de tratamiento, ver arriba). No vendemos los datos de Garmin ni los cedemos a terceros de ninguna otra forma.",
         "imp.garmin4": "<b>Sin IA:</b> los datos de Garmin no se envían automáticamente a servicios de IA ni se usan para entrenar o evaluar modelos de IA. El análisis se hace en nuestro servidor con código propio. Solo si nos pides expresamente ayuda con una sesión concreta, esa única sesión puede revisarse dentro del apoyo de IA (ver abajo).",
         "imp.garmin5": "<b>Tus derechos:</b> puedes ver tus sesiones en cualquier momento, descargarlas como archivo, borrarlas una a una o eliminarlo todo con «Eliminar cuenta». Desvinculas la cuenta en «Reloj y cuentas» o en Garmin Connect; entonces borramos el token de acceso guardado.",
         "imp.garminIntro": "Si vinculas tu cuenta de Garmin Connect (opcional, en «Reloj y cuentas»), se aplica además lo siguiente:",
         "imp.garminTitle": "Garmin Connect",
         "imp.gh1": "El repositorio también contiene capturas de pantalla de las apps. Pueden mostrar lo que ven los miembros que han iniciado sesión, por ejemplo nombres visibles de riders en récords o como autores de layouts de reloj, y nombres de spots.",
+    ]
+
+    private static let _es2: [String: String] = [
         "imp.gh2": "Si no quieres que aparezca tu nombre, escríbenos y lo haremos irreconocible en los archivos actuales. Las versiones anteriores siguen en el historial del repositorio mientras no se reescriba.",
         "imp.gh3": "pumpfoil.org solo enlaza a GitHub y no carga nada de allí. En github.com rige la política de privacidad de GitHub.",
         "imp.gh4": "Pumpfoil se desarrolla con la ayuda del asistente de IA Claude, que publica por sí mismo los cambios del código fuente en GitHub. Los datos de los usuarios no pertenecen allí y nunca se suben a propósito; cada publicación se comprueba automáticamente. Aun así, no se puede descartar que partes de ellos se hagan públicas por error, por ejemplo nombres visibles, lugares y horas de sesiones o datos de sensores (recorridos GPS, datos de movimiento, pulso). Lo que estuvo una vez en GitHub puede haber sido copiado por otros y ya no se puede retirar por completo. <b>Si no quieres asumir este riesgo, no grabes ni subas sesiones con Pumpfoil.</b>",
@@ -3930,14 +4053,12 @@ enum LocTeam {
         "imp.hostTitle": "Servidor y alojamiento",
         "imp.huawei1": "<b>Transferencia:</b> la app del reloj envía tu grabación (ruta GPS, hora, datos de movimiento, frecuencia cardiaca) a través de HUAWEI Health a la app Pumpfoil de tu teléfono Android (HUAWEI Wear Engine), que la sube a pumpfoil.org. Los HUAWEI WATCH 3, 4 y 5 también pueden subirla directamente tras vincularlos con un código.",
         "imp.huawei2": "<b>Acceso en el teléfono:</b> solo información básica de tus relojes HUAWEI emparejados (nombre, estado de conexión, si la app Pumpfoil está instalada en el reloj). No leemos datos de tu HUAWEI ID, de HUAWEI Health ni de otras apps.",
-        "imp.huawei3": "Las grabaciones se guardan únicamente como tus propias sesiones y se tratan como el resto. Sin cesión a terceros, sin publicidad.",
-    ]
-
-    private static let _es2: [String: String] = [
+        "imp.huawei3": "Las grabaciones se guardan únicamente como tus propias sesiones y se tratan como el resto. Sin cesión a terceros, salvo a servidores de la red Pumpfoil si tú mismo das tu consentimiento; sin publicidad.",
         "imp.huawei4": "Puedes revocar el acceso en cualquier momento: en la app Pumpfoil, en la tarjeta del reloj HUAWEI («Desconectar»), o en HUAWEI Health. Huawei es responsable del tratamiento de su lado según su propia política de privacidad.",
+        "imp.huawei5": "<b>Registro técnico:</b> Cuando conectas un reloj HUAWEI, o lo intentas, la app de Android envía a pumpfoil.org un registro técnico de esa conexión: modelo de reloj y de móvil, versiones de la app y del sistema, y horas y resultados del permiso, la conexión, la transferencia y el inicio de sesión. No contiene lugares, mediciones ni contraseñas, solo sirve para buscar errores y se borra a los 90 días o junto con tu cuenta.",
         "imp.huaweiIntro": "Si grabas con la app Pumpfoil en un reloj HUAWEI, la grabación nos llega a través de tu teléfono:",
         "imp.huaweiTitle": "Relojes HUAWEI (HUAWEI Health / Wear Engine)",
-        "imp.intro": "Esta app es una comunidad: las sesiones de foil se comparten con los demás. Aquí se indica exactamente qué datos son visibles y para quién.",
+        "imp.intro": "Esta app es una comunidad: las sesiones de foil se comparten con los demás. Aquí se indica exactamente qué datos son visibles y para quién. Lo que, con tu consentimiento, también se ve en la red Pumpfoil se explica en «Red Pumpfoil».",
         "imp.map1": "El <b>mapa de calles</b> procede de <b>OpenStreetMap</b>. Al mostrarse un mapa, tu navegador carga las teselas directamente desde sus servidores, lo que transmite tu dirección IP y la zona que estás viendo. Proveedor: OpenStreetMap Foundation, Reino Unido.",
         "imp.map2": "Si cambias a <b>Satélite</b> con el botón del mapa, las imágenes aéreas vienen de <b>Esri</b> (Esri, Maxar, Earthstar Geographics), también directamente desde sus servidores y también con tu dirección IP. Esto ocurre <b>solo</b> si cambias de vista; tu elección se guarda localmente en tu dispositivo.",
         "imp.mapApple": "En la <b>app de iPhone y Apple Watch</b>, tanto el mapa COMO las imágenes aéreas vienen de <b>Apple Mapas</b>, no de OpenStreetMap ni de Esri. Mostrar un mapa envía a Apple la zona visualizada; Apple es responsable de ello según su política de privacidad. La <b>app de Android</b> funciona como el navegador: mapa de calles de OpenStreetMap, imágenes aéreas de Esri.",
@@ -3954,22 +4075,25 @@ enum LocTeam {
         "imp.owner1": "<b>Datos brutos</b> de tus sesiones (puntos GPS individuales, aceleración 25 Hz) — p. ej. para el etiquetado.",
         "imp.owner2": "Etiquetas, recorte, re-análisis, subir/eliminar fotos.",
         "imp.owner3": "Tu <b>dirección de correo</b> y los ajustes de la cuenta — nunca visibles para otros usuarios.",
-        "imp.owner4": "Solo tú ves quién dio me gusta a tu sesión; los demás solo ven el número. Quién marcó «parece falso» o «inapropiado» no se muestra a nadie.",
+        "imp.owner4": "Solo tú ves quién dio me gusta a tu sesión; los demás solo ven el número. Quién marcó «No parece pumpfoil» no se muestra a nadie.",
         "imp.owner5": "<b>Grabaciones en curso</b>: si tu grabador del móvil sube en directo (interruptor «Subir en directo» en el perfil, desactivable), los datos GPS y de movimiento llegan a nuestro servidor ya durante la grabación. Tú ves que está grabando y desde cuándo en tus otros dispositivos y tus relojes. Con tu nombre, aparte de ti solo lo ven tus amigos confirmados, junto con el spot (ver «Tus amigos»); sin nombre, tu spot puede ponerse verde en el mapa de spots (punto siguiente). En los relojes, «probablemente grabando» se deduce solo del momento en que la app del reloj se conectó por última vez. La sesión en sí solo aparece a los demás cuando ha terminado.",
-        "imp.owner6": "<b>Spots activos</b>: el mapa colorea en verde los spots donde probablemente alguien está pumpeando ahora. Usamos el spot a menos de 1 km de tu grabación con el móvil en curso o de la posición que tu reloj envía una vez al iniciarlo (solo se guarda el spot, no la posición) y, tras subirla, el spot de tu sesión. Si no hay ningún spot cerca, la sesión no tiene runs detectados o la borras, no cuentas como activo. Un spot solo se pone verde con al menos 4 riders en los últimos 180 días; los spots pequeños solo colorean un grupo, y solo si los spots de la zona tuvieron más de 5 riders en los últimos 90 días. No se muestran nombres. Puedes desactivarlo en tu perfil («Mostrarme en el mapa de spots»).",
+        "imp.owner6": "<b>Spots activos</b>: el mapa colorea en verde los spots donde probablemente alguien está pumpeando ahora. Usamos el spot a menos de 1 km de tu grabación con el móvil en curso o de la posición que tu reloj envía una vez al iniciarlo (solo se guarda el spot, no la posición) y, tras subirla, el spot de tu sesión. Si no hay ningún spot cerca, la sesión no tiene runs detectados o la borras, no cuentas como activo. Un spot solo se pone verde con al menos 4 riders en los últimos 180 días; los spots pequeños solo colorean un grupo, y solo si los spots de la zona tuvieron más de 5 riders en los últimos 90 días. No se muestran nombres. Puedes desactivarlo en tu perfil («Mostrarme en el mapa de spots»). Si has dado tu consentimiento a la red Pumpfoil sin restringir el lugar ni la hora de inicio, también cuentas para los spots verdes en los mapas de otros servidores (igualmente sin nombres; el interruptor del perfil también vale para eso).",
         "imp.ownerTitle": "🔒 Solo tú (propietario de la sesión)",
-        "imp.privacyText": "Todos los datos subidos se conservan de forma permanente. Para eliminarlos usa el botón « Eliminar cuenta » en tu perfil (app web o app iOS/Android) — elimina definitivamente tu cuenta con todas las sesiones, datos brutos y fotos. La transferencia está cifrada (HTTPS).",
+        "imp.privacyText": "Todos los datos subidos se conservan de forma permanente. Para eliminarlos usa el botón « Eliminar cuenta » en tu perfil (app web o app iOS/Android) — elimina definitivamente tu cuenta con todas las sesiones, datos brutos y fotos. Lo que estaba en la red Pumpfoil lo borran los demás servidores tras una marca de borrado de pumpfoil.org, normalmente en minutos; los resultados definitivos de eventos de toda la Federation se mantienen (ver «Red Pumpfoil»). La transferencia está cifrada (HTTPS).",
         "imp.privacyTitle": "Eliminación de datos",
+    ]
+
+    private static let _es3: [String: String] = [
         "imp.public1": "<b>Fotos subidas</b> y <b>fotos de perfil</b>: los archivos de imagen están bajo un enlace aleatorio no adivinable. Quien conozca ese enlace (p. ej. reenviado) puede abrir la imagen incluso sin cuenta. Los datos EXIF/GPS de las fotos se eliminan al subirlas.",
         "imp.public2": "La propia app web y la descarga de la app del reloj.",
         "imp.public3": "<b>Clasificaciones de equipo públicas</b>: si la dirección de un equipo hace públicas sus clasificaciones, cualquiera puede verlas sin iniciar sesión, también mediante enlaces de evento compartidos: puesto, nombre visible, iniciales y valor. Las sesiones, spots y fotos de perfil solo las ven los usuarios con sesión iniciada. Los buscadores no indexan las páginas de equipo.",
-        "imp.public4": "<b>Eventos globales</b> de pumpfoil.org: participa automáticamente quien tenga sesiones adecuadas, sin inscribirse. Sus clasificaciones se ven mediante el enlace del evento sin iniciar sesión (puesto, nombre visible, iniciales, valor), y tus valores cuentan para la clasificación de tus equipos. Puedes desactivarlo en tu perfil, en «Privacidad», con «No participar en eventos globales»; entonces desapareces también de los eventos ya terminados.",
+        "imp.public4": "<b>Eventos globales</b> de pumpfoil.org: participa automáticamente quien tenga sesiones adecuadas, sin inscribirse. Sus clasificaciones se ven mediante el enlace del evento sin iniciar sesión (puesto, nombre visible, iniciales, valor), y tus valores cuentan para la clasificación de tus equipos. Puedes desactivarlo en tu perfil, en «Privacidad», con «No participar en eventos globales»; entonces desapareces también de los eventos ya terminados. Esto solo se aplica a los eventos que organiza únicamente pumpfoil.org. En los eventos de toda la Federation solo participas con tu consentimiento, y un resultado definitivo se mantiene (ver «Red Pumpfoil»).",
         "imp.publicTitle": "🌍 Público (cualquiera en Internet, sin login)",
         "imp.teams1": "<b>Tú decides</b> si te unes a un equipo; el diálogo de unión te dice antes si sus clasificaciones son públicas en ese momento. Puedes salir cuando quieras y desapareces de inmediato de las clasificaciones del equipo. Solo en eventos ya terminados sigues en el resultado congelado.",
-        "imp.teams2": "<b>La dirección del equipo decide</b> si las clasificaciones son públicas, quién ve la lista de miembros (solo miembros o todos los usuarios con sesión iniciada) y qué clasificaciones y eventos hay. Al unirte aceptas que las clasificaciones puedan ser públicas, aunque ahora no lo sean; entonces tu nombre visible y tu puesto se ven sin iniciar sesión. No se pueden ocultar miembros individuales.",
+        "imp.teams2": "<b>La dirección del equipo decide</b> si las clasificaciones son públicas, quién ve la lista de miembros (solo miembros o todos los usuarios con sesión iniciada) y qué clasificaciones y eventos hay. Al unirte aceptas que las clasificaciones puedan ser públicas, aunque ahora no lo sean; entonces tu nombre visible y tu puesto se ven sin iniciar sesión. No se pueden ocultar miembros individuales. También decide si el equipo se muestra en la red Pumpfoil; allí solo apareces con tu consentimiento (al unirte o mediante tu consentimiento a la red Pumpfoil).",
         "imp.teams3": "Cuentan todas tus sesiones, también las de antes de unirte; en los eventos, solo las del periodo del evento. Los puestos 1 a 3 de un evento reciben una insignia en su página de perfil.",
         "imp.teams4": "Si solicitas unirte, la dirección y los moderadores ven en qué spots y en qué deportes has estado activo hasta ahora (solo el número de sesiones).",
-        "imp.teams5": "Un equipo aparece públicamente con nombre, descripción, escudo e imagen solo después de nuestra aprobación. Si se elimina tu cuenta, desapareces de todos los equipos y clasificaciones, también de los resultados de eventos congelados.",
+        "imp.teams5": "Un equipo aparece públicamente con nombre, descripción, escudo e imagen solo después de nuestra aprobación. Si se elimina tu cuenta, desapareces de todos los equipos y clasificaciones, también de los resultados de eventos congelados. Se exceptúan los resultados definitivos de eventos de toda la Federation en los que participaste: esos se mantienen (ver «Red Pumpfoil»).",
         "imp.teamsTitle": "🏁 Equipos: lo que decides tú y lo que decide la dirección del equipo",
         "imp.title": "Aviso legal",
         "imp.werteText": "Prometemos exactamente una cosa: en el servidor se ejecuta el código fuente público de GitHub. Se muestra lo que calcula a partir de los datos subidos, aunque los números sean erróneos o inesperados. No prometemos que las mediciones, sesiones, récords, clasificaciones y eventos sean correctos o no estén manipulados.",
@@ -3979,9 +4103,6 @@ enum LocTeam {
         "imp.yt2": "Solo cuando <b>haces clic</b> en un vídeo se carga el reproductor de YouTube (modo « privacidad mejorada », youtube-nocookie.com). Google/YouTube recibe entonces tu dirección IP y puede establecer cookies. Al hacer clic das tu consentimiento.",
         "imp.ytNote": "Proveedor: Google Ireland Ltd. Más detalles en la <a href=\"https://policies.google.com/privacy\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-400 hover:underline\">política de privacidad de Google</a>.",
         "imp.ytTitle": "Vídeos de YouTube incrustados",
-    ]
-
-    private static let _es3: [String: String] = [
         "leader.totalDistance": "Distancia on-foil total",
         "leader.totalTime": "Tiempo on-foil total",
         "ref.ablehnen": "Rechazar",
@@ -4008,6 +4129,9 @@ enum LocTeam {
         "ref.fehler.schon_gemeldet": "Esta vuelta ya fue reportada.",
         "ref.fehler.schon_vorhanden": "Ya hay una corrección para esta vuelta.",
         "ref.fehler.uebergang": "Este paso no es posible desde el estado actual.",
+    ]
+
+    private static let _es4: [String: String] = [
         "ref.fehler.zu_viele": "Demasiadas solicitudes para este evento.",
         "ref.feldGrund": "Motivo",
         "ref.feldIntern": "Nota interna (solo referees)",
@@ -4027,9 +4151,6 @@ enum LocTeam {
         "ref.hinweis.gemeldet": "Reportada",
         "ref.hinweis.kurz_vor_schluss": "Empezó poco antes del final",
         "ref.kandidaten": "Primeros puestos por categoría",
-    ]
-
-    private static let _es4: [String: String] = [
         "ref.kandidatenHinweis": "Los mejores puestos de cada clasificación con la vuelta que cuenta. Las notas señalan lo que merece un vistazo.",
         "ref.kommentarPlatzhalter": "Comentario para los otros referees…",
         "ref.korrekturen": "Correcciones",
@@ -4056,6 +4177,9 @@ enum LocTeam {
         "ref.titel": "Referee Board",
         "ref.veroeffentlichen": "Publicar",
         "ref.verwerfen": "Descartar",
+    ]
+
+    private static let _es5: [String: String] = [
         "ref.vonTeilnehmer": "Reportada por {von}",
         "ref.vorschau": "Se muestra públicamente",
         "ref.wirdGeprueft": "en revisión",
@@ -4075,9 +4199,6 @@ enum LocTeam {
         "team.adresseTeilen.oeffentlich": "Puedes compartir y publicar esta dirección en cualquier sitio, también con personas sin cuenta en pumpfoil.org: verán las clasificaciones (puesto, nombre, valor).",
         "team.adresseTeilen.titel": "Dirección del equipo para compartir",
         "team.adresseTeilen.wartet": "Las clasificaciones están configuradas como públicas, pero la apariencia aún no está aprobada. Hasta entonces, quien no tenga cuenta no ve nada en esta dirección.",
-    ]
-
-    private static let _es5: [String: String] = [
         "team.aktivste": "Equipos más activos",
         "team.alle": "Todos los equipos",
         "team.alleEvents": "Todos los eventos",
@@ -4104,6 +4225,9 @@ enum LocTeam {
         "team.banner.handy": "Móvil",
         "team.banner.hinweis": "Imagen ancha sobre la cabecera del equipo, idealmente 1600 × 500 px (al menos 800 px de ancho, bastante más ancha que alta).",
         "team.banner.hochladen": "Subir imagen del equipo",
+    ]
+
+    private static let _es6: [String: String] = [
         "team.banner.rechner": "Ordenador",
         "team.banner.titel": "Imagen del equipo",
         "team.beitritt": "Ingreso",
@@ -4123,9 +4247,6 @@ enum LocTeam {
         "team.err.bild_zu_hoch": "La imagen es demasiado alta: debe ser al menos una vez y media más ancha que alta.",
         "team.err.bild_zu_klein": "La imagen es demasiado pequeña: al menos 800 px de ancho.",
         "team.err.event_eingefroren": "El resultado ya es definitivo; el evento ya no se puede cambiar.",
-    ]
-
-    private static let _es6: [String: String] = [
         "team.err.event_leer": "Elige al menos una clasificación o un total.",
         "team.err.event_vorbei": "El evento ya ha terminado.",
         "team.err.event_zeitraum": "El final debe ser posterior al inicio, como máximo 62 días después.",
@@ -4152,6 +4273,9 @@ enum LocTeam {
         "team.err.vorschlag_vorlauf": "Solo se puede proponer hasta 3 días antes del inicio.",
         "team.err.zu_viele_events": "Como máximo 20 eventos en curso o próximos.",
         "team.err.zu_viele_tafeln": "Como máximo 20 clasificaciones.",
+    ]
+
+    private static let _es7: [String: String] = [
         "team.err.zu_viele_teams": "Ya lideras el número máximo de equipos.",
         "team.err.zu_viele_wartend": "Ya hay tres de tus equipos pendientes de aprobación.",
         "team.event.alleSpots": "Todos los spots",
@@ -4171,9 +4295,6 @@ enum LocTeam {
         "team.event.endetIn": "Termina en",
         "team.event.endstand": "Clasificación final",
         "team.event.ergebnis": "Resultados",
-    ]
-
-    private static let _es7: [String: String] = [
         "team.event.gemessen": "Se mide",
         "team.event.global": "Global",
         "team.event.globalHaken": "Evento global – todos participan automáticamente, sin inscribirse",
@@ -4181,7 +4302,6 @@ enum LocTeam {
         "team.event.globalHinweisAus": "Te diste de baja de los eventos globales.",
         "team.event.globalOptIn": "Cámbialo en Ajustes › Privacidad.",
         "team.event.globalOptOut": "Puedes darte de baja en Ajustes › Privacidad.",
-        "team.event.keineAktuellen": "Ahora mismo no hay ningún evento en curso y ninguno empieza en los próximos tres días.",
         "team.event.keineGlobalen": "Ahora no hay ningún evento global y ninguno empieza en los próximos tres días.",
         "team.event.keineTeams": "Todavía no hay ningún miembro de un equipo en este evento.",
         "team.event.loeschenFrage": "¿Eliminar el evento «{titel}»?",
@@ -4196,10 +4316,14 @@ enum LocTeam {
         "team.event.mitTeams": "Con:",
         "team.event.neu": "Crear evento",
         "team.event.neuLaden": "Actualizar",
+        "team.event.nochKeine": "Este equipo aún no tiene eventos.",
         "team.event.nochNichts": "Las clasificaciones aparecen en cuanto empieza el evento.",
         "team.event.ohneDateien": "Contar solo grabaciones del reloj, la app o una cuenta vinculada (sin archivos FIT, GPX o TCX subidos a mano)",
         "team.event.ohneDateienKurz": "Solo cuentan grabaciones del reloj, la app o una cuenta vinculada, no archivos subidos.",
         "team.event.ohneVorlage": "Sin plantilla",
+    ]
+
+    private static let _es8: [String: String] = [
         "team.event.promotedBy": "promoted by {team}",
         "team.event.regelnTitel": "Reglas del evento",
         "team.event.sekunden": "s",
@@ -4219,9 +4343,6 @@ enum LocTeam {
         "team.event.stand.titelVorschau": "Se evaluará con",
         "team.event.stand.vorschau": "Se guarda al fijar la clasificación.",
         "team.event.standUm": "Actualizado a las {zeit}",
-    ]
-
-    private static let _es8: [String: String] = [
         "team.event.start": "Inicio",
         "team.event.startIn": "Empieza en",
         "team.event.status.auswertung": "resultados pendientes",
@@ -4248,6 +4369,9 @@ enum LocTeam {
         "team.event.vorlage": "Plantilla",
         "team.event.vorschlag.abgelehnt": "Rechazado.",
         "team.event.vorschlag.angenommen": "Este evento ahora es global y muestra «promoted by» con tu equipo.",
+    ]
+
+    private static let _es9: [String: String] = [
         "team.event.vorschlag.gesperrt": "Solo pumpfoil.org cambia el título, el periodo y la puntuación; vosotros seguís editando la descripción y la imagen.",
         "team.event.vorschlag.hinweis": "pumpfoil.org revisa la propuesta. Si se acepta, cuenta cualquiera con sesiones adecuadas y el evento muestra «promoted by» con tu equipo. Después, solo pumpfoil.org cambia el título, el periodo y la puntuación. Posible hasta 3 días antes del inicio.",
         "team.event.vorschlag.knopf": "Proponer",
@@ -4267,9 +4391,6 @@ enum LocTeam {
         "team.events": "Eventos",
         "team.eventsGlobal": "Eventos globales",
         "team.eventsMeineTeams": "Eventos de tus equipos",
-    ]
-
-    private static let _es9: [String: String] = [
         "team.farbe": "Color del equipo",
         "team.finden": "Buscar equipo",
         "team.findenPlatzhalter": "Buscar nombre del equipo …",
@@ -4296,6 +4417,9 @@ enum LocTeam {
         "team.ics.titel": "Suscríbete a todos los eventos globales en tu calendario: los nuevos y los cambios aparecen solos",
         "team.join.anfrage": "Tu solicitud llega al líder del equipo, que decide.",
         "team.join.anfrageProfil": "Para revisarla, ve en qué spots y deportes has estado hasta ahora (solo el número de sesiones).",
+    ]
+
+    private static let _es10: [String: String] = [
         "team.join.anfragen": "Enviar solicitud",
         "team.join.angefragt": "Solicitud enviada.",
         "team.join.beitreten": "Unirse",
@@ -4315,9 +4439,6 @@ enum LocTeam {
         "team.k.sprint_60s": "Minuto lanzado más rápido",
         "team.k.sum_distance": "Distancia on-foil total",
         "team.k.sum_pumps": "Pumps en total",
-    ]
-
-    private static let _es10: [String: String] = [
         "team.k.sum_runs": "Runs en total",
         "team.k.sum_sessions": "Sesiones",
         "team.k.sum_spots": "Spots",
@@ -4344,6 +4465,9 @@ enum LocTeam {
         "team.logbuchHinweis": "Quién batió qué récord del equipo y cuándo. Se actualiza cada noche.",
         "team.logbuchLeer": "Aún no hay entradas. El primer estado aparece la noche después de crear las clasificaciones.",
         "team.logoHochladen": "Subir escudo",
+    ]
+
+    private static let _es11: [String: String] = [
         "team.meine": "Mis equipos",
         "team.mitglieder": "Miembros",
         "team.mitgliederAnzahl": "{n} miembros",
@@ -4363,9 +4487,6 @@ enum LocTeam {
         "team.podest.stumm": "Silenciar",
         "team.podest.ton": "Reproducir sonido del ganador",
         "team.primaer": "Equipo principal",
-    ]
-
-    private static let _es11: [String: String] = [
         "team.primaerHinweis": "En los eventos globales solo cuentas para un equipo: tu equipo principal, salvo que elijas otro en la página del evento.",
         "team.primaerSetzen": "Fijar como equipo principal",
         "team.profilHinweis": "Crea equipos o únete a ellos, con sus propias clasificaciones.",
@@ -4392,6 +4513,9 @@ enum LocTeam {
         "team.regeln.loeschen.titel": "Eliminar un equipo",
         "team.regeln.logbuch.text": "La bitácora registra quién batió qué récord del equipo y cuándo. Se actualiza cada noche.\nLa primera entrada de una clasificación es el estado de la primera noche después de crearla.\nEn los mejores valores cuenta cada mejora, también la propia. En los totales solo cuenta cuando alguien pasa a liderar.\nSi un récord baja porque se eliminó una sesión o alguien salió, se ajusta en silencio, sin entrada.",
         "team.regeln.logbuch.titel": "Bitácora",
+    ]
+
+    private static let _es12: [String: String] = [
         "team.regeln.oeffentlich.text": "Dentro, un equipo puede hacer de todo. Hacia fuera solo aparece cuando hemos revisado y aprobado su nombre, dirección, descripción, escudo y color.\nLa imagen del equipo pasa por la misma aprobación que el escudo. Qué parte se ve lo elige el líder sin nueva aprobación; si la quita, desaparece al instante también de la página pública.\nSi un equipo aprobado cambia su apariencia, se aplica al instante dentro del equipo y, en público, tras una nueva aprobación.\nLos equipos aprobados aparecen en la página «Todos los equipos». Sus eventos están en la página del equipo; en la comunidad solo aparecen los eventos globales de pumpfoil.org.\nSi el líder hace públicas las clasificaciones, cualquiera las ve, incluso sin iniciar sesión, pero solo el puesto, el nombre visible, las iniciales y el valor. Las sesiones, los spots, las fechas y las fotos de perfil solo los ven los usuarios con sesión iniciada.\nLos buscadores no indexan las páginas de equipos.\nEl líder decide quién ve la lista de miembros: solo los miembros o todos los usuarios con sesión iniciada.",
         "team.regeln.oeffentlich.titel": "Qué es público",
         "team.regeln.referee.text": "Los líderes y moderadores del equipo son los referees; en eventos globales, pumpfoil.org y, en un evento propuesto, también el equipo que lo propuso. En el referee board pueden quitar vueltas sueltas de la clasificación de un evento, p. ej. por otro deporte, error de medición, la misma salida grabada dos veces o ayuda externa.\nCada corrección sigue pasos controlados: borrador, en revisión, publicada. Solo las publicadas tienen efecto. Aparecen en la página del evento con el motivo y un comentario público, y se avisa al rider.\nHasta que se fija el resultado (4 horas después del final), cada rider clasificado puede pedir a los referees que revisen la vuelta de otro. Cada vuelta solo se puede reportar una vez.\nLos referees pueden publicar o retirar correcciones hasta 24 horas después de fijar el resultado; entonces se recalcula. Después es definitivo.\nLas vueltas no reconocidas no se pueden añadir en el referee board.",
@@ -4411,9 +4535,6 @@ enum LocTeam {
         "team.sichtbar.angemeldete": "Todos los usuarios con sesión iniciada",
         "team.sichtbar.mitglieder": "Solo miembros",
         "team.sichtbarkeit": "Visibilidad",
-    ]
-
-    private static let _es12: [String: String] = [
         "team.spotHinzu": "Añadir",
         "team.spotWaehlen": "Elige un spot …",
         "team.spots": "Spots del equipo",
@@ -4424,8 +4545,6 @@ enum LocTeam {
         "team.stat.sessions": "Sesiones",
         "team.stat.strecke": "Distancia on-foil",
         "team.stat.zeit": "Tiempo on-foil",
-        "team.tab.grunddaten": "Ajustes básicos",
-        "team.tab.verwalten": "Gestión",
         "team.tafel.alleFoils": "Todos los foils",
         "team.tafel.gpsAlle": "Las clasificaciones también cuentan runs grabados solo con GPS (sin datos de movimiento).",
         "team.tafel.gpsEinige": "Algunas clasificaciones también cuentan runs grabados solo con GPS (sin datos de movimiento).",
@@ -4442,6 +4561,9 @@ enum LocTeam {
         "team.uebergebenFrage": "¿Ceder el liderazgo a {name}? Tú pasarás a ser moderador.",
         "team.vergleich.ausFahrern": "de {n} riders",
         "team.vergleich.ausFahrern1": "de 1 rider",
+    ]
+
+    private static let _es13: [String: String] = [
         "team.vergleich.hinweis": "Cada equipo suma a sus {n} mejores riders. {sport}, también tandas sin datos de movimiento; solo equipos con clasificaciones públicas.",
         "team.vergleich.leer": "Ningún equipo tiene aún una sesión en este periodo.",
         "team.vergleich.titel": "Clasificaciones de equipos",
@@ -4459,9 +4581,6 @@ enum LocTeam {
         "wk.filter": "Categoría",
         "wk.hint": "Opcional, solo para filtrar las clasificaciones de eventos (p. ej. clasificación femenina). Si eliges una categoría, apareces en la lista filtrada; con «Sin especificar», solo en la clasificación general.",
         "wk.m": "Hombres",
-    ]
-
-    private static let _es13: [String: String] = [
         "wk.nb": "No binario",
         "wk.none": "Sin especificar",
         "wk.title": "Categoría de clasificación",
@@ -4492,6 +4611,7 @@ enum LocTeam {
         "fw.7": "km/h maks",
         "fw.8": "bpm ka",
         "fw.9": "bpm maks",
+        "garmin.limit": "Kasvamme niin nopeasti, ettei Garmin pysy tarkastuksessaan mukana. Uudet yhdistämiset eivät siksi ehkä toimi juuri nyt. Kellosovelluksellamme tai FIT-tiedostolla pääset silti mukaan.",
         "imp.ai1": "yksittäisten sessioiden analysointi (virheiden etsintä, uskottavuustarkistus)",
         "imp.ai2": "tunnistusmalliemme parantaminen (pumppaus- ja on-foil-tunnistus)",
         "imp.ai3": "sovelluksen kehittäminen",
@@ -4506,17 +4626,18 @@ enum LocTeam {
         "imp.appleTitle": "Apple-kirjautuminen („Kirjaudu Applella“)",
         "imp.community1": "<b>Näyttönimi</b> ja <b>profiilikuva</b> (jos asetettu; ilman näyttönimeä sessio näkyy ilman nimeä).",
         "imp.community2": "<b>Kaikki sessiot, joissa foiling tunnistettu</b>: päivä/kellonaika, <b>spotti</b> (vesistön nimi OpenStreetMapista), <b>kartta/GPS-reitti</b> (eli <u>missä</u> foilattiin), lenkkien määrä, matka, nopeus, syke, pump-/liukuarvot ja ladatut <b>kuvat</b>.",
-        "imp.community3": "<b>Ennätykset &amp; tulostaulukot</b> (nimi, arvo, spotti, sessioiden/lenkkien/spottien määrä).",
-        "imp.community4": "<b>Tykkäykset</b> (määrä) ja „vaikuttaa epäaidolta“/„sopimaton“-äänten <b>määrä</b>.",
+        "imp.community3": "<b>Ennätykset &amp; tulostaulukot</b> (nimi, arvo, spotti, sessioiden/lenkkien/spottien määrä). Tulostauluilla ja syötteessä näkyy myös muiden palvelimien ajajia, jotka ovat antaneet suostumuksensa Pumpfoil-verkkoon.",
+        "imp.community4": "<b>Tykkäykset</b> (määrä).",
         "imp.community5": "<b>Paikalla-tila</b>: vihreä piste profiilikuvassasi, kun sovellus tai sivusto on auki. Tallennetaan vain viimeisimmän toimintasi aika (minuutin tarkkuudella). Voit poistaa sen käytöstä profiilissa.",
         "imp.community6": "<b>Kommentit</b> sessioiden alla näyttönimen, profiilikuvan ja ajan kanssa. Session omistaja voi poistaa kommentit käytöstä profiilissaan ja poistaa muiden kommentteja sessionsa alta; omia kommenttejasi voit muokata tai poistaa tunnin ajan. Ne poistetaan kokonaan tilisi mukana.",
         "imp.community7": "<b>Tiimit</b>: jäsenyytesi ja roolisi (jäsenluettelon näkyvyyden päättää tiimin johto), sijoituksesi tiimien tulostauluissa ja tapahtumamerkit profiilisivullasi. Lisätietoja kohdassa ”Tiimit”.",
-        "imp.community8": "<b>Chatit</b>: spottichatteja voivat lukea kaikki kirjautuneet, näyttönimen ja profiilikuvan kera. Tiimichattia lukevat vain tiimin aktiiviset jäsenet, yksityisviestejä vain kaksi osapuolta. Voit estää kenet tahansa.",
-        "imp.communityIntro": "Tilin voi luoda kuka tahansa. Kirjautuneena näkee <b>kaikilta</b> käyttäjiltä:",
-        "imp.communityNote": "Sessiot <b>eivät ole anonyymejä</b> — ne on liitetty henkilöön näyttönimen kautta. Voit poistaa minkä tahansa session milloin tahansa yksitellen; vain itse <b>piilottamasi</b> sessiot eivät näy yhteisölistoissa (myös pelkät GPS-sessiot näytetään).",
+        "imp.community8": "<b>Chatit</b>: spottichatteja voivat lukea kaikki kirjautuneet, näyttönimen ja profiilikuvan kera. Tiimichattia lukevat vain tiimin aktiiviset jäsenet, yksityisviestejä vain kaksi osapuolta. Voit estää kenet tahansa. Jos kirjoitat muiden palvelimien ajajien kanssa, yksityisviestit tallentuvat myös heidän palvelimelleen.",
+        "imp.community9": "<b>Performance board</b>: kaikki, joilla on tili, ovat mukana automaattisesti. Kauden ranking näyttää kaikille kirjautuneille 10 parasta: näyttönimi, profiilikuva, maa, pisteet ja päivät vedessä. Sinulle näytetään lisäksi oma rivisi ja kavereidesi rivit. Yksittäiset päiväsijoituksesi näet vain sinä.",
     ]
 
     private static let _fi1: [String: String] = [
+        "imp.communityIntro": "Tilin voi luoda kuka tahansa. Pumpfoil-verkon muiden palvelimien ajajat voivat kirjautua tänne omalla tilillään ja näkevät saman. Kirjautuneena näkee <b>kaikilta</b> käyttäjiltä:",
+        "imp.communityNote": "Sessiot <b>eivät ole anonyymejä</b> — ne on liitetty henkilöön näyttönimen kautta. Voit poistaa minkä tahansa session milloin tahansa yksitellen; vain itse <b>piilottamasi</b> sessiot eivät näy yhteisölistoissa (myös pelkät GPS-sessiot näytetään).",
         "imp.communityTitle": "👥 Näkyy jokaiselle rekisteröityneelle (yhteisö)",
         "imp.conn1": "Linkityksessä sinut ohjataan kyseiselle palveluntarjoajalle ja kirjaudut siellä (OAuth). Saamme pääsytokenin sekä jakamasi harjoitus-/workout-datan (mm. GPS-reitti, aika, syke).",
         "imp.conn2": "Nämä tiedot tuodaan yksinomaan omina sessioinasi ja käsitellään kuten muutkin sessiosi.",
@@ -4531,19 +4652,38 @@ enum LocTeam {
         "imp.fbIntro": "Jos kirjaudut Facebook-tililläsi, käsittelemme ainoastaan seuraavia tietoja:",
         "imp.fbNote": "Jos poistat pumpfoil.orgin Facebook-asetuksistasi, poistamme yhteyden automaattisesti; Pumpfoil-tilisi säilyy. Pyynnön tilan näet sivulla <a href=\"/datenloeschung\" class=\"text-brand-400 hover:underline\">Tietojen poisto</a>, ja voit poistaa tilisi kokonaan itse milloin tahansa profiilissa.",
         "imp.fbTitle": "Facebook-kirjautuminen (”Jatka Facebookilla”)",
-        "imp.friends1": "Ystävät näkevät koko profiilisivusi, myös osiot, jotka olet piilottanut profiilissa, ja painosi.",
-        "imp.friends2": "Kun pumppaat, he näkevät millä spotilla ja saavat ilmoituksen, vaikka olisit piilottanut itsesi spottikartalta. Sessiolistassa ja tulostauluissa on näkymä vain ystäville.",
+        "imp.fed1": "Valitset täsmälleen yhden kolmesta vaihtoehdosta: <b>älä osallistu</b> (oletus), <b>taso 1</b> tai <b>taso 2</b> — kohdassa Asetukset › Federation tai Federation-laajuiseen tapahtumaan liittyessäsi. Voit muuttaa valintaasi siellä milloin tahansa.",
+        "imp.fed10": "Jokainen suostumus ja jokainen peruutus tallennetaan ajan ja tekstiversion kera (ilman IP-osoitetta), jotta voimme todistaa suostumuksen. Näet historian kohdassa Asetukset › Federation › Historia; se poistetaan tilisi mukana. Mitä sinun tiedoistasi on tällä hetkellä millä palvelimella ja milloin sinne viimeksi meni jotain, näkyy kohdassa Asetukset › Federation › Omat tiedot.",
+        "imp.fed11": "<b>Varapalvelin:</b> saman ylläpitäjän varapalvelin voi pitää jatkuvasti päivittyvää kopiota kaikista pumpfoil.orgin tiedoista (kaikki tilit, Federationista riippumatta); se käyttää sitä vain, jos pumpfoil.org vikaantuu. Jos kellosi ei tavoita pumpfoil.orgia, se lataa tallenteen sinne; se säilytetään vain väliaikaisesti ja poistetaan toimituksen jälkeen, viimeistään 30 päivän kuluttua.",
+        "imp.fed2": "<b>Taso 1 — tulostaulukot ja Suoritus-taulu:</b> näyttönimesi, maa, profiilikuva ja tukijamerkki; kustakin sessiosta päivämäärä ja aloitusaika, laji, varusteet (foili, stabilisaattori, maston pituus, lauta), kuvateksti, oliko puhelin laudalla, tunnusluvut (vedot, matka, aika, huippuarvot, pumppaukset, pisin liuku, sprintit) sekä tykkäysten ja kommenttien määrä. Tämä menee allekirjoitettuna kaikille verkon palvelimille, myös myöhemmin liittyville, niiden tulostaulukoihin, ennätyksiin, syötteisiin, spottikarttoihin ja lämpökarttoihin; päiväsijoituksissa lasket vain ilman nimeäsi osana kenttää. Federation-laajuisiin tapahtumiin liityt itse tapahtuma kerrallaan. Ei koskaan: reittiä, yksittäisiä vetoja, valokuvia, sykettä, raakadataa, sähköpostia.",
+        "imp.fed3": "<b>Taso 2 — myös reitti ja yksityiskohdat:</b> yksittäiset vedot, reitti nopeuden ja pumppaustahdin kera pisteittäin, tunnistetut pumppaukset, sprintti-ikkunat, laite ja kesto, valokuvat (pienennettyinä, ilman metatietoja) ja videolinkit — kaikille palvelimille, jotka ovat tavoitettavissa tason 2 yhteyksien kautta; palvelimet, jotka vaihtavat vain tason 1 tietoja, eivät koskaan saa niitä. Tasolla 2 osallistut automaattisesti kaikkiin Federation-laajuisiin tapahtumiin niiden alusta alkaen; tapahtumasta poistuminen pysyy voimassa.",
+        "imp.fed4": "Kohdassa ”Yksityisyys verkossa” voit <b>rajoittaa</b> kolmea asiaa: <b>sijainti ja spotti</b> (silloin ei sijaintia, ei spottia, ei spottikartoilla eikä lämpökartoilla, tason 2 reitti siirretään kauas), <b>tarkka aloitusaika</b> (silloin vain täysi tunti) ja <b>syke</b>. Kun annat suostumuksen, sijainti ja aloitusaika ovat esivalittuina, syke ei. Asetukset koskevat kaikkea verkkoon menevää, myös tapahtumia.",
+        "imp.fed5": "<b>Sykkeesi</b> on terveystieto. Sitä ei ole esivalittu, ja se lähtee tason 2 yksityiskohtien mukana vain, jos rastitat ”Syke” nimenomaisesti (GDPR 9 artiklan 2 kohdan a alakohta), vain niin kauan kuin se on rastitettuna, eikä koskaan tapahtumien isännille.",
+        "imp.fed6": "<b>Federation-laajuiset tapahtumat:</b> jos osallistut, isäntä — ja vain isäntä — saa sen, mitä pisteytys tarvitsee: nimen, maan, profiilikuvan, sarjan sekä tapahtuma-ajan sisällä olevista sessioista tunnusluvut, ajat, spotin, foilin, vedot ja kartan, rajoitustesi mukaisesti eikä koskaan sykkeen kera. Tiedot kulkevat salattuina; välissä olevat palvelimet eivät voi lukea niitä. Tapahtuma ja sen tulos näkyvät kaikilla verkon palvelimilla. Voit poistua tapahtuman loppuun ja odotusajan päättymiseen asti; sen jälkeen tulos pysyy julkisena, vaikka poistaisit myöhemmin tilisi (sijoitus, tapahtuma, päivämäärä, nimi, maa, sarja, arvo). Pelkästään pumpfoil.orgin järjestämät tapahtumat pysyvät pumpfoil.orgissa.",
+        "imp.fed7": "Vain suostumuksella voit tykätä muiden palvelimien ajajien sessioista, kommentoida ja arvioida niitä, kirjoittaa heille ja ystävystyä heidän kanssaan. Kirjoittamasi tallennetaan myös heidän palvelimelleen ja moderoidaan siellä. Muiden palvelimien ystävät näkevät profiilisivusi kuten täkäläiset ystävät (ks. ”Ystäväsi”). Ilman suostumusta tämä ei ole mahdollista, eivätkä kommenttisi mene muille palvelimille (vain niiden määrä).",
+        "imp.fed8": "Jos olet alle 16-vuotias, mitään sinun tiedoistasi ei lähde pumpfoil.orgista — ei edes suostumuksella.",
+        "imp.fed9": "<b>Peruuta</b> milloin tahansa kohdassa Asetukset › Federation: pumpfoil.org lähettää allekirjoitetut poistomerkinnät, ja kaikki palvelimet poistavat kopionsa, yleensä minuuteissa. Poistut käynnissä olevista Federation-laajuisista tapahtumista ja muiden palvelimien tiimeistä, ja ystävyydet muiden palvelimien ajajien kanssa päättyvät. Paluu tasolta 2 tasolle 1 poistaa vain reitin ja yksityiskohdat. Jos poistat session tai tilisi, poistomerkintä menee myös kaikille palvelimille. Voit antaa suostumuksen uudelleen aikaisintaan tunnin kuluttua peruutuksesta.",
+        "imp.fedIntro": "pumpfoil.org on osa itsenäisten pumpfoil-palvelimien verkkoa. Kustakin palvelimesta vastaa sen oma ylläpitäjä. Sinä päätät itse, lähteekö mitään sinun tiedoistasi muille palvelimille — oletuksena: ei mitään.",
+        "imp.fedMeldung": "<b>”Ei näytä pumpfoilaukselta”:</b> jos ilmoitat näin toisen palvelimen ajajan session, ilmoitus menee hänen palvelimelleen — ilman nimeäsi, vain pseudonyymillä, jonka vain pumpfoil.org voi yhdistää sinuun; tämä toimii myös ilman suostumusta. Vastaavasti jos joku ilmoittaa jonkin verkossa olevista sessioistasi, se piilotetaan kaikkialla, kunnes määrität sille täällä lajin.",
+        "imp.fedNote": "Oikeusperusteena on suostumuksesi (GDPR 6 artiklan 1 kohdan a alakohta, sykkeen osalta 9 artiklan 2 kohdan a alakohta). Tiedoista, jotka toinen palvelin on saanut sinulta, vastaa sen ylläpitäjä; mitkä palvelimet nämä tällä hetkellä ovat, näkyy kohdassa Asetukset › Federation › Verkko. Salatut varmuuskopiot tai peilit muiden ylläpitäjien palvelimilla eivät ole sinun valintasi: se olisi ylläpitäjien välistä tietojenkäsittelyä, eikä sellaista ole pumpfoil.orgilla tällä hetkellä.",
+        "imp.fedRuht": "<b>Verkko on tällä hetkellä pois käytöstä.</b> Yhtään toisen ylläpitäjän palvelinta ei ole yhdistetty, eikä mitään sinun tiedoistasi mene muille ylläpitäjille. Seuraavassa kuvataan, miten se toimisi suostumuksellasi.",
+        "imp.fedTitle": "Pumpfoil-verkko (Federation) — vain suostumuksellasi",
+        "imp.friends1": "Ystävät näkevät koko profiilisivusi, myös osiot, jotka olet piilottanut profiilissa, ja painosi. Sama koskee ystäviä Pumpfoil-verkon muilla palvelimilla, jos olette molemmat antaneet suostumuksen verkkoon.",
+        "imp.friends2": "Kun pumppaat, he näkevät millä spotilla ja saavat ilmoituksen, vaikka olisit piilottanut itsesi spottikartalta. Sessiolistassa ja tulostauluissa on näkymä vain ystäville. Muiden palvelimien ystäville näytät tämän vain tasolla 2 ja vain, jos kytket sen erikseen päälle kyseiselle ystävälle.",
         "imp.friends3": "Piilotetut paikat pysyvät piilossa, raakadatasi pysyy yksityisenä. Sinä näet saman heistä. Jos jompikumpi lopettaa ystävyyden, kumpikaan ei enää näe toisen ystävätietoja.",
         "imp.friendsTitle": "🤝 Ystäväsi (vasta kun molemmat ovat hyväksyneet)",
         "imp.garmin1": "<b>Mitkä tiedot:</b> vain aktiviteetit, jotka tallennat yhdistämisen jälkeen – reitti, aika, nopeus, syke ja, jos kello on sen tallentanut, kiihtyvyys. Hylkäämme aktiviteetit ilman GPS:ää, elleivät ne kuulu oman kellosovelluksemme tallenteeseen. Valitset itse kohdassa ”Kello ja tilit”, mitkä profiilit tulevat. Emme hae vanhempia aktiviteetteja emmekä terveystietoja (uni, stressi, askeleet …).",
-        "imp.garmin2": "<b>Mihin:</b> laskujesi tunnistamiseen ja näyttämiseen sinulle, henkilökohtaisten ennätysten, spottien ja yhteisön tulostaulujen kanssa. Siellä ne näkyvät kirjautuneille käyttäjille kuten muutkin sessiosi.",
+        "imp.garmin2": "<b>Mihin:</b> laskujesi tunnistamiseen ja näyttämiseen sinulle, henkilökohtaisten ennätysten, spottien ja yhteisön tulostaulujen kanssa. Siellä ne näkyvät kirjautuneille käyttäjille kuten muutkin sessiosi. Jos itse annat suostumuksesi Pumpfoil-verkkoon, ne menevät muiden sessioidesi tavoin myös sen palvelimille (ks. ”Pumpfoil-verkko”).",
         "imp.garmin2b": "Julkisissa tiimien tulostauluissa ja globaaleissa tapahtumissa sija, näyttönimi ja arvo näkyvät myös kirjautumatta (ks. ”Julkinen” yllä).",
-        "imp.garmin3": "<b>Kuka ne saa:</b> ei kukaan muu kuin me. Ne tallennetaan palvelimellemme Hetzner Online GmbH:lla (tietojenkäsittelysopimus, katso yllä). Emme myy Garmin-tietoja emmekä luovuta niitä kolmansille osapuolille.",
+        "imp.garmin3": "<b>Kuka ne saa:</b> ei kukaan muu kuin me. Garmin-tiedot eivät mene muille ylläpitäjille, eivät edes silloin, kun olet antanut suostumuksesi Pumpfoil-verkkoon. Ne tallennetaan palvelimellemme Hetzner Online GmbH:lla (tietojenkäsittelysopimus, katso yllä). Emme myy Garmin-tietoja emmekä muuten luovuta niitä kolmansille osapuolille.",
         "imp.garmin4": "<b>Ei tekoälyä:</b> Garmin-tietoja ei lähetetä automaattisesti tekoälypalveluihin eikä niitä käytetä tekoälymallien kouluttamiseen tai arviointiin. Analyysi tehdään palvelimellamme omalla koodilla. Vain jos pyydät meiltä nimenomaan apua tiettyyn sessioon, juuri sitä sessiota voidaan tarkastella osana tekoälytukea (katso alla).",
         "imp.garmin5": "<b>Oikeutesi:</b> voit milloin tahansa katsoa sessioitasi, ladata ne tiedostona, poistaa ne yksitellen tai poistaa kaiken painikkeella ”Poista tili”. Irrotat tilin kohdassa ”Kello ja tilit” tai Garmin Connectissa; poistamme silloin tallennetun käyttöoikeustunnuksen.",
         "imp.garminIntro": "Jos yhdistät Garmin Connect -tilisi (vapaaehtoista, kohdassa ”Kello ja tilit”), lisäksi pätee:",
         "imp.garminTitle": "Garmin Connect",
         "imp.gh1": "Repositoriossa on myös kuvakaappauksia sovelluksista. Niissä voi näkyä se, mitä kirjautuneet jäsenet sovelluksessa näkevät, esimerkiksi ajajien näyttönimiä ennätyksissä tai kellonäkymien tekijöinä sekä spottien nimiä.",
+    ]
+
+    private static let _fi2: [String: String] = [
         "imp.gh2": "Jos et halua nimesi näkyvän siellä, kirjoita meille, niin teemme sen tunnistamattomaksi nykyisissä tiedostoissa. Vanhemmat versiot säilyvät repositorion historiassa, ellei historiaa kirjoiteta uudelleen.",
         "imp.gh3": "pumpfoil.org vain linkittää GitHubiin eikä lataa sieltä mitään. github.comissa sovelletaan GitHubin tietosuojaselostetta.",
         "imp.gh4": "Pumpfoilia kehitetään tekoälyavustaja Clauden avulla, joka julkaisee lähdekoodin muutokset itsenäisesti GitHubissa. Käyttäjätiedot eivät kuulu sinne, eikä niitä koskaan ladata sinne tarkoituksella; jokainen julkaisu tarkistetaan automaattisesti. Silti ei voida sulkea pois, että osia niistä päätyy vahingossa julkisiksi, esimerkiksi näyttönimiä, sessioiden paikkoja ja aikoja tai anturitietoja (GPS-reittejä, liiketietoja, sykettä). Mikä on kerran ollut GitHubissa, on voitu kopioida, eikä sitä voi enää kokonaan perua. <b>Jos et halua ottaa tätä riskiä, älä tallenna tai lataa sessioita Pumpfoililla.</b>",
@@ -4561,14 +4701,12 @@ enum LocTeam {
         "imp.hostTitle": "Palvelin ja ylläpito",
         "imp.huawei1": "<b>Siirto:</b> kellosovellus lähettää tallenteen (GPS-reitti, aika, liiketiedot, syke) HUAWEI Healthin kautta Android-puhelimesi Pumpfoil-sovellukseen (HUAWEI Wear Engine), joka lataa sen pumpfoil.orgiin. HUAWEI WATCH 3, 4 ja 5 voivat myös ladata suoraan, kun ne on yhdistetty koodilla.",
         "imp.huawei2": "<b>Pääsy puhelimessa:</b> vain perustiedot pariliitetyistä HUAWEI-kelloistasi (nimi, yhteyden tila, onko Pumpfoil-kellosovellus asennettu). Emme lue tietoja HUAWEI ID:stäsi, HUAWEI Healthista tai muista sovelluksista.",
-        "imp.huawei3": "Tallenteet tallennetaan vain omina sessioinasi ja niitä käsitellään kuten muitakin sessioitasi. Ei luovutusta kolmansille osapuolille, ei mainontaa.",
-    ]
-
-    private static let _fi2: [String: String] = [
+        "imp.huawei3": "Tallenteet tallennetaan vain omina sessioinasi ja niitä käsitellään kuten muitakin sessioitasi. Ei luovutusta kolmansille osapuolille, paitsi Pumpfoil-verkon palvelimille, jos itse annat suostumuksesi; ei mainontaa.",
         "imp.huawei4": "Voit peruuttaa pääsyn milloin tahansa: Pumpfoil-sovelluksessa HUAWEI-kellon kortilla (”Katkaise yhteys”) tai HUAWEI Healthissa. Huawei vastaa omalla puolellaan tapahtuvasta käsittelystä oman tietosuojakäytäntönsä mukaisesti.",
+        "imp.huawei5": "<b>Vianmäärityksen loki:</b> Kun yhdistät HUAWEI-kellon tai yrität sitä, Android-sovellus lähettää pumpfoil.org-palveluun teknisen lokin tästä yhteydestä: kellon ja puhelimen mallin, sovelluksen ja järjestelmän versiot sekä käyttöluvan, yhteyden, siirron ja kirjautumisen ajat ja tulokset. Se ei sisällä sijainteja, mittauksia eikä salasanoja, sitä käytetään vain vianmääritykseen, ja se poistetaan 90 päivän kuluttua tai tilisi mukana.",
         "imp.huaweiIntro": "Kun tallennat Pumpfoil-sovelluksella HUAWEI-kellolla, tallenne tulee meille puhelimesi kautta:",
         "imp.huaweiTitle": "HUAWEI-kellot (HUAWEI Health / Wear Engine)",
-        "imp.intro": "Tämä sovellus on yhteisö: foil-sessiot jaetaan muiden kanssa. Tässä kerrotaan tarkalleen, mitkä tiedot näkyvät kenellekin.",
+        "imp.intro": "Tämä sovellus on yhteisö: foil-sessiot jaetaan muiden kanssa. Tässä kerrotaan tarkalleen, mitkä tiedot näkyvät kenellekin. Mitä suostumuksellasi näkyy myös Pumpfoil-verkossa, kerrotaan kohdassa ”Pumpfoil-verkko”.",
         "imp.map1": "<b>Katukartta</b> tulee <b>OpenStreetMapilta</b>. Kun kartta näytetään, selaimesi lataa karttaruudut suoraan heidän palvelimiltaan, jolloin välittyvät IP-osoitteesi ja näkyvä karttaosuus. Palveluntarjoaja: OpenStreetMap Foundation, Yhdistynyt kuningaskunta.",
         "imp.map2": "Jos vaihdat kartan painikkeella <b>satelliittinäkymään</b>, ilmakuvat tulevat <b>Esriltä</b> (Esri, Maxar, Earthstar Geographics) — sekin suoraan heidän palvelimiltaan ja sekin IP-osoitteesi kanssa. Näin käy <b>vain</b>, jos vaihdat näkymää; valintasi muistetaan paikallisesti laitteellasi.",
         "imp.mapApple": "<b>iPhone- ja Apple Watch -sovelluksessa</b> sekä kartta ETTÄ ilmakuvat tulevat <b>Apple Kartoista</b>, eivät OpenStreetMapilta tai Esriltä. Kartan näyttäminen lähettää näkyvän alueen Applelle; siitä vastaa Apple oman tietosuojakäytäntönsä mukaisesti. <b>Android-sovellus</b> toimii kuten selain: katukartta OpenStreetMapilta, ilmakuvat Esriltä.",
@@ -4585,22 +4723,25 @@ enum LocTeam {
         "imp.owner1": "Sessioidesi <b>raakadata</b> (yksittäiset GPS-pisteet, 25 Hz kiihtyvyys) — esim. merkitsemistä varten.",
         "imp.owner2": "Merkinnät, rajaus, uudelleenanalysointi, kuvien lataus/poisto.",
         "imp.owner3": "<b>Sähköpostiosoitteesi</b> ja tiliasetukset — eivät koskaan näy muille käyttäjille.",
-        "imp.owner4": "Vain sinä näet, kuka tykkäsi sessiostasi; muut näkevät vain määrän. Sitä, kuka ilmoitti ”näyttää väärennetyltä” tai ”sopimaton”, ei näytetä kenellekään.",
+        "imp.owner4": "Vain sinä näet, kuka tykkäsi sessiostasi; muut näkevät vain määrän. Sitä, kuka ilmoitti ”Ei näytä pumpfoililta”, ei näytetä kenellekään.",
         "imp.owner5": "<b>Käynnissä olevat tallennukset</b>: jos puhelimen tallennin lähettää livenä (profiilin kytkin ”Lähetä livenä”, voi kytkeä pois), GPS- ja liiketiedot tulevat palvelimellemme jo tallennuksen aikana. Sen, että ja mistä asti tallennus on käynnissä, näet muilla laitteillasi ja kelloissasi. Nimelläsi sen näkevät sinun lisäksesi vain vahvistetut ystäväsi, spotin kera (ks. ”Ystäväsi”); ilman nimeä spottisi voi muuttua vihreäksi spottikartalla (seuraava kohta). Kelloille ”tallentaa luultavasti” päätellään pelkästään siitä, milloin kellosovellus viimeksi otti yhteyttä. Itse sessio näkyy muille vasta, kun se on päättynyt.",
-        "imp.owner6": "<b>Aktiiviset spotit</b>: spottikartta värittää vihreiksi spotit, joissa joku luultavasti pumppaa juuri nyt. Käytämme spottia 1 km:n säteellä käynnissä olevasta puhelintallennuksestasi tai sijainnista, jonka kellosi ilmoittaa kerran käynnistettäessä (vain spotti tallennetaan, ei sijaintia), ja latauksen jälkeen sessiosi spottia. Jos lähellä ei ole spottia, sessiossa ei ole tunnistettuja ajoja tai poistat sen, et näy aktiivisena. Yksittäinen spotti muuttuu vihreäksi vain, jos siellä on ollut vähintään 4 ajajaa viimeisen 180 päivän aikana; pienemmät spotit värittävät vain ryhmän, ja vain jos alueen spoteilla oli yli 5 ajajaa viimeisen 90 päivän aikana. Nimiä ei näytetä. Voit poistaa tämän käytöstä profiilissa (”Näytä minut spottikartalla”).",
+        "imp.owner6": "<b>Aktiiviset spotit</b>: spottikartta värittää vihreiksi spotit, joissa joku luultavasti pumppaa juuri nyt. Käytämme spottia 1 km:n säteellä käynnissä olevasta puhelintallennuksestasi tai sijainnista, jonka kellosi ilmoittaa kerran käynnistettäessä (vain spotti tallennetaan, ei sijaintia), ja latauksen jälkeen sessiosi spottia. Jos lähellä ei ole spottia, sessiossa ei ole tunnistettuja ajoja tai poistat sen, et näy aktiivisena. Yksittäinen spotti muuttuu vihreäksi vain, jos siellä on ollut vähintään 4 ajajaa viimeisen 180 päivän aikana; pienemmät spotit värittävät vain ryhmän, ja vain jos alueen spoteilla oli yli 5 ajajaa viimeisen 90 päivän aikana. Nimiä ei näytetä. Voit poistaa tämän käytöstä profiilissa (”Näytä minut spottikartalla”). Jos olet antanut suostumuksen Pumpfoil-verkkoon etkä ole rajoittanut paikkaa ja aloitusaikaa, lasket mukaan myös muiden palvelimien karttojen vihreisiin spotteihin (samoin ilman nimiä; profiilin kytkin koskee myös tätä).",
         "imp.ownerTitle": "🔒 Vain sinä itse (session omistaja)",
-        "imp.privacyText": "Kaikki ladatut tiedot säilytetään pysyvästi. Poistaaksesi käytä profiilisi „Poista tili“ -painiketta (web-sovellus tai iOS-/Android-sovellus) — se poistaa tilisi kaikkine sessioineen, raakadatoineen ja kuvineen lopullisesti. Tiedonsiirto on salattua (HTTPS).",
+        "imp.privacyText": "Kaikki ladatut tiedot säilytetään pysyvästi. Poistaaksesi käytä profiilisi „Poista tili“ -painiketta (web-sovellus tai iOS-/Android-sovellus) — se poistaa tilisi kaikkine sessioineen, raakadatoineen ja kuvineen lopullisesti. Sen, mikä oli Pumpfoil-verkossa, muut palvelimet poistavat pumpfoil.orgin poistomerkinnän jälkeen, yleensä minuuteissa; Federation-laajuisten tapahtumien lopulliset tulokset säilyvät (ks. ”Pumpfoil-verkko”). Tiedonsiirto on salattua (HTTPS).",
         "imp.privacyTitle": "Tietojen poisto",
+    ]
+
+    private static let _fi3: [String: String] = [
         "imp.public1": "<b>Ladatut kuvat</b> ja <b>profiilikuvat</b>: kuvatiedostot ovat satunnaisen, arvaamattoman linkin takana. Kuka tahansa, joka tietää tämän linkin (esim. edelleen lähetettynä), voi avata kuvan ilman tiliä. EXIF-/GPS-tiedot kuvista poistetaan latauksen yhteydessä.",
         "imp.public2": "Itse web-sovellus ja kello-sovelluksen lataus.",
         "imp.public3": "<b>Julkiset tiimien tulostaulut</b>: jos tiimin johto tekee sen tulostaulut julkisiksi, kuka tahansa näkee ne kirjautumatta, myös jaettujen tapahtumalinkkien kautta: sijan, näyttönimen, nimikirjaimet ja arvon. Sessiot, spotit ja profiilikuvat näkevät vain kirjautuneet. Hakukoneet eivät indeksoi tiimisivuja.",
-        "imp.public4": "<b>Globaalit tapahtumat</b> (pumpfoil.org): niihin osallistuu automaattisesti jokainen, jolla on sopivia sessioita, ilman ilmoittautumista. Niiden tulostaulut näkyvät tapahtumalinkin kautta myös kirjautumatta (sija, näyttönimi, nimikirjaimet, arvo), ja arvosi lasketaan tiimiesi tiimipisteisiin. Voit kytkeä tämän pois profiilissa kohdassa ”Yksityisyys” valinnalla ”Älä osallistu globaaleihin tapahtumiin”; silloin katoat myös jo päättyneistä tapahtumista.",
+        "imp.public4": "<b>Globaalit tapahtumat</b> (pumpfoil.org): niihin osallistuu automaattisesti jokainen, jolla on sopivia sessioita, ilman ilmoittautumista. Niiden tulostaulut näkyvät tapahtumalinkin kautta myös kirjautumatta (sija, näyttönimi, nimikirjaimet, arvo), ja arvosi lasketaan tiimiesi tiimipisteisiin. Voit kytkeä tämän pois profiilissa kohdassa ”Yksityisyys” valinnalla ”Älä osallistu globaaleihin tapahtumiin”; silloin katoat myös jo päättyneistä tapahtumista. Tämä koskee vain tapahtumia, jotka pumpfoil.org järjestää yksin. Federation-laajuisiin tapahtumiin osallistut vain suostumuksellasi, ja lopullinen tulos säilyy (ks. ”Pumpfoil-verkko”).",
         "imp.publicTitle": "🌍 Julkinen (kuka tahansa netissä, ilman kirjautumista)",
         "imp.teams1": "<b>Sinä päätät</b>, liitytkö tiimiin; liittymisikkuna kertoo etukäteen, ovatko sen tulostaulut juuri nyt julkisia. Voit erota milloin tahansa, ja katoat silloin heti tiimin tulostauluilta. Vain jo päättyneissä tapahtumissa pysyt jäädytetyssä tuloksessa.",
-        "imp.teams2": "<b>Tiimin johto päättää</b>, ovatko tulostaulut julkisia, kuka näkee jäsenluettelon (vain jäsenet vai kaikki kirjautuneet) ja mitä tulostauluja ja tapahtumia on. Liittymällä hyväksyt, että tulostaulut voivat olla julkisia, vaikka ne eivät nyt olisi; silloin näyttönimesi ja sijasi näkyvät kirjautumatta. Yksittäisiä jäseniä ei voi piilottaa.",
+        "imp.teams2": "<b>Tiimin johto päättää</b>, ovatko tulostaulut julkisia, kuka näkee jäsenluettelon (vain jäsenet vai kaikki kirjautuneet) ja mitä tulostauluja ja tapahtumia on. Liittymällä hyväksyt, että tulostaulut voivat olla julkisia, vaikka ne eivät nyt olisi; silloin näyttönimesi ja sijasi näkyvät kirjautumatta. Yksittäisiä jäseniä ei voi piilottaa. Se päättää myös, näytetäänkö tiimi Pumpfoil-verkossa; siellä näyt vain suostumuksellasi (liittyessäsi tai suostumuksellasi Pumpfoil-verkkoon).",
         "imp.teams3": "Kaikki sessiosi lasketaan, myös liittymistä edeltävät; tapahtumissa vain aikaikkunan sisällä olevat. Tapahtuman sijat 1–3 saavat merkin profiilisivulleen.",
         "imp.teams4": "Liittymispyynnön yhteydessä johto ja moderaattorit näkevät, millä spoteilla ja missä lajeissa olet tähän asti liikkunut (vain sessioiden määrän).",
-        "imp.teams5": "Tiimi näkyy ulospäin nimen, kuvauksen, vaakunan ja kuvan kanssa vasta hyväksyntämme jälkeen. Jos tilisi poistetaan, katoat kaikista tiimeistä ja tulostauluilta, myös jäädytetyistä tapahtumatuloksista.",
+        "imp.teams5": "Tiimi näkyy ulospäin nimen, kuvauksen, vaakunan ja kuvan kanssa vasta hyväksyntämme jälkeen. Jos tilisi poistetaan, katoat kaikista tiimeistä ja tulostauluilta, myös jäädytetyistä tapahtumatuloksista. Poikkeus ovat niiden Federation-laajuisten tapahtumien lopulliset tulokset, joihin osallistuit: ne säilyvät (ks. ”Pumpfoil-verkko”).",
         "imp.teamsTitle": "🏁 Tiimit: mitä sinä päätät ja mitä tiimin johto päättää",
         "imp.title": "Julkaisutiedot",
         "imp.werteText": "Lupaamme tasan yhden asian: palvelimella toimii GitHubin julkinen lähdekoodi. Näytetään se, mitä se laskee ladatuista tiedoista, vaikka luvut olisivat vääriä tai odottamattomia. Emme lupaa, että mittaukset, sessiot, ennätykset, tulostaulut ja tapahtumat ovat oikein tai manipuloimattomia.",
@@ -4610,9 +4751,6 @@ enum LocTeam {
         "imp.yt2": "Vasta kun <b>klikkaat</b> videota, ladataan YouTube-soitin (tila „laajennettu tietosuoja“, youtube-nocookie.com). Silloin Google/YouTube saa IP-osoitteesi ja voi asettaa evästeitä. Klikkauksella annat tähän suostumuksesi.",
         "imp.ytNote": "Tarjoaja: Google Ireland Ltd. Tarkemmin <a href=\"https://policies.google.com/privacy\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-400 hover:underline\">Googlen tietosuojaselosteessa</a>.",
         "imp.ytTitle": "Upotetut YouTube-videot",
-    ]
-
-    private static let _fi3: [String: String] = [
         "leader.totalDistance": "Foil-matka yhteensä",
         "leader.totalTime": "Foil-aika yhteensä",
         "ref.ablehnen": "Hylkää",
@@ -4639,6 +4777,9 @@ enum LocTeam {
         "ref.fehler.schon_gemeldet": "Tästä ajosta on jo ilmoitettu.",
         "ref.fehler.schon_vorhanden": "Tälle ajolle on jo korjaus.",
         "ref.fehler.uebergang": "Tämä vaihe ei ole mahdollinen nykyisestä tilasta.",
+    ]
+
+    private static let _fi4: [String: String] = [
         "ref.fehler.zu_viele": "Liikaa pyyntöjä tähän tapahtumaan.",
         "ref.feldGrund": "Syy",
         "ref.feldIntern": "Sisäinen muistiinpano (vain referees)",
@@ -4658,9 +4799,6 @@ enum LocTeam {
         "ref.hinweis.gemeldet": "Ilmoitettu",
         "ref.hinweis.kurz_vor_schluss": "Alkoi juuri ennen loppua",
         "ref.kandidaten": "Kärki sarjoittain",
-    ]
-
-    private static let _fi4: [String: String] = [
         "ref.kandidatenHinweis": "Jokaisen listan parhaat sijat ja laskettu ajo. Huomautukset kertovat, mitä kannattaa katsoa.",
         "ref.kommentarPlatzhalter": "Kommentti muille refereille…",
         "ref.korrekturen": "Korjaukset",
@@ -4687,6 +4825,9 @@ enum LocTeam {
         "ref.titel": "Referee Board",
         "ref.veroeffentlichen": "Julkaise",
         "ref.verwerfen": "Hylkää luonnos",
+    ]
+
+    private static let _fi5: [String: String] = [
         "ref.vonTeilnehmer": "Ilmoittanut {von}",
         "ref.vorschau": "Näytetään julkisesti",
         "ref.wirdGeprueft": "tarkistettavana",
@@ -4706,9 +4847,6 @@ enum LocTeam {
         "team.adresseTeilen.oeffentlich": "Voit jakaa ja julkaista tämän osoitteen missä tahansa, myös ihmisille, joilla ei ole pumpfoil.org-tiliä: he näkevät siellä tulostaulut (sija, nimi, arvo).",
         "team.adresseTeilen.titel": "Tiimin osoite jaettavaksi",
         "team.adresseTeilen.wartet": "Tulostaulut on asetettu julkisiksi, mutta tiimin ulkoasua ei ole vielä hyväksytty. Siihen asti ilman tiliä tässä osoitteessa ei näe mitään.",
-    ]
-
-    private static let _fi5: [String: String] = [
         "team.aktivste": "Aktiivisimmat tiimit",
         "team.alle": "Kaikki tiimit",
         "team.alleEvents": "Kaikki tapahtumat",
@@ -4735,6 +4873,9 @@ enum LocTeam {
         "team.banner.handy": "Puhelin",
         "team.banner.hinweis": "Leveä kuva tiimin otsikon yläpuolella, mieluiten 1600 × 500 px (vähintään 800 px leveä, selvästi leveämpi kuin korkea).",
         "team.banner.hochladen": "Lataa tiimin banneri",
+    ]
+
+    private static let _fi6: [String: String] = [
         "team.banner.rechner": "Tietokone",
         "team.banner.titel": "Tiimin banneri",
         "team.beitritt": "Liittyminen",
@@ -4754,9 +4895,6 @@ enum LocTeam {
         "team.err.bild_zu_hoch": "Kuva on liian korkea: sen on oltava vähintään puolitoista kertaa niin leveä kuin korkea.",
         "team.err.bild_zu_klein": "Kuva on liian pieni: vähintään 800 px leveä.",
         "team.err.event_eingefroren": "Tulos on jo lopullinen, tapahtumaa ei voi enää muuttaa.",
-    ]
-
-    private static let _fi6: [String: String] = [
         "team.err.event_leer": "Valitse vähintään yksi tulostaulukko tai yksi yhteissumma.",
         "team.err.event_vorbei": "Tapahtuma on jo päättynyt.",
         "team.err.event_zeitraum": "Lopun on oltava alun jälkeen, enintään 62 päivää myöhemmin.",
@@ -4783,6 +4921,9 @@ enum LocTeam {
         "team.err.vorschlag_vorlauf": "Ehdottaa voi vain 3 päivää ennen alkua asti.",
         "team.err.zu_viele_events": "Enintään 20 käynnissä olevaa tai tulevaa tapahtumaa.",
         "team.err.zu_viele_tafeln": "Enintään 20 tulostaulukkoa.",
+    ]
+
+    private static let _fi7: [String: String] = [
         "team.err.zu_viele_teams": "Vedät jo enimmäismäärän tiimejä.",
         "team.err.zu_viele_wartend": "Kolme tiimiäsi odottaa jo hyväksyntää.",
         "team.event.alleSpots": "Kaikki spotit",
@@ -4802,9 +4943,6 @@ enum LocTeam {
         "team.event.endetIn": "Päättyy",
         "team.event.endstand": "Lopputulokset",
         "team.event.ergebnis": "Tulokset",
-    ]
-
-    private static let _fi7: [String: String] = [
         "team.event.gemessen": "Mitataan",
         "team.event.global": "Globaali",
         "team.event.globalHaken": "Globaali tapahtuma – kaikki osallistuvat automaattisesti, ilman liittymistä",
@@ -4812,7 +4950,6 @@ enum LocTeam {
         "team.event.globalHinweisAus": "Olet jättäytynyt pois globaaleista tapahtumista.",
         "team.event.globalOptIn": "Muuta kohdassa Asetukset › Yksityisyys.",
         "team.event.globalOptOut": "Voit jättäytyä pois kohdassa Asetukset › Yksityisyys.",
-        "team.event.keineAktuellen": "Yhtään tapahtumaa ei ole käynnissä, eikä mikään ala seuraavan kolmen päivän aikana.",
         "team.event.keineGlobalen": "Yhtään globaalia tapahtumaa ei ole käynnissä, eikä yksikään ala seuraavan kolmen päivän aikana.",
         "team.event.keineTeams": "Tapahtumassa ei ole vielä yhtään joukkueen jäsentä.",
         "team.event.loeschenFrage": "Poistetaanko tapahtuma ”{titel}”?",
@@ -4827,10 +4964,14 @@ enum LocTeam {
         "team.event.mitTeams": "Mukana:",
         "team.event.neu": "Luo tapahtuma",
         "team.event.neuLaden": "Päivitä",
+        "team.event.nochKeine": "Tällä tiimillä ei ole vielä tapahtumia.",
         "team.event.nochNichts": "Tulostaulukot näkyvät, kun tapahtuma on käynnissä.",
         "team.event.ohneDateien": "Laske vain kellon, sovelluksen tai yhdistetyn tilin tallenteet (ei käsin ladattuja FIT-, GPX- tai TCX-tiedostoja)",
         "team.event.ohneDateienKurz": "Vain kellon, sovelluksen tai yhdistetyn tilin tallenteet lasketaan, ei ladattuja tiedostoja.",
         "team.event.ohneVorlage": "Ei pohjaa",
+    ]
+
+    private static let _fi8: [String: String] = [
         "team.event.promotedBy": "promoted by {team}",
         "team.event.regelnTitel": "Tapahtuman säännöt",
         "team.event.sekunden": "s",
@@ -4850,9 +4991,6 @@ enum LocTeam {
         "team.event.stand.titelVorschau": "Arvioidaan",
         "team.event.stand.vorschau": "Tallennetaan, kun tulos lukitaan.",
         "team.event.standUm": "Tilanne {zeit}",
-    ]
-
-    private static let _fi8: [String: String] = [
         "team.event.start": "Alku",
         "team.event.startIn": "Alkaa",
         "team.event.status.auswertung": "tulokset tulossa",
@@ -4879,6 +5017,9 @@ enum LocTeam {
         "team.event.vorlage": "Pohja",
         "team.event.vorschlag.abgelehnt": "Hylätty.",
         "team.event.vorschlag.angenommen": "Tapahtuma on nyt globaali, ja siinä näkyy ”promoted by” ja tiiminne.",
+    ]
+
+    private static let _fi9: [String: String] = [
         "team.event.vorschlag.gesperrt": "Nimeä, aikaikkunaa ja pisteytystä muuttaa vain pumpfoil.org; kuvausta ja kuvaa voitte yhä muokata.",
         "team.event.vorschlag.hinweis": "pumpfoil.org arvioi ehdotuksen. Jos se hyväksytään, jokainen sopivilla sessioilla lasketaan mukaan ja tapahtumassa näkyy ”promoted by” ja tiiminne. Sen jälkeen nimeä, aikaikkunaa ja pisteytystä muuttaa vain pumpfoil.org. Mahdollista 3 päivää ennen alkua asti.",
         "team.event.vorschlag.knopf": "Ehdota",
@@ -4898,9 +5039,6 @@ enum LocTeam {
         "team.events": "Tapahtumat",
         "team.eventsGlobal": "Globaalit tapahtumat",
         "team.eventsMeineTeams": "Joukkueidesi tapahtumat",
-    ]
-
-    private static let _fi9: [String: String] = [
         "team.farbe": "Tiimin väri",
         "team.finden": "Etsi tiimi",
         "team.findenPlatzhalter": "Hae tiimin nimeä …",
@@ -4927,6 +5065,9 @@ enum LocTeam {
         "team.ics.titel": "Tilaa kaikki globaalit tapahtumat kalenteriisi – uudet ja muuttuneet näkyvät automaattisesti",
         "team.join.anfrage": "Pyyntösi menee tiimin vetäjälle, joka päättää.",
         "team.join.anfrageProfil": "Arviointia varten vetäjä näkee, millä spoteilla ja missä lajeissa olet tähän asti liikkunut (vain sessioiden määrän).",
+    ]
+
+    private static let _fi10: [String: String] = [
         "team.join.anfragen": "Lähetä pyyntö",
         "team.join.angefragt": "Pyyntö lähetetty.",
         "team.join.beitreten": "Liity",
@@ -4946,9 +5087,6 @@ enum LocTeam {
         "team.k.sprint_60s": "Nopein lentävä minuutti",
         "team.k.sum_distance": "Foil-matka yhteensä",
         "team.k.sum_pumps": "Pumppauksia yhteensä",
-    ]
-
-    private static let _fi10: [String: String] = [
         "team.k.sum_runs": "Lenkkejä yhteensä",
         "team.k.sum_sessions": "Sessiot",
         "team.k.sum_spots": "Spotit",
@@ -4975,6 +5113,9 @@ enum LocTeam {
         "team.logbuchHinweis": "Kuka rikkoi minkäkin tiimiennätyksen ja milloin. Päivittyy joka yö.",
         "team.logbuchLeer": "Ei vielä merkintöjä. Ensimmäinen tilanne tulee tulostaulukoiden luomista seuraavana yönä.",
         "team.logoHochladen": "Lataa tunnus",
+    ]
+
+    private static let _fi11: [String: String] = [
         "team.meine": "Omat tiimit",
         "team.mitglieder": "Jäsenet",
         "team.mitgliederAnzahl": "Jäseniä: {n}",
@@ -4994,9 +5135,6 @@ enum LocTeam {
         "team.podest.stumm": "Mykistä",
         "team.podest.ton": "Soita voittoääni",
         "team.primaer": "Ensisijainen tiimi",
-    ]
-
-    private static let _fi11: [String: String] = [
         "team.primaerHinweis": "Globaaleissa tapahtumissa lasket vain yhteen tiimiin: ensisijaiseen tiimiisi, ellet valitse toista tapahtuman sivulla.",
         "team.primaerSetzen": "Aseta ensisijaiseksi tiimiksi",
         "team.profilHinweis": "Perusta tiimejä tai liity niihin, ja pidä omia tulostaulukoita.",
@@ -5023,6 +5161,9 @@ enum LocTeam {
         "team.regeln.loeschen.titel": "Tiimin poistaminen",
         "team.regeln.logbuch.text": "Lokikirja kirjaa, kuka rikkoi minkäkin tiimiennätyksen ja milloin. Se päivittyy joka yö.\nTulostaulukon ensimmäinen merkintä on tilanne ensimmäisenä yönä sen luomisen jälkeen.\nParhaissa tuloksissa lasketaan jokainen parannus, myös oma. Summissa lasketaan vain se, kun joku nousee kärkeen.\nJos ennätys laskee siksi, että sessio poistettiin tai joku erosi, se korjataan hiljaa ilman merkintää.",
         "team.regeln.logbuch.titel": "Lokikirja",
+    ]
+
+    private static let _fi12: [String: String] = [
         "team.regeln.oeffentlich.text": "Sisäisesti tiimi saa tehdä mitä vain. Muille se näkyy vasta, kun olemme kerran katsoneet ja hyväksyneet sen nimen, osoitteen, kuvauksen, tunnuksen ja värin.\nTiimin banneri käy läpi saman hyväksynnän kuin tunnus. Näkyvän osan valitsee vetäjä ilman uutta hyväksyntää; jos banneri poistetaan, se katoaa heti myös julkiselta sivulta.\nJos hyväksytty tiimi muuttaa ulkoasuaan, muutos näkyy tiimissä heti ja muille vasta uuden hyväksynnän jälkeen.\nHyväksytyt tiimit näkyvät sivulla ”Kaikki tiimit”. Niiden tapahtumat ovat tiimisivulla; yhteisössä näkyvät vain pumpfoil.orgin globaalit tapahtumat.\nJos vetäjä avaa tulostaulukot julkisiksi, kuka tahansa näkee ne ilman kirjautumista, mutta vain sijan, näyttönimen, nimikirjaimet ja tuloksen. Sessiot, spotit, päivämäärät ja profiilikuvat näkyvät vain kirjautuneille.\nHakukoneet eivät indeksoi tiimisivuja.\nVetäjä päättää, kuka näkee jäsenluettelon: vain jäsenet vai kaikki kirjautuneet.",
         "team.regeln.oeffentlich.titel": "Mikä on julkista",
         "team.regeln.referee.text": "Tiimin vetäjät ja moderaattorit ovat referees; globaaleissa tapahtumissa pumpfoil.org ja ehdotetussa tapahtumassa myös ehdottanut tiimi. Referee boardissa he voivat poistaa yksittäisiä ajoja tapahtuman tuloslistalta, esim. eri laji, mittausvirhe, sama ajo tallennettu kahdesti tai ulkopuolinen apu.\nJokainen korjaus kulkee hallittujen vaiheiden kautta: luonnos, tarkistettavana, julkaistu. Vain julkaistut korjaukset vaikuttavat. Ne näkyvät tapahtumasivulla syyn ja julkisen kommentin kanssa, ja ajajalle ilmoitetaan.\nKunnes tulos lukitaan (4 tuntia lopun jälkeen), jokainen tuloslistalla oleva ajaja voi pyytää refereitä tarkistamaan jonkun toisen ajon. Kustakin ajosta voi ilmoittaa vain kerran.\nReferees voi julkaista tai perua korjauksia 24 tuntiin asti tuloksen lukitsemisesta; tulos lasketaan silloin uudelleen. Sen jälkeen se on lopullinen.\nTunnistamattomia ajoja ei voi lisätä referee boardissa.",
@@ -5042,9 +5183,6 @@ enum LocTeam {
         "team.sichtbar.angemeldete": "Kaikki kirjautuneet",
         "team.sichtbar.mitglieder": "Vain jäsenet",
         "team.sichtbarkeit": "Näkyvyys",
-    ]
-
-    private static let _fi12: [String: String] = [
         "team.spotHinzu": "Lisää",
         "team.spotWaehlen": "Valitse spotti …",
         "team.spots": "Tiimin spotit",
@@ -5055,8 +5193,6 @@ enum LocTeam {
         "team.stat.sessions": "Sessiot",
         "team.stat.strecke": "Foil-matka",
         "team.stat.zeit": "Foil-aika",
-        "team.tab.grunddaten": "Perusasetukset",
-        "team.tab.verwalten": "Hallinta",
         "team.tafel.alleFoils": "Kaikki siivet",
         "team.tafel.gpsAlle": "Tulostaulukot laskevat myös pelkällä GPS:llä tallennetut lenkit (ilman liiketietoja).",
         "team.tafel.gpsEinige": "Osa tulostaulukoista laskee myös pelkällä GPS:llä tallennetut lenkit (ilman liiketietoja).",
@@ -5073,6 +5209,9 @@ enum LocTeam {
         "team.uebergebenFrage": "Luovutetaanko vetovastuu käyttäjälle {name}? Sinusta tulee moderaattori.",
         "team.vergleich.ausFahrern": "{n} kuskista",
         "team.vergleich.ausFahrern1": "1 kuskista",
+    ]
+
+    private static let _fi13: [String: String] = [
         "team.vergleich.hinweis": "Jokaiselle tiimille lasketaan sen {n} parhaan kuskin summa. {sport}, myös laskut ilman liikedataa; vain tiimit, joiden tulostaulut ovat julkisia.",
         "team.vergleich.leer": "Millään tiimillä ei ole vielä sessiota tällä jaksolla.",
         "team.vergleich.titel": "Tiimien tulostaulut",
@@ -5090,9 +5229,6 @@ enum LocTeam {
         "wk.filter": "Sarja",
         "wk.hint": "Vapaaehtoinen, käytetään vain tapahtumien tulostaulukoiden suodattamiseen (esim. naisten sarja). Jos valitset sarjan, näyt suodatetussa listassa; valinnalla ”Ei ilmoitettu” vain yleisessä tulostaulukossa.",
         "wk.m": "Miehet",
-    ]
-
-    private static let _fi13: [String: String] = [
         "wk.nb": "Muunsukupuoliset",
         "wk.none": "Ei ilmoitettu",
         "wk.title": "Sarja",
@@ -5123,6 +5259,7 @@ enum LocTeam {
         "fw.7": "km/h max",
         "fw.8": "bpm gem",
         "fw.9": "bpm max",
+        "garmin.limit": "We groeien zo snel dat Garmin de controle niet kan bijbenen. Nieuwe koppelingen werken daarom tijdelijk misschien niet. Met onze horloge-app of een FIT-bestand doe je toch mee.",
         "imp.ai1": "analyse van afzonderlijke sessies (foutopsporing, plausibiliteitscontrole)",
         "imp.ai2": "verbetering van onze detectiemodellen (pump- en on-foil-detectie)",
         "imp.ai3": "verdere ontwikkeling van de app",
@@ -5137,17 +5274,18 @@ enum LocTeam {
         "imp.appleTitle": "Apple-login (‘Inloggen met Apple')",
         "imp.community1": "<b>Weergavenaam</b> en <b>profielfoto</b> (indien ingesteld; zonder weergavenaam verschijnt de sessie zonder naam).",
         "imp.community2": "<b>Alle sessies met gedetecteerd foilen</b>: datum/tijd, <b>spot</b> (waternaam uit OpenStreetMap), de <b>kaart/GPS-route</b> (dus <u>waar</u> is gefoild), aantal runs, afstand, snelheid, hartslag, pomp-/glijwaarden en de geüploade <b>foto's</b>.",
-        "imp.community3": "<b>Records &amp; ranglijsten</b> (naam, waarde, spot, aantal sessies/runs/spots).",
-        "imp.community4": "<b>Likes</b> (aantal) en het <b>aantal</b> stemmen ‘lijkt nep'/‘ongepast'.",
+        "imp.community3": "<b>Records &amp; ranglijsten</b> (naam, waarde, spot, aantal sessies/runs/spots). In ranglijsten en feed staan ook rijders van andere servers die toestemming hebben gegeven voor het Pumpfoil-netwerk.",
+        "imp.community4": "<b>Likes</b> (aantal).",
         "imp.community5": "<b>Online-status</b>: een groen stipje bij je profielfoto zolang je de app of de website open hebt. Alleen het tijdstip van je laatste activiteit wordt opgeslagen (op de minuut). Uit te zetten in je profiel.",
         "imp.community6": "<b>Reacties</b> onder sessies, met weergavenaam, profielfoto en tijdstip. De eigenaar van een sessie kan reacties in zijn profiel uitzetten en reacties van anderen onder zijn sessie verwijderen; je eigen reacties kun je een uur lang bewerken of verwijderen. Ze worden volledig verwijderd met je account.",
         "imp.community7": "<b>Teams</b>: je lidmaatschappen met rol (wie de ledenlijst ziet, bepaalt de teamleiding), je plaatsen in teamranglijsten en eventbadges op je profielpagina. Details onder „Teams”.",
-        "imp.community8": "<b>Chats</b>: spotchats kunnen alle ingelogde gebruikers lezen, met weergavenaam en profielfoto. De teamchat lezen alleen actieve leden van het team, directe berichten alleen de twee betrokkenen. Je kunt iedereen blokkeren.",
-        "imp.communityIntro": "Iedereen kan een account aanmaken. Ingelogd zie je van <b>alle</b> gebruikers:",
-        "imp.communityNote": "Sessies zijn <b>niet anoniem</b> — ze zijn via de weergavenaam aan de persoon gekoppeld. Je kunt elke sessie op elk moment afzonderlijk verwijderen; alleen door jou <b>verborgen</b> sessies verschijnen niet in de community-lijsten (ook pure GPS-sessies worden getoond).",
+        "imp.community8": "<b>Chats</b>: spotchats kunnen alle ingelogde gebruikers lezen, met weergavenaam en profielfoto. De teamchat lezen alleen actieve leden van het team, directe berichten alleen de twee betrokkenen. Je kunt iedereen blokkeren. Schrijf je met rijders van andere servers, dan staan de directe berichten ook op hun server.",
+        "imp.community9": "<b>Performance board</b>: iedereen met een account doet automatisch mee. De seizoensranglijst toont alle ingelogde gebruikers de top 10 met weergavenaam, profielfoto, land, punten en dagen op het water, en toont jou je eigen regel en die van je vrienden. Alleen jij ziet je afzonderlijke dagplaatsen.",
     ]
 
     private static let _nl1: [String: String] = [
+        "imp.communityIntro": "Iedereen kan een account aanmaken. Rijders van andere servers in het Pumpfoil-netwerk kunnen hier met hun account inloggen en zien hetzelfde. Ingelogd zie je van <b>alle</b> gebruikers:",
+        "imp.communityNote": "Sessies zijn <b>niet anoniem</b> — ze zijn via de weergavenaam aan de persoon gekoppeld. Je kunt elke sessie op elk moment afzonderlijk verwijderen; alleen door jou <b>verborgen</b> sessies verschijnen niet in de community-lijsten (ook pure GPS-sessies worden getoond).",
         "imp.communityTitle": "👥 Zichtbaar voor iedere geregistreerde persoon (community)",
         "imp.conn1": "Bij het koppelen word je doorgestuurd naar de betreffende aanbieder en log je daar in (OAuth). Wij ontvangen een toegangstoken en de door jou vrijgegeven trainings-/workoutgegevens (o.a. GPS-route, tijd, hartslag).",
         "imp.conn2": "Deze gegevens worden uitsluitend als je eigen sessies geïmporteerd en net als je overige sessies behandeld.",
@@ -5162,19 +5300,38 @@ enum LocTeam {
         "imp.fbIntro": "Als je je aanmeldt met je Facebook-account, verwerken we uitsluitend de volgende gegevens:",
         "imp.fbNote": "Verwijder je pumpfoil.org in je Facebook-instellingen, dan wissen we de koppeling automatisch; je Pumpfoil-account blijft bestaan. De stand van zo’n verzoek vind je op <a href=\"/datenloeschung\" class=\"text-brand-400 hover:underline\">Gegevens verwijderen</a>, en je account helemaal verwijderen kun je altijd zelf in je profiel.",
         "imp.fbTitle": "Facebook-aanmelding (“Doorgaan met Facebook”)",
-        "imp.friends1": "Vrienden zien je hele profielpagina, ook onderdelen die je in je profiel hebt verborgen, en je gewicht.",
-        "imp.friends2": "Als je aan het pumpen bent, zien ze op welke spot en krijgen ze een melding, ook als je jezelf op de spotkaart hebt verborgen. Sessielijst en ranglijsten hebben een weergave met alleen vrienden.",
+        "imp.fed1": "Je kiest precies één van drie mogelijkheden: <b>niet meedoen</b> (standaard), <b>niveau 1</b> of <b>niveau 2</b> — onder Instellingen › Federation of bij het aanmelden voor een federation-breed event. Je keuze kun je daar altijd wijzigen.",
+        "imp.fed10": "Elke toestemming en elke intrekking wordt met tijdstip en tekstversie opgeslagen (zonder IP-adres), zodat we de toestemming kunnen aantonen. Je ziet de geschiedenis onder Instellingen › Federation › Geschiedenis; die wordt met je account verwijderd. Wat er van jou op dit moment op welke server staat en wanneer er voor het laatst iets heen ging, staat onder Instellingen › Federation › Mijn gegevens.",
+        "imp.fed11": "<b>Failover:</b> een reserveserver van dezelfde beheerder kan een lopende kopie van alle gegevens van pumpfoil.org bijhouden (alle accounts, ongeacht de federation); hij gebruikt die alleen als pumpfoil.org uitvalt. Kan je horloge pumpfoil.org niet bereiken, dan uploadt het een opname daarheen; die wordt alleen tijdelijk bewaard en na aflevering verwijderd, uiterlijk na 30 dagen.",
+        "imp.fed2": "<b>Niveau 1 — ranglijsten en performance-board:</b> je weergavenaam, land, profielfoto en supporterbadge; per sessie datum en starttijd, sport, uitrusting (foil, stabilizer, mastlengte, board), bijschrift, of de telefoon op het board zat, de cijfers (runs, afstand, tijd, topwaarden, pompslagen, langste glijfase, sprints) en het aantal likes en reacties. Dit gaat ondertekend naar alle servers in het netwerk, ook naar servers die later aansluiten, voor hun ranglijsten, records, feeds, spotkaarten en heatmaps; in dagplaatsingen tel je alleen zonder naam mee als deel van het veld. Voor federation-brede events meld je je zelf per event aan. Nooit: route, afzonderlijke runs, foto's, hartslag, ruwe data, e-mail.",
+        "imp.fed3": "<b>Niveau 2 — daarnaast route en details:</b> afzonderlijke runs, route met snelheid en pompfrequentie per punt, gedetecteerde pompslagen, sprintvensters, apparaat en duur, foto's (verkleind, zonder metadata) en videolinks — naar alle servers die via niveau-2-verbindingen bereikbaar zijn; servers die alleen niveau 1 uitwisselen krijgen ze nooit. Met niveau 2 doe je vanaf hun start automatisch mee aan alle federation-brede events; je afmelding voor een event blijft gelden.",
+        "imp.fed4": "Onder “Privacy in het netwerk” kun je drie gegevens <b>beperken</b>: <b>locatie en spot</b> (dan geen locatie, geen spot, niet op spotkaarten en heatmaps, de route van niveau 2 ligt ver verschoven), de <b>exacte starttijd</b> (dan alleen het hele uur) en de <b>hartslag</b>. Bij het instemmen zijn locatie en starttijd vooraf gekozen, de hartslag niet. De instellingen gelden voor alles wat het netwerk in gaat, ook voor events.",
+        "imp.fed5": "Je <b>hartslag</b> is een gezondheidsgegeven. Hij is niet vooraf gekozen en gaat alleen met de details van niveau 2 mee als je “hartslag” uitdrukkelijk aanvinkt (art. 9 lid 2 onder a AVG), alleen zolang het vinkje staat, en nooit naar hosts van events.",
+        "imp.fed6": "<b>Federation-brede events:</b> doe je mee, dan krijgt de host — en alleen de host — wat de beoordeling nodig heeft: naam, land, profielfoto, klasse en per sessie binnen de eventperiode cijfers, tijden, spot, foil, runs en kaart, volgens je beperkingen en nooit met hartslag. De gegevens gaan versleuteld; servers daartussen kunnen ze niet lezen. Het event en de uitslag zijn zichtbaar op alle servers in het netwerk. Afmelden kan tot het einde van het event plus de wachttijd; daarna blijft de uitslag openbaar staan, ook als je later je account verwijdert (plaats, event, datum, naam, land, klasse, waarde). Events die alleen pumpfoil.org organiseert, blijven op pumpfoil.org.",
+        "imp.fed7": "Alleen met toestemming kun je sessies van rijders op andere servers liken, erop reageren en ze beoordelen, hun berichten sturen en vrienden met ze worden. Wat je daarbij schrijft, staat ook op hun server en wordt daar gemodereerd. Vrienden op andere servers zien je profielpagina zoals vrienden hier (zie “Je vrienden”). Zonder toestemming kan dat niet, en je reacties gaan niet naar andere servers (alleen hun aantal).",
+        "imp.fed8": "Ben je jonger dan 16, dan verlaat niets van jou pumpfoil.org — ook niet met toestemming.",
+        "imp.fed9": "<b>Intrekken</b> kan altijd onder Instellingen › Federation: pumpfoil.org stuurt ondertekende verwijdermarkeringen en alle servers verwijderen hun kopieën, meestal binnen enkele minuten. Je wordt afgemeld voor lopende federation-brede events, je verlaat teams op andere servers en vriendschappen met rijders op andere servers eindigen. Terug van niveau 2 naar niveau 1 verwijdert alleen route en details. Verwijder je een sessie of je account, dan gaat er ook een verwijdermarkering naar alle servers. Opnieuw instemmen kan op zijn vroegst een uur na een intrekking.",
+        "imp.fedIntro": "pumpfoil.org maakt deel uit van een netwerk van onafhankelijke pumpfoil-servers. Elke server valt onder de verantwoordelijkheid van zijn eigen beheerder. Of er iets van jou naar andere servers gaat, beslis je zelf — standaard is: niets.",
+        "imp.fedMeldung": "<b>“Lijkt niet op pumpfoil”:</b> meld je zo een sessie van een rijder op een andere server, dan gaat de melding naar diens server — zonder je naam, alleen met een pseudoniem dat alleen pumpfoil.org aan jou kan koppelen; dat kan ook zonder toestemming. Meldt omgekeerd iemand een van je sessies die in het netwerk staat, dan wordt die overal verborgen tot je er hier een sport aan toewijst.",
+        "imp.fedNote": "De grondslag is je toestemming (art. 6 lid 1 onder a AVG, voor de hartslag art. 9 lid 2 onder a AVG). Voor de gegevens die een andere server van je heeft ontvangen, is de beheerder van die server verantwoordelijk; welke servers dat op dit moment zijn, staat onder Instellingen › Federation › Netwerk. Versleutelde back-ups of mirrors op servers van andere beheerders kies je niet zelf: dat zou verwerking in opdracht tussen de beheerders zijn en bestaat voor pumpfoil.org op dit moment niet.",
+        "imp.fedRuht": "<b>Het netwerk is momenteel uitgeschakeld.</b> Er is geen server van een andere beheerder verbonden en er gaat niets van jou naar andere beheerders. Hieronder staat hoe het met jouw toestemming zou werken.",
+        "imp.fedTitle": "Pumpfoil-netwerk (federation) — alleen met je toestemming",
+        "imp.friends1": "Vrienden zien je hele profielpagina, ook onderdelen die je in je profiel hebt verborgen, en je gewicht. Dat geldt ook voor vrienden op andere servers van het Pumpfoil-netwerk, als jullie allebei toestemming hebben gegeven voor het netwerk.",
+        "imp.friends2": "Als je aan het pumpen bent, zien ze op welke spot en krijgen ze een melding, ook als je jezelf op de spotkaart hebt verborgen. Sessielijst en ranglijsten hebben een weergave met alleen vrienden. Vrienden op andere servers zien dit alleen als je niveau 2 hebt en het voor die vriend apart aanzet.",
         "imp.friends3": "Verborgen plekken blijven verborgen, je ruwe gegevens blijven privé. Jij ziet hetzelfde van hen. Beëindigt een van jullie de vriendschap, dan ziet vanaf dat moment niemand meer de vriendengegevens van de ander.",
         "imp.friendsTitle": "🤝 Je vrienden (pas als jullie allebei hebben ingestemd)",
         "imp.garmin1": "<b>Welke gegevens:</b> alleen activiteiten die je na het koppelen opneemt – route, tijd, snelheid, hartslag en, als het horloge die heeft opgenomen, de versnelling. Activiteiten zonder gps gooien we weg, tenzij ze bij een opname van onze eigen horloge-app horen. Welke profielen binnenkomen kies je onder „Horloge & accounts”. Oudere activiteiten en gezondheidsgegevens (slaap, stress, stappen …) halen we niet op.",
-        "imp.garmin2": "<b>Waarvoor:</b> om je ritten te herkennen en aan je te tonen, met persoonlijke records, spots en de ranglijsten van de community. Daar zijn ze net als je andere sessies zichtbaar voor ingelogde gebruikers.",
+        "imp.garmin2": "<b>Waarvoor:</b> om je ritten te herkennen en aan je te tonen, met persoonlijke records, spots en de ranglijsten van de community. Daar zijn ze net als je andere sessies zichtbaar voor ingelogde gebruikers. Geef je zelf toestemming voor het Pumpfoil-netwerk, dan gaan ze net als je andere sessies ook naar de servers daarvan (zie “Pumpfoil-netwerk”).",
         "imp.garmin2b": "In openbare teamranglijsten en globale events verschijnen plaats, weergavenaam en waarde ook zonder inloggen (zie „Openbaar” hierboven).",
-        "imp.garmin3": "<b>Wie ze krijgt:</b> niemand behalve wij. Ze worden opgeslagen op onze server bij Hetzner Online GmbH (verwerkersovereenkomst, zie boven). We verkopen Garmin-gegevens niet en geven ze niet door aan derden.",
+        "imp.garmin3": "<b>Wie ze krijgt:</b> niemand behalve wij. Garmin-gegevens gaan niet naar andere beheerders, ook niet als je toestemming hebt gegeven voor het Pumpfoil-netwerk. Ze worden opgeslagen op onze server bij Hetzner Online GmbH (verwerkersovereenkomst, zie boven). We verkopen Garmin-gegevens niet en geven ze verder niet door aan derden.",
         "imp.garmin4": "<b>Geen AI:</b> Garmin-gegevens worden niet automatisch naar AI-diensten gestuurd en niet gebruikt om AI-modellen te trainen of te beoordelen. De analyse draait op onze server met eigen code. Alleen als je ons uitdrukkelijk om hulp vraagt bij een bepaalde sessie, kan die ene sessie bekeken worden in het kader van de AI-ondersteuning (zie onder).",
         "imp.garmin5": "<b>Je rechten:</b> je kunt je sessies altijd bekijken, als bestand downloaden, één voor één verwijderen of alles wissen met ‘Account verwijderen’. Je ontkoppelt het account onder ‘Horloge & accounts’ of in Garmin Connect; dan verwijderen we het opgeslagen toegangstoken.",
         "imp.garminIntro": "Als je je Garmin Connect-account koppelt (vrijwillig, onder ‘Horloge & accounts’), geldt daarnaast:",
         "imp.garminTitle": "Garmin Connect",
         "imp.gh1": "De repository bevat ook screenshots van de apps. Die kunnen tonen wat ingelogde leden in de app zien, bijvoorbeeld weergavenamen van riders in records of als makers van horloge-layouts, en spotnamen.",
+    ]
+
+    private static let _nl2: [String: String] = [
         "imp.gh2": "Wil je je naam daar niet zien, schrijf ons dan; we maken hem in de huidige bestanden onherkenbaar. Oudere versies blijven in de geschiedenis van de repository staan zolang die niet wordt herschreven.",
         "imp.gh3": "pumpfoil.org linkt alleen naar GitHub en laadt daar niets van. Op github.com geldt de privacyverklaring van GitHub.",
         "imp.gh4": "Pumpfoil wordt ontwikkeld met hulp van de AI-assistent Claude, die wijzigingen in de broncode zelfstandig op GitHub publiceert. Gebruikersgegevens horen daar niet thuis en worden nooit bewust geüpload; elke publicatie wordt daar automatisch op gecontroleerd. Toch is niet uit te sluiten dat er per ongeluk delen openbaar worden, bijvoorbeeld weergavenamen, plaatsen en tijden van sessies of sensorgegevens (GPS-routes, bewegingsgegevens, hartslag). Wat eenmaal op GitHub stond, kan door anderen gekopieerd zijn en is dan niet meer volledig terug te halen. <b>Wil je dit risico niet lopen, neem dan geen sessies op met Pumpfoil en upload er geen.</b>",
@@ -5192,14 +5349,12 @@ enum LocTeam {
         "imp.hostTitle": "Server en hosting",
         "imp.huawei1": "<b>Overdracht:</b> de horloge-app stuurt je opname (GPS-route, tijd, bewegingsgegevens, hartslag) via HUAWEI Health naar de Pumpfoil-app op je Android-telefoon (HUAWEI Wear Engine), die hem naar pumpfoil.org uploadt. HUAWEI WATCH 3, 4 en 5 kunnen ook direct uploaden nadat je ze met een code hebt gekoppeld.",
         "imp.huawei2": "<b>Toegang op de telefoon:</b> alleen basisgegevens van je gekoppelde HUAWEI-horloges (naam, verbindingsstatus, of de Pumpfoil-app op het horloge staat). We lezen geen gegevens uit je HUAWEI ID, uit HUAWEI Health of uit andere apps.",
-        "imp.huawei3": "De opnames worden uitsluitend als je eigen sessies opgeslagen en behandeld zoals je andere sessies. Geen delen met derden, geen reclame.",
-    ]
-
-    private static let _nl2: [String: String] = [
+        "imp.huawei3": "De opnames worden uitsluitend als je eigen sessies opgeslagen en behandeld zoals je andere sessies. Geen delen met derden, behalve met servers van het Pumpfoil-netwerk als je daar zelf toestemming voor geeft; geen reclame.",
         "imp.huawei4": "Je kunt de toegang altijd intrekken: in de Pumpfoil-app op de kaart van het HUAWEI-horloge (“Ontkoppelen”) of in HUAWEI Health. Huawei is verantwoordelijk voor de verwerking aan Huawei-zijde volgens zijn eigen privacybeleid.",
+        "imp.huawei5": "<b>Technisch logboek:</b> Als je een HUAWEI-horloge verbindt, of dat probeert, stuurt de Android-app een technisch logboek van deze verbinding naar pumpfoil.org: model van horloge en telefoon, app- en systeemversies, en tijden en resultaten van toestemming, verbinding, overdracht en aanmelding. Het bevat geen locaties, geen metingen en geen wachtwoorden, dient alleen om fouten te vinden en wordt na 90 dagen of samen met je account verwijderd.",
         "imp.huaweiIntro": "Als je met de Pumpfoil-app op een HUAWEI-horloge opneemt, bereikt de opname ons via je telefoon:",
         "imp.huaweiTitle": "HUAWEI-horloges (HUAWEI Health / Wear Engine)",
-        "imp.intro": "Deze app is een community: foil-sessies worden met anderen gedeeld. Hier staat precies welke gegevens voor wie zichtbaar zijn.",
+        "imp.intro": "Deze app is een community: foil-sessies worden met anderen gedeeld. Hier staat precies welke gegevens voor wie zichtbaar zijn. Wat met je toestemming ook in het Pumpfoil-netwerk zichtbaar is, staat onder “Pumpfoil-netwerk”.",
         "imp.map1": "De <b>stratenkaart</b> komt van <b>OpenStreetMap</b>. Bij het tonen van een kaart laadt je browser de kaarttegels rechtstreeks van hun servers; daarbij worden je IP-adres en het getoonde gebied doorgegeven. Aanbieder: OpenStreetMap Foundation, Verenigd Koninkrijk.",
         "imp.map2": "Schakel je met de knop op de kaart over naar <b>Satelliet</b>, dan komen de luchtfoto's van <b>Esri</b> (Esri, Maxar, Earthstar Geographics) — ook rechtstreeks van hun servers en ook met je IP-adres. Dat gebeurt <b>alleen</b> als je omschakelt; je keuze wordt lokaal op je apparaat onthouden.",
         "imp.mapApple": "In de <b>iPhone- en Apple Watch-app</b> komen zowel de kaart ALS de luchtfoto's van <b>Apple Kaarten</b>, niet van OpenStreetMap of Esri. Bij het tonen van een kaart stuurt je apparaat het getoonde gebied naar Apple; Apple is daarvoor verantwoordelijk volgens hun privacybeleid. De <b>Android-app</b> werkt zoals de browser: stratenkaart van OpenStreetMap, luchtfoto's van Esri.",
@@ -5216,22 +5371,25 @@ enum LocTeam {
         "imp.owner1": "<b>Ruwe data</b> van je sessies (afzonderlijke GPS-punten, 25 Hz-versnelling) — bijv. voor het labelen.",
         "imp.owner2": "Labels, trimmen, opnieuw analyseren, foto's uploaden/verwijderen.",
         "imp.owner3": "Je <b>e-mailadres</b> en accountinstellingen — nooit zichtbaar voor andere gebruikers.",
-        "imp.owner4": "Alleen jij ziet wie je sessie heeft geliket; anderen zien alleen het aantal. Wie „lijkt nep” of „ongepast” meldde, wordt aan niemand getoond.",
+        "imp.owner4": "Alleen jij ziet wie je sessie heeft geliket; anderen zien alleen het aantal. Wie „Lijkt geen pumpfoil” meldde, wordt aan niemand getoond.",
         "imp.owner5": "<b>Lopende opnames</b>: uploadt je telefoonrecorder live (schakelaar „Live uploaden” in je profiel, uit te zetten), dan komen GPS- en bewegingsgegevens al tijdens de opname op onze server. Dat en sinds wanneer er wordt opgenomen, zie je op je andere apparaten en je horloges. Met je naam zien dat naast jou alleen je bevestigde vrienden, inclusief de spot (zie „Je vrienden”); zonder naam kan je spot groen worden op de spotkaart (volgende punt). Bij horloges leiden we „neemt waarschijnlijk op” alleen af uit het moment waarop de horloge-app zich het laatst meldde. De sessie zelf verschijnt pas voor anderen als ze klaar is.",
-        "imp.owner6": "<b>Actieve spots</b>: de spotkaart kleurt spots groen waar waarschijnlijk nu iemand pompt. We nemen de spot binnen 1 km van je lopende telefoonopname of van de positie die je horloge één keer bij het starten doorgeeft (alleen de spot wordt opgeslagen, niet de positie), en na het uploaden de spot van je sessie. Is er geen spot in de buurt, heeft de sessie geen herkende runs of verwijder je haar, dan tel je niet als actief. Een losse spot wordt alleen groen bij minstens 4 riders in de afgelopen 180 dagen; kleinere spots kleuren alleen een groep, en alleen als de spots in die omgeving de afgelopen 90 dagen meer dan 5 riders hadden. Er worden geen namen getoond. Je kunt dit uitzetten in je profiel (‘Toon mij op de spotkaart’).",
+        "imp.owner6": "<b>Actieve spots</b>: de spotkaart kleurt spots groen waar waarschijnlijk nu iemand pompt. We nemen de spot binnen 1 km van je lopende telefoonopname of van de positie die je horloge één keer bij het starten doorgeeft (alleen de spot wordt opgeslagen, niet de positie), en na het uploaden de spot van je sessie. Is er geen spot in de buurt, heeft de sessie geen herkende runs of verwijder je haar, dan tel je niet als actief. Een losse spot wordt alleen groen bij minstens 4 riders in de afgelopen 180 dagen; kleinere spots kleuren alleen een groep, en alleen als de spots in die omgeving de afgelopen 90 dagen meer dan 5 riders hadden. Er worden geen namen getoond. Je kunt dit uitzetten in je profiel (‘Toon mij op de spotkaart’). Heb je toestemming gegeven voor het Pumpfoil-netwerk en plaats en starttijd niet beperkt, dan tel je ook mee voor de groene spots op de kaarten van andere servers (ook zonder namen; de schakelaar in je profiel geldt ook daarvoor).",
         "imp.ownerTitle": "🔒 Alleen jijzelf (eigenaar van de sessie)",
-        "imp.privacyText": "Alle geüploade gegevens worden permanent opgeslagen. Om te verwijderen gebruik je de knop ‘Account verwijderen' in je profiel (web-app of iOS-/Android-app) — die verwijdert je account met alle sessies, ruwe data en foto's definitief. De overdracht verloopt versleuteld (HTTPS).",
+        "imp.privacyText": "Alle geüploade gegevens worden permanent opgeslagen. Om te verwijderen gebruik je de knop ‘Account verwijderen' in je profiel (web-app of iOS-/Android-app) — die verwijdert je account met alle sessies, ruwe data en foto's definitief. Wat daarvan in het Pumpfoil-netwerk stond, verwijderen de andere servers na een verwijdermarkering van pumpfoil.org, meestal binnen enkele minuten; definitieve resultaten van Federation-brede events blijven staan (zie “Pumpfoil-netwerk”). De overdracht verloopt versleuteld (HTTPS).",
         "imp.privacyTitle": "Gegevens verwijderen",
+    ]
+
+    private static let _nl3: [String: String] = [
         "imp.public1": "<b>Geüploade foto's</b> en <b>profielfoto's</b>: de afbeeldingsbestanden staan onder een willekeurige, niet te raden link. Wie deze link kent (bijv. doorgestuurd), kan de afbeelding ook zonder account openen. EXIF-/GPS-gegevens in foto's worden bij het uploaden verwijderd.",
         "imp.public2": "De web-app zelf en de download van de horloge-app.",
         "imp.public3": "<b>Openbare teamranglijsten</b>: zet de leiding van een team de ranglijsten openbaar, dan ziet iedereen ze zonder in te loggen, ook via gedeelde eventlinks: plaats, weergavenaam, initialen en waarde. Sessies, spots en profielfoto's zien alleen ingelogde gebruikers. Zoekmachines nemen teampagina's niet op.",
-        "imp.public4": "<b>Globale events</b> van pumpfoil.org: wie passende sessies heeft, doet automatisch mee, zonder zich aan te melden. De ranglijsten zijn via de eventlink ook zonder inloggen zichtbaar (plaats, weergavenaam, initialen, waarde), en je waarden tellen mee voor de teamstand van je teams. Uitzetten kan in je profiel onder „Privacy” met „Niet meedoen aan globale events”; dan verdwijn je ook uit events die al voorbij zijn.",
+        "imp.public4": "<b>Globale events</b> van pumpfoil.org: wie passende sessies heeft, doet automatisch mee, zonder zich aan te melden. De ranglijsten zijn via de eventlink ook zonder inloggen zichtbaar (plaats, weergavenaam, initialen, waarde), en je waarden tellen mee voor de teamstand van je teams. Uitzetten kan in je profiel onder „Privacy” met „Niet meedoen aan globale events”; dan verdwijn je ook uit events die al voorbij zijn. Dit geldt alleen voor events die pumpfoil.org alleen organiseert. Aan Federation-brede events doe je alleen met toestemming mee, en een definitief resultaat blijft staan (zie “Pumpfoil-netwerk”).",
         "imp.publicTitle": "🌍 Openbaar (iedereen op internet, zonder login)",
         "imp.teams1": "<b>Jij beslist</b> of je lid wordt van een team; het aanmeldvenster vertelt je vooraf of de ranglijsten op dat moment openbaar zijn. Je kunt altijd uittreden en verdwijnt dan meteen uit de ranglijsten van het team. Alleen in events die al voorbij zijn, blijf je in de bevroren uitslag staan.",
-        "imp.teams2": "<b>De teamleiding beslist</b> of de ranglijsten openbaar zijn, wie de ledenlijst ziet (alleen leden of alle ingelogde gebruikers) en welke ranglijsten en events er zijn. Door lid te worden, ga je ermee akkoord dat de ranglijsten openbaar kunnen zijn, ook als ze dat nu niet zijn; je weergavenaam en plaats zijn dan zonder inloggen zichtbaar. Afzonderlijke leden kunnen niet worden verborgen.",
+        "imp.teams2": "<b>De teamleiding beslist</b> of de ranglijsten openbaar zijn, wie de ledenlijst ziet (alleen leden of alle ingelogde gebruikers) en welke ranglijsten en events er zijn. Door lid te worden, ga je ermee akkoord dat de ranglijsten openbaar kunnen zijn, ook als ze dat nu niet zijn; je weergavenaam en plaats zijn dan zonder inloggen zichtbaar. Afzonderlijke leden kunnen niet worden verborgen. Zij beslist ook of het team in het Pumpfoil-netwerk wordt getoond; daar verschijn je alleen met je toestemming (bij het lid worden of via je toestemming voor het Pumpfoil-netwerk).",
         "imp.teams3": "Al je sessies tellen mee, ook die van vóór je lidmaatschap; bij events alleen die binnen het tijdvak. Plaats 1 tot 3 van een event krijgen een badge op hun profielpagina.",
         "imp.teams4": "Bij een aanmeldverzoek zien leiding en moderators op welke spots en in welke sporten je tot nu toe actief was (alleen het aantal sessies).",
-        "imp.teams5": "Een team verschijnt pas naar buiten met naam, beschrijving, wapen en afbeelding na onze goedkeuring. Wordt je account verwijderd, dan verdwijn je uit alle teams en ranglijsten, ook uit bevroren eventuitslagen.",
+        "imp.teams5": "Een team verschijnt pas naar buiten met naam, beschrijving, wapen en afbeelding na onze goedkeuring. Wordt je account verwijderd, dan verdwijn je uit alle teams en ranglijsten, ook uit bevroren eventuitslagen. Uitgezonderd zijn definitieve resultaten van Federation-brede events waaraan je hebt meegedaan: die blijven staan (zie “Pumpfoil-netwerk”).",
         "imp.teamsTitle": "🏁 Teams: wat jij beslist en wat de teamleiding bepaalt",
         "imp.title": "Colofon",
         "imp.werteText": "We beloven precies één ding: op de server draait de openbare broncode van GitHub. Getoond wordt wat die uit de geüploade gegevens berekent, ook als de getallen fout of onverwacht zijn. We beloven niet dat meetwaarden, sessies, records, ranglijsten en events kloppen of niet zijn gemanipuleerd.",
@@ -5241,9 +5399,6 @@ enum LocTeam {
         "imp.yt2": "Pas wanneer je een video <b>aanklikt</b>, wordt de YouTube-player (modus ‘uitgebreide privacy', youtube-nocookie.com) geladen. Dan ontvangt Google/YouTube je IP-adres en kan het cookies plaatsen. Met de klik stem je daarmee in.",
         "imp.ytNote": "Aanbieder: Google Ireland Ltd. Meer in het <a href=\"https://policies.google.com/privacy\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-400 hover:underline\">privacybeleid van Google</a>.",
         "imp.ytTitle": "Ingesloten YouTube-video's",
-    ]
-
-    private static let _nl3: [String: String] = [
         "leader.totalDistance": "Totale on-foil-afstand",
         "leader.totalTime": "Totale on-foil-tijd",
         "ref.ablehnen": "Afwijzen",
@@ -5270,6 +5425,9 @@ enum LocTeam {
         "ref.fehler.schon_gemeldet": "Deze run is al gemeld.",
         "ref.fehler.schon_vorhanden": "Voor deze run bestaat al een correctie.",
         "ref.fehler.uebergang": "Deze stap kan niet vanuit de huidige status.",
+    ]
+
+    private static let _nl4: [String: String] = [
         "ref.fehler.zu_viele": "Te veel verzoeken voor dit event.",
         "ref.feldGrund": "Reden",
         "ref.feldIntern": "Interne notitie (alleen referees)",
@@ -5289,9 +5447,6 @@ enum LocTeam {
         "ref.hinweis.gemeldet": "Gemeld",
         "ref.hinweis.kurz_vor_schluss": "Kort voor het einde begonnen",
         "ref.kandidaten": "Top per categorie",
-    ]
-
-    private static let _nl4: [String: String] = [
         "ref.kandidatenHinweis": "De beste plaatsen van elke ranglijst met de run die telt. Opmerkingen wijzen op wat een blik waard is.",
         "ref.kommentarPlatzhalter": "Opmerking voor de andere referees…",
         "ref.korrekturen": "Correcties",
@@ -5318,6 +5473,9 @@ enum LocTeam {
         "ref.titel": "Referee Board",
         "ref.veroeffentlichen": "Publiceren",
         "ref.verwerfen": "Verwerpen",
+    ]
+
+    private static let _nl5: [String: String] = [
         "ref.vonTeilnehmer": "Gemeld door {von}",
         "ref.vorschau": "Wordt openbaar getoond",
         "ref.wirdGeprueft": "in beoordeling",
@@ -5337,9 +5495,6 @@ enum LocTeam {
         "team.adresseTeilen.oeffentlich": "Dit adres kun je overal delen en publiceren, ook met mensen zonder account bij pumpfoil.org: zij zien daar de ranglijsten (plaats, naam, waarde).",
         "team.adresseTeilen.titel": "Teamadres om te delen",
         "team.adresseTeilen.wartet": "De ranglijsten staan op openbaar, maar de presentatie is nog niet goedgekeurd. Tot dan zien mensen zonder account niets op dit adres.",
-    ]
-
-    private static let _nl5: [String: String] = [
         "team.aktivste": "Actiefste teams",
         "team.alle": "Alle teams",
         "team.alleEvents": "Alle events",
@@ -5366,6 +5521,9 @@ enum LocTeam {
         "team.banner.handy": "Telefoon",
         "team.banner.hinweis": "Brede afbeelding boven de teamkop, het liefst 1600 × 500 px (minstens 800 px breed, duidelijk breder dan hoog).",
         "team.banner.hochladen": "Teambanner uploaden",
+    ]
+
+    private static let _nl6: [String: String] = [
         "team.banner.rechner": "Computer",
         "team.banner.titel": "Teambanner",
         "team.beitritt": "Lid worden",
@@ -5385,9 +5543,6 @@ enum LocTeam {
         "team.err.bild_zu_hoch": "De afbeelding is te hoog: hij moet minstens anderhalf keer zo breed als hoog zijn.",
         "team.err.bild_zu_klein": "De afbeelding is te klein: minstens 800 px breed.",
         "team.err.event_eingefroren": "De uitslag staat al vast, het event kan niet meer worden gewijzigd.",
-    ]
-
-    private static let _nl6: [String: String] = [
         "team.err.event_leer": "Kies minstens één ranglijst of één totaal.",
         "team.err.event_vorbei": "Het evenement is al voorbij.",
         "team.err.event_zeitraum": "Het einde moet na het begin liggen, hoogstens 62 dagen later.",
@@ -5414,6 +5569,9 @@ enum LocTeam {
         "team.err.vorschlag_vorlauf": "Voorstellen kan alleen tot 3 dagen voor de start.",
         "team.err.zu_viele_events": "Maximaal 20 lopende of komende events.",
         "team.err.zu_viele_tafeln": "Maximaal 20 ranglijsten.",
+    ]
+
+    private static let _nl7: [String: String] = [
         "team.err.zu_viele_teams": "Je leidt al het maximale aantal teams.",
         "team.err.zu_viele_wartend": "Er wachten al drie van je teams op vrijgave.",
         "team.event.alleSpots": "Alle spots",
@@ -5433,9 +5591,6 @@ enum LocTeam {
         "team.event.endetIn": "Eindigt over",
         "team.event.endstand": "Eindstand",
         "team.event.ergebnis": "Uitslag",
-    ]
-
-    private static let _nl7: [String: String] = [
         "team.event.gemessen": "Gemeten",
         "team.event.global": "Globaal",
         "team.event.globalHaken": "Globaal event – iedereen doet automatisch mee, zonder aanmelden",
@@ -5443,7 +5598,6 @@ enum LocTeam {
         "team.event.globalHinweisAus": "Je hebt je afgemeld voor globale events.",
         "team.event.globalOptIn": "Wijzig onder Instellingen › Privacy.",
         "team.event.globalOptOut": "Je kunt je afmelden onder Instellingen › Privacy.",
-        "team.event.keineAktuellen": "Er loopt nu geen event en de komende drie dagen begint er ook geen.",
         "team.event.keineGlobalen": "Er loopt nu geen globaal event, en er begint er ook geen in de komende drie dagen.",
         "team.event.keineTeams": "Nog geen teamlid in dit event.",
         "team.event.loeschenFrage": "Event „{titel}” verwijderen?",
@@ -5458,10 +5612,14 @@ enum LocTeam {
         "team.event.mitTeams": "Met:",
         "team.event.neu": "Event aanmaken",
         "team.event.neuLaden": "Vernieuwen",
+        "team.event.nochKeine": "Dit team heeft nog geen events.",
         "team.event.nochNichts": "De ranglijsten verschijnen zodra het event loopt.",
         "team.event.ohneDateien": "Alleen opnames van horloge, app of gekoppeld account tellen (geen handmatig geüploade FIT-, GPX- of TCX-bestanden)",
         "team.event.ohneDateienKurz": "Alleen opnames van horloge, app of gekoppeld account tellen, geen geüploade bestanden.",
         "team.event.ohneVorlage": "Zonder sjabloon",
+    ]
+
+    private static let _nl8: [String: String] = [
         "team.event.promotedBy": "promoted by {team}",
         "team.event.regelnTitel": "Eventregels",
         "team.event.sekunden": "sec",
@@ -5481,9 +5639,6 @@ enum LocTeam {
         "team.event.stand.titelVorschau": "Wordt beoordeeld met",
         "team.event.stand.vorschau": "Wordt opgeslagen als de eindstand vastligt.",
         "team.event.standUm": "Stand {zeit}",
-    ]
-
-    private static let _nl8: [String: String] = [
         "team.event.start": "Begin",
         "team.event.startIn": "Begint over",
         "team.event.status.auswertung": "uitslag volgt",
@@ -5510,6 +5665,9 @@ enum LocTeam {
         "team.event.vorlage": "Sjabloon",
         "team.event.vorschlag.abgelehnt": "Afgewezen.",
         "team.event.vorschlag.angenommen": "Dit event is nu globaal en toont ‘promoted by’ met jullie team.",
+    ]
+
+    private static let _nl9: [String: String] = [
         "team.event.vorschlag.gesperrt": "Alleen pumpfoil.org wijzigt titel, tijdvak en puntentelling; beschrijving en afbeelding beheren jullie zelf.",
         "team.event.vorschlag.hinweis": "pumpfoil.org beoordeelt het voorstel. Wordt het aangenomen, dan telt iedereen met passende sessies mee en toont het event ‘promoted by’ met jullie team. Daarna wijzigt alleen pumpfoil.org titel, tijdvak en puntentelling. Kan tot 3 dagen voor de start.",
         "team.event.vorschlag.knopf": "Voorstellen",
@@ -5529,9 +5687,6 @@ enum LocTeam {
         "team.events": "Events",
         "team.eventsGlobal": "Globale events",
         "team.eventsMeineTeams": "Events van je teams",
-    ]
-
-    private static let _nl9: [String: String] = [
         "team.farbe": "Teamkleur",
         "team.finden": "Team zoeken",
         "team.findenPlatzhalter": "Zoek teamnaam …",
@@ -5558,6 +5713,9 @@ enum LocTeam {
         "team.ics.titel": "Abonneer je op alle globale events in je agenda – nieuwe en gewijzigde events verschijnen vanzelf",
         "team.join.anfrage": "Je verzoek gaat naar de teamleiding, die beslist.",
         "team.join.anfrageProfil": "Om het te beoordelen, ziet zij op welke spots en in welke sporten je tot nu toe bent geweest (alleen het aantal sessies).",
+    ]
+
+    private static let _nl10: [String: String] = [
         "team.join.anfragen": "Verzoek sturen",
         "team.join.angefragt": "Verzoek verstuurd.",
         "team.join.beitreten": "Lid worden",
@@ -5577,9 +5735,6 @@ enum LocTeam {
         "team.k.sprint_60s": "Snelste vliegende minuut",
         "team.k.sum_distance": "On-foil-afstand totaal",
         "team.k.sum_pumps": "Pumps totaal",
-    ]
-
-    private static let _nl10: [String: String] = [
         "team.k.sum_runs": "Runs totaal",
         "team.k.sum_sessions": "Sessies",
         "team.k.sum_spots": "Spots",
@@ -5606,6 +5761,9 @@ enum LocTeam {
         "team.logbuchHinweis": "Wie wanneer welk teamrecord heeft gebroken. Wordt elke nacht bijgewerkt.",
         "team.logbuchLeer": "Nog geen vermeldingen. De eerste stand komt in de nacht nadat de ranglijsten zijn ingesteld.",
         "team.logoHochladen": "Embleem uploaden",
+    ]
+
+    private static let _nl11: [String: String] = [
         "team.meine": "Mijn teams",
         "team.mitglieder": "Leden",
         "team.mitgliederAnzahl": "{n} leden",
@@ -5625,9 +5783,6 @@ enum LocTeam {
         "team.podest.stumm": "Dempen",
         "team.podest.ton": "Winnaarsgeluid afspelen",
         "team.primaer": "Primair team",
-    ]
-
-    private static let _nl11: [String: String] = [
         "team.primaerHinweis": "Bij globale events tel je maar voor één team: je primaire team, tenzij je op de eventpagina een ander kiest.",
         "team.primaerSetzen": "Als primair team instellen",
         "team.profilHinweis": "Teams oprichten, lid worden en eigen ranglijsten bijhouden.",
@@ -5654,6 +5809,9 @@ enum LocTeam {
         "team.regeln.loeschen.titel": "Team verwijderen",
         "team.regeln.logbuch.text": "Het logboek houdt bij wie wanneer welk teamrecord heeft gebroken. Het wordt elke nacht bijgewerkt.\nDe eerste vermelding van een ranglijst is de stand in de eerste nacht na het aanmaken.\nBij beste waarden telt elke verbetering, ook die van jezelf. Bij totalen telt het alleen als iemand de leiding overneemt.\nDaalt een record omdat een sessie is verwijderd of iemand is vertrokken, dan wordt dat stil bijgewerkt, zonder vermelding.",
         "team.regeln.logbuch.titel": "Logboek",
+    ]
+
+    private static let _nl12: [String: String] = [
         "team.regeln.oeffentlich.text": "Intern mag een team alles. Naar buiten verschijnt het pas als wij naam, adres, beschrijving, embleem en kleur hebben bekeken en vrijgegeven.\nDe teambanner gaat door dezelfde goedkeuring als het embleem. Welk deel zichtbaar is, kiest de leiding zonder nieuwe goedkeuring; haalt zij de banner weg, dan verdwijnt hij meteen ook van de openbare pagina.\nWijzigt een vrijgegeven team zijn uiterlijk, dan geldt dat binnen het team meteen, naar buiten pas na een nieuwe vrijgave.\nVrijgegeven teams staan op de pagina „Alle teams”. Hun events staan op de teampagina; in de community staan alleen de globale events van pumpfoil.org.\nZet de leiding de ranglijsten openbaar, dan ziet iedereen ze, ook zonder in te loggen, maar alleen plaats, weergavenaam, initialen en waarde. Sessies, spots, datums en profielfoto's zien alleen ingelogde gebruikers.\nZoekmachines nemen teampagina's niet op.\nDe leiding bepaalt wie de ledenlijst ziet: alleen leden of alle ingelogde gebruikers.",
         "team.regeln.oeffentlich.titel": "Wat openbaar is",
         "team.regeln.referee.text": "Teamleiding en moderators zijn de referees; bij globale events is dat pumpfoil.org en bij een voorgesteld event ook het team dat het voorstelde. In het referee board kunnen zij losse runs uit de ranglijst van een event halen, bijv. bij een andere sport, een meetfout, dezelfde rit dubbel opgenomen of hulp van buiten.\nElke correctie doorloopt gecontroleerde stappen: concept, ter beoordeling, gepubliceerd. Alleen gepubliceerde correcties gelden. Ze staan met reden en openbare opmerking op de eventpagina, en de rider krijgt een melding.\nTot de eindstand vastligt (4 uur na het einde) kan elke rider in de ranglijst de referees vragen de run van iemand anders te bekijken. Elke run kan maar één keer gemeld worden.\nReferees kunnen correcties tot 24 uur na het vastleggen publiceren of intrekken; de uitslag wordt dan opnieuw berekend. Daarna is hij definitief.\nNiet herkende runs kun je in het referee board niet toevoegen.",
@@ -5673,9 +5831,6 @@ enum LocTeam {
         "team.sichtbar.angemeldete": "Alle ingelogde gebruikers",
         "team.sichtbar.mitglieder": "Alleen leden",
         "team.sichtbarkeit": "Zichtbaarheid",
-    ]
-
-    private static let _nl12: [String: String] = [
         "team.spotHinzu": "Toevoegen",
         "team.spotWaehlen": "Spot kiezen …",
         "team.spots": "Teamspots",
@@ -5686,8 +5841,6 @@ enum LocTeam {
         "team.stat.sessions": "Sessies",
         "team.stat.strecke": "On-foil-afstand",
         "team.stat.zeit": "On-foil-tijd",
-        "team.tab.grunddaten": "Basisinstellingen",
-        "team.tab.verwalten": "Beheer",
         "team.tafel.alleFoils": "Alle foils",
         "team.tafel.gpsAlle": "De ranglijsten tellen ook runs die alleen met gps zijn opgenomen (zonder bewegingsdata).",
         "team.tafel.gpsEinige": "Sommige ranglijsten tellen ook runs die alleen met gps zijn opgenomen (zonder bewegingsdata).",
@@ -5704,6 +5857,9 @@ enum LocTeam {
         "team.uebergebenFrage": "De leiding aan {name} overdragen? Je wordt dan moderator.",
         "team.vergleich.ausFahrern": "van {n} riders",
         "team.vergleich.ausFahrern1": "van 1 rider",
+    ]
+
+    private static let _nl13: [String: String] = [
         "team.vergleich.hinweis": "Elk team telt de som van zijn beste {n} riders. {sport}, ook runs zonder bewegingsdata; alleen teams met openbare ranglijsten.",
         "team.vergleich.leer": "Nog geen team heeft een sessie in deze periode.",
         "team.vergleich.titel": "Teamranglijsten",
@@ -5721,9 +5877,6 @@ enum LocTeam {
         "wk.filter": "Categorie",
         "wk.hint": "Optioneel, alleen om eventklassementen te filteren (bijv. een vrouwenklassement). Kies je een categorie, dan sta je in de gefilterde lijst; met „Niet opgegeven” alleen in het algemeen klassement.",
         "wk.m": "Mannen",
-    ]
-
-    private static let _nl13: [String: String] = [
         "wk.nb": "Non-binair",
         "wk.none": "Niet opgegeven",
         "wk.title": "Klassementscategorie",
@@ -5754,6 +5907,7 @@ enum LocTeam {
         "fw.7": "km/h max",
         "fw.8": "bpm prům",
         "fw.9": "bpm max",
+        "garmin.limit": "Rosteme tak rychle, že Garmin nestíhá s kontrolou. Nová propojení proto teď možná dočasně nefungují. S naší aplikací pro hodinky nebo souborem FIT se ale můžeš zapojit i tak.",
         "imp.ai1": "analýza jednotlivých session (hledání chyb, kontrola věrohodnosti)",
         "imp.ai2": "zlepšování našich detekčních modelů (rozpoznávání pumpování a jízdy na foilu)",
         "imp.ai3": "další vývoj aplikace",
@@ -5768,17 +5922,18 @@ enum LocTeam {
         "imp.appleTitle": "Přihlášení přes Apple („Přihlásit se přes Apple“)",
         "imp.community1": "<b>Zobrazované jméno</b> a <b>profilový obrázek</b> (pokud je nastaven; bez zobrazovaného jména se vyjížďky zobrazí bez jména).",
         "imp.community2": "<b>Všechny vyjížďky s rozpoznaným foilingem</b>: datum/čas, <b>spot</b> (název vody z OpenStreetMap), <b>mapu/GPS trasu</b> (tedy <u>kde</u> ses foilil), počet jízd, vzdálenost, rychlost, tep, hodnoty pumpování/klouzání a nahrané <b>fotky</b>.",
-        "imp.community3": "<b>Rekordy a žebříčky</b> (jméno, hodnota, spot, počet vyjížděk/jízd/spotů).",
-        "imp.community4": "<b>To se mi líbí</b> (počet) a <b>počet</b> hlasů „působí neuvěřitelně“/„nevhodné“.",
+        "imp.community3": "<b>Rekordy a žebříčky</b> (jméno, hodnota, spot, počet vyjížděk/jízd/spotů). V žebříčcích a ve feedu jsou i jezdci z jiných serverů, kteří se sítí Pumpfoil souhlasili.",
+        "imp.community4": "<b>To se mi líbí</b> (počet).",
         "imp.community5": "<b>Stav online</b>: zelená tečka u profilového obrázku, dokud máš otevřenou aplikaci nebo web. Ukládá se jen čas tvé poslední aktivity (na minutu). Lze vypnout v profilu.",
         "imp.community6": "<b>Komentáře</b> pod sessions se zobrazovaným jménem, profilovým obrázkem a časem. Vlastník session může komentáře v profilu vypnout a mazat cizí komentáře pod svou session; vlastní komentáře můžeš hodinu upravovat nebo smazat. Se zrušením účtu se úplně smažou.",
         "imp.community7": "<b>Týmy</b>: tvá členství s rolí (kdo vidí seznam členů, určuje vedení týmu), tvá umístění v týmových žebříčcích a odznaky z eventů na tvé profilové stránce. Podrobnosti v části „Týmy“.",
-        "imp.community8": "<b>Chaty</b>: chaty spotů čtou všichni přihlášení, se zobrazovaným jménem a profilovým obrázkem. Týmový chat čtou jen aktivní členové týmu, přímé zprávy jen oba zúčastnění. Zablokovat můžeš kohokoli.",
-        "imp.communityIntro": "Účet si může založit kdokoli. Po přihlášení vidíš u <b>všech</b> uživatelů:",
-        "imp.communityNote": "Vyjížďky <b>nejsou anonymní</b> — jsou přiřazeny osobě přes její zobrazované jméno. Každou vyjížďku můžeš kdykoli jednotlivě smazat; jen vyjížďky, které jsi <b>skryl(a)</b>, se v komunitních seznamech neobjeví (zobrazují se i čistě GPS vyjížďky).",
+        "imp.community8": "<b>Chaty</b>: chaty spotů čtou všichni přihlášení, se zobrazovaným jménem a profilovým obrázkem. Týmový chat čtou jen aktivní členové týmu, přímé zprávy jen oba zúčastnění. Zablokovat můžeš kohokoli. Když si píšeš s jezdci z jiných serverů, leží přímé zprávy i na jejich serveru.",
+        "imp.community9": "<b>Performance board</b>: každý s účtem je zapojen automaticky. Sezónní žebříček ukazuje všem přihlášeným prvních 10 se zobrazovaným jménem, profilovým obrázkem, zemí, body a dny na vodě, a tobě navíc tvůj řádek a řádky tvých přátel. Svá jednotlivá denní umístění vidíš jen ty.",
     ]
 
     private static let _cs1: [String: String] = [
+        "imp.communityIntro": "Účet si může založit kdokoli. Jezdci z jiných serverů sítě Pumpfoil se sem mohou přihlásit svým účtem a vidí totéž. Po přihlášení vidíš u <b>všech</b> uživatelů:",
+        "imp.communityNote": "Vyjížďky <b>nejsou anonymní</b> — jsou přiřazeny osobě přes její zobrazované jméno. Každou vyjížďku můžeš kdykoli jednotlivě smazat; jen vyjížďky, které jsi <b>skryl(a)</b>, se v komunitních seznamech neobjeví (zobrazují se i čistě GPS vyjížďky).",
         "imp.communityTitle": "👥 Viditelné pro každou registrovanou osobu (komunita)",
         "imp.conn1": "Při propojení budeš přesměrován k danému poskytovateli a tam se přihlásíš (OAuth). Získáme přístupový token a tebou uvolněná tréninková/workout data (mj. GPS trasu, čas, tepovou frekvenci).",
         "imp.conn2": "Tato data se importují výhradně jako tvé vlastní vyjížďky a zachází se s nimi jako s ostatními tvými vyjížďkami.",
@@ -5793,19 +5948,38 @@ enum LocTeam {
         "imp.fbIntro": "Když se přihlásíš svým účtem na Facebooku, zpracováváme výhradně tyto údaje:",
         "imp.fbNote": "Když pumpfoil.org odebereš v nastavení Facebooku, propojení smažeme automaticky; tvůj účet Pumpfoil zůstane. Stav takové žádosti najdeš na stránce <a href=\"/datenloeschung\" class=\"text-brand-400 hover:underline\">Smazání údajů</a> a celý účet můžeš kdykoli smazat sám v profilu.",
         "imp.fbTitle": "Přihlášení přes Facebook („Pokračovat přes Facebook“)",
-        "imp.friends1": "Přátelé vidí celou tvou profilovou stránku, i části, které máš v profilu skryté, a tvou váhu.",
-        "imp.friends2": "Když právě pumpuješ, vidí, na kterém spotu, a dostanou upozornění, i když ses na mapě spotů skryl. Seznam sessions a žebříčky mají zobrazení jen s přáteli.",
+        "imp.fed1": "Volíš právě jednu ze tří možností: <b>neúčastnit se</b> (výchozí), <b>úroveň 1</b> nebo <b>úroveň 2</b> — v Nastavení › Federation nebo při vstupu do eventu v celé Federation. Volbu tam můžeš kdykoli změnit.",
+        "imp.fed10": "Každý souhlas a každé odvolání se ukládá s časem a verzí textu (bez IP adresy), abychom mohli souhlas doložit. Historii vidíš v Nastavení › Federation › Historie; smaže se s tvým účtem. Co od tebe právě leží na kterém serveru a kdy tam naposledy něco šlo, najdeš v Nastavení › Federation › Moje data.",
+        "imp.fed11": "<b>Zajištění proti výpadku:</b> Náhradní server téhož provozovatele může držet průběžnou kopii všech dat pumpfoil.org (všechny účty, nezávisle na Federation); použije ji jen tehdy, když pumpfoil.org vypadne. Když tvoje hodinky nemohou pumpfoil.org zastihnout, nahrají záznam tam; uloží se jen dočasně a po doručení se smaže, nejpozději po 30 dnech.",
+        "imp.fed2": "<b>Úroveň 1 — žebříčky a Performance Board:</b> tvoje zobrazované jméno, země, profilový obrázek a odznak podporovatele; u každé vyjížďky datum a čas startu, sport, vybavení (foil, stabilizátor, délka stěžně, prkno), popisek, zda byl telefon na prkně, ukazatele (jízdy, vzdálenost, čas, maxima, pumpy, nejdelší klouzání, sprinty) a počet lajků a komentářů. To jde podepsaně na všechny servery v síti, i na ty, které přibudou později, pro jejich žebříčky, rekordy, feedy, mapy spotů a heatmapy; v denních umístěních se počítáš jen bez jména jako součást pole. K eventům v celé Federation se připojuješ sám u každého eventu. Nikdy: trasa, jednotlivé jízdy, fotky, tep, surová data, e-mail.",
+        "imp.fed3": "<b>Úroveň 2 — navíc trasa a podrobnosti:</b> jednotlivé jízdy, trasa s rychlostí a frekvencí pumpování v každém bodě, rozpoznané pumpy, okna sprintů, zařízení a doba trvání, fotky (zmenšené, bez metadat) a odkazy na videa — na všechny servery dosažitelné přes spojení úrovně 2; servery, které si vyměňují jen úroveň 1, je nedostanou nikdy. S úrovní 2 se účastníš všech eventů v celé Federation automaticky od jejich startu; tvoje odhlášení z eventu trvá.",
+        "imp.fed4": "<b>Omezit</b> můžeš v „Soukromí v síti“ tři údaje: <b>místo a spot</b> (pak žádné místo, žádný spot, ne na mapách spotů a heatmapách, trasa úrovně 2 je daleko posunutá), <b>přesný čas startu</b> (pak jen celá hodina) a <b>tep</b>. Při udělení souhlasu jsou místo a čas startu předvybrány, tep ne. Nastavení platí pro vše, co jde do sítě, i pro eventy.",
+        "imp.fed5": "Tvůj <b>tep</b> je zdravotní údaj. Není předvybraný a jde ven jen s podrobnostmi úrovně 2, když výslovně zaškrtneš „Tep“ (čl. 9 odst. 2 písm. a GDPR), dokud je zaškrtnutí nastavené, a nikdy hostitelům eventů.",
+        "imp.fed6": "<b>Eventy v celé Federation:</b> Když se zúčastníš, dostane hostitel — a jen on — co hodnocení potřebuje: jméno, zemi, profilový obrázek, kategorii hodnocení a u každé vyjížďky v období eventu ukazatele, časy, spot, foil, jízdy a mapu, podle tvých omezení a nikdy s tepem. Data cestují šifrovaně; servery mezi tím je nemohou číst. Event a výsledek vidí všechny servery v síti. Odhlásit se můžeš do konce eventu plus čekací doby; potom výsledek zůstává veřejný, i když později smažeš svůj účet (umístění, event, datum, jméno, země, kategorie hodnocení, hodnota). Eventy, které pořádá jen pumpfoil.org, zůstávají na pumpfoil.org.",
+        "imp.fed7": "Jen se souhlasem můžeš dávat lajky, komentovat a hodnotit vyjížďky jezdců z jiných serverů, psát jim a přátelit se s nimi. Co přitom napíšeš, leží i na jejich serveru a tam se to moderuje. Přátelé na jiných serverech vidí tvou profilovou stránku jako přátelé tady (viz „Tví přátelé“). Bez souhlasu to nejde a tvoje komentáře nejdou na jiné servery (jen jejich počet).",
+        "imp.fed8": "Pokud je ti méně než 16, neopustí nic od tebe pumpfoil.org — ani se souhlasem.",
+        "imp.fed9": "<b>Odvolání</b> kdykoli v Nastavení › Federation: pumpfoil.org pošle podepsané značky smazání a všechny servery smažou své kopie, většinou během několika minut. Z probíhajících eventů v celé Federation budeš odhlášen, z týmů jiných serverů vystoupíš, přátelství s jezdci z jiných serverů skončí. Návrat z úrovně 2 na úroveň 1 smaže jen trasu a podrobnosti. Pokud smažeš vyjížďku nebo svůj účet, jde rovněž značka smazání na všechny servery. Znovu souhlasit lze nejdříve hodinu po odvolání.",
+        "imp.fedIntro": "pumpfoil.org je součástí sítě nezávislých serverů Pumpfoil. Za každý server odpovídá jeho vlastní provozovatel. Zda něco od tebe půjde na jiné servery, rozhoduješ sám — výchozí nastavení je: nic.",
+        "imp.fedMeldung": "<b>„Nevypadá jako pumpfoil“:</b> Když takto nahlásíš vyjížďku jezdce z jiného serveru, jde nahlášení na jeho server — bez tvého jména, jen s pseudonymem, které k tobě dokáže přiřadit jen pumpfoil.org; to jde i bez souhlasu. Když naopak někdo nahlásí některou tvou vyjížďku, která je v síti, je všude skrytá, dokud ji tady nepřiřadíš ke sportu.",
+        "imp.fedNote": "Právním základem je tvůj souhlas (čl. 6 odst. 1 písm. a GDPR, pro tep čl. 9 odst. 2 písm. a GDPR). Za data, která o tobě obdržel jiný server, odpovídá jeho provozovatel; které servery to právě jsou, najdeš v Nastavení › Federation › Síť. Šifrované zálohy nebo zrcadla na serverech jiných provozovatelů si nevolíš sám: to by bylo zpracování na základě pověření mezi provozovateli a pro pumpfoil.org v současnosti neexistuje.",
+        "imp.fedRuht": "<b>Síť je momentálně vypnutá.</b> Není připojen žádný server jiného provozovatele a nic tvého nejde jiným provozovatelům. Níže je popsáno, jak by fungovala s tvým souhlasem.",
+        "imp.fedTitle": "Síť Pumpfoil (Federation) — jen s tvým souhlasem",
+        "imp.friends1": "Přátelé vidí celou tvou profilovou stránku, i části, které máš v profilu skryté, a tvou váhu. Platí to i pro přátele na jiných serverech sítě Pumpfoil, pokud jste se sítí oba souhlasili.",
+        "imp.friends2": "Když právě pumpuješ, vidí, na kterém spotu, a dostanou upozornění, i když ses na mapě spotů skryl. Seznam sessions a žebříčky mají zobrazení jen s přáteli. Přátelům na jiných serverech to ukazuješ jen s úrovní 2 a jen když to pro daného přítele výslovně zapneš.",
         "imp.friends3": "Skrytá místa zůstávají skrytá, tvá surová data zůstávají soukromá. Ty vidíš totéž o nich. Když jeden z vás přátelství ukončí, od té chvíle už nikdo nevidí přátelské údaje toho druhého.",
         "imp.friendsTitle": "🤝 Tví přátelé (až když oba souhlasíte)",
         "imp.garmin1": "<b>Jaká data:</b> jen aktivity, které nahraješ po propojení – trasa, čas, rychlost, tepová frekvence a, pokud je hodinky zaznamenaly, zrychlení. Aktivity bez GPS zahazujeme, pokud nepatří k záznamu z naší vlastní aplikace pro hodinky. Které profily přicházejí, si zvolíš v „Hodinky a účty“. Starší aktivity ani zdravotní data (spánek, stres, kroky …) nestahujeme.",
-        "imp.garmin2": "<b>K čemu:</b> abychom rozpoznali tvé jízdy a ukázali ti je, s osobními rekordy, spoty a žebříčky komunity. Tam jsou viditelné přihlášeným uživatelům stejně jako tvé ostatní session.",
+        "imp.garmin2": "<b>K čemu:</b> abychom rozpoznali tvé jízdy a ukázali ti je, s osobními rekordy, spoty a žebříčky komunity. Tam jsou viditelné přihlášeným uživatelům stejně jako tvé ostatní session. Pokud sám souhlasíš se sítí Pumpfoil, jdou stejně jako tvé ostatní vyjížďky i na její servery (viz „Síť Pumpfoil“).",
         "imp.garmin2b": "Ve veřejných týmových žebříčcích a globálních eventech se pořadí, zobrazované jméno a hodnota zobrazují i bez přihlášení (viz „Veřejné“ výše).",
-        "imp.garmin3": "<b>Kdo je dostane:</b> nikdo kromě nás. Ukládají se na náš server u Hetzner Online GmbH (smlouva o zpracování, viz výše). Data z Garminu neprodáváme ani nepředáváme třetím stranám.",
+        "imp.garmin3": "<b>Kdo je dostane:</b> nikdo kromě nás. Data z Garminu nejdou jiným provozovatelům, ani když jsi souhlasil se sítí Pumpfoil. Ukládají se na náš server u Hetzner Online GmbH (smlouva o zpracování, viz výše). Data z Garminu neprodáváme a jinak je nepředáváme třetím stranám.",
         "imp.garmin4": "<b>Žádná AI:</b> data z Garminu se automaticky neposílají službám AI a nepoužívají se k trénování ani hodnocení modelů AI. Vyhodnocení běží na našem serveru vlastním kódem. Jen pokud nás výslovně požádáš o pomoc s konkrétní session, může být právě tato jedna session prohlédnuta v rámci podpory AI (viz níže).",
         "imp.garmin5": "<b>Tvá práva:</b> své session můžeš kdykoli prohlížet, stáhnout jako soubor, mazat jednotlivě nebo vše odstranit tlačítkem „Smazat účet“. Propojení zrušíš v části „Hodinky a účty“ nebo v Garmin Connect; uložený přístupový token pak smažeme.",
         "imp.garminIntro": "Pokud propojíš svůj účet Garmin Connect (dobrovolně, v části „Hodinky a účty“), platí navíc:",
         "imp.garminTitle": "Garmin Connect",
         "imp.gh1": "V repozitáři jsou i snímky obrazovky aplikací. Mohou ukazovat, co vidí přihlášení členové, například zobrazovaná jména jezdců v rekordech nebo jako autorů rozložení pro hodinky a názvy spotů.",
+    ]
+
+    private static let _cs2: [String: String] = [
         "imp.gh2": "Pokud tam své jméno nechceš mít, napiš nám a v aktuálních souborech ho znečitelníme. Starší verze zůstávají v historii repozitáře, dokud se nepřepíše.",
         "imp.gh3": "pumpfoil.org na GitHub jen odkazuje a nic z něj nenačítá. Na github.com platí zásady ochrany osobních údajů GitHubu.",
         "imp.gh4": "Pumpfoil se vyvíjí s pomocí AI asistenta Claude, který změny zdrojového kódu sám zveřejňuje na GitHubu. Uživatelská data tam nepatří a nikdy se tam úmyslně nenahrávají; každé zveřejnění se na to automaticky kontroluje. Přesto nelze vyloučit, že se jejich části omylem stanou veřejnými, například zobrazovaná jména, místa a časy sessions nebo data ze senzorů (GPS trasy, pohybová data, tep). Co jednou bylo na GitHubu, mohli si jiní zkopírovat a nelze to pak už úplně vzít zpět. <b>Pokud toto riziko nechceš podstoupit, nenahrávej s Pumpfoilem žádné sessions.</b>",
@@ -5823,14 +5997,12 @@ enum LocTeam {
         "imp.hostTitle": "Server a hosting",
         "imp.huawei1": "<b>Přenos:</b> aplikace v hodinkách posílá záznam (trasa GPS, čas, pohybová data, tep) přes HUAWEI Health do aplikace Pumpfoil v tvém telefonu s Androidem (HUAWEI Wear Engine), která ho nahraje na pumpfoil.org. HUAWEI WATCH 3, 4 a 5 mohou po propojení kódem nahrávat i přímo.",
         "imp.huawei2": "<b>Přístup v telefonu:</b> jen základní údaje o spárovaných hodinkách HUAWEI (název, stav připojení, zda je v hodinkách nainstalovaná aplikace Pumpfoil). Nečteme žádná data z tvého HUAWEI ID, z HUAWEI Health ani z jiných aplikací.",
-        "imp.huawei3": "Záznamy ukládáme výhradně jako tvé vlastní session a zacházíme s nimi jako s ostatními. Žádné předávání třetím stranám, žádná reklama.",
-    ]
-
-    private static let _cs2: [String: String] = [
+        "imp.huawei3": "Záznamy ukládáme výhradně jako tvé vlastní session a zacházíme s nimi jako s ostatními. Žádné předávání třetím stranám kromě serverů sítě Pumpfoil, pokud s tím sám souhlasíš; žádná reklama.",
         "imp.huawei4": "Přístup můžeš kdykoli odvolat: v aplikaci Pumpfoil na kartě hodinek HUAWEI („Odpojit“) nebo v HUAWEI Health. Za zpracování na straně Huawei odpovídá Huawei podle svých vlastních zásad ochrany osobních údajů.",
+        "imp.huawei5": "<b>Technický protokol:</b> Když připojíš hodinky HUAWEI nebo se o to pokusíš, pošle aplikace pro Android na pumpfoil.org technický protokol tohoto spojení: model hodinek a telefonu, verze aplikace a systému a časy a výsledky oprávnění, spojení, přenosu a přihlášení. Neobsahuje místa, naměřené hodnoty ani hesla, slouží jen k hledání chyb a smaže se po 90 dnech nebo spolu s tvým účtem.",
         "imp.huaweiIntro": "Pokud nahráváš aplikací Pumpfoil na hodinkách HUAWEI, záznam se k nám dostane přes tvůj telefon:",
         "imp.huaweiTitle": "Hodinky HUAWEI (HUAWEI Health / Wear Engine)",
-        "imp.intro": "Tato aplikace je komunita: foil vyjížďky se sdílejí s ostatními. Zde je přesně popsáno, která data jsou pro koho viditelná.",
+        "imp.intro": "Tato aplikace je komunita: foil vyjížďky se sdílejí s ostatními. Zde je přesně popsáno, která data jsou pro koho viditelná. Co z toho se s tvým souhlasem dostane i do sítě Pumpfoil, najdeš pod „Síť Pumpfoil“.",
         "imp.map1": "<b>Silniční mapa</b> pochází z <b>OpenStreetMap</b>. Při zobrazení mapy načte tvůj prohlížeč mapové dlaždice přímo z jejich serverů; přitom se přenáší tvoje IP adresa a zobrazený výřez. Poskytovatel: OpenStreetMap Foundation, Spojené království.",
         "imp.map2": "Když tlačítkem na mapě přepneš na <b>satelit</b>, letecké snímky přicházejí od <b>Esri</b> (Esri, Maxar, Earthstar Geographics) — rovněž přímo z jejich serverů a rovněž s tvojí IP adresou. Stane se to <b>jen</b> tehdy, když přepneš; tvoje volba se uloží lokálně ve tvém zařízení.",
         "imp.mapApple": "V <b>aplikaci pro iPhone a Apple Watch</b> pochází mapa I letecké snímky z <b>Apple Map</b>, nikoli z OpenStreetMap nebo Esri. Zobrazení mapy odešle zobrazený výřez Applu; odpovědnost za to nese Apple podle svých zásad ochrany soukromí. <b>Aplikace pro Android</b> funguje stejně jako prohlížeč: silniční mapa z OpenStreetMap, letecké snímky z Esri.",
@@ -5847,22 +6019,25 @@ enum LocTeam {
         "imp.owner1": "<b>Surová data</b> tvých vyjížděk (jednotlivé GPS body, zrychlení 25 Hz) — např. pro označování.",
         "imp.owner2": "Štítky, oříznutí, opětovná analýza, nahrávání/mazání fotek.",
         "imp.owner3": "Tvoje <b>e-mailová adresa</b> a nastavení účtu — nikdy viditelné pro jiné uživatele.",
-        "imp.owner4": "Kdo dal tvé vyjížďce lajk, vidíš jen ty; ostatní vidí jen počet. Kdo nahlásil „vypadá falešně“ nebo „nevhodné“, se nikomu nezobrazuje.",
+        "imp.owner4": "Kdo dal tvé vyjížďce lajk, vidíš jen ty; ostatní vidí jen počet. Kdo nahlásil „Nevypadá to na pumpfoil“, se nikomu nezobrazuje.",
         "imp.owner5": "<b>Probíhající záznamy</b>: pokud záznamník v telefonu nahrává živě (přepínač „Nahrávat živě“ v profilu, lze vypnout), GPS a pohybová data jdou na náš server už během záznamu. Že a od kdy se nahrává, vidíš na svých dalších zařízeních a hodinkách. Se jménem to kromě tebe vidí jen tví potvrzení přátelé, včetně spotu (viz „Tví přátelé“); bez jména může tvůj spot zezelenat na mapě spotů (další bod). U hodinek odvozujeme „nejspíš nahrává“ jen z okamžiku, kdy se aplikace v hodinkách naposledy ozvala. Samotná session se ostatním zobrazí až po dokončení.",
-        "imp.owner6": "<b>Aktivní spoty</b>: mapa spotů barví zeleně spoty, kde teď pravděpodobně někdo pumpuje. Použijeme spot do 1 km od tvého probíhajícího nahrávání telefonem nebo od polohy, kterou hodinky jednou nahlásí při spuštění (ukládá se jen spot, ne poloha), a po nahrání spot tvé session. Když poblíž žádný spot není, session nemá žádné rozpoznané jízdy nebo ji smažeš, nepočítáš se jako aktivní. Jednotlivý spot zezelená jen s alespoň 4 jezdci za posledních 180 dní; menší spoty barví jen skupinu, a to jen pokud spoty v okolí měly za posledních 90 dní víc než 5 jezdců. Jména se nezobrazují. Vypnout to můžeš v profilu („Zobrazit mě na mapě spotů“).",
+        "imp.owner6": "<b>Aktivní spoty</b>: mapa spotů barví zeleně spoty, kde teď pravděpodobně někdo pumpuje. Použijeme spot do 1 km od tvého probíhajícího nahrávání telefonem nebo od polohy, kterou hodinky jednou nahlásí při spuštění (ukládá se jen spot, ne poloha), a po nahrání spot tvé session. Když poblíž žádný spot není, session nemá žádné rozpoznané jízdy nebo ji smažeš, nepočítáš se jako aktivní. Jednotlivý spot zezelená jen s alespoň 4 jezdci za posledních 180 dní; menší spoty barví jen skupinu, a to jen pokud spoty v okolí měly za posledních 90 dní víc než 5 jezdců. Jména se nezobrazují. Vypnout to můžeš v profilu („Zobrazit mě na mapě spotů“). Pokud jsi souhlasil se sítí Pumpfoil a neomezil místo a čas startu, počítáš se i do zelených spotů na mapách jiných serverů (také bez jmen; přepínač v profilu platí i pro to).",
         "imp.ownerTitle": "🔒 Jen ty sám (vlastník vyjížďky)",
-        "imp.privacyText": "Všechna nahraná data se ukládají trvale. Ke smazání použij prosím tlačítko „Smazat účet“ ve svém profilu (webová aplikace nebo iOS/Android aplikace) — nadobro odstraní tvůj účet se všemi vyjížďkami, surovými daty a fotkami. Přenos probíhá šifrovaně (HTTPS).",
+        "imp.privacyText": "Všechna nahraná data se ukládají trvale. Ke smazání použij prosím tlačítko „Smazat účet“ ve svém profilu (webová aplikace nebo iOS/Android aplikace) — nadobro odstraní tvůj účet se všemi vyjížďkami, surovými daty a fotkami. Co z toho bylo v síti Pumpfoil, smažou ostatní servery po značce smazání od pumpfoil.org, většinou během několika minut; konečné výsledky eventů v celé Federation zůstávají (viz „Síť Pumpfoil“). Přenos probíhá šifrovaně (HTTPS).",
         "imp.privacyTitle": "Smazání dat",
+    ]
+
+    private static let _cs3: [String: String] = [
         "imp.public1": "<b>Nahrané fotky</b> a <b>profilové obrázky</b>: obrazové soubory leží pod náhodným, neuhodnutelným odkazem. Kdo tento odkaz zná (např. přeposlaný), může obrázek otevřít i bez účtu. EXIF/GPS data ve fotkách se při nahrání odstraňují.",
         "imp.public2": "Samotná webová aplikace a stažení aplikace pro hodinky.",
         "imp.public3": "<b>Veřejné žebříčky týmů</b>: když vedení týmu zveřejní jeho žebříčky, vidí je kdokoli bez přihlášení, i přes sdílené odkazy na eventy: pořadí, zobrazované jméno, iniciály a hodnotu. Sessions, spoty a profilové obrázky vidí jen přihlášení. Vyhledávače stránky týmů neindexují.",
-        "imp.public4": "<b>Globální eventy</b> pumpfoil.org: účastní se jich automaticky každý s odpovídajícími sessions, bez přihlašování. Jejich žebříčky jsou přes odkaz na event vidět i bez přihlášení (pořadí, zobrazované jméno, iniciály, hodnota) a tvé hodnoty se počítají do týmového hodnocení tvých týmů. Vypnout to můžeš v profilu v části „Soukromí“ volbou „Neúčastnit se globálních eventů“; pak zmizíš i z již skončených eventů.",
+        "imp.public4": "<b>Globální eventy</b> pumpfoil.org: účastní se jich automaticky každý s odpovídajícími sessions, bez přihlašování. Jejich žebříčky jsou přes odkaz na event vidět i bez přihlášení (pořadí, zobrazované jméno, iniciály, hodnota) a tvé hodnoty se počítají do týmového hodnocení tvých týmů. Vypnout to můžeš v profilu v části „Soukromí“ volbou „Neúčastnit se globálních eventů“; pak zmizíš i z již skončených eventů. To platí jen pro eventy, které pořádá pouze pumpfoil.org. Eventů v celé Federation se účastníš jen se souhlasem a konečný výsledek zůstává (viz „Síť Pumpfoil“).",
         "imp.publicTitle": "🌍 Veřejné (kdokoli na internetu, bez přihlášení)",
         "imp.teams1": "<b>Ty rozhoduješ</b>, zda do týmu vstoupíš; dialog vstupu ti předem řekne, jestli jsou jeho žebříčky právě veřejné. Vystoupit můžeš kdykoli a pak hned zmizíš z žebříčků týmu. Jen v již skončených eventech zůstáváš ve zmrazeném výsledku.",
-        "imp.teams2": "<b>Vedení týmu rozhoduje</b>, zda jsou žebříčky veřejné, kdo vidí seznam členů (jen členové, nebo všichni přihlášení) a jaké žebříčky a eventy existují. Vstupem souhlasíš, že žebříčky mohou být veřejné, i když teď nejsou; pak je tvé zobrazované jméno a umístění vidět bez přihlášení. Jednotlivé členy nelze skrýt.",
+        "imp.teams2": "<b>Vedení týmu rozhoduje</b>, zda jsou žebříčky veřejné, kdo vidí seznam členů (jen členové, nebo všichni přihlášení) a jaké žebříčky a eventy existují. Vstupem souhlasíš, že žebříčky mohou být veřejné, i když teď nejsou; pak je tvé zobrazované jméno a umístění vidět bez přihlášení. Jednotlivé členy nelze skrýt. Rozhoduje také o tom, zda se tým zobrazí v síti Pumpfoil; tam se objevíš jen se svým souhlasem (při vstupu nebo souhlasem se sítí Pumpfoil).",
         "imp.teams3": "Počítají se všechny tvé sessions, i ty z doby před vstupem; u eventů jen ty v časovém okně. Místa 1 až 3 v eventu dostanou odznak na své profilové stránce.",
         "imp.teams4": "Při žádosti o vstup vidí vedení a moderátoři, na kterých spotech a v jakých sportech jsi dosud jezdil (jen počet sessions).",
-        "imp.teams5": "Navenek se tým se jménem, popisem, erbem a obrázkem objeví až po našem schválení. Když je tvůj účet smazán, zmizíš ze všech týmů a žebříčků, i ze zmrazených výsledků eventů.",
+        "imp.teams5": "Navenek se tým se jménem, popisem, erbem a obrázkem objeví až po našem schválení. Když je tvůj účet smazán, zmizíš ze všech týmů a žebříčků, i ze zmrazených výsledků eventů. Výjimkou jsou konečné výsledky eventů v celé Federation, kterých ses účastnil: ty zůstávají (viz „Síť Pumpfoil“).",
         "imp.teamsTitle": "🏁 Týmy: co rozhoduješ ty a co určuje vedení týmu",
         "imp.title": "Tiráž",
         "imp.werteText": "Slibujeme přesně jednu věc: na serveru běží veřejný zdrojový kód z GitHubu. Zobrazuje se to, co spočítá z nahraných dat, i když jsou čísla chybná nebo nečekaná. Neslibujeme, že naměřené hodnoty, sessions, rekordy, žebříčky a eventy jsou správné nebo nebyly zmanipulovány.",
@@ -5872,9 +6047,6 @@ enum LocTeam {
         "imp.yt2": "Teprve když na video <b>klikneš</b>, načte se přehrávač YouTube (režim „rozšířená ochrana soukromí“, youtube-nocookie.com). Google/YouTube pak dostane tvoji IP adresu a může nastavit cookies. Kliknutím s tím souhlasíš.",
         "imp.ytNote": "Poskytovatel: Google Ireland Ltd. Podrobnosti v <a href=\"https://policies.google.com/privacy\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-400 hover:underline\">zásadách ochrany osobních údajů Google</a>.",
         "imp.ytTitle": "Vložená videa YouTube",
-    ]
-
-    private static let _cs3: [String: String] = [
         "leader.totalDistance": "Celková vzdálenost na foilu",
         "leader.totalTime": "Celkový čas na foilu",
         "ref.ablehnen": "Zamítnout",
@@ -5901,6 +6073,9 @@ enum LocTeam {
         "ref.fehler.schon_gemeldet": "Tato jízda už byla nahlášena.",
         "ref.fehler.schon_vorhanden": "Pro tuto jízdu už oprava existuje.",
         "ref.fehler.uebergang": "Tento krok není z aktuálního stavu možný.",
+    ]
+
+    private static let _cs4: [String: String] = [
         "ref.fehler.zu_viele": "Příliš mnoho žádostí pro tuto akci.",
         "ref.feldGrund": "Důvod",
         "ref.feldIntern": "Interní poznámka (jen referees)",
@@ -5920,9 +6095,6 @@ enum LocTeam {
         "ref.hinweis.gemeldet": "Nahlášeno",
         "ref.hinweis.kurz_vor_schluss": "Začala těsně před koncem",
         "ref.kandidaten": "Špička v kategoriích",
-    ]
-
-    private static let _cs4: [String: String] = [
         "ref.kandidatenHinweis": "Nejlepší místa každého pořadí s jízdou, která se počítá. Poznámky ukazují, na co se vyplatí podívat.",
         "ref.kommentarPlatzhalter": "Komentář pro ostatní referees…",
         "ref.korrekturen": "Opravy",
@@ -5949,6 +6121,9 @@ enum LocTeam {
         "ref.titel": "Referee Board",
         "ref.veroeffentlichen": "Zveřejnit",
         "ref.verwerfen": "Zahodit",
+    ]
+
+    private static let _cs5: [String: String] = [
         "ref.vonTeilnehmer": "Nahlásil(a) {von}",
         "ref.vorschau": "Zobrazí se veřejně",
         "ref.wirdGeprueft": "v kontrole",
@@ -5968,9 +6143,6 @@ enum LocTeam {
         "team.adresseTeilen.oeffentlich": "Tuto adresu můžeš sdílet a zveřejnit kdekoli, i lidem bez účtu na pumpfoil.org: uvidí tam žebříčky (pořadí, jméno, hodnotu).",
         "team.adresseTeilen.titel": "Adresa týmu ke sdílení",
         "team.adresseTeilen.wartet": "Žebříčky jsou nastavené jako veřejné, ale vzhled týmu zatím není schválený. Do té doby lidé bez účtu na této adrese nic neuvidí.",
-    ]
-
-    private static let _cs5: [String: String] = [
         "team.aktivste": "Nejaktivnější týmy",
         "team.alle": "Všechny týmy",
         "team.alleEvents": "Všechny akce",
@@ -5997,6 +6169,9 @@ enum LocTeam {
         "team.banner.handy": "Telefon",
         "team.banner.hinweis": "Široký obrázek nad hlavičkou týmu, ideálně 1600 × 500 px (aspoň 800 px na šířku, výrazně širší než vyšší).",
         "team.banner.hochladen": "Nahrát banner týmu",
+    ]
+
+    private static let _cs6: [String: String] = [
         "team.banner.rechner": "Počítač",
         "team.banner.titel": "Banner týmu",
         "team.beitritt": "Přidání do týmu",
@@ -6016,9 +6191,6 @@ enum LocTeam {
         "team.err.bild_zu_hoch": "Obrázek je moc vysoký: musí být aspoň jedenapůlkrát širší než vyšší.",
         "team.err.bild_zu_klein": "Obrázek je moc malý: aspoň 800 px na šířku.",
         "team.err.event_eingefroren": "Výsledek je už konečný, akci už nelze změnit.",
-    ]
-
-    private static let _cs6: [String: String] = [
         "team.err.event_leer": "Vyber aspoň jeden žebříček nebo jeden součet.",
         "team.err.event_vorbei": "Akce už skončila.",
         "team.err.event_zeitraum": "Konec musí být po začátku, nejvýše o 62 dní později.",
@@ -6045,6 +6217,9 @@ enum LocTeam {
         "team.err.vorschlag_vorlauf": "Navrhnout lze jen do 3 dnů před začátkem.",
         "team.err.zu_viele_events": "Nejvýše 20 probíhajících nebo nadcházejících akcí.",
         "team.err.zu_viele_tafeln": "Nejvýše 20 žebříčků.",
+    ]
+
+    private static let _cs7: [String: String] = [
         "team.err.zu_viele_teams": "Už vedeš maximální počet týmů.",
         "team.err.zu_viele_wartend": "Už tři tvoje týmy čekají na schválení.",
         "team.event.alleSpots": "Všechny spoty",
@@ -6064,9 +6239,6 @@ enum LocTeam {
         "team.event.endetIn": "Končí za",
         "team.event.endstand": "Konečné pořadí",
         "team.event.ergebnis": "Výsledky",
-    ]
-
-    private static let _cs7: [String: String] = [
         "team.event.gemessen": "Měří se",
         "team.event.global": "Globální",
         "team.event.globalHaken": "Globální event – účastní se automaticky všichni, bez přihlášení",
@@ -6074,7 +6246,6 @@ enum LocTeam {
         "team.event.globalHinweisAus": "Odhlásil ses z globálních eventů.",
         "team.event.globalOptIn": "Změň v Nastavení › Soukromí.",
         "team.event.globalOptOut": "Odhlásit se můžeš v Nastavení › Soukromí.",
-        "team.event.keineAktuellen": "Teď neprobíhá žádná akce a v příštích třech dnech žádná nezačíná.",
         "team.event.keineGlobalen": "Právě neběží žádný globální event a v příštích třech dnech žádný nezačíná.",
         "team.event.keineTeams": "V tomto eventu zatím není žádný člen týmu.",
         "team.event.loeschenFrage": "Smazat akci „{titel}“?",
@@ -6089,10 +6260,14 @@ enum LocTeam {
         "team.event.mitTeams": "S:",
         "team.event.neu": "Vytvořit akci",
         "team.event.neuLaden": "Obnovit",
+        "team.event.nochKeine": "Tento tým zatím nemá žádné akce.",
         "team.event.nochNichts": "Žebříčky se objeví, jakmile akce začne.",
         "team.event.ohneDateien": "Počítat jen záznamy z hodinek, aplikace nebo propojeného účtu (žádné ručně nahrané soubory FIT, GPX, TCX)",
         "team.event.ohneDateienKurz": "Počítají se jen záznamy z hodinek, aplikace nebo propojeného účtu, žádné nahrané soubory.",
         "team.event.ohneVorlage": "Bez šablony",
+    ]
+
+    private static let _cs8: [String: String] = [
         "team.event.promotedBy": "promoted by {team}",
         "team.event.regelnTitel": "Pravidla akce",
         "team.event.sekunden": "s",
@@ -6112,9 +6287,6 @@ enum LocTeam {
         "team.event.stand.titelVorschau": "Bude vyhodnoceno s",
         "team.event.stand.vorschau": "Uloží se při uzavření výsledku.",
         "team.event.standUm": "Stav v {zeit}",
-    ]
-
-    private static let _cs8: [String: String] = [
         "team.event.start": "Začátek",
         "team.event.startIn": "Začíná za",
         "team.event.status.auswertung": "vyhodnocování",
@@ -6141,6 +6313,9 @@ enum LocTeam {
         "team.event.vorlage": "Šablona",
         "team.event.vorschlag.abgelehnt": "Zamítnuto.",
         "team.event.vorschlag.angenommen": "Tato akce je teď globální a ukazuje „promoted by“ s vaším týmem.",
+    ]
+
+    private static let _cs9: [String: String] = [
         "team.event.vorschlag.gesperrt": "Název, časové okno a hodnocení mění už jen pumpfoil.org; popis a obrázek dál spravujete vy.",
         "team.event.vorschlag.hinweis": "pumpfoil.org návrh posoudí. Pokud ho přijme, počítá se každý s odpovídajícími sessions a u akce bude „promoted by“ s vaším týmem. Název, časové okno a hodnocení pak mění už jen pumpfoil.org. Možné do 3 dnů před začátkem.",
         "team.event.vorschlag.knopf": "Navrhnout",
@@ -6160,9 +6335,6 @@ enum LocTeam {
         "team.events": "Akce",
         "team.eventsGlobal": "Globální eventy",
         "team.eventsMeineTeams": "Eventy tvých týmů",
-    ]
-
-    private static let _cs9: [String: String] = [
         "team.farbe": "Barva týmu",
         "team.finden": "Najít tým",
         "team.findenPlatzhalter": "Hledat název týmu …",
@@ -6189,6 +6361,9 @@ enum LocTeam {
         "team.ics.titel": "Odebírat všechny globální eventy v kalendáři – nové a změněné se objeví samy",
         "team.join.anfrage": "Tvoje žádost půjde vedení týmu, které rozhodne.",
         "team.join.anfrageProfil": "Pro posouzení vidí, na kterých spotech a v jakých sportech jsi dosud jezdil (jen počet sessions).",
+    ]
+
+    private static let _cs10: [String: String] = [
         "team.join.anfragen": "Odeslat žádost",
         "team.join.angefragt": "Žádost odeslána.",
         "team.join.beitreten": "Přidat se",
@@ -6208,9 +6383,6 @@ enum LocTeam {
         "team.k.sprint_60s": "Nejrychlejší minuta letmo",
         "team.k.sum_distance": "Vzdálenost na foilu celkem",
         "team.k.sum_pumps": "Pumpnutí celkem",
-    ]
-
-    private static let _cs10: [String: String] = [
         "team.k.sum_runs": "Jízdy celkem",
         "team.k.sum_sessions": "Vyjížďky",
         "team.k.sum_spots": "Spoty",
@@ -6237,6 +6409,9 @@ enum LocTeam {
         "team.logbuchHinweis": "Kdo kdy překonal který týmový rekord. Aktualizuje se každou noc.",
         "team.logbuchLeer": "Zatím žádné záznamy. První stav přibude v noci po vytvoření žebříčků.",
         "team.logoHochladen": "Nahrát znak",
+    ]
+
+    private static let _cs11: [String: String] = [
         "team.meine": "Moje týmy",
         "team.mitglieder": "Členové",
         "team.mitgliederAnzahl": "Členové: {n}",
@@ -6256,9 +6431,6 @@ enum LocTeam {
         "team.podest.stumm": "Ztlumit",
         "team.podest.ton": "Přehrát vítěznou znělku",
         "team.primaer": "Primární tým",
-    ]
-
-    private static let _cs11: [String: String] = [
         "team.primaerHinweis": "V globálních akcích se počítáš jen za jeden tým: svůj primární, pokud na stránce akce nevybereš jiný.",
         "team.primaerSetzen": "Nastavit jako primární tým",
         "team.profilHinweis": "Zakládej týmy, přidávej se k nim a veď vlastní žebříčky.",
@@ -6285,6 +6457,9 @@ enum LocTeam {
         "team.regeln.loeschen.titel": "Smazání týmu",
         "team.regeln.logbuch.text": "Deník zaznamenává, kdo kdy překonal který týmový rekord. Aktualizuje se každou noc.\nPrvní záznam žebříčku je stav v první noci po jeho založení.\nU nejlepších hodnot se počítá každé zlepšení, i vlastní. U součtů se počítá jen to, když se někdo dostane do čela.\nKdyž rekord klesne, protože byla smazána vyjížďka nebo někdo odešel, upraví se to potichu, bez záznamu.",
         "team.regeln.logbuch.titel": "Deník",
+    ]
+
+    private static let _cs12: [String: String] = [
         "team.regeln.oeffentlich.text": "Uvnitř smí tým všechno. Navenek se objeví, až když jsme si jednou prohlédli a schválili jeho název, adresu, popis, znak a barvu.\nBanner týmu prochází stejným schválením jako znak. Kterou část je vidět, volí vedoucí bez nového schválení; když banner odebere, zmizí hned i z veřejné stránky.\nKdyž schválený tým změní svůj vzhled, v týmu to platí hned, navenek až po novém schválení.\nSchválené týmy jsou na stránce „Všechny týmy“. Jejich eventy jsou na stránce týmu; v komunitě jsou jen globální eventy pumpfoil.org.\nKdyž vedoucí zveřejní žebříčky, vidí je každý, i bez přihlášení, ale jen pořadí, zobrazované jméno, iniciály a hodnotu. Vyjížďky, spoty, data a profilové fotky vidí jen přihlášení uživatelé.\nVyhledávače stránky týmů neindexují.\nKdo vidí seznam členů, určuje vedoucí: jen členové, nebo všichni přihlášení.",
         "team.regeln.oeffentlich.titel": "Co je veřejné",
         "team.regeln.referee.text": "Vedení týmu a moderátoři jsou referees; u globálních akcí pumpfoil.org a u navržené akce i tým, který ji navrhl. V referee boardu mohou z pořadí akce vyřadit jednotlivé jízdy, např. kvůli jinému sportu, chybě měření, dvakrát nahrané jízdě nebo cizí pomoci.\nKaždá oprava prochází kontrolovanými kroky: koncept, ke kontrole, zveřejněno. Platí jen zveřejněné opravy. Jsou na stránce akce s důvodem a veřejným komentářem a jezdec dostane upozornění.\nDo uzavření výsledku (4 hodiny po konci) může každý jezdec v pořadí požádat referees o kontrolu jízdy někoho jiného. Každou jízdu lze nahlásit jen jednou.\nReferees mohou opravy zveřejnit nebo zrušit do 24 hodin po uzavření výsledku; výsledek se pak přepočítá. Potom je konečný.\nNerozpoznané jízdy v referee boardu přidat nejdou.",
@@ -6304,9 +6479,6 @@ enum LocTeam {
         "team.sichtbar.angemeldete": "Všichni přihlášení uživatelé",
         "team.sichtbar.mitglieder": "Jen členové",
         "team.sichtbarkeit": "Viditelnost",
-    ]
-
-    private static let _cs12: [String: String] = [
         "team.spotHinzu": "Přidat",
         "team.spotWaehlen": "Vyber spot …",
         "team.spots": "Týmové spoty",
@@ -6317,8 +6489,6 @@ enum LocTeam {
         "team.stat.sessions": "Vyjížďky",
         "team.stat.strecke": "Vzdálenost na foilu",
         "team.stat.zeit": "Čas na foilu",
-        "team.tab.grunddaten": "Základní nastavení",
-        "team.tab.verwalten": "Správa",
         "team.tafel.alleFoils": "Všechny foily",
         "team.tafel.gpsAlle": "Žebříčky počítají i jízdy zaznamenané jen s GPS (bez pohybových dat).",
         "team.tafel.gpsEinige": "Některé žebříčky počítají i jízdy zaznamenané jen s GPS (bez pohybových dat).",
@@ -6335,6 +6505,9 @@ enum LocTeam {
         "team.uebergebenFrage": "Předat vedení týmu {name}? Ty se pak staneš moderátorem.",
         "team.vergleich.ausFahrern": "z {n} jezdců",
         "team.vergleich.ausFahrern1": "z 1 jezdce",
+    ]
+
+    private static let _cs13: [String: String] = [
         "team.vergleich.hinweis": "Každý tým počítá součet svých {n} nejlepších jezdců. {sport}, i jízdy bez pohybových dat; jen týmy s veřejnými žebříčky.",
         "team.vergleich.leer": "V tomto období zatím žádný tým nemá session.",
         "team.vergleich.titel": "Žebříčky týmů",
@@ -6352,9 +6525,6 @@ enum LocTeam {
         "wk.filter": "Kategorie",
         "wk.hint": "Nepovinné, slouží jen k filtrování žebříčků akcí (např. hodnocení žen). Když zvolíš kategorii, zobrazíš se ve filtrovaném seznamu; s „Neuvedeno“ jen v celkovém pořadí.",
         "wk.m": "Muži",
-    ]
-
-    private static let _cs13: [String: String] = [
         "wk.nb": "Nebinární",
         "wk.none": "Neuvedeno",
         "wk.title": "Kategorie hodnocení",
@@ -6385,6 +6555,7 @@ enum LocTeam {
         "fw.7": "km/h maks.",
         "fw.8": "bpm śr.",
         "fw.9": "bpm maks.",
+        "garmin.limit": "Rośniemy tak szybko, że Garmin nie nadąża z weryfikacją. Dlatego nowe połączenia mogą chwilowo nie działać. Z naszą aplikacją na zegarek lub plikiem FIT i tak możesz wziąć udział.",
         "imp.ai1": "Analiza pojedynczych sesji (szukanie błędów, sprawdzanie wiarygodności)",
         "imp.ai2": "Ulepszanie naszych modeli wykrywania (pompy i jazda na foilu)",
         "imp.ai3": "Dalszy rozwój aplikacji",
@@ -6399,17 +6570,18 @@ enum LocTeam {
         "imp.appleTitle": "Logowanie Apple („Sign in with Apple”)",
         "imp.community1": "<b>Nazwę wyświetlaną</b> i <b>zdjęcie profilowe</b> (jeśli ustawione; bez nazwy wyświetlanej sesja pojawia się bez nazwy).",
         "imp.community2": "<b>Wszystkie sesje z wykrytym foilingiem</b>: datę/godzinę, <b>spot</b> (nazwa akwenu z OpenStreetMap), <b>mapę/ślad GPS</b> (czyli <u>gdzie</u> foilowałeś), liczbę przejazdów, dystans, prędkość, tętno, wartości pomp/szybowania oraz wysłane <b>zdjęcia</b>.",
-        "imp.community3": "<b>Rekordy i rankingi</b> (nazwa, wartość, spot, liczba sesji/przejazdów/spotów).",
-        "imp.community4": "<b>Polubienia</b> (liczba) oraz <b>liczbę</b> głosów „wygląda na fejk”/„nieodpowiednie”.",
+        "imp.community3": "<b>Rekordy i rankingi</b> (nazwa, wartość, spot, liczba sesji/przejazdów/spotów). W rankingach i w feedzie są też zawodnicy z innych serwerów, którzy wyrazili zgodę na sieć Pumpfoil.",
+        "imp.community4": "<b>Polubienia</b> (liczba).",
         "imp.community5": "<b>Status online</b>: zielona kropka przy zdjęciu profilowym, gdy masz otwartą aplikację lub stronę. Zapisujemy tylko czas twojej ostatniej aktywności (z dokładnością do minuty). Można to wyłączyć w profilu.",
         "imp.community6": "<b>Komentarze</b> pod sesjami, z nazwą, zdjęciem profilowym i czasem. Właściciel sesji może wyłączyć komentarze w profilu i usuwać cudze komentarze pod swoją sesją; własne komentarze możesz edytować lub usunąć przez godzinę. Są całkowicie usuwane razem z kontem.",
         "imp.community7": "<b>Drużyny</b>: twoje członkostwa z rolą (kto widzi listę członków, ustala kierownictwo drużyny), twoje miejsca w rankingach drużyn i odznaki z eventów na twojej stronie profilu. Szczegóły w „Drużyny”.",
-        "imp.community8": "<b>Czaty</b>: czaty spotów czytają wszyscy zalogowani, z nazwą wyświetlaną i zdjęciem profilowym. Czat drużyny czytają tylko aktywni członkowie drużyny, wiadomości prywatne tylko dwie zaangażowane osoby. Możesz zablokować każdego.",
-        "imp.communityIntro": "Konto może założyć każdy. Po zalogowaniu widzisz u <b>wszystkich</b> użytkowników:",
-        "imp.communityNote": "Sesje <b>nie są anonimowe</b> — są powiązane z osobą przez jej nazwę wyświetlaną. Każdą sesję możesz w każdej chwili pojedynczo usunąć; tylko sesje, które <b>ukryjesz</b>, nie pojawiają się na listach społeczności (sesje tylko z GPS też są pokazywane).",
+        "imp.community8": "<b>Czaty</b>: czaty spotów czytają wszyscy zalogowani, z nazwą wyświetlaną i zdjęciem profilowym. Czat drużyny czytają tylko aktywni członkowie drużyny, wiadomości prywatne tylko dwie zaangażowane osoby. Możesz zablokować każdego. Jeśli piszesz z zawodnikami z innych serwerów, wiadomości prywatne leżą także na ich serwerze.",
+        "imp.community9": "<b>Performance board</b>: każda osoba z kontem bierze udział automatycznie. Ranking sezonu pokazuje wszystkim zalogowanym pierwszą dziesiątkę z nazwą wyświetlaną, zdjęciem profilowym, krajem, punktami i dniami na wodzie, a tobie także twój wiersz i wiersze znajomych. Swoje poszczególne miejsca dzienne widzisz tylko ty.",
     ]
 
     private static let _pl1: [String: String] = [
+        "imp.communityIntro": "Konto może założyć każdy. Zawodnicy z innych serwerów sieci Pumpfoil mogą się tu zalogować swoim kontem i widzą to samo. Po zalogowaniu widzisz u <b>wszystkich</b> użytkowników:",
+        "imp.communityNote": "Sesje <b>nie są anonimowe</b> — są powiązane z osobą przez jej nazwę wyświetlaną. Każdą sesję możesz w każdej chwili pojedynczo usunąć; tylko sesje, które <b>ukryjesz</b>, nie pojawiają się na listach społeczności (sesje tylko z GPS też są pokazywane).",
         "imp.communityTitle": "👥 Widoczne dla każdej zarejestrowanej osoby (społeczność)",
         "imp.conn1": "Przy łączeniu zostajesz przekierowany do danego dostawcy i logujesz się u niego (OAuth). Otrzymujemy token dostępu oraz udostępnione przez Ciebie dane treningów (w tym ślad GPS, czas, tętno).",
         "imp.conn2": "Te dane są importowane wyłącznie jako Twoje własne sesje i traktowane jak pozostałe Twoje sesje.",
@@ -6424,19 +6596,38 @@ enum LocTeam {
         "imp.fbIntro": "Jeśli zalogujesz się swoim kontem na Facebooku, przetwarzamy wyłącznie następujące dane:",
         "imp.fbNote": "Jeśli usuniesz pumpfoil.org w ustawieniach Facebooka, powiązanie skasujemy automatycznie; twoje konto Pumpfoil pozostaje. Stan takiego zgłoszenia znajdziesz na stronie <a href=\"/datenloeschung\" class=\"text-brand-400 hover:underline\">Usunięcie danych</a>, a całe konto możesz w każdej chwili usunąć sam w profilu.",
         "imp.fbTitle": "Logowanie przez Facebooka („Kontynuuj przez Facebooka”)",
-        "imp.friends1": "Znajomi widzą całą twoją stronę profilu, także sekcje ukryte w profilu, oraz twoją wagę.",
-        "imp.friends2": "Gdy pompujesz, widzą, na którym spocie, i dostają powiadomienie, nawet jeśli ukryłeś się na mapie spotów. Lista sesji i rankingi mają widok tylko ze znajomymi.",
+        "imp.fed1": "Wybierasz dokładnie jedną z trzech możliwości: <b>nie biorę udziału</b> (domyślnie), <b>poziom 1</b> lub <b>poziom 2</b> — w Ustawienia › Federation lub przy dołączaniu do eventu w całej Federation. Zmienić wybór możesz tam w każdej chwili.",
+        "imp.fed10": "Każda zgoda i każde odwołanie są zapisywane z momentem i wersją tekstu (bez adresu IP), abyśmy mogli wykazać zgodę. Historię widzisz w Ustawienia › Federation › Historia; jest usuwana razem z twoim kontem. Co od ciebie leży obecnie na którym serwerze i kiedy ostatnio coś tam trafiło, znajdziesz w Ustawienia › Federation › Moje dane.",
+        "imp.fed11": "<b>Zabezpieczenie przed awarią:</b> serwer zastępczy tego samego operatora może trzymać bieżącą kopię wszystkich danych pumpfoil.org (wszystkie konta, niezależnie od Federation); używa jej tylko wtedy, gdy pumpfoil.org ulegnie awarii. Jeśli twój zegarek nie może połączyć się z pumpfoil.org, przesyła nagranie tam; jest ono tylko przechowywane tymczasowo i usuwane po dostarczeniu, najpóźniej po 30 dniach.",
+        "imp.fed2": "<b>Poziom 1 — rankingi i Performance Board:</b> twoja nazwa wyświetlana, kraj, zdjęcie profilowe i odznaka supportera; dla każdej sesji data i godzina rozpoczęcia, sport, sprzęt (foil, stabilizator, długość masztu, deska), opis, czy telefon był na desce, wskaźniki (przejazdy, dystans, czas, wartości maksymalne, pompy, najdłuższy ślizg, sprinty) oraz liczba polubień i komentarzy. Trafia to podpisane do wszystkich serwerów w sieci, także do tych, które dołączą później, dla ich rankingów, rekordów, feedów, map spotów i map cieplnych; w dziennych klasyfikacjach liczysz się tylko bez nazwy jako część stawki. Do eventów w całej Federation dołączasz sam, do każdego osobno. Nigdy: ślad, poszczególne przejazdy, zdjęcia, tętno, surowe dane, e-mail.",
+        "imp.fed3": "<b>Poziom 2 — dodatkowo ślad i szczegóły:</b> poszczególne przejazdy, ślad z prędkością i rytmem pompowania w każdym punkcie, wykryte pompy, okna sprintu, urządzenie i czas trwania, zdjęcia (pomniejszone, bez metadanych) i linki do filmów — do wszystkich serwerów osiągalnych przez połączenia poziomu 2; serwery, które wymieniają tylko poziom 1, nigdy ich nie dostają. Z poziomem 2 bierzesz udział we wszystkich eventach w całej Federation automatycznie od ich startu; twoje wypisanie się z eventu pozostaje w mocy.",
+        "imp.fed4": "<b>Ograniczyć</b> możesz w „Prywatność w sieci” trzy dane: <b>miejsce i spot</b> (wtedy bez miejsca, bez spotu, nie na mapach spotów i mapach cieplnych, ślad poziomu 2 mocno przesunięty), <b>dokładną godzinę rozpoczęcia</b> (wtedy tylko pełna godzina) i <b>tętno</b>. Przy wyrażaniu zgody miejsce i godzina rozpoczęcia są wstępnie wybrane, tętno nie. Ustawienia obowiązują dla wszystkiego, co trafia do sieci, także dla eventów.",
+        "imp.fed5": "Twoje <b>tętno</b> to dane o zdrowiu. Nie jest wstępnie wybrane i wychodzi tylko ze szczegółami poziomu 2, jeśli wyraźnie zaznaczysz „Tętno” (art. 9 ust. 2 lit. a RODO), dopóki zaznaczenie jest ustawione, i nigdy nie trafia do gospodarzy eventów.",
+        "imp.fed6": "<b>Eventy w całej Federation:</b> jeśli bierzesz udział, gospodarz — i tylko on — dostaje to, czego potrzebuje klasyfikacja: nazwę, kraj, zdjęcie profilowe, kategorię oraz dla każdej sesji z okresu eventu wskaźniki, czasy, spot, foil, przejazdy i mapę, zgodnie z twoimi ograniczeniami i nigdy z tętnem. Dane podróżują zaszyfrowane; serwery pośrednie nie mogą ich odczytać. Event i wynik widzą wszystkie serwery w sieci. Wypisać się możesz do końca eventu plus czas oczekiwania; potem wynik pozostaje publiczny, także jeśli później usuniesz konto (miejsce, event, data, nazwa, kraj, kategoria, wartość). Eventy organizowane tylko przez pumpfoil.org zostają na pumpfoil.org.",
+        "imp.fed7": "Tylko za zgodą możesz polubiać, komentować i oceniać sesje zawodników innych serwerów, pisać do nich i dodawać ich do znajomych. To, co przy tym piszesz, leży także na ich serwerze i jest tam moderowane. Znajomi na innych serwerach widzą twoją stronę profilu tak jak znajomi tutaj (zob. „Twoi znajomi”). Bez zgody nie jest to możliwe, a twoje komentarze nie trafiają na inne serwery (tylko ich liczba).",
+        "imp.fed8": "Jeśli masz mniej niż 16 lat, nic od ciebie nie opuszcza pumpfoil.org — także za zgodą.",
+        "imp.fed9": "<b>Odwołanie</b> w każdej chwili w Ustawienia › Federation: pumpfoil.org wysyła podpisane znaczniki usunięcia, a wszystkie serwery usuwają swoje kopie, zwykle w ciągu kilku minut. Zostajesz wypisany z trwających eventów w całej Federation, występujesz z drużyn innych serwerów, znajomości z zawodnikami innych serwerów się kończą. Powrót z poziomu 2 do poziomu 1 usuwa tylko ślad i szczegóły. Jeśli usuniesz sesję lub konto, znacznik usunięcia również trafia do wszystkich serwerów. Ponowna zgoda jest możliwa najwcześniej godzinę po odwołaniu.",
+        "imp.fedIntro": "pumpfoil.org jest częścią sieci niezależnych serwerów Pumpfoil. Za każdy serwer odpowiada jego własny operator. Czy coś od ciebie trafia na inne serwery, decydujesz sam — domyślnie: nic.",
+        "imp.fedMeldung": "<b>„Nie wygląda na pumpfoil”:</b> jeśli zgłosisz tak sesję zawodnika innego serwera, zgłoszenie trafia na jego serwer — bez twojej nazwy, tylko z pseudonimem, który tylko pumpfoil.org może przypisać do ciebie; działa to także bez zgody. Jeśli odwrotnie ktoś zgłosi jedną z twoich sesji, która jest w sieci, jest ona wszędzie ukryta, dopóki nie przypiszesz jej tutaj do sportu.",
+        "imp.fedNote": "Podstawą jest twoja zgoda (art. 6 ust. 1 lit. a RODO, dla tętna art. 9 ust. 2 lit. a RODO). Za dane, które inny serwer otrzymał od ciebie, odpowiada jego operator; które to obecnie serwery, znajdziesz w Ustawienia › Federation › Sieć. Szyfrowanych kopii zapasowych ani luster na serwerach innych operatorów nie wybierasz sam: byłoby to powierzenie przetwarzania między operatorami i obecnie nie ma tego dla pumpfoil.org.",
+        "imp.fedRuht": "<b>Sieć jest obecnie wyłączona.</b> Nie jest podłączony żaden serwer innego operatora i żadne twoje dane nie trafiają do innych operatorów. Poniżej opisano, jak działałaby za twoją zgodą.",
+        "imp.fedTitle": "Sieć Pumpfoil (Federation) — tylko za twoją zgodą",
+        "imp.friends1": "Znajomi widzą całą twoją stronę profilu, także sekcje ukryte w profilu, oraz twoją wagę. Dotyczy to także znajomych na innych serwerach sieci Pumpfoil, jeśli oboje wyraziliście zgodę na sieć.",
+        "imp.friends2": "Gdy pompujesz, widzą, na którym spocie, i dostają powiadomienie, nawet jeśli ukryłeś się na mapie spotów. Lista sesji i rankingi mają widok tylko ze znajomymi. Znajomym na innych serwerach pokazujesz to tylko z poziomem 2 i jeśli włączysz to osobno dla danego znajomego.",
         "imp.friends3": "Ukryte miejsca pozostają ukryte, twoje surowe dane pozostają prywatne. Ty widzisz to samo o nich. Jeśli któreś z was zakończy znajomość, od tej chwili nikt nie widzi już danych znajomego drugiej osoby.",
         "imp.friendsTitle": "🤝 Twoi znajomi (dopiero gdy obie strony się zgodzą)",
         "imp.garmin1": "<b>Jakie dane:</b> tylko aktywności nagrane po połączeniu konta – trasa, czas, prędkość, tętno oraz, jeśli zegarek je zapisał, przyspieszenie. Aktywności bez GPS odrzucamy, chyba że należą do nagrania z naszej własnej aplikacji na zegarek. Które profile przychodzą, wybierasz w „Zegarek i konta”. Nie pobieramy starszych aktywności ani danych zdrowotnych (sen, stres, kroki …).",
-        "imp.garmin2": "<b>Do czego:</b> by rozpoznać twoje przejazdy i pokazać je tobie, z rekordami osobistymi, spotami i rankingami społeczności. Tam, jak twoje inne sesje, są widoczne dla zalogowanych użytkowników.",
+        "imp.garmin2": "<b>Do czego:</b> by rozpoznać twoje przejazdy i pokazać je tobie, z rekordami osobistymi, spotami i rankingami społeczności. Tam, jak twoje inne sesje, są widoczne dla zalogowanych użytkowników. Jeśli sam wyrazisz zgodę na sieć Pumpfoil, trafiają one, jak pozostałe twoje sesje, także na jej serwery (zob. „Sieć Pumpfoil”).",
         "imp.garmin2b": "W publicznych rankingach drużyn i globalnych eventach miejsce, nazwa wyświetlana i wartość pojawiają się także bez logowania (zob. „Publicznie” wyżej).",
-        "imp.garmin3": "<b>Kto je dostaje:</b> nikt poza nami. Są przechowywane na naszym serwerze w Hetzner Online GmbH (umowa powierzenia, zob. wyżej). Nie sprzedajemy danych z Garmina i nie przekazujemy ich osobom trzecim.",
+        "imp.garmin3": "<b>Kto je dostaje:</b> nikt poza nami. Dane z Garmina nie trafiają do innych operatorów, nawet jeśli wyrażono zgodę na sieć Pumpfoil. Są przechowywane na naszym serwerze w Hetzner Online GmbH (umowa powierzenia, zob. wyżej). Nie sprzedajemy danych z Garmina i w inny sposób nie przekazujemy ich osobom trzecim.",
         "imp.garmin4": "<b>Bez AI:</b> dane z Garmina nie są automatycznie wysyłane do usług AI i nie służą do trenowania ani oceniania modeli AI. Analiza odbywa się na naszym serwerze własnym kodem. Tylko jeśli wyraźnie poprosisz nas o pomoc przy konkretnej sesji, ta jedna sesja może zostać obejrzana w ramach wsparcia AI (zob. niżej).",
         "imp.garmin5": "<b>Twoje prawa:</b> możesz w każdej chwili oglądać swoje sesje, pobrać je jako plik, usuwać pojedynczo albo usunąć wszystko przyciskiem „Usuń konto”. Połączenie odłączasz w „Zegarek i konta” lub w Garmin Connect; wtedy usuwamy zapisany token dostępu.",
         "imp.garminIntro": "Jeśli połączysz konto Garmin Connect (dobrowolnie, w „Zegarek i konta”), obowiązuje dodatkowo:",
         "imp.garminTitle": "Garmin Connect",
         "imp.gh1": "W repozytorium są też zrzuty ekranu aplikacji. Mogą pokazywać to, co widzą zalogowani członkowie, np. wyświetlane nazwy riderów w rekordach lub jako autorów układów zegarka oraz nazwy spotów.",
+    ]
+
+    private static let _pl2: [String: String] = [
         "imp.gh2": "Jeśli nie chcesz, żeby było tam widać Twoją nazwę, napisz do nas, a uczynimy ją nieczytelną w aktualnych plikach. Starsze wersje pozostają w historii repozytorium, dopóki nie zostanie ona przepisana.",
         "imp.gh3": "pumpfoil.org tylko odsyła do GitHuba i niczego stamtąd nie wczytuje. Na github.com obowiązuje polityka prywatności GitHuba.",
         "imp.gh4": "Pumpfoil jest rozwijany z pomocą asystenta AI Claude, który samodzielnie publikuje zmiany w kodzie źródłowym na GitHubie. Dane użytkowników nie powinny się tam znaleźć i nigdy nie są tam celowo wysyłane; każda publikacja jest automatycznie sprawdzana. Mimo to nie można wykluczyć, że ich fragmenty przez pomyłkę staną się publiczne, na przykład nazwy wyświetlane, miejsca i godziny sesji lub dane z czujników (trasy GPS, dane ruchu, tętno). To, co raz trafiło na GitHuba, mogło zostać skopiowane przez innych i nie da się tego już w pełni wycofać. <b>Jeśli nie chcesz podejmować tego ryzyka, nie nagrywaj ani nie przesyłaj sesji przez Pumpfoil.</b>",
@@ -6454,14 +6645,12 @@ enum LocTeam {
         "imp.hostTitle": "Serwer i hosting",
         "imp.huawei1": "<b>Przesyłanie:</b> aplikacja na zegarku wysyła nagranie (trasa GPS, czas, dane ruchu, tętno) przez HUAWEI Health do aplikacji Pumpfoil na Twoim telefonie z Androidem (HUAWEI Wear Engine), która przesyła je na pumpfoil.org. HUAWEI WATCH 3, 4 i 5 mogą też przesyłać bezpośrednio po połączeniu kodem.",
         "imp.huawei2": "<b>Dostęp na telefonie:</b> tylko podstawowe informacje o sparowanych zegarkach HUAWEI (nazwa, stan połączenia, czy aplikacja Pumpfoil jest zainstalowana na zegarku). Nie odczytujemy żadnych danych z Twojego HUAWEI ID, z HUAWEI Health ani z innych aplikacji.",
-        "imp.huawei3": "Nagrania są zapisywane wyłącznie jako Twoje własne sesje i traktowane jak pozostałe. Bez przekazywania osobom trzecim, bez reklam.",
-    ]
-
-    private static let _pl2: [String: String] = [
+        "imp.huawei3": "Nagrania są zapisywane wyłącznie jako Twoje własne sesje i traktowane jak pozostałe. Bez przekazywania osobom trzecim poza serwerami sieci Pumpfoil, jeśli sam wyrazisz na to zgodę; bez reklam.",
         "imp.huawei4": "Dostęp możesz cofnąć w każdej chwili: w aplikacji Pumpfoil na karcie zegarka HUAWEI („Rozłącz”) lub w HUAWEI Health. Za przetwarzanie po stronie Huawei odpowiada Huawei zgodnie z własną polityką prywatności.",
+        "imp.huawei5": "<b>Dziennik techniczny:</b> Gdy łączysz zegarek HUAWEI lub próbujesz to zrobić, aplikacja na Androida wysyła do pumpfoil.org dziennik techniczny tego połączenia: model zegarka i telefonu, wersje aplikacji i systemu oraz czasy i wyniki uprawnienia, połączenia, przesyłania i logowania. Nie zawiera miejsc, pomiarów ani haseł, służy wyłącznie do szukania błędów i jest usuwany po 90 dniach lub razem z twoim kontem.",
         "imp.huaweiIntro": "Jeśli nagrywasz aplikacją Pumpfoil na zegarku HUAWEI, nagranie trafia do nas przez Twój telefon:",
         "imp.huaweiTitle": "Zegarki HUAWEI (HUAWEI Health / Wear Engine)",
-        "imp.intro": "Ta aplikacja to społeczność: sesje foilowe są udostępniane innym. Poniżej dokładnie, które dane są dla kogo widoczne.",
+        "imp.intro": "Ta aplikacja to społeczność: sesje foilowe są udostępniane innym. Poniżej dokładnie, które dane są dla kogo widoczne. Co za twoją zgodą jest widoczne także w sieci Pumpfoil, opisuje sekcja „Sieć Pumpfoil”.",
         "imp.map1": "<b>Mapa drogowa</b> pochodzi z <b>OpenStreetMap</b>. Przy wyświetlaniu mapy twoja przeglądarka pobiera kafelki bezpośrednio z ich serwerów; przekazywane są przy tym twój adres IP i wyświetlany fragment. Dostawca: OpenStreetMap Foundation, Wielka Brytania.",
         "imp.map2": "Jeśli przyciskiem na mapie przełączysz się na <b>satelitę</b>, zdjęcia lotnicze pochodzą od <b>Esri</b> (Esri, Maxar, Earthstar Geographics) — również bezpośrednio z ich serwerów i również z twoim adresem IP. Dzieje się tak <b>tylko</b> wtedy, gdy przełączysz; twój wybór jest zapamiętywany lokalnie na twoim urządzeniu.",
         "imp.mapApple": "W <b>aplikacji na iPhone'a i Apple Watch</b> zarówno mapa, JAK I zdjęcia lotnicze pochodzą z <b>Apple Maps</b>, a nie z OpenStreetMap ani Esri. Wyświetlenie mapy wysyła widoczny fragment do Apple; odpowiada za to Apple zgodnie ze swoją polityką prywatności. <b>Aplikacja na Androida</b> działa jak przeglądarka: mapa drogowa z OpenStreetMap, zdjęcia lotnicze z Esri.",
@@ -6478,22 +6667,25 @@ enum LocTeam {
         "imp.owner1": "<b>Surowe dane</b> Twoich sesji (pojedyncze punkty GPS, przyspieszenie 25 Hz) — np. do etykietowania.",
         "imp.owner2": "Etykiety, przycinanie, ponowna analiza, wysyłanie/usuwanie zdjęć.",
         "imp.owner3": "Twój <b>adres e-mail</b> i ustawienia konta — nigdy widoczne dla innych użytkowników.",
-        "imp.owner4": "Tylko ty widzisz, kto polubił twoją sesję; inni widzą tylko liczbę. Kto zgłosił „wygląda na fałszywe” lub „nieodpowiednie”, nie jest nikomu pokazywane.",
+        "imp.owner4": "Tylko ty widzisz, kto polubił twoją sesję; inni widzą tylko liczbę. Kto zgłosił „To nie wygląda na pumpfoil”, nie jest nikomu pokazywane.",
         "imp.owner5": "<b>Trwające nagrania</b>: jeśli rejestrator w telefonie wysyła na żywo (przełącznik „Wysyłaj na żywo” w profilu, można wyłączyć), dane GPS i ruchu trafiają na nasz serwer już podczas nagrywania. To, że i od kiedy trwa nagrywanie, widzisz na swoich innych urządzeniach i zegarkach. Z twoim imieniem widzą to poza tobą tylko twoi potwierdzeni znajomi, razem ze spotem (zob. „Twoi znajomi”); bez imienia twój spot może zazielenić się na mapie spotów (następny punkt). W przypadku zegarków „prawdopodobnie nagrywa” wynika wyłącznie z tego, kiedy aplikacja zegarka ostatnio się odezwała. Sama sesja pojawia się dla innych dopiero po zakończeniu.",
-        "imp.owner6": "<b>Aktywne spoty</b>: mapa spotów koloruje na zielono spoty, gdzie prawdopodobnie ktoś teraz pompuje. Bierzemy spot w promieniu 1 km od twojego trwającego nagrania telefonem lub od pozycji, którą zegarek zgłasza raz przy uruchomieniu (zapisujemy tylko spot, nie pozycję), a po przesłaniu spot twojej sesji. Jeśli w pobliżu nie ma spotu, sesja nie ma rozpoznanych przejazdów albo ją usuniesz, nie liczysz się jako aktywny. Pojedynczy spot robi się zielony tylko przy co najmniej 4 riderach w ciągu ostatnich 180 dni; mniejsze spoty kolorują tylko grupę, i to tylko gdy spoty w okolicy miały ponad 5 riderów w ciągu ostatnich 90 dni. Imiona nie są pokazywane. Możesz to wyłączyć w profilu („Pokazuj mnie na mapie spotów”).",
+        "imp.owner6": "<b>Aktywne spoty</b>: mapa spotów koloruje na zielono spoty, gdzie prawdopodobnie ktoś teraz pompuje. Bierzemy spot w promieniu 1 km od twojego trwającego nagrania telefonem lub od pozycji, którą zegarek zgłasza raz przy uruchomieniu (zapisujemy tylko spot, nie pozycję), a po przesłaniu spot twojej sesji. Jeśli w pobliżu nie ma spotu, sesja nie ma rozpoznanych przejazdów albo ją usuniesz, nie liczysz się jako aktywny. Pojedynczy spot robi się zielony tylko przy co najmniej 4 riderach w ciągu ostatnich 180 dni; mniejsze spoty kolorują tylko grupę, i to tylko gdy spoty w okolicy miały ponad 5 riderów w ciągu ostatnich 90 dni. Imiona nie są pokazywane. Możesz to wyłączyć w profilu („Pokazuj mnie na mapie spotów”). Jeśli wyraziłeś zgodę na sieć Pumpfoil i nie ograniczyłeś miejsca ani godziny startu, liczysz się też do zielonych spotów na mapach innych serwerów (również bez nazw; przełącznik w profilu działa i tu).",
         "imp.ownerTitle": "🔒 Tylko Ty (właściciel sesji)",
-        "imp.privacyText": "Wszystkie wysłane dane są przechowywane trwale. Aby je usunąć, użyj przycisku „Usuń konto” w swoim profilu (aplikacja webowa albo iOS/Android) — trwale usuwa on Twoje konto ze wszystkimi sesjami, surowymi danymi i zdjęciami. Przesyłanie jest szyfrowane (HTTPS).",
+        "imp.privacyText": "Wszystkie wysłane dane są przechowywane trwale. Aby je usunąć, użyj przycisku „Usuń konto” w swoim profilu (aplikacja webowa albo iOS/Android) — trwale usuwa on Twoje konto ze wszystkimi sesjami, surowymi danymi i zdjęciami. To, co z tego było w sieci Pumpfoil, pozostałe serwery usuwają po znaczniku usunięcia od pumpfoil.org, zwykle w ciągu kilku minut; końcowe wyniki eventów w całej Federation pozostają (zob. „Sieć Pumpfoil”). Przesyłanie jest szyfrowane (HTTPS).",
         "imp.privacyTitle": "Usuwanie danych",
+    ]
+
+    private static let _pl3: [String: String] = [
         "imp.public1": "<b>Wysłane zdjęcia</b> i <b>zdjęcia profilowe</b>: pliki obrazów leżą pod losowym, nieodgadywalnym linkiem. Każdy, kto zna ten link (np. przesłany dalej), może otworzyć obraz bez konta. Dane EXIF/GPS w zdjęciach są usuwane przy wysyłaniu.",
         "imp.public2": "Sama aplikacja webowa i pobranie aplikacji na zegarek.",
         "imp.public3": "<b>Publiczne rankingi drużyn</b>: jeśli kierownictwo drużyny upubliczni jej rankingi, każdy widzi je bez logowania, także przez udostępnione linki do eventów: miejsce, nazwę wyświetlaną, inicjały i wartość. Sesje, spoty i zdjęcia profilowe widzą tylko zalogowani. Wyszukiwarki nie indeksują stron drużyn.",
-        "imp.public4": "<b>Globalne eventy</b> pumpfoil.org: biorą w nich udział automatycznie wszyscy z pasującymi sesjami, bez zapisywania się. Ich rankingi są widoczne przez link do eventu także bez logowania (miejsce, nazwa wyświetlana, inicjały, wartość), a twoje wyniki liczą się do klasyfikacji twoich drużyn. Możesz to wyłączyć w profilu w „Prywatność” opcją „Nie bierz udziału w globalnych eventach”; wtedy znikasz też z eventów, które już się skończyły.",
+        "imp.public4": "<b>Globalne eventy</b> pumpfoil.org: biorą w nich udział automatycznie wszyscy z pasującymi sesjami, bez zapisywania się. Ich rankingi są widoczne przez link do eventu także bez logowania (miejsce, nazwa wyświetlana, inicjały, wartość), a twoje wyniki liczą się do klasyfikacji twoich drużyn. Możesz to wyłączyć w profilu w „Prywatność” opcją „Nie bierz udziału w globalnych eventach”; wtedy znikasz też z eventów, które już się skończyły. Dotyczy to tylko eventów organizowanych wyłącznie przez pumpfoil.org. W eventach w całej Federation bierzesz udział tylko za zgodą, a wynik końcowy pozostaje (zob. „Sieć Pumpfoil”).",
         "imp.publicTitle": "🌍 Publicznie (każdy w internecie, bez logowania)",
         "imp.teams1": "<b>Ty decydujesz</b>, czy dołączasz do drużyny; okno dołączania mówi ci wcześniej, czy jej rankingi są obecnie publiczne. Odejść możesz w każdej chwili i wtedy od razu znikasz z rankingów drużyny. Tylko w eventach, które już się skończyły, zostajesz w zamrożonym wyniku.",
-        "imp.teams2": "<b>Kierownictwo drużyny decyduje</b>, czy rankingi są publiczne, kto widzi listę członków (tylko członkowie albo wszyscy zalogowani) oraz jakie są rankingi i eventy. Dołączając, zgadzasz się, że rankingi mogą być publiczne, nawet jeśli teraz nie są; wtedy twoja nazwa wyświetlana i miejsce są widoczne bez logowania. Nie da się ukryć pojedynczych członków.",
+        "imp.teams2": "<b>Kierownictwo drużyny decyduje</b>, czy rankingi są publiczne, kto widzi listę członków (tylko członkowie albo wszyscy zalogowani) oraz jakie są rankingi i eventy. Dołączając, zgadzasz się, że rankingi mogą być publiczne, nawet jeśli teraz nie są; wtedy twoja nazwa wyświetlana i miejsce są widoczne bez logowania. Nie da się ukryć pojedynczych członków. Decyduje też, czy zespół jest pokazywany w sieci Pumpfoil; pojawiasz się tam tylko za swoją zgodą (przy dołączeniu lub przez zgodę na sieć Pumpfoil).",
         "imp.teams3": "Liczą się wszystkie twoje sesje, także sprzed dołączenia; w eventach tylko te z okresu eventu. Miejsca 1–3 w evencie dostają odznakę na swojej stronie profilu.",
         "imp.teams4": "Przy prośbie o dołączenie kierownictwo i moderatorzy widzą, na których spotach i w jakich sportach dotąd się pojawiałeś (tylko liczbę sesji).",
-        "imp.teams5": "Drużyna pojawia się publicznie z nazwą, opisem, herbem i obrazem dopiero po naszej akceptacji. Jeśli twoje konto zostanie usunięte, znikasz ze wszystkich drużyn i rankingów, także z zamrożonych wyników eventów.",
+        "imp.teams5": "Drużyna pojawia się publicznie z nazwą, opisem, herbem i obrazem dopiero po naszej akceptacji. Jeśli twoje konto zostanie usunięte, znikasz ze wszystkich drużyn i rankingów, także z zamrożonych wyników eventów. Wyjątkiem są końcowe wyniki eventów w całej Federation, w których brałeś udział: one pozostają (zob. „Sieć Pumpfoil”).",
         "imp.teamsTitle": "🏁 Drużyny: co decydujesz ty, a co kierownictwo drużyny",
         "imp.title": "Impressum",
         "imp.werteText": "Obiecujemy dokładnie jedno: na serwerze działa publiczny kod źródłowy z GitHuba. Wyświetlane jest to, co oblicza z przesłanych danych, nawet jeśli liczby są błędne lub nieoczekiwane. Nie obiecujemy, że pomiary, sesje, rekordy, rankingi i eventy są poprawne lub niezmanipulowane.",
@@ -6503,9 +6695,6 @@ enum LocTeam {
         "imp.yt2": "Dopiero gdy <b>klikniesz</b> wideo, ładowany jest odtwarzacz YouTube (tryb rozszerzonej prywatności, youtube-nocookie.com). Google/YouTube otrzymuje wtedy Twój adres IP i może ustawić ciasteczka. Klikając, wyrażasz na to zgodę.",
         "imp.ytNote": "Dostawca: Google Ireland Ltd. Więcej w <a href=\"https://policies.google.com/privacy\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-400 hover:underline\">polityce prywatności Google</a>.",
         "imp.ytTitle": "Osadzone wideo z YouTube",
-    ]
-
-    private static let _pl3: [String: String] = [
         "leader.totalDistance": "Łączny dystans na foilu",
         "leader.totalTime": "Łączny czas na foilu",
         "ref.ablehnen": "Odrzuć",
@@ -6532,6 +6721,9 @@ enum LocTeam {
         "ref.fehler.schon_gemeldet": "Ten przejazd został już zgłoszony.",
         "ref.fehler.schon_vorhanden": "Dla tego przejazdu jest już korekta.",
         "ref.fehler.uebergang": "Ten krok nie jest możliwy z obecnego statusu.",
+    ]
+
+    private static let _pl4: [String: String] = [
         "ref.fehler.zu_viele": "Za dużo zgłoszeń dla tego wydarzenia.",
         "ref.feldGrund": "Powód",
         "ref.feldIntern": "Notatka wewnętrzna (tylko referees)",
@@ -6551,9 +6743,6 @@ enum LocTeam {
         "ref.hinweis.gemeldet": "Zgłoszony",
         "ref.hinweis.kurz_vor_schluss": "Rozpoczęty tuż przed końcem",
         "ref.kandidaten": "Czołówka w kategoriach",
-    ]
-
-    private static let _pl4: [String: String] = [
         "ref.kandidatenHinweis": "Najlepsze miejsca każdego rankingu z liczonym przejazdem. Uwagi wskazują, na co warto spojrzeć.",
         "ref.kommentarPlatzhalter": "Komentarz dla innych referees…",
         "ref.korrekturen": "Korekty",
@@ -6580,6 +6769,9 @@ enum LocTeam {
         "ref.titel": "Referee Board",
         "ref.veroeffentlichen": "Opublikuj",
         "ref.verwerfen": "Odrzuć szkic",
+    ]
+
+    private static let _pl5: [String: String] = [
         "ref.vonTeilnehmer": "Zgłosił(a) {von}",
         "ref.vorschau": "Widoczne publicznie",
         "ref.wirdGeprueft": "w weryfikacji",
@@ -6599,9 +6791,6 @@ enum LocTeam {
         "team.adresseTeilen.oeffentlich": "Ten adres możesz udostępniać i publikować wszędzie, także osobom bez konta w pumpfoil.org: zobaczą tam rankingi (miejsce, nazwę, wynik).",
         "team.adresseTeilen.titel": "Adres drużyny do udostępnienia",
         "team.adresseTeilen.wartet": "Rankingi są ustawione jako publiczne, ale wygląd drużyny nie został jeszcze zatwierdzony. Do tego czasu osoby bez konta nic pod tym adresem nie zobaczą.",
-    ]
-
-    private static let _pl5: [String: String] = [
         "team.aktivste": "Najaktywniejsze drużyny",
         "team.alle": "Wszystkie drużyny",
         "team.alleEvents": "Wszystkie wydarzenia",
@@ -6628,6 +6817,9 @@ enum LocTeam {
         "team.banner.handy": "Telefon",
         "team.banner.hinweis": "Szeroki obraz nad nagłówkiem drużyny, najlepiej 1600 × 500 px (co najmniej 800 px szerokości, wyraźnie szerszy niż wyższy).",
         "team.banner.hochladen": "Prześlij baner drużyny",
+    ]
+
+    private static let _pl6: [String: String] = [
         "team.banner.rechner": "Komputer",
         "team.banner.titel": "Baner drużyny",
         "team.beitritt": "Dołączanie",
@@ -6647,9 +6839,6 @@ enum LocTeam {
         "team.err.bild_zu_hoch": "Obraz jest za wysoki: musi być co najmniej półtora raza szerszy niż wyższy.",
         "team.err.bild_zu_klein": "Obraz jest za mały: co najmniej 800 px szerokości.",
         "team.err.event_eingefroren": "Wynik jest już ostateczny, wydarzenia nie można już zmienić.",
-    ]
-
-    private static let _pl6: [String: String] = [
         "team.err.event_leer": "Wybierz co najmniej jeden ranking lub jedną sumę.",
         "team.err.event_vorbei": "Wydarzenie już się skończyło.",
         "team.err.event_zeitraum": "Koniec musi być po początku, najwyżej 62 dni później.",
@@ -6676,6 +6865,9 @@ enum LocTeam {
         "team.err.vorschlag_vorlauf": "Proponować można tylko do 3 dni przed startem.",
         "team.err.zu_viele_events": "Maksymalnie 20 trwających lub nadchodzących wydarzeń.",
         "team.err.zu_viele_tafeln": "Maksymalnie 20 rankingów.",
+    ]
+
+    private static let _pl7: [String: String] = [
         "team.err.zu_viele_teams": "Prowadzisz już maksymalną liczbę drużyn.",
         "team.err.zu_viele_wartend": "Trzy twoje drużyny czekają już na zatwierdzenie.",
         "team.event.alleSpots": "Wszystkie spoty",
@@ -6695,9 +6887,6 @@ enum LocTeam {
         "team.event.endetIn": "Koniec za",
         "team.event.endstand": "Wyniki końcowe",
         "team.event.ergebnis": "Wyniki",
-    ]
-
-    private static let _pl7: [String: String] = [
         "team.event.gemessen": "Mierzone",
         "team.event.global": "Globalny",
         "team.event.globalHaken": "Globalny event – wszyscy biorą udział automatycznie, bez dołączania",
@@ -6705,7 +6894,6 @@ enum LocTeam {
         "team.event.globalHinweisAus": "Zrezygnowałeś z globalnych eventów.",
         "team.event.globalOptIn": "Zmień w Ustawienia › Prywatność.",
         "team.event.globalOptOut": "Możesz zrezygnować w Ustawienia › Prywatność.",
-        "team.event.keineAktuellen": "Teraz nie trwa żadne wydarzenie i żadne nie zaczyna się w ciągu najbliższych trzech dni.",
         "team.event.keineGlobalen": "Teraz nie trwa żaden globalny event i żaden nie zaczyna się w ciągu najbliższych trzech dni.",
         "team.event.keineTeams": "W tym evencie nie ma jeszcze żadnego członka drużyny.",
         "team.event.loeschenFrage": "Usunąć wydarzenie „{titel}”?",
@@ -6720,10 +6908,14 @@ enum LocTeam {
         "team.event.mitTeams": "Z:",
         "team.event.neu": "Utwórz wydarzenie",
         "team.event.neuLaden": "Odśwież",
+        "team.event.nochKeine": "Ta drużyna nie ma jeszcze wydarzeń.",
         "team.event.nochNichts": "Rankingi pojawią się, gdy wydarzenie się rozpocznie.",
         "team.event.ohneDateien": "Licz tylko nagrania z zegarka, aplikacji lub połączonego konta (bez ręcznie przesłanych plików FIT, GPX, TCX)",
         "team.event.ohneDateienKurz": "Liczą się tylko nagrania z zegarka, aplikacji lub połączonego konta, bez przesłanych plików.",
         "team.event.ohneVorlage": "Bez szablonu",
+    ]
+
+    private static let _pl8: [String: String] = [
         "team.event.promotedBy": "promoted by {team}",
         "team.event.regelnTitel": "Zasady wydarzenia",
         "team.event.sekunden": "sek.",
@@ -6743,9 +6935,6 @@ enum LocTeam {
         "team.event.stand.titelVorschau": "Zostanie ocenione z",
         "team.event.stand.vorschau": "Zapisywane przy ustaleniu wyniku.",
         "team.event.standUm": "Stan na {zeit}",
-    ]
-
-    private static let _pl8: [String: String] = [
         "team.event.start": "Początek",
         "team.event.startIn": "Start za",
         "team.event.status.auswertung": "liczenie wyników",
@@ -6772,6 +6961,9 @@ enum LocTeam {
         "team.event.vorlage": "Szablon",
         "team.event.vorschlag.abgelehnt": "Odrzucono.",
         "team.event.vorschlag.angenommen": "To wydarzenie jest teraz globalne i pokazuje „promoted by” z waszą drużyną.",
+    ]
+
+    private static let _pl9: [String: String] = [
         "team.event.vorschlag.gesperrt": "Tytuł, okres i punktację zmienia tylko pumpfoil.org; opis i obraz nadal edytujecie wy.",
         "team.event.vorschlag.hinweis": "pumpfoil.org rozpatrzy propozycję. Jeśli ją przyjmie, liczy się każdy z pasującymi sesjami, a przy wydarzeniu pojawi się „promoted by” z waszą drużyną. Potem tytuł, okres i punktację zmienia już tylko pumpfoil.org. Możliwe do 3 dni przed startem.",
         "team.event.vorschlag.knopf": "Zaproponuj",
@@ -6791,9 +6983,6 @@ enum LocTeam {
         "team.events": "Wydarzenia",
         "team.eventsGlobal": "Globalne eventy",
         "team.eventsMeineTeams": "Eventy twoich drużyn",
-    ]
-
-    private static let _pl9: [String: String] = [
         "team.farbe": "Kolor drużyny",
         "team.finden": "Znajdź drużynę",
         "team.findenPlatzhalter": "Szukaj nazwy drużyny …",
@@ -6820,6 +7009,9 @@ enum LocTeam {
         "team.ics.titel": "Subskrybuj wszystkie globalne eventy w kalendarzu – nowe i zmienione pojawią się same",
         "team.join.anfrage": "Twoja prośba trafi do lidera drużyny, który podejmie decyzję.",
         "team.join.anfrageProfil": "Do oceny lider widzi, na jakich spotach i w jakich sportach do tej pory pływałeś (tylko liczbę sesji).",
+    ]
+
+    private static let _pl10: [String: String] = [
         "team.join.anfragen": "Wyślij prośbę",
         "team.join.angefragt": "Prośba wysłana.",
         "team.join.beitreten": "Dołącz",
@@ -6839,9 +7031,6 @@ enum LocTeam {
         "team.k.sprint_60s": "Najszybsza minuta lotna",
         "team.k.sum_distance": "Dystans na foilu łącznie",
         "team.k.sum_pumps": "Pompy łącznie",
-    ]
-
-    private static let _pl10: [String: String] = [
         "team.k.sum_runs": "Przejazdy łącznie",
         "team.k.sum_sessions": "Sesje",
         "team.k.sum_spots": "Spoty",
@@ -6868,6 +7057,9 @@ enum LocTeam {
         "team.logbuchHinweis": "Kto i kiedy pobił który rekord drużyny. Aktualizowane co noc.",
         "team.logbuchLeer": "Brak wpisów. Pierwszy stan pojawi się w nocy po utworzeniu rankingów.",
         "team.logoHochladen": "Wgraj herb",
+    ]
+
+    private static let _pl11: [String: String] = [
         "team.meine": "Moje drużyny",
         "team.mitglieder": "Członkowie",
         "team.mitgliederAnzahl": "Członkowie: {n}",
@@ -6887,9 +7079,6 @@ enum LocTeam {
         "team.podest.stumm": "Wycisz",
         "team.podest.ton": "Odtwórz dźwięk zwycięzcy",
         "team.primaer": "Główna drużyna",
-    ]
-
-    private static let _pl11: [String: String] = [
         "team.primaerHinweis": "W wydarzeniach globalnych liczysz się tylko dla jednej drużyny: głównej, chyba że na stronie wydarzenia wybierzesz inną.",
         "team.primaerSetzen": "Ustaw jako główną drużynę",
         "team.profilHinweis": "Zakładaj drużyny, dołączaj do nich i prowadź własne rankingi.",
@@ -6916,6 +7105,9 @@ enum LocTeam {
         "team.regeln.loeschen.titel": "Usuwanie drużyny",
         "team.regeln.logbuch.text": "Dziennik zapisuje, kto i kiedy pobił który rekord drużyny. Jest aktualizowany co noc.\nPierwszy wpis rankingu to stan z pierwszej nocy po jego utworzeniu.\nPrzy najlepszych wartościach liczy się każda poprawa, także własna. Przy sumach liczy się tylko objęcie prowadzenia.\nJeśli rekord spada, bo usunięto sesję albo ktoś opuścił drużynę, jest to po cichu korygowane, bez wpisu.",
         "team.regeln.logbuch.titel": "Dziennik",
+    ]
+
+    private static let _pl12: [String: String] = [
         "team.regeln.oeffentlich.text": "Wewnątrz drużyna może wszystko. Na zewnątrz pojawia się dopiero wtedy, gdy obejrzymy i zatwierdzimy jej nazwę, adres, opis, herb i kolor.\nBaner drużyny przechodzi tę samą akceptację co herb. Którą część widać, wybiera lider bez nowej akceptacji; jeśli usunie baner, znika on od razu także ze strony publicznej.\nJeśli zatwierdzona drużyna zmieni swój wygląd, w drużynie obowiązuje to od razu, a na zewnątrz dopiero po ponownym zatwierdzeniu.\nZatwierdzone drużyny są na stronie „Wszystkie drużyny”. Ich eventy są na stronie drużyny; w społeczności są tylko globalne eventy pumpfoil.org.\nJeśli lider ustawi rankingi jako publiczne, widzi je każdy, także bez logowania, ale tylko miejsce, nazwę wyświetlaną, inicjały i wartość. Sesje, spoty, daty i zdjęcia profilowe widzą tylko zalogowani.\nWyszukiwarki nie indeksują stron drużyn.\nLider decyduje, kto widzi listę członków: tylko członkowie czy wszyscy zalogowani.",
         "team.regeln.oeffentlich.titel": "Co jest publiczne",
         "team.regeln.referee.text": "Liderzy i moderatorzy zespołu są referees; w wydarzeniach globalnych – pumpfoil.org, a w zaproponowanym wydarzeniu także drużyna, która je zaproponowała. W referee board mogą usuwać pojedyncze przejazdy z rankingu wydarzenia, np. inny sport, błąd pomiaru, ten sam przejazd nagrany dwa razy lub pomoc z zewnątrz.\nKażda korekta przechodzi kontrolowane kroki: szkic, do weryfikacji, opublikowana. Działają tylko opublikowane korekty. Widać je na stronie wydarzenia z powodem i komentarzem publicznym, a rider dostaje powiadomienie.\nDo ustalenia wyniku (4 godziny po końcu) każdy rider w rankingu może poprosić referees o sprawdzenie przejazdu innej osoby. Każdy przejazd można zgłosić tylko raz.\nReferees mogą publikować lub wycofywać korekty do 24 godzin po ustaleniu wyniku; wynik jest wtedy przeliczany. Potem jest ostateczny.\nNierozpoznanych przejazdów nie można dodać w referee board.",
@@ -6935,9 +7127,6 @@ enum LocTeam {
         "team.sichtbar.angemeldete": "Wszyscy zalogowani",
         "team.sichtbar.mitglieder": "Tylko członkowie",
         "team.sichtbarkeit": "Widoczność",
-    ]
-
-    private static let _pl12: [String: String] = [
         "team.spotHinzu": "Dodaj",
         "team.spotWaehlen": "Wybierz spot …",
         "team.spots": "Spoty drużyny",
@@ -6948,8 +7137,6 @@ enum LocTeam {
         "team.stat.sessions": "Sesje",
         "team.stat.strecke": "Dystans na foilu",
         "team.stat.zeit": "Czas na foilu",
-        "team.tab.grunddaten": "Ustawienia podstawowe",
-        "team.tab.verwalten": "Zarządzanie",
         "team.tafel.alleFoils": "Wszystkie foile",
         "team.tafel.gpsAlle": "Rankingi liczą też przejazdy nagrane tylko z GPS (bez danych o ruchu).",
         "team.tafel.gpsEinige": "Niektóre rankingi liczą też przejazdy nagrane tylko z GPS (bez danych o ruchu).",
@@ -6966,6 +7153,9 @@ enum LocTeam {
         "team.uebergebenFrage": "Przekazać rolę lidera {name}? Zostaniesz wtedy moderatorem.",
         "team.vergleich.ausFahrern": "z {n} riderów",
         "team.vergleich.ausFahrern1": "z 1 ridera",
+    ]
+
+    private static let _pl13: [String: String] = [
         "team.vergleich.hinweis": "Każda drużyna liczy sumę swoich {n} najlepszych riderów. {sport}, także przejazdy bez danych ruchu; tylko drużyny z publicznymi rankingami.",
         "team.vergleich.leer": "W tym okresie żadna drużyna nie ma jeszcze sesji.",
         "team.vergleich.titel": "Rankingi drużyn",
@@ -6983,9 +7173,6 @@ enum LocTeam {
         "wk.filter": "Kategoria",
         "wk.hint": "Opcjonalnie, tylko do filtrowania rankingów wydarzeń (np. klasyfikacja kobiet). Jeśli wybierzesz kategorię, pojawisz się na przefiltrowanej liście; przy „Nie podano” tylko w klasyfikacji ogólnej.",
         "wk.m": "Mężczyźni",
-    ]
-
-    private static let _pl13: [String: String] = [
         "wk.nb": "Osoby niebinarne",
         "wk.none": "Nie podano",
         "wk.title": "Kategoria klasyfikacji",
@@ -7016,6 +7203,7 @@ enum LocTeam {
         "fw.7": "km/h máx",
         "fw.8": "bpm méd",
         "fw.9": "bpm máx",
+        "garmin.limit": "Estamos crescendo tão rápido que a Garmin não está dando conta da análise. Por isso, novas conexões podem não funcionar por enquanto. Com nosso app para relógio ou um arquivo FIT, você participa mesmo assim.",
         "imp.ai1": "análise de sessões individuais (detecção de erros, verificação de plausibilidade)",
         "imp.ai2": "melhoria dos nossos modelos de detecção (pump e on-foil)",
         "imp.ai3": "desenvolvimento da aplicação",
@@ -7030,17 +7218,18 @@ enum LocTeam {
         "imp.appleTitle": "Login com Apple (“Entrar com a Apple”)",
         "imp.community1": "<b>Nome de exibição</b> e <b>foto de perfil</b> (se definidos; sem nome de exibição a sessão aparece sem nome).",
         "imp.community2": "<b>Todas as sessões com foil detectado</b>: data/hora, <b>spot</b> (nome do corpo d'água pelo OpenStreetMap), o <b>mapa/traçado GPS</b> (ou seja, <u>onde</u> você foilou), número de voltas, distância, velocidade, frequência cardíaca, valores de pump/planeio e as <b>fotos</b> enviadas.",
-        "imp.community3": "<b>Recordes e rankings</b> (nome, valor, spot, número de sessões/voltas/spots).",
-        "imp.community4": "<b>Curtidas</b> (contagem) e o <b>número</b> de votos “parece falsa”/“inadequada”.",
+        "imp.community3": "<b>Recordes e rankings</b> (nome, valor, spot, número de sessões/voltas/spots). Nos rankings e no feed aparecem também riders de outros servidores que deram consentimento à rede Pumpfoil.",
+        "imp.community4": "<b>Curtidas</b> (contagem).",
         "imp.community5": "<b>Status online</b>: um ponto verde na sua foto de perfil enquanto o app ou o site estiver aberto. Só é guardado o horário da sua última atividade (ao minuto). Pode ser desativado no perfil.",
         "imp.community6": "<b>Comentários</b> nas sessões, com nome de exibição, foto de perfil e horário. O dono de uma sessão pode desativar os comentários no perfil e apagar comentários de outros na sua sessão; você pode editar ou apagar seus próprios comentários por uma hora. Eles são apagados por completo junto com sua conta.",
         "imp.community7": "<b>Equipes</b>: suas participações com a sua função (quem vê a lista de membros é definido pela liderança da equipe), suas posições nos rankings de equipe e os selos de eventos na sua página de perfil. Detalhes em “Equipes”.",
-        "imp.community8": "<b>Chats</b>: os chats de spot podem ser lidos por todos os usuários logados, com nome de exibição e foto de perfil. O chat da equipe só é lido pelos membros ativos da equipe, e as mensagens diretas só pelas duas pessoas envolvidas. Você pode bloquear qualquer pessoa.",
-        "imp.communityIntro": "Qualquer um pode criar uma conta. Uma vez conectado, você vê de <b>todos</b> os usuários:",
-        "imp.communityNote": "As sessões <b>não são anônimas</b> — são vinculadas à pessoa pelo nome de exibição. Você pode excluir qualquer sessão individualmente a qualquer momento; só as sessões que você <b>oculta</b> não aparecem nas listas da comunidade (sessões só com GPS também são exibidas).",
+        "imp.community8": "<b>Chats</b>: os chats de spot podem ser lidos por todos os usuários logados, com nome de exibição e foto de perfil. O chat da equipe só é lido pelos membros ativos da equipe, e as mensagens diretas só pelas duas pessoas envolvidas. Você pode bloquear qualquer pessoa. Se você conversa com riders de outros servidores, as mensagens diretas ficam também no servidor deles.",
+        "imp.community9": "<b>Performance board</b>: todos que têm conta participam automaticamente. O ranking da temporada mostra a todos os usuários logados os 10 primeiros com nome de exibição, foto de perfil, país, pontos e dias na água, e mostra a você a sua própria linha e as dos seus amigos. Só você vê suas posições diárias.",
     ]
 
     private static let _pt1: [String: String] = [
+        "imp.communityIntro": "Qualquer um pode criar uma conta. Riders de outros servidores da rede Pumpfoil podem entrar aqui com a conta deles e veem o mesmo. Uma vez conectado, você vê de <b>todos</b> os usuários:",
+        "imp.communityNote": "As sessões <b>não são anônimas</b> — são vinculadas à pessoa pelo nome de exibição. Você pode excluir qualquer sessão individualmente a qualquer momento; só as sessões que você <b>oculta</b> não aparecem nas listas da comunidade (sessões só com GPS também são exibidas).",
         "imp.communityTitle": "👥 Visível para toda pessoa registrada (comunidade)",
         "imp.conn1": "Ao vincular, você é redirecionado ao respectivo provedor e faz login lá (OAuth). Recebemos um token de acesso e os dados de treino/atividade que você compartilha (incluindo traçado GPS, tempo, frequência cardíaca).",
         "imp.conn2": "Esses dados são importados apenas como suas próprias sessões e tratados como as suas outras sessões.",
@@ -7055,19 +7244,38 @@ enum LocTeam {
         "imp.fbIntro": "Se você entrar com sua conta do Facebook, processamos exclusivamente os seguintes dados:",
         "imp.fbNote": "Se você remover o pumpfoil.org nas configurações do Facebook, excluímos a vinculação automaticamente; sua conta Pumpfoil continua. O andamento desse pedido fica em <a href=\"/datenloeschung\" class=\"text-brand-400 hover:underline\">Exclusão de dados</a>, e você pode excluir sua conta por completo a qualquer momento no perfil.",
         "imp.fbTitle": "Login com Facebook (“Continuar com o Facebook”)",
-        "imp.friends1": "Amigos veem toda a sua página de perfil, inclusive seções que você ocultou no perfil, e o seu peso.",
-        "imp.friends2": "Quando você está pumpando, eles veem em qual spot e recebem uma notificação, mesmo que você tenha se ocultado no mapa de spots. A lista de sessões e os rankings têm uma visão só com amigos.",
+        "imp.fed1": "Você escolhe exatamente uma de três opções: <b>não participar</b> (padrão), <b>nível 1</b> ou <b>nível 2</b> — em Configurações › Federation ou ao entrar num evento em toda a Federation. Você pode mudar a escolha a qualquer momento lá.",
+        "imp.fed10": "Cada consentimento e cada revogação é salvo com data/hora e versão do texto (sem endereço IP), para que possamos comprovar o consentimento. Você vê o histórico em Configurações › Federation › Histórico; ele é apagado junto com a sua conta. O que há de você neste momento em qual servidor e quando algo foi para lá pela última vez está em Configurações › Federation › Meus dados.",
+        "imp.fed11": "<b>Proteção contra falhas:</b> um servidor substituto do mesmo operador pode manter uma cópia contínua de todos os dados do pumpfoil.org (todas as contas, independentemente da Federation); ele só a usa se o pumpfoil.org sair do ar. Se o seu relógio não conseguir alcançar o pumpfoil.org, ele envia uma gravação para lá; ela só fica armazenada temporariamente e é apagada depois da entrega, no máximo após 30 dias.",
+        "imp.fed2": "<b>Nível 1 — rankings e Performance Board:</b> seu nome de exibição, país, foto de perfil e selo de apoiador; por sessão, data e horário de início, esporte, equipamento (foil, estabilizador, comprimento do mastro, prancha), legenda, se o celular estava na prancha, os números (voltas, distância, tempo, valores máximos, pumps, planeio mais longo, sprints) e o número de curtidas e comentários. Isso vai assinado para todos os servidores da rede, também para os que entrarem depois, para os rankings, recordes, feeds, mapas de spots e heatmaps deles; nas colocações do dia você conta só sem nome, como parte do grupo. Nos eventos em toda a Federation você entra por conta própria, evento por evento. Nunca: traçado, voltas individuais, fotos, frequência cardíaca, dados brutos, e-mail.",
+        "imp.fed3": "<b>Nível 2 — além disso, traçado e detalhes:</b> cada volta, traçado com velocidade e cadência de pump por ponto, pumps detectados, janelas de sprint, aparelho e duração, fotos (reduzidas, sem metadados) e links de vídeo — para todos os servidores alcançáveis por conexões de nível 2; servidores que só trocam nível 1 nunca os recebem. Com o nível 2 você participa automaticamente de todos os eventos em toda a Federation a partir do início deles; a sua saída de um evento continua valendo.",
+        "imp.fed4": "<b>Restringir</b> você pode, em “Privacidade na rede”, três informações: <b>local e spot</b> (então nenhum local, nenhum spot, fora dos mapas de spots e heatmaps, o traçado do nível 2 fica bem deslocado), o <b>horário exato de início</b> (então só a hora cheia) e a <b>frequência cardíaca</b>. Ao consentir, local e horário de início vêm pré-selecionados, a frequência cardíaca não. As configurações valem para tudo o que vai para a rede, também para eventos.",
+        "imp.fed5": "A sua <b>frequência cardíaca</b> é um dado de saúde. Ela não vem pré-selecionada e só sai com os detalhes do nível 2 se você marcar expressamente “Frequência cardíaca” (art. 9(2)(a) do GDPR), enquanto a marcação estiver ativa, e nunca para anfitriões de eventos.",
+        "imp.fed6": "<b>Eventos em toda a Federation:</b> se você participar, o anfitrião — e só ele — recebe o que a classificação precisa: nome, país, foto de perfil, categoria de classificação e, por sessão no período do evento, números, tempos, spot, foil, voltas e mapa, conforme as suas restrições e nunca com frequência cardíaca. Os dados viajam criptografados; servidores no meio do caminho não podem lê-los. Evento e resultado são vistos por todos os servidores da rede. Você pode sair até o fim do evento mais o tempo de espera; depois disso o resultado continua público, mesmo que depois você apague a sua conta (colocação, evento, data, nome, país, categoria de classificação, valor). Eventos organizados só pelo pumpfoil.org ficam no pumpfoil.org.",
+        "imp.fed7": "Só com consentimento você pode curtir, comentar e avaliar sessões de riders de outros servidores, escrever para eles e fazer amizade com eles. O que você escreve fica também no servidor deles e é moderado lá. Amigos em outros servidores veem a sua página de perfil como amigos daqui (veja “Seus amigos”). Sem consentimento isso não é possível, e os seus comentários não vão para outros servidores (só o número deles).",
+        "imp.fed8": "Se você tem menos de 16 anos, nada seu sai do pumpfoil.org — nem com consentimento.",
+        "imp.fed9": "<b>Revogação</b> a qualquer momento em Configurações › Federation: o pumpfoil.org envia marcas de exclusão assinadas, e todos os servidores apagam as suas cópias, geralmente em poucos minutos. Você sai dos eventos em toda a Federation em andamento, sai das equipes de outros servidores, e as amizades com riders de outros servidores terminam. Voltar do nível 2 para o nível 1 apaga só traçado e detalhes. Se você apagar uma sessão ou a sua conta, também vai uma marca de exclusão para todos os servidores. Consentir de novo só é possível no mínimo uma hora depois de uma revogação.",
+        "imp.fedIntro": "O pumpfoil.org faz parte de uma rede de servidores Pumpfoil independentes. Cada servidor é de responsabilidade do seu próprio operador. Se algo seu vai para outros servidores, você mesmo decide — o padrão é: nada.",
+        "imp.fedMeldung": "<b>“Não parece pumpfoil”:</b> se você reportar assim uma sessão de um rider de outro servidor, a denúncia vai para o servidor dele — sem o seu nome, só com um pseudônimo que apenas o pumpfoil.org consegue associar a você; isso funciona também sem consentimento. Se, ao contrário, alguém reportar uma das suas sessões que está na rede, ela fica oculta em todo lugar até você atribuí-la aqui a um esporte.",
+        "imp.fedNote": "A base é o seu consentimento (art. 6(1)(a) do GDPR; para a frequência cardíaca, art. 9(2)(a) do GDPR). Pelos dados que outro servidor recebeu de você, o responsável é o operador dele; quais servidores são esses no momento está em Configurações › Federation › Rede. Backups criptografados ou espelhos em servidores de outros operadores você não escolhe: isso seria processamento de dados por encomenda entre os operadores e não existe para o pumpfoil.org no momento.",
+        "imp.fedRuht": "<b>A rede está desligada no momento.</b> Nenhum servidor de outro operador está conectado, e nada seu é enviado a outros operadores. A seguir está descrito como ela funcionaria com o seu consentimento.",
+        "imp.fedTitle": "Rede Pumpfoil (Federation) — só com o seu consentimento",
+        "imp.friends1": "Amigos veem toda a sua página de perfil, inclusive seções que você ocultou no perfil, e o seu peso. Isso vale também para amigos em outros servidores da rede Pumpfoil, se vocês dois tiverem dado consentimento à rede.",
+        "imp.friends2": "Quando você está pumpando, eles veem em qual spot e recebem uma notificação, mesmo que você tenha se ocultado no mapa de spots. A lista de sessões e os rankings têm uma visão só com amigos. Para amigos em outros servidores você só mostra isso com o nível 2 e se ativar especificamente para cada amigo.",
         "imp.friends3": "Locais ocultos continuam ocultos, seus dados brutos continuam privados. Você vê o mesmo deles. Se um de vocês encerrar a amizade, a partir daí nenhum dos dois vê mais os dados de amigo do outro.",
         "imp.friendsTitle": "🤝 Seus amigos (só depois que os dois aceitarem)",
         "imp.garmin1": "<b>Quais dados:</b> apenas atividades que você grava depois de vincular a conta – percurso, tempo, velocidade, frequência cardíaca e, se o relógio a gravou, a aceleração. Descartamos atividades sem GPS, a menos que pertençam a uma gravação do nosso próprio app de relógio. Você escolhe quais perfis chegam em “Relógio e contas”. Não buscamos atividades anteriores nem dados de saúde (sono, estresse, passos …).",
-        "imp.garmin2": "<b>Para quê:</b> para detectar suas voltas e mostrá-las a você, com recordes pessoais, spots e as classificações da comunidade. Lá elas ficam visíveis para usuários conectados como suas outras sessões.",
+        "imp.garmin2": "<b>Para quê:</b> para detectar suas voltas e mostrá-las a você, com recordes pessoais, spots e as classificações da comunidade. Lá elas ficam visíveis para usuários conectados como suas outras sessões. Se você mesmo der consentimento à rede Pumpfoil, eles vão também para os servidores dela, como suas outras sessões (veja “Rede Pumpfoil”).",
         "imp.garmin2b": "Nos rankings de equipe públicos e nos eventos globais, posição, nome de exibição e valor também aparecem sem login (veja “Público” acima).",
-        "imp.garmin3": "<b>Quem os recebe:</b> ninguém além de nós. Eles ficam armazenados no nosso servidor na Hetzner Online GmbH (contrato de processamento de dados, veja acima). Não vendemos os dados da Garmin nem os repassamos a terceiros.",
+        "imp.garmin3": "<b>Quem os recebe:</b> ninguém além de nós. Os dados da Garmin não vão para outros operadores, nem mesmo se você tiver dado consentimento à rede Pumpfoil. Eles ficam armazenados no nosso servidor na Hetzner Online GmbH (contrato de processamento de dados, veja acima). Não vendemos os dados da Garmin nem os repassamos de outra forma a terceiros.",
         "imp.garmin4": "<b>Sem IA:</b> os dados da Garmin não são enviados automaticamente a serviços de IA nem usados para treinar ou avaliar modelos de IA. A análise roda no nosso servidor com código próprio. Só se você nos pedir expressamente ajuda com uma sessão específica, essa única sessão pode ser analisada no âmbito do suporte de IA (veja abaixo).",
         "imp.garmin5": "<b>Seus direitos:</b> você pode ver suas sessões a qualquer momento, baixá-las como arquivo, excluí-las uma a uma ou remover tudo com «Excluir conta». Você desvincula a conta em «Relógio e contas» ou no Garmin Connect; aí excluímos o token de acesso salvo.",
         "imp.garminIntro": "Se você vincular sua conta Garmin Connect (opcional, em «Relógio e contas»), vale também o seguinte:",
         "imp.garminTitle": "Garmin Connect",
         "imp.gh1": "O repositório também contém capturas de tela dos apps. Elas podem mostrar o que membros logados veem no app, por exemplo nomes de exibição de riders em recordes ou como autores de layouts de relógio, e nomes de spots.",
+    ]
+
+    private static let _pt2: [String: String] = [
         "imp.gh2": "Se você não quiser que seu nome apareça lá, escreva para nós e vamos torná-lo irreconhecível nos arquivos atuais. Versões antigas continuam no histórico do repositório enquanto ele não for reescrito.",
         "imp.gh3": "O pumpfoil.org apenas aponta para o GitHub e não carrega nada de lá. No github.com vale a política de privacidade do GitHub.",
         "imp.gh4": "O Pumpfoil é desenvolvido com a ajuda do assistente de IA Claude, que publica por conta própria as alterações do código-fonte no GitHub. Os dados dos usuários não pertencem lá e nunca são enviados de propósito; cada publicação é verificada automaticamente. Mesmo assim, não é possível descartar que partes deles se tornem públicas por engano, por exemplo nomes de exibição, locais e horários de sessões ou dados de sensores (trajetos GPS, dados de movimento, frequência cardíaca). O que esteve uma vez no GitHub pode ter sido copiado por outros e não pode mais ser totalmente retirado. <b>Se você não quiser correr esse risco, não grave nem envie sessões com o Pumpfoil.</b>",
@@ -7085,14 +7293,12 @@ enum LocTeam {
         "imp.hostTitle": "Servidor e hospedagem",
         "imp.huawei1": "<b>Transferência:</b> o app do relógio envia sua gravação (trajeto GPS, horário, dados de movimento, frequência cardíaca) pelo HUAWEI Health ao app Pumpfoil no seu celular Android (HUAWEI Wear Engine), que a envia para pumpfoil.org. Os HUAWEI WATCH 3, 4 e 5 também podem enviar diretamente depois de vinculados com um código.",
         "imp.huawei2": "<b>Acesso no celular:</b> apenas informações básicas dos seus relógios HUAWEI pareados (nome, status da conexão, se o app Pumpfoil está instalado no relógio). Não lemos dados do seu HUAWEI ID, do HUAWEI Health nem de outros apps.",
-        "imp.huawei3": "As gravações são guardadas apenas como suas próprias sessões e tratadas como as demais. Sem compartilhamento com terceiros, sem publicidade.",
-    ]
-
-    private static let _pt2: [String: String] = [
+        "imp.huawei3": "As gravações são guardadas apenas como suas próprias sessões e tratadas como as demais. Sem compartilhamento com terceiros, exceto com servidores da rede Pumpfoil se você mesmo der consentimento; sem publicidade.",
         "imp.huawei4": "Você pode revogar o acesso a qualquer momento: no app Pumpfoil, no cartão do relógio HUAWEI (“Desconectar”), ou no HUAWEI Health. A Huawei é responsável pelo processamento do lado dela conforme sua própria política de privacidade.",
+        "imp.huawei5": "<b>Registro técnico:</b> Quando você conecta um relógio HUAWEI, ou tenta, o app Android envia ao pumpfoil.org um registro técnico dessa conexão: modelo do relógio e do celular, versões do app e do sistema, e horários e resultados da permissão, da conexão, da transferência e do login. Ele não contém locais, medições nem senhas, serve apenas para encontrar erros e é apagado após 90 dias ou junto com a sua conta.",
         "imp.huaweiIntro": "Se você gravar com o app Pumpfoil num relógio HUAWEI, a gravação chega até nós pelo seu celular:",
         "imp.huaweiTitle": "Relógios HUAWEI (HUAWEI Health / Wear Engine)",
-        "imp.intro": "Este app é uma comunidade: as sessões de foil são compartilhadas com os outros. Aqui está exatamente quais dados são visíveis para quem.",
+        "imp.intro": "Este app é uma comunidade: as sessões de foil são compartilhadas com os outros. Aqui está exatamente quais dados são visíveis para quem. O que, com o seu consentimento, também fica visível na rede Pumpfoil está descrito em “Rede Pumpfoil”.",
         "imp.map1": "O <b>mapa de ruas</b> vem do <b>OpenStreetMap</b>. Ao exibir um mapa, o seu navegador carrega os blocos diretamente dos servidores deles, transmitindo o seu endereço IP e a área exibida. Fornecedor: OpenStreetMap Foundation, Reino Unido.",
         "imp.map2": "Se você mudar para <b>Satélite</b> com o botão no mapa, as imagens aéreas vêm da <b>Esri</b> (Esri, Maxar, Earthstar Geographics) — também diretamente dos servidores deles e também com o seu endereço IP. Isso acontece <b>apenas</b> se você mudar; a sua escolha fica salva localmente no seu aparelho.",
         "imp.mapApple": "No <b>app para iPhone e Apple Watch</b>, tanto o mapa QUANTO as imagens aéreas vêm do <b>Apple Mapas</b>, não do OpenStreetMap nem da Esri. Exibir um mapa envia a área exibida à Apple; a Apple é responsável por isso conforme a política de privacidade dela. O <b>app Android</b> funciona como o navegador: mapa de ruas do OpenStreetMap, imagens aéreas da Esri.",
@@ -7109,22 +7315,25 @@ enum LocTeam {
         "imp.owner1": "<b>Dados brutos</b> das suas sessões (pontos GPS individuais, aceleração a 25 Hz) — ex.: para rotulagem.",
         "imp.owner2": "Rótulos, recorte, reanálise, envio/exclusão de fotos.",
         "imp.owner3": "Seu <b>endereço de e-mail</b> e configurações da conta — nunca visíveis a outros usuários.",
-        "imp.owner4": "Só você vê quem curtiu sua sessão; os outros veem apenas o número. Quem marcou “parece falso” ou “impróprio” não é mostrado a ninguém.",
+        "imp.owner4": "Só você vê quem curtiu sua sessão; os outros veem apenas o número. Quem marcou “Não parece pumpfoil” não é mostrado a ninguém.",
         "imp.owner5": "<b>Gravações em andamento</b>: se o gravador do celular envia ao vivo (chave “Enviar ao vivo” no perfil, pode ser desligada), os dados de GPS e movimento chegam ao nosso servidor já durante a gravação. Você vê que está gravando e desde quando nos seus outros aparelhos e relógios. Com o seu nome, além de você só os seus amigos confirmados veem isso, junto com o spot (veja “Seus amigos”); sem nome, o seu spot pode ficar verde no mapa de spots (próximo item). Nos relógios, “provavelmente gravando” é deduzido apenas do momento em que o app do relógio se conectou pela última vez. A sessão em si só aparece para os outros quando termina.",
-        "imp.owner6": "<b>Spots ativos</b>: o mapa pinta de verde os spots onde provavelmente alguém está pumpando agora. Usamos o spot a menos de 1 km da sua gravação no celular em andamento ou da posição que seu relógio envia uma vez ao iniciar (só guardamos o spot, não a posição) e, depois do envio, o spot da sua sessão. Se não houver nenhum spot perto, se a sessão não tiver runs detectados ou se você a apagar, você não conta como ativo. Um spot sozinho só fica verde com pelo menos 4 riders nos últimos 180 dias; spots menores só colorem um grupo, e só se os spots da região tiveram mais de 5 riders nos últimos 90 dias. Nenhum nome é mostrado. Você pode desligar isso no perfil (\"Mostrar-me no mapa de spots\").",
+        "imp.owner6": "<b>Spots ativos</b>: o mapa pinta de verde os spots onde provavelmente alguém está pumpando agora. Usamos o spot a menos de 1 km da sua gravação no celular em andamento ou da posição que seu relógio envia uma vez ao iniciar (só guardamos o spot, não a posição) e, depois do envio, o spot da sua sessão. Se não houver nenhum spot perto, se a sessão não tiver runs detectados ou se você a apagar, você não conta como ativo. Um spot sozinho só fica verde com pelo menos 4 riders nos últimos 180 dias; spots menores só colorem um grupo, e só se os spots da região tiveram mais de 5 riders nos últimos 90 dias. Nenhum nome é mostrado. Você pode desligar isso no perfil (\"Mostrar-me no mapa de spots\"). Se você deu consentimento à rede Pumpfoil sem restringir o local e o horário de início, também conta para os spots verdes nos mapas de outros servidores (também sem nomes; a chave no perfil vale para isso também).",
         "imp.ownerTitle": "🔒 Só você (o dono da sessão)",
-        "imp.privacyText": "Todos os dados enviados são armazenados permanentemente. Para excluí-los, use o botão “Excluir conta” no seu perfil (web app ou app iOS/Android) — ele remove permanentemente sua conta com todas as sessões, dados brutos e fotos. A transmissão é criptografada (HTTPS).",
+        "imp.privacyText": "Todos os dados enviados são armazenados permanentemente. Para excluí-los, use o botão “Excluir conta” no seu perfil (web app ou app iOS/Android) — ele remove permanentemente sua conta com todas as sessões, dados brutos e fotos. O que estava na rede Pumpfoil é apagado pelos outros servidores após uma marca de exclusão do pumpfoil.org, geralmente em poucos minutos; os resultados definitivos de eventos em toda a Federation permanecem (veja “Rede Pumpfoil”). A transmissão é criptografada (HTTPS).",
         "imp.privacyTitle": "Exclusão de dados",
+    ]
+
+    private static let _pt3: [String: String] = [
         "imp.public1": "<b>Fotos enviadas</b> e <b>fotos de perfil</b>: os arquivos de imagem ficam sob um link aleatório e imprevisível. Qualquer pessoa que conheça esse link (ex.: repassado) pode abrir a imagem sem conta. Dados EXIF/GPS nas fotos são removidos no envio.",
         "imp.public2": "O próprio web app e o download do app do relógio.",
         "imp.public3": "<b>Rankings de equipe públicos</b>: se a liderança de uma equipe torna seus rankings públicos, qualquer pessoa pode vê-los sem login, inclusive por links de evento compartilhados: posição, nome de exibição, iniciais e valor. Sessões, spots e fotos de perfil só são vistos por usuários logados. Buscadores não indexam páginas de equipe.",
-        "imp.public4": "<b>Eventos globais</b> do pumpfoil.org: quem tem sessões adequadas participa automaticamente, sem se inscrever. Os rankings ficam visíveis pelo link do evento mesmo sem login (posição, nome de exibição, iniciais, valor), e os seus valores contam para a classificação das suas equipes. Você pode desligar isso no perfil em “Privacidade” com “Não participar de eventos globais”; aí você também some dos eventos já encerrados.",
+        "imp.public4": "<b>Eventos globais</b> do pumpfoil.org: quem tem sessões adequadas participa automaticamente, sem se inscrever. Os rankings ficam visíveis pelo link do evento mesmo sem login (posição, nome de exibição, iniciais, valor), e os seus valores contam para a classificação das suas equipes. Você pode desligar isso no perfil em “Privacidade” com “Não participar de eventos globais”; aí você também some dos eventos já encerrados. Isso vale apenas para eventos organizados somente pelo pumpfoil.org. Em eventos em toda a Federation você só participa com seu consentimento, e um resultado definitivo permanece (veja “Rede Pumpfoil”).",
         "imp.publicTitle": "🌍 Público (qualquer pessoa na internet, sem login)",
         "imp.teams1": "<b>Você decide</b> se entra numa equipe; a janela de entrada diz antes se os rankings dela estão públicos no momento. Você pode sair quando quiser e some na hora dos rankings da equipe. Só em eventos já encerrados você continua no resultado congelado.",
-        "imp.teams2": "<b>A liderança da equipe decide</b> se os rankings são públicos, quem vê a lista de membros (só membros ou todos os usuários logados) e quais rankings e eventos existem. Ao entrar, você concorda que os rankings podem ser públicos, mesmo que agora não sejam; aí o seu nome de exibição e a sua posição ficam visíveis sem login. Não dá para ocultar membros individualmente.",
+        "imp.teams2": "<b>A liderança da equipe decide</b> se os rankings são públicos, quem vê a lista de membros (só membros ou todos os usuários logados) e quais rankings e eventos existem. Ao entrar, você concorda que os rankings podem ser públicos, mesmo que agora não sejam; aí o seu nome de exibição e a sua posição ficam visíveis sem login. Não dá para ocultar membros individualmente. Ela também decide se a equipe é mostrada na rede Pumpfoil; lá você só aparece com seu consentimento (ao entrar ou pelo seu consentimento à rede Pumpfoil).",
         "imp.teams3": "Todas as suas sessões contam, inclusive as de antes de entrar; nos eventos, só as dentro do período. Os 3 primeiros de um evento ganham um selo na página de perfil.",
         "imp.teams4": "Ao pedir para entrar, a liderança e os moderadores veem em quais spots e em quais esportes você andou até agora (só o número de sessões).",
-        "imp.teams5": "Uma equipe só aparece publicamente com nome, descrição, brasão e imagem depois da nossa aprovação. Se a sua conta for excluída, você some de todas as equipes e rankings, inclusive dos resultados de eventos congelados.",
+        "imp.teams5": "Uma equipe só aparece publicamente com nome, descrição, brasão e imagem depois da nossa aprovação. Se a sua conta for excluída, você some de todas as equipes e rankings, inclusive dos resultados de eventos congelados. A exceção são os resultados definitivos de eventos em toda a Federation dos quais você participou: eles permanecem (veja “Rede Pumpfoil”).",
         "imp.teamsTitle": "🏁 Equipes: o que você decide e o que a liderança da equipe decide",
         "imp.title": "Aviso legal",
         "imp.werteText": "Prometemos exatamente uma coisa: no servidor roda o código-fonte público do GitHub. O que ele calcula a partir dos dados enviados é o que aparece, mesmo que os números estejam errados ou sejam inesperados. Não prometemos que medições, sessões, recordes, rankings e eventos estejam corretos ou não tenham sido manipulados.",
@@ -7134,9 +7343,6 @@ enum LocTeam {
         "imp.yt2": "Só quando você <b>clica</b> num vídeo é que o player do YouTube (modo de privacidade aprimorada, youtube-nocookie.com) é carregado. O Google/YouTube então recebe seu endereço IP e pode definir cookies. Ao clicar, você consente com isso.",
         "imp.ytNote": "Provedor: Google Ireland Ltd. Mais na <a href=\"https://policies.google.com/privacy\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-400 hover:underline\">política de privacidade do Google</a>.",
         "imp.ytTitle": "Vídeos do YouTube incorporados",
-    ]
-
-    private static let _pt3: [String: String] = [
         "leader.totalDistance": "Distância on-foil total",
         "leader.totalTime": "Tempo on-foil total",
         "ref.ablehnen": "Rejeitar",
@@ -7163,6 +7369,9 @@ enum LocTeam {
         "ref.fehler.schon_gemeldet": "Esta volta já foi reportada.",
         "ref.fehler.schon_vorhanden": "Já existe uma correção para esta volta.",
         "ref.fehler.uebergang": "Este passo não é possível a partir do status atual.",
+    ]
+
+    private static let _pt4: [String: String] = [
         "ref.fehler.zu_viele": "Pedidos demais para este evento.",
         "ref.feldGrund": "Motivo",
         "ref.feldIntern": "Nota interna (só referees)",
@@ -7182,9 +7391,6 @@ enum LocTeam {
         "ref.hinweis.gemeldet": "Denunciada",
         "ref.hinweis.kurz_vor_schluss": "Começou pouco antes do fim",
         "ref.kandidaten": "Primeiros lugares por categoria",
-    ]
-
-    private static let _pt4: [String: String] = [
         "ref.kandidatenHinweis": "Os melhores lugares de cada ranking com a volta que conta. As notas indicam o que vale olhar.",
         "ref.kommentarPlatzhalter": "Comentário para os outros referees…",
         "ref.korrekturen": "Correções",
@@ -7211,6 +7417,9 @@ enum LocTeam {
         "ref.titel": "Referee Board",
         "ref.veroeffentlichen": "Publicar",
         "ref.verwerfen": "Descartar",
+    ]
+
+    private static let _pt5: [String: String] = [
         "ref.vonTeilnehmer": "Reportada por {von}",
         "ref.vorschau": "Aparece publicamente",
         "ref.wirdGeprueft": "em revisão",
@@ -7230,9 +7439,6 @@ enum LocTeam {
         "team.adresseTeilen.oeffentlich": "Você pode compartilhar e publicar este endereço em qualquer lugar, inclusive com pessoas sem conta no pumpfoil.org: elas vão ver os rankings (posição, nome, valor).",
         "team.adresseTeilen.titel": "Endereço da equipe para compartilhar",
         "team.adresseTeilen.wartet": "Os rankings estão definidos como públicos, mas a aparência ainda não foi aprovada. Até lá, quem não tem conta não vê nada neste endereço.",
-    ]
-
-    private static let _pt5: [String: String] = [
         "team.aktivste": "Equipes mais ativas",
         "team.alle": "Todas as equipes",
         "team.alleEvents": "Todos os eventos",
@@ -7259,6 +7465,9 @@ enum LocTeam {
         "team.banner.handy": "Celular",
         "team.banner.hinweis": "Imagem larga acima do cabeçalho da equipe, de preferência 1600 × 500 px (pelo menos 800 px de largura, bem mais larga do que alta).",
         "team.banner.hochladen": "Enviar banner da equipe",
+    ]
+
+    private static let _pt6: [String: String] = [
         "team.banner.rechner": "Computador",
         "team.banner.titel": "Banner da equipe",
         "team.beitritt": "Participação",
@@ -7278,9 +7487,6 @@ enum LocTeam {
         "team.err.bild_zu_hoch": "A imagem é alta demais: precisa ser pelo menos uma vez e meia mais larga do que alta.",
         "team.err.bild_zu_klein": "A imagem é pequena demais: pelo menos 800 px de largura.",
         "team.err.event_eingefroren": "O resultado já é definitivo; o evento não pode mais ser alterado.",
-    ]
-
-    private static let _pt6: [String: String] = [
         "team.err.event_leer": "Escolha pelo menos um ranking ou um total.",
         "team.err.event_vorbei": "O evento já terminou.",
         "team.err.event_zeitraum": "O fim precisa vir depois do início, no máximo 62 dias depois.",
@@ -7307,6 +7513,9 @@ enum LocTeam {
         "team.err.vorschlag_vorlauf": "Só é possível propor até 3 dias antes do início.",
         "team.err.zu_viele_events": "No máximo 20 eventos ao vivo ou em breve.",
         "team.err.zu_viele_tafeln": "No máximo 20 rankings.",
+    ]
+
+    private static let _pt7: [String: String] = [
         "team.err.zu_viele_teams": "Você já lidera o número máximo de equipes.",
         "team.err.zu_viele_wartend": "Três das suas equipes já estão aguardando aprovação.",
         "team.event.alleSpots": "Todos os spots",
@@ -7326,9 +7535,6 @@ enum LocTeam {
         "team.event.endetIn": "Termina em",
         "team.event.endstand": "Classificação final",
         "team.event.ergebnis": "Resultado",
-    ]
-
-    private static let _pt7: [String: String] = [
         "team.event.gemessen": "Medido",
         "team.event.global": "Global",
         "team.event.globalHaken": "Evento global – todos participam automaticamente, sem inscrição",
@@ -7336,7 +7542,6 @@ enum LocTeam {
         "team.event.globalHinweisAus": "Você saiu dos eventos globais.",
         "team.event.globalOptIn": "Altere em Configurações › Privacidade.",
         "team.event.globalOptOut": "Você pode sair em Configurações › Privacidade.",
-        "team.event.keineAktuellen": "Nenhum evento em andamento agora, e nenhum começa nos próximos três dias.",
         "team.event.keineGlobalen": "Nenhum evento global está acontecendo agora, e nenhum começa nos próximos três dias.",
         "team.event.keineTeams": "Ainda nenhum membro de equipe neste evento.",
         "team.event.loeschenFrage": "Excluir o evento “{titel}”?",
@@ -7351,10 +7556,14 @@ enum LocTeam {
         "team.event.mitTeams": "Com:",
         "team.event.neu": "Criar evento",
         "team.event.neuLaden": "Atualizar",
+        "team.event.nochKeine": "Esta equipe ainda não tem eventos.",
         "team.event.nochNichts": "As classificações aparecem assim que o evento começar.",
         "team.event.ohneDateien": "Contar só gravações do relógio, do app ou de conta vinculada (sem arquivos FIT, GPX ou TCX enviados à mão)",
         "team.event.ohneDateienKurz": "Só contam gravações do relógio, do app ou de conta vinculada, sem arquivos enviados.",
         "team.event.ohneVorlage": "Sem modelo",
+    ]
+
+    private static let _pt8: [String: String] = [
         "team.event.promotedBy": "promoted by {team}",
         "team.event.regelnTitel": "Regras do evento",
         "team.event.sekunden": "s",
@@ -7374,9 +7583,6 @@ enum LocTeam {
         "team.event.stand.titelVorschau": "Será avaliado com",
         "team.event.stand.vorschau": "Salvo quando o resultado é fixado.",
         "team.event.standUm": "Atualizado às {zeit}",
-    ]
-
-    private static let _pt8: [String: String] = [
         "team.event.start": "Início",
         "team.event.startIn": "Começa em",
         "team.event.status.auswertung": "apurando",
@@ -7403,6 +7609,9 @@ enum LocTeam {
         "team.event.vorlage": "Modelo",
         "team.event.vorschlag.abgelehnt": "Recusado.",
         "team.event.vorschlag.angenommen": "Este evento agora é global e mostra “promoted by” com o seu time.",
+    ]
+
+    private static let _pt9: [String: String] = [
         "team.event.vorschlag.gesperrt": "Só o pumpfoil.org altera título, período e pontuação; descrição e imagem continuam com vocês.",
         "team.event.vorschlag.hinweis": "O pumpfoil.org analisa a proposta. Se for aceita, conta quem tiver sessões adequadas e o evento mostra “promoted by” com o seu time. Depois disso, só o pumpfoil.org altera título, período e pontuação. Possível até 3 dias antes do início.",
         "team.event.vorschlag.knopf": "Propor",
@@ -7422,9 +7631,6 @@ enum LocTeam {
         "team.events": "Eventos",
         "team.eventsGlobal": "Eventos globais",
         "team.eventsMeineTeams": "Eventos das suas equipes",
-    ]
-
-    private static let _pt9: [String: String] = [
         "team.farbe": "Cor da equipe",
         "team.finden": "Encontrar equipe",
         "team.findenPlatzhalter": "Buscar nome da equipe …",
@@ -7451,6 +7657,9 @@ enum LocTeam {
         "team.ics.titel": "Assine todos os eventos globais no seu calendário – eventos novos e alterados aparecem sozinhos",
         "team.join.anfrage": "Seu pedido vai para a liderança da equipe, que decide.",
         "team.join.anfrageProfil": "Para avaliar, ela vê em quais spots e esportes você já andou até agora (só o número de sessões).",
+    ]
+
+    private static let _pt10: [String: String] = [
         "team.join.anfragen": "Enviar pedido",
         "team.join.angefragt": "Pedido enviado.",
         "team.join.beitreten": "Participar",
@@ -7470,9 +7679,6 @@ enum LocTeam {
         "team.k.sprint_60s": "Minuto lançado mais rápido",
         "team.k.sum_distance": "Distância on-foil total",
         "team.k.sum_pumps": "Total de pumps",
-    ]
-
-    private static let _pt10: [String: String] = [
         "team.k.sum_runs": "Total de voltas",
         "team.k.sum_sessions": "Sessões",
         "team.k.sum_spots": "Spots",
@@ -7499,6 +7705,9 @@ enum LocTeam {
         "team.logbuchHinweis": "Quem bateu qual recorde da equipe, e quando. Atualizado toda noite.",
         "team.logbuchLeer": "Ainda sem registros. A primeira classificação aparece na noite depois de os rankings serem criados.",
         "team.logoHochladen": "Enviar emblema",
+    ]
+
+    private static let _pt11: [String: String] = [
         "team.meine": "Minhas equipes",
         "team.mitglieder": "Membros",
         "team.mitgliederAnzahl": "{n} membros",
@@ -7518,9 +7727,6 @@ enum LocTeam {
         "team.podest.stumm": "Mudo",
         "team.podest.ton": "Tocar som do vencedor",
         "team.primaer": "Equipe principal",
-    ]
-
-    private static let _pt11: [String: String] = [
         "team.primaerHinweis": "Nos eventos globais você conta para uma equipe só: a sua equipe principal, a menos que escolha outra na página do evento.",
         "team.primaerSetzen": "Definir como equipe principal",
         "team.profilHinweis": "Crie equipes ou participe delas, com rankings próprios.",
@@ -7547,6 +7753,9 @@ enum LocTeam {
         "team.regeln.loeschen.titel": "Excluir uma equipe",
         "team.regeln.logbuch.text": "O diário de bordo registra quem bateu qual recorde da equipe, e quando. Ele é atualizado toda noite.\nA primeira entrada de um ranking é a situação na primeira noite depois de ele ser criado.\nNos melhores valores, toda melhora conta, inclusive a própria. Nos totais, só conta quando alguém assume a liderança.\nSe um recorde cai porque uma sessão foi excluída ou alguém saiu, ele é ajustado em silêncio, sem entrada.",
         "team.regeln.logbuch.titel": "Diário de bordo",
+    ]
+
+    private static let _pt12: [String: String] = [
         "team.regeln.oeffentlich.text": "Internamente, uma equipe pode fazer tudo. Para fora, ela só aparece depois que olhamos e aprovamos nome, endereço, descrição, emblema e cor.\nO banner da equipe passa pela mesma aprovação que o emblema. Qual parte aparece é a liderança que escolhe, sem nova aprovação; se ela remover o banner, ele some na hora também da página pública.\nSe uma equipe aprovada muda a aparência, isso vale na equipe na hora e para o público depois de uma nova aprovação.\nEquipes aprovadas aparecem na página “Todas as equipes”. Os eventos delas ficam na página da equipe; na comunidade aparecem só os eventos globais do pumpfoil.org.\nSe o líder deixa os rankings públicos, qualquer pessoa os vê, mesmo sem entrar, mas só posição, nome de exibição, iniciais e valor. Sessões, spots, datas e fotos de perfil só são visíveis para usuários conectados.\nBuscadores não indexam páginas de equipes.\nO líder decide quem vê a lista de membros: só os membros ou todos os usuários conectados.",
         "team.regeln.oeffentlich.titel": "O que é público",
         "team.regeln.referee.text": "Líderes e moderadores da equipe são os referees; em eventos globais, a pumpfoil.org e, em um evento proposto, também o time que o propôs. No referee board eles podem tirar voltas do ranking de um evento, por ex. outro esporte, erro de medição, a mesma saída gravada duas vezes ou ajuda externa.\nCada correção passa por etapas controladas: rascunho, em revisão, publicada. Só as publicadas valem. Elas aparecem na página do evento com o motivo e um comentário público, e o rider é avisado.\nAté o resultado ser fixado (4 horas após o fim), todo rider no ranking pode pedir aos referees que revisem a volta de outra pessoa. Cada volta só pode ser reportada uma vez.\nOs referees podem publicar ou retirar correções até 24 horas depois de o resultado ser fixado; ele é então recalculado. Depois disso, é definitivo.\nVoltas não reconhecidas não podem ser adicionadas no referee board.",
@@ -7566,9 +7775,6 @@ enum LocTeam {
         "team.sichtbar.angemeldete": "Todos os usuários conectados",
         "team.sichtbar.mitglieder": "Só membros",
         "team.sichtbarkeit": "Visibilidade",
-    ]
-
-    private static let _pt12: [String: String] = [
         "team.spotHinzu": "Adicionar",
         "team.spotWaehlen": "Escolher spot …",
         "team.spots": "Spots da equipe",
@@ -7579,8 +7785,6 @@ enum LocTeam {
         "team.stat.sessions": "Sessões",
         "team.stat.strecke": "Distância on-foil",
         "team.stat.zeit": "Tempo on-foil",
-        "team.tab.grunddaten": "Configurações básicas",
-        "team.tab.verwalten": "Gerenciamento",
         "team.tafel.alleFoils": "Todos os foils",
         "team.tafel.gpsAlle": "As classificações também contam voltas gravadas só com GPS (sem dados de movimento).",
         "team.tafel.gpsEinige": "Algumas classificações também contam voltas gravadas só com GPS (sem dados de movimento).",
@@ -7597,6 +7801,9 @@ enum LocTeam {
         "team.uebergebenFrage": "Passar a liderança para {name}? Você vira moderador.",
         "team.vergleich.ausFahrern": "de {n} riders",
         "team.vergleich.ausFahrern1": "de 1 rider",
+    ]
+
+    private static let _pt13: [String: String] = [
         "team.vergleich.hinweis": "Cada equipe soma seus {n} melhores riders. {sport}, inclusive voltas sem dados de movimento; só equipes com rankings públicos.",
         "team.vergleich.leer": "Nenhuma equipe tem sessão neste período ainda.",
         "team.vergleich.titel": "Rankings de equipes",
@@ -7614,9 +7821,6 @@ enum LocTeam {
         "wk.filter": "Categoria",
         "wk.hint": "Opcional, usado só para filtrar as classificações de eventos (p. ex. classificação feminina). Se escolher uma categoria, você aparece na lista filtrada; com “Não informado”, só na classificação geral.",
         "wk.m": "Homens",
-    ]
-
-    private static let _pt13: [String: String] = [
         "wk.nb": "Não binário",
         "wk.none": "Não informado",
         "wk.title": "Categoria de classificação",
@@ -7647,6 +7851,7 @@ enum LocTeam {
         "fw.7": "km/h máx",
         "fw.8": "bpm méd",
         "fw.9": "bpm máx",
+        "garmin.limit": "Estamos a crescer tão depressa que a Garmin não consegue acompanhar com a sua análise. Por isso, as novas ligações podem não funcionar de momento. Com a nossa app para relógio ou um ficheiro FIT, podes participar na mesma.",
         "imp.ai1": "análise de sessões individuais (deteção de erros, verificação de plausibilidade)",
         "imp.ai2": "melhoria dos nossos modelos de deteção (pump e on-foil)",
         "imp.ai3": "desenvolvimento da aplicação",
@@ -7661,17 +7866,18 @@ enum LocTeam {
         "imp.appleTitle": "Login com Apple (“Entrar com a Apple”)",
         "imp.community1": "<b>Nome de exibição</b> e <b>foto de perfil</b> (se definidos; sem nome de exibição a sessão aparece sem nome).",
         "imp.community2": "<b>Todas as sessões com foil detetado</b>: data/hora, <b>spot</b> (nome da massa de água pelo OpenStreetMap), o <b>mapa/traçado GPS</b> (ou seja, <u>onde</u> andaste em foil), número de voltas, distância, velocidade, frequência cardíaca, valores de pump/planeio e as <b>fotos</b> enviadas.",
-        "imp.community3": "<b>Recordes e rankings</b> (nome, valor, spot, número de sessões/voltas/spots).",
-        "imp.community4": "<b>Gostos</b> (contagem) e o <b>número</b> de votos “parece falsa”/“inadequada”.",
+        "imp.community3": "<b>Recordes e rankings</b> (nome, valor, spot, número de sessões/voltas/spots). Nas classificações e no feed aparecem também riders de outros servidores que deram consentimento à rede Pumpfoil.",
+        "imp.community4": "<b>Gostos</b> (contagem).",
         "imp.community5": "<b>Estado online</b>: um ponto verde na tua foto de perfil enquanto tiveres a app ou o site aberto. Só é guardada a hora da tua última atividade (ao minuto). Pode ser desativado no perfil.",
         "imp.community6": "<b>Comentários</b> nas sessões, com nome apresentado, fotografia de perfil e hora. O dono de uma sessão pode desativar os comentários no perfil e apagar comentários de outros na sua sessão; podes editar ou apagar os teus próprios comentários durante uma hora. São apagados por completo juntamente com a tua conta.",
         "imp.community7": "<b>Equipas</b>: as tuas adesões com a tua função (quem vê a lista de membros é decidido pela liderança da equipa), as tuas posições nas classificações de equipa e os emblemas de eventos na tua página de perfil. Detalhes em «Equipas».",
-        "imp.community8": "<b>Chats</b>: os chats de spot podem ser lidos por todos os utilizadores com sessão iniciada, com nome de apresentação e foto de perfil. O chat da equipa só é lido pelos membros ativos da equipa, as mensagens diretas só pelas duas pessoas envolvidas. Podes bloquear qualquer pessoa.",
-        "imp.communityIntro": "Qualquer um pode criar uma conta. Com sessão iniciada, vês de <b>todos</b> os utilizadores:",
-        "imp.communityNote": "As sessões <b>não são anónimas</b> — estão ligadas à pessoa pelo nome de apresentação. Podes eliminar qualquer sessão individualmente a qualquer momento; só as sessões que <b>ocultas</b> não aparecem nas listas da comunidade (sessões só com GPS também são apresentadas).",
+        "imp.community8": "<b>Chats</b>: os chats de spot podem ser lidos por todos os utilizadores com sessão iniciada, com nome de apresentação e foto de perfil. O chat da equipa só é lido pelos membros ativos da equipa, as mensagens diretas só pelas duas pessoas envolvidas. Podes bloquear qualquer pessoa. Se escreves com riders de outros servidores, as mensagens diretas ficam também no servidor deles.",
+        "imp.community9": "<b>Performance board</b>: todas as pessoas com conta participam automaticamente. A classificação da temporada mostra a todos os utilizadores com sessão iniciada os 10 primeiros com nome de apresentação, foto de perfil, país, pontos e dias na água, e mostra-te a tua própria linha e as dos teus amigos. Só tu vês as tuas posições diárias.",
     ]
 
     private static let _pt_PT1: [String: String] = [
+        "imp.communityIntro": "Qualquer um pode criar uma conta. Riders de outros servidores da rede Pumpfoil podem iniciar sessão aqui com a sua conta e veem o mesmo. Com sessão iniciada, vês de <b>todos</b> os utilizadores:",
+        "imp.communityNote": "As sessões <b>não são anónimas</b> — estão ligadas à pessoa pelo nome de apresentação. Podes eliminar qualquer sessão individualmente a qualquer momento; só as sessões que <b>ocultas</b> não aparecem nas listas da comunidade (sessões só com GPS também são apresentadas).",
         "imp.communityTitle": "👥 Visível para toda pessoa registrada (comunidade)",
         "imp.conn1": "Ao ligares, és reencaminhado para o respetivo fornecedor e inicias sessão lá (OAuth). Recebemos um token de acesso e os dados de treino/atividade que partilhas (incluindo traçado GPS, tempo, frequência cardíaca).",
         "imp.conn2": "Esses dados são importados apenas como as tuas próprias sessões e tratados como as tuas outras sessões.",
@@ -7686,19 +7892,38 @@ enum LocTeam {
         "imp.fbIntro": "Se iniciares sessão com a tua conta do Facebook, tratamos exclusivamente os seguintes dados:",
         "imp.fbNote": "Se removeres o pumpfoil.org nas definições do Facebook, eliminamos a ligação automaticamente; a tua conta Pumpfoil mantém-se. O estado desse pedido está em <a href=\"/datenloeschung\" class=\"text-brand-400 hover:underline\">Eliminação de dados</a>, e podes eliminar a tua conta por completo a qualquer momento no perfil.",
         "imp.fbTitle": "Início de sessão com Facebook (“Continuar com o Facebook”)",
-        "imp.friends1": "Os amigos veem toda a tua página de perfil, incluindo secções que ocultaste no perfil, e o teu peso.",
-        "imp.friends2": "Quando estás a pumpar, veem em que spot e recebem uma notificação, mesmo que te tenhas ocultado no mapa de spots. A lista de sessões e as classificações têm uma vista só com amigos.",
+        "imp.fed1": "Escolhes exatamente uma de três opções: <b>não participar</b> (predefinição), <b>nível 1</b> ou <b>nível 2</b> — em Definições › Federation ou ao entrar num evento de toda a Federation. Podes alterar a escolha a qualquer momento aí.",
+        "imp.fed10": "Cada consentimento e cada revogação é guardado com o momento e a versão do texto (sem endereço IP), para podermos comprovar o consentimento. Vês o histórico em Definições › Federation › Histórico; é apagado com a tua conta. O que está de ti neste momento em que servidor e quando foi a última vez que algo foi para lá está em Definições › Federation › Os meus dados.",
+        "imp.fed11": "<b>Proteção contra falhas:</b> um servidor de reserva do mesmo operador pode manter uma cópia em curso de todos os dados do pumpfoil.org (todas as contas, independentemente da Federation); só a usa se o pumpfoil.org falhar. Se o teu relógio não conseguir chegar ao pumpfoil.org, carrega lá uma gravação; ela é apenas guardada temporariamente e apagada após a entrega, o mais tardar após 30 dias.",
+        "imp.fed2": "<b>Nível 1 — rankings e Performance Board:</b> o teu nome de apresentação, país, foto de perfil e emblema de apoiante; por sessão a data e hora de início, desporto, equipamento (foil, estabilizador, comprimento do mastro, prancha), legenda, se o telemóvel estava na prancha, os números (runs, distância, tempo, valores máximos, pumps, planeio mais longo, sprints) e o número de gostos e comentários. Isto vai assinado para todos os servidores da rede, também para os que se juntem mais tarde, para os seus rankings, recordes, feeds, mapas de spots e heatmaps; nas classificações diárias contas apenas sem nome, como parte do grupo. Entras tu próprio em cada evento de toda a Federation. Nunca: percurso, runs individuais, fotos, frequência cardíaca, dados em bruto, e-mail.",
+        "imp.fed3": "<b>Nível 2 — além disso, percurso e detalhes:</b> runs individuais, percurso com velocidade e cadência de pump por ponto, pumps detetados, janelas de sprint, aparelho e duração, fotos (reduzidas, sem metadados) e links de vídeo — para todos os servidores acessíveis através de ligações de nível 2; servidores que só trocam o nível 1 nunca os recebem. Com o nível 2 participas automaticamente em todos os eventos de toda a Federation a partir do seu início; o cancelamento da tua participação num evento mantém-se.",
+        "imp.fed4": "Em «Privacidade na rede» podes <b>restringir</b> três dados: <b>local e spot</b> (então nenhum local, nenhum spot, não aparece em mapas de spots e heatmaps, o percurso do nível 2 fica muito deslocado), a <b>hora exata de início</b> (então só a hora cheia) e a <b>frequência cardíaca</b>. Ao dares o consentimento, local e hora de início estão pré-selecionados, a frequência cardíaca não. As definições valem para tudo o que vai para a rede, também para eventos.",
+        "imp.fed5": "A tua <b>frequência cardíaca</b> é um dado de saúde. Não está pré-selecionada e só sai com os detalhes do nível 2 se marcares «Frequência cardíaca» expressamente (art. 9.º, n.º 2, al. a) do RGPD), enquanto o visto estiver marcado, e nunca para anfitriões de eventos.",
+        "imp.fed6": "<b>Eventos de toda a Federation:</b> se participares, o anfitrião — e só ele — recebe o que a classificação precisa: nome, país, foto de perfil, categoria de classificação e, por sessão no período do evento, números, tempos, spot, foil, runs e mapa, segundo as tuas restrições e nunca com frequência cardíaca. Os dados viajam cifrados; os servidores intermédios não os conseguem ler. O evento e o resultado são vistos por todos os servidores da rede. Podes cancelar a participação até ao fim do evento mais o tempo de espera; depois disso o resultado fica público, mesmo que mais tarde elimines a tua conta (posição, evento, data, nome, país, categoria de classificação, valor). Os eventos organizados só pelo pumpfoil.org ficam no pumpfoil.org.",
+        "imp.fed7": "Só com consentimento podes pôr gosto, comentar e avaliar sessões de riders de outros servidores, escrever-lhes e tornar-te amigo deles. O que escreves fica também no servidor deles e é moderado lá. Os amigos noutros servidores veem a tua página de perfil como os amigos aqui (ver «Os teus amigos»). Sem consentimento isto não é possível, e os teus comentários não vão para outros servidores (só o seu número).",
+        "imp.fed8": "Se tiveres menos de 16 anos, nada teu sai do pumpfoil.org — nem com consentimento.",
+        "imp.fed9": "<b>Revogação</b> a qualquer momento em Definições › Federation: o pumpfoil.org envia marcas de eliminação assinadas, e todos os servidores apagam as suas cópias, normalmente em minutos. A tua participação em eventos de toda a Federation a decorrer é cancelada, sais das equipas de outros servidores e as amizades com riders de outros servidores terminam. Voltar do nível 2 ao nível 1 apaga só o percurso e os detalhes. Se eliminares uma sessão ou a tua conta, também vai uma marca de eliminação para todos os servidores. Voltar a dar consentimento só é possível uma hora após uma revogação, no mínimo.",
+        "imp.fedIntro": "O pumpfoil.org faz parte de uma rede de servidores Pumpfoil independentes. Cada servidor é da responsabilidade do seu próprio operador. Se algo teu vai para outros servidores, decides tu — a predefinição é: nada.",
+        "imp.fedMeldung": "<b>«Não parece pumpfoil»:</b> se reportares assim uma sessão de um rider de outro servidor, o reporte vai para o servidor dele — sem o teu nome, só com um pseudónimo que apenas o pumpfoil.org consegue associar a ti; isto também é possível sem consentimento. Se, ao contrário, alguém reportar uma das tuas sessões que está na rede, ela fica oculta em todo o lado até a atribuíres aqui a um desporto.",
+        "imp.fedNote": "O fundamento é o teu consentimento (art. 6.º, n.º 1, al. a) do RGPD; para a frequência cardíaca, art. 9.º, n.º 2, al. a) do RGPD). Pelos dados que outro servidor recebeu de ti é responsável o operador desse servidor; que servidores são esses neste momento está em Definições › Federation › Rede. Cópias de segurança cifradas ou espelhos em servidores de outros operadores não são escolhidos por ti: isso seria subcontratação entre os operadores e não existe atualmente para o pumpfoil.org.",
+        "imp.fedRuht": "<b>A rede está atualmente desligada.</b> Nenhum servidor de outro operador está ligado, e nada teu é enviado a outros operadores. A seguir descreve-se como funcionaria com o teu consentimento.",
+        "imp.fedTitle": "Rede Pumpfoil (Federation) — só com o teu consentimento",
+        "imp.friends1": "Os amigos veem toda a tua página de perfil, incluindo secções que ocultaste no perfil, e o teu peso. Isto vale também para amigos noutros servidores da rede Pumpfoil, se ambos tiverem dado consentimento à rede.",
+        "imp.friends2": "Quando estás a pumpar, veem em que spot e recebem uma notificação, mesmo que te tenhas ocultado no mapa de spots. A lista de sessões e as classificações têm uma vista só com amigos. A amigos noutros servidores só mostras isto com o nível 2 e se o ativares expressamente para cada amigo.",
         "imp.friends3": "Os locais ocultos continuam ocultos, os teus dados em bruto continuam privados. Vês o mesmo deles. Se um de vocês terminar a amizade, a partir daí nenhum vê os dados de amigo do outro.",
         "imp.friendsTitle": "🤝 Os teus amigos (só depois de ambos aceitarem)",
         "imp.garmin1": "<b>Que dados:</b> apenas as atividades que gravas depois de ligar a conta – percurso, tempo, velocidade, frequência cardíaca e, se o relógio a gravou, a aceleração. Descartamos atividades sem GPS, exceto se pertencerem a uma gravação da nossa própria app de relógio. Escolhes que perfis chegam em «Relógio e contas». Não obtemos atividades anteriores nem dados de saúde (sono, stress, passos …).",
-        "imp.garmin2": "<b>Para quê:</b> para detetar as tuas voltas e mostrá-las, com recordes pessoais, spots e as classificações da comunidade. Aí ficam visíveis para utilizadores com sessão iniciada, tal como as tuas outras sessões.",
+        "imp.garmin2": "<b>Para quê:</b> para detetar as tuas voltas e mostrá-las, com recordes pessoais, spots e as classificações da comunidade. Aí ficam visíveis para utilizadores com sessão iniciada, tal como as tuas outras sessões. Se tu próprio deres consentimento à rede Pumpfoil, vão também para os seus servidores, como as tuas outras sessões (ver «Rede Pumpfoil»).",
         "imp.garmin2b": "Nas classificações de equipa públicas e nos eventos globais, a posição, o nome de apresentação e o valor também aparecem sem iniciar sessão (ver «Público» acima).",
-        "imp.garmin3": "<b>Quem os recebe:</b> ninguém além de nós. Ficam guardados no nosso servidor na Hetzner Online GmbH (contrato de subcontratação, ver acima). Não vendemos os dados da Garmin nem os cedemos a terceiros.",
+        "imp.garmin3": "<b>Quem os recebe:</b> ninguém além de nós. Os dados da Garmin não vão para outros operadores, nem mesmo se tiveres dado consentimento à rede Pumpfoil. Ficam guardados no nosso servidor na Hetzner Online GmbH (contrato de subcontratação, ver acima). Não vendemos os dados da Garmin nem os cedemos de outra forma a terceiros.",
         "imp.garmin4": "<b>Sem IA:</b> os dados da Garmin não são enviados automaticamente a serviços de IA nem usados para treinar ou avaliar modelos de IA. A análise corre no nosso servidor com código próprio. Só se nos pedires expressamente ajuda com uma sessão concreta, essa única sessão pode ser analisada no âmbito do apoio de IA (ver abaixo).",
         "imp.garmin5": "<b>Os teus direitos:</b> podes ver as tuas sessões a qualquer momento, descarregá-las como ficheiro, eliminá-las uma a uma ou apagar tudo com «Eliminar conta». Desligas a conta em «Relógio e contas» ou no Garmin Connect; nesse caso eliminamos o token de acesso guardado.",
         "imp.garminIntro": "Se ligares a tua conta Garmin Connect (opcional, em «Relógio e contas»), aplica-se também o seguinte:",
         "imp.garminTitle": "Garmin Connect",
         "imp.gh1": "O repositório também contém capturas de ecrã das apps. Podem mostrar o que os membros com sessão iniciada veem na app, por exemplo nomes de apresentação de riders em recordes ou como autores de layouts de relógio, e nomes de spots.",
+    ]
+
+    private static let _pt_PT2: [String: String] = [
         "imp.gh2": "Se não quiseres que o teu nome apareça lá, escreve-nos e torná-lo-emos irreconhecível nos ficheiros atuais. As versões antigas continuam no histórico do repositório enquanto este não for reescrito.",
         "imp.gh3": "O pumpfoil.org apenas aponta para o GitHub e não carrega nada de lá. Em github.com aplica-se a política de privacidade do GitHub.",
         "imp.gh4": "O Pumpfoil é desenvolvido com a ajuda do assistente de IA Claude, que publica por si próprio as alterações ao código-fonte no GitHub. Os dados dos utilizadores não pertencem lá e nunca são carregados de propósito; cada publicação é verificada automaticamente. Ainda assim, não é possível excluir que partes deles se tornem públicas por engano, por exemplo nomes de apresentação, locais e horas de sessões ou dados de sensores (percursos GPS, dados de movimento, frequência cardíaca). O que esteve uma vez no GitHub pode ter sido copiado por outros e já não pode ser totalmente retirado. <b>Se não quiseres correr esse risco, não graves nem carregues sessões com o Pumpfoil.</b>",
@@ -7716,14 +7941,12 @@ enum LocTeam {
         "imp.hostTitle": "Servidor e alojamento",
         "imp.huawei1": "<b>Transferência:</b> a app do relógio envia a tua gravação (percurso GPS, hora, dados de movimento, frequência cardíaca) através do HUAWEI Health para a app Pumpfoil no teu telemóvel Android (HUAWEI Wear Engine), que a carrega em pumpfoil.org. Os HUAWEI WATCH 3, 4 e 5 também podem carregar diretamente depois de associados com um código.",
         "imp.huawei2": "<b>Acesso no telemóvel:</b> apenas informações básicas dos teus relógios HUAWEI emparelhados (nome, estado da ligação, se a app Pumpfoil está instalada no relógio). Não lemos dados do teu HUAWEI ID, do HUAWEI Health nem de outras apps.",
-        "imp.huawei3": "As gravações são guardadas apenas como as tuas próprias sessões e tratadas como as restantes. Sem partilha com terceiros, sem publicidade.",
-    ]
-
-    private static let _pt_PT2: [String: String] = [
+        "imp.huawei3": "As gravações são guardadas apenas como as tuas próprias sessões e tratadas como as restantes. Sem partilha com terceiros, exceto com servidores da rede Pumpfoil se tu próprio deres consentimento; sem publicidade.",
         "imp.huawei4": "Podes revogar o acesso a qualquer momento: na app Pumpfoil, no cartão do relógio HUAWEI («Desligar»), ou no HUAWEI Health. A Huawei é responsável pelo tratamento do seu lado de acordo com a sua própria política de privacidade.",
+        "imp.huawei5": "<b>Registo técnico:</b> Quando ligas um relógio HUAWEI, ou tentas fazê-lo, a app Android envia para pumpfoil.org um registo técnico dessa ligação: modelo do relógio e do telemóvel, versões da app e do sistema, e horas e resultados da permissão, da ligação, da transferência e do início de sessão. Não contém locais, medições nem palavras-passe, serve apenas para encontrar erros e é apagado após 90 dias ou juntamente com a tua conta.",
         "imp.huaweiIntro": "Se gravares com a app Pumpfoil num relógio HUAWEI, a gravação chega-nos através do teu telemóvel:",
         "imp.huaweiTitle": "Relógios HUAWEI (HUAWEI Health / Wear Engine)",
-        "imp.intro": "Esta app é uma comunidade: as sessões de foil são partilhadas com os outros. Aqui está exatamente que dados são visíveis para quem.",
+        "imp.intro": "Esta app é uma comunidade: as sessões de foil são partilhadas com os outros. Aqui está exatamente que dados são visíveis para quem. O que, com o teu consentimento, também fica visível na rede Pumpfoil está descrito em «Rede Pumpfoil».",
         "imp.map1": "O <b>mapa de ruas</b> vem do <b>OpenStreetMap</b>. Ao exibir um mapa, o teu navegador carrega os blocos diretamente dos servidores deles, transmitindo o teu endereço IP e a área exibida. Fornecedor: OpenStreetMap Foundation, Reino Unido.",
         "imp.map2": "Se mudares para <b>Satélite</b> com o botão no mapa, as imagens aéreas vêm da <b>Esri</b> (Esri, Maxar, Earthstar Geographics) — também diretamente dos servidores deles e também com o teu endereço IP. Isso acontece <b>apenas</b> se mudares; a tua escolha fica guardada localmente no teu aparelho.",
         "imp.mapApple": "No <b>app para iPhone e Apple Watch</b>, tanto o mapa QUANTO as imagens aéreas vêm do <b>Apple Mapas</b>, não do OpenStreetMap nem da Esri. Exibir um mapa envia a área exibida à Apple; a Apple é responsável por isso conforme a política de privacidade dela. O <b>app Android</b> funciona como o navegador: mapa de ruas do OpenStreetMap, imagens aéreas da Esri.",
@@ -7740,22 +7963,25 @@ enum LocTeam {
         "imp.owner1": "<b>Dados em bruto</b> das tuas sessões (pontos GPS individuais, aceleração a 25 Hz) — ex.: para rotulagem.",
         "imp.owner2": "Rótulos, recorte, reanálise, envio/exclusão de fotos.",
         "imp.owner3": "O teu <b>endereço de e-mail</b> e definições da conta — nunca visíveis a outros utilizadores.",
-        "imp.owner4": "Só tu vês quem gostou da tua sessão; os outros veem apenas o número. Quem assinalou “parece falso” ou “impróprio” não é mostrado a ninguém.",
+        "imp.owner4": "Só tu vês quem gostou da tua sessão; os outros veem apenas o número. Quem assinalou “Não parece pumpfoil” não é mostrado a ninguém.",
         "imp.owner5": "<b>Gravações a decorrer</b>: se o gravador do telemóvel envia em direto (interruptor «Enviar em direto» no perfil, pode ser desligado), os dados de GPS e movimento chegam ao nosso servidor já durante a gravação. Vês que está a gravar e desde quando nos teus outros dispositivos e relógios. Com o teu nome, além de ti só os teus amigos confirmados o veem, juntamente com o spot (ver «Os teus amigos»); sem nome, o teu spot pode ficar verde no mapa de spots (ponto seguinte). Nos relógios, «provavelmente a gravar» deduz-se apenas do momento em que a app do relógio comunicou pela última vez. A sessão em si só aparece aos outros quando termina.",
-        "imp.owner6": "<b>Spots ativos</b>: o mapa pinta de verde os spots onde provavelmente alguém está a pumpar agora. Usamos o spot a menos de 1 km da tua gravação no telemóvel em curso ou da posição que o teu relógio envia uma vez ao iniciar (só guardamos o spot, não a posição) e, depois do envio, o spot da tua sessão. Se não houver nenhum spot perto, se a sessão não tiver runs detetados ou se a apagares, não contas como ativo. Um spot sozinho só fica verde com pelo menos 4 riders nos últimos 180 dias; os spots mais pequenos só colorem um grupo, e só se os spots da zona tiveram mais de 5 riders nos últimos 90 dias. Não são mostrados nomes. Podes desligar isto no perfil («Mostrar-me no mapa de spots»).",
+        "imp.owner6": "<b>Spots ativos</b>: o mapa pinta de verde os spots onde provavelmente alguém está a pumpar agora. Usamos o spot a menos de 1 km da tua gravação no telemóvel em curso ou da posição que o teu relógio envia uma vez ao iniciar (só guardamos o spot, não a posição) e, depois do envio, o spot da tua sessão. Se não houver nenhum spot perto, se a sessão não tiver runs detetados ou se a apagares, não contas como ativo. Um spot sozinho só fica verde com pelo menos 4 riders nos últimos 180 dias; os spots mais pequenos só colorem um grupo, e só se os spots da zona tiveram mais de 5 riders nos últimos 90 dias. Não são mostrados nomes. Podes desligar isto no perfil («Mostrar-me no mapa de spots»). Se deste consentimento à rede Pumpfoil sem restringir o local e a hora de início, também contas para os spots verdes nos mapas de outros servidores (também sem nomes; o interruptor do perfil aplica-se igualmente).",
         "imp.ownerTitle": "🔒 Só tu (o dono da sessão)",
-        "imp.privacyText": "Todos os dados enviados são armazenados permanentemente. Para os eliminares, usa o botão “Eliminar conta” no teu perfil (web app ou app iOS/Android) — remove permanentemente a tua conta com todas as sessões, dados em bruto e fotos. A transmissão é encriptada (HTTPS).",
+        "imp.privacyText": "Todos os dados enviados são armazenados permanentemente. Para os eliminares, usa o botão “Eliminar conta” no teu perfil (web app ou app iOS/Android) — remove permanentemente a tua conta com todas as sessões, dados em bruto e fotos. O que estava na rede Pumpfoil é apagado pelos outros servidores após uma marca de eliminação do pumpfoil.org, normalmente em minutos; os resultados definitivos de eventos de toda a Federation mantêm-se (ver «Rede Pumpfoil»). A transmissão é encriptada (HTTPS).",
         "imp.privacyTitle": "Exclusão de dados",
+    ]
+
+    private static let _pt_PT3: [String: String] = [
         "imp.public1": "<b>Fotos enviadas</b> e <b>fotos de perfil</b>: os ficheiros de imagem ficam sob uma ligação aleatória e imprevisível. Qualquer pessoa que conheça essa ligação (ex.: reencaminhada) pode abrir a imagem sem conta. Dados EXIF/GPS nas fotos são removidos no envio.",
         "imp.public2": "O próprio web app e o download do app do relógio.",
         "imp.public3": "<b>Classificações de equipa públicas</b>: se a liderança de uma equipa tornar as suas classificações públicas, qualquer pessoa as vê sem iniciar sessão, também através de ligações de evento partilhadas: posição, nome de apresentação, iniciais e valor. Sessões, spots e fotos de perfil só são vistos por utilizadores com sessão iniciada. Os motores de pesquisa não indexam páginas de equipa.",
-        "imp.public4": "<b>Eventos globais</b> do pumpfoil.org: quem tem sessões adequadas participa automaticamente, sem se inscrever. As classificações são visíveis pela ligação do evento mesmo sem iniciar sessão (posição, nome de apresentação, iniciais, valor), e os teus valores contam para a classificação das tuas equipas. Podes desligar isto no perfil em «Privacidade» com «Não participar em eventos globais»; nesse caso desapareces também dos eventos já terminados.",
+        "imp.public4": "<b>Eventos globais</b> do pumpfoil.org: quem tem sessões adequadas participa automaticamente, sem se inscrever. As classificações são visíveis pela ligação do evento mesmo sem iniciar sessão (posição, nome de apresentação, iniciais, valor), e os teus valores contam para a classificação das tuas equipas. Podes desligar isto no perfil em «Privacidade» com «Não participar em eventos globais»; nesse caso desapareces também dos eventos já terminados. Isto só se aplica a eventos organizados apenas pelo pumpfoil.org. Nos eventos de toda a Federation só participas com o teu consentimento, e um resultado definitivo mantém-se (ver «Rede Pumpfoil»).",
         "imp.publicTitle": "🌍 Público (qualquer pessoa na internet, sem login)",
         "imp.teams1": "<b>Decides tu</b> se entras numa equipa; a janela de adesão diz-te antes se as classificações dela estão públicas nesse momento. Podes sair quando quiseres e desapareces logo das classificações da equipa. Só nos eventos já terminados ficas no resultado congelado.",
-        "imp.teams2": "<b>A liderança da equipa decide</b> se as classificações são públicas, quem vê a lista de membros (só membros ou todos os utilizadores com sessão iniciada) e que classificações e eventos existem. Ao aderires, aceitas que as classificações possam ser públicas, mesmo que agora não sejam; nesse caso o teu nome de apresentação e a tua posição ficam visíveis sem iniciar sessão. Não é possível ocultar membros individualmente.",
+        "imp.teams2": "<b>A liderança da equipa decide</b> se as classificações são públicas, quem vê a lista de membros (só membros ou todos os utilizadores com sessão iniciada) e que classificações e eventos existem. Ao aderires, aceitas que as classificações possam ser públicas, mesmo que agora não sejam; nesse caso o teu nome de apresentação e a tua posição ficam visíveis sem iniciar sessão. Não é possível ocultar membros individualmente. Também decide se a equipa é mostrada na rede Pumpfoil; aí só apareces com o teu consentimento (ao aderir ou através do teu consentimento à rede Pumpfoil).",
         "imp.teams3": "Contam todas as tuas sessões, incluindo as de antes de aderires; nos eventos, só as dentro do período. Os 3 primeiros de um evento recebem um emblema na sua página de perfil.",
         "imp.teams4": "Ao pedires para aderir, a liderança e os moderadores veem em que spots e em que desportos andaste até agora (só o número de sessões).",
-        "imp.teams5": "Uma equipa só aparece publicamente com nome, descrição, brasão e imagem depois da nossa aprovação. Se a tua conta for eliminada, desapareces de todas as equipas e classificações, incluindo dos resultados de eventos congelados.",
+        "imp.teams5": "Uma equipa só aparece publicamente com nome, descrição, brasão e imagem depois da nossa aprovação. Se a tua conta for eliminada, desapareces de todas as equipas e classificações, incluindo dos resultados de eventos congelados. Excetuam-se os resultados definitivos de eventos de toda a Federation em que participaste: esses mantêm-se (ver «Rede Pumpfoil»).",
         "imp.teamsTitle": "🏁 Equipas: o que decides tu e o que decide a liderança da equipa",
         "imp.title": "Aviso legal",
         "imp.werteText": "Prometemos exatamente uma coisa: no servidor corre o código-fonte público do GitHub. O que ele calcula a partir dos dados enviados é o que é apresentado, mesmo que os números estejam errados ou sejam inesperados. Não prometemos que medições, sessões, recordes, classificações e eventos estejam corretos ou não tenham sido manipulados.",
@@ -7765,9 +7991,6 @@ enum LocTeam {
         "imp.yt2": "Só quando <b>clicas</b> num vídeo é que o leitor do YouTube (modo de privacidade melhorada, youtube-nocookie.com) é carregado. A Google/YouTube recebe então o teu endereço IP e pode definir cookies. Ao clicares, consentes com isso.",
         "imp.ytNote": "Provedor: Google Ireland Ltd. Mais na <a href=\"https://policies.google.com/privacy\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-400 hover:underline\">política de privacidade do Google</a>.",
         "imp.ytTitle": "Vídeos do YouTube incorporados",
-    ]
-
-    private static let _pt_PT3: [String: String] = [
         "leader.totalDistance": "Distância on-foil total",
         "leader.totalTime": "Tempo on-foil total",
         "ref.ablehnen": "Rejeitar",
@@ -7794,6 +8017,9 @@ enum LocTeam {
         "ref.fehler.schon_gemeldet": "Esta volta já foi reportada.",
         "ref.fehler.schon_vorhanden": "Já existe uma correção para esta volta.",
         "ref.fehler.uebergang": "Este passo não é possível a partir do status atual.",
+    ]
+
+    private static let _pt_PT4: [String: String] = [
         "ref.fehler.zu_viele": "Pedidos demais para este evento.",
         "ref.feldGrund": "Motivo",
         "ref.feldIntern": "Nota interna (só referees)",
@@ -7813,9 +8039,6 @@ enum LocTeam {
         "ref.hinweis.gemeldet": "Reportada",
         "ref.hinweis.kurz_vor_schluss": "Começou pouco antes do fim",
         "ref.kandidaten": "Primeiros lugares por categoria",
-    ]
-
-    private static let _pt_PT4: [String: String] = [
         "ref.kandidatenHinweis": "Os melhores lugares de cada ranking com a volta que conta. As notas indicam o que vale olhar.",
         "ref.kommentarPlatzhalter": "Comentário para os outros referees…",
         "ref.korrekturen": "Correções",
@@ -7842,6 +8065,9 @@ enum LocTeam {
         "ref.titel": "Referee Board",
         "ref.veroeffentlichen": "Publicar",
         "ref.verwerfen": "Descartar",
+    ]
+
+    private static let _pt_PT5: [String: String] = [
         "ref.vonTeilnehmer": "Reportada por {von}",
         "ref.vorschau": "Aparece publicamente",
         "ref.wirdGeprueft": "em revisão",
@@ -7861,9 +8087,6 @@ enum LocTeam {
         "team.adresseTeilen.oeffentlich": "Podes partilhar e publicar este endereço em qualquer lado, também com pessoas sem conta no pumpfoil.org: vão ver os rankings (posição, nome, valor).",
         "team.adresseTeilen.titel": "Endereço da equipa para partilhar",
         "team.adresseTeilen.wartet": "Os rankings estão definidos como públicos, mas a apresentação ainda não foi aprovada. Até lá, quem não tem conta não vê nada neste endereço.",
-    ]
-
-    private static let _pt_PT5: [String: String] = [
         "team.aktivste": "Equipas mais ativas",
         "team.alle": "Todas as equipas",
         "team.alleEvents": "Todos os eventos",
@@ -7890,6 +8113,9 @@ enum LocTeam {
         "team.banner.handy": "Telemóvel",
         "team.banner.hinweis": "Imagem larga por cima do cabeçalho da equipa, de preferência 1600 × 500 px (pelo menos 800 px de largura, bem mais larga do que alta).",
         "team.banner.hochladen": "Carregar banner da equipa",
+    ]
+
+    private static let _pt_PT6: [String: String] = [
         "team.banner.rechner": "Computador",
         "team.banner.titel": "Banner da equipa",
         "team.beitritt": "Adesão",
@@ -7909,9 +8135,6 @@ enum LocTeam {
         "team.err.bild_zu_hoch": "A imagem é demasiado alta: tem de ser pelo menos uma vez e meia mais larga do que alta.",
         "team.err.bild_zu_klein": "A imagem é demasiado pequena: pelo menos 800 px de largura.",
         "team.err.event_eingefroren": "O resultado já é definitivo; o evento já não pode ser alterado.",
-    ]
-
-    private static let _pt_PT6: [String: String] = [
         "team.err.event_leer": "Escolhe pelo menos um ranking ou um total.",
         "team.err.event_vorbei": "O evento já terminou.",
         "team.err.event_zeitraum": "O fim tem de ser depois do início, no máximo 62 dias depois.",
@@ -7938,6 +8161,9 @@ enum LocTeam {
         "team.err.vorschlag_vorlauf": "Só é possível propor até 3 dias antes do início.",
         "team.err.zu_viele_events": "No máximo 20 eventos a decorrer ou em breve.",
         "team.err.zu_viele_tafeln": "No máximo 20 rankings.",
+    ]
+
+    private static let _pt_PT7: [String: String] = [
         "team.err.zu_viele_teams": "Já lideras o número máximo de equipas.",
         "team.err.zu_viele_wartend": "Três das tuas equipas já estão a aguardar aprovação.",
         "team.event.alleSpots": "Todos os spots",
@@ -7957,9 +8183,6 @@ enum LocTeam {
         "team.event.endetIn": "Termina daqui a",
         "team.event.endstand": "Classificação final",
         "team.event.ergebnis": "Resultado",
-    ]
-
-    private static let _pt_PT7: [String: String] = [
         "team.event.gemessen": "Medido",
         "team.event.global": "Global",
         "team.event.globalHaken": "Evento global – todos participam automaticamente, sem inscrição",
@@ -7967,7 +8190,6 @@ enum LocTeam {
         "team.event.globalHinweisAus": "Saíste dos eventos globais.",
         "team.event.globalOptIn": "Altera em Definições › Privacidade.",
         "team.event.globalOptOut": "Podes sair em Definições › Privacidade.",
-        "team.event.keineAktuellen": "Nenhum evento a decorrer agora, e nenhum começa nos próximos três dias.",
         "team.event.keineGlobalen": "Não está a decorrer nenhum evento global, e nenhum começa nos próximos três dias.",
         "team.event.keineTeams": "Ainda nenhum membro de equipa neste evento.",
         "team.event.loeschenFrage": "Eliminar o evento «{titel}»?",
@@ -7982,10 +8204,14 @@ enum LocTeam {
         "team.event.mitTeams": "Com:",
         "team.event.neu": "Criar evento",
         "team.event.neuLaden": "Atualizar",
+        "team.event.nochKeine": "Esta equipa ainda não tem eventos.",
         "team.event.nochNichts": "As classificações aparecem assim que o evento começar.",
         "team.event.ohneDateien": "Contar só gravações do relógio, da app ou de conta ligada (sem ficheiros FIT, GPX ou TCX carregados à mão)",
         "team.event.ohneDateienKurz": "Só contam gravações do relógio, da app ou de conta ligada, sem ficheiros carregados.",
         "team.event.ohneVorlage": "Sem modelo",
+    ]
+
+    private static let _pt_PT8: [String: String] = [
         "team.event.promotedBy": "promoted by {team}",
         "team.event.regelnTitel": "Regras do evento",
         "team.event.sekunden": "s",
@@ -8005,9 +8231,6 @@ enum LocTeam {
         "team.event.stand.titelVorschau": "Será avaliado com",
         "team.event.stand.vorschau": "Salvo quando o resultado é fixado.",
         "team.event.standUm": "Atualizado às {zeit}",
-    ]
-
-    private static let _pt_PT8: [String: String] = [
         "team.event.start": "Início",
         "team.event.startIn": "Começa daqui a",
         "team.event.status.auswertung": "a apurar",
@@ -8034,6 +8257,9 @@ enum LocTeam {
         "team.event.vorlage": "Modelo",
         "team.event.vorschlag.abgelehnt": "Recusado.",
         "team.event.vorschlag.angenommen": "Este evento é agora global e mostra «promoted by» com a tua equipa.",
+    ]
+
+    private static let _pt_PT9: [String: String] = [
         "team.event.vorschlag.gesperrt": "Só o pumpfoil.org altera o título, o período e a pontuação; a descrição e a imagem continuam convosco.",
         "team.event.vorschlag.hinweis": "O pumpfoil.org analisa a proposta. Se for aceite, conta quem tiver sessões adequadas e o evento mostra «promoted by» com a tua equipa. Depois disso, só o pumpfoil.org altera o título, o período e a pontuação. Possível até 3 dias antes do início.",
         "team.event.vorschlag.knopf": "Propor",
@@ -8053,9 +8279,6 @@ enum LocTeam {
         "team.events": "Eventos",
         "team.eventsGlobal": "Eventos globais",
         "team.eventsMeineTeams": "Eventos das tuas equipas",
-    ]
-
-    private static let _pt_PT9: [String: String] = [
         "team.farbe": "Cor da equipa",
         "team.finden": "Encontrar equipa",
         "team.findenPlatzhalter": "Procurar nome da equipa …",
@@ -8082,6 +8305,9 @@ enum LocTeam {
         "team.ics.titel": "Subscreva todos os eventos globais no seu calendário – eventos novos e alterados aparecem sozinhos",
         "team.join.anfrage": "O teu pedido vai para a liderança da equipa, que decide.",
         "team.join.anfrageProfil": "Para avaliar, vê em que spots e desportos já andaste até agora (só o número de sessões).",
+    ]
+
+    private static let _pt_PT10: [String: String] = [
         "team.join.anfragen": "Enviar pedido",
         "team.join.angefragt": "Pedido enviado.",
         "team.join.beitreten": "Aderir",
@@ -8101,9 +8327,6 @@ enum LocTeam {
         "team.k.sprint_60s": "Minuto lançado mais rápido",
         "team.k.sum_distance": "Distância on-foil total",
         "team.k.sum_pumps": "Total de pumps",
-    ]
-
-    private static let _pt_PT10: [String: String] = [
         "team.k.sum_runs": "Total de voltas",
         "team.k.sum_sessions": "Sessões",
         "team.k.sum_spots": "Spots",
@@ -8130,6 +8353,9 @@ enum LocTeam {
         "team.logbuchHinweis": "Quem bateu qual recorde da equipa, e quando. Atualizado todas as noites.",
         "team.logbuchLeer": "Ainda sem registos. A primeira classificação aparece na noite a seguir à criação dos rankings.",
         "team.logoHochladen": "Enviar emblema",
+    ]
+
+    private static let _pt_PT11: [String: String] = [
         "team.meine": "As minhas equipas",
         "team.mitglieder": "Membros",
         "team.mitgliederAnzahl": "{n} membros",
@@ -8149,9 +8375,6 @@ enum LocTeam {
         "team.podest.stumm": "Silenciar",
         "team.podest.ton": "Tocar som do vencedor",
         "team.primaer": "Equipa principal",
-    ]
-
-    private static let _pt_PT11: [String: String] = [
         "team.primaerHinweis": "Nos eventos globais contas para uma só equipa: a tua equipa principal, a não ser que escolhas outra na página do evento.",
         "team.primaerSetzen": "Definir como equipa principal",
         "team.profilHinweis": "Cria equipas ou junta-te a elas, com rankings próprios.",
@@ -8178,6 +8401,9 @@ enum LocTeam {
         "team.regeln.loeschen.titel": "Eliminar uma equipa",
         "team.regeln.logbuch.text": "O diário de bordo regista quem bateu qual recorde da equipa, e quando. É atualizado todas as noites.\nA primeira entrada de um ranking é a situação na primeira noite depois de ter sido criado.\nNos melhores valores conta cada melhoria, incluindo a própria. Nos totais só conta quando alguém passa para a frente.\nSe um recorde desce porque uma sessão foi eliminada ou alguém saiu, é ajustado discretamente, sem entrada.",
         "team.regeln.logbuch.titel": "Diário de bordo",
+    ]
+
+    private static let _pt_PT12: [String: String] = [
         "team.regeln.oeffentlich.text": "Internamente, uma equipa pode fazer tudo. Para fora, só aparece depois de vermos e aprovarmos o nome, o endereço, a descrição, o emblema e a cor.\nO banner da equipa passa pela mesma aprovação que o emblema. Que parte se vê escolhe a liderança, sem nova aprovação; se o remover, desaparece de imediato também da página pública.\nSe uma equipa aprovada altera a sua aparência, isso vale logo dentro da equipa e para o público só depois de uma nova aprovação.\nAs equipas aprovadas aparecem na página «Todas as equipas». Os seus eventos estão na página da equipa; na comunidade só aparecem os eventos globais do pumpfoil.org.\nSe o líder torna os rankings públicos, qualquer pessoa os vê, mesmo sem iniciar sessão, mas só a posição, o nome de exibição, as iniciais e o valor. Sessões, spots, datas e fotos de perfil só são visíveis para utilizadores com sessão iniciada.\nOs motores de busca não indexam as páginas das equipas.\nO líder decide quem vê a lista de membros: só os membros ou todos os utilizadores com sessão iniciada.",
         "team.regeln.oeffentlich.titel": "O que é público",
         "team.regeln.referee.text": "Líderes e moderadores da equipe são os referees; em eventos globais, a pumpfoil.org e, num evento proposto, também a equipa que o propôs. No referee board eles podem tirar voltas do ranking de um evento, por ex. outro desporto, erro de medição, a mesma saída gravada duas vezes ou ajuda externa.\nCada correção passa por etapas controladas: rascunho, em revisão, publicada. Só as publicadas valem. Elas aparecem na página do evento com o motivo e um comentário público, e o rider é avisado.\nAté o resultado ser fixado (4 horas após o fim), todo rider no ranking pode pedir aos referees que revisem a volta de outra pessoa. Cada volta só pode ser reportada uma vez.\nOs referees podem publicar ou retirar correções até 24 horas depois de o resultado ser fixado; ele é então recalculado. Depois disso, é definitivo.\nVoltas não reconhecidas não podem ser adicionadas no referee board.",
@@ -8197,9 +8423,6 @@ enum LocTeam {
         "team.sichtbar.angemeldete": "Todos os utilizadores com sessão iniciada",
         "team.sichtbar.mitglieder": "Só membros",
         "team.sichtbarkeit": "Visibilidade",
-    ]
-
-    private static let _pt_PT12: [String: String] = [
         "team.spotHinzu": "Adicionar",
         "team.spotWaehlen": "Escolher spot …",
         "team.spots": "Spots da equipa",
@@ -8210,8 +8433,6 @@ enum LocTeam {
         "team.stat.sessions": "Sessões",
         "team.stat.strecke": "Distância on-foil",
         "team.stat.zeit": "Tempo on-foil",
-        "team.tab.grunddaten": "Definições básicas",
-        "team.tab.verwalten": "Gestão",
         "team.tafel.alleFoils": "Todos os foils",
         "team.tafel.gpsAlle": "As classificações também contam voltas gravadas só com GPS (sem dados de movimento).",
         "team.tafel.gpsEinige": "Algumas classificações também contam voltas gravadas só com GPS (sem dados de movimento).",
@@ -8228,6 +8449,9 @@ enum LocTeam {
         "team.uebergebenFrage": "Passar a liderança a {name}? Passas a ser moderador.",
         "team.vergleich.ausFahrern": "de {n} riders",
         "team.vergleich.ausFahrern1": "de 1 rider",
+    ]
+
+    private static let _pt_PT13: [String: String] = [
         "team.vergleich.hinweis": "Cada equipa soma os seus {n} melhores riders. {sport}, incluindo voltas sem dados de movimento; só equipas com classificações públicas.",
         "team.vergleich.leer": "Nenhuma equipa tem ainda uma sessão neste período.",
         "team.vergleich.titel": "Classificações de equipas",
@@ -8245,9 +8469,6 @@ enum LocTeam {
         "wk.filter": "Categoria",
         "wk.hint": "Opcional, serve apenas para filtrar as classificações de eventos (p. ex. classificação feminina). Se escolheres uma categoria, apareces na lista filtrada; com “Não indicado”, só na classificação geral.",
         "wk.m": "Homens",
-    ]
-
-    private static let _pt_PT13: [String: String] = [
         "wk.nb": "Não binário",
         "wk.none": "Não indicado",
         "wk.title": "Categoria de classificação",
@@ -8278,6 +8499,7 @@ enum LocTeam {
         "fw.7": "km/h 最大",
         "fw.8": "bpm 平均",
         "fw.9": "bpm 最大",
+        "garmin.limit": "急成長中のため、Garmin の審査が追いついていません。そのため、新しい連携が一時的にできない場合があります。ウォッチアプリまたは FIT ファイルを使えば、引き続き参加できます。",
         "imp.ai1": "個々のセッションの分析（不具合の調査、妥当性の確認）",
         "imp.ai2": "当方の検出モデルの改善（ポンプおよびオンフォイルの検出）",
         "imp.ai3": "アプリの改良",
@@ -8292,17 +8514,18 @@ enum LocTeam {
         "imp.appleTitle": "Apple サインイン（「Sign in with Apple」）",
         "imp.community1": "<b>表示名</b>と<b>プロフィール画像</b>（設定されている場合。表示名がなければセッションは名前なしで表示されます）。",
         "imp.community2": "<b>フォイリングが検出されたすべてのセッション</b>：日時、<b>スポット</b>（OpenStreetMap の水域名）、<b>地図/GPS トラック</b>（つまり<u>どこで</u>フォイリングしたか）、ラン数、距離、速度、心拍数、ポンプ/グライド値、アップロードした<b>写真</b>。",
-        "imp.community3": "<b>記録とランキング</b>（名前、値、スポット、セッション/ラン/スポット数）。",
-        "imp.community4": "<b>いいね</b>（数）と「偽物っぽい」/「不適切」投票の<b>数</b>。",
+        "imp.community3": "<b>記録とランキング</b>（名前、値、スポット、セッション/ラン/スポット数）。ランキングとフィードには、Pumpfoilネットワークに同意した他のサーバーのライダーも表示されます。",
+        "imp.community4": "<b>いいね</b>（数）。",
         "imp.community5": "<b>オンライン状態</b>：アプリやサイトを開いている間、プロフィール画像に緑の点が表示されます。保存されるのは最後に操作した時刻（分単位）だけです。プロフィールでオフにできます。",
         "imp.community6": "セッションへの<b>コメント</b>(表示名、プロフィール画像、日時付き)。セッションの持ち主はプロフィールでコメントをオフにでき、自分のセッションに付いた他の人のコメントを削除できます。自分のコメントは1時間以内なら編集・削除できます。アカウント削除時にすべて削除されます。",
         "imp.community7": "<b>チーム</b>：あなたの所属と役割（メンバー一覧を誰が見られるかはチームのリーダーが決めます）、チームランキングでの順位、プロフィールページのイベントバッジ。詳しくは「チーム」を参照。",
-        "imp.community8": "<b>チャット</b>：スポットチャットはログインしたすべてのユーザーが表示名とプロフィール画像付きで読めます。チームチャットはそのチームのアクティブなメンバーだけ、ダイレクトメッセージは当事者の2人だけが読めます。誰でもブロックできます。",
-        "imp.communityIntro": "誰でもアカウントを作成できます。ログインすると、<b>すべての</b>ユーザーの次の情報が見えます：",
-        "imp.communityNote": "セッションは<b>匿名ではありません</b> — 表示名を通じて本人に紐づきます。どのセッションもいつでも個別に削除できます。<b>非表示</b>にしたセッションだけがコミュニティ一覧に表示されません（GPS のみのセッションも表示されます）。",
+        "imp.community8": "<b>チャット</b>：スポットチャットはログインしたすべてのユーザーが表示名とプロフィール画像付きで読めます。チームチャットはそのチームのアクティブなメンバーだけ、ダイレクトメッセージは当事者の2人だけが読めます。誰でもブロックできます。他のサーバーのライダーとやり取りする場合、ダイレクトメッセージは相手のサーバーにも保存されます。",
+        "imp.community9": "<b>Performance board</b>：アカウントを持つ人は全員自動的に参加します。シーズンランキングでは、ログインしたすべてのユーザーに上位10名の表示名、プロフィール画像、国、ポイント、水上日数が表示され、あなたには自分とフレンドの行も表示されます。日ごとの順位が見えるのは本人だけです。",
     ]
 
     private static let _ja1: [String: String] = [
+        "imp.communityIntro": "誰でもアカウントを作成できます。Pumpfoilネットワークの他のサーバーのライダーも、自分のアカウントでここにログインでき、同じものが見えます。ログインすると、<b>すべての</b>ユーザーの次の情報が見えます：",
+        "imp.communityNote": "セッションは<b>匿名ではありません</b> — 表示名を通じて本人に紐づきます。どのセッションもいつでも個別に削除できます。<b>非表示</b>にしたセッションだけがコミュニティ一覧に表示されません（GPS のみのセッションも表示されます）。",
         "imp.communityTitle": "👥 登録済みの全員に見える（コミュニティ）",
         "imp.conn1": "連携の際、それぞれのプロバイダにリダイレクトされ、そこでサインインします（OAuth）。私たちはアクセストークンと、あなたが共有するトレーニング／ワークアウトデータ（GPS トラック、時間、心拍数を含む）を受け取ります。",
         "imp.conn2": "このデータはあなた自身のセッションとしてのみインポートされ、他のセッションと同様に扱われます。",
@@ -8317,19 +8540,38 @@ enum LocTeam {
         "imp.fbIntro": "Facebook アカウントでサインインした場合、当サイトは次のデータのみを取り扱います。",
         "imp.fbNote": "Facebook の設定で pumpfoil.org を削除すると、連携は自動的に解除されます。Pumpfoil アカウント自体は残ります。申請の状況は<a href=\"/datenloeschung\" class=\"text-brand-400 hover:underline\">データ削除</a>のページで確認でき、アカウントの完全な削除はいつでもプロフィールから自分で行えます。",
         "imp.fbTitle": "Facebook サインイン（「Facebook で続ける」）",
-        "imp.friends1": "フレンドは、プロフィールで非表示にしたセクションも含めてあなたのプロフィールページ全体と体重を見られます。",
-        "imp.friends2": "あなたがパンピング中のとき、フレンドはどのスポットかを見られ、通知を受け取ります。スポットマップで自分を非表示にしていても同じです。セッション一覧とランキングにはフレンドだけの表示があります。",
+        "imp.fed1": "次の3つから1つだけを選びます：<b>参加しない</b>（初期設定）、<b>レベル1</b>、または<b>レベル2</b> — 設定 › Federation で、またはFederation全体のイベントへの参加時に選択します。選択はそこでいつでも変更できます。",
+        "imp.fed10": "同意と撤回はすべて、日時と文章のバージョンとともに保存されます（IPアドレスなし）。同意を証明できるようにするためです。履歴は 設定 › Federation › 履歴 で確認でき、アカウントとともに削除されます。現在どのサーバーにあなたの何があり、最後にいつそこに送られたかは、設定 › Federation › マイデータ に表示されます。",
+        "imp.fed11": "<b>障害対策：</b> 同じ運営者の予備サーバーが、pumpfoil.orgのすべてのデータ（Federationとは関係なく、すべてのアカウント）の稼働中のコピーを保持することがあります。予備サーバーはpumpfoil.orgが停止した場合にのみそれを使用します。ウォッチがpumpfoil.orgに到達できない場合、記録をそこにアップロードします。記録は一時的に保管されるだけで、届け終わった後、遅くとも30日後に削除されます。",
+        "imp.fed2": "<b>レベル1 — ランキングとPerformance-Board：</b> 表示名、国、プロフィール画像、サポーターバッジ。セッションごとに日付と開始時刻、スポーツ、装備（フォイル、スタビライザー、マスト長、ボード）、キャプション、スマートフォンをボードに付けていたかどうか、主要な数値（ラン、距離、時間、最高値、ポンプ、最長グライド、スプリント）、いいね数とコメント数。これらは署名付きでネットワーク内のすべてのサーバー（後から加わるサーバーも含む）に送られ、各サーバーのランキング、記録、フィード、スポットマップ、ヒートマップに使われます。日別順位では、名前なしで参加者全体の一部としてのみカウントされます。Federation全体のイベントには、イベントごとに自分で参加します。送らないもの：トラック、個々のラン、写真、心拍数、生データ、メールアドレス。",
+        "imp.fed3": "<b>レベル2 — さらにトラックと詳細：</b> 個々のラン、各ポイントの速度とポンプテンポ付きのトラック、検出されたポンプ、スプリント区間、デバイスと時間、写真（縮小、メタデータなし）、動画リンク — レベル2の接続で到達できるすべてのサーバーに送られます。レベル1のみを交換するサーバーには決して送られません。レベル2では、Federation全体のすべてのイベントに開始時から自動で参加します。イベントからの参加取り消しはそのまま維持されます。",
+        "imp.fed4": "「ネットワークでのプライバシー」で、次の3項目を<b>制限</b>できます：<b>場所とスポット</b>（制限すると場所なし、スポットなし、スポットマップとヒートマップに表示されず、レベル2のトラックは大きくずらされます）、<b>正確な開始時刻</b>（制限すると正時のみ）、<b>心拍数</b>。同意する際、場所と開始時刻はあらかじめ選択されていますが、心拍数は選択されていません。この設定は、イベントを含め、ネットワークに送られるすべてのものに適用されます。",
+        "imp.fed5": "<b>心拍数</b>は健康データです。あらかじめ選択されておらず、あなたが「心拍数」に明示的にチェックを入れた場合（GDPR第9条第2項(a)）にのみ、チェックが入っている間、レベル2の詳細とともに送られます。イベント主催者には決して送られません。",
+        "imp.fed6": "<b>Federation全体のイベント：</b> 参加すると、主催者が — そして主催者だけが — 順位付けに必要なものを受け取ります：名前、国、プロフィール画像、競技区分、そしてイベント期間中のセッションごとの主要な数値、時刻、スポット、フォイル、ラン、地図。あなたの制限に従い、心拍数は決して含まれません。データは暗号化されて送られ、途中のサーバーは読むことができません。イベントと結果はネットワーク内のすべてのサーバーが見ることができます。参加の取り消しはイベント終了と待機時間まで可能です。その後は、後でアカウントを削除しても、結果は公開されたまま残ります（順位、イベント、日付、名前、国、競技区分、値）。pumpfoil.orgだけが主催するイベントは、pumpfoil.orgにとどまります。",
+        "imp.fed7": "同意がある場合にのみ、他のサーバーのライダーのセッションにいいね・コメント・評価をしたり、メッセージを送ったり、フレンドになったりできます。その際に書いた内容は相手のサーバーにも保存され、そこでモデレートされます。他のサーバーのフレンドは、ここでのフレンドと同様にあなたのプロフィールページを見ることができます（「あなたのフレンド」を参照）。同意がなければこれらはできず、あなたのコメントは他のサーバーに送られません（送られるのはその数だけです）。",
+        "imp.fed8": "16歳未満の場合、あなたのデータは一切pumpfoil.orgの外に出ません — 同意があっても同様です。",
+        "imp.fed9": "<b>撤回</b> は 設定 › Federation でいつでも可能です：pumpfoil.orgが署名付きの削除マーカーを送り、すべてのサーバーがコピーを削除します（通常は数分以内）。進行中のFederation全体のイベントへの参加は取り消され、他のサーバーのチームからは脱退し、他のサーバーのライダーとのフレンド関係は終了します。レベル2からレベル1に戻すと、トラックと詳細だけが削除されます。セッションやアカウントを削除した場合も、同様に削除マーカーがすべてのサーバーに送られます。撤回後に再び同意できるのは、最短で1時間後です。",
+        "imp.fedIntro": "pumpfoil.orgは、独立したパンプフォイルサーバーのネットワークの一部です。各サーバーは、それぞれの運営者が責任を負います。あなたのデータが他のサーバーに送られるかどうかは、あなた自身が決めます — 初期設定は「何も送らない」です。",
+        "imp.fedMeldung": "<b>「パンプフォイルに見えない」：</b> 他のサーバーのライダーのセッションをこのように報告すると、報告はそのサーバーに送られます — あなたの名前は含まれず、pumpfoil.orgだけがあなたと結び付けられる仮名のみが付きます。これは同意がなくても可能です。逆に、ネットワークに掲載されているあなたのセッションを誰かが報告した場合、あなたがここでスポーツを割り当てるまで、そのセッションはすべての場所で非表示になります。",
+        "imp.fedNote": "法的根拠はあなたの同意です（GDPR第6条第1項(a)、心拍数についてはGDPR第9条第2項(a)）。他のサーバーがあなたから受け取ったデータについては、そのサーバーの運営者が責任を負います。現在それがどのサーバーかは、設定 › Federation › ネットワーク に表示されます。他の運営者のサーバーでの暗号化バックアップやミラーは、あなた自身が選ぶものではありません：それは運営者間のデータ処理委託にあたり、pumpfoil.orgでは現在行っていません。",
+        "imp.fedRuht": "<b>ネットワークは現在停止しています。</b>他の運営者のサーバーは接続されておらず、あなたのデータが他の運営者に送られることはありません。以下は、あなたの同意がある場合にどのように機能するかの説明です。",
+        "imp.fedTitle": "Pumpfoilネットワーク（Federation）— あなたの同意がある場合のみ",
+        "imp.friends1": "フレンドは、プロフィールで非表示にしたセクションも含めてあなたのプロフィールページ全体と体重を見られます。Pumpfoilネットワークの他のサーバーにいるフレンドも、お互いがネットワークに同意していれば同じです。",
+        "imp.friends2": "あなたがパンピング中のとき、フレンドはどのスポットかを見られ、通知を受け取ります。スポットマップで自分を非表示にしていても同じです。セッション一覧とランキングにはフレンドだけの表示があります。他のサーバーのフレンドにこれを見せるのは、レベル2で、そのフレンドごとに明示的にオンにした場合だけです。",
         "imp.friends3": "非表示の場所は非表示のまま、生データは非公開のままです。あなたも相手について同じものを見られます。どちらかがフレンドを解除すると、その時点からお互いのフレンド情報は見えなくなります。",
         "imp.friendsTitle": "🤝 フレンド（双方が承認してから）",
         "imp.garmin1": "<b>対象データ：</b>連携後に記録したアクティビティのみ — ルート、時間、速度、心拍数、そしてウォッチが記録していれば加速度。GPS のないアクティビティは、当社のウォッチアプリの記録に属するものを除き破棄します。どのプロフィールを受け取るかは「時計とアカウント」で選べます。過去のアクティビティや健康データ（睡眠、ストレス、歩数など）は取得しません。",
-        "imp.garmin2": "<b>目的：</b>あなたの走行を検出して表示するため。自己ベスト、スポット、コミュニティのランキングにも使われ、ほかのセッションと同様にログインしたユーザーに表示されます。",
+        "imp.garmin2": "<b>目的：</b>あなたの走行を検出して表示するため。自己ベスト、スポット、コミュニティのランキングにも使われ、ほかのセッションと同様にログインしたユーザーに表示されます。あなた自身がPumpfoilネットワークに同意した場合は、ほかのセッションと同様にネットワークのサーバーにも送られます（「Pumpfoilネットワーク」を参照）。",
         "imp.garmin2b": "公開チームランキングとグローバルイベントでは、順位、表示名、値がログインなしでも表示されます（上の「公開」を参照）。",
-        "imp.garmin3": "<b>受け取る者：</b>私たち以外にはいません。Hetzner Online GmbH にある当サーバーに保存します（データ処理契約、上記参照）。Garmin のデータを販売したり第三者に渡したりしません。",
+        "imp.garmin3": "<b>受け取る者：</b>私たち以外にはいません。Pumpfoilネットワークに同意している場合でも、Garmin のデータが他の運営者に送られることはありません。Hetzner Online GmbH にある当サーバーに保存します（データ処理契約、上記参照）。Garmin のデータを販売したり、それ以外に第三者に渡したりしません。",
         "imp.garmin4": "<b>AI なし：</b>Garmin のデータが AI サービスへ自動送信されることはなく、AI モデルの学習や評価にも使いません。解析は当サーバー上の自前のコードで行います。特定のセッションについて明示的にサポートを依頼された場合に限り、そのセッションだけを AI サポート（下記参照）の範囲で確認することがあります。",
         "imp.garmin5": "<b>あなたの権利：</b>セッションはいつでも閲覧、ファイルとしてダウンロード、個別に削除でき、「アカウントを削除」ですべて消去できます。連携は「時計とアカウント」または Garmin Connect で解除でき、その際に保存したアクセストークンを削除します。",
         "imp.garminIntro": "Garmin Connect アカウントを連携した場合（任意、「時計とアカウント」から）、さらに次のとおりです。",
         "imp.garminTitle": "Garmin Connect",
         "imp.gh1": "リポジトリにはアプリのスクリーンショットも含まれます。ログイン中のメンバーがアプリで見る内容、たとえば記録やウォッチレイアウトの作者としてのライダーの表示名、スポット名が写っていることがあります。",
+    ]
+
+    private static let _ja2: [String: String] = [
         "imp.gh2": "そこに自分の名前を載せたくない場合はご連絡ください。現在のファイルで判読できないようにします。古いバージョンは、履歴が書き換えられない限りリポジトリの履歴に残ります。",
         "imp.gh3": "pumpfoil.org は GitHub へのリンクのみで、GitHub から何も読み込みません。github.com を開くと GitHub のプライバシーステートメントが適用されます。",
         "imp.gh4": "Pumpfoil は AI アシスタント Claude の助けを借りて開発されており、Claude はソースコードの変更を自ら GitHub に公開します。ユーザーデータはそこに置くべきものではなく、意図的にアップロードされることはありません。公開のたびに自動でチェックしています。それでも、表示名、セッションの場所や時刻、センサーデータ（GPS の軌跡、動きのデータ、心拍数）などの一部が誤って公開される可能性は否定できません。一度 GitHub に載ったものは他人にコピーされている可能性があり、完全には取り消せません。<b>このリスクを負いたくない場合は、Pumpfoil でセッションを記録・アップロードしないでください。</b>",
@@ -8347,14 +8589,12 @@ enum LocTeam {
         "imp.hostTitle": "サーバーとホスティング",
         "imp.huawei1": "<b>転送：</b>ウォッチアプリが記録（GPSルート、時刻、モーションデータ、心拍数）をHUAWEI Health経由でAndroidスマートフォンのPumpfoilアプリ（HUAWEI Wear Engine）に送り、そこからpumpfoil.orgにアップロードします。HUAWEI WATCH 3・4・5はコードで連携すれば直接アップロードもできます。",
         "imp.huawei2": "<b>スマートフォンでのアクセス：</b>ペアリングしたHUAWEIウォッチの基本情報（名前、接続状態、Pumpfoilウォッチアプリのインストール有無）のみ。HUAWEI ID、HUAWEI Health、その他のアプリのデータは読み取りません。",
-        "imp.huawei3": "記録はあなた自身のセッションとしてのみ保存され、他のセッションと同様に扱われます。第三者への提供なし、広告なし。",
-    ]
-
-    private static let _ja2: [String: String] = [
+        "imp.huawei3": "記録はあなた自身のセッションとしてのみ保存され、他のセッションと同様に扱われます。あなた自身が同意した場合のPumpfoilネットワークのサーバーを除き、第三者への提供なし、広告なし。",
         "imp.huawei4": "アクセスはいつでも取り消せます：PumpfoilアプリのHUAWEIウォッチのカード（「切断」）またはHUAWEI Healthで。Huawei側での処理はHuawei自身のプライバシーポリシーに基づきHuaweiが責任を負います。",
+        "imp.huawei5": "<b>診断ログ：</b>HUAWEIウォッチを接続する（または接続を試みる）と、Androidアプリがその接続の技術的なログをpumpfoil.orgに送信します。内容は、ウォッチとスマートフォンの機種、アプリとシステムのバージョン、許可・接続・転送・ログインの時刻と結果です。位置情報、測定値、パスワードは含まれません。不具合の調査にのみ使用し、90日後またはアカウント削除時に削除します。",
         "imp.huaweiIntro": "HUAWEIウォッチのPumpfoilアプリで記録した場合、記録はスマートフォン経由で届きます：",
         "imp.huaweiTitle": "HUAWEIウォッチ（HUAWEI Health / Wear Engine）",
-        "imp.intro": "このアプリはコミュニティです：フォイルセッションは他の人と共有されます。ここでは、どのデータが誰に見えるかを正確に説明します。",
+        "imp.intro": "このアプリはコミュニティです：フォイルセッションは他の人と共有されます。ここでは、どのデータが誰に見えるかを正確に説明します。あなたの同意によりPumpfoilネットワークでも見えるものについては、「Pumpfoilネットワーク」で説明します。",
         "imp.map1": "<b>道路地図</b>は <b>OpenStreetMap</b> から提供されています。地図を表示すると、ブラウザが地図タイルを同団体のサーバーから直接読み込むため、あなたの IP アドレスと表示中の範囲が送信されます。提供者：OpenStreetMap Foundation（英国）。",
         "imp.map2": "地図上のボタンで<b>衛星</b>に切り替えると、航空写真は <b>Esri</b>（Esri, Maxar, Earthstar Geographics）から提供されます。こちらも同社のサーバーから直接読み込まれ、同じくあなたの IP アドレスが送信されます。これは切り替えた<b>場合にのみ</b>起こり、選択内容はお使いの端末内にのみ保存されます。",
         "imp.mapApple": "<b>iPhone および Apple Watch アプリ</b>では、地図も航空写真も <b>Apple マップ</b>から提供され、OpenStreetMap や Esri は使用しません。地図を表示すると、端末が表示範囲を Apple に送信します。これについては Apple がそのプライバシーポリシーに基づいて責任を負います。<b>Android アプリ</b>はブラウザと同じで、道路地図は OpenStreetMap、航空写真は Esri から提供されます。",
@@ -8371,22 +8611,25 @@ enum LocTeam {
         "imp.owner1": "セッションの<b>生データ</b>（個々の GPS ポイント、25 Hz の加速度）— 例：ラベル付け用。",
         "imp.owner2": "ラベル付け、トリミング、再解析、写真のアップロード/削除。",
         "imp.owner3": "あなたの<b>メールアドレス</b>とアカウント設定 — 他のユーザーには決して見えません。",
-        "imp.owner4": "あなたのセッションに「いいね」した人はあなたにだけ表示され、他の人には数だけが表示されます。「偽物っぽい」「不適切」と報告した人は誰にも表示されません。",
+        "imp.owner4": "あなたのセッションに「いいね」した人はあなたにだけ表示され、他の人には数だけが表示されます。「パンプフォイルには見えない」と報告した人は誰にも表示されません。",
         "imp.owner5": "<b>記録中のデータ</b>：スマートフォンの記録機能がライブアップロードする場合（プロフィールの「ライブアップロード」スイッチ、オフにできます）、GPSと動きのデータは記録中からサーバーに送られます。記録中であることと開始時刻は、あなたの他の端末とウォッチに表示されます。あなたの名前付きでこれを見られるのは、あなた以外では承認済みのフレンドだけで、スポットも表示されます（「フレンド」を参照）。名前なしでは、スポットマップであなたのスポットが緑になることがあります（次の項目）。ウォッチの場合、「記録中の可能性あり」はウォッチアプリが最後に接続した時刻だけから判断します。セッション自体は、終了してから他の人に表示されます。",
-        "imp.owner6": "<b>アクティブなスポット</b>: スポットマップは、いま誰かがパンプしている可能性があるスポットを緑で表示します。進行中のスマホ記録の位置、またはウォッチが起動時に一度だけ送る位置から1 km以内のスポットを使い、アップロード後はそのセッションのスポットを使います(保存するのはスポットだけで、位置は保存しません)。近くにスポットがない場合、セッションに検出されたランがない場合、またはセッションを削除した場合は、アクティブとして数えません。個々のスポットが緑になるのは過去180日間に4人以上の場合だけで、小さなスポットはグループだけを色付けし、それもその地域のスポットが過去90日間に5人を超えた場合に限ります。名前は表示されません。プロフィール(「スポットマップに表示する」)でオフにできます。",
+        "imp.owner6": "<b>アクティブなスポット</b>: スポットマップは、いま誰かがパンプしている可能性があるスポットを緑で表示します。進行中のスマホ記録の位置、またはウォッチが起動時に一度だけ送る位置から1 km以内のスポットを使い、アップロード後はそのセッションのスポットを使います(保存するのはスポットだけで、位置は保存しません)。近くにスポットがない場合、セッションに検出されたランがない場合、またはセッションを削除した場合は、アクティブとして数えません。個々のスポットが緑になるのは過去180日間に4人以上の場合だけで、小さなスポットはグループだけを色付けし、それもその地域のスポットが過去90日間に5人を超えた場合に限ります。名前は表示されません。プロフィール(「スポットマップに表示する」)でオフにできます。Pumpfoilネットワークに同意し、場所と開始時刻を制限していない場合は、他のサーバーのマップの緑のスポットにも数えられます（こちらも名前なし。プロフィールのスイッチはこれにも適用されます）。",
         "imp.ownerTitle": "🔒 あなただけ（セッションの所有者）",
-        "imp.privacyText": "アップロードされたすべてのデータは永続的に保存されます。削除するには、プロフィールの「アカウントを削除」ボタン（ウェブアプリまたは iOS/Android アプリ）を使用してください — アカウントとすべてのセッション、生データ、写真が完全に削除されます。通信は暗号化されています（HTTPS）。",
+        "imp.privacyText": "アップロードされたすべてのデータは永続的に保存されます。削除するには、プロフィールの「アカウントを削除」ボタン（ウェブアプリまたは iOS/Android アプリ）を使用してください — アカウントとすべてのセッション、生データ、写真が完全に削除されます。そのうちPumpfoilネットワークにあったものは、pumpfoil.org の削除マーカーを受けて他のサーバーが削除します（通常は数分以内）。Federation全体のイベントの確定結果は残ります（「Pumpfoilネットワーク」を参照）。通信は暗号化されています（HTTPS）。",
         "imp.privacyTitle": "データの削除",
+    ]
+
+    private static let _ja3: [String: String] = [
         "imp.public1": "<b>アップロードされた写真</b>と<b>プロフィール画像</b>：画像ファイルはランダムで推測できないリンク上に置かれます。そのリンクを知っている人（例：転送された人）はアカウントなしで画像を開けます。写真内の EXIF/GPS データはアップロード時に除去されます。",
         "imp.public2": "ウェブアプリ本体とウォッチアプリのダウンロード。",
         "imp.public3": "<b>公開チームランキング</b>：チームのリーダーがランキングを公開にすると、共有されたイベントリンクからも含め、誰でもログインなしで見られます：順位、表示名、イニシャル、値。セッション、スポット、プロフィール画像はログインしたユーザーだけが見られます。検索エンジンはチームページを登録しません。",
-        "imp.public4": "pumpfoil.orgの<b>グローバルイベント</b>：条件に合うセッションがある人は、申し込みなしで自動的に参加します。ランキングはイベントリンクからログインなしでも見られ（順位、表示名、イニシャル、値）、あなたの値は所属チームのチーム順位にも加算されます。プロフィールの「プライバシー」で「グローバルイベントに参加しない」をオンにすると止められ、終了済みのイベントからも消えます。",
+        "imp.public4": "pumpfoil.orgの<b>グローバルイベント</b>：条件に合うセッションがある人は、申し込みなしで自動的に参加します。ランキングはイベントリンクからログインなしでも見られ（順位、表示名、イニシャル、値）、あなたの値は所属チームのチーム順位にも加算されます。プロフィールの「プライバシー」で「グローバルイベントに参加しない」をオンにすると止められ、終了済みのイベントからも消えます。これは pumpfoil.org が単独で開催するイベントにのみ当てはまります。Federation全体のイベントには同意した場合にのみ参加し、確定した結果は残ります（「Pumpfoilネットワーク」を参照）。",
         "imp.publicTitle": "🌍 公開（インターネット上の誰でも、ログイン不要）",
         "imp.teams1": "チームに参加するかどうかは<b>あなたが決めます</b>。参加ダイアログで、そのチームのランキングが現在公開かどうかが事前に表示されます。いつでも脱退でき、脱退するとすぐにチームのランキングから消えます。終了済みのイベントだけは、確定した結果に残ります。",
-        "imp.teams2": "ランキングを公開するか、メンバー一覧を誰が見られるか（メンバーのみ、またはログインしたすべてのユーザー）、どのランキングやイベントを設けるかは<b>チームのリーダーが決めます</b>。参加することで、現在は非公開でもランキングが公開されうることに同意したことになり、その場合あなたの表示名と順位はログインなしで見られます。個々のメンバーを非表示にすることはできません。",
+        "imp.teams2": "ランキングを公開するか、メンバー一覧を誰が見られるか（メンバーのみ、またはログインしたすべてのユーザー）、どのランキングやイベントを設けるかは<b>チームのリーダーが決めます</b>。参加することで、現在は非公開でもランキングが公開されうることに同意したことになり、その場合あなたの表示名と順位はログインなしで見られます。個々のメンバーを非表示にすることはできません。チームをPumpfoilネットワークに表示するかどうかもリーダーが決めます。そこにあなたが表示されるのは、あなたが同意した場合だけです（参加時、またはPumpfoilネットワークへの同意による）。",
         "imp.teams3": "参加前のものも含め、あなたのすべてのセッションが対象です。イベントでは期間内のものだけです。イベントの1〜3位にはプロフィールページにバッジが付きます。",
         "imp.teams4": "参加をリクエストすると、リーダーとモデレーターは、あなたがこれまでどのスポットでどのスポーツをしてきたか（セッション数のみ）を見られます。",
-        "imp.teams5": "チームの名前、説明、紋章、画像が外部に表示されるのは、私たちが承認してからです。アカウントが削除されると、確定したイベント結果も含め、すべてのチームとランキングから消えます。",
+        "imp.teams5": "チームの名前、説明、紋章、画像が外部に表示されるのは、私たちが承認してからです。アカウントが削除されると、確定したイベント結果も含め、すべてのチームとランキングから消えます。ただし、参加したFederation全体のイベントの確定結果は例外で、残ります（「Pumpfoilネットワーク」を参照）。",
         "imp.teamsTitle": "🏁 チーム：あなたが決めることと、チームのリーダーが決めること",
         "imp.title": "運営者情報",
         "imp.werteText": "私たちが約束するのはただ一つ、サーバーではGitHubで公開されているソースコードが動いているということです。表示されるのは、そのコードがアップロードされたデータから計算した結果で、数値が誤っていたり予想外であったりしてもそのまま表示されます。測定値、セッション、記録、ランキング、イベントが正しいこと、改ざんされていないことは約束しません。",
@@ -8396,9 +8639,6 @@ enum LocTeam {
         "imp.yt2": "動画を<b>クリック</b>したときにのみ、YouTube プレーヤー（プライバシー強化モード、youtube-nocookie.com）が読み込まれます。その際 Google/YouTube はあなたの IP アドレスを受け取り、Cookie を設定する場合があります。クリックすることでこれに同意したことになります。",
         "imp.ytNote": "提供元：Google Ireland Ltd. 詳細は <a href=\"https://policies.google.com/privacy\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-400 hover:underline\">Google のプライバシーポリシー</a> をご覧ください。",
         "imp.ytTitle": "埋め込まれた YouTube 動画",
-    ]
-
-    private static let _ja3: [String: String] = [
         "leader.totalDistance": "オンフォイル距離（合計）",
         "leader.totalTime": "オンフォイル時間（合計）",
         "ref.ablehnen": "却下",
@@ -8425,6 +8665,9 @@ enum LocTeam {
         "ref.fehler.schon_gemeldet": "このランはすでに報告されています。",
         "ref.fehler.schon_vorhanden": "このランにはすでに修正があります。",
         "ref.fehler.uebergang": "現在の状態からはこの操作はできません。",
+    ]
+
+    private static let _ja4: [String: String] = [
         "ref.fehler.zu_viele": "このイベントへの依頼が多すぎます。",
         "ref.feldGrund": "理由",
         "ref.feldIntern": "内部メモ（refereeのみ）",
@@ -8444,9 +8687,6 @@ enum LocTeam {
         "ref.hinweis.gemeldet": "報告あり",
         "ref.hinweis.kurz_vor_schluss": "終了直前に開始",
         "ref.kandidaten": "部門ごとの上位",
-    ]
-
-    private static let _ja4: [String: String] = [
         "ref.kandidatenHinweis": "各ランキングの上位と計上されたラン。注記は確認する価値のある点を示します。",
         "ref.kommentarPlatzhalter": "他のrefereeへのコメント…",
         "ref.korrekturen": "修正",
@@ -8473,6 +8713,9 @@ enum LocTeam {
         "ref.titel": "Referee Board",
         "ref.veroeffentlichen": "公開",
         "ref.verwerfen": "破棄",
+    ]
+
+    private static let _ja5: [String: String] = [
         "ref.vonTeilnehmer": "{von} が報告",
         "ref.vorschau": "公開表示される内容",
         "ref.wirdGeprueft": "確認中",
@@ -8492,9 +8735,6 @@ enum LocTeam {
         "team.adresseTeilen.oeffentlich": "このURLはどこでも共有・公開できます。pumpfoil.orgのアカウントがない人も、ランキング（順位・名前・記録）を見られます。",
         "team.adresseTeilen.titel": "共有用のチームURL",
         "team.adresseTeilen.wartet": "ランキングは公開に設定されていますが、チームの表示内容はまだ承認されていません。承認されるまで、アカウントのない人はこのURLで何も見られません。",
-    ]
-
-    private static let _ja5: [String: String] = [
         "team.aktivste": "最もアクティブなチーム",
         "team.alle": "すべてのチーム",
         "team.alleEvents": "すべてのイベント",
@@ -8521,6 +8761,9 @@ enum LocTeam {
         "team.banner.handy": "スマホ",
         "team.banner.hinweis": "チームの見出しの上に表示する横長の画像。1600 × 500 px が理想です（幅 800 px 以上、高さより十分に横長）。",
         "team.banner.hochladen": "チームバナーをアップロード",
+    ]
+
+    private static let _ja6: [String: String] = [
         "team.banner.rechner": "パソコン",
         "team.banner.titel": "チームバナー",
         "team.beitritt": "参加",
@@ -8540,9 +8783,6 @@ enum LocTeam {
         "team.err.bild_zu_hoch": "画像が縦に長すぎます：幅は高さの 1.5 倍以上が必要です。",
         "team.err.bild_zu_klein": "画像が小さすぎます：幅 800 px 以上が必要です。",
         "team.err.event_eingefroren": "結果はすでに確定しているため、このイベントは変更できません。",
-    ]
-
-    private static let _ja6: [String: String] = [
         "team.err.event_leer": "ランキングか合計を少なくとも1つ選んでください。",
         "team.err.event_vorbei": "イベントはすでに終了しています。",
         "team.err.event_zeitraum": "終了は開始より後、かつ62日以内にしてください。",
@@ -8569,6 +8809,9 @@ enum LocTeam {
         "team.err.vorschlag_vorlauf": "提案は開始の3日前までです。",
         "team.err.zu_viele_events": "開催中または開催予定のイベントは最大20件までです。",
         "team.err.zu_viele_tafeln": "ランキングは最大20個までです。",
+    ]
+
+    private static let _ja7: [String: String] = [
         "team.err.zu_viele_teams": "リーダーを務められるチーム数の上限に達しています。",
         "team.err.zu_viele_wartend": "あなたのチームのうち3つがすでに承認待ちです。",
         "team.event.alleSpots": "すべてのスポット",
@@ -8588,9 +8831,6 @@ enum LocTeam {
         "team.event.endetIn": "終了まで",
         "team.event.endstand": "最終結果",
         "team.event.ergebnis": "結果",
-    ]
-
-    private static let _ja7: [String: String] = [
         "team.event.gemessen": "計測項目",
         "team.event.global": "グローバル",
         "team.event.globalHaken": "グローバルイベント – 参加登録なしで全員が自動的に参加",
@@ -8598,7 +8838,6 @@ enum LocTeam {
         "team.event.globalHinweisAus": "グローバルイベントへの参加をオフにしています。",
         "team.event.globalOptIn": "設定 › プライバシーで変更できます。",
         "team.event.globalOptOut": "設定 › プライバシーで参加をオフにできます。",
-        "team.event.keineAktuellen": "開催中のイベントはなく、今後3日以内に始まるイベントもありません。",
         "team.event.keineGlobalen": "現在開催中のグローバルイベントはなく、今後3日以内に始まるものもありません。",
         "team.event.keineTeams": "このイベントにはまだチームメンバーがいません。",
         "team.event.loeschenFrage": "イベント「{titel}」を削除しますか？",
@@ -8613,10 +8852,14 @@ enum LocTeam {
         "team.event.mitTeams": "参加チーム:",
         "team.event.neu": "イベントを作成",
         "team.event.neuLaden": "更新",
+        "team.event.nochKeine": "このチームにはまだイベントがありません。",
         "team.event.nochNichts": "イベントが始まるとランキングが表示されます。",
         "team.event.ohneDateien": "ウォッチ、アプリ、連携アカウントの記録のみを集計（手動でアップロードした FIT・GPX・TCX ファイルは除外）",
         "team.event.ohneDateienKurz": "ウォッチ、アプリ、連携アカウントの記録のみ集計され、アップロードしたファイルは含まれません。",
         "team.event.ohneVorlage": "テンプレートなし",
+    ]
+
+    private static let _ja8: [String: String] = [
         "team.event.promotedBy": "promoted by {team}",
         "team.event.regelnTitel": "イベントのルール",
         "team.event.sekunden": "秒",
@@ -8636,9 +8879,6 @@ enum LocTeam {
         "team.event.stand.titelVorschau": "評価予定",
         "team.event.stand.vorschau": "結果の確定時に保存されます。",
         "team.event.standUm": "{zeit} 時点",
-    ]
-
-    private static let _ja8: [String: String] = [
         "team.event.start": "開始",
         "team.event.startIn": "開始まで",
         "team.event.status.auswertung": "集計中",
@@ -8665,6 +8905,9 @@ enum LocTeam {
         "team.event.vorlage": "テンプレート",
         "team.event.vorschlag.abgelehnt": "却下されました。",
         "team.event.vorschlag.angenommen": "このイベントはグローバルになり、「promoted by」とあなたのチームが表示されます。",
+    ]
+
+    private static let _ja9: [String: String] = [
         "team.event.vorschlag.gesperrt": "タイトル・期間・採点はpumpfoil.orgだけが変更します。説明と画像は引き続き編集できます。",
         "team.event.vorschlag.hinweis": "pumpfoil.orgが提案を審査します。承認されると条件に合うセッションのある人は誰でも対象になり、イベントには「promoted by」とあなたのチームが表示されます。その後、タイトル・期間・採点はpumpfoil.orgだけが変更します。開始の3日前まで提案できます。",
         "team.event.vorschlag.knopf": "提案する",
@@ -8684,9 +8927,6 @@ enum LocTeam {
         "team.events": "イベント",
         "team.eventsGlobal": "グローバルイベント",
         "team.eventsMeineTeams": "あなたのチームのイベント",
-    ]
-
-    private static let _ja9: [String: String] = [
         "team.farbe": "チームカラー",
         "team.finden": "チームを探す",
         "team.findenPlatzhalter": "チーム名で検索 …",
@@ -8713,6 +8953,9 @@ enum LocTeam {
         "team.ics.titel": "すべてのグローバルイベントをカレンダーで購読——新しいイベントや変更は自動で反映されます",
         "team.join.anfrage": "申請はチームリーダーに届き、リーダーが判断します。",
         "team.join.anfrageProfil": "審査のため、これまでにどのスポットでどの種目をしたか（セッション数のみ）がリーダーに表示されます。",
+    ]
+
+    private static let _ja10: [String: String] = [
         "team.join.anfragen": "申請を送信",
         "team.join.angefragt": "申請を送信しました。",
         "team.join.beitreten": "参加",
@@ -8732,9 +8975,6 @@ enum LocTeam {
         "team.k.sprint_60s": "最速フライング1分",
         "team.k.sum_distance": "オンフォイル距離の合計",
         "team.k.sum_pumps": "ポンプ合計",
-    ]
-
-    private static let _ja10: [String: String] = [
         "team.k.sum_runs": "ラン合計",
         "team.k.sum_sessions": "セッション",
         "team.k.sum_spots": "スポット",
@@ -8761,6 +9001,9 @@ enum LocTeam {
         "team.logbuchHinweis": "誰が、いつ、どのチーム記録を更新したか。毎晩更新されます。",
         "team.logbuchLeer": "まだ記録はありません。最初の順位は、ランキングを設定した日の夜に表示されます。",
         "team.logoHochladen": "エンブレムをアップロード",
+    ]
+
+    private static let _ja11: [String: String] = [
         "team.meine": "マイチーム",
         "team.mitglieder": "メンバー",
         "team.mitgliederAnzahl": "メンバー {n} 人",
@@ -8780,9 +9023,6 @@ enum LocTeam {
         "team.podest.stumm": "ミュート",
         "team.podest.ton": "勝者のサウンドを再生",
         "team.primaer": "メインチーム",
-    ]
-
-    private static let _ja11: [String: String] = [
         "team.primaerHinweis": "グローバルイベントでは1つのチームにのみカウントされます。イベントページで別のチームを選ばない限り、メインチームです。",
         "team.primaerSetzen": "メインチームに設定",
         "team.profilHinweis": "チームを作成・参加して、独自のランキングを運営できます。",
@@ -8809,6 +9049,9 @@ enum LocTeam {
         "team.regeln.loeschen.titel": "チームの削除",
         "team.regeln.logbuch.text": "ログブックには、誰が、いつ、どのチーム記録を更新したかが残ります。毎晩更新されます。\nランキングの最初の記録は、作成後最初の夜の時点の状況です。\nベスト値では、自分の記録の更新も含めて、すべての向上が記録されます。合計では、誰かがトップに立ったときだけ記録されます。\nセッションが削除されたり誰かが退出したりして記録が下がった場合は、記録を残さずに静かに修正されます。",
         "team.regeln.logbuch.titel": "ログブック",
+    ]
+
+    private static let _ja12: [String: String] = [
         "team.regeln.oeffentlich.text": "チーム内では何をしても構いません。外部に表示されるのは、名前、アドレス、説明、エンブレム、カラーを私たちが一度確認して承認した後です。\nチームバナーはエンブレムと同じ承認を通ります。どの部分を見せるかはリーダーが新たな承認なしで選べます。バナーを削除すると、公開ページからもすぐに消えます。\n承認済みのチームが外観を変更すると、チーム内ではすぐに反映され、外部には改めて承認された後に反映されます。\n承認済みのチームは「すべてのチーム」ページに掲載されます。チームのイベントはチームページにあり、コミュニティにはpumpfoil.orgのグローバルイベントだけが表示されます。\nリーダーがランキングを公開すると、ログインしていない人も含めて誰でも見られますが、表示されるのは順位、表示名、イニシャル、記録値だけです。セッション、スポット、日付、プロフィール写真はログイン中のユーザーにのみ表示されます。\nチームページは検索エンジンに登録されません。\nメンバー一覧を見られる人はリーダーが決めます：メンバーのみ、またはログイン中のユーザー全員です。",
         "team.regeln.oeffentlich.titel": "公開されるもの",
         "team.regeln.referee.text": "チームのリーダーとモデレーターがrefereeです（グローバルイベントではpumpfoil.org、提案されたイベントでは提案したチームも）。referee boardでは、別のスポーツ、計測エラー、同じライドの二重記録、外部の力などを理由に、個々のランをイベントのランキングから外せます。\n修正は段階を踏みます：下書き、確認中、公開。公開された修正だけが反映され、理由と公開コメントとともにイベントページに表示され、ライダーに通知されます。\n結果の確定まで（終了の4時間後）、ランキングに載っているライダーは誰でも、他の人のランの確認をrefereeに依頼できます。1つのランにつき依頼は1回だけです。\nrefereeは結果の確定から24時間後まで修正を公開・取り消しでき、そのたびに結果が再計算されます。その後は最終結果です。\n認識されなかったランをreferee boardで追加することはできません。",
@@ -8828,9 +9071,6 @@ enum LocTeam {
         "team.sichtbar.angemeldete": "ログイン中のすべてのユーザー",
         "team.sichtbar.mitglieder": "メンバーのみ",
         "team.sichtbarkeit": "公開範囲",
-    ]
-
-    private static let _ja12: [String: String] = [
         "team.spotHinzu": "追加",
         "team.spotWaehlen": "スポットを選択…",
         "team.spots": "チームスポット",
@@ -8841,8 +9081,6 @@ enum LocTeam {
         "team.stat.sessions": "セッション",
         "team.stat.strecke": "オンフォイル距離",
         "team.stat.zeit": "オンフォイル時間",
-        "team.tab.grunddaten": "基本設定",
-        "team.tab.verwalten": "管理",
         "team.tafel.alleFoils": "すべてのフォイル",
         "team.tafel.gpsAlle": "ランキングには GPS のみで記録されたラン（モーションデータなし）も含まれます。",
         "team.tafel.gpsEinige": "一部のランキングには GPS のみで記録されたラン（モーションデータなし）も含まれます。",
@@ -8859,6 +9097,9 @@ enum LocTeam {
         "team.uebergebenFrage": "リーダーを {name} に引き継ぎますか？あなたはモデレーターになります。",
         "team.vergleich.ausFahrern": "{n}人の合計",
         "team.vergleich.ausFahrern1": "1人の合計",
+    ]
+
+    private static let _ja13: [String: String] = [
         "team.vergleich.hinweis": "各チームの上位{n}人のライダーの合計で比べます。{sport}、モーションデータのない走行も含みます。ランキングを公開しているチームのみ。",
         "team.vergleich.leer": "この期間にセッションのあるチームはまだありません。",
         "team.vergleich.titel": "チームランキング",
@@ -8876,9 +9117,6 @@ enum LocTeam {
         "wk.filter": "区分",
         "wk.hint": "任意。イベントのランキングを絞り込むためだけに使います（例：女子ランキング）。区分を選ぶと絞り込み後のリストに表示され、「未設定」の場合は総合ランキングにのみ表示されます。",
         "wk.m": "男性",
-    ]
-
-    private static let _ja13: [String: String] = [
         "wk.nb": "ノンバイナリー",
         "wk.none": "未設定",
         "wk.title": "競技区分",
@@ -8909,6 +9147,7 @@ enum LocTeam {
         "fw.7": "km/h 最高",
         "fw.8": "bpm 平均",
         "fw.9": "bpm 最高",
+        "garmin.limit": "我们增长太快，Garmin 的审核暂时跟不上，新的账户连接目前可能无法使用。你仍然可以通过我们的手表应用或 FIT 文件参与。",
         "imp.ai1": "分析单次会话（排查故障、合理性检查）",
         "imp.ai2": "改进我们的识别模型（打水与在板识别）",
         "imp.ai3": "继续开发应用",
@@ -8923,17 +9162,18 @@ enum LocTeam {
         "imp.appleTitle": "Apple 登录（“通过 Apple 登录”）",
         "imp.community1": "<b>显示名称</b>和<b>头像</b>（若已设置；没有显示名称时，记录会以无名显示）。",
         "imp.community2": "<b>所有检测到水翼滑行的记录</b>：日期/时间、<b>地点</b>（来自 OpenStreetMap 的水域名称）、<b>地图/GPS 轨迹</b>（即你在<u>哪里</u>玩水翼）、航段数量、距离、速度、心率、泵动/滑行数值以及上传的<b>照片</b>。",
-        "imp.community3": "<b>纪录与排行榜</b>（名称、数值、地点、记录/航段/地点的数量）。",
-        "imp.community4": "<b>点赞</b>（数量）以及“看起来是假的”/“不当内容”投票的<b>数量</b>。",
+        "imp.community3": "<b>纪录与排行榜</b>（名称、数值、地点、记录/航段/地点的数量）。排行榜和动态中也会出现已同意加入 Pumpfoil 网络的其他服务器骑手。",
+        "imp.community4": "<b>点赞</b>（数量）。",
         "imp.community5": "<b>在线状态</b>：当你打开应用或网站时，头像上会显示一个绿点。我们只保存你最后一次活动的时间（精确到分钟）。可在个人资料中关闭。",
         "imp.community6": "训练记录下的<b>评论</b>,含显示名称、头像和时间。记录的所有者可以在个人资料中关闭评论,并删除他人在其记录下的评论;你可以在一小时内编辑或删除自己的评论。删除账户时评论会被完全删除。",
         "imp.community7": "<b>团队</b>：你的团队成员身份和角色（谁能看到成员列表由团队负责人决定）、你在团队排行榜中的名次，以及个人主页上的活动徽章。详见“团队”。",
-        "imp.community8": "<b>聊天</b>：点位聊天所有登录用户都能阅读，显示显示名和头像。团队聊天只有该团队的活跃成员能读，私信只有双方能读。你可以屏蔽任何人。",
-        "imp.communityIntro": "任何人都可以创建账号。登录后，你可以看到<b>所有</b>用户的：",
-        "imp.communityNote": "记录<b>并非匿名</b> —— 它们通过显示名称与个人关联。你可以随时单独删除任意记录；只有你<b>隐藏</b>的记录才不会出现在社区列表中（仅 GPS 的记录同样会显示）。",
+        "imp.community8": "<b>聊天</b>：点位聊天所有登录用户都能阅读，显示显示名和头像。团队聊天只有该团队的活跃成员能读，私信只有双方能读。你可以屏蔽任何人。与其他服务器的骑手互发私信时，私信也会保存在对方的服务器上。",
+        "imp.community9": "<b>Performance board</b>：所有拥有账户的人都自动参加。赛季排名向所有登录用户显示前10名的显示名称、头像、国家、积分和下水天数，并向你显示你自己和好友的排名行。你的每日名次只有你自己能看到。",
     ]
 
     private static let _zh1: [String: String] = [
+        "imp.communityIntro": "任何人都可以创建账号。Pumpfoil 网络中其他服务器的骑手也可以用自己的账号在这里登录，看到的内容相同。登录后，你可以看到<b>所有</b>用户的：",
+        "imp.communityNote": "记录<b>并非匿名</b> —— 它们通过显示名称与个人关联。你可以随时单独删除任意记录；只有你<b>隐藏</b>的记录才不会出现在社区列表中（仅 GPS 的记录同样会显示）。",
         "imp.communityTitle": "👥 对每个注册用户可见（社区）",
         "imp.conn1": "关联时，你会被重定向到相应的提供方并在那里登录（OAuth）。我们会收到一个访问令牌以及你分享的训练/活动数据（包括 GPS 轨迹、时间、心率）。",
         "imp.conn2": "这些数据仅作为你自己的记录导入，并与你的其他记录一视同仁地处理。",
@@ -8948,19 +9188,38 @@ enum LocTeam {
         "imp.fbIntro": "如果你使用 Facebook 账号登录，我们仅处理以下数据：",
         "imp.fbNote": "如果你在 Facebook 设置中移除 pumpfoil.org，我们会自动删除关联，你的 Pumpfoil 账号会保留。此类请求的状态可在<a href=\"/datenloeschung\" class=\"text-brand-400 hover:underline\">数据删除</a>页面查看；如需彻底删除账号，你随时可以在个人资料中自行操作。",
         "imp.fbTitle": "Facebook 登录（“继续使用 Facebook”）",
-        "imp.friends1": "好友可以看到你的整个个人主页，包括你在个人资料中隐藏的部分，以及你的体重。",
-        "imp.friends2": "你正在 pumping 时，他们能看到你在哪个点位并收到通知，即使你在点位地图上隐藏了自己。会话列表和排行榜有只显示好友的视图。",
+        "imp.fed1": "你在三个选项中只选一个：<b>不参加</b>（默认）、<b>级别 1</b> 或 <b>级别 2</b>——在 设置 › Federation 中，或在加入全 Federation 范围的活动时选择。你随时可以在那里更改选择。",
+        "imp.fed10": "每次同意和撤回都会连同时间和文本版本一起保存（不含 IP 地址），以便我们能证明你的同意。你可以在 设置 › Federation › 历史 中查看记录；它会随你的账户一起删除。你的哪些数据目前在哪个服务器上、上次何时向那里发送过，见 设置 › Federation › 我的数据。",
+        "imp.fed11": "<b>故障保护：</b> 同一运营方的备用服务器可以保有 pumpfoil.org 所有数据的实时副本（所有账户，与 Federation 无关）；只有在 pumpfoil.org 宕机时才会使用。如果你的手表无法连接 pumpfoil.org，会把记录上传到那里；记录只被暂存，送达后删除，最迟 30 天后删除。",
+        "imp.fed2": "<b>级别 1——排行榜和 Performance-Board：</b> 你的显示名称、国家、头像和支持者徽章；每条记录的日期和开始时间、运动、装备（水翼、稳定翼、桅杆长度、板）、图片说明、手机是否装在板上、关键数据（航段、距离、时间、最高值、泵动、最长滑行、冲刺）以及点赞数和评论数。这些内容会签名后发送给网络中的所有服务器，包括以后加入的服务器，用于它们的排行榜、纪录、动态、地点地图和热力图；在每日排名中，你只以无名的方式作为参与者整体的一部分计入。全 Federation 范围的活动需逐个自行参加。绝不发送：轨迹、单个航段、照片、心率、原始数据、电子邮件。",
+        "imp.fed3": "<b>级别 2——另加轨迹和详情：</b> 单个航段、每个点带速度和泵动节奏的轨迹、识别出的泵动、冲刺区间、设备和时长、照片（缩小，不含元数据）和视频链接——发送给所有可通过级别 2 连接到达的服务器；只交换级别 1 的服务器永远收不到。选择级别 2 后，你会从开始起自动参加所有全 Federation 范围的活动；你对某个活动的退出会保留。",
+        "imp.fed4": "你可以在“网络中的隐私”中<b>限制</b>三项信息：<b>位置和地点</b>（限制后没有位置、没有地点、不出现在地点地图和热力图上，级别 2 的轨迹大幅偏移）、<b>精确开始时间</b>（限制后只到整点）以及<b>心率</b>。同意时，位置和开始时间已预选，心率未预选。这些设置适用于发送到网络的所有内容，包括活动。",
+        "imp.fed5": "你的<b>心率</b>属于健康数据。它不会被预选，只有当你明确勾选“心率”时（GDPR 第 9 条第 2 款 (a) 项），并且在勾选期间，才会随级别 2 的详情发送出去，且绝不会发送给活动主办方。",
+        "imp.fed6": "<b>全 Federation 范围的活动：</b> 你参加时，主办方——且只有主办方——会收到评分所需的内容：名字、国家、头像、竞赛组别，以及活动期间每条记录的关键数据、时间、地点、水翼、航段和地图，遵循你的限制，且绝不包含心率。数据加密传输；中间的服务器无法读取。网络中的所有服务器都能看到活动和结果。你可以在活动结束加等待时间之前退出；之后结果将公开保留，即使你以后删除账户（名次、活动、日期、名字、国家、竞赛组别、数值）。仅由 pumpfoil.org 举办的活动留在 pumpfoil.org。",
+        "imp.fed7": "只有在你同意的情况下，你才能给其他服务器骑手的记录点赞、评论和评分，给他们发消息并加为好友。你在其中写的内容也会保存在对方的服务器上，并在那里接受管理。其他服务器上的好友能像这里的好友一样看到你的个人资料页（见“你的好友”）。不同意就无法进行这些操作，你的评论也不会发送到其他服务器（只发送其数量）。",
+        "imp.fed8": "如果你未满 16 岁，你的任何数据都不会离开 pumpfoil.org——即使你同意也不会。",
+        "imp.fed9": "<b>撤回</b> 随时可在 设置 › Federation 中进行：pumpfoil.org 会发送签名的删除标记，所有服务器删除其副本，通常在几分钟内。你会退出进行中的全 Federation 范围活动，退出其他服务器上的团队，与其他服务器骑手的好友关系结束。从级别 2 退回级别 1 只删除轨迹和详情。如果你删除某条记录或你的账户，同样会向所有服务器发送删除标记。撤回后最早一小时后才能重新同意。",
+        "imp.fedIntro": "pumpfoil.org 是由独立 Pumpfoil 服务器组成的网络的一部分。每个服务器由其各自的运营方负责。你的数据是否发送到其他服务器，由你自己决定——默认是：什么都不发送。",
+        "imp.fedMeldung": "<b>“看起来不像 Pumpfoil”：</b> 如果你这样举报其他服务器骑手的记录，举报会发送到该服务器——不含你的名字，只附带一个只有 pumpfoil.org 能对应到你的化名；无需同意也可举报。反过来，如果有人举报了你在网络中的某条记录，该记录会在所有地方被隐藏，直到你在这里为它指定运动类型。",
+        "imp.fedNote": "法律依据是你的同意（GDPR 第 6 条第 1 款 (a) 项，心率依据 GDPR 第 9 条第 2 款 (a) 项）。对于其他服务器从你这里收到的数据，由该服务器的运营方负责；目前是哪些服务器，见 设置 › Federation › 网络。在其他运营方服务器上的加密备份或镜像不由你自己选择：那将属于运营方之间的委托处理，pumpfoil.org 目前没有这种情况。",
+        "imp.fedRuht": "<b>该网络目前已关闭。</b>没有连接任何其他运营者的服务器，你的任何数据都不会发送给其他运营者。以下说明在你同意的情况下它将如何运作。",
+        "imp.fedTitle": "Pumpfoil 网络（Federation）——仅在你同意时",
+        "imp.friends1": "好友可以看到你的整个个人主页，包括你在个人资料中隐藏的部分，以及你的体重。Pumpfoil 网络中其他服务器上的好友也是如此，前提是你们双方都同意加入网络。",
+        "imp.friends2": "你正在 pumping 时，他们能看到你在哪个点位并收到通知，即使你在点位地图上隐藏了自己。会话列表和排行榜有只显示好友的视图。对其他服务器上的好友，只有在你处于级别 2 并为该好友单独开启时才会显示。",
         "imp.friends3": "隐藏的地点仍然隐藏，你的原始数据仍然私密。你也能看到他们的同样内容。任何一方解除好友关系后，双方都不再能看到对方的好友信息。",
         "imp.friendsTitle": "🤝 你的好友（双方都同意后才生效）",
         "imp.garmin1": "<b>哪些数据：</b>仅限你在连接后记录的活动——路线、时间、速度、心率，以及手表记录的加速度（如有）。不含 GPS 的活动会被丢弃，除非它属于我们自己手表应用的录制。接收哪些运动模式，由你在“手表与账户”中选择。我们不会获取更早的活动或健康数据（睡眠、压力、步数……）。",
-        "imp.garmin2": "<b>用途：</b>识别并向你展示你的滑行，包括个人纪录、地点和社区排行榜。在那里它们和你的其他记录一样，对已登录用户可见。",
+        "imp.garmin2": "<b>用途：</b>识别并向你展示你的滑行，包括个人纪录、地点和社区排行榜。在那里它们和你的其他记录一样，对已登录用户可见。如果你本人同意加入 Pumpfoil 网络，它们会像你的其他记录一样也发送到该网络的服务器（见“Pumpfoil 网络”）。",
         "imp.garmin2b": "在公开的团队排行榜和全球活动中，名次、显示名和数值在未登录时也会显示（见上方“公开”）。",
-        "imp.garmin3": "<b>谁会收到：</b>只有我们。数据保存在我们位于 Hetzner Online GmbH 的服务器上（数据处理协议，见上文）。我们不出售 Garmin 数据，也不转交第三方。",
+        "imp.garmin3": "<b>谁会收到：</b>只有我们。即使你已同意加入 Pumpfoil 网络，Garmin 数据也不会发送给其他运营者。数据保存在我们位于 Hetzner Online GmbH 的服务器上（数据处理协议，见上文）。我们不出售 Garmin 数据，除此之外也不转交第三方。",
         "imp.garmin4": "<b>不使用 AI：</b>Garmin 数据不会被自动发送给 AI 服务，也不会用于训练或评估 AI 模型。分析在我们的服务器上用自有代码完成。只有当你明确就某一条记录向我们求助时，才可能在 AI 支持（见下文）范围内查看这一条记录。",
         "imp.garmin5": "<b>你的权利：</b>你可以随时查看你的记录、下载为文件、逐条删除，或用「删除账号」全部删除。你可以在「手表与账户」或 Garmin Connect 中解除关联；届时我们会删除保存的访问令牌。",
         "imp.garminIntro": "如果你关联 Garmin Connect 账户（自愿，在「手表与账户」中），还适用以下内容：",
         "imp.garminTitle": "Garmin Connect",
         "imp.gh1": "仓库中也包含应用的截图。截图可能显示已登录成员在应用中看到的内容，例如记录中或作为手表布局作者的骑手显示名，以及地点名称。",
+    ]
+
+    private static let _zh2: [String: String] = [
         "imp.gh2": "如果你不希望自己的名字出现在那里，请联系我们，我们会在当前文件中将其处理为无法辨认。除非改写历史，旧版本会保留在仓库的版本历史中。",
         "imp.gh3": "pumpfoil.org 只链接到 GitHub，不从那里加载任何内容。打开 github.com 时适用 GitHub 自己的隐私声明。",
         "imp.gh4": "Pumpfoil 在 AI 助手 Claude 的帮助下开发，Claude 会自行把源代码的修改发布到 GitHub。用户数据不属于那里，也从不会被有意上传；每次发布都会自动检查。尽管如此，仍不能排除部分数据被误公开的可能，例如显示名称、训练的地点和时间或传感器数据（GPS 轨迹、运动数据、心率）。一旦出现在 GitHub 上的内容可能已被他人复制，无法再完全收回。<b>如果你不想承担这一风险，请不要用 Pumpfoil 记录或上传训练。</b>",
@@ -8978,14 +9237,12 @@ enum LocTeam {
         "imp.hostTitle": "服务器与托管",
         "imp.huawei1": "<b>传输：</b>手表应用通过华为运动健康（HUAWEI Health）把记录（GPS 轨迹、时间、运动数据、心率）发送到你 Android 手机上的 Pumpfoil 应用（HUAWEI Wear Engine），再由它上传到 pumpfoil.org。HUAWEI WATCH 3、4 和 5 用代码关联后也可以直接上传。",
         "imp.huawei2": "<b>手机上的访问：</b>仅限已配对华为手表的基本信息（名称、连接状态、手表上是否安装了 Pumpfoil 应用）。我们不会读取你的华为帐号（HUAWEI ID）、华为运动健康或其他应用中的任何数据。",
-        "imp.huawei3": "这些记录仅作为你自己的会话保存，与其他会话同样处理。不提供给第三方，不用于广告。",
-    ]
-
-    private static let _zh2: [String: String] = [
+        "imp.huawei3": "这些记录仅作为你自己的会话保存，与其他会话同样处理。除你本人同意时的 Pumpfoil 网络服务器外，不提供给第三方，不用于广告。",
         "imp.huawei4": "你可以随时撤销访问：在 Pumpfoil 应用的华为手表卡片上（“断开”），或在华为运动健康中。华为方面的处理由华为依照其自身的隐私政策负责。",
+        "imp.huawei5": "<b>诊断日志：</b>当你连接（或尝试连接）华为手表时，Android 应用会将此次连接的技术日志发送到 pumpfoil.org：手表和手机型号、应用和系统版本，以及授权、连接、传输和登录的时间与结果。其中不包含位置、测量数据或密码，仅用于排查故障，并在 90 天后或随你的账号一同删除。",
         "imp.huaweiIntro": "如果你在华为手表上用 Pumpfoil 应用记录，记录会通过你的手机传给我们：",
         "imp.huaweiTitle": "华为手表（HUAWEI Health / Wear Engine）",
-        "imp.intro": "本应用是一个社区：水翼记录会与他人共享。以下是哪些数据对谁可见的具体说明。",
+        "imp.intro": "本应用是一个社区：水翼记录会与他人共享。以下是哪些数据对谁可见的具体说明。经你同意后哪些内容也会在 Pumpfoil 网络中可见，见“Pumpfoil 网络”。",
         "imp.map1": "<b>街道地图</b>来自 <b>OpenStreetMap</b>。显示地图时，你的浏览器会直接从他们的服务器加载地图瓦片，这会传输你的 IP 地址和当前显示的范围。提供方：OpenStreetMap Foundation（英国）。",
         "imp.map2": "如果你用地图上的按钮切换到<b>卫星</b>视图，航拍影像来自 <b>Esri</b>（Esri、Maxar、Earthstar Geographics）——同样直接来自他们的服务器，同样会传输你的 IP 地址。这<b>仅</b>在你切换时才会发生；你的选择只保存在本机设备上。",
         "imp.mapApple": "在 <b>iPhone 和 Apple Watch 应用</b>中，地图和航拍影像都来自 <b>Apple 地图</b>，而不是 OpenStreetMap 或 Esri。显示地图会把当前范围发送给 Apple；对此由 Apple 依据其隐私政策负责。<b>Android 应用</b>与浏览器相同：街道地图来自 OpenStreetMap，航拍影像来自 Esri。",
@@ -9002,22 +9259,25 @@ enum LocTeam {
         "imp.owner1": "你记录的<b>原始数据</b>（单个 GPS 点、25 Hz 加速度）—— 例如用于标注。",
         "imp.owner2": "标注、裁剪、重新分析、上传/删除照片。",
         "imp.owner3": "你的<b>邮箱地址</b>和账号设置 —— 其他用户永远看不到。",
-        "imp.owner4": "只有你能看到谁赞了你的记录；其他人只能看到数量。谁举报了“看起来是假的”或“不当”，不会向任何人显示。",
+        "imp.owner4": "只有你能看到谁赞了你的记录；其他人只能看到数量。谁举报了“看起来不像 pumpfoil”，不会向任何人显示。",
         "imp.owner5": "<b>正在进行的记录</b>：如果你的手机记录器实时上传（个人资料中的“实时上传”开关，可关闭），GPS 和运动数据会在记录过程中就发送到我们的服务器。你可以在自己的其他设备和手表上看到正在记录以及开始时间。带着你的名字能看到这一点的，除你之外只有你已确认的好友，并且包括所在的点位（见“你的好友”）；不显示名字时，你所在的点位可能在点位地图上变绿（下一条）。对于手表，“很可能正在记录”仅根据手表应用最后一次联系的时间推断。会话本身要在结束后才对其他人显示。",
-        "imp.owner6": "<b>活跃地点</b>：地点地图会把现在可能有人在 pump 的地点标为绿色。我们使用距你正在进行的手机记录或手表启动时发送一次的位置 1 公里以内的地点（只保存地点，不保存位置），上传后则使用该会话的地点。如果附近没有地点、会话中没有识别出滑行，或你删除了它，你就不算活跃。单个地点只有在过去 180 天内至少有 4 名骑手时才会变绿；较小的地点只会让一组变色，而且只有当该区域的地点在过去 90 天内超过 5 名骑手时。不显示姓名。你可以在个人资料中关闭（“在地点地图上显示我”）。",
+        "imp.owner6": "<b>活跃地点</b>：地点地图会把现在可能有人在 pump 的地点标为绿色。我们使用距你正在进行的手机记录或手表启动时发送一次的位置 1 公里以内的地点（只保存地点，不保存位置），上传后则使用该会话的地点。如果附近没有地点、会话中没有识别出滑行，或你删除了它，你就不算活跃。单个地点只有在过去 180 天内至少有 4 名骑手时才会变绿；较小的地点只会让一组变色，而且只有当该区域的地点在过去 90 天内超过 5 名骑手时。不显示姓名。你可以在个人资料中关闭（“在地点地图上显示我”）。如果你已同意加入 Pumpfoil 网络且未限制地点和开始时间，你也会计入其他服务器地图上的绿色地点（同样不显示名字；个人资料中的开关对此同样有效）。",
         "imp.ownerTitle": "🔒 仅你本人（记录所有者）",
-        "imp.privacyText": "所有上传的数据将永久存储。要删除它们，请使用个人资料中的“删除账号”按钮（网页应用或 iOS/Android 应用）—— 它会永久移除你的账号及所有记录、原始数据和照片。传输经过加密（HTTPS）。",
+        "imp.privacyText": "所有上传的数据将永久存储。要删除它们，请使用个人资料中的“删除账号”按钮（网页应用或 iOS/Android 应用）—— 它会永久移除你的账号及所有记录、原始数据和照片。其中曾在 Pumpfoil 网络中的内容，会在收到 pumpfoil.org 的删除标记后由其他服务器删除，通常在几分钟内；全 Federation 范围活动的最终结果会保留（见“Pumpfoil 网络”）。传输经过加密（HTTPS）。",
         "imp.privacyTitle": "数据删除",
+    ]
+
+    private static let _zh3: [String: String] = [
         "imp.public1": "<b>上传的照片</b>和<b>头像</b>：图片文件位于一个随机、无法猜测的链接下。任何知道该链接的人（例如被转发）都能在无账号的情况下打开图片。照片中的 EXIF/GPS 数据会在上传时被去除。",
         "imp.public2": "网页应用本身，以及手表应用的下载。",
         "imp.public3": "<b>公开的团队排行榜</b>：如果团队负责人把团队排行榜设为公开，任何人无需登录即可查看，包括通过分享的活动链接：名次、显示名、首字母和数值。会话、点位和头像只有登录用户能看到。搜索引擎不会收录团队页面。",
-        "imp.public4": "pumpfoil.org 的<b>全球活动</b>：只要有符合条件的会话，就会自动参加，无需报名。其排行榜可通过活动链接在未登录时查看（名次、显示名、首字母、数值），你的成绩也会计入你所在团队的团队排名。你可以在个人资料的“隐私”中用“不参加全球活动”关闭；之后你也会从已结束的活动中消失。",
+        "imp.public4": "pumpfoil.org 的<b>全球活动</b>：只要有符合条件的会话，就会自动参加，无需报名。其排行榜可通过活动链接在未登录时查看（名次、显示名、首字母、数值），你的成绩也会计入你所在团队的团队排名。你可以在个人资料的“隐私”中用“不参加全球活动”关闭；之后你也会从已结束的活动中消失。这只适用于仅由 pumpfoil.org 举办的活动。全 Federation 范围的活动只有在你同意时才会参加，最终结果会保留（见“Pumpfoil 网络”）。",
         "imp.publicTitle": "🌍 公开（互联网上任何人，无需登录）",
         "imp.teams1": "是否加入团队<b>由你决定</b>；加入对话框会事先告诉你该团队的排行榜目前是否公开。你可以随时退出，退出后会立即从团队排行榜中消失。只有在已结束的活动中，你会保留在已冻结的结果里。",
-        "imp.teams2": "排行榜是否公开、谁能看到成员列表（仅成员或所有登录用户）、设有哪些排行榜和活动，<b>由团队负责人决定</b>。加入即表示你同意排行榜可以公开，即使目前尚未公开；届时你的显示名和名次无需登录即可看到。无法单独隐藏某个成员。",
+        "imp.teams2": "排行榜是否公开、谁能看到成员列表（仅成员或所有登录用户）、设有哪些排行榜和活动，<b>由团队负责人决定</b>。加入即表示你同意排行榜可以公开，即使目前尚未公开；届时你的显示名和名次无需登录即可看到。无法单独隐藏某个成员。团队负责人还决定团队是否在 Pumpfoil 网络中显示；只有在你同意时你才会出现在那里（加入时或通过你对 Pumpfoil 网络的同意）。",
         "imp.teams3": "你的所有会话都会计入，包括加入之前的；活动只计入时间范围内的会话。活动前三名会在个人主页上获得徽章。",
         "imp.teams4": "申请加入时，负责人和版主能看到你迄今在哪些点位、哪些运动中活动过（仅会话数量）。",
-        "imp.teams5": "团队的名称、介绍、队徽和图片要经过我们审核后才会对外显示。如果你的账号被删除，你会从所有团队和排行榜中消失，包括已冻结的活动结果。",
+        "imp.teams5": "团队的名称、介绍、队徽和图片要经过我们审核后才会对外显示。如果你的账号被删除，你会从所有团队和排行榜中消失，包括已冻结的活动结果。例外是你参加过的全 Federation 范围活动的最终结果：这些会保留（见“Pumpfoil 网络”）。",
         "imp.teamsTitle": "🏁 团队：哪些由你决定，哪些由团队负责人决定",
         "imp.title": "版本说明",
         "imp.werteText": "我们只承诺一件事：服务器上运行的是 GitHub 上公开的源代码。显示的是它根据上传数据计算出的结果，即使数字错误或出乎意料。我们不承诺测量值、会话、纪录、排行榜和活动是正确的或未被篡改。",
@@ -9027,9 +9287,6 @@ enum LocTeam {
         "imp.yt2": "只有当你<b>点击</b>某个视频时，才会加载 YouTube 播放器（隐私增强模式，youtube-nocookie.com）。届时 Google/YouTube 会收到你的 IP 地址并可能设置 Cookie。点击即表示你同意这一点。",
         "imp.ytNote": "提供方：Google Ireland Ltd。详见 <a href=\"https://policies.google.com/privacy\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-400 hover:underline\">Google 的隐私政策</a>。",
         "imp.ytTitle": "嵌入的 YouTube 视频",
-    ]
-
-    private static let _zh3: [String: String] = [
         "leader.totalDistance": "上翼总距离",
         "leader.totalTime": "上翼总时长",
         "ref.ablehnen": "驳回",
@@ -9056,6 +9313,9 @@ enum LocTeam {
         "ref.fehler.schon_gemeldet": "这次滑行已被举报。",
         "ref.fehler.schon_vorhanden": "这次滑行已有修正。",
         "ref.fehler.uebergang": "当前状态下无法执行此步骤。",
+    ]
+
+    private static let _zh4: [String: String] = [
         "ref.fehler.zu_viele": "此赛事的举报过多。",
         "ref.feldGrund": "原因",
         "ref.feldIntern": "内部备注（仅裁判可见）",
@@ -9075,9 +9335,6 @@ enum LocTeam {
         "ref.hinweis.gemeldet": "有举报",
         "ref.hinweis.kurz_vor_schluss": "临近结束才开始",
         "ref.kandidaten": "各类别前列",
-    ]
-
-    private static let _zh4: [String: String] = [
         "ref.kandidatenHinweis": "每个排名的前列名次及其计入的滑行。提示标出值得查看的地方。",
         "ref.kommentarPlatzhalter": "给其他裁判的备注…",
         "ref.korrekturen": "修正",
@@ -9104,6 +9361,9 @@ enum LocTeam {
         "ref.titel": "Referee Board",
         "ref.veroeffentlichen": "发布",
         "ref.verwerfen": "放弃",
+    ]
+
+    private static let _zh5: [String: String] = [
         "ref.vonTeilnehmer": "由 {von} 举报",
         "ref.vorschau": "将公开显示",
         "ref.wirdGeprueft": "审核中",
@@ -9123,9 +9383,6 @@ enum LocTeam {
         "team.adresseTeilen.oeffentlich": "这个链接可以在任何地方分享和公开，没有 pumpfoil.org 账号的人也能打开：他们会看到排行榜（名次、名字、成绩）。",
         "team.adresseTeilen.titel": "可分享的团队链接",
         "team.adresseTeilen.wartet": "排行榜已设为公开，但团队展示信息尚未通过审核。在此之前，没有账号的人打开这个链接什么也看不到。",
-    ]
-
-    private static let _zh5: [String: String] = [
         "team.aktivste": "最活跃的团队",
         "team.alle": "所有团队",
         "team.alleEvents": "所有活动",
@@ -9152,6 +9409,9 @@ enum LocTeam {
         "team.banner.handy": "手机",
         "team.banner.hinweis": "显示在团队标题上方的宽幅图片，最好是 1600 × 500 px（宽度至少 800 px，明显宽于高）。",
         "team.banner.hochladen": "上传团队横幅",
+    ]
+
+    private static let _zh6: [String: String] = [
         "team.banner.rechner": "电脑",
         "team.banner.titel": "团队横幅",
         "team.beitritt": "加入",
@@ -9171,9 +9431,6 @@ enum LocTeam {
         "team.err.bild_zu_hoch": "图片太高：宽度至少要是高度的 1.5 倍。",
         "team.err.bild_zu_klein": "图片太小：宽度至少 800 px。",
         "team.err.event_eingefroren": "结果已确定，活动无法再修改。",
-    ]
-
-    private static let _zh6: [String: String] = [
         "team.err.event_leer": "请至少选择一个排行榜或一项总计。",
         "team.err.event_vorbei": "活动已经结束。",
         "team.err.event_zeitraum": "结束时间必须晚于开始时间，且最多晚 62 天。",
@@ -9200,6 +9457,9 @@ enum LocTeam {
         "team.err.vorschlag_vorlauf": "只能在开始前 3 天之前提议。",
         "team.err.zu_viele_events": "进行中或即将开始的活动最多 20 个。",
         "team.err.zu_viele_tafeln": "最多 20 个排行榜。",
+    ]
+
+    private static let _zh7: [String: String] = [
         "team.err.zu_viele_teams": "你负责的团队数量已达上限。",
         "team.err.zu_viele_wartend": "你已有三个团队在等待审核。",
         "team.event.alleSpots": "全部地点",
@@ -9219,9 +9479,6 @@ enum LocTeam {
         "team.event.endetIn": "距离结束",
         "team.event.endstand": "最终排名",
         "team.event.ergebnis": "结果",
-    ]
-
-    private static let _zh7: [String: String] = [
         "team.event.gemessen": "计量项目",
         "team.event.global": "全球",
         "team.event.globalHaken": "全球活动 – 所有人自动参加，无需加入",
@@ -9229,7 +9486,6 @@ enum LocTeam {
         "team.event.globalHinweisAus": "你已退出全球活动。",
         "team.event.globalOptIn": "可在 设置 › 隐私 中更改。",
         "team.event.globalOptOut": "可在 设置 › 隐私 中退出。",
-        "team.event.keineAktuellen": "目前没有进行中的活动，未来三天内也没有活动开始。",
         "team.event.keineGlobalen": "目前没有正在进行的全球活动，未来三天内也没有即将开始的。",
         "team.event.keineTeams": "此活动中还没有团队成员。",
         "team.event.loeschenFrage": "删除活动“{titel}”？",
@@ -9244,10 +9500,14 @@ enum LocTeam {
         "team.event.mitTeams": "参与：",
         "team.event.neu": "创建活动",
         "team.event.neuLaden": "刷新",
+        "team.event.nochKeine": "该团队还没有活动。",
         "team.event.nochNichts": "活动开始后将显示排行榜。",
         "team.event.ohneDateien": "仅统计手表、App 或已关联账户的记录（不含手动上传的 FIT、GPX 或 TCX 文件）",
         "team.event.ohneDateienKurz": "仅统计手表、App 或已关联账户的记录，不含上传的文件。",
         "team.event.ohneVorlage": "不使用模板",
+    ]
+
+    private static let _zh8: [String: String] = [
         "team.event.promotedBy": "promoted by {team}",
         "team.event.regelnTitel": "活动规则",
         "team.event.sekunden": "秒",
@@ -9267,9 +9527,6 @@ enum LocTeam {
         "team.event.stand.titelVorschau": "将依据",
         "team.event.stand.vorschau": "成绩锁定时保存。",
         "team.event.standUm": "截至 {zeit}",
-    ]
-
-    private static let _zh8: [String: String] = [
         "team.event.start": "开始",
         "team.event.startIn": "距离开始",
         "team.event.status.auswertung": "结果统计中",
@@ -9296,6 +9553,9 @@ enum LocTeam {
         "team.event.vorlage": "模板",
         "team.event.vorschlag.abgelehnt": "已拒绝。",
         "team.event.vorschlag.angenommen": "此活动现已成为全球活动，并显示“promoted by”和你的队伍。",
+    ]
+
+    private static let _zh9: [String: String] = [
         "team.event.vorschlag.gesperrt": "标题、时间段和计分只能由 pumpfoil.org 修改；描述和图片仍由你们维护。",
         "team.event.vorschlag.hinweis": "pumpfoil.org 会审核该提议。若被接受，所有有符合条件会话的人都会计入，活动会显示“promoted by”和你的队伍。此后标题、时间段和计分只能由 pumpfoil.org 修改。最晚可在开始前 3 天提议。",
         "team.event.vorschlag.knopf": "提议",
@@ -9315,9 +9575,6 @@ enum LocTeam {
         "team.events": "活动",
         "team.eventsGlobal": "全球活动",
         "team.eventsMeineTeams": "你的团队活动",
-    ]
-
-    private static let _zh9: [String: String] = [
         "team.farbe": "团队颜色",
         "team.finden": "查找团队",
         "team.findenPlatzhalter": "搜索团队名称 …",
@@ -9344,6 +9601,9 @@ enum LocTeam {
         "team.ics.titel": "在日历中订阅所有全球活动——新增和变更的活动会自动出现",
         "team.join.anfrage": "你的申请将发送给团队负责人，由其决定。",
         "team.join.anfrageProfil": "审核时，负责人会看到你目前去过哪些地点、从事过哪些运动（仅显示记录次数）。",
+    ]
+
+    private static let _zh10: [String: String] = [
         "team.join.anfragen": "发送申请",
         "team.join.angefragt": "申请已发送。",
         "team.join.beitreten": "加入",
@@ -9363,9 +9623,6 @@ enum LocTeam {
         "team.k.sprint_60s": "最快飞行1分钟",
         "team.k.sum_distance": "上翼总距离",
         "team.k.sum_pumps": "泵动总数",
-    ]
-
-    private static let _zh10: [String: String] = [
         "team.k.sum_runs": "航段总数",
         "team.k.sum_sessions": "记录数",
         "team.k.sum_spots": "地点",
@@ -9392,6 +9649,9 @@ enum LocTeam {
         "team.logbuchHinweis": "谁在何时打破了哪项团队纪录。每晚更新。",
         "team.logbuchLeer": "暂无记录。设置排行榜后的当晚会出现第一份排名。",
         "team.logoHochladen": "上传队徽",
+    ]
+
+    private static let _zh11: [String: String] = [
         "team.meine": "我的团队",
         "team.mitglieder": "成员",
         "team.mitgliederAnzahl": "{n} 名成员",
@@ -9411,9 +9671,6 @@ enum LocTeam {
         "team.podest.stumm": "静音",
         "team.podest.ton": "播放获胜音效",
         "team.primaer": "主队",
-    ]
-
-    private static let _zh11: [String: String] = [
         "team.primaerHinweis": "在全球活动中你只为一个队伍计分：你的主队，除非你在活动页面选择其他队伍。",
         "team.primaerSetzen": "设为主队",
         "team.profilHinweis": "创建或加入团队，拥有自己的排行榜。",
@@ -9440,6 +9697,9 @@ enum LocTeam {
         "team.regeln.loeschen.titel": "删除团队",
         "team.regeln.logbuch.text": "日志记录谁在何时打破了哪项团队纪录。每晚更新。\n排行榜的第一条日志是创建后第一个夜晚的状态。\n对于最佳值，每一次提升都会记录，包括刷新自己的纪录。对于总计，只有当有人登上榜首时才会记录。\n如果因为某条记录被删除或有人退出而导致纪录下降，会悄悄调整，不留日志。",
         "team.regeln.logbuch.titel": "日志",
+    ]
+
+    private static let _zh12: [String: String] = [
         "team.regeln.oeffentlich.text": "在团队内部可以随意设置。只有在我们查看并批准了团队的名称、地址、简介、队徽和颜色之后，它才会对外显示。\n团队横幅与队徽经过同样的审核。显示哪一部分由负责人选择，无需重新审核；若移除横幅，它也会立即从公开页面消失。\n已获批准的团队如果更改外观，在团队内会立即生效，对外则要在重新批准后才生效。\n已获批准的团队列在“所有团队”页面。团队的活动在团队页面上；社区里只显示 pumpfoil.org 的全球活动。\n如果负责人将排行榜设为公开，所有人都能看到，即使未登录，但只显示名次、显示名称、姓名首字母和数值。记录、地点、日期和头像只有已登录用户才能看到。\n搜索引擎不会收录团队页面。\n谁能看到成员列表由负责人决定：仅成员，或所有已登录用户。",
         "team.regeln.oeffentlich.titel": "哪些内容是公开的",
         "team.regeln.referee.text": "团队负责人和管理员担任裁判；全球赛事由 pumpfoil.org 担任，被提议的活动还包括提议的队伍。在裁判面板中，他们可以把个别滑行移出赛事排名，例如其他运动、测量错误、同一次滑行重复记录或外力帮助。\n每条修正都经过受控步骤：草稿、审核中、已发布。只有已发布的修正才生效，会连同原因和公开备注显示在赛事页面上，并通知该滑手。\n在成绩锁定之前（结束后4小时），排名中的每位滑手都可以请裁判审核他人的滑行。每次滑行只能被举报一次。\n裁判可在成绩锁定后24小时内发布或撤销修正，成绩随之重新计算。之后成绩为最终结果。\n未被识别的滑行无法在裁判面板中添加。",
@@ -9459,9 +9719,6 @@ enum LocTeam {
         "team.sichtbar.angemeldete": "所有已登录用户",
         "team.sichtbar.mitglieder": "仅成员",
         "team.sichtbarkeit": "可见性",
-    ]
-
-    private static let _zh12: [String: String] = [
         "team.spotHinzu": "添加",
         "team.spotWaehlen": "选择地点…",
         "team.spots": "团队地点",
@@ -9472,8 +9729,6 @@ enum LocTeam {
         "team.stat.sessions": "记录数",
         "team.stat.strecke": "上翼距离",
         "team.stat.zeit": "上翼时长",
-        "team.tab.grunddaten": "基本设置",
-        "team.tab.verwalten": "管理",
         "team.tafel.alleFoils": "全部前翼",
         "team.tafel.gpsAlle": "排行榜也统计仅用 GPS 记录的滑行（无运动数据）。",
         "team.tafel.gpsEinige": "部分排行榜也统计仅用 GPS 记录的滑行（无运动数据）。",
@@ -9490,6 +9745,9 @@ enum LocTeam {
         "team.uebergebenFrage": "将负责人移交给 {name}？你将成为管理员。",
         "team.vergleich.ausFahrern": "来自 {n} 名骑手",
         "team.vergleich.ausFahrern1": "来自 1 名骑手",
+    ]
+
+    private static let _zh13: [String: String] = [
         "team.vergleich.hinweis": "每个团队按其最佳 {n} 名骑手的总和计算。{sport}，也包括没有运动数据的滑行；仅限排行榜公开的团队。",
         "team.vergleich.leer": "此期间还没有团队有训练记录。",
         "team.vergleich.titel": "团队排行榜",
@@ -9507,9 +9765,6 @@ enum LocTeam {
         "wk.filter": "组别",
         "wk.hint": "可选，仅用于筛选活动排行榜（例如女子榜）。选择组别后你会出现在筛选后的列表中；选择“未填写”则只出现在总榜。",
         "wk.m": "男子",
-    ]
-
-    private static let _zh13: [String: String] = [
         "wk.nb": "非二元",
         "wk.none": "未填写",
         "wk.title": "竞赛组别",
@@ -9540,6 +9795,7 @@ enum LocTeam {
         "fw.7": "km/h макс",
         "fw.8": "bpm ср",
         "fw.9": "bpm макс",
+        "garmin.limit": "Мы растём так быстро, что Garmin не успевает с проверкой. Поэтому новые подключения временно могут не работать. С нашим приложением для часов или файлом FIT ты всё равно можешь участвовать.",
         "imp.ai1": "анализ отдельных сессий (поиск ошибок, проверка достоверности)",
         "imp.ai2": "улучшение наших моделей распознавания (пампинг и движение на фойле)",
         "imp.ai3": "дальнейшая разработка приложения",
@@ -9554,17 +9810,18 @@ enum LocTeam {
         "imp.appleTitle": "Вход через Apple («Sign in with Apple»)",
         "imp.community1": "<b>Отображаемое имя</b> и <b>фото профиля</b> (если задано; без отображаемого имени сессия показывается без имени).",
         "imp.community2": "<b>Все сессии с распознанным фойлингом</b>: дата/время, <b>спот</b> (название водоёма из OpenStreetMap), <b>карту/GPS-трек</b> (то есть <u>где</u> вы фойлили), число заездов, дистанцию, скорость, пульс, значения помпинга/скольжения и загруженные <b>фото</b>.",
-        "imp.community3": "<b>Рекорды и таблицы лидеров</b> (имя, значение, спот, число сессий/заездов/спотов).",
-        "imp.community4": "<b>Лайки</b> (количество) и <b>число</b> голосов «выглядит фейком»/«неприемлемо».",
+        "imp.community3": "<b>Рекорды и таблицы лидеров</b> (имя, значение, спот, число сессий/заездов/спотов). В рейтингах и ленте есть и райдеры с других серверов, давшие согласие на сеть Pumpfoil.",
+        "imp.community4": "<b>Лайки</b> (количество).",
         "imp.community5": "<b>Статус «в сети»</b>: зелёная точка на фото профиля, пока у тебя открыто приложение или сайт. Сохраняется только время твоей последней активности (с точностью до минуты). Можно отключить в профиле.",
         "imp.community6": "<b>Комментарии</b> к сессиям с отображаемым именем, фото профиля и временем. Владелец сессии может отключить комментарии в профиле и удалять чужие комментарии под своей сессией; свои комментарии можно редактировать или удалить в течение часа. Вместе с аккаунтом они удаляются полностью.",
         "imp.community7": "<b>Команды</b>: твоё членство и роль (кто видит список участников, решает руководство команды), твои места в таблицах команд и значки событий на твоей странице профиля. Подробнее в разделе «Команды».",
-        "imp.community8": "<b>Чаты</b>: чаты спотов читают все вошедшие пользователи, с отображаемым именем и фото профиля. Командный чат читают только активные участники команды, личные сообщения — только двое участников переписки. Заблокировать можно любого.",
-        "imp.communityIntro": "Аккаунт может создать любой. После входа вы видите от <b>всех</b> пользователей:",
-        "imp.communityNote": "Сессии <b>не анонимны</b> — они связаны с человеком через его отображаемое имя. Любую сессию можно в любой момент удалить по отдельности; только <b>скрытые</b> вами сессии не появляются в списках сообщества (сессии только с GPS тоже показываются).",
+        "imp.community8": "<b>Чаты</b>: чаты спотов читают все вошедшие пользователи, с отображаемым именем и фото профиля. Командный чат читают только активные участники команды, личные сообщения — только двое участников переписки. Заблокировать можно любого. Если ты переписываешься с райдерами с других серверов, личные сообщения хранятся и на их сервере.",
+        "imp.community9": "<b>Performance board</b>: все, у кого есть аккаунт, участвуют автоматически. Рейтинг сезона показывает всем вошедшим пользователям первую десятку: отображаемое имя, фото профиля, страну, очки и дни на воде, а тебе – ещё твою строку и строки друзей. Свои места по дням видишь только ты.",
     ]
 
     private static let _ru1: [String: String] = [
+        "imp.communityIntro": "Аккаунт может создать любой. Райдеры с других серверов сети Pumpfoil могут войти здесь со своим аккаунтом и видят то же самое. После входа вы видите от <b>всех</b> пользователей:",
+        "imp.communityNote": "Сессии <b>не анонимны</b> — они связаны с человеком через его отображаемое имя. Любую сессию можно в любой момент удалить по отдельности; только <b>скрытые</b> вами сессии не появляются в списках сообщества (сессии только с GPS тоже показываются).",
         "imp.communityTitle": "👥 Видно каждому зарегистрированному (сообщество)",
         "imp.conn1": "При привязке вас перенаправляют к соответствующему провайдеру, где вы входите (OAuth). Мы получаем токен доступа и данные тренировок, которыми вы делитесь (включая GPS-трек, время, пульс).",
         "imp.conn2": "Эти данные импортируются исключительно как ваши собственные сессии и обрабатываются как остальные ваши сессии.",
@@ -9579,19 +9836,38 @@ enum LocTeam {
         "imp.fbIntro": "Если ты входишь через свой аккаунт Facebook, мы обрабатываем исключительно следующие данные:",
         "imp.fbNote": "Если ты удалишь pumpfoil.org в настройках Facebook, мы автоматически удалим связь; твой аккаунт Pumpfoil останется. Состояние такого запроса можно посмотреть на странице <a href=\"/datenloeschung\" class=\"text-brand-400 hover:underline\">Удаление данных</a>, а полностью удалить аккаунт ты можешь в любой момент сам в профиле.",
         "imp.fbTitle": "Вход через Facebook («Продолжить через Facebook»)",
-        "imp.friends1": "Друзья видят всю твою страницу профиля, в том числе разделы, скрытые в профиле, и твой вес.",
-        "imp.friends2": "Когда ты пампишь, они видят, на каком споте, и получают уведомление, даже если ты скрыл себя на карте спотов. В списке сессий и таблицах есть вид только с друзьями.",
+        "imp.fed1": "Ты выбираешь ровно один из трёх вариантов: <b>не участвовать</b> (по умолчанию), <b>уровень 1</b> или <b>уровень 2</b> — в Настройки › Federation или при присоединении к событию на всю федерацию. Изменить выбор можно там в любое время.",
+        "imp.fed10": "Каждое согласие и каждый отзыв сохраняются со временем и версией текста (без IP-адреса), чтобы мы могли подтвердить согласие. Историю ты видишь в Настройки › Federation › История; она удаляется вместе с твоим аккаунтом. Что из твоего сейчас лежит на каком сервере и когда туда в последний раз что-то уходило, указано в Настройки › Federation › Мои данные.",
+        "imp.fed11": "<b>Защита от сбоев:</b> резервный сервер того же оператора может хранить текущую копию всех данных pumpfoil.org (всех аккаунтов, независимо от Federation); он использует её, только если pumpfoil.org выйдет из строя. Если твои часы не могут связаться с pumpfoil.org, они загружают запись туда; она только временно хранится и удаляется после передачи, не позднее чем через 30 дней.",
+        "imp.fed2": "<b>Уровень 1 — таблицы лидеров и Performance Board:</b> твоё отображаемое имя, страна, фото профиля и значок сторонника; для каждой сессии дата и время старта, вид спорта, снаряжение (фойл, стабилизатор, длина мачты, доска), подпись, был ли телефон на доске, показатели (заезды, дистанция, время, максимумы, пампы, самое долгое скольжение, спринты), а также число лайков и комментариев. Это уходит с подписью на все серверы сети, в том числе на те, которые присоединятся позже, для их таблиц лидеров, рекордов, лент, карт спотов и тепловых карт; в дневном распределении мест ты учитываешься только без имени, как часть поля. К событиям на всю федерацию ты присоединяешься сам, к каждому отдельно. Никогда: трек, отдельные заезды, фото, пульс, сырые данные, e-mail.",
+        "imp.fed3": "<b>Уровень 2 — дополнительно трек и подробности:</b> отдельные заезды, трек со скоростью и каденцией пампов в каждой точке, распознанные пампы, окна спринтов, устройство и длительность, фото (уменьшенные, без метаданных) и ссылки на видео — на все серверы, доступные через соединения уровня 2; серверы, обменивающиеся только на уровне 1, никогда их не получают. С уровнем 2 ты автоматически участвуешь во всех событиях на всю федерацию с их начала; твой отказ от участия в событии остаётся в силе.",
+        "imp.fed4": "<b>Ограничить</b> в разделе «Приватность в сети» можно три пункта: <b>место и спот</b> (тогда без места, без спота, не на картах спотов и тепловых картах, трек уровня 2 сильно смещён), <b>точное время старта</b> (тогда только полный час) и <b>пульс</b>. При согласии место и время старта выбраны заранее, пульс — нет. Настройки действуют для всего, что уходит в сеть, в том числе для событий.",
+        "imp.fed5": "Твой <b>пульс</b> относится к данным о здоровье. Он не выбран заранее и уходит наружу только вместе с подробностями уровня 2, если ты явно отметишь «Пульс» (ст. 9(2)(a) GDPR), пока галочка установлена, и никогда — организаторам событий.",
+        "imp.fed6": "<b>События на всю федерацию:</b> если ты участвуешь, организатор — и только он — получает то, что нужно для зачёта: имя, страну, фото профиля, зачётный класс и для каждой сессии за период события показатели, время, спот, фойл, заезды и карту, с учётом твоих ограничений и никогда с пульсом. Данные передаются в зашифрованном виде; серверы между ними не могут их прочитать. Событие и результат видят все серверы сети. Отказаться от участия можно до окончания события плюс время ожидания; после этого результат остаётся публичным, даже если ты позже удалишь свой аккаунт (место, событие, дата, имя, страна, зачётный класс, значение). События, которые проводит только pumpfoil.org, остаются на pumpfoil.org.",
+        "imp.fed7": "Только с согласием ты можешь лайкать, комментировать и оценивать сессии райдеров других серверов, писать им и добавлять их в друзья. То, что ты при этом пишешь, хранится и на их сервере и там модерируется. Друзья на других серверах видят твою страницу профиля так же, как друзья здесь (см. «Твои друзья»). Без согласия это невозможно, и твои комментарии не уходят на другие серверы (только их число).",
+        "imp.fed8": "Если тебе меньше 16 лет, ничего твоего не покидает pumpfoil.org — даже с согласием.",
+        "imp.fed9": "<b>Отзыв</b> в любое время в Настройки › Federation: pumpfoil.org отправляет подписанные метки удаления, и все серверы удаляют свои копии, обычно в течение минут. Твоё участие в текущих событиях на всю федерацию отменяется, из команд других серверов ты выходишь, дружба с райдерами других серверов прекращается. Возврат с уровня 2 на уровень 1 удаляет только трек и подробности. Если ты удаляешь сессию или свой аккаунт, метка удаления также уходит на все серверы. Снова дать согласие можно не раньше чем через час после отзыва.",
+        "imp.fedIntro": "pumpfoil.org входит в сеть независимых серверов Pumpfoil. За каждый сервер отвечает его собственный оператор. Уходит ли что-то твоё на другие серверы, решаешь ты сам — по умолчанию: ничего.",
+        "imp.fedMeldung": "<b>«Не похоже на пампфойл»:</b> если ты так пожалуешься на сессию райдера другого сервера, жалоба уходит на его сервер — без твоего имени, только с псевдонимом, который может связать с тобой только pumpfoil.org; это возможно и без согласия. Если же кто-то пожалуется на одну из твоих сессий, находящихся в сети, она скрывается везде, пока ты здесь не отнесёшь её к какому-либо виду спорта.",
+        "imp.fedNote": "Основанием является твоё согласие (ст. 6(1)(a) GDPR, для пульса — ст. 9(2)(a) GDPR). За данные, которые другой сервер получил от тебя, отвечает его оператор; какие это сейчас серверы, указано в Настройки › Federation › Сеть. Зашифрованные резервные копии или зеркала на серверах других операторов ты не выбираешь сам: это была бы обработка данных по поручению между операторами, и для pumpfoil.org сейчас её нет.",
+        "imp.fedRuht": "<b>Сеть сейчас отключена.</b> Ни один сервер другого оператора не подключён, и никакие твои данные не передаются другим операторам. Ниже описано, как она работала бы с твоего согласия.",
+        "imp.fedTitle": "Сеть Pumpfoil (Federation) — только с твоего согласия",
+        "imp.friends1": "Друзья видят всю твою страницу профиля, в том числе разделы, скрытые в профиле, и твой вес. Это относится и к друзьям на других серверах сети Pumpfoil, если вы оба дали согласие на сеть.",
+        "imp.friends2": "Когда ты пампишь, они видят, на каком споте, и получают уведомление, даже если ты скрыл себя на карте спотов. В списке сессий и таблицах есть вид только с друзьями. Друзьям на других серверах ты показываешь это только с уровнем 2 и если отдельно включишь это для конкретного друга.",
         "imp.friends3": "Скрытые места остаются скрытыми, твои сырые данные остаются приватными. Ты видишь то же самое о них. Если один из вас прекращает дружбу, с этого момента никто больше не видит дружеских данных другого.",
         "imp.friendsTitle": "🤝 Твои друзья (только когда согласились оба)",
         "imp.garmin1": "<b>Какие данные:</b> только активности, записанные после подключения, – маршрут, время, скорость, пульс и, если часы его записали, ускорение. Активности без GPS мы отбрасываем, если они не относятся к записи нашего собственного приложения для часов. Какие профили приходят, ты выбираешь в разделе «Часы и аккаунты». Более старые активности и данные о здоровье (сон, стресс, шаги …) мы не запрашиваем.",
-        "imp.garmin2": "<b>Зачем:</b> чтобы распознать твои заезды и показать их тебе, с личными рекордами, спотами и рейтингами сообщества. Там, как и другие твои сессии, они видны вошедшим пользователям.",
+        "imp.garmin2": "<b>Зачем:</b> чтобы распознать твои заезды и показать их тебе, с личными рекордами, спотами и рейтингами сообщества. Там, как и другие твои сессии, они видны вошедшим пользователям. Если ты сам даёшь согласие на сеть Pumpfoil, они, как и остальные твои сессии, уходят и на её серверы (см. «Сеть Pumpfoil»).",
         "imp.garmin2b": "В публичных таблицах команд и глобальных событиях место, отображаемое имя и значение видны и без входа (см. «Публично» выше).",
-        "imp.garmin3": "<b>Кто их получает:</b> никто, кроме нас. Они хранятся на нашем сервере у Hetzner Online GmbH (договор об обработке данных, см. выше). Мы не продаём данные Garmin и не передаём их третьим лицам.",
+        "imp.garmin3": "<b>Кто их получает:</b> никто, кроме нас. Данные Garmin не передаются другим операторам, даже если есть твоё согласие на сеть Pumpfoil. Они хранятся на нашем сервере у Hetzner Online GmbH (договор об обработке данных, см. выше). Мы не продаём данные Garmin и иначе не передаём их третьим лицам.",
         "imp.garmin4": "<b>Без ИИ:</b> данные Garmin не отправляются автоматически в сервисы ИИ и не используются для обучения или оценки моделей ИИ. Анализ выполняется на нашем сервере нашим собственным кодом. Только если ты прямо попросишь нас помочь с конкретной сессией, эта одна сессия может быть просмотрена в рамках поддержки ИИ (см. ниже).",
         "imp.garmin5": "<b>Твои права:</b> ты можешь в любое время смотреть свои сессии, скачивать их файлом, удалять по одной или удалить всё кнопкой «Удалить аккаунт». Отключить аккаунт можно в разделе «Часы и аккаунты» или в Garmin Connect; тогда мы удаляем сохранённый токен доступа.",
         "imp.garminIntro": "Если ты подключишь аккаунт Garmin Connect (по желанию, в разделе «Часы и аккаунты»), дополнительно действует:",
         "imp.garminTitle": "Garmin Connect",
         "imp.gh1": "В репозитории есть и скриншоты приложений. На них может быть видно то, что видят вошедшие участники, например отображаемые имена райдеров в рекордах или как авторов раскладок для часов, а также названия спотов.",
+    ]
+
+    private static let _ru2: [String: String] = [
         "imp.gh2": "Если ты не хочешь, чтобы там было твоё имя, напиши нам — мы сделаем его неразборчивым в текущих файлах. Старые версии остаются в истории репозитория, пока её не перепишут.",
         "imp.gh3": "pumpfoil.org только ссылается на GitHub и ничего оттуда не загружает. На github.com действует политика конфиденциальности GitHub.",
         "imp.gh4": "Pumpfoil разрабатывается с помощью ИИ-ассистента Claude, который сам публикует изменения исходного кода на GitHub. Данным пользователей там не место, и они никогда не загружаются туда намеренно; каждая публикация автоматически проверяется. Тем не менее нельзя исключить, что их фрагменты случайно станут публичными, например отображаемые имена, места и время сессий или данные датчиков (GPS-треки, данные движения, пульс). То, что однажды было на GitHub, могли скопировать другие, и полностью отозвать это уже нельзя. <b>Если ты не хочешь идти на этот риск, не записывай и не загружай сессии через Pumpfoil.</b>",
@@ -9609,14 +9885,12 @@ enum LocTeam {
         "imp.hostTitle": "Сервер и хостинг",
         "imp.huawei1": "<b>Передача:</b> приложение на часах отправляет запись (GPS-трек, время, данные движения, пульс) через HUAWEI Health в приложение Pumpfoil на твоём Android-телефоне (HUAWEI Wear Engine), которое загружает её на pumpfoil.org. HUAWEI WATCH 3, 4 и 5 также могут загружать напрямую после привязки по коду.",
         "imp.huawei2": "<b>Доступ на телефоне:</b> только основные сведения о сопряжённых часах HUAWEI (название, состояние подключения, установлено ли приложение Pumpfoil на часах). Мы не читаем данные из твоего HUAWEI ID, из HUAWEI Health или из других приложений.",
-        "imp.huawei3": "Записи сохраняются только как твои собственные сессии и обрабатываются так же, как остальные. Без передачи третьим лицам, без рекламы.",
-    ]
-
-    private static let _ru2: [String: String] = [
+        "imp.huawei3": "Записи сохраняются только как твои собственные сессии и обрабатываются так же, как остальные. Без передачи третьим лицам, кроме серверов сети Pumpfoil, если ты сам дашь согласие; без рекламы.",
         "imp.huawei4": "Доступ можно отозвать в любой момент: в приложении Pumpfoil на карточке часов HUAWEI («Отключить») или в HUAWEI Health. За обработку на стороне Huawei отвечает Huawei согласно своей политике конфиденциальности.",
+        "imp.huawei5": "<b>Технический журнал:</b> Когда ты подключаешь часы HUAWEI или пробуешь это сделать, приложение для Android отправляет на pumpfoil.org технический журнал этого соединения: модель часов и телефона, версии приложения и системы, время и результаты разрешения, соединения, передачи и входа. В нём нет мест, измерений и паролей, он служит только для поиска ошибок и удаляется через 90 дней или вместе с твоим аккаунтом.",
         "imp.huaweiIntro": "Если ты записываешь приложением Pumpfoil на часах HUAWEI, запись попадает к нам через твой телефон:",
         "imp.huaweiTitle": "Часы HUAWEI (HUAWEI Health / Wear Engine)",
-        "imp.intro": "Это приложение — сообщество: фойл-сессии видны другим. Здесь точно указано, какие данные и кому видны.",
+        "imp.intro": "Это приложение — сообщество: фойл-сессии видны другим. Здесь точно указано, какие данные и кому видны. Что с твоего согласия видно и в сети Pumpfoil, описано в разделе «Сеть Pumpfoil».",
         "imp.map1": "<b>Дорожная карта</b> предоставляется <b>OpenStreetMap</b>. При показе карты твой браузер загружает фрагменты карты напрямую с их серверов, при этом передаются твой IP-адрес и отображаемый участок. Поставщик: OpenStreetMap Foundation, Великобритания.",
         "imp.map2": "Если ты переключишься на <b>спутник</b> кнопкой на карте, аэроснимки поступают от <b>Esri</b> (Esri, Maxar, Earthstar Geographics) — тоже напрямую с их серверов и тоже с твоим IP-адресом. Это происходит <b>только</b> при переключении; твой выбор сохраняется локально на устройстве.",
         "imp.mapApple": "В <b>приложении для iPhone и Apple Watch</b> и карта, И аэроснимки поступают от <b>Apple Карт</b>, а не от OpenStreetMap или Esri. При показе карты устройство передаёт отображаемый участок в Apple; ответственность за это несёт Apple согласно своей политике конфиденциальности. <b>Android-приложение</b> работает как браузер: дорожная карта от OpenStreetMap, аэроснимки от Esri.",
@@ -9633,22 +9907,25 @@ enum LocTeam {
         "imp.owner1": "<b>Сырые данные</b> ваших сессий (отдельные точки GPS, ускорение 25 Hz) — напр. для разметки.",
         "imp.owner2": "Метки, обрезка, повторный анализ, загрузка/удаление фото.",
         "imp.owner3": "Ваш <b>адрес эл. почты</b> и настройки аккаунта — никогда не видны другим пользователям.",
-        "imp.owner4": "Кто лайкнул твою сессию, видишь только ты; другие видят только число. Кто отметил «выглядит поддельным» или «неуместно», не показывается никому.",
+        "imp.owner4": "Кто лайкнул твою сессию, видишь только ты; другие видят только число. Кто отметил «Не похоже на пампфойл», не показывается никому.",
         "imp.owner5": "<b>Текущие записи</b>: если запись на телефоне загружается в реальном времени (переключатель «Загружать в реальном времени» в профиле, можно выключить), данные GPS и движения поступают на наш сервер уже во время записи. Что запись идёт и с какого момента, ты видишь на своих других устройствах и часах. С твоим именем, кроме тебя, это видят только твои подтверждённые друзья, вместе со спотом (см. «Твои друзья»); без имени твой спот может стать зелёным на карте спотов (следующий пункт). Для часов «вероятно, идёт запись» определяется только по времени, когда приложение на часах последний раз выходило на связь. Сама сессия появляется для других только после завершения.",
-        "imp.owner6": "<b>Активные споты</b>: карта спотов окрашивает в зелёный споты, где, вероятно, кто-то сейчас пампит. Мы берём спот в радиусе 1 км от твоей текущей записи с телефона или от позиции, которую часы один раз отправляют при запуске (сохраняется только спот, не позиция), а после загрузки — спот твоей сессии. Если рядом нет спота, в сессии нет распознанных заездов или ты её удаляешь, ты не считаешься активным. Отдельный спот становится зелёным, только если за последние 180 дней там было не меньше 4 райдеров; небольшие споты окрашивают только группу, и только если у спотов этой местности за последние 90 дней было больше 5 райдеров. Имена не показываются. Отключить это можно в профиле («Показывать меня на карте спотов»).",
+        "imp.owner6": "<b>Активные споты</b>: карта спотов окрашивает в зелёный споты, где, вероятно, кто-то сейчас пампит. Мы берём спот в радиусе 1 км от твоей текущей записи с телефона или от позиции, которую часы один раз отправляют при запуске (сохраняется только спот, не позиция), а после загрузки — спот твоей сессии. Если рядом нет спота, в сессии нет распознанных заездов или ты её удаляешь, ты не считаешься активным. Отдельный спот становится зелёным, только если за последние 180 дней там было не меньше 4 райдеров; небольшие споты окрашивают только группу, и только если у спотов этой местности за последние 90 дней было больше 5 райдеров. Имена не показываются. Отключить это можно в профиле («Показывать меня на карте спотов»). Если ты дал согласие на сеть Pumpfoil и не ограничил место и время старта, ты учитываешься и для зелёных спотов на картах других серверов (тоже без имён; переключатель в профиле действует и здесь).",
         "imp.ownerTitle": "🔒 Только вы (владелец сессии)",
-        "imp.privacyText": "Все загруженные данные хранятся постоянно. Чтобы удалить их, используйте кнопку «Удалить аккаунт» в профиле (веб-приложение или приложение iOS/Android) — она безвозвратно удаляет ваш аккаунт со всеми сессиями, сырыми данными и фото. Передача данных шифруется (HTTPS).",
+        "imp.privacyText": "Все загруженные данные хранятся постоянно. Чтобы удалить их, используйте кнопку «Удалить аккаунт» в профиле (веб-приложение или приложение iOS/Android) — она безвозвратно удаляет ваш аккаунт со всеми сессиями, сырыми данными и фото. То, что было в сети Pumpfoil, другие серверы удаляют после метки удаления от pumpfoil.org, обычно в течение нескольких минут; окончательные результаты событий на всю федерацию остаются (см. «Сеть Pumpfoil»). Передача данных шифруется (HTTPS).",
         "imp.privacyTitle": "Удаление данных",
+    ]
+
+    private static let _ru3: [String: String] = [
         "imp.public1": "<b>Загруженные фото</b> и <b>фото профиля</b>: файлы изображений находятся по случайной, неугадываемой ссылке. Любой, кто знает эту ссылку (напр. пересланную), может открыть изображение без аккаунта. Данные EXIF/GPS в фото удаляются при загрузке.",
         "imp.public2": "Само веб-приложение и загрузка приложения для часов.",
         "imp.public3": "<b>Публичные таблицы команд</b>: если руководство команды делает её таблицы публичными, их видит любой без входа, в том числе по ссылкам на события: место, отображаемое имя, инициалы и значение. Сессии, споты и фото профиля видят только вошедшие пользователи. Поисковые системы не индексируют страницы команд.",
-        "imp.public4": "<b>Глобальные события</b> pumpfoil.org: в них автоматически участвует каждый с подходящими сессиями, без регистрации. Их таблицы видны по ссылке на событие и без входа (место, отображаемое имя, инициалы, значение), а твои результаты идут в командный зачёт твоих команд. Отключить это можно в профиле в разделе «Конфиденциальность» переключателем «Не участвовать в глобальных событиях»; тогда ты исчезаешь и из уже завершённых событий.",
+        "imp.public4": "<b>Глобальные события</b> pumpfoil.org: в них автоматически участвует каждый с подходящими сессиями, без регистрации. Их таблицы видны по ссылке на событие и без входа (место, отображаемое имя, инициалы, значение), а твои результаты идут в командный зачёт твоих команд. Отключить это можно в профиле в разделе «Конфиденциальность» переключателем «Не участвовать в глобальных событиях»; тогда ты исчезаешь и из уже завершённых событий. Это касается только событий, которые проводит один pumpfoil.org. В событиях на всю федерацию ты участвуешь только с согласием, а окончательный результат остаётся (см. «Сеть Pumpfoil»).",
         "imp.publicTitle": "🌍 Публично (любой в интернете, без входа)",
         "imp.teams1": "<b>Ты решаешь</b>, вступать ли в команду; окно вступления заранее показывает, публичны ли сейчас её таблицы. Выйти можно в любой момент, и тогда ты сразу исчезаешь из таблиц команды. Только в уже завершённых событиях ты остаёшься в зафиксированном результате.",
-        "imp.teams2": "<b>Руководство команды решает</b>, публичны ли таблицы, кто видит список участников (только участники или все вошедшие пользователи) и какие таблицы и события есть. Вступая, ты соглашаешься, что таблицы могут быть публичными, даже если сейчас это не так; тогда твоё отображаемое имя и место видны без входа. Скрыть отдельных участников нельзя.",
+        "imp.teams2": "<b>Руководство команды решает</b>, публичны ли таблицы, кто видит список участников (только участники или все вошедшие пользователи) и какие таблицы и события есть. Вступая, ты соглашаешься, что таблицы могут быть публичными, даже если сейчас это не так; тогда твоё отображаемое имя и место видны без входа. Скрыть отдельных участников нельзя. Оно же решает, показывается ли команда в сети Pumpfoil; там ты появляешься только со своего согласия (при вступлении или через согласие на сеть Pumpfoil).",
         "imp.teams3": "Учитываются все твои сессии, в том числе до вступления; в событиях — только в пределах времени события. Места с 1 по 3 в событии получают значок на своей странице профиля.",
         "imp.teams4": "При заявке на вступление руководство и модераторы видят, на каких спотах и в каких видах спорта ты до сих пор катался (только число сессий).",
-        "imp.teams5": "Публично команда с названием, описанием, гербом и картинкой появляется только после нашего одобрения. Если твой аккаунт удалён, ты исчезаешь из всех команд и таблиц, в том числе из зафиксированных результатов событий.",
+        "imp.teams5": "Публично команда с названием, описанием, гербом и картинкой появляется только после нашего одобрения. Если твой аккаунт удалён, ты исчезаешь из всех команд и таблиц, в том числе из зафиксированных результатов событий. Исключение — окончательные результаты событий на всю федерацию, в которых ты участвовал: они остаются (см. «Сеть Pumpfoil»).",
         "imp.teamsTitle": "🏁 Команды: что решаешь ты и что решает руководство команды",
         "imp.title": "Выходные данные",
         "imp.werteText": "Мы обещаем ровно одно: на сервере работает публичный исходный код с GitHub. Показывается то, что он рассчитывает из загруженных данных, даже если числа неверные или неожиданные. Мы не обещаем, что измерения, сессии, рекорды, таблицы и события верны или не подделаны.",
@@ -9658,9 +9935,6 @@ enum LocTeam {
         "imp.yt2": "Только когда вы <b>кликаете</b> видео, загружается плеер YouTube (режим повышенной конфиденциальности, youtube-nocookie.com). Google/YouTube тогда получает ваш IP-адрес и может ставить cookies. Кликая, вы даёте на это согласие.",
         "imp.ytNote": "Провайдер: Google Ireland Ltd. Подробнее в <a href=\"https://policies.google.com/privacy\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-400 hover:underline\">политике конфиденциальности Google</a>.",
         "imp.ytTitle": "Встроенные видео YouTube",
-    ]
-
-    private static let _ru3: [String: String] = [
         "leader.totalDistance": "Общая дистанция на фойле",
         "leader.totalTime": "Общее время на фойле",
         "ref.ablehnen": "Отклонить",
@@ -9687,6 +9961,9 @@ enum LocTeam {
         "ref.fehler.schon_gemeldet": "Об этом заезде уже сообщили.",
         "ref.fehler.schon_vorhanden": "Для этого заезда уже есть исправление.",
         "ref.fehler.uebergang": "Этот шаг невозможен из текущего статуса.",
+    ]
+
+    private static let _ru4: [String: String] = [
         "ref.fehler.zu_viele": "Слишком много запросов для этого события.",
         "ref.feldGrund": "Причина",
         "ref.feldIntern": "Внутренняя заметка (только referees)",
@@ -9706,9 +9983,6 @@ enum LocTeam {
         "ref.hinweis.gemeldet": "Есть жалоба",
         "ref.hinweis.kurz_vor_schluss": "Начат незадолго до конца",
         "ref.kandidaten": "Лидеры по категориям",
-    ]
-
-    private static let _ru4: [String: String] = [
         "ref.kandidatenHinweis": "Лучшие места каждого рейтинга с засчитанным заездом. Пометки показывают, на что стоит посмотреть.",
         "ref.kommentarPlatzhalter": "Комментарий для других referees…",
         "ref.korrekturen": "Исправления",
@@ -9735,6 +10009,9 @@ enum LocTeam {
         "ref.titel": "Referee Board",
         "ref.veroeffentlichen": "Опубликовать",
         "ref.verwerfen": "Отбросить",
+    ]
+
+    private static let _ru5: [String: String] = [
         "ref.vonTeilnehmer": "Сообщил(а) {von}",
         "ref.vorschau": "Показывается публично",
         "ref.wirdGeprueft": "на проверке",
@@ -9754,9 +10031,6 @@ enum LocTeam {
         "team.adresseTeilen.oeffentlich": "Этим адресом можно делиться и публиковать его где угодно, в том числе для людей без аккаунта на pumpfoil.org: они увидят рейтинги (место, имя, значение).",
         "team.adresseTeilen.titel": "Адрес команды для публикации",
         "team.adresseTeilen.wartet": "Рейтинги переключены в публичный режим, но оформление команды ещё не одобрено. До этого люди без аккаунта ничего по этому адресу не увидят.",
-    ]
-
-    private static let _ru5: [String: String] = [
         "team.aktivste": "Самые активные команды",
         "team.alle": "Все команды",
         "team.alleEvents": "Все события",
@@ -9783,6 +10057,9 @@ enum LocTeam {
         "team.banner.handy": "Телефон",
         "team.banner.hinweis": "Широкое изображение над шапкой команды, лучше всего 1600 × 500 px (не меньше 800 px в ширину, заметно шире, чем в высоту).",
         "team.banner.hochladen": "Загрузить баннер команды",
+    ]
+
+    private static let _ru6: [String: String] = [
         "team.banner.rechner": "Компьютер",
         "team.banner.titel": "Баннер команды",
         "team.beitritt": "Вступление",
@@ -9802,9 +10079,6 @@ enum LocTeam {
         "team.err.bild_zu_hoch": "Изображение слишком высокое: ширина должна быть хотя бы в полтора раза больше высоты.",
         "team.err.bild_zu_klein": "Изображение слишком маленькое: нужно не меньше 800 px в ширину.",
         "team.err.event_eingefroren": "Результат уже окончательный, событие больше нельзя изменить.",
-    ]
-
-    private static let _ru6: [String: String] = [
         "team.err.event_leer": "Выбери хотя бы одну таблицу или одну сумму.",
         "team.err.event_vorbei": "Событие уже закончилось.",
         "team.err.event_zeitraum": "Конец должен быть после начала, не позднее чем через 62 дня.",
@@ -9831,6 +10105,9 @@ enum LocTeam {
         "team.err.vorschlag_vorlauf": "Предложить можно не позднее чем за 3 дня до начала.",
         "team.err.zu_viele_events": "Не больше 20 текущих или предстоящих событий.",
         "team.err.zu_viele_tafeln": "Не больше 20 таблиц лидеров.",
+    ]
+
+    private static let _ru7: [String: String] = [
         "team.err.zu_viele_teams": "Ты уже руководишь максимальным числом команд.",
         "team.err.zu_viele_wartend": "Три твои команды уже ждут одобрения.",
         "team.event.alleSpots": "Все споты",
@@ -9850,9 +10127,6 @@ enum LocTeam {
         "team.event.endetIn": "До конца",
         "team.event.endstand": "Итоговые результаты",
         "team.event.ergebnis": "Итоги",
-    ]
-
-    private static let _ru7: [String: String] = [
         "team.event.gemessen": "Измеряется",
         "team.event.global": "Глобальное",
         "team.event.globalHaken": "Глобальное событие – участвуют все автоматически, без вступления",
@@ -9860,7 +10134,6 @@ enum LocTeam {
         "team.event.globalHinweisAus": "Вы отказались от глобальных событий.",
         "team.event.globalOptIn": "Изменить: Настройки › Конфиденциальность.",
         "team.event.globalOptOut": "Отказаться можно в Настройки › Конфиденциальность.",
-        "team.event.keineAktuellen": "Сейчас нет идущих событий, и в ближайшие три дня ни одно не начинается.",
         "team.event.keineGlobalen": "Сейчас нет глобальных событий, и в ближайшие три дня ни одно не начинается.",
         "team.event.keineTeams": "В этом событии пока нет участников команд.",
         "team.event.loeschenFrage": "Удалить событие «{titel}»?",
@@ -9875,10 +10148,14 @@ enum LocTeam {
         "team.event.mitTeams": "С:",
         "team.event.neu": "Создать событие",
         "team.event.neuLaden": "Обновить",
+        "team.event.nochKeine": "У этой команды пока нет событий.",
         "team.event.nochNichts": "Таблицы появятся, как только событие начнётся.",
         "team.event.ohneDateien": "Учитывать только записи с часов, из приложения или привязанного аккаунта (без вручную загруженных файлов FIT, GPX, TCX)",
         "team.event.ohneDateienKurz": "Учитываются только записи с часов, из приложения или привязанного аккаунта, без загруженных файлов.",
         "team.event.ohneVorlage": "Без шаблона",
+    ]
+
+    private static let _ru8: [String: String] = [
         "team.event.promotedBy": "promoted by {team}",
         "team.event.regelnTitel": "Правила события",
         "team.event.sekunden": "сек",
@@ -9898,9 +10175,6 @@ enum LocTeam {
         "team.event.stand.titelVorschau": "Будет оценено с",
         "team.event.stand.vorschau": "Сохраняется при закреплении итогов.",
         "team.event.standUm": "По состоянию на {zeit}",
-    ]
-
-    private static let _ru8: [String: String] = [
         "team.event.start": "Начало",
         "team.event.startIn": "Начало через",
         "team.event.status.auswertung": "подведение итогов",
@@ -9927,6 +10201,9 @@ enum LocTeam {
         "team.event.vorlage": "Шаблон",
         "team.event.vorschlag.abgelehnt": "Отклонено.",
         "team.event.vorschlag.angenommen": "Это событие теперь глобальное и показывает «promoted by» с вашей командой.",
+    ]
+
+    private static let _ru9: [String: String] = [
         "team.event.vorschlag.gesperrt": "Название, период и подсчёт меняет только pumpfoil.org; описание и изображение остаются за вами.",
         "team.event.vorschlag.hinweis": "pumpfoil.org рассмотрит предложение. Если его примут, учитывается каждый с подходящими сессиями, а у события будет «promoted by» с вашей командой. После этого название, период и подсчёт меняет только pumpfoil.org. Возможно не позднее чем за 3 дня до начала.",
         "team.event.vorschlag.knopf": "Предложить",
@@ -9946,9 +10223,6 @@ enum LocTeam {
         "team.events": "События",
         "team.eventsGlobal": "Глобальные события",
         "team.eventsMeineTeams": "События твоих команд",
-    ]
-
-    private static let _ru9: [String: String] = [
         "team.farbe": "Цвет команды",
         "team.finden": "Найти команду",
         "team.findenPlatzhalter": "Искать по названию …",
@@ -9975,6 +10249,9 @@ enum LocTeam {
         "team.ics.titel": "Подписаться на все глобальные события в календаре — новые и изменённые появятся сами",
         "team.join.anfrage": "Твоя заявка уйдёт руководителю команды, он и решит.",
         "team.join.anfrageProfil": "Для проверки руководитель видит, на каких спотах и в каких видах спорта ты катался до сих пор (только число сессий).",
+    ]
+
+    private static let _ru10: [String: String] = [
         "team.join.anfragen": "Отправить заявку",
         "team.join.angefragt": "Заявка отправлена.",
         "team.join.beitreten": "Вступить",
@@ -9994,9 +10271,6 @@ enum LocTeam {
         "team.k.sprint_60s": "Самая быстрая минута с ходу",
         "team.k.sum_distance": "Дистанция на фойле всего",
         "team.k.sum_pumps": "Помпинг всего",
-    ]
-
-    private static let _ru10: [String: String] = [
         "team.k.sum_runs": "Заезды всего",
         "team.k.sum_sessions": "Сессии",
         "team.k.sum_spots": "Споты",
@@ -10023,6 +10297,9 @@ enum LocTeam {
         "team.logbuchHinweis": "Кто и когда побил какой рекорд команды. Обновляется каждую ночь.",
         "team.logbuchLeer": "Записей пока нет. Первые результаты появятся в ночь после создания таблиц лидеров.",
         "team.logoHochladen": "Загрузить эмблему",
+    ]
+
+    private static let _ru11: [String: String] = [
         "team.meine": "Мои команды",
         "team.mitglieder": "Участники",
         "team.mitgliederAnzahl": "Участники: {n}",
@@ -10042,9 +10319,6 @@ enum LocTeam {
         "team.podest.stumm": "Без звука",
         "team.podest.ton": "Включить звук победителя",
         "team.primaer": "Основная команда",
-    ]
-
-    private static let _ru11: [String: String] = [
         "team.primaerHinweis": "В глобальных событиях ты засчитываешься только за одну команду: основную, если на странице события не выберешь другую.",
         "team.primaerSetzen": "Сделать основной командой",
         "team.profilHinweis": "Создавай команды, вступай в них и веди свои таблицы лидеров.",
@@ -10071,6 +10345,9 @@ enum LocTeam {
         "team.regeln.loeschen.titel": "Удаление команды",
         "team.regeln.logbuch.text": "Журнал фиксирует, кто и когда побил какой рекорд команды. Он обновляется каждую ночь.\nПервая запись таблицы лидеров — это положение в первую ночь после её создания.\nДля лучших значений считается каждое улучшение, в том числе собственное. Для сумм — только когда кто-то выходит в лидеры.\nЕсли рекорд снижается, потому что сессию удалили или кто-то вышел из команды, это тихо исправляется, без записи.",
         "team.regeln.logbuch.titel": "Журнал",
+    ]
+
+    private static let _ru12: [String: String] = [
         "team.regeln.oeffentlich.text": "Внутри команда может всё. Для остальных она появляется, только когда мы один раз посмотрели и одобрили её название, адрес, описание, эмблему и цвет.\nБаннер команды проходит ту же проверку, что и эмблема. Какую часть видно, руководитель выбирает без новой проверки; если баннер удалить, он сразу пропадает и с публичной страницы.\nЕсли одобренная команда меняет оформление, в команде это действует сразу, а для остальных — только после нового одобрения.\nОдобренные команды перечислены на странице «Все команды». Их события находятся на странице команды; в сообществе показаны только глобальные события pumpfoil.org.\nЕсли руководитель делает таблицы лидеров публичными, их видят все, даже без входа, но только место, отображаемое имя, инициалы и значение. Сессии, споты, даты и фото профиля видят только вошедшие пользователи.\nПоисковые системы не индексируют страницы команд.\nКто видит список участников, решает руководитель: только участники или все вошедшие пользователи.",
         "team.regeln.oeffentlich.titel": "Что видно публично",
         "team.regeln.referee.text": "Руководители и модераторы команды – это referees; для глобальных событий – pumpfoil.org, а для предложенного события также предложившая его команда. В referee board они могут убрать отдельные заезды из рейтинга события, например другой вид спорта, ошибка измерения, один выезд записан дважды или посторонняя помощь.\nКаждое исправление проходит контролируемые шаги: черновик, на проверке, опубликовано. Действуют только опубликованные исправления. Они видны на странице события с причиной и публичным комментарием, райдер получает уведомление.\nДо закрепления итогов (4 часа после окончания) любой райдер в рейтинге может попросить referees проверить чужой заезд. О каждом заезде можно сообщить только один раз.\nReferees могут публиковать или отменять исправления до 24 часов после закрепления итогов; итоги затем пересчитываются. После этого они окончательны.\nНераспознанные заезды нельзя добавить через referee board.",
@@ -10090,9 +10367,6 @@ enum LocTeam {
         "team.sichtbar.angemeldete": "Все вошедшие пользователи",
         "team.sichtbar.mitglieder": "Только участники",
         "team.sichtbarkeit": "Видимость",
-    ]
-
-    private static let _ru12: [String: String] = [
         "team.spotHinzu": "Добавить",
         "team.spotWaehlen": "Выбери спот …",
         "team.spots": "Споты команды",
@@ -10103,8 +10377,6 @@ enum LocTeam {
         "team.stat.sessions": "Сессии",
         "team.stat.strecke": "Дистанция на фойле",
         "team.stat.zeit": "Время на фойле",
-        "team.tab.grunddaten": "Основные настройки",
-        "team.tab.verwalten": "Управление",
         "team.tafel.alleFoils": "Все фойлы",
         "team.tafel.gpsAlle": "Таблицы учитывают и заезды, записанные только с GPS (без данных движения).",
         "team.tafel.gpsEinige": "Некоторые таблицы учитывают и заезды, записанные только с GPS (без данных движения).",
@@ -10121,6 +10393,9 @@ enum LocTeam {
         "team.uebergebenFrage": "Передать руководство участнику {name}? Ты станешь модератором.",
         "team.vergleich.ausFahrern": "из {n} райдеров",
         "team.vergleich.ausFahrern1": "из 1 райдера",
+    ]
+
+    private static let _ru13: [String: String] = [
         "team.vergleich.hinweis": "Для каждой команды считается сумма её {n} лучших райдеров. {sport}, включая заезды без данных движения; только команды с публичными рейтингами.",
         "team.vergleich.leer": "За этот период ни у одной команды пока нет сессий.",
         "team.vergleich.titel": "Рейтинги команд",
@@ -10138,9 +10413,6 @@ enum LocTeam {
         "wk.filter": "Зачёт",
         "wk.hint": "Необязательно, используется только для фильтра таблиц событий (например, женский зачёт). Если выберешь категорию, ты появишься в отфильтрованном списке; с «Не указано» — только в общем зачёте.",
         "wk.m": "Мужчины",
-    ]
-
-    private static let _ru13: [String: String] = [
         "wk.nb": "Небинарные",
         "wk.none": "Не указано",
         "wk.title": "Зачётная категория",
@@ -10171,6 +10443,7 @@ enum LocTeam {
         "fw.7": "km/h maks",
         "fw.8": "bpm rata",
         "fw.9": "bpm maks",
+        "garmin.limit": "Kami tumbuh begitu cepat sampai Garmin kewalahan dengan peninjauannya. Karena itu, penautan baru mungkin belum berfungsi untuk sementara. Dengan aplikasi jam kami atau file FIT, kamu tetap bisa ikut.",
         "imp.ai1": "analisis sesi tertentu (pelacakan galat, pemeriksaan kewajaran)",
         "imp.ai2": "peningkatan model deteksi kami (deteksi pump dan on-foil)",
         "imp.ai3": "pengembangan aplikasi",
@@ -10185,17 +10458,18 @@ enum LocTeam {
         "imp.appleTitle": "Masuk dengan Apple (“Sign in with Apple”)",
         "imp.community1": "<b>Nama tampilan</b> dan <b>foto profil</b> (jika diatur; tanpa nama tampilan sesi muncul tanpa nama).",
         "imp.community2": "<b>Semua sesi dengan foiling terdeteksi</b>: tanggal/waktu, <b>spot</b> (nama perairan dari OpenStreetMap), <b>track peta/GPS</b> (yaitu <u>di mana</u> kamu foiling), jumlah run, jarak, kecepatan, detak jantung, nilai pump/glide dan <b>foto</b> yang diunggah.",
-        "imp.community3": "<b>Rekor &amp; papan peringkat</b> (nama, nilai, spot, jumlah sesi/run/spot).",
-        "imp.community4": "<b>Suka</b> (jumlah) dan <b>jumlah</b> suara “tampak palsu”/“tidak pantas”.",
+        "imp.community3": "<b>Rekor &amp; papan peringkat</b> (nama, nilai, spot, jumlah sesi/run/spot). Papan peringkat dan feed juga memuat rider dari server lain yang telah menyetujui Jaringan Pumpfoil.",
+        "imp.community4": "<b>Suka</b> (jumlah).",
         "imp.community5": "<b>Status online</b>: titik hijau di foto profilmu selama aplikasi atau situs terbuka. Hanya waktu aktivitas terakhirmu yang disimpan (per menit). Bisa dimatikan di profil.",
         "imp.community6": "<b>Komentar</b> di sesi, dengan nama tampilan, foto profil, dan waktu. Pemilik sesi bisa mematikan komentar di profil dan menghapus komentar orang lain di sesinya; komentarmu sendiri bisa diedit atau dihapus selama satu jam. Komentar dihapus sepenuhnya bersama akunmu.",
         "imp.community7": "<b>Tim</b>: keanggotaanmu beserta peran (siapa yang melihat daftar anggota ditentukan pimpinan tim), peringkatmu di papan peringkat tim, dan lencana event di halaman profilmu. Detail di “Tim”.",
-        "imp.community8": "<b>Chat</b>: chat spot bisa dibaca semua pengguna yang login, dengan nama tampilan dan foto profil. Chat tim hanya dibaca anggota aktif tim itu, pesan langsung hanya oleh kedua orang yang terlibat. Kamu bisa memblokir siapa saja.",
-        "imp.communityIntro": "Siapa pun bisa membuat akun. Setelah masuk, kamu melihat dari <b>semua</b> pengguna:",
-        "imp.communityNote": "Sesi <b>tidak anonim</b> — terhubung ke orangnya lewat nama tampilan mereka. Kamu bisa menghapus sesi mana pun secara individual kapan saja; hanya sesi yang kamu <b>sembunyikan</b> yang tidak muncul di daftar komunitas (sesi hanya-GPS juga ditampilkan).",
+        "imp.community8": "<b>Chat</b>: chat spot bisa dibaca semua pengguna yang login, dengan nama tampilan dan foto profil. Chat tim hanya dibaca anggota aktif tim itu, pesan langsung hanya oleh kedua orang yang terlibat. Kamu bisa memblokir siapa saja. Jika kamu berkirim pesan dengan rider dari server lain, pesan langsung juga tersimpan di server mereka.",
+        "imp.community9": "<b>Performance board</b>: semua yang punya akun otomatis ikut. Peringkat musim menampilkan 10 teratas kepada semua pengguna yang login, dengan nama tampilan, foto profil, negara, poin, dan jumlah hari di air, serta menampilkan barismu sendiri dan baris temanmu kepadamu. Peringkat harianmu hanya bisa kamu lihat sendiri.",
     ]
 
     private static let _id1: [String: String] = [
+        "imp.communityIntro": "Siapa pun bisa membuat akun. Rider dari server lain di Jaringan Pumpfoil bisa masuk di sini dengan akun mereka dan melihat hal yang sama. Setelah masuk, kamu melihat dari <b>semua</b> pengguna:",
+        "imp.communityNote": "Sesi <b>tidak anonim</b> — terhubung ke orangnya lewat nama tampilan mereka. Kamu bisa menghapus sesi mana pun secara individual kapan saja; hanya sesi yang kamu <b>sembunyikan</b> yang tidak muncul di daftar komunitas (sesi hanya-GPS juga ditampilkan).",
         "imp.communityTitle": "👥 Terlihat oleh setiap orang terdaftar (komunitas)",
         "imp.conn1": "Saat menautkan, kamu dialihkan ke penyedia bersangkutan dan masuk di sana (OAuth). Kami menerima token akses dan data latihan/workout yang kamu bagikan (termasuk track GPS, waktu, detak jantung).",
         "imp.conn2": "Data ini diimpor semata-mata sebagai sesimu sendiri dan diperlakukan seperti sesi lainmu.",
@@ -10210,19 +10484,38 @@ enum LocTeam {
         "imp.fbIntro": "Jika kamu masuk dengan akun Facebook-mu, kami hanya memproses data berikut:",
         "imp.fbNote": "Kalau kamu menghapus pumpfoil.org di pengaturan Facebook, kami menghapus tautannya secara otomatis; akun Pumpfoil-mu tetap ada. Status permintaan seperti itu bisa kamu lihat di <a href=\"/datenloeschung\" class=\"text-brand-400 hover:underline\">Penghapusan data</a>, dan kamu bisa menghapus akunmu sepenuhnya kapan saja lewat profil.",
         "imp.fbTitle": "Masuk dengan Facebook (“Lanjutkan dengan Facebook”)",
-        "imp.friends1": "Teman melihat seluruh halaman profilmu, termasuk bagian yang kamu sembunyikan di profil, dan berat badanmu.",
-        "imp.friends2": "Saat kamu sedang pumping, mereka melihat di spot mana dan mendapat notifikasi, meskipun kamu menyembunyikan diri di peta spot. Daftar sesi dan papan peringkat punya tampilan khusus teman.",
+        "imp.fed1": "Kamu memilih tepat satu dari tiga pilihan: <b>tidak ikut</b> (bawaan), <b>Level 1</b>, atau <b>Level 2</b> — di Pengaturan › Federation atau saat bergabung dengan event di seluruh Federation. Pilihan ini bisa kamu ubah kapan saja di sana.",
+        "imp.fed10": "Setiap persetujuan dan pencabutan disimpan dengan waktu dan versi teksnya (tanpa alamat IP), agar kami bisa membuktikan persetujuan itu. Riwayatnya bisa kamu lihat di Pengaturan › Federation › Riwayat; riwayat ini dihapus bersama akunmu. Data apa darimu yang saat ini ada di server mana dan kapan terakhir ada yang dikirim ke sana, tercantum di Pengaturan › Federation › Dataku.",
+        "imp.fed11": "<b>Cadangan saat gangguan:</b> Server pengganti dari operator yang sama dapat menyimpan salinan berjalan semua data pumpfoil.org (semua akun, terlepas dari Federation); server itu hanya menggunakannya jika pumpfoil.org mati. Jika jammu tidak bisa menjangkau pumpfoil.org, jam itu mengunggah rekaman ke sana; rekaman hanya disimpan sementara dan dihapus setelah diteruskan, paling lambat setelah 30 hari.",
+        "imp.fed2": "<b>Level 1 — papan peringkat dan Performance-Board:</b> nama tampilan, negara, foto profil, dan lencana Supporter-mu; untuk tiap sesi tanggal dan waktu mulai, olahraga, peralatan (foil, stabilizer, panjang mast, papan), keterangan foto, apakah ponsel terpasang di papan, angka utama (run, jarak, waktu, nilai tertinggi, pump, gliding terpanjang, sprint) serta jumlah suka dan komentar. Data ini dikirim dengan tanda tangan digital ke semua server di jaringan, termasuk server yang bergabung kemudian, untuk papan peringkat, rekor, feed, peta spot, dan peta panas mereka; di peringkat harian kamu hanya dihitung tanpa nama sebagai bagian dari peserta. Event di seluruh Federation kamu ikuti sendiri per event. Tidak pernah: jejak, run satu per satu, foto, detak jantung, data mentah, e-mail.",
+        "imp.fed3": "<b>Level 2 — ditambah jejak dan detail:</b> run satu per satu, jejak dengan kecepatan dan irama pump per titik, pump yang terdeteksi, jendela sprint, perangkat dan durasi, foto (diperkecil, tanpa metadata), dan tautan video — ke semua server yang bisa dijangkau lewat koneksi Level 2; server yang hanya bertukar Level 1 tidak pernah menerimanya. Dengan Level 2 kamu otomatis ikut semua event di seluruh Federation sejak dimulai; keputusanmu keluar dari suatu event tetap berlaku.",
+        "imp.fed4": "Di „Privasi di jaringan“ kamu bisa <b>membatasi</b> tiga hal: <b>lokasi dan spot</b> (maka tanpa lokasi, tanpa spot, tidak muncul di peta spot dan peta panas, jejak Level 2 digeser jauh), <b>waktu mulai yang tepat</b> (maka hanya jam bulat), dan <b>detak jantung</b>. Saat menyetujui, lokasi dan waktu mulai sudah terpilih, detak jantung tidak. Pengaturan ini berlaku untuk semua yang dikirim ke jaringan, termasuk event.",
+        "imp.fed5": "<b>Detak jantung</b>-mu adalah data kesehatan. Data ini tidak terpilih secara bawaan dan hanya dikirim bersama detail Level 2 jika kamu secara tegas mencentang „Detak jantung“ (Pasal 9 ayat 2 huruf a GDPR), selama centang itu aktif, dan tidak pernah ke tuan rumah event.",
+        "imp.fed6": "<b>Event di seluruh Federation:</b> Jika kamu ikut, tuan rumah — dan hanya tuan rumah — menerima apa yang dibutuhkan untuk penilaian: nama, negara, foto profil, kategori peringkat, dan untuk tiap sesi dalam periode event angka utama, waktu, spot, foil, run, dan peta, sesuai batasanmu dan tidak pernah dengan detak jantung. Data dikirim terenkripsi; server di antaranya tidak bisa membacanya. Event dan hasilnya terlihat oleh semua server di jaringan. Kamu bisa keluar sampai akhir event ditambah waktu tunggu; setelah itu hasilnya tetap publik, juga jika kamu nanti menghapus akunmu (peringkat, event, tanggal, nama, negara, kategori peringkat, nilai). Event yang hanya diadakan oleh pumpfoil.org tetap di pumpfoil.org.",
+        "imp.fed7": "Hanya dengan persetujuan kamu bisa menyukai, mengomentari, dan menilai sesi rider dari server lain, mengirim pesan kepada mereka, dan berteman dengan mereka. Apa yang kamu tulis juga tersimpan di server mereka dan dimoderasi di sana. Teman di server lain melihat halaman profilmu seperti teman di sini (lihat „Temanmu“). Tanpa persetujuan hal ini tidak bisa, dan komentarmu tidak dikirim ke server lain (hanya jumlahnya).",
+        "imp.fed8": "Jika kamu berusia di bawah 16 tahun, tidak ada datamu yang keluar dari pumpfoil.org — juga tidak dengan persetujuan.",
+        "imp.fed9": "<b>Pencabutan</b> kapan saja di Pengaturan › Federation: pumpfoil.org mengirim tanda hapus yang ditandatangani, dan semua server menghapus salinannya, biasanya dalam hitungan menit. Kamu dikeluarkan dari event di seluruh Federation yang sedang berlangsung, keluar dari tim di server lain, dan pertemanan dengan rider server lain berakhir. Kembali dari Level 2 ke Level 1 hanya menghapus jejak dan detail. Jika kamu menghapus sesi atau akunmu, tanda hapus juga dikirim ke semua server. Menyetujui lagi paling cepat satu jam setelah pencabutan.",
+        "imp.fedIntro": "pumpfoil.org adalah bagian dari jaringan server pumpfoil yang independen. Setiap server menjadi tanggung jawab operatornya sendiri. Kamu sendiri yang menentukan apakah ada datamu yang dikirim ke server lain — bawaannya: tidak ada.",
+        "imp.fedMeldung": "<b>„Tidak terlihat seperti pumpfoil“:</b> Jika kamu melaporkan sesi seperti itu dari rider server lain, laporan dikirim ke server mereka — tanpa namamu, hanya dengan pseudonim yang hanya bisa dikaitkan denganmu oleh pumpfoil.org; ini juga bisa tanpa persetujuan. Sebaliknya, jika seseorang melaporkan salah satu sesimu yang ada di jaringan, sesi itu disembunyikan di mana-mana sampai kamu menetapkan olahraganya di sini.",
+        "imp.fedNote": "Dasar hukumnya adalah persetujuanmu (Pasal 6 ayat 1 huruf a GDPR, untuk detak jantung Pasal 9 ayat 2 huruf a GDPR). Untuk data yang diterima server lain darimu, operator server itulah yang bertanggung jawab; server mana saja itu saat ini tercantum di Pengaturan › Federation › Jaringan. Cadangan terenkripsi atau mirror di server operator lain tidak kamu pilih sendiri: itu merupakan pemrosesan data atas nama antara para operator dan saat ini tidak ada untuk pumpfoil.org.",
+        "imp.fedRuht": "<b>Jaringan ini saat ini dimatikan.</b> Tidak ada server operator lain yang terhubung, dan tidak ada datamu yang dikirim ke operator lain. Berikut ini dijelaskan cara kerjanya jika kamu menyetujuinya.",
+        "imp.fedTitle": "Jaringan Pumpfoil (Federation) — hanya dengan persetujuanmu",
+        "imp.friends1": "Teman melihat seluruh halaman profilmu, termasuk bagian yang kamu sembunyikan di profil, dan berat badanmu. Ini juga berlaku untuk teman di server lain di Jaringan Pumpfoil, jika kalian berdua telah menyetujui jaringan itu.",
+        "imp.friends2": "Saat kamu sedang pumping, mereka melihat di spot mana dan mendapat notifikasi, meskipun kamu menyembunyikan diri di peta spot. Daftar sesi dan papan peringkat punya tampilan khusus teman. Kepada teman di server lain kamu hanya menunjukkannya dengan Level 2 dan jika kamu menyalakannya khusus untuk teman tersebut.",
         "imp.friends3": "Lokasi yang disembunyikan tetap tersembunyi, data mentahmu tetap pribadi. Kamu melihat hal yang sama dari mereka. Jika salah satu dari kalian mengakhiri pertemanan, sejak saat itu tidak ada yang melihat data teman pihak lain lagi.",
         "imp.friendsTitle": "🤝 Temanmu (baru setelah kalian berdua setuju)",
         "imp.garmin1": "<b>Data apa:</b> hanya aktivitas yang kamu rekam setelah menghubungkan akun – rute, waktu, kecepatan, detak jantung dan, jika jam merekamnya, akselerasi. Aktivitas tanpa GPS kami buang, kecuali milik rekaman dari aplikasi jam kami sendiri. Profil mana yang masuk kamu pilih di „Jam & akun“. Kami tidak mengambil aktivitas lama maupun data kesehatan (tidur, stres, langkah …).",
-        "imp.garmin2": "<b>Untuk apa:</b> untuk mengenali run kamu dan menampilkannya, dengan rekor pribadi, spot, dan papan peringkat komunitas. Di sana, seperti sesi kamu yang lain, data itu terlihat oleh pengguna yang masuk.",
+        "imp.garmin2": "<b>Untuk apa:</b> untuk mengenali run kamu dan menampilkannya, dengan rekor pribadi, spot, dan papan peringkat komunitas. Di sana, seperti sesi kamu yang lain, data itu terlihat oleh pengguna yang masuk. Jika kamu sendiri menyetujui Jaringan Pumpfoil, data itu juga dikirim ke server-servernya seperti sesimu yang lain (lihat „Jaringan Pumpfoil“).",
         "imp.garmin2b": "Di papan peringkat tim publik dan event global, peringkat, nama tampilan, dan nilai juga terlihat tanpa login (lihat “Publik” di atas).",
-        "imp.garmin3": "<b>Siapa yang menerima:</b> tidak ada selain kami. Data disimpan di server kami di Hetzner Online GmbH (perjanjian pemrosesan data, lihat di atas). Kami tidak menjual data Garmin dan tidak memberikannya kepada pihak ketiga.",
+        "imp.garmin3": "<b>Siapa yang menerima:</b> tidak ada selain kami. Data Garmin tidak dikirim ke operator lain, bahkan jika kamu sudah menyetujui Jaringan Pumpfoil. Data disimpan di server kami di Hetzner Online GmbH (perjanjian pemrosesan data, lihat di atas). Kami tidak menjual data Garmin dan selain itu tidak memberikannya kepada pihak ketiga.",
         "imp.garmin4": "<b>Tanpa AI:</b> data Garmin tidak dikirim otomatis ke layanan AI dan tidak dipakai untuk melatih atau menilai model AI. Analisis berjalan di server kami dengan kode sendiri. Hanya jika kamu secara tegas meminta bantuan untuk sesi tertentu, satu sesi itu bisa dilihat dalam rangka dukungan AI (lihat di bawah).",
         "imp.garmin5": "<b>Hak kamu:</b> kamu bisa melihat sesi kapan saja, mengunduhnya sebagai file, menghapusnya satu per satu, atau menghapus semuanya dengan «Hapus akun». Tautan diputus di «Jam & akun» atau di Garmin Connect; saat itu kami menghapus token akses yang tersimpan.",
         "imp.garminIntro": "Jika kamu menautkan akun Garmin Connect (opsional, di «Jam & akun»), berlaku juga:",
         "imp.garminTitle": "Garmin Connect",
         "imp.gh1": "Repositori juga berisi tangkapan layar aplikasi. Isinya bisa menampilkan apa yang dilihat anggota yang sudah masuk, misalnya nama tampilan rider di rekor atau sebagai pembuat layout jam, serta nama spot.",
+    ]
+
+    private static let _id2: [String: String] = [
         "imp.gh2": "Jika kamu tidak ingin namamu muncul di sana, tulis kepada kami dan kami akan membuatnya tidak terbaca di file saat ini. Versi lama tetap ada di riwayat repositori selama riwayat itu tidak ditulis ulang.",
         "imp.gh3": "pumpfoil.org hanya menautkan ke GitHub dan tidak memuat apa pun dari sana. Saat membuka github.com, berlaku kebijakan privasi GitHub.",
         "imp.gh4": "Pumpfoil dikembangkan dengan bantuan asisten AI Claude, yang menerbitkan perubahan kode sumber ke GitHub secara mandiri. Data pengguna tidak semestinya ada di sana dan tidak pernah diunggah dengan sengaja; setiap penerbitan diperiksa secara otomatis. Meski begitu, tidak dapat dikesampingkan bahwa sebagian data bisa tidak sengaja menjadi publik, misalnya nama tampilan, tempat dan waktu sesi, atau data sensor (rute GPS, data gerak, detak jantung). Apa yang pernah ada di GitHub mungkin sudah disalin orang lain dan tidak bisa ditarik kembali sepenuhnya. <b>Jika kamu tidak mau menanggung risiko ini, jangan merekam atau mengunggah sesi dengan Pumpfoil.</b>",
@@ -10240,14 +10533,12 @@ enum LocTeam {
         "imp.hostTitle": "Server dan hosting",
         "imp.huawei1": "<b>Transfer:</b> aplikasi jam mengirim rekamanmu (rute GPS, waktu, data gerak, detak jantung) melalui HUAWEI Health ke aplikasi Pumpfoil di ponsel Android-mu (HUAWEI Wear Engine), lalu aplikasi itu mengunggahnya ke pumpfoil.org. HUAWEI WATCH 3, 4, dan 5 juga bisa mengunggah langsung setelah ditautkan dengan kode.",
         "imp.huawei2": "<b>Akses di ponsel:</b> hanya informasi dasar jam tangan HUAWEI yang dipasangkan (nama, status koneksi, apakah aplikasi Pumpfoil terpasang di jam). Kami tidak membaca data apa pun dari HUAWEI ID-mu, dari HUAWEI Health, atau dari aplikasi lain.",
-        "imp.huawei3": "Rekaman hanya disimpan sebagai sesimu sendiri dan diperlakukan seperti sesi lainnya. Tidak dibagikan ke pihak ketiga, tidak untuk iklan.",
-    ]
-
-    private static let _id2: [String: String] = [
+        "imp.huawei3": "Rekaman hanya disimpan sebagai sesimu sendiri dan diperlakukan seperti sesi lainnya. Tidak dibagikan ke pihak ketiga, kecuali ke server Jaringan Pumpfoil jika kamu sendiri menyetujuinya; tidak untuk iklan.",
         "imp.huawei4": "Kamu bisa mencabut akses kapan saja: di aplikasi Pumpfoil pada kartu jam HUAWEI (“Putuskan”) atau di HUAWEI Health. Huawei bertanggung jawab atas pemrosesan di sisi Huawei sesuai kebijakan privasinya sendiri.",
+        "imp.huawei5": "<b>Log diagnostik:</b> Saat kamu menghubungkan jam HUAWEI, atau mencobanya, aplikasi Android mengirim log teknis koneksi ini ke pumpfoil.org: model jam dan ponsel, versi aplikasi dan sistem, serta waktu dan hasil izin, koneksi, transfer, dan login. Log ini tidak berisi lokasi, hasil pengukuran, atau kata sandi, hanya dipakai untuk mencari kesalahan, dan dihapus setelah 90 hari atau bersama akunmu.",
         "imp.huaweiIntro": "Jika kamu merekam dengan aplikasi Pumpfoil di jam tangan HUAWEI, rekamannya sampai ke kami lewat ponselmu:",
         "imp.huaweiTitle": "Jam tangan HUAWEI (HUAWEI Health / Wear Engine)",
-        "imp.intro": "Aplikasi ini adalah komunitas: sesi foil dibagikan dengan orang lain. Berikut persisnya data mana yang terlihat oleh siapa.",
+        "imp.intro": "Aplikasi ini adalah komunitas: sesi foil dibagikan dengan orang lain. Berikut persisnya data mana yang terlihat oleh siapa. Apa yang dengan persetujuanmu juga terlihat di Jaringan Pumpfoil dijelaskan di „Jaringan Pumpfoil“.",
         "imp.map1": "<b>Peta jalan</b> berasal dari <b>OpenStreetMap</b>. Saat peta ditampilkan, peramban kamu memuat ubin peta langsung dari server mereka, sehingga alamat IP kamu dan area yang ditampilkan ikut terkirim. Penyedia: OpenStreetMap Foundation, Britania Raya.",
         "imp.map2": "Kalau kamu beralih ke <b>Satelit</b> lewat tombol di peta, citra udara datang dari <b>Esri</b> (Esri, Maxar, Earthstar Geographics) — juga langsung dari server mereka dan juga dengan alamat IP kamu. Ini <b>hanya</b> terjadi kalau kamu beralih; pilihanmu diingat secara lokal di perangkatmu.",
         "imp.mapApple": "Di <b>aplikasi iPhone dan Apple Watch</b>, peta DAN citra udara sama-sama berasal dari <b>Apple Maps</b>, bukan dari OpenStreetMap atau Esri. Menampilkan peta mengirimkan area yang tampil ke Apple; Apple bertanggung jawab atas hal itu sesuai kebijakan privasi mereka. <b>Aplikasi Android</b> bekerja seperti peramban: peta jalan dari OpenStreetMap, citra udara dari Esri.",
@@ -10264,22 +10555,25 @@ enum LocTeam {
         "imp.owner1": "<b>Data mentah</b> sesimu (titik GPS individual, akselerasi 25 Hz) — mis. untuk pelabelan.",
         "imp.owner2": "Label, pemangkasan, analisis ulang, mengunggah/menghapus foto.",
         "imp.owner3": "<b>Alamat email</b> dan pengaturan akunmu — tidak pernah terlihat oleh pengguna lain.",
-        "imp.owner4": "Hanya kamu yang melihat siapa yang menyukai sesimu; orang lain hanya melihat jumlahnya. Siapa yang melaporkan “tampak palsu” atau “tidak pantas” tidak ditampilkan kepada siapa pun.",
+        "imp.owner4": "Hanya kamu yang melihat siapa yang menyukai sesimu; orang lain hanya melihat jumlahnya. Siapa yang melaporkan “Sepertinya bukan pumpfoil” tidak ditampilkan kepada siapa pun.",
         "imp.owner5": "<b>Perekaman yang sedang berjalan</b>: jika perekam ponselmu mengunggah langsung (sakelar “Unggah langsung” di profil, bisa dimatikan), data GPS dan gerakan sudah dikirim ke server kami selama perekaman. Bahwa dan sejak kapan perekaman berjalan kamu lihat di perangkat dan jam milikmu yang lain. Dengan namamu, selain kamu hanya teman yang sudah dikonfirmasi yang melihatnya, beserta spotnya (lihat “Temanmu”); tanpa nama, spotmu bisa berubah hijau di peta spot (poin berikutnya). Untuk jam, “kemungkinan sedang merekam” hanya disimpulkan dari kapan aplikasi jam terakhir kali melapor. Sesinya sendiri baru terlihat oleh orang lain setelah selesai.",
-        "imp.owner6": "<b>Spot aktif</b>: peta spot mewarnai hijau spot tempat kemungkinan ada yang sedang pumping. Kami memakai spot dalam radius 1 km dari rekaman ponselmu yang sedang berjalan atau dari posisi yang dikirim jam tanganmu sekali saat dimulai (hanya spot yang disimpan, bukan posisinya), dan setelah diunggah, spot sesimu. Jika tidak ada spot di dekatnya, sesi tidak memiliki run yang terdeteksi, atau kamu menghapusnya, kamu tidak dihitung aktif. Satu spot hanya menjadi hijau dengan setidaknya 4 rider dalam 180 hari terakhir; spot yang lebih kecil hanya mewarnai grup, dan hanya jika spot di area itu memiliki lebih dari 5 rider dalam 90 hari terakhir. Tidak ada nama yang ditampilkan. Kamu bisa mematikannya di profil (\"Tampilkan saya di peta spot\").",
+        "imp.owner6": "<b>Spot aktif</b>: peta spot mewarnai hijau spot tempat kemungkinan ada yang sedang pumping. Kami memakai spot dalam radius 1 km dari rekaman ponselmu yang sedang berjalan atau dari posisi yang dikirim jam tanganmu sekali saat dimulai (hanya spot yang disimpan, bukan posisinya), dan setelah diunggah, spot sesimu. Jika tidak ada spot di dekatnya, sesi tidak memiliki run yang terdeteksi, atau kamu menghapusnya, kamu tidak dihitung aktif. Satu spot hanya menjadi hijau dengan setidaknya 4 rider dalam 180 hari terakhir; spot yang lebih kecil hanya mewarnai grup, dan hanya jika spot di area itu memiliki lebih dari 5 rider dalam 90 hari terakhir. Tidak ada nama yang ditampilkan. Kamu bisa mematikannya di profil (\"Tampilkan saya di peta spot\"). Jika kamu telah menyetujui Jaringan Pumpfoil dan tidak membatasi lokasi serta waktu mulai, kamu juga dihitung untuk spot hijau di peta server lain (juga tanpa nama; tombol di profil juga berlaku untuk itu).",
         "imp.ownerTitle": "🔒 Hanya kamu (pemilik sesi)",
-        "imp.privacyText": "Semua data yang diunggah disimpan secara permanen. Untuk menghapusnya, gunakan tombol “Hapus akun” di profilmu (aplikasi web atau aplikasi iOS/Android) — ini menghapus permanen akunmu beserta semua sesi, data mentah dan foto. Transmisi terenkripsi (HTTPS).",
+        "imp.privacyText": "Semua data yang diunggah disimpan secara permanen. Untuk menghapusnya, gunakan tombol “Hapus akun” di profilmu (aplikasi web atau aplikasi iOS/Android) — ini menghapus permanen akunmu beserta semua sesi, data mentah dan foto. Apa yang ada di Jaringan Pumpfoil dihapus oleh server lain setelah tanda hapus dari pumpfoil.org, biasanya dalam hitungan menit; hasil akhir event di seluruh Federation tetap tercantum (lihat „Jaringan Pumpfoil“). Transmisi terenkripsi (HTTPS).",
         "imp.privacyTitle": "Penghapusan data",
+    ]
+
+    private static let _id3: [String: String] = [
         "imp.public1": "<b>Foto yang diunggah</b> dan <b>foto profil</b>: berkas gambar berada di tautan acak yang tidak bisa ditebak. Siapa pun yang tahu tautan itu (mis. diteruskan) bisa membuka gambar tanpa akun. Data EXIF/GPS di foto dihapus saat unggah.",
         "imp.public2": "Aplikasi web itu sendiri dan unduhan aplikasi jam.",
         "imp.public3": "<b>Papan peringkat tim publik</b>: jika pimpinan tim membuat papan peringkatnya publik, siapa pun bisa melihatnya tanpa login, juga lewat tautan event yang dibagikan: peringkat, nama tampilan, inisial, dan nilai. Sesi, spot, dan foto profil hanya terlihat oleh pengguna yang login. Mesin pencari tidak mengindeks halaman tim.",
-        "imp.public4": "<b>Event global</b> pumpfoil.org: siapa pun yang punya sesi yang cocok ikut otomatis, tanpa mendaftar. Papan peringkatnya terlihat lewat tautan event tanpa login (peringkat, nama tampilan, inisial, nilai), dan nilaimu dihitung untuk peringkat tim dari timmu. Kamu bisa mematikannya di profil pada “Privasi” dengan “Jangan ikut event global”; lalu kamu juga hilang dari event yang sudah selesai.",
+        "imp.public4": "<b>Event global</b> pumpfoil.org: siapa pun yang punya sesi yang cocok ikut otomatis, tanpa mendaftar. Papan peringkatnya terlihat lewat tautan event tanpa login (peringkat, nama tampilan, inisial, nilai), dan nilaimu dihitung untuk peringkat tim dari timmu. Kamu bisa mematikannya di profil pada “Privasi” dengan “Jangan ikut event global”; lalu kamu juga hilang dari event yang sudah selesai. Ini hanya berlaku untuk event yang diadakan oleh pumpfoil.org sendiri. Di event di seluruh Federation kamu hanya ikut dengan persetujuanmu, dan hasil akhir tetap tercantum (lihat „Jaringan Pumpfoil“).",
         "imp.publicTitle": "🌍 Publik (siapa pun di internet, tanpa login)",
         "imp.teams1": "<b>Kamu yang memutuskan</b> apakah bergabung dengan tim; dialog bergabung memberitahumu lebih dulu apakah papan peringkatnya sedang publik. Kamu bisa keluar kapan saja dan langsung hilang dari papan peringkat tim. Hanya di event yang sudah selesai kamu tetap ada di hasil yang dibekukan.",
-        "imp.teams2": "<b>Pimpinan tim memutuskan</b> apakah papan peringkat publik, siapa yang melihat daftar anggota (hanya anggota atau semua pengguna yang login), dan papan peringkat serta event apa saja yang ada. Dengan bergabung, kamu setuju bahwa papan peringkat bisa menjadi publik, meskipun sekarang tidak; maka nama tampilan dan peringkatmu terlihat tanpa login. Anggota tertentu tidak bisa disembunyikan.",
+        "imp.teams2": "<b>Pimpinan tim memutuskan</b> apakah papan peringkat publik, siapa yang melihat daftar anggota (hanya anggota atau semua pengguna yang login), dan papan peringkat serta event apa saja yang ada. Dengan bergabung, kamu setuju bahwa papan peringkat bisa menjadi publik, meskipun sekarang tidak; maka nama tampilan dan peringkatmu terlihat tanpa login. Anggota tertentu tidak bisa disembunyikan. Pimpinan tim juga memutuskan apakah tim ditampilkan di Jaringan Pumpfoil; di sana kamu hanya muncul dengan persetujuanmu (saat bergabung atau melalui persetujuanmu untuk Jaringan Pumpfoil).",
         "imp.teams3": "Semua sesimu dihitung, termasuk yang sebelum bergabung; untuk event hanya yang dalam rentang waktunya. Peringkat 1 sampai 3 sebuah event mendapat lencana di halaman profilnya.",
         "imp.teams4": "Saat kamu mengajukan permintaan bergabung, pimpinan dan moderator melihat di spot mana dan olahraga apa kamu aktif sejauh ini (hanya jumlah sesi).",
-        "imp.teams5": "Tim tampil ke publik dengan nama, deskripsi, lambang, dan gambar hanya setelah kami setujui. Jika akunmu dihapus, kamu hilang dari semua tim dan papan peringkat, termasuk dari hasil event yang dibekukan.",
+        "imp.teams5": "Tim tampil ke publik dengan nama, deskripsi, lambang, dan gambar hanya setelah kami setujui. Jika akunmu dihapus, kamu hilang dari semua tim dan papan peringkat, termasuk dari hasil event yang dibekukan. Pengecualian adalah hasil akhir event di seluruh Federation yang kamu ikuti: hasil itu tetap tercantum (lihat „Jaringan Pumpfoil“).",
         "imp.teamsTitle": "🏁 Tim: apa yang kamu putuskan dan apa yang diputuskan pimpinan tim",
         "imp.title": "Legal",
         "imp.werteText": "Kami menjanjikan tepat satu hal: server menjalankan kode sumber publik dari GitHub. Yang ditampilkan adalah hasil perhitungannya dari data yang diunggah, meskipun angkanya salah atau tidak terduga. Kami tidak menjanjikan bahwa pengukuran, sesi, rekor, papan peringkat, dan event benar atau tidak dimanipulasi.",
@@ -10289,9 +10583,6 @@ enum LocTeam {
         "imp.yt2": "Hanya saat kamu <b>mengklik</b> sebuah video, pemutar YouTube (mode privasi ditingkatkan, youtube-nocookie.com) dimuat. Google/YouTube lalu menerima alamat IP-mu dan mungkin menyetel cookie. Dengan mengklik kamu menyetujui hal ini.",
         "imp.ytNote": "Penyedia: Google Ireland Ltd. Selengkapnya di <a href=\"https://policies.google.com/privacy\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-400 hover:underline\">kebijakan privasi Google</a>.",
         "imp.ytTitle": "Video YouTube tersemat",
-    ]
-
-    private static let _id3: [String: String] = [
         "leader.totalDistance": "Total jarak on-foil",
         "leader.totalTime": "Total waktu on-foil",
         "ref.ablehnen": "Tolak",
@@ -10318,6 +10609,9 @@ enum LocTeam {
         "ref.fehler.schon_gemeldet": "Run ini sudah dilaporkan.",
         "ref.fehler.schon_vorhanden": "Sudah ada koreksi untuk run ini.",
         "ref.fehler.uebergang": "Langkah ini tidak bisa dari status sekarang.",
+    ]
+
+    private static let _id4: [String: String] = [
         "ref.fehler.zu_viele": "Terlalu banyak permintaan untuk event ini.",
         "ref.feldGrund": "Alasan",
         "ref.feldIntern": "Catatan internal (hanya referee)",
@@ -10337,9 +10631,6 @@ enum LocTeam {
         "ref.hinweis.gemeldet": "Dilaporkan",
         "ref.hinweis.kurz_vor_schluss": "Dimulai tepat sebelum selesai",
         "ref.kandidaten": "Teratas per kategori",
-    ]
-
-    private static let _id4: [String: String] = [
         "ref.kandidatenHinweis": "Posisi terbaik tiap peringkat beserta run yang dihitung. Catatan menunjukkan hal yang layak dicek.",
         "ref.kommentarPlatzhalter": "Komentar untuk referee lain…",
         "ref.korrekturen": "Koreksi",
@@ -10366,6 +10657,9 @@ enum LocTeam {
         "ref.titel": "Referee Board",
         "ref.veroeffentlichen": "Terbitkan",
         "ref.verwerfen": "Buang",
+    ]
+
+    private static let _id5: [String: String] = [
         "ref.vonTeilnehmer": "Dilaporkan oleh {von}",
         "ref.vorschau": "Tampil secara publik",
         "ref.wirdGeprueft": "ditinjau",
@@ -10385,9 +10679,6 @@ enum LocTeam {
         "team.adresseTeilen.oeffentlich": "Alamat ini bisa kamu bagikan dan publikasikan di mana saja, juga ke orang yang tidak punya akun pumpfoil.org: mereka akan melihat papan peringkat (peringkat, nama, nilai).",
         "team.adresseTeilen.titel": "Alamat tim untuk dibagikan",
         "team.adresseTeilen.wartet": "Papan peringkat sudah diatur publik, tetapi tampilan tim belum disetujui. Sampai saat itu, orang tanpa akun tidak melihat apa pun di alamat ini.",
-    ]
-
-    private static let _id5: [String: String] = [
         "team.aktivste": "Tim paling aktif",
         "team.alle": "Semua tim",
         "team.alleEvents": "Semua event",
@@ -10414,6 +10705,9 @@ enum LocTeam {
         "team.banner.handy": "Ponsel",
         "team.banner.hinweis": "Gambar lebar di atas kepala halaman tim, idealnya 1600 × 500 px (minimal lebar 800 px, jelas lebih lebar daripada tinggi).",
         "team.banner.hochladen": "Unggah banner tim",
+    ]
+
+    private static let _id6: [String: String] = [
         "team.banner.rechner": "Komputer",
         "team.banner.titel": "Banner tim",
         "team.beitritt": "Bergabung",
@@ -10433,9 +10727,6 @@ enum LocTeam {
         "team.err.bild_zu_hoch": "Gambar terlalu tinggi: lebarnya harus minimal satu setengah kali tingginya.",
         "team.err.bild_zu_klein": "Gambar terlalu kecil: minimal lebar 800 px.",
         "team.err.event_eingefroren": "Hasilnya sudah final, event tidak bisa diubah lagi.",
-    ]
-
-    private static let _id6: [String: String] = [
         "team.err.event_leer": "Pilih minimal satu papan peringkat atau satu total.",
         "team.err.event_vorbei": "Acara sudah selesai.",
         "team.err.event_zeitraum": "Waktu selesai harus setelah waktu mulai, paling lama 62 hari kemudian.",
@@ -10462,6 +10753,9 @@ enum LocTeam {
         "team.err.vorschlag_vorlauf": "Usulan hanya bisa sampai 3 hari sebelum mulai.",
         "team.err.zu_viele_events": "Maksimal 20 event yang berlangsung atau akan datang.",
         "team.err.zu_viele_tafeln": "Maksimal 20 papan peringkat.",
+    ]
+
+    private static let _id7: [String: String] = [
         "team.err.zu_viele_teams": "Kamu sudah memimpin jumlah tim maksimum.",
         "team.err.zu_viele_wartend": "Tiga timmu sudah menunggu persetujuan.",
         "team.event.alleSpots": "Semua spot",
@@ -10481,9 +10775,6 @@ enum LocTeam {
         "team.event.endetIn": "Berakhir dalam",
         "team.event.endstand": "Klasemen akhir",
         "team.event.ergebnis": "Hasil",
-    ]
-
-    private static let _id7: [String: String] = [
         "team.event.gemessen": "Diukur",
         "team.event.global": "Global",
         "team.event.globalHaken": "Event global – semua orang otomatis ikut, tanpa bergabung",
@@ -10491,7 +10782,6 @@ enum LocTeam {
         "team.event.globalHinweisAus": "Kamu sudah keluar dari event global.",
         "team.event.globalOptIn": "Ubah di Pengaturan › Privasi.",
         "team.event.globalOptOut": "Kamu bisa keluar di Pengaturan › Privasi.",
-        "team.event.keineAktuellen": "Saat ini tidak ada event yang berlangsung, dan tidak ada yang dimulai dalam tiga hari ke depan.",
         "team.event.keineGlobalen": "Saat ini tidak ada event global yang berlangsung, dan tidak ada yang dimulai dalam tiga hari ke depan.",
         "team.event.keineTeams": "Belum ada anggota tim di event ini.",
         "team.event.loeschenFrage": "Hapus event “{titel}”?",
@@ -10506,10 +10796,14 @@ enum LocTeam {
         "team.event.mitTeams": "Bersama:",
         "team.event.neu": "Buat event",
         "team.event.neuLaden": "Muat ulang",
+        "team.event.nochKeine": "Tim ini belum punya event.",
         "team.event.nochNichts": "Papan peringkat muncul begitu event berlangsung.",
         "team.event.ohneDateien": "Hanya hitung rekaman dari jam, aplikasi, atau akun tertaut (tanpa file FIT, GPX, atau TCX yang diunggah manual)",
         "team.event.ohneDateienKurz": "Hanya rekaman dari jam, aplikasi, atau akun tertaut yang dihitung, tanpa file unggahan.",
         "team.event.ohneVorlage": "Tanpa templat",
+    ]
+
+    private static let _id8: [String: String] = [
         "team.event.promotedBy": "promoted by {team}",
         "team.event.regelnTitel": "Aturan event",
         "team.event.sekunden": "dtk",
@@ -10529,9 +10823,6 @@ enum LocTeam {
         "team.event.stand.titelVorschau": "Akan dinilai dengan",
         "team.event.stand.vorschau": "Disimpan saat hasil dikunci.",
         "team.event.standUm": "Per {zeit}",
-    ]
-
-    private static let _id8: [String: String] = [
         "team.event.start": "Mulai",
         "team.event.startIn": "Mulai dalam",
         "team.event.status.auswertung": "menunggu hasil",
@@ -10558,6 +10849,9 @@ enum LocTeam {
         "team.event.vorlage": "Templat",
         "team.event.vorschlag.abgelehnt": "Ditolak.",
         "team.event.vorschlag.angenommen": "Event ini sekarang global dan menampilkan “promoted by” dengan timmu.",
+    ]
+
+    private static let _id9: [String: String] = [
         "team.event.vorschlag.gesperrt": "Hanya pumpfoil.org yang mengubah judul, rentang waktu, dan penilaian; deskripsi dan gambar tetap bisa kalian ubah.",
         "team.event.vorschlag.hinweis": "pumpfoil.org meninjau usulan ini. Jika diterima, siapa pun dengan sesi yang cocok ikut dihitung dan event menampilkan “promoted by” dengan timmu. Setelah itu hanya pumpfoil.org yang mengubah judul, rentang waktu, dan penilaian. Bisa sampai 3 hari sebelum mulai.",
         "team.event.vorschlag.knopf": "Usulkan",
@@ -10577,9 +10871,6 @@ enum LocTeam {
         "team.events": "Event",
         "team.eventsGlobal": "Event global",
         "team.eventsMeineTeams": "Event tim kamu",
-    ]
-
-    private static let _id9: [String: String] = [
         "team.farbe": "Warna tim",
         "team.finden": "Cari tim",
         "team.findenPlatzhalter": "Cari nama tim …",
@@ -10606,6 +10897,9 @@ enum LocTeam {
         "team.ics.titel": "Langganan semua event global di kalender – event baru dan yang berubah muncul otomatis",
         "team.join.anfrage": "Permintaanmu dikirim ke ketua tim, yang akan memutuskan.",
         "team.join.anfrageProfil": "Untuk menilainya, ketua melihat di spot mana dan olahraga apa saja kamu pernah bermain sejauh ini (hanya jumlah sesi).",
+    ]
+
+    private static let _id10: [String: String] = [
         "team.join.anfragen": "Kirim permintaan",
         "team.join.angefragt": "Permintaan terkirim.",
         "team.join.beitreten": "Gabung",
@@ -10625,9 +10919,6 @@ enum LocTeam {
         "team.k.sprint_60s": "Menit terbang tercepat",
         "team.k.sum_distance": "Total jarak on-foil",
         "team.k.sum_pumps": "Total pump",
-    ]
-
-    private static let _id10: [String: String] = [
         "team.k.sum_runs": "Total run",
         "team.k.sum_sessions": "Sesi",
         "team.k.sum_spots": "Spot",
@@ -10654,6 +10945,9 @@ enum LocTeam {
         "team.logbuchHinweis": "Siapa memecahkan rekor tim yang mana, dan kapan. Diperbarui setiap malam.",
         "team.logbuchLeer": "Belum ada entri. Klasemen pertama muncul pada malam setelah papan peringkat dibuat.",
         "team.logoHochladen": "Unggah lambang",
+    ]
+
+    private static let _id11: [String: String] = [
         "team.meine": "Tim saya",
         "team.mitglieder": "Anggota",
         "team.mitgliederAnzahl": "{n} anggota",
@@ -10673,9 +10967,6 @@ enum LocTeam {
         "team.podest.stumm": "Bisukan",
         "team.podest.ton": "Putar suara pemenang",
         "team.primaer": "Tim utama",
-    ]
-
-    private static let _id11: [String: String] = [
         "team.primaerHinweis": "Di event global kamu hanya dihitung untuk satu tim: tim utamamu, kecuali kamu memilih tim lain di halaman event.",
         "team.primaerSetzen": "Jadikan tim utama",
         "team.profilHinweis": "Buat tim atau gabung ke tim dengan papan peringkat sendiri.",
@@ -10702,6 +10993,9 @@ enum LocTeam {
         "team.regeln.loeschen.titel": "Menghapus tim",
         "team.regeln.logbuch.text": "Buku log mencatat siapa memecahkan rekor tim yang mana, dan kapan. Diperbarui setiap malam.\nEntri pertama sebuah papan peringkat adalah posisi pada malam pertama setelah papan itu dibuat.\nUntuk nilai terbaik, setiap peningkatan dihitung, termasuk milik sendiri. Untuk total, hanya dihitung saat seseorang mengambil alih posisi teratas.\nJika sebuah rekor turun karena sesi dihapus atau seseorang keluar, rekor itu disesuaikan diam-diam, tanpa entri.",
         "team.regeln.logbuch.titel": "Buku log",
+    ]
+
+    private static let _id12: [String: String] = [
         "team.regeln.oeffentlich.text": "Di dalam, tim boleh melakukan apa saja. Tim baru tampil ke luar setelah kami memeriksa dan menyetujui nama, alamat, deskripsi, lambang, dan warnanya.\nBanner tim melewati persetujuan yang sama dengan lambang. Bagian mana yang terlihat dipilih ketua tanpa persetujuan baru; jika banner dihapus, banner langsung hilang juga dari halaman publik.\nJika tim yang sudah disetujui mengubah tampilannya, perubahan langsung berlaku di dalam tim, dan untuk publik setelah disetujui lagi.\nTim yang sudah disetujui tercantum di halaman “Semua tim”. Event mereka ada di halaman tim; di komunitas hanya ada event global dari pumpfoil.org.\nJika ketua tim membuat papan peringkat publik, semua orang bisa melihatnya, bahkan tanpa masuk, tapi hanya peringkat, nama tampilan, inisial, dan nilai. Sesi, spot, tanggal, dan foto profil hanya terlihat oleh pengguna yang sudah masuk.\nMesin pencari tidak mengindeks halaman tim.\nKetua tim menentukan siapa yang melihat daftar anggota: hanya anggota atau semua pengguna yang sudah masuk.",
         "team.regeln.oeffentlich.titel": "Apa yang publik",
         "team.regeln.referee.text": "Pemimpin dan moderator tim adalah referee; untuk event global, pumpfoil.org, dan untuk event usulan juga tim yang mengusulkannya. Di referee board mereka bisa mengeluarkan run tertentu dari peringkat event, mis. olahraga lain, kesalahan ukur, perjalanan yang sama terekam dua kali, atau bantuan luar.\nSetiap koreksi melewati langkah terkontrol: draf, ditinjau, diterbitkan. Hanya koreksi yang diterbitkan yang berlaku. Koreksi tampil di halaman event dengan alasan dan komentar publik, dan rider diberi tahu.\nSampai hasil dikunci (4 jam setelah selesai), setiap rider di peringkat bisa meminta referee meninjau run orang lain. Setiap run hanya bisa dilaporkan sekali.\nReferee bisa menerbitkan atau membatalkan koreksi hingga 24 jam setelah hasil dikunci; hasil lalu dihitung ulang. Setelah itu hasilnya final.\nRun yang tidak dikenali tidak bisa ditambahkan di referee board.",
@@ -10721,9 +11015,6 @@ enum LocTeam {
         "team.sichtbar.angemeldete": "Semua pengguna yang sudah masuk",
         "team.sichtbar.mitglieder": "Hanya anggota",
         "team.sichtbarkeit": "Visibilitas",
-    ]
-
-    private static let _id12: [String: String] = [
         "team.spotHinzu": "Tambah",
         "team.spotWaehlen": "Pilih spot …",
         "team.spots": "Spot tim",
@@ -10734,8 +11025,6 @@ enum LocTeam {
         "team.stat.sessions": "Sesi",
         "team.stat.strecke": "Jarak on-foil",
         "team.stat.zeit": "Waktu on-foil",
-        "team.tab.grunddaten": "Pengaturan dasar",
-        "team.tab.verwalten": "Kelola",
         "team.tafel.alleFoils": "Semua foil",
         "team.tafel.gpsAlle": "Papan peringkat juga menghitung run yang direkam hanya dengan GPS (tanpa data gerak).",
         "team.tafel.gpsEinige": "Beberapa papan peringkat juga menghitung run yang direkam hanya dengan GPS (tanpa data gerak).",
@@ -10752,6 +11041,9 @@ enum LocTeam {
         "team.uebergebenFrage": "Serahkan posisi ketua kepada {name}? Kamu akan menjadi moderator.",
         "team.vergleich.ausFahrern": "dari {n} rider",
         "team.vergleich.ausFahrern1": "dari 1 rider",
+    ]
+
+    private static let _id13: [String: String] = [
         "team.vergleich.hinweis": "Setiap tim dihitung dari jumlah {n} rider terbaiknya. {sport}, termasuk run tanpa data gerak; hanya tim dengan papan peringkat publik.",
         "team.vergleich.leer": "Belum ada tim dengan sesi pada periode ini.",
         "team.vergleich.titel": "Papan peringkat tim",
@@ -10769,9 +11061,6 @@ enum LocTeam {
         "wk.filter": "Kategori",
         "wk.hint": "Opsional, hanya untuk memfilter papan peringkat acara (mis. peringkat wanita). Jika memilih kategori, kamu tampil di daftar yang difilter; dengan “Tidak diisi” hanya di peringkat keseluruhan.",
         "wk.m": "Pria",
-    ]
-
-    private static let _id13: [String: String] = [
         "wk.nb": "Non-biner",
         "wk.none": "Tidak diisi",
         "wk.title": "Kategori peringkat",
@@ -10802,6 +11091,7 @@ enum LocTeam {
         "fw.7": "km/h maks",
         "fw.8": "bpm snitt",
         "fw.9": "bpm maks",
+        "garmin.limit": "Vi vokser så raskt at Garmin ikke henger med på gjennomgangen. Nye tilkoblinger fungerer derfor kanskje ikke akkurat nå. Med klokkeappen vår eller en FIT-fil kan du likevel være med.",
         "imp.ai1": "analyse av enkelte økter (feilsøking, plausibilitetssjekk)",
         "imp.ai2": "forbedring av deteksjonsmodellene våre (pump- og on-foil-deteksjon)",
         "imp.ai3": "videreutvikling av appen",
@@ -10816,17 +11106,18 @@ enum LocTeam {
         "imp.appleTitle": "Apple-innlogging (“Logg på med Apple”)",
         "imp.community1": "<b>Visningsnavn</b> og <b>profilbilde</b> (hvis satt; uten visningsnavn vises økten uten navn).",
         "imp.community2": "<b>Alle økter med registrert foiling</b>: dato/klokkeslett, <b>spot</b> (navn på vannet fra OpenStreetMap), <b>kartet/GPS-sporet</b> (altså <u>hvor</u> du foilet), antall runs, distanse, fart, puls, pump-/glideverdier og de opplastede <b>bildene</b>.",
-        "imp.community3": "<b>Rekorder &amp; topplister</b> (navn, verdi, spot, antall økter/runs/spots).",
-        "imp.community4": "<b>Likes</b> (antall) og <b>antallet</b> «ser falskt ut»/«upassende»-stemmer.",
+        "imp.community3": "<b>Rekorder &amp; topplister</b> (navn, verdi, spot, antall økter/runs/spots). Topplister og feed viser også utøvere fra andre servere som har samtykket til Pumpfoil-nettverket.",
+        "imp.community4": "<b>Likes</b> (antall).",
         "imp.community5": "<b>Pålogget-status</b>: en grønn prikk på profilbildet så lenge du har appen eller nettsiden åpen. Bare tidspunktet for din siste aktivitet lagres (på minuttet). Kan slås av i profilen.",
         "imp.community6": "<b>Kommentarer</b> under økter, med visningsnavn, profilbilde og tidspunkt. Eieren av en økt kan slå av kommentarer i profilen og slette andres kommentarer under økten sin; dine egne kommentarer kan du redigere eller slette i én time. De slettes helt sammen med kontoen din.",
         "imp.community7": "<b>Team</b>: medlemskapene dine med rolle (hvem som ser medlemslisten, bestemmer teamledelsen), plasseringene dine i teamlister og eventmerker på profilsiden din. Detaljer under «Team».",
-        "imp.community8": "<b>Chatter</b>: spotchatter kan alle innloggede lese, med visningsnavn og profilbilde. Teamchatten leser bare aktive medlemmer av teamet, direktemeldinger bare de to involverte. Du kan blokkere hvem som helst.",
-        "imp.communityIntro": "Alle kan opprette en konto. Når du er logget inn, ser du fra <b>alle</b> brukere:",
-        "imp.communityNote": "Økter er <b>ikke anonyme</b> — de er knyttet til personen via visningsnavnet. Du kan slette hver enkelt økt når som helst; bare økter du <b>skjuler</b> vises ikke i fellesskapslistene (GPS-only-økter vises også).",
+        "imp.community8": "<b>Chatter</b>: spotchatter kan alle innloggede lese, med visningsnavn og profilbilde. Teamchatten leser bare aktive medlemmer av teamet, direktemeldinger bare de to involverte. Du kan blokkere hvem som helst. Skriver du med utøvere på andre servere, ligger direktemeldingene også på serveren deres.",
+        "imp.community9": "<b>Performance board</b>: alle med konto er automatisk med. Sesongrangeringen viser alle innloggede de 10 beste med visningsnavn, profilbilde, land, poeng og dager på vannet, og viser deg din egen rad og radene til vennene dine. Bare du ser de enkelte dagsplasseringene dine.",
     ]
 
     private static let _nb1: [String: String] = [
+        "imp.communityIntro": "Alle kan opprette en konto. Utøvere fra andre servere i Pumpfoil-nettverket kan logge inn her med kontoen sin og ser det samme. Når du er logget inn, ser du fra <b>alle</b> brukere:",
+        "imp.communityNote": "Økter er <b>ikke anonyme</b> — de er knyttet til personen via visningsnavnet. Du kan slette hver enkelt økt når som helst; bare økter du <b>skjuler</b> vises ikke i fellesskapslistene (GPS-only-økter vises også).",
         "imp.communityTitle": "👥 Synlig for alle registrerte (fellesskapet)",
         "imp.conn1": "Ved tilknytning blir du sendt til den aktuelle leverandøren og logger inn der (OAuth). Vi får et tilgangstoken og de trenings-/aktivitetsdataene du deler (inkludert GPS-spor, tid, puls).",
         "imp.conn2": "Disse dataene importeres kun som dine egne økter og behandles som de øvrige øktene dine.",
@@ -10841,19 +11132,38 @@ enum LocTeam {
         "imp.fbIntro": "Hvis du logger inn med Facebook-kontoen din, behandler vi utelukkende disse dataene:",
         "imp.fbNote": "Fjerner du pumpfoil.org i Facebook-innstillingene dine, sletter vi koblingen automatisk; Pumpfoil-kontoen din blir værende. Status for en slik forespørsel finner du på <a href=\"/datenloeschung\" class=\"text-brand-400 hover:underline\">Sletting av data</a>, og du kan slette kontoen helt selv når som helst i profilen.",
         "imp.fbTitle": "Facebook-innlogging («Fortsett med Facebook»)",
-        "imp.friends1": "Venner ser hele profilsiden din, også deler du har skjult i profilen, og vekten din.",
-        "imp.friends2": "Når du pumper, ser de på hvilken spot og får et varsel, også om du har skjult deg på spotkartet. Øktlisten og topplistene har en visning med bare venner.",
+        "imp.fed1": "Du velger nøyaktig ett av tre alternativer: <b>ikke delta</b> (standard), <b>nivå 1</b> eller <b>nivå 2</b> — under Innstillinger › Federation eller ved påmelding til et federationsomfattende event. Du kan endre valget ditt der når som helst.",
+        "imp.fed10": "Hvert samtykke og hver tilbaketrekking lagres med tidspunkt og tekstversjon (uten IP-adresse), slik at vi kan bevise samtykket. Du ser historikken under Innstillinger › Federation › Historikk; den slettes sammen med kontoen din. Hva av ditt som for øyeblikket ligger på hvilken server, og når noe sist gikk dit, vises under Innstillinger › Federation › Mine data.",
+        "imp.fed11": "<b>Failover:</b> en reserveserver hos samme operatør kan ha en løpende kopi av alle data på pumpfoil.org (alle kontoer, uavhengig av federationen); den bruker den bare hvis pumpfoil.org faller ut. Hvis klokken din ikke når pumpfoil.org, laster den opp et opptak dit; det lagres bare midlertidig og slettes etter levering, senest etter 30 dager.",
+        "imp.fed2": "<b>Nivå 1 — topplister og prestasjonstavle:</b> visningsnavnet ditt, land, profilbilde og supportermerke; per økt dato og starttidspunkt, sport, utstyr (foil, stabilisator, mastlengde, brett), bildetekst, om telefonen satt på brettet, tallene (runder, distanse, tid, toppverdier, pumps, lengste gli, sprinter) og antall likerklikk og kommentarer. Dette går, signert, til alle servere i nettverket, også dem som kommer til senere, for deres topplister, rekorder, feeder, spotkart og heatmaps; i dagsplasseringer teller du bare uten navnet ditt som en del av feltet. Federationsomfattende eventer blir du med i én og én selv. Aldri: spor, enkeltrunder, bilder, puls, rådata, e-post.",
+        "imp.fed3": "<b>Nivå 2 — også spor og detaljer:</b> enkeltrunder, spor med fart og pumpetakt per punkt, gjenkjente pumps, sprintvinduer, enhet og varighet, bilder (forminsket, uten metadata) og videolenker — til alle servere som kan nås over nivå 2-forbindelser; servere som bare utveksler nivå 1, får dem aldri. Med nivå 2 deltar du automatisk i alle federationsomfattende eventer fra starten; utmelding fra et event gjelder fortsatt.",
+        "imp.fed4": "Under «Personvern i nettverket» kan du <b>begrense</b> tre ting: <b>sted og spot</b> (da ikke noe sted, ingen spot, ikke på spotkart og heatmaps, nivå 2-sporet flyttes langt bort), det <b>nøyaktige starttidspunktet</b> (da bare hel time) og <b>puls</b>. Når du samtykker, er sted og starttidspunkt forhåndsvalgt, puls ikke. Innstillingene gjelder for alt som går inn i nettverket, også eventer.",
+        "imp.fed5": "<b>Pulsen</b> din er helsedata. Den er ikke forhåndsvalgt og går bare ut med nivå 2-detaljene hvis du eksplisitt huker av for «Puls» (art. 9 nr. 2 bokstav a GDPR), bare så lenge den er avhuket, og aldri til eventverter.",
+        "imp.fed6": "<b>Federationsomfattende eventer:</b> hvis du deltar, får verten — og bare verten — det vurderingen trenger: navn, land, profilbilde, klasse og, per økt innenfor eventperioden, tall, tider, spot, foil, runder og kart, etter begrensningene dine og aldri med puls. Dataene sendes kryptert; servere imellom kan ikke lese dem. Eventet og resultatet er synlige på alle servere i nettverket. Du kan melde deg ut til slutten av eventet pluss ventetiden; deretter forblir resultatet offentlig, også hvis du senere sletter kontoen din (plass, event, dato, navn, land, klasse, verdi). Eventer som bare pumpfoil.org arrangerer, blir på pumpfoil.org.",
+        "imp.fed7": "Bare med samtykke kan du like, kommentere og vurdere økter fra utøvere på andre servere, sende dem meldinger og bli venner. Det du skriver, lagres også på serveren deres og modereres der. Venner på andre servere ser profilsiden din som venner her (se «Vennene dine»). Uten samtykke er dette ikke mulig, og kommentarene dine går ikke til andre servere (bare antallet).",
+        "imp.fed8": "Hvis du er under 16, forlater ingenting av ditt pumpfoil.org — heller ikke med samtykke.",
+        "imp.fed9": "<b>Trekk tilbake</b> når som helst under Innstillinger › Federation: pumpfoil.org sender signerte slettemerker, og alle servere sletter kopiene sine, vanligvis i løpet av minutter. Du meldes ut av pågående federationsomfattende eventer og team på andre servere, og vennskap med utøvere på andre servere avsluttes. Går du tilbake fra nivå 2 til nivå 1, slettes bare spor og detaljer. Hvis du sletter en økt eller kontoen din, går det også et slettemerke til alle servere. Du kan samtykke igjen tidligst én time etter en tilbaketrekking.",
+        "imp.fedIntro": "pumpfoil.org er en del av et nettverk av uavhengige pumpfoil-servere. Hver server er ansvaret til sin egen operatør. Du bestemmer selv om noe av ditt går til andre servere — som standard: ingenting.",
+        "imp.fedMeldung": "<b>«Ser ikke ut som pumpfoil»:</b> hvis du melder en økt fra en utøver på en annen server på denne måten, går meldingen til serveren deres — uten navnet ditt, bare med et pseudonym som bare pumpfoil.org kan knytte til deg; dette fungerer også uten samtykke. Omvendt: hvis noen melder en av øktene dine som er i nettverket, skjules den overalt til du tildeler den en sport her.",
+        "imp.fedNote": "Rettsgrunnlaget er samtykket ditt (art. 6 nr. 1 bokstav a GDPR, for puls art. 9 nr. 2 bokstav a GDPR). For dataene en annen server har mottatt fra deg, er operatøren av den ansvarlig; hvilke servere dette er for øyeblikket, vises under Innstillinger › Federation › Nettverk. Krypterte sikkerhetskopier eller speil på servere hos andre operatører er ikke ditt valg: det ville vært databehandling mellom operatørene og finnes ikke for pumpfoil.org for øyeblikket.",
+        "imp.fedRuht": "<b>Nettverket er slått av for øyeblikket.</b> Ingen server fra en annen operatør er tilkoblet, og ingenting fra deg går til andre operatører. Nedenfor står det hvordan det ville fungert med ditt samtykke.",
+        "imp.fedTitle": "Pumpfoil-nettverket (federation) — bare med ditt samtykke",
+        "imp.friends1": "Venner ser hele profilsiden din, også deler du har skjult i profilen, og vekten din. Det gjelder også venner på andre servere i Pumpfoil-nettverket hvis dere begge har samtykket til nettverket.",
+        "imp.friends2": "Når du pumper, ser de på hvilken spot og får et varsel, også om du har skjult deg på spotkartet. Øktlisten og topplistene har en visning med bare venner. Venner på andre servere ser dette bare hvis du har nivå 2 og slår det på spesielt for den aktuelle vennen.",
         "imp.friends3": "Skjulte steder forblir skjult, rådataene dine forblir private. Du ser det samme om dem. Avslutter en av dere vennskapet, ser ingen av dere lenger den andres venneopplysninger.",
         "imp.friendsTitle": "🤝 Vennene dine (først når begge har sagt ja)",
         "imp.garmin1": "<b>Hvilke data:</b> bare aktiviteter du registrerer etter tilkoblingen – rute, tid, fart, puls og, hvis klokka registrerte den, akselerasjon. Aktiviteter uten GPS forkaster vi, med mindre de hører til et opptak fra vår egen klokkeapp. Hvilke profiler som kommer inn, velger du under «Klokke og kontoer». Eldre aktiviteter og helsedata (søvn, stress, skritt …) henter vi ikke.",
-        "imp.garmin2": "<b>Hva de brukes til:</b> å gjenkjenne turene dine og vise dem til deg, med personlige rekorder, spotter og fellesskapets topplister. Der er de synlige for innloggede brukere, akkurat som de andre øktene dine.",
+        "imp.garmin2": "<b>Hva de brukes til:</b> å gjenkjenne turene dine og vise dem til deg, med personlige rekorder, spotter og fellesskapets topplister. Der er de synlige for innloggede brukere, akkurat som de andre øktene dine. Samtykker du selv til Pumpfoil-nettverket, går de som de andre øktene dine også til serverne der (se «Pumpfoil-nettverket»).",
         "imp.garmin2b": "I offentlige teamlister og globale eventer vises plass, visningsnavn og verdi også uten innlogging (se «Offentlig» over).",
-        "imp.garmin3": "<b>Hvem får dem:</b> ingen andre enn oss. De lagres på serveren vår hos Hetzner Online GmbH (databehandleravtale, se over). Vi selger ikke Garmin-data og gir dem ikke videre til tredjeparter.",
+        "imp.garmin3": "<b>Hvem får dem:</b> ingen andre enn oss. Garmin-data går ikke til andre operatører, heller ikke hvis du har samtykket til Pumpfoil-nettverket. De lagres på serveren vår hos Hetzner Online GmbH (databehandleravtale, se over). Vi selger ikke Garmin-data og gir dem ellers ikke videre til tredjeparter.",
         "imp.garmin4": "<b>Ingen KI:</b> Garmin-data sendes ikke automatisk til KI-tjenester og brukes ikke til å trene eller vurdere KI-modeller. Analysen kjører på serveren vår med egen kode. Bare hvis du uttrykkelig ber oss om hjelp med en bestemt økt, kan akkurat den økten bli sett på som del av KI-støtten (se nedenfor).",
         "imp.garmin5": "<b>Rettighetene dine:</b> du kan når som helst se øktene dine, laste dem ned som fil, slette dem én og én eller fjerne alt med «Slett konto». Du kobler fra kontoen under «Klokke og kontoer» eller i Garmin Connect; da sletter vi det lagrede tilgangstokenet.",
         "imp.garminIntro": "Hvis du kobler til Garmin Connect-kontoen din (frivillig, under «Klokke og kontoer»), gjelder i tillegg:",
         "imp.garminTitle": "Garmin Connect",
         "imp.gh1": "Repositoriet inneholder også skjermbilder av appene. De kan vise det innloggede medlemmer ser i appen, for eksempel visningsnavn til foilere i rekorder eller som forfattere av klokkelayouter, og spotnavn.",
+    ]
+
+    private static let _nb2: [String: String] = [
         "imp.gh2": "Vil du ikke at navnet ditt skal stå der, skriv til oss, så gjør vi det ugjenkjennelig i de nåværende filene. Eldre versjoner blir liggende i historikken til repositoriet så lenge den ikke skrives om.",
         "imp.gh3": "pumpfoil.org lenker bare til GitHub og laster ikke noe derfra. På github.com gjelder GitHubs personvernerklæring.",
         "imp.gh4": "Pumpfoil utvikles med hjelp fra KI-assistenten Claude, som selv publiserer endringer i kildekoden på GitHub. Brukerdata hører ikke hjemme der og lastes aldri opp med vilje; hver publisering sjekkes automatisk for det. Likevel kan det ikke utelukkes at deler av dem blir offentlige ved en feil, for eksempel visningsnavn, steder og tider for økter eller sensordata (GPS-spor, bevegelsesdata, puls). Det som en gang har ligget på GitHub, kan være kopiert av andre og kan da ikke trekkes helt tilbake. <b>Hvis du ikke vil ta denne risikoen, bør du ikke ta opp eller laste opp økter med Pumpfoil.</b>",
@@ -10871,14 +11181,12 @@ enum LocTeam {
         "imp.hostTitle": "Server og hosting",
         "imp.huawei1": "<b>Overføring:</b> klokkeappen sender opptaket (GPS-spor, tid, bevegelsesdata, puls) via HUAWEI Health til Pumpfoil-appen på Android-telefonen din (HUAWEI Wear Engine), som laster det opp til pumpfoil.org. HUAWEI WATCH 3, 4 og 5 kan i stedet laste opp direkte etter at du har koblet dem med en kode.",
         "imp.huawei2": "<b>Tilgang på telefonen:</b> bare grunnleggende informasjon om de sammenkoblede HUAWEI-klokkene dine (navn, tilkoblingsstatus, om Pumpfoil-klokkeappen er installert). Vi leser ingen data fra HUAWEI ID-en din, fra HUAWEI Health eller fra andre apper.",
-        "imp.huawei3": "Opptakene lagres kun som dine egne økter og behandles som de andre øktene dine. Ingen deling med tredjeparter, ingen reklame.",
-    ]
-
-    private static let _nb2: [String: String] = [
+        "imp.huawei3": "Opptakene lagres kun som dine egne økter og behandles som de andre øktene dine. Ingen deling med tredjeparter unntatt servere i Pumpfoil-nettverket hvis du selv samtykker; ingen reklame.",
         "imp.huawei4": "Du kan når som helst trekke tilbake tilgangen: i Pumpfoil-appen på kortet for HUAWEI-klokken («Koble fra») eller i HUAWEI Health. Huawei er ansvarlig for behandlingen på Huaweis side etter sine egne personvernregler.",
+        "imp.huawei5": "<b>Feillogg:</b> Når du kobler til en HUAWEI-klokke, eller prøver på det, sender Android-appen en teknisk logg over denne tilkoblingen til pumpfoil.org: klokke- og telefonmodell, app- og systemversjoner, og tidspunkt og resultat for tillatelse, tilkobling, overføring og innlogging. Den inneholder ingen steder, målinger eller passord, brukes bare til feilsøking og slettes etter 90 dager eller sammen med kontoen din.",
         "imp.huaweiIntro": "Når du tar opp med Pumpfoil-appen på en HUAWEI-klokke, kommer opptaket til oss via telefonen din:",
         "imp.huaweiTitle": "HUAWEI-klokker (HUAWEI Health / Wear Engine)",
-        "imp.intro": "Denne appen er et fellesskap: foil-økter deles med andre. Her ser du nøyaktig hvilke data som er synlige for hvem.",
+        "imp.intro": "Denne appen er et fellesskap: foil-økter deles med andre. Her ser du nøyaktig hvilke data som er synlige for hvem. Hva som med ditt samtykke også blir synlig i Pumpfoil-nettverket, står under «Pumpfoil-nettverket».",
         "imp.map1": "<b>Veikartet</b> kommer fra <b>OpenStreetMap</b>. Når et kart vises, laster nettleseren din kartrutene direkte fra deres servere, og da overføres IP-adressen din og utsnittet du ser. Leverandør: OpenStreetMap Foundation, Storbritannia.",
         "imp.map2": "Bytter du til <b>satellitt</b> med knappen på kartet, kommer flybildene fra <b>Esri</b> (Esri, Maxar, Earthstar Geographics) — også direkte fra deres servere og også med IP-adressen din. Det skjer <b>bare</b> hvis du bytter; valget ditt huskes lokalt på enheten din.",
         "imp.mapApple": "I <b>iPhone- og Apple Watch-appen</b> kommer både kartet OG flybildene fra <b>Apple Kart</b>, ikke fra OpenStreetMap eller Esri. Når et kart vises, sender enheten din utsnittet til Apple; Apple er ansvarlig for det etter sin personvernerklæring. <b>Android-appen</b> fungerer som nettleseren: veikart fra OpenStreetMap, flybilder fra Esri.",
@@ -10895,22 +11203,25 @@ enum LocTeam {
         "imp.owner1": "<b>Rådata</b> fra øktene dine (enkelte GPS-punkter, 25 Hz akselerasjon) — f.eks. til merking.",
         "imp.owner2": "Merking, trimming, ny analyse, opplasting/sletting av bilder.",
         "imp.owner3": "<b>E-postadressen</b> din og kontoinnstillinger — aldri synlig for andre brukere.",
-        "imp.owner4": "Bare du ser hvem som likte økten din; andre ser bare antallet. Hvem som meldte «ser falsk ut» eller «upassende», vises ikke for noen.",
+        "imp.owner4": "Bare du ser hvem som likte økten din; andre ser bare antallet. Hvem som meldte «Ser ikke ut som pumpfoil», vises ikke for noen.",
         "imp.owner5": "<b>Pågående opptak</b>: laster telefonopptakeren opp direkte (bryteren «Last opp direkte» i profilen, kan slås av), går GPS- og bevegelsesdata til serveren vår allerede mens du tar opp. At og siden når det tas opp, ser du på de andre enhetene og klokkene dine. Med navnet ditt ser bare de bekreftede vennene dine det i tillegg til deg, sammen med spoten (se «Vennene dine»); uten navn kan spoten din bli grønn på spotkartet (neste punkt). For klokker utleder vi «tar sannsynligvis opp» bare fra når klokkeappen sist meldte seg. Selve økten vises først for andre når den er avsluttet.",
-        "imp.owner6": "<b>Aktive spots</b>: spotkartet farger spots grønne der noen trolig pumper akkurat nå. Vi bruker spotet innen 1 km fra telefonopptaket ditt som pågår eller fra posisjonen klokka di sender én gang når du starter den (bare spotet lagres, ikke posisjonen), og etter opplastingen spotet til økta di. Er det ikke noe spot i nærheten, har økta ingen gjenkjente runs eller sletter du den, teller du ikke som aktiv. Et enkelt spot blir bare grønt med minst 4 ryttere de siste 180 dagene; mindre spots farger bare en gruppe, og bare hvis spotene i området hadde mer enn 5 ryttere de siste 90 dagene. Ingen navn vises. Du kan slå det av i profilen («Vis meg på spotkartet»).",
+        "imp.owner6": "<b>Aktive spots</b>: spotkartet farger spots grønne der noen trolig pumper akkurat nå. Vi bruker spotet innen 1 km fra telefonopptaket ditt som pågår eller fra posisjonen klokka di sender én gang når du starter den (bare spotet lagres, ikke posisjonen), og etter opplastingen spotet til økta di. Er det ikke noe spot i nærheten, har økta ingen gjenkjente runs eller sletter du den, teller du ikke som aktiv. Et enkelt spot blir bare grønt med minst 4 ryttere de siste 180 dagene; mindre spots farger bare en gruppe, og bare hvis spotene i området hadde mer enn 5 ryttere de siste 90 dagene. Ingen navn vises. Du kan slå det av i profilen («Vis meg på spotkartet»). Har du samtykket til Pumpfoil-nettverket uten å begrense sted og starttid, teller du også med for de grønne spotene på kartene til andre servere (også uten navn; bryteren i profilen gjelder også her).",
         "imp.ownerTitle": "🔒 Bare du (eieren av økten)",
-        "imp.privacyText": "Alle opplastede data lagres permanent. For å slette dem bruker du knappen «Slett konto» i profilen din (web-appen eller iOS-/Android-appen) — den fjerner kontoen din permanent med alle økter, rådata og bilder. Overføringen er kryptert (HTTPS).",
+        "imp.privacyText": "Alle opplastede data lagres permanent. For å slette dem bruker du knappen «Slett konto» i profilen din (web-appen eller iOS-/Android-appen) — den fjerner kontoen din permanent med alle økter, rådata og bilder. Det som lå i Pumpfoil-nettverket, sletter de andre serverne etter et slettemerke fra pumpfoil.org, vanligvis i løpet av minutter; endelige resultater fra federationsomfattende eventer blir stående (se «Pumpfoil-nettverket»). Overføringen er kryptert (HTTPS).",
         "imp.privacyTitle": "Sletting av data",
+    ]
+
+    private static let _nb3: [String: String] = [
         "imp.public1": "<b>Opplastede bilder</b> og <b>profilbilder</b>: bildefilene ligger under en tilfeldig lenke som ikke kan gjettes. Alle som kjenner lenken (f.eks. videresendt) kan åpne bildet uten konto. EXIF-/GPS-data i bilder fjernes ved opplasting.",
         "imp.public2": "Selve web-appen og nedlastingen av klokke-appen.",
         "imp.public3": "<b>Offentlige teamlister</b>: gjør ledelsen i et team topplistene offentlige, kan alle se dem uten å logge inn, også via delte eventlenker: plass, visningsnavn, initialer og verdi. Økter, spoter og profilbilder ser bare innloggede. Søkemotorer indekserer ikke teamsider.",
-        "imp.public4": "<b>Globale eventer</b> fra pumpfoil.org: alle med passende økter deltar automatisk, uten påmelding. Topplistene er synlige via eventlenken også uten innlogging (plass, visningsnavn, initialer, verdi), og verdiene dine teller for lagkonkurransen til teamene dine. Du kan slå det av i profilen under «Personvern» med «Ikke delta i globale eventer»; da forsvinner du også fra eventer som allerede er over.",
+        "imp.public4": "<b>Globale eventer</b> fra pumpfoil.org: alle med passende økter deltar automatisk, uten påmelding. Topplistene er synlige via eventlenken også uten innlogging (plass, visningsnavn, initialer, verdi), og verdiene dine teller for lagkonkurransen til teamene dine. Du kan slå det av i profilen under «Personvern» med «Ikke delta i globale eventer»; da forsvinner du også fra eventer som allerede er over. Dette gjelder bare eventer som pumpfoil.org arrangerer alene. I federationsomfattende eventer deltar du bare med samtykke, og et endelig resultat blir stående (se «Pumpfoil-nettverket»).",
         "imp.publicTitle": "🌍 Offentlig (alle på internett, uten innlogging)",
         "imp.teams1": "<b>Du bestemmer</b> om du blir med i et team; bli med-dialogen forteller deg på forhånd om topplistene er offentlige akkurat nå. Du kan gå ut når som helst og forsvinner da straks fra teamets lister. Bare i eventer som allerede er over, blir du stående i det frosne resultatet.",
-        "imp.teams2": "<b>Teamledelsen bestemmer</b> om topplistene er offentlige, hvem som ser medlemslisten (bare medlemmer eller alle innloggede) og hvilke lister og eventer som finnes. Ved å bli med godtar du at topplistene kan være offentlige, også om de ikke er det nå; da er visningsnavnet og plassen din synlige uten innlogging. Enkeltmedlemmer kan ikke skjules.",
+        "imp.teams2": "<b>Teamledelsen bestemmer</b> om topplistene er offentlige, hvem som ser medlemslisten (bare medlemmer eller alle innloggede) og hvilke lister og eventer som finnes. Ved å bli med godtar du at topplistene kan være offentlige, også om de ikke er det nå; da er visningsnavnet og plassen din synlige uten innlogging. Enkeltmedlemmer kan ikke skjules. Den bestemmer også om teamet vises i Pumpfoil-nettverket; der dukker du bare opp med ditt samtykke (ved innmelding eller gjennom samtykket ditt til Pumpfoil-nettverket).",
         "imp.teams3": "Alle øktene dine teller, også de fra før du ble med; i eventer bare de innenfor tidsvinduet. Plass 1 til 3 i et event får et merke på profilsiden sin.",
         "imp.teams4": "Ved en forespørsel om å bli med ser ledelse og moderatorer på hvilke spoter og i hvilke idretter du har vært aktiv så langt (bare antall økter).",
-        "imp.teams5": "Et team vises utad med navn, beskrivelse, våpen og bilde først etter vår godkjenning. Slettes kontoen din, forsvinner du fra alle team og lister, også fra frosne eventresultater.",
+        "imp.teams5": "Et team vises utad med navn, beskrivelse, våpen og bilde først etter vår godkjenning. Slettes kontoen din, forsvinner du fra alle team og lister, også fra frosne eventresultater. Unntatt er endelige resultater fra federationsomfattende eventer du har deltatt i: de blir stående (se «Pumpfoil-nettverket»).",
         "imp.teamsTitle": "🏁 Team: hva du bestemmer og hva teamledelsen bestemmer",
         "imp.title": "Kontakt og juridisk info",
         "imp.werteText": "Vi lover nøyaktig én ting: serveren kjører den offentlige kildekoden fra GitHub. Det som vises, er det den beregner ut fra de opplastede dataene, også om tallene er feil eller uventede. Vi lover ikke at målinger, økter, rekorder, topplister og eventer er riktige eller ikke manipulert.",
@@ -10920,9 +11231,6 @@ enum LocTeam {
         "imp.yt2": "Først når du <b>klikker</b> på en video, lastes YouTube-spilleren (personvernmodus, youtube-nocookie.com). Google/YouTube får da IP-adressen din og kan sette cookies. Ved å klikke samtykker du til dette.",
         "imp.ytNote": "Leverandør: Google Ireland Ltd. Mer i <a href=\"https://policies.google.com/privacy\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-400 hover:underline\">Googles personvernerklæring</a>.",
         "imp.ytTitle": "Innebygde YouTube-videoer",
-    ]
-
-    private static let _nb3: [String: String] = [
         "leader.totalDistance": "Total distanse på foil",
         "leader.totalTime": "Total tid på foil",
         "ref.ablehnen": "Avvis",
@@ -10949,6 +11257,9 @@ enum LocTeam {
         "ref.fehler.schon_gemeldet": "Denne turen er allerede rapportert.",
         "ref.fehler.schon_vorhanden": "Det finnes allerede en korrigering for denne turen.",
         "ref.fehler.uebergang": "Dette steget er ikke mulig fra nåværende status.",
+    ]
+
+    private static let _nb4: [String: String] = [
         "ref.fehler.zu_viele": "For mange forespørsler for dette eventet.",
         "ref.feldGrund": "Grunn",
         "ref.feldIntern": "Intern notat (kun referees)",
@@ -10968,9 +11279,6 @@ enum LocTeam {
         "ref.hinweis.gemeldet": "Rapportert",
         "ref.hinweis.kurz_vor_schluss": "Startet like før slutt",
         "ref.kandidaten": "Toppen per kategori",
-    ]
-
-    private static let _nb4: [String: String] = [
         "ref.kandidatenHinweis": "De beste plassene i hver liste med turen som teller. Merknader viser hva som kan være verdt et blikk.",
         "ref.kommentarPlatzhalter": "Kommentar til de andre referees…",
         "ref.korrekturen": "Korrigeringer",
@@ -10997,6 +11305,9 @@ enum LocTeam {
         "ref.titel": "Referee Board",
         "ref.veroeffentlichen": "Publiser",
         "ref.verwerfen": "Forkast",
+    ]
+
+    private static let _nb5: [String: String] = [
         "ref.vonTeilnehmer": "Rapportert av {von}",
         "ref.vorschau": "Vises offentlig",
         "ref.wirdGeprueft": "vurderes",
@@ -11016,9 +11327,6 @@ enum LocTeam {
         "team.adresseTeilen.oeffentlich": "Denne adressen kan du dele og publisere hvor som helst, også med folk uten konto på pumpfoil.org: de ser resultatlistene der (plass, navn, verdi).",
         "team.adresseTeilen.titel": "Lagadresse til deling",
         "team.adresseTeilen.wartet": "Resultatlistene er satt til offentlige, men profilen til laget er ikke godkjent ennå. Til da ser folk uten konto ingenting på denne adressen.",
-    ]
-
-    private static let _nb5: [String: String] = [
         "team.aktivste": "Mest aktive lag",
         "team.alle": "Alle lag",
         "team.alleEvents": "Alle arrangementer",
@@ -11045,6 +11353,9 @@ enum LocTeam {
         "team.banner.handy": "Mobil",
         "team.banner.hinweis": "Bredt bilde over laghodet, helst 1600 × 500 px (minst 800 px bredt, tydelig bredere enn høyt).",
         "team.banner.hochladen": "Last opp lagbanner",
+    ]
+
+    private static let _nb6: [String: String] = [
         "team.banner.rechner": "Datamaskin",
         "team.banner.titel": "Lagbanner",
         "team.beitritt": "Innmelding",
@@ -11064,9 +11375,6 @@ enum LocTeam {
         "team.err.bild_zu_hoch": "Bildet er for høyt: det må være minst halvannen gang så bredt som høyt.",
         "team.err.bild_zu_klein": "Bildet er for lite: minst 800 px bredt.",
         "team.err.event_eingefroren": "Resultatet er allerede endelig; arrangementet kan ikke endres lenger.",
-    ]
-
-    private static let _nb6: [String: String] = [
         "team.err.event_leer": "Velg minst én toppliste eller én total.",
         "team.err.event_vorbei": "Arrangementet er allerede over.",
         "team.err.event_zeitraum": "Slutten må komme etter starten, høyst 62 dager senere.",
@@ -11093,6 +11401,9 @@ enum LocTeam {
         "team.err.vorschlag_vorlauf": "Forslag går bare til 3 dager før start.",
         "team.err.zu_viele_events": "Maks 20 pågående eller kommende arrangementer.",
         "team.err.zu_viele_tafeln": "Maks 20 topplister.",
+    ]
+
+    private static let _nb7: [String: String] = [
         "team.err.zu_viele_teams": "Du leder allerede maksimalt antall lag.",
         "team.err.zu_viele_wartend": "Tre av lagene dine venter allerede på godkjenning.",
         "team.event.alleSpots": "Alle spots",
@@ -11112,9 +11423,6 @@ enum LocTeam {
         "team.event.endetIn": "Slutter om",
         "team.event.endstand": "Sluttstilling",
         "team.event.ergebnis": "Resultat",
-    ]
-
-    private static let _nb7: [String: String] = [
         "team.event.gemessen": "Måles",
         "team.event.global": "Global",
         "team.event.globalHaken": "Globalt event – alle deltar automatisk, uten å bli med",
@@ -11122,7 +11430,6 @@ enum LocTeam {
         "team.event.globalHinweisAus": "Du har reservert deg mot globale eventer.",
         "team.event.globalOptIn": "Endre under Innstillinger › Personvern.",
         "team.event.globalOptOut": "Du kan reservere deg under Innstillinger › Personvern.",
-        "team.event.keineAktuellen": "Ingen arrangementer pågår nå, og ingen starter de neste tre dagene.",
         "team.event.keineGlobalen": "Ingen globale eventer pågår nå, og ingen starter de neste tre dagene.",
         "team.event.keineTeams": "Ingen lagmedlemmer i dette eventet ennå.",
         "team.event.loeschenFrage": "Slette arrangementet «{titel}»?",
@@ -11137,10 +11444,14 @@ enum LocTeam {
         "team.event.mitTeams": "Med:",
         "team.event.neu": "Opprett arrangement",
         "team.event.neuLaden": "Oppdater",
+        "team.event.nochKeine": "Dette teamet har ingen arrangementer ennå.",
         "team.event.nochNichts": "Listene vises når arrangementet er i gang.",
         "team.event.ohneDateien": "Tell bare opptak fra klokke, app eller koblet konto (ingen manuelt opplastede FIT-, GPX- eller TCX-filer)",
         "team.event.ohneDateienKurz": "Bare opptak fra klokke, app eller koblet konto teller, ingen opplastede filer.",
         "team.event.ohneVorlage": "Uten mal",
+    ]
+
+    private static let _nb8: [String: String] = [
         "team.event.promotedBy": "promoted by {team}",
         "team.event.regelnTitel": "Regler for arrangementet",
         "team.event.sekunden": "sek",
@@ -11160,9 +11471,6 @@ enum LocTeam {
         "team.event.stand.titelVorschau": "Vurderes med",
         "team.event.stand.vorschau": "Lagres når resultatet låses.",
         "team.event.standUm": "Per {zeit}",
-    ]
-
-    private static let _nb8: [String: String] = [
         "team.event.start": "Start",
         "team.event.startIn": "Starter om",
         "team.event.status.auswertung": "resultat ventes",
@@ -11189,6 +11497,9 @@ enum LocTeam {
         "team.event.vorlage": "Mal",
         "team.event.vorschlag.abgelehnt": "Avslått.",
         "team.event.vorschlag.angenommen": "Dette arrangementet er nå globalt og viser «promoted by» med laget deres.",
+    ]
+
+    private static let _nb9: [String: String] = [
         "team.event.vorschlag.gesperrt": "Bare pumpfoil.org endrer tittel, tidsvindu og poengberegning; beskrivelse og bilde styrer dere fortsatt.",
         "team.event.vorschlag.hinweis": "pumpfoil.org vurderer forslaget. Blir det godtatt, teller alle med passende økter, og arrangementet viser «promoted by» med laget deres. Etter det endrer bare pumpfoil.org tittel, tidsvindu og poengberegning. Mulig til 3 dager før start.",
         "team.event.vorschlag.knopf": "Foreslå",
@@ -11208,9 +11519,6 @@ enum LocTeam {
         "team.events": "Arrangementer",
         "team.eventsGlobal": "Globale eventer",
         "team.eventsMeineTeams": "Eventer i lagene dine",
-    ]
-
-    private static let _nb9: [String: String] = [
         "team.farbe": "Lagfarge",
         "team.finden": "Finn et lag",
         "team.findenPlatzhalter": "Søk etter lagnavn …",
@@ -11237,6 +11545,9 @@ enum LocTeam {
         "team.ics.titel": "Abonner på alle globale eventer i kalenderen – nye og endrede eventer dukker opp av seg selv",
         "team.join.anfrage": "Forespørselen din går til lagets leder, som bestemmer.",
         "team.join.anfrageProfil": "For å vurdere den ser lederen hvilke spotter og idretter du har vært ute på så langt (bare antall økter).",
+    ]
+
+    private static let _nb10: [String: String] = [
         "team.join.anfragen": "Send forespørsel",
         "team.join.angefragt": "Forespørselen er sendt.",
         "team.join.beitreten": "Bli med",
@@ -11256,9 +11567,6 @@ enum LocTeam {
         "team.k.sprint_60s": "Raskeste flygende minutt",
         "team.k.sum_distance": "Distanse på foil totalt",
         "team.k.sum_pumps": "Pumper totalt",
-    ]
-
-    private static let _nb10: [String: String] = [
         "team.k.sum_runs": "Runs totalt",
         "team.k.sum_sessions": "Økter",
         "team.k.sum_spots": "Spots",
@@ -11285,6 +11593,9 @@ enum LocTeam {
         "team.logbuchHinweis": "Hvem som slo hvilken lagrekord, og når. Oppdateres hver natt.",
         "team.logbuchLeer": "Ingen oppføringer ennå. Den første stillingen kommer natten etter at topplistene er satt opp.",
         "team.logoHochladen": "Last opp våpenskjold",
+    ]
+
+    private static let _nb11: [String: String] = [
         "team.meine": "Mine lag",
         "team.mitglieder": "Medlemmer",
         "team.mitgliederAnzahl": "{n} medlemmer",
@@ -11304,9 +11615,6 @@ enum LocTeam {
         "team.podest.stumm": "Lydløs",
         "team.podest.ton": "Spill vinnerlyd",
         "team.primaer": "Primærlag",
-    ]
-
-    private static let _nb11: [String: String] = [
         "team.primaerHinweis": "I globale eventer teller du bare for ett lag: primærlaget ditt, med mindre du velger et annet på eventsiden.",
         "team.primaerSetzen": "Sett som primærlag",
         "team.profilHinweis": "Start eller bli med i lag med egne topplister.",
@@ -11333,6 +11641,9 @@ enum LocTeam {
         "team.regeln.loeschen.titel": "Slette laget",
         "team.regeln.logbuch.text": "Loggboken holder rede på hvem som slo hvilken lagrekord, og når. Den oppdateres hver natt.\nDen første oppføringen i en toppliste er stillingen den første natten etter at den ble opprettet.\nFor beste verdier teller hver forbedring, også din egen. For summer teller det bare når noen tar ledelsen.\nSynker en rekord fordi en økt ble slettet eller noen meldte seg ut, rettes det stille, uten oppføring.",
         "team.regeln.logbuch.titel": "Loggbok",
+    ]
+
+    private static let _nb12: [String: String] = [
         "team.regeln.oeffentlich.text": "Internt kan et lag gjøre alt. Utad vises det først når vi har sett på og godkjent navn, adresse, beskrivelse, våpenskjold og farge.\nLagbanneret går gjennom samme godkjenning som våpenskjoldet. Hvilken del som vises, velger lederen uten ny godkjenning; fjerner lederen banneret, forsvinner det straks også fra den offentlige siden.\nEndrer et godkjent lag utseendet sitt, gjelder det i laget med en gang, utad først etter ny godkjenning.\nGodkjente lag står på siden «Alle lag». Eventene deres står på lagsiden; i fellesskapet står bare de globale eventene fra pumpfoil.org.\nGjør lederen topplistene offentlige, ser alle dem, også uten innlogging, men bare plass, visningsnavn, initialer og verdi. Økter, spots, datoer og profilbilder ser bare innloggede brukere.\nSøkemotorer indekserer ikke lagsider.\nLederen bestemmer hvem som ser medlemslisten: bare medlemmer eller alle innloggede.",
         "team.regeln.oeffentlich.titel": "Hva som er offentlig",
         "team.regeln.referee.text": "Teamledelse og moderatorer er refereene; for globale eventer er det pumpfoil.org, og for et foreslått arrangement også laget som foreslo det. I referee board kan de ta enkelt-turer ut av resultatlisten, f.eks. ved annen sport, målefeil, samme tur registrert to ganger eller ytre hjelp.\nHver korrigering går gjennom kontrollerte steg: utkast, til vurdering, publisert. Bare publiserte korrigeringer gjelder. De vises på eventsiden med grunn og offentlig kommentar, og rideren får beskjed.\nFrem til resultatet låses (4 timer etter slutt) kan alle ridere i resultatlisten be refereene vurdere en annens tur. Hver tur kan bare rapporteres én gang.\nReferees kan publisere eller trekke tilbake korrigeringer til 24 timer etter at resultatet ble låst; resultatet beregnes da på nytt. Etter det er det endelig.\nTurer som ikke ble gjenkjent kan ikke legges til i referee board.",
@@ -11352,9 +11663,6 @@ enum LocTeam {
         "team.sichtbar.angemeldete": "Alle innloggede brukere",
         "team.sichtbar.mitglieder": "Bare medlemmer",
         "team.sichtbarkeit": "Synlighet",
-    ]
-
-    private static let _nb12: [String: String] = [
         "team.spotHinzu": "Legg til",
         "team.spotWaehlen": "Velg spot …",
         "team.spots": "Lagspots",
@@ -11365,8 +11673,6 @@ enum LocTeam {
         "team.stat.sessions": "Økter",
         "team.stat.strecke": "Distanse på foil",
         "team.stat.zeit": "Tid på foil",
-        "team.tab.grunddaten": "Grunninnstillinger",
-        "team.tab.verwalten": "Administrasjon",
         "team.tafel.alleFoils": "Alle foiler",
         "team.tafel.gpsAlle": "Listene teller også turer som bare er tatt opp med GPS (uten bevegelsesdata).",
         "team.tafel.gpsEinige": "Noen lister teller også turer som bare er tatt opp med GPS (uten bevegelsesdata).",
@@ -11383,6 +11689,9 @@ enum LocTeam {
         "team.uebergebenFrage": "Overlate lederrollen til {name}? Du blir da moderator.",
         "team.vergleich.ausFahrern": "fra {n} ryttere",
         "team.vergleich.ausFahrern1": "fra 1 rytter",
+    ]
+
+    private static let _nb13: [String: String] = [
         "team.vergleich.hinweis": "Hvert lag teller summen av sine {n} beste ryttere. {sport}, også turer uten bevegelsesdata; bare lag med offentlige topplister.",
         "team.vergleich.leer": "Ingen lag har en økt i denne perioden ennå.",
         "team.vergleich.titel": "Lagtopplister",
@@ -11400,9 +11709,6 @@ enum LocTeam {
         "wk.filter": "Klasse",
         "wk.hint": "Valgfritt, brukes bare til å filtrere resultatlister for arrangementer (f.eks. kvinneklasse). Velger du en klasse, vises du i den filtrerte listen; med «Ikke oppgitt» bare i totalen.",
         "wk.m": "Menn",
-    ]
-
-    private static let _nb13: [String: String] = [
         "wk.nb": "Ikke-binær",
         "wk.none": "Ikke oppgitt",
         "wk.title": "Klasse",
@@ -11433,6 +11739,7 @@ enum LocTeam {
         "fw.7": "km/h maks.",
         "fw.8": "bpm prosj.",
         "fw.9": "bpm maks.",
+        "garmin.limit": "Rastemo tako brzo da Garmin ne stiže s provjerom. Nova povezivanja zato trenutačno možda ne rade. S našom aplikacijom za sat ili FIT datotekom ipak možeš sudjelovati.",
         "imp.ai1": "Analiza pojedinih sesija (otklanjanje grešaka, provjere vjerodostojnosti)",
         "imp.ai2": "Poboljšanje naših modela prepoznavanja (prepoznavanje pumpova i vožnje na foilu)",
         "imp.ai3": "Daljnji razvoj aplikacije",
@@ -11447,17 +11754,18 @@ enum LocTeam {
         "imp.appleTitle": "Prijava putem Applea („Sign in with Apple“)",
         "imp.community1": "<b>Prikazno ime</b> i <b>profilnu sliku</b> (ako su postavljeni; bez prikaznog imena sesija se prikazuje bez imena).",
         "imp.community2": "<b>Sve sesije s prepoznatim foilanjem</b>: datum/vrijeme, <b>spot</b> (ime vode iz OpenStreetMapa), <b>kartu/GPS trag</b> (tj. <u>gdje</u> si foilao), broj vožnji, udaljenost, brzinu, puls, vrijednosti pumpanja/klizanja i učitane <b>fotografije</b>.",
-        "imp.community3": "<b>Rekorde &amp; ljestvice</b> (ime, vrijednost, spot, broj sesija/vožnji/spotova).",
-        "imp.community4": "<b>Lajkove</b> (broj) i <b>broj</b> glasova „izgleda lažno“/„neprikladno“.",
+        "imp.community3": "<b>Rekorde &amp; ljestvice</b> (ime, vrijednost, spot, broj sesija/vožnji/spotova). Na ljestvicama i u feedu nalaze se i vozači s drugih poslužitelja koji su dali privolu za Pumpfoil mrežu.",
+        "imp.community4": "<b>Lajkove</b> (broj).",
         "imp.community5": "<b>Status na mreži</b>: zelena točka na tvojoj profilnoj slici dok imaš otvorenu aplikaciju ili web stranicu. Sprema se samo vrijeme tvoje zadnje aktivnosti (na minutu). Možeš to isključiti u profilu.",
         "imp.community6": "<b>Komentare</b> na sesijama, s prikaznim imenom, profilnom slikom i vremenom. Vlasnik sesije može isključiti komentare u profilu i brisati tuđe komentare na svojoj sesiji; svoje komentare možeš uređivati ili brisati jedan sat. Brišu se u potpunosti zajedno s tvojim računom.",
         "imp.community7": "<b>Timovi</b>: tvoja članstva i uloga (tko vidi popis članova određuju voditelji tima), tvoja mjesta na ljestvicama timova i značke događaja na tvojoj profilnoj stranici. Detalji pod „Timovi“.",
-        "imp.community8": "<b>Chatovi</b>: chatove spotova mogu čitati svi prijavljeni korisnici, s prikaznim imenom i profilnom slikom. Chatove tima čitaju samo aktivni članovi tima, izravne poruke samo dvije uključene osobe. Možeš blokirati bilo koga.",
-        "imp.communityIntro": "Svatko može otvoriti račun. Nakon prijave vidiš od <b>svih</b> korisnika:",
-        "imp.communityNote": "Sesije <b>nisu anonimne</b> — povezane su s osobom preko prikaznog imena. Svaku sesiju možeš pojedinačno izbrisati u bilo kojem trenutku; samo sesije koje <b>sakriješ</b> ne pojavljuju se na popisima zajednice (prikazuju se i sesije samo s GPS-om).",
+        "imp.community8": "<b>Chatovi</b>: chatove spotova mogu čitati svi prijavljeni korisnici, s prikaznim imenom i profilnom slikom. Chatove tima čitaju samo aktivni članovi tima, izravne poruke samo dvije uključene osobe. Možeš blokirati bilo koga. Ako se dopisuješ s vozačima s drugih poslužitelja, izravne poruke nalaze se i na njihovu poslužitelju.",
+        "imp.community9": "<b>Performance board</b>: svi s računom sudjeluju automatski. Sezonska ljestvica svim prijavljenim korisnicima prikazuje prvih 10 s prikaznim imenom, profilnom slikom, zemljom, bodovima i danima na vodi, a tebi i tvoj redak te retke tvojih prijatelja. Svoje pojedinačne dnevne plasmane vidiš samo ti.",
     ]
 
     private static let _hr1: [String: String] = [
+        "imp.communityIntro": "Svatko može otvoriti račun. Vozači s drugih poslužitelja Pumpfoil mreže mogu se ovdje prijaviti svojim računom i vide isto. Nakon prijave vidiš od <b>svih</b> korisnika:",
+        "imp.communityNote": "Sesije <b>nisu anonimne</b> — povezane su s osobom preko prikaznog imena. Svaku sesiju možeš pojedinačno izbrisati u bilo kojem trenutku; samo sesije koje <b>sakriješ</b> ne pojavljuju se na popisima zajednice (prikazuju se i sesije samo s GPS-om).",
         "imp.communityTitle": "👥 Vidljivo svakoj registriranoj osobi (zajednica)",
         "imp.conn1": "Pri povezivanju preusmjeravaš se na odgovarajućeg pružatelja i tamo se prijavljuješ (OAuth). Dobivamo pristupni token i podatke o treninzima koje dijeliš (uključujući GPS trag, vrijeme, puls).",
         "imp.conn2": "Ti se podaci uvoze isključivo kao tvoje vlastite sesije i postupa se s njima kao s ostalim tvojim sesijama.",
@@ -11472,19 +11780,38 @@ enum LocTeam {
         "imp.fbIntro": "Ako se prijaviš svojim Facebook računom, obrađujemo samo sljedeće podatke:",
         "imp.fbNote": "Ako ukloniš pumpfoil.org u postavkama Facebooka, automatski brišemo povezivanje; tvoj Pumpfoil račun ostaje. Status takvog zahtjeva možeš provjeriti na <a href=\"/datenloeschung\" class=\"text-brand-400 hover:underline\">Brisanje podataka</a>, a svoj račun možeš u potpunosti sam izbrisati bilo kada u svom profilu.",
         "imp.fbTitle": "Prijava putem Facebooka („Continue with Facebook“)",
-        "imp.friends1": "Prijatelji vide cijelu tvoju profilnu stranicu, uključujući odjeljke koje si sakrio u profilu, i tvoju težinu.",
-        "imp.friends2": "Kad pumpaš, vide na kojem spotu i dobiju obavijest, čak i ako si se sakrio na karti spotova. Popis sesija i ljestvice imaju prikaz samo za prijatelje.",
+        "imp.fed1": "Biraš točno jednu od tri mogućnosti: <b>ne sudjelovati</b> (zadano), <b>Razina 1</b> ili <b>Razina 2</b> — pod Postavke › Federation ili pri pridruživanju događaju na razini federacije. Izbor ondje možeš promijeniti u bilo kojem trenutku.",
+        "imp.fed10": "Svaka privola i svaki opoziv spremaju se s vremenom i verzijom teksta (bez IP adrese) kako bismo mogli dokazati privolu. Povijest vidiš pod Postavke › Federation › Povijest; briše se zajedno s tvojim računom. Što se od tebe trenutno nalazi na kojem poslužitelju i kada je zadnji put nešto otišlo onamo, stoji pod Postavke › Federation › Moji podaci.",
+        "imp.fed11": "<b>Zaštita od ispada:</b> zamjenski poslužitelj istog operatera može držati kontinuiranu kopiju svih podataka pumpfoil.org-a (svi računi, neovisno o Federationu); koristi je samo ako pumpfoil.org prestane raditi. Ako tvoj sat ne može dosegnuti pumpfoil.org, prenosi snimku ondje; ona se samo privremeno pohranjuje i briše nakon predaje, najkasnije nakon 30 dana.",
+        "imp.fed2": "<b>Razina 1 — ljestvice i Performance Board:</b> tvoje prikazno ime, zemlja, profilna slika i značka podržavatelja; za svaku sesiju datum i vrijeme početka, sport, oprema (foil, stabilizator, duljina jarbola, daska), opis slike, je li mobitel bio na dasci, ključne brojke (vožnje, udaljenost, vrijeme, najviše vrijednosti, pumpovi, najdulje klizanje, sprintovi) te broj lajkova i komentara. To ide potpisano svim poslužiteljima u mreži, i onima koji se pridruže kasnije, za njihove ljestvice, rekorde, feedove, karte spotova i toplinske karte; u dnevnim plasmanima računaš se samo bez imena kao dio polja. Događajima na razini federacije pridružuješ se sam, za svaki događaj posebno. Nikad: staza, pojedinačne vožnje, fotografije, puls, sirovi podaci, e-pošta.",
+        "imp.fed3": "<b>Razina 2 — dodatno staza i pojedinosti:</b> pojedinačne vožnje, staza s brzinom i ritmom pumpanja po točki, prepoznati pumpovi, prozori sprinta, uređaj i trajanje, fotografije (smanjene, bez metapodataka) i poveznice na videozapise — svim poslužiteljima dostupnima preko veza Razine 2; poslužitelji koji razmjenjuju samo Razinu 1 ih nikad ne dobivaju. Uz Razinu 2 automatski sudjeluješ na svim događajima na razini federacije od njihova početka; tvoja odjava s događaja ostaje na snazi.",
+        "imp.fed4": "Pod „Privatnost u mreži“ možeš <b>ograničiti</b> tri podatka: <b>mjesto i spot</b> (tada bez mjesta, bez spota, ne na kartama spotova i toplinskim kartama, staza Razine 2 jako je pomaknuta), <b>točno vrijeme početka</b> (tada samo puni sat) i <b>puls</b>. Pri davanju privole mjesto i vrijeme početka su unaprijed odabrani, puls nije. Postavke vrijede za sve što ide u mrežu, i za događaje.",
+        "imp.fed5": "Tvoj <b>puls</b> je zdravstveni podatak. Nije unaprijed odabran i izlazi samo s pojedinostima Razine 2 ako izričito označiš „Puls“ (čl. 9. st. 2. t. a GDPR-a), dok god je kvačica postavljena, i nikad domaćinima događaja.",
+        "imp.fed6": "<b>Događaji na razini federacije:</b> ako sudjeluješ, domaćin — i samo on — dobiva ono što bodovanje treba: ime, zemlju, profilnu sliku, bodovnu kategoriju te za svaku sesiju u razdoblju događaja ključne brojke, vremena, spot, foil, vožnje i kartu, prema tvojim ograničenjima i nikad s pulsom. Podaci putuju šifrirano; poslužitelji između ih ne mogu čitati. Događaj i rezultat vide svi poslužitelji u mreži. Odjaviti se možeš do kraja događaja plus vrijeme čekanja; nakon toga rezultat ostaje javan, čak i ako kasnije izbrišeš svoj račun (plasman, događaj, datum, ime, zemlja, bodovna kategorija, vrijednost). Događaji koje organizira samo pumpfoil.org ostaju na pumpfoil.org.",
+        "imp.fed7": "Samo uz privolu možeš lajkati, komentirati i ocjenjivati sesije vozača s drugih poslužitelja, pisati im i sprijateljiti se s njima. Ono što pritom napišeš nalazi se i na njihovu poslužitelju i ondje se moderira. Prijatelji na drugim poslužiteljima vide tvoju profilnu stranicu kao prijatelji ovdje (vidi „Tvoji prijatelji“). Bez privole to nije moguće, a tvoji komentari ne idu na druge poslužitelje (samo njihov broj).",
+        "imp.fed8": "Ako si mlađi od 16 godina, ništa od tebe ne napušta pumpfoil.org — ni uz privolu.",
+        "imp.fed9": "<b>Opoziv</b> u bilo kojem trenutku pod Postavke › Federation: pumpfoil.org šalje potpisane oznake brisanja i svi poslužitelji brišu svoje kopije, obično u roku od nekoliko minuta. Odjavljuješ se s događaja na razini federacije u tijeku, izlaziš iz timova drugih poslužitelja, prijateljstva s vozačima s drugih poslužitelja završavaju. Povratak s Razine 2 na Razinu 1 briše samo stazu i pojedinosti. Ako izbrišeš sesiju ili svoj račun, oznaka brisanja također ide svim poslužiteljima. Ponovno pristati možeš najranije jedan sat nakon opoziva.",
+        "imp.fedIntro": "pumpfoil.org dio je mreže neovisnih Pumpfoil poslužitelja. Za svaki poslužitelj odgovoran je njegov vlastiti operater. Hoće li nešto od tebe ići na druge poslužitelje, odlučuješ sam — zadano je: ništa.",
+        "imp.fedMeldung": "<b>„Ne izgleda kao pumpfoil“:</b> ako tako prijaviš sesiju vozača s drugog poslužitelja, prijava ide njegovu poslužitelju — bez tvog imena, samo s pseudonimom koji samo pumpfoil.org može povezati s tobom; to ide i bez privole. Obrnuto, ako netko prijavi neku tvoju sesiju koja je u mreži, ona je posvuda skrivena dok joj ovdje ne dodijeliš sport.",
+        "imp.fedNote": "Pravna osnova je tvoja privola (čl. 6. st. 1. t. a GDPR-a, za puls čl. 9. st. 2. t. a GDPR-a). Za podatke koje je drugi poslužitelj primio od tebe odgovoran je njegov operater; koji su to poslužitelji trenutno, stoji pod Postavke › Federation › Mreža. Šifrirane sigurnosne kopije ili zrcala na poslužiteljima drugih operatera ne biraš sam: to bi bila obrada podataka po nalogu između operatera i za pumpfoil.org trenutno ne postoji.",
+        "imp.fedRuht": "<b>Mreža je trenutačno isključena.</b> Nije povezan nijedan poslužitelj drugog operatera i ništa tvoje ne ide drugim operaterima. U nastavku je opisano kako bi radila uz tvoju privolu.",
+        "imp.fedTitle": "Pumpfoil mreža (Federation) — samo uz tvoju privolu",
+        "imp.friends1": "Prijatelji vide cijelu tvoju profilnu stranicu, uključujući odjeljke koje si sakrio u profilu, i tvoju težinu. To vrijedi i za prijatelje na drugim poslužiteljima Pumpfoil mreže ako ste oboje dali privolu za mrežu.",
+        "imp.friends2": "Kad pumpaš, vide na kojem spotu i dobiju obavijest, čak i ako si se sakrio na karti spotova. Popis sesija i ljestvice imaju prikaz samo za prijatelje. Prijateljima na drugim poslužiteljima to pokazuješ samo uz razinu 2 i ako to posebno uključiš za pojedinog prijatelja.",
         "imp.friends3": "Skrivene lokacije ostaju skrivene, tvoji sirovi podaci ostaju privatni. Ti o njima vidiš isto. Ako bilo tko od vas prekine prijateljstvo, od tada nitko ne vidi prijateljske podatke drugoga.",
         "imp.friendsTitle": "🤝 Tvoji prijatelji (tek kad ste se oboje složili)",
         "imp.garmin1": "<b>Koji podaci:</b> samo aktivnosti koje snimiš nakon povezivanja – ruta, vrijeme, brzina, puls i, ako ju je sat snimio, akceleracija. Aktivnosti bez GPS-a odbacujemo, osim ako pripadaju snimci iz naše vlastite aplikacije za sat. Koji profili stižu biraš pod „Sat i računi“. Ne dohvaćamo starije aktivnosti ni zdravstvene podatke (san, stres, koraci …).",
-        "imp.garmin2": "<b>Za što:</b> da prepoznamo tvoje vožnje i prikažemo ti ih, s osobnim rekordima, spotovima i ljestvicama zajednice. Tamo su vidljive prijavljenim korisnicima kao i ostale tvoje sesije.",
+        "imp.garmin2": "<b>Za što:</b> da prepoznamo tvoje vožnje i prikažemo ti ih, s osobnim rekordima, spotovima i ljestvicama zajednice. Tamo su vidljive prijavljenim korisnicima kao i ostale tvoje sesije. Ako sam daš privolu za Pumpfoil mrežu, idu kao i tvoje ostale sesije i na njezine poslužitelje (vidi „Pumpfoil mreža“).",
         "imp.garmin2b": "Na javnim ljestvicama timova i u globalnim događajima mjesto, prikazno ime i vrijednost pojavljuju se i bez prijave (vidi „Javno“ gore).",
-        "imp.garmin3": "<b>Tko ih prima:</b> nitko osim nas. Pohranjeni su na našem poslužitelju kod Hetzner Online GmbH (ugovor o obradi podataka, vidi gore). Garmin podatke ne prodajemo i ne prosljeđujemo trećim stranama.",
+        "imp.garmin3": "<b>Tko ih prima:</b> nitko osim nas. Garmin podaci ne idu drugim operaterima, čak ni ako si dao privolu za Pumpfoil mrežu. Pohranjeni su na našem poslužitelju kod Hetzner Online GmbH (ugovor o obradi podataka, vidi gore). Garmin podatke ne prodajemo i inače ih ne prosljeđujemo trećim stranama.",
         "imp.garmin4": "<b>Bez AI-ja:</b> Garmin podaci ne šalju se automatski AI servisima i ne koriste se za treniranje ili evaluaciju AI modela. Analiza se izvodi na našem poslužitelju našim vlastitim kodom. Samo ako nas izričito zamoliš za pomoć s određenom sesijom, ta jedna sesija može se pogledati u sklopu AI podrške (vidi ispod).",
         "imp.garmin5": "<b>Tvoja prava:</b> svoje sesije možeš pogledati bilo kada, preuzeti ih kao datoteku, brisati ih jednu po jednu ili sve ukloniti s „Izbriši račun“. Račun odspajaš pod „Sat i računi“ ili u Garmin Connectu; tada brišemo spremljeni pristupni token.",
         "imp.garminIntro": "Ako povežeš svoj Garmin Connect račun (neobavezno, pod „Sat i računi“), vrijedi i sljedeće:",
         "imp.garminTitle": "Garmin Connect",
         "imp.gh1": "Repozitorij sadrži i snimke zaslona aplikacija. One mogu prikazivati ono što prijavljeni članovi vide u aplikaciji, na primjer prikazna imena vozača u rekordima ili kao autora rasporeda za sat, te nazive spotova.",
+    ]
+
+    private static let _hr2: [String: String] = [
         "imp.gh2": "Ako ne želiš da se tvoje ime ondje pojavljuje, piši nam i učinit ćemo ga neprepoznatljivim u trenutnim datotekama. Starije verzije ostaju u povijesti repozitorija, osim ako se ta povijest prepiše.",
         "imp.gh3": "pumpfoil.org samo vodi poveznicom na GitHub i odande ništa ne učitava. Kad otvoriš github.com, vrijedi GitHubova vlastita izjava o privatnosti.",
         "imp.gh4": "Pumpfoil se razvija uz pomoć AI asistenta Claude, koji sam objavljuje promjene izvornog koda na GitHubu. Korisnički podaci ne pripadaju tamo i nikad se namjerno ne prenose; svaka se objava automatski provjerava na to. Ipak, ne može se isključiti da dijelovi postanu javni greškom, na primjer prikazna imena, mjesta i vremena sesija ili podaci senzora (GPS tragovi, podaci o pokretu, puls). Sve što je jednom bilo na GitHubu drugi su možda kopirali i to se tada više ne može u potpunosti povući. <b>Ako ne želiš preuzeti taj rizik, molimo te da ne snimaš i ne prenosiš sesije s Pumpfoilom.</b>",
@@ -11502,14 +11829,12 @@ enum LocTeam {
         "imp.hostTitle": "Poslužitelj i hosting",
         "imp.huawei1": "<b>Prijenos:</b> aplikacija na satu šalje tvoju snimku (GPS trag, vrijeme, podatke o pokretu, puls) preko HUAWEI Healtha aplikaciji Pumpfoil na tvom Android mobitelu (HUAWEI Wear Engine), koja je prenosi na pumpfoil.org. HUAWEI WATCH 3, 4 i 5 umjesto toga mogu prenositi izravno nakon što ih povežeš kodom.",
         "imp.huawei2": "<b>Pristup na mobitelu:</b> samo osnovni podaci o tvojim uparenim HUAWEI satovima (naziv, status veze, je li instalirana aplikacija Pumpfoil za sat). Ne čitamo nikakve podatke iz tvog HUAWEI ID-ja, iz HUAWEI Healtha ni iz drugih aplikacija.",
-        "imp.huawei3": "Snimke se pohranjuju isključivo kao tvoje vlastite sesije i postupa se s njima kao s ostalim tvojim sesijama. Nema dijeljenja s trećim stranama, nema oglašavanja.",
-    ]
-
-    private static let _hr2: [String: String] = [
+        "imp.huawei3": "Snimke se pohranjuju isključivo kao tvoje vlastite sesije i postupa se s njima kao s ostalim tvojim sesijama. Nema dijeljenja s trećim stranama osim s poslužiteljima Pumpfoil mreže ako sam daš privolu; nema oglašavanja.",
         "imp.huawei4": "Pristup možeš opozvati bilo kada: u aplikaciji Pumpfoil na kartici HUAWEI sata („Odspoji“) ili u HUAWEI Healthu. Za obradu na Huaweijevoj strani odgovoran je Huawei prema svojim pravilima privatnosti.",
+        "imp.huawei5": "<b>Tehnički zapisnik:</b> Kad povežeš HUAWEI sat ili to pokušaš, aplikacija za Android šalje na pumpfoil.org tehnički zapisnik te veze: model sata i mobitela, verzije aplikacije i sustava te vremena i ishode dopuštenja, povezivanja, prijenosa i prijave. Ne sadrži mjesta, mjerenja ni lozinke, služi samo za traženje pogrešaka i briše se nakon 90 dana ili zajedno s tvojim računom.",
         "imp.huaweiIntro": "Ako snimaš aplikacijom Pumpfoil na HUAWEI satu, snimka do nas stiže preko tvog mobitela:",
         "imp.huaweiTitle": "HUAWEI satovi (HUAWEI Health / Wear Engine)",
-        "imp.intro": "Ova aplikacija je zajednica: sesije na foilu dijele se s drugima. Ovdje točno piše koji su podaci vidljivi kome.",
+        "imp.intro": "Ova aplikacija je zajednica: sesije na foilu dijele se s drugima. Ovdje točno piše koji su podaci vidljivi kome. Što je uz tvoju privolu vidljivo i u Pumpfoil mreži, piše pod „Pumpfoil mreža“.",
         "imp.map1": "<b>Ulična karta</b> dolazi s <b>OpenStreetMapa</b>. Kad se prikaže karta, tvoj preglednik učitava pločice karte izravno s njihovih poslužitelja, čime se prenose tvoja IP adresa i isječak koji gledaš. Pružatelj: OpenStreetMap Foundation, Ujedinjeno Kraljevstvo.",
         "imp.map2": "Ako se gumbom na karti prebaciš na <b>Satelit</b>, zračne snimke dolaze od <b>Esrija</b> (Esri, Maxar, Earthstar Geographics) — opet izravno s njihovih poslužitelja i opet s tvojom IP adresom. To se događa <b>samo</b> ako se prebaciš; tvoj izbor pamti se lokalno na tvom uređaju.",
         "imp.mapApple": "U <b>aplikaciji za iPhone i Apple Watch</b> i karta i zračne snimke dolaze iz <b>Apple Maps</b>, a ne s OpenStreetMapa ili Esrija. Prikaz karte šalje prikazano područje Appleu; za to je odgovoran Apple prema svojim pravilima privatnosti. <b>Android aplikacija</b> radi kao preglednik: ulična karta s OpenStreetMapa, zračne snimke od Esrija.",
@@ -11526,22 +11851,25 @@ enum LocTeam {
         "imp.owner1": "<b>Sirovi podaci</b> tvojih sesija (pojedinačne GPS točke, ubrzanje od 25 Hz) — npr. za označavanje.",
         "imp.owner2": "Oznake, skraćivanje, ponovna analiza, učitavanje/brisanje fotografija.",
         "imp.owner3": "Tvoja <b>adresa e-pošte</b> i postavke računa — nikad vidljivi drugim korisnicima.",
-        "imp.owner4": "Samo ti vidiš tko je lajkao tvoju sesiju; drugi vide samo broj. Tko je prijavio „izgleda lažno“ ili „neprikladno“, ne prikazuje se nikome.",
+        "imp.owner4": "Samo ti vidiš tko je lajkao tvoju sesiju; drugi vide samo broj. Tko je prijavio „Ne izgleda kao pumpfoil“, ne prikazuje se nikome.",
         "imp.owner5": "<b>Snimke u tijeku</b>: ako tvoj snimač na mobitelu prenosi uživo (prekidač „Prijenos uživo“ u profilu, može se isključiti), GPS i podaci o kretanju stižu na naš poslužitelj dok još snimaš. To, i od kada se snima, vidiš na svojim drugim uređajima i satovima. Osim tebe, to s tvojim imenom vide samo tvoji potvrđeni prijatelji, uključujući spot (vidi „Tvoji prijatelji“); bez imena tvoj spot može postati zelen na karti spotova (sljedeća točka). Za satove se „vjerojatno snima“ izvodi isključivo iz toga kada se aplikacija na satu zadnji put javila. Sama sesija drugima se pojavljuje tek kad je završena.",
-        "imp.owner6": "<b>Aktivni spotovi</b>: karta spotova boji zeleno spotove na kojima netko vjerojatno upravo pumpa. Uzimamo spot unutar 1 km od tvoje snimke na mobitelu u tijeku ili od položaja koji tvoj sat jednom javi kad ga pokreneš (sprema se samo spot, ne položaj), a nakon prijenosa spot tvoje sesije. Ako u blizini nema spota, sesija nema prepoznatih vožnji ili je izbrišeš, ne računaš se kao aktivan. Pojedinačni spot postaje zelen tek s najmanje 4 vozača u zadnjih 180 dana; manji spotovi boje samo skupinu, i to samo ako su spotovi u tom području imali više od 5 vozača u zadnjih 90 dana. Imena se ne prikazuju. Možeš to isključiti u profilu (\"Prikaži me na karti spotova\").",
+        "imp.owner6": "<b>Aktivni spotovi</b>: karta spotova boji zeleno spotove na kojima netko vjerojatno upravo pumpa. Uzimamo spot unutar 1 km od tvoje snimke na mobitelu u tijeku ili od položaja koji tvoj sat jednom javi kad ga pokreneš (sprema se samo spot, ne položaj), a nakon prijenosa spot tvoje sesije. Ako u blizini nema spota, sesija nema prepoznatih vožnji ili je izbrišeš, ne računaš se kao aktivan. Pojedinačni spot postaje zelen tek s najmanje 4 vozača u zadnjih 180 dana; manji spotovi boje samo skupinu, i to samo ako su spotovi u tom području imali više od 5 vozača u zadnjih 90 dana. Imena se ne prikazuju. Možeš to isključiti u profilu (\"Prikaži me na karti spotova\"). Ako si dao privolu za Pumpfoil mrežu i nisi ograničio mjesto i vrijeme početka, računaš se i za zelene spotove na kartama drugih poslužitelja (također bez imena; prekidač u profilu vrijedi i za to).",
         "imp.ownerTitle": "🔒 Samo ti (vlasnik sesije)",
-        "imp.privacyText": "Svi učitani podaci spremaju se trajno. Za brisanje koristi gumb „Izbriši račun“ u profilu (web aplikacija ili iOS/Android aplikacija) — trajno uklanja tvoj račun sa svim sesijama, sirovim podacima i fotografijama. Prijenos je šifriran (HTTPS).",
+        "imp.privacyText": "Svi učitani podaci spremaju se trajno. Za brisanje koristi gumb „Izbriši račun“ u profilu (web aplikacija ili iOS/Android aplikacija) — trajno uklanja tvoj račun sa svim sesijama, sirovim podacima i fotografijama. Ono što je bilo u Pumpfoil mreži ostali poslužitelji brišu nakon oznake brisanja s pumpfoil.org, obično u roku od nekoliko minuta; konačni rezultati događaja na razini federacije ostaju (vidi „Pumpfoil mreža“). Prijenos je šifriran (HTTPS).",
         "imp.privacyTitle": "Brisanje podataka",
+    ]
+
+    private static let _hr3: [String: String] = [
         "imp.public1": "<b>Učitane fotografije</b> i <b>profilne slike</b>: datoteke slika nalaze se pod nasumičnom poveznicom koju je nemoguće pogoditi. Tko zna tu poveznicu (npr. proslijeđenu), može otvoriti sliku bez računa. EXIF/GPS podaci u fotografijama uklanjaju se pri učitavanju.",
         "imp.public2": "Sama web aplikacija i preuzimanje aplikacije za sat.",
         "imp.public3": "<b>Javne ljestvice timova</b>: ako voditelji tima učine njegove ljestvice javnima, svatko ih može vidjeti bez prijave, i preko podijeljenih poveznica događaja: mjesto, prikazno ime, inicijali i vrijednost. Sesije, spotovi i profilne slike vidljivi su samo prijavljenim korisnicima. Tražilice ne indeksiraju stranice timova.",
-        "imp.public4": "<b>Globalni događaji</b> pumpfoil.org-a: svi s odgovarajućim sesijama sudjeluju automatski, bez prijave. Njihove ljestvice vidljive su preko poveznice događaja bez prijave (mjesto, prikazno ime, inicijali, vrijednost), a tvoje vrijednosti računaju se u poredak timova kojima pripadaš. To možeš isključiti u profilu pod „Privatnost“ opcijom „Ne sudjeluj u globalnim događajima“; tada nestaješ i iz već završenih događaja.",
+        "imp.public4": "<b>Globalni događaji</b> pumpfoil.org-a: svi s odgovarajućim sesijama sudjeluju automatski, bez prijave. Njihove ljestvice vidljive su preko poveznice događaja bez prijave (mjesto, prikazno ime, inicijali, vrijednost), a tvoje vrijednosti računaju se u poredak timova kojima pripadaš. To možeš isključiti u profilu pod „Privatnost“ opcijom „Ne sudjeluj u globalnim događajima“; tada nestaješ i iz već završenih događaja. To vrijedi samo za događaje koje organizira isključivo pumpfoil.org. Na događajima na razini federacije sudjeluješ samo uz privolu, a konačni rezultat ostaje (vidi „Pumpfoil mreža“).",
         "imp.publicTitle": "🌍 Javno (bilo tko na internetu, bez prijave)",
         "imp.teams1": "<b>Ti odlučuješ</b> hoćeš li se pridružiti timu; dijalog pridruživanja unaprijed ti kaže jesu li njegove ljestvice trenutno javne. Možeš izaći u bilo kojem trenutku i tada odmah nestaješ s ljestvica tima. Samo u već završenim događajima ostaješ u zamrznutom rezultatu.",
-        "imp.teams2": "<b>Voditelji tima odlučuju</b> jesu li ljestvice javne, tko vidi popis članova (samo članovi ili svi prijavljeni korisnici) te koje ljestvice i događaji postoje. Pridruživanjem pristaješ da ljestvice mogu biti javne, čak i ako trenutno nisu; tvoje prikazno ime i mjesto tada su vidljivi bez prijave. Pojedinačni članovi ne mogu se sakriti.",
+        "imp.teams2": "<b>Voditelji tima odlučuju</b> jesu li ljestvice javne, tko vidi popis članova (samo članovi ili svi prijavljeni korisnici) te koje ljestvice i događaji postoje. Pridruživanjem pristaješ da ljestvice mogu biti javne, čak i ako trenutno nisu; tvoje prikazno ime i mjesto tada su vidljivi bez prijave. Pojedinačni članovi ne mogu se sakriti. Ono odlučuje i hoće li se tim prikazivati u Pumpfoil mreži; ondje se pojavljuješ samo uz svoju privolu (pri učlanjenju ili privolom za Pumpfoil mrežu).",
         "imp.teams3": "Računaju se sve tvoje sesije, i one od prije pridruživanja; za događaje samo one unutar vremenskog okvira. Mjesta od 1 do 3 na događaju dobivaju značku na profilnoj stranici.",
         "imp.teams4": "Kad zatražiš pridruživanje, voditelji i moderatori vide na kojim spotovima i u kojim sportovima si dosad bio aktivan (samo broj sesija).",
-        "imp.teams5": "Tim se javno pojavljuje s imenom, opisom, grbom i slikom tek nakon našeg odobrenja. Ako se tvoj račun izbriše, nestaješ iz svih timova i ljestvica, uključujući zamrznute rezultate događaja.",
+        "imp.teams5": "Tim se javno pojavljuje s imenom, opisom, grbom i slikom tek nakon našeg odobrenja. Ako se tvoj račun izbriše, nestaješ iz svih timova i ljestvica, uključujući zamrznute rezultate događaja. Iznimka su konačni rezultati događaja na razini federacije u kojima si sudjelovao: oni ostaju (vidi „Pumpfoil mreža“).",
         "imp.teamsTitle": "🏁 Timovi: što ti odlučuješ, a što voditelji tima",
         "imp.title": "Impresum",
         "imp.werteText": "Obećavamo točno jednu stvar: poslužitelj pokreće javni izvorni kod s GitHuba. Ono što izračuna iz prenesenih podataka to je i prikazano, čak i ako su brojke pogrešne ili neočekivane. Ne obećavamo da su mjerenja, sesije, rekordi, ljestvice i događaji točni ili da nisu manipulirani.",
@@ -11551,9 +11879,6 @@ enum LocTeam {
         "imp.yt2": "Tek kad <b>klikneš</b> video, učitava se YouTube player, u načinu poboljšane privatnosti (youtube-nocookie.com) — i na početnoj stranici i u feedu zajednice. Google/YouTube tada prima tvoju IP adresu i može postaviti kolačiće. Klikom pristaješ na to.",
         "imp.ytNote": "Pružatelj: Google Ireland Ltd. Više u <a href=\"https://policies.google.com/privacy\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-400 hover:underline\">Googleovim pravilima privatnosti</a>.",
         "imp.ytTitle": "Ugrađeni YouTube videozapisi",
-    ]
-
-    private static let _hr3: [String: String] = [
         "leader.totalDistance": "Ukupna udaljenost na foilu",
         "leader.totalTime": "Ukupno vrijeme na foilu",
         "ref.ablehnen": "Odbij",
@@ -11580,6 +11905,9 @@ enum LocTeam {
         "ref.fehler.schon_gemeldet": "Ova vožnja je već prijavljena.",
         "ref.fehler.schon_vorhanden": "Za ovu vožnju već postoji ispravak.",
         "ref.fehler.uebergang": "Ovaj korak nije moguć iz trenutnog statusa.",
+    ]
+
+    private static let _hr4: [String: String] = [
         "ref.fehler.zu_viele": "Previše zahtjeva za ovaj događaj.",
         "ref.feldGrund": "Razlog",
         "ref.feldIntern": "Interna bilješka (samo suci)",
@@ -11599,9 +11927,6 @@ enum LocTeam {
         "ref.hinweis.gemeldet": "Prijavljeno",
         "ref.hinweis.kurz_vor_schluss": "Pokrenuto kratko prije kraja",
         "ref.kandidaten": "Najbolja mjesta po kategoriji",
-    ]
-
-    private static let _hr4: [String: String] = [
         "ref.kandidatenHinweis": "Najbolja mjesta svake ljestvice s vožnjom koja se računa. Napomene ukazuju na ono što bi moglo biti vrijedno pogleda.",
         "ref.kommentarPlatzhalter": "Komentar za ostale suce…",
         "ref.korrekturen": "Ispravci",
@@ -11628,6 +11953,9 @@ enum LocTeam {
         "ref.titel": "Sudačka ploča",
         "ref.veroeffentlichen": "Objavi",
         "ref.verwerfen": "Odbaci",
+    ]
+
+    private static let _hr5: [String: String] = [
         "ref.vonTeilnehmer": "Prijavio/la {von}",
         "ref.vorschau": "Javno prikazano",
         "ref.wirdGeprueft": "na pregledu",
@@ -11647,9 +11975,6 @@ enum LocTeam {
         "team.adresseTeilen.oeffentlich": "Ovu adresu možeš dijeliti i objaviti bilo gdje, i ljudima bez pumpfoil.org računa: vidjet će ljestvice (mjesto, ime, vrijednost).",
         "team.adresseTeilen.titel": "Adresa tima za dijeljenje",
         "team.adresseTeilen.wartet": "Ljestvice su postavljene kao javne, ali izgled još nije odobren. Do tada ljudi bez računa na ovoj adresi ne vide ništa.",
-    ]
-
-    private static let _hr5: [String: String] = [
         "team.aktivste": "Najaktivniji timovi",
         "team.alle": "Svi timovi",
         "team.alleEvents": "Svi događaji",
@@ -11676,6 +12001,9 @@ enum LocTeam {
         "team.banner.handy": "Mobitel",
         "team.banner.hinweis": "Široka slika iznad zaglavlja tima, idealno 1600 × 500 px (najmanje 800 px široka, jasno šira nego viša).",
         "team.banner.hochladen": "Prenesi banner tima",
+    ]
+
+    private static let _hr6: [String: String] = [
         "team.banner.rechner": "Računalo",
         "team.banner.titel": "Banner tima",
         "team.beitritt": "Pridruživanje",
@@ -11695,9 +12023,6 @@ enum LocTeam {
         "team.err.bild_zu_hoch": "Slika je previsoka: mora biti barem jedan i pol puta šira nego viša.",
         "team.err.bild_zu_klein": "Slika je premala: najmanje 800 px širine.",
         "team.err.event_eingefroren": "Rezultat je već konačan; događaj se više ne može mijenjati.",
-    ]
-
-    private static let _hr6: [String: String] = [
         "team.err.event_leer": "Odaberi barem jednu ljestvicu ili jedan zbroj.",
         "team.err.event_vorbei": "Događaj je već završio.",
         "team.err.event_zeitraum": "Kraj mora biti nakon početka, najviše 62 dana kasnije.",
@@ -11724,6 +12049,9 @@ enum LocTeam {
         "team.err.vorschlag_vorlauf": "Događaji se mogu predložiti samo do 3 dana prije početka.",
         "team.err.zu_viele_events": "Najviše 20 aktivnih ili nadolazećih događaja.",
         "team.err.zu_viele_tafeln": "Najviše 20 ljestvica.",
+    ]
+
+    private static let _hr7: [String: String] = [
         "team.err.zu_viele_teams": "Već vodiš najveći dopušteni broj timova.",
         "team.err.zu_viele_wartend": "Tri tvoja tima već čekaju odobrenje.",
         "team.event.alleSpots": "Svi spotovi",
@@ -11743,9 +12071,6 @@ enum LocTeam {
         "team.event.endetIn": "Završava za",
         "team.event.endstand": "Konačni poredak",
         "team.event.ergebnis": "Rezultati",
-    ]
-
-    private static let _hr7: [String: String] = [
         "team.event.gemessen": "Mjereno",
         "team.event.global": "Globalno",
         "team.event.globalHaken": "Globalni događaj – svi sudjeluju automatski, bez pridruživanja",
@@ -11753,7 +12078,6 @@ enum LocTeam {
         "team.event.globalHinweisAus": "Isključio si se iz globalnih događaja.",
         "team.event.globalOptIn": "Promijeni pod Postavke › Privatnost.",
         "team.event.globalOptOut": "Možeš se isključiti pod Postavke › Privatnost.",
-        "team.event.keineAktuellen": "Trenutačno nije u tijeku nijedan događaj i nijedan ne počinje u sljedeća tri dana.",
         "team.event.keineGlobalen": "Trenutačno nije u tijeku nijedan globalni događaj i nijedan ne počinje u sljedeća tri dana.",
         "team.event.keineTeams": "U ovom događaju još nema članova tima.",
         "team.event.loeschenFrage": "Izbrisati događaj „{titel}“?",
@@ -11768,10 +12092,14 @@ enum LocTeam {
         "team.event.mitTeams": "S:",
         "team.event.neu": "Izradi događaj",
         "team.event.neuLaden": "Osvježi",
+        "team.event.nochKeine": "Ovaj tim još nema događaja.",
         "team.event.nochNichts": "Ljestvice se pojavljuju kad događaj počne.",
         "team.event.ohneDateien": "Računaj samo snimke sa sata, iz aplikacije ili s povezanog računa (bez ručno prenesenih FIT, GPX ili TCX datoteka)",
         "team.event.ohneDateienKurz": "Računaju se samo snimke sa sata, iz aplikacije ili s povezanog računa, bez prenesenih datoteka.",
         "team.event.ohneVorlage": "Bez predloška",
+    ]
+
+    private static let _hr8: [String: String] = [
         "team.event.promotedBy": "promovira {team}",
         "team.event.regelnTitel": "Pravila događaja",
         "team.event.sekunden": "s",
@@ -11791,9 +12119,6 @@ enum LocTeam {
         "team.event.stand.titelVorschau": "Bit će vrednovano s",
         "team.event.stand.vorschau": "Sprema se kad se rezultat zamrzne.",
         "team.event.standUm": "Stanje u {zeit}",
-    ]
-
-    private static let _hr8: [String: String] = [
         "team.event.start": "Početak",
         "team.event.startIn": "Počinje za",
         "team.event.status.auswertung": "rezultati na čekanju",
@@ -11820,6 +12145,9 @@ enum LocTeam {
         "team.event.vorlage": "Predložak",
         "team.event.vorschlag.abgelehnt": "Odbijeno.",
         "team.event.vorschlag.angenommen": "Ovaj događaj je sada globalan i prikazuje „promovira“ s tvojim timom.",
+    ]
+
+    private static let _hr9: [String: String] = [
         "team.event.vorschlag.gesperrt": "Naslov, vremenski okvir i bodovanje mijenja samo pumpfoil.org; opis i sliku i dalje možeš uređivati.",
         "team.event.vorschlag.hinweis": "pumpfoil.org provjerava prijedlog. Ako bude prihvaćen, računa se svatko s odgovarajućim sesijama, a događaj prikazuje „promovira“ s tvojim timom. Nakon toga naslov, vremenski okvir i bodovanje mijenja samo pumpfoil.org. Moguće do 3 dana prije početka.",
         "team.event.vorschlag.knopf": "Predloži",
@@ -11839,9 +12167,6 @@ enum LocTeam {
         "team.events": "Događaji",
         "team.eventsGlobal": "Globalni događaji",
         "team.eventsMeineTeams": "Događaji tvojih timova",
-    ]
-
-    private static let _hr9: [String: String] = [
         "team.farbe": "Boja tima",
         "team.finden": "Pronađi tim",
         "team.findenPlatzhalter": "Traži naziv tima …",
@@ -11868,6 +12193,9 @@ enum LocTeam {
         "team.ics.titel": "Pretplati se na sve globalne događaje u svom kalendaru - novi i promijenjeni događaji pojavljuju se automatski",
         "team.join.anfrage": "Tvoj zahtjev ide voditelju tima, koji odlučuje.",
         "team.join.anfrageProfil": "Za provjeru vide na kojim si spotovima i u kojim sportovima dosad bio (samo broj sesija).",
+    ]
+
+    private static let _hr10: [String: String] = [
         "team.join.anfragen": "Pošalji zahtjev",
         "team.join.angefragt": "Zahtjev poslan.",
         "team.join.beitreten": "Pridruži se",
@@ -11887,9 +12215,6 @@ enum LocTeam {
         "team.k.sprint_60s": "Najbrža leteća minuta",
         "team.k.sum_distance": "Ukupna udaljenost na foilu",
         "team.k.sum_pumps": "Ukupno pumpova",
-    ]
-
-    private static let _hr10: [String: String] = [
         "team.k.sum_runs": "Ukupno vožnji",
         "team.k.sum_sessions": "Sesije",
         "team.k.sum_spots": "Spotovi",
@@ -11916,6 +12241,9 @@ enum LocTeam {
         "team.logbuchHinweis": "Tko je i kada oborio koji rekord tima. Ažurira se svake noći.",
         "team.logbuchLeer": "Još nema unosa. Prvo stanje pojavljuje se noć nakon postavljanja ljestvica.",
         "team.logoHochladen": "Prenesi grb",
+    ]
+
+    private static let _hr11: [String: String] = [
         "team.meine": "Moji timovi",
         "team.mitglieder": "Članovi",
         "team.mitgliederAnzahl": "Članova: {n}",
@@ -11935,9 +12263,6 @@ enum LocTeam {
         "team.podest.stumm": "Isključi zvuk",
         "team.podest.ton": "Pusti zvuk pobjednika",
         "team.primaer": "Primarni tim",
-    ]
-
-    private static let _hr11: [String: String] = [
         "team.primaerHinweis": "U globalnim događajima brojiš se samo za jedan tim: svoj primarni tim, osim ako na stranici događaja odabereš drugi.",
         "team.primaerSetzen": "Postavi kao primarni tim",
         "team.profilHinweis": "Osnuj timove s vlastitim ljestvicama ili im se pridruži.",
@@ -11964,6 +12289,9 @@ enum LocTeam {
         "team.regeln.loeschen.titel": "Brisanje tima",
         "team.regeln.logbuch.text": "Dnevnik bilježi tko je i kada srušio koji timski rekord. Ažurira se svake noći.\nPrvi unos ljestvice je stanje prve noći nakon njezina postavljanja.\nZa najbolje vrijednosti broji se svako poboljšanje, i vlastito. Za zbrojeve se broji samo kad netko preuzme vodstvo.\nAko rekord padne jer je sesija izbrisana ili je netko izašao, ispravlja se tiho, bez unosa.",
         "team.regeln.logbuch.titel": "Dnevnik",
+    ]
+
+    private static let _hr12: [String: String] = [
         "team.regeln.oeffentlich.text": "Iznutra tim može sve. Drugima se prikazuje tek kad pregledamo i odobrimo njegovo ime, adresu, opis, grb i boju.\nBanner tima prolazi isto odobrenje kao grb. Voditelj tima bira koji je dio vidljiv bez novog odobrenja; ako ukloni banner, on odmah nestaje i s javne stranice.\nAko odobreni tim promijeni izgled, to unutar tima vrijedi odmah, a za javnost nakon novog odobrenja.\nOdobreni timovi navedeni su na stranici „Svi timovi“. Njihovi događaji su na stranici tima; zajednica prikazuje samo globalne događaje pumpfoil.org-a.\nAko voditelj učini ljestvice javnima, svi ih mogu vidjeti, čak i bez prijave, ali samo mjesto, prikazno ime, inicijale i vrijednost. Sesije, spotovi, datumi i profilne slike vidljivi su samo prijavljenima.\nTražilice ne indeksiraju stranice timova.\nVoditelj odlučuje tko vidi popis članova: samo članovi ili svi prijavljeni korisnici.",
         "team.regeln.oeffentlich.titel": "Što je javno",
         "team.regeln.referee.text": "Voditelji tima i moderatori djeluju kao suci; za globalne događaje to je pumpfoil.org, a za predloženi događaj i tim koji ga je predložio. Na sudačkoj ploči mogu izuzeti pojedine vožnje iz poretka događaja, npr. drugi sport, pogrešku mjerenja, istu vožnju snimljenu dvaput ili pomoć izvana.\nSvaka ispravka prolazi kontrolirane korake: nacrt, u pregledu, objavljeno. Učinak imaju samo objavljene ispravke. Prikazuju se na stranici događaja s razlogom i javnim komentarom, a vozač dobiva obavijest.\nDok rezultat nije zamrznut (4 sata nakon kraja), svaki vozač u poretku može zamoliti suce da pregledaju tuđu vožnju. Svaka vožnja može se prijaviti samo jednom.\nSuci mogu objaviti ili povući ispravke do 24 sata nakon zamrzavanja rezultata; rezultat se tada ponovno izračunava. Nakon toga je konačan.\nVožnje koje nisu prepoznate ne mogu se dodati na sudačkoj ploči.",
@@ -11983,9 +12311,6 @@ enum LocTeam {
         "team.sichtbar.angemeldete": "Svi prijavljeni korisnici",
         "team.sichtbar.mitglieder": "Samo članovi",
         "team.sichtbarkeit": "Vidljivost",
-    ]
-
-    private static let _hr12: [String: String] = [
         "team.spotHinzu": "Dodaj",
         "team.spotWaehlen": "Odaberi spot …",
         "team.spots": "Spotovi tima",
@@ -11996,8 +12321,6 @@ enum LocTeam {
         "team.stat.sessions": "Sesije",
         "team.stat.strecke": "Udaljenost na foilu",
         "team.stat.zeit": "Vrijeme na foilu",
-        "team.tab.grunddaten": "Osnovne postavke",
-        "team.tab.verwalten": "Upravljanje",
         "team.tafel.alleFoils": "Svi foilovi",
         "team.tafel.gpsAlle": "Ljestvice računaju i vožnje snimljene samo GPS-om (bez podataka o pokretu).",
         "team.tafel.gpsEinige": "Neke ljestvice računaju i vožnje snimljene samo GPS-om (bez podataka o pokretu).",
@@ -12014,6 +12337,9 @@ enum LocTeam {
         "team.uebergebenFrage": "Predati vodstvo korisniku {name}? Ti postaješ moderator.",
         "team.vergleich.ausFahrern": "od {n} vozača",
         "team.vergleich.ausFahrern1": "od 1 vozača",
+    ]
+
+    private static let _hr13: [String: String] = [
         "team.vergleich.hinweis": "Svaki tim broji zbroj svojih najboljih {n} vozača. {sport}, uključujući vožnje bez podataka o kretanju; samo timovi s javnim ljestvicama.",
         "team.vergleich.leer": "Nijedan tim još nema sesiju u ovom razdoblju.",
         "team.vergleich.titel": "Timske ljestvice",
@@ -12031,9 +12357,6 @@ enum LocTeam {
         "wk.filter": "Kategorija",
         "wk.hint": "Neobavezno, koristi se samo za filtriranje ljestvica događaja (npr. ženski poredak). Ako odabereš kategoriju, pojavljuješ se na filtriranom popisu; uz „Nije navedeno“ pojavljuješ se samo u ukupnom poretku.",
         "wk.m": "Muškarci",
-    ]
-
-    private static let _hr13: [String: String] = [
         "wk.nb": "Nebinarno",
         "wk.none": "Nije navedeno",
         "wk.title": "Natjecateljska kategorija",
@@ -12064,6 +12387,7 @@ enum LocTeam {
         "fw.7": "km/h maks.",
         "fw.8": "bpm gns.",
         "fw.9": "bpm maks.",
+        "garmin.limit": "Vi vokser så hurtigt, at Garmin ikke kan følge med i sin gennemgang. Nye forbindelser virker derfor måske ikke lige nu. Med vores ur-app eller en FIT-fil kan du stadig være med.",
         "imp.ai1": "Analyse af enkelte sessioner (fejlfinding, plausibilitetstjek)",
         "imp.ai2": "Forbedring af vores registreringsmodeller (pump- og på-foilen-registrering)",
         "imp.ai3": "Videreudvikling af appen",
@@ -12078,17 +12402,18 @@ enum LocTeam {
         "imp.appleTitle": "Apple-login (»Log ind med Apple«)",
         "imp.community1": "<b>Visningsnavn</b> og <b>profilbillede</b> (hvis angivet; uden visningsnavn vises sessionen uden navn).",
         "imp.community2": "<b>Alle sessioner med registreret foiling</b>: dato/tid, <b>spot</b> (vandets navn fra OpenStreetMap), <b>kortet/GPS-sporet</b> (altså <u>hvor</u> du foilede), antal ture, distance, fart, puls, pump-/glidværdier og de uploadede <b>fotos</b>.",
-        "imp.community3": "<b>Rekorder &amp; ranglister</b> (navn, værdi, spot, antal sessioner/ture/spots).",
-        "imp.community4": "<b>Likes</b> (antal) og <b>antallet</b> af »ser falsk ud«/»upassende«-stemmer.",
+        "imp.community3": "<b>Rekorder &amp; ranglister</b> (navn, værdi, spot, antal sessioner/ture/spots). Toplister og feed viser også ryttere fra andre servere, der har givet samtykke til Pumpfoil-netværket.",
+        "imp.community4": "<b>Likes</b> (antal).",
         "imp.community5": "<b>Onlinestatus</b>: en grøn prik på dit profilbillede, mens du har appen eller hjemmesiden åben. Kun tidspunktet for din seneste aktivitet gemmes (på minuttet). Du kan slå det fra i din profil.",
         "imp.community6": "<b>Kommentarer</b> til sessioner, med visningsnavn, profilbillede og tidspunkt. Ejeren af en session kan slå kommentarer fra i sin profil og slette andres kommentarer på sin session; du kan redigere eller slette dine egne kommentarer i én time. De slettes fuldstændigt sammen med din konto.",
         "imp.community7": "<b>Hold</b>: dine medlemskaber og din rolle (hvem der ser medlemslisten, bestemmer holdets ledere), dine placeringer i holdranglister og event-badges på din profilside. Detaljer under »Hold«.",
-        "imp.community8": "<b>Chats</b>: spot-chats kan læses af alle indloggede brugere, med visningsnavn og profilbillede. Hold-chats læses kun af aktive medlemmer af holdet, direkte beskeder kun af de to involverede. Du kan blokere hvem som helst.",
-        "imp.communityIntro": "Alle kan oprette en konto. Når du er logget ind, ser du fra <b>alle</b> brugere:",
-        "imp.communityNote": "Sessioner er <b>ikke anonyme</b> — de er knyttet til personen via visningsnavnet. Du kan til enhver tid slette hver session enkeltvis; kun sessioner, du <b>skjuler</b>, vises ikke i fællesskabets lister (sessioner kun med GPS vises også).",
+        "imp.community8": "<b>Chats</b>: spot-chats kan læses af alle indloggede brugere, med visningsnavn og profilbillede. Hold-chats læses kun af aktive medlemmer af holdet, direkte beskeder kun af de to involverede. Du kan blokere hvem som helst. Skriver du med ryttere på andre servere, ligger direktebeskederne også på deres server.",
+        "imp.community9": "<b>Performance board</b>: alle med en konto er automatisk med. Sæsonranglisten viser alle indloggede brugere top 10 med visningsnavn, profilbillede, land, point og dage på vandet, og viser dig din egen række og dine venners. Kun du ser dine enkelte dagsplaceringer.",
     ]
 
     private static let _da1: [String: String] = [
+        "imp.communityIntro": "Alle kan oprette en konto. Ryttere fra andre servere i Pumpfoil-netværket kan logge ind her med deres konto og ser det samme. Når du er logget ind, ser du fra <b>alle</b> brugere:",
+        "imp.communityNote": "Sessioner er <b>ikke anonyme</b> — de er knyttet til personen via visningsnavnet. Du kan til enhver tid slette hver session enkeltvis; kun sessioner, du <b>skjuler</b>, vises ikke i fællesskabets lister (sessioner kun med GPS vises også).",
         "imp.communityTitle": "👥 Synligt for alle registrerede (fællesskab)",
         "imp.conn1": "Ved tilknytning bliver du sendt videre til den pågældende udbyder og logger ind der (OAuth). Vi modtager et adgangstoken og de trænings-/workoutdata, du deler (inklusive GPS-spor, tid, puls).",
         "imp.conn2": "Disse data importeres udelukkende som dine egne sessioner og behandles som dine andre sessioner.",
@@ -12103,19 +12428,38 @@ enum LocTeam {
         "imp.fbIntro": "Hvis du logger ind med din Facebook-konto, behandler vi kun følgende data:",
         "imp.fbNote": "Hvis du fjerner pumpfoil.org i dine Facebook-indstillinger, sletter vi forbindelsen automatisk; din Pumpfoil-konto forbliver. Du kan tjekke status for en sådan anmodning under <a href=\"/datenloeschung\" class=\"text-brand-400 hover:underline\">Sletning af data</a>, og du kan til enhver tid selv slette din konto helt i din profil.",
         "imp.fbTitle": "Facebook-login (»Fortsæt med Facebook«)",
-        "imp.friends1": "Venner ser hele din profilside, inklusive sektioner, du har skjult i din profil, og din vægt.",
-        "imp.friends2": "Når du pumper, ser de, ved hvilket spot, og får en notifikation, også selvom du har skjult dig på spotkortet. Sessionslisten og ranglisterne har en visning kun for venner.",
+        "imp.fed1": "Du vælger præcis én af tre muligheder: <b>deltager ikke</b> (standard), <b>trin 1</b> eller <b>trin 2</b> — under Indstillinger › Federation eller ved tilmelding til et federationsdækkende event. Du kan til enhver tid ændre dit valg dér.",
+        "imp.fed10": "Hvert samtykke og hver tilbagetrækning gemmes med tidspunkt og tekstversion (uden IP-adresse), så vi kan dokumentere samtykket. Du ser historikken under Indstillinger › Federation › Historik; den slettes sammen med din konto. Hvad af dit der i øjeblikket ligger på hvilken server, og hvornår noget senest gik dertil, vises under Indstillinger › Federation › Mine data.",
+        "imp.fed11": "<b>Failover:</b> en reserveserver hos samme operatør kan holde en løbende kopi af alle data på pumpfoil.org (alle konti, uanset federationen); den bruger den kun, hvis pumpfoil.org går ned. Kan dit ur ikke nå pumpfoil.org, uploader det en optagelse dertil; den gemmes kun midlertidigt og slettes efter levering, senest efter 30 dage.",
+        "imp.fed2": "<b>Trin 1 — ranglister og præstationstavle:</b> dit visningsnavn, land, profilbillede og supportermærke; for hver session dato og starttidspunkt, sport, udstyr (foil, stabilisator, mastlængde, bræt), billedtekst, om telefonen var på brættet, nøgletallene (ture, distance, tid, topværdier, pumps, længste glid, sprints) samt antallet af likes og kommentarer. Det går signeret til alle servere i netværket, også dem, der kommer til senere, til deres ranglister, rekorder, feeds, spotkort og heatmaps; i daglige placeringer tæller du kun uden navn som en del af feltet. Federationsdækkende events tilmelder du dig selv ét ad gangen. Aldrig: spor, enkelte ture, fotos, puls, rådata, e-mail.",
+        "imp.fed3": "<b>Trin 2 — også spor og detaljer:</b> enkelte ture, spor med fart og pumpefrekvens for hvert punkt, registrerede pumps, sprintvinduer, enhed og varighed, fotos (formindskede, uden metadata) og videolinks — til alle servere, der kan nås via trin 2-forbindelser; servere, der kun udveksler trin 1, får dem aldrig. Med trin 2 deltager du automatisk i alle federationsdækkende events fra deres start; at forlade et event gælder fortsat.",
+        "imp.fed4": "Under »Privatliv i netværket« kan du <b>begrænse</b> tre ting: <b>sted og spot</b> (så intet sted, intet spot, ikke på spotkort og heatmaps, trin 2-sporet flyttes langt væk), det <b>præcise starttidspunkt</b> (så kun den hele time) og <b>puls</b>. Når du giver samtykke, er sted og starttidspunkt forvalgt, puls ikke. Indstillingerne gælder for alt, der går ud i netværket, også events.",
+        "imp.fed5": "Din <b>puls</b> er helbredsdata. Den er ikke forvalgt og går kun ud med trin 2-detaljerne, hvis du udtrykkeligt sætter flueben ved »puls« (art. 9, stk. 2, litra a, GDPR), kun så længe fluebenet er sat, og aldrig til eventværter.",
+        "imp.fed6": "<b>Federationsdækkende events:</b> deltager du, får værten — og kun værten — det, bedømmelsen kræver: navn, land, profilbillede, klasse og, for hver session inden for eventperioden, nøgletal, tider, spot, foil, ture og kort, efter dine begrænsninger og aldrig med puls. Dataene sendes krypteret; servere imellem kan ikke læse dem. Eventet og dets resultat er synlige på alle servere i netværket. Du kan forlade eventet indtil eventets afslutning plus ventetiden; derefter forbliver resultatet offentligt, også hvis du senere sletter din konto (placering, event, dato, navn, land, klasse, værdi). Events, som pumpfoil.org kører alene, bliver på pumpfoil.org.",
+        "imp.fed7": "Kun med samtykke kan du like, kommentere og bedømme sessioner fra ryttere på andre servere, skrive til dem og blive venner. Det, du skriver, gemmes også på deres server og modereres dér. Venner på andre servere ser din profilside som venner her (se »Dine venner«). Uden samtykke er det ikke muligt, og dine kommentarer går ikke til andre servere (kun deres antal).",
+        "imp.fed8": "Er du under 16 år, forlader intet af dit pumpfoil.org — heller ikke med samtykke.",
+        "imp.fed9": "<b>Træk tilbage</b> når som helst under Indstillinger › Federation: pumpfoil.org sender signerede sletningsmarkeringer, og alle servere sletter deres kopier, som regel inden for minutter. Du forlader igangværende federationsdækkende events og hold på andre servere, og venskaber med ryttere på andre servere ophører. Går du fra trin 2 tilbage til trin 1, slettes kun spor og detaljer. Sletter du en session eller din konto, går der ligeledes en sletningsmarkering til alle servere. Du kan tidligst give samtykke igen en time efter en tilbagetrækning.",
+        "imp.fedIntro": "pumpfoil.org er en del af et netværk af uafhængige pumpfoil-servere. Hver server er sin egen operatørs ansvar. Du bestemmer selv, om noget af dit går til andre servere — som standard: intet.",
+        "imp.fedMeldung": "<b>»Ligner ikke pumpfoil«:</b> anmelder du på denne måde en session fra en rytter på en anden server, går anmeldelsen til dennes server — uden dit navn, kun med et pseudonym, som kun pumpfoil.org kan knytte til dig; det virker også uden samtykke. Omvendt: anmelder nogen en af dine sessioner, der er i netværket, skjules den overalt, indtil du her tildeler den en sport.",
+        "imp.fedNote": "Retsgrundlaget er dit samtykke (art. 6, stk. 1, litra a, GDPR, for puls art. 9, stk. 2, litra a, GDPR). For de data, en anden server har modtaget fra dig, er dens operatør ansvarlig; hvilke servere det i øjeblikket er, vises under Indstillinger › Federation › Netværk. Krypterede backups eller spejle på servere hos andre operatører er ikke dit valg: det ville være databehandling mellem operatørerne og findes ikke for pumpfoil.org i øjeblikket.",
+        "imp.fedRuht": "<b>Netværket er i øjeblikket slået fra.</b> Ingen server fra en anden operatør er forbundet, og intet fra dig går til andre operatører. Nedenfor står, hvordan det ville fungere med dit samtykke.",
+        "imp.fedTitle": "Pumpfoil-netværk (federation) — kun med dit samtykke",
+        "imp.friends1": "Venner ser hele din profilside, inklusive sektioner, du har skjult i din profil, og din vægt. Det gælder også venner på andre servere i Pumpfoil-netværket, hvis I begge har givet samtykke til netværket.",
+        "imp.friends2": "Når du pumper, ser de, ved hvilket spot, og får en notifikation, også selvom du har skjult dig på spotkortet. Sessionslisten og ranglisterne har en visning kun for venner. Venner på andre servere ser det kun, hvis du har trin 2 og slår det til specifikt for den pågældende ven.",
         "imp.friends3": "Skjulte steder forbliver skjulte, dine rådata forbliver private. Du ser det samme om dem. Hvis en af jer afslutter venskabet, ser ingen af jer den andens venneoplysninger fra da af.",
         "imp.friendsTitle": "🤝 Dine venner (først når I begge har sagt ja)",
         "imp.garmin1": "<b>Hvilke data:</b> kun aktiviteter, du optager efter tilknytningen – rute, tid, fart, puls og, hvis uret har optaget det, acceleration. Vi kasserer aktiviteter uden GPS, medmindre de hører til en optagelse fra vores egen ur-app. Du vælger, hvilke profiler der kommer ind, under »Ur & konti«. Vi henter ikke ældre aktiviteter eller sundhedsdata (søvn, stress, skridt …).",
-        "imp.garmin2": "<b>Til hvad:</b> til at registrere dine ture og vise dem til dig, med personlige rekorder, spots og fællesskabets ranglister. Der er de synlige for indloggede brugere ligesom dine andre sessioner.",
+        "imp.garmin2": "<b>Til hvad:</b> til at registrere dine ture og vise dem til dig, med personlige rekorder, spots og fællesskabets ranglister. Der er de synlige for indloggede brugere ligesom dine andre sessioner. Giver du selv samtykke til Pumpfoil-netværket, går de ligesom dine andre sessioner også til dets servere (se »Pumpfoil-netværk«).",
         "imp.garmin2b": "I offentlige holdranglister og globale events vises plads, visningsnavn og værdi også uden login (se »Offentligt« ovenfor).",
-        "imp.garmin3": "<b>Hvem modtager dem:</b> ingen andre end os. De gemmes på vores server hos Hetzner Online GmbH (databehandleraftale, se ovenfor). Vi sælger ikke Garmin-data og videregiver dem ikke til tredjeparter.",
+        "imp.garmin3": "<b>Hvem modtager dem:</b> ingen andre end os. Garmin-data går ikke til andre operatører, heller ikke hvis du har givet samtykke til Pumpfoil-netværket. De gemmes på vores server hos Hetzner Online GmbH (databehandleraftale, se ovenfor). Vi sælger ikke Garmin-data og videregiver dem ellers ikke til tredjeparter.",
         "imp.garmin4": "<b>Ingen AI:</b> Garmin-data sendes ikke automatisk til AI-tjenester og bruges ikke til at træne eller evaluere AI-modeller. Analysen kører på vores server med vores egen kode. Kun hvis du udtrykkeligt beder os om hjælp med en bestemt session, kan netop den session blive set på som en del af AI-supporten (se nedenfor).",
         "imp.garmin5": "<b>Dine rettigheder:</b> du kan til enhver tid se dine sessioner, downloade dem som fil, slette dem en ad gangen eller fjerne alt med »Slet konto«. Du afbryder kontoforbindelsen under »Ur & konti« eller i Garmin Connect; vi sletter derefter det gemte adgangstoken.",
         "imp.garminIntro": "Hvis du forbinder din Garmin Connect-konto (valgfrit, under »Ur & konti«), gælder desuden følgende:",
         "imp.garminTitle": "Garmin Connect",
         "imp.gh1": "Repositoriet indeholder også skærmbilleder af apps. De kan vise, hvad indloggede medlemmer ser i appen, fx rytteres visningsnavne i rekorder eller som forfattere af ur-layouts, og spotnavne.",
+    ]
+
+    private static let _da2: [String: String] = [
         "imp.gh2": "Hvis du ikke vil have dit navn vist der, så skriv til os, så gør vi det ukendeligt i de aktuelle filer. Ældre versioner forbliver i repositoriets historik, medmindre historikken omskrives.",
         "imp.gh3": "pumpfoil.org linker kun til GitHub og indlæser intet derfra. Når du åbner github.com, gælder GitHubs egen privatlivserklæring.",
         "imp.gh4": "Pumpfoil udvikles med hjælp fra AI-assistenten Claude, som selv offentliggør ændringer af kildekoden på GitHub. Brugerdata hører ikke hjemme der og uploades aldrig med vilje; hver offentliggørelse tjekkes automatisk for det. Alligevel kan det ikke udelukkes, at dele af dem ved en fejl bliver offentlige, fx visningsnavne, steder og tidspunkter for sessioner eller sensordata (GPS-spor, bevægelsesdata, puls). Alt, der én gang har været på GitHub, kan være kopieret af andre og kan så ikke længere trækkes helt tilbage. <b>Hvis du ikke vil løbe denne risiko, så lad være med at optage eller uploade sessioner med Pumpfoil.</b>",
@@ -12133,14 +12477,12 @@ enum LocTeam {
         "imp.hostTitle": "Server og hosting",
         "imp.huawei1": "<b>Overførsel:</b> ur-appen sender din optagelse (GPS-spor, tid, bevægelsesdata, puls) via HUAWEI Health til Pumpfoil-appen på din Android-telefon (HUAWEI Wear Engine), som uploader den til pumpfoil.org. HUAWEI WATCH 3, 4 og 5 kan i stedet uploade direkte, når du har forbundet dem med en kode.",
         "imp.huawei2": "<b>Adgang på telefonen:</b> kun grundlæggende oplysninger om dine parrede HUAWEI-ure (navn, forbindelsesstatus, om Pumpfoil-ur-appen er installeret). Vi læser ingen data fra dit HUAWEI ID, fra HUAWEI Health eller fra andre apps.",
-        "imp.huawei3": "Optagelserne gemmes udelukkende som dine egne sessioner og behandles som dine andre sessioner. Ingen deling med tredjeparter, ingen reklame.",
-    ]
-
-    private static let _da2: [String: String] = [
+        "imp.huawei3": "Optagelserne gemmes udelukkende som dine egne sessioner og behandles som dine andre sessioner. Ingen deling med tredjeparter undtagen servere i Pumpfoil-netværket, hvis du selv giver samtykke; ingen reklame.",
         "imp.huawei4": "Du kan til enhver tid tilbagekalde adgangen: i Pumpfoil-appen på HUAWEI-urkortet (»Afbryd forbindelse«) eller i HUAWEI Health. Huawei er ansvarlig for behandlingen på Huaweis side under sin egen privatlivspolitik.",
+        "imp.huawei5": "<b>Fejllog:</b> Når du forbinder et HUAWEI-ur, eller prøver på det, sender Android-appen en teknisk log over forbindelsen til pumpfoil.org: ur- og telefonmodel, app- og systemversioner samt tidspunkter og resultater for tilladelse, forbindelse, overførsel og login. Den indeholder ingen steder, målinger eller adgangskoder, bruges kun til fejlsøgning og slettes efter 90 dage eller sammen med din konto.",
         "imp.huaweiIntro": "Hvis du optager med Pumpfoil-appen på et HUAWEI-ur, når optagelsen os via din telefon:",
         "imp.huaweiTitle": "HUAWEI-ure (HUAWEI Health / Wear Engine)",
-        "imp.intro": "Denne app er et fællesskab: foil-sessioner deles med andre. Her står præcis, hvilke data der er synlige for hvem.",
+        "imp.intro": "Denne app er et fællesskab: foil-sessioner deles med andre. Her står præcis, hvilke data der er synlige for hvem. Hvad der med dit samtykke også bliver synligt i Pumpfoil-netværket, står under »Pumpfoil-netværk«.",
         "imp.map1": "<b>Vejkortet</b> kommer fra <b>OpenStreetMap</b>. Når et kort vises, indlæser din browser kortfliserne direkte fra deres servere, hvilket overfører din IP-adresse og det udsnit, du ser. Udbyder: OpenStreetMap Foundation, Storbritannien.",
         "imp.map2": "Hvis du skifter til <b>Satellit</b> med knappen på kortet, kommer luftfotoene fra <b>Esri</b> (Esri, Maxar, Earthstar Geographics) — igen direkte fra deres servere og igen med din IP-adresse. Det sker <b>kun</b>, hvis du skifter; dit valg huskes lokalt på din enhed.",
         "imp.mapApple": "I <b>iPhone- og Apple Watch-appen</b> kommer både kortet og luftfotoene fra <b>Apple Maps</b>, ikke fra OpenStreetMap eller Esri. Visning af et kort sender det viste område til Apple; Apple er ansvarlig for det under deres privatlivspolitik. <b>Android-appen</b> fungerer som browseren: vejkort fra OpenStreetMap, luftfotos fra Esri.",
@@ -12157,22 +12499,25 @@ enum LocTeam {
         "imp.owner1": "<b>Rådata</b> fra dine sessioner (enkelte GPS-punkter, 25 Hz acceleration) — fx til mærkning.",
         "imp.owner2": "Mærkninger, beskæring, genanalyse, upload/sletning af fotos.",
         "imp.owner3": "Din <b>e-mailadresse</b> og kontoindstillinger — aldrig synlige for andre brugere.",
-        "imp.owner4": "Kun du kan se, hvem der har liket din session; andre ser kun antallet. Hvem der har anmeldt »ser falsk ud« eller »upassende«, vises ikke for nogen.",
+        "imp.owner4": "Kun du kan se, hvem der har liket din session; andre ser kun antallet. Hvem der har anmeldt »Ligner ikke pumpfoil«, vises ikke for nogen.",
         "imp.owner5": "<b>Igangværende optagelser</b>: hvis din telefon-optager uploader live (kontakten »Upload live« i din profil, kan slås fra), når GPS- og bevægelsesdata vores server, mens du stadig optager. Du ser det, og siden hvornår der optages, på dine andre enheder og dine ure. Ud over dig ser kun dine bekræftede venner dette med dit navn, inklusive spottet (se »Dine venner«); uden navne kan dit spot blive grønt på spotkortet (næste punkt). For ure udledes »optager sandsynligvis« udelukkende af, hvornår ur-appen sidst meldte sig. Selve sessionen vises først for andre, når den er færdig.",
-        "imp.owner6": "<b>Aktive spots</b>: spotkortet farver spots grønne, hvor nogen sandsynligvis pumper lige nu. Vi tager spottet inden for 1 km fra din igangværende telefonoptagelse eller fra den position, dit ur melder én gang, når du starter det (kun spottet gemmes, ikke positionen), og efter upload spottet for din session. Er der intet spot i nærheden, har sessionen ingen registrerede ture, eller sletter du den, tæller du ikke som aktiv. Et enkelt spot bliver kun grønt med mindst 4 ryttere de seneste 180 dage; mindre spots farver kun en gruppe, og kun hvis spottene i området havde mere end 5 ryttere de seneste 90 dage. Der vises ingen navne. Du kan slå det fra i din profil (»Vis mig på spotkortet«).",
+        "imp.owner6": "<b>Aktive spots</b>: spotkortet farver spots grønne, hvor nogen sandsynligvis pumper lige nu. Vi tager spottet inden for 1 km fra din igangværende telefonoptagelse eller fra den position, dit ur melder én gang, når du starter det (kun spottet gemmes, ikke positionen), og efter upload spottet for din session. Er der intet spot i nærheden, har sessionen ingen registrerede ture, eller sletter du den, tæller du ikke som aktiv. Et enkelt spot bliver kun grønt med mindst 4 ryttere de seneste 180 dage; mindre spots farver kun en gruppe, og kun hvis spottene i området havde mere end 5 ryttere de seneste 90 dage. Der vises ingen navne. Du kan slå det fra i din profil (»Vis mig på spotkortet«). Har du givet samtykke til Pumpfoil-netværket uden at begrænse sted og starttid, tæller du også med for de grønne spots på andre serveres kort (ligeledes uden navne; kontakten i profilen gælder også her).",
         "imp.ownerTitle": "🔒 Kun dig (sessionens ejer)",
-        "imp.privacyText": "Alle uploadede data gemmes permanent. For at slette dem skal du bruge knappen »Slet konto« i din profil (webapp eller iOS/Android-app) — den fjerner permanent din konto med alle sessioner, rådata og fotos. Overførslen er krypteret (HTTPS).",
+        "imp.privacyText": "Alle uploadede data gemmes permanent. For at slette dem skal du bruge knappen »Slet konto« i din profil (webapp eller iOS/Android-app) — den fjerner permanent din konto med alle sessioner, rådata og fotos. Det, der lå i Pumpfoil-netværket, sletter de andre servere efter en sletningsmarkering fra pumpfoil.org, som regel inden for minutter; endelige resultater af federationsdækkende events bliver stående (se »Pumpfoil-netværk«). Overførslen er krypteret (HTTPS).",
         "imp.privacyTitle": "Sletning af data",
+    ]
+
+    private static let _da3: [String: String] = [
         "imp.public1": "<b>Uploadede fotos</b> og <b>profilbilleder</b>: billedfilerne ligger under et tilfældigt link, der ikke kan gættes. Alle, der kender linket (fx videresendt), kan åbne billedet uden konto. EXIF/GPS-data i fotos fjernes ved upload.",
         "imp.public2": "Selve webappen og download af ur-appen.",
         "imp.public3": "<b>Offentlige holdranglister</b>: hvis et holds ledere gør dets ranglister offentlige, kan alle se dem uden login, også via delte event-links: plads, visningsnavn, initialer og værdi. Sessioner, spots og profilbilleder er kun synlige for indloggede brugere. Søgemaskiner indekserer ikke holdsider.",
-        "imp.public4": "<b>Globale events</b> fra pumpfoil.org: alle med passende sessioner deltager automatisk uden tilmelding. Deres ranglister er synlige via event-linket uden login (plads, visningsnavn, initialer, værdi), og dine værdier tæller med i holdplaceringen for dine hold. Du kan slå det fra i din profil under »Privatliv« med »Deltag ikke i globale events«; du forsvinder så også fra events, der allerede er afsluttet.",
+        "imp.public4": "<b>Globale events</b> fra pumpfoil.org: alle med passende sessioner deltager automatisk uden tilmelding. Deres ranglister er synlige via event-linket uden login (plads, visningsnavn, initialer, værdi), og dine værdier tæller med i holdplaceringen for dine hold. Du kan slå det fra i din profil under »Privatliv« med »Deltag ikke i globale events«; du forsvinder så også fra events, der allerede er afsluttet. Det gælder kun events, som pumpfoil.org arrangerer alene. I federationsdækkende events deltager du kun med samtykke, og et endeligt resultat bliver stående (se »Pumpfoil-netværk«).",
         "imp.publicTitle": "🌍 Offentligt (alle på internettet, uden login)",
         "imp.teams1": "<b>Du bestemmer</b>, om du vil melde dig ind på et hold; tilmeldingsdialogen fortæller dig på forhånd, om dets ranglister i øjeblikket er offentlige. Du kan til enhver tid forlade holdet og forsvinder så straks fra holdets ranglister. Kun i events, der allerede er afsluttet, forbliver du i det fastfrosne resultat.",
-        "imp.teams2": "<b>Holdets ledere bestemmer</b>, om ranglisterne er offentlige, hvem der ser medlemslisten (kun medlemmer eller alle indloggede brugere), og hvilke ranglister og events der findes. Ved at melde dig ind accepterer du, at ranglisterne må være offentlige, også hvis de ikke er det lige nu; dit visningsnavn og din placering er så synlige uden login. Enkelte medlemmer kan ikke skjules.",
+        "imp.teams2": "<b>Holdets ledere bestemmer</b>, om ranglisterne er offentlige, hvem der ser medlemslisten (kun medlemmer eller alle indloggede brugere), og hvilke ranglister og events der findes. Ved at melde dig ind accepterer du, at ranglisterne må være offentlige, også hvis de ikke er det lige nu; dit visningsnavn og din placering er så synlige uden login. Enkelte medlemmer kan ikke skjules. Den bestemmer også, om teamet vises i Pumpfoil-netværket; dér optræder du kun med dit samtykke (ved indmeldelsen eller via dit samtykke til Pumpfoil-netværket).",
         "imp.teams3": "Alle dine sessioner tæller, også dem fra før du meldte dig ind; for events kun dem inden for tidsvinduet. Plads 1 til 3 i et event får et badge på deres profilside.",
         "imp.teams4": "Når du anmoder om at blive medlem, ser ledere og moderatorer, ved hvilke spots og i hvilke sportsgrene du hidtil har været aktiv (kun antallet af sessioner).",
-        "imp.teams5": "Et hold vises først offentligt med navn, beskrivelse, våbenskjold og billede efter vores godkendelse. Hvis din konto slettes, forsvinder du fra alle hold og ranglister, også fra fastfrosne event-resultater.",
+        "imp.teams5": "Et hold vises først offentligt med navn, beskrivelse, våbenskjold og billede efter vores godkendelse. Hvis din konto slettes, forsvinder du fra alle hold og ranglister, også fra fastfrosne event-resultater. Undtaget er endelige resultater af federationsdækkende events, du har deltaget i: de bliver stående (se »Pumpfoil-netværk«).",
         "imp.teamsTitle": "🏁 Hold: hvad du bestemmer, og hvad holdets ledere bestemmer",
         "imp.title": "Kolofon",
         "imp.werteText": "Vi lover præcis én ting: serveren kører den offentlige kildekode fra GitHub. Det, den beregner ud fra de uploadede data, er det, der vises, også hvis tallene er forkerte eller uventede. Vi lover ikke, at målinger, sessioner, rekorder, ranglister og events er korrekte eller ikke er blevet manipuleret.",
@@ -12182,9 +12527,6 @@ enum LocTeam {
         "imp.yt2": "Først når du <b>klikker</b> på en video, indlæses YouTube-afspilleren i privatlivsforbedret tilstand (youtube-nocookie.com) — både på forsiden og i fællesskabets feed. Google/YouTube modtager så din IP-adresse og kan sætte cookies. Ved at klikke giver du samtykke til dette.",
         "imp.ytNote": "Udbyder: Google Ireland Ltd. Mere i <a href=\"https://policies.google.com/privacy\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-400 hover:underline\">Googles privatlivspolitik</a>.",
         "imp.ytTitle": "Indlejrede YouTube-videoer",
-    ]
-
-    private static let _da3: [String: String] = [
         "leader.totalDistance": "Samlet distance på foilen",
         "leader.totalTime": "Samlet tid på foilen",
         "ref.ablehnen": "Afvis",
@@ -12211,6 +12553,9 @@ enum LocTeam {
         "ref.fehler.schon_gemeldet": "Denne tur er allerede anmeldt.",
         "ref.fehler.schon_vorhanden": "Der findes allerede en korrektion for denne tur.",
         "ref.fehler.uebergang": "Dette trin er ikke muligt fra den nuværende status.",
+    ]
+
+    private static let _da4: [String: String] = [
         "ref.fehler.zu_viele": "For mange anmodninger til dette event.",
         "ref.feldGrund": "Begrundelse",
         "ref.feldIntern": "Intern note (kun dommere)",
@@ -12230,9 +12575,6 @@ enum LocTeam {
         "ref.hinweis.gemeldet": "Anmeldt",
         "ref.hinweis.kurz_vor_schluss": "Startet kort før slut",
         "ref.kandidaten": "Topplaceringer pr. kategori",
-    ]
-
-    private static let _da4: [String: String] = [
         "ref.kandidatenHinweis": "De bedste pladser i hver rangliste med den tur, der tæller. Noter peger på det, der kan være værd at kigge på.",
         "ref.kommentarPlatzhalter": "Kommentar til de andre dommere…",
         "ref.korrekturen": "Korrektioner",
@@ -12259,6 +12601,9 @@ enum LocTeam {
         "ref.titel": "Dommerpanel",
         "ref.veroeffentlichen": "Offentliggør",
         "ref.verwerfen": "Kassér",
+    ]
+
+    private static let _da5: [String: String] = [
         "ref.vonTeilnehmer": "Anmeldt af {von}",
         "ref.vorschau": "Vises offentligt",
         "ref.wirdGeprueft": "til gennemsyn",
@@ -12278,9 +12623,6 @@ enum LocTeam {
         "team.adresseTeilen.oeffentlich": "Du kan dele og offentliggøre denne adresse hvor som helst, også med folk uden en pumpfoil.org-konto: de ser ranglisterne (placering, navn, værdi).",
         "team.adresseTeilen.titel": "Holdadresse til deling",
         "team.adresseTeilen.wartet": "Ranglisterne er sat til offentlige, men udseendet er ikke godkendt endnu. Indtil da ser folk uden konto intet på denne adresse.",
-    ]
-
-    private static let _da5: [String: String] = [
         "team.aktivste": "Mest aktive hold",
         "team.alle": "Alle hold",
         "team.alleEvents": "Alle events",
@@ -12307,6 +12649,9 @@ enum LocTeam {
         "team.banner.handy": "Telefon",
         "team.banner.hinweis": "Bredt billede over holdets topsektion, ideelt 1600 × 500 px (mindst 800 px bredt, tydeligt bredere end højt).",
         "team.banner.hochladen": "Upload holdbanner",
+    ]
+
+    private static let _da6: [String: String] = [
         "team.banner.rechner": "Computer",
         "team.banner.titel": "Holdbanner",
         "team.beitritt": "Tilmelding",
@@ -12326,9 +12671,6 @@ enum LocTeam {
         "team.err.bild_zu_hoch": "Billedet er for højt: det skal være mindst halvanden gang så bredt, som det er højt.",
         "team.err.bild_zu_klein": "Billedet er for lille: mindst 800 px bredt.",
         "team.err.event_eingefroren": "Resultatet er allerede endeligt; eventet kan ikke længere ændres.",
-    ]
-
-    private static let _da6: [String: String] = [
         "team.err.event_leer": "Vælg mindst én rangliste eller én sum.",
         "team.err.event_vorbei": "Eventet er allerede slut.",
         "team.err.event_zeitraum": "Slutningen skal ligge efter starten, højst 62 dage senere.",
@@ -12355,6 +12697,9 @@ enum LocTeam {
         "team.err.vorschlag_vorlauf": "Events kan kun foreslås indtil 3 dage før start.",
         "team.err.zu_viele_events": "Højst 20 live eller kommende events.",
         "team.err.zu_viele_tafeln": "Højst 20 ranglister.",
+    ]
+
+    private static let _da7: [String: String] = [
         "team.err.zu_viele_teams": "Du leder allerede det maksimale antal hold.",
         "team.err.zu_viele_wartend": "Tre af dine hold afventer allerede godkendelse.",
         "team.event.alleSpots": "Alle spots",
@@ -12374,9 +12719,6 @@ enum LocTeam {
         "team.event.endetIn": "Slutter om",
         "team.event.endstand": "Slutstilling",
         "team.event.ergebnis": "Resultater",
-    ]
-
-    private static let _da7: [String: String] = [
         "team.event.gemessen": "Målt",
         "team.event.global": "Globalt",
         "team.event.globalHaken": "Globalt event – alle deltager automatisk, ingen tilmelding",
@@ -12384,7 +12726,6 @@ enum LocTeam {
         "team.event.globalHinweisAus": "Du har fravalgt globale events.",
         "team.event.globalOptIn": "Ændr under Indstillinger › Privatliv.",
         "team.event.globalOptOut": "Du kan fravælge under Indstillinger › Privatliv.",
-        "team.event.keineAktuellen": "Intet event kører lige nu, og intet starter inden for de næste tre dage.",
         "team.event.keineGlobalen": "Intet globalt event kører lige nu, og intet starter inden for de næste tre dage.",
         "team.event.keineTeams": "Intet holdmedlem i dette event endnu.",
         "team.event.loeschenFrage": "Slet eventet »{titel}«?",
@@ -12399,10 +12740,14 @@ enum LocTeam {
         "team.event.mitTeams": "Med:",
         "team.event.neu": "Opret event",
         "team.event.neuLaden": "Opdater",
+        "team.event.nochKeine": "Dette team har endnu ingen events.",
         "team.event.nochNichts": "Ranglisterne vises, når eventet kører.",
         "team.event.ohneDateien": "Tæl kun optagelser fra et ur, appen eller en forbundet konto (ingen manuelt uploadede FIT-, GPX- eller TCX-filer)",
         "team.event.ohneDateienKurz": "Kun optagelser fra et ur, appen eller en forbundet konto tæller, ingen uploadede filer.",
         "team.event.ohneVorlage": "Ingen skabelon",
+    ]
+
+    private static let _da8: [String: String] = [
         "team.event.promotedBy": "promoveret af {team}",
         "team.event.regelnTitel": "Eventregler",
         "team.event.sekunden": "sek",
@@ -12422,9 +12767,6 @@ enum LocTeam {
         "team.event.stand.titelVorschau": "Evalueres med",
         "team.event.stand.vorschau": "Gemmes, når resultatet fryses.",
         "team.event.standUm": "Status {zeit}",
-    ]
-
-    private static let _da8: [String: String] = [
         "team.event.start": "Start",
         "team.event.startIn": "Starter om",
         "team.event.status.auswertung": "resultater afventer",
@@ -12451,6 +12793,9 @@ enum LocTeam {
         "team.event.vorlage": "Skabelon",
         "team.event.vorschlag.abgelehnt": "Afvist.",
         "team.event.vorschlag.angenommen": "Dette event er nu globalt og viser »promoveret af« med dit hold.",
+    ]
+
+    private static let _da9: [String: String] = [
         "team.event.vorschlag.gesperrt": "Kun pumpfoil.org ændrer titel, tidsvindue og pointgivning; du kan stadig redigere beskrivelsen og billedet.",
         "team.event.vorschlag.hinweis": "pumpfoil.org gennemgår forslaget. Hvis det accepteres, tæller alle med passende sessioner, og eventet viser »promoveret af« med dit hold. Derefter er det kun pumpfoil.org, der ændrer titel, tidsvindue og pointgivning. Muligt indtil 3 dage før start.",
         "team.event.vorschlag.knopf": "Foreslå",
@@ -12470,9 +12815,6 @@ enum LocTeam {
         "team.events": "Events",
         "team.eventsGlobal": "Globale events",
         "team.eventsMeineTeams": "Dine holds events",
-    ]
-
-    private static let _da9: [String: String] = [
         "team.farbe": "Holdfarve",
         "team.finden": "Find et hold",
         "team.findenPlatzhalter": "Søg holdnavn …",
@@ -12499,6 +12841,9 @@ enum LocTeam {
         "team.ics.titel": "Abonnér på alle globale events i din kalender - nye og ændrede events vises automatisk",
         "team.join.anfrage": "Din anmodning går til holdlederen, som beslutter.",
         "team.join.anfrageProfil": "For at vurdere den ser de, hvilke spots og sportsgrene du har været ude med indtil nu (kun antallet af sessioner).",
+    ]
+
+    private static let _da10: [String: String] = [
         "team.join.anfragen": "Send anmodning",
         "team.join.angefragt": "Anmodning sendt.",
         "team.join.beitreten": "Bliv medlem",
@@ -12518,9 +12863,6 @@ enum LocTeam {
         "team.k.sprint_60s": "Hurtigste flyvende minut",
         "team.k.sum_distance": "Samlet distance på foilen",
         "team.k.sum_pumps": "Pumps i alt",
-    ]
-
-    private static let _da10: [String: String] = [
         "team.k.sum_runs": "Ture i alt",
         "team.k.sum_sessions": "Sessioner",
         "team.k.sum_spots": "Spots",
@@ -12547,6 +12889,9 @@ enum LocTeam {
         "team.logbuchHinweis": "Hvem slog hvilken holdrekord, og hvornår. Opdateres hver nat.",
         "team.logbuchLeer": "Ingen poster endnu. De første stillinger vises natten efter, at ranglisterne er oprettet.",
         "team.logoHochladen": "Upload våbenskjold",
+    ]
+
+    private static let _da11: [String: String] = [
         "team.meine": "Mine hold",
         "team.mitglieder": "Medlemmer",
         "team.mitgliederAnzahl": "{n} medlemmer",
@@ -12566,9 +12911,6 @@ enum LocTeam {
         "team.podest.stumm": "Lyd fra",
         "team.podest.ton": "Afspil vinderlyd",
         "team.primaer": "Primært hold",
-    ]
-
-    private static let _da11: [String: String] = [
         "team.primaerHinweis": "I globale events tæller du kun for ét hold: dit primære hold, medmindre du vælger et andet på eventsiden.",
         "team.primaerSetzen": "Gør til primært hold",
         "team.profilHinweis": "Start eller bliv medlem af hold med egne ranglister.",
@@ -12595,6 +12937,9 @@ enum LocTeam {
         "team.regeln.loeschen.titel": "Sletning af et hold",
         "team.regeln.logbuch.text": "Logbogen registrerer, hvem der slog hvilken holdrekord, og hvornår. Den opdateres hver nat.\nDen første post på en rangliste er stillingen den første nat efter, at den blev oprettet.\nFor bedste værdier tæller enhver forbedring, også din egen. For summer tæller det kun, når nogen overtager føringen.\nHvis en rekord falder væk, fordi en session blev slettet eller nogen forlod holdet, justeres det stille, uden en post.",
         "team.regeln.logbuch.titel": "Logbog",
+    ]
+
+    private static let _da12: [String: String] = [
         "team.regeln.oeffentlich.text": "Internt kan et hold alt. Det vises først for andre, når vi har kigget på og godkendt dets navn, adresse, beskrivelse, våbenskjold og farve.\nHoldbanneret gennemgår samme godkendelse som våbenskjoldet. Holdlederen vælger, hvilken del der er synlig, uden ny godkendelse; fjerner lederen banneret, forsvinder det også straks fra den offentlige side.\nHvis et godkendt hold ændrer sit udseende, gælder det med det samme internt på holdet og for offentligheden efter en ny godkendelse.\nGodkendte hold vises på siden »Alle hold«. Deres events står på holdsiden; fællesskabet viser kun de globale events fra pumpfoil.org.\nHvis lederen gør ranglisterne offentlige, kan alle se dem, også uden login, men kun placering, visningsnavn, initialer og værdi. Sessioner, spots, datoer og profilbilleder er kun synlige for indloggede brugere.\nSøgemaskiner indekserer ikke holdsider.\nLederen bestemmer, hvem der ser medlemslisten: kun medlemmer eller alle indloggede brugere.",
         "team.regeln.oeffentlich.titel": "Hvad er offentligt",
         "team.regeln.referee.text": "Holdledere og moderatorer fungerer som dommere; for globale events er det pumpfoil.org, og for et foreslået event også holdet, der foreslog det. I dommerpanelet kan de tage enkelte ture ud af en eventrangering, f.eks. en anden sport, en målefejl, den samme kørsel optaget to gange eller hjælp udefra.\nHver rettelse går gennem kontrollerede trin: kladde, under gennemgang, offentliggjort. Kun offentliggjorte rettelser træder i kraft. De vises på eventsiden med begrundelsen og en offentlig kommentar, og rytteren får besked.\nIndtil resultatet fryses (4 timer efter slutningen), kan enhver rytter i rangeringen bede dommerne om at gennemgå en andens tur. Hver tur kan kun indberettes én gang.\nDommere kan offentliggøre eller trække rettelser tilbage indtil 24 timer efter, at resultatet blev frosset; resultatet genberegnes så. Derefter er det endeligt.\nTure, der ikke blev genkendt, kan ikke tilføjes i dommerpanelet.",
@@ -12614,9 +12959,6 @@ enum LocTeam {
         "team.sichtbar.angemeldete": "Alle indloggede brugere",
         "team.sichtbar.mitglieder": "Kun medlemmer",
         "team.sichtbarkeit": "Synlighed",
-    ]
-
-    private static let _da12: [String: String] = [
         "team.spotHinzu": "Tilføj",
         "team.spotWaehlen": "Vælg et spot …",
         "team.spots": "Holdets spots",
@@ -12627,8 +12969,6 @@ enum LocTeam {
         "team.stat.sessions": "Sessioner",
         "team.stat.strecke": "Distance på foilen",
         "team.stat.zeit": "Tid på foilen",
-        "team.tab.grunddaten": "Grundindstillinger",
-        "team.tab.verwalten": "Administration",
         "team.tafel.alleFoils": "Alle foils",
         "team.tafel.gpsAlle": "Ranglisterne tæller også ture optaget kun med GPS (uden bevægelsesdata).",
         "team.tafel.gpsEinige": "Nogle ranglister tæller også ture optaget kun med GPS (uden bevægelsesdata).",
@@ -12645,6 +12985,9 @@ enum LocTeam {
         "team.uebergebenFrage": "Overdrag ledelsen til {name}? Du bliver moderator.",
         "team.vergleich.ausFahrern": "fra {n} ryttere",
         "team.vergleich.ausFahrern1": "fra 1 rytter",
+    ]
+
+    private static let _da13: [String: String] = [
         "team.vergleich.hinweis": "Hvert hold tæller summen af sine bedste {n} ryttere. {sport}, inklusive ture uden bevægelsesdata; kun hold med offentlige ranglister.",
         "team.vergleich.leer": "Intet hold har en session i denne periode endnu.",
         "team.vergleich.titel": "Holdranglister",
@@ -12662,9 +13005,6 @@ enum LocTeam {
         "wk.filter": "Klasse",
         "wk.hint": "Valgfrit, bruges kun til at filtrere event-ranglister (f.eks. en kvinderangliste). Vælger du en klasse, kommer du med i den filtrerede liste; med »Ikke angivet« kommer du kun med i den samlede rangliste.",
         "wk.m": "Mænd",
-    ]
-
-    private static let _da13: [String: String] = [
         "wk.nb": "Ikke-binær",
         "wk.none": "Ikke angivet",
         "wk.title": "Konkurrenceklasse",
@@ -12695,6 +13035,7 @@ enum LocTeam {
         "fw.7": "km/h max",
         "fw.8": "bpm snitt",
         "fw.9": "bpm max",
+        "garmin.limit": "Vi växer så snabbt att Garmin inte hinner med sin granskning. Nya kopplingar fungerar därför kanske inte just nu. Med vår klockapp eller en FIT-fil kan du ändå vara med.",
         "imp.ai1": "Analys av enskilda pass (felsökning, rimlighetskontroller)",
         "imp.ai2": "Förbättring av våra upptäcktsmodeller (pump- och foilupptäckt)",
         "imp.ai3": "Vidareutveckling av appen",
@@ -12709,17 +13050,18 @@ enum LocTeam {
         "imp.appleTitle": "Apple-inloggning (”Logga in med Apple”)",
         "imp.community1": "<b>Visningsnamn</b> och <b>profilbild</b> (om de är satta; utan visningsnamn visas passet utan namn).",
         "imp.community2": "<b>Alla pass med upptäckt foiling</b>: datum/tid, <b>spot</b> (vattennamn från OpenStreetMap), <b>kartan/GPS-spåret</b> (alltså <u>var</u> du foilade), antal åk, sträcka, fart, puls, pump-/glidvärden och de uppladdade <b>fotona</b>.",
-        "imp.community3": "<b>Rekord &amp; topplistor</b> (namn, värde, spot, antal pass/åk/spots).",
-        "imp.community4": "<b>Gillningar</b> (antal) och <b>antalet</b> röster för ”ser fejk ut”/”olämpligt”.",
+        "imp.community3": "<b>Rekord &amp; topplistor</b> (namn, värde, spot, antal pass/åk/spots). Topplistor och flöde visar också åkare från andra servrar som har samtyckt till Pumpfoil-nätverket.",
+        "imp.community4": "<b>Gillningar</b> (antal).",
         "imp.community5": "<b>Onlinestatus</b>: en grön prick på din profilbild medan du har appen eller webbplatsen öppen. Bara tiden för din senaste aktivitet sparas (på minuten). Du kan stänga av det i din profil.",
         "imp.community6": "<b>Kommentarer</b> på pass, med visningsnamn, profilbild och tid. Ägaren till ett pass kan stänga av kommentarer i sin profil och radera andras kommentarer på sitt pass; du kan redigera eller radera dina egna kommentarer i en timme. De raderas helt tillsammans med ditt konto.",
         "imp.community7": "<b>Lag</b>: dina medlemskap och din roll (vem som ser medlemslistan bestäms av lagets ledare), dina placeringar i lagtopplistor och eventmärken på din profilsida. Detaljer under ”Lag”.",
-        "imp.community8": "<b>Chattar</b>: spotchattar kan läsas av alla inloggade användare, med visningsnamn och profilbild. Lagchattar läses bara av aktiva medlemmar i laget, direktmeddelanden bara av de två inblandade. Du kan blockera vem som helst.",
-        "imp.communityIntro": "Vem som helst kan skapa ett konto. När du är inloggad ser du från <b>alla</b> användare:",
-        "imp.communityNote": "Pass är <b>inte anonyma</b> — de är kopplade till personen via visningsnamnet. Du kan radera varje pass enskilt när som helst; bara pass du <b>döljer</b> syns inte i gemenskapens listor (pass med bara GPS visas också).",
+        "imp.community8": "<b>Chattar</b>: spotchattar kan läsas av alla inloggade användare, med visningsnamn och profilbild. Lagchattar läses bara av aktiva medlemmar i laget, direktmeddelanden bara av de två inblandade. Du kan blockera vem som helst. Skriver du med åkare på andra servrar ligger direktmeddelandena även på deras server.",
+        "imp.community9": "<b>Performance board</b>: alla med konto är med automatiskt. Säsongsrankningen visar alla inloggade användare topp 10 med visningsnamn, profilbild, land, poäng och dagar på vattnet, och visar dig din egen rad och dina vänners. Bara du ser dina enskilda dagsplaceringar.",
     ]
 
     private static let _sv1: [String: String] = [
+        "imp.communityIntro": "Vem som helst kan skapa ett konto. Åkare från andra servrar i Pumpfoil-nätverket kan logga in här med sitt konto och ser samma sak. När du är inloggad ser du från <b>alla</b> användare:",
+        "imp.communityNote": "Pass är <b>inte anonyma</b> — de är kopplade till personen via visningsnamnet. Du kan radera varje pass enskilt när som helst; bara pass du <b>döljer</b> syns inte i gemenskapens listor (pass med bara GPS visas också).",
         "imp.communityTitle": "👥 Synligt för alla registrerade (gemenskapen)",
         "imp.conn1": "Vid koppling skickas du vidare till respektive leverantör och loggar in där (OAuth). Vi får en åtkomsttoken och den tränings-/passdata du delar (inklusive GPS-spår, tid, puls).",
         "imp.conn2": "Den här datan importeras enbart som dina egna pass och behandlas som dina övriga pass.",
@@ -12734,19 +13076,38 @@ enum LocTeam {
         "imp.fbIntro": "Om du loggar in med ditt Facebook-konto behandlar vi bara följande data:",
         "imp.fbNote": "Om du tar bort pumpfoil.org i dina Facebook-inställningar raderar vi kopplingen automatiskt; ditt Pumpfoil-konto finns kvar. Du kan kontrollera status för en sådan begäran under <a href=\"/datenloeschung\" class=\"text-brand-400 hover:underline\">Dataradering</a>, och du kan själv radera ditt konto helt när som helst i din profil.",
         "imp.fbTitle": "Facebook-inloggning (”Fortsätt med Facebook”)",
-        "imp.friends1": "Vänner ser hela din profilsida, även avsnitt du har dolt i din profil, och din vikt.",
-        "imp.friends2": "När du pumpar ser de på vilken spot och får en notis, även om du har dolt dig på spotkartan. Passlista och topplistor har en vy med bara vänner.",
+        "imp.fed1": "Du väljer exakt ett av tre alternativ: <b>deltar inte</b> (förval), <b>nivå 1</b> eller <b>nivå 2</b> — under Inställningar › Federation eller när du går med i ett federationsövergripande event. Där kan du ändra ditt val när som helst.",
+        "imp.fed10": "Varje samtycke och varje återkallelse lagras med tidpunkt och textversion (utan IP-adress) så att vi kan bevisa samtycket. Du ser historiken under Inställningar › Federation › Historik; den raderas med ditt konto. Vad av ditt som för närvarande finns på vilken server och när något senast gick dit visas under Inställningar › Federation › Mina data.",
+        "imp.fed11": "<b>Failover:</b> en reservserver hos samma operatör kan hålla en löpande kopia av alla data på pumpfoil.org (alla konton, oavsett federationen); den använder den bara om pumpfoil.org går ner. Om din klocka inte når pumpfoil.org laddar den upp en inspelning där; den lagras bara tillfälligt och raderas efter leverans, senast efter 30 dagar.",
+        "imp.fed2": "<b>Nivå 1 — topplistor och Performance-Board:</b> ditt visningsnamn, land, profilbild och supportermärke; per pass datum och starttid, sport, utrustning (foil, stabilisator, mastlängd, bräda), bildtext, om telefonen satt på brädan, nyckeltalen (åk, sträcka, tid, toppvärden, pumpar, längsta glid, sprinter) samt antal gillningar och kommentarer. Detta går, signerat, till alla servrar i nätverket, även till sådana som tillkommer senare, för deras topplistor, rekord, flöden, spotkartor och värmekartor; i dagsplaceringar räknas du bara utan namn som en del av fältet. I federationsövergripande event går du själv med ett och ett. Aldrig: spår, enskilda åk, foton, puls, rådata, e-post.",
+        "imp.fed3": "<b>Nivå 2 — dessutom spår och detaljer:</b> enskilda åk, spår med fart och pumptakt per punkt, upptäckta pumpar, sprintfönster, enhet och varaktighet, foton (förminskade, utan metadata) och videolänkar — till alla servrar som går att nå över nivå 2-anslutningar; servrar som bara utbyter nivå 1 får dem aldrig. Med nivå 2 deltar du automatiskt i alla federationsövergripande event från deras start; en avanmälan från ett event består.",
+        "imp.fed4": "Under ”Integritet i nätverket” kan du <b>begränsa</b> tre saker: <b>plats och spot</b> (då ingen plats, ingen spot, inte på spotkartor och värmekartor, nivå 2-spåret långt förskjutet), den <b>exakta starttiden</b> (då bara hel timme) och <b>puls</b>. När du samtycker är plats och starttid förvalda, puls inte. Inställningarna gäller för allt som går ut i nätverket, även event.",
+        "imp.fed5": "Din <b>puls</b> är hälsodata. Den är inte förvald och går bara ut med nivå 2-detaljerna om du uttryckligen bockar i ”Puls” (art. 9.2 a GDPR), bara så länge den är ibockad, och aldrig till eventvärdar.",
+        "imp.fed6": "<b>Federationsövergripande event:</b> om du deltar får värden — och bara värden — det som bedömningen behöver: namn, land, profilbild, klass och, per pass inom eventperioden, nyckeltal, tider, spot, foil, åk och karta, enligt dina begränsningar och aldrig med puls. Data färdas krypterat; servrar däremellan kan inte läsa dem. Eventet och dess resultat syns på alla servrar i nätverket. Du kan avanmäla dig fram till eventets slut plus väntetid; därefter står resultatet kvar offentligt, även om du senare raderar ditt konto (placering, event, datum, namn, land, klass, värde). Event som bara pumpfoil.org arrangerar stannar på pumpfoil.org.",
+        "imp.fed7": "Bara med samtycke kan du gilla, kommentera och betygsätta pass från åkare på andra servrar, skriva till dem och bli vän med dem. Det du skriver lagras också på deras server och modereras där. Vänner på andra servrar ser din profilsida som vänner här (se ”Dina vänner”). Utan samtycke är det inte möjligt, och dina kommentarer går inte till andra servrar (bara deras antal).",
+        "imp.fed8": "Om du är under 16 lämnar inget av ditt pumpfoil.org — inte ens med samtycke.",
+        "imp.fed9": "<b>Återkalla</b> när som helst under Inställningar › Federation: pumpfoil.org skickar signerade raderingsmarkörer och alla servrar raderar sina kopior, oftast inom några minuter. Du lämnar pågående federationsövergripande event och lag på andra servrar, och vänskaper med åkare på andra servrar upphör. Att gå tillbaka från nivå 2 till nivå 1 raderar bara spår och detaljer. Om du raderar ett pass eller ditt konto går också en raderingsmarkör till alla servrar. Du kan samtycka igen tidigast en timme efter en återkallelse.",
+        "imp.fedIntro": "pumpfoil.org är en del av ett nätverk av oberoende Pumpfoil-servrar. Varje server är dess egen operatörs ansvar. Du bestämmer själv om något av ditt går till andra servrar — som förval: ingenting.",
+        "imp.fedMeldung": "<b>”Ser inte ut som pumpfoil”:</b> om du anmäler ett pass från en åkare på en annan server på det sättet går anmälan till deras server — utan ditt namn, bara med en pseudonym som bara pumpfoil.org kan koppla till dig; det fungerar även utan samtycke. Omvänt: om någon anmäler ett av dina pass som finns i nätverket döljs det överallt tills du tilldelar det en sport här.",
+        "imp.fedNote": "Rättslig grund är ditt samtycke (art. 6.1 a GDPR, för puls art. 9.2 a GDPR). För de data som en annan server har fått från dig ansvarar dess operatör; vilka servrar det för närvarande är visas under Inställningar › Federation › Nätverk. Krypterade backuper eller speglar på servrar hos andra operatörer väljer du inte själv: det vore ett personuppgiftsbiträdesförhållande mellan operatörerna och finns för närvarande inte för pumpfoil.org.",
+        "imp.fedRuht": "<b>Nätverket är för närvarande avstängt.</b> Ingen server från en annan operatör är ansluten, och inget från dig går till andra operatörer. Nedan beskrivs hur det skulle fungera med ditt samtycke.",
+        "imp.fedTitle": "Pumpfoil-nätverket (federation) — bara med ditt samtycke",
+        "imp.friends1": "Vänner ser hela din profilsida, även avsnitt du har dolt i din profil, och din vikt. Det gäller också vänner på andra servrar i Pumpfoil-nätverket om ni båda har samtyckt till nätverket.",
+        "imp.friends2": "När du pumpar ser de på vilken spot och får en notis, även om du har dolt dig på spotkartan. Passlista och topplistor har en vy med bara vänner. Vänner på andra servrar ser detta bara om du har nivå 2 och slår på det särskilt för just den vännen.",
         "imp.friends3": "Dolda platser förblir dolda, din rådata förblir privat. Du ser samma sak om dem. Om någon av er avslutar vänskapen ser ingen av er den andras vänuppgifter därefter.",
         "imp.friendsTitle": "🤝 Dina vänner (först när ni båda har godkänt)",
         "imp.garmin1": "<b>Vilken data:</b> bara aktiviteter du spelar in efter kopplingen – rutt, tid, fart, puls och, om klockan spelade in det, acceleration. Aktiviteter utan GPS kastar vi om de inte hör till en inspelning från vår egen klockapp. Du väljer vilka profiler som kommer in under ”Klocka & konton”. Vi hämtar inte äldre aktiviteter eller hälsodata (sömn, stress, steg …).",
-        "imp.garmin2": "<b>Till vad:</b> för att upptäcka dina turer och visa dem för dig, med personliga rekord, spots och gemenskapens topplistor. Där syns de för inloggade användare som dina övriga pass.",
+        "imp.garmin2": "<b>Till vad:</b> för att upptäcka dina turer och visa dem för dig, med personliga rekord, spots och gemenskapens topplistor. Där syns de för inloggade användare som dina övriga pass. Samtycker du själv till Pumpfoil-nätverket går de, liksom dina övriga pass, även till dess servrar (se ”Pumpfoil-nätverket”).",
         "imp.garmin2b": "I offentliga lagtopplistor och globala event visas placering, visningsnamn och värde även utan inloggning (se ”Offentligt” ovan).",
-        "imp.garmin3": "<b>Vem som får dem:</b> ingen utom vi. De sparas på vår server hos Hetzner Online GmbH (personuppgiftsbiträdesavtal, se ovan). Vi säljer inte Garmin-data och lämnar inte ut den till tredje part.",
+        "imp.garmin3": "<b>Vem som får dem:</b> ingen utom vi. Garmin-data går inte till andra operatörer, inte ens om du har samtyckt till Pumpfoil-nätverket. De sparas på vår server hos Hetzner Online GmbH (personuppgiftsbiträdesavtal, se ovan). Vi säljer inte Garmin-data och lämnar inte ut den till tredje part på annat sätt.",
         "imp.garmin4": "<b>Ingen AI:</b> Garmin-data skickas inte automatiskt till AI-tjänster och används inte för att träna eller utvärdera AI-modeller. Analysen körs på vår server med vår egen kod. Bara om du uttryckligen ber oss om hjälp med ett visst pass kan just det passet granskas som en del av AI-stödet (se nedan).",
         "imp.garmin5": "<b>Dina rättigheter:</b> du kan när som helst se dina pass, ladda ner dem som fil, radera dem ett och ett eller ta bort allt med ”Radera konto”. Du kopplar från kontot under ”Klocka & konton” eller i Garmin Connect; vi raderar då den sparade åtkomsttoken.",
         "imp.garminIntro": "Om du kopplar ditt Garmin Connect-konto (valfritt, under ”Klocka & konton”) gäller dessutom följande:",
         "imp.garminTitle": "Garmin Connect",
         "imp.gh1": "Repositoriet innehåller också skärmbilder av apparna. De kan visa vad inloggade medlemmar ser i appen, till exempel åkares visningsnamn i rekord eller som upphovspersoner till klocklayouter, och spotnamn.",
+    ]
+
+    private static let _sv2: [String: String] = [
         "imp.gh2": "Vill du inte att ditt namn ska synas där, skriv till oss så gör vi det oigenkännligt i de aktuella filerna. Äldre versioner finns kvar i repositoriets historik om inte den historiken skrivs om.",
         "imp.gh3": "pumpfoil.org länkar bara till GitHub och läser inte in något därifrån. När du öppnar github.com gäller GitHubs egen integritetspolicy.",
         "imp.gh4": "Pumpfoil utvecklas med hjälp av AI-assistenten Claude, som själv publicerar ändringar av källkoden på GitHub. Användardata hör inte hemma där och laddas aldrig upp avsiktligt; varje publicering kontrolleras automatiskt för det. Trots det kan det inte uteslutas att delar av den blir offentliga av misstag, till exempel visningsnamn, platser och tider för pass eller sensordata (GPS-spår, rörelsedata, puls). Det som en gång funnits på GitHub kan ha kopierats av andra och kan då inte längre tas tillbaka helt. <b>Vill du inte ta den risken, spela då inte in eller ladda upp pass med Pumpfoil.</b>",
@@ -12764,14 +13125,12 @@ enum LocTeam {
         "imp.hostTitle": "Server och hosting",
         "imp.huawei1": "<b>Överföring:</b> klockappen skickar din inspelning (GPS-spår, tid, rörelsedata, puls) via HUAWEI Health till Pumpfoil-appen på din Android-telefon (HUAWEI Wear Engine), som laddar upp den till pumpfoil.org. HUAWEI WATCH 3, 4 och 5 kan i stället ladda upp direkt efter att du kopplat dem med en kod.",
         "imp.huawei2": "<b>Åtkomst på telefonen:</b> bara grundläggande information om dina parkopplade HUAWEI-klockor (namn, anslutningsstatus, om Pumpfoil-klockappen är installerad). Vi läser ingen data från ditt HUAWEI ID, från HUAWEI Health eller från andra appar.",
-        "imp.huawei3": "Inspelningarna sparas enbart som dina egna pass och behandlas som dina övriga pass. Ingen delning med tredje part, ingen reklam.",
-    ]
-
-    private static let _sv2: [String: String] = [
+        "imp.huawei3": "Inspelningarna sparas enbart som dina egna pass och behandlas som dina övriga pass. Ingen delning med tredje part utom servrar i Pumpfoil-nätverket om du själv samtycker; ingen reklam.",
         "imp.huawei4": "Du kan återkalla åtkomsten när som helst: i Pumpfoil-appen på HUAWEI-klockkortet (”Koppla från”) eller i HUAWEI Health. Huawei ansvarar för behandlingen på Huaweis sida enligt sin egen integritetspolicy.",
+        "imp.huawei5": "<b>Fellogg:</b> När du ansluter en HUAWEI-klocka, eller försöker, skickar Android-appen en teknisk logg över anslutningen till pumpfoil.org: klock- och telefonmodell, app- och systemversioner samt tider och resultat för behörighet, anslutning, överföring och inloggning. Den innehåller inga platser, mätvärden eller lösenord, används bara för felsökning och raderas efter 90 dagar eller tillsammans med ditt konto.",
         "imp.huaweiIntro": "Om du spelar in med Pumpfoil-appen på en HUAWEI-klocka når inspelningen oss via din telefon:",
         "imp.huaweiTitle": "HUAWEI-klockor (HUAWEI Health / Wear Engine)",
-        "imp.intro": "Den här appen är en gemenskap: foilpass delas med andra. Här ser du exakt vilken data som är synlig för vem.",
+        "imp.intro": "Den här appen är en gemenskap: foilpass delas med andra. Här ser du exakt vilken data som är synlig för vem. Vad som med ditt samtycke också syns i Pumpfoil-nätverket står under ”Pumpfoil-nätverket”.",
         "imp.map1": "<b>Gatukartan</b> kommer från <b>OpenStreetMap</b>. När en karta visas läser din webbläsare in kartbitarna direkt från deras servrar, vilket överför din IP-adress och det utsnitt du tittar på. Leverantör: OpenStreetMap Foundation, Storbritannien.",
         "imp.map2": "Om du byter till <b>Satellit</b> med knappen på kartan kommer flygbilderna från <b>Esri</b> (Esri, Maxar, Earthstar Geographics) — också direkt från deras servrar och också med din IP-adress. Det sker <b>bara</b> om du byter; ditt val sparas lokalt på din enhet.",
         "imp.mapApple": "I <b>iPhone- och Apple Watch-appen</b> kommer både kartan och flygbilderna från <b>Apple Maps</b>, inte från OpenStreetMap eller Esri. När en karta visas skickas det visade området till Apple; Apple ansvarar för det enligt sin integritetspolicy. <b>Android-appen</b> fungerar som webbläsaren: gatukarta från OpenStreetMap, flygbilder från Esri.",
@@ -12788,22 +13147,25 @@ enum LocTeam {
         "imp.owner1": "<b>Rådata</b> från dina pass (enskilda GPS-punkter, 25 Hz acceleration) — t.ex. för märkning.",
         "imp.owner2": "Märkningar, kapning, omanalys, uppladdning/radering av foton.",
         "imp.owner3": "Din <b>e-postadress</b> och kontoinställningar — aldrig synliga för andra användare.",
-        "imp.owner4": "Bara du ser vem som gillade ditt pass; andra ser bara antalet. Vem som anmält ”ser fejk ut” eller ”olämpligt” visas inte för någon.",
+        "imp.owner4": "Bara du ser vem som gillade ditt pass; andra ser bara antalet. Vem som anmält ”Ser inte ut som pumpfoil” visas inte för någon.",
         "imp.owner5": "<b>Pågående inspelningar</b>: om din telefoninspelare laddar upp live (reglaget ”Ladda upp live” i din profil, kan stängas av) når GPS- och rörelsedata vår server medan du fortfarande spelar in. Du ser det och sedan när den spelar in på dina andra enheter och dina klockor. Förutom du ser bara dina bekräftade vänner detta med ditt namn, inklusive spoten (se ”Dina vänner”); utan namn kan din spot bli grön på spotkartan (nästa punkt). För klockor härleds ”spelar troligen in” enbart från när klockappen senast hörde av sig. Själva passet syns för andra först när det är klart.",
-        "imp.owner6": "<b>Aktiva spots</b>: spotkartan färgar spots gröna där någon troligen pumpar just nu. Vi tar spoten inom 1 km från din pågående telefoninspelning eller från positionen din klocka rapporterar en gång när du startar den (bara spoten sparas, inte positionen), och efter uppladdningen spoten för ditt pass. Finns ingen spot i närheten, har passet inga upptäckta åk eller raderar du det, räknas du inte som aktiv. En enskild spot blir grön först med minst 4 åkare de senaste 180 dagarna; mindre spots färgar bara en grupp, och bara om spotsen i det området hade fler än 5 åkare de senaste 90 dagarna. Inga namn visas. Du kan stänga av detta i din profil (”Visa mig på spotkartan”).",
+        "imp.owner6": "<b>Aktiva spots</b>: spotkartan färgar spots gröna där någon troligen pumpar just nu. Vi tar spoten inom 1 km från din pågående telefoninspelning eller från positionen din klocka rapporterar en gång när du startar den (bara spoten sparas, inte positionen), och efter uppladdningen spoten för ditt pass. Finns ingen spot i närheten, har passet inga upptäckta åk eller raderar du det, räknas du inte som aktiv. En enskild spot blir grön först med minst 4 åkare de senaste 180 dagarna; mindre spots färgar bara en grupp, och bara om spotsen i det området hade fler än 5 åkare de senaste 90 dagarna. Inga namn visas. Du kan stänga av detta i din profil (”Visa mig på spotkartan”). Har du samtyckt till Pumpfoil-nätverket utan att begränsa plats och starttid räknas du också in i de gröna spotsen på andra servrars kartor (också utan namn; reglaget i profilen gäller även där).",
         "imp.ownerTitle": "🔒 Bara du (passets ägare)",
-        "imp.privacyText": "All uppladdad data sparas permanent. För att radera den, använd knappen ”Radera konto” i din profil (webbappen eller iOS/Android-appen) — den tar permanent bort ditt konto med alla pass, rådata och foton. Överföringen är krypterad (HTTPS).",
+        "imp.privacyText": "All uppladdad data sparas permanent. För att radera den, använd knappen ”Radera konto” i din profil (webbappen eller iOS/Android-appen) — den tar permanent bort ditt konto med alla pass, rådata och foton. Det som fanns i Pumpfoil-nätverket raderar de andra servrarna efter en raderingsmarkör från pumpfoil.org, oftast inom några minuter; slutgiltiga resultat från federationsövergripande event står kvar (se ”Pumpfoil-nätverket”). Överföringen är krypterad (HTTPS).",
         "imp.privacyTitle": "Dataradering",
+    ]
+
+    private static let _sv3: [String: String] = [
         "imp.public1": "<b>Uppladdade foton</b> och <b>profilbilder</b>: bildfilerna ligger under en slumpmässig länk som inte går att gissa. Alla som känner till länken (t.ex. vidarebefordrad) kan öppna bilden utan konto. EXIF/GPS-data i foton tas bort vid uppladdning.",
         "imp.public2": "Själva webbappen och nedladdningen av klockappen.",
         "imp.public3": "<b>Offentliga lagtopplistor</b>: om ett lags ledare gör dess topplistor offentliga kan vem som helst se dem utan inloggning, även via delade eventlänkar: placering, visningsnamn, initialer och värde. Pass, spots och profilbilder syns bara för inloggade användare. Sökmotorer indexerar inte lagsidor.",
-        "imp.public4": "<b>Globala event</b> från pumpfoil.org: alla med matchande pass deltar automatiskt, utan anmälan. Deras topplistor syns via eventlänken utan inloggning (placering, visningsnamn, initialer, värde), och dina värden räknas till lagrankingen för dina lag. Du kan stänga av detta i din profil under ”Integritet” med ”Delta inte i globala event”; då försvinner du också från event som redan är avslutade.",
+        "imp.public4": "<b>Globala event</b> från pumpfoil.org: alla med matchande pass deltar automatiskt, utan anmälan. Deras topplistor syns via eventlänken utan inloggning (placering, visningsnamn, initialer, värde), och dina värden räknas till lagrankingen för dina lag. Du kan stänga av detta i din profil under ”Integritet” med ”Delta inte i globala event”; då försvinner du också från event som redan är avslutade. Det gäller bara event som pumpfoil.org ordnar ensamt. I federationsövergripande event deltar du bara med samtycke, och ett slutgiltigt resultat står kvar (se ”Pumpfoil-nätverket”).",
         "imp.publicTitle": "🌍 Offentligt (alla på internet, utan inloggning)",
         "imp.teams1": "<b>Du bestämmer</b> om du vill gå med i ett lag; dialogrutan för att gå med säger i förväg om dess topplistor för närvarande är offentliga. Du kan lämna när som helst och försvinner då direkt från lagets topplistor. Bara i event som redan är avslutade stannar du kvar i det frysta resultatet.",
-        "imp.teams2": "<b>Lagets ledare bestämmer</b> om topplistorna är offentliga, vem som ser medlemslistan (bara medlemmar eller alla inloggade användare) och vilka topplistor och event som finns. Genom att gå med godkänner du att topplistorna får vara offentliga, även om de inte är det just nu; ditt visningsnamn och din placering syns då utan inloggning. Enskilda medlemmar kan inte döljas.",
+        "imp.teams2": "<b>Lagets ledare bestämmer</b> om topplistorna är offentliga, vem som ser medlemslistan (bara medlemmar eller alla inloggade användare) och vilka topplistor och event som finns. Genom att gå med godkänner du att topplistorna får vara offentliga, även om de inte är det just nu; ditt visningsnamn och din placering syns då utan inloggning. Enskilda medlemmar kan inte döljas. Den bestämmer också om teamet visas i Pumpfoil-nätverket; där syns du bara med ditt samtycke (när du går med eller genom ditt samtycke till Pumpfoil-nätverket).",
         "imp.teams3": "Alla dina pass räknas, även de från innan du gick med; för event bara de inom tidsfönstret. Placering 1 till 3 i ett event får ett märke på sin profilsida.",
         "imp.teams4": "När du ansöker om att gå med ser ledare och moderatorer vid vilka spots och i vilka sporter du har varit aktiv hittills (bara antalet pass).",
-        "imp.teams5": "Ett lag visas offentligt med namn, beskrivning, emblem och bild först efter vårt godkännande. Om ditt konto raderas försvinner du från alla lag och topplistor, även frysta eventresultat.",
+        "imp.teams5": "Ett lag visas offentligt med namn, beskrivning, emblem och bild först efter vårt godkännande. Om ditt konto raderas försvinner du från alla lag och topplistor, även frysta eventresultat. Undantagna är slutgiltiga resultat från federationsövergripande event som du deltagit i: de står kvar (se ”Pumpfoil-nätverket”).",
         "imp.teamsTitle": "🏁 Lag: vad du bestämmer och vad lagets ledare bestämmer",
         "imp.title": "Impressum",
         "imp.werteText": "Vi lovar exakt en sak: servern kör den offentliga källkoden från GitHub. Det den beräknar från den uppladdade datan är det som visas, även om siffrorna är fel eller oväntade. Vi lovar inte att mätningar, pass, rekord, topplistor och event är korrekta eller inte har manipulerats.",
@@ -12813,9 +13175,6 @@ enum LocTeam {
         "imp.yt2": "Först när du <b>klickar</b> på en video läses YouTube-spelaren in, i integritetsförbättrat läge (youtube-nocookie.com) — på startsidan och i gemenskapens flöde likaså. Google/YouTube får då din IP-adress och kan sätta cookies. Genom att klicka samtycker du till detta.",
         "imp.ytNote": "Leverantör: Google Ireland Ltd. Mer i <a href=\"https://policies.google.com/privacy\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-400 hover:underline\">Googles integritetspolicy</a>.",
         "imp.ytTitle": "Inbäddade YouTube-videor",
-    ]
-
-    private static let _sv3: [String: String] = [
         "leader.totalDistance": "Total sträcka på foilen",
         "leader.totalTime": "Total tid på foilen",
         "ref.ablehnen": "Avvisa",
@@ -12842,6 +13201,9 @@ enum LocTeam {
         "ref.fehler.schon_gemeldet": "Det här åket har redan anmälts.",
         "ref.fehler.schon_vorhanden": "Det finns redan en rättelse för det här åket.",
         "ref.fehler.uebergang": "Det här steget är inte möjligt från nuvarande status.",
+    ]
+
+    private static let _sv4: [String: String] = [
         "ref.fehler.zu_viele": "För många förfrågningar för det här eventet.",
         "ref.feldGrund": "Orsak",
         "ref.feldIntern": "Intern anteckning (bara domare)",
@@ -12861,9 +13223,6 @@ enum LocTeam {
         "ref.hinweis.gemeldet": "Anmäld",
         "ref.hinweis.kurz_vor_schluss": "Startade strax före slutet",
         "ref.kandidaten": "Toppplaceringar per kategori",
-    ]
-
-    private static let _sv4: [String: String] = [
         "ref.kandidatenHinweis": "De bästa placeringarna i varje ranking med åket som räknas. Anteckningar visar vad som kan vara värt en titt.",
         "ref.kommentarPlatzhalter": "Kommentar till de andra domarna…",
         "ref.korrekturen": "Rättelser",
@@ -12890,6 +13249,9 @@ enum LocTeam {
         "ref.titel": "Domarpanel",
         "ref.veroeffentlichen": "Publicera",
         "ref.verwerfen": "Kasta",
+    ]
+
+    private static let _sv5: [String: String] = [
         "ref.vonTeilnehmer": "Anmäld av {von}",
         "ref.vorschau": "Visas offentligt",
         "ref.wirdGeprueft": "under granskning",
@@ -12909,9 +13271,6 @@ enum LocTeam {
         "team.adresseTeilen.oeffentlich": "Du kan dela och publicera den här adressen var som helst, även med folk som inte har ett pumpfoil.org-konto: de ser topplistorna (placering, namn, värde).",
         "team.adresseTeilen.titel": "Lagadress att dela",
         "team.adresseTeilen.wartet": "Topplistorna är inställda som offentliga, men utseendet är inte godkänt än. Tills dess ser folk utan konto ingenting på den här adressen.",
-    ]
-
-    private static let _sv5: [String: String] = [
         "team.aktivste": "Mest aktiva lag",
         "team.alle": "Alla lag",
         "team.alleEvents": "Alla event",
@@ -12938,6 +13297,9 @@ enum LocTeam {
         "team.banner.handy": "Telefon",
         "team.banner.hinweis": "Bred bild ovanför laghuvudet, helst 1600 × 500 px (minst 800 px bred, tydligt bredare än hög).",
         "team.banner.hochladen": "Ladda upp lagbanner",
+    ]
+
+    private static let _sv6: [String: String] = [
         "team.banner.rechner": "Dator",
         "team.banner.titel": "Lagbanner",
         "team.beitritt": "Gå med",
@@ -12957,9 +13319,6 @@ enum LocTeam {
         "team.err.bild_zu_hoch": "Bilden är för hög: den måste vara minst en och en halv gång så bred som den är hög.",
         "team.err.bild_zu_klein": "Bilden är för liten: minst 800 px bred.",
         "team.err.event_eingefroren": "Resultatet är redan slutgiltigt; eventet kan inte längre ändras.",
-    ]
-
-    private static let _sv6: [String: String] = [
         "team.err.event_leer": "Välj minst en topplista eller en summa.",
         "team.err.event_vorbei": "Eventet är redan över.",
         "team.err.event_zeitraum": "Slutet måste komma efter starten, högst 62 dagar senare.",
@@ -12986,6 +13345,9 @@ enum LocTeam {
         "team.err.vorschlag_vorlauf": "Event kan bara föreslås till 3 dagar före start.",
         "team.err.zu_viele_events": "Högst 20 pågående eller kommande event.",
         "team.err.zu_viele_tafeln": "Högst 20 topplistor.",
+    ]
+
+    private static let _sv7: [String: String] = [
         "team.err.zu_viele_teams": "Du leder redan det maximala antalet lag.",
         "team.err.zu_viele_wartend": "Tre av dina lag väntar redan på godkännande.",
         "team.event.alleSpots": "Alla spots",
@@ -13005,9 +13367,6 @@ enum LocTeam {
         "team.event.endetIn": "Slutar om",
         "team.event.endstand": "Slutställning",
         "team.event.ergebnis": "Resultat",
-    ]
-
-    private static let _sv7: [String: String] = [
         "team.event.gemessen": "Mäts",
         "team.event.global": "Globalt",
         "team.event.globalHaken": "Globalt event – alla deltar automatiskt, ingen anmälan",
@@ -13015,7 +13374,6 @@ enum LocTeam {
         "team.event.globalHinweisAus": "Du har valt att inte delta i globala event.",
         "team.event.globalOptIn": "Ändra under Inställningar › Integritet.",
         "team.event.globalOptOut": "Du kan avstå under Inställningar › Integritet.",
-        "team.event.keineAktuellen": "Inget event pågår just nu, och inget startar de närmaste tre dagarna.",
         "team.event.keineGlobalen": "Inget globalt event pågår just nu, och inget startar de närmaste tre dagarna.",
         "team.event.keineTeams": "Ingen lagmedlem i det här eventet än.",
         "team.event.loeschenFrage": "Radera eventet ”{titel}”?",
@@ -13030,10 +13388,14 @@ enum LocTeam {
         "team.event.mitTeams": "Med:",
         "team.event.neu": "Skapa event",
         "team.event.neuLaden": "Uppdatera",
+        "team.event.nochKeine": "Det här teamet har inga event ännu.",
         "team.event.nochNichts": "Topplistorna visas när eventet pågår.",
         "team.event.ohneDateien": "Räkna bara inspelningar från en klocka, appen eller ett länkat konto (inga manuellt uppladdade FIT-, GPX- eller TCX-filer)",
         "team.event.ohneDateienKurz": "Bara inspelningar från en klocka, appen eller ett länkat konto räknas, inga uppladdade filer.",
         "team.event.ohneVorlage": "Ingen mall",
+    ]
+
+    private static let _sv8: [String: String] = [
         "team.event.promotedBy": "presenteras av {team}",
         "team.event.regelnTitel": "Eventregler",
         "team.event.sekunden": "sek",
@@ -13053,9 +13415,6 @@ enum LocTeam {
         "team.event.stand.titelVorschau": "Utvärderas med",
         "team.event.stand.vorschau": "Sparas när resultatet fryses.",
         "team.event.standUm": "Läge {zeit}",
-    ]
-
-    private static let _sv8: [String: String] = [
         "team.event.start": "Start",
         "team.event.startIn": "Startar om",
         "team.event.status.auswertung": "resultat väntar",
@@ -13082,6 +13441,9 @@ enum LocTeam {
         "team.event.vorlage": "Mall",
         "team.event.vorschlag.abgelehnt": "Avslaget.",
         "team.event.vorschlag.angenommen": "Det här eventet är nu globalt och visar ”presenteras av” med ditt lag.",
+    ]
+
+    private static let _sv9: [String: String] = [
         "team.event.vorschlag.gesperrt": "Bara pumpfoil.org ändrar titel, tidsfönster och poängräkning; du kan fortfarande redigera beskrivning och bild.",
         "team.event.vorschlag.hinweis": "pumpfoil.org granskar förslaget. Om det godtas räknas alla med passande pass och eventet visar ”presenteras av” med ditt lag. Därefter ändrar bara pumpfoil.org titel, tidsfönster och poängräkning. Möjligt till 3 dagar före start.",
         "team.event.vorschlag.knopf": "Föreslå",
@@ -13101,9 +13463,6 @@ enum LocTeam {
         "team.events": "Event",
         "team.eventsGlobal": "Globala event",
         "team.eventsMeineTeams": "Dina lags event",
-    ]
-
-    private static let _sv9: [String: String] = [
         "team.farbe": "Lagfärg",
         "team.finden": "Hitta ett lag",
         "team.findenPlatzhalter": "Sök lagnamn …",
@@ -13130,6 +13489,9 @@ enum LocTeam {
         "team.ics.titel": "Prenumerera på alla globala event i din kalender - nya och ändrade event dyker upp automatiskt",
         "team.join.anfrage": "Din förfrågan går till lagledaren, som bestämmer.",
         "team.join.anfrageProfil": "För att bedöma den ser de vilka spots och sporter du har varit ute på hittills (bara antalet pass).",
+    ]
+
+    private static let _sv10: [String: String] = [
         "team.join.anfragen": "Skicka förfrågan",
         "team.join.angefragt": "Förfrågan skickad.",
         "team.join.beitreten": "Gå med",
@@ -13149,9 +13511,6 @@ enum LocTeam {
         "team.k.sprint_60s": "Snabbaste flygande minuten",
         "team.k.sum_distance": "Total sträcka på foilen",
         "team.k.sum_pumps": "Totalt antal pumpar",
-    ]
-
-    private static let _sv10: [String: String] = [
         "team.k.sum_runs": "Totalt antal åk",
         "team.k.sum_sessions": "Pass",
         "team.k.sum_spots": "Spots",
@@ -13178,6 +13537,9 @@ enum LocTeam {
         "team.logbuchHinweis": "Vem som slog vilket lagrekord, och när. Uppdateras varje natt.",
         "team.logbuchLeer": "Inga poster än. Första ställningen visas natten efter att topplistorna satts upp.",
         "team.logoHochladen": "Ladda upp emblem",
+    ]
+
+    private static let _sv11: [String: String] = [
         "team.meine": "Mina lag",
         "team.mitglieder": "Medlemmar",
         "team.mitgliederAnzahl": "{n} medlemmar",
@@ -13197,9 +13559,6 @@ enum LocTeam {
         "team.podest.stumm": "Ljud av",
         "team.podest.ton": "Spela vinnarljud",
         "team.primaer": "Primärt lag",
-    ]
-
-    private static let _sv11: [String: String] = [
         "team.primaerHinweis": "I globala event räknas du bara för ett lag: ditt primära lag, om du inte väljer ett annat på eventsidan.",
         "team.primaerSetzen": "Gör till primärt lag",
         "team.profilHinweis": "Starta eller gå med i lag med egna topplistor.",
@@ -13226,6 +13585,9 @@ enum LocTeam {
         "team.regeln.loeschen.titel": "Radera ett lag",
         "team.regeln.logbuch.text": "Loggboken visar vem som slog vilket lagrekord, och när. Den uppdateras varje natt.\nFörsta posten i en topplista är ställningen den första natten efter att den sattes upp.\nFör bästa värden räknas varje förbättring, även dina egna. För summor räknas det bara när någon tar ledningen.\nOm ett rekord faller bort för att ett pass raderats eller någon lämnat justeras det i tysthet, utan post.",
         "team.regeln.logbuch.titel": "Loggbok",
+    ]
+
+    private static let _sv12: [String: String] = [
         "team.regeln.oeffentlich.text": "Internt kan ett lag göra vad som helst. Det syns för andra först när vi har tittat på och godkänt namn, adress, beskrivning, emblem och färg.\nLagbannern går igenom samma godkännande som emblemet. Lagledaren väljer vilken del som syns utan nytt godkännande; tar hen bort bannern försvinner den direkt från den offentliga sidan också.\nOm ett godkänt lag ändrar sitt utseende gäller det direkt inom laget, och för allmänheten efter ett nytt godkännande.\nGodkända lag listas på sidan ”Alla lag”. Deras event finns på lagsidan; gemenskapen visar bara de globala eventen från pumpfoil.org.\nOm ledaren gör topplistorna offentliga kan alla se dem, även utan inloggning, men bara placering, visningsnamn, initialer och värde. Pass, spots, datum och profilbilder syns bara för inloggade.\nSökmotorer indexerar inte lagsidor.\nLedaren bestämmer vem som ser medlemslistan: bara medlemmar eller alla inloggade.",
         "team.regeln.oeffentlich.titel": "Vad som är offentligt",
         "team.regeln.referee.text": "Lagledare och moderatorer fungerar som domare; för globala event är det pumpfoil.org, och för ett föreslaget event även laget som föreslog det. I domarpanelen kan de ta bort enskilda åk ur en eventranking, t.ex. annan sport, mätfel, samma åk inspelat två gånger eller hjälp utifrån.\nVarje korrigering går genom kontrollerade steg: utkast, under granskning, publicerad. Bara publicerade korrigeringar gäller. De visas på eventsidan med skäl och en offentlig kommentar, och åkaren meddelas.\nTills resultatet fryses (4 timmar efter slutet) kan varje åkare i rankingen be domarna granska någon annans åk. Varje åk kan bara anmälas en gång.\nDomare kan publicera eller dra tillbaka korrigeringar till 24 timmar efter att resultatet frysts; resultatet räknas då om. Därefter är det slutgiltigt.\nÅk som inte känts igen kan inte läggas till i domarpanelen.",
@@ -13245,9 +13607,6 @@ enum LocTeam {
         "team.sichtbar.angemeldete": "Alla inloggade",
         "team.sichtbar.mitglieder": "Bara medlemmar",
         "team.sichtbarkeit": "Synlighet",
-    ]
-
-    private static let _sv12: [String: String] = [
         "team.spotHinzu": "Lägg till",
         "team.spotWaehlen": "Välj en spot …",
         "team.spots": "Lagspots",
@@ -13258,8 +13617,6 @@ enum LocTeam {
         "team.stat.sessions": "Pass",
         "team.stat.strecke": "Sträcka på foilen",
         "team.stat.zeit": "Tid på foilen",
-        "team.tab.grunddaten": "Grundinställningar",
-        "team.tab.verwalten": "Administration",
         "team.tafel.alleFoils": "Alla foilar",
         "team.tafel.gpsAlle": "Topplistorna räknar även åk som spelats in med bara GPS (utan rörelsedata).",
         "team.tafel.gpsEinige": "Vissa topplistor räknar även åk som spelats in med bara GPS (utan rörelsedata).",
@@ -13276,6 +13633,9 @@ enum LocTeam {
         "team.uebergebenFrage": "Lämna över ledarskapet till {name}? Du blir moderator.",
         "team.vergleich.ausFahrern": "från {n} åkare",
         "team.vergleich.ausFahrern1": "från 1 åkare",
+    ]
+
+    private static let _sv13: [String: String] = [
         "team.vergleich.hinweis": "Varje lag räknar summan av sina {n} bästa åkare. {sport}, inklusive åk utan rörelsedata; bara lag med offentliga topplistor.",
         "team.vergleich.leer": "Inget lag har ett pass under den här perioden än.",
         "team.vergleich.titel": "Lagtopplistor",
@@ -13293,9 +13653,6 @@ enum LocTeam {
         "wk.filter": "Klass",
         "wk.hint": "Valfritt, används bara för att filtrera eventens topplistor (t.ex. en damranking). Väljer du en klass syns du i den filtrerade listan; med ”Ej angivet” syns du bara i totalrankingen.",
         "wk.m": "Herrar",
-    ]
-
-    private static let _sv13: [String: String] = [
         "wk.nb": "Icke-binär",
         "wk.none": "Ej angivet",
         "wk.title": "Tävlingsklass",
@@ -13326,6 +13683,7 @@ enum LocTeam {
         "fw.7": "km/h max",
         "fw.8": "bpm átl.",
         "fw.9": "bpm max",
+        "garmin.limit": "Olyan gyorsan növekszünk, hogy a Garmin nem győzi az ellenőrzést. Ezért az új összekapcsolások átmenetileg talán nem működnek. Az óraalkalmazásunkkal vagy egy FIT-fájllal így is részt vehetsz.",
         "imp.ai1": "Egyes edzések elemzése (hibakeresés, hihetőségi ellenőrzések)",
         "imp.ai2": "Észlelési modelljeink fejlesztése (pumpa- és foilon-észlelés)",
         "imp.ai3": "Az alkalmazás továbbfejlesztése",
@@ -13340,17 +13698,18 @@ enum LocTeam {
         "imp.appleTitle": "Apple-bejelentkezés („Sign in with Apple”)",
         "imp.community1": "<b>Megjelenített név</b> és <b>profilkép</b> (ha be van állítva; megjelenített név nélkül az edzés név nélkül jelenik meg).",
         "imp.community2": "<b>Minden edzés észlelt foilozással</b>: dátum/idő, <b>spot</b> (a víz neve az OpenStreetMapből), a <b>térkép/GPS-nyomvonal</b> (vagyis <u>hol</u> foiloztál), a futamok száma, táv, sebesség, pulzus, pumpálási/siklási értékek és a feltöltött <b>fotók</b>.",
-        "imp.community3": "<b>Rekordok &amp; ranglisták</b> (név, érték, spot, edzések/futamok/spotok száma).",
-        "imp.community4": "<b>Kedvelések</b> (száma) és a „hamisnak tűnik”/„nem megfelelő” szavazatok <b>száma</b>.",
+        "imp.community3": "<b>Rekordok &amp; ranglisták</b> (név, érték, spot, edzések/futamok/spotok száma). A ranglistákon és a hírfolyamban más szerverek versenyzői is szerepelnek, akik hozzájárultak a Pumpfoil-hálózathoz.",
+        "imp.community4": "<b>Kedvelések</b> (száma).",
         "imp.community5": "<b>Online állapot</b>: zöld pont a profilképeden, amíg nyitva van az alkalmazás vagy a weboldal. Csak az utolsó aktivitásod időpontját tároljuk (percre pontosan). A profilodban kikapcsolhatod.",
         "imp.community6": "<b>Hozzászólások</b> az edzésekhez, megjelenített névvel, profilképpel és időponttal. Az edzés tulajdonosa a profiljában kikapcsolhatja a hozzászólásokat, és törölheti mások hozzászólásait az edzésénél; a saját hozzászólásaidat egy óráig szerkesztheted vagy törölheted. A fiókoddal együtt teljesen törlődnek.",
         "imp.community7": "<b>Csapatok</b>: a tagságaid és a szereped (hogy ki látja a taglistát, azt a csapat vezetői állítják be), a helyezéseid a csapat-ranglistákban és az esemény-jelvények a profiloldaladon. Részletek a „Csapatok” alatt.",
-        "imp.community8": "<b>Chatek</b>: a spot-chateket minden bejelentkezett felhasználó olvashatja, megjelenített névvel és profilképpel. A csapatchateket csak a csapat aktív tagjai olvassák, a közvetlen üzeneteket csak a két érintett. Bárkit letilthatsz.",
-        "imp.communityIntro": "Bárki létrehozhat fiókot. Bejelentkezve <b>minden</b> felhasználótól látod:",
-        "imp.communityNote": "Az edzések <b>nem névtelenek</b> — a megjelenített néven keresztül a személyhez kötődnek. Bármely edzést bármikor egyenként törölheted; csak az általad <b>elrejtett</b> edzések nem jelennek meg a közösségi listákban (a csak GPS-es edzések is megjelennek).",
+        "imp.community8": "<b>Chatek</b>: a spot-chateket minden bejelentkezett felhasználó olvashatja, megjelenített névvel és profilképpel. A csapatchateket csak a csapat aktív tagjai olvassák, a közvetlen üzeneteket csak a két érintett. Bárkit letilthatsz. Ha más szerverek versenyzőivel levelezel, a közvetlen üzenetek az ő szerverükön is megvannak.",
+        "imp.community9": "<b>Performance board</b>: minden fiókkal rendelkező automatikusan részt vesz. A szezonrangsor minden bejelentkezett felhasználónak megmutatja az első 10 helyezettet megjelenített névvel, profilképpel, országgal, pontokkal és a vízen töltött napokkal, neked pedig a saját sorodat és a barátaidét is. Az egyes napi helyezéseidet csak te látod.",
     ]
 
     private static let _hu1: [String: String] = [
+        "imp.communityIntro": "Bárki létrehozhat fiókot. A Pumpfoil-hálózat más szervereinek versenyzői a saját fiókjukkal itt is bejelentkezhetnek, és ugyanezt látják. Bejelentkezve <b>minden</b> felhasználótól látod:",
+        "imp.communityNote": "Az edzések <b>nem névtelenek</b> — a megjelenített néven keresztül a személyhez kötődnek. Bármely edzést bármikor egyenként törölheted; csak az általad <b>elrejtett</b> edzések nem jelennek meg a közösségi listákban (a csak GPS-es edzések is megjelennek).",
         "imp.communityTitle": "👥 Minden regisztrált személy számára látható (közösség)",
         "imp.conn1": "Összekapcsoláskor átirányítunk az adott szolgáltatóhoz, és ott jelentkezel be (OAuth). Kapunk egy hozzáférési tokent és az általad megosztott edzésadatokat (többek között GPS-nyomvonal, idő, pulzus).",
         "imp.conn2": "Ezeket az adatokat kizárólag a saját edzéseidként importáljuk, és úgy kezeljük, mint a többi edzésedet.",
@@ -13365,19 +13724,38 @@ enum LocTeam {
         "imp.fbIntro": "Ha a Facebook-fiókoddal jelentkezel be, csak a következő adatokat kezeljük:",
         "imp.fbNote": "Ha a Facebook-beállításaidban eltávolítod a pumpfoil.org-ot, automatikusan töröljük a kapcsolatot; a Pumpfoil-fiókod megmarad. Egy ilyen kérés állapotát az <a href=\"/datenloeschung\" class=\"text-brand-400 hover:underline\">Adattörlés</a> oldalon ellenőrizheted, a fiókodat pedig bármikor teljesen törölheted magad a profilodban.",
         "imp.fbTitle": "Facebook-bejelentkezés („Continue with Facebook”)",
-        "imp.friends1": "A barátok a teljes profiloldaladat látják, a profilodban elrejtett részekkel és a testsúlyoddal együtt.",
-        "imp.friends2": "Amikor pumpálsz, látják, melyik spoton, és értesítést kapnak, még akkor is, ha elrejtetted magad a spottérképen. Az edzéslistának és a ranglistáknak van csak barátoknak szóló nézete.",
+        "imp.fed1": "Pontosan egyet választasz három lehetőség közül: <b>nem veszek részt</b> (alapértelmezés), <b>1. szint</b> vagy <b>2. szint</b> — a Beállítások › Federation alatt vagy egy Federation-szintű eseményhez való csatlakozáskor. A választásodat ott bármikor módosíthatod.",
+        "imp.fed10": "Minden hozzájárulást és visszavonást időponttal és szövegváltozattal tárolunk (IP-cím nélkül), hogy igazolni tudjuk a hozzájárulást. Az előzményeket a Beállítások › Federation › Előzmények alatt látod; a fiókoddal együtt törlődnek. Hogy éppen mi van rólad melyik szerveren, és mikor került oda utoljára valami, azt a Beállítások › Federation › Adataim alatt találod.",
+        "imp.fed11": "<b>Kiesés elleni védelem:</b> ugyanazon üzemeltető egy tartalék szervere folyamatos másolatot tarthat a pumpfoil.org összes adatáról (minden fiókról, a Federationtől függetlenül); csak akkor használja, ha a pumpfoil.org kiesik. Ha az órád nem éri el a pumpfoil.org-ot, oda tölt fel egy felvételt; az csak átmenetileg tárolódik, és az átadás után, legkésőbb 30 nap múlva törlődik.",
+        "imp.fed2": "<b>1. szint — ranglisták és Performance Board:</b> a megjelenített neved, országod, profilképed és támogatói jelvényed; edzésenként a dátum és a kezdési időpont, a sportág, a felszerelés (foil, stabilizátor, árbochossz, deszka), a képaláírás, hogy a telefon a deszkán volt-e, a mutatók (futamok, táv, idő, csúcsértékek, pumpák, leghosszabb siklás, sprintek), valamint a lájkok és hozzászólások száma. Ez aláírva eljut a hálózat összes szerverére, a később csatlakozókra is, azok ranglistáihoz, rekordjaihoz, hírfolyamaihoz, spottérképeihez és hőtérképeihez; a napi helyezésekben csak név nélkül, a mezőny részeként számítasz. A Federation-szintű eseményekhez eseményenként magad csatlakozol. Soha: nyomvonal, egyes futamok, fotók, pulzus, nyers adatok, e-mail.",
+        "imp.fed3": "<b>2. szint — ezenfelül nyomvonal és részletek:</b> futamok egyenként, nyomvonal pontonkénti sebességgel és pumpaütemmel, felismert pumpák, sprintablakok, eszköz és időtartam, fotók (kicsinyítve, metaadatok nélkül) és videolinkek — minden olyan szervernek, amely 2. szintű kapcsolatokon keresztül elérhető; a csak 1. szinten cserélő szerverek soha nem kapják meg. A 2. szinttel minden Federation-szintű eseményen a kezdésüktől automatikusan részt veszel; egy eseményről való kijelentkezésed érvényben marad.",
+        "imp.fed4": "Az „Adatvédelem a hálózatban” alatt három adatot <b>korlátozhatsz</b>: <b>helyszín és spot</b> (ekkor nincs helyszín, nincs spot, nem szerepelsz spottérképeken és hőtérképeken, a 2. szintű nyomvonal messzire eltolva szerepel), a <b>pontos kezdési időpont</b> (ekkor csak az egész óra) és a <b>pulzus</b>. A hozzájárulásnál a helyszín és a kezdési idő előre ki van választva, a pulzus nem. A beállítások mindenre érvényesek, ami a hálózatba kerül, az eseményekre is.",
+        "imp.fed5": "A <b>pulzusod</b> egészségügyi adat. Nincs előre kiválasztva, és csak a 2. szintű részletekkel együtt kerül ki, ha a „Pulzus” lehetőséget kifejezetten bejelölöd (GDPR 9. cikk (2) bekezdés a) pont), amíg a pipa be van jelölve, és soha nem az események házigazdáihoz.",
+        "imp.fed6": "<b>Federation-szintű események:</b> ha részt veszel, a házigazda — és csak ő — megkapja, amire az értékeléshez szükség van: név, ország, profilkép, értékelési kategória, és az esemény időszakába eső edzésenként mutatók, idők, spot, foil, futamok és térkép, a korlátozásaid szerint, és soha nem pulzussal. Az adatok titkosítva utaznak; a közbenső szerverek nem tudják elolvasni őket. Az eseményt és az eredményt a hálózat összes szervere látja. Az esemény végéig plusz a várakozási időig jelentkezhetsz ki; utána az eredmény nyilvánosan megmarad, akkor is, ha később törlöd a fiókodat (helyezés, esemény, dátum, név, ország, értékelési kategória, érték). A csak a pumpfoil.org által szervezett események a pumpfoil.org-on maradnak.",
+        "imp.fed7": "Csak hozzájárulással lájkolhatod, kommentálhatod és értékelheted más szerverek versenyzőinek edzéseit, írhatsz nekik és barátkozhatsz velük. Amit eközben írsz, az az ő szerverükön is megtalálható, és ott moderálják. A más szervereken lévő barátok úgy látják a profiloldaladat, mint az itteni barátok (lásd „Barátaid”). Hozzájárulás nélkül ez nem lehetséges, és a hozzászólásaid nem kerülnek más szerverekre (csak a számuk).",
+        "imp.fed8": "Ha 16 év alatti vagy, tőled semmi sem hagyja el a pumpfoil.org-ot — hozzájárulással sem.",
+        "imp.fed9": "<b>Visszavonás</b> bármikor a Beállítások › Federation alatt: a pumpfoil.org aláírt törlési jelöléseket küld, és minden szerver törli a másolatait, többnyire perceken belül. A folyamatban lévő Federation-szintű eseményekről kijelentkeztetünk, más szerverek csapataiból kilépsz, a más szerverek versenyzőivel fennálló barátságaid megszűnnek. A 2. szintről az 1. szintre való visszalépés csak a nyomvonalat és a részleteket törli. Ha törölsz egy edzést vagy a fiókodat, szintén törlési jelölés megy minden szerverre. Újra hozzájárulni legkorábban egy órával egy visszavonás után lehet.",
+        "imp.fedIntro": "A pumpfoil.org független Pumpfoil-szerverek hálózatának része. Minden szerverért a saját üzemeltetője felel. Hogy tőled kerül-e valami más szerverekre, azt te magad döntöd el — az alapértelmezés: semmi.",
+        "imp.fedMeldung": "<b>„Nem úgy néz ki, mint pumpfoil”:</b> ha egy másik szerver versenyzőjének edzését így jelented, a jelentés annak szerveréhez kerül — a neved nélkül, csak egy álnévvel, amelyet egyedül a pumpfoil.org tud hozzád rendelni; ez hozzájárulás nélkül is lehetséges. Ha fordítva valaki jelenti egy hálózatban szereplő edzésedet, az mindenhol rejtve marad, amíg itt be nem sorolod egy sportágba.",
+        "imp.fedNote": "A jogalap a hozzájárulásod (GDPR 6. cikk (1) bekezdés a) pont, a pulzus esetében GDPR 9. cikk (2) bekezdés a) pont). Azokért az adatokért, amelyeket egy másik szerver kapott rólad, annak üzemeltetője felel; hogy ezek éppen mely szerverek, azt a Beállítások › Federation › Hálózat alatt találod. Más üzemeltetők szerverein lévő titkosított mentéseket vagy tükröket nem te magad választasz: az az üzemeltetők közötti adatfeldolgozás lenne, és a pumpfoil.org esetében jelenleg nincs ilyen.",
+        "imp.fedRuht": "<b>A hálózat jelenleg ki van kapcsolva.</b> Más üzemeltető szervere nincs csatlakoztatva, és tőled semmi nem jut el más üzemeltetőkhöz. Az alábbiak azt írják le, hogyan működne a hozzájárulásoddal.",
+        "imp.fedTitle": "Pumpfoil-hálózat (Federation) — csak a hozzájárulásoddal",
+        "imp.friends1": "A barátok a teljes profiloldaladat látják, a profilodban elrejtett részekkel és a testsúlyoddal együtt. Ez a Pumpfoil-hálózat más szerverein lévő barátokra is vonatkozik, ha mindketten hozzájárultatok a hálózathoz.",
+        "imp.friends2": "Amikor pumpálsz, látják, melyik spoton, és értesítést kapnak, még akkor is, ha elrejtetted magad a spottérképen. Az edzéslistának és a ranglistáknak van csak barátoknak szóló nézete. Más szerverek barátainak ezt csak 2. szinttel mutatod meg, és csak ha az adott barátnál külön bekapcsolod.",
         "imp.friends3": "Az elrejtett helyszínek rejtve maradnak, a nyers adataid privátak maradnak. Te ugyanezt látod róluk. Ha bármelyikőtök megszünteti a barátságot, attól kezdve egyikőtök sem látja a másik baráti adatait.",
         "imp.friendsTitle": "🤝 Barátaid (csak ha mindketten beleegyeztetek)",
         "imp.garmin1": "<b>Milyen adatok:</b> csak az összekapcsolás után rögzített tevékenységek – útvonal, idő, sebesség, pulzus és, ha az óra rögzítette, gyorsulás. A GPS nélküli tevékenységeket elvetjük, hacsak nem a saját órás alkalmazásunk felvételéhez tartoznak. Hogy mely profilok érkezzenek, azt az „Óra és fiókok” alatt választod ki. Régebbi tevékenységeket vagy egészségügyi adatokat (alvás, stressz, lépések …) nem kérünk le.",
-        "imp.garmin2": "<b>Mire:</b> hogy felismerjük a menéseidet, és megmutassuk neked őket személyes rekordokkal, spotokkal és a közösségi ranglistákkal. Ott a bejelentkezett felhasználók számára láthatók, mint a többi edzésed.",
+        "imp.garmin2": "<b>Mire:</b> hogy felismerjük a menéseidet, és megmutassuk neked őket személyes rekordokkal, spotokkal és a közösségi ranglistákkal. Ott a bejelentkezett felhasználók számára láthatók, mint a többi edzésed. Ha te magad hozzájárulsz a Pumpfoil-hálózathoz, a többi edzésedhez hasonlóan a szervereire is eljutnak (lásd „Pumpfoil-hálózat”).",
         "imp.garmin2b": "Nyilvános csapat-ranglistákban és globális eseményekben a helyezés, a megjelenített név és az érték bejelentkezés nélkül is megjelenik (lásd fent: „Nyilvános”).",
-        "imp.garmin3": "<b>Ki kapja meg:</b> rajtunk kívül senki. A Hetzner Online GmbH-nál lévő szerverünkön tároljuk őket (adatfeldolgozási szerződés, lásd fent). Garmin-adatokat nem adunk el, és nem adunk tovább harmadik feleknek.",
+        "imp.garmin3": "<b>Ki kapja meg:</b> rajtunk kívül senki. A Garmin-adatok nem jutnak el más üzemeltetőkhöz, akkor sem, ha hozzájárultál a Pumpfoil-hálózathoz. A Hetzner Online GmbH-nál lévő szerverünkön tároljuk őket (adatfeldolgozási szerződés, lásd fent). Garmin-adatokat nem adunk el, és más módon sem adunk tovább harmadik feleknek.",
         "imp.garmin4": "<b>Nincs MI:</b> a Garmin-adatokat nem küldjük automatikusan MI-szolgáltatásoknak, és nem használjuk MI-modellek tanítására vagy értékelésére. Az elemzés a szerverünkön, a saját kódunkkal fut. Csak ha kifejezetten segítséget kérsz tőlünk egy adott edzéshez, akkor nézhetjük meg azt az egy edzést az MI-támogatás keretében (lásd lent).",
         "imp.garmin5": "<b>Jogaid:</b> az edzéseidet bármikor megtekintheted, fájlként letöltheted, egyenként törölheted, vagy mindent eltávolíthatsz a „Fiók törlése” gombbal. A fiókkapcsolatot az „Óra és fiókok” alatt vagy a Garmin Connectben bonthatod; ekkor töröljük a tárolt hozzáférési tokent.",
         "imp.garminIntro": "Ha összekapcsolod a Garmin Connect-fiókodat (opcionális, az „Óra és fiókok” alatt), a következők is érvényesek:",
         "imp.garminTitle": "Garmin Connect",
         "imp.gh1": "A tároló az alkalmazások képernyőképeit is tartalmazza. Ezek megmutathatják, amit a bejelentkezett tagok az alkalmazásban látnak, például foilosok megjelenített nevét rekordokban vagy óra-elrendezések szerzőjeként, valamint spotneveket.",
+    ]
+
+    private static let _hu2: [String: String] = [
         "imp.gh2": "Ha nem szeretnéd, hogy a neved ott megjelenjen, írj nekünk, és a jelenlegi fájlokban felismerhetetlenné tesszük. A régebbi változatok a tároló előzményeiben maradnak, hacsak az előzményeket át nem írják.",
         "imp.gh3": "A pumpfoil.org csak linkel a GitHubra, és onnan semmit nem tölt be. Ha megnyitod a github.com-ot, a GitHub saját adatvédelmi nyilatkozata érvényes.",
         "imp.gh4": "A Pumpfoilt a Claude nevű MI-asszisztens segítségével fejlesztjük, amely önállóan tesz közzé változtatásokat a forráskódban a GitHubon. Felhasználói adatok nem tartoznak oda, és szándékosan soha nem töltjük fel őket; minden közzétételt automatikusan ellenőrzünk erre. Ennek ellenére nem zárható ki, hogy egyes részeik tévedésből nyilvánossá válnak, például megjelenített nevek, edzések helyszínei és időpontjai vagy szenzoradatok (GPS-nyomvonalak, mozgásadatok, pulzus). Ami egyszer a GitHubon volt, azt mások lemásolhatták, és akkor már nem vonható vissza teljesen. <b>Ha nem szeretnéd vállalni ezt a kockázatot, kérjük, ne rögzíts és ne tölts fel edzéseket a Pumpfoillal.</b>",
@@ -13395,14 +13773,12 @@ enum LocTeam {
         "imp.hostTitle": "Szerver és tárhely",
         "imp.huawei1": "<b>Átvitel:</b> az órás alkalmazás a felvételedet (GPS-nyomvonal, idő, mozgásadatok, pulzus) a HUAWEI Healthen keresztül elküldi az Android-telefonodon lévő Pumpfoil-alkalmazásnak (HUAWEI Wear Engine), amely feltölti a pumpfoil.org-ra. A HUAWEI WATCH 3, 4 és 5 ehelyett közvetlenül is feltölthet, miután kóddal összekapcsoltad őket.",
         "imp.huawei2": "<b>Hozzáférés a telefonon:</b> csak alapvető információk a párosított HUAWEI óráidról (név, kapcsolat állapota, telepítve van-e a Pumpfoil órás alkalmazás). A HUAWEI ID-dból, a HUAWEI Healthből vagy más alkalmazásokból semmilyen adatot nem olvasunk.",
-        "imp.huawei3": "A felvételeket kizárólag a saját edzéseidként tároljuk, és úgy kezeljük, mint a többi edzésedet. Nincs továbbadás harmadik feleknek, nincs hirdetés.",
-    ]
-
-    private static let _hu2: [String: String] = [
+        "imp.huawei3": "A felvételeket kizárólag a saját edzéseidként tároljuk, és úgy kezeljük, mint a többi edzésedet. Nincs továbbadás harmadik feleknek, kivéve a Pumpfoil-hálózat szervereit, ha te magad hozzájárulsz; nincs hirdetés.",
         "imp.huawei4": "A hozzáférést bármikor visszavonhatod: a Pumpfoil-alkalmazásban a HUAWEI óra kártyáján („Leválasztás”) vagy a HUAWEI Healthben. A Huawei oldali adatkezelésért a Huawei felel a saját adatvédelmi irányelvei szerint.",
+        "imp.huawei5": "<b>Hibanapló:</b> Amikor HUAWEI órát csatlakoztatsz, vagy megpróbálod, az androidos alkalmazás a kapcsolat technikai naplóját elküldi a pumpfoil.org-nak: az óra és a telefon típusát, az alkalmazás és a rendszer verzióját, valamint az engedélyezés, a kapcsolódás, az átvitel és a bejelentkezés időpontját és eredményét. Nem tartalmaz helyeket, méréseket vagy jelszavakat, kizárólag hibakeresésre szolgál, és 90 nap után vagy a fiókoddal együtt törlődik.",
         "imp.huaweiIntro": "Ha HUAWEI órán a Pumpfoil-alkalmazással rögzítesz, a felvétel a telefonodon keresztül jut el hozzánk:",
         "imp.huaweiTitle": "HUAWEI órák (HUAWEI Health / Wear Engine)",
-        "imp.intro": "Ez az alkalmazás egy közösség: a foil-edzéseket megosztjuk másokkal. Itt pontosan látod, melyik adat kinek látható.",
+        "imp.intro": "Ez az alkalmazás egy közösség: a foil-edzéseket megosztjuk másokkal. Itt pontosan látod, melyik adat kinek látható. Hogy a hozzájárulásoddal mi látszik a Pumpfoil-hálózatban is, azt a „Pumpfoil-hálózat” rész írja le.",
         "imp.map1": "Az <b>utcatérkép</b> az <b>OpenStreetMap</b>-től származik. Amikor egy térkép megjelenik, a böngésződ közvetlenül az ő szervereikről tölti be a térképcsempéket, ami továbbítja az IP-címedet és a megtekintett részletet. Szolgáltató: OpenStreetMap Foundation, Egyesült Királyság.",
         "imp.map2": "Ha a térképen lévő gombbal <b>Műhold</b> nézetre váltasz, a légifelvételek az <b>Esri</b>-től (Esri, Maxar, Earthstar Geographics) származnak — szintén közvetlenül az ő szervereikről, és szintén az IP-címeddel. Ez <b>csak</b> akkor történik, ha váltasz; a választásodat helyben, az eszközödön jegyezzük meg.",
         "imp.mapApple": "Az <b>iPhone- és Apple Watch-alkalmazásban</b> a térkép és a légifelvételek is az <b>Apple Térképek</b>-től származnak, nem az OpenStreetMaptől vagy az Esritől. Egy térkép megjelenítése elküldi a megjelenített területet az Apple-nek; ezért az Apple felel a saját adatvédelmi irányelvei szerint. Az <b>Android-alkalmazás</b> úgy működik, mint a böngésző: utcatérkép az OpenStreetMaptől, légifelvételek az Esritől.",
@@ -13419,22 +13795,25 @@ enum LocTeam {
         "imp.owner1": "Az edzéseid <b>nyers adatai</b> (egyes GPS-pontok, 25 Hz-es gyorsulás) — pl. címkézéshez.",
         "imp.owner2": "Címkék, levágás, újraelemzés, fotók feltöltése/törlése.",
         "imp.owner3": "Az <b>e-mail-címed</b> és a fiókbeállításaid — soha nem láthatók más felhasználók számára.",
-        "imp.owner4": "Csak te látod, ki kedvelte az edzésedet; mások csak a számot látják. Hogy ki jelentette „hamisnak tűnik” vagy „nem megfelelő” jelzéssel, azt senkinek nem mutatjuk.",
+        "imp.owner4": "Csak te látod, ki kedvelte az edzésedet; mások csak a számot látják. Hogy ki jelentette „Nem tűnik pumpfoilnak” jelzéssel, azt senkinek nem mutatjuk.",
         "imp.owner5": "<b>Folyamatban lévő felvételek</b>: ha a telefonos rögzítőd élőben tölt fel (a profilodban az „Élő feltöltés” kapcsoló, kikapcsolható), a GPS- és mozgásadatok már felvétel közben eljutnak a szerverünkre. Te a többi eszközödön és az óráidon látod ezt, és hogy mióta tart a felvétel. Rajtad kívül csak a megerősített barátaid látják ezt a neveddel, a spottal együtt (lásd „Barátaid”); név nélkül a spotod zöldre válthat a spottérképen (következő pont). Óráknál a „valószínűleg rögzít” kizárólag abból adódik, mikor jelentkezett be utoljára az órás alkalmazás. Maga az edzés csak a befejezése után jelenik meg mások számára.",
-        "imp.owner6": "<b>Aktív spotok</b>: a spottérkép zöldre színezi azokat a spotokat, ahol valaki valószínűleg éppen pumpál. A folyamatban lévő telefonos felvételed vagy az órád által indításkor egyszer jelentett pozíció 1 km-es körzetében lévő spotot vesszük (csak a spotot tároljuk, a pozíciót nem), a feltöltés után pedig az edzésed spotját. Ha nincs spot a közelben, az edzésnek nincs észlelt futama, vagy törlöd, nem számítasz aktívnak. Egy spot önmagában csak akkor válik zölddé, ha az elmúlt 180 napban legalább 4 foilosa volt; a kisebb spotok csak egy csoportot színeznek, és csak akkor, ha az adott terület spotjainak az elmúlt 90 napban több mint 5 foilosa volt. Neveket nem mutatunk. A profilodban kikapcsolhatod („Mutass a spottérképen”).",
+        "imp.owner6": "<b>Aktív spotok</b>: a spottérkép zöldre színezi azokat a spotokat, ahol valaki valószínűleg éppen pumpál. A folyamatban lévő telefonos felvételed vagy az órád által indításkor egyszer jelentett pozíció 1 km-es körzetében lévő spotot vesszük (csak a spotot tároljuk, a pozíciót nem), a feltöltés után pedig az edzésed spotját. Ha nincs spot a közelben, az edzésnek nincs észlelt futama, vagy törlöd, nem számítasz aktívnak. Egy spot önmagában csak akkor válik zölddé, ha az elmúlt 180 napban legalább 4 foilosa volt; a kisebb spotok csak egy csoportot színeznek, és csak akkor, ha az adott terület spotjainak az elmúlt 90 napban több mint 5 foilosa volt. Neveket nem mutatunk. A profilodban kikapcsolhatod („Mutass a spottérképen”). Ha hozzájárultál a Pumpfoil-hálózathoz, és nem korlátoztad a helyet és a kezdési időt, más szerverek térképein is beszámítasz a zöld spotokba (ott is név nélkül; a profil kapcsolója erre is vonatkozik).",
         "imp.ownerTitle": "🔒 Csak te (az edzés tulajdonosa)",
-        "imp.privacyText": "Minden feltöltött adatot tartósan tárolunk. A törléshez használd a profilodban (webalkalmazás vagy iOS/Android-alkalmazás) a „Fiók törlése” gombot — ez véglegesen eltávolítja a fiókodat az összes edzéssel, nyers adattal és fotóval együtt. Az átvitel titkosított (HTTPS).",
+        "imp.privacyText": "Minden feltöltött adatot tartósan tárolunk. A törléshez használd a profilodban (webalkalmazás vagy iOS/Android-alkalmazás) a „Fiók törlése” gombot — ez véglegesen eltávolítja a fiókodat az összes edzéssel, nyers adattal és fotóval együtt. Ami ebből a Pumpfoil-hálózatban volt, azt a többi szerver a pumpfoil.org törlési jelölése után törli, többnyire perceken belül; a Federation-szintű események végleges eredményei megmaradnak (lásd „Pumpfoil-hálózat”). Az átvitel titkosított (HTTPS).",
         "imp.privacyTitle": "Adattörlés",
+    ]
+
+    private static let _hu3: [String: String] = [
         "imp.public1": "<b>Feltöltött fotók</b> és <b>profilképek</b>: a képfájlok egy véletlenszerű, kitalálhatatlan link alatt vannak. Aki ismeri ezt a linket (pl. továbbították neki), fiók nélkül is megnyithatja a képet. A fotók EXIF/GPS-adatait feltöltéskor eltávolítjuk.",
         "imp.public2": "Maga a webalkalmazás és az órás alkalmazás letöltése.",
         "imp.public3": "<b>Nyilvános csapat-ranglisták</b>: ha egy csapat vezetői nyilvánossá teszik a ranglistáikat, bárki láthatja őket bejelentkezés nélkül, megosztott eseménylinkeken keresztül is: helyezés, megjelenített név, monogram és érték. Edzések, spotok és profilképek csak bejelentkezett felhasználók számára láthatók. A keresőmotorok nem indexelik a csapatoldalakat.",
-        "imp.public4": "A pumpfoil.org <b>globális eseményei</b>: mindenki, akinek megfelelő edzései vannak, automatikusan részt vesz, jelentkezés nélkül. A ranglistáik az eseménylinken bejelentkezés nélkül is láthatók (helyezés, megjelenített név, monogram, érték), és az értékeid beleszámítanak a csapataid csapat-rangsorába. Ezt a profilodban az „Adatvédelem” alatt a „Ne vegyek részt globális eseményeken” opcióval kikapcsolhatod; ekkor a már lezárult eseményekből is eltűnsz.",
+        "imp.public4": "A pumpfoil.org <b>globális eseményei</b>: mindenki, akinek megfelelő edzései vannak, automatikusan részt vesz, jelentkezés nélkül. A ranglistáik az eseménylinken bejelentkezés nélkül is láthatók (helyezés, megjelenített név, monogram, érték), és az értékeid beleszámítanak a csapataid csapat-rangsorába. Ezt a profilodban az „Adatvédelem” alatt a „Ne vegyek részt globális eseményeken” opcióval kikapcsolhatod; ekkor a már lezárult eseményekből is eltűnsz. Ez csak azokra az eseményekre vonatkozik, amelyeket egyedül a pumpfoil.org rendez. A Federation-szintű eseményeken csak hozzájárulással veszel részt, és a végleges eredmény megmarad (lásd „Pumpfoil-hálózat”).",
         "imp.publicTitle": "🌍 Nyilvános (bárki az interneten, bejelentkezés nélkül)",
         "imp.teams1": "<b>Te döntöd el</b>, hogy csatlakozol-e egy csapathoz; a csatlakozási párbeszéd előre közli, hogy a ranglistái jelenleg nyilvánosak-e. Bármikor kiléphetsz, és ekkor azonnal eltűnsz a csapat ranglistáiról. Csak a már lezárult eseményekben maradsz benne a rögzített eredményben.",
-        "imp.teams2": "<b>A csapat vezetői döntik el</b>, hogy a ranglisták nyilvánosak-e, ki látja a taglistát (csak tagok vagy minden bejelentkezett felhasználó), és milyen ranglisták és események léteznek. A csatlakozással elfogadod, hogy a ranglisták nyilvánosak lehetnek, még ha jelenleg nem is azok; a megjelenített neved és a helyezésed ekkor bejelentkezés nélkül is látható. Egyes tagok nem rejthetők el.",
+        "imp.teams2": "<b>A csapat vezetői döntik el</b>, hogy a ranglisták nyilvánosak-e, ki látja a taglistát (csak tagok vagy minden bejelentkezett felhasználó), és milyen ranglisták és események léteznek. A csatlakozással elfogadod, hogy a ranglisták nyilvánosak lehetnek, még ha jelenleg nem is azok; a megjelenített neved és a helyezésed ekkor bejelentkezés nélkül is látható. Egyes tagok nem rejthetők el. Azt is ő dönti el, hogy a csapat megjelenik-e a Pumpfoil-hálózatban; ott csak a hozzájárulásoddal szerepelsz (a belépéskor vagy a Pumpfoil-hálózathoz adott hozzájárulásoddal).",
         "imp.teams3": "Minden edzésed számít, a csatlakozás előttiek is; eseményeknél csak az időablakon belüliek. Egy esemény 1–3. helyezettje jelvényt kap a profiloldalán.",
         "imp.teams4": "Amikor csatlakozást kérsz, a vezetők és a moderátorok látják, melyik spotokon és milyen sportágakban voltál eddig aktív (csak az edzések számát).",
-        "imp.teams5": "Egy csapat névvel, leírással, címerrel és képpel csak a jóváhagyásunk után jelenik meg nyilvánosan. Ha a fiókod törlődik, eltűnsz minden csapatból és ranglistáról, a rögzített eseményeredményekből is.",
+        "imp.teams5": "Egy csapat névvel, leírással, címerrel és képpel csak a jóváhagyásunk után jelenik meg nyilvánosan. Ha a fiókod törlődik, eltűnsz minden csapatból és ranglistáról, a rögzített eseményeredményekből is. Kivételt képeznek azoknak a Federation-szintű eseményeknek a végleges eredményei, amelyeken részt vettél: ezek megmaradnak (lásd „Pumpfoil-hálózat”).",
         "imp.teamsTitle": "🏁 Csapatok: miről döntesz te, és miről a csapat vezetői",
         "imp.title": "Impresszum",
         "imp.werteText": "Pontosan egy dolgot ígérünk: a szerver a GitHubon lévő nyilvános forráskódot futtatja. Amit a feltöltött adatokból kiszámol, az jelenik meg, még ha a számok hibásak vagy váratlanok is. Nem ígérjük, hogy a mérések, edzések, rekordok, ranglisták és események helyesek, vagy hogy nem manipulálták őket.",
@@ -13444,9 +13823,6 @@ enum LocTeam {
         "imp.yt2": "Csak amikor egy videóra <b>kattintasz</b>, töltődik be a YouTube-lejátszó, adatvédelmi módban (youtube-nocookie.com) — a kezdőlapon és a közösségi hírfolyamban egyaránt. A Google/YouTube ekkor megkapja az IP-címedet, és sütiket állíthat be. A kattintással ehhez hozzájárulsz.",
         "imp.ytNote": "Szolgáltató: Google Ireland Ltd. Bővebben a <a href=\"https://policies.google.com/privacy\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-400 hover:underline\">Google adatvédelmi irányelveiben</a>.",
         "imp.ytTitle": "Beágyazott YouTube-videók",
-    ]
-
-    private static let _hu3: [String: String] = [
         "leader.totalDistance": "Teljes foilon megtett táv",
         "leader.totalTime": "Teljes foilon töltött idő",
         "ref.ablehnen": "Elutasítás",
@@ -13473,6 +13849,9 @@ enum LocTeam {
         "ref.fehler.schon_gemeldet": "Ezt a futamot már jelentették.",
         "ref.fehler.schon_vorhanden": "Ehhez a futamhoz már van korrekció.",
         "ref.fehler.uebergang": "Ez a lépés a jelenlegi állapotból nem lehetséges.",
+    ]
+
+    private static let _hu4: [String: String] = [
         "ref.fehler.zu_viele": "Túl sok kérés ehhez az eseményhez.",
         "ref.feldGrund": "Indok",
         "ref.feldIntern": "Belső megjegyzés (csak bíróknak)",
@@ -13492,9 +13871,6 @@ enum LocTeam {
         "ref.hinweis.gemeldet": "Jelentve",
         "ref.hinweis.kurz_vor_schluss": "Röviddel a vége előtt indult",
         "ref.kandidaten": "Élhelyezések kategóriánként",
-    ]
-
-    private static let _hu4: [String: String] = [
         "ref.kandidatenHinweis": "Minden rangsor legjobb helyezései a számító futammal. A megjegyzések jelzik, mit érdemes lehet megnézni.",
         "ref.kommentarPlatzhalter": "Megjegyzés a többi bírónak…",
         "ref.korrekturen": "Korrekciók",
@@ -13521,6 +13897,9 @@ enum LocTeam {
         "ref.titel": "Bírói testület",
         "ref.veroeffentlichen": "Közzététel",
         "ref.verwerfen": "Elvetés",
+    ]
+
+    private static let _hu5: [String: String] = [
         "ref.vonTeilnehmer": "Jelentette: {von}",
         "ref.vorschau": "Nyilvánosan megjelenik",
         "ref.wirdGeprueft": "felülvizsgálat alatt",
@@ -13540,9 +13919,6 @@ enum LocTeam {
         "team.adresseTeilen.oeffentlich": "Ezt a címet bárhol megoszthatod és közzéteheted, pumpfoil.org-fiók nélküli embereknek is: ők a ranglistákat látják (helyezés, név, érték).",
         "team.adresseTeilen.titel": "Megosztható csapatcím",
         "team.adresseTeilen.wartet": "A ranglisták nyilvánosra vannak állítva, de a megjelenés még nincs jóváhagyva. Addig a fiók nélküliek semmit sem látnak ezen a címen.",
-    ]
-
-    private static let _hu5: [String: String] = [
         "team.aktivste": "Legaktívabb csapatok",
         "team.alle": "Minden csapat",
         "team.alleEvents": "Minden esemény",
@@ -13569,6 +13945,9 @@ enum LocTeam {
         "team.banner.handy": "Telefon",
         "team.banner.hinweis": "Széles kép a csapat fejléce fölött, ideálisan 1600 × 500 px (legalább 800 px széles, jóval szélesebb, mint magas).",
         "team.banner.hochladen": "Csapatbanner feltöltése",
+    ]
+
+    private static let _hu6: [String: String] = [
         "team.banner.rechner": "Számítógép",
         "team.banner.titel": "Csapatbanner",
         "team.beitritt": "Csatlakozás",
@@ -13588,9 +13967,6 @@ enum LocTeam {
         "team.err.bild_zu_hoch": "A kép túl magas: legalább másfélszer olyan szélesnek kell lennie, mint amilyen magas.",
         "team.err.bild_zu_klein": "A kép túl kicsi: legalább 800 px széles legyen.",
         "team.err.event_eingefroren": "Az eredmény már végleges; az esemény nem módosítható.",
-    ]
-
-    private static let _hu6: [String: String] = [
         "team.err.event_leer": "Válassz legalább egy ranglistát vagy egy összesítést.",
         "team.err.event_vorbei": "Az esemény már véget ért.",
         "team.err.event_zeitraum": "A végnek a kezdés után kell lennie, legfeljebb 62 nappal később.",
@@ -13617,6 +13993,9 @@ enum LocTeam {
         "team.err.vorschlag_vorlauf": "Eseményt csak a kezdés előtt 3 napig lehet javasolni.",
         "team.err.zu_viele_events": "Legfeljebb 20 élő vagy közelgő esemény.",
         "team.err.zu_viele_tafeln": "Legfeljebb 20 ranglista.",
+    ]
+
+    private static let _hu7: [String: String] = [
         "team.err.zu_viele_teams": "Már a maximális számú csapatot vezeted.",
         "team.err.zu_viele_wartend": "Már három csapatod vár jóváhagyásra.",
         "team.event.alleSpots": "Minden spot",
@@ -13636,9 +14015,6 @@ enum LocTeam {
         "team.event.endetIn": "Végéig",
         "team.event.endstand": "Végeredmény",
         "team.event.ergebnis": "Eredmények",
-    ]
-
-    private static let _hu7: [String: String] = [
         "team.event.gemessen": "Mérve",
         "team.event.global": "Globális",
         "team.event.globalHaken": "Globális esemény – mindenki automatikusan részt vesz, csatlakozás nélkül",
@@ -13646,7 +14022,6 @@ enum LocTeam {
         "team.event.globalHinweisAus": "Kiiratkoztál a globális eseményekből.",
         "team.event.globalOptIn": "Módosítás a Beállítások › Adatvédelem alatt.",
         "team.event.globalOptOut": "Kiiratkozhatsz a Beállítások › Adatvédelem alatt.",
-        "team.event.keineAktuellen": "Jelenleg nem fut esemény, és a következő három napban sem kezdődik.",
         "team.event.keineGlobalen": "Jelenleg nem fut globális esemény, és a következő három napban sem kezdődik.",
         "team.event.keineTeams": "Még nincs csapattag ezen az eseményen.",
         "team.event.loeschenFrage": "Törlöd a(z) „{titel}” eseményt?",
@@ -13661,10 +14036,14 @@ enum LocTeam {
         "team.event.mitTeams": "Velük:",
         "team.event.neu": "Esemény létrehozása",
         "team.event.neuLaden": "Frissítés",
+        "team.event.nochKeine": "Ennek a csapatnak még nincs eseménye.",
         "team.event.nochNichts": "A ranglisták az esemény indulásakor jelennek meg.",
         "team.event.ohneDateien": "Csak órával, az appal vagy összekapcsolt fiókkal készült felvételek számítanak (kézzel feltöltött FIT-, GPX- vagy TCX-fájlok nem)",
         "team.event.ohneDateienKurz": "Csak órával, az appal vagy összekapcsolt fiókkal készült felvételek számítanak, feltöltött fájlok nem.",
         "team.event.ohneVorlage": "Sablon nélkül",
+    ]
+
+    private static let _hu8: [String: String] = [
         "team.event.promotedBy": "támogató: {team}",
         "team.event.regelnTitel": "Eseményszabályok",
         "team.event.sekunden": "mp",
@@ -13684,9 +14063,6 @@ enum LocTeam {
         "team.event.stand.titelVorschau": "Az értékelés alapja lesz",
         "team.event.stand.vorschau": "Az eredmény rögzítésekor mentjük.",
         "team.event.standUm": "Állás: {zeit}",
-    ]
-
-    private static let _hu8: [String: String] = [
         "team.event.start": "Kezdés",
         "team.event.startIn": "Kezdésig",
         "team.event.status.auswertung": "értékelés folyamatban",
@@ -13713,6 +14089,9 @@ enum LocTeam {
         "team.event.vorlage": "Sablon",
         "team.event.vorschlag.abgelehnt": "Elutasítva.",
         "team.event.vorschlag.angenommen": "Ez az esemény most már globális, és a csapatodat mutatja „támogatóként”.",
+    ]
+
+    private static let _hu9: [String: String] = [
         "team.event.vorschlag.gesperrt": "A címet, az időablakot és az értékelést csak a pumpfoil.org módosítja; a leírást és a képet továbbra is szerkesztheted.",
         "team.event.vorschlag.hinweis": "A pumpfoil.org átnézi a javaslatot. Ha elfogadja, mindenki számít, akinek megfelelő edzése van, és az eseménynél a csapatod jelenik meg „támogatóként”. Ezután a címet, az időablakot és az értékelést már csak a pumpfoil.org módosítja. A kezdés előtt 3 napig lehetséges.",
         "team.event.vorschlag.knopf": "Javaslat",
@@ -13732,9 +14111,6 @@ enum LocTeam {
         "team.events": "Események",
         "team.eventsGlobal": "Globális események",
         "team.eventsMeineTeams": "Csapataid eseményei",
-    ]
-
-    private static let _hu9: [String: String] = [
         "team.farbe": "Csapatszín",
         "team.finden": "Csapat keresése",
         "team.findenPlatzhalter": "Csapatnév keresése …",
@@ -13761,6 +14137,9 @@ enum LocTeam {
         "team.ics.titel": "Iratkozz fel az összes globális eseményre a naptáradban - az új és módosított események automatikusan megjelennek",
         "team.join.anfrage": "A kérésed a csapatvezetőhöz kerül, aki dönt.",
         "team.join.anfrageProfil": "Az elbíráláshoz látják, mely spotokon és milyen sportokban voltál eddig (csak az edzések számát).",
+    ]
+
+    private static let _hu10: [String: String] = [
         "team.join.anfragen": "Kérés küldése",
         "team.join.angefragt": "Kérés elküldve.",
         "team.join.beitreten": "Csatlakozás",
@@ -13780,9 +14159,6 @@ enum LocTeam {
         "team.k.sprint_60s": "Leggyorsabb repülő perc",
         "team.k.sum_distance": "Teljes táv foilon",
         "team.k.sum_pumps": "Összes pump",
-    ]
-
-    private static let _hu10: [String: String] = [
         "team.k.sum_runs": "Összes futam",
         "team.k.sum_sessions": "Edzések",
         "team.k.sum_spots": "Spotok",
@@ -13809,6 +14185,9 @@ enum LocTeam {
         "team.logbuchHinweis": "Ki és mikor döntötte meg az egyes csapatrekordokat. Minden éjjel frissül.",
         "team.logbuchLeer": "Még nincs bejegyzés. Az első állás a ranglisták beállítása utáni éjjelen jelenik meg.",
         "team.logoHochladen": "Címer feltöltése",
+    ]
+
+    private static let _hu11: [String: String] = [
         "team.meine": "Csapataim",
         "team.mitglieder": "Tagok",
         "team.mitgliederAnzahl": "{n} tag",
@@ -13828,9 +14207,6 @@ enum LocTeam {
         "team.podest.stumm": "Némítás",
         "team.podest.ton": "Győztes hang lejátszása",
         "team.primaer": "Elsődleges csapat",
-    ]
-
-    private static let _hu11: [String: String] = [
         "team.primaerHinweis": "Globális eseményeken csak egy csapatnál számítasz: az elsődleges csapatodnál, hacsak nem választasz másikat az eseményoldalon.",
         "team.primaerSetzen": "Legyen az elsődleges csapat",
         "team.profilHinweis": "Alapíts csapatot vagy csatlakozz egyhez saját ranglistákkal.",
@@ -13857,6 +14233,9 @@ enum LocTeam {
         "team.regeln.loeschen.titel": "Csapat törlése",
         "team.regeln.logbuch.text": "A napló rögzíti, ki és mikor döntötte meg az egyes csapatrekordokat. Minden éjjel frissül.\nEgy ranglista első bejegyzése a beállítás utáni első éjjel érvényes állás.\nLegjobb értékeknél minden javulás számít, a sajátod is. Összesítéseknél csak akkor, ha valaki átveszi a vezetést.\nHa egy rekord azért esik vissza, mert egy edzést töröltek vagy valaki kilépett, csendben, bejegyzés nélkül igazítjuk.",
         "team.regeln.logbuch.titel": "Napló",
+    ]
+
+    private static let _hu12: [String: String] = [
         "team.regeln.oeffentlich.text": "Belül a csapat bármit megtehet. Másoknak csak akkor jelenik meg, ha megnéztük és jóváhagytuk a nevét, címét, leírását, címerét és színét.\nA csapatbanner ugyanazon a jóváhagyáson megy át, mint a címer. A csapatvezető választja ki, melyik része látszik új jóváhagyás nélkül; ha eltávolítja a bannert, a nyilvános oldalról is azonnal eltűnik.\nHa egy jóváhagyott csapat módosítja a megjelenését, az a csapaton belül azonnal érvényes, a nyilvánosság számára pedig új jóváhagyás után.\nA jóváhagyott csapatok a „Minden csapat” oldalon szerepelnek. Az eseményeik a csapatoldalon vannak; a közösség csak a pumpfoil.org globális eseményeit mutatja.\nHa a vezető nyilvánossá teszi a ranglistákat, mindenki láthatja őket, bejelentkezés nélkül is, de csak a helyezést, a megjelenített nevet, a monogramot és az értéket. Az edzések, spotok, dátumok és profilképek csak bejelentkezett felhasználóknak láthatók.\nA keresőmotorok nem indexelik a csapatoldalakat.\nA vezető dönti el, ki látja a taglistát: csak a tagok vagy minden bejelentkezett felhasználó.",
         "team.regeln.oeffentlich.titel": "Mi nyilvános",
         "team.regeln.referee.text": "A csapatvezetők és a moderátorok bíróként járnak el; globális eseményeknél a pumpfoil.org, javasolt eseménynél a javasló csapat is. A bírói pultban egyes futamokat kivehetnek egy esemény értékeléséből, pl. más sport, mérési hiba, kétszer rögzített ugyanaz a menet vagy külső segítség miatt.\nMinden korrekció ellenőrzött lépéseken megy át: vázlat, ellenőrzés alatt, közzétéve. Csak a közzétett korrekciók lépnek életbe. Az eseményoldalon az indoklással és egy nyilvános megjegyzéssel jelennek meg, és a foilos értesítést kap.\nAz eredmény rögzítéséig (a vége után 4 óráig) az értékelés minden foilosa kérheti a bíróktól valaki más futamának ellenőrzését. Minden futam csak egyszer jelenthető be.\nA bírók az eredmény rögzítése után 24 óráig tehetnek közzé vagy vonhatnak vissza korrekciókat; az eredményt ekkor újraszámoljuk. Ezután végleges.\nA fel nem ismert futamok nem adhatók hozzá a bírói pultban.",
@@ -13876,9 +14255,6 @@ enum LocTeam {
         "team.sichtbar.angemeldete": "Minden bejelentkezett felhasználó",
         "team.sichtbar.mitglieder": "Csak a tagok",
         "team.sichtbarkeit": "Láthatóság",
-    ]
-
-    private static let _hu12: [String: String] = [
         "team.spotHinzu": "Hozzáadás",
         "team.spotWaehlen": "Válassz spotot …",
         "team.spots": "Csapatspotok",
@@ -13889,8 +14265,6 @@ enum LocTeam {
         "team.stat.sessions": "Edzések",
         "team.stat.strecke": "Táv foilon",
         "team.stat.zeit": "Idő foilon",
-        "team.tab.grunddaten": "Alapbeállítások",
-        "team.tab.verwalten": "Kezelés",
         "team.tafel.alleFoils": "Minden foil",
         "team.tafel.gpsAlle": "A ranglisták a csak GPS-sel (mozgásadatok nélkül) rögzített futamokat is számolják.",
         "team.tafel.gpsEinige": "Néhány ranglista a csak GPS-sel (mozgásadatok nélkül) rögzített futamokat is számolja.",
@@ -13907,6 +14281,9 @@ enum LocTeam {
         "team.uebergebenFrage": "Átadod a vezetést neki: {name}? Te moderátor leszel.",
         "team.vergleich.ausFahrern": "{n} foilosból",
         "team.vergleich.ausFahrern1": "1 foilosból",
+    ]
+
+    private static let _hu13: [String: String] = [
         "team.vergleich.hinweis": "Minden csapatnál a legjobb {n} foilos összege számít. {sport}, a mozgásadatok nélküli futamokkal együtt; csak nyilvános ranglistájú csapatok.",
         "team.vergleich.leer": "Ebben az időszakban még egyik csapatnak sincs edzése.",
         "team.vergleich.titel": "Csapatranglisták",
@@ -13924,9 +14301,6 @@ enum LocTeam {
         "wk.filter": "Kategória",
         "wk.hint": "Opcionális, csak az esemény ranglisták szűrésére szolgál (pl. női rangsor). Ha választasz kategóriát, megjelensz a szűrt listán; „Nincs megadva” esetén csak az összesített rangsorban szerepelsz.",
         "wk.m": "Férfiak",
-    ]
-
-    private static let _hu13: [String: String] = [
         "wk.nb": "Nem bináris",
         "wk.none": "Nincs megadva",
         "wk.title": "Versenykategória",

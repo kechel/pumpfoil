@@ -130,7 +130,9 @@ fun CommunityScreen(onOpen: (Int) -> Unit, onFoilStats: () -> Unit = {}, onWatch
     // Abzeichen am Reiter „Teams & Events" (Web 06.11.2026): LIVE, solange ein globales Event laeuft, sonst die Zahl
     // der bald beginnenden.
     val evAbz = rememberEventAbzeichen(meine = false)
-    val reiter = listOf(ReiterDef("bestenliste", I18n.t("tab.rankings")), ReiterDef("medien", I18n.t("tab.media")),
+    val reiter = listOf(ReiterDef("bestenliste", I18n.t("tab.rankings")),
+                        // Performance-Board seit 24.12.2026 hier statt in Home (wie Web, zwischen Rekorden und Medien)
+                        ReiterDef("performance", I18n.t("tab.performance")), ReiterDef("medien", I18n.t("tab.media")),
                         ReiterDef("teams", I18n.t("land.teamsTitle"),
                             badge = if (evAbz.live || evAbz.bald > 0) ({ EventAbzeichen(evAbz.live, evAbz.bald) }) else null))
     var tab by rememberReiter("community", reiter.map { it.id }, "bestenliste")
@@ -269,7 +271,7 @@ fun CommunityScreen(onOpen: (Int) -> Unit, onFoilStats: () -> Unit = {}, onWatch
       Box(Modifier.fillMaxSize()) {
         Box(Modifier.padding(pad)) {
             Refreshable(refreshing = loading, onRefresh = { scope.launch { loadBase() } }) {
-                if (loading && records == null) {
+                if (loading && records == null && tab != "performance") {
                     CircularProgressIndicator(Modifier.align(Alignment.Center))
                 } else {
                     LazyColumn(Modifier.fillMaxSize(), contentPadding = androidx.compose.foundation.layout.PaddingValues(bottom = 16.dp)) {
@@ -287,13 +289,15 @@ fun CommunityScreen(onOpen: (Int) -> Unit, onFoilStats: () -> Unit = {}, onWatch
                             }
                         }
 
-                        item { Reiterleiste(reiter, tab, { tab = it }, Modifier.padding(bottom = 4.dp)) }
+                        item { Reiterleiste(reiter, tab, { tab = it }, Modifier.padding(bottom = if (tab == "performance") 0.dp else 4.dp), unter = tab == "performance") }
+
+                        if (tab == "performance") item(key = "performance") { PerformanceBereich(onOpen, rand = 12.dp) }
 
                         // Rangliste nach dem Entwurf eines Nutzers (Web Home.tsx, 05.11.2026): oben EINE Zeile fuer alles (Zeitraum, Sportart),
                         // darunter die Bestenliste der Mitglieder mit ihren eigenen Auswahlfeldern (Kennzahl, accel/alle/Freunde,
                         // Foil), dann die der Teams (Kennzahl, Beste N), zuletzt die Rekord-Kacheln. Auf dem Handy untereinander
                         // wie das Web schmal. Im Reiter Medien nur der Zeitraum (Best bewertet / Meist kommentiert).
-                        if (tab != "teams") item {
+                        if (tab != "teams" && tab != "performance") item {
                             Row(
                                 Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp, vertical = 2.dp),
                                 horizontalArrangement = Arrangement.spacedBy(6.dp),

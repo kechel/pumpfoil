@@ -1235,13 +1235,26 @@ NAECHSTES: list[dict] = [
      ]},
     # Gebumpt 23.12.2026: Android 1.1.57 (72) / Wear 1.2.57 (1068) — Protokoll der HUAWEI-Strecke, Anmeldefehler
     # lesbar, richtiger Fingerabdruck der Uhren-App (bis 1.1.56 der von Huaweis Stammzertifikat). Muss in der AppGallery live sein, BEVOR Pumpfoil GT 1.0.12 eingereicht wird.
-    {"name": "Android phone", "version": "1.1.57",
+    # 25.12.2026: Performance in der Community, Home-Zeile, Punkte je Session, Sperr-Hinweis, Garmin-Limit (wie Web 24.12.) → neu gebumpt auf
+    # Android 1.1.58 (73) / Wear 1.2.58 (1069) / iOS 1.1.74 (86), weil 1.1.57 (72) schon hochgeladen war. Android im Emulator, iOS nur -parse.
+    {"name": "Android phone", "version": "1.1.58",
      "items": [
+         "The Performance board has moved from Home to Community, right next to the records.",
+         "Home shows your best placing from your last ranked day and your season standing in one line, with a link to the board.",
+         "Your sessions show how many Performance points they earned, and the session page lists them per category and highlights them on the map.",
+         "The Garmin Connect card says when Garmin may not accept new connections.",
          "Sign-in problems are explained in plain words with a short code, and a dropped connection is retried once.",
          "The HUAWEI watch card shows step by step what is still missing before recordings can arrive.",
      ]},
     # Android phone (AppGallery) 1.1.57 am 23.12. eingereicht -> IN_REVIEW.
-    {"name": "Wear OS", "version": "1.2.57",
+    {"name": "iPhone + Apple Watch", "version": "1.1.74",
+     "items": [
+         "The Performance board has moved from Home to Community, right next to the records.",
+         "Home shows your best placing from your last ranked day and your season standing in one line, with a link to the board.",
+         "Your sessions show how many Performance points they earned, and the session page lists them per category and highlights them on the map.",
+         "The Garmin Connect card says when Garmin may not accept new connections.",
+     ]},
+    {"name": "Wear OS", "version": "1.2.58",
      # 24.12.2026: Bildschirm-Wecken (Server displayAn = "wecken", nur OWWE251/OPWWE251) ab dem Start der Aufnahme.
      "items": [
          "OPPO Watch X2 and OnePlus Watch 3 now keep the screen awake from the start of a recording, so motion data should no longer drop out early on.",

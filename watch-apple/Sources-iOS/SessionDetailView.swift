@@ -53,8 +53,8 @@ struct SessionDetailView: View {
     @State private var myMasts: [Int] = []
     @State private var myShims: [Double] = []
     @State private var myBoards: [BoardBrief] = []
-    // Sportart-Klassifikation (docs/sport-classification.md). Die Melde-Zustände (nicht Pumpfoil /
-    // unecht / unangemessen) liegen in SessionReportRow — die zeigt nur fremde Sessions.
+    // Sportart-Klassifikation (docs/sport-classification.md). Der Melde-Zustand
+    // („nicht Pumpfoil") liegt in SessionReportRow — die zeigt nur fremde Sessions.
     @State private var appealOpen = false
     @State private var appealDraft = ""
     @State private var classErr: String?
@@ -101,6 +101,10 @@ struct SessionDetailView: View {
     /// Sprint-Ebene „1 min" / „100 m" (17.11.2026, web 982f492c/cae0d4c8): "" = aus, sonst "sprint_60s"/"sprint_100m".
     /// Bewusst NICHT gemerkt (wie im Web).
     @State private var sprintEbene: String = ""
+    /// Punkte im Performance-Board, nur eigene Sessions (web PerfSessionPunkte, 24.12.2026); `perfWahl` = angetippte Kategorie.
+    @State private var perfPunkte: PerfSessionAntwort?
+    @State private var perfWahl: String?
+    @State private var perfScroll: Int = 0   // hochzaehlen = Karte ins Bild rollen
     // Wind-Sportarten (Profil karte="ganz"): ganze Fahrt grau unter den Laeufen, umschaltbar auf
     // „nur on-foil". Bewusst NICHT gemerkt (wie im Web) — jede Session startet mit der ganzen Fahrt.
     @State private var ganzeFahrt = true
@@ -166,7 +170,7 @@ struct SessionDetailView: View {
     // ViewBuilder als einen einzigen Ausdruck auf. Jeder Teil unten ist eigenstaendig typisiert;
     // alle Ablauflogik steckt in Methoden statt in Closures.
     var body: some View {
-        ScrollView { scrollBody }
+        rollbarerInhalt
             .navigationTitle(Loc.t("sd.title", lang))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { toolbarItems }
@@ -195,6 +199,15 @@ struct SessionDetailView: View {
                 PhotoLightboxView(photos: photos, startId: start.id) { lightbox = nil }
             }
     }
+
+    private var rollbarerInhalt: some View {
+        ScrollViewReader { proxy in
+            ScrollView { scrollBody }
+                .onChange(of: perfScroll) { _ in withAnimation { proxy.scrollTo(Self.karteAnker, anchor: .center) } }
+        }
+    }
+
+    private static let karteAnker: String = "sd.karte"
 
     @ViewBuilder private var scrollBody: some View {
         if loading {
@@ -606,7 +619,7 @@ struct SessionDetailView: View {
             // SetupBearbeiten.swift). Ersetzt foilPicker/setupPickers, die viel Platz brauchten.
             SetupZeile(session: s, lang: lang, kannBearbeiten: s.owned == true) { showSetupEdit = true }
             // Eigene Session: Klassifikation bleibt oben (man ordnet die eigene Fahrt gleich ein).
-            // Fremde Session: die MELDE-Knöpfe stehen ganz unten, s. reportSection.
+            // Fremde Session: der MELDE-Knopf steht ganz unten, s. reportSection.
             if s.owned == true { classificationNotice(s) }
             // Zu spaet fuers Performance-Board eingegangen (web PerfFristHinweis, 22.12.2026) — nur Besitzer, ohne Admin-Knopf
             if s.owned == true, s.perf_frist == "zu_spaet" {
@@ -782,6 +795,8 @@ struct SessionDetailView: View {
         session = nil; carve = nil; trackZeiten = nil; neighbors = nil; attempts = nil
         photos = []; videos = []
         selectedRun = nil; lightbox = nil
+        perfPunkte = nil
+        if perfWahl != nil { perfWahl = nil; eventKat = "" }
         shareUrl = nil; linkCopied = false; showLink = false
         appealOpen = false; appealDraft = ""; classErr = nil
         error = nil; loading = true
@@ -1121,6 +1136,7 @@ struct SessionDetailView: View {
             smoothingRow(s)
             trackMap(track, segs, v, hoehe: KARTE_HOEHE)   // 2/3 Bildschirmhoehe (Jan, 16.11.2026)
                 .overlay(alignment: .topTrailing) { mapFullButton }
+                .id(Self.karteAnker)
             legendRow(v)
             eventKennzeichen(s)
             selectedRunRow
@@ -2062,6 +2078,7 @@ struct SessionDetailView: View {
             excludedSection(s)
             excludeErrorRow
             if let segs = a.segments, !segs.isEmpty {
+                perfAbschnitt(s)
                 runsTable(segs, s)
                 // Tempo-Verteilung dieser Session bzw. des gewaehlten Laufs (web bc91dd51, 24.11.2026) — wie im Web nur bei
                 // Sportarten mit On-Foil-Fahren. Im selben Block wie die Tabelle: der Builder hier hat schon zehn Kinder.
@@ -2085,6 +2102,54 @@ struct SessionDetailView: View {
         return SessionTempoKarte(sessionId: s.id, segments: segs, speeds1: speeds1, selectedRun: selectedRun,
                                  foilId: s.foil?.id, foilLabel: foilLabel, eigene: s.owned == true,
                                  sport: s.sport_class ?? "pumpfoil", lang: lang)
+    }
+
+    // MARK: Punkte im Performance-Board (web SessionDetail.tsx perfLauf/perfKat, 24.12.2026)
+
+    @ViewBuilder private func perfAbschnitt(_ s: SessionDetail) -> some View {
+        if s.owned == true, let d = perfPunkte, d.zeigen {
+            PerfSessionPunkte(d: d, lang: lang, aktiv: perfAktiv(s),
+                              zeigbar: { (k: String) -> Bool in perfLauf(s, k) != nil },
+                              onZeigen: { (k: String?) -> Void in perfZeigen(s, k) })
+        }
+    }
+
+    /// Lauf, in dem das gewertete Stueck einer Kategorie liegt; nil = nichts zu zeigen (z. B. Tagessumme).
+    private func perfLauf(_ s: SessionDetail, _ k: String) -> Int? {
+        if k.hasPrefix("sprint_") {
+            guard let f = s.analysis?.sprints?.fenster?[k], f.count >= 2 else { return nil }
+            return laufZurZeit(s, (f[0] + f[1]) / 2)
+        }
+        guard k == "run_distance" else { return nil }
+        let segs: [Segment] = s.analysis?.segments ?? []
+        var bester: Int? = nil
+        var weit: Double = 0
+        for (i, g) in segs.enumerated() {
+            guard let m = g.distance_m, bester == nil || m > weit else { continue }
+            bester = i
+            weit = m
+        }
+        return bester
+    }
+
+    /// Waehlt man danach von Hand einen anderen Lauf, gilt die Kategorie nicht mehr als gezeigt.
+    private func perfAktiv(_ s: SessionDetail) -> String? {
+        guard let k = perfWahl, let sel = selectedRun, sel == perfLauf(s, k) else { return nil }
+        return k
+    }
+
+    /// Sprints ueber dieselbe Hervorhebung wie die Event-Kennzeichen, der laengste Lauf ueber die Lauf-Auswahl; nil = zuruecknehmen.
+    private func perfZeigen(_ s: SessionDetail, _ k: String?) {
+        let lauf: Int? = k.flatMap { (x: String) -> Int? in perfLauf(s, x) }
+        perfWahl = k
+        if let x = k, x.hasPrefix("sprint_") {
+            eventKat = x
+            if colorMode == .glides { colorMode = .speed }   // sonst bleibt vom gewerteten Abschnitt nur der Rand (web ad4dbfe3)
+        } else {
+            eventKat = ""
+        }
+        selectedRun = lauf
+        if lauf != nil { perfScroll += 1 }
     }
 
     private func runsTable(_ segs: [Segment], _ s: SessionDetail) -> some View {
@@ -2681,10 +2746,11 @@ struct SessionDetailView: View {
             neighbors = try? await Api.sessionNeighbors(sid, query: NachbarFilter.aktuell.query)
             liked = s.liked ?? false
             likeCount = s.like_count ?? 0
+            if s.owned == true { perfPunkte = try? await Api.performanceSession(sid, sport: perfStandardSport()) }
             caption = s.caption ?? ""
             photos = (try? await Api.sessionPhotos(sid)) ?? []
             videos = await loadVideos(s)
-            gesperrteMedien = (try? await Api.sessionVotes(sid))?.blocked_media ?? 0
+            gesperrteMedien = (try? await Api.sessionSozial(sid))?.blocked_media ?? 0
             let settings = (try? await Api.settings()) ?? [:]
             // Fahrergewicht fuer die Leistungsrechnung: das des BESITZERS hat Vorrang. Sonst
             // rechnet man die Session eines anderen mit seinem eigenen Gewicht — die Leistung
@@ -2709,92 +2775,45 @@ struct SessionDetailView: View {
     }
 }
 
-// Melde-Knöpfe für FREMDE Sessions — an derselben Stelle, an der bei eigenen Sessions die
-// Klassifikations-Felder stehen (wie web/src/pages/SessionDetail.tsx). Reihenfolge nach Schwere,
-// mildestes zuerst: „nicht Pumpfoil" ist nur eine Bitte um Zuordnung, „wirkt unecht" zweifelt die
-// Daten an, „unangemessen" ist die Beschwerde. Waren vorher in einem Toolbar-Menü versteckt.
+// Melde-Knopf für FREMDE Sessions — an derselben Stelle, an der bei eigenen Sessions die Klassifikations-Felder stehen (wie
+// web/src/pages/SessionDetail.tsx). Nur noch „nicht Pumpfoil" (Jan, 24.12.2026): „Melden" entfiel — wirklich Anstoessiges kommt
+// per Chat; Fotos, Videos, Kommentare und Spot-Texte haben ihr eigenes Melden.
 private struct SessionReportRow: View {
     let sessionId: Int
     let lang: String
-    @Environment(\.colorScheme) private var scheme
-    @State private var votes: Api.VoteState?
     @State private var flagDone = false
     @State private var askNotPumpfoil = false
-    @State private var askInappropriate = false
-
-    // Beide Farben in Hell UND Dunkel lesbar (gleiche Werte wie Android: 92400E/FDE68A, B91C1C/FCA5A5).
-    private var amber: Color {
-        scheme == .dark ? Color(red: 0.992, green: 0.902, blue: 0.541) : Color(red: 0.573, green: 0.251, blue: 0.055)
-    }
-    private var red: Color {
-        scheme == .dark ? Color(red: 0.988, green: 0.647, blue: 0.647) : Color(red: 0.725, green: 0.110, blue: 0.110)
-    }
-    private var inappOn: Bool { votes?.my_inappropriate == true }
-    private var inappCount: Int { votes?.inappropriate_count ?? 0 }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            firstRow
-            // Zwei Stufen (Jan, 27.11.2026): „nicht Pumpfoil" + „Melden"; „wirkt unecht" entfiel (wie Web).
-            HStack(spacing: 8) {
-                inappButton
-                Spacer(minLength: 0)
-            }
-        }
-        .padding(.vertical, 4)
-        .task { votes = try? await Api.sessionVotes(sessionId) }
-        .confirmationDialog(Loc.t("cls.notPumpfoil", lang), isPresented: $askNotPumpfoil, titleVisibility: .visible) {
-            Button(Loc.t("sd.report", lang)) { sendNotPumpfoil() }
-            Button(Loc.t("common.cancel", lang), role: .cancel) {}
-        } message: { Text(Loc.t("cls.confirmFlag", lang)) }
-        .confirmationDialog(Loc.t("vote.meldenConfirm", lang), isPresented: $askInappropriate, titleVisibility: .visible) {
-            Button(Loc.t("sd.report", lang), role: .destructive) { toggleVote("inappropriate") }
-            Button(Loc.t("common.cancel", lang), role: .cancel) {}
-        }
+        VStack(alignment: .leading, spacing: 8) { zeile }
+            .padding(.vertical, 4)
+            .confirmationDialog(Loc.t("cls.notPumpfoil", lang), isPresented: $askNotPumpfoil, titleVisibility: .visible) {
+                Button(Loc.t("sd.report", lang)) { sendNotPumpfoil() }
+                Button(Loc.t("common.cancel", lang), role: .cancel) {}
+            } message: { Text(Loc.t("cls.confirmFlag", lang)) }
     }
 
-    // Erste Zeile: „nicht Pumpfoil" bzw. nach dem Melden nur noch der Dank.
-    @ViewBuilder private var firstRow: some View {
+    // „nicht Pumpfoil" bzw. nach dem Melden nur noch der Dank.
+    @ViewBuilder private var zeile: some View {
         if flagDone {
             Text(Loc.t("cls.thanks", lang)).font(.subheadline).foregroundStyle(.secondary)
         } else {
-            Button { askNotPumpfoil = true } label: {
-                pill(Loc.t("cls.notPumpfoil", lang), icon: "questionmark.circle",
-                     iconColor: Color.accentColor, active: false, tint: Color.secondary, count: 0)
-            }
-            .buttonStyle(.plain)
+            Button { askNotPumpfoil = true } label: { knopf }
+                .buttonStyle(.plain)
         }
     }
 
-    @ViewBuilder private var inappButton: some View {
-        Button {
-            // Vor dem Melden fragen — beim Zurückziehen der eigenen Meldung nicht.
-            if inappOn { toggleVote("inappropriate") } else { askInappropriate = true }
-        } label: {
-            pill(inappOn ? Loc.t("sd.reported", lang) : Loc.t("sd.melden", lang),
-                 icon: "exclamationmark.octagon", iconColor: red,
-                 active: inappOn, tint: red, count: inappCount)
-        }
-        .buttonStyle(.plain)
-    }
-
-    // Ein Melde-Knopf. Farben/Größen als explizit typisierte Konstanten (Type-Checker).
-    @ViewBuilder private func pill(_ text: String, icon: String, iconColor: Color,
-                                   active: Bool, tint: Color, count: Int) -> some View {
-        let fg: Color = active ? tint : Color.secondary
-        let bg: Color = active ? tint.opacity(0.18) : Color.secondary.opacity(0.15)
-        let r: CGFloat = 8
+    private var knopf: some View {
         HStack(spacing: 5) {
-            Image(systemName: icon).font(.caption).foregroundStyle(iconColor)
-            Text(text)
-            if count > 0 { Text("\(count)").monospacedDigit() }
+            Image(systemName: "questionmark.circle").font(.caption).foregroundStyle(Color.accentColor)
+            Text(Loc.t("cls.notPumpfoil", lang))
         }
         .font(.subheadline)
-        .foregroundStyle(fg)
+        .foregroundStyle(Color.secondary)
         .padding(.horizontal, 10)
         .padding(.vertical, 6)
-        .background(bg)
-        .clipShape(RoundedRectangle(cornerRadius: r))
+        .background(Color.secondary.opacity(0.15))
+        .clipShape(RoundedRectangle(cornerRadius: 8))
     }
 
     // Bewusst OHNE Rückmeldung, ob die Meldung „gezählt" hat (wie PWA): sonst wird das Nachzählen
@@ -2802,13 +2821,6 @@ private struct SessionReportRow: View {
     private func sendNotPumpfoil() {
         flagDone = true
         Task { try? await Api.flagNotPumpfoil(sessionId) }
-    }
-
-    // Fehler lassen den bisherigen Stand stehen (nicht auf nil zurückfallen).
-    private func toggleVote(_ kind: String) {
-        Task {
-            if let v = try? await Api.vote(sessionId, kind: kind) { votes = v }
-        }
     }
 }
 

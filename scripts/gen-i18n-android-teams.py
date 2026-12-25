@@ -15,7 +15,7 @@ FUN = {c: "texte" + c.upper().replace("-", "") for c in LANGS}
 
 # Praefixe/Schluessel ausserhalb von `team.*`, die die App braucht (Stand 16.11.2026).
 WEITERE_PRAEFIXE = ("ref.", "imp.")   # imp.*: Datenschutzseite wortgleich mit dem Web (ImpressumScreen.kt)
-WEITERE = ["sd.eventZaehlt", "sd.eventKategorieHinweis", "sd.taktUhr"]
+WEITERE = ["sd.eventZaehlt", "sd.eventKategorieHinweis", "sd.taktUhr", "garmin.limit"]
 
 
 def lies(code):

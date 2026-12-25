@@ -55,15 +55,17 @@ private func impLinks(_ s: String) -> String {
 struct ImpressumView: View {
     @AppStorage("appLang") private var lang = "de"
 
-    private struct Sec { let title: String; let intro: String?; let bullets: [String]; let note: String? }
+    private struct Sec { let title: String; let intro: String?; let bullets: [String]; let note: String?; var vorab: String? = nil }
     private var sections: [Sec] {
         [
             // Abschnitte und Reihenfolge wie web /impressum (Stand 16.11.2026: Freunde, Teams, KI-Zugang, Garmin, HUAWEI,
             // GitHub, Messwerte, Spots auf der Karte nachgezogen — TODO 07.11. „Datenschutzseite in den Apps").
             Sec(title: "imp.publicTitle", intro: nil, bullets: ["imp.public1", "imp.public2", "imp.public3", "imp.public4"], note: nil),
-            Sec(title: "imp.communityTitle", intro: "imp.communityIntro", bullets: ["imp.community1", "imp.community2", "imp.community3", "imp.community4", "imp.community5", "imp.community6", "imp.community7", "imp.community8"], note: "imp.communityNote"),
+            Sec(title: "imp.communityTitle", intro: "imp.communityIntro", bullets: ["imp.community1", "imp.community2", "imp.community3", "imp.community4", "imp.community5", "imp.community6", "imp.community7", "imp.community8", "imp.community9"], note: "imp.communityNote"),
             Sec(title: "imp.friendsTitle", intro: nil, bullets: ["imp.friends1", "imp.friends2", "imp.friends3"], note: nil),
             Sec(title: "imp.teamsTitle", intro: nil, bullets: ["imp.teams1", "imp.teams2", "imp.teams3", "imp.teams4", "imp.teams5"], note: nil),
+            // Netz (web fedTitle … fedNote, 25.12.2026): die Texte der anderen Abschnitte verweisen darauf („siehe Pumpfoil-Netz").
+            Sec(title: "imp.fedTitle", intro: "imp.fedIntro", bullets: ["imp.fed1", "imp.fed2", "imp.fed3", "imp.fed4", "imp.fed5", "imp.fed6", "imp.fed7", "imp.fedMeldung", "imp.fed8", "imp.fed9", "imp.fed10", "imp.fed11"], note: "imp.fedNote", vorab: "imp.fedRuht"),
             Sec(title: "imp.ownerTitle", intro: nil, bullets: ["imp.owner1", "imp.owner2", "imp.owner3", "imp.owner4", "imp.owner5", "imp.owner6"], note: nil),
             Sec(title: "imp.operatorTitle", intro: nil, bullets: ["imp.operator1", "imp.operator2", "imp.operator3"], note: nil),
             Sec(title: "imp.hostTitle", intro: nil, bullets: ["imp.host1", "imp.host2"], note: nil),   // Server + Hosting (29.09.2026, wie PWA)
@@ -73,7 +75,7 @@ struct ImpressumView: View {
             Sec(title: "imp.connTitle", intro: "imp.connIntro", bullets: ["imp.conn1", "imp.conn2", "imp.conn3"], note: nil),
             Sec(title: "imp.mcpTitle", intro: nil, bullets: ["imp.mcp1", "imp.mcp2", "imp.mcp3"], note: nil),
             Sec(title: "imp.garminTitle", intro: "imp.garminIntro", bullets: ["imp.garmin1", "imp.garmin2", "imp.garmin2b", "imp.garmin3", "imp.garmin4", "imp.garmin5"], note: nil),
-            Sec(title: "imp.huaweiTitle", intro: "imp.huaweiIntro", bullets: ["imp.huawei1", "imp.huawei2", "imp.huawei3", "imp.huawei4"], note: nil),
+            Sec(title: "imp.huaweiTitle", intro: "imp.huaweiIntro", bullets: ["imp.huawei1", "imp.huawei2", "imp.huawei3", "imp.huawei4", "imp.huawei5"], note: nil),
             Sec(title: "imp.ghTitle", intro: "imp.ghIntro", bullets: ["imp.gh1", "imp.gh2", "imp.gh3", "imp.gh4"], note: nil),
             Sec(title: "imp.werteTitle", intro: "imp.werteText", bullets: [], note: nil),
             Sec(title: "imp.aiTitle", intro: "imp.aiIntro", bullets: ["imp.ai1", "imp.ai2", "imp.ai3", "imp.ai4"], note: "imp.aiNote"),
@@ -93,6 +95,7 @@ struct ImpressumView: View {
                 ForEach(Array(sections.enumerated()), id: \.offset) { _, s in
                     VStack(alignment: .leading, spacing: 4) {
                         Text(Loc.t(s.title, lang)).font(.headline).foregroundStyle(Color.accentColor)
+                        if let v = s.vorab { Text(impText(Loc.t(v, lang))).font(.subheadline) }
                         if let i = s.intro { Text(impText(Loc.t(i, lang))).font(.subheadline).foregroundStyle(.secondary) }
                         ForEach(s.bullets, id: \.self) { b in
                             HStack(alignment: .top, spacing: 6) {

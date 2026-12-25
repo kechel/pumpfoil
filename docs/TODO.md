@@ -32,11 +32,19 @@ Sonder-Einstellungen der Tester stehen dabei, damit sie keinen Versionsvergleich
 
 ## 🚀 App-Release-Stand
 
-- **OFFEN fuer die naechste App-Fassung (24.12.):** Knopf „Melden" an fremden Sessions in Android (`ReportRow`) und iOS (`SessionDetailView`)
-  entfernen, dazu Datenschutz-Texte `imp.community4`/`imp.owner4` aus dem Web nachziehen. Der Server leitet den Knopf schon um.
+- **🔲 25.12. — Android 1.1.58 (73) / Wear 1.2.58 (1069) / iOS 1.1.74 (86) GEBAUT, von Jan zu signieren + einzureichen** (Jan: „mach das doch
+  endlich richtig … wo es doch in 5 tagen losgeht"). Inhalt aus dem Web vom 24.12.: Performance-Board in der Community, Zeile auf Home,
+  Punkte an eigenen Sessions + Abschnitt in den Details, Sperr-Hinweis, Knopf „Melden" weg; dazu Hinweis Garmin-Verbindungslimit und
+  Datenschutzseite wortgleich mit dem Web (samt Netz-Abschnitt). 1.1.57 (72) / 1.2.57 (1068) waren bei Play schon hochgeladen, deshalb neue
+  Nummern; deren Inhalt ist mit drin. Android im Emulator durchgeklickt (Beispielpunkte ueber einen Zwischenserver), Unit-Tests + R8-Bau
+  gruen. **iOS nur `swiftc -parse`:** neue Datei `PerfPunkte.swift` → `xcodegen generate`, dann in Xcode bauen und die Wege antippen.
+  Nach der Freigabe beider Apps „in den Apps vorerst auf der Startseite" aus `nerd10.i18n.ts` streichen.
+- **📝 25.12. — fehlt noch in BEIDEN Apps (am Code geprueft):** Laeufe vergleichen (Web Home › Stats › Vergleich, `LaengsteLaeufe.tsx`,
+  `/api/sessions/longest-runs`) und die antippbare Carve-Liste unter der Karte (`SessionDetail.tsx`). Nebenbei gefunden: eine exakt
+  senkrechte Spur (nur kuenstliche Testsessions) zoomt die Android-Karte auf die halbe Welt.
 - **🟡 23.12. — Android 1.1.57 (72) in der HUAWEI AppGallery EINGEREICHT** (Jans Meldung; ohne Festland-China): Protokoll der
   HUAWEI-Strecke, lesbare Anmeldefehler, richtiger Fingerabdruck der Uhren-App. **Nach der Freigabe:** Pumpfoil GT 1.0.12 bauen und
-  einreichen. Google Play: 1.1.57 (72) / Wear 1.2.57 (1068) jetzt einreichbar (1.1.56 seit 24.12. live).
+  einreichen. Google Play: statt 1.1.57 gleich 1.1.58 (s. oben).
 - **🟢 24.12. — Bildschirm-Wecken auf OPPO Watch X2 wirkt (App 1.2.55 + Server-Schalter `wecken`):** Test zu Hause 92 % Accel statt
   22–38 %, 14 von 15 Ambient-Phasen geweckt, GPS ohne Luecke. Rest: 86 s Luecke am Anfang, weil erst der Accel-Waechter das Wecken scharf
   schaltete → in Wear 1.2.57 ab dem Start scharf. 1.2.56 ist auf der Uhr identisch mit 1.2.55. Offen: Wasser, Akku, OnePlus Watch 3.
@@ -44,7 +52,7 @@ Sonder-Einstellungen der Tester stehen dabei, damit sie keinen Versionsvergleich
   22.09. und 15.11.: unser Zeitgeber steht, nicht das GPS), Bildschirm bei Armsenken/Abdecken an, Diagnose. Details
   watch-zepp/CHANGELOG.md. Simulator ok, echte Uhr offen. **OFFEN:** erste Aufnahmen gegen 1.0.18 vergleichen (dort
   27-69 % GPS weg), `messweg` ansehen, erst dann dem Melder (T-Rex 3 Pro) antworten. Changelog-Punkte eingetragen.
-- **🟢 24.12. — Android 1.1.56 (71) / Wear 1.2.56 (1067) bei Google Play LIVE** (Play-Mail 24.12.; eingereicht 22.12., s. Protokoll; Performance-Board 2027, Wear ohne Aenderung). **Damit frei: 1.1.57 (72) / Wear 1.2.57 (1068) bei Google Play einreichen.** iOS 1.1.73 (85) seit 22.12. im App Store LIVE.
+- **🟢 24.12. — Android 1.1.56 (71) / Wear 1.2.56 (1067) bei Google Play LIVE** (Play-Mail 24.12.; eingereicht 22.12., s. Protokoll; Performance-Board 2027, Wear ohne Aenderung). **Damit frei: 1.1.58 (73) / Wear 1.2.58 (1069) bei Google Play einreichen.** iOS 1.1.73 (85) seit 22.12. im App Store LIVE.
 - **🟢 22.12. — Android 1.1.55 (70) / Wear 1.2.55 (1066) bei Google Play LIVE (Play-Mail 22.12.; eingereicht 19.12., s. Protokoll).**
 - **🟢 18.12. — Android 1.1.54 (69) / Wear 1.2.54 (1065) bei Google Play LIVE (Play-Mail 18.12.); eingereicht 16.12. (16.12. ~09:10, s. Protokoll). AppGallery 1.1.53 seit 16.12. frei → 1.1.54-APK dort jetzt einreichbar.**
   Inhalt Phone: SUP-Punkte (6922bdea7/134494864) + Downwind schnellster km / 10 km (d729d60e0). Wear: Accel-Waechter +
@@ -1800,17 +1808,16 @@ Nebenbei gefragt (kein Fehler): Uhr zeigt 2–3 Laeufe, Server 5+ — Uhr zaehlt
 ### 24.12.2026 — Performance-Board in der Community: Umzug + drei Plaene
 - ✅ 24.12. Web: Reiter „Performance“ samt Unterreitern von Home nach Community (zwischen Rekorde und Medien); alte Adresse
   `/?tab=performance[&perf=…]` wird umgeleitet, Saison-Auswahl steht in der Titelzeile (`#kopf-rechts`).
-- 🔲 Apps: Fed-Woerterbuecher neu erzeugen (`ruht.link` heisst seit 24.12. „Performance 2027“, wie der umbenannte Nerd-Artikel Teil 10).
-- 🔲 Apps nachziehen (naechste Fassung): Android `HomeScreen.kt` -> `CommunityScreen.kt`, iOS `HomeView.swift` -> `CommunityView.swift`;
-  danach in nerd10.i18n.ts den Zusatz „in den Apps vorerst auf der Startseite“ streichen.
+- ✅ 25.12. Apps: Fed-Woerterbuecher neu erzeugt (`ruht.link` heisst seit 24.12. „Performance 2027“, wie der umbenannte Nerd-Artikel Teil 10).
+- ✅ 25.12. Apps: Android `HomeScreen.kt` -> `CommunityScreen.kt`, iOS `HomeView.swift` -> `CommunityView.swift`; 🔲 nach der Freigabe in nerd10.i18n.ts den Zusatz „in den Apps vorerst auf der Startseite“ streichen.
 - ✅ 24.12. Web: Zeile auf Home zwischen „Letzte Sessions“ und den neuen Kommentaren (`PerformanceZeile.tsx`, `GET
   /api/community/performance/kurz`): bester eigener Platz am letzten gewerteten Tag + Saisonstand, Klick -> Community › Performance;
-  ohne gewertete Tage nichts. 🔲 Apps nachziehen.
+  ohne gewertete Tage nichts. ✅ 25.12. Apps.
 - ✅ 24.12. Web: Punkte je EIGENER Session — Marke „+46“ an den Session-Kacheln (`lib/perfPunkte.ts`, `GET /performance/sessions`) und
   aufklappbarer Abschnitt „Performance“ in den Details (`PerfSessionPunkte.tsx`, `GET /performance/session/{id}`): Platz und Punkte je
   Kategorie, Klick hebt Sprint bzw. laengsten Lauf auf der Karte hervor. Punkte gibt es je Tag: eine Kategorie gehoert der Session mit
   dem besten Wert, die Tageszeit der mit dem groessten Anteil, der Mitmach-Punkt der laengsten — Summe = Punktzahl der Rangliste
-  (geprueft an 60 Fahrern). Vor dem 1.1.2027 sind es die Punkte des Probelaufs. 🔲 Apps nachziehen.
+  (geprueft an 60 Fahrern). Vor dem 1.1.2027 sind es die Punkte des Probelaufs. ✅ 25.12. Apps (`PerfPunkte.kt` / `PerfPunkte.swift`).
 - 📝 **PLAN sichtbarer machen:** (1) Abzeichen am Reiter („Saison 2027“, ab 1.1.), (2) Streifen „Sieger von gestern“ (vier Kategorien)
   oben im Reiter Rekorde mit Verweis aufs Board, (3) Community oeffnet mit Performance statt Rekorden — erst nach (1)/(2) entscheiden.
 - ✅ 24.12. **Sperren im Performance-Board** (`server/app/perf_sperre.py`, Tabelle `perf_sperren`, Test test_perf_sperre.py): nur ein Admin,
@@ -1818,8 +1825,8 @@ Nebenbei gefragt (kein Fehler): Uhr zeigt 2–3 Laeufe, Server 5+ — Uhr zaehlt
   Saison: keine Tagesplaetze, keine Punkte, nicht in der Rangliste, nicht im Tagesfeld der anderen. Die Tage vor dem 1.1.2027
   (Probelauf) gehoeren zur Saison 2027; mit dem Jahreswechsel endet die Sperre. Sessions, Rekorde, Bestenlisten unberuehrt. Der Fahrer
   sieht unter Community › Performance Hinweis + Grund und kann dem Admin schreiben (22 Sprachen). Audit `perf_ban`/`perf_unban`,
-  Datenexport und Kontoloeschung beruecksichtigt. Aeltere Apps zeigen einfach leere Tage. 🔲 Apps: Hinweis (`sperre` in
-  `GET /performance`) nachziehen. 🔲 Federation: Partner kennen die Sperre nicht (Netz ruht) — nachruesten, falls das Board netzweit wird.
+  Datenexport und Kontoloeschung beruecksichtigt. Aeltere Apps zeigen einfach leere Tage. ✅ 25.12. Apps: Hinweis (`sperre` in
+  `GET /performance`). 🔲 Federation: Partner kennen die Sperre nicht (Netz ruht) — nachruesten, falls das Board netzweit wird.
 - ✅ 24.12. **Admin › Performance** als Entscheidungshilfe (`GET /api/admin/performance-meldungen`): je Fahrer die gemeldeten Sessions, die er
   nicht selbst umgestellt hat (danach sortiert), Verhaeltnis zu allen Sessions, wie viele als Pumpfoil zaehlen, Standard-Sportart (nie
   eingestellt?), wie viele er selbst umgestellt hat, Links dorthin, Suche, Sperren/Aufheben. Keine Automatik (Jan: „niemanden

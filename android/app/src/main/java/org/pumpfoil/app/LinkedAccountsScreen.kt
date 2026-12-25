@@ -8,6 +8,8 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -152,6 +154,14 @@ fun LinkedAccountsScreen(onBack: () -> Unit, eingebettet: Boolean = false, nur: 
                 ) {
                     // Garmin: zwei Schritte, bis Uhr-Kopplung UND Garmin Connect stehen (Web GarminCard, 05.11.2026).
                     if (p.id == "garmin") GarminBeidesHinweis(zu = "code", wann = "nichtBeide")
+                    // Verbindungslimit bei Garmin (Web 23.12.2026), Schalter am Server; der Knopf bleibt.
+                    if (p.id == "garmin" && !st.linked && st.limit) {
+                        val gelb = androidx.compose.ui.graphics.Color(0xFFF59E0B)
+                        val form = androidx.compose.foundation.shape.RoundedCornerShape(8.dp)
+                        Text(I18n.t("garmin.limit"), style = MaterialTheme.typography.bodyMedium,
+                            modifier = Modifier.fillMaxWidth().padding(bottom = 10.dp).background(gelb.copy(alpha = 0.10f), form)
+                                .border(1.dp, gelb.copy(alpha = 0.4f), form).padding(horizontal = 12.dp, vertical = 8.dp))
+                    }
                     // COROS hat die Erneuerung abgelehnt (19.10.2026, wie im Web): ehrlich sagen und
                     // neu verbinden lassen statt „Verbunden“. Neu verbinden ersetzt die Tokens am Link.
                     if (st.linked && st.expired) {

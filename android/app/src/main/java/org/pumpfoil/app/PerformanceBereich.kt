@@ -69,7 +69,7 @@ import kotlinx.serialization.SerialName
 import java.time.LocalDate
 
 /**
- * Home › Performance (Web PerformanceBereich.tsx, 18.11.2026; Idee eines Fahrers). Je Kalendertag (UTC) die EIGENE
+ * Community › Performance (bis 24.12.2026 Home › Performance; Web PerformanceBereich.tsx, 18.11.2026; Idee eines Fahrers). Je Kalendertag (UTC) die EIGENE
  * Platzierung in vier Kategorien gegen alle Fahrer weltweit (Server /api/community/performance). Foil Scoot nur
  * zusammen mit Pumpfoil (Jan 18.11.: zu wenige Scooter fuer ein eigenes Feld).
  * 18.11. abends wie Web: Unterreiter Uebersicht | Verlauf, Kategorie-Tabelle, Bestleistungen, Platz je Tag je Kategorie,
@@ -124,12 +124,14 @@ data class PerfSaison(val jahr: Int = 2027, val gestartet: Boolean = false, val 
 data class PerfAntwort(val sport: String = "pumpfoil", @SerialName("min_feld") val minFeld: Int = 5, val ab: String = "",
                        val kategorien: Map<String, List<PerfZeile>> = emptyMap(), val saison: PerfSaison? = null,
                        // begonnene Saisons -> Zeitraum „Seit 1.1.<jahr>" (Web 21.11.2026)
-                       @SerialName("saison_jahre") val saisonJahre: List<Int> = emptyList())
+                       @SerialName("saison_jahre") val saisonJahre: List<Int> = emptyList(),
+                       // von einem Admin fuer die Saison herausgenommen (Server seit 24.12.2026), sonst null
+                       val sperre: PerfSperre? = null)
 
 // Zwei Tempo-, zwei Ausdauer-Kategorien (Vorschlag eines Fahrers 19.11.2026, Jan 20.11.): Zeit auf dem Foil am Tag statt
 // laengster Laufzeit (die war dem laengsten Lauf zu aehnlich). Der Server liefert `run_time` fuer aeltere Apps weiter.
 private val KATS = listOf("sprint_100m", "sprint_60s", "run_distance", "foil_time_day")
-private val PerfCyan = Color(0xFF22D3EE)   // Markenfarbe (brand-design)
+internal val PerfCyan = Color(0xFF22D3EE)   // Markenfarbe (brand-design)
 private val BandGruen = Color(0xFF10B981)
 private val BandGelb = Color(0xFFF59E0B)
 private val VorlGelb = Color(0xFFFCD34D)   // Hinterlegung des laufenden (vorlaeufigen) Tags, wie Web amber-300
@@ -149,7 +151,7 @@ private val BUCKETS: List<Pair<String, (Int) -> Boolean>> = listOf(
     // Weitere Stufen (Jan 18.11.2026): die Felder haben 15 bis 80 Fahrer, „11+" sagte zu wenig.
     "11–20" to { p -> p in 11..20 }, "21–30" to { p -> p in 21..30 }, "31–50" to { p -> p in 31..50 }, "51+" to { p -> p > 50 })
 
-private fun wertText(k: String, v: Double): String = when (k) {
+internal fun perfWertText(k: String, v: Double): String = when (k) {
     "sprint_100m", "sprint_60s" -> "%.1f km/h".format(v * 3.6)
     "run_distance" -> if (v >= 1000) String.format(java.util.Locale.ROOT, "%.1f km", v / 1000) else "${Math.round(v)} m"   // ab 1000 m in km (Web 21.11.2026)
     else -> { val s = Math.round(v).toInt()
@@ -163,12 +165,14 @@ private fun schnitt(xs: List<Double>) = if (xs.isEmpty()) 0.0 else xs.sum() / xs
 private val KAT_ICON = mapOf("sprint_100m" to R.drawable.perf_sprint100, "sprint_60s" to R.drawable.perf_sprint_minute,
     "run_distance" to R.drawable.perf_longest_run, "foil_time_day" to R.drawable.perf_foil_time)
 
+internal fun perfKatIcon(k: String): Int? = KAT_ICON[k]
+
 /** Akzent wie Web text-brand-700 / dark:text-brand-400 */
 @Composable
-private fun perfAkzent(): Color = if (teamDunkel()) Color(0xFF22D3EE) else Color(0xFF0E7490)
+internal fun perfAkzent(): Color = if (teamDunkel()) Color(0xFF22D3EE) else Color(0xFF0E7490)
 
 @Composable
-private fun PerfIcon(res: Int, groesse: androidx.compose.ui.unit.Dp) =
+internal fun PerfIcon(res: Int, groesse: androidx.compose.ui.unit.Dp) =
     Icon(painterResource(res), contentDescription = null, tint = perfAkzent(), modifier = Modifier.size(groesse))
 
 /** Verweis auf einen einzelnen Lauf: direkt der Lauf, bei Sprints mit Sprint-Anzeige (wie die Bestenlisten). */
@@ -210,12 +214,12 @@ private fun zellFarbe(perz: Double): Color = PerfCyan.copy(alpha = (0.12 + 0.78 
 // Federation (07.12.2026, web FedPerformanceTor): ohne „Ja … weltweite Ranglisten" steht statt des Boards die Beitrittsanfrage;
 // ohne Federation (404) bleibt alles wie bisher.
 @Composable
-fun PerformanceBereich(onOpenSession: (Int) -> Unit) {
-    FedPerformanceTor { PerformanceInhalt(onOpenSession) }
+fun PerformanceBereich(onOpenSession: (Int) -> Unit, rand: androidx.compose.ui.unit.Dp = 0.dp) {
+    FedPerformanceTor { PerformanceInhalt(onOpenSession, rand) }
 }
 
 @Composable
-private fun PerformanceInhalt(onOpenSession: (Int) -> Unit) {
+private fun PerformanceInhalt(onOpenSession: (Int) -> Unit, rand: androidx.compose.ui.unit.Dp) {
     // Vorgabe nach der eigenen Standard-Sportart (Web 21.11.2026): Foil-Scoot-Fahrer sehen die Mischung
     var sport by rememberSaveable { mutableStateOf(if (standardSport == "foil_scoot") "pumpfoil+foil_scoot" else "pumpfoil") }
     // s<Jahr> | 30 | 25; Vorgabe die Saison des laufenden Jahres (Jan 18.12.2026: „Season 2026 und Season 2027 und standard halt
@@ -261,6 +265,7 @@ private fun PerformanceInhalt(onOpenSession: (Int) -> Unit) {
         Reiterleiste(listOf(ReiterDef("tage", I18n.t("perf.tab.tage")), ReiterDef("saison", I18n.t("perf.rangliste.titel"))) +
             (if (daten?.saison != null || unter == "punkte") listOf(ReiterDef("punkte", I18n.t("perf.punkteTag"))) else emptyList()),
             unter, { unter = it }, stufe = 2, modifier = Modifier.padding(bottom = 10.dp))
+        Column(Modifier.fillMaxWidth().padding(horizontal = rand)) {
         // Saison-Auswahl fuer Tageswertung UND Saison-Rangliste (wie Web); nur die Regeln („Punkte") brauchen keine
         if (unter == "tage" || unter == "saison") {
         Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -275,6 +280,7 @@ private fun PerformanceInhalt(onOpenSession: (Int) -> Unit) {
         }
 
         val d = daten
+        d?.sperre?.let { SperreHinweis(it) }
         when {
             fehler != null -> Text(fehler!!, color = MaterialTheme.colorScheme.error)
             d == null -> Box(Modifier.fillMaxWidth().padding(24.dp)) { CircularProgressIndicator(Modifier.align(Alignment.Center)) }
@@ -295,7 +301,7 @@ private fun PerformanceInhalt(onOpenSession: (Int) -> Unit) {
             }
             else -> {
                 // Ohne gewertete Tage dasselbe Layout mit „–" bzw. 0 (Web, Jan 07.12.2026); der Satz bleibt als Hinweis darueber
-                if (alle.isEmpty()) Text(I18n.t("perf.leer"), style = MaterialTheme.typography.bodyMedium,
+                if (alle.isEmpty() && d.sperre == null) Text(I18n.t("perf.leer"), style = MaterialTheme.typography.bodyMedium,
                     modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp).clip(RoundedCornerShape(8.dp))
                         .background(PerfCyan.copy(alpha = 0.10f)).padding(horizontal = 12.dp, vertical = 8.dp))
                 // Tipp auf die Saison-Kachel schaltet Gesamtpunkte / Ø je Tag um (Web, Jan 07.12.2026). Aeltere Server ohne Ø:
@@ -318,6 +324,25 @@ private fun PerformanceInhalt(onOpenSession: (Int) -> Unit) {
         // Einleitung klein ganz unten (Jan 20.11.2026: „den hinweis weg oder ganz nach unten")
         Text(I18n.t("perf.intro").replace("{n}", "${daten?.minFeld ?: 5}"), style = MaterialTheme.typography.bodySmall,
             color = grau, modifier = Modifier.padding(bottom = 12.dp))
+        }
+    }
+}
+
+/** Von einem Admin fuer die Saison aus dem Board genommen (Web Sperre, 24.12.2026): Grund + Weg zum Admin. Einen eigenen Austritt
+ *  gibt es bewusst nicht. */
+@Composable
+private fun SperreHinweis(s: PerfSperre) {
+    val dm = LocalOpenDm.current
+    val form = RoundedCornerShape(12.dp)
+    Column(Modifier.fillMaxWidth().padding(bottom = 10.dp).clip(form).background(BandGelb.copy(alpha = 0.10f))
+        .border(1.dp, BandGelb.copy(alpha = 0.5f), form).padding(14.dp)) {
+        Text(I18n.t("perf.sperre.titel").replace("{jahr}", "${s.jahr}"), fontWeight = FontWeight.SemiBold)
+        Text(I18n.t("perf.sperre.text"), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 4.dp))
+        s.grund?.takeIf { it.isNotBlank() }?.let {
+            Text(I18n.t("perf.sperre.grund").replace("{grund}", it), style = MaterialTheme.typography.bodyMedium,
+                fontWeight = FontWeight.Medium, modifier = Modifier.padding(top = 8.dp))
+        }
+        if (s.von != null && dm != null) Button(onClick = { dm(s.von) }, modifier = Modifier.padding(top = 10.dp)) { Text(I18n.t("perf.sperre.schreiben")) }
     }
 }
 
@@ -418,7 +443,7 @@ private fun UebersichtTeil(je: Map<String, List<PerfZeile>>, alle: List<PerfZeil
                             PerfIcon(KAT_ICON.getValue(k), 32.dp)
                             Spacer(Modifier.width(6.dp))
                             Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
-                                Text(b?.let { wertText(k, it.wert) } ?: "–", style = MaterialTheme.typography.titleMedium,
+                                Text(b?.let { perfWertText(k, it.wert) } ?: "–", style = MaterialTheme.typography.titleMedium,
                                     fontWeight = FontWeight.SemiBold, maxLines = 1)
                                 Text(I18n.t("perf.kat.$k"), style = MaterialTheme.typography.labelSmall, color = grau, maxLines = 1,
                                     overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center)

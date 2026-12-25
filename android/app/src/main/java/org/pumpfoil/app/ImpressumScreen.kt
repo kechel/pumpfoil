@@ -52,9 +52,11 @@ fun ImpressumScreen(onBack: () -> Unit) {
 
             // Abschnitte und Reihenfolge wie web pages/Impressum.tsx (Stand 16.11.2026); Texte aus I18nEvents.kt (gen-i18n-android-teams.py).
             Section("imp.publicTitle", null, listOf("imp.public1", "imp.public2", "imp.public3", "imp.public4"), null)
-            Section("imp.communityTitle", "imp.communityIntro", (1..8).map { "imp.community$it" }, "imp.communityNote")
+            Section("imp.communityTitle", "imp.communityIntro", (1..9).map { "imp.community$it" }, "imp.communityNote")
             Section("imp.friendsTitle", null, listOf("imp.friends1", "imp.friends2", "imp.friends3"), null)
             Section("imp.teamsTitle", null, (1..5).map { "imp.teams$it" }, null)
+            // Netz (Web fedTitle … fedNote): die Texte der anderen Abschnitte verweisen darauf („siehe Pumpfoil-Netz")
+            Section("imp.fedTitle", "imp.fedIntro", (1..7).map { "imp.fed$it" } + "imp.fedMeldung" + (8..11).map { "imp.fed$it" }, "imp.fedNote", vorabKey = "imp.fedRuht")
             Section("imp.ownerTitle", null, (1..6).map { "imp.owner$it" }, null)
             Section("imp.operatorTitle", null, listOf("imp.operator1", "imp.operator2", "imp.operator3"), null)
             Section("imp.hostTitle", null, listOf("imp.host1", "imp.host2"), null)
@@ -92,10 +94,11 @@ private fun Body(text: String) {
 
 
 @Composable
-private fun Section(titleKey: String, introKey: String?, bulletKeys: List<String>, noteKey: String?) {
+private fun Section(titleKey: String, introKey: String?, bulletKeys: List<String>, noteKey: String?, vorabKey: String? = null) {
     Spacer(Modifier.height(14.dp))
     Text(I18n.t(titleKey), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.primary)
     Spacer(Modifier.height(4.dp))
+    vorabKey?.let { RichTextView(I18n.t(it), MaterialTheme.typography.bodyMedium, MaterialTheme.colorScheme.onSurface); Spacer(Modifier.height(4.dp)) }
     introKey?.let { Body(I18n.t(it)); Spacer(Modifier.height(4.dp)) }
     bulletKeys.forEach { k ->
         Row(Modifier.padding(vertical = 1.dp)) {

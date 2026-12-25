@@ -344,10 +344,10 @@ fun HomeScreen(onOpen: (Int, Long?) -> Unit, onOpenSessions: () -> Unit = {}, on
             // „Spots" nur mit Homespot oder eigenen Spots, „Profil" nur mit bekannter eigener ID (wie PersonalHome.tsx).
             // Abzeichen am Reiter „Team" (Web 06.11.2026): LIVE bzw. Zahl der kommenden Events der eigenen Teams.
             val teamEvAbz = rememberEventAbzeichen(meine = true)
-            // Reihenfolge wie im Web (Jan 21.11.2026): Overview, Performance, Spots, Team, Records, Stats, Watches, Profile
+            // Reihenfolge wie im Web (Jan 21.11.2026): Overview, Spots, Team, Records, Stats, Watches, Profile. Performance ist
+            // seit 24.12.2026 ein Reiter der Community (CommunityScreen)
             val homeReiter = listOfNotNull(
                 ReiterDef("uebersicht", I18n.t("tab.overview")),
-                ReiterDef("performance", I18n.t("tab.performance")),
                 if (homespotId != null || !meineSpots.isNullOrEmpty()) ReiterDef("spots", I18n.t("nav.spots")) else null,
                 ReiterDef("team", I18n.t("tab.team"),
                     badge = if (teamEvAbz.live || teamEvAbz.bald > 0) ({ EventAbzeichen(teamEvAbz.live, teamEvAbz.bald) }) else null),
@@ -356,9 +356,9 @@ fun HomeScreen(onOpen: (Int, Long?) -> Unit, onOpenSessions: () -> Unit = {}, on
                 ReiterDef("uhren", I18n.t("ptab.watches")),
                 if ((profile?.id ?: 0) > 0) ReiterDef("profil", I18n.t("nav.profile")) else null)
             var tab by rememberReiter("home", homeReiter.map { it.id }, "uebersicht")
-            // Spots, Uhren und Performance (Unterreiter seit 05.12.2026, Web 4f5ff5a42) haben eine zweite Zeile darunter ->
+            // Spots und Uhren haben eine zweite Zeile darunter ->
             // den aktiven Reiter in ihrer Farbe hinterlegen.
-            val mitUnterzeile = tab == "spots" || tab == "uhren" || tab == "performance"
+            val mitUnterzeile = tab == "spots" || tab == "uhren"
             Reiterleiste(homeReiter, tab, { tab = it }, unter = mitUnterzeile)
             Spacer(Modifier.height(if (mitUnterzeile) 0.dp else 10.dp))
 
@@ -480,6 +480,8 @@ fun HomeScreen(onOpen: (Int, Long?) -> Unit, onOpenSessions: () -> Unit = {}, on
                 WeatherCard(sw)
                 Spacer(Modifier.height(10.dp))
             }
+            // Performance: letzter gewerteter Tag + Saisonstand, fuehrt zum Board in der Community (Web PerformanceZeile, 24.12.2026)
+            PerformanceZeile(tick, standardSport, Modifier.padding(vertical = 8.dp))
             // „Neue Kommentare & Likes" (Web NeuBeiMir) zwischen den eigenen Sessions und dem Community-Link.
             if (social) NeuBeiMir(onOpenSession = { onOpen(it, null) }, onOpenKommentare = onOpenKommentare)
             // Freunde mit ihrer letzten Session (Web PersonalHome FreundeLetzte), darunter der Community-Link.
@@ -570,10 +572,6 @@ fun HomeScreen(onOpen: (Int, Long?) -> Unit, onOpenSessions: () -> Unit = {}, on
             if (tab == "spots") {
                 HomeSpotsBereich(homespotId, homespotLink, meineSpots, onOpen = { onOpen(it, null) }, onOpenSpot = onOpenSpot)
             }   // spots
-
-            if (tab == "performance") {
-                PerformanceBereich(onOpenSession = { onOpen(it, null) })
-            }   // performance
 
             if (tab == "uhren") {
                 UhrenKontenBereich()

@@ -774,6 +774,7 @@ struct SessionRow: View {
 
     var body: some View {
         zeile
+            .onAppear { PerfPunkteStore.shared.laden() }
             .contextMenu {
                 Button {
                     compare.toggle(session.id)
@@ -835,7 +836,10 @@ struct SessionRow: View {
             headRow
             media   // Foto/Video als eigene Zeile DARUNTER
             statsLine
-            vergleichKnopf
+            HStack(spacing: 12) {
+                PerfPunkteMarke(sessionId: session.id)   // Punkte im Performance-Board (24.12.2026)
+                vergleichKnopf
+            }
             bottomRow
         }
         .padding(.vertical, 4)
@@ -1316,6 +1320,7 @@ struct KompaktZeile: View {
                 .font(.caption).foregroundStyle(.secondary)
         } else if let id = likeId {
             HStack(spacing: 6) {
+                PerfPunkteMarke(sessionId: id)
                 LikeButton(sessionId: id, liked: liked, count: likeCount).fixedSize()
                 KommentarZahl(n: kommentare)
             }

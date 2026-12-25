@@ -72,6 +72,8 @@ struct LinkedAccountsView: View {
                             connected: st.linked && !abgelaufen, logo: p.logo) {
                             // Garmin: zwei Schritte, bis Uhr-Kopplung UND Garmin Connect stehen (Web GarminCard, 05.11.2026).
                             if p.id == "garmin" { GarminBeidesHinweis(zu: "code", wann: "nichtBeide") }
+                            // Verbindungslimit bei Garmin (web 23.12.2026), Schalter am Server; der Knopf bleibt.
+                            if p.id == "garmin", !st.linked, st.limit == true { GarminLimitHinweis(lang: lang) }
                             // COROS hat die Erneuerung abgelehnt (19.10.2026, wie im Web): ehrlich sagen und
                             // neu verbinden lassen statt „Verbunden“. Neu verbinden ersetzt die Tokens am Link.
                             if abgelaufen {
@@ -249,6 +251,18 @@ struct LinkedAccountsView: View {
 /// Partner offen, und eine App auf der Uhr laesst Xiaomi nicht zu). Der Umweg ist aber offiziell:
 /// Xiaomi und Suunto haben ihre Apps 2024 miteinander verbunden, weltweit ausser China. Deshalb
 /// steht hier eine Anleitung und keine Xiaomi-Verknuepfung — Spiegel der PWA (`db914137`).
+/// Garmin nimmt gerade vermutlich keine neuen Verknuepfungen an (web GarminCard, 23.12.2026).
+private struct GarminLimitHinweis: View {
+    let lang: String
+    var body: some View {
+        Text(Loc.t("garmin.limit", lang)).font(.subheadline)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.horizontal, 12).padding(.vertical, 8)
+            .background(Color.orange.opacity(0.10)).clipShape(RoundedRectangle(cornerRadius: 8))
+            .overlay(RoundedRectangle(cornerRadius: 8).stroke(Color.orange.opacity(0.4), lineWidth: 1))
+    }
+}
+
 /// Garmin Connect: Hinweis bei ausgeschaltetem Teilen und die vier Punkte wie im Web (LinkedAccounts.tsx GarminCard).
 private struct GarminHinweise: View {
     let lang: String

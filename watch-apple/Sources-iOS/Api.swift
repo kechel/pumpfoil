@@ -935,15 +935,9 @@ enum Api {
         try await sendVoid("/api/sessions/\(id)/appeal", method: "POST", body: ["text": text])
     }
 
-    // Melde-Zähler + eigene Stimmen einer Session. GET .../social und POST .../vote liefern
-    // dieselben Felder (Server: _vote_counts), deshalb ein gemeinsamer Typ; die Extras von
-    // /social (photos/videos) ignoriert der Decoder. Felder optional = defensiv.
-    struct VoteState: Decodable {
-        let fake_count: Int?
-        let my_fake: Bool?
-        let inappropriate_count: Int?
-        let my_inappropriate: Bool?
-        let blocked_media: Int?    // gesperrte Fotos + Videos (nur GET social, 12.11.2026)
+    // GET .../social — die App braucht nur noch die gesperrten Medien (das Melden der Session entfiel am 24.12.2026).
+    struct SessionSozial: Decodable {
+        let blocked_media: Int?    // gesperrte Fotos + Videos (12.11.2026)
     }
 
     // Medium melden (12.11.2026, Web Home.tsx): das Foto/Video, nicht die Session. Ab 3 Meldungen gesperrt.
@@ -953,15 +947,8 @@ enum Api {
         return r.hidden ?? false
     }
 
-    static func sessionVotes(_ id: Int) async throws -> VoteState {
+    static func sessionSozial(_ id: Int) async throws -> SessionSozial {
         try await request("/api/community/sessions/\(id)/social", method: "GET", body: nil, auth: true)
-    }
-
-    // Umschalten (nochmal senden = Stimme zurückziehen). Antwort = neuer Zähler-Stand, damit die
-    // Knöpfe ohne zweiten Request aktuell sind.
-    @discardableResult
-    static func vote(_ id: Int, kind: String) async throws -> VoteState {
-        try await request("/api/community/sessions/\(id)/vote?kind=\(kind)", method: "POST", body: nil, auth: true)
     }
 
     // --- Spot-Beschreibungen ---
@@ -1513,6 +1500,8 @@ enum Api {
         let expired: Bool?
         /// Garmin (05.11.2026): Teilen in Garmin Connect ausgeschaltet -> false. Andere Anbieter: fehlt.
         var activity_export: Bool? = nil
+        /// Garmin (23.12.2026): Garmin nimmt gerade vermutlich keine neuen Verknuepfungen an -> Hinweis auf der Karte. Aeltere Server: fehlt.
+        var limit: Bool? = nil
     }
     private struct ConnectResp: Decodable { let authorize_url: String }
 
@@ -1667,7 +1656,7 @@ enum Api {
         return try await request("/api/community/foil-stats" + q, method: "GET", body: nil, auth: true)
     }
 
-    /// Home › Performance: eigene Tagesplatzierungen; sport "pumpfoil" oder "pumpfoil+foil_scoot" (18.11.2026).
+    /// Community › Performance: eigene Tagesplatzierungen; sport "pumpfoil" oder "pumpfoil+foil_scoot" (18.11.2026).
     /// `jahr` (18.12.2026): Saison der Rangliste (web api.performance); nil = laufende Saison wie bisher.
     static func performance(sport: String, jahr: Int? = nil) async throws -> PerfAntwort {
         let s: String = queryWert(sport)

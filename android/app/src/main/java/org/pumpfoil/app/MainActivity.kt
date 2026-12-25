@@ -357,6 +357,11 @@ fun MainScaffold(onLogout: () -> Unit) {
                 ReiterSpeicher.von("federation", "netz").value = "zustimmung"
                 nav.zuEinstellungen("federation")
             },
+            LocalOpenPerformance provides {
+                ReiterSpeicher.von("community", "bestenliste").value = "performance"
+                nav.switchTab("community")
+            },
+            LocalOpenDm provides (if (social) ({ uid: Int -> nav.navigate("dm/$uid") }) else null),
             LocalOpenSessionLauf provides { sid: Int, lauf: Int?, sprint: String? ->
                 nav.navigate("session/$sid" + listOfNotNull(lauf?.let { "run=$it" }, sprint?.let { "sprint=${Uri.encode(it)}" })
                     .takeIf { it.isNotEmpty() }?.joinToString("&", prefix = "?").orEmpty())

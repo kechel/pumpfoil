@@ -187,6 +187,7 @@ internal fun SessionZeile(
                     Kennzahlen(kennzahlen, Modifier.weight(1f, fill = false))
                 }
                 abzeichen?.let { Spacer(Modifier.width(6.dp)); it() }
+                PerfPunkteMarke(sessionId, Modifier.padding(start = 6.dp))   // nur an eigenen Sessions
                 KommentarZahl(kommentare)
                 LikeToggle(sessionId, liked, likeCount)
                 Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null,

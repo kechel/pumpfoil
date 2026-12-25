@@ -26,6 +26,7 @@ struct HomeView: View {
     @State private var stats: OverallStats?
     @State private var latest: [SessionSummary] = []
     @State private var latestGeladen = false   // vorher kein „keine Sessions" (s. load)
+    @State private var perfKurz: PerfKurz?     // Zeile „Performance" unter den letzten Sessions (PerfPunkte.swift)
     @State private var weather: SpotWeather?
     // Homespot als Link in der Zeile „Letzte Sessions" (Jan, 16.10.2026)
     @State private var homespotName: String? = nil
@@ -138,7 +139,7 @@ struct HomeView: View {
 
     private var homeReiterleiste: some View {
         Reiterleiste(reiter: homeReiter, aktiv: Binding(get: { homeTab }, set: { homeTab = $0; ReiterSpeicher.setze("home", $0) }),
-                     unter: homeTab == "spots" || homeTab == "uhren" || homeTab == "stats" || homeTab == "performance")
+                     unter: homeTab == "spots" || homeTab == "uhren" || homeTab == "stats")
     }
 
     private var homeStack: some View {
@@ -159,8 +160,6 @@ struct HomeView: View {
             case "team": HomeTeamsListe(lang: lang, neuLadenTick: sync.tick, teamEvents: teamEvents)
             case "spots": HomeSpotsBereich(lang: lang, liste: meineSpots, homespotName: homespotName)
             case "stats": homeStats
-            // Federation (07.12.2026, web FedPerformanceTor): ohne „Ja … weltweite Ranglisten" statt des Boards die Beitrittsanfrage
-            case "performance": FedPerformanceTor(lang: lang) { PerformanceBereich(lang: lang, meineId: session.profile?.id) }
             default: homeUebersicht
             }
         }
@@ -168,9 +167,9 @@ struct HomeView: View {
     }
 
     private var homeReiter: [ReiterDef] {
-        // Reihenfolge wie im Web (Jan 21.11.2026): Overview, Performance, Spots, Team, Records, Stats, Watches, Profile
-        var r: [ReiterDef] = [ReiterDef(id: "uebersicht", label: Loc.t("tab.overview", lang)),
-                              ReiterDef(id: "performance", label: Loc.t("tab.performance", lang))]
+        // Reihenfolge wie im Web (Jan 21.11.2026): Overview, Spots, Team, Records, Stats, Watches, Profile. Performance ist seit
+        // 24.12.2026 ein Reiter der Community (CommunityView).
+        var r: [ReiterDef] = [ReiterDef(id: "uebersicht", label: Loc.t("tab.overview", lang))]
         // „Spots" nur mit Homespot oder eigenen Spots (wie im Web).
         if homespotName != nil || !(meineSpots ?? []).isEmpty { r.append(ReiterDef(id: "spots", label: Loc.t("nav.spots", lang))) }
         // Abzeichen: LIVE bzw. Zahl der kommenden Events der eigenen Teams (web 03fd4574).
@@ -226,6 +225,8 @@ struct HomeView: View {
         if let n = session.profile?.needs_classification, n > 0 { needsClassHint(n) }
         if let n = session.profile?.sorted_out_new, n > 0 { aussortiertHinweis(n) }
         latestSection
+        // Bester Platz am letzten gewerteten Tag + Saisonstand, fuehrt zu Community › Performance (web PerformanceZeile, 24.12.2026).
+        if let p = perfKurz, p.tag != nil { PerfHomeZeile(d: p, lang: lang) }
         // Neue Kommentare & Likes an den eigenen Sessions (PWA NeuBeiMir, 03.11.2026) — direkt unter den letzten Sessions.
         NeuBeiMirAbschnitt(lang: lang, neuLadenTick: sync.tick)
         // Freunde mit ihrer letzten Session (PWA FreundeLetzte), darunter der Community-Link.
@@ -713,6 +714,10 @@ struct HomeView: View {
         // `homespot_effective` statt `homespot` (s. settings.py): sonst blieb die Wetterkarte
         // bei fast allen aus, obwohl das Profil „Automatisch (letzte Session)" versprach.
         let einst = try? await Api.settings()
+        // Standard-Sportart fuer Performance (Foil-Scoot-Fahrer sehen die Mischung) und die Sortierung der Sportart-Listen.
+        if let ds = einst?["default_sport_class"] as? String, !ds.isEmpty { standardSport = ds }
+        if let pk = try? await Api.performanceKurz(sport: perfStandardSport()) { perfKurz = pk }
+        PerfPunkteStore.shared.laden()
         let hs = (einst?["homespot_effective"] as? String) ?? (einst?["homespot"] as? String)
         if let hs, !hs.isEmpty { weather = try? await Api.spotWeather(hs) } else { weather = nil }
         homespotName = (hs?.isEmpty == false) ? hs : nil
@@ -1029,7 +1034,7 @@ private func dayLabel(_ i: Int, _ date: String?, _ lang: String) -> String {
 func meterOderKm(_ m: Double) -> String { m < 1000 ? "\(Int(m.rounded())) m" : String(format: "%.2f km", m / 1000) }
 
 
-// MARK: - Home › Performance (Web PerformanceBereich.tsx, 18.11.2026; Idee eines Fahrers)
+// MARK: - Community › Performance (bis 24.12.2026 Home › Performance; Web PerformanceBereich.tsx, 18.11.2026; Idee eines Fahrers)
 // Je Kalendertag (UTC) die EIGENE Platzierung in vier Kategorien gegen alle Fahrer weltweit (/api/community/performance).
 // Foil Scoot nur zusammen mit Pumpfoil (Jan 18.11.: zu wenige Scooter fuer ein eigenes Feld). Hier statt in einer neuen
 // Datei, damit kein xcodegen-Lauf noetig ist.
@@ -1113,21 +1118,22 @@ struct PerfAntwort: Codable {
     let ab: String
     let kategorien: [String: [PerfZeile]]
     let saison: PerfSaison?
+    var sperre: PerfSperreInfo? = nil // von einem Admin fuer diese Saison herausgenommen (24.12.2026, PerfPunkte.swift)
     let saison_jahre: [Int]?          // begonnene Saisons -> Zeitraum „Seit 1.1.<jahr>" (Web 21.11.2026)
 }
 
 // Zwei Tempo-, zwei Ausdauer-Kategorien (Vorschlag eines Fahrers 19.11.2026, Jan 20.11.): Zeit auf dem Foil am Tag statt
 // laengster Laufzeit. Der Server liefert `run_time` fuer aeltere Apps weiter.
 private let perfKats: [String] = ["sprint_100m", "sprint_60s", "run_distance", "foil_time_day"]
-private let perfCyan = Color(red: 34 / 255, green: 211 / 255, blue: 238 / 255)   // Markenfarbe (brand-design)
+let perfCyan = Color(red: 34 / 255, green: 211 / 255, blue: 238 / 255)   // Markenfarbe (brand-design)
 // Akzent wie Web text-brand-700 / dark:text-brand-400
-private let perfAkzent = Color(UIColor { $0.userInterfaceStyle == .dark
+let perfAkzent = Color(UIColor { $0.userInterfaceStyle == .dark
     ? UIColor(red: 34 / 255, green: 211 / 255, blue: 238 / 255, alpha: 1)
     : UIColor(red: 14 / 255, green: 116 / 255, blue: 144 / 255, alpha: 1) })
 // Eigene Icons wie im Web (scripts/perf-icons/bauen.py erzeugt die Assets aus web Icons.tsx, Jan 20.11.2026)
-private let perfKatIcon: [String: String] = ["sprint_100m": "PerfSprint100", "sprint_60s": "PerfSprintMinute",
+let perfKatIcon: [String: String] = ["sprint_100m": "PerfSprint100", "sprint_60s": "PerfSprintMinute",
                                              "run_distance": "PerfLongestRun", "foil_time_day": "PerfFoilTime"]
-private func perfIcon(_ name: String, _ groesse: CGFloat) -> some View {
+func perfIcon(_ name: String, _ groesse: CGFloat) -> some View {
     Image(name).renderingMode(.template).resizable().scaledToFit().frame(width: groesse, height: groesse)
         .foregroundStyle(perfAkzent).accessibilityHidden(true)
 }
@@ -1142,7 +1148,7 @@ private let perfBuckets: [(String, (Int) -> Bool)] = [
     ("11–20", { $0 >= 11 && $0 <= 20 }), ("21–30", { $0 >= 21 && $0 <= 30 }), ("31–50", { $0 >= 31 && $0 <= 50 }),
     ("51+", { $0 > 50 })]
 
-private func perfWertText(_ k: String, _ v: Double) -> String {
+func perfWertText(_ k: String, _ v: Double) -> String {
     if k == "sprint_100m" || k == "sprint_60s" { return String(format: "%.1f km/h", v * 3.6) }
     if k == "run_distance" { return v >= 1000 ? String(format: "%.1f km", v / 1000) : "\(Int(v.rounded())) m" }   // ab 1000 m in km (Web 21.11.2026)
     let s: Int = Int(v.rounded())
@@ -1159,7 +1165,7 @@ struct PerformanceBereich: View {
     let lang: String
     var meineId: Int? = nil      // eigene Zeile in der Saison-Rangliste hervorheben
     // Vorgabe nach der eigenen Standard-Sportart (Web 21.11.2026): Foil-Scoot-Fahrer sehen die Mischung
-    @State private var sport: String = standardSport == "foil_scoot" ? "pumpfoil+foil_scoot" : "pumpfoil"
+    @State private var sport: String = perfStandardSport()
     // s<Jahr> | 30 | 25; Vorgabe die Saison des laufenden Jahres (Jan 18.12.2026: „Season 2026 und Season 2027 und standard
     // halt das aktuelle jahr", wie Web)
     @State private var zeitraum: String = "s\(PerformanceSaisons.jahrUTC)"
@@ -1246,6 +1252,7 @@ struct PerformanceBereich: View {
             // Unterreiter Tageswertung | Saison-Rangliste (web 4f5ff5a42); der Zeitraum gilt nur fuer die Tageswertung
             Reiterleiste(reiter: perfReiter, aktiv: Binding(get: { unterAktiv }, set: { subSetzen($0) }),
                          stufe: 2)
+            if let sp = daten?.sperre { PerfSperreKarte(s: sp, lang: lang) }
             if saisonAnsicht {
                 // Saison-Auswahl auch hier (wie Web; Jan 19.12.2026: Auswahl fehlte in der Saison-Rangliste)
                 auswahl
@@ -1323,7 +1330,7 @@ struct PerformanceBereich: View {
                 .overlay(RoundedRectangle(cornerRadius: 8).stroke(Color.orange.opacity(0.4), lineWidth: 1))
             Text(Loc.t("perf.einladung.datei", lang)).font(.subheadline)
             HStack(spacing: 12) {
-                Button(Loc.t("linked.title", lang)) { GarminZiel.oeffnen("gc") }.buttonStyle(.borderedProminent)
+                Button(Loc.t("linked.title", lang)) { PerformanceZiel.kontenOeffnen() }.buttonStyle(.borderedProminent)
                 if let u = URL(string: Api.baseURL + "/nerd-analysen-10") {
                     Link(Loc.t("perf.einladung.mehr", lang) + " →", destination: u).font(.subheadline.weight(.semibold))
                 }
@@ -1421,7 +1428,7 @@ struct PerformanceBereich: View {
             ProgressView().frame(maxWidth: .infinity)
         } else {
             // Ohne gewertete Tage dasselbe Layout mit „–" bzw. 0 (Web, Jan 07.12.2026); der Satz bleibt als Hinweis darueber
-            if alle.isEmpty {
+            if alle.isEmpty && daten?.sperre == nil {
                 Text(Loc.t("perf.leer", lang)).font(.body).frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.horizontal, 12).padding(.vertical, 8)
                     .background(perfCyan.opacity(0.10)).clipShape(RoundedRectangle(cornerRadius: 8))
