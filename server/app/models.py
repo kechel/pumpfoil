@@ -19,6 +19,7 @@ from sqlalchemy import (
     String,
     Text,
     UniqueConstraint,
+    event,
 )
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -2512,3 +2513,21 @@ class KunstMeldung(Base):
     user_id: Mapped[int] = mapped_column(Integer, ForeignKey("users.id"))
     grund: Mapped[str | None] = mapped_column(Text)
     am: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc))
+
+
+def _ort_bei_training(mapper, connection, s) -> None:
+    """Trockentraining (training.TRAINING, z. B. Seilspringen) findet meist zu Hause statt: beim Anlegen und beim Umstellen auf
+    so eine Sportart ist der Ort verborgen, solange der Besitzer sich fuer die Session nicht festgelegt hat (Jans OK
+    26.12.2026). Danach gilt, was er einstellt. Hier und nicht an den einzelnen Stellen, weil die Sportart auf vielen Wegen
+    gesetzt wird (Uhr, Profil, Details, Admin, Trennen, Zusammenfuehren)."""
+    from sqlalchemy import inspect
+
+    from .training import TRAINING
+    if s.sport_class in TRAINING and s.ort_sichtbarkeit is None:
+        st = inspect(s)
+        if not st.persistent or st.attrs.sport_class.history.has_changes():
+            s.ort_sichtbarkeit = "hide"
+
+
+event.listen(Session, "before_insert", _ort_bei_training)
+event.listen(Session, "before_update", _ort_bei_training)

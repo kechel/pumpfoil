@@ -859,6 +859,42 @@
    }
   },
   {
+   "id": "jump_rope",
+   "gruppe": "fitness",
+   "foil": false,
+   "land": true,
+   "training": true,
+   "uhr": "Jump rope",
+   "profil": {
+    "pumpzahlen": false
+   },
+   "autofahrt_kmh": null,
+   "namen": {
+    "en": "Jump rope",
+    "de": "Seilspringen",
+    "de-AT": "Seilspringen",
+    "gsw": "Seiligumpe",
+    "fr": "Corde à sauter",
+    "it": "Salto con la corda",
+    "es": "Saltar a la comba",
+    "pt": "Pular corda",
+    "pt-PT": "Saltar à corda",
+    "nl": "Touwtjespringen",
+    "nb": "Hoppetau",
+    "fi": "Hyppynaru",
+    "cs": "Skákání přes švihadlo",
+    "hr": "Preskakanje užeta",
+    "da": "Sjipning",
+    "sv": "Hopprep",
+    "hu": "Ugrókötelezés",
+    "pl": "Skakanka",
+    "ru": "Скакалка",
+    "ja": "縄跳び",
+    "zh": "跳绳",
+    "id": "Lompat tali"
+   }
+  },
+  {
    "id": "other",
    "gruppe": null,
    "foil": false,

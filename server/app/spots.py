@@ -708,6 +708,9 @@ def _notes_umhaengen(db, quelle_id: int, ziel_id: int) -> None:
 # Zuordnungsfragen, Datenmuell, `other` (Sammelposten, dort waeren auch Rad und Laufen). Bis dahin bekam nur
 # `is_pumpfoil` einen Spot — schnelle Wing-/Kite-Sessions ohne Accel (gps_only, > 30 km/h) blieben ohne.
 ZUGEORDNET_QUELLEN = ("owner", "admin", "default", "file")
+# `other` und Trockentraining (training.TRAINING, Seilspringen zu Hause, 26.12.2026) bekommen nie einen Spot.
+from .training import TRAINING as _TRAINING  # noqa: E402
+OHNE_SPOT = ("other", *sorted(_TRAINING))
 
 
 def zugeordnet_cond():
@@ -715,14 +718,14 @@ def zugeordnet_cond():
     from sqlalchemy import and_, or_
     from . import models
     S = models.Session
-    return and_(S.sport_class.isnot(None), S.sport_class.notin_(("pumpfoil", "other")),
+    return and_(S.sport_class.isnot(None), S.sport_class.notin_(("pumpfoil", *OHNE_SPOT)),
                 S.sport_source.in_(ZUGEORDNET_QUELLEN), S.needs_classification.isnot(True),
                 or_(S.data_quality.is_(None), S.data_quality == "ok"), S.pumpfoil_override.isnot(False))
 
 
 def ist_zugeordnet(s) -> bool:
     """Python-Gegenstueck zu zugeordnet_cond() fuer eine geladene Session."""
-    return (s.sport_class not in (None, "pumpfoil", "other") and s.sport_source in ZUGEORDNET_QUELLEN
+    return (s.sport_class not in (None, "pumpfoil", *OHNE_SPOT) and s.sport_source in ZUGEORDNET_QUELLEN
             and not s.needs_classification and (s.data_quality in (None, "ok")) and s.pumpfoil_override is not False)
 
 
@@ -749,7 +752,7 @@ def gueltig_fuer_spot():
     return and_(S.deleted.isnot(True),
                 or_(S.is_pumpfoil.isnot(False),
                     and_(S.sport_source.in_(("owner", "admin")), S.sport_class.isnot(None),
-                         S.sport_class != "pumpfoil"),
+                         S.sport_class.notin_(("pumpfoil", *_TRAINING))),
                     zugeordnet_cond()))
 
 

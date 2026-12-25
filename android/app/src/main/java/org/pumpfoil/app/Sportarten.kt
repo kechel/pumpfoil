@@ -54,6 +54,8 @@ object Sportarten {
             namen = mapOf("en" to "Ski touring", "de" to "Skitour")),
         SportEintrag("snowboard_alpin", "schnee", foil = false, land = true, rekorde = "fahrten",
             namen = mapOf("en" to "Snowboard (alpine)", "de" to "Snowboard (alpin)")),
+        SportEintrag("jump_rope", "fitness", foil = false, land = true,
+            namen = mapOf("en" to "Jump rope", "de" to "Seilspringen")),
         SportEintrag("other", foil = false),
     )
 

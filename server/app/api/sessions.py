@@ -416,6 +416,8 @@ def _analysis_out(result: models.AnalysisResult | None, slim: bool = False, sens
         metrics = {k: v for k, v in metrics.items() if k != "sportregel"}
         if metrics.get("hoehe_fehlt"):
             metrics["hoehe_fehlt"] = {k: v for k, v in metrics["hoehe_fehlt"].items() if k != "kacheln"}
+    if slim and metrics and metrics.get("seil"):
+        metrics = {**metrics, "seil": {k: v for k, v in metrics["seil"].items() if k != "liste"}}
     segments = None
     if not slim:
         segments = p["segments"] if p else (json.loads(result.segments_json) if result.segments_json else None)
@@ -428,6 +430,10 @@ def _analysis_out(result: models.AnalysisResult | None, slim: bool = False, sens
         segments = PA.segs(segments)
     if session is not None and not slim:
         segments, metrics = uhr_takt_anhaengen(session, segments, metrics)
+        # Seilspringen: die Serien stehen schon in `segments`; nur ohne Spur (drinnen) kommen sie als eigene Liste.
+        if metrics and (metrics.get("seil") or {}).get("liste"):
+            metrics = {**metrics, "seil": {**metrics["seil"], "liste": (
+                [] if segments else segmente_mit_uhrzeit(session, metrics["seil"]["liste"]))}}
         # Skitour: Uhrzeit je Aufstieg wie bei den Laeufen (Trim und Pausen verrechnet)
         if metrics and (metrics.get("aufstieg") or {}).get("liste"):
             metrics = {**metrics, "aufstieg": {**metrics["aufstieg"],
@@ -1007,6 +1013,7 @@ def _in_liste_cond(user):
     `not_()` nichts verschluckt."""
     S = models.Session
     teile = [S.is_pumpfoil.is_(True), _menschlich_zugeordnet(),
+             func.coalesce(S.sport_class, "pumpfoil").in_(sorted(TRAINING)),    # Seilspringen ist nie „Foilen", aber gewollt
              func.coalesce(S.data_quality, "ok") == DQ_BETREIBER]    # eigene Messung des Betreibers: normale Liste
     sens = (user.foil_sensitivity or "normal")
     if sens != "normal":
@@ -5544,6 +5551,7 @@ def delete_video(
 # Seit 25.10.2026 aus der EINEN Liste (data/sportarten.json, app/sportarten.py) — hier nur noch durchgereicht, damit
 # die vielen `from .sessions import SPORTS` weiter gelten.
 from ..sportarten import SPORTS  # noqa: E402
+from ..training import TRAINING  # noqa: E402
 # Stillgelegte Werte: NICHT mehr zuordenbar (die Validierung prüft nur SPORTS), aber ihre
 # Altbestände bleiben sichtbar — Kategorie-Ansichten iterieren SPORTS + SPORTS_LEGACY, sonst
 # fielen bestehende Sessions bei einer Umbenennung stumm aus jeder Kategorie heraus.

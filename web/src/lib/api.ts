@@ -384,6 +384,10 @@ export interface Metrics {
    *  max/min hoechster/tiefster Punkt in m. Fehlt, wenn die Aufnahme keine Hoehe hat. Je Lauf `segments[].sw_hm_ab`,
    *  `sw_gefaelle_pct`, `sw_hoehe_oben`, `sw_hoehe_unten`. */
   hoehe?: { ab: number | null; ab_gesamt: number; auf: number; max: number; min: number; quelle: string; modell?: string };
+  /** Nur Seilspringen (26.12.2026, Baustein pumpgleit_003); null = keine brauchbaren Bewegungsdaten. `versuche` = Serien unter
+   *  3 Spruengen, `max_lauf` = Index der Serie mit den meisten Spruengen, `liste` nur ohne Spur (lib/laufArt.ts). */
+  seil?: { serien: number; versuche: number; spruenge: number; zeit_s: number; takt_min: number | null;
+    max_spruenge: number | null; max_lauf: number | null; liste?: any[] } | null;
   /** Nur Skitour (25.12.2026, Baustein schwung_007): Aufstieg ohne Pausen und Lifte; hm_h erst ab 5 min Gehzeit */
   aufstieg?: { hm: number; zeit_s: number; weg_m: number; hm_h: number | null; anzahl: number;
     /** die einzelnen Aufstiege in Lauf-Form (schwung_008), art "auf" — lib/laufArt.ts haengt sie an `segments` */

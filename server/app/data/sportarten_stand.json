@@ -1159,6 +1159,119 @@
           ]
         }
       }
+    },
+    "fitness": {
+      "en": "Training on land",
+      "merkmale": {
+        "erkennung": {
+          "status": "nein",
+          "en": "Does not apply."
+        },
+        "eigene_erkennung": {
+          "status": "nein",
+          "en": "Does not apply."
+        },
+        "tempo": {
+          "status": "nein",
+          "en": "Does not apply."
+        },
+        "autofahrt": {
+          "status": "nein",
+          "en": "Does not apply."
+        },
+        "karte": {
+          "status": "nein",
+          "en": "Does not apply."
+        },
+        "kartenschalter": {
+          "status": "nein",
+          "en": "Does not apply."
+        },
+        "kennzahlen": {
+          "status": "nein",
+          "en": "Does not apply."
+        },
+        "pumps": {
+          "status": "nein",
+          "en": "Does not apply."
+        },
+        "startversuche": {
+          "status": "nein",
+          "en": "Does not apply."
+        },
+        "rekorde": {
+          "status": "nein",
+          "en": "Does not apply."
+        },
+        "einordnung": {
+          "status": "nein",
+          "en": "Set by the rider."
+        },
+        "fahrten": {
+          "status": "nein",
+          "en": "Does not apply."
+        },
+        "wind_am_spot": {
+          "status": "nein",
+          "en": "Does not apply."
+        },
+        "wenden_halsen": {
+          "status": "nein",
+          "en": "Does not apply."
+        },
+        "hoehe": {
+          "status": "nein",
+          "en": "Does not apply."
+        },
+        "tempo_je_wind": {
+          "status": "nein",
+          "en": "Does not apply."
+        },
+        "downwind_strecke": {
+          "status": "nein",
+          "en": "Does not apply."
+        },
+        "spruenge": {
+          "status": "nein",
+          "en": "Does not apply."
+        },
+        "wellen": {
+          "status": "nein",
+          "en": "Does not apply."
+        },
+        "windfenster": {
+          "status": "nein",
+          "en": "Does not apply."
+        },
+        "quote_verlauf": {
+          "status": "nein",
+          "en": "Does not apply."
+        },
+        "welle_paddeln": {
+          "status": "nein",
+          "en": "Does not apply."
+        },
+        "downwind_verbunden": {
+          "status": "nein",
+          "en": "Does not apply."
+        },
+        "welle_pumpen": {
+          "status": "nein",
+          "en": "Does not apply."
+        },
+        "paddeln_foil": {
+          "status": "nein",
+          "en": "Does not apply."
+        },
+        "paddelschlaege": {
+          "status": "nein",
+          "en": "Does not apply."
+        },
+        "sport_rekorde": {
+          "status": "nein",
+          "en": "Does not apply."
+        }
+      }
     }
   },
   "sportarten": [
@@ -1852,6 +1965,37 @@
       "id": "snowboard_alpin",
       "en": "Snowboard (alpine)",
       "gruppe": "schnee"
+    },
+    {
+      "id": "jump_rope",
+      "en": "Jump rope",
+      "gruppe": "fitness",
+      "merkmale": {
+        "erkennung": {
+          "status": "live",
+          "en": "Streaks, jumps and rhythm come from the acceleration at the wrist, so it also works indoors without GPS. Fewer than 3 jumps is an attempt; a double-under counts as one jump.",
+          "seit": "2026-12-26",
+          "wo": [
+            "server"
+          ],
+          "notiz": "Baustein pumpgleit_003 (Rechenweg jump_rope). Schwellen an EINER Aufnahme gewaehlt, keine mitgezaehlte Wahrheit."
+        },
+        "kennzahlen": {
+          "status": "live",
+          "en": "Longest streak, jumps, streaks, attempts, rhythm, jumping time and heart rate.",
+          "seit": "2026-12-26",
+          "wo": [
+            "server",
+            "web"
+          ],
+          "plattformen": {
+            "web": "2026-12-26",
+            "android": "",
+            "ios": ""
+          },
+          "notiz": "metrics.seil. In Android/iOS erst mit dem Release nach 1.1.59/1.1.75; bis dahin dort Laeufe mit 0 m."
+        }
+      }
     }
   ],
   "stufen": [
@@ -1899,6 +2043,18 @@
     }
   ],
   "verlauf": [
+    {
+      "datum": "2026-12-26",
+      "sport": [
+        "jump_rope"
+      ],
+      "merkmal": "erkennung",
+      "was": "Neue Sportart Seilspringen (Wunsch eines Nutzers), Gruppe fitness mit eigenem Rechenweg: Serien, Spruenge und Takt nur aus der Beschleunigung, auch ohne GPS; Ort standardmaessig verborgen, kein Spot, nicht in Foil-Summen und Rekorden.",
+      "wo": [
+        "server",
+        "web"
+      ]
+    },
     {
       "datum": "2026-12-25",
       "sport": [

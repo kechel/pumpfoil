@@ -124,7 +124,7 @@ def test_land_sportarten_ohne_gewaessersuche(monkeypatch):
     """Snowkite, Kite-ATB, Kitebuggy (25.10.2026): Spot-Name nur aus dem Ort, keine Gewaesser-/Ufer-Abfrage."""
     from app import places, spots
     from app.sportarten import LAND
-    assert LAND == {"snowkite", "kite_atb", "kitebuggy", "ski_alpin", "ski_touring", "snowboard_alpin"}
+    assert LAND == {"snowkite", "kite_atb", "kitebuggy", "ski_alpin", "ski_touring", "snowboard_alpin", "jump_rope"}
 
     def verboten(*a, **k):
         raise AssertionError("Gewaessersuche bei Land-Sportart")

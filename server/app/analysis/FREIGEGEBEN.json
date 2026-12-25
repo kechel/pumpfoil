@@ -52,6 +52,7 @@
   "data/sportarten.json:efoil": "b455448f695ad53d",
   "data/sportarten.json:foil_scoot": "aefee17ac4e939df",
   "data/sportarten.json:foildrive": "1f1faf1991c79c6b",
+  "data/sportarten.json:jump_rope": "77298307728890da",
   "data/sportarten.json:kite_atb": "5d7dee186ba9ea2d",
   "data/sportarten.json:kitebuggy": "c969b369f740ba3a",
   "data/sportarten.json:kitefoil": "57a12cdfba873695",
@@ -87,6 +88,7 @@
   "analysis/bausteine/detect_v2_006.py": "f602b15b1b089518",
   "analysis/bausteine/laufstart_002.py": "613a8ba5fe26371f",
   "analysis/bausteine/pumpgleit_002.py": "edc065c3fd42747d",
+  "analysis/bausteine/pumpgleit_003.py": "0baeee2bd49eeeb5",
   "analysis/bausteine/schwung_002.py": "8b89f48fb6c57b5f",
   "analysis/bausteine/schwung_003.py": "e731747156096109",
   "analysis/bausteine/schwung_004.py": "671f4460a7adaaff",
@@ -302,6 +304,15 @@
    "am": "2026-12-25T17:29:38Z",
    "neu": [
     "analysis/bausteine/schwung_008.py"
+   ],
+   "rueckwirkend_alle": [],
+   "grund": null
+  },
+  {
+   "am": "2026-12-25T23:44:10Z",
+   "neu": [
+    "analysis/bausteine/pumpgleit_003.py",
+    "data/sportarten.json:jump_rope"
    ],
    "rueckwirkend_alle": [],
    "grund": null

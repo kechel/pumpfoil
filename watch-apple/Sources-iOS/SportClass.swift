@@ -117,6 +117,7 @@ enum Sportarten {
         e("ski_touring", "schnee", foil: false, land: true, rek: "fahrten", namen: ["en": "Ski touring", "de": "Skitour"]),
         e("snowboard_alpin", "schnee", foil: false, land: true, rek: "fahrten",
           namen: ["en": "Snowboard (alpine)", "de": "Snowboard (alpin)"]),
+        e("jump_rope", "fitness", foil: false, land: true, namen: ["en": "Jump rope", "de": "Seilspringen"]),
         e("other", foil: false),
     ]
 

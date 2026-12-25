@@ -1450,6 +1450,17 @@ export function SessionStats({ a, profil }: { a: NonNullable<SessionSummary["ana
   const m = a.metrics;
   const kmh = (v?: number | null) => (v != null ? (v * 3.6).toFixed(1) : null);
   const dur = (s?: number | null) => fmtLaufDauer(s);
+  if (m?.seil) {   // Seilspringen: Spruenge statt Strecke/Tempo
+    return (
+      <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-slate-300">
+        <span><b className="text-brand-400">{m.seil.spruenge}</b> {t("sd.seilJumps")}</span>
+        {m.seil.max_spruenge != null && <span>{t("sd.seilLongest")} {m.seil.max_spruenge}</span>}
+        <span className="inline-flex items-center gap-1"><TimerIcon className="h-4 w-4 text-slate-400" /> {dur(m.seil.zeit_s)}</span>
+        {m.seil.takt_min != null && <span>Ø {Math.round(m.seil.takt_min)}/min</span>}
+        {m.avg_hr != null && <span className="inline-flex items-center gap-1"><HeartPulseIcon className="h-4 w-4 text-slate-400" /> {m.avg_hr}{m.max_hr ? `/${m.max_hr}` : ""}</span>}
+      </div>
+    );
+  }
   return (
     <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-slate-300">
       {profil?.hauptzahl === "gesamt" && a.total_distance_m != null && (

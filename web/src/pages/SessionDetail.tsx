@@ -676,6 +676,8 @@ export default function SessionDetail() {
   const ohneFoil = profil?.foil === false;
   // Ski/Snowboard alpin (Gruppe schnee): Schwuenge statt Foil-/Pump-Zahlen in Kacheln, Lauf-Tabelle, Carve-Legende, Abspielen.
   const istSchnee = profil?.gruppe === "schnee";
+  // Seilspringen (26.12.2026): auf der Stelle — Serien mit Spruengen statt Karte, Strecke, Tempo und Abspielen.
+  const istSeil = session?.sport_class === "jump_rope";
   const karteGanzMoeglich = profil?.karte === "ganz";
   const [ganzeFahrt, setGanzeFahrt] = useState(true);
   const zeigeGanz = karteGanzMoeglich && ganzeFahrt;
@@ -1531,6 +1533,7 @@ export default function SessionDetail() {
   const ohneOrtung =
     !!session?.analysis &&
     (session.analysis.track_geojson?.geometry?.coordinates?.length ?? 0) === 0;
+  const ohneKarte = ohneOrtung || istSeil;
   // Ersatzzeichnung der Plattform (Federation, 03.12.2026): statt der Karte bzw. umschaltbar darueber
   const ersatz = useErsatzbild(session);
   // Herkunft + Geraet (Federation Stufe 1, 03.12.2026): fester Satz im Uhr-Abzeichen, z. B. „Aufgenommen mit X auf Y"
@@ -2418,7 +2421,7 @@ export default function SessionDetail() {
             )}
           </span>
         )}
-        <FoilSelect session={session} owned={owned} onMeta={uebernehmen} />
+        {!istSeil && <FoilSelect session={session} owned={owned} onMeta={uebernehmen} />}
         {!owned && !isPublic && <span className="inline-flex items-center rounded bg-sky-500/15 px-2 py-1 text-sky-700 dark:text-sky-300">{t("sd.communityView")}</span>}
       </div>
       {!isPublic && <ClassificationPanel session={session} owned={owned} onChange={uebernehmen} />}
@@ -2511,7 +2514,7 @@ export default function SessionDetail() {
       )}
       {/* Am Brett KEIN Hinweis (Jan, 03.10.2026: „einfach ganz weg bei Phone on Board") — dort ist
           die GPS-Erkennung gewollt, und „Rate zu niedrig" waere bei 61 Hz ohnehin falsch. */}
-      {m?.detection === "gps_only" && m.model_skipped !== "board" && !zeigeEingefroren && session.status !== "live" && (
+      {m?.detection === "gps_only" && !istSeil && m.model_skipped !== "board" && !zeigeEingefroren && session.status !== "live" && (
         <div className="mb-4 rounded-xl border border-amber-600/40 bg-amber-500/10 px-3 py-2 text-xs text-amber-700 dark:text-amber-300">
           {/* 06.12.2026: Rate wenn der Sensor laeuft + Anteil der Zeit auf dem Foil mit Daten statt einer Durchschnittszahl,
               die Pausen mitzaehlt (Jan: „25Hz/70% … alles andere macht doch garkeinen sinn"; server app/accel_abdeckung.py) */}
@@ -2531,6 +2534,32 @@ export default function SessionDetail() {
         </div>
       )}
 
+      {istSeil && session.status !== "live" && a && !m?.seil && (
+        <div className="mb-4 rounded-xl border border-slate-700 bg-slate-800/50 px-3 py-2 text-sm text-slate-300">{t("sd.seilNoData")}</div>
+      )}
+      {istSeil ? (
+        <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-7">
+          {m?.seil && <>
+            <ClickStat label={t("sd.seilLongest")} value={m.seil.max_spruenge != null ? String(m.seil.max_spruenge) : "–"} sub={t("sd.seilJumps")}
+              runIdx={m.seil.max_lauf ?? -1} selected={selectedRun} onSelect={setSelectedRun} />
+            <ClickStat label={t("sd.seilLongestTime")} value={longSeg.v != null ? fmtMMSS(longSeg.v) : "–"} sub="min:s"
+              runIdx={longSeg.i} selected={selectedRun} onSelect={setSelectedRun} />
+            <Stat label={t("sd.seilJumps")} value={String(m.seil.spruenge)} />
+            <Stat label={t("sd.seilStreaks")} value={String(m.seil.serien)} />
+            <Stat label={t("sd.seilAttempts")} value={String(m.seil.versuche)} />
+            <Stat label={t("sd.swRhythm")} value={m.seil.takt_min != null ? String(Math.round(m.seil.takt_min)) : "–"} sub="/min" />
+            <Stat label={t("sd.seilTime")} value={fmtMMSS(m.seil.zeit_s)} sub="min:s" />
+          </>}
+          <Stat label={t("sd.duration")}
+            value={session.duration_ms != null
+              ? fmtMMSS(((session.trim_end_ms ?? session.duration_ms) - (session.trim_start_ms ?? 0)) / 1000)
+              : "–"}
+            sub="min:s" />
+          <Stat label={t("sd.avgHr")} value={m?.avg_hr != null ? String(m.avg_hr) : "–"} sub="bpm" />
+          <Stat label={t("sd.maxHr")} value={m?.max_hr != null ? String(m.max_hr) : "–"} sub="bpm" />
+          {owned && !isPublic && <SessionBewertungKachel sessionId={session.id} />}
+        </div>
+      ) : (
       <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-7">
         {/* Wind, Paddeln, eFoil, SUP-Foil (Profil hauptzahl="gesamt"; SUP-Foil seit 07.12.2026, Paddle-up: das Paddeln
             zwischen den Laeufen gehoert zur Fahrt): Gesamtstrecke und Dauer der ganzen Fahrt ZUERST, die
@@ -2705,6 +2734,7 @@ export default function SessionDetail() {
         {/* „Rate this analysis" (22.10.2026): nur der Besitzer, Antworten nur fuer ihn + Admin */}
         {owned && !isPublic && <SessionBewertungKachel sessionId={session.id} />}
       </div>
+      )}
       {/* Ski/Snowboard (07.12.2026): woher die Hoehe kommt — Aufnahmen ohne eigene Hoehe (Handy, Uhr-Apps) bekommen sie aus
           dem Gelaendemodell (server app/gelaende.py, Quellenangabe der Lizenz); ohne freigegebene Kachel keine Hoehenmeter. */}
       {istSchnee && (m?.hoehe?.quelle === "gelaende" || (!m?.hoehe && m?.hoehe_fehlt && m.hoehe_fehlt.grund !== "keine_spur")) && (
@@ -2793,7 +2823,7 @@ export default function SessionDetail() {
       >
         {/* Ohne eine einzige Position (Hinweis darunter) Karte samt Leisten ausblenden — sonst bleibt
             nur eine leere Flaeche (Jan, 21.10.2026). Ausgeblendet statt entfernt: Leaflet haengt am mapRef. */}
-        <div className={`flex flex-wrap items-center gap-2 ${fullscreen ? "shrink-0 p-2" : ""} ${ohneOrtung ? "hidden" : ""}`}>
+        <div className={`flex flex-wrap items-center gap-2 ${fullscreen ? "shrink-0 p-2" : ""} ${ohneKarte ? "hidden" : ""}`}>
           <span className="text-xs text-slate-400">{t("sd.coloring")}</span>
           <ModeButton active={colorMode === "speed"} onClick={() => setColorMode("speed")}>{t("sd.colorSpeed")}</ModeButton>
           <ModeButton active={colorMode === "hr"} onClick={() => setColorMode("hr")}>{t("sd.colorPulse")}</ModeButton>
@@ -2906,7 +2936,7 @@ export default function SessionDetail() {
         {/* Tanz zeichnet absichtlich ohne GPS auf — dort waere der Hinweis „warte auf GPS" falsch. */}
         {ohneOrtung && ersatz && <ErsatzbildAllein e={ersatz} />}
         {/* Partner-Session ohne Stufe 2 hat keine Spur, das ist kein GPS-Fehler (03.12.2026) */}
-        {ohneOrtung && !ersatz && session.sport !== "dance" && !session.fed_uuid && (
+        {ohneOrtung && !ersatz && !istSeil && session.sport !== "dance" && !session.fed_uuid && (
           <div className="mb-3 rounded-2xl border border-amber-500/30 bg-amber-500/10 p-4 text-sm text-amber-800 dark:text-amber-200">
             <p className="font-semibold">{t("sd.noFix.title")}</p>
             <p className="mt-1">{t("sd.noFix.text")}</p>
@@ -2915,7 +2945,7 @@ export default function SessionDetail() {
 
         {/* KEINE Card (backdrop-blur = Containing-Block). Vollbild: Karte füllt den
             flex-1-Bereich; Karte selbst nur height:100% (kein position-Hack). */}
-        <div className={`relative ${fullscreen ? "min-h-0 flex-1" : "overflow-hidden rounded-2xl border border-slate-800"} ${ohneOrtung ? "hidden" : ""}`}>
+        <div className={`relative ${fullscreen ? "min-h-0 flex-1" : "overflow-hidden rounded-2xl border border-slate-800"} ${ohneKarte ? "hidden" : ""}`}>
           <div
             ref={mapRef}
             style={{ width: "100%", height: fullscreen ? "100%" : "60vh", minHeight: fullscreen ? undefined : 320 }}
@@ -3041,7 +3071,7 @@ export default function SessionDetail() {
         {(() => {
           const untenAnordnen = zeigeLage && !fullscreen;
 
-          const laufWahl = segs.length > 0 && (
+          const laufWahl = segs.length > 0 && !istSeil && (   // Seilspringen: keine Karte, die Tabelle reicht
             <div className={`flex flex-wrap items-center gap-1.5 ${fullscreen
               ? "shrink-0 bg-slate-950 px-2 pt-2"
               /* In der Lage-Ansicht traegt die gemeinsame Zeile mit den Startversuchen den
@@ -3145,7 +3175,7 @@ export default function SessionDetail() {
         })()}
 
         {/* 2. Skala der Farbverteilung + Geschwindigkeitsanzeige. */}
-        <div className={`flex flex-wrap items-center gap-4 px-1 ${fullscreen ? "shrink-0 bg-slate-950 p-2" : "mt-2"} ${ohneOrtung ? "hidden" : ""}`}>
+        <div className={`flex flex-wrap items-center gap-4 px-1 ${fullscreen ? "shrink-0 bg-slate-950 p-2" : "mt-2"} ${ohneKarte ? "hidden" : ""}`}>
           {colorMode === "turns" ? (
             // Kurvenlage-Farbverlauf + Carve-Zähler nach Drehung (nur Anzeige, NICHT Rekorde/Stats).
             // Untere Hälfte fix (grün 0,1 → gelb 0,35 → rot 0,6), oberhalb 0,6 g bis zum Lauf-Max
@@ -3296,7 +3326,7 @@ export default function SessionDetail() {
         })()}
 
         {/* 3. Abspielen: Strecke über die Zeit aufzeichnen (gesamt oder gewählter Lauf). */}
-        {playTimeline.length >= 2 && (
+        {playTimeline.length >= 2 && !istSeil && (
           <div className={`flex flex-wrap items-center gap-2 ${fullscreen ? "shrink-0 bg-slate-950 px-2 pt-1" : "mt-2"}`}>
             {/* Media (24.11.2026, docs/MEDIA.md): Overlay-Video in eigener Ansicht; der gewaehlte Lauf wird mitgegeben. */}
             {owned && !isPublic && !fullscreen && (
@@ -3603,8 +3633,8 @@ export default function SessionDetail() {
         keptWindows={session.fremdkraft_keep ?? []}
         canEdit={owned && !isPublic} onSaved={uebernehmen} laufKennz={laufKennz}
         drehungen={!ohneFoil && manoever?.je_lauf?.length === (a?.segments?.length ?? -1) && manoever.je_lauf.some((x) => x.wende + x.halse > 0) ? manoever.je_lauf : null}
-        zugeklappt={profil?.gruppe === "wind" && !ohneFoil} schnee={istSchnee}
-        titel={session.sport_class === "ski_touring" ? `${t("sd.descents")} (${segs.filter((x) => !istAufstieg(x)).length}) · ${t("sd.climbs")} (${segs.filter(istAufstieg).length})` : undefined} />
+        zugeklappt={profil?.gruppe === "wind" && !ohneFoil} schnee={istSchnee} seil={istSeil}
+        titel={istSeil ? `${t("sd.seilStreaks")} (${segs.length})` : session.sport_class === "ski_touring" ? `${t("sd.descents")} (${segs.filter((x) => !istAufstieg(x)).length}) · ${t("sd.climbs")} (${segs.filter(istAufstieg).length})` : undefined} />
 
       {/* Tempo-Verteilung dieser Session bzw. des gewaehlten Laufs (Jan 24.11.2026, docs/TEMPO-VERTEILUNG.md). */}
       {!ohneFoil && (
@@ -3787,7 +3817,7 @@ export default function SessionDetail() {
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-3">
               {/* Pumps taggen + Labeln (PC): unten in der Button-Liste bei Trimmen/Übertragen. */}
-              {playTimeline.length >= 2 && (
+              {playTimeline.length >= 2 && !istSeil && (
                 <button
                   onClick={() => { setTagMode((v) => !v); setTapSaved(""); }}
                   className={`hidden items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs md:inline-flex ${tagMode ? "bg-amber-500 font-semibold text-slate-950" : "bg-slate-800 text-slate-200 hover:bg-slate-700"}`}
@@ -4398,10 +4428,11 @@ function RunsTable({
   drehungen = null,
   zugeklappt = false,
   titel,
-  schnee = false,
+  schnee = false, seil = false,
 }: {
   // Ski/Snowboard alpin (05.12.2026): Schwung-Spalten statt Pump-/Gleit-/Foil-Spalten.
   schnee?: boolean;
+  seil?: boolean;   // Seilspringen: Spruenge und Takt statt Strecke und Tempo
   // Wenden/Halsen auf dem Foil je Lauf (Index wie segments) — nur Wind-Sessions mit Foil.
   drehungen?: { wende: number; halse: number }[] | null;
   segments: any[];
@@ -4476,14 +4507,14 @@ function RunsTable({
     const ms = laufUhrzeitMs(s, trimStartMs, pausen);
     return ms == null ? "–" : uhr(ms);
   };
-  const showPower = !schnee && !!powerFor && segments.some((s) => powerFor(s.avg_speed_mps, s.avg_pump_hz) != null);
-  const bestDist = maxVon(segments.map((s) => (istAufstieg(s) ? 0 : s.distance_m ?? 0)));
+  const showPower = !schnee && !seil && !!powerFor && segments.some((s) => powerFor(s.avg_speed_mps, s.avg_pump_hz) != null);
+  const bestDist = maxVon(segments.map((s) => (istAufstieg(s) ? 0 : (seil ? s.spruenge : s.distance_m) ?? 0)));
   const tour = segments.some(istAufstieg);    // Skitour: Auf- und Abstieg mit Vorzeichen, dazu Hoehenmeter je Stunde
-  const hasPump = !schnee && segments.some((s) => s.avg_pump_hz != null && (s.pumps ?? 0) > 0);
+  const hasPump = !schnee && !seil && segments.some((s) => s.avg_pump_hz != null && (s.pumps ?? 0) > 0);
   const hasUhrTakt = !schnee && !hasPump && segments.some((s) => s.uhr_takt_min != null);   // Takt laut Uhr (Suunto, 16.11.2026)
   const hasSw = segments.some((s) => s.sw_n != null);   // Schwuenge Ski/Snowboard alpin (02.12.2026, analysis/schwung.py)
   // Schnee (05.12.2026): nur Dauer, Strecke, Tempo, Schwuenge (Anzahl L/R, Radius, g, Rhythmus) und Ø Puls.
-  const fs = !schnee;   // Foil-/Pump-Spalten zeigen
+  const fs = !schnee && !seil;   // Foil-/Pump-Spalten zeigen
   const hasSwR = schnee && segments.some((s) => s.sw_radius_m != null);
   // Last je Lauf inkl. Schwerkraft statt Quer-g (05.12.2026): Beschleunigung, sonst GPS; Max. bei aelteren Auswertungen
   // aus sw_g_max nachgerechnet (GPS-Last = sqrt(1+g_quer²) ist monoton), das Mittel nicht (waere nur angenaehert).
@@ -4567,6 +4598,7 @@ function RunsTable({
     hrMax: (s) => maxHr(s), hrEnd: (s) => { const w = hrWerte(s); return w.length ? w[w.length - 1] : null; },
     hrDrop60: (s) => hrDrop(s, 60), hrDrop120: (s) => hrDrop(s, 120),
     glide: (s) => s.longest_glide_s,
+    spruenge: (s) => s.spruenge, takt: (s) => s.takt_min, seilHr: (s) => s.hr_avg, seilHrMax: (s) => s.hr_max,
     turns: (s) => { const d = drehungen?.[segments.indexOf(s)]; return d ? d.wende + d.halse : null; },
     swN: (s) => s.sw_n, swG: (s) => (schnee ? swLastMax(s) : s.sw_g_max),
     swR: (s) => s.sw_radius_m, swGm: (s) => swLastMittel(s), swPm: (s) => s.sw_pro_min, hrAvgSchnee: (s) => hrAvgSchnee(s),
@@ -4643,7 +4675,7 @@ function RunsTable({
         ) : (
           <h3 className="text-sm font-semibold text-slate-200">{titel ?? t(zugeklappt ? "sd.foilSegmentsTitle" : "sd.runsTitle", { count: segments.length })}</h3>
         )}
-        {offen && <span className="ml-auto text-xs text-slate-400">{t("sd.smoothToggle", { win })}</span>}
+        {offen && !seil && <span className="ml-auto text-xs text-slate-400">{t("sd.smoothToggle", { win })}</span>}
       </div>
       {excluded.length > 0 && (
         <div className="mb-3 rounded-xl border border-amber-300 bg-amber-500/10 p-3 dark:border-amber-900/60 dark:bg-amber-950/30">
@@ -4675,16 +4707,20 @@ function RunsTable({
       )}
       {segments.length > 0 && offen && (
       <Card className="overflow-x-auto">
-        <table className="w-full min-w-[820px] text-sm">
+        <table className={`w-full text-sm ${seil ? "min-w-[560px]" : "min-w-[820px]"}`}>
           <thead>
             <tr className="border-b border-slate-800 text-left text-xs uppercase tracking-wide text-slate-400">
               <th className="px-3 py-2 font-medium" title={t("compare.add")}><CompareIcon className="h-4 w-4" /></th>
               {th(null, "#")}
               {th("start", t("sd.colStart"))}
-              {th("distance", t("sd.colDistance"))}
+              {seil && th("spruenge", t("sd.seilJumps"))}
+              {!seil && th("distance", t("sd.colDistance"))}
               {th("duration", t("sd.colDuration"))}
-              {th("avg", t("sd.colAvg"))}
-              {th("max", t("sd.colMax", { win }))}
+              {seil && th("takt", `${t("sd.swRhythm")} (/min)`)}
+              {seil && th("seilHr", t("sd.colHrAvg"))}
+              {seil && th("seilHrMax", t("sd.colMaxHr"))}
+              {!seil && th("avg", t("sd.colAvg"))}
+              {!seil && th("max", t("sd.colMax", { win }))}
               {fs && th("min", t("sd.colMin", { win }))}
               {drehungen && th("turns", t("sd.colTurns"))}
               {hasSw && th("swN", t("sd.swTurns"))}
@@ -4716,7 +4752,7 @@ function RunsTable({
             {order.map((i) => {
               const s = segments[i];
               const auf = istAufstieg(s);
-              const best = !auf && (s.distance_m ?? 0) === bestDist;
+              const best = !auf && ((seil ? s.spruenge : s.distance_m) ?? 0) === bestDist;
               const sel = selected === i;
               return (
                 <tr
@@ -4740,13 +4776,17 @@ function RunsTable({
                     })()}
                   </td>
                   <td className="px-3 py-2 tabular-nums">
-                    {laufNr(segments, i)}{best && <span className="ml-1 inline-flex align-middle text-brand-400" title={t("sd.farthestRunTitle")}><StarIcon className="h-3.5 w-3.5" filled /></span>}
+                    {laufNr(segments, i)}{best && <span className="ml-1 inline-flex align-middle text-brand-400" title={t(seil ? "sd.seilLongest" : "sd.farthestRunTitle")}><StarIcon className="h-3.5 w-3.5" filled /></span>}
                   </td>
                   <td className="px-3 py-2 tabular-nums text-slate-300">{runClock(s)}</td>
-                  <td className="px-3 py-2 tabular-nums">{Math.round(s.distance_m)} m</td>
+                  {seil && <td className="px-3 py-2 font-semibold tabular-nums">{s.spruenge}</td>}
+                  {!seil && <td className="px-3 py-2 tabular-nums">{Math.round(s.distance_m)} m</td>}
                   <td className="px-3 py-2 tabular-nums">{fmtMMSS(s.duration_s)}</td>
-                  <td className="px-3 py-2 tabular-nums">{s.avg_speed_mps != null ? (s.avg_speed_mps * 3.6).toFixed(1) : "–"}</td>
-                  <td className="px-3 py-2 tabular-nums">{val(s, "max")}</td>
+                  {seil && <td className="px-3 py-2 tabular-nums">{s.takt_min != null ? Math.round(s.takt_min) : "–"}</td>}
+                  {seil && <td className="px-3 py-2 tabular-nums">{bpm(s.hr_avg)}</td>}
+                  {seil && <td className="px-3 py-2 tabular-nums">{bpm(s.hr_max)}</td>}
+                  {!seil && <td className="px-3 py-2 tabular-nums">{s.avg_speed_mps != null ? (s.avg_speed_mps * 3.6).toFixed(1) : "–"}</td>}
+                  {!seil && <td className="px-3 py-2 tabular-nums">{val(s, "max")}</td>}
                   {fs && <td className="px-3 py-2 tabular-nums">{val(s, "min")}</td>}
                   {drehungen && <td className="px-3 py-2 tabular-nums">{drehungen[i] ? `${drehungen[i].wende} / ${drehungen[i].halse}` : "–"}</td>}
                   {hasSw && <td className="px-3 py-2 tabular-nums">
@@ -4843,7 +4883,7 @@ function RunsTable({
       {/* Gehoert zur Lauf-Tabelle, nicht unter die Lage-Tabelle (Jan, 08.10.2026). */}
       {segments.length > 0 && offen && (
         <p className="mt-2 px-1 text-xs text-slate-400">
-          {t("sd.tableFooter")}
+          {!seil && t("sd.tableFooter")}
         </p>
       )}
       {/* Fremdkraft-Vorschläge der Erkennung v2: abgetrennte Läufe (Boot/Auto/Motor-Verdacht) mit

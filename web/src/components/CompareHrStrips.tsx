@@ -4,7 +4,7 @@ import { useT } from "../i18n";
 import { rampColor, hrColor, hrRange as hrRangeOf } from "../lib/trackColors";
 import type { SessionSummary } from "../lib/api";
 import { minMax } from "../lib/minmax";
-import { istAufstieg, laufNr, zeitfolge } from "../lib/laufArt";
+import { istAufstieg, istSerie, laufNr, zeitfolge } from "../lib/laufArt";
 
 // Puls-Streifen je Lauf auf der Vergleichsseite (Jans Entwurf 19.08., ausgeloest durch
 // Frage eines Nutzers, wie der Puls beim Pumpen steigt).
@@ -121,6 +121,7 @@ export function CompareHrStrips({ items, markiert, onKlick, vergleich, sortierun
       for (const ri of idxs) {
         const s: any = segs[ri];
         if (!s || s.i_start == null || s.i_end == null) continue;
+        if (istSerie(s) && s.hr_avg == null) continue;   // Serie vor der ersten Position: die Spur hat dafuer keinen Puls
         const werte = hr.slice(Math.max(0, s.i_start), Math.min(s.i_end + 1, hr.length))
           .map((v) => (v != null && v > 0 ? v : null));
         // Laeufe ohne Puls komplett ueberspringen (Jan) — eine graue Zeile hilft niemandem.
@@ -201,6 +202,8 @@ export function CompareHrStrips({ items, markiert, onKlick, vergleich, sortierun
   }, [zeilen]);
   const [dLo, dHi] = dBereich;
 
+  // Seilspringen: auf der Stelle, Strecke und Tempo waeren ueberall 0 — nur die Pulsspalte
+  const nurPuls = items.length > 0 && items.every((it) => it.session?.sport_class === "jump_rope");
   const maxLen = useMemo(() => zeilen.reduce((m, z) => Math.max(m, z.hr.length), 0), [zeilen]);
 
   // Zusammenfassung je Lauf fuer die Werte-Spalte ohne Zeiger (s. unten).
@@ -322,8 +325,8 @@ export function CompareHrStrips({ items, markiert, onKlick, vergleich, sortierun
         <div className="min-w-0 flex-1" />
         {/* Auf dem Handy nur die Puls-Spalte: mit allen drei blieben dem Streifen dort wenige
             Pixel (Jan, 02.10.2026). Strecke und Tempo stehen in der Lauf-Tabelle darueber. */}
-        <div className="flex w-12 shrink-0 items-center gap-1 whitespace-nowrap pb-1 text-sm leading-none text-slate-400 sm:w-[184px]">
-          {(["puls", "m", "kmh"] as const).map((sp) => {
+        <div className={`flex w-12 shrink-0 items-center gap-1 whitespace-nowrap pb-1 text-sm leading-none text-slate-400 ${nurPuls ? "" : "sm:w-[184px]"}`}>
+          {(["puls", "m", "kmh"] as const).filter((sp) => sp === "puls" || !nurPuls).map((sp) => {
             const text = sp === "puls" ? (anstieg ? "Δ bpm" : "bpm") : sp === "m" ? "m" : "km/h (5s)";
             const breite = sp === "puls" ? "w-12" : sp === "m" ? "hidden w-14 sm:inline-flex" : "hidden w-[72px] sm:inline-flex";
             if (!onSortieren) return <span key={sp} className={`${sp === "puls" ? "w-12" : sp === "m" ? "hidden w-14 sm:inline" : "hidden w-[72px] sm:inline"} shrink-0 text-right`}>{text}</span>;
@@ -374,7 +377,7 @@ export function CompareHrStrips({ items, markiert, onKlick, vergleich, sortierun
         {/* Werte-Spalte: zeigt fuer JEDEN Lauf die Zahlen an der Zeit-Position unter dem Zeiger.
             Immer vorhanden (auch leer), damit beim Ueberfahren nichts springt. Laeufe, die zu
             diesem Zeitpunkt schon vorbei sind, bleiben leer statt „0" zu behaupten. */}
-        <div className="w-12 shrink-0 sm:w-[184px]">
+        <div className={`w-12 shrink-0 overflow-hidden ${nurPuls ? "" : "sm:w-[184px]"}`}>
           {zeilen.map((z) => {
             const i = hoverI;
             const da = i != null && i < z.hr.length;

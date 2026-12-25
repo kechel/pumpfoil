@@ -23,5 +23,5 @@ def test_kommentare_und_chat_im_verlauf(client):
     r = client.get("/api/admin/stats-series?period=today", headers=ha).json()
     assert r["totals"]["comments"] - vorher["comments"] == 1
     assert r["totals"]["chat"] - vorher["chat"] == 3
-    heute = next(b for b in r["buckets"] if b["date"] == str(jetzt.date()))
-    assert heute["comments"] >= 1 and heute["chat"] >= 3
+    # Der Tag ist der der Datenbank (hier deutsche Zeit), nicht der UTC-Tag — zwischen 0 und 1 Uhr sind das zwei verschiedene.
+    assert any(b["comments"] >= 1 and b["chat"] >= 3 for b in r["buckets"])
