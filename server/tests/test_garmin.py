@@ -129,6 +129,10 @@ def test_hinweis_verbindungslimit(client, garmin, monkeypatch):
     assert limit() is False
     monkeypatch.setattr(garmin, "LIMIT_KONTEN", n)
     assert limit() is True
+    # iOS 1.1.74 haette statt des Hinweises den rohen Textschluessel gezeigt
+    for app, erwartet in (("ios/1.1.74", False), ("ios/1.1.75", True), ("android/1.1.58", True)):
+        r = client.get("/api/integrations/garmin/status", headers={**kopf, "X-Pumpfoil-Client": app}).json()
+        assert r["limit"] is erwartet, app
     monkeypatch.setenv("GARMIN_LIMIT", "1")
     db = SessionLocal()
     try:

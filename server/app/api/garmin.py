@@ -173,15 +173,17 @@ def gueltiges_token(link: models.GarminLink, db: Session) -> str:
 
 
 @router.get("/status")
-def status_(user: models.User = Depends(current_user), db: Session = Depends(get_db)) -> dict:
+def status_(request: Request, user: models.User = Depends(current_user), db: Session = Depends(get_db)) -> dict:
     link = db.query(models.GarminLink).filter_by(user_id=user.id).first()
+    # iOS 1.1.74 zeigt statt des Limit-Hinweises den rohen Textschluessel (Tabelle nicht angebunden) -> dort weglassen.
+    ohne_text = (request.headers.get("X-Pumpfoil-Client") or "").strip().lower() == "ios/1.1.74"
     # None = unbekannt (Abfrage beim Verbinden kam leer, s. unten) -> nicht warnen; "" = Garmin hat ausdruecklich
     # KEINE Freigabe gemeldet (Teilen in Garmin Connect ausgeschaltet, Push vom 05.11. 13:22) -> warnen.
     rechte = None if link is None or link.permissions is None else [r for r in link.permissions.split(",") if r]
     return {
         "available": fuer_nutzer_sichtbar(user),
         "linked": link is not None,
-        "limit": link is None and limit_erreicht(db),
+        "limit": link is None and not ohne_text and limit_erreicht(db),
         "last_sync_at": link.last_sync_at.isoformat() if link and link.last_sync_at else None,
         # Hat der Nutzer in Garmin Connect das Teilen von Aktivitaeten ausgeschaltet, kommt nichts mehr an.
         "activity_export": rechte is None or "ACTIVITY_EXPORT" in rechte,

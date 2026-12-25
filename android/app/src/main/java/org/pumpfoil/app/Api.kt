@@ -1799,6 +1799,13 @@ object Api {
         json.parseToJsonElement(http("GET", "/api/settings", null, auth = true)).jsonObject
     }
 
+    /** Gewicht ueber die Zeit aus den eigenen Sessions (Web api.weightHistory, 06.10.2026): nur Wechsel, `ab`/`bis` ISO. */
+    @kotlinx.serialization.Serializable
+    data class GewichtStand(val ab: String, val bis: String, val kg: Double)
+    suspend fun weightHistory(): List<GewichtStand> = withContext(Dispatchers.IO) {
+        json.decodeFromString(ListSerializer(GewichtStand.serializer()), http("GET", "/api/settings/weight-history", null, auth = true))
+    }
+
     // Teil-Update der Settings (z. B. my_foils, foil_id) -> PUT.
     suspend fun saveSettings(patch: JsonObject): Unit = withContext(Dispatchers.IO) {
         http("PUT", "/api/settings", patch.toString(), auth = true)

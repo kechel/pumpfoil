@@ -52,6 +52,7 @@ enum LocTeam {
     }
 
     private static let _de0: [String: String] = [
+        "chat.quoteJump": "Ursprüngliche Nachricht zeigen",
         "fw.1": "km/h (3s)",
         "fw.10": "m Höhe",
         "fw.11": "°C",
@@ -96,10 +97,10 @@ enum LocTeam {
         "imp.community6": "<b>Kommentare</b> unter Sessions mit Anzeigename, Profilbild und Zeitpunkt. Der Inhaber einer Session kann Kommentare im Profil abschalten und fremde Kommentare unter seiner Session löschen; eigene Kommentare kannst du eine Stunde lang bearbeiten oder löschen. Mit deinem Konto werden sie vollständig gelöscht.",
         "imp.community7": "<b>Teams</b>: deine Mitgliedschaften mit Rolle (wer die Mitgliederliste sieht, legt die Teamleitung fest), deine Plätze in Team-Bestenlisten und Event-Abzeichen auf deiner Profilseite. Einzelheiten unter „Teams“.",
         "imp.community8": "<b>Chats</b>: Spot-Chats lesen alle Angemeldeten, mit Anzeigename und Profilbild. Den Team-Chat lesen nur aktive Mitglieder des Teams, Direktnachrichten nur die beiden Beteiligten. Blockieren kannst du jeden. Schreibst du mit Fahrern anderer Server, liegen die Direktnachrichten auch auf deren Server.",
-        "imp.community9": "<b>Performance-Board</b>: Jeder mit Konto ist automatisch dabei. Die Saison-Rangliste zeigt allen Angemeldeten die ersten 10 mit Anzeigename, Profilbild, Land, Punkten und Tagen auf dem Wasser, dazu dir deine eigene Zeile und die deiner Freunde. Deine einzelnen Tagesplätze siehst nur du.",
     ]
 
     private static let _de1: [String: String] = [
+        "imp.community9": "<b>Performance-Board</b>: Jeder mit Konto ist automatisch dabei. Die Saison-Rangliste zeigt allen Angemeldeten die ersten 10 mit Anzeigename, Profilbild, Land, Punkten und Tagen auf dem Wasser, dazu dir deine eigene Zeile und die deiner Freunde. Deine einzelnen Tagesplätze siehst nur du.",
         "imp.communityIntro": "Ein Konto kann jeder anlegen. Fahrer anderer Server des Pumpfoil-Netzes können sich hier mit ihrem Konto anmelden und sehen dasselbe. Eingeloggt sieht man von <b>allen</b> Nutzern:",
         "imp.communityNote": "Sessions sind <b>nicht anonym</b> — sie sind der Person über ihren Anzeigenamen zugeordnet. Du kannst jede Session jederzeit einzeln löschen; nur von dir <b>ausgeblendete</b> Sessions erscheinen nicht in den Community-Listen (auch reine GPS-Sessions werden angezeigt).",
         "imp.communityTitle": "👥 Für jede registrierte Person sichtbar (Community)",
@@ -144,10 +145,10 @@ enum LocTeam {
         "imp.garmin5": "<b>Deine Rechte:</b> Du kannst deine Sessions jederzeit ansehen, als Datei herunterladen, einzeln löschen oder mit „Konto löschen“ alles entfernen. Die Verknüpfung trennst du unter „Uhr & Konten“ oder in Garmin Connect; dabei löschen wir das gespeicherte Zugriffs-Token.",
         "imp.garminIntro": "Wenn du dein Garmin-Connect-Konto verknüpfst (freiwillig, unter „Uhr & Konten“), gilt zusätzlich:",
         "imp.garminTitle": "Garmin Connect",
-        "imp.gh1": "Im Repository liegen auch Screenshots der Apps. Sie können zeigen, was eingeloggte Mitglieder in der App sehen, zum Beispiel Anzeigenamen von Fahrern in Rekorden oder als Autoren von Uhr-Layouts sowie Spot-Namen.",
     ]
 
     private static let _de2: [String: String] = [
+        "imp.gh1": "Im Repository liegen auch Screenshots der Apps. Sie können zeigen, was eingeloggte Mitglieder in der App sehen, zum Beispiel Anzeigenamen von Fahrern in Rekorden oder als Autoren von Uhr-Layouts sowie Spot-Namen.",
         "imp.gh2": "Wenn du deinen Namen dort nicht sehen willst, schreib uns, dann machen wir ihn in den aktuellen Dateien unkenntlich. Ältere Fassungen bleiben in der Versionsgeschichte des Repositorys erhalten, solange diese nicht umgeschrieben wird.",
         "imp.gh3": "pumpfoil.org verlinkt GitHub nur und lädt nichts von dort. Wenn du github.com öffnest, gilt die Datenschutzerklärung von GitHub.",
         "imp.gh4": "Pumpfoil wird mit Hilfe des KI-Assistenten Claude entwickelt, der Änderungen am Quelltext selbstständig auf GitHub veröffentlicht. Nutzerdaten gehören dort nicht hin und werden nie absichtlich hochgeladen; jede Veröffentlichung wird automatisch darauf geprüft. Trotzdem lässt sich nicht ausschließen, dass versehentlich Ausschnitte öffentlich werden, zum Beispiel Anzeigenamen, Orte und Zeiten von Sessions oder Sensordaten (GPS-Strecken, Bewegungsdaten, Puls). Was einmal auf GitHub stand, kann von anderen kopiert worden sein und lässt sich dann nicht mehr vollständig zurückholen. <b>Wer dieses Risiko nicht eingehen möchte, sollte mit Pumpfoil keine Sessions aufzeichnen oder hochladen.</b>",
@@ -192,10 +193,10 @@ enum LocTeam {
         "imp.owner6": "<b>Aktive Spots</b>: Die Spot-Karte färbt Spots grün, an denen vermutlich gerade jemand pumpt. Wir nehmen dafür den Spot im Umkreis von 1 km um deine laufende Handy-Aufnahme oder um die Position, die deine Uhr beim Start einmal meldet (gespeichert wird nur der Spot, nicht die Position), nach dem Hochladen den Spot deiner Session. Ist kein Spot in der Nähe, hat die Session keine erkannten Läufe oder löschst du sie, zählst du nicht als aktiv. Ein einzelner Spot wird nur grün, wenn dort in den letzten 180 Tagen mindestens 4 Fahrer waren; kleinere Spots färben nur ein Bündel, und nur, wenn die Spots dieser Gegend in den letzten 90 Tagen mehr als 5 Fahrer hatten. Namen werden nicht gezeigt. Abschalten kannst du das im Profil („Auf der Spot-Karte zeigen“). Hast du dem Pumpfoil-Netz zugestimmt und Ort und Startzeit nicht eingeschränkt, zählst du auch für die grünen Spots auf den Karten anderer Server (ebenfalls ohne Namen; der Schalter im Profil gilt auch dafür).",
         "imp.ownerTitle": "🔒 Nur du selbst (Besitzer der Session)",
         "imp.privacyText": "Alle hochgeladenen Daten werden dauerhaft gespeichert. Zum Löschen nutze bitte den Button „Konto löschen“ in deinem Profil (Web-App oder iOS-/Android-App) — er entfernt dein Konto mit allen Sessions, Rohdaten und Fotos endgültig. Was davon im Pumpfoil-Netz stand, löschen die anderen Server nach einer Löschmarke von pumpfoil.org, meist innerhalb von Minuten; endgültige Ergebnisse federationsweiter Events bleiben stehen (siehe „Pumpfoil-Netz“). Die Übertragung läuft verschlüsselt (HTTPS).",
-        "imp.privacyTitle": "Datenlöschung",
     ]
 
     private static let _de3: [String: String] = [
+        "imp.privacyTitle": "Datenlöschung",
         "imp.public1": "<b>Hochgeladene Fotos</b> und <b>Profilbilder</b>: Die Bilddateien liegen unter einem zufälligen, nicht erratbaren Link. Wer diesen Link kennt (z. B. weitergeleitet), kann das Bild auch ohne Konto öffnen. EXIF-/GPS-Daten in Fotos werden beim Upload entfernt.",
         "imp.public2": "Die Web-App selbst und der Download der Uhr-App.",
         "imp.public3": "<b>Öffentliche Team-Bestenlisten</b>: Schaltet die Leitung eines Teams dessen Bestenlisten öffentlich, sieht sie jeder ohne Anmeldung, auch über geteilte Event-Links: Platz, Anzeigename, Initialen und Wert. Sessions, Spots und Profilbilder sehen nur Angemeldete. Suchmaschinen nehmen Teamseiten nicht auf.",
@@ -217,6 +218,9 @@ enum LocTeam {
         "imp.ytTitle": "Eingebettete YouTube-Videos",
         "leader.totalDistance": "On-Foil-Strecke gesamt",
         "leader.totalTime": "On-Foil-Zeit gesamt",
+        "profile.weightHide": "Mein Gewicht vor anderen verbergen",
+        "profile.weightHint": "Optional — damit rechnen wir die Leistung (Watt). Jede neue Session merkt sich das Gewicht von damals, und in der Session kannst du es einzeln ändern. Andere sehen es in deinen Sessions, außer du blendest es unten aus.",
+        "profile.weightHistory": "Verlauf aus deinen Sessions:",
         "ref.ablehnen": "Ablehnen",
         "ref.alsEntwurf": "Als Entwurf speichern",
         "ref.anlegen": "Korrektur vorbereiten",
@@ -237,13 +241,13 @@ enum LocTeam {
         "ref.fehler.kein_referee": "Das dürfen nur Referees.",
         "ref.fehler.melden_vorbei": "Meldungen sind nur bis zum Festschreiben möglich.",
         "ref.fehler.nicht_in_wertung": "Melden können nur Fahrer, die in der Wertung stehen.",
+    ]
+
+    private static let _de4: [String: String] = [
         "ref.fehler.nicht_mehr_aenderbar": "Veröffentlichte oder erledigte Korrekturen sind nicht mehr änderbar.",
         "ref.fehler.schon_gemeldet": "Dieser Lauf wurde schon gemeldet.",
         "ref.fehler.schon_vorhanden": "Für diesen Lauf gibt es schon eine Korrektur.",
         "ref.fehler.uebergang": "Dieser Schritt ist aus dem aktuellen Status nicht möglich.",
-    ]
-
-    private static let _de4: [String: String] = [
         "ref.fehler.zu_viele": "Zu viele Meldungen für dieses Event.",
         "ref.feldGrund": "Grund",
         "ref.feldIntern": "Interne Notiz (nur Referees)",
@@ -285,13 +289,13 @@ enum LocTeam {
         "ref.status.aufgehoben": "Aufgehoben",
         "ref.status.entwurf": "Entwurf",
         "ref.status.offen": "Zur Prüfung",
+    ]
+
+    private static let _de5: [String: String] = [
         "ref.status.veroeffentlicht": "Veröffentlicht",
         "ref.titel": "Referee Board",
         "ref.veroeffentlichen": "Veröffentlichen",
         "ref.verwerfen": "Verwerfen",
-    ]
-
-    private static let _de5: [String: String] = [
         "ref.vonTeilnehmer": "Gemeldet von {von}",
         "ref.vorschau": "Wird öffentlich angezeigt",
         "ref.wirdGeprueft": "wird geprüft",
@@ -333,13 +337,13 @@ enum LocTeam {
         "team.automatischAkzeptieren": "Anmeldungen automatisch akzeptieren",
         "team.automatischAkzeptierenText": "Sonst entscheidest du oder ein Moderator über jede Anfrage.",
         "team.banner.entfernen": "Teambild entfernen",
+    ]
+
+    private static let _de6: [String: String] = [
         "team.banner.fokusHinweis": "Klicke oder tippe ins Bild auf die Stelle, die bei jeder Bildschirmbreite sichtbar bleiben soll. Darunter siehst du, wie es auf Handy und Computer aussieht.",
         "team.banner.handy": "Handy",
         "team.banner.hinweis": "Breites Bild über dem Teamkopf, am besten 1600 × 500 px (mindestens 800 px breit, deutlich breiter als hoch).",
         "team.banner.hochladen": "Teambild hochladen",
-    ]
-
-    private static let _de6: [String: String] = [
         "team.banner.rechner": "Computer",
         "team.banner.titel": "Teambild",
         "team.beitritt": "Beitreten",
@@ -381,13 +385,13 @@ enum LocTeam {
         "team.err.slug_zeichen": "Nur Kleinbuchstaben, Ziffern und Bindestriche, nicht am Anfang oder Ende.",
         "team.err.tafel": "Diese Bestenliste lässt sich so nicht anlegen.",
         "team.err.team_nicht_frei": "Vorschlagen können nur freigegebene Teams.",
+    ]
+
+    private static let _de7: [String: String] = [
         "team.err.unbekannt": "Das hat nicht geklappt. Bitte später noch einmal versuchen.",
         "team.err.vorschlag_vorlauf": "Vorschlagen geht nur bis 3 Tage vor dem Start.",
         "team.err.zu_viele_events": "Höchstens 20 laufende oder kommende Events.",
         "team.err.zu_viele_tafeln": "Höchstens 20 Bestenlisten.",
-    ]
-
-    private static let _de7: [String: String] = [
         "team.err.zu_viele_teams": "Du leitest schon die Höchstzahl an Teams.",
         "team.err.zu_viele_wartend": "Es warten schon drei deiner Teams auf Freigabe.",
         "team.event.alleSpots": "Alle Spots",
@@ -429,13 +433,13 @@ enum LocTeam {
         "team.event.neu": "Event anlegen",
         "team.event.neuLaden": "Aktualisieren",
         "team.event.nochKeine": "Dieses Team hat noch keine Events.",
+    ]
+
+    private static let _de8: [String: String] = [
         "team.event.nochNichts": "Die Bestenlisten erscheinen, sobald das Event läuft.",
         "team.event.ohneDateien": "Nur Aufnahmen von Uhr, App oder Kontoverknüpfung werten (keine von Hand hochgeladenen FIT-, GPX- oder TCX-Dateien)",
         "team.event.ohneDateienKurz": "Es zählen nur Aufnahmen von Uhr, App oder Kontoverknüpfung, keine hochgeladenen Dateien.",
         "team.event.ohneVorlage": "Ohne Vorlage",
-    ]
-
-    private static let _de8: [String: String] = [
         "team.event.promotedBy": "promoted by {team}",
         "team.event.regelnTitel": "Event-Regeln",
         "team.event.sekunden": "Sek.",
@@ -477,13 +481,13 @@ enum LocTeam {
         "team.event.uebersichtWahl": "Im Bild zeigen:",
         "team.event.ungewertet": "Nicht gewertet: weniger als {n} Fahrer mit Sprint",
         "team.event.uploadsBis": "Sessions aus dem Zeitraum können bis {bis} hochgeladen werden, dann steht das Ergebnis fest.",
+    ]
+
+    private static let _de9: [String: String] = [
         "team.event.vergangen": "Vergangene Events",
         "team.event.vorlage": "Vorlage",
         "team.event.vorschlag.abgelehnt": "Abgelehnt.",
         "team.event.vorschlag.angenommen": "Dieses Event ist jetzt global und zeigt „promoted by“ mit eurem Team.",
-    ]
-
-    private static let _de9: [String: String] = [
         "team.event.vorschlag.gesperrt": "Titel, Zeitraum und Wertung ändert nur noch pumpfoil.org; Beschreibung und Bild pflegt ihr weiter.",
         "team.event.vorschlag.hinweis": "pumpfoil.org prüft den Vorschlag. Wird er angenommen, zählt jeder mit passenden Sessions, und das Event zeigt „promoted by“ mit eurem Team. Titel, Zeitraum und Wertung ändert danach nur noch pumpfoil.org. Möglich bis 3 Tage vor dem Start.",
         "team.event.vorschlag.knopf": "Vorschlagen",
@@ -525,13 +529,13 @@ enum LocTeam {
         "team.ics.abo": "In Kalender eintragen",
         "team.ics.google": "Google Kalender",
         "team.ics.kopieren": "Kalender-Link kopieren",
+    ]
+
+    private static let _de10: [String: String] = [
         "team.ics.kopiert": "Kopiert",
         "team.ics.titel": "Alle globalen Events im Kalender abonnieren – neue und geänderte Events erscheinen von selbst",
         "team.join.anfrage": "Deine Anfrage geht an die Teamleitung, sie entscheidet.",
         "team.join.anfrageProfil": "Zur Prüfung sieht sie, an welchen Spots und in welchen Sportarten du bisher unterwegs warst (nur die Zahl der Sessions).",
-    ]
-
-    private static let _de10: [String: String] = [
         "team.join.anfragen": "Anfrage senden",
         "team.join.angefragt": "Anfrage gesendet.",
         "team.join.beitreten": "Beitreten",
@@ -573,13 +577,13 @@ enum LocTeam {
         "team.loeschenText": "Das Team verschwindet sofort für alle, mit Bestenlisten, Events und Team-Chat. Wir heben die Daten vorerst auf, damit sich ein versehentlich gelöschtes Team wiederherstellen lässt. Zur Bestätigung den Teamnamen „{name}“ eintippen.",
         "team.logbuch": "Logbuch",
         "team.logbuch.gebrochen": "{name} bricht „{was}“ mit {wert} (vorher {vorher}, {vorherWert})",
+    ]
+
+    private static let _de11: [String: String] = [
         "team.logbuch.start": "{name} hält „{was}“ mit {wert}",
         "team.logbuchHinweis": "Wer wann welchen Teamrekord gebrochen hat. Wird jede Nacht nachgeführt.",
         "team.logbuchLeer": "Noch keine Einträge. Der erste Stand kommt in der Nacht nach dem Anlegen der Bestenlisten.",
         "team.logoHochladen": "Wappen hochladen",
-    ]
-
-    private static let _de11: [String: String] = [
         "team.meine": "Meine Teams",
         "team.mitglieder": "Mitglieder",
         "team.mitgliederAnzahl": "{n} Mitglieder",
@@ -621,13 +625,13 @@ enum LocTeam {
         "team.regeln.konto.text": "Die Person verschwindet aus allen Teams, Bestenlisten und auch aus eingefrorenen Event-Ergebnissen. Die Plätze darunter rücken auf.\nLeitete sie ein Team, übernimmt der dienstälteste Moderator, sonst das dienstälteste Mitglied. Ist niemand mehr da, wird das Team gelöscht.",
         "team.regeln.konto.titel": "Wenn ein Konto gelöscht wird",
         "team.regeln.link": "Team-Regeln",
+    ]
+
+    private static let _de12: [String: String] = [
         "team.regeln.loeschen.text": "Löschen kann nur die Teamleitung, und nur wenn sie den Teamnamen zur Bestätigung eintippt.\nDann ist das Team für alle verschwunden: Mitgliedschaften, Bestenlisten, Logbuch, Events und der Team-Chat. Die Daten heben wir vorerst auf, damit sich ein versehentlich gelöschtes Team wiederherstellen lässt.\nDie Adresse des Teams bleibt gesperrt und wird nie an ein anderes Team vergeben.",
         "team.regeln.loeschen.titel": "Team löschen",
         "team.regeln.logbuch.text": "Das Logbuch hält fest, wer wann welchen Teamrekord gebrochen hat. Es wird jede Nacht nachgeführt.\nDer erste Eintrag einer Bestenliste ist der Stand in der ersten Nacht nach dem Anlegen.\nBei Bestwerten zählt jede Steigerung, auch die eigene. Bei Summen zählt nur, wenn jemand die Spitze übernimmt.\nSinkt ein Rekord, weil eine Session gelöscht wurde oder jemand ausgetreten ist, wird das still nachgezogen, ohne Eintrag.",
         "team.regeln.logbuch.titel": "Logbuch",
-    ]
-
-    private static let _de12: [String: String] = [
         "team.regeln.oeffentlich.text": "Intern darf ein Team alles. Nach außen erscheint es erst, wenn wir Name, Adresse, Beschreibung, Wappen und Farbe einmal angesehen und freigegeben haben.\nDas Teambild läuft durch dieselbe Freigabe wie das Wappen. Welchen Ausschnitt man sieht, wählt die Leitung ohne neue Freigabe; entfernt sie das Bild, verschwindet es sofort auch nach außen.\nÄndert ein freigegebenes Team seinen Auftritt, gilt das im Team sofort, nach außen erst nach erneuter Freigabe.\nFreigegebene Teams stehen auf der Seite „Alle Teams“. Ihre Events stehen auf der Teamseite; in der Community stehen nur die globalen Events von pumpfoil.org.\nSchaltet die Leitung die Bestenlisten öffentlich, sieht sie jeder, auch ohne Anmeldung, aber nur Platz, Anzeigename, Initialen und Wert. Sessions, Spots, Daten und Profilbilder sehen nur angemeldete Nutzer.\nSuchmaschinen nehmen Teamseiten nicht auf.\nWer die Mitgliederliste sieht, legt die Leitung fest: nur Mitglieder oder alle Angemeldeten.",
         "team.regeln.oeffentlich.titel": "Was öffentlich ist",
         "team.regeln.referee.text": "Team-Leitung und Moderatoren sind die Referees, bei globalen Events pumpfoil.org und bei einem vorgeschlagenen Event auch das vorschlagende Team. Im Referee Board können sie einzelne Läufe aus der Wertung eines Events nehmen, z. B. bei anderer Sportart, Messfehler, doppelt aufgezeichneter Fahrt oder Fremdkraft.\nJede Korrektur läuft in kontrollierten Schritten: Entwurf, zur Prüfung, veröffentlicht. Nur veröffentlichte Korrekturen wirken. Sie stehen mit Grund und öffentlichem Kommentar auf der Eventseite, und der Fahrer wird benachrichtigt.\nBis zum Festschreiben (4 Stunden nach dem Ende) kann jeder Fahrer, der in der Wertung steht, einen Lauf eines anderen den Referees zur Prüfung melden. Jeder Lauf kann nur einmal gemeldet werden.\nReferees können Korrekturen bis 24 Stunden nach dem Festschreiben veröffentlichen oder aufheben; das Ergebnis wird dann neu berechnet. Danach steht es endgültig fest.\nNicht erkannte Läufe lassen sich im Referee Board nicht hinzufügen.",
@@ -669,13 +673,13 @@ enum LocTeam {
         "team.tafel.strittigHinweis": "{n} Sessions in Klärung",
         "team.tafel.strittigHinweis1": "1 Session in Klärung",
         "team.tafel.strittigTitel": "Eine Meldung gegen diese Session ist noch nicht entschieden. Sie zählt, bis entschieden ist.",
+    ]
+
+    private static let _de13: [String: String] = [
         "team.teilen": "Teilen",
         "team.uebergebenFrage": "Die Leitung an {name} übergeben? Du wirst dann Moderator.",
         "team.vergleich.ausFahrern": "aus {n} Fahrern",
         "team.vergleich.ausFahrern1": "aus 1 Fahrer",
-    ]
-
-    private static let _de13: [String: String] = [
         "team.vergleich.hinweis": "Je Team zählt die Summe seiner besten {n} Fahrer. {sport}, auch Läufe ohne Bewegungsdaten; nur Teams mit öffentlichen Bestenlisten.",
         "team.vergleich.leer": "In diesem Zeitraum hat noch kein Team eine Session.",
         "team.vergleich.titel": "Team-Bestenlisten",
@@ -700,6 +704,7 @@ enum LocTeam {
     ]
 
     private static let _gsw0: [String: String] = [
+        "chat.quoteJump": "Ursprünglichi Nachricht zeige",
         "fw.1": "km/h (3s)",
         "fw.10": "m Höchi",
         "fw.11": "°C",
@@ -744,10 +749,10 @@ enum LocTeam {
         "imp.community6": "<b>Kommentär</b> under Sessions mit Aazeigname, Profilbild und Ziitpunkt. De Inhaber vonere Session cha Kommentär im Profil abschalte und frömdi Kommentär under sinere Session lösche; eigeni Kommentär chasch e Stund lang bearbeite oder lösche. Mit dim Konto wärded si vollständig glöscht.",
         "imp.community7": "<b>Teams</b>: dini Mitgliedschafte mit Rolle (wär d Mitgliederlischte gseht, leit d Teamleitig fescht), dini Plätz i Team-Bestelischte und Event-Abzeiche uf dinere Profilsiite. Details under „Teams“.",
         "imp.community8": "<b>Chats</b>: Spot-Chats läsed alli Aagmäldete, mit Aazeigname und Profilbild. De Team-Chat läsed nur aktivi Mitglieder vom Team, Direktnachrichte nur di beide Beteiligte. Blockiere chasch jede. Schriibsch du mit Fahrer vo andere Server, liged d Direktnachrichte au uf ihrem Server.",
-        "imp.community9": "<b>Performance-Board</b>: Jede mit Konto isch automatisch debi. D Saison-Ranglischte zeigt allne Aagmäldete di erschte 10 mit Aazeigname, Profilbild, Land, Pünkt und Täg uf em Wasser, dezue dir dini eigeti Ziile und die vo dine Fründe. Dini einzelne Tagesplätz gsehsch nu du.",
     ]
 
     private static let _gsw1: [String: String] = [
+        "imp.community9": "<b>Performance-Board</b>: Jede mit Konto isch automatisch debi. D Saison-Ranglischte zeigt allne Aagmäldete di erschte 10 mit Aazeigname, Profilbild, Land, Pünkt und Täg uf em Wasser, dezue dir dini eigeti Ziile und die vo dine Fründe. Dini einzelne Tagesplätz gsehsch nu du.",
         "imp.communityIntro": "Es Konto cha jede aalege. Fahrer vo andere Server vom Pumpfoil-Netz chönd sich da mit ihrem Konto aamälde und gsehnd s Glyche. Iiglogged gseht mer vo <b>allne</b> Nutzer:",
         "imp.communityNote": "Sessions sind <b>nöd anonym</b> — si sind de Person über ihre Aazeigename zuegordnet. Du chasch jedi Session jederziit einzeln lösche; nu vo dir <b>usgblendeti</b> Sessions erschiined nöd i de Community-Lischte (au reini GPS-Sessions wärded aazeigt).",
         "imp.communityTitle": "👥 Für jedi registrierti Person sichtbar (Community)",
@@ -792,10 +797,10 @@ enum LocTeam {
         "imp.garmin5": "<b>Dini Recht:</b> Du chasch dini Sessions jederziit aaluege, als Datei abelade, einzeln lösche oder mit „Konto lösche“ alles entferne. D Verknüpfig trennsch du under „Uhr & Konte“ oder i Garmin Connect; debi lösched mir s gspeicherete Zuegriffs-Token.",
         "imp.garminIntro": "Wenn du dis Garmin-Connect-Konto verknüpfsch (freiwillig, under „Uhr & Konte“), gilt zuesätzlich:",
         "imp.garminTitle": "Garmin Connect",
-        "imp.gh1": "Im Repository ligged au Screenshots vo de Apps. Die chönd zeige, was iigloggti Mitglieder i de App gsehnd, zum Bispiel Aazeigenäme vo Fahrer i Rekord oder als Autore vo Uhr-Layouts, und Spot-Näme.",
     ]
 
     private static let _gsw2: [String: String] = [
+        "imp.gh1": "Im Repository ligged au Screenshots vo de Apps. Die chönd zeige, was iigloggti Mitglieder i de App gsehnd, zum Bispiel Aazeigenäme vo Fahrer i Rekord oder als Autore vo Uhr-Layouts, und Spot-Näme.",
         "imp.gh2": "Wenn du din Name det nöd wotsch gseh, schriib üs, denn machemer en i de aktuelle Dateie unkenntlich. Elteri Fassige bliibed i de Versionsgschicht vom Repository erhalte, solang die nöd umgschribe wird.",
         "imp.gh3": "pumpfoil.org verlinkt GitHub nume und ladet nüt vo det. Wenn du github.com uftuesch, gilt d Dateschutzerklärig vo GitHub.",
         "imp.gh4": "Pumpfoil wird mit Hilf vom KI-Assistänt Claude entwicklet, wo Änderige am Quelltext sälbständig uf GitHub veröffentlicht. Nutzerdate ghöred det nöd ane und wärded nie absichtlich ufeglade; jedi Veröffentlichung wird automatisch druf prüeft. Trotzdem chamer nöd usschliesse, dass us Versehe Usschnitt öffentlich wärded, zum Biispiel Aazeigenäme, Ort und Ziite vo Sessions oder Sensordate (GPS-Strecke, Bewegigsdate, Puls). Was emal uf GitHub gstande isch, chönd anderi kopiert ha, und das lönd sich denn nüme ganz zruggholle. <b>Wer das Risiko nöd wott iigah, sött mit Pumpfoil kei Sessions ufzeichne oder ufelade.</b>",
@@ -840,10 +845,10 @@ enum LocTeam {
         "imp.owner6": "<b>Aktive Spots</b>: Die Spot-Karte färbt Spots grün, an denen vermutlich gerade jemand pumpt. Wir nehmen dafür den Spot im Umkreis von 1 km um deine laufende Handy-Aufnahme oder um die Position, die deine Uhr beim Start einmal meldet (gespeichert wird nur der Spot, nicht die Position), nach dem Hochladen den Spot deiner Session. Ist kein Spot in der Nähe, hat die Session keine erkannten Läufe oder löschst du sie, zählst du nicht als aktiv. Ein einzelner Spot wird nur grün, wenn dort in den letzten 180 Tagen mindestens 4 Fahrer waren; kleinere Spots färben nur ein Bündel, und nur, wenn die Spots dieser Gegend in den letzten 90 Tagen mehr als 5 Fahrer hatten. Namen werden nicht gezeigt. Abschalten kannst du das im Profil („Auf der Spot-Karte zeigen“). Häsch du em Pumpfoil-Netz zuegstimmt und Ort und Startziit nöd iigschränkt, zellsch du au für d grüene Spots uf de Charte vo andere Server (au ohni Name; de Schalter im Profil gilt au defür).",
         "imp.ownerTitle": "🔒 Nur du sälber (Bsitzer vo de Session)",
         "imp.privacyText": "Alli uufglade Date werdet duurhaft gspycheret. Zum Lösche bruuch bitte de Chnopf „Konto lösche“ i dim Profil (Web-App oder iOS-/Android-App) — er entfernt dis Konto mit allne Sessions, Rohdate und Föteli ändgültig. Was devo im Pumpfoil-Netz gstande isch, lösched di andere Server nach ere Löschmarke vo pumpfoil.org, meischtens innert Minute; endgültigi Ergebnis vo federationswiite Events bliibed stah (lueg „Pumpfoil-Netz“). D Übertragig lauft verschlüsselt (HTTPS).",
-        "imp.privacyTitle": "Datelöschig",
     ]
 
     private static let _gsw3: [String: String] = [
+        "imp.privacyTitle": "Datelöschig",
         "imp.public1": "<b>Uufglade Föteli</b> und <b>Profilbilder</b>: Die Bilddateie liged unter eme zuefällige, nöd erratbare Link. Wär de Link kennt (z. B. wytergleitet), cha s Bild au ohni Konto uufmache. EXIF-/GPS-Date i Föteli werdet bim Upload entfernt.",
         "imp.public2": "D Web-App sälber und de Download vo de Uhr-App.",
         "imp.public3": "<b>Öffentlichi Team-Bestelischte</b>: Schaltet d Leitig vomene Team sini Bestelischte öffentlich, gseht si jede ohni Aamäldig, au über teilti Event-Links: Platz, Aazeigname, Initiale und Wärt. Sessions, Spots und Profilbilder gsehnd nur Aagmäldeti. Suechmaschine nämed Teamsiite nöd uf.",
@@ -865,6 +870,9 @@ enum LocTeam {
         "imp.ytTitle": "Yybetteti YouTube-Videos",
         "leader.totalDistance": "On-Foil-Strecki total",
         "leader.totalTime": "On-Foil-Ziit total",
+        "profile.weightHide": "Mis Gwicht vor andere verstecke",
+        "profile.weightHint": "Optional — demit rächned mir d Leistig (Watt). Jedi nöii Session merkt sich s Gwicht vo dazumal, und i de Session chasch es einzeln ändere. Anderi gsehnd s i dine Sessions, ussert du blendisch es une uus.",
+        "profile.weightHistory": "Verlauf us dine Sessions:",
         "ref.ablehnen": "Ablehnen",
         "ref.alsEntwurf": "Als Entwurf speichern",
         "ref.anlegen": "Korrektur vorbereiten",
@@ -885,13 +893,13 @@ enum LocTeam {
         "ref.fehler.kein_referee": "Das dürfen nur Referees.",
         "ref.fehler.melden_vorbei": "Meldungen sind nur bis zum Festschreiben möglich.",
         "ref.fehler.nicht_in_wertung": "Melden können nur Fahrer, die in der Wertung stehen.",
+    ]
+
+    private static let _gsw4: [String: String] = [
         "ref.fehler.nicht_mehr_aenderbar": "Veröffentlichte oder erledigte Korrekturen sind nicht mehr änderbar.",
         "ref.fehler.schon_gemeldet": "Dieser Lauf wurde schon gemeldet.",
         "ref.fehler.schon_vorhanden": "Für diesen Lauf gibt es schon eine Korrektur.",
         "ref.fehler.uebergang": "Dieser Schritt ist aus dem aktuellen Status nicht möglich.",
-    ]
-
-    private static let _gsw4: [String: String] = [
         "ref.fehler.zu_viele": "Zu viele Meldungen für dieses Event.",
         "ref.feldGrund": "Grund",
         "ref.feldIntern": "Interne Notiz (nur Referees)",
@@ -933,13 +941,13 @@ enum LocTeam {
         "ref.status.aufgehoben": "Aufgehoben",
         "ref.status.entwurf": "Entwurf",
         "ref.status.offen": "Zur Prüfung",
+    ]
+
+    private static let _gsw5: [String: String] = [
         "ref.status.veroeffentlicht": "Veröffentlicht",
         "ref.titel": "Referee Board",
         "ref.veroeffentlichen": "Veröffentlichen",
         "ref.verwerfen": "Verwerfe",
-    ]
-
-    private static let _gsw5: [String: String] = [
         "ref.vonTeilnehmer": "Gemeldet von {von}",
         "ref.vorschau": "Wird öffentlich angezeigt",
         "ref.wirdGeprueft": "wird geprüft",
@@ -981,13 +989,13 @@ enum LocTeam {
         "team.automatischAkzeptieren": "Aamäldige automatisch akzeptiere",
         "team.automatischAkzeptierenText": "Susch entscheidisch du oder en Moderator über jedi Aafrog.",
         "team.banner.entfernen": "Teambild useneh",
+    ]
+
+    private static let _gsw6: [String: String] = [
         "team.banner.fokusHinweis": "Klick oder tipp is Bild uf d Stell, wo bi jedere Bildschirmbreiti sichtbar blibe söll. Drunder gsehsch, wies uf Handy und Computer usgseht.",
         "team.banner.handy": "Handy",
         "team.banner.hinweis": "Breits Bild überem Teamchopf, am beschte 1600 × 500 px (mindeschtens 800 px breit, viel breiter als höch).",
         "team.banner.hochladen": "Teambild ufelade",
-    ]
-
-    private static let _gsw6: [String: String] = [
         "team.banner.rechner": "Computer",
         "team.banner.titel": "Teambild",
         "team.beitritt": "Biitrete",
@@ -1029,13 +1037,13 @@ enum LocTeam {
         "team.err.slug_zeichen": "Nume Chliibuechstabe, Ziffere und Bindestrich, nöd am Aafang oder Änd.",
         "team.err.tafel": "Die Bestelischte lat sich so nöd aalege.",
         "team.err.team_nicht_frei": "Vorschlaa chönd nume freigäbni Teams.",
+    ]
+
+    private static let _gsw7: [String: String] = [
         "team.err.unbekannt": "Das hät nöd klappt. Bitte spöter nomal probiere.",
         "team.err.vorschlag_vorlauf": "Vorschlaa gaht nume bis 3 Täg vor em Start.",
         "team.err.zu_viele_events": "Höchschtens 20 laufendi oder chömendi Events.",
         "team.err.zu_viele_tafeln": "Höchschtens 20 Bestelischte.",
-    ]
-
-    private static let _gsw7: [String: String] = [
         "team.err.zu_viele_teams": "Du leitisch scho d Höchschtzahl a Teams.",
         "team.err.zu_viele_wartend": "Es warted scho drü vo dine Teams uf d Freigab.",
         "team.event.alleSpots": "Alli Spots",
@@ -1077,13 +1085,13 @@ enum LocTeam {
         "team.event.neu": "Event aalege",
         "team.event.neuLaden": "Aktualisiere",
         "team.event.nochKeine": "Das Team het no kei Events.",
+    ]
+
+    private static let _gsw8: [String: String] = [
         "team.event.nochNichts": "D Bestelischte chömed, sobald s Event lauft.",
         "team.event.ohneDateien": "Nur Ufnahme vo Uhr, App oder Kontoverchnüpfig werte (kei vo Hand uegladeni FIT-, GPX- oder TCX-Dateie)",
         "team.event.ohneDateienKurz": "Es zelled nur Ufnahme vo Uhr, App oder Kontoverchnüpfig, kei uegladeni Dateie.",
         "team.event.ohneVorlage": "Ohni Vorlag",
-    ]
-
-    private static let _gsw8: [String: String] = [
         "team.event.promotedBy": "promoted by {team}",
         "team.event.regelnTitel": "Event-Regle",
         "team.event.sekunden": "Sek.",
@@ -1125,13 +1133,13 @@ enum LocTeam {
         "team.event.uebersichtWahl": "Im Bild zeige:",
         "team.event.ungewertet": "Nöd gwärtet: weniger als {n} Fahrer mit Sprint",
         "team.event.uploadsBis": "Sessions us em Ziitruum chönd bis {bis} uegladet werde, denn staht s Ergebnis fescht.",
+    ]
+
+    private static let _gsw9: [String: String] = [
         "team.event.vergangen": "Vergangeni Events",
         "team.event.vorlage": "Vorlag",
         "team.event.vorschlag.abgelehnt": "Abglehnt.",
         "team.event.vorschlag.angenommen": "Das Event isch jetzt global und zeigt «promoted by» mit euem Team.",
-    ]
-
-    private static let _gsw9: [String: String] = [
         "team.event.vorschlag.gesperrt": "Titel, Ziitruum und Wertig änderet nume no pumpfoil.org; Beschriibig und Bild pfleged ihr wiiter.",
         "team.event.vorschlag.hinweis": "pumpfoil.org prüeft de Vorschlag. Wird er aagnoh, zellt jede mit passende Sessions, und s Event zeigt «promoted by» mit euem Team. Titel, Ziitruum und Wertig änderet denn nume no pumpfoil.org. Gaht bis 3 Täg vor em Start.",
         "team.event.vorschlag.knopf": "Vorschlaa",
@@ -1173,13 +1181,13 @@ enum LocTeam {
         "team.ics.abo": "In Kaländer iträge",
         "team.ics.google": "Google Kaländer",
         "team.ics.kopieren": "Kaländer-Link kopiere",
+    ]
+
+    private static let _gsw10: [String: String] = [
         "team.ics.kopiert": "Kopiert",
         "team.ics.titel": "Alli globale Events im Kaländer abonniere – neui und gänderti Events chömed vo sälber",
         "team.join.anfrage": "Dini Aafrog gaht a d Teamleitig, die entscheidet.",
         "team.join.anfrageProfil": "Zum Prüefe gseht si, a wele Spots und i wele Sportarte du bis jetzt unterwägs gsi bisch (nur d Zahl vo de Sessions).",
-    ]
-
-    private static let _gsw10: [String: String] = [
         "team.join.anfragen": "Aafrog schicke",
         "team.join.angefragt": "Aafrog gschickt.",
         "team.join.beitreten": "Biitrete",
@@ -1221,13 +1229,13 @@ enum LocTeam {
         "team.loeschenText": "S Team isch sofort für alli wäg, mit Bestelischte, Events und Team-Chat. Mir bhalted d Date vorläufig, demit mer es us Versehe glöschts Team wieder härestelle chönd. Zur Bestätigung de Teamname „{name}“ iitippe.",
         "team.logbuch": "Logbuech",
         "team.logbuch.gebrochen": "{name} bricht „{was}“ mit {wert} (vorher {vorher}, {vorherWert})",
+    ]
+
+    private static let _gsw11: [String: String] = [
         "team.logbuch.start": "{name} hät „{was}“ mit {wert}",
         "team.logbuchHinweis": "Wer wänn welle Teamrekord broche het. Wird jedi Nacht nachgfüehrt.",
         "team.logbuchLeer": "No kei Iiträg. De erscht Stand chunnt i de Nacht nach em Aalege vo de Bestelischte.",
         "team.logoHochladen": "Wappe uelade",
-    ]
-
-    private static let _gsw11: [String: String] = [
         "team.meine": "Mini Teams",
         "team.mitglieder": "Mitglieder",
         "team.mitgliederAnzahl": "{n} Mitglieder",
@@ -1269,13 +1277,13 @@ enum LocTeam {
         "team.regeln.konto.text": "D Person verschwindet us allne Teams, Bestelischte und au us iigfrorene Event-Resultat. D Plätz drunder rucked uf.\nHet sie es Team gleitet, übernimmt de dienschtältischt Moderator, susch s dienschtältischt Mitglied. Isch niemer meh da, wird s Team glöscht.",
         "team.regeln.konto.titel": "Wenn es Konto glöscht wird",
         "team.regeln.link": "Team-Regle",
+    ]
+
+    private static let _gsw12: [String: String] = [
         "team.regeln.loeschen.text": "Lösche cha nume d Teamleitig, und nume wenn sie de Teamname zum Bestätige iitippt.\nDenn isch s Team für alli wäg: Mitgliedschafte, Bestelischte, Logbuech, Events und de Team-Chat. D Date bhalted mir vorläufig, demit mer es us Versehe glöschts Team wieder härestelle chönd.\nD Adrässe vom Team blibt gsperrt und wird nie amne andere Team vergä.",
         "team.regeln.loeschen.titel": "Team lösche",
         "team.regeln.logbuch.text": "S Logbuech hebt fescht, wer wänn welle Teamrekord broche het. Es wird jedi Nacht nachgfüehrt.\nDe erscht Iitrag vo einere Bestelischte isch de Stand i de erschte Nacht nach em Aalege.\nBi Beschtwärt zählt jedi Steigerig, au di eige. Bi Summe zählt's nume, wenn öpper d Spitze übernimmt.\nSinkt en Rekord, will e Session glöscht worde isch oder öpper uustrete isch, wird das still nachzoge, ohni Iitrag.",
         "team.regeln.logbuch.titel": "Logbuech",
-    ]
-
-    private static let _gsw12: [String: String] = [
         "team.regeln.oeffentlich.text": "Intern dörf es Team alles. Gäge usse taucht's erscht uf, wenn mir Name, Adrässe, Beschriibig, Wappe und Farb eimal aagluegt und freigä händ.\nS Teambild gaht dur di glich Freigab wie s Wappe. Weli Usschnitt mer gseht, wählt d Leitig ohni neui Freigab; nimmt si s Bild use, isch es sofort au usse wäg.\nÄnderet es freigäs Team sin Uftritt, gilt das im Team sofort, gäge usse erscht nach erneuter Freigab.\nFreigäni Teams stönd uf de Siite „Alli Teams“. Ihri Events stönd uf de Teamsiite; i de Community stönd nur di globale Events vo pumpfoil.org.\nSchaltet d Leitig d Bestelischte öffentlich, gseht sie jede, au ohni Aamäldig, aber nume Platz, Aazeigname, Initiale und Wert. Sessions, Spots, Datum und Profilbilder gsehnd nume Aagmeldeti.\nSuechmaschine nämed Teamsiite nöd uf.\nWer d Mitgliederlischte gseht, bestimmt d Leitig: nume Mitglieder oder alli Aagmeldete.",
         "team.regeln.oeffentlich.titel": "Was öffentlich isch",
         "team.regeln.referee.text": "D Team-Leitig und d Moderatore sind d Referees, bi globale Events pumpfoil.org und bi emne vorgschlagne Event au s Team, wo s vorgschlage hät. Im Referee Board chönd si einzelni Läuf us de Wertig vom Event näh, z. B. bi andere Sportart, Mässfähler, doppelt ufzeichneter Fahrt oder Fremdchraft.\nJedi Korrektur lauft in kontrollierte Schritt: Entwurf, zur Prüefig, veröffentlicht. Nur veröffentlichti Korrekture wirked. Si stönd mit Grund und öffentlichem Kommentar uf de Eventsiite, und de Fahrer wird benachrichtigt.\nBis zum Feschtschriibe (4 Stund nach em Änd) cha jede Fahrer, wo in de Wertig staht, en Lauf vo emene andere de Referees zur Prüefig mälde. Jede Lauf cha nur eimal gmäldet wärde.\nReferees chönd Korrekture bis 24 Stund nach em Feschtschriibe veröffentliche oder ufhebe; s Resultat wird dänn neu grächnet. Dänach staht s definitiv.\nNöd erkannti Läuf chasch im Referee Board nöd dezue tue.",
@@ -1317,13 +1325,13 @@ enum LocTeam {
         "team.tafel.strittigHinweis": "{n} Sessions in Abklärig",
         "team.tafel.strittigHinweis1": "1 Session in Abklärig",
         "team.tafel.strittigTitel": "E Mäldig gäge die Session isch no nöd entschiede. Si zellt, bis entschiede isch.",
+    ]
+
+    private static let _gsw13: [String: String] = [
         "team.teilen": "Teile",
         "team.uebergebenFrage": "D Leitig a {name} übergä? Du wirsch denn Moderator.",
         "team.vergleich.ausFahrern": "us {n} Fahrer",
         "team.vergleich.ausFahrern1": "us 1 Fahrer",
-    ]
-
-    private static let _gsw13: [String: String] = [
         "team.vergleich.hinweis": "Pro Team zellt d Summe vo sine beschte {n} Fahrer. {sport}, au Läuf ohni Bewegigsdate; nur Teams mit öffentliche Bestelischte.",
         "team.vergleich.leer": "I däm Ziitruum het no kes Team e Session.",
         "team.vergleich.titel": "Team-Bestelischte",
@@ -1348,6 +1356,7 @@ enum LocTeam {
     ]
 
     private static let _de_AT0: [String: String] = [
+        "chat.quoteJump": "Ursprüngliche Nachricht zeigen",
         "fw.1": "km/h (3s)",
         "fw.10": "m Höhe",
         "fw.11": "°C",
@@ -1392,10 +1401,10 @@ enum LocTeam {
         "imp.community6": "<b>Kommentare</b> unter Sessions mit Anzeigename, Profilbild und Zeitpunkt. Der Inhaber einer Session kann Kommentare im Profil ausschalten und fremde Kommentare unter seiner Session löschen; eigene Kommentare kannst du eine Stunde lang bearbeiten oder löschen. Mit deinem Konto werden sie vollständig gelöscht.",
         "imp.community7": "<b>Teams</b>: deine Mitgliedschaften mit Rolle (wer die Mitgliederliste sieht, legt die Teamleitung fest), deine Plätze in Team-Bestenlisten und Event-Abzeichen auf deiner Profilseite. Einzelheiten unter „Teams“.",
         "imp.community8": "<b>Chats</b>: Spot-Chats lesen alle Angemeldeten, mit Anzeigename und Profilbild. Den Team-Chat lesen nur aktive Mitglieder des Teams, Direktnachrichten nur die beiden Beteiligten. Blockieren kannst du jeden. Schreibst du mit Fahrern anderer Server, liegen die Direktnachrichten auch auf deren Server.",
-        "imp.community9": "<b>Performance-Board</b>: Jeder mit Konto ist automatisch dabei. Die Saison-Rangliste zeigt allen Angemeldeten die ersten 10 mit Anzeigename, Profilbild, Land, Punkten und Tagen auf dem Wasser, dazu dir deine eigene Zeile und die deiner Freunde. Deine einzelnen Tagesplätze siehst nur du.",
     ]
 
     private static let _de_AT1: [String: String] = [
+        "imp.community9": "<b>Performance-Board</b>: Jeder mit Konto ist automatisch dabei. Die Saison-Rangliste zeigt allen Angemeldeten die ersten 10 mit Anzeigename, Profilbild, Land, Punkten und Tagen auf dem Wasser, dazu dir deine eigene Zeile und die deiner Freunde. Deine einzelnen Tagesplätze siehst nur du.",
         "imp.communityIntro": "Ein Konto kann jeder anlegen. Fahrer anderer Server des Pumpfoil-Netzes können sich hier mit ihrem Konto anmelden und sehen dasselbe. Eingeloggt sieht man von <b>allen</b> Nutzern:",
         "imp.communityNote": "Sessions sind <b>nicht anonym</b> — sie sind der Person über ihren Anzeigenamen zugeordnet. Du kannst jede Session jederzeit einzeln löschen; nur von dir <b>ausgeblendete</b> Sessions scheinen nicht in den Community-Listen auf (auch reine GPS-Sessions werden angezeigt).",
         "imp.communityTitle": "👥 Für jede registrierte Person sichtbar (Community)",
@@ -1440,10 +1449,10 @@ enum LocTeam {
         "imp.garmin5": "<b>Deine Rechte:</b> Du kannst deine Sessions jederzeit ansehen, als Datei herunterladen, einzeln löschen oder mit „Konto löschn“ alles entfernen. Die Verknüpfung trennst du unter „Uhr & Konten“ oder in Garmin Connect; dabei löschen wir das gespeicherte Zugriffs-Token.",
         "imp.garminIntro": "Wenn du dein Garmin-Connect-Konto verknüpfst (freiwillig, unter „Uhr & Konten“), gilt zusätzlich:",
         "imp.garminTitle": "Garmin Connect",
-        "imp.gh1": "Im Repository liegen auch Screenshots der Apps. Sie können zeigen, was eingeloggte Mitglieder in der App sehen, zum Beispiel Anzeigenamen von Fahrern in Rekorden oder als Autoren von Uhr-Layouts sowie Spot-Namen.",
     ]
 
     private static let _de_AT2: [String: String] = [
+        "imp.gh1": "Im Repository liegen auch Screenshots der Apps. Sie können zeigen, was eingeloggte Mitglieder in der App sehen, zum Beispiel Anzeigenamen von Fahrern in Rekorden oder als Autoren von Uhr-Layouts sowie Spot-Namen.",
         "imp.gh2": "Wenn du deinen Namen dort nicht sehen willst, schreib uns, dann machen wir ihn in den aktuellen Dateien unkenntlich. Ältere Fassungen bleiben in der Versionsgeschichte des Repositorys erhalten, solange diese nicht umgeschrieben wird.",
         "imp.gh3": "pumpfoil.org verlinkt GitHub nur und lädt nichts von dort. Wenn du github.com öffnest, gilt die Datenschutzerklärung von GitHub.",
         "imp.gh4": "Pumpfoil wird mit Hilfe des KI-Assistenten Claude entwickelt, der Änderungen am Quelltext selbstständig auf GitHub veröffentlicht. Nutzerdaten gehören dort nicht hin und werden nie absichtlich hochgeladen; jede Veröffentlichung wird automatisch darauf geprüft. Trotzdem lässt sich nicht ausschließen, dass versehentlich Ausschnitte öffentlich werden, zum Beispiel Anzeigenamen, Orte und Zeiten von Sessions oder Sensordaten (GPS-Strecken, Bewegungsdaten, Puls). Was einmal auf GitHub stand, kann von anderen kopiert worden sein und lässt sich dann nicht mehr vollständig zurückholen. <b>Wer dieses Risiko nicht eingehen möchte, sollte mit Pumpfoil keine Sessions aufzeichnen oder hochladen.</b>",
@@ -1488,10 +1497,10 @@ enum LocTeam {
         "imp.owner6": "<b>Aktive Spots</b>: Die Spot-Karte färbt Spots grün, an denen vermutlich gerade jemand pumpt. Wir nehmen dafür den Spot im Umkreis von 1 km um deine laufende Handy-Aufnahme oder um die Position, die deine Uhr beim Start einmal meldet (gespeichert wird nur der Spot, nicht die Position), nach dem Hochladen den Spot deiner Session. Ist kein Spot in der Nähe, hat die Session keine erkannten Läufe oder löschst du sie, zählst du nicht als aktiv. Ein einzelner Spot wird nur grün, wenn dort in den letzten 180 Tagen mindestens 4 Fahrer waren; kleinere Spots färben nur ein Bündel, und nur, wenn die Spots dieser Gegend in den letzten 90 Tagen mehr als 5 Fahrer hatten. Namen werden nicht gezeigt. Abschalten kannst du das im Profil („Auf der Spot-Karte zeigen“). Hast du dem Pumpfoil-Netz zugestimmt und Ort und Startzeit nicht eingeschränkt, zählst du auch für die grünen Spots auf den Karten anderer Server (ebenfalls ohne Namen; der Schalter im Profil gilt auch dafür).",
         "imp.ownerTitle": "🔒 Nur du selbst (Besitzer der Session)",
         "imp.privacyText": "Alle hochgeladenen Daten werden dauerhaft gespeichert. Zum Löschen nutze bitte den Button „Konto löschen“ in deinem Profil (Web-App oder iOS-/Android-App) — er entfernt dein Konto mit allen Sessions, Rohdaten und Fotos endgültig. Was davon im Pumpfoil-Netz stand, löschen die anderen Server nach einer Löschmarke von pumpfoil.org, meist innerhalb von Minuten; endgültige Ergebnisse federationsweiter Events bleiben stehen (siehe „Pumpfoil-Netz“). Die Übertragung läuft verschlüsselt (HTTPS).",
-        "imp.privacyTitle": "Datenlöschung",
     ]
 
     private static let _de_AT3: [String: String] = [
+        "imp.privacyTitle": "Datenlöschung",
         "imp.public1": "<b>Hochgeladene Fotos</b> und <b>Profilbilder</b>: Die Bilddateien liegen unter einem zufälligen, nicht erratbaren Link. Wer diesen Link kennt (z. B. weitergeleitet), kann das Bild auch ohne Konto öffnen. EXIF-/GPS-Daten in Fotos werden beim Upload entfernt.",
         "imp.public2": "Die Web-App selbst und der Download der Uhr-App.",
         "imp.public3": "<b>Öffentliche Team-Bestenlisten</b>: Schaltet die Leitung eines Teams dessen Bestenlisten öffentlich, sieht sie jeder ohne Anmeldung, auch über geteilte Event-Links: Platz, Anzeigename, Initialen und Wert. Sessions, Spots und Profilbilder sehen nur Angemeldete. Suchmaschinen nehmen Teamseiten nicht auf.",
@@ -1513,6 +1522,9 @@ enum LocTeam {
         "imp.ytTitle": "Eingebettete YouTube-Videos",
         "leader.totalDistance": "On-Foil-Strecke gesamt",
         "leader.totalTime": "On-Foil-Zeit gesamt",
+        "profile.weightHide": "Mein Gewicht vor anderen verstecken",
+        "profile.weightHint": "Optional — damit rechnen wir die Leistung (Watt). Jede neue Session merkt sich das Gewicht von damals, und in der Session kannst du es einzeln ändern. Andere sehen es in deinen Sessions, außer du blendest es unten aus.",
+        "profile.weightHistory": "Verlauf aus deinen Sessions:",
         "ref.ablehnen": "Ablehnen",
         "ref.alsEntwurf": "Als Entwurf speichern",
         "ref.anlegen": "Korrektur vorbereiten",
@@ -1533,13 +1545,13 @@ enum LocTeam {
         "ref.fehler.kein_referee": "Das dürfen nur Referees.",
         "ref.fehler.melden_vorbei": "Meldungen sind nur bis zum Festschreiben möglich.",
         "ref.fehler.nicht_in_wertung": "Melden können nur Fahrer, die in der Wertung stehen.",
+    ]
+
+    private static let _de_AT4: [String: String] = [
         "ref.fehler.nicht_mehr_aenderbar": "Veröffentlichte oder erledigte Korrekturen sind nicht mehr änderbar.",
         "ref.fehler.schon_gemeldet": "Dieser Lauf wurde schon gemeldet.",
         "ref.fehler.schon_vorhanden": "Für diesen Lauf gibt es schon eine Korrektur.",
         "ref.fehler.uebergang": "Dieser Schritt ist aus dem aktuellen Status nicht möglich.",
-    ]
-
-    private static let _de_AT4: [String: String] = [
         "ref.fehler.zu_viele": "Zu viele Meldungen für dieses Event.",
         "ref.feldGrund": "Grund",
         "ref.feldIntern": "Interne Notiz (nur Referees)",
@@ -1581,13 +1593,13 @@ enum LocTeam {
         "ref.status.aufgehoben": "Aufgehoben",
         "ref.status.entwurf": "Entwurf",
         "ref.status.offen": "Zur Prüfung",
+    ]
+
+    private static let _de_AT5: [String: String] = [
         "ref.status.veroeffentlicht": "Veröffentlicht",
         "ref.titel": "Referee Board",
         "ref.veroeffentlichen": "Veröffentlichen",
         "ref.verwerfen": "Verwerfen",
-    ]
-
-    private static let _de_AT5: [String: String] = [
         "ref.vonTeilnehmer": "Gemeldet von {von}",
         "ref.vorschau": "Wird öffentlich angezeigt",
         "ref.wirdGeprueft": "wird geprüft",
@@ -1629,13 +1641,13 @@ enum LocTeam {
         "team.automatischAkzeptieren": "Anmeldungen automatisch annehmen",
         "team.automatischAkzeptierenText": "Sonst entscheidest du oder a Moderator über jede Anfrage.",
         "team.banner.entfernen": "Teambild entfernen",
+    ]
+
+    private static let _de_AT6: [String: String] = [
         "team.banner.fokusHinweis": "Klick oder tipp ins Bild auf die Stelle, die bei jeder Bildschirmbreite sichtbar bleiben soll. Darunter siehst du, wie es auf Handy und Computer ausschaut.",
         "team.banner.handy": "Handy",
         "team.banner.hinweis": "Breites Bild über dem Teamkopf, am besten 1600 × 500 px (mindestens 800 px breit, deutlich breiter als hoch).",
         "team.banner.hochladen": "Teambild hochladen",
-    ]
-
-    private static let _de_AT6: [String: String] = [
         "team.banner.rechner": "Computer",
         "team.banner.titel": "Teambild",
         "team.beitritt": "Beitreten",
@@ -1677,13 +1689,13 @@ enum LocTeam {
         "team.err.slug_zeichen": "Nur Kleinbuchstaben, Ziffern und Bindestriche, ned am Anfang oder Ende.",
         "team.err.tafel": "Die Bestenliste lasst si so ned anlegen.",
         "team.err.team_nicht_frei": "Vorschlagen können nur freigegebene Teams.",
+    ]
+
+    private static let _de_AT7: [String: String] = [
         "team.err.unbekannt": "Des hat ned klappt. Bitte später nochamal probieren.",
         "team.err.vorschlag_vorlauf": "Vorschlagen geht nur bis 3 Tage vor dem Start.",
         "team.err.zu_viele_events": "Höchstens 20 laufende oder kommende Events.",
         "team.err.zu_viele_tafeln": "Höchstens 20 Bestenlisten.",
-    ]
-
-    private static let _de_AT7: [String: String] = [
         "team.err.zu_viele_teams": "Du leitest schon die Höchstzahl an Teams.",
         "team.err.zu_viele_wartend": "Es warten schon drei von deine Teams auf die Freigabe.",
         "team.event.alleSpots": "Alle Spots",
@@ -1725,13 +1737,13 @@ enum LocTeam {
         "team.event.neu": "Event anlegen",
         "team.event.neuLaden": "Aktualisieren",
         "team.event.nochKeine": "Dieses Team hat noch keine Events.",
+    ]
+
+    private static let _de_AT8: [String: String] = [
         "team.event.nochNichts": "Die Bestenlisten tauchen auf, sobald das Event läuft.",
         "team.event.ohneDateien": "Nur Aufnahmen von Uhr, App oder Kontoverknüpfung werten (keine von Hand hochgeladenen FIT-, GPX- oder TCX-Dateien)",
         "team.event.ohneDateienKurz": "Es zählen nur Aufnahmen von Uhr, App oder Kontoverknüpfung, keine hochgeladenen Dateien.",
         "team.event.ohneVorlage": "Ohne Vorlage",
-    ]
-
-    private static let _de_AT8: [String: String] = [
         "team.event.promotedBy": "promoted by {team}",
         "team.event.regelnTitel": "Event-Regeln",
         "team.event.sekunden": "Sek.",
@@ -1773,13 +1785,13 @@ enum LocTeam {
         "team.event.uebersichtWahl": "Im Bild zeigen:",
         "team.event.ungewertet": "Nicht gewertet: weniger als {n} Fahrer mit Sprint",
         "team.event.uploadsBis": "Sessions aus dem Zeitraum können bis {bis} hochgeladen werden, dann steht das Ergebnis fest.",
+    ]
+
+    private static let _de_AT9: [String: String] = [
         "team.event.vergangen": "Vergangene Events",
         "team.event.vorlage": "Vorlage",
         "team.event.vorschlag.abgelehnt": "Abgelehnt.",
         "team.event.vorschlag.angenommen": "Dieses Event ist jetzt global und zeigt „promoted by“ mit eurem Team.",
-    ]
-
-    private static let _de_AT9: [String: String] = [
         "team.event.vorschlag.gesperrt": "Titel, Zeitraum und Wertung ändert nur noch pumpfoil.org; Beschreibung und Bild pflegt ihr weiter.",
         "team.event.vorschlag.hinweis": "pumpfoil.org prüft den Vorschlag. Wird er angenommen, zählt jeder mit passenden Sessions, und das Event zeigt „promoted by“ mit eurem Team. Titel, Zeitraum und Wertung ändert danach nur noch pumpfoil.org. Möglich bis 3 Tage vor dem Start.",
         "team.event.vorschlag.knopf": "Vorschlagen",
@@ -1821,13 +1833,13 @@ enum LocTeam {
         "team.ics.abo": "In Kalender eintragen",
         "team.ics.google": "Google Kalender",
         "team.ics.kopieren": "Kalender-Link kopieren",
+    ]
+
+    private static let _de_AT10: [String: String] = [
         "team.ics.kopiert": "Kopiert",
         "team.ics.titel": "Alle globalen Events im Kalender abonnieren – neue und geänderte Events erscheinen von selbst",
         "team.join.anfrage": "Deine Anfrage geht an die Teamleitung, die entscheidet.",
         "team.join.anfrageProfil": "Zum Prüfen sieht sie, an welchen Spots und in welchen Sportarten du bisher unterwegs warst (nur die Zahl der Sessions).",
-    ]
-
-    private static let _de_AT10: [String: String] = [
         "team.join.anfragen": "Anfrage schicken",
         "team.join.angefragt": "Anfrage g'schickt.",
         "team.join.beitreten": "Beitreten",
@@ -1869,13 +1881,13 @@ enum LocTeam {
         "team.loeschenText": "Das Team ist sofort für alle weg, mit Bestenlisten, Events und Team-Chat. Wir heben die Daten vorerst auf, damit sich ein versehentlich gelöschtes Team wiederherstellen lässt. Zur Bestätigung den Teamnamen „{name}“ eintippen.",
         "team.logbuch": "Logbuch",
         "team.logbuch.gebrochen": "{name} bricht „{was}“ mit {wert} (vorher {vorher}, {vorherWert})",
+    ]
+
+    private static let _de_AT11: [String: String] = [
         "team.logbuch.start": "{name} hält „{was}“ mit {wert}",
         "team.logbuchHinweis": "Wer wann welchen Teamrekord brochen hat. Wird jede Nacht nachtragen.",
         "team.logbuchLeer": "No ka Einträge. Der erste Stand kommt in der Nacht nachm Anlegen der Bestenlisten.",
         "team.logoHochladen": "Wappen raufladen",
-    ]
-
-    private static let _de_AT11: [String: String] = [
         "team.meine": "Meine Teams",
         "team.mitglieder": "Mitglieder",
         "team.mitgliederAnzahl": "{n} Mitglieder",
@@ -1917,13 +1929,13 @@ enum LocTeam {
         "team.regeln.konto.text": "Die Person verschwindet aus allen Teams, Bestenlisten und a aus eing'frorenen Event-Ergebnissen. Die Plätze drunter rücken auf.\nHat s' a Team g'leitet, übernimmt der dienstälteste Moderator, sonst des dienstälteste Mitglied. Is niemand mehr da, wird des Team g'löscht.",
         "team.regeln.konto.titel": "Wenn a Konto g'löscht wird",
         "team.regeln.link": "Team-Regeln",
+    ]
+
+    private static let _de_AT12: [String: String] = [
         "team.regeln.loeschen.text": "Löschen kann nur die Teamleitung, und nur wenn s' den Teamnam zum Bestätigen eintippt.\nDann ist das Team für alle weg: Mitgliedschaften, Bestenlisten, Logbuch, Events und der Team-Chat. Die Daten heben wir vorerst auf, damit sich ein versehentlich gelöschtes Team wiederherstellen lässt.\nDie Adresse vom Team bleibt g'sperrt und wird nie an a anderes Team vergeben.",
         "team.regeln.loeschen.titel": "Team löschen",
         "team.regeln.logbuch.text": "Des Logbuch hält fest, wer wann welchen Teamrekord brochen hat. Es wird jede Nacht nachtragen.\nDer erste Eintrag von aner Bestenliste is der Stand in der ersten Nacht nachm Anlegen.\nBei Bestwerten zählt jede Steigerung, a die eigene. Bei Summen zählt's nur, wenn wer die Spitze übernimmt.\nSinkt a Rekord, weil a Session g'löscht worden oder wer ausgetreten is, wird des still nachzogen, ohne Eintrag.",
         "team.regeln.logbuch.titel": "Logbuch",
-    ]
-
-    private static let _de_AT12: [String: String] = [
         "team.regeln.oeffentlich.text": "Intern darf a Team alles. Nach außen taucht's erst auf, wenn ma Nam, Adresse, Beschreibung, Wappen und Farb amal ang'schaut und freigeben ham.\nDas Teambild geht durch dieselbe Freigabe wie das Wappen. Welchen Ausschnitt man sieht, sucht sich die Leitung ohne neue Freigabe aus; nimmt sie das Bild raus, ist es sofort auch nach außen weg.\nÄndert a freigebenes Team sein' Auftritt, gilt des im Team sofort, nach außen erst nach neuer Freigabe.\nFreigegebene Teams stehen auf der Seite „Alle Teams“. Ihre Events stehen auf der Teamseite; in der Community stehen nur die globalen Events von pumpfoil.org.\nSchaltet die Leitung die Bestenlisten öffentlich, sieht s' jeder, a ohne Anmeldung, aber nur Platz, Anzeigenam, Initialen und Wert. Sessions, Spots, Datum und Profilbilder sehn nur Ang'meldete.\nSuchmaschinen nehmen Teamseiten ned auf.\nWer die Mitgliederliste sieht, bestimmt die Leitung: nur Mitglieder oder alle Ang'meldeten.",
         "team.regeln.oeffentlich.titel": "Was öffentlich is",
         "team.regeln.referee.text": "Team-Leitung und Moderatoren sind die Referees, bei globalen Events pumpfoil.org und bei einem vorgeschlagenen Event auch das vorschlagende Team. Im Referee Board können sie einzelne Läufe aus der Wertung eines Events nehmen, z. B. bei anderer Sportart, Messfehler, doppelt aufgezeichneter Fahrt oder Fremdkraft.\nJede Korrektur läuft in kontrollierten Schritten: Entwurf, zur Prüfung, veröffentlicht. Nur veröffentlichte Korrekturen wirken. Sie stehen mit Grund und öffentlichem Kommentar auf der Eventseite, und der Fahrer wird benachrichtigt.\nBis zum Festschreiben (4 Stunden nach dem Ende) kann jeder Fahrer, der in der Wertung steht, einen Lauf eines anderen den Referees zur Prüfung melden. Jeder Lauf kann nur einmal gemeldet werden.\nReferees können Korrekturen bis 24 Stunden nach dem Festschreiben veröffentlichen oder aufheben; das Ergebnis wird dann neu berechnet. Danach steht es endgültig fest.\nNicht erkannte Läufe lassen sich im Referee Board nicht hinzufügen.",
@@ -1965,13 +1977,13 @@ enum LocTeam {
         "team.tafel.strittigHinweis": "{n} Sessions in Klärung",
         "team.tafel.strittigHinweis1": "1 Session in Klärung",
         "team.tafel.strittigTitel": "Eine Meldung gegen diese Session ist noch nicht entschieden. Sie zählt, bis entschieden ist.",
+    ]
+
+    private static let _de_AT13: [String: String] = [
         "team.teilen": "Teilen",
         "team.uebergebenFrage": "Die Leitung an {name} übergeben? Du wirst dann Moderator.",
         "team.vergleich.ausFahrern": "aus {n} Fahrern",
         "team.vergleich.ausFahrern1": "aus 1 Fahrer",
-    ]
-
-    private static let _de_AT13: [String: String] = [
         "team.vergleich.hinweis": "Je Team zählt die Summe seiner besten {n} Fahrer. {sport}, auch Läufe ohne Bewegungsdaten; nur Teams mit öffentlichen Bestenlisten.",
         "team.vergleich.leer": "In dem Zeitraum hat no ka Team a Session.",
         "team.vergleich.titel": "Team-Bestenlisten",
@@ -1996,6 +2008,7 @@ enum LocTeam {
     ]
 
     private static let _en0: [String: String] = [
+        "chat.quoteJump": "Show original message",
         "fw.1": "km/h (3s)",
         "fw.10": "m alt",
         "fw.11": "°C",
@@ -2040,10 +2053,10 @@ enum LocTeam {
         "imp.community6": "<b>Comments</b> on sessions, with display name, profile picture and time. The owner of a session can switch comments off in their profile and delete other people's comments on their session; you can edit or delete your own comments for one hour. They are deleted completely together with your account.",
         "imp.community7": "<b>Teams</b>: your memberships and role (who sees the member list is set by the team's leaders), your ranks in team leaderboards and event badges on your profile page. Details under “Teams”.",
         "imp.community8": "<b>Chats</b>: spot chats can be read by all logged-in users, with display name and profile picture. Team chats are read only by active members of the team, direct messages only by the two people involved. You can block anyone. If you write with riders on other servers, the direct messages are also stored on their server.",
-        "imp.community9": "<b>Performance board</b>: everyone with an account is in automatically. The season ranking shows all logged-in users the top 10 with display name, profile picture, country, points and days on the water, and shows you your own row and those of your friends. Only you see your individual daily places.",
     ]
 
     private static let _en1: [String: String] = [
+        "imp.community9": "<b>Performance board</b>: everyone with an account is in automatically. The season ranking shows all logged-in users the top 10 with display name, profile picture, country, points and days on the water, and shows you your own row and those of your friends. Only you see your individual daily places.",
         "imp.communityIntro": "Anyone can create an account. Riders from other servers of the Pumpfoil network can sign in here with their account and see the same. Once logged in, you see from <b>all</b> users:",
         "imp.communityNote": "Sessions are <b>not anonymous</b> — they are linked to the person via their display name. You can delete any session individually at any time; only sessions you <b>hide</b> don't appear in the community lists (GPS-only sessions are shown too).",
         "imp.communityTitle": "👥 Visible to every registered person (community)",
@@ -2088,10 +2101,10 @@ enum LocTeam {
         "imp.garmin5": "<b>Your rights:</b> you can view your sessions at any time, download them as a file, delete them one by one or remove everything with “Delete account”. You unlink the account under “Watch & accounts” or in Garmin Connect; we then delete the stored access token.",
         "imp.garminIntro": "If you link your Garmin Connect account (optional, under “Watch & accounts”), the following also applies:",
         "imp.garminTitle": "Garmin Connect",
-        "imp.gh1": "The repository also contains screenshots of the apps. They can show what logged-in members see in the app, for example riders' display names in records or as authors of watch layouts, and spot names.",
     ]
 
     private static let _en2: [String: String] = [
+        "imp.gh1": "The repository also contains screenshots of the apps. They can show what logged-in members see in the app, for example riders' display names in records or as authors of watch layouts, and spot names.",
         "imp.gh2": "If you don't want your name to appear there, write to us and we will make it unrecognisable in the current files. Older versions stay in the repository history unless that history is rewritten.",
         "imp.gh3": "pumpfoil.org only links to GitHub and loads nothing from there. When you open github.com, GitHub's own privacy statement applies.",
         "imp.gh4": "Pumpfoil is developed with the help of the AI assistant Claude, which publishes changes to the source code on GitHub on its own. User data does not belong there and is never uploaded on purpose; every publication is checked for it automatically. Even so, it cannot be ruled out that parts of it become public by mistake, for example display names, places and times of sessions or sensor data (GPS tracks, motion data, heart rate). Anything that was once on GitHub may have been copied by others and can then no longer be fully taken back. <b>If you do not want to take this risk, please do not record or upload sessions with Pumpfoil.</b>",
@@ -2136,10 +2149,10 @@ enum LocTeam {
         "imp.owner6": "<b>Active spots</b>: the spot map colours spots green where someone is probably pumping right now. We take the spot within 1 km of your phone recording in progress or of the position your watch reports once when you start it (only the spot is stored, not the position), and after the upload the spot of your session. If there is no spot nearby, the session has no detected runs or you delete it, you do not count as active. A single spot only turns green with at least 4 riders in the last 180 days; smaller spots only colour a group, and only if the spots in that area had more than 5 riders in the last 90 days. No names are shown. You can switch this off in your profile (\"Show me on the spot map\"). If you have consented to the Pumpfoil network and not restricted location and start time, you also count towards the green spots on the maps of other servers (again without names; the profile switch applies there too).",
         "imp.ownerTitle": "🔒 Only you (the session owner)",
         "imp.privacyText": "All uploaded data is stored permanently. To delete it, use the “Delete account” button in your profile (web app or iOS/Android app) — it permanently removes your account with all sessions, raw data and photos. Whatever of it was in the Pumpfoil network is deleted by the other servers after a deletion marker from pumpfoil.org, usually within minutes; final results of federation-wide events stay (see “Pumpfoil network”). Transmission is encrypted (HTTPS).",
-        "imp.privacyTitle": "Data deletion",
     ]
 
     private static let _en3: [String: String] = [
+        "imp.privacyTitle": "Data deletion",
         "imp.public1": "<b>Uploaded photos</b> and <b>profile pictures</b>: the image files live under a random, unguessable link. Anyone who knows that link (e.g. forwarded) can open the image without an account. EXIF/GPS data in photos is stripped on upload.",
         "imp.public2": "The web app itself and the watch app download.",
         "imp.public3": "<b>Public team leaderboards</b>: if a team's leaders make its leaderboards public, anyone can see them without logging in, including via shared event links: rank, display name, initials and value. Sessions, spots and profile pictures are only visible to logged-in users. Search engines do not index team pages.",
@@ -2161,6 +2174,9 @@ enum LocTeam {
         "imp.ytTitle": "Embedded YouTube videos",
         "leader.totalDistance": "Total on-foil distance",
         "leader.totalTime": "Total on-foil time",
+        "profile.weightHide": "Hide my weight from other riders",
+        "profile.weightHint": "Optional — we use it for power (watts). Every new session keeps the weight from that day, and you can change it per session. Others see it in your sessions unless you hide it below.",
+        "profile.weightHistory": "Over time, from your sessions:",
         "ref.ablehnen": "Reject",
         "ref.alsEntwurf": "Save as draft",
         "ref.anlegen": "Prepare correction",
@@ -2181,13 +2197,13 @@ enum LocTeam {
         "ref.fehler.kein_referee": "Only referees can do this.",
         "ref.fehler.melden_vorbei": "Requests close when the results are fixed.",
         "ref.fehler.nicht_in_wertung": "Only riders in the ranking can report runs.",
+    ]
+
+    private static let _en4: [String: String] = [
         "ref.fehler.nicht_mehr_aenderbar": "Published or closed corrections can no longer be edited.",
         "ref.fehler.schon_gemeldet": "This run has already been reported.",
         "ref.fehler.schon_vorhanden": "There is already a correction for this run.",
         "ref.fehler.uebergang": "This step is not possible from the current status.",
-    ]
-
-    private static let _en4: [String: String] = [
         "ref.fehler.zu_viele": "Too many requests for this event.",
         "ref.feldGrund": "Reason",
         "ref.feldIntern": "Internal note (referees only)",
@@ -2229,13 +2245,13 @@ enum LocTeam {
         "ref.status.aufgehoben": "Withdrawn",
         "ref.status.entwurf": "Draft",
         "ref.status.offen": "Under review",
+    ]
+
+    private static let _en5: [String: String] = [
         "ref.status.veroeffentlicht": "Published",
         "ref.titel": "Referee Board",
         "ref.veroeffentlichen": "Publish",
         "ref.verwerfen": "Discard",
-    ]
-
-    private static let _en5: [String: String] = [
         "ref.vonTeilnehmer": "Reported by {von}",
         "ref.vorschau": "Shown publicly",
         "ref.wirdGeprueft": "in review",
@@ -2277,13 +2293,13 @@ enum LocTeam {
         "team.automatischAkzeptieren": "Accept sign-ups automatically",
         "team.automatischAkzeptierenText": "Otherwise you or a moderator decide on each request.",
         "team.banner.entfernen": "Remove team banner",
+    ]
+
+    private static let _en6: [String: String] = [
         "team.banner.fokusHinweis": "Click or tap the part of the image that should stay visible on every screen width. Below you can see how it looks on a phone and a computer.",
         "team.banner.handy": "Phone",
         "team.banner.hinweis": "Wide image above the team header, ideally 1600 × 500 px (at least 800 px wide, clearly wider than tall).",
         "team.banner.hochladen": "Upload team banner",
-    ]
-
-    private static let _en6: [String: String] = [
         "team.banner.rechner": "Computer",
         "team.banner.titel": "Team banner",
         "team.beitritt": "Joining",
@@ -2325,13 +2341,13 @@ enum LocTeam {
         "team.err.slug_zeichen": "Lowercase letters, digits and hyphens only, not at the start or end.",
         "team.err.tafel": "This leaderboard can't be set up like that.",
         "team.err.team_nicht_frei": "Only approved teams can propose events.",
+    ]
+
+    private static let _en7: [String: String] = [
         "team.err.unbekannt": "That didn't work. Please try again later.",
         "team.err.vorschlag_vorlauf": "Events can only be proposed until 3 days before the start.",
         "team.err.zu_viele_events": "At most 20 live or upcoming events.",
         "team.err.zu_viele_tafeln": "20 leaderboards at most.",
-    ]
-
-    private static let _en7: [String: String] = [
         "team.err.zu_viele_teams": "You already lead the maximum number of teams.",
         "team.err.zu_viele_wartend": "Three of your teams are already awaiting approval.",
         "team.event.alleSpots": "All spots",
@@ -2373,13 +2389,13 @@ enum LocTeam {
         "team.event.neu": "Create event",
         "team.event.neuLaden": "Refresh",
         "team.event.nochKeine": "This team has no events yet.",
+    ]
+
+    private static let _en8: [String: String] = [
         "team.event.nochNichts": "The leaderboards appear once the event is running.",
         "team.event.ohneDateien": "Only count recordings from a watch, the app or a linked account (no manually uploaded FIT, GPX or TCX files)",
         "team.event.ohneDateienKurz": "Only recordings from a watch, the app or a linked account count, no uploaded files.",
         "team.event.ohneVorlage": "No template",
-    ]
-
-    private static let _en8: [String: String] = [
         "team.event.promotedBy": "promoted by {team}",
         "team.event.regelnTitel": "Event rules",
         "team.event.sekunden": "sec",
@@ -2421,13 +2437,13 @@ enum LocTeam {
         "team.event.uebersichtWahl": "Show in the image:",
         "team.event.ungewertet": "Not ranked: fewer than {n} riders with a sprint",
         "team.event.uploadsBis": "Sessions from the window can be uploaded until {bis}, then the result is final.",
+    ]
+
+    private static let _en9: [String: String] = [
         "team.event.vergangen": "Past events",
         "team.event.vorlage": "Template",
         "team.event.vorschlag.abgelehnt": "Declined.",
         "team.event.vorschlag.angenommen": "This event is now global and shows “promoted by” with your team.",
-    ]
-
-    private static let _en9: [String: String] = [
         "team.event.vorschlag.gesperrt": "Only pumpfoil.org changes the title, time window and scoring; you can still edit the description and image.",
         "team.event.vorschlag.hinweis": "pumpfoil.org reviews the proposal. If it is accepted, everyone with matching sessions counts and the event shows “promoted by” with your team. After that, only pumpfoil.org changes the title, time window and scoring. Possible until 3 days before the start.",
         "team.event.vorschlag.knopf": "Propose",
@@ -2469,13 +2485,13 @@ enum LocTeam {
         "team.ics.abo": "Add to calendar",
         "team.ics.google": "Google Calendar",
         "team.ics.kopieren": "Copy calendar link",
+    ]
+
+    private static let _en10: [String: String] = [
         "team.ics.kopiert": "Copied",
         "team.ics.titel": "Subscribe to all global events in your calendar - new and changed events appear automatically",
         "team.join.anfrage": "Your request goes to the team lead, who decides.",
         "team.join.anfrageProfil": "To review it, they see which spots and sports you have been out on so far (only the number of sessions).",
-    ]
-
-    private static let _en10: [String: String] = [
         "team.join.anfragen": "Send request",
         "team.join.angefragt": "Request sent.",
         "team.join.beitreten": "Join",
@@ -2517,13 +2533,13 @@ enum LocTeam {
         "team.loeschenText": "The team disappears for everyone right away, with its leaderboards, events and team chat. We keep the data for now so a team deleted by mistake can be restored. To confirm, type the team name “{name}”.",
         "team.logbuch": "Logbook",
         "team.logbuch.gebrochen": "{name} breaks “{was}” with {wert} (before: {vorher}, {vorherWert})",
+    ]
+
+    private static let _en11: [String: String] = [
         "team.logbuch.start": "{name} holds “{was}” with {wert}",
         "team.logbuchHinweis": "Who broke which team record, and when. Updated every night.",
         "team.logbuchLeer": "No entries yet. The first standings appear the night after the leaderboards are set up.",
         "team.logoHochladen": "Upload crest",
-    ]
-
-    private static let _en11: [String: String] = [
         "team.meine": "My teams",
         "team.mitglieder": "Members",
         "team.mitgliederAnzahl": "{n} members",
@@ -2565,13 +2581,13 @@ enum LocTeam {
         "team.regeln.konto.text": "The person disappears from all teams and leaderboards, and from frozen event results too. Those below move up.\nIf they led a team, the longest-serving moderator takes over, otherwise the longest-serving member. If nobody is left, the team is deleted.",
         "team.regeln.konto.titel": "When an account is deleted",
         "team.regeln.link": "Team rules",
+    ]
+
+    private static let _en12: [String: String] = [
         "team.regeln.loeschen.text": "Only the team lead can delete a team, and only by typing the team name to confirm.\nThe team is then gone for everyone: memberships, leaderboards, logbook, events and the team chat. We keep the data for now so a team deleted by mistake can be restored.\nThe team's address stays blocked and is never given to another team.",
         "team.regeln.loeschen.titel": "Deleting a team",
         "team.regeln.logbuch.text": "The logbook records who broke which team record, and when. It's updated every night.\nThe first entry of a leaderboard is the standing on the first night after it was set up.\nFor best values every improvement counts, including your own. For totals it only counts when someone takes the lead.\nIf a record drops because a session was deleted or someone left, it's adjusted quietly, without an entry.",
         "team.regeln.logbuch.titel": "Logbook",
-    ]
-
-    private static let _en12: [String: String] = [
         "team.regeln.oeffentlich.text": "Inside, a team can do anything. It only appears to others once we've looked at and approved its name, address, description, crest and colour.\nThe team banner goes through the same approval as the crest. The team lead chooses which part is visible without a new approval; if they remove the banner, it disappears from the public page right away too.\nIf an approved team changes its appearance, that applies inside the team right away, and to the public after a new approval.\nApproved teams are listed on the “All teams” page. Their events are on the team page; the community only shows the global events by pumpfoil.org.\nIf the lead makes the leaderboards public, everyone can see them, even without signing in, but only rank, display name, initials and value. Sessions, spots, dates and profile pictures are visible to signed-in users only.\nSearch engines don't index team pages.\nThe lead decides who sees the member list: members only, or all signed-in users.",
         "team.regeln.oeffentlich.titel": "What is public",
         "team.regeln.referee.text": "Team leads and moderators act as referees; for global events it is pumpfoil.org, and for a proposed event also the team that proposed it. In the referee board they can take single runs out of an event ranking, e.g. a different sport, a measurement error, the same ride recorded twice or outside help.\nEvery correction goes through controlled steps: draft, under review, published. Only published corrections take effect. They appear on the event page with the reason and a public comment, and the rider is notified.\nUntil the result is frozen (4 hours after the end), every rider in the ranking can ask the referees to review someone else's run. Each run can only be reported once.\nReferees can publish or withdraw corrections until 24 hours after the result was frozen; the result is then recalculated. After that it is final.\nRuns that were not recognised can't be added in the referee board.",
@@ -2613,13 +2629,13 @@ enum LocTeam {
         "team.tafel.strittigHinweis": "{n} sessions currently in dispute",
         "team.tafel.strittigHinweis1": "1 session currently in dispute",
         "team.tafel.strittigTitel": "A report against this session hasn't been decided yet. It counts until it is.",
+    ]
+
+    private static let _en13: [String: String] = [
         "team.teilen": "Share",
         "team.uebergebenFrage": "Hand the lead over to {name}? You'll become a moderator.",
         "team.vergleich.ausFahrern": "from {n} riders",
         "team.vergleich.ausFahrern1": "from 1 rider",
-    ]
-
-    private static let _en13: [String: String] = [
         "team.vergleich.hinweis": "Each team counts the sum of its best {n} riders. {sport}, including runs without motion data; only teams with public leaderboards.",
         "team.vergleich.leer": "No team has a session in this period yet.",
         "team.vergleich.titel": "Team leaderboards",
@@ -2644,6 +2660,7 @@ enum LocTeam {
     ]
 
     private static let _fr0: [String: String] = [
+        "chat.quoteJump": "Voir le message d'origine",
         "fw.1": "km/h (3s)",
         "fw.10": "m alt",
         "fw.11": "°C",
@@ -2688,10 +2705,10 @@ enum LocTeam {
         "imp.community6": "Les <b>commentaires</b> sous les sessions, avec nom affiché, photo de profil et heure. Le propriétaire d'une session peut désactiver les commentaires dans son profil et supprimer ceux des autres sous sa session ; tu peux modifier ou supprimer tes propres commentaires pendant une heure. Ils sont entièrement supprimés avec ton compte.",
         "imp.community7": "<b>Équipes</b> : tes adhésions avec ton rôle (qui voit la liste des membres, c'est la direction de l'équipe qui le décide), tes rangs dans les classements d'équipe et les badges d'événement sur ta page de profil. Détails sous « Équipes ».",
         "imp.community8": "<b>Chats</b> : les chats de spot sont lisibles par tous les utilisateurs connectés, avec nom affiché et photo de profil. Le chat d'équipe n'est lu que par les membres actifs de l'équipe, les messages privés uniquement par les deux personnes concernées. Tu peux bloquer n'importe qui. Si tu écris avec des riders d'autres serveurs, les messages directs se trouvent aussi sur leur serveur.",
-        "imp.community9": "<b>Performance board</b> : toute personne ayant un compte participe automatiquement. Le classement de la saison montre à tous les utilisateurs connectés les 10 premiers avec nom affiché, photo de profil, pays, points et jours sur l'eau, et te montre ta propre ligne et celles de tes amis. Toi seul vois tes classements quotidiens.",
     ]
 
     private static let _fr1: [String: String] = [
+        "imp.community9": "<b>Performance board</b> : toute personne ayant un compte participe automatiquement. Le classement de la saison montre à tous les utilisateurs connectés les 10 premiers avec nom affiché, photo de profil, pays, points et jours sur l'eau, et te montre ta propre ligne et celles de tes amis. Toi seul vois tes classements quotidiens.",
         "imp.communityIntro": "Tout le monde peut créer un compte. Les riders d'autres serveurs du réseau Pumpfoil peuvent se connecter ici avec leur compte et voient la même chose. Une fois connecté, on voit de <b>tous</b> les utilisateurs :",
         "imp.communityNote": "Les sessions ne sont <b>pas anonymes</b> — elles sont associées à la personne via son nom d'affichage. Tu peux supprimer chaque session individuellement à tout moment ; seules les sessions que tu <b>masques</b> n'apparaissent pas dans les listes de la communauté (les sessions GPS seules sont aussi affichées).",
         "imp.communityTitle": "👥 Visible par toute personne inscrite (communauté)",
@@ -2736,10 +2753,10 @@ enum LocTeam {
         "imp.garmin5": "<b>Tes droits :</b> tu peux consulter tes sessions à tout moment, les télécharger sous forme de fichier, les supprimer une par une ou tout effacer avec « Supprimer le compte ». Tu délies le compte sous « Montre et comptes » ou dans Garmin Connect ; nous supprimons alors le jeton d'accès enregistré.",
         "imp.garminIntro": "Si tu relies ton compte Garmin Connect (facultatif, sous « Montre et comptes »), les points suivants s'appliquent en plus :",
         "imp.garminTitle": "Garmin Connect",
-        "imp.gh1": "Le dépôt contient aussi des captures d’écran des apps. Elles peuvent montrer ce que voient les membres connectés, par exemple les noms d’affichage de riders dans les records ou comme auteurs de layouts de montre, ainsi que des noms de spots.",
     ]
 
     private static let _fr2: [String: String] = [
+        "imp.gh1": "Le dépôt contient aussi des captures d’écran des apps. Elles peuvent montrer ce que voient les membres connectés, par exemple les noms d’affichage de riders dans les records ou comme auteurs de layouts de montre, ainsi que des noms de spots.",
         "imp.gh2": "Si tu ne veux pas que ton nom y apparaisse, écris-nous et nous le rendrons méconnaissable dans les fichiers actuels. Les anciennes versions restent dans l’historique du dépôt tant que celui-ci n’est pas réécrit.",
         "imp.gh3": "pumpfoil.org se contente de renvoyer vers GitHub et n’en charge rien. Sur github.com, c’est la politique de confidentialité de GitHub qui s’applique.",
         "imp.gh4": "Pumpfoil est développé avec l'aide de l'assistant IA Claude, qui publie lui-même les modifications du code source sur GitHub. Les données des utilisateurs n'y ont pas leur place et ne sont jamais publiées volontairement ; chaque publication est vérifiée automatiquement. On ne peut cependant pas exclure que des extraits deviennent publics par erreur, par exemple des noms d'affichage, des lieux et heures de sessions ou des données de capteurs (traces GPS, données de mouvement, fréquence cardiaque). Ce qui a été publié sur GitHub a pu être copié par d'autres et ne peut alors plus être entièrement retiré. <b>Si tu ne veux pas prendre ce risque, n'enregistre ni n'envoie de sessions avec Pumpfoil.</b>",
@@ -2784,10 +2801,10 @@ enum LocTeam {
         "imp.owner6": "<b>Spots actifs</b> : la carte colore en vert les spots où quelqu'un pumpe probablement en ce moment. Nous prenons le spot situé à moins de 1 km de ton enregistrement téléphone en cours ou de la position que ta montre envoie une fois au démarrage (seul le spot est enregistré, pas la position), puis après l'envoi le spot de ta session. S'il n'y a aucun spot à proximité, si la session n'a aucun run détecté ou si tu la supprimes, tu ne comptes pas comme actif. Un spot seul ne devient vert qu'avec au moins 4 riders ces 180 derniers jours ; les petits spots ne colorent qu'un groupe, et seulement si les spots de la zone ont eu plus de 5 riders ces 90 derniers jours. Aucun nom n'est affiché. Tu peux le désactiver dans ton profil (« M'afficher sur la carte des spots »). Si tu as consenti au réseau Pumpfoil sans restreindre le lieu et l'heure de départ, tu comptes aussi pour les spots verts sur les cartes d'autres serveurs (là aussi sans nom ; l'interrupteur du profil s'applique également).",
         "imp.ownerTitle": "🔒 Toi seul (propriétaire de la session)",
         "imp.privacyText": "Toutes les données importées sont conservées durablement. Pour supprimer, utilise le bouton « Supprimer le compte » dans ton profil (app web ou app iOS/Android) — il supprime définitivement ton compte avec toutes les sessions, données brutes et photos. Ce qui se trouvait dans le réseau Pumpfoil est supprimé par les autres serveurs après un marqueur de suppression de pumpfoil.org, généralement en quelques minutes ; les résultats définitifs des événements à l'échelle de la Federation restent (voir « Réseau Pumpfoil »). Le transfert est chiffré (HTTPS).",
-        "imp.privacyTitle": "Suppression des données",
     ]
 
     private static let _fr3: [String: String] = [
+        "imp.privacyTitle": "Suppression des données",
         "imp.public1": "<b>Photos importées</b> et <b>photos de profil</b> : les fichiers image se trouvent sous un lien aléatoire non devinable. Quiconque connaît ce lien (p. ex. transféré) peut ouvrir l'image même sans compte. Les données EXIF/GPS des photos sont supprimées à l'import.",
         "imp.public2": "L'app web elle-même et le téléchargement de l'app de la montre.",
         "imp.public3": "<b>Classements d'équipe publics</b> : si la direction d'une équipe rend ses classements publics, tout le monde les voit sans connexion, y compris via les liens d'événement partagés : rang, nom affiché, initiales et valeur. Les sessions, spots et photos de profil ne sont visibles que pour les utilisateurs connectés. Les moteurs de recherche n'indexent pas les pages d'équipe.",
@@ -2809,6 +2826,9 @@ enum LocTeam {
         "imp.ytTitle": "Vidéos YouTube intégrées",
         "leader.totalDistance": "Distance on-foil totale",
         "leader.totalTime": "Temps on-foil total",
+        "profile.weightHide": "Masquer mon poids aux autres riders",
+        "profile.weightHint": "Facultatif — sert au calcul de la puissance (watts). Chaque nouvelle session garde le poids du jour, et tu peux le modifier session par session. Les autres le voient dans tes sessions, sauf si tu le masques ci-dessous.",
+        "profile.weightHistory": "Évolution, d’après tes sessions :",
         "ref.ablehnen": "Rejeter",
         "ref.alsEntwurf": "Enregistrer en brouillon",
         "ref.anlegen": "Préparer une correction",
@@ -2829,13 +2849,13 @@ enum LocTeam {
         "ref.fehler.kein_referee": "Réservé aux referees.",
         "ref.fehler.melden_vorbei": "Les demandes ferment quand le classement est figé.",
         "ref.fehler.nicht_in_wertung": "Seuls les riders classés peuvent signaler.",
+    ]
+
+    private static let _fr4: [String: String] = [
         "ref.fehler.nicht_mehr_aenderbar": "Les corrections publiées ou clôturées ne sont plus modifiables.",
         "ref.fehler.schon_gemeldet": "Ce run a déjà été signalé.",
         "ref.fehler.schon_vorhanden": "Il existe déjà une correction pour ce run.",
         "ref.fehler.uebergang": "Cette étape n'est pas possible depuis le statut actuel.",
-    ]
-
-    private static let _fr4: [String: String] = [
         "ref.fehler.zu_viele": "Trop de demandes pour cet événement.",
         "ref.feldGrund": "Motif",
         "ref.feldIntern": "Note interne (referees uniquement)",
@@ -2877,13 +2897,13 @@ enum LocTeam {
         "ref.status.aufgehoben": "Annulée",
         "ref.status.entwurf": "Brouillon",
         "ref.status.offen": "En revue",
+    ]
+
+    private static let _fr5: [String: String] = [
         "ref.status.veroeffentlicht": "Publiée",
         "ref.titel": "Referee Board",
         "ref.veroeffentlichen": "Publier",
         "ref.verwerfen": "Abandonner",
-    ]
-
-    private static let _fr5: [String: String] = [
         "ref.vonTeilnehmer": "Signalé par {von}",
         "ref.vorschau": "Affiché publiquement",
         "ref.wirdGeprueft": "en revue",
@@ -2925,13 +2945,13 @@ enum LocTeam {
         "team.automatischAkzeptieren": "Accepter les inscriptions automatiquement",
         "team.automatischAkzeptierenText": "Sinon, toi ou un modérateur décidez de chaque demande.",
         "team.banner.entfernen": "Retirer la bannière",
+    ]
+
+    private static let _fr6: [String: String] = [
         "team.banner.fokusHinweis": "Clique ou touche la partie de l'image qui doit rester visible sur toutes les largeurs d'écran. En dessous, tu vois le rendu sur téléphone et sur ordinateur.",
         "team.banner.handy": "Téléphone",
         "team.banner.hinweis": "Image large au-dessus de l'en-tête de l'équipe, idéalement 1600 × 500 px (au moins 800 px de large, nettement plus large que haute).",
         "team.banner.hochladen": "Importer la bannière",
-    ]
-
-    private static let _fr6: [String: String] = [
         "team.banner.rechner": "Ordinateur",
         "team.banner.titel": "Bannière de l'équipe",
         "team.beitritt": "Adhésion",
@@ -2973,13 +2993,13 @@ enum LocTeam {
         "team.err.slug_zeichen": "Lettres minuscules, chiffres et tirets uniquement, pas au début ni à la fin.",
         "team.err.tafel": "Impossible de créer ce classement ainsi.",
         "team.err.team_nicht_frei": "Seules les équipes approuvées peuvent proposer des événements.",
+    ]
+
+    private static let _fr7: [String: String] = [
         "team.err.unbekannt": "Ça n'a pas marché. Réessaie plus tard.",
         "team.err.vorschlag_vorlauf": "On ne peut proposer que jusqu'à 3 jours avant le début.",
         "team.err.zu_viele_events": "20 événements en cours ou à venir maximum.",
         "team.err.zu_viele_tafeln": "20 classements maximum.",
-    ]
-
-    private static let _fr7: [String: String] = [
         "team.err.zu_viele_teams": "Tu diriges déjà le nombre maximal d'équipes.",
         "team.err.zu_viele_wartend": "Trois de tes équipes attendent déjà une validation.",
         "team.event.alleSpots": "Tous les spots",
@@ -3021,13 +3041,13 @@ enum LocTeam {
         "team.event.neu": "Créer un événement",
         "team.event.neuLaden": "Actualiser",
         "team.event.nochKeine": "Cette équipe n’a pas encore d’événement.",
+    ]
+
+    private static let _fr8: [String: String] = [
         "team.event.nochNichts": "Les classements apparaissent dès que l'événement a commencé.",
         "team.event.ohneDateien": "Ne compter que les enregistrements de montre, de l'app ou d'un compte lié (pas de fichiers FIT, GPX ou TCX importés à la main)",
         "team.event.ohneDateienKurz": "Seuls comptent les enregistrements de montre, de l'app ou d'un compte lié, pas les fichiers importés.",
         "team.event.ohneVorlage": "Sans modèle",
-    ]
-
-    private static let _fr8: [String: String] = [
         "team.event.promotedBy": "promoted by {team}",
         "team.event.regelnTitel": "Règles de l'événement",
         "team.event.sekunden": "s",
@@ -3069,13 +3089,13 @@ enum LocTeam {
         "team.event.uebersichtWahl": "Afficher dans l'image :",
         "team.event.ungewertet": "Non classé : moins de {n} riders avec un sprint",
         "team.event.uploadsBis": "Les sessions de la période peuvent être importées jusqu'au {bis}, ensuite le résultat est définitif.",
+    ]
+
+    private static let _fr9: [String: String] = [
         "team.event.vergangen": "Événements passés",
         "team.event.vorlage": "Modèle",
         "team.event.vorschlag.abgelehnt": "Refusé.",
         "team.event.vorschlag.angenommen": "Cet événement est maintenant global et affiche « promoted by » avec ton équipe.",
-    ]
-
-    private static let _fr9: [String: String] = [
         "team.event.vorschlag.gesperrt": "Seul pumpfoil.org modifie le titre, la période et le classement ; vous gardez la main sur la description et l'image.",
         "team.event.vorschlag.hinweis": "pumpfoil.org examine la proposition. Si elle est acceptée, toute personne ayant des sessions correspondantes compte et l'événement affiche « promoted by » avec ton équipe. Ensuite, seul pumpfoil.org modifie le titre, la période et le classement. Possible jusqu'à 3 jours avant le début.",
         "team.event.vorschlag.knopf": "Proposer",
@@ -3117,13 +3137,13 @@ enum LocTeam {
         "team.ics.abo": "Ajouter au calendrier",
         "team.ics.google": "Google Agenda",
         "team.ics.kopieren": "Copier le lien du calendrier",
+    ]
+
+    private static let _fr10: [String: String] = [
         "team.ics.kopiert": "Copié",
         "team.ics.titel": "S'abonner à tous les événements globaux dans votre calendrier – les nouveautés et changements apparaissent automatiquement",
         "team.join.anfrage": "Ta demande est envoyée au responsable de l'équipe, qui décide.",
         "team.join.anfrageProfil": "Pour l'examiner, elle voit sur quels spots et dans quels sports tu as été actif jusqu'ici (seulement le nombre de sessions).",
-    ]
-
-    private static let _fr10: [String: String] = [
         "team.join.anfragen": "Envoyer la demande",
         "team.join.angefragt": "Demande envoyée.",
         "team.join.beitreten": "Rejoindre",
@@ -3165,13 +3185,13 @@ enum LocTeam {
         "team.loeschenText": "L'équipe disparaît aussitôt pour tout le monde, avec ses classements, ses événements et son chat. Nous gardons les données pour l'instant afin de pouvoir restaurer une équipe supprimée par erreur. Pour confirmer, tape le nom de l'équipe « {name} ».",
         "team.logbuch": "Journal",
         "team.logbuch.gebrochen": "{name} bat « {was} » avec {wert} (avant : {vorher}, {vorherWert})",
+    ]
+
+    private static let _fr11: [String: String] = [
         "team.logbuch.start": "{name} détient « {was} » avec {wert}",
         "team.logbuchHinweis": "Qui a battu quel record de l'équipe, et quand. Mis à jour chaque nuit.",
         "team.logbuchLeer": "Aucune entrée pour l'instant. Le premier état arrive la nuit qui suit la création des classements.",
         "team.logoHochladen": "Importer un blason",
-    ]
-
-    private static let _fr11: [String: String] = [
         "team.meine": "Mes équipes",
         "team.mitglieder": "Membres",
         "team.mitgliederAnzahl": "{n} membres",
@@ -3213,13 +3233,13 @@ enum LocTeam {
         "team.regeln.konto.text": "La personne disparaît de toutes les équipes et de tous les classements, y compris des résultats d'événements figés. Les suivants remontent d'une place.\nSi elle dirigeait une équipe, le modérateur le plus ancien prend le relais, sinon le membre le plus ancien. S'il ne reste plus personne, l'équipe est supprimée.",
         "team.regeln.konto.titel": "Quand un compte est supprimé",
         "team.regeln.link": "Règles des équipes",
+    ]
+
+    private static let _fr12: [String: String] = [
         "team.regeln.loeschen.text": "Seul le responsable peut supprimer une équipe, et seulement en tapant le nom de l'équipe pour confirmer.\nL'équipe disparaît alors pour tout le monde : adhésions, classements, journal, événements et chat d'équipe. Nous gardons les données pour l'instant afin de pouvoir restaurer une équipe supprimée par erreur.\nL'adresse de l'équipe reste bloquée et n'est jamais attribuée à une autre équipe.",
         "team.regeln.loeschen.titel": "Supprimer une équipe",
         "team.regeln.logbuch.text": "Le journal note qui a battu quel record de l'équipe, et quand. Il est mis à jour chaque nuit.\nLa première entrée d'un classement est l'état lors de la première nuit après sa création.\nPour les meilleures valeurs, chaque amélioration compte, même la sienne propre. Pour les totaux, cela ne compte que lorsque quelqu'un prend la tête.\nSi un record baisse parce qu'une session a été supprimée ou que quelqu'un a quitté l'équipe, il est ajusté discrètement, sans entrée.",
         "team.regeln.logbuch.titel": "Journal",
-    ]
-
-    private static let _fr12: [String: String] = [
         "team.regeln.oeffentlich.text": "En interne, une équipe peut tout faire. Elle n'apparaît à l'extérieur qu'une fois que nous avons vérifié et validé son nom, son adresse, sa description, son blason et sa couleur.\nLa bannière passe par la même validation que le blason. Les responsables choisissent la partie visible sans nouvelle validation ; s'ils retirent la bannière, elle disparaît aussitôt de la page publique aussi.\nSi une équipe validée modifie son apparence, cela s'applique tout de suite dans l'équipe, et en public après une nouvelle validation.\nLes équipes validées figurent sur la page « Toutes les équipes ». Leurs événements sont sur la page de l'équipe ; la communauté n'affiche que les événements globaux de pumpfoil.org.\nSi le responsable rend les classements publics, tout le monde les voit, même sans connexion, mais seulement le rang, le nom affiché, les initiales et la valeur. Les sessions, spots, dates et photos de profil ne sont visibles que pour les utilisateurs connectés.\nLes moteurs de recherche n'indexent pas les pages d'équipe.\nLe responsable décide qui voit la liste des membres : seulement les membres, ou tous les utilisateurs connectés.",
         "team.regeln.oeffentlich.titel": "Ce qui est public",
         "team.regeln.referee.text": "Les responsables et modérateurs de l'équipe sont les referees ; pour les événements globaux, c'est pumpfoil.org et, pour un événement proposé, aussi l'équipe qui l'a proposé. Dans le referee board, ils peuvent retirer des runs du classement d'un événement, par ex. autre sport, erreur de mesure, même sortie enregistrée deux fois ou aide extérieure.\nChaque correction suit des étapes contrôlées : brouillon, en revue, publiée. Seules les corrections publiées s'appliquent. Elles apparaissent sur la page de l'événement avec le motif et un commentaire public, et le rider est prévenu.\nJusqu'à ce que le résultat soit figé (4 heures après la fin), chaque rider classé peut demander aux referees de vérifier le run de quelqu'un d'autre. Chaque run ne peut être signalé qu'une fois.\nLes referees peuvent publier ou annuler des corrections jusqu'à 24 heures après que le résultat a été figé ; il est alors recalculé. Ensuite, il est définitif.\nLes runs non reconnus ne peuvent pas être ajoutés via le referee board.",
@@ -3261,13 +3281,13 @@ enum LocTeam {
         "team.tafel.strittigHinweis": "{n} sessions contestées",
         "team.tafel.strittigHinweis1": "1 session contestée",
         "team.tafel.strittigTitel": "Un signalement contre cette session n'est pas encore tranché. Elle compte en attendant.",
+    ]
+
+    private static let _fr13: [String: String] = [
         "team.teilen": "Partager",
         "team.uebergebenFrage": "Transmettre la responsabilité à {name} ? Tu deviendras modérateur.",
         "team.vergleich.ausFahrern": "sur {n} riders",
         "team.vergleich.ausFahrern1": "sur 1 rider",
-    ]
-
-    private static let _fr13: [String: String] = [
         "team.vergleich.hinweis": "Chaque équipe compte la somme de ses {n} meilleurs riders. {sport}, y compris les sorties sans données de mouvement ; seulement les équipes aux classements publics.",
         "team.vergleich.leer": "Aucune équipe n'a encore de session sur cette période.",
         "team.vergleich.titel": "Classements des équipes",
@@ -3292,6 +3312,7 @@ enum LocTeam {
     ]
 
     private static let _it0: [String: String] = [
+        "chat.quoteJump": "Mostra il messaggio originale",
         "fw.1": "km/h (3s)",
         "fw.10": "m alt",
         "fw.11": "°C",
@@ -3336,10 +3357,10 @@ enum LocTeam {
         "imp.community6": "I <b>commenti</b> sotto le sessioni, con nome visualizzato, immagine del profilo e ora. Il proprietario di una sessione può disattivare i commenti nel profilo ed eliminare quelli altrui sotto la sua sessione; puoi modificare o eliminare i tuoi commenti per un'ora. Vengono eliminati completamente insieme al tuo account.",
         "imp.community7": "<b>Team</b>: le tue iscrizioni con il tuo ruolo (chi vede l'elenco dei membri lo decide la guida del team), le tue posizioni nelle classifiche di team e i badge degli eventi sulla tua pagina profilo. Dettagli sotto «Team».",
         "imp.community8": "<b>Chat</b>: le chat degli spot le leggono tutti gli utenti che hanno effettuato l'accesso, con nome visualizzato e immagine del profilo. La chat del team la leggono solo i membri attivi del team, i messaggi diretti solo le due persone coinvolte. Puoi bloccare chiunque. Se scrivi con rider di altri server, i messaggi diretti si trovano anche sul loro server.",
-        "imp.community9": "<b>Performance board</b>: chi ha un account partecipa automaticamente. La classifica stagionale mostra a tutti gli utenti connessi i primi 10 con nome visualizzato, immagine del profilo, paese, punti e giorni in acqua, e a te mostra la tua riga e quelle dei tuoi amici. Solo tu vedi i tuoi singoli piazzamenti giornalieri.",
     ]
 
     private static let _it1: [String: String] = [
+        "imp.community9": "<b>Performance board</b>: chi ha un account partecipa automaticamente. La classifica stagionale mostra a tutti gli utenti connessi i primi 10 con nome visualizzato, immagine del profilo, paese, punti e giorni in acqua, e a te mostra la tua riga e quelle dei tuoi amici. Solo tu vedi i tuoi singoli piazzamenti giornalieri.",
         "imp.communityIntro": "Chiunque può creare un account. I rider di altri server della rete Pumpfoil possono accedere qui con il proprio account e vedono le stesse cose. Una volta effettuato l'accesso, di <b>tutti</b> gli utenti si vede:",
         "imp.communityNote": "Le sessioni <b>non sono anonime</b> — sono associate alla persona tramite il nome visualizzato. Puoi eliminare ogni sessione singolarmente in qualsiasi momento; solo le sessioni che <b>nascondi</b> non compaiono negli elenchi della community (vengono mostrate anche le sessioni solo GPS).",
         "imp.communityTitle": "👥 Visibile a ogni persona registrata (community)",
@@ -3384,10 +3405,10 @@ enum LocTeam {
         "imp.garmin5": "<b>I tuoi diritti:</b> puoi vedere le tue sessioni in qualsiasi momento, scaricarle come file, eliminarle una per una o rimuovere tutto con «Elimina account». Scolleghi l'account in «Orologio e account» o in Garmin Connect; in quel caso eliminiamo il token di accesso salvato.",
         "imp.garminIntro": "Se colleghi il tuo account Garmin Connect (facoltativo, in «Orologio e account»), vale inoltre quanto segue:",
         "imp.garminTitle": "Garmin Connect",
-        "imp.gh1": "Il repository contiene anche screenshot delle app. Possono mostrare ciò che vedono i membri registrati, ad esempio i nomi visualizzati dei rider nei record o come autori di layout per orologi, e i nomi degli spot.",
     ]
 
     private static let _it2: [String: String] = [
+        "imp.gh1": "Il repository contiene anche screenshot delle app. Possono mostrare ciò che vedono i membri registrati, ad esempio i nomi visualizzati dei rider nei record o come autori di layout per orologi, e i nomi degli spot.",
         "imp.gh2": "Se non vuoi che il tuo nome compaia, scrivici e lo renderemo irriconoscibile nei file attuali. Le versioni precedenti restano nella cronologia del repository finché questa non viene riscritta.",
         "imp.gh3": "pumpfoil.org si limita a collegare GitHub e non carica nulla da lì. Su github.com vale l’informativa sulla privacy di GitHub.",
         "imp.gh4": "Pumpfoil è sviluppato con l'aiuto dell'assistente IA Claude, che pubblica autonomamente su GitHub le modifiche al codice sorgente. I dati degli utenti non devono finire lì e non vengono mai caricati di proposito; ogni pubblicazione viene controllata automaticamente. Non si può comunque escludere che parti di essi diventino pubbliche per errore, ad esempio nomi visualizzati, luoghi e orari delle sessioni o dati dei sensori (tracce GPS, dati di movimento, frequenza cardiaca). Ciò che è stato su GitHub può essere stato copiato da altri e non può più essere ritirato del tutto. <b>Se non vuoi correre questo rischio, non registrare né caricare sessioni con Pumpfoil.</b>",
@@ -3432,10 +3453,10 @@ enum LocTeam {
         "imp.owner6": "<b>Spot attivi</b>: la mappa colora di verde gli spot dove probabilmente qualcuno sta pompando adesso. Usiamo lo spot entro 1 km dalla tua registrazione col telefono in corso o dalla posizione che il tuo orologio invia una volta all'avvio (salviamo solo lo spot, non la posizione) e, dopo il caricamento, lo spot della tua sessione. Se non c'è nessuno spot vicino, la sessione non ha run riconosciuti o la elimini, non conti come attivo. Uno spot singolo diventa verde solo con almeno 4 rider negli ultimi 180 giorni; gli spot piccoli colorano solo un gruppo, e solo se gli spot della zona hanno avuto più di 5 rider negli ultimi 90 giorni. Nessun nome viene mostrato. Puoi disattivarlo nel profilo («Mostrami sulla mappa degli spot»). Se hai dato il consenso alla rete Pumpfoil senza limitare luogo e ora di inizio, conti anche per gli spot verdi sulle mappe di altri server (anche lì senza nomi; l'interruttore nel profilo vale anche per questo).",
         "imp.ownerTitle": "🔒 Solo tu (proprietario della sessione)",
         "imp.privacyText": "Tutti i dati caricati vengono conservati in modo permanente. Per eliminarli usa il pulsante « Elimina account » nel tuo profilo (app web o app iOS/Android) — rimuove definitivamente il tuo account con tutte le sessioni, i dati grezzi e le foto. Ciò che era nella rete Pumpfoil viene cancellato dagli altri server dopo un marcatore di cancellazione di pumpfoil.org, di solito entro pochi minuti; i risultati definitivi degli eventi di tutta la Federation restano (vedi «Rete Pumpfoil»). Il trasferimento è cifrato (HTTPS).",
-        "imp.privacyTitle": "Eliminazione dei dati",
     ]
 
     private static let _it3: [String: String] = [
+        "imp.privacyTitle": "Eliminazione dei dati",
         "imp.public1": "<b>Foto caricate</b> e <b>foto profilo</b>: i file immagine si trovano sotto un link casuale non indovinabile. Chi conosce questo link (es. inoltrato) può aprire l'immagine anche senza account. I dati EXIF/GPS nelle foto vengono rimossi al caricamento.",
         "imp.public2": "L'app web stessa e il download dell'app per l'orologio.",
         "imp.public3": "<b>Classifiche di team pubbliche</b>: se la guida di un team rende pubbliche le sue classifiche, chiunque può vederle senza accedere, anche tramite link di evento condivisi: posizione, nome visualizzato, iniziali e valore. Sessioni, spot e immagini del profilo li vedono solo gli utenti che hanno effettuato l'accesso. I motori di ricerca non indicizzano le pagine dei team.",
@@ -3457,6 +3478,9 @@ enum LocTeam {
         "imp.ytTitle": "Video YouTube incorporati",
         "leader.totalDistance": "Distanza on-foil totale",
         "leader.totalTime": "Tempo on-foil totale",
+        "profile.weightHide": "Nascondi il mio peso agli altri rider",
+        "profile.weightHint": "Facoltativo: serve per la potenza (watt). Ogni nuova sessione tiene il peso di quel giorno e puoi cambiarlo sessione per sessione. Gli altri lo vedono nelle tue sessioni, a meno che tu non lo nasconda qui sotto.",
+        "profile.weightHistory": "Andamento, dalle tue sessioni:",
         "ref.ablehnen": "Respingi",
         "ref.alsEntwurf": "Salva come bozza",
         "ref.anlegen": "Prepara correzione",
@@ -3477,13 +3501,13 @@ enum LocTeam {
         "ref.fehler.kein_referee": "Solo i referee possono farlo.",
         "ref.fehler.melden_vorbei": "Le richieste chiudono quando la classifica è definitiva.",
         "ref.fehler.nicht_in_wertung": "Solo i rider in classifica possono segnalare.",
+    ]
+
+    private static let _it4: [String: String] = [
         "ref.fehler.nicht_mehr_aenderbar": "Le correzioni pubblicate o chiuse non sono più modificabili.",
         "ref.fehler.schon_gemeldet": "Questo run è già stato segnalato.",
         "ref.fehler.schon_vorhanden": "Esiste già una correzione per questo run.",
         "ref.fehler.uebergang": "Questo passo non è possibile dallo stato attuale.",
-    ]
-
-    private static let _it4: [String: String] = [
         "ref.fehler.zu_viele": "Troppe richieste per questo evento.",
         "ref.feldGrund": "Motivo",
         "ref.feldIntern": "Nota interna (solo referee)",
@@ -3525,13 +3549,13 @@ enum LocTeam {
         "ref.status.aufgehoben": "Ritirata",
         "ref.status.entwurf": "Bozza",
         "ref.status.offen": "In revisione",
+    ]
+
+    private static let _it5: [String: String] = [
         "ref.status.veroeffentlicht": "Pubblicata",
         "ref.titel": "Referee Board",
         "ref.veroeffentlichen": "Pubblica",
         "ref.verwerfen": "Scarta",
-    ]
-
-    private static let _it5: [String: String] = [
         "ref.vonTeilnehmer": "Segnalato da {von}",
         "ref.vorschau": "Mostrato pubblicamente",
         "ref.wirdGeprueft": "in revisione",
@@ -3573,13 +3597,13 @@ enum LocTeam {
         "team.automatischAkzeptieren": "Accetta le iscrizioni automaticamente",
         "team.automatischAkzeptierenText": "Altrimenti decidi tu o un moderatore su ogni richiesta.",
         "team.banner.entfernen": "Rimuovi immagine del team",
+    ]
+
+    private static let _it6: [String: String] = [
         "team.banner.fokusHinweis": "Clicca o tocca la parte dell'immagine che deve restare visibile su ogni larghezza di schermo. Sotto vedi come appare su telefono e computer.",
         "team.banner.handy": "Telefono",
         "team.banner.hinweis": "Immagine larga sopra l'intestazione del team, ideale 1600 × 500 px (almeno 800 px di larghezza, molto più larga che alta).",
         "team.banner.hochladen": "Carica immagine del team",
-    ]
-
-    private static let _it6: [String: String] = [
         "team.banner.rechner": "Computer",
         "team.banner.titel": "Immagine del team",
         "team.beitritt": "Adesione",
@@ -3621,13 +3645,13 @@ enum LocTeam {
         "team.err.slug_zeichen": "Solo lettere minuscole, cifre e trattini, non all'inizio o alla fine.",
         "team.err.tafel": "Questa classifica non si può creare così.",
         "team.err.team_nicht_frei": "Solo i team approvati possono proporre eventi.",
+    ]
+
+    private static let _it7: [String: String] = [
         "team.err.unbekannt": "Non ha funzionato. Riprova più tardi.",
         "team.err.vorschlag_vorlauf": "Si può proporre solo fino a 3 giorni prima dell'inizio.",
         "team.err.zu_viele_events": "Al massimo 20 eventi in corso o in arrivo.",
         "team.err.zu_viele_tafeln": "Al massimo 20 classifiche.",
-    ]
-
-    private static let _it7: [String: String] = [
         "team.err.zu_viele_teams": "Guidi già il numero massimo di team.",
         "team.err.zu_viele_wartend": "Tre dei tuoi team sono già in attesa di approvazione.",
         "team.event.alleSpots": "Tutti gli spot",
@@ -3669,13 +3693,13 @@ enum LocTeam {
         "team.event.neu": "Crea evento",
         "team.event.neuLaden": "Aggiorna",
         "team.event.nochKeine": "Questa squadra non ha ancora eventi.",
+    ]
+
+    private static let _it8: [String: String] = [
         "team.event.nochNichts": "Le classifiche compaiono non appena l'evento è in corso.",
         "team.event.ohneDateien": "Conta solo registrazioni da orologio, app o account collegato (niente file FIT, GPX o TCX caricati a mano)",
         "team.event.ohneDateienKurz": "Contano solo registrazioni da orologio, app o account collegato, nessun file caricato.",
         "team.event.ohneVorlage": "Senza modello",
-    ]
-
-    private static let _it8: [String: String] = [
         "team.event.promotedBy": "promoted by {team}",
         "team.event.regelnTitel": "Regole dell'evento",
         "team.event.sekunden": "sec",
@@ -3717,13 +3741,13 @@ enum LocTeam {
         "team.event.uebersichtWahl": "Mostra nell'immagine:",
         "team.event.ungewertet": "Non in classifica: meno di {n} rider con uno sprint",
         "team.event.uploadsBis": "Le sessioni del periodo si possono caricare fino a {bis}, poi il risultato è definitivo.",
+    ]
+
+    private static let _it9: [String: String] = [
         "team.event.vergangen": "Eventi passati",
         "team.event.vorlage": "Modello",
         "team.event.vorschlag.abgelehnt": "Rifiutato.",
         "team.event.vorschlag.angenommen": "Questo evento ora è globale e mostra «promoted by» con il tuo team.",
-    ]
-
-    private static let _it9: [String: String] = [
         "team.event.vorschlag.gesperrt": "Titolo, periodo e classifica li cambia solo pumpfoil.org; descrizione e immagine restano a voi.",
         "team.event.vorschlag.hinweis": "pumpfoil.org valuta la proposta. Se viene accettata, conta chiunque abbia sessioni adatte e l'evento mostra «promoted by» con il tuo team. Da quel momento titolo, periodo e classifica li cambia solo pumpfoil.org. Possibile fino a 3 giorni prima dell'inizio.",
         "team.event.vorschlag.knopf": "Proponi",
@@ -3765,13 +3789,13 @@ enum LocTeam {
         "team.ics.abo": "Aggiungi al calendario",
         "team.ics.google": "Google Calendar",
         "team.ics.kopieren": "Copia link del calendario",
+    ]
+
+    private static let _it10: [String: String] = [
         "team.ics.kopiert": "Copiato",
         "team.ics.titel": "Iscriviti a tutti gli eventi globali nel tuo calendario – quelli nuovi e modificati compaiono da soli",
         "team.join.anfrage": "La tua richiesta va al responsabile del team, che decide.",
         "team.join.anfrageProfil": "Per valutarla, vede in quali spot e in quali sport sei stato finora (solo il numero di sessioni).",
-    ]
-
-    private static let _it10: [String: String] = [
         "team.join.anfragen": "Invia richiesta",
         "team.join.angefragt": "Richiesta inviata.",
         "team.join.beitreten": "Unisciti",
@@ -3813,13 +3837,13 @@ enum LocTeam {
         "team.loeschenText": "Il team scompare subito per tutti, con classifiche, eventi e chat del team. Per ora conserviamo i dati, così un team cancellato per errore si può ripristinare. Per confermare, digita il nome del team «{name}».",
         "team.logbuch": "Diario di bordo",
         "team.logbuch.gebrochen": "{name} batte «{was}» con {wert} (prima: {vorher}, {vorherWert})",
+    ]
+
+    private static let _it11: [String: String] = [
         "team.logbuch.start": "{name} detiene «{was}» con {wert}",
         "team.logbuchHinweis": "Chi ha battuto quale record del team, e quando. Aggiornato ogni notte.",
         "team.logbuchLeer": "Ancora nessuna voce. Il primo stato arriva la notte dopo la creazione delle classifiche.",
         "team.logoHochladen": "Carica stemma",
-    ]
-
-    private static let _it11: [String: String] = [
         "team.meine": "I miei team",
         "team.mitglieder": "Membri",
         "team.mitgliederAnzahl": "{n} membri",
@@ -3861,13 +3885,13 @@ enum LocTeam {
         "team.regeln.konto.text": "La persona scompare da tutti i team e da tutte le classifiche, anche dai risultati degli eventi congelati. Chi sta sotto sale di posizione.\nSe guidava un team, subentra il moderatore con più anzianità, altrimenti il membro con più anzianità. Se non resta nessuno, il team viene eliminato.",
         "team.regeln.konto.titel": "Quando un account viene eliminato",
         "team.regeln.link": "Regole dei team",
+    ]
+
+    private static let _it12: [String: String] = [
         "team.regeln.loeschen.text": "Solo il responsabile può eliminare un team, e solo digitando il nome del team per conferma.\nIl team sparisce allora per tutti: iscrizioni, classifiche, diario di bordo, eventi e chat del team. Per ora conserviamo i dati, così un team cancellato per errore si può ripristinare.\nL'indirizzo del team resta bloccato e non viene mai assegnato a un altro team.",
         "team.regeln.loeschen.titel": "Eliminare un team",
         "team.regeln.logbuch.text": "Il diario di bordo registra chi ha battuto quale record del team, e quando. Viene aggiornato ogni notte.\nLa prima voce di una classifica è la situazione nella prima notte dopo la sua creazione.\nPer i migliori valori conta ogni miglioramento, anche il proprio. Per i totali conta solo quando qualcuno passa in testa.\nSe un record scende perché è stata eliminata una sessione o qualcuno è uscito, viene adeguato in silenzio, senza una voce.",
         "team.regeln.logbuch.titel": "Diario di bordo",
-    ]
-
-    private static let _it12: [String: String] = [
         "team.regeln.oeffentlich.text": "All'interno un team può fare tutto. All'esterno compare solo dopo che abbiamo controllato e approvato nome, indirizzo, descrizione, stemma e colore.\nL'immagine del team passa per la stessa approvazione dello stemma. Quale parte si vede lo sceglie il responsabile senza nuova approvazione; se la rimuove, sparisce subito anche dalla pagina pubblica.\nSe un team approvato cambia il suo aspetto, la modifica vale subito all'interno del team, all'esterno solo dopo una nuova approvazione.\nI team approvati sono elencati nella pagina «Tutti i team». I loro eventi sono sulla pagina del team; nella community compaiono solo gli eventi globali di pumpfoil.org.\nSe il responsabile rende pubbliche le classifiche, tutti le vedono, anche senza accesso, ma solo posizione, nome visualizzato, iniziali e valore. Sessioni, spot, date e foto profilo sono visibili solo agli utenti che hanno effettuato l'accesso.\nI motori di ricerca non indicizzano le pagine dei team.\nIl responsabile decide chi vede l'elenco dei membri: solo i membri o tutti gli utenti con accesso.",
         "team.regeln.oeffentlich.titel": "Cosa è pubblico",
         "team.regeln.referee.text": "I leader e i moderatori del team sono i referee; per gli eventi globali è pumpfoil.org e, per un evento proposto, anche il team che l'ha proposto. Nel referee board possono togliere singoli run dalla classifica di un evento, ad es. per altro sport, errore di misura, stessa uscita registrata due volte o aiuto esterno.\nOgni correzione segue passi controllati: bozza, in revisione, pubblicata. Hanno effetto solo quelle pubblicate. Compaiono nella pagina dell'evento con motivo e commento pubblico, e il rider viene avvisato.\nFinché la classifica non è definitiva (4 ore dopo la fine), ogni rider in classifica può chiedere ai referee di controllare il run di un altro. Ogni run può essere segnalato una sola volta.\nI referee possono pubblicare o ritirare correzioni fino a 24 ore dopo che la classifica è definitiva; viene poi ricalcolata. Dopo è finale.\nI run non riconosciuti non si possono aggiungere nel referee board.",
@@ -3909,13 +3933,13 @@ enum LocTeam {
         "team.tafel.strittigHinweis": "{n} sessioni contestate",
         "team.tafel.strittigHinweis1": "1 sessione contestata",
         "team.tafel.strittigTitel": "Una segnalazione su questa sessione non è ancora decisa. Conta fino alla decisione.",
+    ]
+
+    private static let _it13: [String: String] = [
         "team.teilen": "Condividi",
         "team.uebergebenFrage": "Cedere la guida a {name}? Diventerai moderatore.",
         "team.vergleich.ausFahrern": "da {n} rider",
         "team.vergleich.ausFahrern1": "da 1 rider",
-    ]
-
-    private static let _it13: [String: String] = [
         "team.vergleich.hinweis": "Ogni squadra conta la somma dei suoi {n} migliori rider. {sport}, anche uscite senza dati di movimento; solo squadre con classifiche pubbliche.",
         "team.vergleich.leer": "Nessuna squadra ha ancora una sessione in questo periodo.",
         "team.vergleich.titel": "Classifiche delle squadre",
@@ -3940,6 +3964,7 @@ enum LocTeam {
     ]
 
     private static let _es0: [String: String] = [
+        "chat.quoteJump": "Ver mensaje original",
         "fw.1": "km/h (3s)",
         "fw.10": "m alt",
         "fw.11": "°C",
@@ -3984,10 +4009,10 @@ enum LocTeam {
         "imp.community6": "Los <b>comentarios</b> en las sesiones, con nombre visible, foto de perfil y hora. El propietario de una sesión puede desactivar los comentarios en su perfil y borrar los de otros en su sesión; puedes editar o borrar tus propios comentarios durante una hora. Se eliminan por completo junto con tu cuenta.",
         "imp.community7": "<b>Equipos</b>: tus membresías con tu rol (quién ve la lista de miembros lo decide la dirección del equipo), tus puestos en las clasificaciones de equipo y las insignias de eventos en tu página de perfil. Detalles en «Equipos».",
         "imp.community8": "<b>Chats</b>: los chats de spot los pueden leer todos los usuarios con sesión iniciada, con nombre visible y foto de perfil. El chat de equipo solo lo leen los miembros activos del equipo; los mensajes directos, solo las dos personas implicadas. Puedes bloquear a cualquiera. Si escribes con riders de otros servidores, los mensajes directos quedan también en su servidor.",
-        "imp.community9": "<b>Performance board</b>: todas las personas con cuenta participan automáticamente. La clasificación de la temporada muestra a todos los usuarios con sesión iniciada los 10 primeros con nombre visible, foto de perfil, país, puntos y días en el agua, y a ti te muestra tu propia fila y las de tus amigos. Solo tú ves tus puestos diarios.",
     ]
 
     private static let _es1: [String: String] = [
+        "imp.community9": "<b>Performance board</b>: todas las personas con cuenta participan automáticamente. La clasificación de la temporada muestra a todos los usuarios con sesión iniciada los 10 primeros con nombre visible, foto de perfil, país, puntos y días en el agua, y a ti te muestra tu propia fila y las de tus amigos. Solo tú ves tus puestos diarios.",
         "imp.communityIntro": "Cualquiera puede crear una cuenta. Los riders de otros servidores de la red Pumpfoil pueden iniciar sesión aquí con su cuenta y ven lo mismo. Con la sesión iniciada, de <b>todos</b> los usuarios se ve:",
         "imp.communityNote": "Las sesiones <b>no son anónimas</b> — están asociadas a la persona mediante su nombre visible. Puedes eliminar cada sesión individualmente en cualquier momento; solo las sesiones que <b>ocultas</b> no aparecen en las listas de la comunidad (las sesiones solo GPS también se muestran).",
         "imp.communityTitle": "👥 Visible para cada persona registrada (comunidad)",
@@ -4032,10 +4057,10 @@ enum LocTeam {
         "imp.garmin5": "<b>Tus derechos:</b> puedes ver tus sesiones en cualquier momento, descargarlas como archivo, borrarlas una a una o eliminarlo todo con «Eliminar cuenta». Desvinculas la cuenta en «Reloj y cuentas» o en Garmin Connect; entonces borramos el token de acceso guardado.",
         "imp.garminIntro": "Si vinculas tu cuenta de Garmin Connect (opcional, en «Reloj y cuentas»), se aplica además lo siguiente:",
         "imp.garminTitle": "Garmin Connect",
-        "imp.gh1": "El repositorio también contiene capturas de pantalla de las apps. Pueden mostrar lo que ven los miembros que han iniciado sesión, por ejemplo nombres visibles de riders en récords o como autores de layouts de reloj, y nombres de spots.",
     ]
 
     private static let _es2: [String: String] = [
+        "imp.gh1": "El repositorio también contiene capturas de pantalla de las apps. Pueden mostrar lo que ven los miembros que han iniciado sesión, por ejemplo nombres visibles de riders en récords o como autores de layouts de reloj, y nombres de spots.",
         "imp.gh2": "Si no quieres que aparezca tu nombre, escríbenos y lo haremos irreconocible en los archivos actuales. Las versiones anteriores siguen en el historial del repositorio mientras no se reescriba.",
         "imp.gh3": "pumpfoil.org solo enlaza a GitHub y no carga nada de allí. En github.com rige la política de privacidad de GitHub.",
         "imp.gh4": "Pumpfoil se desarrolla con la ayuda del asistente de IA Claude, que publica por sí mismo los cambios del código fuente en GitHub. Los datos de los usuarios no pertenecen allí y nunca se suben a propósito; cada publicación se comprueba automáticamente. Aun así, no se puede descartar que partes de ellos se hagan públicas por error, por ejemplo nombres visibles, lugares y horas de sesiones o datos de sensores (recorridos GPS, datos de movimiento, pulso). Lo que estuvo una vez en GitHub puede haber sido copiado por otros y ya no se puede retirar por completo. <b>Si no quieres asumir este riesgo, no grabes ni subas sesiones con Pumpfoil.</b>",
@@ -4080,10 +4105,10 @@ enum LocTeam {
         "imp.owner6": "<b>Spots activos</b>: el mapa colorea en verde los spots donde probablemente alguien está pumpeando ahora. Usamos el spot a menos de 1 km de tu grabación con el móvil en curso o de la posición que tu reloj envía una vez al iniciarlo (solo se guarda el spot, no la posición) y, tras subirla, el spot de tu sesión. Si no hay ningún spot cerca, la sesión no tiene runs detectados o la borras, no cuentas como activo. Un spot solo se pone verde con al menos 4 riders en los últimos 180 días; los spots pequeños solo colorean un grupo, y solo si los spots de la zona tuvieron más de 5 riders en los últimos 90 días. No se muestran nombres. Puedes desactivarlo en tu perfil («Mostrarme en el mapa de spots»). Si has dado tu consentimiento a la red Pumpfoil sin restringir el lugar ni la hora de inicio, también cuentas para los spots verdes en los mapas de otros servidores (igualmente sin nombres; el interruptor del perfil también vale para eso).",
         "imp.ownerTitle": "🔒 Solo tú (propietario de la sesión)",
         "imp.privacyText": "Todos los datos subidos se conservan de forma permanente. Para eliminarlos usa el botón « Eliminar cuenta » en tu perfil (app web o app iOS/Android) — elimina definitivamente tu cuenta con todas las sesiones, datos brutos y fotos. Lo que estaba en la red Pumpfoil lo borran los demás servidores tras una marca de borrado de pumpfoil.org, normalmente en minutos; los resultados definitivos de eventos de toda la Federation se mantienen (ver «Red Pumpfoil»). La transferencia está cifrada (HTTPS).",
-        "imp.privacyTitle": "Eliminación de datos",
     ]
 
     private static let _es3: [String: String] = [
+        "imp.privacyTitle": "Eliminación de datos",
         "imp.public1": "<b>Fotos subidas</b> y <b>fotos de perfil</b>: los archivos de imagen están bajo un enlace aleatorio no adivinable. Quien conozca ese enlace (p. ej. reenviado) puede abrir la imagen incluso sin cuenta. Los datos EXIF/GPS de las fotos se eliminan al subirlas.",
         "imp.public2": "La propia app web y la descarga de la app del reloj.",
         "imp.public3": "<b>Clasificaciones de equipo públicas</b>: si la dirección de un equipo hace públicas sus clasificaciones, cualquiera puede verlas sin iniciar sesión, también mediante enlaces de evento compartidos: puesto, nombre visible, iniciales y valor. Las sesiones, spots y fotos de perfil solo las ven los usuarios con sesión iniciada. Los buscadores no indexan las páginas de equipo.",
@@ -4105,6 +4130,9 @@ enum LocTeam {
         "imp.ytTitle": "Vídeos de YouTube incrustados",
         "leader.totalDistance": "Distancia on-foil total",
         "leader.totalTime": "Tiempo on-foil total",
+        "profile.weightHide": "Ocultar mi peso a otros riders",
+        "profile.weightHint": "Opcional: lo usamos para la potencia (vatios). Cada sesión nueva guarda el peso de ese día y puedes cambiarlo en cada sesión. Los demás lo ven en tus sesiones, salvo que lo ocultes abajo.",
+        "profile.weightHistory": "Evolución, según tus sesiones:",
         "ref.ablehnen": "Rechazar",
         "ref.alsEntwurf": "Guardar como borrador",
         "ref.anlegen": "Preparar corrección",
@@ -4125,13 +4153,13 @@ enum LocTeam {
         "ref.fehler.kein_referee": "Solo los referees pueden hacerlo.",
         "ref.fehler.melden_vorbei": "Las solicitudes cierran al fijarse la clasificación.",
         "ref.fehler.nicht_in_wertung": "Solo pueden reportar los riders clasificados.",
+    ]
+
+    private static let _es4: [String: String] = [
         "ref.fehler.nicht_mehr_aenderbar": "Las correcciones publicadas o cerradas ya no se pueden editar.",
         "ref.fehler.schon_gemeldet": "Esta vuelta ya fue reportada.",
         "ref.fehler.schon_vorhanden": "Ya hay una corrección para esta vuelta.",
         "ref.fehler.uebergang": "Este paso no es posible desde el estado actual.",
-    ]
-
-    private static let _es4: [String: String] = [
         "ref.fehler.zu_viele": "Demasiadas solicitudes para este evento.",
         "ref.feldGrund": "Motivo",
         "ref.feldIntern": "Nota interna (solo referees)",
@@ -4173,13 +4201,13 @@ enum LocTeam {
         "ref.status.aufgehoben": "Retirada",
         "ref.status.entwurf": "Borrador",
         "ref.status.offen": "En revisión",
+    ]
+
+    private static let _es5: [String: String] = [
         "ref.status.veroeffentlicht": "Publicada",
         "ref.titel": "Referee Board",
         "ref.veroeffentlichen": "Publicar",
         "ref.verwerfen": "Descartar",
-    ]
-
-    private static let _es5: [String: String] = [
         "ref.vonTeilnehmer": "Reportada por {von}",
         "ref.vorschau": "Se muestra públicamente",
         "ref.wirdGeprueft": "en revisión",
@@ -4221,13 +4249,13 @@ enum LocTeam {
         "team.automatischAkzeptieren": "Aceptar solicitudes automáticamente",
         "team.automatischAkzeptierenText": "Si no, cada solicitud la decides tú o un moderador.",
         "team.banner.entfernen": "Quitar imagen del equipo",
+    ]
+
+    private static let _es6: [String: String] = [
         "team.banner.fokusHinweis": "Haz clic o toca la parte de la imagen que debe verse en cualquier ancho de pantalla. Debajo ves cómo queda en el móvil y en el ordenador.",
         "team.banner.handy": "Móvil",
         "team.banner.hinweis": "Imagen ancha sobre la cabecera del equipo, idealmente 1600 × 500 px (al menos 800 px de ancho, bastante más ancha que alta).",
         "team.banner.hochladen": "Subir imagen del equipo",
-    ]
-
-    private static let _es6: [String: String] = [
         "team.banner.rechner": "Ordenador",
         "team.banner.titel": "Imagen del equipo",
         "team.beitritt": "Ingreso",
@@ -4269,13 +4297,13 @@ enum LocTeam {
         "team.err.slug_zeichen": "Solo minúsculas, números y guiones, no al principio ni al final.",
         "team.err.tafel": "Esta clasificación no se puede crear así.",
         "team.err.team_nicht_frei": "Solo los equipos aprobados pueden proponer eventos.",
+    ]
+
+    private static let _es7: [String: String] = [
         "team.err.unbekannt": "No ha funcionado. Vuelve a intentarlo más tarde.",
         "team.err.vorschlag_vorlauf": "Solo se puede proponer hasta 3 días antes del inicio.",
         "team.err.zu_viele_events": "Como máximo 20 eventos en curso o próximos.",
         "team.err.zu_viele_tafeln": "Como máximo 20 clasificaciones.",
-    ]
-
-    private static let _es7: [String: String] = [
         "team.err.zu_viele_teams": "Ya lideras el número máximo de equipos.",
         "team.err.zu_viele_wartend": "Ya hay tres de tus equipos pendientes de aprobación.",
         "team.event.alleSpots": "Todos los spots",
@@ -4317,13 +4345,13 @@ enum LocTeam {
         "team.event.neu": "Crear evento",
         "team.event.neuLaden": "Actualizar",
         "team.event.nochKeine": "Este equipo aún no tiene eventos.",
+    ]
+
+    private static let _es8: [String: String] = [
         "team.event.nochNichts": "Las clasificaciones aparecen en cuanto empieza el evento.",
         "team.event.ohneDateien": "Contar solo grabaciones del reloj, la app o una cuenta vinculada (sin archivos FIT, GPX o TCX subidos a mano)",
         "team.event.ohneDateienKurz": "Solo cuentan grabaciones del reloj, la app o una cuenta vinculada, no archivos subidos.",
         "team.event.ohneVorlage": "Sin plantilla",
-    ]
-
-    private static let _es8: [String: String] = [
         "team.event.promotedBy": "promoted by {team}",
         "team.event.regelnTitel": "Reglas del evento",
         "team.event.sekunden": "s",
@@ -4365,13 +4393,13 @@ enum LocTeam {
         "team.event.uebersichtWahl": "Mostrar en la imagen:",
         "team.event.ungewertet": "Sin clasificar: menos de {n} riders con sprint",
         "team.event.uploadsBis": "Las sesiones del periodo se pueden subir hasta {bis}; después el resultado es definitivo.",
+    ]
+
+    private static let _es9: [String: String] = [
         "team.event.vergangen": "Eventos pasados",
         "team.event.vorlage": "Plantilla",
         "team.event.vorschlag.abgelehnt": "Rechazado.",
         "team.event.vorschlag.angenommen": "Este evento ahora es global y muestra «promoted by» con tu equipo.",
-    ]
-
-    private static let _es9: [String: String] = [
         "team.event.vorschlag.gesperrt": "Solo pumpfoil.org cambia el título, el periodo y la puntuación; vosotros seguís editando la descripción y la imagen.",
         "team.event.vorschlag.hinweis": "pumpfoil.org revisa la propuesta. Si se acepta, cuenta cualquiera con sesiones adecuadas y el evento muestra «promoted by» con tu equipo. Después, solo pumpfoil.org cambia el título, el periodo y la puntuación. Posible hasta 3 días antes del inicio.",
         "team.event.vorschlag.knopf": "Proponer",
@@ -4413,13 +4441,13 @@ enum LocTeam {
         "team.ics.abo": "Añadir al calendario",
         "team.ics.google": "Google Calendar",
         "team.ics.kopieren": "Copiar enlace del calendario",
+    ]
+
+    private static let _es10: [String: String] = [
         "team.ics.kopiert": "Copiado",
         "team.ics.titel": "Suscríbete a todos los eventos globales en tu calendario: los nuevos y los cambios aparecen solos",
         "team.join.anfrage": "Tu solicitud llega al líder del equipo, que decide.",
         "team.join.anfrageProfil": "Para revisarla, ve en qué spots y deportes has estado hasta ahora (solo el número de sesiones).",
-    ]
-
-    private static let _es10: [String: String] = [
         "team.join.anfragen": "Enviar solicitud",
         "team.join.angefragt": "Solicitud enviada.",
         "team.join.beitreten": "Unirse",
@@ -4461,13 +4489,13 @@ enum LocTeam {
         "team.loeschenText": "El equipo desaparece al instante para todos, con sus clasificaciones, eventos y chat del equipo. De momento guardamos los datos para poder restaurar un equipo borrado por error. Para confirmar, escribe el nombre del equipo «{name}».",
         "team.logbuch": "Bitácora",
         "team.logbuch.gebrochen": "{name} bate «{was}» con {wert} (antes: {vorher}, {vorherWert})",
+    ]
+
+    private static let _es11: [String: String] = [
         "team.logbuch.start": "{name} tiene «{was}» con {wert}",
         "team.logbuchHinweis": "Quién batió qué récord del equipo y cuándo. Se actualiza cada noche.",
         "team.logbuchLeer": "Aún no hay entradas. El primer estado aparece la noche después de crear las clasificaciones.",
         "team.logoHochladen": "Subir escudo",
-    ]
-
-    private static let _es11: [String: String] = [
         "team.meine": "Mis equipos",
         "team.mitglieder": "Miembros",
         "team.mitgliederAnzahl": "{n} miembros",
@@ -4509,13 +4537,13 @@ enum LocTeam {
         "team.regeln.konto.text": "La persona desaparece de todos los equipos y clasificaciones, y también de los resultados de eventos congelados. Los puestos de debajo suben.\nSi lideraba un equipo, toma el relevo el moderador más antiguo y, si no hay, el miembro más antiguo. Si no queda nadie, el equipo se elimina.",
         "team.regeln.konto.titel": "Cuando se elimina una cuenta",
         "team.regeln.link": "Reglas de los equipos",
+    ]
+
+    private static let _es12: [String: String] = [
         "team.regeln.loeschen.text": "Solo el líder puede eliminar un equipo, y solo escribiendo el nombre del equipo para confirmar.\nEntonces el equipo desaparece para todos: membresías, clasificaciones, bitácora, eventos y chat del equipo. De momento guardamos los datos para poder restaurar un equipo borrado por error.\nLa dirección del equipo queda bloqueada y nunca se asigna a otro equipo.",
         "team.regeln.loeschen.titel": "Eliminar un equipo",
         "team.regeln.logbuch.text": "La bitácora registra quién batió qué récord del equipo y cuándo. Se actualiza cada noche.\nLa primera entrada de una clasificación es el estado de la primera noche después de crearla.\nEn los mejores valores cuenta cada mejora, también la propia. En los totales solo cuenta cuando alguien pasa a liderar.\nSi un récord baja porque se eliminó una sesión o alguien salió, se ajusta en silencio, sin entrada.",
         "team.regeln.logbuch.titel": "Bitácora",
-    ]
-
-    private static let _es12: [String: String] = [
         "team.regeln.oeffentlich.text": "Dentro, un equipo puede hacer de todo. Hacia fuera solo aparece cuando hemos revisado y aprobado su nombre, dirección, descripción, escudo y color.\nLa imagen del equipo pasa por la misma aprobación que el escudo. Qué parte se ve lo elige el líder sin nueva aprobación; si la quita, desaparece al instante también de la página pública.\nSi un equipo aprobado cambia su apariencia, se aplica al instante dentro del equipo y, en público, tras una nueva aprobación.\nLos equipos aprobados aparecen en la página «Todos los equipos». Sus eventos están en la página del equipo; en la comunidad solo aparecen los eventos globales de pumpfoil.org.\nSi el líder hace públicas las clasificaciones, cualquiera las ve, incluso sin iniciar sesión, pero solo el puesto, el nombre visible, las iniciales y el valor. Las sesiones, los spots, las fechas y las fotos de perfil solo los ven los usuarios con sesión iniciada.\nLos buscadores no indexan las páginas de equipos.\nEl líder decide quién ve la lista de miembros: solo los miembros o todos los usuarios con sesión iniciada.",
         "team.regeln.oeffentlich.titel": "Qué es público",
         "team.regeln.referee.text": "Los líderes y moderadores del equipo son los referees; en eventos globales, pumpfoil.org y, en un evento propuesto, también el equipo que lo propuso. En el referee board pueden quitar vueltas sueltas de la clasificación de un evento, p. ej. por otro deporte, error de medición, la misma salida grabada dos veces o ayuda externa.\nCada corrección sigue pasos controlados: borrador, en revisión, publicada. Solo las publicadas tienen efecto. Aparecen en la página del evento con el motivo y un comentario público, y se avisa al rider.\nHasta que se fija el resultado (4 horas después del final), cada rider clasificado puede pedir a los referees que revisen la vuelta de otro. Cada vuelta solo se puede reportar una vez.\nLos referees pueden publicar o retirar correcciones hasta 24 horas después de fijar el resultado; entonces se recalcula. Después es definitivo.\nLas vueltas no reconocidas no se pueden añadir en el referee board.",
@@ -4557,13 +4585,13 @@ enum LocTeam {
         "team.tafel.strittigHinweis": "{n} sesiones en revisión",
         "team.tafel.strittigHinweis1": "1 sesión en revisión",
         "team.tafel.strittigTitel": "Hay una denuncia sobre esta sesión sin resolver. Cuenta hasta que se decida.",
+    ]
+
+    private static let _es13: [String: String] = [
         "team.teilen": "Compartir",
         "team.uebergebenFrage": "¿Ceder el liderazgo a {name}? Tú pasarás a ser moderador.",
         "team.vergleich.ausFahrern": "de {n} riders",
         "team.vergleich.ausFahrern1": "de 1 rider",
-    ]
-
-    private static let _es13: [String: String] = [
         "team.vergleich.hinweis": "Cada equipo suma a sus {n} mejores riders. {sport}, también tandas sin datos de movimiento; solo equipos con clasificaciones públicas.",
         "team.vergleich.leer": "Ningún equipo tiene aún una sesión en este periodo.",
         "team.vergleich.titel": "Clasificaciones de equipos",
@@ -4588,6 +4616,7 @@ enum LocTeam {
     ]
 
     private static let _fi0: [String: String] = [
+        "chat.quoteJump": "Näytä alkuperäinen viesti",
         "fw.1": "km/h (3s)",
         "fw.10": "m kork",
         "fw.11": "°C",
@@ -4632,10 +4661,10 @@ enum LocTeam {
         "imp.community6": "<b>Kommentit</b> sessioiden alla näyttönimen, profiilikuvan ja ajan kanssa. Session omistaja voi poistaa kommentit käytöstä profiilissaan ja poistaa muiden kommentteja sessionsa alta; omia kommenttejasi voit muokata tai poistaa tunnin ajan. Ne poistetaan kokonaan tilisi mukana.",
         "imp.community7": "<b>Tiimit</b>: jäsenyytesi ja roolisi (jäsenluettelon näkyvyyden päättää tiimin johto), sijoituksesi tiimien tulostauluissa ja tapahtumamerkit profiilisivullasi. Lisätietoja kohdassa ”Tiimit”.",
         "imp.community8": "<b>Chatit</b>: spottichatteja voivat lukea kaikki kirjautuneet, näyttönimen ja profiilikuvan kera. Tiimichattia lukevat vain tiimin aktiiviset jäsenet, yksityisviestejä vain kaksi osapuolta. Voit estää kenet tahansa. Jos kirjoitat muiden palvelimien ajajien kanssa, yksityisviestit tallentuvat myös heidän palvelimelleen.",
-        "imp.community9": "<b>Performance board</b>: kaikki, joilla on tili, ovat mukana automaattisesti. Kauden ranking näyttää kaikille kirjautuneille 10 parasta: näyttönimi, profiilikuva, maa, pisteet ja päivät vedessä. Sinulle näytetään lisäksi oma rivisi ja kavereidesi rivit. Yksittäiset päiväsijoituksesi näet vain sinä.",
     ]
 
     private static let _fi1: [String: String] = [
+        "imp.community9": "<b>Performance board</b>: kaikki, joilla on tili, ovat mukana automaattisesti. Kauden ranking näyttää kaikille kirjautuneille 10 parasta: näyttönimi, profiilikuva, maa, pisteet ja päivät vedessä. Sinulle näytetään lisäksi oma rivisi ja kavereidesi rivit. Yksittäiset päiväsijoituksesi näet vain sinä.",
         "imp.communityIntro": "Tilin voi luoda kuka tahansa. Pumpfoil-verkon muiden palvelimien ajajat voivat kirjautua tänne omalla tilillään ja näkevät saman. Kirjautuneena näkee <b>kaikilta</b> käyttäjiltä:",
         "imp.communityNote": "Sessiot <b>eivät ole anonyymejä</b> — ne on liitetty henkilöön näyttönimen kautta. Voit poistaa minkä tahansa session milloin tahansa yksitellen; vain itse <b>piilottamasi</b> sessiot eivät näy yhteisölistoissa (myös pelkät GPS-sessiot näytetään).",
         "imp.communityTitle": "👥 Näkyy jokaiselle rekisteröityneelle (yhteisö)",
@@ -4680,10 +4709,10 @@ enum LocTeam {
         "imp.garmin5": "<b>Oikeutesi:</b> voit milloin tahansa katsoa sessioitasi, ladata ne tiedostona, poistaa ne yksitellen tai poistaa kaiken painikkeella ”Poista tili”. Irrotat tilin kohdassa ”Kello ja tilit” tai Garmin Connectissa; poistamme silloin tallennetun käyttöoikeustunnuksen.",
         "imp.garminIntro": "Jos yhdistät Garmin Connect -tilisi (vapaaehtoista, kohdassa ”Kello ja tilit”), lisäksi pätee:",
         "imp.garminTitle": "Garmin Connect",
-        "imp.gh1": "Repositoriossa on myös kuvakaappauksia sovelluksista. Niissä voi näkyä se, mitä kirjautuneet jäsenet sovelluksessa näkevät, esimerkiksi ajajien näyttönimiä ennätyksissä tai kellonäkymien tekijöinä sekä spottien nimiä.",
     ]
 
     private static let _fi2: [String: String] = [
+        "imp.gh1": "Repositoriossa on myös kuvakaappauksia sovelluksista. Niissä voi näkyä se, mitä kirjautuneet jäsenet sovelluksessa näkevät, esimerkiksi ajajien näyttönimiä ennätyksissä tai kellonäkymien tekijöinä sekä spottien nimiä.",
         "imp.gh2": "Jos et halua nimesi näkyvän siellä, kirjoita meille, niin teemme sen tunnistamattomaksi nykyisissä tiedostoissa. Vanhemmat versiot säilyvät repositorion historiassa, ellei historiaa kirjoiteta uudelleen.",
         "imp.gh3": "pumpfoil.org vain linkittää GitHubiin eikä lataa sieltä mitään. github.comissa sovelletaan GitHubin tietosuojaselostetta.",
         "imp.gh4": "Pumpfoilia kehitetään tekoälyavustaja Clauden avulla, joka julkaisee lähdekoodin muutokset itsenäisesti GitHubissa. Käyttäjätiedot eivät kuulu sinne, eikä niitä koskaan ladata sinne tarkoituksella; jokainen julkaisu tarkistetaan automaattisesti. Silti ei voida sulkea pois, että osia niistä päätyy vahingossa julkisiksi, esimerkiksi näyttönimiä, sessioiden paikkoja ja aikoja tai anturitietoja (GPS-reittejä, liiketietoja, sykettä). Mikä on kerran ollut GitHubissa, on voitu kopioida, eikä sitä voi enää kokonaan perua. <b>Jos et halua ottaa tätä riskiä, älä tallenna tai lataa sessioita Pumpfoililla.</b>",
@@ -4728,10 +4757,10 @@ enum LocTeam {
         "imp.owner6": "<b>Aktiiviset spotit</b>: spottikartta värittää vihreiksi spotit, joissa joku luultavasti pumppaa juuri nyt. Käytämme spottia 1 km:n säteellä käynnissä olevasta puhelintallennuksestasi tai sijainnista, jonka kellosi ilmoittaa kerran käynnistettäessä (vain spotti tallennetaan, ei sijaintia), ja latauksen jälkeen sessiosi spottia. Jos lähellä ei ole spottia, sessiossa ei ole tunnistettuja ajoja tai poistat sen, et näy aktiivisena. Yksittäinen spotti muuttuu vihreäksi vain, jos siellä on ollut vähintään 4 ajajaa viimeisen 180 päivän aikana; pienemmät spotit värittävät vain ryhmän, ja vain jos alueen spoteilla oli yli 5 ajajaa viimeisen 90 päivän aikana. Nimiä ei näytetä. Voit poistaa tämän käytöstä profiilissa (”Näytä minut spottikartalla”). Jos olet antanut suostumuksen Pumpfoil-verkkoon etkä ole rajoittanut paikkaa ja aloitusaikaa, lasket mukaan myös muiden palvelimien karttojen vihreisiin spotteihin (samoin ilman nimiä; profiilin kytkin koskee myös tätä).",
         "imp.ownerTitle": "🔒 Vain sinä itse (session omistaja)",
         "imp.privacyText": "Kaikki ladatut tiedot säilytetään pysyvästi. Poistaaksesi käytä profiilisi „Poista tili“ -painiketta (web-sovellus tai iOS-/Android-sovellus) — se poistaa tilisi kaikkine sessioineen, raakadatoineen ja kuvineen lopullisesti. Sen, mikä oli Pumpfoil-verkossa, muut palvelimet poistavat pumpfoil.orgin poistomerkinnän jälkeen, yleensä minuuteissa; Federation-laajuisten tapahtumien lopulliset tulokset säilyvät (ks. ”Pumpfoil-verkko”). Tiedonsiirto on salattua (HTTPS).",
-        "imp.privacyTitle": "Tietojen poisto",
     ]
 
     private static let _fi3: [String: String] = [
+        "imp.privacyTitle": "Tietojen poisto",
         "imp.public1": "<b>Ladatut kuvat</b> ja <b>profiilikuvat</b>: kuvatiedostot ovat satunnaisen, arvaamattoman linkin takana. Kuka tahansa, joka tietää tämän linkin (esim. edelleen lähetettynä), voi avata kuvan ilman tiliä. EXIF-/GPS-tiedot kuvista poistetaan latauksen yhteydessä.",
         "imp.public2": "Itse web-sovellus ja kello-sovelluksen lataus.",
         "imp.public3": "<b>Julkiset tiimien tulostaulut</b>: jos tiimin johto tekee sen tulostaulut julkisiksi, kuka tahansa näkee ne kirjautumatta, myös jaettujen tapahtumalinkkien kautta: sijan, näyttönimen, nimikirjaimet ja arvon. Sessiot, spotit ja profiilikuvat näkevät vain kirjautuneet. Hakukoneet eivät indeksoi tiimisivuja.",
@@ -4753,6 +4782,9 @@ enum LocTeam {
         "imp.ytTitle": "Upotetut YouTube-videot",
         "leader.totalDistance": "Foil-matka yhteensä",
         "leader.totalTime": "Foil-aika yhteensä",
+        "profile.weightHide": "Piilota painoni muilta",
+        "profile.weightHint": "Valinnainen — käytämme sitä tehon (watit) laskemiseen. Jokainen uusi sessio muistaa sen päivän painon, ja voit muuttaa sitä sessiokohtaisesti. Muut näkevät sen sessioissasi, ellet piilota sitä alta.",
+        "profile.weightHistory": "Kehitys sessioidesi perusteella:",
         "ref.ablehnen": "Hylkää",
         "ref.alsEntwurf": "Tallenna luonnoksena",
         "ref.anlegen": "Valmistele korjaus",
@@ -4773,13 +4805,13 @@ enum LocTeam {
         "ref.fehler.kein_referee": "Vain referees voi tehdä tämän.",
         "ref.fehler.melden_vorbei": "Pyynnöt sulkeutuvat, kun tulos lukitaan.",
         "ref.fehler.nicht_in_wertung": "Vain tuloslistalla olevat voivat ilmoittaa.",
+    ]
+
+    private static let _fi4: [String: String] = [
         "ref.fehler.nicht_mehr_aenderbar": "Julkaistuja tai suljettuja korjauksia ei voi muokata.",
         "ref.fehler.schon_gemeldet": "Tästä ajosta on jo ilmoitettu.",
         "ref.fehler.schon_vorhanden": "Tälle ajolle on jo korjaus.",
         "ref.fehler.uebergang": "Tämä vaihe ei ole mahdollinen nykyisestä tilasta.",
-    ]
-
-    private static let _fi4: [String: String] = [
         "ref.fehler.zu_viele": "Liikaa pyyntöjä tähän tapahtumaan.",
         "ref.feldGrund": "Syy",
         "ref.feldIntern": "Sisäinen muistiinpano (vain referees)",
@@ -4821,13 +4853,13 @@ enum LocTeam {
         "ref.status.aufgehoben": "Peruttu",
         "ref.status.entwurf": "Luonnos",
         "ref.status.offen": "Tarkistettavana",
+    ]
+
+    private static let _fi5: [String: String] = [
         "ref.status.veroeffentlicht": "Julkaistu",
         "ref.titel": "Referee Board",
         "ref.veroeffentlichen": "Julkaise",
         "ref.verwerfen": "Hylkää luonnos",
-    ]
-
-    private static let _fi5: [String: String] = [
         "ref.vonTeilnehmer": "Ilmoittanut {von}",
         "ref.vorschau": "Näytetään julkisesti",
         "ref.wirdGeprueft": "tarkistettavana",
@@ -4869,13 +4901,13 @@ enum LocTeam {
         "team.automatischAkzeptieren": "Hyväksy liittymispyynnöt automaattisesti",
         "team.automatischAkzeptierenText": "Muuten sinä tai moderaattori päätätte jokaisesta pyynnöstä.",
         "team.banner.entfernen": "Poista tiimin banneri",
+    ]
+
+    private static let _fi6: [String: String] = [
         "team.banner.fokusHinweis": "Napsauta tai napauta kuvan kohtaa, jonka pitää näkyä kaikilla näytön leveyksillä. Alla näet, miltä se näyttää puhelimessa ja tietokoneella.",
         "team.banner.handy": "Puhelin",
         "team.banner.hinweis": "Leveä kuva tiimin otsikon yläpuolella, mieluiten 1600 × 500 px (vähintään 800 px leveä, selvästi leveämpi kuin korkea).",
         "team.banner.hochladen": "Lataa tiimin banneri",
-    ]
-
-    private static let _fi6: [String: String] = [
         "team.banner.rechner": "Tietokone",
         "team.banner.titel": "Tiimin banneri",
         "team.beitritt": "Liittyminen",
@@ -4917,13 +4949,13 @@ enum LocTeam {
         "team.err.slug_zeichen": "Vain pieniä kirjaimia, numeroita ja yhdysmerkkejä, ei alussa eikä lopussa.",
         "team.err.tafel": "Tätä tulostaulukkoa ei voi luoda näin.",
         "team.err.team_nicht_frei": "Vain hyväksytyt tiimit voivat ehdottaa tapahtumia.",
+    ]
+
+    private static let _fi7: [String: String] = [
         "team.err.unbekannt": "Se ei onnistunut. Yritä myöhemmin uudelleen.",
         "team.err.vorschlag_vorlauf": "Ehdottaa voi vain 3 päivää ennen alkua asti.",
         "team.err.zu_viele_events": "Enintään 20 käynnissä olevaa tai tulevaa tapahtumaa.",
         "team.err.zu_viele_tafeln": "Enintään 20 tulostaulukkoa.",
-    ]
-
-    private static let _fi7: [String: String] = [
         "team.err.zu_viele_teams": "Vedät jo enimmäismäärän tiimejä.",
         "team.err.zu_viele_wartend": "Kolme tiimiäsi odottaa jo hyväksyntää.",
         "team.event.alleSpots": "Kaikki spotit",
@@ -4965,13 +4997,13 @@ enum LocTeam {
         "team.event.neu": "Luo tapahtuma",
         "team.event.neuLaden": "Päivitä",
         "team.event.nochKeine": "Tällä tiimillä ei ole vielä tapahtumia.",
+    ]
+
+    private static let _fi8: [String: String] = [
         "team.event.nochNichts": "Tulostaulukot näkyvät, kun tapahtuma on käynnissä.",
         "team.event.ohneDateien": "Laske vain kellon, sovelluksen tai yhdistetyn tilin tallenteet (ei käsin ladattuja FIT-, GPX- tai TCX-tiedostoja)",
         "team.event.ohneDateienKurz": "Vain kellon, sovelluksen tai yhdistetyn tilin tallenteet lasketaan, ei ladattuja tiedostoja.",
         "team.event.ohneVorlage": "Ei pohjaa",
-    ]
-
-    private static let _fi8: [String: String] = [
         "team.event.promotedBy": "promoted by {team}",
         "team.event.regelnTitel": "Tapahtuman säännöt",
         "team.event.sekunden": "s",
@@ -5013,13 +5045,13 @@ enum LocTeam {
         "team.event.uebersichtWahl": "Näytä kuvassa:",
         "team.event.ungewertet": "Ei sijoitusta: alle {n} kuskia, joilla on spurtti",
         "team.event.uploadsBis": "Ajanjakson sessiot voi ladata {bis} asti, sen jälkeen tulos on lopullinen.",
+    ]
+
+    private static let _fi9: [String: String] = [
         "team.event.vergangen": "Menneet tapahtumat",
         "team.event.vorlage": "Pohja",
         "team.event.vorschlag.abgelehnt": "Hylätty.",
         "team.event.vorschlag.angenommen": "Tapahtuma on nyt globaali, ja siinä näkyy ”promoted by” ja tiiminne.",
-    ]
-
-    private static let _fi9: [String: String] = [
         "team.event.vorschlag.gesperrt": "Nimeä, aikaikkunaa ja pisteytystä muuttaa vain pumpfoil.org; kuvausta ja kuvaa voitte yhä muokata.",
         "team.event.vorschlag.hinweis": "pumpfoil.org arvioi ehdotuksen. Jos se hyväksytään, jokainen sopivilla sessioilla lasketaan mukaan ja tapahtumassa näkyy ”promoted by” ja tiiminne. Sen jälkeen nimeä, aikaikkunaa ja pisteytystä muuttaa vain pumpfoil.org. Mahdollista 3 päivää ennen alkua asti.",
         "team.event.vorschlag.knopf": "Ehdota",
@@ -5061,13 +5093,13 @@ enum LocTeam {
         "team.ics.abo": "Lisää kalenteriin",
         "team.ics.google": "Google-kalenteri",
         "team.ics.kopieren": "Kopioi kalenterilinkki",
+    ]
+
+    private static let _fi10: [String: String] = [
         "team.ics.kopiert": "Kopioitu",
         "team.ics.titel": "Tilaa kaikki globaalit tapahtumat kalenteriisi – uudet ja muuttuneet näkyvät automaattisesti",
         "team.join.anfrage": "Pyyntösi menee tiimin vetäjälle, joka päättää.",
         "team.join.anfrageProfil": "Arviointia varten vetäjä näkee, millä spoteilla ja missä lajeissa olet tähän asti liikkunut (vain sessioiden määrän).",
-    ]
-
-    private static let _fi10: [String: String] = [
         "team.join.anfragen": "Lähetä pyyntö",
         "team.join.angefragt": "Pyyntö lähetetty.",
         "team.join.beitreten": "Liity",
@@ -5109,13 +5141,13 @@ enum LocTeam {
         "team.loeschenText": "Tiimi katoaa heti kaikilta, tulostaulukoineen, tapahtumineen ja tiimichatteineen. Säilytämme tiedot toistaiseksi, jotta vahingossa poistettu tiimi voidaan palauttaa. Vahvista kirjoittamalla tiimin nimi ”{name}”.",
         "team.logbuch": "Lokikirja",
         "team.logbuch.gebrochen": "{name} rikkoo ennätyksen ”{was}” tuloksella {wert} (aiemmin: {vorher}, {vorherWert})",
+    ]
+
+    private static let _fi11: [String: String] = [
         "team.logbuch.start": "{name} pitää ennätystä ”{was}” tuloksella {wert}",
         "team.logbuchHinweis": "Kuka rikkoi minkäkin tiimiennätyksen ja milloin. Päivittyy joka yö.",
         "team.logbuchLeer": "Ei vielä merkintöjä. Ensimmäinen tilanne tulee tulostaulukoiden luomista seuraavana yönä.",
         "team.logoHochladen": "Lataa tunnus",
-    ]
-
-    private static let _fi11: [String: String] = [
         "team.meine": "Omat tiimit",
         "team.mitglieder": "Jäsenet",
         "team.mitgliederAnzahl": "Jäseniä: {n}",
@@ -5157,13 +5189,13 @@ enum LocTeam {
         "team.regeln.konto.text": "Henkilö katoaa kaikista tiimeistä ja tulostaulukoista, myös jäädytetyistä tapahtumatuloksista. Alempana olevat nousevat sijan ylöspäin.\nJos hän veti tiimiä, vetovastuun ottaa pisimpään toiminut moderaattori, muuten pisimpään mukana ollut jäsen. Jos ketään ei ole jäljellä, tiimi poistetaan.",
         "team.regeln.konto.titel": "Kun tili poistetaan",
         "team.regeln.link": "Tiimien säännöt",
+    ]
+
+    private static let _fi12: [String: String] = [
         "team.regeln.loeschen.text": "Tiimin voi poistaa vain vetäjä, ja vain kirjoittamalla vahvistukseksi tiimin nimen.\nSilloin tiimi katoaa kaikilta: jäsenyydet, tulostaulukot, lokikirja, tapahtumat ja tiimichat. Säilytämme tiedot toistaiseksi, jotta vahingossa poistettu tiimi voidaan palauttaa.\nTiimin osoite pysyy varattuna eikä sitä koskaan anneta toiselle tiimille.",
         "team.regeln.loeschen.titel": "Tiimin poistaminen",
         "team.regeln.logbuch.text": "Lokikirja kirjaa, kuka rikkoi minkäkin tiimiennätyksen ja milloin. Se päivittyy joka yö.\nTulostaulukon ensimmäinen merkintä on tilanne ensimmäisenä yönä sen luomisen jälkeen.\nParhaissa tuloksissa lasketaan jokainen parannus, myös oma. Summissa lasketaan vain se, kun joku nousee kärkeen.\nJos ennätys laskee siksi, että sessio poistettiin tai joku erosi, se korjataan hiljaa ilman merkintää.",
         "team.regeln.logbuch.titel": "Lokikirja",
-    ]
-
-    private static let _fi12: [String: String] = [
         "team.regeln.oeffentlich.text": "Sisäisesti tiimi saa tehdä mitä vain. Muille se näkyy vasta, kun olemme kerran katsoneet ja hyväksyneet sen nimen, osoitteen, kuvauksen, tunnuksen ja värin.\nTiimin banneri käy läpi saman hyväksynnän kuin tunnus. Näkyvän osan valitsee vetäjä ilman uutta hyväksyntää; jos banneri poistetaan, se katoaa heti myös julkiselta sivulta.\nJos hyväksytty tiimi muuttaa ulkoasuaan, muutos näkyy tiimissä heti ja muille vasta uuden hyväksynnän jälkeen.\nHyväksytyt tiimit näkyvät sivulla ”Kaikki tiimit”. Niiden tapahtumat ovat tiimisivulla; yhteisössä näkyvät vain pumpfoil.orgin globaalit tapahtumat.\nJos vetäjä avaa tulostaulukot julkisiksi, kuka tahansa näkee ne ilman kirjautumista, mutta vain sijan, näyttönimen, nimikirjaimet ja tuloksen. Sessiot, spotit, päivämäärät ja profiilikuvat näkyvät vain kirjautuneille.\nHakukoneet eivät indeksoi tiimisivuja.\nVetäjä päättää, kuka näkee jäsenluettelon: vain jäsenet vai kaikki kirjautuneet.",
         "team.regeln.oeffentlich.titel": "Mikä on julkista",
         "team.regeln.referee.text": "Tiimin vetäjät ja moderaattorit ovat referees; globaaleissa tapahtumissa pumpfoil.org ja ehdotetussa tapahtumassa myös ehdottanut tiimi. Referee boardissa he voivat poistaa yksittäisiä ajoja tapahtuman tuloslistalta, esim. eri laji, mittausvirhe, sama ajo tallennettu kahdesti tai ulkopuolinen apu.\nJokainen korjaus kulkee hallittujen vaiheiden kautta: luonnos, tarkistettavana, julkaistu. Vain julkaistut korjaukset vaikuttavat. Ne näkyvät tapahtumasivulla syyn ja julkisen kommentin kanssa, ja ajajalle ilmoitetaan.\nKunnes tulos lukitaan (4 tuntia lopun jälkeen), jokainen tuloslistalla oleva ajaja voi pyytää refereitä tarkistamaan jonkun toisen ajon. Kustakin ajosta voi ilmoittaa vain kerran.\nReferees voi julkaista tai perua korjauksia 24 tuntiin asti tuloksen lukitsemisesta; tulos lasketaan silloin uudelleen. Sen jälkeen se on lopullinen.\nTunnistamattomia ajoja ei voi lisätä referee boardissa.",
@@ -5205,13 +5237,13 @@ enum LocTeam {
         "team.tafel.strittigHinweis": "{n} kiistanalaista sessiota",
         "team.tafel.strittigHinweis1": "1 kiistanalainen sessio",
         "team.tafel.strittigTitel": "Ilmoitusta tästä sessiosta ei ole vielä ratkaistu. Se lasketaan ratkaisuun asti.",
+    ]
+
+    private static let _fi13: [String: String] = [
         "team.teilen": "Jaa",
         "team.uebergebenFrage": "Luovutetaanko vetovastuu käyttäjälle {name}? Sinusta tulee moderaattori.",
         "team.vergleich.ausFahrern": "{n} kuskista",
         "team.vergleich.ausFahrern1": "1 kuskista",
-    ]
-
-    private static let _fi13: [String: String] = [
         "team.vergleich.hinweis": "Jokaiselle tiimille lasketaan sen {n} parhaan kuskin summa. {sport}, myös laskut ilman liikedataa; vain tiimit, joiden tulostaulut ovat julkisia.",
         "team.vergleich.leer": "Millään tiimillä ei ole vielä sessiota tällä jaksolla.",
         "team.vergleich.titel": "Tiimien tulostaulut",
@@ -5236,6 +5268,7 @@ enum LocTeam {
     ]
 
     private static let _nl0: [String: String] = [
+        "chat.quoteJump": "Oorspronkelijk bericht tonen",
         "fw.1": "km/h (3s)",
         "fw.10": "m hgt",
         "fw.11": "°C",
@@ -5280,10 +5313,10 @@ enum LocTeam {
         "imp.community6": "<b>Reacties</b> onder sessies, met weergavenaam, profielfoto en tijdstip. De eigenaar van een sessie kan reacties in zijn profiel uitzetten en reacties van anderen onder zijn sessie verwijderen; je eigen reacties kun je een uur lang bewerken of verwijderen. Ze worden volledig verwijderd met je account.",
         "imp.community7": "<b>Teams</b>: je lidmaatschappen met rol (wie de ledenlijst ziet, bepaalt de teamleiding), je plaatsen in teamranglijsten en eventbadges op je profielpagina. Details onder „Teams”.",
         "imp.community8": "<b>Chats</b>: spotchats kunnen alle ingelogde gebruikers lezen, met weergavenaam en profielfoto. De teamchat lezen alleen actieve leden van het team, directe berichten alleen de twee betrokkenen. Je kunt iedereen blokkeren. Schrijf je met rijders van andere servers, dan staan de directe berichten ook op hun server.",
-        "imp.community9": "<b>Performance board</b>: iedereen met een account doet automatisch mee. De seizoensranglijst toont alle ingelogde gebruikers de top 10 met weergavenaam, profielfoto, land, punten en dagen op het water, en toont jou je eigen regel en die van je vrienden. Alleen jij ziet je afzonderlijke dagplaatsen.",
     ]
 
     private static let _nl1: [String: String] = [
+        "imp.community9": "<b>Performance board</b>: iedereen met een account doet automatisch mee. De seizoensranglijst toont alle ingelogde gebruikers de top 10 met weergavenaam, profielfoto, land, punten en dagen op het water, en toont jou je eigen regel en die van je vrienden. Alleen jij ziet je afzonderlijke dagplaatsen.",
         "imp.communityIntro": "Iedereen kan een account aanmaken. Rijders van andere servers in het Pumpfoil-netwerk kunnen hier met hun account inloggen en zien hetzelfde. Ingelogd zie je van <b>alle</b> gebruikers:",
         "imp.communityNote": "Sessies zijn <b>niet anoniem</b> — ze zijn via de weergavenaam aan de persoon gekoppeld. Je kunt elke sessie op elk moment afzonderlijk verwijderen; alleen door jou <b>verborgen</b> sessies verschijnen niet in de community-lijsten (ook pure GPS-sessies worden getoond).",
         "imp.communityTitle": "👥 Zichtbaar voor iedere geregistreerde persoon (community)",
@@ -5328,10 +5361,10 @@ enum LocTeam {
         "imp.garmin5": "<b>Je rechten:</b> je kunt je sessies altijd bekijken, als bestand downloaden, één voor één verwijderen of alles wissen met ‘Account verwijderen’. Je ontkoppelt het account onder ‘Horloge & accounts’ of in Garmin Connect; dan verwijderen we het opgeslagen toegangstoken.",
         "imp.garminIntro": "Als je je Garmin Connect-account koppelt (vrijwillig, onder ‘Horloge & accounts’), geldt daarnaast:",
         "imp.garminTitle": "Garmin Connect",
-        "imp.gh1": "De repository bevat ook screenshots van de apps. Die kunnen tonen wat ingelogde leden in de app zien, bijvoorbeeld weergavenamen van riders in records of als makers van horloge-layouts, en spotnamen.",
     ]
 
     private static let _nl2: [String: String] = [
+        "imp.gh1": "De repository bevat ook screenshots van de apps. Die kunnen tonen wat ingelogde leden in de app zien, bijvoorbeeld weergavenamen van riders in records of als makers van horloge-layouts, en spotnamen.",
         "imp.gh2": "Wil je je naam daar niet zien, schrijf ons dan; we maken hem in de huidige bestanden onherkenbaar. Oudere versies blijven in de geschiedenis van de repository staan zolang die niet wordt herschreven.",
         "imp.gh3": "pumpfoil.org linkt alleen naar GitHub en laadt daar niets van. Op github.com geldt de privacyverklaring van GitHub.",
         "imp.gh4": "Pumpfoil wordt ontwikkeld met hulp van de AI-assistent Claude, die wijzigingen in de broncode zelfstandig op GitHub publiceert. Gebruikersgegevens horen daar niet thuis en worden nooit bewust geüpload; elke publicatie wordt daar automatisch op gecontroleerd. Toch is niet uit te sluiten dat er per ongeluk delen openbaar worden, bijvoorbeeld weergavenamen, plaatsen en tijden van sessies of sensorgegevens (GPS-routes, bewegingsgegevens, hartslag). Wat eenmaal op GitHub stond, kan door anderen gekopieerd zijn en is dan niet meer volledig terug te halen. <b>Wil je dit risico niet lopen, neem dan geen sessies op met Pumpfoil en upload er geen.</b>",
@@ -5376,10 +5409,10 @@ enum LocTeam {
         "imp.owner6": "<b>Actieve spots</b>: de spotkaart kleurt spots groen waar waarschijnlijk nu iemand pompt. We nemen de spot binnen 1 km van je lopende telefoonopname of van de positie die je horloge één keer bij het starten doorgeeft (alleen de spot wordt opgeslagen, niet de positie), en na het uploaden de spot van je sessie. Is er geen spot in de buurt, heeft de sessie geen herkende runs of verwijder je haar, dan tel je niet als actief. Een losse spot wordt alleen groen bij minstens 4 riders in de afgelopen 180 dagen; kleinere spots kleuren alleen een groep, en alleen als de spots in die omgeving de afgelopen 90 dagen meer dan 5 riders hadden. Er worden geen namen getoond. Je kunt dit uitzetten in je profiel (‘Toon mij op de spotkaart’). Heb je toestemming gegeven voor het Pumpfoil-netwerk en plaats en starttijd niet beperkt, dan tel je ook mee voor de groene spots op de kaarten van andere servers (ook zonder namen; de schakelaar in je profiel geldt ook daarvoor).",
         "imp.ownerTitle": "🔒 Alleen jijzelf (eigenaar van de sessie)",
         "imp.privacyText": "Alle geüploade gegevens worden permanent opgeslagen. Om te verwijderen gebruik je de knop ‘Account verwijderen' in je profiel (web-app of iOS-/Android-app) — die verwijdert je account met alle sessies, ruwe data en foto's definitief. Wat daarvan in het Pumpfoil-netwerk stond, verwijderen de andere servers na een verwijdermarkering van pumpfoil.org, meestal binnen enkele minuten; definitieve resultaten van Federation-brede events blijven staan (zie “Pumpfoil-netwerk”). De overdracht verloopt versleuteld (HTTPS).",
-        "imp.privacyTitle": "Gegevens verwijderen",
     ]
 
     private static let _nl3: [String: String] = [
+        "imp.privacyTitle": "Gegevens verwijderen",
         "imp.public1": "<b>Geüploade foto's</b> en <b>profielfoto's</b>: de afbeeldingsbestanden staan onder een willekeurige, niet te raden link. Wie deze link kent (bijv. doorgestuurd), kan de afbeelding ook zonder account openen. EXIF-/GPS-gegevens in foto's worden bij het uploaden verwijderd.",
         "imp.public2": "De web-app zelf en de download van de horloge-app.",
         "imp.public3": "<b>Openbare teamranglijsten</b>: zet de leiding van een team de ranglijsten openbaar, dan ziet iedereen ze zonder in te loggen, ook via gedeelde eventlinks: plaats, weergavenaam, initialen en waarde. Sessies, spots en profielfoto's zien alleen ingelogde gebruikers. Zoekmachines nemen teampagina's niet op.",
@@ -5401,6 +5434,9 @@ enum LocTeam {
         "imp.ytTitle": "Ingesloten YouTube-video's",
         "leader.totalDistance": "Totale on-foil-afstand",
         "leader.totalTime": "Totale on-foil-tijd",
+        "profile.weightHide": "Mijn gewicht verbergen voor andere riders",
+        "profile.weightHint": "Optioneel — we gebruiken het voor het vermogen (watt). Elke nieuwe sessie onthoudt het gewicht van die dag, en je kunt het per sessie aanpassen. Anderen zien het in je sessies, tenzij je het hieronder verbergt.",
+        "profile.weightHistory": "Verloop, uit je sessies:",
         "ref.ablehnen": "Afwijzen",
         "ref.alsEntwurf": "Opslaan als concept",
         "ref.anlegen": "Correctie voorbereiden",
@@ -5421,13 +5457,13 @@ enum LocTeam {
         "ref.fehler.kein_referee": "Alleen referees kunnen dit.",
         "ref.fehler.melden_vorbei": "Verzoeken sluiten als de eindstand vastligt.",
         "ref.fehler.nicht_in_wertung": "Alleen riders in de ranglijst kunnen melden.",
+    ]
+
+    private static let _nl4: [String: String] = [
         "ref.fehler.nicht_mehr_aenderbar": "Gepubliceerde of afgehandelde correcties zijn niet meer te wijzigen.",
         "ref.fehler.schon_gemeldet": "Deze run is al gemeld.",
         "ref.fehler.schon_vorhanden": "Voor deze run bestaat al een correctie.",
         "ref.fehler.uebergang": "Deze stap kan niet vanuit de huidige status.",
-    ]
-
-    private static let _nl4: [String: String] = [
         "ref.fehler.zu_viele": "Te veel verzoeken voor dit event.",
         "ref.feldGrund": "Reden",
         "ref.feldIntern": "Interne notitie (alleen referees)",
@@ -5469,13 +5505,13 @@ enum LocTeam {
         "ref.status.aufgehoben": "Ingetrokken",
         "ref.status.entwurf": "Concept",
         "ref.status.offen": "Ter beoordeling",
+    ]
+
+    private static let _nl5: [String: String] = [
         "ref.status.veroeffentlicht": "Gepubliceerd",
         "ref.titel": "Referee Board",
         "ref.veroeffentlichen": "Publiceren",
         "ref.verwerfen": "Verwerpen",
-    ]
-
-    private static let _nl5: [String: String] = [
         "ref.vonTeilnehmer": "Gemeld door {von}",
         "ref.vorschau": "Wordt openbaar getoond",
         "ref.wirdGeprueft": "in beoordeling",
@@ -5517,13 +5553,13 @@ enum LocTeam {
         "team.automatischAkzeptieren": "Aanmeldingen automatisch accepteren",
         "team.automatischAkzeptierenText": "Anders beslis jij of een moderator over elk verzoek.",
         "team.banner.entfernen": "Teambanner verwijderen",
+    ]
+
+    private static let _nl6: [String: String] = [
         "team.banner.fokusHinweis": "Klik of tik op het deel van de afbeelding dat op elke schermbreedte zichtbaar moet blijven. Eronder zie je hoe het eruitziet op telefoon en computer.",
         "team.banner.handy": "Telefoon",
         "team.banner.hinweis": "Brede afbeelding boven de teamkop, het liefst 1600 × 500 px (minstens 800 px breed, duidelijk breder dan hoog).",
         "team.banner.hochladen": "Teambanner uploaden",
-    ]
-
-    private static let _nl6: [String: String] = [
         "team.banner.rechner": "Computer",
         "team.banner.titel": "Teambanner",
         "team.beitritt": "Lid worden",
@@ -5565,13 +5601,13 @@ enum LocTeam {
         "team.err.slug_zeichen": "Alleen kleine letters, cijfers en koppeltekens, niet aan het begin of einde.",
         "team.err.tafel": "Deze ranglijst kan zo niet worden ingesteld.",
         "team.err.team_nicht_frei": "Alleen goedgekeurde teams kunnen events voorstellen.",
+    ]
+
+    private static let _nl7: [String: String] = [
         "team.err.unbekannt": "Dat is niet gelukt. Probeer het later opnieuw.",
         "team.err.vorschlag_vorlauf": "Voorstellen kan alleen tot 3 dagen voor de start.",
         "team.err.zu_viele_events": "Maximaal 20 lopende of komende events.",
         "team.err.zu_viele_tafeln": "Maximaal 20 ranglijsten.",
-    ]
-
-    private static let _nl7: [String: String] = [
         "team.err.zu_viele_teams": "Je leidt al het maximale aantal teams.",
         "team.err.zu_viele_wartend": "Er wachten al drie van je teams op vrijgave.",
         "team.event.alleSpots": "Alle spots",
@@ -5613,13 +5649,13 @@ enum LocTeam {
         "team.event.neu": "Event aanmaken",
         "team.event.neuLaden": "Vernieuwen",
         "team.event.nochKeine": "Dit team heeft nog geen events.",
+    ]
+
+    private static let _nl8: [String: String] = [
         "team.event.nochNichts": "De ranglijsten verschijnen zodra het event loopt.",
         "team.event.ohneDateien": "Alleen opnames van horloge, app of gekoppeld account tellen (geen handmatig geüploade FIT-, GPX- of TCX-bestanden)",
         "team.event.ohneDateienKurz": "Alleen opnames van horloge, app of gekoppeld account tellen, geen geüploade bestanden.",
         "team.event.ohneVorlage": "Zonder sjabloon",
-    ]
-
-    private static let _nl8: [String: String] = [
         "team.event.promotedBy": "promoted by {team}",
         "team.event.regelnTitel": "Eventregels",
         "team.event.sekunden": "sec",
@@ -5661,13 +5697,13 @@ enum LocTeam {
         "team.event.uebersichtWahl": "Tonen in de afbeelding:",
         "team.event.ungewertet": "Niet gerangschikt: minder dan {n} riders met een sprint",
         "team.event.uploadsBis": "Sessies uit de periode kunnen tot {bis} worden geüpload, daarna staat de uitslag vast.",
+    ]
+
+    private static let _nl9: [String: String] = [
         "team.event.vergangen": "Afgelopen events",
         "team.event.vorlage": "Sjabloon",
         "team.event.vorschlag.abgelehnt": "Afgewezen.",
         "team.event.vorschlag.angenommen": "Dit event is nu globaal en toont ‘promoted by’ met jullie team.",
-    ]
-
-    private static let _nl9: [String: String] = [
         "team.event.vorschlag.gesperrt": "Alleen pumpfoil.org wijzigt titel, tijdvak en puntentelling; beschrijving en afbeelding beheren jullie zelf.",
         "team.event.vorschlag.hinweis": "pumpfoil.org beoordeelt het voorstel. Wordt het aangenomen, dan telt iedereen met passende sessies mee en toont het event ‘promoted by’ met jullie team. Daarna wijzigt alleen pumpfoil.org titel, tijdvak en puntentelling. Kan tot 3 dagen voor de start.",
         "team.event.vorschlag.knopf": "Voorstellen",
@@ -5709,13 +5745,13 @@ enum LocTeam {
         "team.ics.abo": "Toevoegen aan agenda",
         "team.ics.google": "Google Agenda",
         "team.ics.kopieren": "Agendalink kopiëren",
+    ]
+
+    private static let _nl10: [String: String] = [
         "team.ics.kopiert": "Gekopieerd",
         "team.ics.titel": "Abonneer je op alle globale events in je agenda – nieuwe en gewijzigde events verschijnen vanzelf",
         "team.join.anfrage": "Je verzoek gaat naar de teamleiding, die beslist.",
         "team.join.anfrageProfil": "Om het te beoordelen, ziet zij op welke spots en in welke sporten je tot nu toe bent geweest (alleen het aantal sessies).",
-    ]
-
-    private static let _nl10: [String: String] = [
         "team.join.anfragen": "Verzoek sturen",
         "team.join.angefragt": "Verzoek verstuurd.",
         "team.join.beitreten": "Lid worden",
@@ -5757,13 +5793,13 @@ enum LocTeam {
         "team.loeschenText": "Het team verdwijnt meteen voor iedereen, met ranglijsten, events en teamchat. We bewaren de gegevens voorlopig, zodat een per ongeluk verwijderd team terug te halen is. Typ ter bevestiging de teamnaam „{name}”.",
         "team.logbuch": "Logboek",
         "team.logbuch.gebrochen": "{name} breekt „{was}” met {wert} (eerder: {vorher}, {vorherWert})",
+    ]
+
+    private static let _nl11: [String: String] = [
         "team.logbuch.start": "{name} houdt „{was}” met {wert}",
         "team.logbuchHinweis": "Wie wanneer welk teamrecord heeft gebroken. Wordt elke nacht bijgewerkt.",
         "team.logbuchLeer": "Nog geen vermeldingen. De eerste stand komt in de nacht nadat de ranglijsten zijn ingesteld.",
         "team.logoHochladen": "Embleem uploaden",
-    ]
-
-    private static let _nl11: [String: String] = [
         "team.meine": "Mijn teams",
         "team.mitglieder": "Leden",
         "team.mitgliederAnzahl": "{n} leden",
@@ -5805,13 +5841,13 @@ enum LocTeam {
         "team.regeln.konto.text": "De persoon verdwijnt uit alle teams en ranglijsten, en ook uit bevroren event-uitslagen. De plaatsen eronder schuiven op.\nLeidde die persoon een team, dan neemt de moderator die het langst lid is het over, anders het lid dat het langst lid is. Is er niemand meer, dan wordt het team verwijderd.",
         "team.regeln.konto.titel": "Als een account wordt verwijderd",
         "team.regeln.link": "Teamregels",
+    ]
+
+    private static let _nl12: [String: String] = [
         "team.regeln.loeschen.text": "Alleen de leiding kan een team verwijderen, en alleen door ter bevestiging de teamnaam in te typen.\nDan is het team voor iedereen weg: lidmaatschappen, ranglijsten, logboek, events en de teamchat. We bewaren de gegevens voorlopig, zodat een per ongeluk verwijderd team terug te halen is.\nHet adres van het team blijft geblokkeerd en wordt nooit aan een ander team gegeven.",
         "team.regeln.loeschen.titel": "Team verwijderen",
         "team.regeln.logbuch.text": "Het logboek houdt bij wie wanneer welk teamrecord heeft gebroken. Het wordt elke nacht bijgewerkt.\nDe eerste vermelding van een ranglijst is de stand in de eerste nacht na het aanmaken.\nBij beste waarden telt elke verbetering, ook die van jezelf. Bij totalen telt het alleen als iemand de leiding overneemt.\nDaalt een record omdat een sessie is verwijderd of iemand is vertrokken, dan wordt dat stil bijgewerkt, zonder vermelding.",
         "team.regeln.logbuch.titel": "Logboek",
-    ]
-
-    private static let _nl12: [String: String] = [
         "team.regeln.oeffentlich.text": "Intern mag een team alles. Naar buiten verschijnt het pas als wij naam, adres, beschrijving, embleem en kleur hebben bekeken en vrijgegeven.\nDe teambanner gaat door dezelfde goedkeuring als het embleem. Welk deel zichtbaar is, kiest de leiding zonder nieuwe goedkeuring; haalt zij de banner weg, dan verdwijnt hij meteen ook van de openbare pagina.\nWijzigt een vrijgegeven team zijn uiterlijk, dan geldt dat binnen het team meteen, naar buiten pas na een nieuwe vrijgave.\nVrijgegeven teams staan op de pagina „Alle teams”. Hun events staan op de teampagina; in de community staan alleen de globale events van pumpfoil.org.\nZet de leiding de ranglijsten openbaar, dan ziet iedereen ze, ook zonder in te loggen, maar alleen plaats, weergavenaam, initialen en waarde. Sessies, spots, datums en profielfoto's zien alleen ingelogde gebruikers.\nZoekmachines nemen teampagina's niet op.\nDe leiding bepaalt wie de ledenlijst ziet: alleen leden of alle ingelogde gebruikers.",
         "team.regeln.oeffentlich.titel": "Wat openbaar is",
         "team.regeln.referee.text": "Teamleiding en moderators zijn de referees; bij globale events is dat pumpfoil.org en bij een voorgesteld event ook het team dat het voorstelde. In het referee board kunnen zij losse runs uit de ranglijst van een event halen, bijv. bij een andere sport, een meetfout, dezelfde rit dubbel opgenomen of hulp van buiten.\nElke correctie doorloopt gecontroleerde stappen: concept, ter beoordeling, gepubliceerd. Alleen gepubliceerde correcties gelden. Ze staan met reden en openbare opmerking op de eventpagina, en de rider krijgt een melding.\nTot de eindstand vastligt (4 uur na het einde) kan elke rider in de ranglijst de referees vragen de run van iemand anders te bekijken. Elke run kan maar één keer gemeld worden.\nReferees kunnen correcties tot 24 uur na het vastleggen publiceren of intrekken; de uitslag wordt dan opnieuw berekend. Daarna is hij definitief.\nNiet herkende runs kun je in het referee board niet toevoegen.",
@@ -5853,13 +5889,13 @@ enum LocTeam {
         "team.tafel.strittigHinweis": "{n} sessies in behandeling",
         "team.tafel.strittigHinweis1": "1 sessie in behandeling",
         "team.tafel.strittigTitel": "Een melding over deze sessie is nog niet beslist. Ze telt tot er beslist is.",
+    ]
+
+    private static let _nl13: [String: String] = [
         "team.teilen": "Delen",
         "team.uebergebenFrage": "De leiding aan {name} overdragen? Je wordt dan moderator.",
         "team.vergleich.ausFahrern": "van {n} riders",
         "team.vergleich.ausFahrern1": "van 1 rider",
-    ]
-
-    private static let _nl13: [String: String] = [
         "team.vergleich.hinweis": "Elk team telt de som van zijn beste {n} riders. {sport}, ook runs zonder bewegingsdata; alleen teams met openbare ranglijsten.",
         "team.vergleich.leer": "Nog geen team heeft een sessie in deze periode.",
         "team.vergleich.titel": "Teamranglijsten",
@@ -5884,6 +5920,7 @@ enum LocTeam {
     ]
 
     private static let _cs0: [String: String] = [
+        "chat.quoteJump": "Zobrazit původní zprávu",
         "fw.1": "km/h (3s)",
         "fw.10": "m výš",
         "fw.11": "°C",
@@ -5928,10 +5965,10 @@ enum LocTeam {
         "imp.community6": "<b>Komentáře</b> pod sessions se zobrazovaným jménem, profilovým obrázkem a časem. Vlastník session může komentáře v profilu vypnout a mazat cizí komentáře pod svou session; vlastní komentáře můžeš hodinu upravovat nebo smazat. Se zrušením účtu se úplně smažou.",
         "imp.community7": "<b>Týmy</b>: tvá členství s rolí (kdo vidí seznam členů, určuje vedení týmu), tvá umístění v týmových žebříčcích a odznaky z eventů na tvé profilové stránce. Podrobnosti v části „Týmy“.",
         "imp.community8": "<b>Chaty</b>: chaty spotů čtou všichni přihlášení, se zobrazovaným jménem a profilovým obrázkem. Týmový chat čtou jen aktivní členové týmu, přímé zprávy jen oba zúčastnění. Zablokovat můžeš kohokoli. Když si píšeš s jezdci z jiných serverů, leží přímé zprávy i na jejich serveru.",
-        "imp.community9": "<b>Performance board</b>: každý s účtem je zapojen automaticky. Sezónní žebříček ukazuje všem přihlášeným prvních 10 se zobrazovaným jménem, profilovým obrázkem, zemí, body a dny na vodě, a tobě navíc tvůj řádek a řádky tvých přátel. Svá jednotlivá denní umístění vidíš jen ty.",
     ]
 
     private static let _cs1: [String: String] = [
+        "imp.community9": "<b>Performance board</b>: každý s účtem je zapojen automaticky. Sezónní žebříček ukazuje všem přihlášeným prvních 10 se zobrazovaným jménem, profilovým obrázkem, zemí, body a dny na vodě, a tobě navíc tvůj řádek a řádky tvých přátel. Svá jednotlivá denní umístění vidíš jen ty.",
         "imp.communityIntro": "Účet si může založit kdokoli. Jezdci z jiných serverů sítě Pumpfoil se sem mohou přihlásit svým účtem a vidí totéž. Po přihlášení vidíš u <b>všech</b> uživatelů:",
         "imp.communityNote": "Vyjížďky <b>nejsou anonymní</b> — jsou přiřazeny osobě přes její zobrazované jméno. Každou vyjížďku můžeš kdykoli jednotlivě smazat; jen vyjížďky, které jsi <b>skryl(a)</b>, se v komunitních seznamech neobjeví (zobrazují se i čistě GPS vyjížďky).",
         "imp.communityTitle": "👥 Viditelné pro každou registrovanou osobu (komunita)",
@@ -5976,10 +6013,10 @@ enum LocTeam {
         "imp.garmin5": "<b>Tvá práva:</b> své session můžeš kdykoli prohlížet, stáhnout jako soubor, mazat jednotlivě nebo vše odstranit tlačítkem „Smazat účet“. Propojení zrušíš v části „Hodinky a účty“ nebo v Garmin Connect; uložený přístupový token pak smažeme.",
         "imp.garminIntro": "Pokud propojíš svůj účet Garmin Connect (dobrovolně, v části „Hodinky a účty“), platí navíc:",
         "imp.garminTitle": "Garmin Connect",
-        "imp.gh1": "V repozitáři jsou i snímky obrazovky aplikací. Mohou ukazovat, co vidí přihlášení členové, například zobrazovaná jména jezdců v rekordech nebo jako autorů rozložení pro hodinky a názvy spotů.",
     ]
 
     private static let _cs2: [String: String] = [
+        "imp.gh1": "V repozitáři jsou i snímky obrazovky aplikací. Mohou ukazovat, co vidí přihlášení členové, například zobrazovaná jména jezdců v rekordech nebo jako autorů rozložení pro hodinky a názvy spotů.",
         "imp.gh2": "Pokud tam své jméno nechceš mít, napiš nám a v aktuálních souborech ho znečitelníme. Starší verze zůstávají v historii repozitáře, dokud se nepřepíše.",
         "imp.gh3": "pumpfoil.org na GitHub jen odkazuje a nic z něj nenačítá. Na github.com platí zásady ochrany osobních údajů GitHubu.",
         "imp.gh4": "Pumpfoil se vyvíjí s pomocí AI asistenta Claude, který změny zdrojového kódu sám zveřejňuje na GitHubu. Uživatelská data tam nepatří a nikdy se tam úmyslně nenahrávají; každé zveřejnění se na to automaticky kontroluje. Přesto nelze vyloučit, že se jejich části omylem stanou veřejnými, například zobrazovaná jména, místa a časy sessions nebo data ze senzorů (GPS trasy, pohybová data, tep). Co jednou bylo na GitHubu, mohli si jiní zkopírovat a nelze to pak už úplně vzít zpět. <b>Pokud toto riziko nechceš podstoupit, nenahrávej s Pumpfoilem žádné sessions.</b>",
@@ -6024,10 +6061,10 @@ enum LocTeam {
         "imp.owner6": "<b>Aktivní spoty</b>: mapa spotů barví zeleně spoty, kde teď pravděpodobně někdo pumpuje. Použijeme spot do 1 km od tvého probíhajícího nahrávání telefonem nebo od polohy, kterou hodinky jednou nahlásí při spuštění (ukládá se jen spot, ne poloha), a po nahrání spot tvé session. Když poblíž žádný spot není, session nemá žádné rozpoznané jízdy nebo ji smažeš, nepočítáš se jako aktivní. Jednotlivý spot zezelená jen s alespoň 4 jezdci za posledních 180 dní; menší spoty barví jen skupinu, a to jen pokud spoty v okolí měly za posledních 90 dní víc než 5 jezdců. Jména se nezobrazují. Vypnout to můžeš v profilu („Zobrazit mě na mapě spotů“). Pokud jsi souhlasil se sítí Pumpfoil a neomezil místo a čas startu, počítáš se i do zelených spotů na mapách jiných serverů (také bez jmen; přepínač v profilu platí i pro to).",
         "imp.ownerTitle": "🔒 Jen ty sám (vlastník vyjížďky)",
         "imp.privacyText": "Všechna nahraná data se ukládají trvale. Ke smazání použij prosím tlačítko „Smazat účet“ ve svém profilu (webová aplikace nebo iOS/Android aplikace) — nadobro odstraní tvůj účet se všemi vyjížďkami, surovými daty a fotkami. Co z toho bylo v síti Pumpfoil, smažou ostatní servery po značce smazání od pumpfoil.org, většinou během několika minut; konečné výsledky eventů v celé Federation zůstávají (viz „Síť Pumpfoil“). Přenos probíhá šifrovaně (HTTPS).",
-        "imp.privacyTitle": "Smazání dat",
     ]
 
     private static let _cs3: [String: String] = [
+        "imp.privacyTitle": "Smazání dat",
         "imp.public1": "<b>Nahrané fotky</b> a <b>profilové obrázky</b>: obrazové soubory leží pod náhodným, neuhodnutelným odkazem. Kdo tento odkaz zná (např. přeposlaný), může obrázek otevřít i bez účtu. EXIF/GPS data ve fotkách se při nahrání odstraňují.",
         "imp.public2": "Samotná webová aplikace a stažení aplikace pro hodinky.",
         "imp.public3": "<b>Veřejné žebříčky týmů</b>: když vedení týmu zveřejní jeho žebříčky, vidí je kdokoli bez přihlášení, i přes sdílené odkazy na eventy: pořadí, zobrazované jméno, iniciály a hodnotu. Sessions, spoty a profilové obrázky vidí jen přihlášení. Vyhledávače stránky týmů neindexují.",
@@ -6049,6 +6086,9 @@ enum LocTeam {
         "imp.ytTitle": "Vložená videa YouTube",
         "leader.totalDistance": "Celková vzdálenost na foilu",
         "leader.totalTime": "Celkový čas na foilu",
+        "profile.weightHide": "Skrýt mou váhu před ostatními",
+        "profile.weightHint": "Volitelné — používáme ji pro výpočet výkonu (watty). Každá nová session si pamatuje tehdejší váhu a v session ji můžeš změnit. Ostatní ji vidí ve tvých sessions, pokud ji níže neskryješ.",
+        "profile.weightHistory": "Vývoj podle tvých sessions:",
         "ref.ablehnen": "Zamítnout",
         "ref.alsEntwurf": "Uložit jako koncept",
         "ref.anlegen": "Připravit opravu",
@@ -6069,13 +6109,13 @@ enum LocTeam {
         "ref.fehler.kein_referee": "To mohou jen referees.",
         "ref.fehler.melden_vorbei": "Žádosti končí uzavřením pořadí.",
         "ref.fehler.nicht_in_wertung": "Nahlásit mohou jen jezdci v pořadí.",
+    ]
+
+    private static let _cs4: [String: String] = [
         "ref.fehler.nicht_mehr_aenderbar": "Zveřejněné nebo uzavřené opravy už nelze upravit.",
         "ref.fehler.schon_gemeldet": "Tato jízda už byla nahlášena.",
         "ref.fehler.schon_vorhanden": "Pro tuto jízdu už oprava existuje.",
         "ref.fehler.uebergang": "Tento krok není z aktuálního stavu možný.",
-    ]
-
-    private static let _cs4: [String: String] = [
         "ref.fehler.zu_viele": "Příliš mnoho žádostí pro tuto akci.",
         "ref.feldGrund": "Důvod",
         "ref.feldIntern": "Interní poznámka (jen referees)",
@@ -6117,13 +6157,13 @@ enum LocTeam {
         "ref.status.aufgehoben": "Zrušeno",
         "ref.status.entwurf": "Koncept",
         "ref.status.offen": "Ke kontrole",
+    ]
+
+    private static let _cs5: [String: String] = [
         "ref.status.veroeffentlicht": "Zveřejněno",
         "ref.titel": "Referee Board",
         "ref.veroeffentlichen": "Zveřejnit",
         "ref.verwerfen": "Zahodit",
-    ]
-
-    private static let _cs5: [String: String] = [
         "ref.vonTeilnehmer": "Nahlásil(a) {von}",
         "ref.vorschau": "Zobrazí se veřejně",
         "ref.wirdGeprueft": "v kontrole",
@@ -6165,13 +6205,13 @@ enum LocTeam {
         "team.automatischAkzeptieren": "Přijímat přihlášky automaticky",
         "team.automatischAkzeptierenText": "Jinak o každé žádosti rozhoduješ ty nebo moderátor.",
         "team.banner.entfernen": "Odebrat banner týmu",
+    ]
+
+    private static let _cs6: [String: String] = [
         "team.banner.fokusHinweis": "Klikni nebo klepni na část obrázku, která má zůstat vidět při každé šířce obrazovky. Pod tím uvidíš, jak to vypadá na telefonu a počítači.",
         "team.banner.handy": "Telefon",
         "team.banner.hinweis": "Široký obrázek nad hlavičkou týmu, ideálně 1600 × 500 px (aspoň 800 px na šířku, výrazně širší než vyšší).",
         "team.banner.hochladen": "Nahrát banner týmu",
-    ]
-
-    private static let _cs6: [String: String] = [
         "team.banner.rechner": "Počítač",
         "team.banner.titel": "Banner týmu",
         "team.beitritt": "Přidání do týmu",
@@ -6213,13 +6253,13 @@ enum LocTeam {
         "team.err.slug_zeichen": "Jen malá písmena, číslice a pomlčky, ne na začátku ani na konci.",
         "team.err.tafel": "Tento žebříček takto nelze vytvořit.",
         "team.err.team_nicht_frei": "Navrhovat mohou jen schválené týmy.",
+    ]
+
+    private static let _cs7: [String: String] = [
         "team.err.unbekannt": "To se nepovedlo. Zkus to prosím později znovu.",
         "team.err.vorschlag_vorlauf": "Navrhnout lze jen do 3 dnů před začátkem.",
         "team.err.zu_viele_events": "Nejvýše 20 probíhajících nebo nadcházejících akcí.",
         "team.err.zu_viele_tafeln": "Nejvýše 20 žebříčků.",
-    ]
-
-    private static let _cs7: [String: String] = [
         "team.err.zu_viele_teams": "Už vedeš maximální počet týmů.",
         "team.err.zu_viele_wartend": "Už tři tvoje týmy čekají na schválení.",
         "team.event.alleSpots": "Všechny spoty",
@@ -6261,13 +6301,13 @@ enum LocTeam {
         "team.event.neu": "Vytvořit akci",
         "team.event.neuLaden": "Obnovit",
         "team.event.nochKeine": "Tento tým zatím nemá žádné akce.",
+    ]
+
+    private static let _cs8: [String: String] = [
         "team.event.nochNichts": "Žebříčky se objeví, jakmile akce začne.",
         "team.event.ohneDateien": "Počítat jen záznamy z hodinek, aplikace nebo propojeného účtu (žádné ručně nahrané soubory FIT, GPX, TCX)",
         "team.event.ohneDateienKurz": "Počítají se jen záznamy z hodinek, aplikace nebo propojeného účtu, žádné nahrané soubory.",
         "team.event.ohneVorlage": "Bez šablony",
-    ]
-
-    private static let _cs8: [String: String] = [
         "team.event.promotedBy": "promoted by {team}",
         "team.event.regelnTitel": "Pravidla akce",
         "team.event.sekunden": "s",
@@ -6309,13 +6349,13 @@ enum LocTeam {
         "team.event.uebersichtWahl": "Zobrazit na obrázku:",
         "team.event.ungewertet": "Nehodnoceno: méně než {n} jezdců se sprintem",
         "team.event.uploadsBis": "Sessions z tohoto období lze nahrát do {bis}, pak je výsledek konečný.",
+    ]
+
+    private static let _cs9: [String: String] = [
         "team.event.vergangen": "Minulé akce",
         "team.event.vorlage": "Šablona",
         "team.event.vorschlag.abgelehnt": "Zamítnuto.",
         "team.event.vorschlag.angenommen": "Tato akce je teď globální a ukazuje „promoted by“ s vaším týmem.",
-    ]
-
-    private static let _cs9: [String: String] = [
         "team.event.vorschlag.gesperrt": "Název, časové okno a hodnocení mění už jen pumpfoil.org; popis a obrázek dál spravujete vy.",
         "team.event.vorschlag.hinweis": "pumpfoil.org návrh posoudí. Pokud ho přijme, počítá se každý s odpovídajícími sessions a u akce bude „promoted by“ s vaším týmem. Název, časové okno a hodnocení pak mění už jen pumpfoil.org. Možné do 3 dnů před začátkem.",
         "team.event.vorschlag.knopf": "Navrhnout",
@@ -6357,13 +6397,13 @@ enum LocTeam {
         "team.ics.abo": "Přidat do kalendáře",
         "team.ics.google": "Kalendář Google",
         "team.ics.kopieren": "Kopírovat odkaz na kalendář",
+    ]
+
+    private static let _cs10: [String: String] = [
         "team.ics.kopiert": "Zkopírováno",
         "team.ics.titel": "Odebírat všechny globální eventy v kalendáři – nové a změněné se objeví samy",
         "team.join.anfrage": "Tvoje žádost půjde vedení týmu, které rozhodne.",
         "team.join.anfrageProfil": "Pro posouzení vidí, na kterých spotech a v jakých sportech jsi dosud jezdil (jen počet sessions).",
-    ]
-
-    private static let _cs10: [String: String] = [
         "team.join.anfragen": "Odeslat žádost",
         "team.join.angefragt": "Žádost odeslána.",
         "team.join.beitreten": "Přidat se",
@@ -6405,13 +6445,13 @@ enum LocTeam {
         "team.loeschenText": "Tým hned zmizí pro všechny, i se žebříčky, akcemi a týmovým chatem. Data zatím uchováváme, aby šel omylem smazaný tým obnovit. Pro potvrzení napiš název týmu „{name}“.",
         "team.logbuch": "Deník",
         "team.logbuch.gebrochen": "{name} překonává „{was}“ s hodnotou {wert} (předtím: {vorher}, {vorherWert})",
+    ]
+
+    private static let _cs11: [String: String] = [
         "team.logbuch.start": "{name} drží „{was}“ s hodnotou {wert}",
         "team.logbuchHinweis": "Kdo kdy překonal který týmový rekord. Aktualizuje se každou noc.",
         "team.logbuchLeer": "Zatím žádné záznamy. První stav přibude v noci po vytvoření žebříčků.",
         "team.logoHochladen": "Nahrát znak",
-    ]
-
-    private static let _cs11: [String: String] = [
         "team.meine": "Moje týmy",
         "team.mitglieder": "Členové",
         "team.mitgliederAnzahl": "Členové: {n}",
@@ -6453,13 +6493,13 @@ enum LocTeam {
         "team.regeln.konto.text": "Člověk zmizí ze všech týmů a žebříčků a také ze zmrazených výsledků akcí. Ti pod ním se posunou nahoru.\nPokud vedl tým, převezme ho nejdéle sloužící moderátor, jinak nejdéle sloužící člen. Pokud už nikdo nezbyl, tým se smaže.",
         "team.regeln.konto.titel": "Když se smaže účet",
         "team.regeln.link": "Pravidla týmů",
+    ]
+
+    private static let _cs12: [String: String] = [
         "team.regeln.loeschen.text": "Smazat tým může jen vedoucí, a jen když pro potvrzení napíše název týmu.\nTým pak zmizí pro všechny: členství, žebříčky, deník, akce i týmový chat. Data zatím uchováváme, aby šel omylem smazaný tým obnovit.\nAdresa týmu zůstane zablokovaná a nikdy se nepřidělí jinému týmu.",
         "team.regeln.loeschen.titel": "Smazání týmu",
         "team.regeln.logbuch.text": "Deník zaznamenává, kdo kdy překonal který týmový rekord. Aktualizuje se každou noc.\nPrvní záznam žebříčku je stav v první noci po jeho založení.\nU nejlepších hodnot se počítá každé zlepšení, i vlastní. U součtů se počítá jen to, když se někdo dostane do čela.\nKdyž rekord klesne, protože byla smazána vyjížďka nebo někdo odešel, upraví se to potichu, bez záznamu.",
         "team.regeln.logbuch.titel": "Deník",
-    ]
-
-    private static let _cs12: [String: String] = [
         "team.regeln.oeffentlich.text": "Uvnitř smí tým všechno. Navenek se objeví, až když jsme si jednou prohlédli a schválili jeho název, adresu, popis, znak a barvu.\nBanner týmu prochází stejným schválením jako znak. Kterou část je vidět, volí vedoucí bez nového schválení; když banner odebere, zmizí hned i z veřejné stránky.\nKdyž schválený tým změní svůj vzhled, v týmu to platí hned, navenek až po novém schválení.\nSchválené týmy jsou na stránce „Všechny týmy“. Jejich eventy jsou na stránce týmu; v komunitě jsou jen globální eventy pumpfoil.org.\nKdyž vedoucí zveřejní žebříčky, vidí je každý, i bez přihlášení, ale jen pořadí, zobrazované jméno, iniciály a hodnotu. Vyjížďky, spoty, data a profilové fotky vidí jen přihlášení uživatelé.\nVyhledávače stránky týmů neindexují.\nKdo vidí seznam členů, určuje vedoucí: jen členové, nebo všichni přihlášení.",
         "team.regeln.oeffentlich.titel": "Co je veřejné",
         "team.regeln.referee.text": "Vedení týmu a moderátoři jsou referees; u globálních akcí pumpfoil.org a u navržené akce i tým, který ji navrhl. V referee boardu mohou z pořadí akce vyřadit jednotlivé jízdy, např. kvůli jinému sportu, chybě měření, dvakrát nahrané jízdě nebo cizí pomoci.\nKaždá oprava prochází kontrolovanými kroky: koncept, ke kontrole, zveřejněno. Platí jen zveřejněné opravy. Jsou na stránce akce s důvodem a veřejným komentářem a jezdec dostane upozornění.\nDo uzavření výsledku (4 hodiny po konci) může každý jezdec v pořadí požádat referees o kontrolu jízdy někoho jiného. Každou jízdu lze nahlásit jen jednou.\nReferees mohou opravy zveřejnit nebo zrušit do 24 hodin po uzavření výsledku; výsledek se pak přepočítá. Potom je konečný.\nNerozpoznané jízdy v referee boardu přidat nejdou.",
@@ -6501,13 +6541,13 @@ enum LocTeam {
         "team.tafel.strittigHinweis": "Sporné sessions: {n}",
         "team.tafel.strittigHinweis1": "1 sporná session",
         "team.tafel.strittigTitel": "Hlášení k této session zatím není rozhodnuté. Do rozhodnutí se počítá.",
+    ]
+
+    private static let _cs13: [String: String] = [
         "team.teilen": "Sdílet",
         "team.uebergebenFrage": "Předat vedení týmu {name}? Ty se pak staneš moderátorem.",
         "team.vergleich.ausFahrern": "z {n} jezdců",
         "team.vergleich.ausFahrern1": "z 1 jezdce",
-    ]
-
-    private static let _cs13: [String: String] = [
         "team.vergleich.hinweis": "Každý tým počítá součet svých {n} nejlepších jezdců. {sport}, i jízdy bez pohybových dat; jen týmy s veřejnými žebříčky.",
         "team.vergleich.leer": "V tomto období zatím žádný tým nemá session.",
         "team.vergleich.titel": "Žebříčky týmů",
@@ -6532,6 +6572,7 @@ enum LocTeam {
     ]
 
     private static let _pl0: [String: String] = [
+        "chat.quoteJump": "Pokaż pierwotną wiadomość",
         "fw.1": "km/h (3s)",
         "fw.10": "m wys.",
         "fw.11": "°C",
@@ -6576,10 +6617,10 @@ enum LocTeam {
         "imp.community6": "<b>Komentarze</b> pod sesjami, z nazwą, zdjęciem profilowym i czasem. Właściciel sesji może wyłączyć komentarze w profilu i usuwać cudze komentarze pod swoją sesją; własne komentarze możesz edytować lub usunąć przez godzinę. Są całkowicie usuwane razem z kontem.",
         "imp.community7": "<b>Drużyny</b>: twoje członkostwa z rolą (kto widzi listę członków, ustala kierownictwo drużyny), twoje miejsca w rankingach drużyn i odznaki z eventów na twojej stronie profilu. Szczegóły w „Drużyny”.",
         "imp.community8": "<b>Czaty</b>: czaty spotów czytają wszyscy zalogowani, z nazwą wyświetlaną i zdjęciem profilowym. Czat drużyny czytają tylko aktywni członkowie drużyny, wiadomości prywatne tylko dwie zaangażowane osoby. Możesz zablokować każdego. Jeśli piszesz z zawodnikami z innych serwerów, wiadomości prywatne leżą także na ich serwerze.",
-        "imp.community9": "<b>Performance board</b>: każda osoba z kontem bierze udział automatycznie. Ranking sezonu pokazuje wszystkim zalogowanym pierwszą dziesiątkę z nazwą wyświetlaną, zdjęciem profilowym, krajem, punktami i dniami na wodzie, a tobie także twój wiersz i wiersze znajomych. Swoje poszczególne miejsca dzienne widzisz tylko ty.",
     ]
 
     private static let _pl1: [String: String] = [
+        "imp.community9": "<b>Performance board</b>: każda osoba z kontem bierze udział automatycznie. Ranking sezonu pokazuje wszystkim zalogowanym pierwszą dziesiątkę z nazwą wyświetlaną, zdjęciem profilowym, krajem, punktami i dniami na wodzie, a tobie także twój wiersz i wiersze znajomych. Swoje poszczególne miejsca dzienne widzisz tylko ty.",
         "imp.communityIntro": "Konto może założyć każdy. Zawodnicy z innych serwerów sieci Pumpfoil mogą się tu zalogować swoim kontem i widzą to samo. Po zalogowaniu widzisz u <b>wszystkich</b> użytkowników:",
         "imp.communityNote": "Sesje <b>nie są anonimowe</b> — są powiązane z osobą przez jej nazwę wyświetlaną. Każdą sesję możesz w każdej chwili pojedynczo usunąć; tylko sesje, które <b>ukryjesz</b>, nie pojawiają się na listach społeczności (sesje tylko z GPS też są pokazywane).",
         "imp.communityTitle": "👥 Widoczne dla każdej zarejestrowanej osoby (społeczność)",
@@ -6624,10 +6665,10 @@ enum LocTeam {
         "imp.garmin5": "<b>Twoje prawa:</b> możesz w każdej chwili oglądać swoje sesje, pobrać je jako plik, usuwać pojedynczo albo usunąć wszystko przyciskiem „Usuń konto”. Połączenie odłączasz w „Zegarek i konta” lub w Garmin Connect; wtedy usuwamy zapisany token dostępu.",
         "imp.garminIntro": "Jeśli połączysz konto Garmin Connect (dobrowolnie, w „Zegarek i konta”), obowiązuje dodatkowo:",
         "imp.garminTitle": "Garmin Connect",
-        "imp.gh1": "W repozytorium są też zrzuty ekranu aplikacji. Mogą pokazywać to, co widzą zalogowani członkowie, np. wyświetlane nazwy riderów w rekordach lub jako autorów układów zegarka oraz nazwy spotów.",
     ]
 
     private static let _pl2: [String: String] = [
+        "imp.gh1": "W repozytorium są też zrzuty ekranu aplikacji. Mogą pokazywać to, co widzą zalogowani członkowie, np. wyświetlane nazwy riderów w rekordach lub jako autorów układów zegarka oraz nazwy spotów.",
         "imp.gh2": "Jeśli nie chcesz, żeby było tam widać Twoją nazwę, napisz do nas, a uczynimy ją nieczytelną w aktualnych plikach. Starsze wersje pozostają w historii repozytorium, dopóki nie zostanie ona przepisana.",
         "imp.gh3": "pumpfoil.org tylko odsyła do GitHuba i niczego stamtąd nie wczytuje. Na github.com obowiązuje polityka prywatności GitHuba.",
         "imp.gh4": "Pumpfoil jest rozwijany z pomocą asystenta AI Claude, który samodzielnie publikuje zmiany w kodzie źródłowym na GitHubie. Dane użytkowników nie powinny się tam znaleźć i nigdy nie są tam celowo wysyłane; każda publikacja jest automatycznie sprawdzana. Mimo to nie można wykluczyć, że ich fragmenty przez pomyłkę staną się publiczne, na przykład nazwy wyświetlane, miejsca i godziny sesji lub dane z czujników (trasy GPS, dane ruchu, tętno). To, co raz trafiło na GitHuba, mogło zostać skopiowane przez innych i nie da się tego już w pełni wycofać. <b>Jeśli nie chcesz podejmować tego ryzyka, nie nagrywaj ani nie przesyłaj sesji przez Pumpfoil.</b>",
@@ -6672,10 +6713,10 @@ enum LocTeam {
         "imp.owner6": "<b>Aktywne spoty</b>: mapa spotów koloruje na zielono spoty, gdzie prawdopodobnie ktoś teraz pompuje. Bierzemy spot w promieniu 1 km od twojego trwającego nagrania telefonem lub od pozycji, którą zegarek zgłasza raz przy uruchomieniu (zapisujemy tylko spot, nie pozycję), a po przesłaniu spot twojej sesji. Jeśli w pobliżu nie ma spotu, sesja nie ma rozpoznanych przejazdów albo ją usuniesz, nie liczysz się jako aktywny. Pojedynczy spot robi się zielony tylko przy co najmniej 4 riderach w ciągu ostatnich 180 dni; mniejsze spoty kolorują tylko grupę, i to tylko gdy spoty w okolicy miały ponad 5 riderów w ciągu ostatnich 90 dni. Imiona nie są pokazywane. Możesz to wyłączyć w profilu („Pokazuj mnie na mapie spotów”). Jeśli wyraziłeś zgodę na sieć Pumpfoil i nie ograniczyłeś miejsca ani godziny startu, liczysz się też do zielonych spotów na mapach innych serwerów (również bez nazw; przełącznik w profilu działa i tu).",
         "imp.ownerTitle": "🔒 Tylko Ty (właściciel sesji)",
         "imp.privacyText": "Wszystkie wysłane dane są przechowywane trwale. Aby je usunąć, użyj przycisku „Usuń konto” w swoim profilu (aplikacja webowa albo iOS/Android) — trwale usuwa on Twoje konto ze wszystkimi sesjami, surowymi danymi i zdjęciami. To, co z tego było w sieci Pumpfoil, pozostałe serwery usuwają po znaczniku usunięcia od pumpfoil.org, zwykle w ciągu kilku minut; końcowe wyniki eventów w całej Federation pozostają (zob. „Sieć Pumpfoil”). Przesyłanie jest szyfrowane (HTTPS).",
-        "imp.privacyTitle": "Usuwanie danych",
     ]
 
     private static let _pl3: [String: String] = [
+        "imp.privacyTitle": "Usuwanie danych",
         "imp.public1": "<b>Wysłane zdjęcia</b> i <b>zdjęcia profilowe</b>: pliki obrazów leżą pod losowym, nieodgadywalnym linkiem. Każdy, kto zna ten link (np. przesłany dalej), może otworzyć obraz bez konta. Dane EXIF/GPS w zdjęciach są usuwane przy wysyłaniu.",
         "imp.public2": "Sama aplikacja webowa i pobranie aplikacji na zegarek.",
         "imp.public3": "<b>Publiczne rankingi drużyn</b>: jeśli kierownictwo drużyny upubliczni jej rankingi, każdy widzi je bez logowania, także przez udostępnione linki do eventów: miejsce, nazwę wyświetlaną, inicjały i wartość. Sesje, spoty i zdjęcia profilowe widzą tylko zalogowani. Wyszukiwarki nie indeksują stron drużyn.",
@@ -6697,6 +6738,9 @@ enum LocTeam {
         "imp.ytTitle": "Osadzone wideo z YouTube",
         "leader.totalDistance": "Łączny dystans na foilu",
         "leader.totalTime": "Łączny czas na foilu",
+        "profile.weightHide": "Ukryj moją wagę przed innymi",
+        "profile.weightHint": "Opcjonalnie — używamy go do obliczania mocy (waty). Każda nowa sesja zapamiętuje wagę z tego dnia, a w sesji możesz ją zmienić. Inni widzą ją w twoich sesjach, chyba że ukryjesz ją poniżej.",
+        "profile.weightHistory": "Zmiany, na podstawie twoich sesji:",
         "ref.ablehnen": "Odrzuć",
         "ref.alsEntwurf": "Zapisz jako szkic",
         "ref.anlegen": "Przygotuj korektę",
@@ -6717,13 +6761,13 @@ enum LocTeam {
         "ref.fehler.kein_referee": "Tylko referees mogą to zrobić.",
         "ref.fehler.melden_vorbei": "Zgłoszenia zamykają się po ustaleniu wyniku.",
         "ref.fehler.nicht_in_wertung": "Zgłaszać mogą tylko riderzy w rankingu.",
+    ]
+
+    private static let _pl4: [String: String] = [
         "ref.fehler.nicht_mehr_aenderbar": "Opublikowanych lub zamkniętych korekt nie można już zmieniać.",
         "ref.fehler.schon_gemeldet": "Ten przejazd został już zgłoszony.",
         "ref.fehler.schon_vorhanden": "Dla tego przejazdu jest już korekta.",
         "ref.fehler.uebergang": "Ten krok nie jest możliwy z obecnego statusu.",
-    ]
-
-    private static let _pl4: [String: String] = [
         "ref.fehler.zu_viele": "Za dużo zgłoszeń dla tego wydarzenia.",
         "ref.feldGrund": "Powód",
         "ref.feldIntern": "Notatka wewnętrzna (tylko referees)",
@@ -6765,13 +6809,13 @@ enum LocTeam {
         "ref.status.aufgehoben": "Wycofana",
         "ref.status.entwurf": "Szkic",
         "ref.status.offen": "Do weryfikacji",
+    ]
+
+    private static let _pl5: [String: String] = [
         "ref.status.veroeffentlicht": "Opublikowana",
         "ref.titel": "Referee Board",
         "ref.veroeffentlichen": "Opublikuj",
         "ref.verwerfen": "Odrzuć szkic",
-    ]
-
-    private static let _pl5: [String: String] = [
         "ref.vonTeilnehmer": "Zgłosił(a) {von}",
         "ref.vorschau": "Widoczne publicznie",
         "ref.wirdGeprueft": "w weryfikacji",
@@ -6813,13 +6857,13 @@ enum LocTeam {
         "team.automatischAkzeptieren": "Akceptuj zgłoszenia automatycznie",
         "team.automatischAkzeptierenText": "W przeciwnym razie o każdej prośbie decydujesz ty albo moderator.",
         "team.banner.entfernen": "Usuń baner drużyny",
+    ]
+
+    private static let _pl6: [String: String] = [
         "team.banner.fokusHinweis": "Kliknij lub dotknij tej części obrazu, która ma być widoczna przy każdej szerokości ekranu. Poniżej widać, jak to wygląda na telefonie i komputerze.",
         "team.banner.handy": "Telefon",
         "team.banner.hinweis": "Szeroki obraz nad nagłówkiem drużyny, najlepiej 1600 × 500 px (co najmniej 800 px szerokości, wyraźnie szerszy niż wyższy).",
         "team.banner.hochladen": "Prześlij baner drużyny",
-    ]
-
-    private static let _pl6: [String: String] = [
         "team.banner.rechner": "Komputer",
         "team.banner.titel": "Baner drużyny",
         "team.beitritt": "Dołączanie",
@@ -6861,13 +6905,13 @@ enum LocTeam {
         "team.err.slug_zeichen": "Tylko małe litery, cyfry i myślniki, nie na początku ani na końcu.",
         "team.err.tafel": "Tego rankingu nie da się tak utworzyć.",
         "team.err.team_nicht_frei": "Wydarzenia mogą proponować tylko zatwierdzone drużyny.",
+    ]
+
+    private static let _pl7: [String: String] = [
         "team.err.unbekannt": "Nie udało się. Spróbuj ponownie później.",
         "team.err.vorschlag_vorlauf": "Proponować można tylko do 3 dni przed startem.",
         "team.err.zu_viele_events": "Maksymalnie 20 trwających lub nadchodzących wydarzeń.",
         "team.err.zu_viele_tafeln": "Maksymalnie 20 rankingów.",
-    ]
-
-    private static let _pl7: [String: String] = [
         "team.err.zu_viele_teams": "Prowadzisz już maksymalną liczbę drużyn.",
         "team.err.zu_viele_wartend": "Trzy twoje drużyny czekają już na zatwierdzenie.",
         "team.event.alleSpots": "Wszystkie spoty",
@@ -6909,13 +6953,13 @@ enum LocTeam {
         "team.event.neu": "Utwórz wydarzenie",
         "team.event.neuLaden": "Odśwież",
         "team.event.nochKeine": "Ta drużyna nie ma jeszcze wydarzeń.",
+    ]
+
+    private static let _pl8: [String: String] = [
         "team.event.nochNichts": "Rankingi pojawią się, gdy wydarzenie się rozpocznie.",
         "team.event.ohneDateien": "Licz tylko nagrania z zegarka, aplikacji lub połączonego konta (bez ręcznie przesłanych plików FIT, GPX, TCX)",
         "team.event.ohneDateienKurz": "Liczą się tylko nagrania z zegarka, aplikacji lub połączonego konta, bez przesłanych plików.",
         "team.event.ohneVorlage": "Bez szablonu",
-    ]
-
-    private static let _pl8: [String: String] = [
         "team.event.promotedBy": "promoted by {team}",
         "team.event.regelnTitel": "Zasady wydarzenia",
         "team.event.sekunden": "sek.",
@@ -6957,13 +7001,13 @@ enum LocTeam {
         "team.event.uebersichtWahl": "Pokaż na obrazku:",
         "team.event.ungewertet": "Bez klasyfikacji: mniej niż {n} riderów ze sprintem",
         "team.event.uploadsBis": "Sesje z tego okresu można przesłać do {bis}, potem wynik jest ostateczny.",
+    ]
+
+    private static let _pl9: [String: String] = [
         "team.event.vergangen": "Minione wydarzenia",
         "team.event.vorlage": "Szablon",
         "team.event.vorschlag.abgelehnt": "Odrzucono.",
         "team.event.vorschlag.angenommen": "To wydarzenie jest teraz globalne i pokazuje „promoted by” z waszą drużyną.",
-    ]
-
-    private static let _pl9: [String: String] = [
         "team.event.vorschlag.gesperrt": "Tytuł, okres i punktację zmienia tylko pumpfoil.org; opis i obraz nadal edytujecie wy.",
         "team.event.vorschlag.hinweis": "pumpfoil.org rozpatrzy propozycję. Jeśli ją przyjmie, liczy się każdy z pasującymi sesjami, a przy wydarzeniu pojawi się „promoted by” z waszą drużyną. Potem tytuł, okres i punktację zmienia już tylko pumpfoil.org. Możliwe do 3 dni przed startem.",
         "team.event.vorschlag.knopf": "Zaproponuj",
@@ -7005,13 +7049,13 @@ enum LocTeam {
         "team.ics.abo": "Dodaj do kalendarza",
         "team.ics.google": "Kalendarz Google",
         "team.ics.kopieren": "Kopiuj link do kalendarza",
+    ]
+
+    private static let _pl10: [String: String] = [
         "team.ics.kopiert": "Skopiowano",
         "team.ics.titel": "Subskrybuj wszystkie globalne eventy w kalendarzu – nowe i zmienione pojawią się same",
         "team.join.anfrage": "Twoja prośba trafi do lidera drużyny, który podejmie decyzję.",
         "team.join.anfrageProfil": "Do oceny lider widzi, na jakich spotach i w jakich sportach do tej pory pływałeś (tylko liczbę sesji).",
-    ]
-
-    private static let _pl10: [String: String] = [
         "team.join.anfragen": "Wyślij prośbę",
         "team.join.angefragt": "Prośba wysłana.",
         "team.join.beitreten": "Dołącz",
@@ -7053,13 +7097,13 @@ enum LocTeam {
         "team.loeschenText": "Drużyna od razu znika dla wszystkich, razem z rankingami, wydarzeniami i czatem. Na razie przechowujemy dane, aby dało się przywrócić drużynę usuniętą przez pomyłkę. Aby potwierdzić, wpisz nazwę drużyny „{name}”.",
         "team.logbuch": "Dziennik",
         "team.logbuch.gebrochen": "{name} bije „{was}” wynikiem {wert} (wcześniej: {vorher}, {vorherWert})",
+    ]
+
+    private static let _pl11: [String: String] = [
         "team.logbuch.start": "{name} prowadzi w „{was}” z wynikiem {wert}",
         "team.logbuchHinweis": "Kto i kiedy pobił który rekord drużyny. Aktualizowane co noc.",
         "team.logbuchLeer": "Brak wpisów. Pierwszy stan pojawi się w nocy po utworzeniu rankingów.",
         "team.logoHochladen": "Wgraj herb",
-    ]
-
-    private static let _pl11: [String: String] = [
         "team.meine": "Moje drużyny",
         "team.mitglieder": "Członkowie",
         "team.mitgliederAnzahl": "Członkowie: {n}",
@@ -7101,13 +7145,13 @@ enum LocTeam {
         "team.regeln.konto.text": "Osoba znika ze wszystkich drużyn i rankingów, a także z zamrożonych wyników wydarzeń. Osoby poniżej przesuwają się w górę.\nJeśli prowadziła drużynę, przejmuje ją najdłużej działający moderator, a jeśli go nie ma, najdłużej należący członek. Jeśli nikt nie zostanie, drużyna jest usuwana.",
         "team.regeln.konto.titel": "Gdy konto zostaje usunięte",
         "team.regeln.link": "Zasady drużyny",
+    ]
+
+    private static let _pl12: [String: String] = [
         "team.regeln.loeschen.text": "Drużynę może usunąć tylko lider i tylko po wpisaniu nazwy drużyny dla potwierdzenia.\nWtedy drużyna znika dla wszystkich: członkostwa, rankingi, dziennik, wydarzenia i czat drużyny. Na razie przechowujemy dane, aby dało się przywrócić drużynę usuniętą przez pomyłkę.\nAdres drużyny pozostaje zablokowany i nigdy nie zostanie przydzielony innej drużynie.",
         "team.regeln.loeschen.titel": "Usuwanie drużyny",
         "team.regeln.logbuch.text": "Dziennik zapisuje, kto i kiedy pobił który rekord drużyny. Jest aktualizowany co noc.\nPierwszy wpis rankingu to stan z pierwszej nocy po jego utworzeniu.\nPrzy najlepszych wartościach liczy się każda poprawa, także własna. Przy sumach liczy się tylko objęcie prowadzenia.\nJeśli rekord spada, bo usunięto sesję albo ktoś opuścił drużynę, jest to po cichu korygowane, bez wpisu.",
         "team.regeln.logbuch.titel": "Dziennik",
-    ]
-
-    private static let _pl12: [String: String] = [
         "team.regeln.oeffentlich.text": "Wewnątrz drużyna może wszystko. Na zewnątrz pojawia się dopiero wtedy, gdy obejrzymy i zatwierdzimy jej nazwę, adres, opis, herb i kolor.\nBaner drużyny przechodzi tę samą akceptację co herb. Którą część widać, wybiera lider bez nowej akceptacji; jeśli usunie baner, znika on od razu także ze strony publicznej.\nJeśli zatwierdzona drużyna zmieni swój wygląd, w drużynie obowiązuje to od razu, a na zewnątrz dopiero po ponownym zatwierdzeniu.\nZatwierdzone drużyny są na stronie „Wszystkie drużyny”. Ich eventy są na stronie drużyny; w społeczności są tylko globalne eventy pumpfoil.org.\nJeśli lider ustawi rankingi jako publiczne, widzi je każdy, także bez logowania, ale tylko miejsce, nazwę wyświetlaną, inicjały i wartość. Sesje, spoty, daty i zdjęcia profilowe widzą tylko zalogowani.\nWyszukiwarki nie indeksują stron drużyn.\nLider decyduje, kto widzi listę członków: tylko członkowie czy wszyscy zalogowani.",
         "team.regeln.oeffentlich.titel": "Co jest publiczne",
         "team.regeln.referee.text": "Liderzy i moderatorzy zespołu są referees; w wydarzeniach globalnych – pumpfoil.org, a w zaproponowanym wydarzeniu także drużyna, która je zaproponowała. W referee board mogą usuwać pojedyncze przejazdy z rankingu wydarzenia, np. inny sport, błąd pomiaru, ten sam przejazd nagrany dwa razy lub pomoc z zewnątrz.\nKażda korekta przechodzi kontrolowane kroki: szkic, do weryfikacji, opublikowana. Działają tylko opublikowane korekty. Widać je na stronie wydarzenia z powodem i komentarzem publicznym, a rider dostaje powiadomienie.\nDo ustalenia wyniku (4 godziny po końcu) każdy rider w rankingu może poprosić referees o sprawdzenie przejazdu innej osoby. Każdy przejazd można zgłosić tylko raz.\nReferees mogą publikować lub wycofywać korekty do 24 godzin po ustaleniu wyniku; wynik jest wtedy przeliczany. Potem jest ostateczny.\nNierozpoznanych przejazdów nie można dodać w referee board.",
@@ -7149,13 +7193,13 @@ enum LocTeam {
         "team.tafel.strittigHinweis": "Sporne sesje: {n}",
         "team.tafel.strittigHinweis1": "1 sesja sporna",
         "team.tafel.strittigTitel": "Zgłoszenie dotyczące tej sesji nie zostało jeszcze rozstrzygnięte. Liczy się do czasu decyzji.",
+    ]
+
+    private static let _pl13: [String: String] = [
         "team.teilen": "Udostępnij",
         "team.uebergebenFrage": "Przekazać rolę lidera {name}? Zostaniesz wtedy moderatorem.",
         "team.vergleich.ausFahrern": "z {n} riderów",
         "team.vergleich.ausFahrern1": "z 1 ridera",
-    ]
-
-    private static let _pl13: [String: String] = [
         "team.vergleich.hinweis": "Każda drużyna liczy sumę swoich {n} najlepszych riderów. {sport}, także przejazdy bez danych ruchu; tylko drużyny z publicznymi rankingami.",
         "team.vergleich.leer": "W tym okresie żadna drużyna nie ma jeszcze sesji.",
         "team.vergleich.titel": "Rankingi drużyn",
@@ -7180,6 +7224,7 @@ enum LocTeam {
     ]
 
     private static let _pt0: [String: String] = [
+        "chat.quoteJump": "Ver mensagem original",
         "fw.1": "km/h (3s)",
         "fw.10": "m alt",
         "fw.11": "°C",
@@ -7224,10 +7269,10 @@ enum LocTeam {
         "imp.community6": "<b>Comentários</b> nas sessões, com nome de exibição, foto de perfil e horário. O dono de uma sessão pode desativar os comentários no perfil e apagar comentários de outros na sua sessão; você pode editar ou apagar seus próprios comentários por uma hora. Eles são apagados por completo junto com sua conta.",
         "imp.community7": "<b>Equipes</b>: suas participações com a sua função (quem vê a lista de membros é definido pela liderança da equipe), suas posições nos rankings de equipe e os selos de eventos na sua página de perfil. Detalhes em “Equipes”.",
         "imp.community8": "<b>Chats</b>: os chats de spot podem ser lidos por todos os usuários logados, com nome de exibição e foto de perfil. O chat da equipe só é lido pelos membros ativos da equipe, e as mensagens diretas só pelas duas pessoas envolvidas. Você pode bloquear qualquer pessoa. Se você conversa com riders de outros servidores, as mensagens diretas ficam também no servidor deles.",
-        "imp.community9": "<b>Performance board</b>: todos que têm conta participam automaticamente. O ranking da temporada mostra a todos os usuários logados os 10 primeiros com nome de exibição, foto de perfil, país, pontos e dias na água, e mostra a você a sua própria linha e as dos seus amigos. Só você vê suas posições diárias.",
     ]
 
     private static let _pt1: [String: String] = [
+        "imp.community9": "<b>Performance board</b>: todos que têm conta participam automaticamente. O ranking da temporada mostra a todos os usuários logados os 10 primeiros com nome de exibição, foto de perfil, país, pontos e dias na água, e mostra a você a sua própria linha e as dos seus amigos. Só você vê suas posições diárias.",
         "imp.communityIntro": "Qualquer um pode criar uma conta. Riders de outros servidores da rede Pumpfoil podem entrar aqui com a conta deles e veem o mesmo. Uma vez conectado, você vê de <b>todos</b> os usuários:",
         "imp.communityNote": "As sessões <b>não são anônimas</b> — são vinculadas à pessoa pelo nome de exibição. Você pode excluir qualquer sessão individualmente a qualquer momento; só as sessões que você <b>oculta</b> não aparecem nas listas da comunidade (sessões só com GPS também são exibidas).",
         "imp.communityTitle": "👥 Visível para toda pessoa registrada (comunidade)",
@@ -7272,10 +7317,10 @@ enum LocTeam {
         "imp.garmin5": "<b>Seus direitos:</b> você pode ver suas sessões a qualquer momento, baixá-las como arquivo, excluí-las uma a uma ou remover tudo com «Excluir conta». Você desvincula a conta em «Relógio e contas» ou no Garmin Connect; aí excluímos o token de acesso salvo.",
         "imp.garminIntro": "Se você vincular sua conta Garmin Connect (opcional, em «Relógio e contas»), vale também o seguinte:",
         "imp.garminTitle": "Garmin Connect",
-        "imp.gh1": "O repositório também contém capturas de tela dos apps. Elas podem mostrar o que membros logados veem no app, por exemplo nomes de exibição de riders em recordes ou como autores de layouts de relógio, e nomes de spots.",
     ]
 
     private static let _pt2: [String: String] = [
+        "imp.gh1": "O repositório também contém capturas de tela dos apps. Elas podem mostrar o que membros logados veem no app, por exemplo nomes de exibição de riders em recordes ou como autores de layouts de relógio, e nomes de spots.",
         "imp.gh2": "Se você não quiser que seu nome apareça lá, escreva para nós e vamos torná-lo irreconhecível nos arquivos atuais. Versões antigas continuam no histórico do repositório enquanto ele não for reescrito.",
         "imp.gh3": "O pumpfoil.org apenas aponta para o GitHub e não carrega nada de lá. No github.com vale a política de privacidade do GitHub.",
         "imp.gh4": "O Pumpfoil é desenvolvido com a ajuda do assistente de IA Claude, que publica por conta própria as alterações do código-fonte no GitHub. Os dados dos usuários não pertencem lá e nunca são enviados de propósito; cada publicação é verificada automaticamente. Mesmo assim, não é possível descartar que partes deles se tornem públicas por engano, por exemplo nomes de exibição, locais e horários de sessões ou dados de sensores (trajetos GPS, dados de movimento, frequência cardíaca). O que esteve uma vez no GitHub pode ter sido copiado por outros e não pode mais ser totalmente retirado. <b>Se você não quiser correr esse risco, não grave nem envie sessões com o Pumpfoil.</b>",
@@ -7320,10 +7365,10 @@ enum LocTeam {
         "imp.owner6": "<b>Spots ativos</b>: o mapa pinta de verde os spots onde provavelmente alguém está pumpando agora. Usamos o spot a menos de 1 km da sua gravação no celular em andamento ou da posição que seu relógio envia uma vez ao iniciar (só guardamos o spot, não a posição) e, depois do envio, o spot da sua sessão. Se não houver nenhum spot perto, se a sessão não tiver runs detectados ou se você a apagar, você não conta como ativo. Um spot sozinho só fica verde com pelo menos 4 riders nos últimos 180 dias; spots menores só colorem um grupo, e só se os spots da região tiveram mais de 5 riders nos últimos 90 dias. Nenhum nome é mostrado. Você pode desligar isso no perfil (\"Mostrar-me no mapa de spots\"). Se você deu consentimento à rede Pumpfoil sem restringir o local e o horário de início, também conta para os spots verdes nos mapas de outros servidores (também sem nomes; a chave no perfil vale para isso também).",
         "imp.ownerTitle": "🔒 Só você (o dono da sessão)",
         "imp.privacyText": "Todos os dados enviados são armazenados permanentemente. Para excluí-los, use o botão “Excluir conta” no seu perfil (web app ou app iOS/Android) — ele remove permanentemente sua conta com todas as sessões, dados brutos e fotos. O que estava na rede Pumpfoil é apagado pelos outros servidores após uma marca de exclusão do pumpfoil.org, geralmente em poucos minutos; os resultados definitivos de eventos em toda a Federation permanecem (veja “Rede Pumpfoil”). A transmissão é criptografada (HTTPS).",
-        "imp.privacyTitle": "Exclusão de dados",
     ]
 
     private static let _pt3: [String: String] = [
+        "imp.privacyTitle": "Exclusão de dados",
         "imp.public1": "<b>Fotos enviadas</b> e <b>fotos de perfil</b>: os arquivos de imagem ficam sob um link aleatório e imprevisível. Qualquer pessoa que conheça esse link (ex.: repassado) pode abrir a imagem sem conta. Dados EXIF/GPS nas fotos são removidos no envio.",
         "imp.public2": "O próprio web app e o download do app do relógio.",
         "imp.public3": "<b>Rankings de equipe públicos</b>: se a liderança de uma equipe torna seus rankings públicos, qualquer pessoa pode vê-los sem login, inclusive por links de evento compartilhados: posição, nome de exibição, iniciais e valor. Sessões, spots e fotos de perfil só são vistos por usuários logados. Buscadores não indexam páginas de equipe.",
@@ -7345,6 +7390,9 @@ enum LocTeam {
         "imp.ytTitle": "Vídeos do YouTube incorporados",
         "leader.totalDistance": "Distância on-foil total",
         "leader.totalTime": "Tempo on-foil total",
+        "profile.weightHide": "Ocultar meu peso dos outros riders",
+        "profile.weightHint": "Opcional — usamos para calcular a potência (watts). Cada nova sessão guarda o peso daquele dia, e você pode alterá-lo em cada sessão. Os outros veem nas suas sessões, a menos que você oculte abaixo.",
+        "profile.weightHistory": "Evolução, a partir das suas sessões:",
         "ref.ablehnen": "Rejeitar",
         "ref.alsEntwurf": "Salvar como rascunho",
         "ref.anlegen": "Preparar correção",
@@ -7365,13 +7413,13 @@ enum LocTeam {
         "ref.fehler.kein_referee": "Só referees podem fazer isto.",
         "ref.fehler.melden_vorbei": "Os pedidos fecham quando o resultado é fixado.",
         "ref.fehler.nicht_in_wertung": "Só riders no ranking podem reportar.",
+    ]
+
+    private static let _pt4: [String: String] = [
         "ref.fehler.nicht_mehr_aenderbar": "Correções publicadas ou encerradas não podem mais ser editadas.",
         "ref.fehler.schon_gemeldet": "Esta volta já foi reportada.",
         "ref.fehler.schon_vorhanden": "Já existe uma correção para esta volta.",
         "ref.fehler.uebergang": "Este passo não é possível a partir do status atual.",
-    ]
-
-    private static let _pt4: [String: String] = [
         "ref.fehler.zu_viele": "Pedidos demais para este evento.",
         "ref.feldGrund": "Motivo",
         "ref.feldIntern": "Nota interna (só referees)",
@@ -7413,13 +7461,13 @@ enum LocTeam {
         "ref.status.aufgehoben": "Retirada",
         "ref.status.entwurf": "Rascunho",
         "ref.status.offen": "Em revisão",
+    ]
+
+    private static let _pt5: [String: String] = [
         "ref.status.veroeffentlicht": "Publicada",
         "ref.titel": "Referee Board",
         "ref.veroeffentlichen": "Publicar",
         "ref.verwerfen": "Descartar",
-    ]
-
-    private static let _pt5: [String: String] = [
         "ref.vonTeilnehmer": "Reportada por {von}",
         "ref.vorschau": "Aparece publicamente",
         "ref.wirdGeprueft": "em revisão",
@@ -7461,13 +7509,13 @@ enum LocTeam {
         "team.automatischAkzeptieren": "Aceitar inscrições automaticamente",
         "team.automatischAkzeptierenText": "Caso contrário, você ou um moderador decide cada pedido.",
         "team.banner.entfernen": "Remover banner da equipe",
+    ]
+
+    private static let _pt6: [String: String] = [
         "team.banner.fokusHinweis": "Clique ou toque na parte da imagem que deve ficar visível em qualquer largura de tela. Abaixo você vê como fica no celular e no computador.",
         "team.banner.handy": "Celular",
         "team.banner.hinweis": "Imagem larga acima do cabeçalho da equipe, de preferência 1600 × 500 px (pelo menos 800 px de largura, bem mais larga do que alta).",
         "team.banner.hochladen": "Enviar banner da equipe",
-    ]
-
-    private static let _pt6: [String: String] = [
         "team.banner.rechner": "Computador",
         "team.banner.titel": "Banner da equipe",
         "team.beitritt": "Participação",
@@ -7509,13 +7557,13 @@ enum LocTeam {
         "team.err.slug_zeichen": "Só letras minúsculas, números e hifens, e não no início nem no fim.",
         "team.err.tafel": "Não é possível criar este ranking assim.",
         "team.err.team_nicht_frei": "Só times aprovados podem propor eventos.",
+    ]
+
+    private static let _pt7: [String: String] = [
         "team.err.unbekannt": "Não deu certo. Tente de novo mais tarde.",
         "team.err.vorschlag_vorlauf": "Só é possível propor até 3 dias antes do início.",
         "team.err.zu_viele_events": "No máximo 20 eventos ao vivo ou em breve.",
         "team.err.zu_viele_tafeln": "No máximo 20 rankings.",
-    ]
-
-    private static let _pt7: [String: String] = [
         "team.err.zu_viele_teams": "Você já lidera o número máximo de equipes.",
         "team.err.zu_viele_wartend": "Três das suas equipes já estão aguardando aprovação.",
         "team.event.alleSpots": "Todos os spots",
@@ -7557,13 +7605,13 @@ enum LocTeam {
         "team.event.neu": "Criar evento",
         "team.event.neuLaden": "Atualizar",
         "team.event.nochKeine": "Esta equipe ainda não tem eventos.",
+    ]
+
+    private static let _pt8: [String: String] = [
         "team.event.nochNichts": "As classificações aparecem assim que o evento começar.",
         "team.event.ohneDateien": "Contar só gravações do relógio, do app ou de conta vinculada (sem arquivos FIT, GPX ou TCX enviados à mão)",
         "team.event.ohneDateienKurz": "Só contam gravações do relógio, do app ou de conta vinculada, sem arquivos enviados.",
         "team.event.ohneVorlage": "Sem modelo",
-    ]
-
-    private static let _pt8: [String: String] = [
         "team.event.promotedBy": "promoted by {team}",
         "team.event.regelnTitel": "Regras do evento",
         "team.event.sekunden": "s",
@@ -7605,13 +7653,13 @@ enum LocTeam {
         "team.event.uebersichtWahl": "Mostrar na imagem:",
         "team.event.ungewertet": "Sem classificação: menos de {n} riders com sprint",
         "team.event.uploadsBis": "Sessões do período podem ser enviadas até {bis}; depois o resultado é definitivo.",
+    ]
+
+    private static let _pt9: [String: String] = [
         "team.event.vergangen": "Eventos anteriores",
         "team.event.vorlage": "Modelo",
         "team.event.vorschlag.abgelehnt": "Recusado.",
         "team.event.vorschlag.angenommen": "Este evento agora é global e mostra “promoted by” com o seu time.",
-    ]
-
-    private static let _pt9: [String: String] = [
         "team.event.vorschlag.gesperrt": "Só o pumpfoil.org altera título, período e pontuação; descrição e imagem continuam com vocês.",
         "team.event.vorschlag.hinweis": "O pumpfoil.org analisa a proposta. Se for aceita, conta quem tiver sessões adequadas e o evento mostra “promoted by” com o seu time. Depois disso, só o pumpfoil.org altera título, período e pontuação. Possível até 3 dias antes do início.",
         "team.event.vorschlag.knopf": "Propor",
@@ -7653,13 +7701,13 @@ enum LocTeam {
         "team.ics.abo": "Adicionar ao calendário",
         "team.ics.google": "Google Agenda",
         "team.ics.kopieren": "Copiar link do calendário",
+    ]
+
+    private static let _pt10: [String: String] = [
         "team.ics.kopiert": "Copiado",
         "team.ics.titel": "Assine todos os eventos globais no seu calendário – eventos novos e alterados aparecem sozinhos",
         "team.join.anfrage": "Seu pedido vai para a liderança da equipe, que decide.",
         "team.join.anfrageProfil": "Para avaliar, ela vê em quais spots e esportes você já andou até agora (só o número de sessões).",
-    ]
-
-    private static let _pt10: [String: String] = [
         "team.join.anfragen": "Enviar pedido",
         "team.join.angefragt": "Pedido enviado.",
         "team.join.beitreten": "Participar",
@@ -7701,13 +7749,13 @@ enum LocTeam {
         "team.loeschenText": "A equipe some na hora para todos, com classificações, eventos e chat da equipe. Por enquanto guardamos os dados para poder restaurar uma equipe excluída por engano. Para confirmar, digite o nome da equipe “{name}”.",
         "team.logbuch": "Diário de bordo",
         "team.logbuch.gebrochen": "{name} bate “{was}” com {wert} (antes: {vorher}, {vorherWert})",
+    ]
+
+    private static let _pt11: [String: String] = [
         "team.logbuch.start": "{name} tem “{was}” com {wert}",
         "team.logbuchHinweis": "Quem bateu qual recorde da equipe, e quando. Atualizado toda noite.",
         "team.logbuchLeer": "Ainda sem registros. A primeira classificação aparece na noite depois de os rankings serem criados.",
         "team.logoHochladen": "Enviar emblema",
-    ]
-
-    private static let _pt11: [String: String] = [
         "team.meine": "Minhas equipes",
         "team.mitglieder": "Membros",
         "team.mitgliederAnzahl": "{n} membros",
@@ -7749,13 +7797,13 @@ enum LocTeam {
         "team.regeln.konto.text": "A pessoa some de todas as equipes e rankings, e também dos resultados congelados de eventos. Quem está abaixo sobe.\nSe ela liderava uma equipe, assume o moderador mais antigo, senão o membro mais antigo. Se não sobrar ninguém, a equipe é excluída.",
         "team.regeln.konto.titel": "Quando uma conta é excluída",
         "team.regeln.link": "Regras das equipes",
+    ]
+
+    private static let _pt12: [String: String] = [
         "team.regeln.loeschen.text": "Só o líder pode excluir uma equipe, e só digitando o nome da equipe para confirmar.\nAí a equipe some para todos: participações, classificações, diário de bordo, eventos e o chat da equipe. Por enquanto guardamos os dados para poder restaurar uma equipe excluída por engano.\nO endereço da equipe fica bloqueado e nunca é passado para outra equipe.",
         "team.regeln.loeschen.titel": "Excluir uma equipe",
         "team.regeln.logbuch.text": "O diário de bordo registra quem bateu qual recorde da equipe, e quando. Ele é atualizado toda noite.\nA primeira entrada de um ranking é a situação na primeira noite depois de ele ser criado.\nNos melhores valores, toda melhora conta, inclusive a própria. Nos totais, só conta quando alguém assume a liderança.\nSe um recorde cai porque uma sessão foi excluída ou alguém saiu, ele é ajustado em silêncio, sem entrada.",
         "team.regeln.logbuch.titel": "Diário de bordo",
-    ]
-
-    private static let _pt12: [String: String] = [
         "team.regeln.oeffentlich.text": "Internamente, uma equipe pode fazer tudo. Para fora, ela só aparece depois que olhamos e aprovamos nome, endereço, descrição, emblema e cor.\nO banner da equipe passa pela mesma aprovação que o emblema. Qual parte aparece é a liderança que escolhe, sem nova aprovação; se ela remover o banner, ele some na hora também da página pública.\nSe uma equipe aprovada muda a aparência, isso vale na equipe na hora e para o público depois de uma nova aprovação.\nEquipes aprovadas aparecem na página “Todas as equipes”. Os eventos delas ficam na página da equipe; na comunidade aparecem só os eventos globais do pumpfoil.org.\nSe o líder deixa os rankings públicos, qualquer pessoa os vê, mesmo sem entrar, mas só posição, nome de exibição, iniciais e valor. Sessões, spots, datas e fotos de perfil só são visíveis para usuários conectados.\nBuscadores não indexam páginas de equipes.\nO líder decide quem vê a lista de membros: só os membros ou todos os usuários conectados.",
         "team.regeln.oeffentlich.titel": "O que é público",
         "team.regeln.referee.text": "Líderes e moderadores da equipe são os referees; em eventos globais, a pumpfoil.org e, em um evento proposto, também o time que o propôs. No referee board eles podem tirar voltas do ranking de um evento, por ex. outro esporte, erro de medição, a mesma saída gravada duas vezes ou ajuda externa.\nCada correção passa por etapas controladas: rascunho, em revisão, publicada. Só as publicadas valem. Elas aparecem na página do evento com o motivo e um comentário público, e o rider é avisado.\nAté o resultado ser fixado (4 horas após o fim), todo rider no ranking pode pedir aos referees que revisem a volta de outra pessoa. Cada volta só pode ser reportada uma vez.\nOs referees podem publicar ou retirar correções até 24 horas depois de o resultado ser fixado; ele é então recalculado. Depois disso, é definitivo.\nVoltas não reconhecidas não podem ser adicionadas no referee board.",
@@ -7797,13 +7845,13 @@ enum LocTeam {
         "team.tafel.strittigHinweis": "{n} sessões em análise",
         "team.tafel.strittigHinweis1": "1 sessão em análise",
         "team.tafel.strittigTitel": "Uma denúncia sobre esta sessão ainda não foi decidida. Ela conta até a decisão.",
+    ]
+
+    private static let _pt13: [String: String] = [
         "team.teilen": "Compartilhar",
         "team.uebergebenFrage": "Passar a liderança para {name}? Você vira moderador.",
         "team.vergleich.ausFahrern": "de {n} riders",
         "team.vergleich.ausFahrern1": "de 1 rider",
-    ]
-
-    private static let _pt13: [String: String] = [
         "team.vergleich.hinweis": "Cada equipe soma seus {n} melhores riders. {sport}, inclusive voltas sem dados de movimento; só equipes com rankings públicos.",
         "team.vergleich.leer": "Nenhuma equipe tem sessão neste período ainda.",
         "team.vergleich.titel": "Rankings de equipes",
@@ -7828,6 +7876,7 @@ enum LocTeam {
     ]
 
     private static let _pt_PT0: [String: String] = [
+        "chat.quoteJump": "Ver mensagem original",
         "fw.1": "km/h (3s)",
         "fw.10": "m alt",
         "fw.11": "°C",
@@ -7872,10 +7921,10 @@ enum LocTeam {
         "imp.community6": "<b>Comentários</b> nas sessões, com nome apresentado, fotografia de perfil e hora. O dono de uma sessão pode desativar os comentários no perfil e apagar comentários de outros na sua sessão; podes editar ou apagar os teus próprios comentários durante uma hora. São apagados por completo juntamente com a tua conta.",
         "imp.community7": "<b>Equipas</b>: as tuas adesões com a tua função (quem vê a lista de membros é decidido pela liderança da equipa), as tuas posições nas classificações de equipa e os emblemas de eventos na tua página de perfil. Detalhes em «Equipas».",
         "imp.community8": "<b>Chats</b>: os chats de spot podem ser lidos por todos os utilizadores com sessão iniciada, com nome de apresentação e foto de perfil. O chat da equipa só é lido pelos membros ativos da equipa, as mensagens diretas só pelas duas pessoas envolvidas. Podes bloquear qualquer pessoa. Se escreves com riders de outros servidores, as mensagens diretas ficam também no servidor deles.",
-        "imp.community9": "<b>Performance board</b>: todas as pessoas com conta participam automaticamente. A classificação da temporada mostra a todos os utilizadores com sessão iniciada os 10 primeiros com nome de apresentação, foto de perfil, país, pontos e dias na água, e mostra-te a tua própria linha e as dos teus amigos. Só tu vês as tuas posições diárias.",
     ]
 
     private static let _pt_PT1: [String: String] = [
+        "imp.community9": "<b>Performance board</b>: todas as pessoas com conta participam automaticamente. A classificação da temporada mostra a todos os utilizadores com sessão iniciada os 10 primeiros com nome de apresentação, foto de perfil, país, pontos e dias na água, e mostra-te a tua própria linha e as dos teus amigos. Só tu vês as tuas posições diárias.",
         "imp.communityIntro": "Qualquer um pode criar uma conta. Riders de outros servidores da rede Pumpfoil podem iniciar sessão aqui com a sua conta e veem o mesmo. Com sessão iniciada, vês de <b>todos</b> os utilizadores:",
         "imp.communityNote": "As sessões <b>não são anónimas</b> — estão ligadas à pessoa pelo nome de apresentação. Podes eliminar qualquer sessão individualmente a qualquer momento; só as sessões que <b>ocultas</b> não aparecem nas listas da comunidade (sessões só com GPS também são apresentadas).",
         "imp.communityTitle": "👥 Visível para toda pessoa registrada (comunidade)",
@@ -7920,10 +7969,10 @@ enum LocTeam {
         "imp.garmin5": "<b>Os teus direitos:</b> podes ver as tuas sessões a qualquer momento, descarregá-las como ficheiro, eliminá-las uma a uma ou apagar tudo com «Eliminar conta». Desligas a conta em «Relógio e contas» ou no Garmin Connect; nesse caso eliminamos o token de acesso guardado.",
         "imp.garminIntro": "Se ligares a tua conta Garmin Connect (opcional, em «Relógio e contas»), aplica-se também o seguinte:",
         "imp.garminTitle": "Garmin Connect",
-        "imp.gh1": "O repositório também contém capturas de ecrã das apps. Podem mostrar o que os membros com sessão iniciada veem na app, por exemplo nomes de apresentação de riders em recordes ou como autores de layouts de relógio, e nomes de spots.",
     ]
 
     private static let _pt_PT2: [String: String] = [
+        "imp.gh1": "O repositório também contém capturas de ecrã das apps. Podem mostrar o que os membros com sessão iniciada veem na app, por exemplo nomes de apresentação de riders em recordes ou como autores de layouts de relógio, e nomes de spots.",
         "imp.gh2": "Se não quiseres que o teu nome apareça lá, escreve-nos e torná-lo-emos irreconhecível nos ficheiros atuais. As versões antigas continuam no histórico do repositório enquanto este não for reescrito.",
         "imp.gh3": "O pumpfoil.org apenas aponta para o GitHub e não carrega nada de lá. Em github.com aplica-se a política de privacidade do GitHub.",
         "imp.gh4": "O Pumpfoil é desenvolvido com a ajuda do assistente de IA Claude, que publica por si próprio as alterações ao código-fonte no GitHub. Os dados dos utilizadores não pertencem lá e nunca são carregados de propósito; cada publicação é verificada automaticamente. Ainda assim, não é possível excluir que partes deles se tornem públicas por engano, por exemplo nomes de apresentação, locais e horas de sessões ou dados de sensores (percursos GPS, dados de movimento, frequência cardíaca). O que esteve uma vez no GitHub pode ter sido copiado por outros e já não pode ser totalmente retirado. <b>Se não quiseres correr esse risco, não graves nem carregues sessões com o Pumpfoil.</b>",
@@ -7968,10 +8017,10 @@ enum LocTeam {
         "imp.owner6": "<b>Spots ativos</b>: o mapa pinta de verde os spots onde provavelmente alguém está a pumpar agora. Usamos o spot a menos de 1 km da tua gravação no telemóvel em curso ou da posição que o teu relógio envia uma vez ao iniciar (só guardamos o spot, não a posição) e, depois do envio, o spot da tua sessão. Se não houver nenhum spot perto, se a sessão não tiver runs detetados ou se a apagares, não contas como ativo. Um spot sozinho só fica verde com pelo menos 4 riders nos últimos 180 dias; os spots mais pequenos só colorem um grupo, e só se os spots da zona tiveram mais de 5 riders nos últimos 90 dias. Não são mostrados nomes. Podes desligar isto no perfil («Mostrar-me no mapa de spots»). Se deste consentimento à rede Pumpfoil sem restringir o local e a hora de início, também contas para os spots verdes nos mapas de outros servidores (também sem nomes; o interruptor do perfil aplica-se igualmente).",
         "imp.ownerTitle": "🔒 Só tu (o dono da sessão)",
         "imp.privacyText": "Todos os dados enviados são armazenados permanentemente. Para os eliminares, usa o botão “Eliminar conta” no teu perfil (web app ou app iOS/Android) — remove permanentemente a tua conta com todas as sessões, dados em bruto e fotos. O que estava na rede Pumpfoil é apagado pelos outros servidores após uma marca de eliminação do pumpfoil.org, normalmente em minutos; os resultados definitivos de eventos de toda a Federation mantêm-se (ver «Rede Pumpfoil»). A transmissão é encriptada (HTTPS).",
-        "imp.privacyTitle": "Exclusão de dados",
     ]
 
     private static let _pt_PT3: [String: String] = [
+        "imp.privacyTitle": "Exclusão de dados",
         "imp.public1": "<b>Fotos enviadas</b> e <b>fotos de perfil</b>: os ficheiros de imagem ficam sob uma ligação aleatória e imprevisível. Qualquer pessoa que conheça essa ligação (ex.: reencaminhada) pode abrir a imagem sem conta. Dados EXIF/GPS nas fotos são removidos no envio.",
         "imp.public2": "O próprio web app e o download do app do relógio.",
         "imp.public3": "<b>Classificações de equipa públicas</b>: se a liderança de uma equipa tornar as suas classificações públicas, qualquer pessoa as vê sem iniciar sessão, também através de ligações de evento partilhadas: posição, nome de apresentação, iniciais e valor. Sessões, spots e fotos de perfil só são vistos por utilizadores com sessão iniciada. Os motores de pesquisa não indexam páginas de equipa.",
@@ -7993,6 +8042,9 @@ enum LocTeam {
         "imp.ytTitle": "Vídeos do YouTube incorporados",
         "leader.totalDistance": "Distância on-foil total",
         "leader.totalTime": "Tempo on-foil total",
+        "profile.weightHide": "Ocultar o meu peso aos outros riders",
+        "profile.weightHint": "Opcional — usamo-lo para calcular a potência (watts). Cada nova sessão guarda o peso desse dia, e podes alterá-lo em cada sessão. Os outros veem-no nas tuas sessões, a não ser que o ocultes abaixo.",
+        "profile.weightHistory": "Evolução, a partir das tuas sessões:",
         "ref.ablehnen": "Rejeitar",
         "ref.alsEntwurf": "Guardar como rascunho",
         "ref.anlegen": "Preparar correção",
@@ -8013,13 +8065,13 @@ enum LocTeam {
         "ref.fehler.kein_referee": "Só referees podem fazer isto.",
         "ref.fehler.melden_vorbei": "Os pedidos fecham quando o resultado é fixado.",
         "ref.fehler.nicht_in_wertung": "Só riders no ranking podem reportar.",
+    ]
+
+    private static let _pt_PT4: [String: String] = [
         "ref.fehler.nicht_mehr_aenderbar": "Correções publicadas ou encerradas não podem mais ser editadas.",
         "ref.fehler.schon_gemeldet": "Esta volta já foi reportada.",
         "ref.fehler.schon_vorhanden": "Já existe uma correção para esta volta.",
         "ref.fehler.uebergang": "Este passo não é possível a partir do status atual.",
-    ]
-
-    private static let _pt_PT4: [String: String] = [
         "ref.fehler.zu_viele": "Pedidos demais para este evento.",
         "ref.feldGrund": "Motivo",
         "ref.feldIntern": "Nota interna (só referees)",
@@ -8061,13 +8113,13 @@ enum LocTeam {
         "ref.status.aufgehoben": "Retirada",
         "ref.status.entwurf": "Rascunho",
         "ref.status.offen": "Em revisão",
+    ]
+
+    private static let _pt_PT5: [String: String] = [
         "ref.status.veroeffentlicht": "Publicada",
         "ref.titel": "Referee Board",
         "ref.veroeffentlichen": "Publicar",
         "ref.verwerfen": "Descartar",
-    ]
-
-    private static let _pt_PT5: [String: String] = [
         "ref.vonTeilnehmer": "Reportada por {von}",
         "ref.vorschau": "Aparece publicamente",
         "ref.wirdGeprueft": "em revisão",
@@ -8109,13 +8161,13 @@ enum LocTeam {
         "team.automatischAkzeptieren": "Aceitar inscrições automaticamente",
         "team.automatischAkzeptierenText": "Caso contrário, és tu ou um moderador quem decide cada pedido.",
         "team.banner.entfernen": "Remover banner da equipa",
+    ]
+
+    private static let _pt_PT6: [String: String] = [
         "team.banner.fokusHinweis": "Clica ou toca na parte da imagem que deve ficar visível em qualquer largura de ecrã. Abaixo vês como fica no telemóvel e no computador.",
         "team.banner.handy": "Telemóvel",
         "team.banner.hinweis": "Imagem larga por cima do cabeçalho da equipa, de preferência 1600 × 500 px (pelo menos 800 px de largura, bem mais larga do que alta).",
         "team.banner.hochladen": "Carregar banner da equipa",
-    ]
-
-    private static let _pt_PT6: [String: String] = [
         "team.banner.rechner": "Computador",
         "team.banner.titel": "Banner da equipa",
         "team.beitritt": "Adesão",
@@ -8157,13 +8209,13 @@ enum LocTeam {
         "team.err.slug_zeichen": "Só letras minúsculas, algarismos e hífenes, e não no início nem no fim.",
         "team.err.tafel": "Não é possível criar este ranking assim.",
         "team.err.team_nicht_frei": "Só equipas aprovadas podem propor eventos.",
+    ]
+
+    private static let _pt_PT7: [String: String] = [
         "team.err.unbekannt": "Não funcionou. Tenta novamente mais tarde.",
         "team.err.vorschlag_vorlauf": "Só é possível propor até 3 dias antes do início.",
         "team.err.zu_viele_events": "No máximo 20 eventos a decorrer ou em breve.",
         "team.err.zu_viele_tafeln": "No máximo 20 rankings.",
-    ]
-
-    private static let _pt_PT7: [String: String] = [
         "team.err.zu_viele_teams": "Já lideras o número máximo de equipas.",
         "team.err.zu_viele_wartend": "Três das tuas equipas já estão a aguardar aprovação.",
         "team.event.alleSpots": "Todos os spots",
@@ -8205,13 +8257,13 @@ enum LocTeam {
         "team.event.neu": "Criar evento",
         "team.event.neuLaden": "Atualizar",
         "team.event.nochKeine": "Esta equipa ainda não tem eventos.",
+    ]
+
+    private static let _pt_PT8: [String: String] = [
         "team.event.nochNichts": "As classificações aparecem assim que o evento começar.",
         "team.event.ohneDateien": "Contar só gravações do relógio, da app ou de conta ligada (sem ficheiros FIT, GPX ou TCX carregados à mão)",
         "team.event.ohneDateienKurz": "Só contam gravações do relógio, da app ou de conta ligada, sem ficheiros carregados.",
         "team.event.ohneVorlage": "Sem modelo",
-    ]
-
-    private static let _pt_PT8: [String: String] = [
         "team.event.promotedBy": "promoted by {team}",
         "team.event.regelnTitel": "Regras do evento",
         "team.event.sekunden": "s",
@@ -8253,13 +8305,13 @@ enum LocTeam {
         "team.event.uebersichtWahl": "Mostrar na imagem:",
         "team.event.ungewertet": "Sem classificação: menos de {n} riders com sprint",
         "team.event.uploadsBis": "Sessões do período podem ser carregadas até {bis}; depois o resultado é definitivo.",
+    ]
+
+    private static let _pt_PT9: [String: String] = [
         "team.event.vergangen": "Eventos anteriores",
         "team.event.vorlage": "Modelo",
         "team.event.vorschlag.abgelehnt": "Recusado.",
         "team.event.vorschlag.angenommen": "Este evento é agora global e mostra «promoted by» com a tua equipa.",
-    ]
-
-    private static let _pt_PT9: [String: String] = [
         "team.event.vorschlag.gesperrt": "Só o pumpfoil.org altera o título, o período e a pontuação; a descrição e a imagem continuam convosco.",
         "team.event.vorschlag.hinweis": "O pumpfoil.org analisa a proposta. Se for aceite, conta quem tiver sessões adequadas e o evento mostra «promoted by» com a tua equipa. Depois disso, só o pumpfoil.org altera o título, o período e a pontuação. Possível até 3 dias antes do início.",
         "team.event.vorschlag.knopf": "Propor",
@@ -8301,13 +8353,13 @@ enum LocTeam {
         "team.ics.abo": "Adicionar ao calendário",
         "team.ics.google": "Google Calendar",
         "team.ics.kopieren": "Copiar ligação do calendário",
+    ]
+
+    private static let _pt_PT10: [String: String] = [
         "team.ics.kopiert": "Copiado",
         "team.ics.titel": "Subscreva todos os eventos globais no seu calendário – eventos novos e alterados aparecem sozinhos",
         "team.join.anfrage": "O teu pedido vai para a liderança da equipa, que decide.",
         "team.join.anfrageProfil": "Para avaliar, vê em que spots e desportos já andaste até agora (só o número de sessões).",
-    ]
-
-    private static let _pt_PT10: [String: String] = [
         "team.join.anfragen": "Enviar pedido",
         "team.join.angefragt": "Pedido enviado.",
         "team.join.beitreten": "Aderir",
@@ -8349,13 +8401,13 @@ enum LocTeam {
         "team.loeschenText": "A equipa desaparece de imediato para todos, com classificações, eventos e chat da equipa. Por agora guardamos os dados para se poder restaurar uma equipa apagada por engano. Para confirmar, escreve o nome da equipa “{name}”.",
         "team.logbuch": "Diário de bordo",
         "team.logbuch.gebrochen": "{name} bate «{was}» com {wert} (antes: {vorher}, {vorherWert})",
+    ]
+
+    private static let _pt_PT11: [String: String] = [
         "team.logbuch.start": "{name} detém «{was}» com {wert}",
         "team.logbuchHinweis": "Quem bateu qual recorde da equipa, e quando. Atualizado todas as noites.",
         "team.logbuchLeer": "Ainda sem registos. A primeira classificação aparece na noite a seguir à criação dos rankings.",
         "team.logoHochladen": "Enviar emblema",
-    ]
-
-    private static let _pt_PT11: [String: String] = [
         "team.meine": "As minhas equipas",
         "team.mitglieder": "Membros",
         "team.mitgliederAnzahl": "{n} membros",
@@ -8397,13 +8449,13 @@ enum LocTeam {
         "team.regeln.konto.text": "A pessoa desaparece de todas as equipas e rankings, e também dos resultados congelados de eventos. Quem está abaixo sobe.\nSe liderava uma equipa, assume o moderador mais antigo, caso contrário o membro mais antigo. Se não restar ninguém, a equipa é eliminada.",
         "team.regeln.konto.titel": "Quando uma conta é eliminada",
         "team.regeln.link": "Regras das equipas",
+    ]
+
+    private static let _pt_PT12: [String: String] = [
         "team.regeln.loeschen.text": "Só o líder pode eliminar uma equipa, e só escrevendo o nome da equipa para confirmar.\nA equipa desaparece então para todos: inscrições, classificações, diário de bordo, eventos e o chat da equipa. Por agora guardamos os dados para se poder restaurar uma equipa apagada por engano.\nO endereço da equipa fica bloqueado e nunca é atribuído a outra equipa.",
         "team.regeln.loeschen.titel": "Eliminar uma equipa",
         "team.regeln.logbuch.text": "O diário de bordo regista quem bateu qual recorde da equipa, e quando. É atualizado todas as noites.\nA primeira entrada de um ranking é a situação na primeira noite depois de ter sido criado.\nNos melhores valores conta cada melhoria, incluindo a própria. Nos totais só conta quando alguém passa para a frente.\nSe um recorde desce porque uma sessão foi eliminada ou alguém saiu, é ajustado discretamente, sem entrada.",
         "team.regeln.logbuch.titel": "Diário de bordo",
-    ]
-
-    private static let _pt_PT12: [String: String] = [
         "team.regeln.oeffentlich.text": "Internamente, uma equipa pode fazer tudo. Para fora, só aparece depois de vermos e aprovarmos o nome, o endereço, a descrição, o emblema e a cor.\nO banner da equipa passa pela mesma aprovação que o emblema. Que parte se vê escolhe a liderança, sem nova aprovação; se o remover, desaparece de imediato também da página pública.\nSe uma equipa aprovada altera a sua aparência, isso vale logo dentro da equipa e para o público só depois de uma nova aprovação.\nAs equipas aprovadas aparecem na página «Todas as equipas». Os seus eventos estão na página da equipa; na comunidade só aparecem os eventos globais do pumpfoil.org.\nSe o líder torna os rankings públicos, qualquer pessoa os vê, mesmo sem iniciar sessão, mas só a posição, o nome de exibição, as iniciais e o valor. Sessões, spots, datas e fotos de perfil só são visíveis para utilizadores com sessão iniciada.\nOs motores de busca não indexam as páginas das equipas.\nO líder decide quem vê a lista de membros: só os membros ou todos os utilizadores com sessão iniciada.",
         "team.regeln.oeffentlich.titel": "O que é público",
         "team.regeln.referee.text": "Líderes e moderadores da equipe são os referees; em eventos globais, a pumpfoil.org e, num evento proposto, também a equipa que o propôs. No referee board eles podem tirar voltas do ranking de um evento, por ex. outro desporto, erro de medição, a mesma saída gravada duas vezes ou ajuda externa.\nCada correção passa por etapas controladas: rascunho, em revisão, publicada. Só as publicadas valem. Elas aparecem na página do evento com o motivo e um comentário público, e o rider é avisado.\nAté o resultado ser fixado (4 horas após o fim), todo rider no ranking pode pedir aos referees que revisem a volta de outra pessoa. Cada volta só pode ser reportada uma vez.\nOs referees podem publicar ou retirar correções até 24 horas depois de o resultado ser fixado; ele é então recalculado. Depois disso, é definitivo.\nVoltas não reconhecidas não podem ser adicionadas no referee board.",
@@ -8445,13 +8497,13 @@ enum LocTeam {
         "team.tafel.strittigHinweis": "{n} sessões em análise",
         "team.tafel.strittigHinweis1": "1 sessão em análise",
         "team.tafel.strittigTitel": "Uma denúncia sobre esta sessão ainda não foi decidida. Conta até haver decisão.",
+    ]
+
+    private static let _pt_PT13: [String: String] = [
         "team.teilen": "Partilhar",
         "team.uebergebenFrage": "Passar a liderança a {name}? Passas a ser moderador.",
         "team.vergleich.ausFahrern": "de {n} riders",
         "team.vergleich.ausFahrern1": "de 1 rider",
-    ]
-
-    private static let _pt_PT13: [String: String] = [
         "team.vergleich.hinweis": "Cada equipa soma os seus {n} melhores riders. {sport}, incluindo voltas sem dados de movimento; só equipas com classificações públicas.",
         "team.vergleich.leer": "Nenhuma equipa tem ainda uma sessão neste período.",
         "team.vergleich.titel": "Classificações de equipas",
@@ -8476,6 +8528,7 @@ enum LocTeam {
     ]
 
     private static let _ja0: [String: String] = [
+        "chat.quoteJump": "元のメッセージを表示",
         "fw.1": "km/h (3秒)",
         "fw.10": "m 標高",
         "fw.11": "°C",
@@ -8520,10 +8573,10 @@ enum LocTeam {
         "imp.community6": "セッションへの<b>コメント</b>(表示名、プロフィール画像、日時付き)。セッションの持ち主はプロフィールでコメントをオフにでき、自分のセッションに付いた他の人のコメントを削除できます。自分のコメントは1時間以内なら編集・削除できます。アカウント削除時にすべて削除されます。",
         "imp.community7": "<b>チーム</b>：あなたの所属と役割（メンバー一覧を誰が見られるかはチームのリーダーが決めます）、チームランキングでの順位、プロフィールページのイベントバッジ。詳しくは「チーム」を参照。",
         "imp.community8": "<b>チャット</b>：スポットチャットはログインしたすべてのユーザーが表示名とプロフィール画像付きで読めます。チームチャットはそのチームのアクティブなメンバーだけ、ダイレクトメッセージは当事者の2人だけが読めます。誰でもブロックできます。他のサーバーのライダーとやり取りする場合、ダイレクトメッセージは相手のサーバーにも保存されます。",
-        "imp.community9": "<b>Performance board</b>：アカウントを持つ人は全員自動的に参加します。シーズンランキングでは、ログインしたすべてのユーザーに上位10名の表示名、プロフィール画像、国、ポイント、水上日数が表示され、あなたには自分とフレンドの行も表示されます。日ごとの順位が見えるのは本人だけです。",
     ]
 
     private static let _ja1: [String: String] = [
+        "imp.community9": "<b>Performance board</b>：アカウントを持つ人は全員自動的に参加します。シーズンランキングでは、ログインしたすべてのユーザーに上位10名の表示名、プロフィール画像、国、ポイント、水上日数が表示され、あなたには自分とフレンドの行も表示されます。日ごとの順位が見えるのは本人だけです。",
         "imp.communityIntro": "誰でもアカウントを作成できます。Pumpfoilネットワークの他のサーバーのライダーも、自分のアカウントでここにログインでき、同じものが見えます。ログインすると、<b>すべての</b>ユーザーの次の情報が見えます：",
         "imp.communityNote": "セッションは<b>匿名ではありません</b> — 表示名を通じて本人に紐づきます。どのセッションもいつでも個別に削除できます。<b>非表示</b>にしたセッションだけがコミュニティ一覧に表示されません（GPS のみのセッションも表示されます）。",
         "imp.communityTitle": "👥 登録済みの全員に見える（コミュニティ）",
@@ -8568,10 +8621,10 @@ enum LocTeam {
         "imp.garmin5": "<b>あなたの権利：</b>セッションはいつでも閲覧、ファイルとしてダウンロード、個別に削除でき、「アカウントを削除」ですべて消去できます。連携は「時計とアカウント」または Garmin Connect で解除でき、その際に保存したアクセストークンを削除します。",
         "imp.garminIntro": "Garmin Connect アカウントを連携した場合（任意、「時計とアカウント」から）、さらに次のとおりです。",
         "imp.garminTitle": "Garmin Connect",
-        "imp.gh1": "リポジトリにはアプリのスクリーンショットも含まれます。ログイン中のメンバーがアプリで見る内容、たとえば記録やウォッチレイアウトの作者としてのライダーの表示名、スポット名が写っていることがあります。",
     ]
 
     private static let _ja2: [String: String] = [
+        "imp.gh1": "リポジトリにはアプリのスクリーンショットも含まれます。ログイン中のメンバーがアプリで見る内容、たとえば記録やウォッチレイアウトの作者としてのライダーの表示名、スポット名が写っていることがあります。",
         "imp.gh2": "そこに自分の名前を載せたくない場合はご連絡ください。現在のファイルで判読できないようにします。古いバージョンは、履歴が書き換えられない限りリポジトリの履歴に残ります。",
         "imp.gh3": "pumpfoil.org は GitHub へのリンクのみで、GitHub から何も読み込みません。github.com を開くと GitHub のプライバシーステートメントが適用されます。",
         "imp.gh4": "Pumpfoil は AI アシスタント Claude の助けを借りて開発されており、Claude はソースコードの変更を自ら GitHub に公開します。ユーザーデータはそこに置くべきものではなく、意図的にアップロードされることはありません。公開のたびに自動でチェックしています。それでも、表示名、セッションの場所や時刻、センサーデータ（GPS の軌跡、動きのデータ、心拍数）などの一部が誤って公開される可能性は否定できません。一度 GitHub に載ったものは他人にコピーされている可能性があり、完全には取り消せません。<b>このリスクを負いたくない場合は、Pumpfoil でセッションを記録・アップロードしないでください。</b>",
@@ -8616,10 +8669,10 @@ enum LocTeam {
         "imp.owner6": "<b>アクティブなスポット</b>: スポットマップは、いま誰かがパンプしている可能性があるスポットを緑で表示します。進行中のスマホ記録の位置、またはウォッチが起動時に一度だけ送る位置から1 km以内のスポットを使い、アップロード後はそのセッションのスポットを使います(保存するのはスポットだけで、位置は保存しません)。近くにスポットがない場合、セッションに検出されたランがない場合、またはセッションを削除した場合は、アクティブとして数えません。個々のスポットが緑になるのは過去180日間に4人以上の場合だけで、小さなスポットはグループだけを色付けし、それもその地域のスポットが過去90日間に5人を超えた場合に限ります。名前は表示されません。プロフィール(「スポットマップに表示する」)でオフにできます。Pumpfoilネットワークに同意し、場所と開始時刻を制限していない場合は、他のサーバーのマップの緑のスポットにも数えられます（こちらも名前なし。プロフィールのスイッチはこれにも適用されます）。",
         "imp.ownerTitle": "🔒 あなただけ（セッションの所有者）",
         "imp.privacyText": "アップロードされたすべてのデータは永続的に保存されます。削除するには、プロフィールの「アカウントを削除」ボタン（ウェブアプリまたは iOS/Android アプリ）を使用してください — アカウントとすべてのセッション、生データ、写真が完全に削除されます。そのうちPumpfoilネットワークにあったものは、pumpfoil.org の削除マーカーを受けて他のサーバーが削除します（通常は数分以内）。Federation全体のイベントの確定結果は残ります（「Pumpfoilネットワーク」を参照）。通信は暗号化されています（HTTPS）。",
-        "imp.privacyTitle": "データの削除",
     ]
 
     private static let _ja3: [String: String] = [
+        "imp.privacyTitle": "データの削除",
         "imp.public1": "<b>アップロードされた写真</b>と<b>プロフィール画像</b>：画像ファイルはランダムで推測できないリンク上に置かれます。そのリンクを知っている人（例：転送された人）はアカウントなしで画像を開けます。写真内の EXIF/GPS データはアップロード時に除去されます。",
         "imp.public2": "ウェブアプリ本体とウォッチアプリのダウンロード。",
         "imp.public3": "<b>公開チームランキング</b>：チームのリーダーがランキングを公開にすると、共有されたイベントリンクからも含め、誰でもログインなしで見られます：順位、表示名、イニシャル、値。セッション、スポット、プロフィール画像はログインしたユーザーだけが見られます。検索エンジンはチームページを登録しません。",
@@ -8641,6 +8694,9 @@ enum LocTeam {
         "imp.ytTitle": "埋め込まれた YouTube 動画",
         "leader.totalDistance": "オンフォイル距離（合計）",
         "leader.totalTime": "オンフォイル時間（合計）",
+        "profile.weightHide": "体重を他のライダーに表示しない",
+        "profile.weightHint": "任意 — パワー（ワット）の計算に使います。新しいセッションはその日の体重を記録し、セッションごとに変更できます。下で非表示にしない限り、あなたのセッションで他の人にも表示されます。",
+        "profile.weightHistory": "セッションから見た推移：",
         "ref.ablehnen": "却下",
         "ref.alsEntwurf": "下書きとして保存",
         "ref.anlegen": "修正を準備",
@@ -8661,13 +8717,13 @@ enum LocTeam {
         "ref.fehler.kein_referee": "refereeのみが実行できます。",
         "ref.fehler.melden_vorbei": "結果確定後は依頼できません。",
         "ref.fehler.nicht_in_wertung": "ランキングに載っているライダーのみ報告できます。",
+    ]
+
+    private static let _ja4: [String: String] = [
         "ref.fehler.nicht_mehr_aenderbar": "公開済みまたは完了した修正は編集できません。",
         "ref.fehler.schon_gemeldet": "このランはすでに報告されています。",
         "ref.fehler.schon_vorhanden": "このランにはすでに修正があります。",
         "ref.fehler.uebergang": "現在の状態からはこの操作はできません。",
-    ]
-
-    private static let _ja4: [String: String] = [
         "ref.fehler.zu_viele": "このイベントへの依頼が多すぎます。",
         "ref.feldGrund": "理由",
         "ref.feldIntern": "内部メモ（refereeのみ）",
@@ -8709,13 +8765,13 @@ enum LocTeam {
         "ref.status.aufgehoben": "取り消し",
         "ref.status.entwurf": "下書き",
         "ref.status.offen": "確認中",
+    ]
+
+    private static let _ja5: [String: String] = [
         "ref.status.veroeffentlicht": "公開済み",
         "ref.titel": "Referee Board",
         "ref.veroeffentlichen": "公開",
         "ref.verwerfen": "破棄",
-    ]
-
-    private static let _ja5: [String: String] = [
         "ref.vonTeilnehmer": "{von} が報告",
         "ref.vorschau": "公開表示される内容",
         "ref.wirdGeprueft": "確認中",
@@ -8757,13 +8813,13 @@ enum LocTeam {
         "team.automatischAkzeptieren": "参加申し込みを自動で承認",
         "team.automatischAkzeptierenText": "オフの場合は、あなたかモデレーターが申請ごとに判断します。",
         "team.banner.entfernen": "チームバナーを削除",
+    ]
+
+    private static let _ja6: [String: String] = [
         "team.banner.fokusHinweis": "どの画面幅でも見えていてほしい部分を画像の上でクリックまたはタップしてください。下にスマホとパソコンでの見え方が表示されます。",
         "team.banner.handy": "スマホ",
         "team.banner.hinweis": "チームの見出しの上に表示する横長の画像。1600 × 500 px が理想です（幅 800 px 以上、高さより十分に横長）。",
         "team.banner.hochladen": "チームバナーをアップロード",
-    ]
-
-    private static let _ja6: [String: String] = [
         "team.banner.rechner": "パソコン",
         "team.banner.titel": "チームバナー",
         "team.beitritt": "参加",
@@ -8805,13 +8861,13 @@ enum LocTeam {
         "team.err.slug_zeichen": "小文字の英字、数字、ハイフンのみ使用でき、先頭と末尾にハイフンは使えません。",
         "team.err.tafel": "このランキングはこの設定では作成できません。",
         "team.err.team_nicht_frei": "承認されたチームだけがイベントを提案できます。",
+    ]
+
+    private static let _ja7: [String: String] = [
         "team.err.unbekannt": "うまくいきませんでした。しばらくしてからもう一度お試しください。",
         "team.err.vorschlag_vorlauf": "提案は開始の3日前までです。",
         "team.err.zu_viele_events": "開催中または開催予定のイベントは最大20件までです。",
         "team.err.zu_viele_tafeln": "ランキングは最大20個までです。",
-    ]
-
-    private static let _ja7: [String: String] = [
         "team.err.zu_viele_teams": "リーダーを務められるチーム数の上限に達しています。",
         "team.err.zu_viele_wartend": "あなたのチームのうち3つがすでに承認待ちです。",
         "team.event.alleSpots": "すべてのスポット",
@@ -8853,13 +8909,13 @@ enum LocTeam {
         "team.event.neu": "イベントを作成",
         "team.event.neuLaden": "更新",
         "team.event.nochKeine": "このチームにはまだイベントがありません。",
+    ]
+
+    private static let _ja8: [String: String] = [
         "team.event.nochNichts": "イベントが始まるとランキングが表示されます。",
         "team.event.ohneDateien": "ウォッチ、アプリ、連携アカウントの記録のみを集計（手動でアップロードした FIT・GPX・TCX ファイルは除外）",
         "team.event.ohneDateienKurz": "ウォッチ、アプリ、連携アカウントの記録のみ集計され、アップロードしたファイルは含まれません。",
         "team.event.ohneVorlage": "テンプレートなし",
-    ]
-
-    private static let _ja8: [String: String] = [
         "team.event.promotedBy": "promoted by {team}",
         "team.event.regelnTitel": "イベントのルール",
         "team.event.sekunden": "秒",
@@ -8901,13 +8957,13 @@ enum LocTeam {
         "team.event.uebersichtWahl": "画像に表示：",
         "team.event.ungewertet": "順位なし：スプリントのあるライダーが{n}人未満",
         "team.event.uploadsBis": "期間中のセッションは {bis} までアップロードでき、その後結果が確定します。",
+    ]
+
+    private static let _ja9: [String: String] = [
         "team.event.vergangen": "過去のイベント",
         "team.event.vorlage": "テンプレート",
         "team.event.vorschlag.abgelehnt": "却下されました。",
         "team.event.vorschlag.angenommen": "このイベントはグローバルになり、「promoted by」とあなたのチームが表示されます。",
-    ]
-
-    private static let _ja9: [String: String] = [
         "team.event.vorschlag.gesperrt": "タイトル・期間・採点はpumpfoil.orgだけが変更します。説明と画像は引き続き編集できます。",
         "team.event.vorschlag.hinweis": "pumpfoil.orgが提案を審査します。承認されると条件に合うセッションのある人は誰でも対象になり、イベントには「promoted by」とあなたのチームが表示されます。その後、タイトル・期間・採点はpumpfoil.orgだけが変更します。開始の3日前まで提案できます。",
         "team.event.vorschlag.knopf": "提案する",
@@ -8949,13 +9005,13 @@ enum LocTeam {
         "team.ics.abo": "カレンダーに追加",
         "team.ics.google": "Google カレンダー",
         "team.ics.kopieren": "カレンダーのリンクをコピー",
+    ]
+
+    private static let _ja10: [String: String] = [
         "team.ics.kopiert": "コピーしました",
         "team.ics.titel": "すべてのグローバルイベントをカレンダーで購読——新しいイベントや変更は自動で反映されます",
         "team.join.anfrage": "申請はチームリーダーに届き、リーダーが判断します。",
         "team.join.anfrageProfil": "審査のため、これまでにどのスポットでどの種目をしたか（セッション数のみ）がリーダーに表示されます。",
-    ]
-
-    private static let _ja10: [String: String] = [
         "team.join.anfragen": "申請を送信",
         "team.join.angefragt": "申請を送信しました。",
         "team.join.beitreten": "参加",
@@ -8997,13 +9053,13 @@ enum LocTeam {
         "team.loeschenText": "チームはランキング、イベント、チームチャットとともに、すぐに全員から見えなくなります。誤って削除したチームを復元できるよう、データは当面保管します。確認のため、チーム名「{name}」を入力してください。",
         "team.logbuch": "ログブック",
         "team.logbuch.gebrochen": "{name} が「{was}」を {wert} で更新（以前: {vorher}、{vorherWert}）",
+    ]
+
+    private static let _ja11: [String: String] = [
         "team.logbuch.start": "{name} が「{was}」を {wert} で保持",
         "team.logbuchHinweis": "誰が、いつ、どのチーム記録を更新したか。毎晩更新されます。",
         "team.logbuchLeer": "まだ記録はありません。最初の順位は、ランキングを設定した日の夜に表示されます。",
         "team.logoHochladen": "エンブレムをアップロード",
-    ]
-
-    private static let _ja11: [String: String] = [
         "team.meine": "マイチーム",
         "team.mitglieder": "メンバー",
         "team.mitgliederAnzahl": "メンバー {n} 人",
@@ -9045,13 +9101,13 @@ enum LocTeam {
         "team.regeln.konto.text": "その人はすべてのチームとランキングから消え、確定済みのイベント結果からも消えます。下の順位の人が繰り上がります。\nその人がチームのリーダーだった場合は、最も古くからいるモデレーターが引き継ぎ、いなければ最も古くからいるメンバーが引き継ぎます。誰も残っていなければ、チームは削除されます。",
         "team.regeln.konto.titel": "アカウントが削除されたとき",
         "team.regeln.link": "チームのルール",
+    ]
+
+    private static let _ja12: [String: String] = [
         "team.regeln.loeschen.text": "チームを削除できるのはリーダーだけで、確認のためにチーム名を入力する必要があります。\n削除するとチームは全員から見えなくなります：メンバー、ランキング、ログブック、イベント、チームチャット。誤って削除したチームを復元できるよう、データは当面保管します。\nチームのアドレスはロックされたままで、他のチームに割り当てられることはありません。",
         "team.regeln.loeschen.titel": "チームの削除",
         "team.regeln.logbuch.text": "ログブックには、誰が、いつ、どのチーム記録を更新したかが残ります。毎晩更新されます。\nランキングの最初の記録は、作成後最初の夜の時点の状況です。\nベスト値では、自分の記録の更新も含めて、すべての向上が記録されます。合計では、誰かがトップに立ったときだけ記録されます。\nセッションが削除されたり誰かが退出したりして記録が下がった場合は、記録を残さずに静かに修正されます。",
         "team.regeln.logbuch.titel": "ログブック",
-    ]
-
-    private static let _ja12: [String: String] = [
         "team.regeln.oeffentlich.text": "チーム内では何をしても構いません。外部に表示されるのは、名前、アドレス、説明、エンブレム、カラーを私たちが一度確認して承認した後です。\nチームバナーはエンブレムと同じ承認を通ります。どの部分を見せるかはリーダーが新たな承認なしで選べます。バナーを削除すると、公開ページからもすぐに消えます。\n承認済みのチームが外観を変更すると、チーム内ではすぐに反映され、外部には改めて承認された後に反映されます。\n承認済みのチームは「すべてのチーム」ページに掲載されます。チームのイベントはチームページにあり、コミュニティにはpumpfoil.orgのグローバルイベントだけが表示されます。\nリーダーがランキングを公開すると、ログインしていない人も含めて誰でも見られますが、表示されるのは順位、表示名、イニシャル、記録値だけです。セッション、スポット、日付、プロフィール写真はログイン中のユーザーにのみ表示されます。\nチームページは検索エンジンに登録されません。\nメンバー一覧を見られる人はリーダーが決めます：メンバーのみ、またはログイン中のユーザー全員です。",
         "team.regeln.oeffentlich.titel": "公開されるもの",
         "team.regeln.referee.text": "チームのリーダーとモデレーターがrefereeです（グローバルイベントではpumpfoil.org、提案されたイベントでは提案したチームも）。referee boardでは、別のスポーツ、計測エラー、同じライドの二重記録、外部の力などを理由に、個々のランをイベントのランキングから外せます。\n修正は段階を踏みます：下書き、確認中、公開。公開された修正だけが反映され、理由と公開コメントとともにイベントページに表示され、ライダーに通知されます。\n結果の確定まで（終了の4時間後）、ランキングに載っているライダーは誰でも、他の人のランの確認をrefereeに依頼できます。1つのランにつき依頼は1回だけです。\nrefereeは結果の確定から24時間後まで修正を公開・取り消しでき、そのたびに結果が再計算されます。その後は最終結果です。\n認識されなかったランをreferee boardで追加することはできません。",
@@ -9093,13 +9149,13 @@ enum LocTeam {
         "team.tafel.strittigHinweis": "確認中のセッション {n} 件",
         "team.tafel.strittigHinweis1": "確認中のセッション 1 件",
         "team.tafel.strittigTitel": "このセッションへの報告はまだ判断されていません。判断されるまでは集計に含まれます。",
+    ]
+
+    private static let _ja13: [String: String] = [
         "team.teilen": "共有",
         "team.uebergebenFrage": "リーダーを {name} に引き継ぎますか？あなたはモデレーターになります。",
         "team.vergleich.ausFahrern": "{n}人の合計",
         "team.vergleich.ausFahrern1": "1人の合計",
-    ]
-
-    private static let _ja13: [String: String] = [
         "team.vergleich.hinweis": "各チームの上位{n}人のライダーの合計で比べます。{sport}、モーションデータのない走行も含みます。ランキングを公開しているチームのみ。",
         "team.vergleich.leer": "この期間にセッションのあるチームはまだありません。",
         "team.vergleich.titel": "チームランキング",
@@ -9124,6 +9180,7 @@ enum LocTeam {
     ]
 
     private static let _zh0: [String: String] = [
+        "chat.quoteJump": "查看原消息",
         "fw.1": "km/h（3秒）",
         "fw.10": "m 海拔",
         "fw.11": "°C",
@@ -9168,10 +9225,10 @@ enum LocTeam {
         "imp.community6": "训练记录下的<b>评论</b>,含显示名称、头像和时间。记录的所有者可以在个人资料中关闭评论,并删除他人在其记录下的评论;你可以在一小时内编辑或删除自己的评论。删除账户时评论会被完全删除。",
         "imp.community7": "<b>团队</b>：你的团队成员身份和角色（谁能看到成员列表由团队负责人决定）、你在团队排行榜中的名次，以及个人主页上的活动徽章。详见“团队”。",
         "imp.community8": "<b>聊天</b>：点位聊天所有登录用户都能阅读，显示显示名和头像。团队聊天只有该团队的活跃成员能读，私信只有双方能读。你可以屏蔽任何人。与其他服务器的骑手互发私信时，私信也会保存在对方的服务器上。",
-        "imp.community9": "<b>Performance board</b>：所有拥有账户的人都自动参加。赛季排名向所有登录用户显示前10名的显示名称、头像、国家、积分和下水天数，并向你显示你自己和好友的排名行。你的每日名次只有你自己能看到。",
     ]
 
     private static let _zh1: [String: String] = [
+        "imp.community9": "<b>Performance board</b>：所有拥有账户的人都自动参加。赛季排名向所有登录用户显示前10名的显示名称、头像、国家、积分和下水天数，并向你显示你自己和好友的排名行。你的每日名次只有你自己能看到。",
         "imp.communityIntro": "任何人都可以创建账号。Pumpfoil 网络中其他服务器的骑手也可以用自己的账号在这里登录，看到的内容相同。登录后，你可以看到<b>所有</b>用户的：",
         "imp.communityNote": "记录<b>并非匿名</b> —— 它们通过显示名称与个人关联。你可以随时单独删除任意记录；只有你<b>隐藏</b>的记录才不会出现在社区列表中（仅 GPS 的记录同样会显示）。",
         "imp.communityTitle": "👥 对每个注册用户可见（社区）",
@@ -9216,10 +9273,10 @@ enum LocTeam {
         "imp.garmin5": "<b>你的权利：</b>你可以随时查看你的记录、下载为文件、逐条删除，或用「删除账号」全部删除。你可以在「手表与账户」或 Garmin Connect 中解除关联；届时我们会删除保存的访问令牌。",
         "imp.garminIntro": "如果你关联 Garmin Connect 账户（自愿，在「手表与账户」中），还适用以下内容：",
         "imp.garminTitle": "Garmin Connect",
-        "imp.gh1": "仓库中也包含应用的截图。截图可能显示已登录成员在应用中看到的内容，例如记录中或作为手表布局作者的骑手显示名，以及地点名称。",
     ]
 
     private static let _zh2: [String: String] = [
+        "imp.gh1": "仓库中也包含应用的截图。截图可能显示已登录成员在应用中看到的内容，例如记录中或作为手表布局作者的骑手显示名，以及地点名称。",
         "imp.gh2": "如果你不希望自己的名字出现在那里，请联系我们，我们会在当前文件中将其处理为无法辨认。除非改写历史，旧版本会保留在仓库的版本历史中。",
         "imp.gh3": "pumpfoil.org 只链接到 GitHub，不从那里加载任何内容。打开 github.com 时适用 GitHub 自己的隐私声明。",
         "imp.gh4": "Pumpfoil 在 AI 助手 Claude 的帮助下开发，Claude 会自行把源代码的修改发布到 GitHub。用户数据不属于那里，也从不会被有意上传；每次发布都会自动检查。尽管如此，仍不能排除部分数据被误公开的可能，例如显示名称、训练的地点和时间或传感器数据（GPS 轨迹、运动数据、心率）。一旦出现在 GitHub 上的内容可能已被他人复制，无法再完全收回。<b>如果你不想承担这一风险，请不要用 Pumpfoil 记录或上传训练。</b>",
@@ -9264,10 +9321,10 @@ enum LocTeam {
         "imp.owner6": "<b>活跃地点</b>：地点地图会把现在可能有人在 pump 的地点标为绿色。我们使用距你正在进行的手机记录或手表启动时发送一次的位置 1 公里以内的地点（只保存地点，不保存位置），上传后则使用该会话的地点。如果附近没有地点、会话中没有识别出滑行，或你删除了它，你就不算活跃。单个地点只有在过去 180 天内至少有 4 名骑手时才会变绿；较小的地点只会让一组变色，而且只有当该区域的地点在过去 90 天内超过 5 名骑手时。不显示姓名。你可以在个人资料中关闭（“在地点地图上显示我”）。如果你已同意加入 Pumpfoil 网络且未限制地点和开始时间，你也会计入其他服务器地图上的绿色地点（同样不显示名字；个人资料中的开关对此同样有效）。",
         "imp.ownerTitle": "🔒 仅你本人（记录所有者）",
         "imp.privacyText": "所有上传的数据将永久存储。要删除它们，请使用个人资料中的“删除账号”按钮（网页应用或 iOS/Android 应用）—— 它会永久移除你的账号及所有记录、原始数据和照片。其中曾在 Pumpfoil 网络中的内容，会在收到 pumpfoil.org 的删除标记后由其他服务器删除，通常在几分钟内；全 Federation 范围活动的最终结果会保留（见“Pumpfoil 网络”）。传输经过加密（HTTPS）。",
-        "imp.privacyTitle": "数据删除",
     ]
 
     private static let _zh3: [String: String] = [
+        "imp.privacyTitle": "数据删除",
         "imp.public1": "<b>上传的照片</b>和<b>头像</b>：图片文件位于一个随机、无法猜测的链接下。任何知道该链接的人（例如被转发）都能在无账号的情况下打开图片。照片中的 EXIF/GPS 数据会在上传时被去除。",
         "imp.public2": "网页应用本身，以及手表应用的下载。",
         "imp.public3": "<b>公开的团队排行榜</b>：如果团队负责人把团队排行榜设为公开，任何人无需登录即可查看，包括通过分享的活动链接：名次、显示名、首字母和数值。会话、点位和头像只有登录用户能看到。搜索引擎不会收录团队页面。",
@@ -9289,6 +9346,9 @@ enum LocTeam {
         "imp.ytTitle": "嵌入的 YouTube 视频",
         "leader.totalDistance": "上翼总距离",
         "leader.totalTime": "上翼总时长",
+        "profile.weightHide": "对其他人隐藏我的体重",
+        "profile.weightHint": "可选 — 用于计算功率（瓦）。每个新会话会记下当天的体重，你也可以在会话中单独修改。除非你在下方隐藏，其他人会在你的会话中看到它。",
+        "profile.weightHistory": "来自你会话的变化：",
         "ref.ablehnen": "驳回",
         "ref.alsEntwurf": "保存为草稿",
         "ref.anlegen": "准备修正",
@@ -9309,13 +9369,13 @@ enum LocTeam {
         "ref.fehler.kein_referee": "只有裁判可以执行。",
         "ref.fehler.melden_vorbei": "成绩锁定后无法再提交。",
         "ref.fehler.nicht_in_wertung": "只有排名中的滑手可以举报。",
+    ]
+
+    private static let _zh4: [String: String] = [
         "ref.fehler.nicht_mehr_aenderbar": "已发布或已结束的修正无法再编辑。",
         "ref.fehler.schon_gemeldet": "这次滑行已被举报。",
         "ref.fehler.schon_vorhanden": "这次滑行已有修正。",
         "ref.fehler.uebergang": "当前状态下无法执行此步骤。",
-    ]
-
-    private static let _zh4: [String: String] = [
         "ref.fehler.zu_viele": "此赛事的举报过多。",
         "ref.feldGrund": "原因",
         "ref.feldIntern": "内部备注（仅裁判可见）",
@@ -9357,13 +9417,13 @@ enum LocTeam {
         "ref.status.aufgehoben": "已撤销",
         "ref.status.entwurf": "草稿",
         "ref.status.offen": "审核中",
+    ]
+
+    private static let _zh5: [String: String] = [
         "ref.status.veroeffentlicht": "已发布",
         "ref.titel": "Referee Board",
         "ref.veroeffentlichen": "发布",
         "ref.verwerfen": "放弃",
-    ]
-
-    private static let _zh5: [String: String] = [
         "ref.vonTeilnehmer": "由 {von} 举报",
         "ref.vorschau": "将公开显示",
         "ref.wirdGeprueft": "审核中",
@@ -9405,13 +9465,13 @@ enum LocTeam {
         "team.automatischAkzeptieren": "自动接受加入申请",
         "team.automatischAkzeptierenText": "否则由你或管理员逐一决定每个申请。",
         "team.banner.entfernen": "移除团队横幅",
+    ]
+
+    private static let _zh6: [String: String] = [
         "team.banner.fokusHinweis": "点击图片中在任何屏幕宽度下都要保持可见的部分。下方可预览在手机和电脑上的效果。",
         "team.banner.handy": "手机",
         "team.banner.hinweis": "显示在团队标题上方的宽幅图片，最好是 1600 × 500 px（宽度至少 800 px，明显宽于高）。",
         "team.banner.hochladen": "上传团队横幅",
-    ]
-
-    private static let _zh6: [String: String] = [
         "team.banner.rechner": "电脑",
         "team.banner.titel": "团队横幅",
         "team.beitritt": "加入",
@@ -9453,13 +9513,13 @@ enum LocTeam {
         "team.err.slug_zeichen": "只能使用小写字母、数字和连字符，且不能位于开头或结尾。",
         "team.err.tafel": "无法按此方式创建该排行榜。",
         "team.err.team_nicht_frei": "只有已获批准的队伍才能提议活动。",
+    ]
+
+    private static let _zh7: [String: String] = [
         "team.err.unbekannt": "操作未成功。请稍后再试。",
         "team.err.vorschlag_vorlauf": "只能在开始前 3 天之前提议。",
         "team.err.zu_viele_events": "进行中或即将开始的活动最多 20 个。",
         "team.err.zu_viele_tafeln": "最多 20 个排行榜。",
-    ]
-
-    private static let _zh7: [String: String] = [
         "team.err.zu_viele_teams": "你负责的团队数量已达上限。",
         "team.err.zu_viele_wartend": "你已有三个团队在等待审核。",
         "team.event.alleSpots": "全部地点",
@@ -9501,13 +9561,13 @@ enum LocTeam {
         "team.event.neu": "创建活动",
         "team.event.neuLaden": "刷新",
         "team.event.nochKeine": "该团队还没有活动。",
+    ]
+
+    private static let _zh8: [String: String] = [
         "team.event.nochNichts": "活动开始后将显示排行榜。",
         "team.event.ohneDateien": "仅统计手表、App 或已关联账户的记录（不含手动上传的 FIT、GPX 或 TCX 文件）",
         "team.event.ohneDateienKurz": "仅统计手表、App 或已关联账户的记录，不含上传的文件。",
         "team.event.ohneVorlage": "不使用模板",
-    ]
-
-    private static let _zh8: [String: String] = [
         "team.event.promotedBy": "promoted by {team}",
         "team.event.regelnTitel": "活动规则",
         "team.event.sekunden": "秒",
@@ -9549,13 +9609,13 @@ enum LocTeam {
         "team.event.uebersichtWahl": "在图片中显示：",
         "team.event.ungewertet": "未排名：有冲刺成绩的骑手少于 {n} 人",
         "team.event.uploadsBis": "该时段的记录可在 {bis} 前上传，之后结果确定。",
+    ]
+
+    private static let _zh9: [String: String] = [
         "team.event.vergangen": "往期活动",
         "team.event.vorlage": "模板",
         "team.event.vorschlag.abgelehnt": "已拒绝。",
         "team.event.vorschlag.angenommen": "此活动现已成为全球活动，并显示“promoted by”和你的队伍。",
-    ]
-
-    private static let _zh9: [String: String] = [
         "team.event.vorschlag.gesperrt": "标题、时间段和计分只能由 pumpfoil.org 修改；描述和图片仍由你们维护。",
         "team.event.vorschlag.hinweis": "pumpfoil.org 会审核该提议。若被接受，所有有符合条件会话的人都会计入，活动会显示“promoted by”和你的队伍。此后标题、时间段和计分只能由 pumpfoil.org 修改。最晚可在开始前 3 天提议。",
         "team.event.vorschlag.knopf": "提议",
@@ -9597,13 +9657,13 @@ enum LocTeam {
         "team.ics.abo": "添加到日历",
         "team.ics.google": "Google 日历",
         "team.ics.kopieren": "复制日历链接",
+    ]
+
+    private static let _zh10: [String: String] = [
         "team.ics.kopiert": "已复制",
         "team.ics.titel": "在日历中订阅所有全球活动——新增和变更的活动会自动出现",
         "team.join.anfrage": "你的申请将发送给团队负责人，由其决定。",
         "team.join.anfrageProfil": "审核时，负责人会看到你目前去过哪些地点、从事过哪些运动（仅显示记录次数）。",
-    ]
-
-    private static let _zh10: [String: String] = [
         "team.join.anfragen": "发送申请",
         "team.join.angefragt": "申请已发送。",
         "team.join.beitreten": "加入",
@@ -9645,13 +9705,13 @@ enum LocTeam {
         "team.loeschenText": "团队会立即对所有人消失，包括排行榜、活动和团队聊天。我们暂时保留数据，以便恢复误删的团队。请输入团队名称“{name}”以确认。",
         "team.logbuch": "日志",
         "team.logbuch.gebrochen": "{name} 以 {wert} 打破“{was}”（此前：{vorher}，{vorherWert}）",
+    ]
+
+    private static let _zh11: [String: String] = [
         "team.logbuch.start": "{name} 以 {wert} 保持“{was}”",
         "team.logbuchHinweis": "谁在何时打破了哪项团队纪录。每晚更新。",
         "team.logbuchLeer": "暂无记录。设置排行榜后的当晚会出现第一份排名。",
         "team.logoHochladen": "上传队徽",
-    ]
-
-    private static let _zh11: [String: String] = [
         "team.meine": "我的团队",
         "team.mitglieder": "成员",
         "team.mitgliederAnzahl": "{n} 名成员",
@@ -9693,13 +9753,13 @@ enum LocTeam {
         "team.regeln.konto.text": "此人会从所有团队和排行榜中消失，也会从已冻结的活动结果中消失。排在其后的人依次上移。\n如果此人是某个团队的负责人，由资历最久的管理员接任，否则由资历最久的成员接任。如果已经没有人了，团队就会被删除。",
         "team.regeln.konto.titel": "账号被删除时",
         "team.regeln.link": "团队规则",
+    ]
+
+    private static let _zh12: [String: String] = [
         "team.regeln.loeschen.text": "只有负责人可以删除团队，而且必须输入团队名称进行确认。\n之后团队对所有人消失：成员、排行榜、日志、活动和团队聊天。我们暂时保留数据，以便恢复误删的团队。\n团队的地址会保持锁定，永远不会分配给其他团队。",
         "team.regeln.loeschen.titel": "删除团队",
         "team.regeln.logbuch.text": "日志记录谁在何时打破了哪项团队纪录。每晚更新。\n排行榜的第一条日志是创建后第一个夜晚的状态。\n对于最佳值，每一次提升都会记录，包括刷新自己的纪录。对于总计，只有当有人登上榜首时才会记录。\n如果因为某条记录被删除或有人退出而导致纪录下降，会悄悄调整，不留日志。",
         "team.regeln.logbuch.titel": "日志",
-    ]
-
-    private static let _zh12: [String: String] = [
         "team.regeln.oeffentlich.text": "在团队内部可以随意设置。只有在我们查看并批准了团队的名称、地址、简介、队徽和颜色之后，它才会对外显示。\n团队横幅与队徽经过同样的审核。显示哪一部分由负责人选择，无需重新审核；若移除横幅，它也会立即从公开页面消失。\n已获批准的团队如果更改外观，在团队内会立即生效，对外则要在重新批准后才生效。\n已获批准的团队列在“所有团队”页面。团队的活动在团队页面上；社区里只显示 pumpfoil.org 的全球活动。\n如果负责人将排行榜设为公开，所有人都能看到，即使未登录，但只显示名次、显示名称、姓名首字母和数值。记录、地点、日期和头像只有已登录用户才能看到。\n搜索引擎不会收录团队页面。\n谁能看到成员列表由负责人决定：仅成员，或所有已登录用户。",
         "team.regeln.oeffentlich.titel": "哪些内容是公开的",
         "team.regeln.referee.text": "团队负责人和管理员担任裁判；全球赛事由 pumpfoil.org 担任，被提议的活动还包括提议的队伍。在裁判面板中，他们可以把个别滑行移出赛事排名，例如其他运动、测量错误、同一次滑行重复记录或外力帮助。\n每条修正都经过受控步骤：草稿、审核中、已发布。只有已发布的修正才生效，会连同原因和公开备注显示在赛事页面上，并通知该滑手。\n在成绩锁定之前（结束后4小时），排名中的每位滑手都可以请裁判审核他人的滑行。每次滑行只能被举报一次。\n裁判可在成绩锁定后24小时内发布或撤销修正，成绩随之重新计算。之后成绩为最终结果。\n未被识别的滑行无法在裁判面板中添加。",
@@ -9741,13 +9801,13 @@ enum LocTeam {
         "team.tafel.strittigHinweis": "{n} 个会话审核中",
         "team.tafel.strittigHinweis1": "1 个会话审核中",
         "team.tafel.strittigTitel": "针对此会话的举报尚未处理，在处理前仍计入排名。",
+    ]
+
+    private static let _zh13: [String: String] = [
         "team.teilen": "分享",
         "team.uebergebenFrage": "将负责人移交给 {name}？你将成为管理员。",
         "team.vergleich.ausFahrern": "来自 {n} 名骑手",
         "team.vergleich.ausFahrern1": "来自 1 名骑手",
-    ]
-
-    private static let _zh13: [String: String] = [
         "team.vergleich.hinweis": "每个团队按其最佳 {n} 名骑手的总和计算。{sport}，也包括没有运动数据的滑行；仅限排行榜公开的团队。",
         "team.vergleich.leer": "此期间还没有团队有训练记录。",
         "team.vergleich.titel": "团队排行榜",
@@ -9772,6 +9832,7 @@ enum LocTeam {
     ]
 
     private static let _ru0: [String: String] = [
+        "chat.quoteJump": "Показать исходное сообщение",
         "fw.1": "km/h (3s)",
         "fw.10": "m выс",
         "fw.11": "°C",
@@ -9816,10 +9877,10 @@ enum LocTeam {
         "imp.community6": "<b>Комментарии</b> к сессиям с отображаемым именем, фото профиля и временем. Владелец сессии может отключить комментарии в профиле и удалять чужие комментарии под своей сессией; свои комментарии можно редактировать или удалить в течение часа. Вместе с аккаунтом они удаляются полностью.",
         "imp.community7": "<b>Команды</b>: твоё членство и роль (кто видит список участников, решает руководство команды), твои места в таблицах команд и значки событий на твоей странице профиля. Подробнее в разделе «Команды».",
         "imp.community8": "<b>Чаты</b>: чаты спотов читают все вошедшие пользователи, с отображаемым именем и фото профиля. Командный чат читают только активные участники команды, личные сообщения — только двое участников переписки. Заблокировать можно любого. Если ты переписываешься с райдерами с других серверов, личные сообщения хранятся и на их сервере.",
-        "imp.community9": "<b>Performance board</b>: все, у кого есть аккаунт, участвуют автоматически. Рейтинг сезона показывает всем вошедшим пользователям первую десятку: отображаемое имя, фото профиля, страну, очки и дни на воде, а тебе – ещё твою строку и строки друзей. Свои места по дням видишь только ты.",
     ]
 
     private static let _ru1: [String: String] = [
+        "imp.community9": "<b>Performance board</b>: все, у кого есть аккаунт, участвуют автоматически. Рейтинг сезона показывает всем вошедшим пользователям первую десятку: отображаемое имя, фото профиля, страну, очки и дни на воде, а тебе – ещё твою строку и строки друзей. Свои места по дням видишь только ты.",
         "imp.communityIntro": "Аккаунт может создать любой. Райдеры с других серверов сети Pumpfoil могут войти здесь со своим аккаунтом и видят то же самое. После входа вы видите от <b>всех</b> пользователей:",
         "imp.communityNote": "Сессии <b>не анонимны</b> — они связаны с человеком через его отображаемое имя. Любую сессию можно в любой момент удалить по отдельности; только <b>скрытые</b> вами сессии не появляются в списках сообщества (сессии только с GPS тоже показываются).",
         "imp.communityTitle": "👥 Видно каждому зарегистрированному (сообщество)",
@@ -9864,10 +9925,10 @@ enum LocTeam {
         "imp.garmin5": "<b>Твои права:</b> ты можешь в любое время смотреть свои сессии, скачивать их файлом, удалять по одной или удалить всё кнопкой «Удалить аккаунт». Отключить аккаунт можно в разделе «Часы и аккаунты» или в Garmin Connect; тогда мы удаляем сохранённый токен доступа.",
         "imp.garminIntro": "Если ты подключишь аккаунт Garmin Connect (по желанию, в разделе «Часы и аккаунты»), дополнительно действует:",
         "imp.garminTitle": "Garmin Connect",
-        "imp.gh1": "В репозитории есть и скриншоты приложений. На них может быть видно то, что видят вошедшие участники, например отображаемые имена райдеров в рекордах или как авторов раскладок для часов, а также названия спотов.",
     ]
 
     private static let _ru2: [String: String] = [
+        "imp.gh1": "В репозитории есть и скриншоты приложений. На них может быть видно то, что видят вошедшие участники, например отображаемые имена райдеров в рекордах или как авторов раскладок для часов, а также названия спотов.",
         "imp.gh2": "Если ты не хочешь, чтобы там было твоё имя, напиши нам — мы сделаем его неразборчивым в текущих файлах. Старые версии остаются в истории репозитория, пока её не перепишут.",
         "imp.gh3": "pumpfoil.org только ссылается на GitHub и ничего оттуда не загружает. На github.com действует политика конфиденциальности GitHub.",
         "imp.gh4": "Pumpfoil разрабатывается с помощью ИИ-ассистента Claude, который сам публикует изменения исходного кода на GitHub. Данным пользователей там не место, и они никогда не загружаются туда намеренно; каждая публикация автоматически проверяется. Тем не менее нельзя исключить, что их фрагменты случайно станут публичными, например отображаемые имена, места и время сессий или данные датчиков (GPS-треки, данные движения, пульс). То, что однажды было на GitHub, могли скопировать другие, и полностью отозвать это уже нельзя. <b>Если ты не хочешь идти на этот риск, не записывай и не загружай сессии через Pumpfoil.</b>",
@@ -9912,10 +9973,10 @@ enum LocTeam {
         "imp.owner6": "<b>Активные споты</b>: карта спотов окрашивает в зелёный споты, где, вероятно, кто-то сейчас пампит. Мы берём спот в радиусе 1 км от твоей текущей записи с телефона или от позиции, которую часы один раз отправляют при запуске (сохраняется только спот, не позиция), а после загрузки — спот твоей сессии. Если рядом нет спота, в сессии нет распознанных заездов или ты её удаляешь, ты не считаешься активным. Отдельный спот становится зелёным, только если за последние 180 дней там было не меньше 4 райдеров; небольшие споты окрашивают только группу, и только если у спотов этой местности за последние 90 дней было больше 5 райдеров. Имена не показываются. Отключить это можно в профиле («Показывать меня на карте спотов»). Если ты дал согласие на сеть Pumpfoil и не ограничил место и время старта, ты учитываешься и для зелёных спотов на картах других серверов (тоже без имён; переключатель в профиле действует и здесь).",
         "imp.ownerTitle": "🔒 Только вы (владелец сессии)",
         "imp.privacyText": "Все загруженные данные хранятся постоянно. Чтобы удалить их, используйте кнопку «Удалить аккаунт» в профиле (веб-приложение или приложение iOS/Android) — она безвозвратно удаляет ваш аккаунт со всеми сессиями, сырыми данными и фото. То, что было в сети Pumpfoil, другие серверы удаляют после метки удаления от pumpfoil.org, обычно в течение нескольких минут; окончательные результаты событий на всю федерацию остаются (см. «Сеть Pumpfoil»). Передача данных шифруется (HTTPS).",
-        "imp.privacyTitle": "Удаление данных",
     ]
 
     private static let _ru3: [String: String] = [
+        "imp.privacyTitle": "Удаление данных",
         "imp.public1": "<b>Загруженные фото</b> и <b>фото профиля</b>: файлы изображений находятся по случайной, неугадываемой ссылке. Любой, кто знает эту ссылку (напр. пересланную), может открыть изображение без аккаунта. Данные EXIF/GPS в фото удаляются при загрузке.",
         "imp.public2": "Само веб-приложение и загрузка приложения для часов.",
         "imp.public3": "<b>Публичные таблицы команд</b>: если руководство команды делает её таблицы публичными, их видит любой без входа, в том числе по ссылкам на события: место, отображаемое имя, инициалы и значение. Сессии, споты и фото профиля видят только вошедшие пользователи. Поисковые системы не индексируют страницы команд.",
@@ -9937,6 +9998,9 @@ enum LocTeam {
         "imp.ytTitle": "Встроенные видео YouTube",
         "leader.totalDistance": "Общая дистанция на фойле",
         "leader.totalTime": "Общее время на фойле",
+        "profile.weightHide": "Скрыть мой вес от других",
+        "profile.weightHint": "Необязательно — используем для расчёта мощности (ватты). Каждая новая сессия запоминает вес на тот день, и его можно изменить в каждой сессии. Другие видят его в твоих сессиях, если ты не скроешь его ниже.",
+        "profile.weightHistory": "Динамика по твоим сессиям:",
         "ref.ablehnen": "Отклонить",
         "ref.alsEntwurf": "Сохранить черновик",
         "ref.anlegen": "Подготовить исправление",
@@ -9957,13 +10021,13 @@ enum LocTeam {
         "ref.fehler.kein_referee": "Это могут только referees.",
         "ref.fehler.melden_vorbei": "Запросы закрываются после закрепления итогов.",
         "ref.fehler.nicht_in_wertung": "Сообщать могут только райдеры в рейтинге.",
+    ]
+
+    private static let _ru4: [String: String] = [
         "ref.fehler.nicht_mehr_aenderbar": "Опубликованные или закрытые исправления менять нельзя.",
         "ref.fehler.schon_gemeldet": "Об этом заезде уже сообщили.",
         "ref.fehler.schon_vorhanden": "Для этого заезда уже есть исправление.",
         "ref.fehler.uebergang": "Этот шаг невозможен из текущего статуса.",
-    ]
-
-    private static let _ru4: [String: String] = [
         "ref.fehler.zu_viele": "Слишком много запросов для этого события.",
         "ref.feldGrund": "Причина",
         "ref.feldIntern": "Внутренняя заметка (только referees)",
@@ -10005,13 +10069,13 @@ enum LocTeam {
         "ref.status.aufgehoben": "Отменено",
         "ref.status.entwurf": "Черновик",
         "ref.status.offen": "На проверке",
+    ]
+
+    private static let _ru5: [String: String] = [
         "ref.status.veroeffentlicht": "Опубликовано",
         "ref.titel": "Referee Board",
         "ref.veroeffentlichen": "Опубликовать",
         "ref.verwerfen": "Отбросить",
-    ]
-
-    private static let _ru5: [String: String] = [
         "ref.vonTeilnehmer": "Сообщил(а) {von}",
         "ref.vorschau": "Показывается публично",
         "ref.wirdGeprueft": "на проверке",
@@ -10053,13 +10117,13 @@ enum LocTeam {
         "team.automatischAkzeptieren": "Принимать заявки автоматически",
         "team.automatischAkzeptierenText": "Иначе по каждой заявке решаешь ты или модератор.",
         "team.banner.entfernen": "Удалить баннер команды",
+    ]
+
+    private static let _ru6: [String: String] = [
         "team.banner.fokusHinweis": "Нажми на ту часть изображения, которая должна оставаться видимой при любой ширине экрана. Ниже видно, как это выглядит на телефоне и компьютере.",
         "team.banner.handy": "Телефон",
         "team.banner.hinweis": "Широкое изображение над шапкой команды, лучше всего 1600 × 500 px (не меньше 800 px в ширину, заметно шире, чем в высоту).",
         "team.banner.hochladen": "Загрузить баннер команды",
-    ]
-
-    private static let _ru6: [String: String] = [
         "team.banner.rechner": "Компьютер",
         "team.banner.titel": "Баннер команды",
         "team.beitritt": "Вступление",
@@ -10101,13 +10165,13 @@ enum LocTeam {
         "team.err.slug_zeichen": "Только строчные латинские буквы, цифры и дефисы, не в начале и не в конце.",
         "team.err.tafel": "Такую таблицу лидеров создать нельзя.",
         "team.err.team_nicht_frei": "Предлагать события могут только одобренные команды.",
+    ]
+
+    private static let _ru7: [String: String] = [
         "team.err.unbekannt": "Не получилось. Попробуй ещё раз позже.",
         "team.err.vorschlag_vorlauf": "Предложить можно не позднее чем за 3 дня до начала.",
         "team.err.zu_viele_events": "Не больше 20 текущих или предстоящих событий.",
         "team.err.zu_viele_tafeln": "Не больше 20 таблиц лидеров.",
-    ]
-
-    private static let _ru7: [String: String] = [
         "team.err.zu_viele_teams": "Ты уже руководишь максимальным числом команд.",
         "team.err.zu_viele_wartend": "Три твои команды уже ждут одобрения.",
         "team.event.alleSpots": "Все споты",
@@ -10149,13 +10213,13 @@ enum LocTeam {
         "team.event.neu": "Создать событие",
         "team.event.neuLaden": "Обновить",
         "team.event.nochKeine": "У этой команды пока нет событий.",
+    ]
+
+    private static let _ru8: [String: String] = [
         "team.event.nochNichts": "Таблицы появятся, как только событие начнётся.",
         "team.event.ohneDateien": "Учитывать только записи с часов, из приложения или привязанного аккаунта (без вручную загруженных файлов FIT, GPX, TCX)",
         "team.event.ohneDateienKurz": "Учитываются только записи с часов, из приложения или привязанного аккаунта, без загруженных файлов.",
         "team.event.ohneVorlage": "Без шаблона",
-    ]
-
-    private static let _ru8: [String: String] = [
         "team.event.promotedBy": "promoted by {team}",
         "team.event.regelnTitel": "Правила события",
         "team.event.sekunden": "сек",
@@ -10197,13 +10261,13 @@ enum LocTeam {
         "team.event.uebersichtWahl": "Показать на картинке:",
         "team.event.ungewertet": "Без места: меньше {n} райдеров со спринтом",
         "team.event.uploadsBis": "Сессии за этот период можно загрузить до {bis}, после этого итог окончательный.",
+    ]
+
+    private static let _ru9: [String: String] = [
         "team.event.vergangen": "Прошедшие события",
         "team.event.vorlage": "Шаблон",
         "team.event.vorschlag.abgelehnt": "Отклонено.",
         "team.event.vorschlag.angenommen": "Это событие теперь глобальное и показывает «promoted by» с вашей командой.",
-    ]
-
-    private static let _ru9: [String: String] = [
         "team.event.vorschlag.gesperrt": "Название, период и подсчёт меняет только pumpfoil.org; описание и изображение остаются за вами.",
         "team.event.vorschlag.hinweis": "pumpfoil.org рассмотрит предложение. Если его примут, учитывается каждый с подходящими сессиями, а у события будет «promoted by» с вашей командой. После этого название, период и подсчёт меняет только pumpfoil.org. Возможно не позднее чем за 3 дня до начала.",
         "team.event.vorschlag.knopf": "Предложить",
@@ -10245,13 +10309,13 @@ enum LocTeam {
         "team.ics.abo": "Добавить в календарь",
         "team.ics.google": "Google Календарь",
         "team.ics.kopieren": "Скопировать ссылку на календарь",
+    ]
+
+    private static let _ru10: [String: String] = [
         "team.ics.kopiert": "Скопировано",
         "team.ics.titel": "Подписаться на все глобальные события в календаре — новые и изменённые появятся сами",
         "team.join.anfrage": "Твоя заявка уйдёт руководителю команды, он и решит.",
         "team.join.anfrageProfil": "Для проверки руководитель видит, на каких спотах и в каких видах спорта ты катался до сих пор (только число сессий).",
-    ]
-
-    private static let _ru10: [String: String] = [
         "team.join.anfragen": "Отправить заявку",
         "team.join.angefragt": "Заявка отправлена.",
         "team.join.beitreten": "Вступить",
@@ -10293,13 +10357,13 @@ enum LocTeam {
         "team.loeschenText": "Команда сразу пропадёт для всех вместе с таблицами, событиями и чатом. Данные мы пока сохраняем, чтобы случайно удалённую команду можно было восстановить. Для подтверждения введи название команды «{name}».",
         "team.logbuch": "Журнал",
         "team.logbuch.gebrochen": "{name} бьёт «{was}» с результатом {wert} (раньше: {vorher}, {vorherWert})",
+    ]
+
+    private static let _ru11: [String: String] = [
         "team.logbuch.start": "{name} держит «{was}» с результатом {wert}",
         "team.logbuchHinweis": "Кто и когда побил какой рекорд команды. Обновляется каждую ночь.",
         "team.logbuchLeer": "Записей пока нет. Первые результаты появятся в ночь после создания таблиц лидеров.",
         "team.logoHochladen": "Загрузить эмблему",
-    ]
-
-    private static let _ru11: [String: String] = [
         "team.meine": "Мои команды",
         "team.mitglieder": "Участники",
         "team.mitgliederAnzahl": "Участники: {n}",
@@ -10341,13 +10405,13 @@ enum LocTeam {
         "team.regeln.konto.text": "Человек исчезает из всех команд и таблиц лидеров, а также из замороженных результатов событий. Те, кто ниже, поднимаются на место выше.\nЕсли он руководил командой, руководство переходит к модератору с самым большим стажем, иначе к участнику с самым большим стажем. Если никого не осталось, команда удаляется.",
         "team.regeln.konto.titel": "Когда удаляется аккаунт",
         "team.regeln.link": "Правила команд",
+    ]
+
+    private static let _ru12: [String: String] = [
         "team.regeln.loeschen.text": "Удалить команду может только руководитель, и только введя для подтверждения название команды.\nПосле этого команда пропадает для всех: участие, таблицы, журнал, события и чат команды. Данные мы пока сохраняем, чтобы случайно удалённую команду можно было восстановить.\nАдрес команды остаётся заблокированным и никогда не передаётся другой команде.",
         "team.regeln.loeschen.titel": "Удаление команды",
         "team.regeln.logbuch.text": "Журнал фиксирует, кто и когда побил какой рекорд команды. Он обновляется каждую ночь.\nПервая запись таблицы лидеров — это положение в первую ночь после её создания.\nДля лучших значений считается каждое улучшение, в том числе собственное. Для сумм — только когда кто-то выходит в лидеры.\nЕсли рекорд снижается, потому что сессию удалили или кто-то вышел из команды, это тихо исправляется, без записи.",
         "team.regeln.logbuch.titel": "Журнал",
-    ]
-
-    private static let _ru12: [String: String] = [
         "team.regeln.oeffentlich.text": "Внутри команда может всё. Для остальных она появляется, только когда мы один раз посмотрели и одобрили её название, адрес, описание, эмблему и цвет.\nБаннер команды проходит ту же проверку, что и эмблема. Какую часть видно, руководитель выбирает без новой проверки; если баннер удалить, он сразу пропадает и с публичной страницы.\nЕсли одобренная команда меняет оформление, в команде это действует сразу, а для остальных — только после нового одобрения.\nОдобренные команды перечислены на странице «Все команды». Их события находятся на странице команды; в сообществе показаны только глобальные события pumpfoil.org.\nЕсли руководитель делает таблицы лидеров публичными, их видят все, даже без входа, но только место, отображаемое имя, инициалы и значение. Сессии, споты, даты и фото профиля видят только вошедшие пользователи.\nПоисковые системы не индексируют страницы команд.\nКто видит список участников, решает руководитель: только участники или все вошедшие пользователи.",
         "team.regeln.oeffentlich.titel": "Что видно публично",
         "team.regeln.referee.text": "Руководители и модераторы команды – это referees; для глобальных событий – pumpfoil.org, а для предложенного события также предложившая его команда. В referee board они могут убрать отдельные заезды из рейтинга события, например другой вид спорта, ошибка измерения, один выезд записан дважды или посторонняя помощь.\nКаждое исправление проходит контролируемые шаги: черновик, на проверке, опубликовано. Действуют только опубликованные исправления. Они видны на странице события с причиной и публичным комментарием, райдер получает уведомление.\nДо закрепления итогов (4 часа после окончания) любой райдер в рейтинге может попросить referees проверить чужой заезд. О каждом заезде можно сообщить только один раз.\nReferees могут публиковать или отменять исправления до 24 часов после закрепления итогов; итоги затем пересчитываются. После этого они окончательны.\nНераспознанные заезды нельзя добавить через referee board.",
@@ -10389,13 +10453,13 @@ enum LocTeam {
         "team.tafel.strittigHinweis": "Сессий на проверке: {n}",
         "team.tafel.strittigHinweis1": "1 сессия на проверке",
         "team.tafel.strittigTitel": "Жалоба на эту сессию ещё не рассмотрена. До решения она засчитывается.",
+    ]
+
+    private static let _ru13: [String: String] = [
         "team.teilen": "Поделиться",
         "team.uebergebenFrage": "Передать руководство участнику {name}? Ты станешь модератором.",
         "team.vergleich.ausFahrern": "из {n} райдеров",
         "team.vergleich.ausFahrern1": "из 1 райдера",
-    ]
-
-    private static let _ru13: [String: String] = [
         "team.vergleich.hinweis": "Для каждой команды считается сумма её {n} лучших райдеров. {sport}, включая заезды без данных движения; только команды с публичными рейтингами.",
         "team.vergleich.leer": "За этот период ни у одной команды пока нет сессий.",
         "team.vergleich.titel": "Рейтинги команд",
@@ -10420,6 +10484,7 @@ enum LocTeam {
     ]
 
     private static let _id0: [String: String] = [
+        "chat.quoteJump": "Tampilkan pesan asli",
         "fw.1": "km/h (3s)",
         "fw.10": "m ket",
         "fw.11": "°C",
@@ -10464,10 +10529,10 @@ enum LocTeam {
         "imp.community6": "<b>Komentar</b> di sesi, dengan nama tampilan, foto profil, dan waktu. Pemilik sesi bisa mematikan komentar di profil dan menghapus komentar orang lain di sesinya; komentarmu sendiri bisa diedit atau dihapus selama satu jam. Komentar dihapus sepenuhnya bersama akunmu.",
         "imp.community7": "<b>Tim</b>: keanggotaanmu beserta peran (siapa yang melihat daftar anggota ditentukan pimpinan tim), peringkatmu di papan peringkat tim, dan lencana event di halaman profilmu. Detail di “Tim”.",
         "imp.community8": "<b>Chat</b>: chat spot bisa dibaca semua pengguna yang login, dengan nama tampilan dan foto profil. Chat tim hanya dibaca anggota aktif tim itu, pesan langsung hanya oleh kedua orang yang terlibat. Kamu bisa memblokir siapa saja. Jika kamu berkirim pesan dengan rider dari server lain, pesan langsung juga tersimpan di server mereka.",
-        "imp.community9": "<b>Performance board</b>: semua yang punya akun otomatis ikut. Peringkat musim menampilkan 10 teratas kepada semua pengguna yang login, dengan nama tampilan, foto profil, negara, poin, dan jumlah hari di air, serta menampilkan barismu sendiri dan baris temanmu kepadamu. Peringkat harianmu hanya bisa kamu lihat sendiri.",
     ]
 
     private static let _id1: [String: String] = [
+        "imp.community9": "<b>Performance board</b>: semua yang punya akun otomatis ikut. Peringkat musim menampilkan 10 teratas kepada semua pengguna yang login, dengan nama tampilan, foto profil, negara, poin, dan jumlah hari di air, serta menampilkan barismu sendiri dan baris temanmu kepadamu. Peringkat harianmu hanya bisa kamu lihat sendiri.",
         "imp.communityIntro": "Siapa pun bisa membuat akun. Rider dari server lain di Jaringan Pumpfoil bisa masuk di sini dengan akun mereka dan melihat hal yang sama. Setelah masuk, kamu melihat dari <b>semua</b> pengguna:",
         "imp.communityNote": "Sesi <b>tidak anonim</b> — terhubung ke orangnya lewat nama tampilan mereka. Kamu bisa menghapus sesi mana pun secara individual kapan saja; hanya sesi yang kamu <b>sembunyikan</b> yang tidak muncul di daftar komunitas (sesi hanya-GPS juga ditampilkan).",
         "imp.communityTitle": "👥 Terlihat oleh setiap orang terdaftar (komunitas)",
@@ -10512,10 +10577,10 @@ enum LocTeam {
         "imp.garmin5": "<b>Hak kamu:</b> kamu bisa melihat sesi kapan saja, mengunduhnya sebagai file, menghapusnya satu per satu, atau menghapus semuanya dengan «Hapus akun». Tautan diputus di «Jam & akun» atau di Garmin Connect; saat itu kami menghapus token akses yang tersimpan.",
         "imp.garminIntro": "Jika kamu menautkan akun Garmin Connect (opsional, di «Jam & akun»), berlaku juga:",
         "imp.garminTitle": "Garmin Connect",
-        "imp.gh1": "Repositori juga berisi tangkapan layar aplikasi. Isinya bisa menampilkan apa yang dilihat anggota yang sudah masuk, misalnya nama tampilan rider di rekor atau sebagai pembuat layout jam, serta nama spot.",
     ]
 
     private static let _id2: [String: String] = [
+        "imp.gh1": "Repositori juga berisi tangkapan layar aplikasi. Isinya bisa menampilkan apa yang dilihat anggota yang sudah masuk, misalnya nama tampilan rider di rekor atau sebagai pembuat layout jam, serta nama spot.",
         "imp.gh2": "Jika kamu tidak ingin namamu muncul di sana, tulis kepada kami dan kami akan membuatnya tidak terbaca di file saat ini. Versi lama tetap ada di riwayat repositori selama riwayat itu tidak ditulis ulang.",
         "imp.gh3": "pumpfoil.org hanya menautkan ke GitHub dan tidak memuat apa pun dari sana. Saat membuka github.com, berlaku kebijakan privasi GitHub.",
         "imp.gh4": "Pumpfoil dikembangkan dengan bantuan asisten AI Claude, yang menerbitkan perubahan kode sumber ke GitHub secara mandiri. Data pengguna tidak semestinya ada di sana dan tidak pernah diunggah dengan sengaja; setiap penerbitan diperiksa secara otomatis. Meski begitu, tidak dapat dikesampingkan bahwa sebagian data bisa tidak sengaja menjadi publik, misalnya nama tampilan, tempat dan waktu sesi, atau data sensor (rute GPS, data gerak, detak jantung). Apa yang pernah ada di GitHub mungkin sudah disalin orang lain dan tidak bisa ditarik kembali sepenuhnya. <b>Jika kamu tidak mau menanggung risiko ini, jangan merekam atau mengunggah sesi dengan Pumpfoil.</b>",
@@ -10560,10 +10625,10 @@ enum LocTeam {
         "imp.owner6": "<b>Spot aktif</b>: peta spot mewarnai hijau spot tempat kemungkinan ada yang sedang pumping. Kami memakai spot dalam radius 1 km dari rekaman ponselmu yang sedang berjalan atau dari posisi yang dikirim jam tanganmu sekali saat dimulai (hanya spot yang disimpan, bukan posisinya), dan setelah diunggah, spot sesimu. Jika tidak ada spot di dekatnya, sesi tidak memiliki run yang terdeteksi, atau kamu menghapusnya, kamu tidak dihitung aktif. Satu spot hanya menjadi hijau dengan setidaknya 4 rider dalam 180 hari terakhir; spot yang lebih kecil hanya mewarnai grup, dan hanya jika spot di area itu memiliki lebih dari 5 rider dalam 90 hari terakhir. Tidak ada nama yang ditampilkan. Kamu bisa mematikannya di profil (\"Tampilkan saya di peta spot\"). Jika kamu telah menyetujui Jaringan Pumpfoil dan tidak membatasi lokasi serta waktu mulai, kamu juga dihitung untuk spot hijau di peta server lain (juga tanpa nama; tombol di profil juga berlaku untuk itu).",
         "imp.ownerTitle": "🔒 Hanya kamu (pemilik sesi)",
         "imp.privacyText": "Semua data yang diunggah disimpan secara permanen. Untuk menghapusnya, gunakan tombol “Hapus akun” di profilmu (aplikasi web atau aplikasi iOS/Android) — ini menghapus permanen akunmu beserta semua sesi, data mentah dan foto. Apa yang ada di Jaringan Pumpfoil dihapus oleh server lain setelah tanda hapus dari pumpfoil.org, biasanya dalam hitungan menit; hasil akhir event di seluruh Federation tetap tercantum (lihat „Jaringan Pumpfoil“). Transmisi terenkripsi (HTTPS).",
-        "imp.privacyTitle": "Penghapusan data",
     ]
 
     private static let _id3: [String: String] = [
+        "imp.privacyTitle": "Penghapusan data",
         "imp.public1": "<b>Foto yang diunggah</b> dan <b>foto profil</b>: berkas gambar berada di tautan acak yang tidak bisa ditebak. Siapa pun yang tahu tautan itu (mis. diteruskan) bisa membuka gambar tanpa akun. Data EXIF/GPS di foto dihapus saat unggah.",
         "imp.public2": "Aplikasi web itu sendiri dan unduhan aplikasi jam.",
         "imp.public3": "<b>Papan peringkat tim publik</b>: jika pimpinan tim membuat papan peringkatnya publik, siapa pun bisa melihatnya tanpa login, juga lewat tautan event yang dibagikan: peringkat, nama tampilan, inisial, dan nilai. Sesi, spot, dan foto profil hanya terlihat oleh pengguna yang login. Mesin pencari tidak mengindeks halaman tim.",
@@ -10585,6 +10650,9 @@ enum LocTeam {
         "imp.ytTitle": "Video YouTube tersemat",
         "leader.totalDistance": "Total jarak on-foil",
         "leader.totalTime": "Total waktu on-foil",
+        "profile.weightHide": "Sembunyikan berat badanku dari rider lain",
+        "profile.weightHint": "Opsional — kami pakai untuk menghitung daya (watt). Setiap sesi baru menyimpan berat hari itu, dan kamu bisa mengubahnya per sesi. Orang lain melihatnya di sesimu, kecuali kamu menyembunyikannya di bawah.",
+        "profile.weightHistory": "Perkembangan dari sesimu:",
         "ref.ablehnen": "Tolak",
         "ref.alsEntwurf": "Simpan sebagai draf",
         "ref.anlegen": "Siapkan koreksi",
@@ -10605,13 +10673,13 @@ enum LocTeam {
         "ref.fehler.kein_referee": "Hanya referee yang bisa melakukan ini.",
         "ref.fehler.melden_vorbei": "Permintaan ditutup saat hasil dikunci.",
         "ref.fehler.nicht_in_wertung": "Hanya rider di peringkat yang bisa melapor.",
+    ]
+
+    private static let _id4: [String: String] = [
         "ref.fehler.nicht_mehr_aenderbar": "Koreksi yang terbit atau selesai tidak bisa diubah lagi.",
         "ref.fehler.schon_gemeldet": "Run ini sudah dilaporkan.",
         "ref.fehler.schon_vorhanden": "Sudah ada koreksi untuk run ini.",
         "ref.fehler.uebergang": "Langkah ini tidak bisa dari status sekarang.",
-    ]
-
-    private static let _id4: [String: String] = [
         "ref.fehler.zu_viele": "Terlalu banyak permintaan untuk event ini.",
         "ref.feldGrund": "Alasan",
         "ref.feldIntern": "Catatan internal (hanya referee)",
@@ -10653,13 +10721,13 @@ enum LocTeam {
         "ref.status.aufgehoben": "Dibatalkan",
         "ref.status.entwurf": "Draf",
         "ref.status.offen": "Ditinjau",
+    ]
+
+    private static let _id5: [String: String] = [
         "ref.status.veroeffentlicht": "Diterbitkan",
         "ref.titel": "Referee Board",
         "ref.veroeffentlichen": "Terbitkan",
         "ref.verwerfen": "Buang",
-    ]
-
-    private static let _id5: [String: String] = [
         "ref.vonTeilnehmer": "Dilaporkan oleh {von}",
         "ref.vorschau": "Tampil secara publik",
         "ref.wirdGeprueft": "ditinjau",
@@ -10701,13 +10769,13 @@ enum LocTeam {
         "team.automatischAkzeptieren": "Terima pendaftaran otomatis",
         "team.automatischAkzeptierenText": "Jika tidak, kamu atau moderator yang memutuskan setiap permintaan.",
         "team.banner.entfernen": "Hapus banner tim",
+    ]
+
+    private static let _id6: [String: String] = [
         "team.banner.fokusHinweis": "Klik atau ketuk bagian gambar yang harus tetap terlihat di semua lebar layar. Di bawahnya terlihat tampilannya di ponsel dan komputer.",
         "team.banner.handy": "Ponsel",
         "team.banner.hinweis": "Gambar lebar di atas kepala halaman tim, idealnya 1600 × 500 px (minimal lebar 800 px, jelas lebih lebar daripada tinggi).",
         "team.banner.hochladen": "Unggah banner tim",
-    ]
-
-    private static let _id6: [String: String] = [
         "team.banner.rechner": "Komputer",
         "team.banner.titel": "Banner tim",
         "team.beitritt": "Bergabung",
@@ -10749,13 +10817,13 @@ enum LocTeam {
         "team.err.slug_zeichen": "Hanya huruf kecil, angka, dan tanda hubung, tidak di awal atau akhir.",
         "team.err.tafel": "Papan peringkat ini tidak bisa dibuat seperti itu.",
         "team.err.team_nicht_frei": "Hanya tim yang disetujui yang bisa mengusulkan event.",
+    ]
+
+    private static let _id7: [String: String] = [
         "team.err.unbekannt": "Gagal. Silakan coba lagi nanti.",
         "team.err.vorschlag_vorlauf": "Usulan hanya bisa sampai 3 hari sebelum mulai.",
         "team.err.zu_viele_events": "Maksimal 20 event yang berlangsung atau akan datang.",
         "team.err.zu_viele_tafeln": "Maksimal 20 papan peringkat.",
-    ]
-
-    private static let _id7: [String: String] = [
         "team.err.zu_viele_teams": "Kamu sudah memimpin jumlah tim maksimum.",
         "team.err.zu_viele_wartend": "Tiga timmu sudah menunggu persetujuan.",
         "team.event.alleSpots": "Semua spot",
@@ -10797,13 +10865,13 @@ enum LocTeam {
         "team.event.neu": "Buat event",
         "team.event.neuLaden": "Muat ulang",
         "team.event.nochKeine": "Tim ini belum punya event.",
+    ]
+
+    private static let _id8: [String: String] = [
         "team.event.nochNichts": "Papan peringkat muncul begitu event berlangsung.",
         "team.event.ohneDateien": "Hanya hitung rekaman dari jam, aplikasi, atau akun tertaut (tanpa file FIT, GPX, atau TCX yang diunggah manual)",
         "team.event.ohneDateienKurz": "Hanya rekaman dari jam, aplikasi, atau akun tertaut yang dihitung, tanpa file unggahan.",
         "team.event.ohneVorlage": "Tanpa templat",
-    ]
-
-    private static let _id8: [String: String] = [
         "team.event.promotedBy": "promoted by {team}",
         "team.event.regelnTitel": "Aturan event",
         "team.event.sekunden": "dtk",
@@ -10845,13 +10913,13 @@ enum LocTeam {
         "team.event.uebersichtWahl": "Tampilkan di gambar:",
         "team.event.ungewertet": "Tidak diperingkat: kurang dari {n} rider dengan sprint",
         "team.event.uploadsBis": "Sesi dari periode ini bisa diunggah sampai {bis}, setelah itu hasilnya final.",
+    ]
+
+    private static let _id9: [String: String] = [
         "team.event.vergangen": "Event sebelumnya",
         "team.event.vorlage": "Templat",
         "team.event.vorschlag.abgelehnt": "Ditolak.",
         "team.event.vorschlag.angenommen": "Event ini sekarang global dan menampilkan “promoted by” dengan timmu.",
-    ]
-
-    private static let _id9: [String: String] = [
         "team.event.vorschlag.gesperrt": "Hanya pumpfoil.org yang mengubah judul, rentang waktu, dan penilaian; deskripsi dan gambar tetap bisa kalian ubah.",
         "team.event.vorschlag.hinweis": "pumpfoil.org meninjau usulan ini. Jika diterima, siapa pun dengan sesi yang cocok ikut dihitung dan event menampilkan “promoted by” dengan timmu. Setelah itu hanya pumpfoil.org yang mengubah judul, rentang waktu, dan penilaian. Bisa sampai 3 hari sebelum mulai.",
         "team.event.vorschlag.knopf": "Usulkan",
@@ -10893,13 +10961,13 @@ enum LocTeam {
         "team.ics.abo": "Tambahkan ke kalender",
         "team.ics.google": "Google Kalender",
         "team.ics.kopieren": "Salin tautan kalender",
+    ]
+
+    private static let _id10: [String: String] = [
         "team.ics.kopiert": "Disalin",
         "team.ics.titel": "Langganan semua event global di kalender – event baru dan yang berubah muncul otomatis",
         "team.join.anfrage": "Permintaanmu dikirim ke ketua tim, yang akan memutuskan.",
         "team.join.anfrageProfil": "Untuk menilainya, ketua melihat di spot mana dan olahraga apa saja kamu pernah bermain sejauh ini (hanya jumlah sesi).",
-    ]
-
-    private static let _id10: [String: String] = [
         "team.join.anfragen": "Kirim permintaan",
         "team.join.angefragt": "Permintaan terkirim.",
         "team.join.beitreten": "Gabung",
@@ -10941,13 +11009,13 @@ enum LocTeam {
         "team.loeschenText": "Tim langsung hilang untuk semua orang, beserta papan peringkat, event, dan chat tim. Untuk sementara kami menyimpan datanya agar tim yang terhapus tanpa sengaja bisa dipulihkan. Untuk konfirmasi, ketik nama tim “{name}”.",
         "team.logbuch": "Buku log",
         "team.logbuch.gebrochen": "{name} memecahkan “{was}” dengan {wert} (sebelumnya: {vorher}, {vorherWert})",
+    ]
+
+    private static let _id11: [String: String] = [
         "team.logbuch.start": "{name} memegang “{was}” dengan {wert}",
         "team.logbuchHinweis": "Siapa memecahkan rekor tim yang mana, dan kapan. Diperbarui setiap malam.",
         "team.logbuchLeer": "Belum ada entri. Klasemen pertama muncul pada malam setelah papan peringkat dibuat.",
         "team.logoHochladen": "Unggah lambang",
-    ]
-
-    private static let _id11: [String: String] = [
         "team.meine": "Tim saya",
         "team.mitglieder": "Anggota",
         "team.mitgliederAnzahl": "{n} anggota",
@@ -10989,13 +11057,13 @@ enum LocTeam {
         "team.regeln.konto.text": "Orang itu hilang dari semua tim dan papan peringkat, juga dari hasil event yang sudah dibekukan. Yang di bawahnya naik peringkat.\nJika ia memimpin tim, moderator paling lama mengambil alih, jika tidak ada maka anggota paling lama. Jika tidak ada siapa pun lagi, tim dihapus.",
         "team.regeln.konto.titel": "Saat akun dihapus",
         "team.regeln.link": "Aturan tim",
+    ]
+
+    private static let _id12: [String: String] = [
         "team.regeln.loeschen.text": "Hanya ketua tim yang bisa menghapus tim, dan hanya dengan mengetik nama tim sebagai konfirmasi.\nSetelah itu tim hilang untuk semua orang: keanggotaan, papan peringkat, buku log, event, dan chat tim. Untuk sementara kami menyimpan datanya agar tim yang terhapus tanpa sengaja bisa dipulihkan.\nAlamat tim tetap diblokir dan tidak pernah diberikan ke tim lain.",
         "team.regeln.loeschen.titel": "Menghapus tim",
         "team.regeln.logbuch.text": "Buku log mencatat siapa memecahkan rekor tim yang mana, dan kapan. Diperbarui setiap malam.\nEntri pertama sebuah papan peringkat adalah posisi pada malam pertama setelah papan itu dibuat.\nUntuk nilai terbaik, setiap peningkatan dihitung, termasuk milik sendiri. Untuk total, hanya dihitung saat seseorang mengambil alih posisi teratas.\nJika sebuah rekor turun karena sesi dihapus atau seseorang keluar, rekor itu disesuaikan diam-diam, tanpa entri.",
         "team.regeln.logbuch.titel": "Buku log",
-    ]
-
-    private static let _id12: [String: String] = [
         "team.regeln.oeffentlich.text": "Di dalam, tim boleh melakukan apa saja. Tim baru tampil ke luar setelah kami memeriksa dan menyetujui nama, alamat, deskripsi, lambang, dan warnanya.\nBanner tim melewati persetujuan yang sama dengan lambang. Bagian mana yang terlihat dipilih ketua tanpa persetujuan baru; jika banner dihapus, banner langsung hilang juga dari halaman publik.\nJika tim yang sudah disetujui mengubah tampilannya, perubahan langsung berlaku di dalam tim, dan untuk publik setelah disetujui lagi.\nTim yang sudah disetujui tercantum di halaman “Semua tim”. Event mereka ada di halaman tim; di komunitas hanya ada event global dari pumpfoil.org.\nJika ketua tim membuat papan peringkat publik, semua orang bisa melihatnya, bahkan tanpa masuk, tapi hanya peringkat, nama tampilan, inisial, dan nilai. Sesi, spot, tanggal, dan foto profil hanya terlihat oleh pengguna yang sudah masuk.\nMesin pencari tidak mengindeks halaman tim.\nKetua tim menentukan siapa yang melihat daftar anggota: hanya anggota atau semua pengguna yang sudah masuk.",
         "team.regeln.oeffentlich.titel": "Apa yang publik",
         "team.regeln.referee.text": "Pemimpin dan moderator tim adalah referee; untuk event global, pumpfoil.org, dan untuk event usulan juga tim yang mengusulkannya. Di referee board mereka bisa mengeluarkan run tertentu dari peringkat event, mis. olahraga lain, kesalahan ukur, perjalanan yang sama terekam dua kali, atau bantuan luar.\nSetiap koreksi melewati langkah terkontrol: draf, ditinjau, diterbitkan. Hanya koreksi yang diterbitkan yang berlaku. Koreksi tampil di halaman event dengan alasan dan komentar publik, dan rider diberi tahu.\nSampai hasil dikunci (4 jam setelah selesai), setiap rider di peringkat bisa meminta referee meninjau run orang lain. Setiap run hanya bisa dilaporkan sekali.\nReferee bisa menerbitkan atau membatalkan koreksi hingga 24 jam setelah hasil dikunci; hasil lalu dihitung ulang. Setelah itu hasilnya final.\nRun yang tidak dikenali tidak bisa ditambahkan di referee board.",
@@ -11037,13 +11105,13 @@ enum LocTeam {
         "team.tafel.strittigHinweis": "{n} sesi dipersoalkan",
         "team.tafel.strittigHinweis1": "1 sesi dipersoalkan",
         "team.tafel.strittigTitel": "Laporan tentang sesi ini belum diputuskan. Sesi tetap dihitung sampai ada keputusan.",
+    ]
+
+    private static let _id13: [String: String] = [
         "team.teilen": "Bagikan",
         "team.uebergebenFrage": "Serahkan posisi ketua kepada {name}? Kamu akan menjadi moderator.",
         "team.vergleich.ausFahrern": "dari {n} rider",
         "team.vergleich.ausFahrern1": "dari 1 rider",
-    ]
-
-    private static let _id13: [String: String] = [
         "team.vergleich.hinweis": "Setiap tim dihitung dari jumlah {n} rider terbaiknya. {sport}, termasuk run tanpa data gerak; hanya tim dengan papan peringkat publik.",
         "team.vergleich.leer": "Belum ada tim dengan sesi pada periode ini.",
         "team.vergleich.titel": "Papan peringkat tim",
@@ -11068,6 +11136,7 @@ enum LocTeam {
     ]
 
     private static let _nb0: [String: String] = [
+        "chat.quoteJump": "Vis den opprinnelige meldingen",
         "fw.1": "km/h (3s)",
         "fw.10": "m høyde",
         "fw.11": "°C",
@@ -11112,10 +11181,10 @@ enum LocTeam {
         "imp.community6": "<b>Kommentarer</b> under økter, med visningsnavn, profilbilde og tidspunkt. Eieren av en økt kan slå av kommentarer i profilen og slette andres kommentarer under økten sin; dine egne kommentarer kan du redigere eller slette i én time. De slettes helt sammen med kontoen din.",
         "imp.community7": "<b>Team</b>: medlemskapene dine med rolle (hvem som ser medlemslisten, bestemmer teamledelsen), plasseringene dine i teamlister og eventmerker på profilsiden din. Detaljer under «Team».",
         "imp.community8": "<b>Chatter</b>: spotchatter kan alle innloggede lese, med visningsnavn og profilbilde. Teamchatten leser bare aktive medlemmer av teamet, direktemeldinger bare de to involverte. Du kan blokkere hvem som helst. Skriver du med utøvere på andre servere, ligger direktemeldingene også på serveren deres.",
-        "imp.community9": "<b>Performance board</b>: alle med konto er automatisk med. Sesongrangeringen viser alle innloggede de 10 beste med visningsnavn, profilbilde, land, poeng og dager på vannet, og viser deg din egen rad og radene til vennene dine. Bare du ser de enkelte dagsplasseringene dine.",
     ]
 
     private static let _nb1: [String: String] = [
+        "imp.community9": "<b>Performance board</b>: alle med konto er automatisk med. Sesongrangeringen viser alle innloggede de 10 beste med visningsnavn, profilbilde, land, poeng og dager på vannet, og viser deg din egen rad og radene til vennene dine. Bare du ser de enkelte dagsplasseringene dine.",
         "imp.communityIntro": "Alle kan opprette en konto. Utøvere fra andre servere i Pumpfoil-nettverket kan logge inn her med kontoen sin og ser det samme. Når du er logget inn, ser du fra <b>alle</b> brukere:",
         "imp.communityNote": "Økter er <b>ikke anonyme</b> — de er knyttet til personen via visningsnavnet. Du kan slette hver enkelt økt når som helst; bare økter du <b>skjuler</b> vises ikke i fellesskapslistene (GPS-only-økter vises også).",
         "imp.communityTitle": "👥 Synlig for alle registrerte (fellesskapet)",
@@ -11160,10 +11229,10 @@ enum LocTeam {
         "imp.garmin5": "<b>Rettighetene dine:</b> du kan når som helst se øktene dine, laste dem ned som fil, slette dem én og én eller fjerne alt med «Slett konto». Du kobler fra kontoen under «Klokke og kontoer» eller i Garmin Connect; da sletter vi det lagrede tilgangstokenet.",
         "imp.garminIntro": "Hvis du kobler til Garmin Connect-kontoen din (frivillig, under «Klokke og kontoer»), gjelder i tillegg:",
         "imp.garminTitle": "Garmin Connect",
-        "imp.gh1": "Repositoriet inneholder også skjermbilder av appene. De kan vise det innloggede medlemmer ser i appen, for eksempel visningsnavn til foilere i rekorder eller som forfattere av klokkelayouter, og spotnavn.",
     ]
 
     private static let _nb2: [String: String] = [
+        "imp.gh1": "Repositoriet inneholder også skjermbilder av appene. De kan vise det innloggede medlemmer ser i appen, for eksempel visningsnavn til foilere i rekorder eller som forfattere av klokkelayouter, og spotnavn.",
         "imp.gh2": "Vil du ikke at navnet ditt skal stå der, skriv til oss, så gjør vi det ugjenkjennelig i de nåværende filene. Eldre versjoner blir liggende i historikken til repositoriet så lenge den ikke skrives om.",
         "imp.gh3": "pumpfoil.org lenker bare til GitHub og laster ikke noe derfra. På github.com gjelder GitHubs personvernerklæring.",
         "imp.gh4": "Pumpfoil utvikles med hjelp fra KI-assistenten Claude, som selv publiserer endringer i kildekoden på GitHub. Brukerdata hører ikke hjemme der og lastes aldri opp med vilje; hver publisering sjekkes automatisk for det. Likevel kan det ikke utelukkes at deler av dem blir offentlige ved en feil, for eksempel visningsnavn, steder og tider for økter eller sensordata (GPS-spor, bevegelsesdata, puls). Det som en gang har ligget på GitHub, kan være kopiert av andre og kan da ikke trekkes helt tilbake. <b>Hvis du ikke vil ta denne risikoen, bør du ikke ta opp eller laste opp økter med Pumpfoil.</b>",
@@ -11208,10 +11277,10 @@ enum LocTeam {
         "imp.owner6": "<b>Aktive spots</b>: spotkartet farger spots grønne der noen trolig pumper akkurat nå. Vi bruker spotet innen 1 km fra telefonopptaket ditt som pågår eller fra posisjonen klokka di sender én gang når du starter den (bare spotet lagres, ikke posisjonen), og etter opplastingen spotet til økta di. Er det ikke noe spot i nærheten, har økta ingen gjenkjente runs eller sletter du den, teller du ikke som aktiv. Et enkelt spot blir bare grønt med minst 4 ryttere de siste 180 dagene; mindre spots farger bare en gruppe, og bare hvis spotene i området hadde mer enn 5 ryttere de siste 90 dagene. Ingen navn vises. Du kan slå det av i profilen («Vis meg på spotkartet»). Har du samtykket til Pumpfoil-nettverket uten å begrense sted og starttid, teller du også med for de grønne spotene på kartene til andre servere (også uten navn; bryteren i profilen gjelder også her).",
         "imp.ownerTitle": "🔒 Bare du (eieren av økten)",
         "imp.privacyText": "Alle opplastede data lagres permanent. For å slette dem bruker du knappen «Slett konto» i profilen din (web-appen eller iOS-/Android-appen) — den fjerner kontoen din permanent med alle økter, rådata og bilder. Det som lå i Pumpfoil-nettverket, sletter de andre serverne etter et slettemerke fra pumpfoil.org, vanligvis i løpet av minutter; endelige resultater fra federationsomfattende eventer blir stående (se «Pumpfoil-nettverket»). Overføringen er kryptert (HTTPS).",
-        "imp.privacyTitle": "Sletting av data",
     ]
 
     private static let _nb3: [String: String] = [
+        "imp.privacyTitle": "Sletting av data",
         "imp.public1": "<b>Opplastede bilder</b> og <b>profilbilder</b>: bildefilene ligger under en tilfeldig lenke som ikke kan gjettes. Alle som kjenner lenken (f.eks. videresendt) kan åpne bildet uten konto. EXIF-/GPS-data i bilder fjernes ved opplasting.",
         "imp.public2": "Selve web-appen og nedlastingen av klokke-appen.",
         "imp.public3": "<b>Offentlige teamlister</b>: gjør ledelsen i et team topplistene offentlige, kan alle se dem uten å logge inn, også via delte eventlenker: plass, visningsnavn, initialer og verdi. Økter, spoter og profilbilder ser bare innloggede. Søkemotorer indekserer ikke teamsider.",
@@ -11233,6 +11302,9 @@ enum LocTeam {
         "imp.ytTitle": "Innebygde YouTube-videoer",
         "leader.totalDistance": "Total distanse på foil",
         "leader.totalTime": "Total tid på foil",
+        "profile.weightHide": "Skjul vekten min for andre",
+        "profile.weightHint": "Valgfritt — vi bruker den til å regne ut effekt (watt). Hver ny økt husker vekten fra den dagen, og du kan endre den per økt. Andre ser den i øktene dine, med mindre du skjuler den nedenfor.",
+        "profile.weightHistory": "Utvikling, fra øktene dine:",
         "ref.ablehnen": "Avvis",
         "ref.alsEntwurf": "Lagre som utkast",
         "ref.anlegen": "Forbered korrigering",
@@ -11253,13 +11325,13 @@ enum LocTeam {
         "ref.fehler.kein_referee": "Bare referees kan gjøre dette.",
         "ref.fehler.melden_vorbei": "Forespørsler stenger når resultatet er låst.",
         "ref.fehler.nicht_in_wertung": "Bare ridere i resultatlisten kan rapportere.",
+    ]
+
+    private static let _nb4: [String: String] = [
         "ref.fehler.nicht_mehr_aenderbar": "Publiserte eller avsluttede korrigeringer kan ikke endres.",
         "ref.fehler.schon_gemeldet": "Denne turen er allerede rapportert.",
         "ref.fehler.schon_vorhanden": "Det finnes allerede en korrigering for denne turen.",
         "ref.fehler.uebergang": "Dette steget er ikke mulig fra nåværende status.",
-    ]
-
-    private static let _nb4: [String: String] = [
         "ref.fehler.zu_viele": "For mange forespørsler for dette eventet.",
         "ref.feldGrund": "Grunn",
         "ref.feldIntern": "Intern notat (kun referees)",
@@ -11301,13 +11373,13 @@ enum LocTeam {
         "ref.status.aufgehoben": "Trukket tilbake",
         "ref.status.entwurf": "Utkast",
         "ref.status.offen": "Til vurdering",
+    ]
+
+    private static let _nb5: [String: String] = [
         "ref.status.veroeffentlicht": "Publisert",
         "ref.titel": "Referee Board",
         "ref.veroeffentlichen": "Publiser",
         "ref.verwerfen": "Forkast",
-    ]
-
-    private static let _nb5: [String: String] = [
         "ref.vonTeilnehmer": "Rapportert av {von}",
         "ref.vorschau": "Vises offentlig",
         "ref.wirdGeprueft": "vurderes",
@@ -11349,13 +11421,13 @@ enum LocTeam {
         "team.automatischAkzeptieren": "Godta innmeldinger automatisk",
         "team.automatischAkzeptierenText": "Ellers bestemmer du eller en moderator over hver forespørsel.",
         "team.banner.entfernen": "Fjern lagbanner",
+    ]
+
+    private static let _nb6: [String: String] = [
         "team.banner.fokusHinweis": "Klikk eller trykk på den delen av bildet som skal være synlig på alle skjermbredder. Under ser du hvordan det ser ut på mobil og datamaskin.",
         "team.banner.handy": "Mobil",
         "team.banner.hinweis": "Bredt bilde over laghodet, helst 1600 × 500 px (minst 800 px bredt, tydelig bredere enn høyt).",
         "team.banner.hochladen": "Last opp lagbanner",
-    ]
-
-    private static let _nb6: [String: String] = [
         "team.banner.rechner": "Datamaskin",
         "team.banner.titel": "Lagbanner",
         "team.beitritt": "Innmelding",
@@ -11397,13 +11469,13 @@ enum LocTeam {
         "team.err.slug_zeichen": "Bare små bokstaver, sifre og bindestreker, ikke først eller sist.",
         "team.err.tafel": "Denne topplisten kan ikke settes opp slik.",
         "team.err.team_nicht_frei": "Bare godkjente lag kan foreslå arrangementer.",
+    ]
+
+    private static let _nb7: [String: String] = [
         "team.err.unbekannt": "Det gikk ikke. Prøv igjen senere.",
         "team.err.vorschlag_vorlauf": "Forslag går bare til 3 dager før start.",
         "team.err.zu_viele_events": "Maks 20 pågående eller kommende arrangementer.",
         "team.err.zu_viele_tafeln": "Maks 20 topplister.",
-    ]
-
-    private static let _nb7: [String: String] = [
         "team.err.zu_viele_teams": "Du leder allerede maksimalt antall lag.",
         "team.err.zu_viele_wartend": "Tre av lagene dine venter allerede på godkjenning.",
         "team.event.alleSpots": "Alle spots",
@@ -11445,13 +11517,13 @@ enum LocTeam {
         "team.event.neu": "Opprett arrangement",
         "team.event.neuLaden": "Oppdater",
         "team.event.nochKeine": "Dette teamet har ingen arrangementer ennå.",
+    ]
+
+    private static let _nb8: [String: String] = [
         "team.event.nochNichts": "Listene vises når arrangementet er i gang.",
         "team.event.ohneDateien": "Tell bare opptak fra klokke, app eller koblet konto (ingen manuelt opplastede FIT-, GPX- eller TCX-filer)",
         "team.event.ohneDateienKurz": "Bare opptak fra klokke, app eller koblet konto teller, ingen opplastede filer.",
         "team.event.ohneVorlage": "Uten mal",
-    ]
-
-    private static let _nb8: [String: String] = [
         "team.event.promotedBy": "promoted by {team}",
         "team.event.regelnTitel": "Regler for arrangementet",
         "team.event.sekunden": "sek",
@@ -11493,13 +11565,13 @@ enum LocTeam {
         "team.event.uebersichtWahl": "Vis i bildet:",
         "team.event.ungewertet": "Ikke rangert: færre enn {n} ryttere med sprint",
         "team.event.uploadsBis": "Økter fra perioden kan lastes opp til {bis}, deretter er resultatet endelig.",
+    ]
+
+    private static let _nb9: [String: String] = [
         "team.event.vergangen": "Tidligere arrangementer",
         "team.event.vorlage": "Mal",
         "team.event.vorschlag.abgelehnt": "Avslått.",
         "team.event.vorschlag.angenommen": "Dette arrangementet er nå globalt og viser «promoted by» med laget deres.",
-    ]
-
-    private static let _nb9: [String: String] = [
         "team.event.vorschlag.gesperrt": "Bare pumpfoil.org endrer tittel, tidsvindu og poengberegning; beskrivelse og bilde styrer dere fortsatt.",
         "team.event.vorschlag.hinweis": "pumpfoil.org vurderer forslaget. Blir det godtatt, teller alle med passende økter, og arrangementet viser «promoted by» med laget deres. Etter det endrer bare pumpfoil.org tittel, tidsvindu og poengberegning. Mulig til 3 dager før start.",
         "team.event.vorschlag.knopf": "Foreslå",
@@ -11541,13 +11613,13 @@ enum LocTeam {
         "team.ics.abo": "Legg til i kalender",
         "team.ics.google": "Google Kalender",
         "team.ics.kopieren": "Kopier kalenderlenke",
+    ]
+
+    private static let _nb10: [String: String] = [
         "team.ics.kopiert": "Kopiert",
         "team.ics.titel": "Abonner på alle globale eventer i kalenderen – nye og endrede eventer dukker opp av seg selv",
         "team.join.anfrage": "Forespørselen din går til lagets leder, som bestemmer.",
         "team.join.anfrageProfil": "For å vurdere den ser lederen hvilke spotter og idretter du har vært ute på så langt (bare antall økter).",
-    ]
-
-    private static let _nb10: [String: String] = [
         "team.join.anfragen": "Send forespørsel",
         "team.join.angefragt": "Forespørselen er sendt.",
         "team.join.beitreten": "Bli med",
@@ -11589,13 +11661,13 @@ enum LocTeam {
         "team.loeschenText": "Laget forsvinner straks for alle, med lister, arrangementer og lagchat. Vi tar vare på dataene inntil videre, så et lag som er slettet ved en feil kan gjenopprettes. Skriv lagnavnet «{name}» for å bekrefte.",
         "team.logbuch": "Loggbok",
         "team.logbuch.gebrochen": "{name} slår «{was}» med {wert} (før: {vorher}, {vorherWert})",
+    ]
+
+    private static let _nb11: [String: String] = [
         "team.logbuch.start": "{name} har «{was}» med {wert}",
         "team.logbuchHinweis": "Hvem som slo hvilken lagrekord, og når. Oppdateres hver natt.",
         "team.logbuchLeer": "Ingen oppføringer ennå. Den første stillingen kommer natten etter at topplistene er satt opp.",
         "team.logoHochladen": "Last opp våpenskjold",
-    ]
-
-    private static let _nb11: [String: String] = [
         "team.meine": "Mine lag",
         "team.mitglieder": "Medlemmer",
         "team.mitgliederAnzahl": "{n} medlemmer",
@@ -11637,13 +11709,13 @@ enum LocTeam {
         "team.regeln.konto.text": "Personen forsvinner fra alle lag og topplister, også fra frosne arrangementsresultater. De nedenfor rykker opp.\nLedet personen et lag, tar moderatoren med lengst fartstid over, ellers medlemmet med lengst fartstid. Er det ingen igjen, slettes laget.",
         "team.regeln.konto.titel": "Når en konto slettes",
         "team.regeln.link": "Lagregler",
+    ]
+
+    private static let _nb12: [String: String] = [
         "team.regeln.loeschen.text": "Bare lederen kan slette laget, og bare ved å skrive inn lagnavnet som bekreftelse.\nDa er laget borte for alle: medlemskap, lister, loggbok, arrangementer og lagchatten. Vi tar vare på dataene inntil videre, så et lag som er slettet ved en feil kan gjenopprettes.\nAdressen til laget forblir sperret og gis aldri til et annet lag.",
         "team.regeln.loeschen.titel": "Slette laget",
         "team.regeln.logbuch.text": "Loggboken holder rede på hvem som slo hvilken lagrekord, og når. Den oppdateres hver natt.\nDen første oppføringen i en toppliste er stillingen den første natten etter at den ble opprettet.\nFor beste verdier teller hver forbedring, også din egen. For summer teller det bare når noen tar ledelsen.\nSynker en rekord fordi en økt ble slettet eller noen meldte seg ut, rettes det stille, uten oppføring.",
         "team.regeln.logbuch.titel": "Loggbok",
-    ]
-
-    private static let _nb12: [String: String] = [
         "team.regeln.oeffentlich.text": "Internt kan et lag gjøre alt. Utad vises det først når vi har sett på og godkjent navn, adresse, beskrivelse, våpenskjold og farge.\nLagbanneret går gjennom samme godkjenning som våpenskjoldet. Hvilken del som vises, velger lederen uten ny godkjenning; fjerner lederen banneret, forsvinner det straks også fra den offentlige siden.\nEndrer et godkjent lag utseendet sitt, gjelder det i laget med en gang, utad først etter ny godkjenning.\nGodkjente lag står på siden «Alle lag». Eventene deres står på lagsiden; i fellesskapet står bare de globale eventene fra pumpfoil.org.\nGjør lederen topplistene offentlige, ser alle dem, også uten innlogging, men bare plass, visningsnavn, initialer og verdi. Økter, spots, datoer og profilbilder ser bare innloggede brukere.\nSøkemotorer indekserer ikke lagsider.\nLederen bestemmer hvem som ser medlemslisten: bare medlemmer eller alle innloggede.",
         "team.regeln.oeffentlich.titel": "Hva som er offentlig",
         "team.regeln.referee.text": "Teamledelse og moderatorer er refereene; for globale eventer er det pumpfoil.org, og for et foreslått arrangement også laget som foreslo det. I referee board kan de ta enkelt-turer ut av resultatlisten, f.eks. ved annen sport, målefeil, samme tur registrert to ganger eller ytre hjelp.\nHver korrigering går gjennom kontrollerte steg: utkast, til vurdering, publisert. Bare publiserte korrigeringer gjelder. De vises på eventsiden med grunn og offentlig kommentar, og rideren får beskjed.\nFrem til resultatet låses (4 timer etter slutt) kan alle ridere i resultatlisten be refereene vurdere en annens tur. Hver tur kan bare rapporteres én gang.\nReferees kan publisere eller trekke tilbake korrigeringer til 24 timer etter at resultatet ble låst; resultatet beregnes da på nytt. Etter det er det endelig.\nTurer som ikke ble gjenkjent kan ikke legges til i referee board.",
@@ -11685,13 +11757,13 @@ enum LocTeam {
         "team.tafel.strittigHinweis": "{n} omstridte økter",
         "team.tafel.strittigHinweis1": "1 omstridt økt",
         "team.tafel.strittigTitel": "En melding om denne økten er ikke avgjort ennå. Den teller til det er avgjort.",
+    ]
+
+    private static let _nb13: [String: String] = [
         "team.teilen": "Del",
         "team.uebergebenFrage": "Overlate lederrollen til {name}? Du blir da moderator.",
         "team.vergleich.ausFahrern": "fra {n} ryttere",
         "team.vergleich.ausFahrern1": "fra 1 rytter",
-    ]
-
-    private static let _nb13: [String: String] = [
         "team.vergleich.hinweis": "Hvert lag teller summen av sine {n} beste ryttere. {sport}, også turer uten bevegelsesdata; bare lag med offentlige topplister.",
         "team.vergleich.leer": "Ingen lag har en økt i denne perioden ennå.",
         "team.vergleich.titel": "Lagtopplister",
@@ -11716,6 +11788,7 @@ enum LocTeam {
     ]
 
     private static let _hr0: [String: String] = [
+        "chat.quoteJump": "Prikaži izvornu poruku",
         "fw.1": "km/h (3s)",
         "fw.10": "m vis.",
         "fw.11": "°C",
@@ -11760,10 +11833,10 @@ enum LocTeam {
         "imp.community6": "<b>Komentare</b> na sesijama, s prikaznim imenom, profilnom slikom i vremenom. Vlasnik sesije može isključiti komentare u profilu i brisati tuđe komentare na svojoj sesiji; svoje komentare možeš uređivati ili brisati jedan sat. Brišu se u potpunosti zajedno s tvojim računom.",
         "imp.community7": "<b>Timovi</b>: tvoja članstva i uloga (tko vidi popis članova određuju voditelji tima), tvoja mjesta na ljestvicama timova i značke događaja na tvojoj profilnoj stranici. Detalji pod „Timovi“.",
         "imp.community8": "<b>Chatovi</b>: chatove spotova mogu čitati svi prijavljeni korisnici, s prikaznim imenom i profilnom slikom. Chatove tima čitaju samo aktivni članovi tima, izravne poruke samo dvije uključene osobe. Možeš blokirati bilo koga. Ako se dopisuješ s vozačima s drugih poslužitelja, izravne poruke nalaze se i na njihovu poslužitelju.",
-        "imp.community9": "<b>Performance board</b>: svi s računom sudjeluju automatski. Sezonska ljestvica svim prijavljenim korisnicima prikazuje prvih 10 s prikaznim imenom, profilnom slikom, zemljom, bodovima i danima na vodi, a tebi i tvoj redak te retke tvojih prijatelja. Svoje pojedinačne dnevne plasmane vidiš samo ti.",
     ]
 
     private static let _hr1: [String: String] = [
+        "imp.community9": "<b>Performance board</b>: svi s računom sudjeluju automatski. Sezonska ljestvica svim prijavljenim korisnicima prikazuje prvih 10 s prikaznim imenom, profilnom slikom, zemljom, bodovima i danima na vodi, a tebi i tvoj redak te retke tvojih prijatelja. Svoje pojedinačne dnevne plasmane vidiš samo ti.",
         "imp.communityIntro": "Svatko može otvoriti račun. Vozači s drugih poslužitelja Pumpfoil mreže mogu se ovdje prijaviti svojim računom i vide isto. Nakon prijave vidiš od <b>svih</b> korisnika:",
         "imp.communityNote": "Sesije <b>nisu anonimne</b> — povezane su s osobom preko prikaznog imena. Svaku sesiju možeš pojedinačno izbrisati u bilo kojem trenutku; samo sesije koje <b>sakriješ</b> ne pojavljuju se na popisima zajednice (prikazuju se i sesije samo s GPS-om).",
         "imp.communityTitle": "👥 Vidljivo svakoj registriranoj osobi (zajednica)",
@@ -11808,10 +11881,10 @@ enum LocTeam {
         "imp.garmin5": "<b>Tvoja prava:</b> svoje sesije možeš pogledati bilo kada, preuzeti ih kao datoteku, brisati ih jednu po jednu ili sve ukloniti s „Izbriši račun“. Račun odspajaš pod „Sat i računi“ ili u Garmin Connectu; tada brišemo spremljeni pristupni token.",
         "imp.garminIntro": "Ako povežeš svoj Garmin Connect račun (neobavezno, pod „Sat i računi“), vrijedi i sljedeće:",
         "imp.garminTitle": "Garmin Connect",
-        "imp.gh1": "Repozitorij sadrži i snimke zaslona aplikacija. One mogu prikazivati ono što prijavljeni članovi vide u aplikaciji, na primjer prikazna imena vozača u rekordima ili kao autora rasporeda za sat, te nazive spotova.",
     ]
 
     private static let _hr2: [String: String] = [
+        "imp.gh1": "Repozitorij sadrži i snimke zaslona aplikacija. One mogu prikazivati ono što prijavljeni članovi vide u aplikaciji, na primjer prikazna imena vozača u rekordima ili kao autora rasporeda za sat, te nazive spotova.",
         "imp.gh2": "Ako ne želiš da se tvoje ime ondje pojavljuje, piši nam i učinit ćemo ga neprepoznatljivim u trenutnim datotekama. Starije verzije ostaju u povijesti repozitorija, osim ako se ta povijest prepiše.",
         "imp.gh3": "pumpfoil.org samo vodi poveznicom na GitHub i odande ništa ne učitava. Kad otvoriš github.com, vrijedi GitHubova vlastita izjava o privatnosti.",
         "imp.gh4": "Pumpfoil se razvija uz pomoć AI asistenta Claude, koji sam objavljuje promjene izvornog koda na GitHubu. Korisnički podaci ne pripadaju tamo i nikad se namjerno ne prenose; svaka se objava automatski provjerava na to. Ipak, ne može se isključiti da dijelovi postanu javni greškom, na primjer prikazna imena, mjesta i vremena sesija ili podaci senzora (GPS tragovi, podaci o pokretu, puls). Sve što je jednom bilo na GitHubu drugi su možda kopirali i to se tada više ne može u potpunosti povući. <b>Ako ne želiš preuzeti taj rizik, molimo te da ne snimaš i ne prenosiš sesije s Pumpfoilom.</b>",
@@ -11856,10 +11929,10 @@ enum LocTeam {
         "imp.owner6": "<b>Aktivni spotovi</b>: karta spotova boji zeleno spotove na kojima netko vjerojatno upravo pumpa. Uzimamo spot unutar 1 km od tvoje snimke na mobitelu u tijeku ili od položaja koji tvoj sat jednom javi kad ga pokreneš (sprema se samo spot, ne položaj), a nakon prijenosa spot tvoje sesije. Ako u blizini nema spota, sesija nema prepoznatih vožnji ili je izbrišeš, ne računaš se kao aktivan. Pojedinačni spot postaje zelen tek s najmanje 4 vozača u zadnjih 180 dana; manji spotovi boje samo skupinu, i to samo ako su spotovi u tom području imali više od 5 vozača u zadnjih 90 dana. Imena se ne prikazuju. Možeš to isključiti u profilu (\"Prikaži me na karti spotova\"). Ako si dao privolu za Pumpfoil mrežu i nisi ograničio mjesto i vrijeme početka, računaš se i za zelene spotove na kartama drugih poslužitelja (također bez imena; prekidač u profilu vrijedi i za to).",
         "imp.ownerTitle": "🔒 Samo ti (vlasnik sesije)",
         "imp.privacyText": "Svi učitani podaci spremaju se trajno. Za brisanje koristi gumb „Izbriši račun“ u profilu (web aplikacija ili iOS/Android aplikacija) — trajno uklanja tvoj račun sa svim sesijama, sirovim podacima i fotografijama. Ono što je bilo u Pumpfoil mreži ostali poslužitelji brišu nakon oznake brisanja s pumpfoil.org, obično u roku od nekoliko minuta; konačni rezultati događaja na razini federacije ostaju (vidi „Pumpfoil mreža“). Prijenos je šifriran (HTTPS).",
-        "imp.privacyTitle": "Brisanje podataka",
     ]
 
     private static let _hr3: [String: String] = [
+        "imp.privacyTitle": "Brisanje podataka",
         "imp.public1": "<b>Učitane fotografije</b> i <b>profilne slike</b>: datoteke slika nalaze se pod nasumičnom poveznicom koju je nemoguće pogoditi. Tko zna tu poveznicu (npr. proslijeđenu), može otvoriti sliku bez računa. EXIF/GPS podaci u fotografijama uklanjaju se pri učitavanju.",
         "imp.public2": "Sama web aplikacija i preuzimanje aplikacije za sat.",
         "imp.public3": "<b>Javne ljestvice timova</b>: ako voditelji tima učine njegove ljestvice javnima, svatko ih može vidjeti bez prijave, i preko podijeljenih poveznica događaja: mjesto, prikazno ime, inicijali i vrijednost. Sesije, spotovi i profilne slike vidljivi su samo prijavljenim korisnicima. Tražilice ne indeksiraju stranice timova.",
@@ -11881,6 +11954,9 @@ enum LocTeam {
         "imp.ytTitle": "Ugrađeni YouTube videozapisi",
         "leader.totalDistance": "Ukupna udaljenost na foilu",
         "leader.totalTime": "Ukupno vrijeme na foilu",
+        "profile.weightHide": "Sakrij moju težinu od drugih vozača",
+        "profile.weightHint": "Neobavezno — koristimo je za snagu (vati). Svaka nova sesija zadržava težinu od tog dana, a možeš je promijeniti za svaku sesiju. Drugi je vide u tvojim sesijama, osim ako je sakriješ ispod.",
+        "profile.weightHistory": "Kroz vrijeme, iz tvojih sesija:",
         "ref.ablehnen": "Odbij",
         "ref.alsEntwurf": "Spremi kao nacrt",
         "ref.anlegen": "Pripremi ispravak",
@@ -11901,13 +11977,13 @@ enum LocTeam {
         "ref.fehler.kein_referee": "Ovo mogu samo suci.",
         "ref.fehler.melden_vorbei": "Zahtjevi se zatvaraju kad se rezultati utvrde.",
         "ref.fehler.nicht_in_wertung": "Samo vozači na ljestvici mogu prijavljivati vožnje.",
+    ]
+
+    private static let _hr4: [String: String] = [
         "ref.fehler.nicht_mehr_aenderbar": "Objavljeni ili zatvoreni ispravci više se ne mogu uređivati.",
         "ref.fehler.schon_gemeldet": "Ova vožnja je već prijavljena.",
         "ref.fehler.schon_vorhanden": "Za ovu vožnju već postoji ispravak.",
         "ref.fehler.uebergang": "Ovaj korak nije moguć iz trenutnog statusa.",
-    ]
-
-    private static let _hr4: [String: String] = [
         "ref.fehler.zu_viele": "Previše zahtjeva za ovaj događaj.",
         "ref.feldGrund": "Razlog",
         "ref.feldIntern": "Interna bilješka (samo suci)",
@@ -11949,13 +12025,13 @@ enum LocTeam {
         "ref.status.aufgehoben": "Povučeno",
         "ref.status.entwurf": "Nacrt",
         "ref.status.offen": "Na pregledu",
+    ]
+
+    private static let _hr5: [String: String] = [
         "ref.status.veroeffentlicht": "Objavljeno",
         "ref.titel": "Sudačka ploča",
         "ref.veroeffentlichen": "Objavi",
         "ref.verwerfen": "Odbaci",
-    ]
-
-    private static let _hr5: [String: String] = [
         "ref.vonTeilnehmer": "Prijavio/la {von}",
         "ref.vorschau": "Javno prikazano",
         "ref.wirdGeprueft": "na pregledu",
@@ -11997,13 +12073,13 @@ enum LocTeam {
         "team.automatischAkzeptieren": "Automatski prihvati prijave",
         "team.automatischAkzeptierenText": "Inače ti ili moderator odlučujete o svakom zahtjevu.",
         "team.banner.entfernen": "Ukloni banner tima",
+    ]
+
+    private static let _hr6: [String: String] = [
         "team.banner.fokusHinweis": "Klikni ili dodirni dio slike koji treba ostati vidljiv na svakoj širini zaslona. Ispod vidiš kako izgleda na mobitelu i računalu.",
         "team.banner.handy": "Mobitel",
         "team.banner.hinweis": "Široka slika iznad zaglavlja tima, idealno 1600 × 500 px (najmanje 800 px široka, jasno šira nego viša).",
         "team.banner.hochladen": "Prenesi banner tima",
-    ]
-
-    private static let _hr6: [String: String] = [
         "team.banner.rechner": "Računalo",
         "team.banner.titel": "Banner tima",
         "team.beitritt": "Pridruživanje",
@@ -12045,13 +12121,13 @@ enum LocTeam {
         "team.err.slug_zeichen": "Samo mala slova, znamenke i crtice, ne na početku ni na kraju.",
         "team.err.tafel": "Ova ljestvica se ne može tako postaviti.",
         "team.err.team_nicht_frei": "Samo odobreni timovi mogu predlagati događaje.",
+    ]
+
+    private static let _hr7: [String: String] = [
         "team.err.unbekannt": "Nije uspjelo. Pokušaj ponovno kasnije.",
         "team.err.vorschlag_vorlauf": "Događaji se mogu predložiti samo do 3 dana prije početka.",
         "team.err.zu_viele_events": "Najviše 20 aktivnih ili nadolazećih događaja.",
         "team.err.zu_viele_tafeln": "Najviše 20 ljestvica.",
-    ]
-
-    private static let _hr7: [String: String] = [
         "team.err.zu_viele_teams": "Već vodiš najveći dopušteni broj timova.",
         "team.err.zu_viele_wartend": "Tri tvoja tima već čekaju odobrenje.",
         "team.event.alleSpots": "Svi spotovi",
@@ -12093,13 +12169,13 @@ enum LocTeam {
         "team.event.neu": "Izradi događaj",
         "team.event.neuLaden": "Osvježi",
         "team.event.nochKeine": "Ovaj tim još nema događaja.",
+    ]
+
+    private static let _hr8: [String: String] = [
         "team.event.nochNichts": "Ljestvice se pojavljuju kad događaj počne.",
         "team.event.ohneDateien": "Računaj samo snimke sa sata, iz aplikacije ili s povezanog računa (bez ručno prenesenih FIT, GPX ili TCX datoteka)",
         "team.event.ohneDateienKurz": "Računaju se samo snimke sa sata, iz aplikacije ili s povezanog računa, bez prenesenih datoteka.",
         "team.event.ohneVorlage": "Bez predloška",
-    ]
-
-    private static let _hr8: [String: String] = [
         "team.event.promotedBy": "promovira {team}",
         "team.event.regelnTitel": "Pravila događaja",
         "team.event.sekunden": "s",
@@ -12141,13 +12217,13 @@ enum LocTeam {
         "team.event.uebersichtWahl": "Prikaži na slici:",
         "team.event.ungewertet": "Nije rangirano: manje od {n} vozača sa sprintom",
         "team.event.uploadsBis": "Sesije iz okvira mogu se prenijeti do {bis}, zatim je rezultat konačan.",
+    ]
+
+    private static let _hr9: [String: String] = [
         "team.event.vergangen": "Prošli događaji",
         "team.event.vorlage": "Predložak",
         "team.event.vorschlag.abgelehnt": "Odbijeno.",
         "team.event.vorschlag.angenommen": "Ovaj događaj je sada globalan i prikazuje „promovira“ s tvojim timom.",
-    ]
-
-    private static let _hr9: [String: String] = [
         "team.event.vorschlag.gesperrt": "Naslov, vremenski okvir i bodovanje mijenja samo pumpfoil.org; opis i sliku i dalje možeš uređivati.",
         "team.event.vorschlag.hinweis": "pumpfoil.org provjerava prijedlog. Ako bude prihvaćen, računa se svatko s odgovarajućim sesijama, a događaj prikazuje „promovira“ s tvojim timom. Nakon toga naslov, vremenski okvir i bodovanje mijenja samo pumpfoil.org. Moguće do 3 dana prije početka.",
         "team.event.vorschlag.knopf": "Predloži",
@@ -12189,13 +12265,13 @@ enum LocTeam {
         "team.ics.abo": "Dodaj u kalendar",
         "team.ics.google": "Google kalendar",
         "team.ics.kopieren": "Kopiraj poveznicu kalendara",
+    ]
+
+    private static let _hr10: [String: String] = [
         "team.ics.kopiert": "Kopirano",
         "team.ics.titel": "Pretplati se na sve globalne događaje u svom kalendaru - novi i promijenjeni događaji pojavljuju se automatski",
         "team.join.anfrage": "Tvoj zahtjev ide voditelju tima, koji odlučuje.",
         "team.join.anfrageProfil": "Za provjeru vide na kojim si spotovima i u kojim sportovima dosad bio (samo broj sesija).",
-    ]
-
-    private static let _hr10: [String: String] = [
         "team.join.anfragen": "Pošalji zahtjev",
         "team.join.angefragt": "Zahtjev poslan.",
         "team.join.beitreten": "Pridruži se",
@@ -12237,13 +12313,13 @@ enum LocTeam {
         "team.loeschenText": "Tim odmah nestaje za sve, zajedno s ljestvicama, događajima i chatom tima. Podatke zasad čuvamo kako bi se greškom izbrisan tim mogao vratiti. Za potvrdu upiši naziv tima „{name}“.",
         "team.logbuch": "Dnevnik",
         "team.logbuch.gebrochen": "{name} obara „{was}“ s {wert} (prije: {vorher}, {vorherWert})",
+    ]
+
+    private static let _hr11: [String: String] = [
         "team.logbuch.start": "{name} drži „{was}“ s {wert}",
         "team.logbuchHinweis": "Tko je i kada oborio koji rekord tima. Ažurira se svake noći.",
         "team.logbuchLeer": "Još nema unosa. Prvo stanje pojavljuje se noć nakon postavljanja ljestvica.",
         "team.logoHochladen": "Prenesi grb",
-    ]
-
-    private static let _hr11: [String: String] = [
         "team.meine": "Moji timovi",
         "team.mitglieder": "Članovi",
         "team.mitgliederAnzahl": "Članova: {n}",
@@ -12285,13 +12361,13 @@ enum LocTeam {
         "team.regeln.konto.text": "Osoba nestaje iz svih timova i ljestvica, i iz zamrznutih rezultata događaja. Oni ispod pomiču se prema gore.\nAko je vodila tim, preuzima najdugovječniji moderator, inače najdugovječniji član. Ako nitko ne ostane, tim se briše.",
         "team.regeln.konto.titel": "Kad se račun izbriše",
         "team.regeln.link": "Pravila tima",
+    ]
+
+    private static let _hr12: [String: String] = [
         "team.regeln.loeschen.text": "Samo voditelj tima može izbrisati tim, i to samo upisivanjem imena tima kao potvrde.\nTim tada nestaje za sve: članstva, ljestvice, dnevnik, događaji i timski chat. Podatke zasad čuvamo kako bi se greškom izbrisan tim mogao vratiti.\nAdresa tima ostaje blokirana i nikad se ne dodjeljuje drugom timu.",
         "team.regeln.loeschen.titel": "Brisanje tima",
         "team.regeln.logbuch.text": "Dnevnik bilježi tko je i kada srušio koji timski rekord. Ažurira se svake noći.\nPrvi unos ljestvice je stanje prve noći nakon njezina postavljanja.\nZa najbolje vrijednosti broji se svako poboljšanje, i vlastito. Za zbrojeve se broji samo kad netko preuzme vodstvo.\nAko rekord padne jer je sesija izbrisana ili je netko izašao, ispravlja se tiho, bez unosa.",
         "team.regeln.logbuch.titel": "Dnevnik",
-    ]
-
-    private static let _hr12: [String: String] = [
         "team.regeln.oeffentlich.text": "Iznutra tim može sve. Drugima se prikazuje tek kad pregledamo i odobrimo njegovo ime, adresu, opis, grb i boju.\nBanner tima prolazi isto odobrenje kao grb. Voditelj tima bira koji je dio vidljiv bez novog odobrenja; ako ukloni banner, on odmah nestaje i s javne stranice.\nAko odobreni tim promijeni izgled, to unutar tima vrijedi odmah, a za javnost nakon novog odobrenja.\nOdobreni timovi navedeni su na stranici „Svi timovi“. Njihovi događaji su na stranici tima; zajednica prikazuje samo globalne događaje pumpfoil.org-a.\nAko voditelj učini ljestvice javnima, svi ih mogu vidjeti, čak i bez prijave, ali samo mjesto, prikazno ime, inicijale i vrijednost. Sesije, spotovi, datumi i profilne slike vidljivi su samo prijavljenima.\nTražilice ne indeksiraju stranice timova.\nVoditelj odlučuje tko vidi popis članova: samo članovi ili svi prijavljeni korisnici.",
         "team.regeln.oeffentlich.titel": "Što je javno",
         "team.regeln.referee.text": "Voditelji tima i moderatori djeluju kao suci; za globalne događaje to je pumpfoil.org, a za predloženi događaj i tim koji ga je predložio. Na sudačkoj ploči mogu izuzeti pojedine vožnje iz poretka događaja, npr. drugi sport, pogrešku mjerenja, istu vožnju snimljenu dvaput ili pomoć izvana.\nSvaka ispravka prolazi kontrolirane korake: nacrt, u pregledu, objavljeno. Učinak imaju samo objavljene ispravke. Prikazuju se na stranici događaja s razlogom i javnim komentarom, a vozač dobiva obavijest.\nDok rezultat nije zamrznut (4 sata nakon kraja), svaki vozač u poretku može zamoliti suce da pregledaju tuđu vožnju. Svaka vožnja može se prijaviti samo jednom.\nSuci mogu objaviti ili povući ispravke do 24 sata nakon zamrzavanja rezultata; rezultat se tada ponovno izračunava. Nakon toga je konačan.\nVožnje koje nisu prepoznate ne mogu se dodati na sudačkoj ploči.",
@@ -12333,13 +12409,13 @@ enum LocTeam {
         "team.tafel.strittigHinweis": "Spornih sesija trenutačno: {n}",
         "team.tafel.strittigHinweis1": "1 sesija je trenutačno sporna",
         "team.tafel.strittigTitel": "O prijavi protiv ove sesije još nije odlučeno. Računa se dok se ne odluči.",
+    ]
+
+    private static let _hr13: [String: String] = [
         "team.teilen": "Podijeli",
         "team.uebergebenFrage": "Predati vodstvo korisniku {name}? Ti postaješ moderator.",
         "team.vergleich.ausFahrern": "od {n} vozača",
         "team.vergleich.ausFahrern1": "od 1 vozača",
-    ]
-
-    private static let _hr13: [String: String] = [
         "team.vergleich.hinweis": "Svaki tim broji zbroj svojih najboljih {n} vozača. {sport}, uključujući vožnje bez podataka o kretanju; samo timovi s javnim ljestvicama.",
         "team.vergleich.leer": "Nijedan tim još nema sesiju u ovom razdoblju.",
         "team.vergleich.titel": "Timske ljestvice",
@@ -12364,6 +12440,7 @@ enum LocTeam {
     ]
 
     private static let _da0: [String: String] = [
+        "chat.quoteJump": "Vis oprindelig besked",
         "fw.1": "km/h (3s)",
         "fw.10": "m højde",
         "fw.11": "°C",
@@ -12408,10 +12485,10 @@ enum LocTeam {
         "imp.community6": "<b>Kommentarer</b> til sessioner, med visningsnavn, profilbillede og tidspunkt. Ejeren af en session kan slå kommentarer fra i sin profil og slette andres kommentarer på sin session; du kan redigere eller slette dine egne kommentarer i én time. De slettes fuldstændigt sammen med din konto.",
         "imp.community7": "<b>Hold</b>: dine medlemskaber og din rolle (hvem der ser medlemslisten, bestemmer holdets ledere), dine placeringer i holdranglister og event-badges på din profilside. Detaljer under »Hold«.",
         "imp.community8": "<b>Chats</b>: spot-chats kan læses af alle indloggede brugere, med visningsnavn og profilbillede. Hold-chats læses kun af aktive medlemmer af holdet, direkte beskeder kun af de to involverede. Du kan blokere hvem som helst. Skriver du med ryttere på andre servere, ligger direktebeskederne også på deres server.",
-        "imp.community9": "<b>Performance board</b>: alle med en konto er automatisk med. Sæsonranglisten viser alle indloggede brugere top 10 med visningsnavn, profilbillede, land, point og dage på vandet, og viser dig din egen række og dine venners. Kun du ser dine enkelte dagsplaceringer.",
     ]
 
     private static let _da1: [String: String] = [
+        "imp.community9": "<b>Performance board</b>: alle med en konto er automatisk med. Sæsonranglisten viser alle indloggede brugere top 10 med visningsnavn, profilbillede, land, point og dage på vandet, og viser dig din egen række og dine venners. Kun du ser dine enkelte dagsplaceringer.",
         "imp.communityIntro": "Alle kan oprette en konto. Ryttere fra andre servere i Pumpfoil-netværket kan logge ind her med deres konto og ser det samme. Når du er logget ind, ser du fra <b>alle</b> brugere:",
         "imp.communityNote": "Sessioner er <b>ikke anonyme</b> — de er knyttet til personen via visningsnavnet. Du kan til enhver tid slette hver session enkeltvis; kun sessioner, du <b>skjuler</b>, vises ikke i fællesskabets lister (sessioner kun med GPS vises også).",
         "imp.communityTitle": "👥 Synligt for alle registrerede (fællesskab)",
@@ -12456,10 +12533,10 @@ enum LocTeam {
         "imp.garmin5": "<b>Dine rettigheder:</b> du kan til enhver tid se dine sessioner, downloade dem som fil, slette dem en ad gangen eller fjerne alt med »Slet konto«. Du afbryder kontoforbindelsen under »Ur & konti« eller i Garmin Connect; vi sletter derefter det gemte adgangstoken.",
         "imp.garminIntro": "Hvis du forbinder din Garmin Connect-konto (valgfrit, under »Ur & konti«), gælder desuden følgende:",
         "imp.garminTitle": "Garmin Connect",
-        "imp.gh1": "Repositoriet indeholder også skærmbilleder af apps. De kan vise, hvad indloggede medlemmer ser i appen, fx rytteres visningsnavne i rekorder eller som forfattere af ur-layouts, og spotnavne.",
     ]
 
     private static let _da2: [String: String] = [
+        "imp.gh1": "Repositoriet indeholder også skærmbilleder af apps. De kan vise, hvad indloggede medlemmer ser i appen, fx rytteres visningsnavne i rekorder eller som forfattere af ur-layouts, og spotnavne.",
         "imp.gh2": "Hvis du ikke vil have dit navn vist der, så skriv til os, så gør vi det ukendeligt i de aktuelle filer. Ældre versioner forbliver i repositoriets historik, medmindre historikken omskrives.",
         "imp.gh3": "pumpfoil.org linker kun til GitHub og indlæser intet derfra. Når du åbner github.com, gælder GitHubs egen privatlivserklæring.",
         "imp.gh4": "Pumpfoil udvikles med hjælp fra AI-assistenten Claude, som selv offentliggør ændringer af kildekoden på GitHub. Brugerdata hører ikke hjemme der og uploades aldrig med vilje; hver offentliggørelse tjekkes automatisk for det. Alligevel kan det ikke udelukkes, at dele af dem ved en fejl bliver offentlige, fx visningsnavne, steder og tidspunkter for sessioner eller sensordata (GPS-spor, bevægelsesdata, puls). Alt, der én gang har været på GitHub, kan være kopieret af andre og kan så ikke længere trækkes helt tilbage. <b>Hvis du ikke vil løbe denne risiko, så lad være med at optage eller uploade sessioner med Pumpfoil.</b>",
@@ -12504,10 +12581,10 @@ enum LocTeam {
         "imp.owner6": "<b>Aktive spots</b>: spotkortet farver spots grønne, hvor nogen sandsynligvis pumper lige nu. Vi tager spottet inden for 1 km fra din igangværende telefonoptagelse eller fra den position, dit ur melder én gang, når du starter det (kun spottet gemmes, ikke positionen), og efter upload spottet for din session. Er der intet spot i nærheden, har sessionen ingen registrerede ture, eller sletter du den, tæller du ikke som aktiv. Et enkelt spot bliver kun grønt med mindst 4 ryttere de seneste 180 dage; mindre spots farver kun en gruppe, og kun hvis spottene i området havde mere end 5 ryttere de seneste 90 dage. Der vises ingen navne. Du kan slå det fra i din profil (»Vis mig på spotkortet«). Har du givet samtykke til Pumpfoil-netværket uden at begrænse sted og starttid, tæller du også med for de grønne spots på andre serveres kort (ligeledes uden navne; kontakten i profilen gælder også her).",
         "imp.ownerTitle": "🔒 Kun dig (sessionens ejer)",
         "imp.privacyText": "Alle uploadede data gemmes permanent. For at slette dem skal du bruge knappen »Slet konto« i din profil (webapp eller iOS/Android-app) — den fjerner permanent din konto med alle sessioner, rådata og fotos. Det, der lå i Pumpfoil-netværket, sletter de andre servere efter en sletningsmarkering fra pumpfoil.org, som regel inden for minutter; endelige resultater af federationsdækkende events bliver stående (se »Pumpfoil-netværk«). Overførslen er krypteret (HTTPS).",
-        "imp.privacyTitle": "Sletning af data",
     ]
 
     private static let _da3: [String: String] = [
+        "imp.privacyTitle": "Sletning af data",
         "imp.public1": "<b>Uploadede fotos</b> og <b>profilbilleder</b>: billedfilerne ligger under et tilfældigt link, der ikke kan gættes. Alle, der kender linket (fx videresendt), kan åbne billedet uden konto. EXIF/GPS-data i fotos fjernes ved upload.",
         "imp.public2": "Selve webappen og download af ur-appen.",
         "imp.public3": "<b>Offentlige holdranglister</b>: hvis et holds ledere gør dets ranglister offentlige, kan alle se dem uden login, også via delte event-links: plads, visningsnavn, initialer og værdi. Sessioner, spots og profilbilleder er kun synlige for indloggede brugere. Søgemaskiner indekserer ikke holdsider.",
@@ -12529,6 +12606,9 @@ enum LocTeam {
         "imp.ytTitle": "Indlejrede YouTube-videoer",
         "leader.totalDistance": "Samlet distance på foilen",
         "leader.totalTime": "Samlet tid på foilen",
+        "profile.weightHide": "Skjul min vægt for andre ryttere",
+        "profile.weightHint": "Valgfrit — vi bruger den til effekt (watt). Hver ny session beholder vægten fra den dag, og du kan ændre den pr. session. Andre ser den i dine sessioner, medmindre du skjuler den nedenfor.",
+        "profile.weightHistory": "Over tid, fra dine sessioner:",
         "ref.ablehnen": "Afvis",
         "ref.alsEntwurf": "Gem som kladde",
         "ref.anlegen": "Forbered korrektion",
@@ -12549,13 +12629,13 @@ enum LocTeam {
         "ref.fehler.kein_referee": "Kun dommere kan gøre dette.",
         "ref.fehler.melden_vorbei": "Anmodninger lukkes, når resultaterne ligger fast.",
         "ref.fehler.nicht_in_wertung": "Kun ryttere i ranglisten kan anmelde ture.",
+    ]
+
+    private static let _da4: [String: String] = [
         "ref.fehler.nicht_mehr_aenderbar": "Offentliggjorte eller lukkede korrektioner kan ikke længere redigeres.",
         "ref.fehler.schon_gemeldet": "Denne tur er allerede anmeldt.",
         "ref.fehler.schon_vorhanden": "Der findes allerede en korrektion for denne tur.",
         "ref.fehler.uebergang": "Dette trin er ikke muligt fra den nuværende status.",
-    ]
-
-    private static let _da4: [String: String] = [
         "ref.fehler.zu_viele": "For mange anmodninger til dette event.",
         "ref.feldGrund": "Begrundelse",
         "ref.feldIntern": "Intern note (kun dommere)",
@@ -12597,13 +12677,13 @@ enum LocTeam {
         "ref.status.aufgehoben": "Trukket tilbage",
         "ref.status.entwurf": "Kladde",
         "ref.status.offen": "Til gennemsyn",
+    ]
+
+    private static let _da5: [String: String] = [
         "ref.status.veroeffentlicht": "Offentliggjort",
         "ref.titel": "Dommerpanel",
         "ref.veroeffentlichen": "Offentliggør",
         "ref.verwerfen": "Kassér",
-    ]
-
-    private static let _da5: [String: String] = [
         "ref.vonTeilnehmer": "Anmeldt af {von}",
         "ref.vorschau": "Vises offentligt",
         "ref.wirdGeprueft": "til gennemsyn",
@@ -12645,13 +12725,13 @@ enum LocTeam {
         "team.automatischAkzeptieren": "Acceptér tilmeldinger automatisk",
         "team.automatischAkzeptierenText": "Ellers beslutter du eller en moderator for hver anmodning.",
         "team.banner.entfernen": "Fjern holdbanner",
+    ]
+
+    private static let _da6: [String: String] = [
         "team.banner.fokusHinweis": "Klik eller tryk på den del af billedet, der skal forblive synlig på alle skærmbredder. Nedenfor kan du se, hvordan det ser ud på en telefon og en computer.",
         "team.banner.handy": "Telefon",
         "team.banner.hinweis": "Bredt billede over holdets topsektion, ideelt 1600 × 500 px (mindst 800 px bredt, tydeligt bredere end højt).",
         "team.banner.hochladen": "Upload holdbanner",
-    ]
-
-    private static let _da6: [String: String] = [
         "team.banner.rechner": "Computer",
         "team.banner.titel": "Holdbanner",
         "team.beitritt": "Tilmelding",
@@ -12693,13 +12773,13 @@ enum LocTeam {
         "team.err.slug_zeichen": "Kun små bogstaver, cifre og bindestreger, ikke i starten eller slutningen.",
         "team.err.tafel": "Denne rangliste kan ikke opsættes sådan.",
         "team.err.team_nicht_frei": "Kun godkendte hold kan foreslå events.",
+    ]
+
+    private static let _da7: [String: String] = [
         "team.err.unbekannt": "Det virkede ikke. Prøv igen senere.",
         "team.err.vorschlag_vorlauf": "Events kan kun foreslås indtil 3 dage før start.",
         "team.err.zu_viele_events": "Højst 20 live eller kommende events.",
         "team.err.zu_viele_tafeln": "Højst 20 ranglister.",
-    ]
-
-    private static let _da7: [String: String] = [
         "team.err.zu_viele_teams": "Du leder allerede det maksimale antal hold.",
         "team.err.zu_viele_wartend": "Tre af dine hold afventer allerede godkendelse.",
         "team.event.alleSpots": "Alle spots",
@@ -12741,13 +12821,13 @@ enum LocTeam {
         "team.event.neu": "Opret event",
         "team.event.neuLaden": "Opdater",
         "team.event.nochKeine": "Dette team har endnu ingen events.",
+    ]
+
+    private static let _da8: [String: String] = [
         "team.event.nochNichts": "Ranglisterne vises, når eventet kører.",
         "team.event.ohneDateien": "Tæl kun optagelser fra et ur, appen eller en forbundet konto (ingen manuelt uploadede FIT-, GPX- eller TCX-filer)",
         "team.event.ohneDateienKurz": "Kun optagelser fra et ur, appen eller en forbundet konto tæller, ingen uploadede filer.",
         "team.event.ohneVorlage": "Ingen skabelon",
-    ]
-
-    private static let _da8: [String: String] = [
         "team.event.promotedBy": "promoveret af {team}",
         "team.event.regelnTitel": "Eventregler",
         "team.event.sekunden": "sek",
@@ -12789,13 +12869,13 @@ enum LocTeam {
         "team.event.uebersichtWahl": "Vis i billedet:",
         "team.event.ungewertet": "Ikke rangeret: færre end {n} ryttere med en sprint",
         "team.event.uploadsBis": "Sessioner fra vinduet kan uploades indtil {bis}, derefter er resultatet endeligt.",
+    ]
+
+    private static let _da9: [String: String] = [
         "team.event.vergangen": "Tidligere events",
         "team.event.vorlage": "Skabelon",
         "team.event.vorschlag.abgelehnt": "Afvist.",
         "team.event.vorschlag.angenommen": "Dette event er nu globalt og viser »promoveret af« med dit hold.",
-    ]
-
-    private static let _da9: [String: String] = [
         "team.event.vorschlag.gesperrt": "Kun pumpfoil.org ændrer titel, tidsvindue og pointgivning; du kan stadig redigere beskrivelsen og billedet.",
         "team.event.vorschlag.hinweis": "pumpfoil.org gennemgår forslaget. Hvis det accepteres, tæller alle med passende sessioner, og eventet viser »promoveret af« med dit hold. Derefter er det kun pumpfoil.org, der ændrer titel, tidsvindue og pointgivning. Muligt indtil 3 dage før start.",
         "team.event.vorschlag.knopf": "Foreslå",
@@ -12837,13 +12917,13 @@ enum LocTeam {
         "team.ics.abo": "Føj til kalender",
         "team.ics.google": "Google Kalender",
         "team.ics.kopieren": "Kopiér kalenderlink",
+    ]
+
+    private static let _da10: [String: String] = [
         "team.ics.kopiert": "Kopieret",
         "team.ics.titel": "Abonnér på alle globale events i din kalender - nye og ændrede events vises automatisk",
         "team.join.anfrage": "Din anmodning går til holdlederen, som beslutter.",
         "team.join.anfrageProfil": "For at vurdere den ser de, hvilke spots og sportsgrene du har været ude med indtil nu (kun antallet af sessioner).",
-    ]
-
-    private static let _da10: [String: String] = [
         "team.join.anfragen": "Send anmodning",
         "team.join.angefragt": "Anmodning sendt.",
         "team.join.beitreten": "Bliv medlem",
@@ -12885,13 +12965,13 @@ enum LocTeam {
         "team.loeschenText": "Holdet forsvinder med det samme for alle, med dets ranglister, events og holdchat. Vi beholder dataene indtil videre, så et hold slettet ved en fejl kan gendannes. Bekræft ved at skrive holdnavnet »{name}«.",
         "team.logbuch": "Logbog",
         "team.logbuch.gebrochen": "{name} slår »{was}« med {wert} (før: {vorher}, {vorherWert})",
+    ]
+
+    private static let _da11: [String: String] = [
         "team.logbuch.start": "{name} har »{was}« med {wert}",
         "team.logbuchHinweis": "Hvem slog hvilken holdrekord, og hvornår. Opdateres hver nat.",
         "team.logbuchLeer": "Ingen poster endnu. De første stillinger vises natten efter, at ranglisterne er oprettet.",
         "team.logoHochladen": "Upload våbenskjold",
-    ]
-
-    private static let _da11: [String: String] = [
         "team.meine": "Mine hold",
         "team.mitglieder": "Medlemmer",
         "team.mitgliederAnzahl": "{n} medlemmer",
@@ -12933,13 +13013,13 @@ enum LocTeam {
         "team.regeln.konto.text": "Personen forsvinder fra alle hold og ranglister, også fra frosne eventresultater. De nedenunder rykker op.\nHvis vedkommende ledte et hold, overtager den moderator, der har været med længst, ellers det medlem, der har været med længst. Hvis der ikke er nogen tilbage, slettes holdet.",
         "team.regeln.konto.titel": "Når en konto slettes",
         "team.regeln.link": "Holdregler",
+    ]
+
+    private static let _da12: [String: String] = [
         "team.regeln.loeschen.text": "Kun holdlederen kan slette et hold, og kun ved at skrive holdnavnet som bekræftelse.\nHoldet er så væk for alle: medlemskaber, ranglister, logbog, events og holdchatten. Vi beholder dataene indtil videre, så et hold slettet ved en fejl kan gendannes.\nHoldets adresse forbliver blokeret og gives aldrig til et andet hold.",
         "team.regeln.loeschen.titel": "Sletning af et hold",
         "team.regeln.logbuch.text": "Logbogen registrerer, hvem der slog hvilken holdrekord, og hvornår. Den opdateres hver nat.\nDen første post på en rangliste er stillingen den første nat efter, at den blev oprettet.\nFor bedste værdier tæller enhver forbedring, også din egen. For summer tæller det kun, når nogen overtager føringen.\nHvis en rekord falder væk, fordi en session blev slettet eller nogen forlod holdet, justeres det stille, uden en post.",
         "team.regeln.logbuch.titel": "Logbog",
-    ]
-
-    private static let _da12: [String: String] = [
         "team.regeln.oeffentlich.text": "Internt kan et hold alt. Det vises først for andre, når vi har kigget på og godkendt dets navn, adresse, beskrivelse, våbenskjold og farve.\nHoldbanneret gennemgår samme godkendelse som våbenskjoldet. Holdlederen vælger, hvilken del der er synlig, uden ny godkendelse; fjerner lederen banneret, forsvinder det også straks fra den offentlige side.\nHvis et godkendt hold ændrer sit udseende, gælder det med det samme internt på holdet og for offentligheden efter en ny godkendelse.\nGodkendte hold vises på siden »Alle hold«. Deres events står på holdsiden; fællesskabet viser kun de globale events fra pumpfoil.org.\nHvis lederen gør ranglisterne offentlige, kan alle se dem, også uden login, men kun placering, visningsnavn, initialer og værdi. Sessioner, spots, datoer og profilbilleder er kun synlige for indloggede brugere.\nSøgemaskiner indekserer ikke holdsider.\nLederen bestemmer, hvem der ser medlemslisten: kun medlemmer eller alle indloggede brugere.",
         "team.regeln.oeffentlich.titel": "Hvad er offentligt",
         "team.regeln.referee.text": "Holdledere og moderatorer fungerer som dommere; for globale events er det pumpfoil.org, og for et foreslået event også holdet, der foreslog det. I dommerpanelet kan de tage enkelte ture ud af en eventrangering, f.eks. en anden sport, en målefejl, den samme kørsel optaget to gange eller hjælp udefra.\nHver rettelse går gennem kontrollerede trin: kladde, under gennemgang, offentliggjort. Kun offentliggjorte rettelser træder i kraft. De vises på eventsiden med begrundelsen og en offentlig kommentar, og rytteren får besked.\nIndtil resultatet fryses (4 timer efter slutningen), kan enhver rytter i rangeringen bede dommerne om at gennemgå en andens tur. Hver tur kan kun indberettes én gang.\nDommere kan offentliggøre eller trække rettelser tilbage indtil 24 timer efter, at resultatet blev frosset; resultatet genberegnes så. Derefter er det endeligt.\nTure, der ikke blev genkendt, kan ikke tilføjes i dommerpanelet.",
@@ -12981,13 +13061,13 @@ enum LocTeam {
         "team.tafel.strittigHinweis": "{n} sessioner er omstridte lige nu",
         "team.tafel.strittigHinweis1": "1 session er omstridt lige nu",
         "team.tafel.strittigTitel": "En indberetning mod denne session er ikke afgjort endnu. Den tæller, indtil den er.",
+    ]
+
+    private static let _da13: [String: String] = [
         "team.teilen": "Del",
         "team.uebergebenFrage": "Overdrag ledelsen til {name}? Du bliver moderator.",
         "team.vergleich.ausFahrern": "fra {n} ryttere",
         "team.vergleich.ausFahrern1": "fra 1 rytter",
-    ]
-
-    private static let _da13: [String: String] = [
         "team.vergleich.hinweis": "Hvert hold tæller summen af sine bedste {n} ryttere. {sport}, inklusive ture uden bevægelsesdata; kun hold med offentlige ranglister.",
         "team.vergleich.leer": "Intet hold har en session i denne periode endnu.",
         "team.vergleich.titel": "Holdranglister",
@@ -13012,6 +13092,7 @@ enum LocTeam {
     ]
 
     private static let _sv0: [String: String] = [
+        "chat.quoteJump": "Visa ursprungsmeddelande",
         "fw.1": "km/h (3s)",
         "fw.10": "m höjd",
         "fw.11": "°C",
@@ -13056,10 +13137,10 @@ enum LocTeam {
         "imp.community6": "<b>Kommentarer</b> på pass, med visningsnamn, profilbild och tid. Ägaren till ett pass kan stänga av kommentarer i sin profil och radera andras kommentarer på sitt pass; du kan redigera eller radera dina egna kommentarer i en timme. De raderas helt tillsammans med ditt konto.",
         "imp.community7": "<b>Lag</b>: dina medlemskap och din roll (vem som ser medlemslistan bestäms av lagets ledare), dina placeringar i lagtopplistor och eventmärken på din profilsida. Detaljer under ”Lag”.",
         "imp.community8": "<b>Chattar</b>: spotchattar kan läsas av alla inloggade användare, med visningsnamn och profilbild. Lagchattar läses bara av aktiva medlemmar i laget, direktmeddelanden bara av de två inblandade. Du kan blockera vem som helst. Skriver du med åkare på andra servrar ligger direktmeddelandena även på deras server.",
-        "imp.community9": "<b>Performance board</b>: alla med konto är med automatiskt. Säsongsrankningen visar alla inloggade användare topp 10 med visningsnamn, profilbild, land, poäng och dagar på vattnet, och visar dig din egen rad och dina vänners. Bara du ser dina enskilda dagsplaceringar.",
     ]
 
     private static let _sv1: [String: String] = [
+        "imp.community9": "<b>Performance board</b>: alla med konto är med automatiskt. Säsongsrankningen visar alla inloggade användare topp 10 med visningsnamn, profilbild, land, poäng och dagar på vattnet, och visar dig din egen rad och dina vänners. Bara du ser dina enskilda dagsplaceringar.",
         "imp.communityIntro": "Vem som helst kan skapa ett konto. Åkare från andra servrar i Pumpfoil-nätverket kan logga in här med sitt konto och ser samma sak. När du är inloggad ser du från <b>alla</b> användare:",
         "imp.communityNote": "Pass är <b>inte anonyma</b> — de är kopplade till personen via visningsnamnet. Du kan radera varje pass enskilt när som helst; bara pass du <b>döljer</b> syns inte i gemenskapens listor (pass med bara GPS visas också).",
         "imp.communityTitle": "👥 Synligt för alla registrerade (gemenskapen)",
@@ -13104,10 +13185,10 @@ enum LocTeam {
         "imp.garmin5": "<b>Dina rättigheter:</b> du kan när som helst se dina pass, ladda ner dem som fil, radera dem ett och ett eller ta bort allt med ”Radera konto”. Du kopplar från kontot under ”Klocka & konton” eller i Garmin Connect; vi raderar då den sparade åtkomsttoken.",
         "imp.garminIntro": "Om du kopplar ditt Garmin Connect-konto (valfritt, under ”Klocka & konton”) gäller dessutom följande:",
         "imp.garminTitle": "Garmin Connect",
-        "imp.gh1": "Repositoriet innehåller också skärmbilder av apparna. De kan visa vad inloggade medlemmar ser i appen, till exempel åkares visningsnamn i rekord eller som upphovspersoner till klocklayouter, och spotnamn.",
     ]
 
     private static let _sv2: [String: String] = [
+        "imp.gh1": "Repositoriet innehåller också skärmbilder av apparna. De kan visa vad inloggade medlemmar ser i appen, till exempel åkares visningsnamn i rekord eller som upphovspersoner till klocklayouter, och spotnamn.",
         "imp.gh2": "Vill du inte att ditt namn ska synas där, skriv till oss så gör vi det oigenkännligt i de aktuella filerna. Äldre versioner finns kvar i repositoriets historik om inte den historiken skrivs om.",
         "imp.gh3": "pumpfoil.org länkar bara till GitHub och läser inte in något därifrån. När du öppnar github.com gäller GitHubs egen integritetspolicy.",
         "imp.gh4": "Pumpfoil utvecklas med hjälp av AI-assistenten Claude, som själv publicerar ändringar av källkoden på GitHub. Användardata hör inte hemma där och laddas aldrig upp avsiktligt; varje publicering kontrolleras automatiskt för det. Trots det kan det inte uteslutas att delar av den blir offentliga av misstag, till exempel visningsnamn, platser och tider för pass eller sensordata (GPS-spår, rörelsedata, puls). Det som en gång funnits på GitHub kan ha kopierats av andra och kan då inte längre tas tillbaka helt. <b>Vill du inte ta den risken, spela då inte in eller ladda upp pass med Pumpfoil.</b>",
@@ -13152,10 +13233,10 @@ enum LocTeam {
         "imp.owner6": "<b>Aktiva spots</b>: spotkartan färgar spots gröna där någon troligen pumpar just nu. Vi tar spoten inom 1 km från din pågående telefoninspelning eller från positionen din klocka rapporterar en gång när du startar den (bara spoten sparas, inte positionen), och efter uppladdningen spoten för ditt pass. Finns ingen spot i närheten, har passet inga upptäckta åk eller raderar du det, räknas du inte som aktiv. En enskild spot blir grön först med minst 4 åkare de senaste 180 dagarna; mindre spots färgar bara en grupp, och bara om spotsen i det området hade fler än 5 åkare de senaste 90 dagarna. Inga namn visas. Du kan stänga av detta i din profil (”Visa mig på spotkartan”). Har du samtyckt till Pumpfoil-nätverket utan att begränsa plats och starttid räknas du också in i de gröna spotsen på andra servrars kartor (också utan namn; reglaget i profilen gäller även där).",
         "imp.ownerTitle": "🔒 Bara du (passets ägare)",
         "imp.privacyText": "All uppladdad data sparas permanent. För att radera den, använd knappen ”Radera konto” i din profil (webbappen eller iOS/Android-appen) — den tar permanent bort ditt konto med alla pass, rådata och foton. Det som fanns i Pumpfoil-nätverket raderar de andra servrarna efter en raderingsmarkör från pumpfoil.org, oftast inom några minuter; slutgiltiga resultat från federationsövergripande event står kvar (se ”Pumpfoil-nätverket”). Överföringen är krypterad (HTTPS).",
-        "imp.privacyTitle": "Dataradering",
     ]
 
     private static let _sv3: [String: String] = [
+        "imp.privacyTitle": "Dataradering",
         "imp.public1": "<b>Uppladdade foton</b> och <b>profilbilder</b>: bildfilerna ligger under en slumpmässig länk som inte går att gissa. Alla som känner till länken (t.ex. vidarebefordrad) kan öppna bilden utan konto. EXIF/GPS-data i foton tas bort vid uppladdning.",
         "imp.public2": "Själva webbappen och nedladdningen av klockappen.",
         "imp.public3": "<b>Offentliga lagtopplistor</b>: om ett lags ledare gör dess topplistor offentliga kan vem som helst se dem utan inloggning, även via delade eventlänkar: placering, visningsnamn, initialer och värde. Pass, spots och profilbilder syns bara för inloggade användare. Sökmotorer indexerar inte lagsidor.",
@@ -13177,6 +13258,9 @@ enum LocTeam {
         "imp.ytTitle": "Inbäddade YouTube-videor",
         "leader.totalDistance": "Total sträcka på foilen",
         "leader.totalTime": "Total tid på foilen",
+        "profile.weightHide": "Dölj min vikt för andra åkare",
+        "profile.weightHint": "Valfritt — vi använder den för effekt (watt). Varje nytt pass behåller vikten från den dagen, och du kan ändra den per pass. Andra ser den i dina pass om du inte döljer den nedan.",
+        "profile.weightHistory": "Över tid, från dina pass:",
         "ref.ablehnen": "Avvisa",
         "ref.alsEntwurf": "Spara som utkast",
         "ref.anlegen": "Förbered rättelse",
@@ -13197,13 +13281,13 @@ enum LocTeam {
         "ref.fehler.kein_referee": "Bara domare kan göra detta.",
         "ref.fehler.melden_vorbei": "Förfrågningar stängs när resultaten är fastställda.",
         "ref.fehler.nicht_in_wertung": "Bara åkare i rankingen kan anmäla åk.",
+    ]
+
+    private static let _sv4: [String: String] = [
         "ref.fehler.nicht_mehr_aenderbar": "Publicerade eller avslutade rättelser kan inte längre redigeras.",
         "ref.fehler.schon_gemeldet": "Det här åket har redan anmälts.",
         "ref.fehler.schon_vorhanden": "Det finns redan en rättelse för det här åket.",
         "ref.fehler.uebergang": "Det här steget är inte möjligt från nuvarande status.",
-    ]
-
-    private static let _sv4: [String: String] = [
         "ref.fehler.zu_viele": "För många förfrågningar för det här eventet.",
         "ref.feldGrund": "Orsak",
         "ref.feldIntern": "Intern anteckning (bara domare)",
@@ -13245,13 +13329,13 @@ enum LocTeam {
         "ref.status.aufgehoben": "Tillbakadragen",
         "ref.status.entwurf": "Utkast",
         "ref.status.offen": "Under granskning",
+    ]
+
+    private static let _sv5: [String: String] = [
         "ref.status.veroeffentlicht": "Publicerad",
         "ref.titel": "Domarpanel",
         "ref.veroeffentlichen": "Publicera",
         "ref.verwerfen": "Kasta",
-    ]
-
-    private static let _sv5: [String: String] = [
         "ref.vonTeilnehmer": "Anmäld av {von}",
         "ref.vorschau": "Visas offentligt",
         "ref.wirdGeprueft": "under granskning",
@@ -13293,13 +13377,13 @@ enum LocTeam {
         "team.automatischAkzeptieren": "Godkänn anmälningar automatiskt",
         "team.automatischAkzeptierenText": "Annars bestämmer du eller en moderator om varje förfrågan.",
         "team.banner.entfernen": "Ta bort lagbanner",
+    ]
+
+    private static let _sv6: [String: String] = [
         "team.banner.fokusHinweis": "Klicka eller tryck på den del av bilden som ska synas på alla skärmbredder. Nedan ser du hur det ser ut på en telefon och en dator.",
         "team.banner.handy": "Telefon",
         "team.banner.hinweis": "Bred bild ovanför laghuvudet, helst 1600 × 500 px (minst 800 px bred, tydligt bredare än hög).",
         "team.banner.hochladen": "Ladda upp lagbanner",
-    ]
-
-    private static let _sv6: [String: String] = [
         "team.banner.rechner": "Dator",
         "team.banner.titel": "Lagbanner",
         "team.beitritt": "Gå med",
@@ -13341,13 +13425,13 @@ enum LocTeam {
         "team.err.slug_zeichen": "Endast gemener, siffror och bindestreck, inte i början eller slutet.",
         "team.err.tafel": "Den här topplistan kan inte ställas in så.",
         "team.err.team_nicht_frei": "Bara godkända lag kan föreslå event.",
+    ]
+
+    private static let _sv7: [String: String] = [
         "team.err.unbekannt": "Det gick inte. Försök igen senare.",
         "team.err.vorschlag_vorlauf": "Event kan bara föreslås till 3 dagar före start.",
         "team.err.zu_viele_events": "Högst 20 pågående eller kommande event.",
         "team.err.zu_viele_tafeln": "Högst 20 topplistor.",
-    ]
-
-    private static let _sv7: [String: String] = [
         "team.err.zu_viele_teams": "Du leder redan det maximala antalet lag.",
         "team.err.zu_viele_wartend": "Tre av dina lag väntar redan på godkännande.",
         "team.event.alleSpots": "Alla spots",
@@ -13389,13 +13473,13 @@ enum LocTeam {
         "team.event.neu": "Skapa event",
         "team.event.neuLaden": "Uppdatera",
         "team.event.nochKeine": "Det här teamet har inga event ännu.",
+    ]
+
+    private static let _sv8: [String: String] = [
         "team.event.nochNichts": "Topplistorna visas när eventet pågår.",
         "team.event.ohneDateien": "Räkna bara inspelningar från en klocka, appen eller ett länkat konto (inga manuellt uppladdade FIT-, GPX- eller TCX-filer)",
         "team.event.ohneDateienKurz": "Bara inspelningar från en klocka, appen eller ett länkat konto räknas, inga uppladdade filer.",
         "team.event.ohneVorlage": "Ingen mall",
-    ]
-
-    private static let _sv8: [String: String] = [
         "team.event.promotedBy": "presenteras av {team}",
         "team.event.regelnTitel": "Eventregler",
         "team.event.sekunden": "sek",
@@ -13437,13 +13521,13 @@ enum LocTeam {
         "team.event.uebersichtWahl": "Visa i bilden:",
         "team.event.ungewertet": "Ej rankad: färre än {n} åkare med en sprint",
         "team.event.uploadsBis": "Pass från fönstret kan laddas upp till {bis}, sedan är resultatet slutgiltigt.",
+    ]
+
+    private static let _sv9: [String: String] = [
         "team.event.vergangen": "Tidigare event",
         "team.event.vorlage": "Mall",
         "team.event.vorschlag.abgelehnt": "Avslaget.",
         "team.event.vorschlag.angenommen": "Det här eventet är nu globalt och visar ”presenteras av” med ditt lag.",
-    ]
-
-    private static let _sv9: [String: String] = [
         "team.event.vorschlag.gesperrt": "Bara pumpfoil.org ändrar titel, tidsfönster och poängräkning; du kan fortfarande redigera beskrivning och bild.",
         "team.event.vorschlag.hinweis": "pumpfoil.org granskar förslaget. Om det godtas räknas alla med passande pass och eventet visar ”presenteras av” med ditt lag. Därefter ändrar bara pumpfoil.org titel, tidsfönster och poängräkning. Möjligt till 3 dagar före start.",
         "team.event.vorschlag.knopf": "Föreslå",
@@ -13485,13 +13569,13 @@ enum LocTeam {
         "team.ics.abo": "Lägg till i kalendern",
         "team.ics.google": "Google Kalender",
         "team.ics.kopieren": "Kopiera kalenderlänk",
+    ]
+
+    private static let _sv10: [String: String] = [
         "team.ics.kopiert": "Kopierad",
         "team.ics.titel": "Prenumerera på alla globala event i din kalender - nya och ändrade event dyker upp automatiskt",
         "team.join.anfrage": "Din förfrågan går till lagledaren, som bestämmer.",
         "team.join.anfrageProfil": "För att bedöma den ser de vilka spots och sporter du har varit ute på hittills (bara antalet pass).",
-    ]
-
-    private static let _sv10: [String: String] = [
         "team.join.anfragen": "Skicka förfrågan",
         "team.join.angefragt": "Förfrågan skickad.",
         "team.join.beitreten": "Gå med",
@@ -13533,13 +13617,13 @@ enum LocTeam {
         "team.loeschenText": "Laget försvinner direkt för alla, med sina topplistor, event och lagchatt. Vi behåller datan tills vidare så att ett lag som raderats av misstag kan återställas. Bekräfta genom att skriva lagnamnet ”{name}”.",
         "team.logbuch": "Loggbok",
         "team.logbuch.gebrochen": "{name} slår ”{was}” med {wert} (tidigare: {vorher}, {vorherWert})",
+    ]
+
+    private static let _sv11: [String: String] = [
         "team.logbuch.start": "{name} har ”{was}” med {wert}",
         "team.logbuchHinweis": "Vem som slog vilket lagrekord, och när. Uppdateras varje natt.",
         "team.logbuchLeer": "Inga poster än. Första ställningen visas natten efter att topplistorna satts upp.",
         "team.logoHochladen": "Ladda upp emblem",
-    ]
-
-    private static let _sv11: [String: String] = [
         "team.meine": "Mina lag",
         "team.mitglieder": "Medlemmar",
         "team.mitgliederAnzahl": "{n} medlemmar",
@@ -13581,13 +13665,13 @@ enum LocTeam {
         "team.regeln.konto.text": "Personen försvinner från alla lag och topplistor, och även från frysta eventresultat. De som ligger under flyttar upp.\nOm hen ledde ett lag tar den moderator över som varit med längst, annars den medlem som varit med längst. Om ingen finns kvar raderas laget.",
         "team.regeln.konto.titel": "När ett konto raderas",
         "team.regeln.link": "Lagregler",
+    ]
+
+    private static let _sv12: [String: String] = [
         "team.regeln.loeschen.text": "Bara lagledaren kan radera ett lag, och bara genom att skriva lagnamnet som bekräftelse.\nLaget är då borta för alla: medlemskap, topplistor, loggbok, event och lagchatt. Vi behåller datan tills vidare så att ett lag som raderats av misstag kan återställas.\nLagets adress förblir spärrad och ges aldrig till ett annat lag.",
         "team.regeln.loeschen.titel": "Radera ett lag",
         "team.regeln.logbuch.text": "Loggboken visar vem som slog vilket lagrekord, och när. Den uppdateras varje natt.\nFörsta posten i en topplista är ställningen den första natten efter att den sattes upp.\nFör bästa värden räknas varje förbättring, även dina egna. För summor räknas det bara när någon tar ledningen.\nOm ett rekord faller bort för att ett pass raderats eller någon lämnat justeras det i tysthet, utan post.",
         "team.regeln.logbuch.titel": "Loggbok",
-    ]
-
-    private static let _sv12: [String: String] = [
         "team.regeln.oeffentlich.text": "Internt kan ett lag göra vad som helst. Det syns för andra först när vi har tittat på och godkänt namn, adress, beskrivning, emblem och färg.\nLagbannern går igenom samma godkännande som emblemet. Lagledaren väljer vilken del som syns utan nytt godkännande; tar hen bort bannern försvinner den direkt från den offentliga sidan också.\nOm ett godkänt lag ändrar sitt utseende gäller det direkt inom laget, och för allmänheten efter ett nytt godkännande.\nGodkända lag listas på sidan ”Alla lag”. Deras event finns på lagsidan; gemenskapen visar bara de globala eventen från pumpfoil.org.\nOm ledaren gör topplistorna offentliga kan alla se dem, även utan inloggning, men bara placering, visningsnamn, initialer och värde. Pass, spots, datum och profilbilder syns bara för inloggade.\nSökmotorer indexerar inte lagsidor.\nLedaren bestämmer vem som ser medlemslistan: bara medlemmar eller alla inloggade.",
         "team.regeln.oeffentlich.titel": "Vad som är offentligt",
         "team.regeln.referee.text": "Lagledare och moderatorer fungerar som domare; för globala event är det pumpfoil.org, och för ett föreslaget event även laget som föreslog det. I domarpanelen kan de ta bort enskilda åk ur en eventranking, t.ex. annan sport, mätfel, samma åk inspelat två gånger eller hjälp utifrån.\nVarje korrigering går genom kontrollerade steg: utkast, under granskning, publicerad. Bara publicerade korrigeringar gäller. De visas på eventsidan med skäl och en offentlig kommentar, och åkaren meddelas.\nTills resultatet fryses (4 timmar efter slutet) kan varje åkare i rankingen be domarna granska någon annans åk. Varje åk kan bara anmälas en gång.\nDomare kan publicera eller dra tillbaka korrigeringar till 24 timmar efter att resultatet frysts; resultatet räknas då om. Därefter är det slutgiltigt.\nÅk som inte känts igen kan inte läggas till i domarpanelen.",
@@ -13629,13 +13713,13 @@ enum LocTeam {
         "team.tafel.strittigHinweis": "{n} pass omtvistade just nu",
         "team.tafel.strittigHinweis1": "1 pass omtvistat just nu",
         "team.tafel.strittigTitel": "En anmälan mot det här passet är inte avgjord än. Det räknas tills den är det.",
+    ]
+
+    private static let _sv13: [String: String] = [
         "team.teilen": "Dela",
         "team.uebergebenFrage": "Lämna över ledarskapet till {name}? Du blir moderator.",
         "team.vergleich.ausFahrern": "från {n} åkare",
         "team.vergleich.ausFahrern1": "från 1 åkare",
-    ]
-
-    private static let _sv13: [String: String] = [
         "team.vergleich.hinweis": "Varje lag räknar summan av sina {n} bästa åkare. {sport}, inklusive åk utan rörelsedata; bara lag med offentliga topplistor.",
         "team.vergleich.leer": "Inget lag har ett pass under den här perioden än.",
         "team.vergleich.titel": "Lagtopplistor",
@@ -13660,6 +13744,7 @@ enum LocTeam {
     ]
 
     private static let _hu0: [String: String] = [
+        "chat.quoteJump": "Eredeti üzenet megjelenítése",
         "fw.1": "km/h (3s)",
         "fw.10": "m mag.",
         "fw.11": "°C",
@@ -13704,10 +13789,10 @@ enum LocTeam {
         "imp.community6": "<b>Hozzászólások</b> az edzésekhez, megjelenített névvel, profilképpel és időponttal. Az edzés tulajdonosa a profiljában kikapcsolhatja a hozzászólásokat, és törölheti mások hozzászólásait az edzésénél; a saját hozzászólásaidat egy óráig szerkesztheted vagy törölheted. A fiókoddal együtt teljesen törlődnek.",
         "imp.community7": "<b>Csapatok</b>: a tagságaid és a szereped (hogy ki látja a taglistát, azt a csapat vezetői állítják be), a helyezéseid a csapat-ranglistákban és az esemény-jelvények a profiloldaladon. Részletek a „Csapatok” alatt.",
         "imp.community8": "<b>Chatek</b>: a spot-chateket minden bejelentkezett felhasználó olvashatja, megjelenített névvel és profilképpel. A csapatchateket csak a csapat aktív tagjai olvassák, a közvetlen üzeneteket csak a két érintett. Bárkit letilthatsz. Ha más szerverek versenyzőivel levelezel, a közvetlen üzenetek az ő szerverükön is megvannak.",
-        "imp.community9": "<b>Performance board</b>: minden fiókkal rendelkező automatikusan részt vesz. A szezonrangsor minden bejelentkezett felhasználónak megmutatja az első 10 helyezettet megjelenített névvel, profilképpel, országgal, pontokkal és a vízen töltött napokkal, neked pedig a saját sorodat és a barátaidét is. Az egyes napi helyezéseidet csak te látod.",
     ]
 
     private static let _hu1: [String: String] = [
+        "imp.community9": "<b>Performance board</b>: minden fiókkal rendelkező automatikusan részt vesz. A szezonrangsor minden bejelentkezett felhasználónak megmutatja az első 10 helyezettet megjelenített névvel, profilképpel, országgal, pontokkal és a vízen töltött napokkal, neked pedig a saját sorodat és a barátaidét is. Az egyes napi helyezéseidet csak te látod.",
         "imp.communityIntro": "Bárki létrehozhat fiókot. A Pumpfoil-hálózat más szervereinek versenyzői a saját fiókjukkal itt is bejelentkezhetnek, és ugyanezt látják. Bejelentkezve <b>minden</b> felhasználótól látod:",
         "imp.communityNote": "Az edzések <b>nem névtelenek</b> — a megjelenített néven keresztül a személyhez kötődnek. Bármely edzést bármikor egyenként törölheted; csak az általad <b>elrejtett</b> edzések nem jelennek meg a közösségi listákban (a csak GPS-es edzések is megjelennek).",
         "imp.communityTitle": "👥 Minden regisztrált személy számára látható (közösség)",
@@ -13752,10 +13837,10 @@ enum LocTeam {
         "imp.garmin5": "<b>Jogaid:</b> az edzéseidet bármikor megtekintheted, fájlként letöltheted, egyenként törölheted, vagy mindent eltávolíthatsz a „Fiók törlése” gombbal. A fiókkapcsolatot az „Óra és fiókok” alatt vagy a Garmin Connectben bonthatod; ekkor töröljük a tárolt hozzáférési tokent.",
         "imp.garminIntro": "Ha összekapcsolod a Garmin Connect-fiókodat (opcionális, az „Óra és fiókok” alatt), a következők is érvényesek:",
         "imp.garminTitle": "Garmin Connect",
-        "imp.gh1": "A tároló az alkalmazások képernyőképeit is tartalmazza. Ezek megmutathatják, amit a bejelentkezett tagok az alkalmazásban látnak, például foilosok megjelenített nevét rekordokban vagy óra-elrendezések szerzőjeként, valamint spotneveket.",
     ]
 
     private static let _hu2: [String: String] = [
+        "imp.gh1": "A tároló az alkalmazások képernyőképeit is tartalmazza. Ezek megmutathatják, amit a bejelentkezett tagok az alkalmazásban látnak, például foilosok megjelenített nevét rekordokban vagy óra-elrendezések szerzőjeként, valamint spotneveket.",
         "imp.gh2": "Ha nem szeretnéd, hogy a neved ott megjelenjen, írj nekünk, és a jelenlegi fájlokban felismerhetetlenné tesszük. A régebbi változatok a tároló előzményeiben maradnak, hacsak az előzményeket át nem írják.",
         "imp.gh3": "A pumpfoil.org csak linkel a GitHubra, és onnan semmit nem tölt be. Ha megnyitod a github.com-ot, a GitHub saját adatvédelmi nyilatkozata érvényes.",
         "imp.gh4": "A Pumpfoilt a Claude nevű MI-asszisztens segítségével fejlesztjük, amely önállóan tesz közzé változtatásokat a forráskódban a GitHubon. Felhasználói adatok nem tartoznak oda, és szándékosan soha nem töltjük fel őket; minden közzétételt automatikusan ellenőrzünk erre. Ennek ellenére nem zárható ki, hogy egyes részeik tévedésből nyilvánossá válnak, például megjelenített nevek, edzések helyszínei és időpontjai vagy szenzoradatok (GPS-nyomvonalak, mozgásadatok, pulzus). Ami egyszer a GitHubon volt, azt mások lemásolhatták, és akkor már nem vonható vissza teljesen. <b>Ha nem szeretnéd vállalni ezt a kockázatot, kérjük, ne rögzíts és ne tölts fel edzéseket a Pumpfoillal.</b>",
@@ -13800,10 +13885,10 @@ enum LocTeam {
         "imp.owner6": "<b>Aktív spotok</b>: a spottérkép zöldre színezi azokat a spotokat, ahol valaki valószínűleg éppen pumpál. A folyamatban lévő telefonos felvételed vagy az órád által indításkor egyszer jelentett pozíció 1 km-es körzetében lévő spotot vesszük (csak a spotot tároljuk, a pozíciót nem), a feltöltés után pedig az edzésed spotját. Ha nincs spot a közelben, az edzésnek nincs észlelt futama, vagy törlöd, nem számítasz aktívnak. Egy spot önmagában csak akkor válik zölddé, ha az elmúlt 180 napban legalább 4 foilosa volt; a kisebb spotok csak egy csoportot színeznek, és csak akkor, ha az adott terület spotjainak az elmúlt 90 napban több mint 5 foilosa volt. Neveket nem mutatunk. A profilodban kikapcsolhatod („Mutass a spottérképen”). Ha hozzájárultál a Pumpfoil-hálózathoz, és nem korlátoztad a helyet és a kezdési időt, más szerverek térképein is beszámítasz a zöld spotokba (ott is név nélkül; a profil kapcsolója erre is vonatkozik).",
         "imp.ownerTitle": "🔒 Csak te (az edzés tulajdonosa)",
         "imp.privacyText": "Minden feltöltött adatot tartósan tárolunk. A törléshez használd a profilodban (webalkalmazás vagy iOS/Android-alkalmazás) a „Fiók törlése” gombot — ez véglegesen eltávolítja a fiókodat az összes edzéssel, nyers adattal és fotóval együtt. Ami ebből a Pumpfoil-hálózatban volt, azt a többi szerver a pumpfoil.org törlési jelölése után törli, többnyire perceken belül; a Federation-szintű események végleges eredményei megmaradnak (lásd „Pumpfoil-hálózat”). Az átvitel titkosított (HTTPS).",
-        "imp.privacyTitle": "Adattörlés",
     ]
 
     private static let _hu3: [String: String] = [
+        "imp.privacyTitle": "Adattörlés",
         "imp.public1": "<b>Feltöltött fotók</b> és <b>profilképek</b>: a képfájlok egy véletlenszerű, kitalálhatatlan link alatt vannak. Aki ismeri ezt a linket (pl. továbbították neki), fiók nélkül is megnyithatja a képet. A fotók EXIF/GPS-adatait feltöltéskor eltávolítjuk.",
         "imp.public2": "Maga a webalkalmazás és az órás alkalmazás letöltése.",
         "imp.public3": "<b>Nyilvános csapat-ranglisták</b>: ha egy csapat vezetői nyilvánossá teszik a ranglistáikat, bárki láthatja őket bejelentkezés nélkül, megosztott eseménylinkeken keresztül is: helyezés, megjelenített név, monogram és érték. Edzések, spotok és profilképek csak bejelentkezett felhasználók számára láthatók. A keresőmotorok nem indexelik a csapatoldalakat.",
@@ -13825,6 +13910,9 @@ enum LocTeam {
         "imp.ytTitle": "Beágyazott YouTube-videók",
         "leader.totalDistance": "Teljes foilon megtett táv",
         "leader.totalTime": "Teljes foilon töltött idő",
+        "profile.weightHide": "Testsúlyom elrejtése más foilosok elől",
+        "profile.weightHint": "Opcionális — a teljesítményhez (watt) használjuk. Minden új edzés megtartja az aznapi testsúlyt, és edzésenként módosíthatod. Mások látják az edzéseidben, hacsak lent el nem rejted.",
+        "profile.weightHistory": "Idővel, az edzéseidből:",
         "ref.ablehnen": "Elutasítás",
         "ref.alsEntwurf": "Mentés piszkozatként",
         "ref.anlegen": "Korrekció előkészítése",
@@ -13845,13 +13933,13 @@ enum LocTeam {
         "ref.fehler.kein_referee": "Ezt csak bírók tehetik meg.",
         "ref.fehler.melden_vorbei": "A kérések az eredmények rögzítésekor lezárulnak.",
         "ref.fehler.nicht_in_wertung": "Csak a rangsorban szereplő foilosok jelenthetnek futamokat.",
+    ]
+
+    private static let _hu4: [String: String] = [
         "ref.fehler.nicht_mehr_aenderbar": "A közzétett vagy lezárt korrekciók már nem szerkeszthetők.",
         "ref.fehler.schon_gemeldet": "Ezt a futamot már jelentették.",
         "ref.fehler.schon_vorhanden": "Ehhez a futamhoz már van korrekció.",
         "ref.fehler.uebergang": "Ez a lépés a jelenlegi állapotból nem lehetséges.",
-    ]
-
-    private static let _hu4: [String: String] = [
         "ref.fehler.zu_viele": "Túl sok kérés ehhez az eseményhez.",
         "ref.feldGrund": "Indok",
         "ref.feldIntern": "Belső megjegyzés (csak bíróknak)",
@@ -13893,13 +13981,13 @@ enum LocTeam {
         "ref.status.aufgehoben": "Visszavonva",
         "ref.status.entwurf": "Piszkozat",
         "ref.status.offen": "Felülvizsgálat alatt",
+    ]
+
+    private static let _hu5: [String: String] = [
         "ref.status.veroeffentlicht": "Közzétéve",
         "ref.titel": "Bírói testület",
         "ref.veroeffentlichen": "Közzététel",
         "ref.verwerfen": "Elvetés",
-    ]
-
-    private static let _hu5: [String: String] = [
         "ref.vonTeilnehmer": "Jelentette: {von}",
         "ref.vorschau": "Nyilvánosan megjelenik",
         "ref.wirdGeprueft": "felülvizsgálat alatt",
@@ -13941,13 +14029,13 @@ enum LocTeam {
         "team.automatischAkzeptieren": "Jelentkezések automatikus elfogadása",
         "team.automatischAkzeptierenText": "Különben te vagy egy moderátor döntesz minden kérésről.",
         "team.banner.entfernen": "Csapatbanner eltávolítása",
+    ]
+
+    private static let _hu6: [String: String] = [
         "team.banner.fokusHinweis": "Kattints vagy koppints a kép azon részére, amelynek minden képernyőszélességen látszania kell. Lent láthatod, hogyan mutat telefonon és számítógépen.",
         "team.banner.handy": "Telefon",
         "team.banner.hinweis": "Széles kép a csapat fejléce fölött, ideálisan 1600 × 500 px (legalább 800 px széles, jóval szélesebb, mint magas).",
         "team.banner.hochladen": "Csapatbanner feltöltése",
-    ]
-
-    private static let _hu6: [String: String] = [
         "team.banner.rechner": "Számítógép",
         "team.banner.titel": "Csapatbanner",
         "team.beitritt": "Csatlakozás",
@@ -13989,13 +14077,13 @@ enum LocTeam {
         "team.err.slug_zeichen": "Csak kisbetűk, számjegyek és kötőjelek, de az elején és a végén nem.",
         "team.err.tafel": "Ez a ranglista így nem állítható be.",
         "team.err.team_nicht_frei": "Csak jóváhagyott csapatok javasolhatnak eseményt.",
+    ]
+
+    private static let _hu7: [String: String] = [
         "team.err.unbekannt": "Ez nem sikerült. Kérjük, próbáld újra később.",
         "team.err.vorschlag_vorlauf": "Eseményt csak a kezdés előtt 3 napig lehet javasolni.",
         "team.err.zu_viele_events": "Legfeljebb 20 élő vagy közelgő esemény.",
         "team.err.zu_viele_tafeln": "Legfeljebb 20 ranglista.",
-    ]
-
-    private static let _hu7: [String: String] = [
         "team.err.zu_viele_teams": "Már a maximális számú csapatot vezeted.",
         "team.err.zu_viele_wartend": "Már három csapatod vár jóváhagyásra.",
         "team.event.alleSpots": "Minden spot",
@@ -14037,13 +14125,13 @@ enum LocTeam {
         "team.event.neu": "Esemény létrehozása",
         "team.event.neuLaden": "Frissítés",
         "team.event.nochKeine": "Ennek a csapatnak még nincs eseménye.",
+    ]
+
+    private static let _hu8: [String: String] = [
         "team.event.nochNichts": "A ranglisták az esemény indulásakor jelennek meg.",
         "team.event.ohneDateien": "Csak órával, az appal vagy összekapcsolt fiókkal készült felvételek számítanak (kézzel feltöltött FIT-, GPX- vagy TCX-fájlok nem)",
         "team.event.ohneDateienKurz": "Csak órával, az appal vagy összekapcsolt fiókkal készült felvételek számítanak, feltöltött fájlok nem.",
         "team.event.ohneVorlage": "Sablon nélkül",
-    ]
-
-    private static let _hu8: [String: String] = [
         "team.event.promotedBy": "támogató: {team}",
         "team.event.regelnTitel": "Eseményszabályok",
         "team.event.sekunden": "mp",
@@ -14085,13 +14173,13 @@ enum LocTeam {
         "team.event.uebersichtWahl": "Megjelenjen a képen:",
         "team.event.ungewertet": "Nem értékelt: kevesebb mint {n} foilos sprinttel",
         "team.event.uploadsBis": "Az ablakba eső edzések {bis}-ig tölthetők fel, utána az eredmény végleges.",
+    ]
+
+    private static let _hu9: [String: String] = [
         "team.event.vergangen": "Korábbi események",
         "team.event.vorlage": "Sablon",
         "team.event.vorschlag.abgelehnt": "Elutasítva.",
         "team.event.vorschlag.angenommen": "Ez az esemény most már globális, és a csapatodat mutatja „támogatóként”.",
-    ]
-
-    private static let _hu9: [String: String] = [
         "team.event.vorschlag.gesperrt": "A címet, az időablakot és az értékelést csak a pumpfoil.org módosítja; a leírást és a képet továbbra is szerkesztheted.",
         "team.event.vorschlag.hinweis": "A pumpfoil.org átnézi a javaslatot. Ha elfogadja, mindenki számít, akinek megfelelő edzése van, és az eseménynél a csapatod jelenik meg „támogatóként”. Ezután a címet, az időablakot és az értékelést már csak a pumpfoil.org módosítja. A kezdés előtt 3 napig lehetséges.",
         "team.event.vorschlag.knopf": "Javaslat",
@@ -14133,13 +14221,13 @@ enum LocTeam {
         "team.ics.abo": "Hozzáadás a naptárhoz",
         "team.ics.google": "Google Naptár",
         "team.ics.kopieren": "Naptárlink másolása",
+    ]
+
+    private static let _hu10: [String: String] = [
         "team.ics.kopiert": "Másolva",
         "team.ics.titel": "Iratkozz fel az összes globális eseményre a naptáradban - az új és módosított események automatikusan megjelennek",
         "team.join.anfrage": "A kérésed a csapatvezetőhöz kerül, aki dönt.",
         "team.join.anfrageProfil": "Az elbíráláshoz látják, mely spotokon és milyen sportokban voltál eddig (csak az edzések számát).",
-    ]
-
-    private static let _hu10: [String: String] = [
         "team.join.anfragen": "Kérés küldése",
         "team.join.angefragt": "Kérés elküldve.",
         "team.join.beitreten": "Csatlakozás",
@@ -14181,13 +14269,13 @@ enum LocTeam {
         "team.loeschenText": "A csapat azonnal eltűnik mindenki számára, a ranglistáival, eseményeivel és csapatchatjével együtt. Az adatokat egyelőre megőrizzük, hogy a véletlenül törölt csapat visszaállítható legyen. A megerősítéshez írd be a csapat nevét: „{name}”.",
         "team.logbuch": "Napló",
         "team.logbuch.gebrochen": "{name} megdönti a(z) „{was}” rekordot: {wert} (előtte: {vorher}, {vorherWert})",
+    ]
+
+    private static let _hu11: [String: String] = [
         "team.logbuch.start": "{name} tartja a(z) „{was}” rekordot: {wert}",
         "team.logbuchHinweis": "Ki és mikor döntötte meg az egyes csapatrekordokat. Minden éjjel frissül.",
         "team.logbuchLeer": "Még nincs bejegyzés. Az első állás a ranglisták beállítása utáni éjjelen jelenik meg.",
         "team.logoHochladen": "Címer feltöltése",
-    ]
-
-    private static let _hu11: [String: String] = [
         "team.meine": "Csapataim",
         "team.mitglieder": "Tagok",
         "team.mitgliederAnzahl": "{n} tag",
@@ -14229,13 +14317,13 @@ enum LocTeam {
         "team.regeln.konto.text": "Az illető eltűnik minden csapatból és ranglistáról, a rögzített eseményeredményekből is. Az alatta állók feljebb lépnek.\nHa csapatot vezetett, a legrégebbi moderátor veszi át, különben a legrégebbi tag. Ha senki sem marad, a csapatot töröljük.",
         "team.regeln.konto.titel": "Ha egy fiókot törölnek",
         "team.regeln.link": "Csapatszabályok",
+    ]
+
+    private static let _hu12: [String: String] = [
         "team.regeln.loeschen.text": "Csapatot csak a csapatvezető törölhet, és csak a csapatnév beírásával megerősítve.\nEzután a csapat mindenki számára eltűnik: tagságok, ranglisták, napló, események és a csapatchat. Az adatokat egyelőre megőrizzük, hogy a véletlenül törölt csapat visszaállítható legyen.\nA csapat címe zárolva marad, és soha nem kapja meg más csapat.",
         "team.regeln.loeschen.titel": "Csapat törlése",
         "team.regeln.logbuch.text": "A napló rögzíti, ki és mikor döntötte meg az egyes csapatrekordokat. Minden éjjel frissül.\nEgy ranglista első bejegyzése a beállítás utáni első éjjel érvényes állás.\nLegjobb értékeknél minden javulás számít, a sajátod is. Összesítéseknél csak akkor, ha valaki átveszi a vezetést.\nHa egy rekord azért esik vissza, mert egy edzést töröltek vagy valaki kilépett, csendben, bejegyzés nélkül igazítjuk.",
         "team.regeln.logbuch.titel": "Napló",
-    ]
-
-    private static let _hu12: [String: String] = [
         "team.regeln.oeffentlich.text": "Belül a csapat bármit megtehet. Másoknak csak akkor jelenik meg, ha megnéztük és jóváhagytuk a nevét, címét, leírását, címerét és színét.\nA csapatbanner ugyanazon a jóváhagyáson megy át, mint a címer. A csapatvezető választja ki, melyik része látszik új jóváhagyás nélkül; ha eltávolítja a bannert, a nyilvános oldalról is azonnal eltűnik.\nHa egy jóváhagyott csapat módosítja a megjelenését, az a csapaton belül azonnal érvényes, a nyilvánosság számára pedig új jóváhagyás után.\nA jóváhagyott csapatok a „Minden csapat” oldalon szerepelnek. Az eseményeik a csapatoldalon vannak; a közösség csak a pumpfoil.org globális eseményeit mutatja.\nHa a vezető nyilvánossá teszi a ranglistákat, mindenki láthatja őket, bejelentkezés nélkül is, de csak a helyezést, a megjelenített nevet, a monogramot és az értéket. Az edzések, spotok, dátumok és profilképek csak bejelentkezett felhasználóknak láthatók.\nA keresőmotorok nem indexelik a csapatoldalakat.\nA vezető dönti el, ki látja a taglistát: csak a tagok vagy minden bejelentkezett felhasználó.",
         "team.regeln.oeffentlich.titel": "Mi nyilvános",
         "team.regeln.referee.text": "A csapatvezetők és a moderátorok bíróként járnak el; globális eseményeknél a pumpfoil.org, javasolt eseménynél a javasló csapat is. A bírói pultban egyes futamokat kivehetnek egy esemény értékeléséből, pl. más sport, mérési hiba, kétszer rögzített ugyanaz a menet vagy külső segítség miatt.\nMinden korrekció ellenőrzött lépéseken megy át: vázlat, ellenőrzés alatt, közzétéve. Csak a közzétett korrekciók lépnek életbe. Az eseményoldalon az indoklással és egy nyilvános megjegyzéssel jelennek meg, és a foilos értesítést kap.\nAz eredmény rögzítéséig (a vége után 4 óráig) az értékelés minden foilosa kérheti a bíróktól valaki más futamának ellenőrzését. Minden futam csak egyszer jelenthető be.\nA bírók az eredmény rögzítése után 24 óráig tehetnek közzé vagy vonhatnak vissza korrekciókat; az eredményt ekkor újraszámoljuk. Ezután végleges.\nA fel nem ismert futamok nem adhatók hozzá a bírói pultban.",
@@ -14277,13 +14365,13 @@ enum LocTeam {
         "team.tafel.strittigHinweis": "Jelenleg {n} edzés vitatott",
         "team.tafel.strittigHinweis1": "Jelenleg 1 edzés vitatott",
         "team.tafel.strittigTitel": "Az edzés elleni bejelentésről még nem született döntés. Addig beleszámít.",
+    ]
+
+    private static let _hu13: [String: String] = [
         "team.teilen": "Megosztás",
         "team.uebergebenFrage": "Átadod a vezetést neki: {name}? Te moderátor leszel.",
         "team.vergleich.ausFahrern": "{n} foilosból",
         "team.vergleich.ausFahrern1": "1 foilosból",
-    ]
-
-    private static let _hu13: [String: String] = [
         "team.vergleich.hinweis": "Minden csapatnál a legjobb {n} foilos összege számít. {sport}, a mozgásadatok nélküli futamokkal együtt; csak nyilvános ranglistájú csapatok.",
         "team.vergleich.leer": "Ebben az időszakban még egyik csapatnak sincs edzése.",
         "team.vergleich.titel": "Csapatranglisták",

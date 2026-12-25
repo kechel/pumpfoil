@@ -1722,6 +1722,12 @@ enum Api {
     }
 
     // Settings sind freies Key/Value -> als Dictionary; der Aufrufer pickt weight_kg / my_foils.
+    /// Gewicht ueber die Zeit aus den eigenen Sessions (web api.weightHistory, 06.10.2026): nur Wechsel, `ab`/`bis` ISO.
+    struct GewichtStand: Decodable { let ab: String; let bis: String; let kg: Double }
+    static func weightHistory() async throws -> [GewichtStand] {
+        try await request("/api/settings/weight-history", method: "GET", body: nil, auth: true)
+    }
+
     static func settings() async throws -> [String: Any] {
         guard let url = URL(string: baseURL + "/api/settings") else { throw ApiError.badURL }
         var req = URLRequest(url: url)

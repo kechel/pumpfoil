@@ -352,6 +352,42 @@ private fun Haken(text: String, wert: Boolean, aktiv: Boolean = true, onChange: 
 
 
 /**
+ * Unter dem Gewichtsfeld (Web GewichtExtras in Settings.tsx, 06.10.2026): „vor anderen verbergen" (`weight_hidden`, speichert sofort)
+ * und der Verlauf aus den eigenen Sessions.
+ */
+@Composable
+fun GewichtExtras() {
+    val scope = rememberCoroutineScope()
+    var versteckt by remember { mutableStateOf<Boolean?>(null) }
+    var busy by remember { mutableStateOf(false) }
+    var verlauf by remember { mutableStateOf<List<Api.GewichtStand>>(emptyList()) }
+    LaunchedEffect(Unit) {
+        // Nicht lesbar = Schalter weglassen statt „aus" zu behaupten
+        versteckt = try { Api.settings()["weight_hidden"]?.jsonPrimitive?.booleanOrNull == true } catch (_: Exception) { null }
+        verlauf = try { Api.weightHistory() } catch (_: Exception) { emptyList() }
+    }
+    val grau = MaterialTheme.colorScheme.onSurfaceVariant
+    Text(I18n.t("profile.weightHint"), style = MaterialTheme.typography.bodyMedium, color = grau, modifier = Modifier.padding(top = 6.dp))
+    versteckt?.let { an ->
+        Haken(I18n.t("profile.weightHide"), an, aktiv = !busy) { neu ->
+            busy = true
+            scope.launch {
+                try { Api.saveSettings(buildJsonObject { put("weight_hidden", neu) }); versteckt = neu } catch (_: Exception) {}
+                busy = false
+            }
+        }
+    }
+    if (verlauf.isNotEmpty()) {
+        val text = verlauf.joinToString(" → ") { p ->
+            val kg = if (p.kg % 1.0 == 0.0) "${p.kg.toInt()}" else "${p.kg}"
+            val ab = shortDate(p.ab).orEmpty(); val bis = shortDate(p.bis).orEmpty()
+            "$kg\u00a0kg (" + (if (bis.isNotEmpty() && bis != ab) "$ab–$bis" else ab) + ")"
+        }
+        Text("${I18n.t("profile.weightHistory")} $text", style = MaterialTheme.typography.bodyMedium, color = grau, modifier = Modifier.padding(top = 4.dp))
+    }
+}
+
+/**
  * KI-Zugang (MCP) — die Adresse zum Eintragen und wer gerade Zugriff hat. Portiert aus der PWA
  * (LinkedAccounts.tsx McpCard). Die Liste ist der wichtigere Teil: man kann nur zumachen, was man
  * sieht. Ein schon ausgegebenes Token laesst sich nicht zurueckholen, es laeuft nur ab — das sagt

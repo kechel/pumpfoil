@@ -206,6 +206,7 @@ fun EinstellungenTeil(z: EinstellungenStand, teil: String, mitSpeichern: Boolean
                         singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                         modifier = Modifier.width(120.dp),
                     )
+                    GewichtExtras()   // Hinweis, „vor anderen verbergen", Verlauf (Web 06.10.2026)
                     Spacer(Modifier.height(16.dp))
                     // Homespot.
                     Text(I18n.t("settings.homespot"), style = MaterialTheme.typography.labelLarge)

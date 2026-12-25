@@ -148,6 +148,7 @@ struct SettingsView: View {
     private var weightSection: some View {
         Section(Loc.t("settings.weight", lang)) {
             Stepper(weightLabel, value: $weight, in: 0...300)
+            GewichtExtras(lang: lang)
         }
     }
 
@@ -866,6 +867,55 @@ struct GeteilteAufnahmenSection: View {
                 // Ohne Nachladen: die Zeile verschwindet sofort, das ist die Rueckmeldung.
                 zeilen = zeilen?.filter { $0.id != id }
             } catch {}
+        }
+    }
+}
+
+/// Unter dem Gewicht (web GewichtExtras in Settings.tsx, 06.10.2026): Hinweis, „vor anderen verbergen" (`weight_hidden`, speichert
+/// sofort) und der Verlauf aus den eigenen Sessions.
+struct GewichtExtras: View {
+    let lang: String
+    @State private var versteckt: Bool?      // nil = nicht geladen -> Schalter weglassen statt „aus" zu behaupten
+    @State private var busy = false
+    @State private var verlauf: [Api.GewichtStand] = []
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text(Loc.t("profile.weightHint", lang)).font(.footnote).foregroundStyle(.secondary)
+            if versteckt != nil {
+                Toggle(Loc.t("profile.weightHide", lang), isOn: Binding(get: { versteckt ?? false }, set: { setzen($0) }))
+                    .font(.subheadline).disabled(busy)
+            }
+            if !verlauf.isEmpty {
+                Text(verlaufText).font(.footnote).foregroundStyle(.secondary)
+            }
+        }
+        .task { await laden() }
+    }
+
+    private var verlaufText: String {
+        let teile: [String] = verlauf.map { (p: Api.GewichtStand) -> String in
+            let kg: String = p.kg == p.kg.rounded() ? String(Int(p.kg)) : String(p.kg)
+            let ab: String = TimeFmt.shortDate(p.ab, nil) ?? ""
+            let bis: String = TimeFmt.shortDate(p.bis, nil) ?? ""
+            let zeit: String = (bis.isEmpty || bis == ab) ? ab : ab + "–" + bis
+            return kg + "\u{00A0}kg (" + zeit + ")"
+        }
+        return Loc.t("profile.weightHistory", lang) + " " + teile.joined(separator: " → ")
+    }
+
+    private func laden() async {
+        if let s = try? await Api.settings() { versteckt = (s["weight_hidden"] as? Bool) ?? false }
+        verlauf = (try? await Api.weightHistory()) ?? []
+    }
+
+    private func setzen(_ neu: Bool) {
+        let alt: Bool? = versteckt
+        versteckt = neu
+        busy = true
+        Task {
+            do { try await Api.saveSettings(["weight_hidden": neu]) } catch { versteckt = alt }
+            busy = false
         }
     }
 }

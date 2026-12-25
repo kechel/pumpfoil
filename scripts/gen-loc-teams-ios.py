@@ -25,7 +25,7 @@ DATEIEN = ["TeamModels.swift", "TeamsApi.swift", "TeamFarben.swift", "TeamEventK
 PRAEFIXE = ["team.event.status.", "team.err.", "team.rolle.", "team.k.", "team.adresseTeilen.", "fw.", "team.regeln.", "wk.",
             "ref.", "imp.", "team.event.einladung.", "team.event.vorschlag.", "team.event.stand."]
 # sd.event*/sd.taktUhr (16.11.2026): Event-Kennzeichen der Session und Takt laut Uhr.
-EXTRA = ["sd.avgHrFoil", "leader.totalDistance", "leader.totalTime", "sd.eventZaehlt", "sd.eventKategorieHinweis", "sd.taktUhr", "garmin.limit"]
+EXTRA = ["sd.avgHrFoil", "leader.totalDistance", "leader.totalTime", "sd.eventZaehlt", "sd.eventKategorieHinweis", "sd.taktUhr", "garmin.limit", "chat.quoteJump", "profile.weightHint", "profile.weightHide", "profile.weightHistory"]
 
 def lies(code):
     s = io.open(WEB / f"{code}.ts", encoding="utf-8").read()

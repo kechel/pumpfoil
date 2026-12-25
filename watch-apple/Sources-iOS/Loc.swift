@@ -5886,9 +5886,9 @@ static let nlOverlay: [String: String] = {
         // Teams & Events (01.11.2026): eigene, aus den Web-Sprachdateien erzeugte Tabelle in LocTeams.swift.
         // wk.* = Wertungsklasse (11.11.2026), aus derselben Erzeugung (scripts/gen-loc-teams-ios.py).
         // ref.*/imp.*/sd.event*/sd.taktUhr (16.11.2026): Referee, Datenschutzseite (aktuell wie im Web), Event-Kennzeichen, Takt.
-        if key.hasPrefix("team.") || key.hasPrefix("sd.avgHr") || key.hasPrefix("leader.total") || key.hasPrefix("fw.")
-            || key.hasPrefix("wk.") || key.hasPrefix("ref.") || key.hasPrefix("imp.") || key.hasPrefix("sd.event")
-            || key == "sd.taktUhr", let v = LocTeam.t(key, lang) { return v }
+        // Ohne Bedingung davor (25.12.2026): mit der Praefixliste blieb „garmin.limit" in 1.1.74 ein roher Schluessel. Die Tabelle
+        // enthaelt nur Web-Texte aus dem Generator, ein neuer Schluessel dort gilt also sofort. Pruefung: scripts/ios-texte-pruefen.py.
+        if let v = LocTeam.t(key, lang) { return v }
         // App-Port ab 04.11.2026 (LocPort.swift, aus den Web-Sprachdateien erzeugt).
         if let v = LocPort.t(key, lang) { return v }
         if let row = neuTexte[key], let v = row[lang] ?? row["en"] { return v }
