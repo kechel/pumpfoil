@@ -48,7 +48,7 @@ Atlas beim nächsten Start.
   Wear nur kompilieren; signieren, iOS/Apple-Watch-Builds und Store-Uploads macht Jan. Nicht jedes Mal
   wiederholen. Versionen erst beim Release bumpen.
 - **Web, Android und iOS im selben Zug:** Eine Fahrer-Funktion ist erst fertig, wenn sie in allen dreien ist (nur im Web:
-  Admin, Media, Nerd-Artikel). Jede Einreichung ist Handarbeit für Jan → „einreichen“ erst sagen, wenn Web und beide Apps am
+  Admin, Media, Nerd-Artikel, Push-Meldungen). Jede Einreichung ist Handarbeit für Jan → „einreichen“ erst sagen, wenn Web und beide Apps am
   Code abgeglichen sind und nichts mehr fehlt; sonst vorher nennen, was fehlt.
 - **Tanz-App:** Code fließt nur `watch/` → `watch-dance/`, nie umgekehrt.
 - **Stil:** Jan ist ITler — knapp und technisch, deutsch. Ein Befehl pro Code-Box.

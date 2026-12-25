@@ -45,7 +45,7 @@ Sonder-Einstellungen der Tester stehen dabei, damit sie keinen Versionsvergleich
   Lauf kuerzen, Garmin-Quelle umschalten, Export CSV/Original, haengenden Upload abschliessen, Startversuch waehlen, Lage-Zoom,
   Starthilfe fuer leere Konten, Uhr-Layout-Hinweis, Foil-Statistik „Low End", Uhrensuche, Spot-Fotos ordnen, Ranglisten-Sportart,
   Gewicht verbergen + Verlauf. **iOS nur an Attrappen typgeprueft:** `xcodegen generate`, bauen, antippen.
-  Bewusst nicht in den Apps: Push-Meldungen (nur Web) — braucht Jans Entscheidung (Push-Dienste von Google/Apple).
+  Bewusst nicht in den Apps: Push-Meldungen (nur Web) — Jan 25.12.2026: unwichtig, kommt nicht (braeuchte Push-Dienste von Google/Apple).
   Bekannt: eine exakt senkrechte Spur (nur kuenstliche Testsessions) zoomt die Android-Karte auf die halbe Welt.
   Android: R8-Fassung im Emulator mit echten Daten durchgeklickt (Vergleich, Wiedergabe auch im Vollbild, Trennen-Dialog, dunkel).
   Offen: Trennen/Aufheben/Kuerzen nur bis zur Anfrage geprueft, nicht gegen die echte Server-Antwort.
