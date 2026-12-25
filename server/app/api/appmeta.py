@@ -1048,6 +1048,24 @@ IN_REVIEW: list[dict] = [
          "The HUAWEI watch card shows step by step what is still missing before recordings can arrive.",
      ]},
     # Amazfit 1.0.19 am 23.12. eingereicht, am 25.12. FREIGEGEBEN (s. _APP_META["zepp"]); Punkte im Changelog mit zepp 1.0.19.
+    {"name": "Android phone", "version": "1.1.58",
+     # Code 73, am 25.12.2026 bei Google Play eingereicht (Jans Meldung, Vorabpruefungen laufen). 1.1.57 (72) nie veroeffentlicht, Inhalt mit drin.
+     "eingereicht": "2026-12-25",
+     "items": [
+         "The Performance board has moved from Home to Community, right next to the records.",
+         "Home shows your best placing from your last ranked day and your season standing in one line, with a link to the board.",
+         "Your sessions show how many Performance points they earned, and the session page lists them per category and highlights them on the map.",
+         "The Garmin Connect card says when Garmin may not accept new connections.",
+         "Sign-in problems are explained in plain words with a short code, and a dropped connection is retried once.",
+         "The HUAWEI watch card shows step by step what is still missing before recordings can arrive.",
+     ]},
+    {"name": "Wear OS", "version": "1.2.58",
+     # Code 1069, zusammen mit Android 1.1.58 am 25.12.2026 eingereicht.
+     "eingereicht": "2026-12-25",
+     # 24.12.2026: Bildschirm-Wecken (Server displayAn = "wecken", nur OWWE251/OPWWE251) ab dem Start der Aufnahme.
+     "items": [
+         "OPPO Watch X2 and OnePlus Watch 3 now keep the screen awake from the start of a recording, so motion data should no longer drop out early on.",
+     ]},
     # Android 1.1.56 / Wear 1.2.56 (71 / 1067) am 22.12. eingereicht, am 24.12. LIVE (Play-Mail; s. _APP_META["android"]/["wear"]); Punkte im Changelog mit android 1.1.56.
     # iPhone + Apple Watch 1.1.73 (Build 85) am 22.12. 16:46 eingereicht, am 22.12. FREIGEGEBEN (Apple-Mail; s. _APP_META["ios"]); Punkte + Ereignis im Changelog.
     # iPhone + Apple Watch 1.1.72 (Build 84) am 19.12. 08:08 eingereicht, am 19.12. FREIGEGEBEN (Apple-Mail; s. _APP_META["ios"]); Ereignis im Changelog.
@@ -1237,15 +1255,7 @@ NAECHSTES: list[dict] = [
     # lesbar, richtiger Fingerabdruck der Uhren-App (bis 1.1.56 der von Huaweis Stammzertifikat). Muss in der AppGallery live sein, BEVOR Pumpfoil GT 1.0.12 eingereicht wird.
     # 25.12.2026: Performance in der Community, Home-Zeile, Punkte je Session, Sperr-Hinweis, Garmin-Limit (wie Web 24.12.) → neu gebumpt auf
     # Android 1.1.58 (73) / Wear 1.2.58 (1069) / iOS 1.1.74 (86), weil 1.1.57 (72) schon hochgeladen war. Android im Emulator, iOS nur -parse.
-    {"name": "Android phone", "version": "1.1.58",
-     "items": [
-         "The Performance board has moved from Home to Community, right next to the records.",
-         "Home shows your best placing from your last ranked day and your season standing in one line, with a link to the board.",
-         "Your sessions show how many Performance points they earned, and the session page lists them per category and highlights them on the map.",
-         "The Garmin Connect card says when Garmin may not accept new connections.",
-         "Sign-in problems are explained in plain words with a short code, and a dropped connection is retried once.",
-         "The HUAWEI watch card shows step by step what is still missing before recordings can arrive.",
-     ]},
+    # Android 1.1.58 / Wear 1.2.58 (73 / 1069) am 25.12. eingereicht -> IN_REVIEW.
     # Android phone (AppGallery) 1.1.57 am 23.12. eingereicht -> IN_REVIEW.
     {"name": "iPhone + Apple Watch", "version": "1.1.74",
      "items": [
@@ -1253,11 +1263,6 @@ NAECHSTES: list[dict] = [
          "Home shows your best placing from your last ranked day and your season standing in one line, with a link to the board.",
          "Your sessions show how many Performance points they earned, and the session page lists them per category and highlights them on the map.",
          "The Garmin Connect card says when Garmin may not accept new connections.",
-     ]},
-    {"name": "Wear OS", "version": "1.2.58",
-     # 24.12.2026: Bildschirm-Wecken (Server displayAn = "wecken", nur OWWE251/OPWWE251) ab dem Start der Aufnahme.
-     "items": [
-         "OPPO Watch X2 and OnePlus Watch 3 now keep the screen awake from the start of a recording, so motion data should no longer drop out early on.",
      ]},
     # Android phone (AppGallery) 1.1.53 am 14.12. nach Ablehnung ohne Festland-China neu eingereicht -> IN_REVIEW.
     # Android 1.1.53 / Wear 1.2.53 am 08.12. eingereicht -> IN_REVIEW.
