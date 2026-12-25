@@ -654,7 +654,8 @@ _APP_META: dict[str, dict[str, str]] = {
         # store_url bleibt LEER, und das aendert sich nicht mehr: fuer die Pumpfoil-App im
         # Zepp-Store existiert keine Web-Adresse (Jan, 07.08.) — man kommt nur ueber die
         # Zepp-Handy-App dran, die auf /uhr verlinkt ist (ZeppAppBadges -> App Store / Play).
-        "latest": "1.0.18",  # FREIGEGEBEN 2026-11-25 (Zepp-Mail „The application Pumpfoil (1.0.18) you submitted has been approved and added to the ZEPP app store", Jans Meldung; eingereicht 24.11., ein Tag). Changelog: Sammel-Upload-Punkt zepp 1.0.18 + Ereignis.
+        "latest": "1.0.19",  # FREIGEGEBEN 2026-12-25 (Zepp-Mail „The application Pumpfoil (1.0.19) you submitted has been approved and added to the ZEPP app store", Jans Meldung; eingereicht 23.12., zwei Tage). Changelog: drei Punkte zepp 1.0.19 + Ereignis.
+        # ALT: "latest": "1.0.18",  # FREIGEGEBEN 2026-11-25 (Zepp-Mail „The application Pumpfoil (1.0.18) you submitted has been approved and added to the ZEPP app store", Jans Meldung; eingereicht 24.11., ein Tag). Changelog: Sammel-Upload-Punkt zepp 1.0.18 + Ereignis.
         # ALT: "latest": "1.0.17",  # FREIGEGEBEN 2026-11-23 (Zepp-Mail „The application Pumpfoil (1.0.17) you submitted has been approved and added to the ZEPP app store", Jans Meldung; eingereicht 20.11., drei Tage). Changelog: GPS-Neustart-Punkt zepp 1.0.17 + Ereignis.
         # ALT: "latest": "1.0.16",  # FREIGEGEBEN 2026-11-20 (Zepp-Mail „The application Pumpfoil (1.0.16) you submitted has been approved and added to the ZEPP app store", Jans Meldung; eingereicht 13.11., sieben Tage). Changelog: 1028 (GPS-Luecke) um zepp 1.0.16 ergaenzt, Ereignis.
         # ALT: "latest": "1.0.15",  # FREIGEGEBEN 2026-11-11 (Zepp-Mail „The application Pumpfoil (1.0.15) you submitted has been approved and added to the ZEPP app store", Jans Meldung; eingereicht 10.11., ein Tag). Changelog: 2 neue Punkte zepp 1.0.15 + 990 (V-max) um zepp ergaenzt, Ereignis.
@@ -1046,15 +1047,7 @@ IN_REVIEW: list[dict] = [
          "Sign-in problems are explained in plain words with a short code, and a dropped connection is retried once.",
          "The HUAWEI watch card shows step by step what is still missing before recordings can arrive.",
      ]},
-    # 23.12.2026: Ersatztakt gegen GPS-Luecken, Bildschirm bei Armsenken/Abdecken an, Diagnose. Simulator ok, echte Uhr offen.
-    {"name": "Amazfit", "version": "1.0.19",
-     # Code 22, am 23.12.2026 eingereicht (Jans Meldung, Konsole „Under Review (Can be Withdrawn)").
-     "eingereicht": "2026-12-23",
-     "items": [
-         "GPS keeps recording when the app's own clock is paused by the watch, which should close the long gaps many Amazfit riders see in their tracks.",
-         "The screen should stay on while recording even when you lower your arm or cover the watch, so the watch does not stop the app.",
-         "The touch lock screen now says to hold the screen for 2 seconds to unlock, because some watches use a long button press for their own voice assistant.",
-     ]},
+    # Amazfit 1.0.19 am 23.12. eingereicht, am 25.12. FREIGEGEBEN (s. _APP_META["zepp"]); Punkte im Changelog mit zepp 1.0.19.
     # Android 1.1.56 / Wear 1.2.56 (71 / 1067) am 22.12. eingereicht, am 24.12. LIVE (Play-Mail; s. _APP_META["android"]/["wear"]); Punkte im Changelog mit android 1.1.56.
     # iPhone + Apple Watch 1.1.73 (Build 85) am 22.12. 16:46 eingereicht, am 22.12. FREIGEGEBEN (Apple-Mail; s. _APP_META["ios"]); Punkte + Ereignis im Changelog.
     # iPhone + Apple Watch 1.1.72 (Build 84) am 19.12. 08:08 eingereicht, am 19.12. FREIGEGEBEN (Apple-Mail; s. _APP_META["ios"]); Ereignis im Changelog.

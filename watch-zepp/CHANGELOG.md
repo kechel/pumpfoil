@@ -10,7 +10,7 @@ This changelog covers the Zepp OS watch app only.
 > and possibly after the upload — it is listed under 1.0.7. **Keep this file current with every
 > bump**, then nobody has to dig through commits again.
 
-## 1.0.19 — gebumpt am 23.12.2026 (code 22), am selben Tag eingereicht; Simulator ok, echte Uhr offen
+## 1.0.19 — gebumpt am 23.12.2026 (code 22), am selben Tag eingereicht, am 25.12. freigegeben; Simulator ok, echte Uhr offen
 
 - **GPS-Luecken: Ersatztakt aus den Sensor-Rueckrufen** (23.12.2026): `setInterval` steht auf fast allen Amazfit-Uhren immer
   wieder minutenlang, Accel und Ortung laufen weiter. GPS wurde nur im Zeitgeber geschrieben, deshalb fehlten 27-69 % der
