@@ -44,7 +44,7 @@ Sonder-Einstellungen der Tester stehen dabei, damit sie keinen Versionsvergleich
   Stats, dort jetzt auch Rekorde), Session abspielen, Carve-/Gleitphasen-Liste, „vs. Optimal" + eigene Tempo-Skala, Session trennen,
   Lauf kuerzen, Garmin-Quelle umschalten, Export CSV/Original, haengenden Upload abschliessen, Startversuch waehlen, Lage-Zoom,
   Starthilfe fuer leere Konten, Uhr-Layout-Hinweis, Foil-Statistik „Low End", Uhrensuche, Spot-Fotos ordnen, Ranglisten-Sportart,
-  Gewicht verbergen + Verlauf. **iOS nur an Attrappen typgeprueft:** `xcodegen generate`, bauen, antippen.
+  Gewicht verbergen + Verlauf. **iOS 1.1.75 am 25.12. auf dem Mac gebaut (Jan), laeuft im Simulator; Antippen offen.**
   Bewusst nicht in den Apps: Push-Meldungen (nur Web) — Jan 25.12.2026: unwichtig, kommt nicht (braeuchte Push-Dienste von Google/Apple).
   Bekannt: eine exakt senkrechte Spur (nur kuenstliche Testsessions) zoomt die Android-Karte auf die halbe Welt.
   Android: R8-Fassung im Emulator mit echten Daten durchgeklickt (Vergleich, Wiedergabe auch im Vollbild, Trennen-Dialog, dunkel).
