@@ -105,6 +105,21 @@ struct SessionDetailView: View {
     @State private var perfPunkte: PerfSessionAntwort?
     @State private var perfWahl: String?
     @State private var perfScroll: Int = 0   // hochzaehlen = Karte ins Bild rollen
+    /// Tempo-Skala (web speed_auto/speed_min/speed_max, im Profil): Auto folgt Session bzw. Lauf.
+    @State private var skalaAuto: Bool = true
+    @State private var skalaVon: Int = 8
+    @State private var skalaBis: Int = 25
+    /// Angetippte Gleitphase / angetippter Carve (Band + Zoom auf der Karte)
+    @State private var hervor: KartenHervorhebung?
+    /// Wiedergabe — absichtlich @State statt @StateObject, s. Abspieler
+    @State private var abspieler = Abspieler()
+    /// Datenquelle: eigene Aufnahme statt Garmin Connect (web ?quelle=app). Nie in den Cache.
+    @State private var quelleBusy = false
+    @State private var trennen = false
+    @State private var trennungFrage = false
+    @State private var trennungBusy = false
+    @State private var werkzeugFehler: String?
+    @State private var kuerzen: LaufKuerzenSheet.Ziel?
     // Wind-Sportarten (Profil karte="ganz"): ganze Fahrt grau unter den Laeufen, umschaltbar auf
     // „nur on-foil". Bewusst NICHT gemerkt (wie im Web) — jede Session startet mit der ganzen Fahrt.
     @State private var ganzeFahrt = true
@@ -241,6 +256,9 @@ struct SessionDetailView: View {
                     // nur „GPX"/„FIT" auf den Knopf passt und der Rest im Tooltip steht.
                     Button(Loc.t("sd.exportGpx", lang)) { exportiere("gpx") }
                     Button(Loc.t("sd.exportFit", lang)) { exportiere("fit") }
+                    // Rohdaten und Originaldatei (web 04.10.2026)
+                    Button("CSV — " + Loc.t("sd.exportCsv", lang)) { exportiere("zip") }
+                    Button(Loc.t("sd.exportOriginalLabel", lang) + " — " + Loc.t("sd.exportOriginal", lang)) { exportiere("original") }
                 } label: {
                     Image(systemName: exportBusy ? "hourglass" : "square.and.arrow.down")
                 }
@@ -255,8 +273,10 @@ struct SessionDetailView: View {
         exportBusy = true
         let name = exportDateiname(sess, kind)
         Task {
-            let daten = try? await Api.exportSession(sess.id, kind: kind)
-            exportFertig(daten, name)
+            let r = try? await Api.exportSession(sess.id, kind: kind)
+            // GPX/FIT behalten den eigenen Namen, bei Rohdaten/Original gilt der des Servers (richtige Endung).
+            let vomServer: String? = (kind == "zip" || kind == "original") ? r?.name : nil
+            exportFertig(r?.daten, vomServer ?? name)
         }
     }
 
@@ -605,7 +625,7 @@ struct SessionDetailView: View {
         VStack(alignment: .leading, spacing: 16) {
             // Eigene Session laedt noch hoch -> dieselbe Karte wie in Home/Sessions (Jan, 01.09.).
             if s.owned == true, s.status == "recording" || s.status == "live" {
-                SessionUploadCard(id: s.id)
+                SessionUploadCard(id: s.id) { await load() }
             }
             nurGpsHinweis(s)
             // Teilen-Link nach dem Zusammenfuehren (PWA 03b0b7da) — ueber der Brett-Frage, weil er
@@ -646,7 +666,7 @@ struct SessionDetailView: View {
             LageJeLaufTabelle(session: s, lang: lang, ausgewaehlt: $selectedRun)
             // Kommentare (PWA SessionKommentare, 02.11.2026) — vor den Werkzeugen und Melde-Knoepfen.
             if kommentareSichtbar { kommentareKarte(s) }
-            unmergeRow(s)
+            teileZeilen(s)
             bottomActions(s)
             reportSection(s)
             // Ganz unten: aus welchen Aufnahmen die Fahrt besteht (web 576e3861a, iOS 19.12.2026).
@@ -655,9 +675,119 @@ struct SessionDetailView: View {
         .padding()
     }
 
+    /// Datenquelle, Trennung und Zusammenfuehrung untereinander (eigener Baustein: hoechstens zehn Kinder je Builder).
+    @ViewBuilder private func teileZeilen(_ s: SessionDetail) -> some View {
+        quelleZeile(s)
+        trennungZeile(s)
+        unmergeRow(s)
+        if let f = werkzeugFehler { Text(f).font(.callout).foregroundStyle(.red) }
+    }
+
+    /// Garmin Connect | Pumpfoil-App (web gv.*, 09.12.2026), nur wenn sich die Auswertungen unterscheiden.
+    @ViewBuilder private func quelleZeile(_ s: SessionDetail) -> some View {
+        if let g = s.garmin_varianten, g.unterschied == true || g.aktiv == "app" {
+            VStack(alignment: .leading, spacing: 6) {
+                Text(Loc.t("gv.title", lang)).font(.subheadline)
+                Picker(Loc.t("gv.title", lang), selection: quelleBindung(g)) {
+                    Text(Loc.t("gv.garmin", lang)).tag("garmin")
+                    Text(Loc.t("gv.app", lang)).tag("app")
+                }
+                .pickerStyle(.segmented).disabled(quelleBusy)
+                if g.netz == "app" {
+                    Text(Loc.t("gv.hint", lang)).font(.caption).foregroundStyle(.secondary)
+                    if let u = URL(string: Api.baseURL + "/nerd-analysen-9") { Link(Loc.t("gv.why", lang), destination: u).font(.caption) }
+                }
+            }
+            .padding(12)
+            .background(Color.secondary.opacity(0.08), in: RoundedRectangle(cornerRadius: 12))
+        }
+    }
+
+    /// Gezeigt wird die eigene Aufnahme statt der Garmin-Session: ihre Zeitachse ist eine andere als die der Session, an der
+    /// Zuschneiden, Trennen, Kuerzen und Aussortieren arbeiten — die gibt es deshalb nur in der Garmin-Fassung.
+    private func fremdeZeitachse(_ s: SessionDetail) -> Bool { s.garmin_varianten?.aktiv == "app" }
+
+    private func quelleBindung(_ g: GarminVarianten) -> Binding<String> {
+        Binding(get: { g.aktiv ?? "garmin" }, set: { (neu: String) in quelleWechseln(neu == "app") })
+    }
+
+    private func quelleWechseln(_ app: Bool) {
+        quelleBusy = true
+        Task {
+            if let frisch = try? await Api.session(sid, quelleApp: app), frisch.id == sid {
+                selectedRun = nil
+                hervor = nil
+                session = frisch
+                // Carves und Punktzeiten gehoeren zur Spur der Garmin-Fassung
+                carve = nil
+                trackZeiten = nil
+                if !app {
+                    SessionCache.store(frisch)
+                    carve = try? await Api.sessionCarves(sid)
+                    trackZeiten = try? await Api.sessionTrackTimes(sid)
+                }
+            }
+            quelleBusy = false
+        }
+    }
+
+    /// „Teil einer getrennten Aufnahme: Teil 1 · Teil 2" mit Links und „Trennung aufheben" (web split.*).
+    @ViewBuilder private func trennungZeile(_ s: SessionDetail) -> some View {
+        if s.owned == true, s.split_from != nil {
+            VStack(alignment: .leading, spacing: 6) {
+                Text(Loc.t("split.info", lang)).font(.caption).foregroundStyle(.secondary)
+                FoilerFliessReihe(abstand: 8) {
+                    ForEach(Array((s.split_teile ?? []).enumerated()), id: \.offset) { i, pid in teilKnopf(i, pid, s.id) }
+                }
+                Button(Loc.t(trennungBusy ? "common.loading" : "split.undo", lang), role: .destructive) { trennungFrage = true }
+                    .font(.caption).buttonStyle(.borderless).disabled(trennungBusy)
+            }
+            .confirmationDialog(Loc.t("split.undoConfirm", lang), isPresented: $trennungFrage, titleVisibility: .visible) {
+                Button(Loc.t("split.undo", lang), role: .destructive) { trennungAufheben() }
+                Button(Loc.t("common.cancel", lang), role: .cancel) {}
+            }
+        }
+    }
+
+    private func teilKnopf(_ i: Int, _ pid: Int, _ hier: Int) -> some View {
+        Button(Loc.t("split.part", lang).replacingOccurrences(of: "{n}", with: String(i + 1))) { showSession(pid) }
+            .buttonStyle(.bordered).controlSize(.small).disabled(pid == hier)
+    }
+
+    private func trennungAufheben() {
+        trennungBusy = true
+        werkzeugFehler = nil
+        Task {
+            do {
+                let neu: Int = try await Api.unsplitSession(sid)
+                trennungBusy = false
+                showSession(neu)
+            } catch {
+                werkzeugFehler = error.localizedDescription
+                trennungBusy = false
+            }
+        }
+    }
+
+    // MARK: Einen Lauf kuerzen (web LaufKuerzen.tsx)
+
+    private func kuerzenOeffnen(_ i: Int) {
+        guard let segs = session?.analysis?.segments, segs.indices.contains(i),
+              let a = segs[i].t_start_session_ms, let b = segs[i].t_end_session_ms, b > a else { return }
+        kuerzen = LaufKuerzenSheet.Ziel(id: i, vonMs: a, bisMs: b)
+    }
+
+    @ViewBuilder private func kuerzenSheet(_ z: LaufKuerzenSheet.Ziel) -> some View {
+        if let s = session, let t = s.analysis?.track_geojson {
+            LaufKuerzenSheet(sessionId: s.id, ziel: z, zeiten: punktZeiten(s, t.geometry.coordinates.count),
+                             tempo: t.properties?.speeds_mps ?? [], puls: t.properties?.hr ?? [], lang: lang) { frisch in
+                applyExcludeResult(frisch)
+            }
+        }
+    }
+
     // Aufnahmen dieser Fahrt (web 576e3861a, iOS 19.12.2026): welche es gibt, welche angezeigt wird und welche im Netz
-    // zaehlt — nur bei mehr als einer. Im Web lassen sich Garmin-/App-Fassung dort anklicken (?quelle=app); die iOS-App
-    // kennt diese Umschaltung (garmin_varianten) noch nicht, deshalb hier nur der Hinweis als Text.
+    // zaehlt — nur bei mehr als einer. Umgeschaltet wird oben in `quelleZeile`.
     @ViewBuilder private func aufnahmenHinweis(_ s: SessionDetail) -> some View {
         if let liste = s.aufnahmen, liste.count > 1 {
             VStack(alignment: .leading, spacing: 6) {
@@ -755,17 +885,26 @@ struct SessionDetailView: View {
                 OrtSchalterView(session: s, lang: lang) { await frischLaden() }
                 BrettSchalterView(session: s, lang: lang) { await frischLaden() }
                 HStack(spacing: 10) {
-                    if durSec > 1 {
+                    if durSec > 1 && !fremdeZeitachse(s) {
                         Button { presetTrimSliders(s); showTrim = true } label: {
                             Label(Loc.t("sd.trim", lang), systemImage: "scissors")
                         }.buttonStyle(.bordered)
+                        Button { trennen = true } label: {
+                            Label(Loc.t("split.button", lang), systemImage: "rectangle.split.2x1")
+                        }.buttonStyle(.bordered)
                     }
-                    Spacer()
+                    Spacer(minLength: 0)
                     Button(role: .destructive) { confirmDelete = true } label: {
                         Label(Loc.t("common.delete", lang), systemImage: "trash")
                     }.buttonStyle(.bordered).tint(.red)
                 }
             }
+            .sheet(isPresented: $trennen) {
+                SessionTrennenSheet(session: s, dauerS: durSec, lang: lang) { ids in
+                    if let erste = ids.first { showSession(erste) }
+                }
+            }
+            .sheet(item: $kuerzen) { z in kuerzenSheet(z) }
         }
     }
 
@@ -796,6 +935,8 @@ struct SessionDetailView: View {
         photos = []; videos = []
         selectedRun = nil; lightbox = nil
         perfPunkte = nil
+        hervor = nil
+        werkzeugFehler = nil
         if perfWahl != nil { perfWahl = nil; eventKat = "" }
         shareUrl = nil; linkCopied = false; showLink = false
         appealOpen = false; appealDraft = ""; classErr = nil
@@ -1136,11 +1277,17 @@ struct SessionDetailView: View {
             smoothingRow(s)
             trackMap(track, segs, v, hoehe: KARTE_HOEHE)   // 2/3 Bildschirmhoehe (Jan, 16.11.2026)
                 .overlay(alignment: .topTrailing) { mapFullButton }
+                .overlay(alignment: .topLeading) { abspielWerte(track) }
                 .id(Self.karteAnker)
+            AbspielLeiste(a: abspieler, lang: lang, nurLauf: selectedRun != nil)
             legendRow(v)
+            if colorMode == .speed || colorMode == .glides { skalaZeile(v.skala) }
             eventKennzeichen(s)
             selectedRunRow
+            kartenListen(s, track)
         }
+        .task(id: "\(sid)-\(selectedRun ?? -1)-\(trackZeiten?.count ?? 0)-\(track.geometry.coordinates.count)") { bahnSetzen(s, track) }
+        .onDisappear { if !mapFull { abspieler.stopp() } }
         // Modifier INNERHALB des AnyView(...) — trackSection gibt ein AnyView zurueck.
         .fullScreenCover(isPresented: $mapFull) { fullscreenTrackMap(track, segs, v) }
         // Der gemerkte Farbmodus kann in DIESER Session fehlen (Puls ohne Gurt, Carves ohne
@@ -1151,6 +1298,7 @@ struct SessionDetailView: View {
             if (colorMode == .hr && !v.hasHr) || (colorMode == .pump && (!v.hasPump || !pumpzahlen))
                 || (colorMode == .turns && !v.hasCarves) || (colorMode == .glides && !gleitMoeglich) { colorMode = .speed }
             if colorMode == .welle && !welleFarbeMoeglich { colorMode = .speed }
+            if colorMode == .optimal && !optimalMoeglich { colorMode = .speed }
         })
     }
 
@@ -1166,12 +1314,13 @@ struct SessionDetailView: View {
         let hrRange: (Int, Int)
         let pumpRange: (Double, Double)
         let carveGMax: Double
+        let skala: (Double, Double)
     }
 
     private func trackVals(_ track: TrackGeo) -> TrackVals {
         let speeds3: [Double] = track.properties?.speeds_mps ?? []
         let smoothed: [Double] = track.properties?.speeds?[String(win)] ?? speeds3
-        let speeds: [Double] = colorMode == .speed ? smoothed : speeds3
+        let speeds: [Double] = (colorMode == .speed || colorMode == .optimal) ? smoothed : speeds3
         let hr: [Int?] = track.properties?.hr ?? []
         let pumpHz: [Double?] = track.properties?.pump_hz ?? []
         let hrVals: [Int] = hr.compactMap { $0 }.filter { $0 > 0 }
@@ -1183,7 +1332,163 @@ struct SessionDetailView: View {
                          hasCarves: !((carve?.carves.isEmpty) ?? true),
                          hrRange: (hrVals.min() ?? 0, hrVals.max() ?? 1),
                          pumpRange: (pumpVals.min() ?? 0, pumpVals.max() ?? 1),
-                         carveGMax: min(max(0.6, gVals.max() ?? 0.6), 1.0))
+                         carveGMax: min(max(0.6, gVals.max() ?? 0.6), 1.0),
+                         skala: wirksameSkala(smoothed))
+    }
+
+    /// Auto: kleinstes bis groesstes Tempo der Laeufe (bzw. des gewaehlten), auf ganze km/h (web computeAutoRange); sonst die eigene
+    /// Skala. Ohne Laeufe die feste aus dem Sportart-Profil.
+    private func wirksameSkala(_ tempo: [Double]) -> (Double, Double) {
+        if !skalaAuto { return (Double(skalaVon), Double(max(skalaBis, skalaVon + 1))) }
+        let segs: [Segment] = session?.analysis?.segments ?? []
+        var lo: Double = .greatestFiniteMagnitude
+        var hi: Double = -1
+        for (r, g) in segs.enumerated() where selectedRun == nil || selectedRun == r {
+            let a: Int = max(0, g.i_start)
+            let b: Int = min(g.i_end, tempo.count - 1)
+            if a > b { continue }
+            for i in a...b {
+                let x: Double = tempo[i] * 3.6
+                if x < lo { lo = x }
+                if x > hi { hi = x }
+            }
+        }
+        guard hi >= 0 else { return tempoSkala }
+        let von: Double = max(0, lo.rounded(.down))
+        return (von, max(von + 1, min(50, hi.rounded(.up))))
+    }
+
+    private func skalaZeile(_ jetzt: (Double, Double)) -> some View {
+        TempoSkalaZeile(auto: $skalaAuto, von: $skalaVon, bis: $skalaBis, aktuell: jetzt, lang: lang) { skalaSpeichern() }
+    }
+
+    private func skalaSpeichern() {
+        let werte: [String: Any] = ["speed_auto": skalaAuto, "speed_min": skalaVon, "speed_max": skalaBis]
+        Task { try? await Api.saveSettings(werte) }
+    }
+
+    // MARK: Einfaerbung „vs. Optimal" (web optimalKmh)
+
+    private var optimalMoeglich: Bool {
+        guard pumpzahlen, let f = session?.foil else { return false }
+        return hasSpecs(f)
+    }
+
+    /// Optimales Tempo des Foils beim Gewicht des Fahrers; 0 = (noch) nicht bekannt.
+    private var optimalKmh: Double {
+        guard optimalMoeglich, let f = session?.foil, weightKg > 0 else { return 0 }
+        return FoilPhysics.optimalKmh(spanCm: f.span_cm, areaCm2: f.area_cm2, thicknessMm: f.thickness_mm ?? 0, gewicht: weightKg)
+    }
+
+    // MARK: Wiedergabe (web playTimeline)
+
+    /// Gewaehlter Lauf, sonst alle Laeufe nacheinander, ohne Laeufe die ganze Spur.
+    private func bahnSetzen(_ s: SessionDetail, _ track: TrackGeo) {
+        let n: Int = track.geometry.coordinates.count
+        let segs: [Segment] = s.analysis?.segments ?? []
+        var idx: [Int] = []
+        func dazu(_ g: Segment) {
+            let a: Int = max(0, g.i_start)
+            let b: Int = min(g.i_end, n - 1)
+            if a <= b { idx.append(contentsOf: a...b) }
+        }
+        if let r = selectedRun, segs.indices.contains(r) { dazu(segs[r]) }
+        else if !segs.isEmpty { segs.forEach { dazu($0) } }
+        else { idx = Array(0..<n) }
+        abspieler.setze(AbspielBahn(idx: idx, zeiten: punktZeiten(s, n), punkte: track.geometry.coordinates))
+    }
+
+    private func abspielWerte(_ track: TrackGeo) -> some View {
+        AbspielWerte(a: abspieler, tempoMps: track.properties?.speeds_mps ?? [], puls: track.properties?.hr ?? [],
+                     schnee: istSchnee ? carve : nil, lang: lang)
+    }
+
+    // MARK: Gleitphasen und Carves als Listen (web 03.10./06.12.2026)
+
+    @ViewBuilder private func kartenListen(_ s: SessionDetail, _ track: TrackGeo) -> some View {
+        let gleiten: [GleitEintrag] = pumpzahlen ? gleitEintraege(s) : []
+        if !gleiten.isEmpty { gleitListe(s, track, gleiten) }
+        let boegen: [CarveEintrag] = carveEintraege(s)
+        if !boegen.isEmpty { carveListe(boegen) }
+    }
+
+    private struct GleitEintrag { let id: String; let lauf: Int; let i0: Int; let i1: Int; let dauer: Double; let t: Double? }
+    private struct CarveEintrag { let id: String; let nr: Int; let lauf: Int?; let grad: Double; let links: Bool; let last: Double }
+
+    private func gleitEintraege(_ s: SessionDetail) -> [GleitEintrag] {
+        var r: [GleitEintrag] = []
+        for (li, seg) in (s.analysis?.segments ?? []).enumerated() where selectedRun == nil || selectedRun == li {
+            for (gi, x) in (seg.glides ?? []).enumerated() where x.count >= 3 {
+                r.append(GleitEintrag(id: "g\(li)-\(gi)", lauf: li, i0: Int(x[0]), i1: Int(x[1]), dauer: x[2],
+                                      t: x.count > 3 ? x[3] : nil))
+            }
+        }
+        return r
+    }
+
+    private func gleitText(_ s: SessionDetail, _ g: GleitEintrag) -> KartenListenEintrag {
+        var text: String = "#\(g.lauf + 1)"
+        if let t = g.t {
+            let wand: Double = Clockmap.wanduhrMs(s.pause_windows, t)
+            if s.zeitVerborgen { text += " · " + TimeFmt.relativ(wand) }
+            else if let start = s.startedDate { text += " · " + TimeFmt.hhmmss(start.addingTimeInterval(wand / 1000), s.tz) }
+        }
+        return KartenListenEintrag(id: g.id, text: text, wert: String(format: "%.1f s", g.dauer))
+    }
+
+    private func gleitListe(_ s: SessionDetail, _ track: TrackGeo, _ alle: [GleitEintrag]) -> some View {
+        // gekuerzt: die laengsten, gezeigt in zeitlicher Folge
+        let top: Set<String> = Set(alle.sorted { $0.dauer > $1.dauer }.prefix(KartenListe.kurz).map { $0.id })
+        let zeilen: [KartenListenEintrag] = alle.map { gleitText(s, $0) }
+        return KartenListe(titel: Loc.t("sd.glides", lang), kurzText: Loc.t("sd.glidesTop", lang), alle: zeilen,
+                           kurzListe: zeilen.filter { top.contains($0.id) }, aktiv: hervorAktiv?.id, lang: lang) { id in
+            guard let g = alle.first(where: { $0.id == id }) else { return }
+            let pts: [[Double]] = track.geometry.coordinates
+            let a: Int = min(max(g.i0, 0), pts.count - 1)
+            let b: Int = min(max(g.i1, a), pts.count - 1)
+            let band: [[Double]] = pts[a...b].compactMap { $0.count >= 2 ? [$0[1], $0[0]] : nil }
+            hervorheben(KartenHervorhebung(id: g.id, lauf: g.lauf, band: band), .glides)
+        }
+    }
+
+    private func carveEintraege(_ s: SessionDetail) -> [CarveEintrag] {
+        let segs: [Segment] = s.analysis?.segments ?? []
+        var r: [CarveEintrag] = []
+        for (nr, c) in (carve?.carves ?? []).enumerated() {
+            let lauf: Int? = c.i0.flatMap { (i: Int) -> Int? in segs.firstIndex { $0.i_start <= i && i <= $0.i_end } }
+            if let sel = selectedRun, sel != lauf { continue }
+            let last: Double = c.acc_max ?? c.last_g_max ?? (1 + c.peak_g * c.peak_g).squareRoot()
+            r.append(CarveEintrag(id: "c\(nr)", nr: nr, lauf: lauf, grad: abs(c.rot), links: c.dir == "L", last: last))
+        }
+        return r.sorted { $0.last > $1.last }   // haerteste zuerst
+    }
+
+    private func carveListe(_ alle: [CarveEintrag]) -> some View {
+        let zeilen: [KartenListenEintrag] = alle.map { (c: CarveEintrag) -> KartenListenEintrag in
+            let lauf: String = c.lauf.map { "#\($0 + 1) · " } ?? ""
+            return KartenListenEintrag(id: c.id, text: lauf + (c.links ? "↺ " : "↻ ") + "\(Int(c.grad.rounded()))°",
+                                       wert: String(format: "%.2f g", c.last))
+        }
+        return KartenListe(titel: carveModusText, kurzText: Loc.t("sd.swTop", lang), alle: zeilen,
+                           kurzListe: Array(zeilen.prefix(KartenListe.kurz)), aktiv: hervorAktiv?.id, lang: lang) { id in
+            guard let c = alle.first(where: { $0.id == id }), let boegen = carve?.arcs, boegen.indices.contains(c.nr) else { return }
+            hervorheben(KartenHervorhebung(id: c.id, lauf: c.lauf, band: boegen[c.nr].filter { $0.count >= 2 }), .turns)
+        }
+    }
+
+    /// Nochmal tippen nimmt die Auswahl zurueck (der Lauf bleibt gewaehlt, wie im Web).
+    private func hervorheben(_ h: KartenHervorhebung, _ farbe: TrackColorMode) {
+        if hervorAktiv?.id == h.id { hervor = nil; return }
+        colorMode = farbe
+        if let l = h.lauf, selectedRun != l { selectedRun = l }
+        hervor = h
+        perfScroll += 1   // Karte ins Bild rollen
+    }
+
+    /// Gilt nur, solange kein anderer Lauf gewaehlt wurde.
+    private var hervorAktiv: KartenHervorhebung? {
+        guard let h = hervor else { return nil }
+        return selectedRun == nil || h.lauf == nil || selectedRun == h.lauf ? h : nil
     }
 
     private func carveGValues() -> [Double] {
@@ -1196,9 +1501,8 @@ struct SessionDetailView: View {
     // lesbar bleiben — vorher teilten sie sich die Zeile mit zwei Schaltern und wurden zu „S… P…"
     // (Jan, 07.10.2026). Die Schalter stehen jetzt rechtsbuendig in der Zeile darunter.
     @ViewBuilder private func modeRow(_ s: SessionDetail, _ v: TrackVals) -> some View {
-        if v.hasHr || (v.hasPump && pumpzahlen) || v.hasCarves || hatWellenFenster {
-            colorModePicker(v)
-        }
+        if farbWahl(v).count > 4 { FarbKnoepfe(wahl: farbWahl(v), aktiv: $colorMode) }
+        else if farbWahl(v).count > 1 { colorModePicker(v) }
         if karteGanzMoeglich {
             Picker("", selection: $ganzeFahrt) {
                 Text(Loc.t(ohneFoil ? "sd.rides" : "sd.mapOnFoil", lang)).tag(false)
@@ -1409,10 +1713,22 @@ struct SessionDetailView: View {
         return Toggle(Self.sprintEbeneLabel(kz), isOn: an).font(.caption).fixedSize().tint(Self.eventRand)
     }
 
+    private func farbWahl(_ v: TrackVals) -> [(TrackColorMode, String)] {
+        var r: [(TrackColorMode, String)] = [(.speed, Loc.t("sd.colorSpeed", lang))]
+        if optimalMoeglich { r.append((.optimal, Loc.t("sd.colorOptimal", lang))) }
+        if v.hasHr { r.append((.hr, Loc.t("sd.colorPuls", lang))) }
+        if v.hasPump && pumpzahlen { r.append((.pump, Loc.t("sd.colorPump", lang))) }
+        if v.hasCarves { r.append((.turns, carveModusText)) }
+        if gleitMoeglich { r.append((.glides, Loc.t("sd.glides", lang))) }
+        if hatWellenFenster { r.append((.welle, Loc.t("sd.colorWave", lang))) }
+        return r
+    }
+
     // Die .tag()-Aufrufe bleiben ABSICHTLICH direkte Kinder des Pickers.
     private func colorModePicker(_ v: TrackVals) -> some View {
         Picker(Loc.t("sd.coloring", lang), selection: $colorMode) {
             Text(Loc.t("sd.colorSpeed", lang)).tag(TrackColorMode.speed)
+            if optimalMoeglich { Text(Loc.t("sd.colorOptimal", lang)).tag(TrackColorMode.optimal) }
             if v.hasHr { Text(Loc.t("sd.colorPuls", lang)).tag(TrackColorMode.hr) }
             if v.hasPump && pumpzahlen { Text(Loc.t("sd.colorPump", lang)).tag(TrackColorMode.pump) }
             if v.hasCarves { Text(carveModusText).tag(TrackColorMode.turns) }
@@ -1461,7 +1777,7 @@ struct SessionDetailView: View {
                         onSelectRun: { selectedRun = (selectedRun == $0) ? nil : $0 },
                         attempts: showAttempts && pumpzahlen ? (attempts ?? []) : [],
                         carveArcs: arcs, carveGMax: v.carveGMax,
-                        ganzeFahrt: karteGanzMoeglich && ganzeFahrt, tempoSkala: tempoSkala,
+                        ganzeFahrt: karteGanzMoeglich && ganzeFahrt, tempoSkala: v.skala,
                         manoever: mv,
                         sprints: showPaddel ? (paddel?.versuche ?? []).map { $0.linie ?? [] } : [],
                         // Nur in den gezeigten Abschnitten: ganze Fahrt alle, „nur Foil" nur die Sprintschlaege (20.10.2026).
@@ -1469,7 +1785,8 @@ struct SessionDetailView: View {
                         wellen: wellenBand,
                         sprintBand: band, sprintSchild: schild,
                         ebeneBaender: ebene, ebeneSchild: ebeneSchild,
-                        welleMaske: maske, wellenKurven: kurven)
+                        welleMaske: maske, wellenKurven: kurven,
+                        optimalKmh: optimalKmh, hervorBand: hervorAktiv?.band ?? [], abspieler: abspieler)
             .frame(height: hoehe).frame(maxWidth: .infinity)
             .clipShape(RoundedRectangle(cornerRadius: hoehe == nil ? 0 : 12))
             .mitKartenUmschalter()
@@ -1495,6 +1812,11 @@ struct SessionDetailView: View {
         ZStack(alignment: .topTrailing) {
             trackMap(track, segs, v, hoehe: nil)
                 .ignoresSafeArea()
+                .overlay(alignment: .topLeading) { abspielWerte(track) }
+                .overlay(alignment: .bottom) {
+                    AbspielLeiste(a: abspieler, lang: lang, nurLauf: selectedRun != nil)
+                        .padding(10).background(.regularMaterial, in: RoundedRectangle(cornerRadius: 12)).padding(12)
+                }
             Button { mapFull = false } label: {
                 Image(systemName: "xmark.circle.fill").font(.title).foregroundStyle(.white, .black.opacity(0.5))
             }
@@ -1511,7 +1833,8 @@ struct SessionDetailView: View {
         else if colorMode == .turns { carveLegend(counts: carve?.counts, gMax: v.carveGMax) }
         else if colorMode == .welle { welleLegende }
         // Glides: Gleitphasen in der Tempo-Farbe -> Tempo-Legende.
-        else { colorLegend(mode: colorMode == .glides ? .speed : colorMode, hrRange: v.hrRange, pumpRange: v.pumpRange) }
+        else if colorMode == .optimal { optimalLegende }
+        else { colorLegend(mode: colorMode == .glides ? .speed : colorMode, hrRange: v.hrRange, pumpRange: v.pumpRange, skala: v.skala) }
     }
 
     @ViewBuilder private var selectedRunRow: some View {
@@ -1826,18 +2149,36 @@ struct SessionDetailView: View {
     }
 
     // Farb-Legende (min→max Verlauf) für den gewählten Modus — wie PWA/Android.
-    private func legendLabels(mode: TrackColorMode, hrRange: (Int, Int), pumpRange: (Double, Double)) -> (String, String) {
+    private func legendLabels(mode: TrackColorMode, hrRange: (Int, Int), pumpRange: (Double, Double),
+                              skala: (Double, Double)) -> (String, String) {
         switch mode {
-        case .speed: return ("\(Int(tempoSkala.0)) km/h", "\(Int(tempoSkala.1)) km/h")
+        case .speed: return ("\(Int(skala.0)) km/h", "\(Int(skala.1)) km/h")
         case .hr: return ("\(hrRange.0)", "\(hrRange.1) bpm")
         case .pump: return (PumpUnit.fmtLegend(pumpRange.0, lang, withUnit: false),
                             PumpUnit.fmtLegend(pumpRange.1, lang, withUnit: true))
-        case .turns, .glides, .welle: return ("", "")   // eigene Legenden (carveLegend, Glides-Zeile, welleLegende)
+        case .turns, .glides, .welle, .optimal: return ("", "")   // eigene Legenden (carveLegend, Glides-Zeile, welleLegende)
         }
     }
 
-    private func colorLegend(mode: TrackColorMode, hrRange: (Int, Int), pumpRange: (Double, Double)) -> some View {
-        let (lo, hi) = legendLabels(mode: mode, hrRange: hrRange, pumpRange: pumpRange)
+    /// Blau = zu langsam, gruen = Optimum, rot = zu schnell (web OPTIMAL_SPAN ±20 %).
+    private var optimalLegende: some View {
+        let o: Double = optimalKmh
+        let farben: [Color] = [0.8, 0.9, 1.0, 1.1, 1.2].map { Color(uiColor: optimalFarbe($0, 1)) }
+        return VStack(spacing: 2) {
+            LinearGradient(colors: farben, startPoint: .leading, endPoint: .trailing).frame(height: 10).clipShape(Capsule())
+            HStack {
+                Text("\(Int((o * 0.8).rounded())) km/h")
+                Spacer()
+                Text(Loc.t("sd.optimalLegend", lang).replacingOccurrences(of: "{v}", with: String(Int(o.rounded()))))
+                Spacer()
+                Text("\(Int((o * 1.2).rounded())) km/h")
+            }
+            .font(.caption2).foregroundStyle(.secondary)
+        }
+    }
+
+    private func colorLegend(mode: TrackColorMode, hrRange: (Int, Int), pumpRange: (Double, Double), skala: (Double, Double)) -> some View {
+        let (lo, hi) = legendLabels(mode: mode, hrRange: hrRange, pumpRange: pumpRange, skala: skala)
         return VStack(spacing: 2) {
             LinearGradient(colors: [.blue, .cyan, .green, .yellow, .orange, .red], startPoint: .leading, endPoint: .trailing)
                 .frame(height: 10).clipShape(Capsule())
@@ -2164,8 +2505,9 @@ struct SessionDetailView: View {
                   sessionStart: TimeFmt.parseISO(s.started_at), tz: s.tz, zeitVerborgen: s.zeitVerborgen,
                   trimStartMs: s.trim_start_ms, pausen: s.pause_windows,
                   wattFuer: wattFuer(s),
-                  canEdit: s.owned == true, busy: excludeBusy,
+                  canEdit: s.owned == true && !fremdeZeitachse(s), busy: excludeBusy,
                   onExclude: { askExcludeRun($0) },
+                  onKuerzen: { kuerzenOeffnen($0) },
                   zugeklappt: s.sport_profil?.gruppe == "wind" && !ohneFoil,
                   schnee: istSchnee,
                   // Sprint-Fassung (Jan 18.11.2026, wie Web/Android): „100 m · V7" im Spaltenkopf, nur bei aktiver Ebene.
@@ -2757,6 +3099,11 @@ struct SessionDetailView: View {
             // haengt quadratisch davon ab und war damit falsch (Meldung 27.08.). Erst danach das
             // eigene Profil (alter Server ohne das Feld, oder Besitzer ohne Gewichtsangabe).
             weightKg = FoilPhysics.gewichtFuer(s, eigenes: (settings["weight_kg"] as? Int).map(Double.init) ?? 0)
+            skalaAuto = (settings["speed_auto"] as? Bool) ?? true
+            if let a = (settings["speed_min"] as? NSNumber)?.intValue, let b = (settings["speed_max"] as? NSNumber)?.intValue, b > a {
+                skalaVon = a
+                skalaBis = b
+            }
             if s.owned == true {
                 mineIds = Set((settings["my_foils"] as? [Any])?.compactMap { $0 as? Int } ?? [])
                 allFoils = (try? await Api.foils()) ?? []
@@ -2824,7 +3171,23 @@ private struct SessionReportRow: View {
     }
 }
 
-enum TrackColorMode: String { case speed, hr, pump, turns, glides, welle }   // welle: Surffoil (28.11.2026)
+/// Tempo gegen das optimale des Foils: blau = langsamer, gruen = passt, rot = schneller; ±20 % ist die Skala (web optimalColor).
+func optimalFarbe(_ kmh: Double, _ opt: Double) -> UIColor {
+    guard opt > 0 else { return .systemGray }
+    let r: Double = kmh / opt
+    let spanne: Double = 0.2
+    let grad: Double
+    if r <= 1 {
+        let t: Double = min(max((r - (1 - spanne)) / spanne, 0), 1)
+        grad = 220 - t * 80
+    } else {
+        let t: Double = min(max((r - 1) / spanne, 0), 1)
+        grad = 140 - t * 140
+    }
+    return UIColor(hue: grad / 360, saturation: 0.89, brightness: 0.86, alpha: 1)
+}
+
+enum TrackColorMode: String { case speed, optimal, hr, pump, turns, glides, welle }   // welle: Surffoil (28.11.2026)
 
 // Kurvenlage-g -> Farbe (wie Web/turns.ts). Untere Hälfte fix (grün 0,1 → gelb 0,35 → rot 0,6),
 // darüber bis gMax (gedeckelt 1,0) rot → magenta → weiß. g<=0.02 = kein Carve (grau).
@@ -2847,7 +3210,7 @@ func carveColor(_ g: Double, _ gMax: Double) -> UIColor {
 }
 
 // Wert -> Farbe (blau niedrig -> rot hoch).
-private func uiRampColor(_ t: Double) -> UIColor {
+func uiRampColor(_ t: Double) -> UIColor {
     let tt = min(max(t, 0), 1)
     return UIColor(hue: (1 - tt) * 240 / 360, saturation: 0.85, brightness: 0.95, alpha: 1)
 }
@@ -2859,6 +3222,12 @@ private func uiSpeedColor(_ kmh: Double, _ skala: (Double, Double) = (8, 25)) ->
 // Annotation für einen Pump-Stoß (weißer Punkt auf dem Track).
 private class PumpDot: NSObject, MKAnnotation { let coordinate: CLLocationCoordinate2D
     init(_ c: CLLocationCoordinate2D) { coordinate = c } }
+
+/// Stelle der Wiedergabe; `coordinate` ist beobachtbar, damit MapKit die Marke verschiebt statt neu anzulegen.
+final class AbspielPunkt: NSObject, MKAnnotation {
+    @objc dynamic var coordinate: CLLocationCoordinate2D
+    init(_ c: CLLocationCoordinate2D) { coordinate = c }
+}
 
 /// SUP: Versuchsnummer am Anfang eines Sprints (bernsteinfarbene runde Marke, wie PWA).
 private class NummerPunkt: NSObject, MKAnnotation {
@@ -3243,6 +3612,10 @@ private struct WindKarte: View {
         HStack(spacing: 6) { Circle().fill(Color(red: 0.66, green: 0.33, blue: 0.97)).frame(width: 9, height: 9); Text(wende).font(.subheadline) }
             .padding(.top, 4)
         HStack(spacing: 6) { Circle().fill(Color(red: 0.98, green: 0.45, blue: 0.09)).frame(width: 9, height: 9); Text(halse).font(.subheadline) }
+        // Drehungen am Stueck (web sd.maxTurnsRun, 26.10.2026)
+        if !ohneFoil, let n = z.max_je_lauf, n > 1 {
+            Text(Loc.t("sd.maxTurnsRun", lang).replacingOccurrences(of: "{n}", with: String(n))).font(.subheadline)
+        }
     }
 
     // Hoehe laufen (19.10.2026, wie im Web): VMG zum Wind, nur Anzeige.
@@ -3389,6 +3762,12 @@ struct TrackMap: UIViewRepresentable {
     var welleMaske: [Bool] = []
     /// Kurven auf der Welle (Bottom-Turn, Cutback, sonstige) als Marken.
     var wellenKurven: [WellenKurvenMarke] = []
+    /// Farbmodus „vs. Optimal": optimales Tempo in km/h, 0 = unbekannt (grau)
+    var optimalKmh: Double = 0
+    /// Angetippte Gleitphase / Carve [lat,lon]: lila Band unter der Spur, die Karte zoomt darauf
+    var hervorBand: [[Double]] = []
+    /// Wiedergabe: der Punkt laeuft ueber den Coordinator, ohne dass die Karte neu gebaut wird
+    var abspieler: Abspieler? = nil
 
     func makeCoordinator() -> Coordinator { Coordinator() }
 
@@ -3408,6 +3787,8 @@ struct TrackMap: UIViewRepresentable {
         switch mode {
         case .speed:
             return uiSpeedColor((speedsMps.indices.contains(i) ? speedsMps[i] : 0) * 3.6, tempoSkala)
+        case .optimal:
+            return optimalFarbe((speedsMps.indices.contains(i) ? speedsMps[i] : 0) * 3.6, optimalKmh)
         case .hr:
             // WEISS = hier wurde kein Puls gemessen (wie PWA und Android). Stehengebliebene
             // Werte nimmt die Analyse heraus, sie kommen also als nil an.
@@ -3438,7 +3819,10 @@ struct TrackMap: UIViewRepresentable {
         let wb: [Int] = wellen.map { $0.count }
         let aufWelle: Int = welleMaske.filter { $0 }.count
         let t4: String = "|\(wb)|\(welleMaske.count)-\(aufWelle)|\(wellenKurven.count)"
-        return t1 + t2 + t3 + t4
+        // Glaettung (1/3/5 s) aendert nur die Werte, nicht die Anzahl -> Summe mit hinein; Optimum und Hervorhebung ebenso.
+        let summe: Int = Int((speedsMps.reduce(0, +) * 10).rounded())
+        let t5: String = "|\(summe)|\(Int(optimalKmh))|\(hervorBand.count)|\(hervorBand.first ?? [])|\(hervorBand.last ?? [])"
+        return t1 + t2 + t3 + t4 + t5
     }
 
     /// Wellen-Band vor den Laeufen auf die Karte = darunter, nur der Rand schaut hervor (web 63fdd188).
@@ -3550,9 +3934,17 @@ struct TrackMap: UIViewRepresentable {
     func updateUIView(_ map: MKMapView, context: Context) {
         let co = context.coordinator
         co.onSelectRun = onSelectRun
+        co.abspieler = abspieler
+        if let a = abspieler {
+            a.zuhoerer[ObjectIdentifier(co)] = { [weak co, weak map] in
+                guard let co, let map else { return }
+                co.punktSetzen(map)
+            }
+        }
         let sig: String = signatur()
         if sig == co.signatur { return }
         co.signatur = sig
+        co.punkt = nil   // faellt gleich mit allen Marken weg und wird am Ende neu gesetzt
         map.mapType = MapTiles.typ(ebene)
         map.removeOverlays(map.overlays.filter { !($0 is SchutzPolygon) })
         map.removeAnnotations(map.annotations)
@@ -3642,6 +4034,10 @@ struct TrackMap: UIViewRepresentable {
             }
         }
         striche += basis   // ganze Fahrt obendrauf, s. oben
+        let hervorPunkte: [CLLocationCoordinate2D] = hervorBand.compactMap {
+            $0.count >= 2 ? CLLocationCoordinate2D(latitude: $0[0], longitude: $0[1]) : nil
+        }
+        zeichneHervorhebung(map, co, hervorPunkte)   // vor den Laeufen = darunter
         zeichneWellenBand(map, co)   // vor den Laeufen = darunter
         zeichneSprintBand(map, co)   // vor den Laeufen = darunter
         zeichneSprintMarken(map)
@@ -3714,19 +4110,29 @@ struct TrackMap: UIViewRepresentable {
         }
         // Auf den ausgewählten Lauf zoomen, sonst auf alle Foiling-Läufe.
         let fit = (selectedRun != nil && !sel.isEmpty) ? sel : all
-        if !fit.isEmpty { map.setRegion(region(fitting: fit), animated: false) }
+        if hervorPunkte.count >= 2 { map.setRegion(region(fitting: hervorPunkte, mindestens: 0.0005), animated: false) }
+        else if !fit.isEmpty { map.setRegion(region(fitting: fit), animated: false) }
+        co.punktSetzen(map)
+    }
+
+    private func zeichneHervorhebung(_ map: MKMapView, _ co: Coordinator, _ cs: [CLLocationCoordinate2D]) {
+        guard cs.count >= 2 else { return }
+        let pl = MKPolyline(coordinates: cs, count: cs.count)
+        co.colors[ObjectIdentifier(pl)] = UIColor(red: 0.85, green: 0.27, blue: 0.94, alpha: 0.75)
+        co.widths[ObjectIdentifier(pl)] = 15
+        map.addOverlay(pl)
     }
 
     // Ausschnitt um die Punkte (13 % Rand, Mindest-Span). Als eigene Methode mit explizit
     // typisierten Zwischenwerten: die Literal-Arithmetik war der teuerste Teil von updateUIView.
-    private func region(fitting fit: [CLLocationCoordinate2D]) -> MKCoordinateRegion {
+    private func region(fitting fit: [CLLocationCoordinate2D], mindestens: Double = 0.002) -> MKCoordinateRegion {
         let lats: [CLLocationDegrees] = fit.map { $0.latitude }
         let lons: [CLLocationDegrees] = fit.map { $0.longitude }
         let latMin: CLLocationDegrees = lats.min() ?? 0, latMax: CLLocationDegrees = lats.max() ?? 0
         let lonMin: CLLocationDegrees = lons.min() ?? 0, lonMax: CLLocationDegrees = lons.max() ?? 0
         let center = CLLocationCoordinate2D(latitude: (latMin + latMax) / 2, longitude: (lonMin + lonMax) / 2)
-        let span = MKCoordinateSpan(latitudeDelta: max((latMax - latMin) * 1.3, 0.002),
-                                    longitudeDelta: max((lonMax - lonMin) * 1.3, 0.002))
+        let span = MKCoordinateSpan(latitudeDelta: max((latMax - latMin) * 1.3, mindestens),
+                                    longitudeDelta: max((lonMax - lonMin) * 1.3, mindestens))
         return sichereRegion(center, span)   // Kappt zu grosse Spannen, s. SpotsView.swift
     }
 
@@ -3742,6 +4148,24 @@ struct TrackMap: UIViewRepresentable {
         var points: [[Double]] = []
         var segments: [Segment] = []
         var onSelectRun: ((Int) -> Void)?
+        weak var abspieler: Abspieler?
+        var punkt: AbspielPunkt?
+
+        /// Punkt der Wiedergabe an die aktuelle Stelle setzen (oder wegnehmen) — nur diese eine Marke, nichts sonst.
+        func punktSetzen(_ map: MKMapView) {
+            guard let a = abspieler, a.aktiv, let k = a.bahn.kopf(a.ms), points.indices.contains(k.i), points.indices.contains(k.j),
+                  points[k.i].count >= 2, points[k.j].count >= 2 else {
+                if let p = punkt { map.removeAnnotation(p); punkt = nil }
+                return
+            }
+            let x: [Double] = points[k.i]
+            let y: [Double] = points[k.j]
+            let c = CLLocationCoordinate2D(latitude: x[1] + (y[1] - x[1]) * k.f, longitude: x[0] + (y[0] - x[0]) * k.f)
+            if let p = punkt { p.coordinate = c; return }
+            let p = AbspielPunkt(c)
+            punkt = p
+            map.addAnnotation(p)
+        }
 
         func mapView(_ mapView: MKMapView, rendererFor overlay: MKOverlay) -> MKOverlayRenderer {
 
@@ -3754,6 +4178,21 @@ struct TrackMap: UIViewRepresentable {
             return r
         }
         func mapView(_ mapView: MKMapView, viewFor annotation: MKAnnotation) -> MKAnnotationView? {
+            if annotation is AbspielPunkt {
+                let id = "abspiel"
+                let v = mapView.dequeueReusableAnnotationView(withIdentifier: id)
+                    ?? MKAnnotationView(annotation: annotation, reuseIdentifier: id)
+                v.annotation = annotation
+                v.frame = CGRect(x: 0, y: 0, width: 20, height: 20)
+                v.backgroundColor = UIColor(red: 0.13, green: 0.83, blue: 0.93, alpha: 1)
+                v.layer.cornerRadius = 10
+                v.layer.borderColor = UIColor.white.cgColor
+                v.layer.borderWidth = 3
+                v.isEnabled = false
+                v.displayPriority = .required
+                v.layer.zPosition = 10
+                return v
+            }
             if let e = annotation as? EndPunkt {
                 let id = "ende"
                 let v = mapView.dequeueReusableAnnotationView(withIdentifier: id)
@@ -3904,6 +4343,8 @@ private struct PowerCard: View {
     let foil: Foil
     let weightKg: Double
     let lang: String
+    /// „Dicke geschaetzt" wie im Web (FoilPower.tsx)
+    private var geschaetzt: String { foil.thickness_estimated == true ? " · " + Loc.t("power.estimated", lang) : "" }
 
     var body: some View {
         let dims = FoilPhysics.FoilDims(spanCm: foil.span_cm, areaCm2: foil.area_cm2, thicknessMm: foil.thickness_mm ?? 0)
@@ -3922,7 +4363,7 @@ private struct PowerCard: View {
             return "\(Int(p.rounded())) W"
         }
         return VStack(alignment: .leading, spacing: 6) {
-            Text("\(Loc.t("sd.power", lang)) (\(foil.brand) \(foil.model) \(foil.size))")
+            Text("\(Loc.t("sd.power", lang)) (\(foil.brand) \(foil.model) \(foil.size))" + geschaetzt)
                 .font(.caption).foregroundStyle(.secondary)
             HStack(spacing: 24) {
                 VStack(alignment: .leading) {
@@ -3973,6 +4414,8 @@ private struct RunsTable: View {
     var canEdit: Bool = false
     var busy: Bool = false
     var onExclude: ((Int) -> Void)? = nil
+    /// „Anfang/Ende kuerzen" (web LaufKuerzen.tsx) — im selben Menue wie das Aussortieren
+    var onKuerzen: ((Int) -> Void)? = nil
     /// Wind mit Foil (Web 18.11.2026): „On-foil segments", zugeklappt, Watt-Spalte heisst „Foil drag".
     var zugeklappt: Bool = false
     /// Ski/Snowboard alpin (05.12.2026, web RunsTable `schnee`): Schwung-Spalten statt Min-Tempo, Pump-, Takt-, Watt-, Puls-
@@ -4446,10 +4889,14 @@ private struct RunsTable: View {
     // Eigene Zelle statt Zeilen-Tap: der Knopf schluckt den Tap, die Zeilen-Auswahl bleibt.
     @ViewBuilder private func excludeButton(_ i: Int) -> some View {
         if canEdit {
-            Button { onExclude?(i) } label: {
-                Image(systemName: "nosign").font(.footnote).foregroundStyle(.secondary)
+            Menu {
+                if segments.indices.contains(i), segments[i].t_start_session_ms != nil {
+                    Button { onKuerzen?(i) } label: { Label(Loc.t("sd.trimRun", lang), systemImage: "scissors") }
+                }
+                Button(role: .destructive) { onExclude?(i) } label: { Label(Loc.t("sd.excludeRun", lang), systemImage: "nosign") }
+            } label: {
+                Image(systemName: "ellipsis.circle").font(.footnote).foregroundStyle(.secondary)
             }
-            .buttonStyle(.borderless)
             .tint(.secondary)   // inaktiv grau (nicht cyan) - der Knopf ist eine Nebenaktion
             .disabled(busy)
             .frame(width: 30)

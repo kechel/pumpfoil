@@ -11,6 +11,8 @@ struct WatchStatsView: View {
     @State private var error: String?
     @State private var sortKey = "sessions"
     @State private var sortAsc = false
+    // EIN Suchfeld fuer beide Tabellen (web WatchStats.tsx, 20.09.): bleibt beim Reiterwechsel stehen.
+    @State private var suche = ""
     // Sortierung der Uhren-Auswertung (web 7ea40a5b, Jan 21.11.: „spalten … direkt sortierbar").
     @State private var qSortKey = "sessions"
     @State private var qSortAsc = false
@@ -19,6 +21,13 @@ struct WatchStatsView: View {
     // Seit 05.11.2026 als Reiter mit den Ueberschriften des Webs (WatchStats.tsx), gemerkt wie die anderen Reiter.
     @State private var reiterWahl: String = ReiterSpeicher.von("watchstats", "foiling")
     private var teil: Int { reiterWahl == "qualitaet" ? 1 : 0 }
+
+    private func passt(_ name: String) -> Bool {
+        let q: String = suche.trimmingCharacters(in: .whitespaces)
+        return q.isEmpty || name.range(of: q, options: [.caseInsensitive, .diacriticInsensitive]) != nil
+    }
+
+    private var gefiltert: [WatchStat] { sorted.filter { passt($0.watch) } }
 
     private var sorted: [WatchStat] {
         if sortKey == "name" {
@@ -43,6 +52,8 @@ struct WatchStatsView: View {
     var body: some View {
         List {
             teilWahl
+            TextField(Loc.t("watchStats.search", lang), text: $suche)
+                .textInputAutocapitalization(.never).autocorrectionDisabled()
             if teil == 1 {
                 qualiSection
             } else {
@@ -70,6 +81,7 @@ struct WatchStatsView: View {
                 StatSortBar(options: qSortOptions, sortKey: $qSortKey, sortAsc: $qSortAsc)
             }
             // Je Modell eine Section mit beiden Wegen (App, Garmin Connect; 15.11.2026, wie WatchStats.tsx).
+            if qualiGruppen(q).isEmpty { Text(Loc.t("watchStats.noMatch", lang)).foregroundStyle(.secondary) }
             ForEach(qualiGruppen(q), id: \.modell) { g in
                 Section(g.modell) {
                     ForEach(g.zeilen) { m in qualiRows(m, wegZeigen: g.zeilen.count > 1 || m.weg == "gc") }
@@ -87,7 +99,7 @@ struct WatchStatsView: View {
     private struct QualiGruppe { let modell: String; let zeilen: [WatchQualityModel] }
 
     private func qualiGruppen(_ q: WatchQuality) -> [QualiGruppe] {
-        let alle: [WatchQualityModel] = q.modelle + (q.modelle_konto ?? [])
+        let alle: [WatchQualityModel] = (q.modelle + (q.modelle_konto ?? [])).filter { passt($0.modell) }
         let nach: [String: [WatchQualityModel]] = Dictionary(grouping: alle, by: { $0.modell })
         let gruppen: [QualiGruppe] = nach.map { (k, v) in
             QualiGruppe(modell: k, zeilen: v.sorted { ($0.weg == "gc" ? 1 : 0) < ($1.weg == "gc" ? 1 : 0) })
@@ -226,11 +238,13 @@ struct WatchStatsView: View {
         if let error { Text(error).foregroundStyle(.secondary) }
         if !loading && rows.isEmpty && error == nil {
             Text(Loc.t("common.noData", lang)).foregroundStyle(.secondary)
+        } else if !rows.isEmpty && gefiltert.isEmpty {
+            Text(Loc.t("watchStats.noMatch", lang)).foregroundStyle(.secondary)
         }
     }
 
     private var statRows: some View {
-        ForEach(sorted) { s in
+        ForEach(gefiltert) { s in
             Section(s.watch) {
                 topRow(s)
                 speedRow(s)

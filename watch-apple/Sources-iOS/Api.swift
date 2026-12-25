@@ -234,8 +234,9 @@ enum Api {
                                       body: ["current_password": current, "new_password": newPw], auth: true)
     }
 
-    static func session(_ id: Int) async throws -> SessionDetail {
-        try await request("/api/sessions/\(id)", method: "GET", body: nil, auth: true)
+    /// `quelleApp`: bei einer Garmin-Connect-Session die Auswertung der eigenen Aufnahme derselben Fahrt (web ?quelle=app).
+    static func session(_ id: Int, quelleApp: Bool = false) async throws -> SessionDetail {
+        try await request("/api/sessions/\(id)" + (quelleApp ? "?quelle=app" : ""), method: "GET", body: nil, auth: true)
     }
 
     // Carve-Erkennung (nur Anzeige): Grad-Buckets + geglättete 25-Hz-Bögen mit Kurvenlage-g.
@@ -331,13 +332,16 @@ enum Api {
     // `nurLaeufe` = NUR die Kennzahlen je Lauf, serverseitig gespeichert (lage_cache.py) — sofort
     // statt 5-14 s, fuer die Lauf-Tabellen (13.10.2026).
     static func boardAttitude(_ id: Int, run: Int? = nil, jeLauf: Bool = false, hz: Int? = nil,
-                              yawWindowS: Double? = nil, nurLaeufe: Bool = false) async throws -> BoardAttitude {
+                              yawWindowS: Double? = nil, nurLaeufe: Bool = false,
+                              vonMs: Double? = nil, bisMs: Double? = nil) async throws -> BoardAttitude {
         var q: [String] = []
         if let run { q.append("run=\(run)") }
         if jeLauf { q.append("je_lauf=1") }
         if nurLaeufe { q.append("nur_laeufe=1") }
         if let hz { q.append("hz=\(hz)") }
         if let yawWindowS { q.append("yaw_window_s=\(yawWindowS)") }
+        // Zeitfenster eines Startversuchs in Session-ms (statt eines Laufs)
+        if let vonMs, let bisMs { q.append("from_ms=\(Int(vonMs))"); q.append("to_ms=\(Int(bisMs))") }
         let pfad = "/api/sessions/\(id)/attitude" + (q.isEmpty ? "" : "?" + q.joined(separator: "&"))
         return try await request(pfad, method: "GET", body: nil, auth: true)
     }
@@ -995,6 +999,13 @@ enum Api {
             method: "POST", body: nil, auth: true)
     }
 
+    /// Reihenfolge der eigenen Spot-Fotos (web sortSpotNotePhotos): alle IDs in der neuen Folge.
+    static func sortSpotNotePhotos(_ spotId: Int, ids: [Int]) async throws {
+        struct Ok: Decodable { let ok: Bool? }
+        let _: Ok = try await request("/api/community/spot/\(spotId)/note/photos/order", method: "PUT",
+                                      body: ["photo_ids": ids], auth: true)
+    }
+
     static func deleteSpotNotePhoto(_ spotId: Int, photoId: Int) async throws {
         struct Ok: Decodable { let ok: Bool? }
         let _: Ok = try await request("/api/community/spot/\(spotId)/note/photos/\(photoId)",
@@ -1483,15 +1494,30 @@ enum Api {
         return ziel
     }
 
-    static func exportSession(_ id: Int, kind: String) async throws -> Data {
-        guard let url = URL(string: baseURL + "/api/sessions/\(id)/export.\(kind)") else { throw ApiError.badURL }
+    /// kind: gpx | fit | zip (alle Rohdaten als CSV) | original (Originaldaten unveraendert, web sessionExport).
+    static func exportSession(_ id: Int, kind: String) async throws -> (daten: Data, name: String?) {
+        let pfad: String = kind == "original" ? "/api/sessions/\(id)/export-original" : "/api/sessions/\(id)/export.\(kind)"
+        guard let url = URL(string: baseURL + pfad) else { throw ApiError.badURL }
         var req = URLRequest(url: url)
         req.timeoutInterval = 60
         if let t = token { req.setValue("Bearer \(t)", forHTTPHeaderField: "Authorization") }
         let (data, resp) = try await Lesekopie.daten(for: req)
         let code = (resp as? HTTPURLResponse)?.statusCode ?? -1
         guard (200..<300).contains(code) else { throw ApiError.http(code, "") }
-        return data
+        // Dateiname vom Server (Content-Disposition) — bei „original" weiss nur er die Endung.
+        return (daten: data, name: resp.suggestedFilename)
+    }
+
+    /// Haengenden Upload mit dem Vorhandenen abschliessen (web finalizeSession = /reanalyze).
+    static func finalizeSession(_ id: Int) async throws {
+        struct Ok: Decodable { let id: Int? }
+        let _: Ok = try await request("/api/sessions/\(id)/reanalyze", method: "POST", body: nil, auth: true)
+    }
+
+    /// Absturz-Zaehler eigener Layouts dieser Uhr zuruecksetzen (web resetLayoutCanary).
+    static func resetLayoutCanary(_ id: Int) async throws {
+        struct Ok: Decodable { let ok: Bool? }
+        let _: Ok = try await request("/api/devices/\(id)/layout-canary/reset", method: "POST", body: nil, auth: true)
     }
 
     struct IntegrationStatus: Decodable {

@@ -219,12 +219,48 @@ struct SpotNotesView: View {
                                     .padding(2)
                                 }
                             }
+                            // Eigene Fotos umsortieren (web SpotNotes.tsx): Pfeile unten im Bild
+                            .overlay(alignment: .bottomLeading) { if own && n.photos.count > 1 { schiebePfeile(n.photos, p.id) } }
                         }
                     }
                 }
             }
         }
         .padding(.vertical, 2)
+    }
+
+    private func schiebePfeile(_ fotos: [SpotNotePhoto], _ id: Int) -> some View {
+        let i: Int = fotos.firstIndex { $0.id == id } ?? 0
+        return HStack(spacing: 4) {
+            schiebePfeil("chevron.left", "spotnote.moveLeft", aus: i == 0) { schieben(fotos, i, -1) }
+            schiebePfeil("chevron.right", "spotnote.moveRight", aus: i == fotos.count - 1) { schieben(fotos, i, 1) }
+        }
+        .padding(4)
+    }
+
+    private func schiebePfeil(_ symbol: String, _ text: String, aus: Bool, _ aktion: @escaping () -> Void) -> some View {
+        Button { aktion() } label: {
+            Image(systemName: symbol).font(.caption.weight(.bold)).foregroundStyle(.white)
+                .frame(width: 26, height: 24)
+                .background(Color.black.opacity(0.6), in: RoundedRectangle(cornerRadius: 6))
+        }
+        .buttonStyle(.plain)
+        .opacity(aus ? 0.35 : 1)
+        .disabled(aus || busy)
+        .accessibilityLabel(Loc.t(text, lang))
+    }
+
+    private func schieben(_ fotos: [SpotNotePhoto], _ i: Int, _ um: Int) {
+        var ids: [Int] = fotos.map { $0.id }
+        let j: Int = i + um
+        guard j >= 0, j < ids.count else { return }
+        ids.swapAt(i, j)
+        busy = true
+        Task {
+            try? await Api.sortSpotNotePhotos(spotId, ids: ids)
+            await load()
+            busy = false
+        }
     }
 
     // Bearbeiten als Sheet: der Abschnitt sitzt in einer scrollenden Liste, ein Textfeld darin

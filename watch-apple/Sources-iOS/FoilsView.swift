@@ -82,7 +82,13 @@ struct FoilsView: View {
     private func subline(_ f: Foil) -> String {
         guard f.area_cm2 > 0, f.span_cm > 0 else { return Loc.t("foils.noSpecs", lang) }
         let ar: String = f.aspect_ratio.map { String(format: "%.1f", $0) } ?? "–"
-        return "\(Int(f.area_cm2)) cm²  ·  AR \(ar)"
+        return "\(Int(f.area_cm2)) cm²  ·  AR \(ar)  ·  \(dicke(f))"
+    }
+
+    /// Dicke 0 = unbekannt -> „–" statt „0 mm" (wie im Web); geschaetzte mit „≈".
+    private func dicke(_ f: Foil) -> String {
+        guard let d = f.thickness_mm, d > 0 else { return "– mm" }
+        return (f.thickness_estimated == true ? "≈ " : "") + String(format: "%g", d) + " mm"
     }
 
     @ViewBuilder private func row(_ f: Foil) -> some View {
@@ -92,6 +98,9 @@ struct FoilsView: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text("\(f.brand) \(f.model) \(f.size)")
                 Text(subline(f)).font(.caption).foregroundStyle(.secondary)
+                if f.thickness_estimated == true {
+                    Text(Loc.t("foils.estimated", lang)).font(.caption).foregroundStyle(Color.orange)
+                }
                 if f.specs_estimated == true {
                     Text(Loc.t("foils.specsEst", lang)).font(.caption).foregroundStyle(Color.orange)
                 }
@@ -172,7 +181,31 @@ struct SportartenSection: View {
     @State private var defSport = "pumpfoil"
     // Sportarten an der Uhr (19.10.2026): Standard immer dabei, die uebrigen hier anwaehlen.
     @State private var mySports: [String] = []
+    /// Standard-Ansicht der Ranglisten (web foils.rangSport, 08.11.2026)
+    @State private var rangSport = "pumpfoil"
     @State private var geladen = false
+
+    private var rangWahl: [String] {
+        var r: [String] = ["pumpfoil"]
+        for m in SPORT_MIXE {
+            for x in m.split(separator: "+").map({ String($0) }) + [m] where !r.contains(x) { r.append(x) }
+        }
+        if !r.contains(rangSport) { r.append(rangSport) }
+        return r
+    }
+
+    @ViewBuilder private var rangTeil: some View {
+        Picker(Loc.t("foils.rangSport", lang), selection: $rangSport) {
+            ForEach(rangWahl, id: \.self) { sp in Text(Loc.t("cls.sport." + sp, lang)).tag(sp) }
+        }
+        .onChange(of: rangSport) { v in
+            guard geladen else { return }
+            let neu: String = v == "pumpfoil" ? "" : v
+            RanglistenSport.setze(neu)
+            Task { try? await Api.saveSettings(["rangliste_sport": neu]) }
+        }
+        Text(Loc.t("foils.rangSportHint", lang)).font(.callout).foregroundStyle(.secondary)
+    }
 
     private func sportBindung(_ sp: String) -> Binding<Bool> {
         Binding(get: { sp == defSport || mySports.contains(sp) }, set: { an in
@@ -197,6 +230,7 @@ struct SportartenSection: View {
                 Task { try? await Api.saveSettings(["default_sport_class": v]) }
             }
             Text(Loc.t("foils.defaultSportHint", lang)).font(.callout).foregroundStyle(.secondary)
+            rangTeil
             // Sportarten an der Uhr (19.10.2026, wie das Web)
             DisclosureGroup(Loc.t("foils.mySports", lang)) {
                 ForEach(sortiereSports(SPORTS.filter { $0 != "other" }, lang: lang), id: \.self) { sp in
@@ -212,6 +246,9 @@ struct SportartenSection: View {
         guard let s = try? await Api.settings() else { return }
         if let ds = s["default_sport_class"] as? String, !ds.isEmpty { defSport = ds; standardSport = ds }
         mySports = (s["my_sports"] as? [String]) ?? []
+        let rang: String = (s["rangliste_sport"] as? String) ?? ""
+        rangSport = rang.isEmpty ? "pumpfoil" : rang
+        RanglistenSport.setze(rang)
         // Erst im naechsten Durchlauf scharf schalten: das onChange des eben gesetzten Werts kommt danach.
         DispatchQueue.main.async { geladen = true }
     }

@@ -67,6 +67,7 @@ struct FoilStatsView: View {
             case "best": return s.best_distance_m
             case "dur": return s.best_duration_s
             case "hz": return s.avg_pump_hz
+            case "lowend": return s.low_end_kmh
             default: return Double(s.sessions)
             }
         }
@@ -104,7 +105,7 @@ struct FoilStatsView: View {
             }
             Text(Loc.t("foilStats.hint", lang))
                 .font(.subheadline).foregroundStyle(.secondary)
-            Text(Loc.t("foilStats.scootHint", lang))
+            Text(Loc.t("foilStats.scootHint", lang) + "\n" + Loc.t("foilStats.lowEndHint", lang))
                 .font(.caption).foregroundStyle(.secondary)
             StatSortBar(options: sortOptions, sortKey: $sortKey, sortAsc: $sortAsc)
         }
@@ -119,7 +120,8 @@ struct FoilStatsView: View {
          ("mpp", "m/Pump"),
          ("best", Loc.t("foilstats.bestKm", lang)),
          ("dur", Loc.t("rec.longestRun", lang)),
-         ("hz", avgPumpLabel)]
+         ("hz", avgPumpLabel),
+         ("lowend", Loc.t("foilStats.colLowEnd", lang))]
     }
 
     @ViewBuilder private var statusRows: some View {
@@ -135,6 +137,7 @@ struct FoilStatsView: View {
                 topRow(s)
                 pumpRow(s)
                 bestRow(s)
+                lowEndRow(s)
                 if let c = s.scoot { scootRows(c) }
                 // Nutzer-Vorschlag (04.09.): das Foil anklickbar machen und dahinter alle
                 // Sessions damit zeigen. In der PWA seit dem 04.09., hier bis 07.09. vergessen.
@@ -174,6 +177,19 @@ struct FoilStatsView: View {
         HStack {
             metric(kmStr(s.best_distance_m), Loc.t("foilstats.bestKm", lang))
             Spacer(); metric(durStr(s.best_duration_s), Loc.t("rec.longestRun", lang))
+        }
+    }
+
+    /// Low End (web FoilStats.tsx): km/h, sonst „–" mit dem Grund (zu wenige Fahrer/Laeufe).
+    @ViewBuilder private func lowEndRow(_ s: FoilStat) -> some View {
+        HStack {
+            metric(s.low_end_kmh.map { String(format: "%.1f km/h", $0) } ?? "–", Loc.t("foilStats.colLowEnd", lang))
+            Spacer()
+            if s.low_end_kmh == nil, let f = s.low_end_fahrer, let l = s.low_end_laeufe {
+                Text(Loc.t("foilStats.lowEndWenig", lang).replacingOccurrences(of: "{fahrer}", with: String(f))
+                    .replacingOccurrences(of: "{laeufe}", with: String(l)))
+                    .font(.caption).foregroundStyle(.secondary)
+            }
         }
     }
 

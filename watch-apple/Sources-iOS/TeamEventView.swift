@@ -559,6 +559,9 @@ struct TeamEventView: View {
         async let t: TeamInfo? = try? Api.team(slug)
         do {
             let e = try await Api.teamEvent(slug, id: eventId, klasse: klasse)
+            // Vorauswahl nach der Standard-Ansicht im Profil (web 08.11.2026), nur beim ersten Laden und ohne gemerkte Wahl
+            if ev == nil, EventWahlSpeicher.von(slug, eventId) == nil,
+               let i = e.tafeln.firstIndex(where: { $0.sportart == RanglistenSport.wert }), i > 0 { wahl = i }
             ev = e
             kunstStand += 1
             // Mitglied eines Gast-Teams (Event mehrerer Teams): die Teamseite des Ausrichters kann fuer ihn intern sein —

@@ -194,11 +194,20 @@ struct CompareView: View {
             return CompareMap.Track(points: t.geometry.coordinates, segments: segs, color: sessUIColor(i),
                                     riderColor: riderUIColor(s.owner_name),
                                     speedsKmh: sp, pumpHz: t.properties?.pump_hz ?? [], hr: t.properties?.hr ?? [],
+                                    optimalKmh: optimalFuer(s),
                                     sessionId: s.id,
                                     startMs: (TimeFmt.parseISO(s.started_at)?.timeIntervalSince1970 ?? 0) * 1000,
                                     alleSegmente: alle)
         }
     }
+
+    /// Optimales Tempo des Foils beim Gewicht des FAHRERS der Session (web optimalKmhFor); 0 = Foilmasse fehlen.
+    private func optimalFuer(_ s: SessionDetail) -> Double {
+        guard let f = s.foil, f.span_cm > 0, f.area_cm2 > 0, let d = f.thickness_mm, d > 0 else { return 0 }
+        return FoilPhysics.optimalKmh(spanCm: f.span_cm, areaCm2: f.area_cm2, thicknessMm: d,
+                                      gewicht: FoilPhysics.gewichtFuer(s, eigenes: weightKg))
+    }
+    private var ersterOptimal: Double { results.map { optimalFuer($0) }.first { $0 > 0 } ?? 0 }
 
     private var pumpRange: (Double, Double) {
         let v = results.flatMap { ($0.analysis?.track_geojson?.properties?.pump_hz ?? []).compactMap { $0 } }
@@ -370,11 +379,27 @@ struct CompareView: View {
     }
 
     // Beide Picker bleiben als Ganzes eine Teil-View — .tag() muss direktes Kind bleiben.
-    private var colorModePicker: some View {
+    private var farbWahl: [(CompareColorMode, String)] {
+        var r: [(CompareColorMode, String)] = []
+        if riderList.count > 1 { r.append((.rider, Loc.t("compare.colorRider", lang))) }
+        r.append((.track, Loc.t("compare.colorTrack", lang)))
+        r.append((.speed, Loc.t("sd.colorSpeed", lang)))
+        if ersterOptimal > 0 { r.append((.optimal, Loc.t("sd.colorOptimal", lang))) }
+        if hasPumpData { r.append((.pump, Loc.t("sd.colorPump", lang))) }
+        if hasHrData { r.append((.hr, Loc.t("sd.colorPuls", lang))) }
+        return r
+    }
+
+    @ViewBuilder private var colorModePicker: some View {
+        if farbWahl.count > 4 { FarbKnoepfe(wahl: farbWahl, aktiv: $mapMode) } else { colorModeSegmente }
+    }
+
+    private var colorModeSegmente: some View {
         Picker(Loc.t("sd.coloring", lang), selection: $mapMode) {
             if riderList.count > 1 { Text(Loc.t("compare.colorRider", lang)).tag(CompareColorMode.rider) }
             Text(Loc.t("compare.colorTrack", lang)).tag(CompareColorMode.track)
             Text(Loc.t("sd.colorSpeed", lang)).tag(CompareColorMode.speed)
+            if ersterOptimal > 0 { Text(Loc.t("sd.colorOptimal", lang)).tag(CompareColorMode.optimal) }
             if hasPumpData { Text(Loc.t("sd.colorPump", lang)).tag(CompareColorMode.pump) }
             if hasHrData { Text(Loc.t("sd.colorPuls", lang)).tag(CompareColorMode.hr) }
         }
@@ -444,11 +469,16 @@ struct CompareView: View {
     private var legendRange: (Double, Double) {
         if mapMode == .pump { return pumpRange }
         if mapMode == .hr { return hrRange }
+        if mapMode == .optimal { return (ersterOptimal * 0.8, ersterOptimal * 1.2) }
         return speedRange
     }
 
     private var legendGradient: LinearGradient {
-        LinearGradient(colors: [Color(hue: 240 / 360, saturation: 0.85, brightness: 0.95),
+        if mapMode == .optimal {
+            let farben: [Color] = [0.8, 0.9, 1.0, 1.1, 1.2].map { Color(uiColor: optimalFarbe($0, 1)) }
+            return LinearGradient(colors: farben, startPoint: .leading, endPoint: .trailing)
+        }
+        return LinearGradient(colors: [Color(hue: 240 / 360, saturation: 0.85, brightness: 0.95),
                                 Color(hue: 120 / 360, saturation: 0.85, brightness: 0.95),
                                 Color(hue: 0, saturation: 0.85, brightness: 0.95)],
                        startPoint: .leading, endPoint: .trailing)
@@ -712,7 +742,7 @@ struct CompareView: View {
 }
 
 // Färbungs-Modi der Vergleichs-Karte.
-enum CompareColorMode { case rider, track, speed, pump, hr }
+enum CompareColorMode { case rider, track, speed, optimal, pump, hr }
 
 // Wert -> Farbe (blau niedrig -> rot hoch), wie SessionDetail/Web.
 private func cmpRamp(_ t: Double) -> UIColor {
@@ -728,6 +758,7 @@ struct CompareMap: UIViewRepresentable {
     struct Track {
         let points: [[Double]]; let segments: [Segment]; let color: UIColor; let riderColor: UIColor
         let speedsKmh: [Double]; let pumpHz: [Double?]; let hr: [Int?]
+        var optimalKmh: Double = 0   // Farbmodus „vs. Optimal", 0 = Foilmasse fehlen
         // Fuer das synchrone Abspielen: der Abspieler braucht ALLE Laeufe der Session (nicht nur
         // die gezeichneten) und ihren Startzeitpunkt, um aus einem Lauf eine Uhrzeit zu machen.
         var sessionId: Int = 0
@@ -753,6 +784,8 @@ struct CompareMap: UIViewRepresentable {
         case .speed:
             let v = tr.speedsKmh.indices.contains(i) ? tr.speedsKmh[i] : 0
             return cmpRamp((v - speedRange.0) / max(speedRange.1 - speedRange.0, 1e-6))
+        case .optimal:
+            return optimalFarbe(tr.speedsKmh.indices.contains(i) ? tr.speedsKmh[i] : 0, tr.optimalKmh)
         case .pump:
             guard let v = (tr.pumpHz.indices.contains(i) ? tr.pumpHz[i] : nil) else { return .systemGray }
             return cmpRamp((v - pumpRange.0) / max(pumpRange.1 - pumpRange.0, 1e-6))

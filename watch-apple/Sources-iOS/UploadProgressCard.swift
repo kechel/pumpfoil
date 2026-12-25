@@ -72,6 +72,10 @@ private struct SchmaleZeile: View {
 // benutzt, damit beide waehrend eines Uploads genau dasselbe zeigen (Jan, 01.09.).
 struct UploadCardRow: View {
     let s: InProgressSession
+    /// Nur auf der Detailseite derselben Session: „Als abgeschlossen markieren" (web UploadRow `eigeneSeite`). In der Uebersicht
+    /// ist die Karte ein Link, dort gehoert kein Knopf hinein.
+    var abschliessen: (() -> Void)? = nil
+    var busy: Bool = false
     @AppStorage("appLang") private var lang = "de"
 
     var body: some View { rowView(s) }
@@ -85,6 +89,20 @@ struct UploadCardRow: View {
         }()
         guard let d else { return false }
         return Date().timeIntervalSince(d) > 300
+    }
+
+    private func ueberholtText(_ s: InProgressSession) -> String {
+        if !s.has_gps { return Loc.t("upload.supersededEmpty", lang) }
+        return Loc.t(abschliessen != nil ? "upload.supersededOwn" : "upload.supersededHint", lang)
+    }
+
+    @ViewBuilder private func ueberholtHinweis(_ s: InProgressSession) -> some View {
+        Label(ueberholtText(s), systemImage: "info.circle")
+            .font(.subheadline).foregroundColor(.orange)
+        if let abschliessen, s.has_gps {
+            Button(Loc.t(busy ? "common.loading" : "upload.markFinished", lang)) { abschliessen() }
+                .buttonStyle(.borderedProminent).disabled(busy)
+        }
     }
 
     @ViewBuilder private func rowView(_ s: InProgressSession) -> some View {
@@ -119,9 +137,7 @@ struct UploadCardRow: View {
             // „Ueberholt": seither ist eine neuere Session komplett angekommen, die Uhr hat ihren
             // Puffer also weitergedreht — „App auf der Uhr oeffnen" waere ein falscher Rat.
             if s.ueberholt == true {
-                Label(Loc.t(s.has_gps ? "upload.supersededHint" : "upload.supersededEmpty", lang),
-                      systemImage: "info.circle")
-                    .font(.subheadline).foregroundColor(.orange)
+                ueberholtHinweis(s)
             } else if stalled(s) {
                 Label(Loc.t("upload.stalledHint", lang), systemImage: "info.circle")
                     .font(.subheadline).foregroundColor(.orange)
@@ -141,13 +157,30 @@ struct UploadCardRow: View {
 // mehr in /in-progress und nur noch die Analyse laeuft.
 struct SessionUploadCard: View {
     let id: Int
+    /// Nach „Als abgeschlossen markieren": die Detailseite laedt neu.
+    var nachher: (() async -> Void)? = nil
     @State private var row: InProgressSession? = nil
+    @State private var busy = false
 
     var body: some View {
         Group {
-            if let row { UploadCardRow(s: row) }
+            if let row { UploadCardRow(s: row, abschliessen: { markieren() }, busy: busy) }
         }
         .task { await poll() }
+    }
+
+    /// Es kommt nichts mehr nach: der Server rechnet mit dem Vorhandenen final durch (web finalizeSession), danach faellt die
+    /// Karte von selbst weg.
+    private func markieren() {
+        guard !busy else { return }
+        busy = true
+        Task {
+            if (try? await Api.finalizeSession(id)) != nil {
+                row = nil
+                await nachher?()
+            }
+            busy = false
+        }
     }
 
     private func poll() async {

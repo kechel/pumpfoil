@@ -423,15 +423,21 @@ struct LageAnsichtView: View {
     @State private var zusammen = true
     @State private var pos: Double = 1
     @State private var spielt = false
+    /// Startversuche als eigene Auswahl (web versuchWahl, 21.09.2026): schneidet den Zeitraum zu; schliesst sich mit dem Lauf aus.
+    @State private var versuche: [AttemptLine] = []
+    @State private var versuch: Int?
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             Text(Loc.t("board.title", lang)).font(.headline)
+            if !versuche.isEmpty { versuchWahl }
             inhalt
         }
         .padding(12)
         .background(Color.secondary.opacity(0.08), in: RoundedRectangle(cornerRadius: 12))
-        .task(id: "\(session.id)-\(run ?? -1)-\(fenster)") { await abrufen() }
+        .task(id: "\(session.id)-\(run ?? -1)-\(fenster)-\(versuch ?? -1)") { await abrufen() }
+        .task(id: session.id) { await versucheLaden() }
+        .onChange(of: run) { _ in versuch = nil }
         .task(id: spielt) { await abspielen() }
     }
 
@@ -447,10 +453,44 @@ struct LageAnsichtView: View {
         }
     }
 
+    private func versucheLaden() async {
+        versuch = nil
+        // Nur wo Startversuche erkannt werden (Pumpfoil), wie im Web.
+        guard (session.sport_class ?? "pumpfoil") == "pumpfoil" else { versuche = []; return }
+        versuche = (try? await Api.sessionAttempts(session.id)) ?? []
+    }
+
+    private var versuchWahl: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 6) {
+                Text(Loc.t("sd.attemptsLabel", lang)).font(.caption).foregroundStyle(.secondary)
+                ForEach(versuche.indices, id: \.self) { i in versuchKnopf(i) }
+            }
+        }
+    }
+
+    private func versuchKnopf(_ i: Int) -> some View {
+        let an: Bool = versuch == i
+        let text: String = "\(i + 1) · \(Int(versuche[i].distance_m.rounded())) m"
+        return Button { versuch = an ? nil : i } label: {
+            Text(text).font(.caption.monospacedDigit()).fontWeight(an ? .semibold : .regular)
+                .padding(.horizontal, 10).padding(.vertical, 5)
+                .foregroundStyle(an ? Color.black : Color.primary)
+                .background(an ? Color.orange : Color(.secondarySystemBackground), in: Capsule())
+        }
+        .buttonStyle(.plain)
+    }
+
     private func abrufen() async {
         laden = true
         spielt = false
-        daten = try? await Api.boardAttitude(session.id, run: run, hz: 20, yawWindowS: fenster)
+        if let v = versuch, v < versuche.count {
+            let a: AttemptLine = versuche[v]
+            daten = try? await Api.boardAttitude(session.id, hz: 20, yawWindowS: fenster,
+                                                 vonMs: a.t_start_ms, bisMs: a.t_start_ms + a.duration_s * 1000)
+        } else {
+            daten = try? await Api.boardAttitude(session.id, run: run, hz: 20, yawWindowS: fenster)
+        }
         pos = 1
         laden = false
     }
@@ -479,8 +519,28 @@ struct LageInhaltView: View {
     @Binding var spielt: Bool
     @Binding var zusammen: Bool
     @Binding var fenster: Double
+    /// Zoom der Kurven (web board.zoom*, 25.10.2026): je Stufe halb so breit, um die Zeigerstelle beim Vergroessern. Das Ziehen
+    /// bewegt hier den Zeiger, deshalb Knoepfe statt Aufziehen eines Bereichs.
+    @State private var zoomStufe = 0
+    @State private var zoomMitte = 0
 
     private var tMs: [Double] { d.t_ms ?? [] }
+    private var maxStufe: Int {
+        var s = 0
+        while tMs.count >> (s + 1) >= 16 && s < 8 { s += 1 }
+        return s
+    }
+    /// Sichtbarer Index-Bereich; laeuft der Zeiger hinaus, blaettert der Ausschnitt mit.
+    private var ausschnitt: Range<Int> {
+        let n: Int = tMs.count
+        let stufe: Int = min(zoomStufe, maxStufe)
+        guard stufe > 0 else { return 0..<n }
+        let len: Int = n >> stufe
+        let start: Int = max(0, min(n - len, zoomMitte - len / 2))
+        let seiten: Int = Int((Double(idx - start) / Double(len)).rounded(.down))
+        let v0: Int = max(0, min(n - len, start + seiten * len))
+        return v0..<(v0 + len)
+    }
     private var idx: Int { max(0, min(tMs.count - 1, Int((Double(tMs.count - 1) * pos).rounded()))) }
     private func wert(_ r: [Double]?) -> Double { r.flatMap { idx < $0.count ? $0[idx] : nil } ?? 0 }
 
@@ -488,12 +548,12 @@ struct LageInhaltView: View {
         VStack(alignment: .leading, spacing: 8) {
             richtungHinweis
             kacheln
-            LageKurvenView(reihen: reihen, tMs: tMs, pos: $pos, spielt: $spielt, idx: idx, zusammen: zusammen,
-                           von: d.auswahl_von_ms, bis: d.auswahl_bis_ms)
-            zeitachse
+            kurven(ausschnitt)
+            zeitachse(ausschnitt)
             bedienung
             kennzahlen
         }
+        .onChange(of: tMs.count) { _ in zoomStufe = 0 }   // anderer Lauf, andere Daten
     }
 
     /// Vorn/hinten nicht aus den Daten bestimmbar: sagen statt still ein Bild zeigen, das genauso
@@ -561,13 +621,43 @@ struct LageInhaltView: View {
         return TimeFmt.hhmmss(start.addingTimeInterval(wand / 1000), session.tz)
     }
 
-    private var zeitachse: some View {
+    private func kurven(_ a: Range<Int>) -> some View {
+        let teil: [LageReihe] = reihen.map { (r: LageReihe) -> LageReihe in
+            LageReihe(name: r.name, werte: Array(r.werte.dropFirst(a.lowerBound).prefix(a.count)), farbe: r.farbe, einheit: r.einheit)
+        }
+        return LageKurvenView(reihen: teil, tMs: Array(tMs[a]), pos: teilPos(a), spielt: $spielt, idx: idx - a.lowerBound,
+                              zusammen: zusammen, von: d.auswahl_von_ms, bis: d.auswahl_bis_ms, gezoomt: a.count < tMs.count)
+    }
+
+    /// Zeigerstelle im Ausschnitt; `pos` bleibt der Bruchteil der ganzen Reihe (Karte und Wiedergabe haengen daran).
+    private func teilPos(_ a: Range<Int>) -> Binding<Double> {
+        let breite: Double = Double(max(1, a.count - 1))
+        let ganz: Double = Double(max(1, tMs.count - 1))
+        let von: Double = Double(a.lowerBound)
+        return Binding(get: { max(0, min(1, (pos * ganz - von) / breite)) }, set: { (p: Double) in pos = (von + p * breite) / ganz })
+    }
+
+    private func zoomen(_ schritt: Int) {
+        if schritt > 0 { zoomMitte = idx }
+        zoomStufe = max(0, min(maxStufe, min(zoomStufe, maxStufe) + schritt))
+    }
+
+    private var zoomZeile: some View {
+        HStack(spacing: 8) {
+            Button { zoomen(-1) } label: { Image(systemName: "minus.magnifyingglass") }.disabled(zoomStufe == 0)
+            Button { zoomen(1) } label: { Image(systemName: "plus.magnifyingglass") }.disabled(zoomStufe >= maxStufe)
+            if zoomStufe > 0 { Button(Loc.t("board.zoomReset", lang)) { zoomStufe = 0 }.font(.caption) }
+        }
+        .buttonStyle(.bordered)
+    }
+
+    private func zeitachse(_ a: Range<Int>) -> some View {
         HStack {
-            Text(uhrzeit(tMs.first ?? 0))
+            Text(uhrzeit(tMs[a.lowerBound]))
             Spacer()
-            Text(uhrzeit(tMs[tMs.count / 2]))
+            Text(uhrzeit(tMs[a.lowerBound + a.count / 2]))
             Spacer()
-            Text(uhrzeit(tMs.last ?? 0))
+            Text(uhrzeit(tMs[a.upperBound - 1]))
         }
         .font(.caption2).monospacedDigit().foregroundStyle(.secondary)
     }
@@ -583,6 +673,7 @@ struct LageInhaltView: View {
                 Text("\(uhrzeit(tMs[idx])) · \(String(format: "%.1f", (tMs[idx] - (tMs.first ?? 0)) / 1000)) s")
                     .font(.caption).monospacedDigit().foregroundStyle(.secondary)
             }
+            if maxStufe > 0 { zoomZeile }
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 6) {
                     Text(Loc.t("board.window", lang)).font(.caption).foregroundStyle(.secondary)
@@ -661,6 +752,8 @@ struct LageKurvenView: View {
     let zusammen: Bool
     let von: Double?
     let bis: Double?
+    /// Im Ausschnitt stehen Tiefst- und Hoechstwert je Reihe dabei — dafuer ist der Zoom da.
+    var gezoomt: Bool = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
@@ -698,7 +791,9 @@ struct LageKurvenView: View {
     private func wertText(_ r: LageReihe) -> String {
         guard idx < r.werte.count else { return "" }
         let v = r.werte[idx]
-        return (v > 0 ? "+" : "") + String(format: "%.1f", v) + r.einheit
+        let jetzt: String = (v > 0 ? "+" : "") + String(format: "%.1f", v) + r.einheit
+        guard gezoomt, let lo = r.werte.min(), let hi = r.werte.max() else { return jetzt }
+        return jetzt + " [" + String(format: "%.1f", lo) + " … " + String(format: "%.1f", hi) + "]"
     }
 
     private func kurve(_ gruppe: [LageReihe], hoehe: CGFloat) -> some View {

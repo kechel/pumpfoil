@@ -211,8 +211,14 @@ struct SessionsView: View {
 
     @ViewBuilder private var emptyHint: some View {
         if isEmpty && !loading && error == nil {
-            Text(emptyText).foregroundStyle(.secondary)
+            if startHilfeZeigen { StartHilfe(lang: lang) { await load() } }
+            else { Text(emptyText).foregroundStyle(.secondary) }
         }
+    }
+
+    /// Nur ohne jeden Filter ist „leer" der Erstnutzer-Fall (web Sessions.tsx, 17.08.: ein leerer FILTER ist kein leeres Konto).
+    private var startHilfeZeigen: Bool {
+        scope == .mine && filter == "pump" && month.isEmpty && sport == "all" && foilFilter == nil && !accelOnly && !brett
     }
 
     // Ternaer aus dem ViewBuilder heraus in einen typisierten String.

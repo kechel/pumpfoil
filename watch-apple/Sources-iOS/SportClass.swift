@@ -40,6 +40,25 @@ func classLabelKey(sportClass: String?, dataQuality: String?) -> String {
 // Ansichten, die die Einstellungen laden (Profil, Foils, Einrichtung) — Pumpfoil als Rueckfall.
 var standardSport: String = "pumpfoil"
 
+/// Angebotene Mischungen — wie MIXE in server/app/sportmix.py.
+let SPORT_MIXE: [String] = ["pumpfoil+foil_scoot"]
+
+/// Standard-Ansicht der Ranglisten aus dem Profil (`rangliste_sport`, "" = Pumpfoil; web setzeRanglistenSport): Community-
+/// Bestenlisten, Team-Vergleich und Vorauswahl in Events. Aendert sich die Einstellung, gilt sie sofort und ueberschreibt die
+/// zuletzt in der Community gewaehlte Sportart (`foil_komm_sport`).
+enum RanglistenSport {
+    private static let schluessel: String = "foil_rang_sport"
+    static var wert: String {
+        let s: String = UserDefaults.standard.string(forKey: schluessel) ?? ""
+        return s.isEmpty ? "pumpfoil" : s
+    }
+    static func setze(_ s: String?) {
+        guard let s, s != (UserDefaults.standard.string(forKey: schluessel) ?? "") else { return }
+        UserDefaults.standard.set(s, forKey: schluessel)
+        UserDefaults.standard.set(s.isEmpty ? "pumpfoil" : s, forKey: "foil_komm_sport")
+    }
+}
+
 func sortiereSports(_ ids: [String], lang: String, std: String? = nil) -> [String] {
     let erster: String = std ?? standardSport
     func rang(_ id: String) -> Int { id == erster ? 0 : (id == "other" ? 2 : 1) }

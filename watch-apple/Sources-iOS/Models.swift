@@ -85,6 +85,10 @@ struct PairedDevice: Codable, Identifiable {
     let fit_accel_jetzt: Bool?
     // Geraetebild der verknuepften Uhr (/media/uhrbilder/<id>.webp), nur Garmin, sonst nil.
     let bild_url: String?
+    // Eigene Layouts auf DIESER Uhr (web Account.tsx): kann sie sie, warum (nicht), gemeldete Abstuerze damit.
+    var layout_capable: Bool? = nil
+    var layout_state: String? = nil
+    var layout_canary_count: Int? = nil
 }
 
 // Eigene Session im Zwischenzustand (recording/live) — Live-Upload-Karte (Home + Sessions).
@@ -933,6 +937,10 @@ struct FoilStat: Codable, Identifiable, FoilKennzahlen {
     let avg_pump_hz: Double?
     var laeufe: Int? = nil   // nur mit Lauf-Filter (18.11.2026): so viele Laeufe stecken in den Zahlen
     var scoot: FoilStatScoot? = nil   // nur mit mitScoot: Kennzahlen aus Foil-Scoot-Sessions (18.11.2026)
+    // Low End (web colLowEnd): langsamstes Tempo, aus dem man wieder herauskommt; nil = zu wenige Daten (dann Fahrer/Laeufe zeigen)
+    var low_end_kmh: Double? = nil
+    var low_end_fahrer: Int? = nil
+    var low_end_laeufe: Int? = nil
     var id: Int { foil_id }
 }
 
@@ -1286,7 +1294,7 @@ struct WindVergleich: Codable { let wind_von: Int; let wind_bis: Int; let sessio
 struct SessionWindAntwort: Codable { let wind: SessionWindInfo?; let vergleich: WindVergleich? }
 struct Manoever: Codable { let i: Int; let typ: String; let durch: Bool }
 struct ManoeverZahl: Codable { let durch: Int; let ab: Int }
-struct ManoeverZahlen: Codable { let wende: ManoeverZahl; let halse: ManoeverZahl }
+struct ManoeverZahlen: Codable { let wende: ManoeverZahl; let halse: ManoeverZahl; var max_je_lauf: Int? = nil }
 /// Hoehe laufen (19.10.2026): VMG zum Wind aus Spur + Modellwind (server app/manoever.hoehe).
 struct Hoehe: Codable {
     let vmg_max_kmh: Double
@@ -1361,8 +1369,14 @@ struct CarveData: Codable {
     var carves: [Carve] = []
     var arcs: [[[Double]]] = []          // je Carve eine 25-Hz-Polylinie: Punkte [lat,lon,g]
     var counts: CarveCounts = CarveCounts()
+    var last: [Double]? = nil            // nur Schnee: Last in g je Track-Punkt (0 ausserhalb der Laeufe)
 }
-struct Carve: Codable { var peak_g: Double = 0; var rot: Double = 0; var dir: String = ""; var bucket: String = "" }
+struct Carve: Codable {
+    var peak_g: Double = 0; var rot: Double = 0; var dir: String = ""; var bucket: String = ""
+    var i0: Int? = nil; var i1: Int? = nil                      // Track-Indizes
+    var radius_m: Double? = nil                                  // nur Schnee
+    var acc_max: Double? = nil; var last_g_max: Double? = nil    // Last inkl. Schwerkraft, wenn der Server sie kennt
+}
 struct CarveCounts: Codable { var s: Int = 0; var m: Int = 0; var l: Int = 0 }
 
 struct Analysis: Codable {
@@ -1713,6 +1727,11 @@ struct SessionDetail: Codable, Identifiable {
     /// Alle Aufnahmen dieser Fahrt (web 576e3861a, iOS 19.12.2026): die sichtbare und die darin aufgegangenen
     /// (merged_into) — nur bei mehr als einer, sonst nil. Fehlt bei alten Servern.
     var aufnahmen: [SessionAufnahme]? = nil
+    /// Teil einer getrennten Session (aufloesbar) samt aller Teile in zeitlicher Folge (web split_from/split_teile).
+    var split_from: Int? = nil
+    var split_teile: [Int]? = nil
+    /// Garmin Connect und eigene Aufnahme derselben Fahrt (web garmin_varianten, 09.12.2026).
+    var garmin_varianten: GarminVarianten? = nil
 
     var startedDate: Date? { Self.parseDate(started_at) }
     var endedDate: Date? { ended_at.flatMap(Self.parseDate) }
@@ -1729,6 +1748,12 @@ struct SessionDetail: Codable, Identifiable {
 /// Eine Aufnahme einer Fahrt (server sessions.py `_aufnahmen`, 09.12.2026). `art`: garmin | app | datei | verknuepfung
 /// (Dienst in `quelle`, z. B. "Suunto") | zusammengefuehrt | geteilt. `geraet` = Geraete-Abzeichen. `angezeigt` = diese
 /// Fassung ist gerade zu sehen, `netz` = diese zaehlt im Netz. Alles ausser `id` optional (alte Server, iOS 19.12.2026).
+struct GarminVarianten: Codable {
+    let netz: String?          // "app" | "garmin": welche Aufnahme im Pumpfoil-Netz zaehlt
+    let aktiv: String?         // gerade gezeigt
+    let unterschied: Bool?     // nur dann lohnt der Umschalter
+}
+
 struct SessionAufnahme: Codable, Identifiable {
     let id: Int
     let art: String?

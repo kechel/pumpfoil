@@ -55,7 +55,7 @@ struct CommunityView: View {
     // Zeitraum selbst gewaehlt? Sonst „Heute", sobald heute alle 10 Plaetze besetzt sind (web Home.tsx, 02.11.2026).
     @State private var periodeGewaehlt = false
     // Sportart wie im Web (19.10.2026): Rekorde und Bestenliste je Sportart; Standard Pumpfoil.
-    @AppStorage("foil_komm_sport") private var sportart = "pumpfoil"
+    @AppStorage("foil_komm_sport") private var sportart: String = RanglistenSport.wert
     @State private var sportListe: [String] = ["pumpfoil"]
     // Region nach Nationalitaet (web 05.11.2026, server app/regionen.py): "all" | "k:eu" … | "PL".
     @AppStorage("foil_komm_region") private var region = "all"

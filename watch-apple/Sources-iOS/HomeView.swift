@@ -16,8 +16,8 @@ struct HomeView: View {
     // Home › Team (Kacheln + Abzeichen am Reiter). Hier geladen, weil die Ansichten leer starten (s. EventHinweise).
     @State private var globalEvents: [TeamEventKurz] = []
     @State private var teamEvents: [TeamEventKurz] = []
-    // Zweite Reiterzeile unter Home › Stats (wie web PersonalHome `StatsBereich`): Verlauf · Kennzahlen · Lage des Bretts.
-    @State private var statsTab: String = ReiterSpeicher.von("homestats", "verlauf")
+    // Zweite Reiterzeile unter Home › Stats (wie web PersonalHome `StatsBereich`): Rekorde · Vergleich · Verlauf · Kennzahlen · Lage.
+    @State private var statsTab: String = ReiterSpeicher.von("homestats", "rekorde")
     // Home › Spots (Phase 4): alle Spots mit eigenen Sessions (nil = laedt noch).
     @State private var meineSpots: [MeinSpot]? = nil
     // Home › Profil (Phase 5): Vorschau der eigenen Foiler-Seite als Freunde | Alle, Standard Alle (wie im Web).
@@ -152,14 +152,13 @@ struct HomeView: View {
             // Garmin: genau eines von beiden verbunden -> Hinweis aufs andere (Web PersonalHome, 05.11.2026).
             GarminBeidesBanner()
             greetingRow
-            // Reiter wie im Web (docs/UX-IA.md, App-Port Phase 3–5, 04.11.2026): Uebersicht · Rekorde · Team · Spots · Stats ·
+            // Reiter wie im Web (docs/UX-IA.md, App-Port Phase 3–5, 04.11.2026): Uebersicht · Spots · Team · Stats ·
             // Uhren · Profil. Je Reiter ein eigener Ausdruck (Type-Checker); Uhren und Profil s. `seite`.
             homeReiterleiste
             switch homeTab {
-            case "rekorde": homeRekorde
             case "team": HomeTeamsListe(lang: lang, neuLadenTick: sync.tick, teamEvents: teamEvents)
             case "spots": HomeSpotsBereich(lang: lang, liste: meineSpots, homespotName: homespotName)
-            case "stats": homeStats
+            case "stats", "rekorde": homeStats   // „rekorde" war bis 25.12.2026 ein eigener Reiter
             default: homeUebersicht
             }
         }
@@ -167,14 +166,14 @@ struct HomeView: View {
     }
 
     private var homeReiter: [ReiterDef] {
-        // Reihenfolge wie im Web (Jan 21.11.2026): Overview, Spots, Team, Records, Stats, Watches, Profile. Performance ist seit
+        // Reihenfolge wie im Web (Jan 21.11.2026): Overview, Spots, Team, Stats, Watches, Profile. Rekorde sind der erste
+        // Unterreiter von Stats. Performance ist seit
         // 24.12.2026 ein Reiter der Community (CommunityView).
         var r: [ReiterDef] = [ReiterDef(id: "uebersicht", label: Loc.t("tab.overview", lang))]
         // „Spots" nur mit Homespot oder eigenen Spots (wie im Web).
         if homespotName != nil || !(meineSpots ?? []).isEmpty { r.append(ReiterDef(id: "spots", label: Loc.t("nav.spots", lang))) }
         // Abzeichen: LIVE bzw. Zahl der kommenden Events der eigenen Teams (web 03fd4574).
         r.append(ReiterDef(id: "team", label: Loc.t("tab.team", lang), abzeichen: reiterAbzeichen(teamEvents)))
-        r.append(ReiterDef(id: "rekorde", label: Loc.t("side.records", lang)))
         r.append(ReiterDef(id: "stats", label: Loc.t("tab.stats", lang)))
         r.append(ReiterDef(id: "uhren", label: Loc.t("ptab.watches", lang)))
         if session.profile?.id != nil { r.append(ReiterDef(id: "profil", label: Loc.t("nav.profile", lang))) }
@@ -252,7 +251,9 @@ struct HomeView: View {
     // Start-Erfolgsquote, Carves sowie Wenden & Halsen untereinander unter „Kennzahlen"; die Lage des Bretts erklaert sich
     // selbst, wenn es keine Brett-Aufnahmen gibt.
     private var statsReiter: [ReiterDef] {
-        [ReiterDef(id: "verlauf", label: Loc.t("nav.history", lang)),
+        [ReiterDef(id: "rekorde", label: Loc.t("side.records", lang)),
+         ReiterDef(id: "vergleich", label: Loc.t("tab.compare", lang)),
+         ReiterDef(id: "verlauf", label: Loc.t("nav.history", lang)),
          ReiterDef(id: "kennzahlen", label: Loc.t("tab.insights", lang)),
          ReiterDef(id: "brett", label: Loc.t("home.boardAttitude", lang)),
          // Tempo-Verteilung (web 7cbc6abf, 24.11.2026)
@@ -266,7 +267,9 @@ struct HomeView: View {
         case "kennzahlen": statsKennzahlen
         case "brett": BrettLageStartseite(lang: lang, erklaerungWennLeer: true)
         case "tempo": TempoBereich(lang: lang)
-        default: VerlaufView(eingebettet: true)
+        case "vergleich": LaeufeVergleichView(lang: lang)
+        case "verlauf": VerlaufView(eingebettet: true)
+        default: homeRekorde
         }
     }
 
@@ -433,9 +436,7 @@ struct HomeView: View {
         if latest.isEmpty && !latestGeladen {
             ProgressView().frame(maxWidth: .infinity).padding(20)
         } else if latest.isEmpty {
-            Text(Loc.t("sessions.empty", lang))
-                .foregroundStyle(.secondary).frame(maxWidth: .infinity, alignment: .center)
-                .padding(20).background(Color(.secondarySystemBackground), in: RoundedRectangle(cornerRadius: 12))
+            StartHilfe(lang: lang) { await load() }
         } else {
             VStack(spacing: 0) {
                 ForEach(latest) { s in
@@ -716,6 +717,7 @@ struct HomeView: View {
         let einst = try? await Api.settings()
         // Standard-Sportart fuer Performance (Foil-Scoot-Fahrer sehen die Mischung) und die Sortierung der Sportart-Listen.
         if let ds = einst?["default_sport_class"] as? String, !ds.isEmpty { standardSport = ds }
+        RanglistenSport.setze(einst?["rangliste_sport"] as? String)
         if let pk = try? await Api.performanceKurz(sport: perfStandardSport()) { perfKurz = pk }
         PerfPunkteStore.shared.laden()
         let hs = (einst?["homespot_effective"] as? String) ?? (einst?["homespot"] as? String)

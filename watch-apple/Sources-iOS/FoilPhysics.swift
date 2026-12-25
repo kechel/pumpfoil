@@ -125,6 +125,14 @@ enum FoilPhysics {
 
     static func calculateOptimalSpeed(stallSpeed: Double) -> Double { (stallSpeed * 1.75).rounded() }
 
+    /// Optimales Tempo (km/h) eines Foils beim Fahrergewicht (web optimalKmh: Stall bei 15 km/h gerechnet, mal 1,75).
+    static func optimalKmh(spanCm: Double, areaCm2: Double, thicknessMm: Double, gewicht: Double) -> Double {
+        let ar: Double = calculateAR(spanCm: spanCm, areaCm2: areaCm2)
+        let cl: Double = calculateCLmax(ar: ar, thicknessMm: thicknessMm, areaCm2: areaCm2, speedKmh: 15)
+        let stall: Double = calculateStallSpeed(areaCm2: areaCm2, clMax: cl, rider: RiderParams(riderWeight: gewicht))
+        return calculateOptimalSpeed(stallSpeed: stall)
+    }
+
     static func calculateAddedMass(foil: FoilDims, ar: Double) -> Double {
         let c = calculateMeanChord(areaCm2: foil.areaCm2, ar: ar)
         let spanM = foil.spanCm / 100.0

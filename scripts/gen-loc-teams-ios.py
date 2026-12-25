@@ -25,7 +25,29 @@ DATEIEN = ["TeamModels.swift", "TeamsApi.swift", "TeamFarben.swift", "TeamEventK
 PRAEFIXE = ["team.event.status.", "team.err.", "team.rolle.", "team.k.", "team.adresseTeilen.", "fw.", "team.regeln.", "wk.",
             "ref.", "imp.", "team.event.einladung.", "team.event.vorschlag.", "team.event.stand."]
 # sd.event*/sd.taktUhr (16.11.2026): Event-Kennzeichen der Session und Takt laut Uhr.
-EXTRA = ["sd.avgHrFoil", "leader.totalDistance", "leader.totalTime", "sd.eventZaehlt", "sd.eventKategorieHinweis", "sd.taktUhr", "garmin.limit", "chat.quoteJump", "profile.weightHint", "profile.weightHide", "profile.weightHistory"]
+EXTRA = ["sd.avgHrFoil", "leader.totalDistance", "leader.totalTime", "sd.eventZaehlt", "sd.eventKategorieHinweis", "sd.taktUhr", "garmin.limit", "chat.quoteJump",
+         "upload.supersededOwn", "upload.markFinished", "phome.emptyTitle", "phome.emptyBody", "phome.emptyCtaWatch", "phome.emptyCtaImport",
+         "sd.exportCsv", "sd.exportOriginal", "sd.exportOriginalLabel", "sd.maxTurnsRun", "sd.attemptsLabel",
+         "foilStats.colLowEnd", "foilStats.lowEndHint", "foilStats.lowEndWenig", "watchStats.search", "watchStats.noMatch",
+         "spotnote.moveLeft", "spotnote.moveRight", "foils.rangSport", "foils.rangSportHint",
+         "account.layoutState.off_user", "account.layoutState.off_memory", "account.layoutState.off_memory_optin",
+         "account.layoutState.off_canary", "account.layoutState.off_model", "account.layoutState.off_nolayout",
+         "account.layoutCanary", "account.layoutCanaryReset",
+         "sd.roSpeed", "sd.roDist", "sd.roRadius", "sd.roLoad", "sd.stop", "sd.play", "sd.pause", "sd.playPos", "sd.playSpeed",
+         "sd.playRun", "sd.playWhole", "sd.scale", "sd.auto", "sd.autoScaleTitle", "sd.glidesAll", "sd.glidesTop", "sd.swTop",
+         "sd.colorOptimal", "sd.optimalLegend",
+         "gv.title", "gv.garmin", "gv.app", "gv.hint", "gv.why",
+         "split.button", "split.hint", "split.at", "split.part", "split.addCut", "split.removeCut", "split.do", "split.busy",
+         "split.confirm", "split.fail", "split.tooShort", "split.info", "split.undo", "split.undoConfirm",
+         "sd.trimRun", "sd.trimRunTitle", "sd.trimRunHint", "sd.trimRunNoHr", "sd.trimRunContext", "sd.trimRunStart", "sd.trimRunEnd",
+         "sd.trimRunReset", "sd.trimRunApply",
+         "longest.top", "longest.none", "longest.session", "longest.max", "longest.markHint", "longest.unmark",
+         "longest.by", "longest.byDuration", "longest.bySpeed", "longest.byMinute", "longest.by100m", "longest.byEfficiency",
+         "longest.foil", "longest.allFoils", "longest.noFoil", "longest.col3s", "longest.colMinute", "longest.col100m",
+         "longest.colEff", "longest.effHint", "longest.withOthers", "longest.othersHint", "longest.byCalm", "longest.byGlide",
+         "longest.byHr", "longest.byFoilChange", "longest.similarFoil", "longest.stab", "longest.allStabs", "longest.noStab",
+         "longest.calmHint", "longest.glideHint", "longest.hrHint", "longest.foilChangeHint",
+         "tab.compare", "board.zoomReset", "power.estimated", "foils.estimated", "profile.weightHint", "profile.weightHide", "profile.weightHistory"]
 
 def lies(code):
     s = io.open(WEB / f"{code}.ts", encoding="utf-8").read()

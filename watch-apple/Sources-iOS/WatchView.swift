@@ -162,7 +162,7 @@ struct WatchView: View {
             gnssPicker(d)
             speicherSparen(d)
             garminFitAccel(d)
-            waterLockPicker(d)
+            wasserUndLayouts(d)
             // Wake-up-Schalter je Uhr entfernt (06.12.2026): die Wear-App wertet ihn seit 1.2.40 nicht mehr aus (Messweg mit Batching, Server-Notschalter accelBatch); ein Nutzer schaltete ihn ein und hielt ihn fuer wirksam. Endpunkt/Feld bleiben fuer aeltere Apps.
             geraeteAktionen(d)
         }
@@ -337,6 +337,38 @@ struct WatchView: View {
     @ViewBuilder private func gpsOnlyHint(_ d: PairedDevice) -> some View {
         if mode(d) == "gps" {
             Text(Loc.t("account.recordModeGpsHint", lang)).font(.callout).foregroundStyle(.orange)
+        }
+    }
+
+    @ViewBuilder private func wasserUndLayouts(_ d: PairedDevice) -> some View {
+        waterLockPicker(d)
+        layoutHinweis(d)
+    }
+
+    // Eigene Layouts je Uhr (web Account.tsx): warum sie auf DIESER Uhr nicht kommen, und nach gemeldetem Absturz der
+    // Knopf zum Zuruecksetzen. Unbekannte Gruende (neuer Server) werden weggelassen statt roh gezeigt.
+    @ViewBuilder private func layoutHinweis(_ d: PairedDevice) -> some View {
+        if d.layout_capable == true, let st = d.layout_state, let k = Self.layoutGruende[st] {
+            Text(Loc.t(k, lang)).font(.callout).foregroundStyle(.secondary)
+        }
+        if let n = d.layout_canary_count, n > 0 {
+            Text(Loc.t("account.layoutCanary", lang).replacingOccurrences(of: "{n}", with: String(n)))
+                .font(.callout).foregroundStyle(.orange)
+            Button(Loc.t("account.layoutCanaryReset", lang)) { layoutZuruecksetzen(d.id) }
+                .buttonStyle(.bordered)
+            rueck("\(d.id):canary")
+        }
+    }
+
+    private static let layoutGruende: [String: String] = [
+        "off_user": "account.layoutState.off_user", "off_memory": "account.layoutState.off_memory",
+        "off_memory_optin": "account.layoutState.off_memory_optin", "off_canary": "account.layoutState.off_canary",
+        "off_model": "account.layoutState.off_model", "off_nolayout": "account.layoutState.off_nolayout"]
+
+    private func layoutZuruecksetzen(_ id: Int) {
+        Task {
+            try? await Api.resetLayoutCanary(id)
+            await loadDevices()
         }
     }
 
