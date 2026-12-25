@@ -1066,6 +1066,15 @@ IN_REVIEW: list[dict] = [
      "items": [
          "OPPO Watch X2 and OnePlus Watch 3 now keep the screen awake from the start of a recording, so motion data should no longer drop out early on.",
      ]},
+    {"name": "iPhone + Apple Watch", "version": "1.1.74",
+     # Build 86, am 25.12.2026 07:23 eingereicht (Jans Meldung, ASC „Warten auf Pruefung").
+     "eingereicht": "2026-12-25",
+     "items": [
+         "The Performance board has moved from Home to Community, right next to the records.",
+         "Home shows your best placing from your last ranked day and your season standing in one line, with a link to the board.",
+         "Your sessions show how many Performance points they earned, and the session page lists them per category and highlights them on the map.",
+         "The Garmin Connect card says when Garmin may not accept new connections.",
+     ]},
     # Android 1.1.56 / Wear 1.2.56 (71 / 1067) am 22.12. eingereicht, am 24.12. LIVE (Play-Mail; s. _APP_META["android"]/["wear"]); Punkte im Changelog mit android 1.1.56.
     # iPhone + Apple Watch 1.1.73 (Build 85) am 22.12. 16:46 eingereicht, am 22.12. FREIGEGEBEN (Apple-Mail; s. _APP_META["ios"]); Punkte + Ereignis im Changelog.
     # iPhone + Apple Watch 1.1.72 (Build 84) am 19.12. 08:08 eingereicht, am 19.12. FREIGEGEBEN (Apple-Mail; s. _APP_META["ios"]); Ereignis im Changelog.
@@ -1257,13 +1266,7 @@ NAECHSTES: list[dict] = [
     # Android 1.1.58 (73) / Wear 1.2.58 (1069) / iOS 1.1.74 (86), weil 1.1.57 (72) schon hochgeladen war. Android im Emulator, iOS nur -parse.
     # Android 1.1.58 / Wear 1.2.58 (73 / 1069) am 25.12. eingereicht -> IN_REVIEW.
     # Android phone (AppGallery) 1.1.57 am 23.12. eingereicht -> IN_REVIEW.
-    {"name": "iPhone + Apple Watch", "version": "1.1.74",
-     "items": [
-         "The Performance board has moved from Home to Community, right next to the records.",
-         "Home shows your best placing from your last ranked day and your season standing in one line, with a link to the board.",
-         "Your sessions show how many Performance points they earned, and the session page lists them per category and highlights them on the map.",
-         "The Garmin Connect card says when Garmin may not accept new connections.",
-     ]},
+    # iPhone + Apple Watch 1.1.74 (Build 86) am 25.12. eingereicht -> IN_REVIEW.
     # Android phone (AppGallery) 1.1.53 am 14.12. nach Ablehnung ohne Festland-China neu eingereicht -> IN_REVIEW.
     # Android 1.1.53 / Wear 1.2.53 am 08.12. eingereicht -> IN_REVIEW.
     # Android phone (AppGallery) 1.1.53 am 08.12.2026 eingereicht -> IN_REVIEW.
