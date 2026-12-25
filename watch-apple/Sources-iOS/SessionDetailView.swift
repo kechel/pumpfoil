@@ -384,10 +384,14 @@ struct SessionDetailView: View {
     // aktualisiert sich das Detail (Track/Läufe/Pumps) seamless. Stoppt bei anderem Status.
     private func pollWhileLive() async {
         guard session?.owned == true,
-              let st = session?.status, st == "recording" || st == "live" else { return }
+              let st = session?.status, st == "recording" || st == "live" || st == "complete" else { return }
+        // „complete“ dazu (25.12.2026, wie Web): getrennte Teile werden im Hintergrund ausgewertet und stehen bis dahin darauf.
         while !Task.isCancelled {
             try? await Task.sleep(nanoseconds: 4_000_000_000)
-            if let fresh = try? await Api.session(sid) { session = fresh; SessionCache.store(fresh) }
+            guard let fresh = try? await Api.session(sid), !Task.isCancelled else { continue }
+            // Nur Neues uebernehmen (wie Web) — sonst setzt sich die Karte alle paar Sekunden zurueck
+            let neu: Bool = fresh.data_version == nil || fresh.data_version != session?.data_version || fresh.status != session?.status
+            if neu { session = fresh; SessionCache.store(fresh) }
         }
     }
 
@@ -2819,7 +2823,11 @@ struct SessionDetailView: View {
                 Text(Loc.t("merge.mergedFrom", lang)).font(.caption).foregroundStyle(.secondary)
                 Spacer()
                 Button(Loc.t("merge.unmerge", lang), role: .destructive) {
-                    Task { try? await Api.unmergeSession(sid); await load() }
+                    Task {
+                        // Die zusammengefuehrte Session gibt es danach nicht mehr -> erste Aufnahme zeigen (wie Web)
+                        let ids: [Int] = (try? await Api.unmergeSession(sid)) ?? []
+                        if let erste = ids.first { showSession(erste) } else { await load() }
+                    }
                 }.font(.caption)
             }
         }

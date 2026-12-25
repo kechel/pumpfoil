@@ -48,7 +48,13 @@ Sonder-Einstellungen der Tester stehen dabei, damit sie keinen Versionsvergleich
   Bewusst nicht in den Apps: Push-Meldungen (nur Web) — Jan 25.12.2026: unwichtig, kommt nicht (braeuchte Push-Dienste von Google/Apple).
   Bekannt: eine exakt senkrechte Spur (nur kuenstliche Testsessions) zoomt die Android-Karte auf die halbe Welt.
   Android: R8-Fassung im Emulator mit echten Daten durchgeklickt (Vergleich, Wiedergabe auch im Vollbild, Trennen-Dialog, dunkel).
-  Offen: Trennen/Aufheben/Kuerzen nur bis zur Anfrage geprueft, nicht gegen die echte Server-Antwort.
+  Trennen/Aufheben/Kuerzen/Zusammenfuehrung aufloesen am 25.12. nachmittags gegen eine zweite Server-Instanz mit der Testdatenbank
+  geprueft (Android R8-Fassung im Emulator; iOS: Modelle auf Linux uebersetzt und echte Antworten gelesen). Dabei behoben: Antwort nach
+  Kuerzen/Zuschnitt/Neurechnen ist jetzt die volle Session (`_nach_aenderung`, gilt sofort auch fuer Web und alte Apps); beide Apps
+  fragen bei Status „complete“ nach (Teile nach dem Trennen); Android: Zurueck nach dem Trennen/Aufheben fuehrte auf 404, Seite sprang
+  beim Nachladen nach oben; beide Apps: „Zusammenfuehrung aufloesen“ zeigt danach die erste Aufnahme statt der geloeschten.
+  Nur beobachtet: laedt ein Konto mehrere Aufnahmen im Sekundenabstand hoch, kann der Ortsname-Schritt (`_geocode_place`) an
+  `fed_geaendert` in einen Deadlock laufen (4x in der Testinstanz, im Server-Log der letzten 14 Tage 0x) — die Auswertung blieb heil.
 - **🟡 23.12. — Android 1.1.57 (72) in der HUAWEI AppGallery EINGEREICHT** (Jans Meldung; ohne Festland-China): Protokoll der
   HUAWEI-Strecke, lesbare Anmeldefehler, richtiger Fingerabdruck der Uhren-App. **Nach der Freigabe:** Pumpfoil GT 1.0.12 bauen und
   einreichen. Google Play: statt 1.1.57 gleich 1.1.58 (s. oben).

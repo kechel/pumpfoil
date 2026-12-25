@@ -160,6 +160,8 @@ fun SessionDetailScreen(id: Int, onBack: () -> Unit, onLabel: (Int) -> Unit = {}
                         // Zusammengefuehrt (Garmin, 05.11.2026): der Server leitet die alte ID auf die neue Session weiter
                         // (307, HttpURLConnection folgt selbst) -> auf die neue ID umsteigen, wie die PWA die Adresse umstellt.
                         onWeitergeleitet: (Int) -> Unit = {},
+                        // Diese Session gibt es nicht mehr (getrennt, Trennung/Zusammenfuehrung aufgehoben): `neu` an ihrer Stelle zeigen
+                        onErsetzt: (Int) -> Unit = {},
                         // Aus einer Bestenliste (11.11.2026, Web ?run= / ?sprint=): diesen Lauf vorauswaehlen bzw. bei einer
                         // Sprint-Kennzahl den Lauf ueber die Zeit des Fensters bestimmen und den Abschnitt hervorheben.
                         startLauf: Int? = null, sprintKennzahl: String? = null) {
@@ -235,18 +237,21 @@ fun SessionDetailScreen(id: Int, onBack: () -> Unit, onLabel: (Int) -> Unit = {}
         } else 0f
     }
 
+    var geladen by remember { mutableStateOf<Pair<Int, Boolean>?>(null) }
     LaunchedEffect(id, reloadTick, quelleApp) {
-        loading = true
+        // Nachladen derselben Session (Lauf gekuerzt, Foil geaendert …): Seite stehen lassen — der Ladekreis setzte die Ansicht sonst
+        // jedes Mal an den Anfang zurueck (25.12.2026, im Web bleibt sie auch stehen).
+        loading = session == null || geladen != id to quelleApp
         if (quelleApp) {
             try { session = Api.sessionQuelleApp(id); error = null }
                 catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (_: Exception) { quelleApp = false }
-            loading = false
+            loading = false; geladen = id to quelleApp
             return@LaunchedEffect
         }
         // Cache-Treffer (data_version passt) -> Detail aus dem Disk-Cache, kein Netz-Fetch.
         val cached = if (session == null && reloadTick == 0) SessionCache.load(id, dataVersion) else null
         if (cached != null) {
-            session = cached; error = null; loading = false
+            session = cached; error = null; loading = false; geladen = id to false
             // Trotzdem kurz nachfragen (07.10.2026): data_version kennt nur die Session selbst, nicht
             // Profil-Standards wie das geerbte Gewicht. Mit ETag kostet das bei „unveraendert" nur ein 304.
             val (fresh, tag) = try { Api.sessionPruefen(id, SessionCache.etag(id)) } catch (_: Exception) { null to null }
@@ -259,7 +264,7 @@ fun SessionDetailScreen(id: Int, onBack: () -> Unit, onLabel: (Int) -> Unit = {}
                 if (s != null) { session = s; SessionCache.store(s, tag) }
                 error = null
             } catch (e: Exception) { error = e.message }
-            loading = false
+            loading = false; geladen = id to false
         }
     }
     // Mit dem Filter der Liste, aus der man kam: „älter/neuer" bleibt in derselben Menge
@@ -270,11 +275,15 @@ fun SessionDetailScreen(id: Int, onBack: () -> Unit, onLabel: (Int) -> Unit = {}
     // (Track/Läufe/Pumps) seamless. Stoppt, sobald der Status nicht mehr recording/live ist.
     LaunchedEffect(session?.status, session?.owned) {
         val st = session?.status
-        if (session?.owned == true && (st == "recording" || st == "live")) {
+        // „complete“ dazu (25.12.2026, wie Web): getrennte Teile werden im Hintergrund ausgewertet und stehen bis dahin darauf.
+        if (session?.owned == true && (st == "recording" || st == "live" || st == "complete")) {
             while (true) {
                 kotlinx.coroutines.delay(4000)
                 val fresh = try { Api.session(id) } catch (_: Exception) { null }
-                if (fresh != null) { session = fresh; SessionCache.store(fresh) }
+                // Nur Neues uebernehmen (wie Web) — sonst setzt sich die Karte alle paar Sekunden zurueck
+                if (fresh != null && (fresh.dataVersion == null || fresh.dataVersion != session?.dataVersion || fresh.status != session?.status)) {
+                    session = fresh; SessionCache.store(fresh)
+                }
             }
         }
     }
@@ -306,7 +315,7 @@ fun SessionDetailScreen(id: Int, onBack: () -> Unit, onLabel: (Int) -> Unit = {}
     if (showSplit) session?.let { sess ->
         SplitDialog(sess, durSec.toInt(), onClose = { showSplit = false }) { ids ->
             showSplit = false; WatchSync.tick.value++
-            ids.firstOrNull()?.let(onOpenSession)
+            ids.firstOrNull()?.let(onErsetzt)
         }
     }
     if (showTrim) {
@@ -511,7 +520,7 @@ fun SessionDetailScreen(id: Int, onBack: () -> Unit, onLabel: (Int) -> Unit = {}
             when {
                 loading -> CircularProgressIndicator(Modifier.align(Alignment.Center))
                 error != null -> Text(error!!, color = MaterialTheme.colorScheme.error)
-                s != null -> androidx.compose.runtime.key(quelleApp) { DetailContent(s, neighbors = neighbors, onOpenSession = onOpenSession, onReload = { reloadTick++ },
+                s != null -> androidx.compose.runtime.key(quelleApp) { DetailContent(s, neighbors = neighbors, onOpenSession = onOpenSession, onErsetzt = onErsetzt, onReload = { reloadTick++ },
                     social = social,
                     onKommentare = { onKommentare(s.id, s.owned) }, onKommentareEinschalten = onKommentareEinschalten,
                     canTrim = (s.owned && durSec > 1f),
@@ -536,7 +545,7 @@ private fun DetailContent(s: SessionDetail, neighbors: Neighbors? = null, onOpen
                           onRunSelected: (Int?) -> Unit = {}, social: Boolean = true,
                           onKommentare: () -> Unit = {}, onKommentareEinschalten: () -> Unit = {},
                           startLauf: Int? = null, sprintKennzahl: String? = null,
-                          onQuelle: (Boolean) -> Unit = {}, onSplit: () -> Unit = {}) {
+                          onQuelle: (Boolean) -> Unit = {}, onSplit: () -> Unit = {}, onErsetzt: (Int) -> Unit = {}) {
     val scope = rememberCoroutineScope()
     var liked by remember(s.id) { mutableStateOf(s.liked) }
     var likeCount by remember(s.id) { mutableStateOf(s.likeCount) }
@@ -1661,7 +1670,7 @@ private fun DetailContent(s: SessionDetail, neighbors: Neighbors? = null, onOpen
         if (s.owned) ClassificationPickers(s, scope, onReload) else if (social) ReportRow(s.id)
 
         GarminVarianten(s.garminVarianten, onQuelle)
-        SplitInfo(s, onOpenSession)
+        SplitInfo(s, onOpenSession, onErsetzt)
         // Zusammenführung wieder auflösen (nur Besitzer, ganz am Ende).
         if (s.owned && s.mergedCount > 0) {
             Spacer(Modifier.height(4.dp))
@@ -1669,7 +1678,7 @@ private fun DetailContent(s: SessionDetail, neighbors: Neighbors? = null, onOpen
                 Text(I18n.t("merge.mergedFrom"), Modifier.weight(1f),
                     style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 TextButton(onClick = {
-                    scope.launch { try { Api.unmergeSession(s.id); WatchSync.tick.value++; onReload() } catch (_: Exception) {} }
+                    scope.launch { try { val ids = Api.unmergeSession(s.id); WatchSync.tick.value++; ids.firstOrNull()?.let(onErsetzt) ?: onReload() } catch (_: Exception) {} }
                 }) { Text(I18n.t("merge.unmerge")) }
             }
         }

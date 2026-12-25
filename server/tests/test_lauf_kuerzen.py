@@ -48,3 +48,22 @@ def test_rand_aussortieren_kuerzt_den_lauf(client):
     # rueckgaengig ueber den Hinweis-Kasten: Bereich wieder aufnehmen
     assert client.post(f"/api/sessions/{sid}/runs/include", headers=auth, json={"range_index": 0}).status_code == 200
     assert abs(_laeufe(client, auth, sid)[0][1] - bis) <= 2000
+
+
+def test_antwort_nach_aenderung_ist_die_volle_session(client):
+    """Web und iOS uebernehmen die Antwort direkt als Session: sie muss alles tragen, was GET liefert — sonst fehlen danach
+    Name, Geraet, Likes und bei getrennten Sessions „Trennung aufheben" (25.12.2026)."""
+    auth, uhr = _konto(client, "lauf-kuerzen-voll@b.de")
+    sid = _gps_lauf(client, uhr, "lauf-kuerzen-voll-1")
+    von, bis = _laeufe(client, auth, sid)[0]
+    teile = client.post(f"/api/sessions/{sid}/split", headers=auth, json={"cuts": [150_000], "sports": ["pumpfoil"] * 2}).json()["ids"]
+    assert client.post(f"/api/community/sessions/{teile[0]}/like", headers=auth).json()["liked"] is True
+    for methode, pfad, rumpf in (
+            ("POST", "runs/exclude", {"start_ms": von, "end_ms": von + 5000}), ("POST", "runs/include", {"range_index": 0}),
+            ("PUT", "trim", {"trim_start_ms": 10_000, "trim_end_ms": None}), ("POST", "reanalyze", None)):
+        r = client.request(methode, f"/api/sessions/{teile[0]}/{pfad}", headers=auth, json=rumpf)
+        assert r.status_code == 200, (pfad, r.text)
+        voll = client.get(f"/api/sessions/{teile[0]}", headers=auth).json()
+        assert r.json() == voll, (pfad, [k for k in voll if voll[k] != r.json().get(k)])
+        assert voll["split_teile"] == teile and voll["device_label"] and voll["owner_name"] and voll["like_count"] == 1
+

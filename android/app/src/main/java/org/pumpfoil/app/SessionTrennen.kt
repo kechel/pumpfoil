@@ -169,7 +169,7 @@ fun SplitDialog(s: SessionDetail, gesamtSek: Int, onClose: () -> Unit, onDone: (
 /** Teil einer getrennten Session: Weg zu den anderen Teilen und Trennung aufheben. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun SplitInfo(s: SessionDetail, onOpen: (Int) -> Unit) {
+fun SplitInfo(s: SessionDetail, onOpen: (Int) -> Unit, onErsetzt: (Int) -> Unit) {
     if (!s.owned || s.splitFrom == null) return
     val scope = rememberCoroutineScope()
     var fragen by remember { mutableStateOf(false) }
@@ -179,7 +179,7 @@ fun SplitInfo(s: SessionDetail, onOpen: (Int) -> Unit) {
         confirmButton = { TextButton(onClick = {
             fragen = false; busy = true
             scope.launch {
-                try { val id = Api.unsplitSession(s.id); WatchSync.tick.value++; onOpen(id) } catch (e: Exception) { fehler = e.message }
+                try { val id = Api.unsplitSession(s.id); WatchSync.tick.value++; onErsetzt(id) } catch (e: Exception) { fehler = e.message }
                 busy = false
             }
         }) { Text(I18n.t("split.undo")) } },

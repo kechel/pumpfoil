@@ -3190,6 +3190,85 @@ def geteilte_links(user: models.User = Depends(current_user),
     } for s in zeilen]
 
 
+def _session_events(db: Session, s: models.Session, user_id: int) -> list | None:
+    try:
+        from .. import teams as _teams
+        return _teams.session_events(db, s, user_id)
+    except Exception:  # noqa: BLE001 — die Session-Seite darf daran nie scheitern
+        logging.getLogger(__name__).exception("session_events fuer Session %s", s.id)
+        return None
+
+
+def _detail_out(db: Session, s: models.Session, user: models.User, *, ort_echt: bool, events: list | None,
+                quelle: str | None = None, likes: tuple[int, bool, int]) -> SessionOut:
+    """Volle Detail-Antwort — fuer GET /sessions/{id} und fuer alles, was die Session aendert und neu rechnet (`_nach_aenderung`)."""
+    from .. import kommentare
+    like_count, liked, comment_count = likes
+    out = _session_out(
+        s, with_analysis=True, owned=(s.user_id == user.id),
+        owner_name=owner_label(s.user.display_name, s.user.id) if s.user else None,
+        owner_avatar_url=s.user.avatar_url if s.user else None,
+        ort_echt=ort_echt,
+    )
+    out.foil = _resolve_foil(db, s)
+    out.setup = _resolve_setup(db, s, s.user_id == user.id)
+    # Uhr-/Geräte-Bezeichnung der Aufnahme (nur Detailansicht — ein gezielter Lookup, kein N+1).
+    if s.device_id:
+        dev = db.get(models.DeviceToken, s.device_id)
+        # label kann eine lange partNumber-Gruppe sein (z. B. "fēnix® 6X Pro / 6X Sapphire / …").
+        # Fürs Badge nur den ersten (repräsentativen) Teil vor dem "/".
+        lbl = _geraet_name(dev.label, dev.platform, dev.part_number) if dev else None
+        out.device_label = mit_garmin_marke(lbl.split("/")[0].strip(), dev.platform) if lbl else None
+    elif import_geraet(s.session_uuid, s.device_model):
+        out.device_label = s.device_model
+    out.device_model = s.device_model  # Aufnahme-Gerät (Modell + OS) — nur zur Fehlersuche
+    # Events, fuer die diese Session zaehlt (Wertung je Lauf, 16.11.2026): Kennzeichen + Event-Kategorie-Dropdown.
+    out.events = events
+    out.app_version = s.app_version    # App-Version DIESER Aufnahme (Fehlersuche, s. models.py)
+    # Kreisel vorhanden? Ein gezielter Treffer, kein Zählen — die Oberfläche will nur wissen, ob
+    # es die Lage-Ansicht überhaupt geben kann. `device_model` taugt dafür NICHT: das setzen die
+    # Uhren-Apps auch ("Watch7,12 · watchOS 26.6").
+    out.has_gyro = db.query(models.IngestChunk.id).filter(
+        models.IngestChunk.session_id == s.id, models.IngestChunk.kind == "gyro").first() is not None
+    if s.user_id == user.id:
+        teilen.aufraeumen(db, s)         # abgelaufener Link -> weg, als haette er ihn widerrufen
+        out.share_token = s.share_token  # nur der Besitzer sieht den (ggf. gesetzten) Teilen-Token
+        out.share_gueltig_bis = teilen.gueltig_bis(s)
+    # Endzeit für die Anzeige: viele (chunk-hochgeladene) Sessions haben kein ended_at.
+    # Aus dem letzten GPS-Zeitstempel ableiten (nur Anzeige, nicht persistiert).
+    if out.ended_at is None and s.started_at is not None:
+        gps = storage.load_gps(s.session_uuid)
+        if gps and gps[-1] and gps[-1][0]:
+            out.ended_at = out.started_at + timedelta(milliseconds=int(gps[-1][0]))   # out: ggf. verschoben
+    # Like-Zustand (oben schon berechnet, in den ETag eingeflossen).
+    out.like_count = like_count
+    out.liked = liked
+    out.comment_count = comment_count
+    out.comments_off = kommentare.aus(s.user)
+    # nur echte Zusammenfuehrungen (sonst zeigen Web und Apps „Aufloesen" an einer normalen Aufnahme mit Doppel, s. merge.py)
+    from ..merge import ist_zusammengefuehrt
+    out.merged_count = int(db.query(func.count()).select_from(models.Session)
+                           .filter(models.Session.merged_into == s.id).scalar() or 0) if ist_zusammengefuehrt(s) else 0
+    out.split_from = s.split_from
+    _garmin_varianten(db, s, out, quelle, owned=(s.user_id == user.id), ort_echt=ort_echt)
+    out.aufnahmen = _aufnahmen(db, s, out)
+    if s.split_from is not None:
+        out.split_teile = [x.id for x in db.query(models.Session)
+                           .filter(models.Session.split_from == s.split_from, models.Session.deleted.is_(False))
+                           .order_by(models.Session.started_at).all()]
+    return out
+
+
+def _nach_aenderung(db: Session, s: models.Session, user: models.User) -> SessionOut:
+    """Antwort nach Zuschnitt, Aussortieren, Zurueckholen, Neurechnen: dieselbe wie beim Laden. Web und iOS uebernehmen sie
+    direkt als neue Session — mit der blossen `_session_out` fehlten danach Name, Geraet, Foil, Likes, Events und bei
+    getrennten Sessions „Trennung aufheben“ (Befund 25.12.2026)."""
+    from .. import blocks, kommentare
+    lk, mine = blocks.session_likes(db, [s.id], user)
+    return _detail_out(db, s, user, ort_echt=_sieht_echten_ort(db, s, user.id), events=_session_events(db, s, user.id),
+                       likes=(int(lk.get(s.id, 0)), s.id in mine, kommentare.anzahl(db, [s.id], user).get(s.id, 0)))
+
+
 @router.get("/{session_id}", response_model=SessionOut)
 def get_session(
     session_id: int,
@@ -3299,12 +3378,7 @@ def get_session(
     # Echter Ort fuer Besitzer und Freunde (18.11.2026): haengt am Betrachter -> ins ETag, sonst bekaeme ein neuer Freund
     # per 304 weiter die versetzte Fassung.
     _ort_echt = _sieht_echten_ort(db, s, user.id)
-    try:
-        from .. import teams as _teams
-        _events = _teams.session_events(db, s, user.id)
-    except Exception:  # noqa: BLE001 — die Session-Seite darf daran nie scheitern
-        logging.getLogger(__name__).exception("session_events fuer Session %s", s.id)
-        _events = None
+    _events = _session_events(db, s, user.id)
     _ausr = json.dumps([_resolve_foil(db, s), _resolve_setup(db, s, s.user_id == user.id), _events,
                         (s.result.sprint_json if s.result else None)],
                        sort_keys=True, default=str)
@@ -3316,58 +3390,7 @@ def get_session(
     # nächsten Laden. So kommt die Session sofort zurück (Overpass/is_in kann Sekunden dauern).
     if s.place_name is None:
         background_tasks.add_task(_geocode_place, s.id)
-    out = _session_out(
-        s, with_analysis=True, owned=(s.user_id == user.id),
-        owner_name=owner_label(s.user.display_name, s.user.id) if s.user else None,
-        owner_avatar_url=s.user.avatar_url if s.user else None,
-        ort_echt=_ort_echt,
-    )
-    out.foil = _resolve_foil(db, s)
-    out.setup = _resolve_setup(db, s, s.user_id == user.id)
-    # Uhr-/Geräte-Bezeichnung der Aufnahme (nur Detailansicht — ein gezielter Lookup, kein N+1).
-    if s.device_id:
-        dev = db.get(models.DeviceToken, s.device_id)
-        # label kann eine lange partNumber-Gruppe sein (z. B. "fēnix® 6X Pro / 6X Sapphire / …").
-        # Fürs Badge nur den ersten (repräsentativen) Teil vor dem "/".
-        lbl = _geraet_name(dev.label, dev.platform, dev.part_number) if dev else None
-        out.device_label = mit_garmin_marke(lbl.split("/")[0].strip(), dev.platform) if lbl else None
-    elif import_geraet(s.session_uuid, s.device_model):
-        out.device_label = s.device_model
-    out.device_model = s.device_model  # Aufnahme-Gerät (Modell + OS) — nur zur Fehlersuche
-    # Events, fuer die diese Session zaehlt (Wertung je Lauf, 16.11.2026): Kennzeichen + Event-Kategorie-Dropdown.
-    out.events = _events
-    out.app_version = s.app_version    # App-Version DIESER Aufnahme (Fehlersuche, s. models.py)
-    # Kreisel vorhanden? Ein gezielter Treffer, kein Zählen — die Oberfläche will nur wissen, ob
-    # es die Lage-Ansicht überhaupt geben kann. `device_model` taugt dafür NICHT: das setzen die
-    # Uhren-Apps auch ("Watch7,12 · watchOS 26.6").
-    out.has_gyro = db.query(models.IngestChunk.id).filter(
-        models.IngestChunk.session_id == s.id, models.IngestChunk.kind == "gyro").first() is not None
-    if s.user_id == user.id:
-        teilen.aufraeumen(db, s)         # abgelaufener Link -> weg, als haette er ihn widerrufen
-        out.share_token = s.share_token  # nur der Besitzer sieht den (ggf. gesetzten) Teilen-Token
-        out.share_gueltig_bis = teilen.gueltig_bis(s)
-    # Endzeit für die Anzeige: viele (chunk-hochgeladene) Sessions haben kein ended_at.
-    # Aus dem letzten GPS-Zeitstempel ableiten (nur Anzeige, nicht persistiert).
-    if out.ended_at is None and s.started_at is not None:
-        gps = storage.load_gps(s.session_uuid)
-        if gps and gps[-1] and gps[-1][0]:
-            out.ended_at = out.started_at + timedelta(milliseconds=int(gps[-1][0]))   # out: ggf. verschoben
-    # Like-Zustand (oben schon berechnet, in den ETag eingeflossen).
-    out.like_count = like_count
-    out.liked = liked
-    out.comment_count = comment_count
-    out.comments_off = kommentare.aus(s.user)
-    # nur echte Zusammenfuehrungen (sonst zeigen Web und Apps „Aufloesen" an einer normalen Aufnahme mit Doppel, s. merge.py)
-    from ..merge import ist_zusammengefuehrt
-    out.merged_count = int(db.query(func.count()).select_from(models.Session)
-                           .filter(models.Session.merged_into == s.id).scalar() or 0) if ist_zusammengefuehrt(s) else 0
-    out.split_from = s.split_from
-    _garmin_varianten(db, s, out, quelle, owned=(s.user_id == user.id), ort_echt=_ort_echt)
-    out.aufnahmen = _aufnahmen(db, s, out)
-    if s.split_from is not None:
-        out.split_teile = [x.id for x in db.query(models.Session)
-                           .filter(models.Session.split_from == s.split_from, models.Session.deleted.is_(False))
-                           .order_by(models.Session.started_at).all()]
+    out = _detail_out(db, s, user, ort_echt=_ort_echt, events=_events, quelle=quelle, likes=(like_count, liked, comment_count))
     if brett_neu:
         from .brett_vorschau import ueberlagern
         ueberlagern(db, s, out)
@@ -3740,7 +3763,7 @@ def reanalyze(
     run_analysis(db, s, erzwingen=bool(user.is_admin))   # festgehaltene Auswertung: nur ein Admin rechnet neu
     _spot_nachziehen(db, s)
     db.refresh(s)
-    return _session_out(s, with_analysis=True)
+    return _nach_aenderung(db, s, user)
 
 
 def _export_punkte(s: models.Session):
@@ -3950,7 +3973,7 @@ def set_trim(
     run_analysis(db, s)
     _spot_nachziehen(db, s)
     db.refresh(s)
-    return _session_out(s, with_analysis=True)
+    return _nach_aenderung(db, s, user)
 
 
 # --- Läufe aussortieren (Zeitfenster, nicht Index) -------------------------------------
@@ -3990,7 +4013,7 @@ def _add_window(wins: list[tuple[int, int]], a: int, b: int) -> list[tuple[int, 
 
 
 def _save_excluded(db: Session, s: models.Session, wins: list[tuple[int, int]],
-                   owned: bool = True) -> SessionOut:
+                   user: models.User) -> SessionOut:
     """Fenster speichern + dieselbe Session neu analysieren (wie beim Trim)."""
     s.excluded_ranges = dump_excluded_windows(wins)
     from .. import manuell
@@ -3999,12 +4022,12 @@ def _save_excluded(db: Session, s: models.Session, wins: list[tuple[int, int]],
     run_analysis(db, s)
     _spot_nachziehen(db, s)
     db.refresh(s)
-    # `owned` MUSS mitgegeben werden: bei owned=True nimmt `_session_out` die Lauf-Liste im
+    # `user` MUSS mitgegeben werden (daraus `owned`): bei owned=True nimmt `_session_out` die Lauf-Liste im
     # Empfindlichkeits-Preset des BESITZERS. Ein Admin, der an einer fremden Session einen Lauf
     # aussortiert, bekaeme dann eine andere Lauf-Nummerierung zurueck, als er angeklickt hat
     # (aufgeloest wird ueber die kanonische Liste, s. `_shown_runs`) — der naechste Klick traefe
     # den falschen Lauf.
-    return _session_out(s, with_analysis=True, owned=owned)
+    return _nach_aenderung(db, s, user)
 
 
 @router.post("/{session_id}/runs/exclude", response_model=SessionOut)
@@ -4038,7 +4061,7 @@ def exclude_run(
         a, b = max(int(body.start_ms), 0), int(body.end_ms)
         if b - a < 1000:
             raise HTTPException(status.HTTP_400_BAD_REQUEST, "Range too short")
-    return _save_excluded(db, s, _add_window(excluded_windows(s), a, b), owned=(s.user_id == user.id))
+    return _save_excluded(db, s, _add_window(excluded_windows(s), a, b), user)
 
 
 class PoweredKeepIn(BaseModel):
@@ -4080,7 +4103,7 @@ def keep_powered_run(
     db.refresh(s)
     # owned: s. `_save_excluded` — ein Admin an fremder Session bekaeme sonst die Lauf-Liste im
     # Preset des Besitzers zurueck und damit eine andere Nummerierung als die angeklickte.
-    return _session_out(s, with_analysis=True, owned=(s.user_id == user.id))
+    return _nach_aenderung(db, s, user)
 
 
 @router.post("/{session_id}/runs/include", response_model=SessionOut)
@@ -4097,7 +4120,7 @@ def include_run(
     if body.range_index < 0 or body.range_index >= len(wins):
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Excluded range not found")
     del wins[body.range_index]
-    return _save_excluded(db, s, wins, owned=(s.user_id == user.id))
+    return _save_excluded(db, s, wins, user)
 
 
 CAPTION_MAX = 30

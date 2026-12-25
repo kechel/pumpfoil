@@ -498,6 +498,12 @@ fun MainScaffold(onLogout: () -> Unit) {
                     onKommentareEinschalten = { nav.zuEinstellungen("privat") },
                     // Alte ID einer zusammengefuehrten Session: durch die neue ersetzen (kein Zurueck auf die alte).
                     onWeitergeleitet = { neu -> nav.navigate("session/$neu") { popUpTo("session/{id}?v={v}&run={run}&sprint={sprint}") { inclusive = true } } },
+                    // Getrennt / wieder zusammengefuehrt: die offenen Session-Seiten gibt es nicht mehr — alle vom Stapel, sonst fuehrt
+                    // „Zurueck“ auf „Serverfehler (404)“ (Befund 25.12.2026).
+                    onErsetzt = { neu ->
+                        while (nav.currentDestination?.route?.startsWith("session/{id}") == true && nav.popBackStack()) { /* weiter */ }
+                        nav.navigate("session/$neu")
+                    },
                 )
             }
             // Kommentare einer Session (Chat-Raum session:<id>, ChatScreen.kt SessionKommentareRaum).

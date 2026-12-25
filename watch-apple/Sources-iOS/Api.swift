@@ -1616,10 +1616,11 @@ enum Api {
         return r.id
     }
 
-    // Zusammenführung wieder auflösen.
-    static func unmergeSession(_ id: Int) async throws {
+    // Zusammenführung wieder auflösen -> IDs der wiederhergestellten Aufnahmen.
+    static func unmergeSession(_ id: Int) async throws -> [Int] {
         struct Ok: Decodable { let ids: [Int]? }
-        let _: Ok = try await request("/api/sessions/\(id)/unmerge", method: "POST", body: nil, auth: true)
+        let r: Ok = try await request("/api/sessions/\(id)/unmerge", method: "POST", body: nil, auth: true)
+        return r.ids ?? []
     }
 
     // Vorschläge für heutige zusammengehörige eigene Sessions.

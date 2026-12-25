@@ -1567,8 +1567,10 @@ object Api {
     }
 
     // Zusammenführung wieder auflösen.
-    suspend fun unmergeSession(id: Int): Unit = withContext(Dispatchers.IO) {
-        http("POST", "/api/sessions/$id/unmerge", null, auth = true)
+    /** -> IDs der wiederhergestellten Aufnahmen */
+    suspend fun unmergeSession(id: Int): List<Int> = withContext(Dispatchers.IO) {
+        val a = org.json.JSONObject(http("POST", "/api/sessions/$id/unmerge", null, auth = true)).optJSONArray("ids")
+        List(a?.length() ?: 0) { a!!.getInt(it) }
     }
 
     // Vorschläge für heutige zusammengehörige eigene Sessions.
