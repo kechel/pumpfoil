@@ -121,6 +121,15 @@ def test_hinweis_verbindungslimit(client, garmin, monkeypatch):
     monkeypatch.setenv("GARMIN_LIMIT", "0")
     assert limit() is False
     monkeypatch.setenv("GARMIN_LIMIT", "1")
+    # Mehr Konten verknuepft, als Garmin vor der Freigabe zulaesst -> das Limit ist weg, der Hinweis auch
+    db = SessionLocal()
+    n = db.query(models.GarminLink).count()
+    db.close()
+    monkeypatch.setattr(garmin, "LIMIT_KONTEN", n - 1)
+    assert limit() is False
+    monkeypatch.setattr(garmin, "LIMIT_KONTEN", n)
+    assert limit() is True
+    monkeypatch.setenv("GARMIN_LIMIT", "1")
     db = SessionLocal()
     try:
         db.add(models.GarminLink(user_id=uid, garmin_user_id="g-limit", access_token="a", refresh_token="r"))
