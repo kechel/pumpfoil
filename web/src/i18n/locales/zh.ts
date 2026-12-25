@@ -810,6 +810,7 @@ const zh: Record<string, string> = {
   "sd.elevDownhill": "下降落差",
   "sd.elevUphill": "爬升高度",
   "sd.climbTime": "爬升时间",
+  "sd.climbRate": "爬升速度",
   "sd.descentDist": "下滑距离",
   "sd.totalDistanceLift": "含缆车的总距离",
   "sd.elevSourceDem": "海拔来自地形模型 Copernicus DEM GLO-30（此记录本身没有海拔）。 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",

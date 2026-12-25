@@ -810,6 +810,7 @@ const ru: Record<string, string> = {
   "sd.elevDownhill": "Перепад высот вниз",
   "sd.elevUphill": "Набор высоты",
   "sd.climbTime": "Время подъёма",
+  "sd.climbRate": "Скорость подъёма",
   "sd.descentDist": "Дистанция спусков",
   "sd.totalDistanceLift": "Общая дистанция с подъёмниками",
   "sd.elevSourceDem": "Высота из модели рельефа Copernicus DEM GLO-30 (в самой записи высоты нет). © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",

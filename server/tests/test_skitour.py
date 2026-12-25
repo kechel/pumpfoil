@@ -114,3 +114,15 @@ def test_verborgener_ort_ohne_kachel(client):
     assert offen["hoehe_fehlt"]["kacheln"] and offen["sportregel"]
     zu = _analysis_out(r, slim=True, ort_verbergen=True).metrics
     assert zu["hoehe_fehlt"] == {"grund": "nicht_freigegeben"} and "sportregel" not in zu
+
+
+def test_sportzahlen_ohne_fahrzeit_je_abfahrt_eine_fahrt():
+    """„Fahrzeit in Bewegung" ab 4 km/h waere kuerzer als die Gehzeit im Aufstieg -> bei Skitouren gibt es sie nicht."""
+    from app.sportzahlen import berechnen
+    n = 400
+    track = {"geometry": {"coordinates": [[13.0, 47.0 - i * 2e-5] for i in range(n)]}, "properties": {"speeds_mps": [2.0] * n}}
+    segs = [{"t_start_ms": a * 1000, "duration_s": 50, "distance_m": 110, "i_start": a, "i_end": a + 50} for a in (50, 200)]
+    tour = berechnen("schnee", segs, track, 900.0, 100.0, sport="ski_touring")
+    assert len(tour["fahrten"]) == 2 and not {"fahrzeit_s", "tempo_kmh", "foil_anteil"} & set(tour)
+    alpin = berechnen("schnee", segs, track, 900.0, 100.0, sport="ski_alpin")
+    assert len(alpin["fahrten"]) == 1 and alpin["fahrzeit_s"]

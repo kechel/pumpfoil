@@ -810,6 +810,7 @@ const ja: Record<string, string> = {
   "sd.elevDownhill": "滑降標高差",
   "sd.elevUphill": "登り標高差",
   "sd.climbTime": "登りの時間",
+  "sd.climbRate": "登りのペース",
   "sd.descentDist": "滑降距離",
   "sd.totalDistanceLift": "リフト込みの総距離",
   "sd.elevSourceDem": "標高は地形モデル Copernicus DEM GLO-30 から（この記録自体には標高がありません）。 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",

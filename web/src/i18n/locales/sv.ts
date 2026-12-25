@@ -833,6 +833,7 @@ const sv: Record<string, string> = {
   "sd.elevDownhill": "Höjdmeter nedför",
   "sd.elevUphill": "Höjdmeter uppför",
   "sd.climbTime": "Tid i stigning",
+  "sd.climbRate": "Stigtakt",
   "sd.descentDist": "Sträcka utförsåk",
   "sd.totalDistanceLift": "Total sträcka inkl. lift",
   "sd.elevSourceDem": "Höjd från terrängmodellen Copernicus DEM GLO-30 (inspelningen har ingen egen höjd). © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",

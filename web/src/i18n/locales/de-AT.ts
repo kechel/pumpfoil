@@ -655,6 +655,7 @@ const deAT: Record<string, string> = {
   "sd.elevDownhill": "Höhenmeter bergab",
   "sd.elevUphill": "Höhenmeter bergauf",
   "sd.climbTime": "Zeit im Aufstieg",
+  "sd.climbRate": "Tempo im Aufstieg",
   "sd.descentDist": "Strecke Abfahrten",
   "sd.totalDistanceLift": "Gesamtstrecke mit Lift",
   "sd.elevSourceDem": "Höhe aus dem Geländemodell Copernicus DEM GLO-30 (die Aufnahme selbst hat keine Höhe). © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",

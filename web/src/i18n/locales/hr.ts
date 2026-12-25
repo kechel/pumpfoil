@@ -833,6 +833,7 @@ const hr: Record<string, string> = {
   "sd.elevDownhill": "Visinski metri spusta",
   "sd.elevUphill": "Visinski metri uspona",
   "sd.climbTime": "Vrijeme uspona",
+  "sd.climbRate": "Brzina uspona",
   "sd.descentDist": "Udaljenost spustova",
   "sd.totalDistanceLift": "Ukupna udaljenost s žičarama",
   "sd.elevSourceDem": "Visina iz modela terena Copernicus DEM GLO-30 (snimka nema vlastitu visinu). © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",

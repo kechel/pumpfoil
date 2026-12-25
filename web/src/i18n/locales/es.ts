@@ -699,6 +699,7 @@ const es: Record<string, string> = {
   "sd.elevDownhill": "Desnivel en bajada",
   "sd.elevUphill": "Desnivel en subida",
   "sd.climbTime": "Tiempo de subida",
+  "sd.climbRate": "Ritmo de subida",
   "sd.descentDist": "Distancia de descenso",
   "sd.totalDistanceLift": "Distancia total con remontes",
   "sd.elevSourceDem": "Altitud del modelo de terreno Copernicus DEM GLO-30 (la grabación no tiene altitud propia). © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",

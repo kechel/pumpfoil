@@ -834,6 +834,7 @@ const cs: Record<string, string> = {
   "sd.elevDownhill": "Převýšení dolů",
   "sd.elevUphill": "Převýšení nahoru",
   "sd.climbTime": "Čas stoupání",
+  "sd.climbRate": "Rychlost stoupání",
   "sd.descentDist": "Vzdálenost sjezdů",
   "sd.totalDistanceLift": "Celková vzdálenost vč. vleků",
   "sd.elevSourceDem": "Výška z terénního modelu Copernicus DEM GLO-30 (záznam sám výšku nemá). © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",

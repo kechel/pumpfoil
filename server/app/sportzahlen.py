@@ -38,6 +38,9 @@ BEWEGT_KMH = 4.0
 LUECKE_S = 10.0     # laengere Schritte sind Luecken (Pause, Dropout) und zaehlen nicht als Fahrzeit
 GRUPPEN = ("wind", "motor", "welle", "paddel", "schnee")   # schnee: Ski/Snowboard alpin (01.12.2026), nur Tracken
 NUR_TEMPO = ("sup_paddle",)   # Pump-Gruppe, aber Tempo der ganzen Fahrt (SUP-Foil, 07.12.2026)
+# Skitour (25.12.2026): Fahrzeit und Tempo „in Bewegung" ab 4 km/h liessen den Aufstieg (3-4 km/h) weg und waren kuerzer als die
+# Gehzeit in metrics.aufstieg -> beides entfaellt; jede Abfahrt ist ihre eigene Fahrt, dazwischen wird aufgestiegen.
+TOUR = ("ski_touring",)
 BEWEGT_KMH_PADDEL = 2.0   # Paddeln ohne Foil (SUP, 25.10.2026): 4 km/h waere langsames Touren schon „Pause"
 
 
@@ -145,7 +148,7 @@ def berechnen(gruppe: str, segments: list[dict] | None, track: dict | None,
         zeiten_ms = None
     schwelle = BEWEGT_KMH_PADDEL if gruppe == "paddel" or nur_tempo else BEWEGT_KMH
     bewegt = lambda v: v is not None and v * 3.6 >= schwelle
-    if not speeds:
+    if not speeds or sport in TOUR:
         fahrzeit = None
     elif zeiten_ms is None:
         fahrzeit = sum(1 for v in speeds if bewegt(v))
@@ -189,7 +192,7 @@ def berechnen(gruppe: str, segments: list[dict] | None, track: dict | None,
             if fahrten:
                 v = fahrten[-1][-1]
                 ende = (v.get("t_start_ms") or 0) + 1000.0 * (v.get("duration_s") or 0)
-                if (g.get("t_start_ms") or 0) - ende <= FAHRT_PAUSE_S * 1000.0:
+                if sport not in TOUR and (g.get("t_start_ms") or 0) - ende <= FAHRT_PAUSE_S * 1000.0:
                     fahrten[-1].append(g)
                     continue
             fahrten.append([g])

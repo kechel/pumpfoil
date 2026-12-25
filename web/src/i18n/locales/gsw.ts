@@ -664,6 +664,7 @@ const gsw: Record<string, string> = {
   "sd.elevDownhill": "Höhemeter abwärts",
   "sd.elevUphill": "Höhemeter ufwärts",
   "sd.climbTime": "Ziit im Ufstieg",
+  "sd.climbRate": "Tempo im Ufstieg",
   "sd.descentDist": "Strecki Abfahrte",
   "sd.totalDistanceLift": "Gsamtstrecki mit Lift",
   "sd.elevSourceDem": "Höchi us em Geländemodell Copernicus DEM GLO-30 (d Ufnahm sälber het kei Höchi). © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",

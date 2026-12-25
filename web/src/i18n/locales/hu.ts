@@ -833,6 +833,7 @@ const hu: Record<string, string> = {
   "sd.elevDownhill": "Szintkülönbség lefelé",
   "sd.elevUphill": "Szintkülönbség felfelé",
   "sd.climbTime": "Emelkedés ideje",
+  "sd.climbRate": "Emelkedési tempó",
   "sd.descentDist": "Lesiklások távja",
   "sd.totalDistanceLift": "Teljes táv felvonókkal",
   "sd.elevSourceDem": "Magasság a Copernicus DEM GLO-30 terepmodellből (a felvételnek nincs saját magassága). © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",

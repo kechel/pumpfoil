@@ -834,6 +834,7 @@ const nl: Record<string, string> = {
   "sd.elevDownhill": "Hoogtemeters omlaag",
   "sd.elevUphill": "Hoogtemeters omhoog",
   "sd.climbTime": "Klimtijd",
+  "sd.climbRate": "Klimsnelheid",
   "sd.descentDist": "Afstand afdalingen",
   "sd.totalDistanceLift": "Totale afstand incl. liften",
   "sd.elevSourceDem": "Hoogte uit het terreinmodel Copernicus DEM GLO-30 (de opname heeft zelf geen hoogte). © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",

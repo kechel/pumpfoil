@@ -245,7 +245,7 @@ _VALID_LABELS = {"pump", "glide", "not_foiling"}
 #  17 = SUP-Foil: `sport_profil.hauptzahl` = "gesamt" + `sport_zahlen.tempo_kmh` (Tempo der ganzen Fahrt, 07.12.2026) —
 #       beides ohne Aenderung der Session, ohne Bump bekamen Clients 304 mit der alten Antwort.
 # 18: Ort verbergen auch bei ?quelle=app (alte Antworten nicht mehr aus dem Cache).
-_OUT_VERSION = 19   # 19: Ort verborgen -> ohne Gelaendekachel und Kuestenabstand in metrics (25.12.2026)
+_OUT_VERSION = 20   # 19: Ort verborgen -> ohne Gelaendekachel und Kuestenabstand; 20: Skitour ohne Fahrzeit (25.12.2026)
 
 
 def _ort_verborgen(s: models.Session, echt: bool = False) -> bool:

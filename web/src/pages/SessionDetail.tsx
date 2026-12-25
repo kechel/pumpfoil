@@ -2540,8 +2540,8 @@ export default function SessionDetail() {
                 : "–"}
               sub="min:s" />
             {m?.aufstieg && <Stat label={t("sd.elevUphill")} value={String(m.aufstieg.hm)} sub="m" />}
-            {m?.aufstieg && m.aufstieg.zeit_s > 0 && <Stat label={t("sd.climbTime")} value={fmtMMSS(m.aufstieg.zeit_s)}
-              sub={m.aufstieg.hm_h != null ? `min:s · ${m.aufstieg.hm_h} m/h` : "min:s"} />}
+            {m?.aufstieg && m.aufstieg.zeit_s > 0 && <Stat label={t("sd.climbTime")} value={fmtMMSS(m.aufstieg.zeit_s)} sub="min:s" />}
+            {m?.aufstieg?.hm_h != null && <Stat label={t("sd.climbRate")} value={String(m.aufstieg.hm_h)} sub="m/h" />}
             {m?.hoehe?.ab != null && <Stat label={t("sd.elevDownhill")} value={String(m.hoehe.ab)} sub="m" />}
             <Stat label={t("sd.descentDist")}
               value={a?.foiling_distance_m == null ? "–" : a.foiling_distance_m < 1000 ? String(Math.round(a.foiling_distance_m)) : (a.foiling_distance_m / 1000).toFixed(2)}
@@ -2578,7 +2578,7 @@ export default function SessionDetail() {
         )}
         {/* Zusatzzahlen je Sportart (19.10.2026): Fahrten (Wind), Fahrzeit in Bewegung, Tempo ueber
             die ganze Fahrt, On-Foil-Anteil — vom Server aus Laeufen und Spur berechnet. */}
-        {a?.sport_zahlen?.fahrten && <Stat label={t("sd.rides")} value={String(a.sport_zahlen.fahrten.length)} />}
+        {a?.sport_zahlen?.fahrten && session.sport_class !== "ski_touring" && <Stat label={t("sd.rides")} value={String(a.sport_zahlen.fahrten.length)} />}
         {a?.sport_zahlen?.fahrzeit_s != null && <Stat label={t("sd.movingTime")} value={fmtMMSS(a.sport_zahlen.fahrzeit_s)} sub="min:s" />}
         {a?.sport_zahlen?.tempo_kmh != null && <Stat label={t("sd.avgSpeedRide")} value={a.sport_zahlen.tempo_kmh.toFixed(1)} sub="km/h" />}
         {/* SUP (Nutzer-Wunsch 08.12.2026): Hoechsttempo der ganzen Fahrt neben dem On-Foil-Hoechsttempo der Laeufe. */}

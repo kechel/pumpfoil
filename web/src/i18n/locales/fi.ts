@@ -816,6 +816,7 @@ const fi: Record<string, string> = {
   "sd.elevDownhill": "Laskumetrit alas",
   "sd.elevUphill": "Nousumetrit",
   "sd.climbTime": "Nousuaika",
+  "sd.climbRate": "Nousunopeus",
   "sd.descentDist": "Laskujen matka",
   "sd.totalDistanceLift": "Kokonaismatka hissit mukaan lukien",
   "sd.elevSourceDem": "Korkeus maastomallista Copernicus DEM GLO-30 (tallenteessa itsessään ei ole korkeutta). © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",

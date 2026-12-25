@@ -810,6 +810,7 @@ const id: Record<string, string> = {
   "sd.elevDownhill": "Ketinggian menurun",
   "sd.elevUphill": "Ketinggian menanjak",
   "sd.climbTime": "Waktu menanjak",
+  "sd.climbRate": "Laju menanjak",
   "sd.descentDist": "Jarak turunan",
   "sd.totalDistanceLift": "Jarak total termasuk lift",
   "sd.elevSourceDem": "Ketinggian dari model medan Copernicus DEM GLO-30 (rekaman ini tidak punya data ketinggian sendiri). © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
