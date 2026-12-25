@@ -10,6 +10,7 @@ Ortsbezug baut, haengt ihn an `ENDPUNKTE` an.
 """
 from __future__ import annotations
 
+import re
 import json
 import secrets
 from datetime import datetime, timedelta, timezone
@@ -128,7 +129,8 @@ def test_kein_endpunkt_verraet_den_echten_ort(client):
         r = client.get(url, headers=fremd)
         assert r.status_code == 200, (url, r.status_code, r.text[:300])
         for spur in SPUREN:
-            assert spur not in r.text, f"{url} verraet {spur!r}"
+            # nicht mitten in einer Zahl: „13:30:09.246714“ in einem Zeitstempel ist kein Laengengrad (CI rot 25.12.2026)
+            assert not re.search(r"(?<!\d)" + re.escape(spur), r.text), f"{url} verraet {spur!r}"
 
     def eintraege(knoten):
         if isinstance(knoten, dict):

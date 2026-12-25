@@ -106,8 +106,8 @@ def _reset_rate_limit():
     yield
 
 
-@pytest.fixture(autouse=True)
-def _kein_netz(monkeypatch):
+@pytest.fixture(autouse=True, scope="session")
+def _kein_netz():
     """Tests reden NICHT mit dem Internet — gemessen am 22.09.2026.
 
     Der volle Lauf brauchte 785 s, davon 770 s in acht Tests. Kein einziger davon testet
@@ -130,11 +130,15 @@ def _kein_netz(monkeypatch):
     Nebenwirkung, die uns lieb ist: in der GitHub-CI ist das Netz offen, dort liefen bisher bei
     JEDEM Push echte Anfragen gegen die OSM-Server (deren Nutzungsregeln wir damit strapazieren).
     Auch das hoert hiermit auf.
+
+    Fuer den GANZEN Lauf, nicht je Test (25.12.2026): Fixtures mit scope="module" laufen vor denen je Test und hatten offenes Netz,
+    ebenso alles nach `monkeypatch.undo()` — s. tests/test_netzsperre.py. Einzelne Tests duerfen darueber hinweg patchen.
     """
     import socket
 
     from app import places
 
+    monkeypatch = pytest.MonkeyPatch()
     monkeypatch.setattr(places, "_overpass", lambda *a, **k: None)
     monkeypatch.setattr(places, "_nominatim", lambda *a, **k: None)
 
@@ -159,3 +163,4 @@ def _kein_netz(monkeypatch):
     monkeypatch.setattr(socket.socket, "connect", _connect)
     monkeypatch.setattr(socket.socket, "connect_ex", _connect_ex)
     yield
+    monkeypatch.undo()
