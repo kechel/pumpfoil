@@ -58,6 +58,10 @@ Sonder-Einstellungen der Tester stehen dabei, damit sie keinen Versionsvergleich
 - **🟡 23.12. — Android 1.1.57 (72) in der HUAWEI AppGallery EINGEREICHT** (Jans Meldung; ohne Festland-China): Protokoll der
   HUAWEI-Strecke, lesbare Anmeldefehler, richtiger Fingerabdruck der Uhren-App. **Nach der Freigabe:** Pumpfoil GT 1.0.12 bauen und
   einreichen. Google Play: statt 1.1.57 gleich 1.1.58 (s. oben).
+- **🔲 25.12. — Wunsch eines Nutzers: Sportart Skitour (Telemark, ohne Lift).** Wartet auf Jans Entscheidung. Befund an einer Aufnahme: bei
+  „Ski (alpin)" zaehlt flaches Schieben als Abfahrt (13 gezaehlt, 7 mit mindestens 8 Hm bergab), der Aufstieg taucht nirgends auf, Hoehenmeter fehlen
+  (Gelaendekachel N46E005 nicht freigegeben). Liste und Namen kommen in den Apps vom Server → kein App-Release noetig.
+  Dieselbe Aufnahme (OPPO Watch X2, 101 min, `wecken`): 99 % Accel; aber etwa jede Sekunde ein Ambient-Eintritt → Akku-Wert erfragen.
 - **🟢 24.12. — Bildschirm-Wecken auf OPPO Watch X2 wirkt (App 1.2.55 + Server-Schalter `wecken`):** Test zu Hause 92 % Accel statt
   22–38 %, 14 von 15 Ambient-Phasen geweckt, GPS ohne Luecke. Rest: 86 s Luecke am Anfang, weil erst der Accel-Waechter das Wecken scharf
   schaltete → in Wear 1.2.57 ab dem Start scharf. 1.2.56 ist auf der Uhr identisch mit 1.2.55. Offen: Wasser, Akku, OnePlus Watch 3.
