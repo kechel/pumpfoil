@@ -114,6 +114,7 @@ enum Sportarten {
         e("efoil", "motor"), e("foildrive", "motor"), e("foil_scoot"),
         // Schnee (01.12.2026): nur Tracken; Namen hier, weil die eingebauten Uebersetzungen sie nicht kennen
         e("ski_alpin", "schnee", foil: false, land: true, rek: "fahrten", namen: ["en": "Ski (alpine)", "de": "Ski (alpin)"]),
+        e("ski_touring", "schnee", foil: false, land: true, rek: "fahrten", namen: ["en": "Ski touring", "de": "Skitour"]),
         e("snowboard_alpin", "schnee", foil: false, land: true, rek: "fahrten",
           namen: ["en": "Snowboard (alpine)", "de": "Snowboard (alpin)"]),
         e("other", foil: false),

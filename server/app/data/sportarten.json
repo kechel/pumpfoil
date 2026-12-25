@@ -779,6 +779,49 @@
    }
   },
   {
+   "id": "ski_touring",
+   "gruppe": "schnee",
+   "foil": false,
+   "land": true,
+   "uhr": "Ski touring",
+   "profil": {
+    "tempo_skala": [
+     3,
+     40
+    ]
+   },
+   "grenzen": {
+    "band_kmh": 80.0,
+    "lauf_max_kmh": 110.0
+   },
+   "autofahrt_kmh": 115.0,
+   "rekorde": "fahrten",
+   "namen": {
+    "en": "Ski touring",
+    "de": "Skitour",
+    "de-AT": "Skitour",
+    "gsw": "Skitour",
+    "fr": "Ski de randonnée",
+    "it": "Scialpinismo",
+    "es": "Esquí de travesía",
+    "pt": "Esqui de travessia",
+    "pt-PT": "Esqui de travessia",
+    "nl": "Toerskiën",
+    "nb": "Skitur (topptur)",
+    "fi": "Hiihtovaellus (randonee)",
+    "cs": "Skialpinismus",
+    "hr": "Turno skijanje",
+    "da": "Skitur (randonnée)",
+    "sv": "Skidtur (topptur)",
+    "hu": "Sítúra",
+    "pl": "Skitouring",
+    "ru": "Ски-тур",
+    "ja": "山岳スキー",
+    "zh": "滑雪登山",
+    "id": "Ski touring"
+   }
+  },
+  {
    "id": "snowboard_alpin",
    "gruppe": "schnee",
    "foil": false,

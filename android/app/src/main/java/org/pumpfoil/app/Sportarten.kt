@@ -50,6 +50,8 @@ object Sportarten {
         // Schnee (01.12.2026): nur Tracken; Namen hier, weil die eingebauten Uebersetzungen sie nicht kennen
         SportEintrag("ski_alpin", "schnee", foil = false, land = true, rekorde = "fahrten",
             namen = mapOf("en" to "Ski (alpine)", "de" to "Ski (alpin)")),
+        SportEintrag("ski_touring", "schnee", foil = false, land = true, rekorde = "fahrten",
+            namen = mapOf("en" to "Ski touring", "de" to "Skitour")),
         SportEintrag("snowboard_alpin", "schnee", foil = false, land = true, rekorde = "fahrten",
             namen = mapOf("en" to "Snowboard (alpine)", "de" to "Snowboard (alpin)")),
         SportEintrag("other", foil = false),

@@ -234,6 +234,7 @@ export const SPORT_REC: Record<string, string[]> = {
   sup_paddle: ["paddle_success", "paddle_quote", "paddle_foil_longest", "paddle_attempts"],
   sup: ["ride_longest", "ride_farthest"],
   ski_alpin: ["ride_longest", "ride_farthest", "carve_last_max", "turns_ride_max"],
+  ski_touring: ["ride_longest", "ride_farthest", "carve_last_max", "turns_ride_max"],
   snowboard_alpin: ["ride_longest", "ride_farthest", "carve_last_max", "turns_ride_max"],
   wakethief: ["wake_longest", "wake_time"],
   surf_downwind: ["dw_ab", "dw_ab_speed", "dw_km1", "dw_km10"],

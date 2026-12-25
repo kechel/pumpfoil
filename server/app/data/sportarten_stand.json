@@ -1801,6 +1801,54 @@
       "gruppe": "schnee"
     },
     {
+      "id": "ski_touring",
+      "en": "Ski touring",
+      "gruppe": "schnee",
+      "merkmale": {
+        "erkennung": {
+          "status": "live",
+          "en": "A descent has to lose at least 6 vertical metres, so pushing along on the flat does not count; climbing on skins is not mistaken for a lift.",
+          "seit": "2026-12-25",
+          "wo": [
+            "server"
+          ],
+          "notiz": "Bausteine detect_v2_006/schwung_007 (Rechenweg ski_touring). Grenze an 797 alpinen Laeufen + der ersten Tour gemessen; Lift ab 7 km/h bergauf ist eine Annahme."
+        },
+        "tempo": {
+          "status": "live",
+          "en": "Own limits for ski touring (band 80 km/h, runs up to 110 km/h).",
+          "seit": "2026-12-25",
+          "wo": [
+            "server"
+          ],
+          "notiz": "Annahmen."
+        },
+        "autofahrt": {
+          "status": "live",
+          "en": "Car trips are cut out above 115 km/h.",
+          "seit": "2026-12-25",
+          "wo": [
+            "server"
+          ]
+        },
+        "kennzahlen": {
+          "status": "live",
+          "en": "Total distance and time first, then the climb with vertical metres, moving time and vertical metres per hour, then the descents with turns as for skiing.",
+          "seit": "2026-12-25",
+          "wo": [
+            "server",
+            "web"
+          ],
+          "plattformen": {
+            "web": "2026-12-25",
+            "android": "",
+            "ios": ""
+          },
+          "notiz": "metrics.aufstieg (schwung_007). Kacheln Aufstieg/Zeit/Strecke Abfahrten fehlen in Android und iOS -> naechstes Release nach 1.1.59/1.1.75."
+        }
+      }
+    },
+    {
       "id": "snowboard_alpin",
       "en": "Snowboard (alpine)",
       "gruppe": "schnee"
@@ -1851,6 +1899,18 @@
     }
   ],
   "verlauf": [
+    {
+      "datum": "2026-12-25",
+      "sport": [
+        "ski_touring"
+      ],
+      "merkmal": "erkennung",
+      "was": "Neue Sportart Skitour (Wunsch eines Nutzers), Gruppe schnee mit eigenem Rechenweg: Abfahrt erst ab 6 Hoehenmetern Verlust, Aufstieg ist kein Lift, Aufstieg mit Hoehenmetern und Zeit in Bewegung.",
+      "wo": [
+        "server",
+        "web"
+      ]
+    },
     {
       "datum": "2026-12-24",
       "sport": [

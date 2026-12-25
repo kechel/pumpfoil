@@ -244,7 +244,8 @@ _VALID_LABELS = {"pump", "glide", "not_foiling"}
 #  16 = Ski/Snowboard alpin: `analysis.metrics.schwuenge` + `segments[].sw_*` (Schwuenge/Carves, analysis/schwung.py, 02.12.2026).
 #  17 = SUP-Foil: `sport_profil.hauptzahl` = "gesamt" + `sport_zahlen.tempo_kmh` (Tempo der ganzen Fahrt, 07.12.2026) —
 #       beides ohne Aenderung der Session, ohne Bump bekamen Clients 304 mit der alten Antwort.
-_OUT_VERSION = 18   # 18: Ort verbergen auch bei ?quelle=app (alte Antworten nicht mehr aus dem Cache)
+# 18: Ort verbergen auch bei ?quelle=app (alte Antworten nicht mehr aus dem Cache).
+_OUT_VERSION = 19   # 19: Ort verborgen -> ohne Gelaendekachel und Kuestenabstand in metrics (25.12.2026)
 
 
 def _ort_verborgen(s: models.Session, echt: bool = False) -> bool:
@@ -409,6 +410,12 @@ def _analysis_out(result: models.AnalysisResult | None, slim: bool = False, sens
                 metrics = {**metrics, "accel_abdeckung": ab}
         except Exception:  # noqa: BLE001 — reine Anzeige, darf die Antwort nie kippen
             pass
+    # Ort verborgen (25.12.2026): die 1°-Kachel des Gelaendemodells und der Abstand zur Kueste (sportregel) verraten die
+    # Gegend; keine Oberflaeche braucht sie.
+    if ort_verbergen and metrics:
+        metrics = {k: v for k, v in metrics.items() if k != "sportregel"}
+        if metrics.get("hoehe_fehlt"):
+            metrics["hoehe_fehlt"] = {k: v for k, v in metrics["hoehe_fehlt"].items() if k != "kacheln"}
     segments = None
     if not slim:
         segments = p["segments"] if p else (json.loads(result.segments_json) if result.segments_json else None)

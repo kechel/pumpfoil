@@ -60,6 +60,7 @@
   "data/sportarten.json:parawing": "b8d153ad00de230d",
   "data/sportarten.json:pumpfoil": "f3caad35357325a7",
   "data/sportarten.json:ski_alpin": "8f81ae2f2112ab71",
+  "data/sportarten.json:ski_touring": "59e4cb819f299353",
   "data/sportarten.json:snowboard_alpin": "6978b65fbb7c3884",
   "data/sportarten.json:snowkite": "384d10b312b32981",
   "data/sportarten.json:sup": "684674c3c0bcdab0",
@@ -83,13 +84,15 @@
   "analysis/bausteine/detect_v2_003.py": "b8fe09154ce28090",
   "analysis/bausteine/detect_v2_004.py": "a156c5c36ea745d4",
   "analysis/bausteine/detect_v2_005.py": "a5a1e0909ceda585",
+  "analysis/bausteine/detect_v2_006.py": "f602b15b1b089518",
   "analysis/bausteine/laufstart_002.py": "613a8ba5fe26371f",
   "analysis/bausteine/pumpgleit_002.py": "edc065c3fd42747d",
   "analysis/bausteine/schwung_002.py": "8b89f48fb6c57b5f",
   "analysis/bausteine/schwung_003.py": "e731747156096109",
   "analysis/bausteine/schwung_004.py": "671f4460a7adaaff",
   "analysis/bausteine/schwung_005.py": "8d7723e6745aa084",
-  "analysis/bausteine/schwung_006.py": "10470356d6b6fe97"
+  "analysis/bausteine/schwung_006.py": "10470356d6b6fe97",
+  "analysis/bausteine/schwung_007.py": "c2dc017b726ddf84"
  },
  "protokoll": [
   {
@@ -280,6 +283,16 @@
    "am": "2026-12-24T04:56:28Z",
    "neu": [
     "analysis/bausteine/detect_v2_005.py"
+   ],
+   "rueckwirkend_alle": [],
+   "grund": null
+  },
+  {
+   "am": "2026-12-25T17:00:50Z",
+   "neu": [
+    "analysis/bausteine/detect_v2_006.py",
+    "analysis/bausteine/schwung_007.py",
+    "data/sportarten.json:ski_touring"
    ],
    "rueckwirkend_alle": [],
    "grund": null

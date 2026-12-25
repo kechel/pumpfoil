@@ -2528,7 +2528,27 @@ export default function SessionDetail() {
             nie ended_at - started_at, s. api.ts). */}
         {/* Ski/Snowboard alpin (Jan, 07.12.2026): zuerst die Strecke auf Ski/Board (Summe der Abfahrten OHNE Lifte =
             foiling_distance_m), Hoehenmeter bergab und Dauer, danach die Gesamtstrecke MIT Lift. */}
-        {istSchnee && (
+        {/* Skitour (25.12.2026): zuerst die ganze Tour, dann Aufstieg (metrics.aufstieg, ohne Pausen) und Abfahrten. */}
+        {session.sport_class === "ski_touring" && (
+          <>
+            <Stat label={t("sd.totalDistance")}
+              value={a?.total_distance_m == null ? "–" : a.total_distance_m < 1000 ? String(Math.round(a.total_distance_m)) : (a.total_distance_m / 1000).toFixed(2)}
+              sub={a?.total_distance_m != null && a.total_distance_m < 1000 ? "m" : "km"} />
+            <Stat label={t("sd.duration")}
+              value={session.duration_ms != null
+                ? fmtMMSS(((session.trim_end_ms ?? session.duration_ms) - (session.trim_start_ms ?? 0)) / 1000)
+                : "–"}
+              sub="min:s" />
+            {m?.aufstieg && <Stat label={t("sd.elevUphill")} value={String(m.aufstieg.hm)} sub="m" />}
+            {m?.aufstieg && m.aufstieg.zeit_s > 0 && <Stat label={t("sd.climbTime")} value={fmtMMSS(m.aufstieg.zeit_s)}
+              sub={m.aufstieg.hm_h != null ? `min:s · ${m.aufstieg.hm_h} m/h` : "min:s"} />}
+            {m?.hoehe?.ab != null && <Stat label={t("sd.elevDownhill")} value={String(m.hoehe.ab)} sub="m" />}
+            <Stat label={t("sd.descentDist")}
+              value={a?.foiling_distance_m == null ? "–" : a.foiling_distance_m < 1000 ? String(Math.round(a.foiling_distance_m)) : (a.foiling_distance_m / 1000).toFixed(2)}
+              sub={a?.foiling_distance_m != null && a.foiling_distance_m < 1000 ? "m" : "km"} />
+          </>
+        )}
+        {istSchnee && session.sport_class !== "ski_touring" && (
           <>
             <Stat label={t(session.sport_class === "ski_alpin" ? "sd.snowDistSki" : "sd.snowDistBoard")}
               value={a?.foiling_distance_m == null ? "–" : a.foiling_distance_m < 1000 ? String(Math.round(a.foiling_distance_m)) : (a.foiling_distance_m / 1000).toFixed(2)}
