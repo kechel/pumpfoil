@@ -58,6 +58,11 @@ Sonder-Einstellungen der Tester stehen dabei, damit sie keinen Versionsvergleich
 - **🟡 23.12. — Android 1.1.57 (72) in der HUAWEI AppGallery EINGEREICHT** (Jans Meldung; ohne Festland-China): Protokoll der
   HUAWEI-Strecke, lesbare Anmeldefehler, richtiger Fingerabdruck der Uhren-App. **Nach der Freigabe:** Pumpfoil GT 1.0.12 bauen und
   einreichen. Google Play: statt 1.1.57 gleich 1.1.58 (s. oben).
+- **🔲 26.12. — Wunsch eines Nutzers: Sportart Seilspringen (Wintertraining), wartet auf Jans Entscheidung.** Gewuenscht: Serien, unter 3 Spruengen =
+  Versuch, laengste Serie, Dauer, Takt, Puls max/Schnitt. Befund an der ersten Aufnahme (6 min, Wear, 25 Hz): am Handgelenk klar lesbar, Takt
+  118-128/min, Serien durch Ruhe getrennt; drei Zaehlweisen (Spitzen, Phase, Dauer x Takt) liegen bei den langen Serien 0-3 Spruenge auseinander
+  (laengste: 42/42/42 in 19,6 s). Keine Wahrheit zum Abgleich, nur ein Fahrer. Zu beachten: eigener Rechenweg nur aus Beschleunigung (GPS steht,
+  drinnen gibt es keins), Doppelspruenge zaehlen als einer, Ort standardmaessig verbergen (Training zu Hause), nicht in Pumpfoil-Summen/Rekorde.
 - **🟢 25.12. — Neue Sportart Skitour (`ski_touring`, Wunsch eines Nutzers, Jans OK), Server + Web.** Eigener Rechenweg: Abfahrt erst ab 6 Hm
   Verlust (`detect_v2_006`), Aufstieg ist kein Lift, `metrics.aufstieg` mit Hoehenmetern, Gehzeit, Hm/h (`schwung_007`). Tests `test_skitour.py`.
   Waehlbar ist sie auch in den Apps und auf den Uhren (Liste vom Server). **🔲 Naechstes App-Release nach 1.1.59 / 1.1.75 (Android + iOS):**
