@@ -1,3 +1,4 @@
+import { laufNr, zeitfolge } from "../lib/laufArt";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ZurueckPfeil } from "../components/ZurueckPfeil";
 import { fmtDate } from "../lib/time";
@@ -252,7 +253,7 @@ export default function Compare() {
     const date = it.session?.started_at
       ? fmtDate(it.session.started_at, it.session.tz, { day: "2-digit", month: "short", year: "2-digit" })
       : `#${it.ref.sessionId}`;
-    if (it.ref.runIdx != null) return `${t("compare.run", { n: it.ref.runIdx + 1 })} · ${date}`;
+    if (it.ref.runIdx != null) return `${t("compare.run", { n: laufNr(it.session?.analysis?.segments, it.ref.runIdx) })} · ${date}`;
     return date;
   }
 
@@ -424,15 +425,15 @@ function AllRunsTable({ items, win, weight }: { items: Item[]; win: "1" | "3" | 
   const t = useT();
   const pf = usePumpFmt();
   const rows = useMemo(() => {
-    const out: { color: string; rider: string | null; date: string; runNo: number; sessionId: number; runIdx: number; seg: any; session: SessionSummary }[] = [];
+    const out: { color: string; rider: string | null; date: string; runNo: string; sessionId: number; runIdx: number; seg: any; session: SessionSummary }[] = [];
     for (const it of items) {
       const session = it.session;
       if (!session?.analysis?.segments?.length) continue;
       const date = session.started_at ? fmtDate(session.started_at, session.tz, { day: "2-digit", month: "short", year: "2-digit" }) : `#${it.ref.sessionId}`;
-      const idxs = it.ref.runIdx != null ? [it.ref.runIdx] : session.analysis.segments.map((_, i) => i);
+      const idxs = it.ref.runIdx != null ? [it.ref.runIdx] : zeitfolge(session.analysis.segments);
       for (const ri of idxs) {
         const seg = session.analysis.segments[ri];
-        if (seg) out.push({ color: it.color, rider: it.rider, date, runNo: ri + 1, sessionId: it.ref.sessionId, runIdx: ri, seg, session });
+        if (seg) out.push({ color: it.color, rider: it.rider, date, runNo: laufNr(session.analysis.segments, ri), sessionId: it.ref.sessionId, runIdx: ri, seg, session });
       }
     }
     return out;

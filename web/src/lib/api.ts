@@ -1,4 +1,5 @@
 // Schmaler API-Client. JWT im localStorage.
+import { mitAufstiegen } from "./laufArt";
 import { downscaleImage } from "./downscaleImage";
 import { setzeRanglistenSport, setzeStandardSport } from "./sportClass";
 import { demoAnonymisieren, demoLive } from "./demoNames";
@@ -95,7 +96,7 @@ async function req<T>(path: string, opts: RequestInit = {}): Promise<T> {
   // DEMO-MODUS (nur Admin, nur PWA): echte Nutzernamen werden HIER abgefangen, bevor irgendeine
   // Komponente sie sieht — auch in Freitexten wie Chat-Nachrichten. Aus = unveraendert
   // durchgereicht, kostet also nur einen Vergleich. Siehe lib/demoNames.ts.
-  return demoLive(demoAnonymisieren((await res.json()) as T, path), path);
+  return demoLive(demoAnonymisieren(mitAufstiegen((await res.json()) as T), path), path);
 }
 
 async function uploadFile<T>(path: string, file: File): Promise<T> {
@@ -384,7 +385,9 @@ export interface Metrics {
    *  `sw_gefaelle_pct`, `sw_hoehe_oben`, `sw_hoehe_unten`. */
   hoehe?: { ab: number | null; ab_gesamt: number; auf: number; max: number; min: number; quelle: string; modell?: string };
   /** Nur Skitour (25.12.2026, Baustein schwung_007): Aufstieg ohne Pausen und Lifte; hm_h erst ab 5 min Gehzeit */
-  aufstieg?: { hm: number; zeit_s: number; weg_m: number; hm_h: number | null; anzahl: number };
+  aufstieg?: { hm: number; zeit_s: number; weg_m: number; hm_h: number | null; anzahl: number;
+    /** die einzelnen Aufstiege in Lauf-Form (schwung_008), art "auf" — lib/laufArt.ts haengt sie an `segments` */
+    liste?: any[] };
   /** Seit 07.12.2026 (Baustein schwung_004): quelle "datei" (Barometer der FIT-Datei) oder "gelaende" (Geländemodell
    *  Copernicus DEM GLO-30, modell "copernicus-glo30"). Fehlt die Höhe ganz, sagt `hoehe_fehlt` warum
    *  (grund: nicht_freigegeben | nicht_geladen | pruefsumme | format | luecke | keine_spur; kacheln = 1°-Kacheln). */

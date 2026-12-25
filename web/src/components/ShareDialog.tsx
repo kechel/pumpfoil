@@ -1,3 +1,4 @@
+import { istAufstieg } from "../lib/laufArt";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { api, getToken } from "../lib/api";
@@ -64,7 +65,7 @@ export function ShareDialog({ sessionId, analysis, defaultPhoto, initialHighligh
   const [dim, setDim] = useState(0.55);   // Abdunklung des Hintergrundfotos (Scrim-Deckkraft)
   const [showTrack, setShowTrack] = useState(true);   // Track (GPS-Läufe) anzeigen?
   const [shade, setShade] = useState<"light" | "dark">("light");  // Textfarbe: helles/dunkles Blau
-  const segments: any[] = analysis?.segments ?? [];
+  const segments: any[] = (analysis?.segments ?? []).filter((s: any) => !istAufstieg(s));   // Bild kommt vom Server: Abfahrten
   const [highlight, setHighlight] = useState(initialHighlight ?? -1);   // -1 = alle Läufe, sonst 0-basierter Lauf
   const [cardTitle, setCardTitle] = useState("");     // optionaler eigener Titel/Text
   // Kartenhintergrund: "" = keiner, sonst die Ebene wie in der PWA-Karte. Foto und Karte

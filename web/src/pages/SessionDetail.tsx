@@ -41,6 +41,7 @@ import { abschnitt } from "../lib/kurve";
 import { useT } from "../i18n";
 import { TransferPicker } from "../components/TransferPicker";
 import { CompareHrStrips } from "../components/CompareHrStrips";
+import { istAufstieg, laufNr, zeitfolge } from "../lib/laufArt";
 import { TanzAbschnitte } from "../components/TanzAbschnitte";
 import { ZeitSkizze } from "../components/ZeitSkizze";
 import { ErsatzbildAllein, ErsatzbildUeberKarte, useErsatzbild } from "../federation/FedErsatzbild";
@@ -806,17 +807,21 @@ export default function SessionDetail() {
       if (el && (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.isContentEditable)) return;
       const n = session?.analysis?.segments?.length ?? 0;
       if (n === 0) return;
+      // Blaettern und Ziffern in zeitlicher Folge (Skitour: Auf- und Abstiege gemischt); sonst die Reihenfolge des Servers
+      const folge = zeitfolge(session?.analysis?.segments ?? []);
+      const weiter = (p: number | null, d: 1 | -1): number | null =>
+        folge[p === null ? (d > 0 ? 0 : n - 1) : folge.indexOf(p) + d] ?? null;
       if (e.key >= "1" && e.key <= "9") {
         const idx = Number(e.key) - 1;
-        if (idx < n) setSelectedRun(idx);
+        if (idx < n) setSelectedRun(folge[idx]);
       } else if (e.key === "0") {
         setSelectedRun(null);
       } else if (e.key === "ArrowRight" || e.key === "ArrowDown") {
         e.preventDefault();
-        setSelectedRun((p) => (p === null ? 0 : p + 1 >= n ? null : p + 1));
+        setSelectedRun((p) => weiter(p, 1));
       } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
         e.preventDefault();
-        setSelectedRun((p) => (p === null ? n - 1 : p - 1 < 0 ? null : p - 1));
+        setSelectedRun((p) => weiter(p, -1));
       } else if (e.key === "f" || e.key === "F") {
         // F = Karten-Vollbild (wie YouTube). Bewusst NUR hier (Inputs/Modifier oben ausgefiltert).
         setFullscreen((v) => !v);
@@ -856,7 +861,7 @@ export default function SessionDetail() {
     const segs = session?.analysis?.segments ?? [];
     if (!gj || !segs.length) return null;
     const speeds: number[] = gj.properties?.speeds?.[win] ?? gj.properties?.speeds_mps ?? [];
-    const ranges = selectedRun != null && segs[selectedRun] ? [segs[selectedRun]] : segs;
+    const ranges = selectedRun != null && segs[selectedRun] ? [segs[selectedRun]] : segs.filter((x: any) => !istAufstieg(x));
     const vals: number[] = [];
     for (const s of ranges)
       for (let i = s.i_start; i <= s.i_end; i++) {
@@ -1331,7 +1336,11 @@ export default function SessionDetail() {
       const a = imFenster(versuchFenster[0] - randMs, versuchFenster[1] + randMs);
       if (a.length >= 2) return a;
     }
-    if (segs.length) { const a: number[] = []; segs.forEach((s: any) => push(s, a)); return a; }
+    if (segs.length) {
+      const a: number[] = []; zeitfolge(segs).forEach((k) => push(segs[k], a));
+      // Aufstieg und Abfahrt teilen sich am Gipfel Punkte: keinen zweimal
+      return segs.some(istAufstieg) ? [...new Set(a)].sort((x, y) => x - y) : a;
+    }
     return Array.from({ length: n }, (_, i) => i);
   }, [session, selectedRun, versuchFenster, indexZuSessionMs, zeigeLage]);
 
@@ -2230,6 +2239,7 @@ export default function SessionDetail() {
     let bi = -1;
     let bv: number | null = null;
     segs.forEach((s, i) => {
+      if (istAufstieg(s)) return;       // laengste/weiteste/schnellste = Abfahrten
       const v = getter(s);
       if (v != null && (bv === null || better(v, bv))) { bv = v; bi = i; }
     });
@@ -2578,7 +2588,7 @@ export default function SessionDetail() {
         )}
         {/* Zusatzzahlen je Sportart (19.10.2026): Fahrten (Wind), Fahrzeit in Bewegung, Tempo ueber
             die ganze Fahrt, On-Foil-Anteil — vom Server aus Laeufen und Spur berechnet. */}
-        {a?.sport_zahlen?.fahrten && session.sport_class !== "ski_touring" && <Stat label={t("sd.rides")} value={String(a.sport_zahlen.fahrten.length)} />}
+        {a?.sport_zahlen?.fahrten && <Stat label={t("sd.rides")} value={String(a.sport_zahlen.fahrten.length)} />}
         {a?.sport_zahlen?.fahrzeit_s != null && <Stat label={t("sd.movingTime")} value={fmtMMSS(a.sport_zahlen.fahrzeit_s)} sub="min:s" />}
         {a?.sport_zahlen?.tempo_kmh != null && <Stat label={t("sd.avgSpeedRide")} value={a.sport_zahlen.tempo_kmh.toFixed(1)} sub="km/h" />}
         {/* SUP (Nutzer-Wunsch 08.12.2026): Hoechsttempo der ganzen Fahrt neben dem On-Foil-Hoechsttempo der Laeufe. */}
@@ -3040,13 +3050,13 @@ export default function SessionDetail() {
               <span className="mr-1 text-xs text-slate-400">{t("sd.run")}</span>
               <span className="mr-1 hidden items-center gap-1 text-[10px] text-slate-500 sm:inline-flex"
                 title={t("sd.hotkeysTitle")}><KeyboardIcon className="h-3.5 w-3.5" /> 1–9 · ←→ · F{playMode ? " · ␣" : ""}</span>
-              {segs.map((_, i) => (
+              {zeitfolge(segs).map((i) => (
                 <button
                   key={i}
                   onClick={() => { setSelectedRun(selectedRun === i ? null : i); setSelectedAttempt(null); }}
                   className={`rounded-lg px-2.5 py-1 text-xs tabular-nums ${selectedRun === i ? "bg-brand-500 font-semibold text-slate-950" : "bg-slate-800 text-slate-200 hover:bg-slate-700"} ${playRunIdx === i ? "ring-2 ring-brand-400" : ""}`}
                 >
-                  {i + 1}
+                  {laufNr(segs, i)}
                   {sprintEbene && sprintEbeneDaten?.get(i) && (
                     // Wie in der Event-Wertung (Jan 17.11.): 100 m = Zeit + km/h, 1 min = km/h + Strecke; Sprint-Farbe.
                     <span className={`ml-1.5 font-semibold ${selectedRun === i ? "" : "text-fuchsia-700 dark:text-fuchsia-300"}`}>
@@ -3593,7 +3603,8 @@ export default function SessionDetail() {
         keptWindows={session.fremdkraft_keep ?? []}
         canEdit={owned && !isPublic} onSaved={uebernehmen} laufKennz={laufKennz}
         drehungen={!ohneFoil && manoever?.je_lauf?.length === (a?.segments?.length ?? -1) && manoever.je_lauf.some((x) => x.wende + x.halse > 0) ? manoever.je_lauf : null}
-        zugeklappt={profil?.gruppe === "wind" && !ohneFoil} schnee={istSchnee} />
+        zugeklappt={profil?.gruppe === "wind" && !ohneFoil} schnee={istSchnee}
+        titel={session.sport_class === "ski_touring" ? `${t("sd.descents")} (${segs.filter((x) => !istAufstieg(x)).length}) · ${t("sd.climbs")} (${segs.filter(istAufstieg).length})` : undefined} />
 
       {/* Tempo-Verteilung dieser Session bzw. des gewaehlten Laufs (Jan 24.11.2026, docs/TEMPO-VERTEILUNG.md). */}
       {!ohneFoil && (
@@ -4386,6 +4397,7 @@ function RunsTable({
   laufKennz = [],
   drehungen = null,
   zugeklappt = false,
+  titel,
   schnee = false,
 }: {
   // Ski/Snowboard alpin (05.12.2026): Schwung-Spalten statt Pump-/Gleit-/Foil-Spalten.
@@ -4431,6 +4443,7 @@ function RunsTable({
   onSaved?: (s: SessionSummary) => void;
   // Wind-Sessions (Jan 18.11.2026): viele kurze Laeufe, Tabelle erst auf Klick aufklappen.
   zugeklappt?: boolean;
+  titel?: string;            // eigene Ueberschrift statt „Laeufe (n)" (Skitour: „Abfahrten (n) · Aufstiege (n)")
 }) {
   const [offen, setOffen] = useState(!zugeklappt);
   const [sepOffen, setSepOffen] = useState(false);
@@ -4464,7 +4477,8 @@ function RunsTable({
     return ms == null ? "–" : uhr(ms);
   };
   const showPower = !schnee && !!powerFor && segments.some((s) => powerFor(s.avg_speed_mps, s.avg_pump_hz) != null);
-  const bestDist = maxVon(segments.map((s) => s.distance_m ?? 0));
+  const bestDist = maxVon(segments.map((s) => (istAufstieg(s) ? 0 : s.distance_m ?? 0)));
+  const tour = segments.some(istAufstieg);    // Skitour: Auf- und Abstieg mit Vorzeichen, dazu Hoehenmeter je Stunde
   const hasPump = !schnee && segments.some((s) => s.avg_pump_hz != null && (s.pumps ?? 0) > 0);
   const hasUhrTakt = !schnee && !hasPump && segments.some((s) => s.uhr_takt_min != null);   // Takt laut Uhr (Suunto, 16.11.2026)
   const hasSw = segments.some((s) => s.sw_n != null);   // Schwuenge Ski/Snowboard alpin (02.12.2026, analysis/schwung.py)
@@ -4536,6 +4550,13 @@ function RunsTable({
   // Schnee: Ø Puls je Lauf aus dem Track, sonst der Mittelwert der Erkennung (v2_hr_bpm).
   const hrAvgSchnee = (s: any): number | null => hrAvg(s) ?? s.v2_hr_bpm ?? null;
   const hasHrSchnee = schnee && segments.some((s) => hrAvgSchnee(s) != null);
+  // Skitour mit Vorzeichen: bergauf +, bergab −. Sonst wie bisher der Betrag bergab.
+  const vz = (ab: number | null | undefined, auf: number | null | undefined): number | null =>
+    (auf != null ? auf : ab == null ? null : tour ? -ab : ab);
+  const hmVon = (s: any): number | null => vz(s.sw_hm_ab, s.hm);
+  const pctVon = (s: any): number | null => vz(s.sw_gefaelle_pct, s.steigung_pct);
+  const vzText = (v: number | null): string => (v == null ? "–" : !tour ? String(Math.round(v))
+    : `${Math.round(v) > 0 ? "+" : Math.round(v) < 0 ? "−" : ""}${Math.abs(Math.round(v))}`);
   // Sortierwert je Spalte; fehlende Werte stehen immer unten, egal in welcher Richtung.
   const SORT: Record<string, (s: any) => number | null | undefined> = {
     start: (s) => s.t_start_ms, distance: (s) => s.distance_m, duration: (s) => s.duration_s,
@@ -4549,9 +4570,9 @@ function RunsTable({
     turns: (s) => { const d = drehungen?.[segments.indexOf(s)]; return d ? d.wende + d.halse : null; },
     swN: (s) => s.sw_n, swG: (s) => (schnee ? swLastMax(s) : s.sw_g_max),
     swR: (s) => s.sw_radius_m, swGm: (s) => swLastMittel(s), swPm: (s) => s.sw_pro_min, hrAvgSchnee: (s) => hrAvgSchnee(s),
-    hm: (s) => s.sw_hm_ab, gefaelle: (s) => s.sw_gefaelle_pct,
+    hm: (s) => hmVon(s), gefaelle: (s) => pctVon(s), hmh: (s) => s.hm_h,
   };
-  const order = segments.map((_, i) => i);
+  const order = zeitfolge(segments);
   if (sortKey && SORT[sortKey]) {
     const f = SORT[sortKey];
     order.sort((a, b) => {
@@ -4620,7 +4641,7 @@ function RunsTable({
             {t(zugeklappt ? "sd.foilSegmentsTitle" : "sd.runsTitle", { count: segments.length })}
           </button>
         ) : (
-          <h3 className="text-sm font-semibold text-slate-200">{t(zugeklappt ? "sd.foilSegmentsTitle" : "sd.runsTitle", { count: segments.length })}</h3>
+          <h3 className="text-sm font-semibold text-slate-200">{titel ?? t(zugeklappt ? "sd.foilSegmentsTitle" : "sd.runsTitle", { count: segments.length })}</h3>
         )}
         {offen && <span className="ml-auto text-xs text-slate-400">{t("sd.smoothToggle", { win })}</span>}
       </div>
@@ -4672,7 +4693,8 @@ function RunsTable({
               {hasSwGm && th("swGm", `${t("sd.swLoadMean")} (g)`)}
               {hasSwPm && th("swPm", `${t("sd.swRhythm")} (/min)`)}
               {hasHm && th("hm", `${t("sd.colElev")} (m)`)}
-              {hasHm && th("gefaelle", `${t("sd.colSlope")} (%)`)}
+              {hasHm && th("gefaelle", `${t(tour ? "sd.colGrade" : "sd.colSlope")} (%)`)}
+              {tour && th("hmh", "m/h")}
               {hasHrSchnee && th("hrAvgSchnee", t("sd.colHrAvg"))}
               {showPower && th("power", t(zugeklappt ? "sd.colFoilDrag" : "sd.colPower"))}
               {fs && th("pumps", t("sd.colPumps"))}
@@ -4693,7 +4715,8 @@ function RunsTable({
           <tbody>
             {order.map((i) => {
               const s = segments[i];
-              const best = (s.distance_m ?? 0) === bestDist;
+              const auf = istAufstieg(s);
+              const best = !auf && (s.distance_m ?? 0) === bestDist;
               const sel = selected === i;
               return (
                 <tr
@@ -4717,7 +4740,7 @@ function RunsTable({
                     })()}
                   </td>
                   <td className="px-3 py-2 tabular-nums">
-                    {i + 1}{best && <span className="ml-1 inline-flex align-middle text-brand-400" title={t("sd.farthestRunTitle")}><StarIcon className="h-3.5 w-3.5" filled /></span>}
+                    {laufNr(segments, i)}{best && <span className="ml-1 inline-flex align-middle text-brand-400" title={t("sd.farthestRunTitle")}><StarIcon className="h-3.5 w-3.5" filled /></span>}
                   </td>
                   <td className="px-3 py-2 tabular-nums text-slate-300">{runClock(s)}</td>
                   <td className="px-3 py-2 tabular-nums">{Math.round(s.distance_m)} m</td>
@@ -4738,8 +4761,9 @@ function RunsTable({
                   })()}</td>}
                   {hasSwGm && <td className="px-3 py-2 tabular-nums">{swLastMittel(s)?.toFixed(2) ?? "–"}</td>}
                   {hasSwPm && <td className="px-3 py-2 tabular-nums">{s.sw_pro_min != null ? s.sw_pro_min.toFixed(1) : "–"}</td>}
-                  {hasHm && <td className="px-3 py-2 tabular-nums">{s.sw_hm_ab != null ? Math.round(s.sw_hm_ab) : "–"}</td>}
-                  {hasHm && <td className="px-3 py-2 tabular-nums">{s.sw_gefaelle_pct != null ? Math.round(s.sw_gefaelle_pct) : "–"}</td>}
+                  {hasHm && <td className="px-3 py-2 tabular-nums">{vzText(hmVon(s))}</td>}
+                  {hasHm && <td className="px-3 py-2 tabular-nums">{vzText(pctVon(s))}</td>}
+                  {tour && <td className="px-3 py-2 tabular-nums">{s.hm_h ?? "–"}</td>}
                   {hasHrSchnee && <td className="px-3 py-2 tabular-nums">{bpm(hrAvgSchnee(s))}</td>}
                   {showPower && (
                     <td className="px-3 py-2 tabular-nums text-brand-400">
@@ -4766,6 +4790,8 @@ function RunsTable({
                   {fs && <td className="px-3 py-2 tabular-nums">{s.longest_glide_s != null ? `${s.longest_glide_s.toFixed(1)} s` : "–"}</td>}
                   {canEdit && (
                     <td className="px-3 py-2 text-right" onClick={(e) => e.stopPropagation()}>
+                      {/* Aufstiege sind gerechnet, nicht erkannt: kein Aussortieren/Kuerzen */}
+                      {!auf && <>
                       {/* „⋯"-Menü (23.10.2026): Aussortieren wie bisher + Anfang/Ende kürzen (seltener Fall,
                           deshalb nicht als eigener Knopf in jeder Zeile). */}
                       <button
@@ -4798,6 +4824,7 @@ function RunsTable({
                           )}
                         </div>
                       </>, document.body)}
+                      </>}
                     </td>
                   )}
                 </tr>

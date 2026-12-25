@@ -245,7 +245,7 @@ _VALID_LABELS = {"pump", "glide", "not_foiling"}
 #  17 = SUP-Foil: `sport_profil.hauptzahl` = "gesamt" + `sport_zahlen.tempo_kmh` (Tempo der ganzen Fahrt, 07.12.2026) —
 #       beides ohne Aenderung der Session, ohne Bump bekamen Clients 304 mit der alten Antwort.
 # 18: Ort verbergen auch bei ?quelle=app (alte Antworten nicht mehr aus dem Cache).
-_OUT_VERSION = 20   # 19: Ort verborgen -> ohne Gelaendekachel und Kuestenabstand; 20: Skitour ohne Fahrzeit (25.12.2026)
+_OUT_VERSION = 21   # 19: Ort verborgen -> ohne Gelaendekachel und Kuestenabstand; 20/21: Skitour ohne Fahrzeit, ohne Fahrten (25.12.2026)
 
 
 def _ort_verborgen(s: models.Session, echt: bool = False) -> bool:
@@ -428,6 +428,10 @@ def _analysis_out(result: models.AnalysisResult | None, slim: bool = False, sens
         segments = PA.segs(segments)
     if session is not None and not slim:
         segments, metrics = uhr_takt_anhaengen(session, segments, metrics)
+        # Skitour: Uhrzeit je Aufstieg wie bei den Laeufen (Trim und Pausen verrechnet)
+        if metrics and (metrics.get("aufstieg") or {}).get("liste"):
+            metrics = {**metrics, "aufstieg": {**metrics["aufstieg"],
+                                               "liste": segmente_mit_uhrzeit(session, metrics["aufstieg"]["liste"])}}
     return AnalysisOut(
         algo_version=result.algo_version,
         total_distance_m=result.total_distance_m,
@@ -482,7 +486,9 @@ def _sprints_out(result: models.AnalysisResult) -> dict | None:
 def _sport_zahlen(session, result, segments, foil_s):
     """Zusatzzahlen je Sportart (app/sportzahlen.py) — aus den Laeufen und der GESPEICHERTEN Spur
     (Laengen haengen nicht an „Ort verbergen")."""
-    from ..sportzahlen import NUR_TEMPO, berechnen
+    from ..sportzahlen import NUR_TEMPO, TOUR, berechnen
+    if session.sport_class in TOUR:      # Skitour: „Fahrten" waeren die Abfahrten noch einmal (Jan 25.12.2026)
+        return None
     gruppe = sportprofil.profil(session.sport_class)["gruppe"]
     if gruppe not in ("wind", "motor", "welle", "paddel", "schnee") and session.sport_class not in NUR_TEMPO:
         return None

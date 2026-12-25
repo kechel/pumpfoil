@@ -4,6 +4,7 @@ import { useT } from "../i18n";
 import { rampColor, hrColor, hrRange as hrRangeOf } from "../lib/trackColors";
 import type { SessionSummary } from "../lib/api";
 import { minMax } from "../lib/minmax";
+import { istAufstieg, laufNr, zeitfolge } from "../lib/laufArt";
 
 // Puls-Streifen je Lauf auf der Vergleichsseite (Jans Entwurf 19.08., ausgeloest durch
 // Frage eines Nutzers, wie der Puls beim Pumpen steigt).
@@ -30,13 +31,14 @@ interface Zeile {
   key: string;
   item: string;           // HrStripItem.key — fuer Hervorheben/Anklicken
   label: string;
-  nr: number;             // Lauf-Nummer INNERHALB der Session (1-basiert)
+  nr: string;             // Lauf-Nummer INNERHALB der Session (1-basiert; Skitour „↑2"/„↓3")
   hr: (number | null)[];  // ein Wert je Sekunde ab Laufbeginn
   dist: number[];         // aufsummierte Strecke in Metern ab Laufbeginn, gleiche Laenge
   // Geschwindigkeit in km/h ab Laufbeginn, gleiche Laenge. Quelle ist die FERTIG GEGLAETTETE
   // 5-Sekunden-Reihe des Servers (`properties.speeds["5"]`, m/s) — nicht aus `dist` abgeleitet:
   // die Punkt-fuer-Punkt-Summe traegt GPS-Rauschen, und die Karte faerbt mit denselben Zahlen.
   spd: (number | null)[];
+  kmhSchnitt?: number;    // Aufstieg: Schnitt des Servers ueber die Gehzeit (Uhren melden beim Gehen oft 0 km/h)
   // Anstieg gegenüber dem ersten GEMESSENEN Puls dieses Laufs. Der erste Wert kann fehlen (der
   // Sensor braucht ein paar Sekunden), deshalb nicht hr[0], sondern der erste nicht-leere.
   delta: (number | null)[];
@@ -115,7 +117,7 @@ export function CompareHrStrips({ items, markiert, onKlick, vergleich, sortierun
       const spdMps: number[] = a?.track_geojson?.properties?.speeds?.["5"]
         ?? a?.track_geojson?.properties?.speeds_mps ?? [];
       if (!segs.length || !hr.length) continue;
-      const idxs = it.runIdx != null ? [it.runIdx] : segs.map((_, i) => i);
+      const idxs = it.runIdx != null ? [it.runIdx] : zeitfolge(segs);
       for (const ri of idxs) {
         const s: any = segs[ri];
         if (!s || s.i_start == null || s.i_end == null) continue;
@@ -149,7 +151,9 @@ export function CompareHrStrips({ items, markiert, onKlick, vergleich, sortierun
         }
         const spd: (number | null)[] = [];
         for (let k = 0; k < werte.length; k++) {
-          const v = spdMps[von + k];
+          // Aufstieg: Tempo aus der Strecke (10-s-Fenster), das der Uhr steht beim Gehen oft auf 0
+          const k0 = Math.max(0, k - 5), k1 = Math.min(werte.length - 1, k + 5);
+          const v = istAufstieg(s) ? (dist[k1] - dist[k0]) / Math.max(1, k1 - k0) : spdMps[von + k];
           spd.push(v != null && isFinite(v) ? v * 3.6 : null);
         }
         // Ein Punkt ist NICHT immer eine Sekunde (Nutzer-Feedback 12.11.2026): Uhren mit „intelligenter Aufzeichnung"
@@ -165,7 +169,8 @@ export function CompareHrStrips({ items, markiert, onKlick, vergleich, sortierun
         const hrS = jeSek(werte), distS = jeSek(dist), spdS = jeSek(spd);
         const basis = hrS.find((v) => v != null) ?? null;
         const delta = hrS.map((v) => (v != null && basis != null ? v - basis : null));
-        out.push({ key: `${it.key}:${ri}`, item: it.key, label: it.label, nr: ri + 1, hr: hrS, dist: distS, spd: spdS, delta });
+        out.push({ key: `${it.key}:${ri}`, item: it.key, label: it.label, nr: laufNr(segs, ri), hr: hrS, dist: distS, spd: spdS, delta,
+          kmhSchnitt: istAufstieg(s) && s.avg_speed_mps != null ? s.avg_speed_mps * 3.6 : undefined });
       }
     }
     return out;
@@ -209,7 +214,7 @@ export function CompareHrStrips({ items, markiert, onKlick, vergleich, sortierun
     return {
       puls,
       m: z.dist.length ? String(Math.round(z.dist[z.dist.length - 1])) : "–",
-      kmh: sp.length ? (sp.reduce((a, b) => a + b, 0) / sp.length).toFixed(1) : "–",
+      kmh: z.kmhSchnitt != null ? z.kmhSchnitt.toFixed(1) : sp.length ? (sp.reduce((a, b) => a + b, 0) / sp.length).toFixed(1) : "–",
     };
   };
 
@@ -345,7 +350,7 @@ export function CompareHrStrips({ items, markiert, onKlick, vergleich, sortierun
               style={{ height: ZEILE_H, marginBottom: ZEILE_LUECKE }}
             >
               {z.label && <span className="pf-name max-w-[5.5rem] truncate sm:max-w-[9rem]">{z.label}</span>}
-              <span className="tabular-nums text-slate-500">#{z.nr}</span>
+              <span className="tabular-nums text-slate-500">{/^\d/.test(z.nr) ? `#${z.nr}` : z.nr}</span>
             </div>
           ))}
         </div>

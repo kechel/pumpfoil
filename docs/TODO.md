@@ -62,7 +62,8 @@ Sonder-Einstellungen der Tester stehen dabei, damit sie keinen Versionsvergleich
   Verlust (`detect_v2_006`), Aufstieg ist kein Lift, `metrics.aufstieg` mit Hoehenmetern, Gehzeit, Hm/h (`schwung_007`). Tests `test_skitour.py`.
   Waehlbar ist sie auch in den Apps und auf den Uhren (Liste vom Server). **🔲 Naechstes App-Release nach 1.1.59 / 1.1.75 (Android + iOS):**
   Kacheln „Hoehenmeter bergauf", „Zeit im Aufstieg", „Tempo im Aufstieg", „Strecke Abfahrten" (Web: `SessionDetail.tsx`, `sd.elevUphill`/`sd.climbTime`/
-  `sd.climbRate`/`sd.descentDist`). Der Eintrag in der eingebauten Rueckfall-Liste ist drin; ein schon gebautes 1.1.75 ohne ihn holt die Liste vom Server.
+  `sd.climbRate`/`sd.descentDist`) und
+  Aufstiege als Laeufe „↑n" in Lauf-Tabelle, Puls, Karte (`metrics.aufstieg.liste` in Lauf-Form, wie `web/src/lib/laufArt.ts`). Der Eintrag in der eingebauten Rueckfall-Liste ist drin; ein schon gebautes 1.1.75 ohne ihn holt die Liste vom Server.
 - **🔲 25.12. — OPPO Watch X2, erste lange Aufnahme mit `wecken` (101 min):** 99 % Accel, GPS lueckenlos; aber etwa jede Sekunde ein
   Ambient-Eintritt (am 23.12. 15 in 11,5 min), Ursache offen → Akku-Wert beim Melder erfragt.
 - **🟢 24.12. — Bildschirm-Wecken auf OPPO Watch X2 wirkt (App 1.2.55 + Server-Schalter `wecken`):** Test zu Hause 92 % Accel statt

@@ -92,7 +92,8 @@
   "analysis/bausteine/schwung_004.py": "671f4460a7adaaff",
   "analysis/bausteine/schwung_005.py": "8d7723e6745aa084",
   "analysis/bausteine/schwung_006.py": "10470356d6b6fe97",
-  "analysis/bausteine/schwung_007.py": "c2dc017b726ddf84"
+  "analysis/bausteine/schwung_007.py": "c2dc017b726ddf84",
+  "analysis/bausteine/schwung_008.py": "165b17774b293b62"
  },
  "protokoll": [
   {
@@ -293,6 +294,14 @@
     "analysis/bausteine/detect_v2_006.py",
     "analysis/bausteine/schwung_007.py",
     "data/sportarten.json:ski_touring"
+   ],
+   "rueckwirkend_alle": [],
+   "grund": null
+  },
+  {
+   "am": "2026-12-25T17:29:38Z",
+   "neu": [
+    "analysis/bausteine/schwung_008.py"
    ],
    "rueckwirkend_alle": [],
    "grund": null

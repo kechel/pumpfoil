@@ -11,6 +11,7 @@ BESCHREIBUNG = {
 # Neue Sportart (Jans OK 25.12.2026, Wunsch eines Nutzers), darum gleich mit den neuesten Schnee-Bausteinen ab None.
 BAUSTEINE: dict = {
     "detect_v2": [("detect_v2_006", None)],     # 005 + Mindest-Hoehenverlust, Aufstieg ist kein Lift
-    "schwung": [("schwung_007", None)],         # 006 + Aufstieg (Hoehenmeter, Gehzeit)
+    "schwung": [("schwung_007", None),          # 006 + Aufstieg (Hoehenmeter, Gehzeit)
+                ("schwung_008", None)],         # 007 + Liste der einzelnen Aufstiege
     "pumpgleit": [("pumpgleit_002", None)],     # Pumps/Gleiten aus
 }

@@ -1812,7 +1812,7 @@
           "wo": [
             "server"
           ],
-          "notiz": "Bausteine detect_v2_006/schwung_007 (Rechenweg ski_touring). Grenze an 797 alpinen Laeufen + der ersten Tour gemessen; Lift ab 7 km/h bergauf ist eine Annahme."
+          "notiz": "Bausteine detect_v2_006/schwung_007 (Rechenweg ski_touring, schwung_008 = Liste der Aufstiege). Grenze an 797 alpinen Laeufen + der ersten Tour gemessen; Lift ab 7 km/h bergauf ist eine Annahme."
         },
         "tempo": {
           "status": "live",
@@ -1833,7 +1833,7 @@
         },
         "kennzahlen": {
           "status": "live",
-          "en": "Total distance and time first, then the climb with vertical metres, moving time and vertical metres per hour, then the descents with turns as for skiing.",
+          "en": "Total distance and time first, then the climb with vertical metres, moving time and vertical metres per hour, then the descents with turns as for skiing; every climb is listed next to the descents, on the map and in the heart rate view too.",
           "seit": "2026-12-25",
           "wo": [
             "server",

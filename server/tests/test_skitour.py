@@ -38,7 +38,7 @@ TOUR = [(20, 0, 0), (600, 1.1, 0.15), (30, 0, 0), (60, 4.0, 0), (30, 0, 0), (60,
 
 def test_rechenweg():
     assert datei_fuer("ski_touring", "detect_v2", None) == "detect_v2_006"
-    assert datei_fuer("ski_touring", "schwung", None) == "schwung_007"
+    assert datei_fuer("ski_touring", "schwung", None) == "schwung_008"
     assert datei_fuer("ski_touring", "pumpgleit", None) == "pumpgleit_002"
     assert datei_fuer("ski_alpin", "detect_v2", None) == "detect_v2_005"      # alpin unveraendert
 
@@ -126,3 +126,40 @@ def test_sportzahlen_ohne_fahrzeit_je_abfahrt_eine_fahrt():
     assert len(tour["fahrten"]) == 2 and not {"fahrzeit_s", "tempo_kmh", "foil_anteil"} & set(tour)
     alpin = berechnen("schnee", segs, track, 900.0, 100.0, sport="ski_alpin")
     assert len(alpin["fahrten"]) == 1 and alpin["fahrzeit_s"]
+
+
+def test_liste_der_aufstiege(monkeypatch):
+    """schwung_008: jeder Aufstieg einzeln, zusammen die Summe aus 007 (auch mit Lift dazwischen)."""
+    from app import gelaende, storage
+    from app.analysis.bausteine import schwung_008 as S8
+    gps, hoehe = _tour([(400, 1.1, 0.15), (60, 8.0, -1.0), (30, 0, 0), (300, 2.8, 0.6), (60, 8.0, -1.0), (600, 1.1, 0.1)])
+    lift = [(490_000, 790_000)]
+    a7, ab7 = S7.aufstieg(gps, hoehe, lifte=lift)
+    a8, ab8 = S8.aufstieg(gps, hoehe, lifte=lift)
+    li = a8["liste"]
+    assert ab7 == ab8 and {k: a8[k] for k in ("hm", "zeit_s", "weg_m", "hm_h")} == {k: a7[k] for k in ("hm", "zeit_s", "weg_m", "hm_h")}
+    assert len(li) == 2 == a8["anzahl"] and abs(sum(x["hm"] for x in li) - a7["hm"]) <= 1
+    assert abs(sum(x["zeit_s"] for x in li) - a7["zeit_s"]) <= 1 and li[0]["t_end_session_ms"] < 490_000 < li[1]["t_start_session_ms"]
+    assert abs(li[0]["hm"] - 60) <= 3 and abs(li[0]["steigung_pct"] - 13.6) < 1.5
+    assert li[0]["art"] == "auf" and abs(li[0]["avg_speed_mps"] - 1.1) < 0.1
+    monkeypatch.setattr(storage, "load_gps", lambda *a, **k: gps)
+    monkeypatch.setattr(gelaende, "fuer_session", lambda s: (hoehe, {"quelle": "gelaende", "modell": "m"}))
+    # Zuschnitt ab 20 s: Index und Zeiten im Zuschnitt, Session-ms unveraendert
+    sess = SimpleNamespace(sport_class="ski_touring", session_uuid="x", trim_start_ms=20_000, trim_end_ms=None, id=1,
+                           excluded_ranges=None)
+    n = len(gps) - 20
+    track = {"geometry": {"coordinates": [[p[2], p[1]] for p in gps[20:]]}, "properties": {"speeds": {"3": [p[3] for p in gps[20:]]}}}
+    r = SimpleNamespace(segments_json="[]", sensitivity_json=None, track_geojson=json.dumps(track),
+                        metrics_json=json.dumps({"lifte": [{"t_start_ms": 490_000, "t_end_ms": 790_000}]}))
+    assert S8.setzen(sess, r)
+    li = json.loads(r.metrics_json)["aufstieg"]["liste"]
+    assert len(li) == 2
+    for x in li:
+        assert 0 <= x["i_start"] < x["i_end"] < n and x["t_start_ms"] == x["i_start"] * 1000 == x["t_start_session_ms"] - 20_000
+        assert x["duration_s"] == x["i_end"] - x["i_start"] and x["max_speed_mps"] >= 1.1
+
+
+def test_ausgabe_ohne_fahrten():
+    """Skitour: „Fahrten" waeren die Abfahrten noch einmal (Jan 25.12.2026)."""
+    from app.api.sessions import _sport_zahlen
+    assert _sport_zahlen(SimpleNamespace(sport_class="ski_touring"), SimpleNamespace(track_geojson=None), [], 0.0) is None
