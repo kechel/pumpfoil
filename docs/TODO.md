@@ -1667,6 +1667,16 @@ kleinere Nummer im Store und muesste mit einer weiteren Version geheilt werden.
 
 ## 📥 Inbox
 
+### 26.12.2026 — vivoactive HR als Aufnahme-Uhr (ZURUECKGESTELLT, Jans OK 26.12.)
+Bisher ein einziger Nutzer mit dieser Uhr, der eine eigene kleine Aufnahme-App nutzt; deren Beschleunigung kommt seit 84400f02d ueber
+Garmin Connect an (`compressed_calibrated_accel_*`). **Wieder aufnehmen, wenn sich weitere melden.**
+- Eckdaten: watchApp 128 KB, Connect IQ 2.4.1/2.4.2 (unser Minimum 2.4.0), 148 x 205 hochkant, Touch + Tasten. Einziges Bau-Hindernis:
+  keine Byte-Arrays (`new [0]b`, fuenf Stellen in `SessionRecorder.mc`). Mit Zahlen-Arrays statt dessen baut es (nur Machbarkeit, so nicht lauffaehig gedacht).
+- **Weg, wenn es kommt:** LITE-Fassung wie Instinct 2 (Probebau 56 KB): GPS direkt zu uns, Beschleunigung per `fitAccel` in die FIT und ueber
+  Garmin Connect. Ohne Verknuepfung nur GPS (Verbindungslimit beachten). Volle Aufnahme nicht: Puffer muesste neu gebaut werden, Speicher knapp.
+- Offen: Anzeige auf dem schmalen Bildschirm, Lauf im Simulator und auf echter Uhr, ob der Store das Geraet annimmt (`.iq`-Export klappt).
+- Erste vivoactive: 64 KB, Connect IQ 1.4 — geht nicht.
+
 ### 08.12.2026 — Label, Trim und Split in EINER Ansicht (Nutzer-Vorschlag, nur gemerkt)
 Ein Nutzer (Wear OS, DM an Jan 08.12. 18:11): „Label → Trim and Split views could be regrouped in a single view: it would be
 easier to trim or split on a view with the trace, the speed and accelerometer data." Heute: Labeling (Karte/Tempo/Accel) und

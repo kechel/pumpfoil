@@ -31,7 +31,9 @@ from pathlib import Path
 #   * Golf/Aviatik-Altgeraete (approachs60, d2bravo*, d2charlie): dieselbe Generation wie die
 #     alten fenix, zu wenig Speicher/zu alte API.
 #   * Alte Uhren (fenix3*, epix Gen 1, fr230/235/45/630/735xt/920xt, vivoactive Gen 1,
-#     vivoactive_hr, garminswim2): unter unserer API-/Speicher-Untergrenze.
+#     garminswim2): unter unserer API-/Speicher-Untergrenze.
+#   * vivoactive_hr: Speicher und API reichen, kennt aber keine Byte-Arrays (Accel-Puffer) -> zurueckgestellt,
+#     s. docs/TODO.md „vivoactive HR" (26.12.2026).
 #
 # Kommt ein Geraet NEU dazu, das hier nicht steht, ist es ein echter Fund.
 NICHT_UNTERSTUETZT = {

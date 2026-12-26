@@ -63,7 +63,8 @@ ist Absicht, stand aber bis zum 01.09.2026 nirgends geschrieben:
 |---|---|
 | Radcomputer (`edge*`) und Handgeraete (`gpsmap*`, `montana*`, `oregon*`, `rino*`, `etrextouch`) | Sitzen nicht am Handgelenk — kein Handgelenk-Accel, kein Puls. Unsere Erkennung hat dort keine Datengrundlage. |
 | Golf/Aviatik-Altgeraete (`approachs60`, `d2bravo*`, `d2charlie`) | Dieselbe Generation wie die alten fēnix: zu wenig Speicher, zu alte API. |
-| Alte Uhren (`fenix3*`, `epix` Gen 1, `fr230/235/45/630/735xt/920xt`, `vivoactive` Gen 1, `vivoactive_hr`, `garminswim2`) | Unter unserer API-/Speicher-Untergrenze. |
+| Alte Uhren (`fenix3*`, `epix` Gen 1, `fr230/235/45/630/735xt/920xt`, `vivoactive` Gen 1, `garminswim2`) | Unter unserer API-/Speicher-Untergrenze. |
+| `vivoactive_hr` | Speicher (128 KB) und API (2.4.1) reichen; der Bau scheitert nur an Byte-Arrays (`new [0]b`, Accel-Puffer in `SessionRecorder.mc`), die das Geraet nicht kennt (Probebau 26.12.2026). Machbar als Minimal-Fassung, s. docs/TODO.md „vivoactive HR". |
 
 **Neue Geraete mitbekommen** — dafuer gibt es `scripts/garmin-devices-check.py` (rein lesend). Es
 vergleicht die installierten Geraetedateien mit dem Manifest und kennt die Ausnahmen oben, meldet
