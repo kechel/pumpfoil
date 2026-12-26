@@ -10,7 +10,7 @@ Tannenbaum + Stern als EINE durchgehende, offene GPS-Spur (Ecken als Kurvenboege
 | `quadrat.html` | 1080×1080 | Social-Post quadratisch |
 | `hochkant.html` | 1080×1350 | Social-Post hochkant |
 | `streifen.html` | 1080×480 (¼ Short) | Text-Overlay fuers Short, `?stufe=1..4` (aufbauend), `&weiss=1` weisser Grund, sonst transparent |
-| `reveal.html` | 1080×480 | Reveal-Overlays fuers Short ohne Namen: `?art=titel|p3|p2|p1&woche=N` (Week N Results, 3rd/2nd place, And the winner is…), `&weiss=1` weisser Grund, sonst transparent; `node render-reveal.mjs <woche>` → `reveal-transparent/`, `reveal-weiss/`; Zusatzzeile: `node render-reveal.mjs <woche> <art|alle> "<text>" <name> [ordner]` (`?zusatz=`; mit ordner nach `<ordner>/transparent|weiss/`). **Woche 2 fertig in `woche-2/`** (titel, p3, p2, p1 + je Platz `-strava`: „ST***A CALLED – THEY WANT THEIR ART BACK xD“) |
+| `reveal.html` | 1080×480 | Reveal-Overlays fuers Short ohne Namen: `?art=titel|p3|p2|p1&woche=N` (Week N Results, 3rd/2nd place, And the winner is…), `&weiss=1` weisser Grund, sonst transparent; `node render-reveal.mjs <woche>` → `reveal-transparent/`, `reveal-weiss/`; Zusatzzeile: `node render-reveal.mjs <woche> <art|alle> "<text>" <name> [ordner]` (`?zusatz=`; mit ordner nach `<ordner>/transparent|weiss/`). **Woche 2 fertig in `woche-2/`** (titel, p3, p2, p1 + je Platz `-strava`: „ST***A CALLED – THEY WANT THEIR ART BACK xD“), **Woche 3 in `woche-3/`** (titel, p3, p2, p1) |
 | `kunst.js` | — | Schnee, Baum, Stern (gemeinsam fuer alle Formate) |
 
     node render.mjs <zielordner>      # banner, banner-rahmen, quadrat, hochkant, streifen-<1..4>-<transparent|weiss>
