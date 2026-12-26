@@ -54,7 +54,8 @@ def news_banner(db: Session = Depends(get_db)) -> dict:
 _APP_META: dict[str, dict[str, str]] = {
     # --- Handy-Apps ---
     "ios": {
-        "latest": "1.1.73",   # FREIGEGEBEN 2026-12-22 (Apple-Mail eligible for distribution, Jans Meldung 23.12.), Build 85, Submission 2cb9a637; Store-Lookup de/us 1.1.73 (released 2026-12-22T21:30:38Z)
+        "latest": "1.1.74",   # FREIGEGEBEN 2026-12-26 (Apple-Mail eligible for distribution, Jans Meldung 26.12.), Build 86, Submission e50222af; Store-Lookup de/us 1.1.74 (released 2026-12-26T16:28:15Z)
+        # ALT: "latest": "1.1.73",   # FREIGEGEBEN 2026-12-22 (Apple-Mail eligible for distribution, Jans Meldung 23.12.), Build 85, Submission 2cb9a637; Store-Lookup de/us 1.1.73 (released 2026-12-22T21:30:38Z)
         # ALT: "latest": "1.1.72",   # FREIGEGEBEN 2026-12-19 (Apple-Mail eligible for distribution, Jans Meldung 19.12.), Build 84, Submission 03cb3c0c; Store-Lookup de/us 1.1.72 (released 2026-12-19T20:11:00Z)
         # ALT: "latest": "1.1.71",   # FREIGEGEBEN 2026-12-08 (Apple-Mail eligible for distribution, Jans Meldung 08.12.), Build 83, Submission 2b9bdf9e
         # ALT: "latest": "1.1.70",   # FREIGEGEBEN 2026-12-02 23:57 (Apple-Mail eligible for distribution, Jans Meldung 07.12.), Build 81, Submission e532955f
@@ -568,7 +569,8 @@ _APP_META: dict[str, dict[str, str]] = {
     },
     "apple": {
         # Die Watch-App steckt IM iOS-Bundle und traegt dieselbe MARKETING_VERSION (project.yml).
-        "latest": "1.1.73",   # FREIGEGEBEN 2026-12-22 — dieselbe Einreichung wie "ios" (ein Bundle).
+        "latest": "1.1.74",   # FREIGEGEBEN 2026-12-26 — dieselbe Einreichung wie "ios" (ein Bundle).
+        # ALT: "latest": "1.1.73",   # FREIGEGEBEN 2026-12-22 — dieselbe Einreichung wie "ios" (ein Bundle).
         # ALT: "latest": "1.1.72",   # FREIGEGEBEN 2026-12-19 — dieselbe Einreichung wie "ios" (ein Bundle).
         # ALT: "latest": "1.1.71",   # FREIGEGEBEN 2026-12-08 — dieselbe Einreichung wie "ios" (ein Bundle).
         # ALT: "latest": "1.1.70",   # FREIGEGEBEN 2026-12-02 — dieselbe Einreichung wie "ios" (ein Bundle).
@@ -1066,18 +1068,7 @@ IN_REVIEW: list[dict] = [
      "items": [
          "OPPO Watch X2 and OnePlus Watch 3 now keep the screen awake from the start of a recording, so motion data should no longer drop out early on.",
      ]},
-    {"name": "iPhone + Apple Watch", "version": "1.1.74",
-     # Build 86, am 25.12.2026 07:23 eingereicht (Jans Meldung, ASC „Warten auf Pruefung").
-     "eingereicht": "2026-12-25",
-     # 26.12.: Apple-Mail „eligible for distribution" (Submission e50222af); Store-Lookup 17:03 noch 1.1.73. Sobald der Store
-     # 1.1.74 zeigt: _APP_META["ios"] + ["apple"], Eintrag hier raus, Changelog-Ereignis + Punkte 1243/1245/1246 mit ios 1.1.74.
-     "freigegeben": "2026-12-26",
-     "items": [
-         "The Performance board has moved from Home to Community, right next to the records.",
-         "Home shows your best placing from your last ranked day and your season standing in one line, with a link to the board.",
-         "Your sessions show how many Performance points they earned, and the session page lists them per category and highlights them on the map.",
-         "The Garmin Connect card says when Garmin may not accept new connections.",
-     ]},
+    # iPhone + Apple Watch 1.1.74 (Build 86) am 25.12. 07:23 eingereicht, am 26.12. FREIGEGEBEN (Apple-Mail + Store-Lookup; s. _APP_META["ios"]); Punkte + Ereignis im Changelog.
     # Android 1.1.56 / Wear 1.2.56 (71 / 1067) am 22.12. eingereicht, am 24.12. LIVE (Play-Mail; s. _APP_META["android"]/["wear"]); Punkte im Changelog mit android 1.1.56.
     # iPhone + Apple Watch 1.1.73 (Build 85) am 22.12. 16:46 eingereicht, am 22.12. FREIGEGEBEN (Apple-Mail; s. _APP_META["ios"]); Punkte + Ereignis im Changelog.
     # iPhone + Apple Watch 1.1.72 (Build 84) am 19.12. 08:08 eingereicht, am 19.12. FREIGEGEBEN (Apple-Mail; s. _APP_META["ios"]); Ereignis im Changelog.
@@ -1264,7 +1255,7 @@ NAECHSTES: list[dict] = [
          "New: HUAWEI WATCH GT, Fit and D record pump foiling sessions and upload them through the Pumpfoil app for Android.",
      ]},
     # Gebumpt 25.12.2026: Android 1.1.59 (74) / Wear 1.2.59 (1070, ohne Aenderung, geht mit) / iOS 1.1.75 (87) — alle bis dahin nur im Web
-    # vorhandenen Fahrer-Funktionen in EINEM Release. Erst einreichen, wenn 1.1.58 / 1.1.74 durch sind.
+    # vorhandenen Fahrer-Funktionen in EINEM Release. iOS 1.1.74 seit 26.12. live -> 1.1.75 darf raus; Android 1.1.59 erst, wenn 1.1.58 durch ist.
     {"name": "Android phone", "version": "1.1.59",
      "items": [
          "Compare your runs side by side: the longest, fastest or calmest ones, by foil, and against other riders on the same foil.",
