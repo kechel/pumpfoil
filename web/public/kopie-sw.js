@@ -26,6 +26,7 @@
   var VERFALL_MS = 10 * 60 * 1000;     // ein einzelner alter Fehlschlag zaehlt nicht mehr
   var ZURUECK_MS = 60 * 1000;          // Hauptserver jede Minute fragen
   var WARTEN_MS = 5 * 1000;            // /api/health-Wartezeit
+  var HAUPT_PROBE = "/api/health?db=1"; // Hauptserver samt Datenbank (503, wenn sie weg ist)
   var SUCHE_MS = 10 * 1000;            // Kopien hoechstens so oft durchprobieren
   var SCHREIBEND = { POST: 1, PUT: 1, PATCH: 1, DELETE: 1 };
   var HINWEIS = "X-Foil-Kopie";
@@ -109,6 +110,8 @@
     return naechste();
   }
 
+  function hauptDa() { return holenMitFrist(self.location.origin + HAUPT_PROBE); }
+
   function fehlschlag() {
     var z = zustand, t = jetzt();
     if (!z.liste.length || z.aktiv) return Promise.resolve();
@@ -120,7 +123,13 @@
     if (suche) return suche;
     if (t - letzteSuche < SUCHE_MS) return Promise.resolve();
     letzteSuche = t;
-    suche = kopieSuchen().then(function (r) {
+    // Erst den Hauptserver selbst fragen: Holt das Handy die App nach einer Pause aus dem Hintergrund, scheitern die
+    // eingefrorenen Anfragen, obwohl er laeuft (Fehlalarm 26.12.2026). Antwortet er, war es das Netz des Geraets.
+    suche = hauptDa().then(function (da) {
+      if (!da) return kopieSuchen();
+      zustand.ersterFehler = 0;
+      return speichern().then(function () { return ""; });
+    }).then(function (r) {
       suche = null;
       if (!r || zustand.aktiv) return;
       zustand.aktiv = r;
@@ -144,7 +153,7 @@
     if (rueckfrage) return rueckfrage;
     if (!sofort && jetzt() - letzteRueckfrage < ZURUECK_MS) return Promise.resolve();
     letzteRueckfrage = jetzt();
-    rueckfrage = holenMitFrist(self.location.origin + "/api/health").then(function (ok) {
+    rueckfrage = hauptDa().then(function (ok) {
       rueckfrage = null;
       if (!ok || !zustand.aktiv) return;
       zustand.aktiv = "";
@@ -196,7 +205,9 @@
       event.waitUntil(zurueckPruefen(false));
       // Neu verpackt: die Seite bekommt eine gewoehnliche Antwort (gleiche Herkunft), samt der freigegebenen Kopfzeilen.
       var h = new Headers(res.headers);
-      if (!h.has("X-Nur-Lesen")) h.set("X-Nur-Lesen", zustand.stand || "1");
+      // Inzwischen zurueck auf dem Hauptserver: ohne Kopfzeile, sonst schaltet die Seite ihre Leiste wieder ein.
+      if (!zustand.aktiv) h.delete("X-Nur-Lesen");
+      else if (!h.has("X-Nur-Lesen")) h.set("X-Nur-Lesen", zustand.stand || "1");
       var leer = res.status === 204 || res.status === 304 || methode === "HEAD";
       return new Response(leer ? null : res.body, { status: res.status, statusText: res.statusText, headers: h });
     }).catch(function () {
@@ -238,7 +249,9 @@
       if (d.typ === "kopie-ok") return erfolg();
       if (d.typ === "kopie-pruefen") return zurueckPruefen(false);
     }).then(function () {
-      if (d.typ === "kopie-status" && quelle) { try { quelle.postMessage(nachricht()); } catch (e) { /* weg */ } }
+      // Fragt eine Seite nach dem Rueckweg, obwohl wir laengst zurueck sind, haengt ihre Leiste: Zustand mitteilen.
+      var haengt = d.typ === "kopie-pruefen" && !zustand.aktiv;
+      if ((d.typ === "kopie-status" || haengt) && quelle) { try { quelle.postMessage(nachricht()); } catch (e) { /* weg */ } }
     }).catch(function () {}));
   });
 

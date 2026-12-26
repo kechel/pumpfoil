@@ -10,9 +10,9 @@ import SwiftUI
 /// - Liste: `GET /api/ersatz-lesen` beim App-Start und dann hoechstens alle 6 h, solange der Hauptserver antwortet;
 ///   dauerhaft in UserDefaults (`lesekopie_liste`), bei leerer Liste vergessen. Leere Liste = alles wie bisher.
 /// - Umschalten: zwei Fehlschlaege des Hauptservers im Abstand von mindestens 10 s (Netzfehler, Zeitueberschreitung,
-///   HTTP 5xx — nicht 4xx) UND `<r>/api/health` antwortet in ~5 s mit 200. Antwortet keine Kopie, fehlt das Netz:
+///   HTTP 5xx — nicht 4xx), der Hauptserver antwortet auch auf `/api/health?db=1` nicht UND `<r>/api/health` antwortet in ~5 s mit 200. Antwortet keine Kopie, fehlt das Netz:
 ///   nichts umschalten.
-/// - Zurueck: jede Minute `GET <Hauptserver>/api/health`; 200 -> sofort zurueck.
+/// - Zurueck: jede Minute `GET <Hauptserver>/api/health?db=1`; 200 -> sofort zurueck.
 /// - Modus nur im Speicher (jeder App-Start beginnt beim Hauptserver).
 /// - Uploads der Uhren/Recorder (ErsatzServer.swift, PhoneStore, Bruecken) laufen NICHT hierueber.
 enum Lesekopie {
@@ -20,6 +20,8 @@ enum Lesekopie {
     private static let holenAlle: TimeInterval = 6 * 3600
     private static let abstand: TimeInterval = 10
     private static let rueckAlleNs: UInt64 = 60 * 1_000_000_000
+    /// Hauptserver samt Datenbank (503, wenn sie weg ist).
+    private static let hauptProbe: String = "/api/health?db=1"
 
     private static let lock = NSLock()
     private static var erstesScheitern: Date?
@@ -186,6 +188,14 @@ enum Lesekopie {
         let kandidaten: [String] = liste()
         if kandidaten.isEmpty { return nil }   // nichts gemerkt -> alles wie bisher
         if !zaehlen() { return nil }
+        // Erst den Hauptserver selbst fragen: nach einer Pause im Hintergrund scheitern eingefrorene Anfragen, obwohl
+        // er laeuft (Fehlalarm 26.12.2026). Antwortet er, bleibt alles, wie es ist.
+        let hauptDa: Bool = await gesund(Api.baseURL + hauptProbe, 5)
+        if hauptDa {
+            hauptAntwortet()
+            pruefungFertig()
+            return nil
+        }
         let r: String? = await umschalten(kandidaten)
         pruefungFertig()
         guard let r else { return nil }
@@ -271,7 +281,7 @@ enum Lesekopie {
         Task {
             while aktiveKopie != nil {
                 try? await Task.sleep(nanoseconds: rueckAlleNs)
-                if await gesund(Api.baseURL + "/api/health", 10) { zurueck() }
+                if await gesund(Api.baseURL + hauptProbe, 10) { zurueck() }
             }
             rueckEnde()
         }

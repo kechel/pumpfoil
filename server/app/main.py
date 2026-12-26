@@ -11,6 +11,7 @@ from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import (FileResponse, HTMLResponse, JSONResponse, PlainTextResponse, RedirectResponse,
                                Response)
 from fastapi.staticfiles import StaticFiles
+from sqlalchemy import text
 
 from .api import kunst as kunst_api
 from .api import mixe as mixe_api
@@ -27,7 +28,7 @@ from .api import supporter as supporter_api
 from .api import medienmeldung as medienmeldung_api
 from .api import teams as teams_api
 from .config import get_settings
-from .db import init_db
+from .db import SessionLocal, init_db
 
 settings = get_settings()
 
@@ -294,7 +295,16 @@ def landing_vorschau_index() -> Response:
 
 
 @app.get("/api/health")
-def health() -> dict:
+def health(response: Response, db: int = 0) -> dict:
+    """Ohne Parameter immer 200 (Loadbalancer, alte Apps). `?db=1` prueft die Datenbank mit und antwortet 503, wenn sie
+    weg ist: Gegenprobe der Apps, bevor sie auf die lesende Kopie gehen (docs/ERSATZ-SERVER.md)."""
+    if db:
+        try:
+            with SessionLocal() as s:
+                s.execute(text("SELECT 1"))
+        except Exception:  # jede Ursache heisst hier dasselbe: Datenbank nicht nutzbar
+            response.status_code = 503
+            return {"status": "db"}
     return {"status": "ok"}
 
 

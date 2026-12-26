@@ -9,6 +9,7 @@ import assert from "node:assert/strict";
 const QUELLE = readFileSync(new URL("../public/kopie-sw.js", import.meta.url), "utf8");
 const HAUPT = "https://pumpfoil.example";
 const KOPIE = "https://kopie.example/lesen";
+const PROBE = HAUPT + "/api/health?db=1";
 
 function umgebung(speicher = new Map()) {
   const zeit = { t: 1_000_000 };
@@ -98,7 +99,7 @@ async function umgeschaltet() {
 await test("Umschalten: zwei Fehlschlaege >= 10 s und Kopie antwortet", async () => {
   const u = umgebung();
   await u.melde({ typ: "kopie-liste", liste: [KOPIE] });
-  u.netz(async () => new Response("{}", { status: 200 }));
+  u.netz(async (url) => (String(url).startsWith(KOPIE) ? new Response("{}", { status: 200 }) : Promise.reject(new TypeError("weg"))));
   await u.melde({ typ: "kopie-fehler" });
   u.zeit.t += 9_000;
   await u.melde({ typ: "kopie-fehler" });
@@ -109,8 +110,7 @@ await test("Umschalten: zwei Fehlschlaege >= 10 s und Kopie antwortet", async ()
   assert.equal(u.abrufe.length, 0, "nach Erfolg zaehlt der alte Fehlschlag nicht");
   u.zeit.t += 10_000;
   await u.melde({ typ: "kopie-fehler" });
-  assert.equal(u.abrufe.length, 1);
-  assert.equal(u.abrufe[0].url, KOPIE + "/api/health");
+  assert.deepEqual(u.abrufe.map((a) => a.url), [PROBE, KOPIE + "/api/health"]);
   assert.equal(zustandIm(u).aktiv, KOPIE);
   assert.deepEqual(u.nachrichten.at(-1), { typ: "kopie-zustand", kopie: true, stand: "", liste: 1 });
 });
@@ -122,10 +122,55 @@ await test("Kopie antwortet auch nicht (Netz weg): nicht umschalten", async () =
   await u.melde({ typ: "kopie-fehler" });
   u.zeit.t += 15_000;
   await u.melde({ typ: "kopie-fehler" });
-  assert.equal(u.abrufe.length, 1);
+  assert.deepEqual(u.abrufe.map((a) => a.url), [PROBE, KOPIE + "/api/health"]);
   assert.equal(zustandIm(u).aktiv, "");
   await u.melde({ typ: "kopie-fehler" });
-  assert.equal(u.abrufe.length, 1, "Suche gedrosselt");
+  assert.equal(u.abrufe.length, 2, "Suche gedrosselt");
+});
+
+await test("Hauptserver antwortet auf die Gegenprobe (eingefrorene Anfragen nach einer Pause): nicht umschalten", async () => {
+  const u = umgebung();
+  await u.melde({ typ: "kopie-liste", liste: [KOPIE] });
+  u.netz(async () => new Response("{}", { status: 200 }));
+  await u.melde({ typ: "kopie-fehler" });
+  u.zeit.t += 240_000;
+  await u.melde({ typ: "kopie-fehler" });
+  assert.deepEqual(u.abrufe.map((a) => a.url), [PROBE], "Kopie gar nicht erst gefragt");
+  assert.equal(zustandIm(u).aktiv, "");
+  assert.equal(zustandIm(u).ersterFehler, 0, "Serie beendet");
+  assert.ok(!u.nachrichten.some((m) => m.kopie), "keine Leiste");
+  assert.equal(u.abruf("/api/sessions").antwort, null, "weiter Workbox");
+});
+
+await test("Datenbank des Hauptservers weg (Gegenprobe 503): umschalten", async () => {
+  const u = umgebung();
+  await u.melde({ typ: "kopie-liste", liste: [KOPIE] });
+  u.netz(async (url) => new Response("{}", { status: String(url).startsWith(KOPIE) ? 200 : 503 }));
+  await u.melde({ typ: "kopie-fehler" });
+  u.zeit.t += 10_000;
+  await u.melde({ typ: "kopie-fehler" });
+  assert.equal(zustandIm(u).aktiv, KOPIE);
+  u.zeit.t += 60_000;
+  await u.melde({ typ: "kopie-pruefen" });
+  assert.equal(zustandIm(u).aktiv, KOPIE, "bleibt, solange die Datenbank fehlt");
+});
+
+await test("Spaete Antwort der Kopie nach dem Zurueckschalten: ohne X-Nur-Lesen, haengende Leiste wird geloest", async () => {
+  const u = await umgeschaltet();
+  let fertig;
+  u.netz((url) => (String(url).startsWith(KOPIE) ? new Promise((ok) => { fertig = ok; }) : Promise.resolve(new Response("{}", { status: 200 }))));
+  const ev = u.abruf("/api/sessions");
+  await u.ruhe();
+  u.zeit.t += 60_000;
+  await u.melde({ typ: "kopie-pruefen" });
+  assert.equal(zustandIm(u).aktiv, "");
+  fertig(new Response("[]", { status: 200, headers: { "X-Nur-Lesen": "2026-12-01T10:00:00+00:00" } }));
+  const res = await ev.antwort;
+  assert.equal(res.status, 200);
+  assert.equal(res.headers.get("X-Nur-Lesen"), null);
+  u.nachrichten.length = 0;
+  await u.melde({ typ: "kopie-pruefen" });
+  assert.equal(u.nachrichten.at(-1)?.kopie, false, "Seite erfaehrt, dass es vorbei ist");
 });
 
 await test("Kopie-Modus: Lesen geht an die Kopie, mit Anmeldung und Stand", async () => {
@@ -184,7 +229,7 @@ await test("Zurueck: Hauptserver antwortet auf /api/health -> sofort zurueck", a
   assert.equal(u.abrufe.length, 0, "innerhalb der Minute nicht fragen");
   u.zeit.t += 60_000;
   await u.melde({ typ: "kopie-pruefen" });
-  assert.equal(u.abrufe[0].url, HAUPT + "/api/health");
+  assert.equal(u.abrufe[0].url, PROBE);
   assert.equal(zustandIm(u).aktiv, "");
   assert.equal(u.nachrichten.at(-1).kopie, false);
   assert.equal(u.abruf("/api/sessions").antwort, null, "danach wieder Workbox");

@@ -95,11 +95,13 @@ Hauptserver antwortet; dauerhaft merken; bei leerer Liste vergessen.
 
 **Wann auf die Kopie geschaltet wird** (lockerer als beim Upload, weil Lesen nichts kaputt machen kann):
 - Der Hauptserver scheitert bei **zwei Anfragen im Abstand von mindestens 10 s** (Netzfehler, Zeitüberschreitung,
-  HTTP 5xx — nicht 4xx) UND die Kopie antwortet auf `<r>/api/health` mit 200 (~5 s Wartezeit). Antwortet auch die
+  HTTP 5xx — nicht 4xx), er antwortet **auch auf die Gegenprobe** `GET /api/health?db=1` nicht mit 200 (seit
+  26.12.2026: nach einer Pause im Hintergrund scheitern eingefrorene Anfragen des Handys, obwohl er läuft; `db=1` prüft
+  die Datenbank mit, ohne den Parameter antwortet der Endpunkt immer 200) UND die Kopie antwortet auf `<r>/api/health` mit 200 (~5 s Wartezeit). Antwortet auch die
   Kopie nicht, fehlt das Netz: nichts umschalten.
 - Auf der Kopie: alle Lese-Anfragen (`/api/…` GET, `/media/…`) gehen an `<r>` + derselbe Pfad, mit derselben
   Anmeldung. Uploads der Uhren/Recorder laufen weiter nach den Upload-Regeln oben.
-- Zurück: jede Minute `GET <Hauptserver>/api/health`; antwortet er mit 200, sofort zurück auf den Hauptserver.
+- Zurück: jede Minute `GET <Hauptserver>/api/health?db=1`; antwortet er mit 200, sofort zurück auf den Hauptserver.
 
 **Was der Nutzer sieht:**
 - Solange Antworten `X-Nur-Lesen` tragen: schmale Leiste oben, Text (alle Sprachen, Mundarten mit):

@@ -92,6 +92,8 @@ object LesendeKopie {
     private const val HOLEN_ALLE_MS = 6 * 3600 * 1000L
     private const val ZURUECK_MS = 60 * 1000L
     private const val PRUEF_ABSTAND_MS = 10 * 1000L
+    /** Hauptserver samt Datenbank (503, wenn sie weg ist). */
+    private const val HAUPT_PROBE = "/api/health?db=1"
 
     private val regel = KopieRegel()
     @Volatile private var ctx: Context? = null
@@ -158,6 +160,9 @@ object LesendeKopie {
         }
         Thread {
             try {
+                // Erst den Hauptserver selbst fragen: nach einer Pause im Hintergrund scheitern eingefrorene Anfragen,
+                // obwohl er laeuft (Fehlalarm 26.12.2026). Antwortet er, bleibt alles, wie es ist.
+                if (gesund(Api.BASE + HAUPT_PROBE)) { regel.erfolg(); return@Thread }
                 // Antwortet auch keine Kopie, fehlt das Netz: nichts umschalten.
                 liste.firstOrNull { gesund("$it/api/health") }?.let { umschalten(it) }
             } finally { pruefungLaeuft = false }
@@ -172,7 +177,7 @@ object LesendeKopie {
             // Zurueck: jede Minute GET <Hauptserver>/api/health; 200 → sofort zurueck.
             while (aktiv != null) {
                 try { Thread.sleep(ZURUECK_MS) } catch (_: InterruptedException) { return@Thread }
-                if (gesund(Api.BASE + "/api/health")) {
+                if (gesund(Api.BASE + HAUPT_PROBE)) {
                     aktiv = null
                     regel.erfolg()
                     Log.i(TAG, "Hauptserver wieder da")
