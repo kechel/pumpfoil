@@ -1069,6 +1069,9 @@ IN_REVIEW: list[dict] = [
     {"name": "iPhone + Apple Watch", "version": "1.1.74",
      # Build 86, am 25.12.2026 07:23 eingereicht (Jans Meldung, ASC „Warten auf Pruefung").
      "eingereicht": "2026-12-25",
+     # 26.12.: Apple-Mail „eligible for distribution" (Submission e50222af); Store-Lookup 17:03 noch 1.1.73. Sobald der Store
+     # 1.1.74 zeigt: _APP_META["ios"] + ["apple"], Eintrag hier raus, Changelog-Ereignis + Punkte 1243/1245/1246 mit ios 1.1.74.
+     "freigegeben": "2026-12-26",
      "items": [
          "The Performance board has moved from Home to Community, right next to the records.",
          "Home shows your best placing from your last ranked day and your season standing in one line, with a link to the board.",
