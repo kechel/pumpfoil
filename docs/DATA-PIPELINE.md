@@ -243,6 +243,7 @@ durch **denselben** Parser.
   FIT-`timestamp` hat Sekunden-Auflösung → auch hier Vielfache von 1000 ms.
 - Accel aus `accelerometer_data`-Messages, `calibrated_accel_*` in **milli-g** → int16 mit
   `accel_scale = 2048` (`_MG_TO_INT16`).
+  Sind die Felder nicht gefüllt, gelten `compressed_calibrated_accel_*` (gleiche Einheit) — so liefert Garmin Connect ältere Uhren aus (vívoactive HR, 26.12.2026).
 - ⚠️ **Die Rate wird geschätzt** (`fitimport.py:97`): `hz = round(len(xs) / span_s)` über die erste
   bis letzte Accel-Message, und bei `hz < 5 or hz > 200` **pauschal auf 25 gesetzt**. Das ist ein
   *dritter* unabhängiger Ratenschätzer neben `timebase.py` und `run_analysis` (§9.2).

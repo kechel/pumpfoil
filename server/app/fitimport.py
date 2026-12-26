@@ -254,14 +254,25 @@ def hoehe_from_records(records: list[dict], t0: datetime) -> list:
     return out
 
 
+def _accel_achsen(m: dict) -> tuple:
+    """x, y, z einer accelerometer_data-Message in milli-g.
+
+    Rueckfall (26.12.2026): sind die `calibrated_accel_*` nicht gefuellt, gelten die `compressed_calibrated_accel_*`
+    (FIT-Profil Feld 8-10, sint16, ebenfalls mG). Garmin Connect liefert die Aufnahmen aelterer Uhren (vivoactive HR) so aus,
+    obwohl die Uhr dieselben Werte als `calibrated_accel_*` schreibt. Immer alle drei Achsen aus EINEM Satz Felder."""
+    for satz in ("calibrated_accel_", "compressed_calibrated_accel_"):
+        xyz = tuple(m.get(satz + a) for a in "xyz")
+        if all(v is not None and not (isinstance(v, (list, tuple)) and all(w is None for w in v)) for v in xyz):
+            return xyz
+    return None, None, None
+
+
 def accel_from_messages(accel_msgs: list[dict]) -> tuple[bytes, int]:
     """accelerometer_data-Dicts -> (int16-LE-Bytes interleaved x,y,z, geschätzte Hz).
-    calibrated_accel_* sind Arrays je Message (milli-g)."""
+    calibrated_accel_* (sonst compressed_calibrated_accel_*) sind Arrays je Message (milli-g)."""
     xs, ys, zs = [], [], []
     for m in accel_msgs:
-        ax = m.get("calibrated_accel_x")
-        ay = m.get("calibrated_accel_y")
-        az = m.get("calibrated_accel_z")
+        ax, ay, az = _accel_achsen(m)
         if ax is None or ay is None or az is None:
             continue
         if not isinstance(ax, (list, tuple)):

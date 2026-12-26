@@ -27,6 +27,30 @@ def test_gps_from_records_skips_missing_position():
     assert speed == 4.0 and hr == 130
 
 
+def _accel_msg(satz, x, y, z):
+    return {"timestamp": T0, f"{satz}_x": x, f"{satz}_y": y, f"{satz}_z": z}
+
+
+def test_accel_rueckfall_auf_compressed_felder():
+    """Garmin Connect liefert die Beschleunigung aelterer Uhren als compressed_calibrated_accel_* (26.12.2026)."""
+    x, y, z = [404, 20], [52, -24], [-912, -1028]
+    normal, _ = accel_from_messages([_accel_msg("calibrated_accel", x, y, z)])
+    gepackt, _ = accel_from_messages([_accel_msg("compressed_calibrated_accel", x, y, z)])
+    assert len(normal) == 2 * 3 * 2 and gepackt == normal
+
+
+def test_accel_rueckfall_nur_wenn_die_ueblichen_felder_leer_sind():
+    voll = _accel_msg("calibrated_accel", [1000], [0], [0])
+    andere = _accel_msg("compressed_calibrated_accel", [5], [5], [5])
+    assert accel_from_messages([{**andere, **voll}]) == accel_from_messages([voll])
+    # vorhanden, aber nicht gefuellt (alles None) oder eine Achse fehlt -> der andere Satz, nie gemischt
+    leer = _accel_msg("calibrated_accel", (None,), (None,), (None,))
+    assert accel_from_messages([{**andere, **leer}]) == accel_from_messages([andere])
+    halb = {**voll, "calibrated_accel_z": None}
+    assert accel_from_messages([{**andere, **halb}]) == accel_from_messages([andere])
+    assert accel_from_messages([halb]) == (b"", 0)
+
+
 def test_accel_from_messages_scales_to_int16():
     # 2 Messages je 3 Samples, Werte in milli-g.
     msgs = [
