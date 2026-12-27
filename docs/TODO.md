@@ -1669,6 +1669,21 @@ kleinere Nummer im Store und muesste mit einer weiteren Version geheilt werden.
 
 ## 📥 Inbox
 
+### 27.12.2026 — Sensoren je Sportart auf der Uhr (NUR ANGEDACHT, Jan 27.12.; nichts gebaut)
+Jan: bei Seilspringen GPS aus und nicht darauf warten, bei Tanzen den Kreisel dazu; „scheint der naechste logische schritt zu werden".
+- **Stand:** Sportart ist vor dem Start waehlbar (Garmin VOLL-Build, Wear, Apple, Zepp, Huawei), geht aber nur als `sport_class` in die Meta;
+  GPS laeuft schon im Startbild. Server nimmt `kind=gyro` und `kind=hr` an (Handy bzw. Tanz-App), Seilspringen rechnet ohne GPS.
+- **Idee:** Server schickt je Eintrag in `sports` ein Sensor-Profil (z. B. gps 0/1, gyro 0/1), nur an Uhren, die `sp=2` fragen; fehlt es oder ist es
+  unbekannt: alles wie heute. Neue Sportart = Server-Eintrag, kein App-Release. Profil NICHT in `sportarten.json` (Eintraege haengen an
+  FREIGEGEBEN.json), sondern in ein eigenes Modul wie `app/training.py`.
+- **Haengt heute am GPS:** Puls (Garmin + Wear nur in den GPS-Punkten; die normale Auswertung liest `kind=hr` nicht), Auto-Start,
+  „GPS suchen"/Tempo-Felder, Lauf-Anzeige und Alarme. Wear: Vordergrunddienst laeuft immer mit Typ `location`.
+- **Mengen (gerechnet):** Kreisel = +9 KB/min wie Accel bei 25 Hz; Accel + Kreisel ohne GPS 18 statt 11,5 KB/min. Nur Uhren mit genug Ablage.
+- **Risiko:** falsche Sportart gewaehlt = Strecke unwiederbringlich weg -> nur Sportarten, die nie GPS brauchen, im Startbild deutlich „ohne GPS".
+- **Tanz:** feste Regel „nur watch/ -> watch-dance/" steht dagegen; hoechstens Kreisel in `watch/` neu schreiben, Erkennung bleibt in der Tanz-App.
+  Taenze ueber Abende hinweg nur ~20 % richtig (docs/TANZ.md) -> als Sportart nur Aufzeichnung, keine Tanz-Erkennung.
+- **Reihenfolge:** (1) GPS aus + Puls-Kanal, zuerst Wear oder Apple; (2) Garmin; (3) Kreisel. Zahlen 27.12.: Seilspringen 1 Session/1 Fahrer.
+
 ### 26.12.2026 — vivoactive HR als Aufnahme-Uhr (ZURUECKGESTELLT, Jans OK 26.12.)
 Bisher ein einziger Nutzer mit dieser Uhr, der eine eigene kleine Aufnahme-App nutzt; deren Beschleunigung kommt seit 84400f02d ueber
 Garmin Connect an (`compressed_calibrated_accel_*`). **Wieder aufnehmen, wenn sich weitere melden.**
