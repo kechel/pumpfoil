@@ -18,8 +18,9 @@ using Toybox.Lang;
 //   4  Summe      Foil-Zeit (min)
 //   5  Summe      laengster Lauf (m)
 //   6  Summe      Hoechsttempo in Laeufen (km/h)
-// Es sind die LIVE-Werte der Uhr (Erkennung um die Ein-/Aussteige-Verweilzeit verzoegert, ~3 s), nicht die Server-
-// Auswertung — pumpfoil.org kann leicht abweichen.
+// Es sind die LIVE-Werte der Uhr (nur GPS), nicht die Server-Auswertung. Die Summen (2-6) sind seit 27.12.2026 an den Server
+// angeglichen (Anfang/Ende samt Strecke, LaufRand.mc; Hoechsttempo = 3-s-Median nur in Laeufen): Foil-Strecke im Median 3 %
+// daneben. Kurve und Runden (0, 1) kann eine FIT-Datei nicht zurueckdatieren — sie beginnen ~4 s nach dem Losfahren.
 (:layouts)
 module FitFelder {
     var _s = null;          // ActivityRecording.Session
@@ -65,7 +66,9 @@ module FitFelder {
     }
 
     // Vor save(): Summen setzen; offenNr = Nummer des noch laufenden Laufs (0 = keiner) fuer die letzte Runde.
-    function abschluss(laeufe, distM, durMs, vmaxMps, offenNr) {
+    // offenM = Laenge dieses noch laufenden Laufs.
+    function abschluss(laeufe, distM, durMs, vmaxMps, offenNr, offenM) {
+        if (offenM > _laengster) { _laengster = offenM; }
         if (_f != null) {
             try {
                 (_f[1] as FitContributor.Field).setData(offenNr);
@@ -82,12 +85,12 @@ module FitFelder {
     function weg() { _s = null; _f = null; }
 }
 
-// LITE + ENG: keine eigenen Felder.
+// LITE + ENG: keine eigenen Felder. `(:full)` = ruft nur ENG auf, fehlt in LITE.
 (:nolayouts)
 module FitFelder {
-    function anlegen(s) {}
+    (:full) function anlegen(s) {}
     function sekunde(foil) {}
     function runde(nr, distM) {}
-    function abschluss(laeufe, distM, durMs, vmaxMps, offenNr) {}
-    function weg() {}
+    (:full) function abschluss(laeufe, distM, durMs, vmaxMps, offenNr, offenM) {}
+    (:full) function weg() {}
 }

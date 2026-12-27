@@ -366,7 +366,7 @@ def device_config(
     crash: int | None = Query(None),  # Lauf-Canary: Phase, in der der letzte App-Lauf starb (1-4)
     mem: int | None = Query(None, ge=0),      # Spitzen-Speicherverbrauch der App in KB
     memtot: int | None = Query(None, ge=0),   # Systemspeicher der Uhr in KB (Modell-Konstante)
-    sp: int | None = Query(None),   # 1 = die Uhr kann eine Sportart waehlen -> Liste mitliefern
+    sp: int | None = Query(None),   # 1 = die Uhr kann eine Sportart waehlen -> Liste mitliefern; 2 = dazu Sensoren je Sportart
     minimal: int | None = Query(None, alias="min"),   # 1 = Garmin-Minimal-Recorder (96 KB), s. MINIMAL_KEYS
     fb: int | None = Query(None),   # 1 = die Uhr kann Ersatz-Server (nur Federation-Fork: federation/ausweich.config_feld)
 ) -> dict:
@@ -718,6 +718,10 @@ def device_config(
     # `sp=1` fragen — ausgelieferte Apps (Garmin mit wenig Speicher!) bekommen kein Byte mehr.
     if sp:
         cfg["sports"] = sportarten_fuer_uhr(db, device.user_id, settings)
+        if isinstance(sp, int) and sp >= 2:   # (direkter Aufruf aus device_config_kompakt: sp ist dort kein Wert)
+            # Sensoren je Sportart und Zusatz-Sportarten (27.12.2026, app/uhrsensoren.py)
+            from .. import uhrsensoren
+            cfg["sports"] = uhrsensoren.ergaenzen(cfg["sports"], db.get(models.User, device.user_id), settings)
     if device.platform == "zepp":   # Sammel-Upload (s. ZEPP_UPLOAD_SAMMEL); aeltere Zepp-Apps ignorieren den Schluessel
         cfg["uploadBatch"] = ZEPP_UPLOAD_SAMMEL
     if minimal == 1:

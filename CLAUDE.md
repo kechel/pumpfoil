@@ -50,5 +50,6 @@ Atlas beim nächsten Start.
 - **Web, Android und iOS im selben Zug:** Eine Fahrer-Funktion ist erst fertig, wenn sie in allen dreien ist (nur im Web:
   Admin, Media, Nerd-Artikel, Push-Meldungen). Jede Einreichung ist Handarbeit für Jan → „einreichen“ erst sagen, wenn Web und beide Apps am
   Code abgeglichen sind und nichts mehr fehlt; sonst vorher nennen, was fehlt.
-- **Tanz-App:** Code fließt nur `watch/` → `watch-dance/`, nie umgekehrt.
+- **Tanz-App:** Code fließt nur `watch/` → `watch-dance/`, nie umgekehrt. Ausnahme (Jan 27.12.2026): die Aufnahme ohne GPS mit
+  Kreisel steht als eigene Fassung in `watch/source/Sensoren.mc`; Tanz-Erkennung und -Bedienung bleiben in `watch-dance/`.
 - **Stil:** Jan ist ITler — knapp und technisch, deutsch. Ein Befehl pro Code-Box.

@@ -326,7 +326,7 @@ module Uploader {
         var uuid = _queue[0];
         _queue.remove(uuid);
         var fb = Storage.getValue("fb_liste");
-        _job = (fb instanceof Lang.Dictionary) ? new ErsatzJob(uuid, fb) : new SessionSyncJob(uuid);
+        _job = (fb instanceof Lang.Dictionary) ? new ErsatzJob(uuid, fb) : new SensorJob(uuid);
         _job.begin();
     }
 
@@ -393,7 +393,7 @@ module Uploader {
                 if (st["accel_chunks"] instanceof Lang.Number) { na = st["accel_chunks"]; }
                 if (st["gps_chunks"] instanceof Lang.Number) { ng = st["gps_chunks"]; }
             }
-            for (var k = 0; k < na; k++) { Storage.deleteValue("ca_" + u + "_" + k); }
+            for (var k = 0; k < na; k++) { Storage.deleteValue("ca_" + u + "_" + k); Sensoren.loeschen(u, k); }
             for (var k = 0; k < ng; k++) { Storage.deleteValue("cg_" + u + "_" + k); }
             Storage.deleteValue("state_" + u);
             Storage.deleteValue("meta_" + u);

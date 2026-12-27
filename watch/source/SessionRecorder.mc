@@ -595,8 +595,10 @@ class SessionRecorder {
         // Sportarten VOR dem Layout-Ausstieg unten: sie haengen nicht an `layoutsOn`. Fehlt der
         // Key (alter Server), bleibt der Cache.
         if (data.hasKey("sports")) {
+            var vorher = Sensoren.ohneGps();
             var sl = Sport.setze(data["sports"]);
             if (sl != null) { _store("sports_config", sl); }
+            if (!_recording && Sensoren.ohneGps() != vorher) { startGps(); }
         }
         if (!data.hasKey("layoutsOn")) { return; }
         var lay = {
@@ -760,9 +762,10 @@ class SessionRecorder {
     (:full) function kbPerMin() {
         // waehrend der Aufnahme zaehlt, was WIRKLICH laeuft: nach dem Umschalten auf nur GPS (unter
         // 100 KB frei, s. _gpsPunkt) rechnet die Restzeit mit GPS allein
-        var gpsOnly = recordMode.equals("gps") || _isLowMem() || (_recording && !_accelOn);
-        var hz = gpsOnly ? 0 : (recordMode.equals("lite") ? ACCEL_HZ_LITE : ACCEL_HZ);
+        var gpsOnly = ((recordMode.equals("gps") || _isLowMem()) && !Sensoren.eigen()) || (_recording && !_accelOn);
+        var hz = gpsOnly ? 0 : ((recordMode.equals("lite") && !Sensoren.eigen()) ? ACCEL_HZ_LITE : ACCEL_HZ);
         var accel = (hz * 60.0 / ACCEL_CHUNK_SAMPLES) * Uploader.KB_PER_ACCEL_CHUNK;
+        if (Sensoren.gyro()) { accel = accel * 2; }
         // Chunk-ZIEL, nicht die Konstante: auf kleinen Uhren sind es 30 Samples, also mehr
         // Chunks je Minute bei entsprechend kleinerem Chunk — die KB/min bleiben gleich, aber
         // die Rechnung muss zur tatsaechlichen Geometrie passen (s. Uploader.pendingKb()).
@@ -1140,7 +1143,7 @@ class SessionRecorder {
                     _store("gnss_mode", gnssMode);
                     // Sofort wirksam machen: GPS laeuft seit App-Start: neu anfordern, sonst
                     // greift die Aenderung erst beim naechsten Start.
-                    try { enableGps(); } catch (eg) { }
+                    try { startGps(); } catch (eg) { }
                 }
             }
             if (data.hasKey("recordMode") && data["recordMode"] != null) {
@@ -1443,6 +1446,7 @@ class SessionRecorder {
 
     (:full) function start() {
         if (_recording) { return; }
+        Sensoren.beiStart();   // GPS/Kreisel dieser Sportart fuer die ganze Aufnahme festhalten (Sensoren.mc)
         stopped = false;
         storageFull = false;
         _paused = false; _pausedMs = 0; _pauseStartedMs = 0; _pauseBeiMs = 0; _pauseListe = [];
@@ -1466,11 +1470,12 @@ class SessionRecorder {
         var gsp = Storage.getValue("gps_sparen");
         // Zeit der letzten Position (12) mitnehmen: GPS laeuft seit App-Start, sie gilt weiter.
         // (14) System.getTimer() beim Start = Nullpunkt der ms-Zeitachse (s. _elapsedMs).
-        _gZ = [[], [], 0, 0, 0, 0, (gsp instanceof Lang.Boolean) && gsp, false, [], 0, {}, 0, _gZ[12], 0, System.getTimer()];
+        _gZ = [[], [], 0, 0, 0, 0, (gsp instanceof Lang.Boolean) && gsp && !Sensoren.eigen(), false, [], 0, {}, 0, _gZ[12], 0, System.getTimer()];
         // _hasGpsFix NICHT zurücksetzen: GPS läuft seit App-Start vorgewärmt weiter. Ob er noch
         // FRISCH ist, sagt hasGpsFix() (s. gpsPoor) — sonst „GPS suchen" mitten in der Aufnahme.
         _syncTickCounter = 0;
         Wege.beiStart();
+        Sensoren.wege();
         _registerSession();
         _saveState(false);
         // Object-Store voll: trotzdem aufnehmen, mit und ohne Garmin-Verknuepfung (1.0.101, Jan 06.11.2026). Bis 1.0.100
@@ -1485,6 +1490,7 @@ class SessionRecorder {
         _foiling = false; _enterStreak = 0; _exitStreak = 0; _runCount = 0;
         _runEndedMs = -100000;
         LaufLuecke.reset();
+        LaufRand.reset();
         _runStartMs = 0; _runStartDist = 0.0; _runMaxSpeed = 0.0;
         _lastRunDurMs = 0; _lastRunDistM = 0.0; _lastRunMaxSpeed = 0.0; _lastRunAvgSpeed = 0.0;
         _lastRunStartMs = 0; _lastRunStartDist = 0.0; _minSpeedSeitEnde = 99.0; _runIstFortsetzung = false;
@@ -1496,14 +1502,15 @@ class SessionRecorder {
         // ohne Roh-Beschleunigungs-Stream zeichnen GPS-only auf (Server -> gps_only).
         // Im "gps"-Modus (speicherarme Uhren) bewusst KEIN Accel -> minimaler Speicher.
         _accelOn = false;
-        var gpsOnly = recordMode.equals("gps") || _isLowMem();
-        _accelHz = recordMode.equals("lite") ? ACCEL_HZ_LITE : ACCEL_HZ;
+        var gpsOnly = (recordMode.equals("gps") || _isLowMem()) && !Sensoren.eigen();
+        _accelHz = (recordMode.equals("lite") && !Sensoren.eigen()) ? ACCEL_HZ_LITE : ACCEL_HZ;
         var logger = null;
         // Beschleunigung in die FIT: bisher nur ohne gpsOnly; jetzt entscheidet der Server (Wege.fitAccel), Standard
         // wie bisher. Speicherarme Uhren mit Garmin-Verknuepfung bekommen sie so ueber Garmin Connect (05.11.2026).
         if (Wege.fitAccel(!gpsOnly) && Toybox has :SensorLogging) {
             try {
-                logger = new SensorLogging.SensorLogger({:accelerometer => {:enabled => true}});
+                logger = Sensoren.logger();   // mit Kreisel, wenn die Sportart ihn will
+                if (logger == null) { logger = new SensorLogging.SensorLogger({:accelerometer => {:enabled => true}}); }
             } catch (e) {
                 logger = null;
             }
@@ -1535,6 +1542,8 @@ class SessionRecorder {
         } else {
             if (Activity has :SPORT_SURFING) { sessOpts[:sport] = Activity.SPORT_SURFING; }
         }
+        var ohneFoil = Sensoren.aktivitaet();   // Sportart ohne GPS: eigener Name und Typ (Sensoren.mc)
+        if (ohneFoil != null) { sessOpts = ohneFoil; }
         if (logger != null) { sessOpts[:sensorLogger] = logger; }
         _fitSession = null;
         try {
@@ -1542,19 +1551,21 @@ class SessionRecorder {
         } catch (e) {
             _fitSession = null;
         }
-        FitFelder.anlegen(_fitSession);   // eigene Felder in Garmin Connect (nur VOLL-Build, s. FitFelder.mc)
+        if (ohneFoil == null) { FitFelder.anlegen(_fitSession); }   // eigene Felder in Garmin Connect (nur VOLL-Build, s. FitFelder.mc)
 
         // GPS kontinuierlich.
-        enableGps();
+        startGps();
 
         // Roh-Accel-Stream (falls das Gerät es bietet + nicht GPS-only). period<=4 s.
         // Rate je Modus (full=25, lite=10). Kann ein Gerät es nicht, bleibt es GPS-only.
         if (!gpsOnly && Sensor has :registerSensorDataListener) {
             try {
-                Sensor.registerSensorDataListener(method(:onAccel), {
-                    :period => 1,
-                    :accelerometer => { :enabled => true, :sampleRate => ACCEL_HZ }
-                });
+                if (!Sensoren.abonnieren(method(:onAccel), ACCEL_HZ)) {
+                    Sensor.registerSensorDataListener(method(:onAccel), {
+                        :period => 1,
+                        :accelerometer => { :enabled => true, :sampleRate => ACCEL_HZ }
+                    });
+                }
                 _accelOn = true;
             } catch (e) {
                 _accelOn = false;
@@ -1607,8 +1618,12 @@ class SessionRecorder {
         _saveState(true);
         // FIT-Session zuletzt schließen — schlägt das fehl, sind unsere Chunks längst sicher.
         if (_fitSession != null) {
-            var offen = !_foiling ? 0 : (_runIstFortsetzung ? _runCount : _runCount + 1);
-            FitFelder.abschluss(_runCount, allRunsDistanceM(), allRunsDurationMs(), _maxSpdSeen, offen);
+            // Laeuft beim Stopp noch ein Lauf, zaehlt er ganz oder gar nicht (Anzahl, Summen, laengster) — wie am Server ab der
+            // Mindestdauer. Bis 27.12.2026 steckte er in den Summen, aber nicht in der Anzahl und nicht im laengsten Lauf.
+            var gilt = _foiling && (_runIstFortsetzung || runDurationMs() >= MIN_RUN_MS);
+            var offen = !gilt ? 0 : (_runIstFortsetzung ? _runCount : _runCount + 1);
+            FitFelder.abschluss(gilt ? offen : _runCount, gilt ? allRunsDistanceM() : _sumRunDistM,
+                gilt ? allRunsDurationMs() : _sumRunDurMs, maxSpeed(), offen, gilt ? runDistanceM() : 0.0);
             try { _fitSession.stop(); _fitSession.save(); } catch (e) {}
             _fitSession = null;
         }
@@ -1617,6 +1632,7 @@ class SessionRecorder {
         // Daten liegen sicher in Storage; hochgeladen wird erst beim nächsten App-Start
         // bzw. manuell über Einstellungen -> Upload/Sync.
         Wege.beiStop();
+        Sensoren.beiStop();
     }
 
     // Aufnahme VERWERFEN (Phase-2-Halten, 6 s): stoppen OHNE zu speichern/hochladen und
@@ -1640,6 +1656,7 @@ class SessionRecorder {
         }
         stopped = false;   // kein „Gespeichert"-Screen -> zurück zum Start-Screen
         Wege.beiStop();
+        Sensoren.beiStop();
     }
 
     function isPaused() { return _paused; }
@@ -1691,15 +1708,18 @@ class SessionRecorder {
         if (dauer > 0) { _pauseListe.add([_pauseBeiMs, dauer]); }
         _paused = false;
         LaufLuecke.reset();            // eine Luecke ueber die Pause hinweg ist keine (s. LaufLuecke.mc)
+        LaufRand.leeren();
         Uploader.setPauseSync(false);  // Teil-Upload der laufenden Session beenden
         Uploader.setRecording(true);   // Aufnahme laeuft wieder -> kein Sync (s. pause())
-        enableGps();
+        startGps();
         if (_accelOn) {
             try {
-                Sensor.registerSensorDataListener(method(:onAccel), {
-                    :period => 1,
-                    :accelerometer => { :enabled => true, :sampleRate => ACCEL_HZ }
-                });
+                if (!Sensoren.abonnieren(method(:onAccel), ACCEL_HZ)) {
+                    Sensor.registerSensorDataListener(method(:onAccel), {
+                        :period => 1,
+                        :accelerometer => { :enabled => true, :sampleRate => ACCEL_HZ }
+                    });
+                }
             } catch (e) { _accelOn = false; }
         }
         if (_fitSession != null) { try { _fitSession.start(); } catch (e) {} }
@@ -1708,7 +1728,7 @@ class SessionRecorder {
     // Alle Storage-Keys der LAUFENDEN Session löschen + aus dem sessions-Index nehmen.
     (:full) hidden function _purgeCurrent() as Void {
         if (_sessionUuid == null) { return; }
-        for (var i = 0; i <= _accelChunkIndex; i++) { Storage.deleteValue("ca_" + _sessionUuid + "_" + i); }
+        for (var i = 0; i <= _accelChunkIndex; i++) { Storage.deleteValue("ca_" + _sessionUuid + "_" + i); Sensoren.loeschen(_sessionUuid, i); }
         for (var i = 0; i <= _gpsChunkIndex; i++) { Storage.deleteValue("cg_" + _sessionUuid + "_" + i); }
         Storage.deleteValue("state_" + _sessionUuid);
         Storage.deleteValue("meta_" + _sessionUuid);
@@ -1856,7 +1876,7 @@ class SessionRecorder {
     // Nicht direkt nach einem Stopp (stopped) und nur mit GPS-Fix; kurze Vibration als
     // Bestätigung, damit man weiß, dass jetzt aufgezeichnet wird.
     hidden function _maybeAutoStart() as Void {
-        if (!autoStart || stopped || !startVorne || !hasGpsFix()) { _autoStreak = 0; _idleTicks = 0; return; }
+        if (!autoStartOn() || stopped || !startVorne || !hasGpsFix()) { _autoStreak = 0; _idleTicks = 0; return; }
         // Vorlauf: erst nach AUTO_START_LEAD s auf dem Start-Screen scharf schalten (Zeit, um
         // z.B. ins Einstellungs-Menü zu wechseln). Zähler wird bei Aufnahme/Stopp/GPS-Verlust
         // zurückgesetzt -> startet nach Session-Ende erneut.
@@ -1878,6 +1898,7 @@ class SessionRecorder {
     // Kurzlabel des Aufzeichnungsmodus für den Start-Screen (zeigt, ob die Config geladen wurde):
     // "25 Hz" (full) | "10 Hz" (lite/sparsam) | "GPS" (nur GPS, ohne Hz-Zahl).
     (:full) function recordRateLabel() {
+        if (Sensoren.gyro()) { return ACCEL_HZ.format("%d") + " Hz + Gyro"; }
         if (recordMode.equals("gps") || _isLowMem()) { return "GPS"; }
         var hz = recordMode.equals("lite") ? ACCEL_HZ_LITE : ACCEL_HZ;
         return hz.format("%d") + " Hz";
@@ -1964,7 +1985,8 @@ class SessionRecorder {
     }
 
     // Für den Start-Screen: ist Auto-Start aktiv (zum Einblenden des Hinweises)?
-    function autoStartOn() { return autoStart; }
+    (:layouts) function autoStartOn() { return autoStart && !Sensoren.ohneGps(); }   // haengt am GPS-Tempo
+    (:nolayouts) function autoStartOn() { return autoStart; }
     // Auto-Start scharf (Vorlauf-Countdown durch)?
     function autoArmed() { return hasGpsFix() && _idleTicks >= AUTO_START_LEAD; }
     // Verbleibende Vorlauf-Sekunden für die Countdown-Anzeige (0 = scharf).
@@ -1979,6 +2001,7 @@ class SessionRecorder {
     // GPS-State-Machine für die Live-Lauferkennung (1-Hz-Tick).
     // Gibt true zurück, wenn gerade ein Lauf zu Ende ging.
     hidden function _updateRun(v3, vInst, dist, tMs) {
+        LaufRand.tick(tMs, dist, v3);
         if (!_foiling) {
             LaufLuecke.trennen = false;   // nur im Lauf von Bedeutung (s. LaufLuecke.mc)
             // Kleinsten Wert seit dem Lauf-Ende IMMER mitfuehren — auch waehrend des Cooldowns.
@@ -2026,9 +2049,10 @@ class SessionRecorder {
                         if (_lastRunMaxSpeed > _runMaxSpeed) { _runMaxSpeed = _lastRunMaxSpeed; }
                         if (_lastRunMaxHr > _runMaxHr) { _runMaxHr = _lastRunMaxHr; }
                     } else {
-                        // Start rückdatieren auf den ersten schnellen Tick.
-                        _runStartMs = tMs - RUN_ENTER_DWELL * 1000;
-                        _runStartDist = dist;
+                        // Start zurueckdatieren wie der Server: erste schnelle Sekunde bzw. Losfahren (LaufRand.mc).
+                        var an = LaufRand.anfang(tMs - RUN_ENTER_DWELL * 1000, dist);
+                        _runStartMs = an[0];
+                        _runStartDist = an[1];
                         _runMaxSpeed = _spdMaxClean[3];
                         _runMaxHr = (_currentHr != null && _currentHr > 0) ? _currentHr : 0;
                         resetMarks();   // neuer Lauf -> Marken von vorn (Fortsetzung nicht)
@@ -2047,19 +2071,14 @@ class SessionRecorder {
             if (_exitStreak >= RUN_EXIT_DWELL || trennen) {
                 _foiling = false;
                 _enterStreak = 0;
-                // Ende rückdatieren auf den ersten langsamen Tick.
-                var durMs = tMs - RUN_EXIT_DWELL * 1000 - _runStartMs;
-                var distM = dist - _runStartDist;
                 _minSpeedSeitEnde = 99.0;
                 _runEndedMs = tMs;   // Re-Arm-Cooldown starten
-                // Lag vor dem Ende eine GPS-Luecke, ueber die er nicht weitergefahren ist (Sturz, Uhr unter
-                // Wasser), hat die Uhr dort mit der eingefrorenen letzten Geschwindigkeit weitergezaehlt:
-                // Lauf endet am letzten guten Fix (12.11.2026, Uhr 1:34 / Server 1:09).
-                var sn = LaufLuecke.schnitt(tMs, _runStartMs);
-                if (sn != null) {
-                    durMs = sn[0] - _runStartMs;
-                    distM = sn[1] - _runStartDist;
-                    if (sn[2] > 0) { _runMaxHr = sn[2]; }
+                // Ende zurueckdatieren, samt GPS-Luecke davor: [Zeit, Strecke, Kernzeit ms, Kernstrecke m, Max-Puls bei Sturz] (LaufRand.mc)
+                var en = LaufRand.abschluss(tMs - RUN_EXIT_DWELL * 1000, dist, tMs, trennen, _runStartMs, _runStartDist);
+                var durMs = en[0] - _runStartMs;
+                var distM = en[1] - _runStartDist;
+                if (en[4] != null) {
+                    if (en[4] > 0) { _runMaxHr = en[4]; }
                     _minSpeedSeitEnde = 0.0;   // echter Stopp -> ein Neustart ist keine Fortsetzung
                     // Getrennt, aber es geht schnell weiter: kein Cooldown gegen den neuen Lauf.
                     if (trennen) { _runEndedMs = tMs - RUN_REARM_COOLDOWN_MS; }
@@ -2068,8 +2087,8 @@ class SessionRecorder {
                 if (distM < 0.0) { distM = 0.0; }
                 // Zu kurz oder zu langsam -> war kein Lauf: weder zaehlen noch anzeigen.
                 // Eine Fortsetzung ist ausgenommen (sie verlaengert einen schon gueltigen Lauf).
-                var schnellGenug = (durMs > 0) && ((distM / (durMs / 1000.0)) >= MIN_RUN_AVG_MPS);
-                if (!_runIstFortsetzung && (durMs < MIN_RUN_MS || !schnellGenug)) {
+                var schnellGenug = (en[2] > 0) && ((en[3] / (en[2] / 1000.0)) >= MIN_RUN_AVG_MPS);
+                if (!_runIstFortsetzung && (en[2] < MIN_RUN_MS || !schnellGenug)) {
                     _runMaxHr = 0;
                     return false;
                 }
@@ -2119,7 +2138,14 @@ class SessionRecorder {
     // --- Sensor-Callbacks --- (nur Roh-Datenerfassung für die spätere Auswertung)
     // GPS schon beim App-Start vorwärmen (nicht-blockierend) -> beim Drücken von
     // START ist der Fix meist schon da. Im Idle wird NICHT gepuffert (s. onPosition).
-    function startGps() as Void {
+    // Auch nach einem Wechsel der Sportart: ohne GPS (Sensoren.mc) aus, und alte Werte nicht stehen lassen — sonst „bereit" oder
+    // ein Auto-Start aus dem letzten Tempo, sobald wieder eine Sportart mit GPS gewaehlt ist.
+    (:layouts) function startGps() as Void {
+        if (!Sensoren.ohneGps()) { enableGps(); return; }
+        try { Position.enableLocationEvents(Position.LOCATION_DISABLE, method(:onPosition)); } catch (e) {}
+        _gpsQuality = 0; _hasGpsFix = false; _idleSpeed = 0.0; _gnssStufe = 0; _gnssBei = 0;
+    }
+    (:nolayouts) function startGps() as Void {
         enableGps();
     }
 
@@ -2240,6 +2266,7 @@ class SessionRecorder {
         // Abgesichert: ein fehlerhafter Positions-Callback darf die Aufnahme nicht beenden.
         try {
             _gnssOk = true;          // Events kommen an -> Wachhund entwarnen
+            if (Sensoren.ohneGps()) { return; }   // Nachzuegler nach dem Abschalten
             // Ein Event OHNE Position heisst „kein GPS" — die Qualitaet blieb sonst auf dem letzten
             // guten Wert stehen, und die Uhr zeigte REC mit 0 km/h statt „GPS suchen" (ein Nutzer, 25.10.2026).
             if (info == null || info.position == null) { _gpsQuality = 0; return; }
@@ -2442,6 +2469,7 @@ class SessionRecorder {
     // halten kurze Aussetzer aus, ohne dass die Ansicht flackert.
     (:lite) function hasGpsFix() { return _hasGpsFix; }
     (:full) function hasGpsFix() {
+        if (Sensoren.ohneGps()) { return true; }   // nicht auf GPS warten
         return _hasGpsFix && !(gpsPoor() && System.getTimer() - _gZ[13] >= 3000);
     }
 
@@ -2534,6 +2562,9 @@ class SessionRecorder {
                 z[8] = [];
             }
             if (_accelCount == 0 && roh > 0) { _accelBufT0 = t0p; }
+            Sensoren.paket(sensorData, roh);       // Kreisel im selben Takt (nur Sportarten, die ihn wollen)
+            var zl = Sensoren.zeile(jetzt);        // ohne GPS: Puls & Co. als eigene Zeile in den GPS-Bloecken
+            if (zl != null) { _gpsBuf.add(zl); _flushGps(false); }
             for (var i = 0; i < roh; i++) {
                 if (teil) {
                     var c2 = z[11]; z[11] = c2 + 1;
@@ -2643,6 +2674,7 @@ class SessionRecorder {
     // #14085). Merkt sich in _gZ[13], seit wann (fuer hasGpsFix).
     (:lite) function gpsPoor() { return _gpsQuality < Position.QUALITY_USABLE; }
     (:full) function gpsPoor() {
+        if (Sensoren.ohneGps()) { return true; }   // kein Tempo, keine Laeufe
         var z = _gZ;
         var t = System.getTimer();
         var p = _gpsQuality < Position.QUALITY_USABLE || z[12] == 0 || t - z[12] > 60000;
@@ -2837,9 +2869,11 @@ class SessionRecorder {
             // wieder frei (nach Sync), läuft die Aufnahme normal weiter.
             _accelBuf = new [0]b;
             _accelCount = 0;
+            Sensoren.verwerfen();
             storageDropped++;
             return;
         }
+        Sensoren.sichern(_sessionUuid, _accelChunkIndex);
         // Startzeit des Chunks festhalten. Deckel 600 Eintraege (~10 h bei 60-s-Chunks):
         // laeuft eine Session laenger, fehlen den spaeten Chunks die Zeiten und der Server
         // faellt fuer sie auf die gemessene Rate zurueck — besser als ein wachsendes Dict,
@@ -2852,7 +2886,7 @@ class SessionRecorder {
         }
         _accelBufT0 = null;
         _accelChunkIndex++;
-        _gZ[9] = _gZ[9] + _accelCount;
+        _gZ[9] = _gZ[9] + (Sensoren.gyro() ? 2 * _accelCount : _accelCount);   // nur fuer den Platz (pendingKb): Kreisel ist gleich gross
         _accelBuf = new [0]b;
         _accelCount = 0;
         _saveState(false);

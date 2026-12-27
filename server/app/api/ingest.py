@@ -107,6 +107,9 @@ def start_session(
     db: Session = Depends(get_db),
 ) -> SessionStartOut:
     s = db.query(models.Session).filter_by(session_uuid=body.session_uuid).first()
+    # „Dance" als Sportart in der Pumpfoil-App (27.12.2026, app/uhrsensoren.py) = Aufnahme der Tanz-App: ab hier derselbe Weg.
+    if body.sport_class == "dance":
+        body.sport = "dance"
     if s is None:
         # Standard-Foil des Nutzers beim Anlegen fest zuordnen (änderbar).
         import json as _json

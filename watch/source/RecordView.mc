@@ -274,6 +274,8 @@ class RecordView extends WatchUi.View {
     }
 
     (:full) hidden function _ring(state) {
+        // Sportart ohne GPS: Tempo- und Lauf-Seiten waeren leer -> Uhrzeit, Puls, Dauer.
+        if (Sensoren.ohneGps()) { return [[0, Config.FIELD_CLOCK, Config.FIELD_HR, Config.FIELD_TIMER]]; }
         var ring = _setFor(state);
         if (state == :onFoil || !_rec.browseAll) { return ring; }
         // „Auch die übrigen Seiten": erst die des Zustands, dann der Rest in fester Reihenfolge —
@@ -553,7 +555,12 @@ class RecordView extends WatchUi.View {
             if (minLinks >= 0) { puffer = "~" + minLinks.toString() + " " + Strings.s("start.bufferMin"); }
         }
         var mw = _usableWidth(dc, y + fh / 2);
-        if (_rec.hasGpsFix()) {
+        if (Sensoren.ohneGps()) {
+            // Deutlich sagen: diese Aufnahme bekommt keine Strecke (nachtraeglich nicht zu holen).
+            dc.setColor(FARBE_ORANGE, Graphics.COLOR_TRANSPARENT);
+            y += _drawWrap(dc, w / 2, y, xf, _zusammen(dc, xf, mw,
+                (puffer != null) ? [Strings.s("gps.off"), puffer, rl] : [Strings.s("gps.off"), rl]), false) + luft;
+        } else if (_rec.hasGpsFix()) {
             dc.setColor(FARBE_GRUEN, Graphics.COLOR_TRANSPARENT);
             var auto = Strings.s("auto.short");
             if (_rec.autoStartOn() && !_rec.autoArmed()) { auto += " " + _rec.autoLead() + "s"; }

@@ -117,6 +117,7 @@ module Strings {
     // Start-/GPS-/Stop-Screen (Teil 1)
     function _a0(key as Lang.String) {
         if (key.equals("gps.ready"))      { return ["GPS bereit", "GPS bereit", "GPS bereit", "GPS ready", "GPS prêt", "GPS pronto", "GPS listo", "GPS pronto", "GPS siap", "GPS готов", "GPS klaar", "GPS valmis", "GPS připraveno", "GPS klar", "GPS gotowy"]; }
+        if (key.equals("gps.off"))        { return ["ohne GPS", "ohni GPS", "ohne GPS", "no GPS", "sans GPS", "senza GPS", "sin GPS", "sem GPS", "tanpa GPS", "без GPS", "geen GPS", "ei GPS:ää", "bez GPS", "uten GPS", "bez GPS"]; }
         if (key.equals("upd.store"))      { return ["Update im Store", "Update im Store", "Update im Store", "Update in store", "Màj dispo", "Aggiornamento", "Actualización", "Atualização na loja", "Pembaruan di store", "Обновление в сторе", "Update in store", "Päivitys storessa", "Aktualizace v obchodě", "Oppdater i store", "Aktualizacja w sklepie"]; }
         if (key.equals("auto.short"))     { return ["Auto-Start", "Auto-Start", "Auto-Start", "auto-start", "auto-départ", "avvio auto", "inicio auto", "início auto", "mulai-otom", "автостарт", "auto-start", "autom. start", "autostart", "auto-start", "auto-start"]; }
         if (key.equals("gps.searching"))  { return ["GPS suchen…", "GPS sueche…", "GPS suchen…", "GPS searching…", "Recherche GPS…", "Ricerca GPS…", "Buscando GPS…", "Buscando GPS…", "Mencari GPS…", "Поиск GPS…", "GPS zoeken…", "GPS haku…", "hledání GPS…", "GPS søker…", "Szukam GPS…"]; }

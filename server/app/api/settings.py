@@ -139,6 +139,8 @@ DEFAULTS = {
     # auch wingfoil als Auswahl haben moechte"). Die Standard-Sportart ist immer dabei. Leer = wie
     # bisher die im letzten Jahr gefahrenen (devices.sportarten_fuer_uhr).
     "my_sports": [],
+    # Zusatz-Sportarten der Uhr ausserhalb der oeffentlichen Liste (Tanzen, nur Admins — app/uhrsensoren.py).
+    "uhr_sport_extra": [],
     # Suunto (19.10.2026): Sportmodus (Cloud-activityId als Text) -> Sportart. Leer = Standard-Sportart.
     "suunto_sport_je_modus": {},
     # Polar + COROS genauso (19.10.2026): Modus (Polar: Name, COROS: sportType) -> Sportart.
@@ -574,6 +576,11 @@ def get_settings(user: models.User = Depends(current_user), db: Session = Depend
     if not m.get("speed_zones"):
         m["speed_zones"] = speed_zones_default(db, user)
         m["speed_zones_suggested"] = True
+    # Was dieses Konto zusaetzlich an der Uhr waehlen darf; der Schluessel fehlt, wenn es nichts gibt (= alle ausser Admins).
+    from .. import uhrsensoren
+    extra = uhrsensoren.waehlbar(user)
+    if extra:
+        m["uhr_sport_extra_wahl"] = [{"id": k, "namen": uhrsensoren.EXTRA[k]["namen"]} for k in extra]
     return m
 
 
@@ -642,6 +649,9 @@ def update_settings(
             if isinstance(x, str) and x in SPORTS and x != "other" and x not in _ms:
                 _ms.append(x)
         current["my_sports"] = _ms[:12]
+    if "uhr_sport_extra" in patch:   # Zusatz-Sportarten der Uhr (Tanzen, nur Admins — app/uhrsensoren.py)
+        from .. import uhrsensoren
+        current["uhr_sport_extra"] = uhrsensoren.bereinigt(user, patch["uhr_sport_extra"])
     if "suunto_sport_je_modus" in patch and isinstance(patch["suunto_sport_je_modus"], dict):
         from .sessions import SPORTS
         current["suunto_sport_je_modus"] = {str(k): v for k, v in patch["suunto_sport_je_modus"].items()

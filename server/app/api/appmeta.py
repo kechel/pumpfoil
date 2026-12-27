@@ -1262,6 +1262,12 @@ IN_REVIEW: list[dict] = [
 # „Coming next" = gebaut und inhaltlich fertig, aber noch NICHT hochgeladen. Sobald Jan
 # einreicht, wandert der Eintrag unveraendert nach IN_REVIEW (Regel 1 oben).
 NAECHSTES: list[dict] = [
+    {"name": "Garmin", "version": "",
+     # Noch nicht gebumpt (1.0.107). FitFelder.mc (09.12.), LaufRand.mc (27.12.). Tanzen (Sensoren.mc) nur fuer Admins -> hier nicht genannt.
+     "items": [
+         "Garmin Connect shows your runs: one lap per run, plus number of runs, foil distance, foil time, longest run and top speed on foil.",
+         "Run distance on the watch now starts when you leave the dock, so it matches pumpfoil.org much more closely.",
+     ]},
     {"name": "Huawei Watch GT / Fit / D", "version": "",
      # 1.0.11 am 23.12. abgelehnt (s. ABGELEHNT) — Punkt wandert mit der naechsten GT-Fassung weiter.
      "items": [

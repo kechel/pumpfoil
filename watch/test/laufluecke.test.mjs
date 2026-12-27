@@ -22,7 +22,9 @@ test('tragende Zeilen stehen im Quelltext', () => {
   assert.match(ll, /pT = gT; pD = gD; pHr = gHr;/);
   assert.match(ll, /if \(laeuft && t - fT > TRENN_MS\) \{ trennen = true; \}/);
   assert.match(rec, /if \(_exitStreak >= RUN_EXIT_DWELL \|\| trennen\) \{/);
-  assert.match(rec, /var sn = LaufLuecke\.schnitt\(tMs, _runStartMs\);/);
+  const lr = readFileSync(path.join(hier, '..', 'source', 'LaufRand.mc'), 'utf-8');   // seit 27.12.2026 dort
+  assert.match(lr, /var sn = LaufLuecke\.schnitt\(tMs, startT\);/);
+  assert.match(rec, /LaufRand\.abschluss\(tMs - RUN_EXIT_DWELL \* 1000, dist, tMs, trennen, _runStartMs, _runStartDist\);/);
   assert.match(rec, /LaufLuecke\.fix\(elapsedTimeMs\(\), distanceM\(\), deg\[0\], deg\[1\], spd, info\.accuracy, _runMaxHr, _foiling\);/);
   assert.match(rec, /const RUN_ENTER_MPS = 2\.8;/);
   assert.match(rec, /const RUN_EXIT_MPS = 2\.5;/);

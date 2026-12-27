@@ -20,7 +20,7 @@ module Sport {
     var id = null as Lang.String or Null;            // gewaehlte ID; null = keine Wahl -> kein sport_class
     var _gewaehlt = false;                           // eigene Wahl in diesem App-Lauf
 
-    function param(p) as Void { p["sp"] = "1"; }
+    function param(p) as Void { p["sp"] = "2"; }   // 2 = kennt auch `gps`/`gyro` je Eintrag (Sensoren.mc)
 
     // Liste uebernehmen: nur id + Name (gekuerzt), hoechstens 6 Eintraege; was nicht passt, wird
     // verworfen — lieber keine Wahl als ein Absturz. Vorauswahl = erster Eintrag (Profil-
@@ -35,7 +35,10 @@ module Sport {
                     && e["name"] instanceof Lang.String) {
                 var n = e["name"] as Lang.String;
                 if (n.length() > 24) { n = n.substring(0, 24); }
-                out.add({ "id" => e["id"], "name" => n });
+                var x = { "id" => e["id"], "name" => n };
+                if (e["gps"] instanceof Lang.Number) { x["gps"] = e["gps"]; }
+                if (e["gyro"] instanceof Lang.Number) { x["gyro"] = e["gyro"]; }
+                out.add(x);
             }
         }
         liste = out;
@@ -59,6 +62,12 @@ module Sport {
         return -1;
     }
 
+    // Sensor-Angabe der gewaehlten Sportart („gps"/„gyro"); null = keine -> wie bisher.
+    function angabe(key as Lang.String) {
+        var i = index();
+        return (i >= 0 && wahl()) ? liste[i][key] : null;
+    }
+
     function name() as Lang.String {
         var i = index();
         return (i >= 0) ? (liste[i]["name"] as Lang.String) : "-";
@@ -73,6 +82,7 @@ module Sport {
     // In die Session-Meta (geht beim Upload mit /ingest/session raus, auch beim Fortsetzen).
     function meta(m) as Void {
         if (id != null && wahl()) { m["sport_class"] = id; }
+        Sensoren.meta(m);   // + "ohne_gps"/"gyro" fuer den Uploader
     }
 }
 

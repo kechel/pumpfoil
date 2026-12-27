@@ -431,7 +431,11 @@ class SportMenuDelegate extends WatchUi.Menu2InputDelegate {
     }
     function onSelect(item as WatchUi.MenuItem) as Void {
         var id = item.getId();
-        if (id instanceof Lang.Number) { Sport.waehle(id); }
+        if (id instanceof Lang.Number) {
+            var vorher = Sensoren.ohneGps();
+            Sport.waehle(id);
+            if (Sensoren.ohneGps() != vorher) { _rec.startGps(); }
+        }
         WatchUi.popView(WatchUi.SLIDE_IMMEDIATE);   // Sportart-Liste weg
         WatchUi.popView(WatchUi.SLIDE_IMMEDIATE);   // altes Foil-Menue weg
         FoilMenuDelegate.showFocused(_rec, :sport);

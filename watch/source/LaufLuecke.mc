@@ -81,7 +81,4 @@ module LaufLuecke {
 (:lite)
 module LaufLuecke {
     var trennen = false;
-    function reset() as Void {}
-    function fix(t, d, la, lo, spd, q, hr, laeuft) as Void {}
-    function schnitt(jetzt, start) { return null; }
 }

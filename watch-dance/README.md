@@ -6,6 +6,8 @@ Korrekturen an `watch/` wandern NICHT automatisch mit.
 
 **HARTE REGEL (Jan, 21.10.2026): nur Pumpfoil -> Tanz, NIE umgekehrt.** Aenderungen aus `watch/` duerfen
 hierher uebernommen werden; nichts von hier geht je nach `watch/`. Tanz-Funktionen bleiben hier.
+**Eine Ausnahme (Jan, 27.12.2026):** die reine Aufnahme (kein GPS, Kreisel, Puls-Zeilen) gibt es auch in der Pumpfoil-App, neu
+geschrieben in `watch/source/Sensoren.mc` und nur fuer Admins waehlbar. Erkennung, Marker und Bestaetigen bleiben hier.
 
 Unterschiede zu Pumpfoil (im Code mit `DANCE` markiert):
 - eigene App-ID und Name „Dance", nur `fenix7xpro` im Manifest; eigene Kopplung per Code

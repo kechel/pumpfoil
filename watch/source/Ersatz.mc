@@ -62,7 +62,7 @@ module Ersatz {
 // Upload-Durchgang mit Ersatz. Nur angelegt, wenn eine Liste im Store liegt (Uploader._next) — sonst laeuft der
 // unveraenderte SessionSyncJob. Alle Anfragen des Durchgangs gehen durch `_web` (es laeuft immer nur eine).
 (:full)
-class ErsatzJob extends SessionSyncJob {
+class ErsatzJob extends SensorJob {
     hidden var _fb;               // {u, c, k, v}
     hidden var _ziel = -1;        // Index des Ersatzes fuer diesen Durchgang; -1 = Hauptserver
     hidden var _cb = null;        // Callback der laufenden Anfrage
@@ -71,7 +71,7 @@ class ErsatzJob extends SessionSyncJob {
     hidden var _i = 0;            // Index beim Pruefen der `c`-Adressen
 
     function initialize(uuid as Lang.String, fb as Lang.Dictionary) {
-        SessionSyncJob.initialize(uuid);
+        SensorJob.initialize(uuid);
         _fb = fb;
     }
 

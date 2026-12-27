@@ -8,7 +8,7 @@ import { gearMatches } from "../lib/gearSearch";
 import { Card, Spinner } from "../components/ui";
 import { MissingHint } from "../components/MissingHint";
 import { StarIcon, FoilIcon } from "../components/Icons";
-import { useT } from "../i18n";
+import { useI18n, useT } from "../i18n";
 import { MIXE, SPORTS, mixTeile, sortiereSports, sportLabel } from "../lib/sportClass";
 
 /** „Ausrüstung" (Jan, 04.11.2026): vorher zwei lange Seiten („Meine Foils" + „Detailliertes Setup"), jetzt Reiter.
@@ -53,7 +53,7 @@ export function SportartenTeil() {
 
 /** Standard-Sportart + Sportarten an der Uhr (Reiter „Sportarten"). */
 function Sportarten() {
-  const t = useT();
+  const { t, lang } = useI18n();
   // Standard-Sportart für NEUE Sessions (docs/sport-classification.md) — derselbe Gedanke wie das Standard-Foil
   // (Jan: „ist ja wie mein default-foil").
   const [defSport, setDefSport] = useState("pumpfoil");
@@ -61,11 +61,17 @@ function Sportarten() {
   const [mySports, setMySports] = useState<string[]>([]);
   // Standard-Ansicht der Ranglisten (08.11.2026): Pumpfoil, eine Sportart einer Mischung oder die Mischung selbst.
   const [rangSport, setRangSport] = useState("");
+  // Zusatz-Sportarten der Uhr (27.12.2026, server/app/uhrsensoren.py): der Server nennt sie nur, wenn das Konto sie waehlen darf
+  // (Tanzen: Admins). Bekommen nur Uhren, die Sensoren je Sportart kennen.
+  const [extraWahl, setExtraWahl] = useState<{ id: string; namen: Record<string, string> }[]>([]);
+  const [extra, setExtra] = useState<string[]>([]);
   useEffect(() => {
     api.getSettings().then((s) => {
       setDefSport((s.default_sport_class as string) ?? "pumpfoil");
       setRangSport((s.rangliste_sport as string) ?? "");
       setMySports((s.my_sports as string[]) ?? []);
+      setExtraWahl((s.uhr_sport_extra_wahl as { id: string; namen: Record<string, string> }[]) ?? []);
+      setExtra((s.uhr_sport_extra as string[]) ?? []);
     }).catch(() => {});
   }, []);
   return <>
@@ -111,6 +117,20 @@ function Sportarten() {
                 }}
                 className={`rounded-full px-3 py-1 text-sm ${an ? "bg-brand-500 font-semibold text-slate-950" : "bg-slate-800 text-slate-200"} ${k === defSport ? "opacity-80" : ""}`}>
                 {t(`cls.sport.${k}`)}
+              </button>
+            );
+          })}
+          {extraWahl.map((x) => {
+            const an = extra.includes(x.id);
+            return (
+              <button key={x.id} type="button"
+                onClick={() => {
+                  const neu = an ? extra.filter((y) => y !== x.id) : [...extra, x.id];
+                  setExtra(neu);
+                  api.saveSettings({ uhr_sport_extra: neu }).catch(() => {});
+                }}
+                className={`rounded-full px-3 py-1 text-sm ${an ? "bg-brand-500 font-semibold text-slate-950" : "bg-slate-800 text-slate-200"}`}>
+                {(lang.startsWith("de") || lang === "gsw" ? x.namen.de : x.namen.en) + " (Admin)"}
               </button>
             );
           })}
