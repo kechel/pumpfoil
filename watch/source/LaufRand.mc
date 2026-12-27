@@ -10,8 +10,9 @@ using Toybox.Lang;
 // Ob ein Lauf ueberhaupt zaehlt (Mindestdauer/-tempo), wird weiter an der KERNZEIT wie bisher geprueft — sonst wuerden durch den
 // laengeren Anfang Fehlversuche zu Laeufen (gemessen: Laufzahl 1,36-fach statt 1,09-fach).
 //
-// Eigenes Modul: SessionRecorder steht im 128-KB-Build am Limit von 253 Mitgliedern. LITE (96 KB) bekommt den leeren Ersatz.
-(:full)
+// NUR VOLL-Build. ENG (128 KB) rechnet wie bis 1.0.106: auf der FR245 brachte die Fassung hier den Speicher beim Losfahren zum Ueberlaufen
+// (Simulator 27.12.2026, 114,6 von 123,8 KB). LITE (96 KB) ebenso, ohne die GPS-Luecke.
+(:layouts)
 module LaufRand {
     const N = 16;
     const LOS_MPS = 0.972;      // 3,5 km/h = laufstart.VMIN_KMH: darunter steht er noch
@@ -60,6 +61,19 @@ module LaufRand {
         if (sn != null) { t = sn[0]; d = sn[1]; eT = t; eD = d; hr = sn[2]; }
         _ende = t;
         return [eT, eD, t - _kT, d - _kD, hr];
+    }
+}
+
+(:nolayouts, :full)
+module LaufRand {
+    function reset() {}
+    function leeren() {}
+    function tick(t, d, v) {}
+    function anfang(t, d) { return [t, d]; }
+    function abschluss(endeT, endeD, tMs, trennen, startT, startD) {
+        var sn = LaufLuecke.schnitt(tMs, startT);   // Sturz mit Uhr unter Wasser, s. LaufLuecke.mc
+        if (sn != null) { return [sn[0], sn[1], sn[0] - startT, sn[1] - startD, sn[2]]; }
+        return [endeT, endeD, endeT - startT, endeD - startD, null];
     }
 }
 

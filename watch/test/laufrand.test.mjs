@@ -114,3 +114,12 @@ test('Garmin-Datenfelder leben bis nach dem Speichern', () => {
   const a = stop.indexOf('FitFelder.abschluss('), b = stop.indexOf('_fitSession.save()'), c = stop.indexOf('FitFelder.weg()');
   assert.ok(a > 0 && a < b && b < c);
 });
+
+test('Vorlauf-Ring: Pakete gleich freigeben, kleine Bloecke auf 128-KB-Uhren, richtige Endzeit', () => {
+  assert.equal(rec.match(/ar\[k\] = null;/g).length, 2);
+  assert.equal(rec.match(/_accelTgt == 750 && _accelCount >= 375/g).length, 2);
+  assert.equal(rec.match(/if \(_gZ\[10\]\.hasKey\(ci\)\) \{ _gZ\[10\]\[ci\] = bis; \}/g).length, 2);
+  // LaufRand nur im VOLL-Build, ENG rechnet wie 1.0.106
+  assert.match(lr, /\(:layouts\)\nmodule LaufRand/);
+  assert.match(lr, /\(:nolayouts, :full\)\nmodule LaufRand/);
+});

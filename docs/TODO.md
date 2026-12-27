@@ -1681,11 +1681,15 @@ das es auch die gleichen daten wie die serverseitige erkennung nutzt".
   Ob der Simulator bei angefordertem Kreisel schweigt, ist ungeklaert. Seitdem Selbstueberwachung: nach 4 s Stille andere Anmeldung
   (Kreisel -> synchron -> nur Accel), Ergebnis in `messweg_json.sensor` (Stufe, Pakete, leere, mit Kreisel, Fehler). Auf echter Uhr pruefen.
 - **Datenfelder:** Strecke war je Lauf im Median 17,3 m zu kurz (Zeit wurde zurueckdatiert, Strecke nicht; Losfahren fehlte). Jetzt
-  `watch/source/LaufRand.mc` (VOLL + ENG, gilt auch fuer die Anzeige auf der Uhr und die Strecken-Marken): 0,2 m; Foil-Strecke je Session
+  `watch/source/LaufRand.mc` (nur VOLL, gilt auch fuer die Anzeige auf der Uhr und die Strecken-Marken): 0,2 m; Foil-Strecke je Session
   12,2 % -> 3,0 % daneben (199 Aufnahmen, `scripts/uhr-laeufe-messen.py`). Lauf, der beim Stopp noch laeuft, zaehlt ganz oder gar nicht.
   Laufzahl weicht weiter ab (nur 53 % gleich): der Server hat die Bewegungsdaten. Kurve und Runden beginnen ~4 s spaet (FIT ist nicht aenderbar).
-- **Groesse:** VOLL +17,7 KB, ENG +2,5 KB, LITE +96 B. fenix5x steht am Limit von 253 Mitgliedern in SessionRecorder.
-- **🔲 Vor der Einreichung:** Test auf Jans fenix 7X Pro (Testbau `1.0.107-tb`), Heap der 128-KB-Stufe im Simulator, dann bumpen.
+- **FR245-Absturz im Simulator (1.0.107-td):** Out Of Memory beim Losfahren, 114,6 von 123,8 KB belegt. Stelle `_gpsPunkt`: der 33-s-Vorlauf
+  der Beschleunigung („Speicher sparen") wurde an EINEN Puffer gehaengt, `addAll` braucht kurz alten und neuen am Stueck. Behoben: LaufRand
+  nicht in ENG, Pakete gleich freigeben, dort Bloecke zu 375 statt 750 Werten, Endzeit = Ende des letzten Pakets.
+- **Summenfelder fehlten in der FIT** (Feld-Objekte vor `save()` freigegeben), behoben in 1.0.107-td und an Simulator-Dateien geprueft.
+- **Groesse:** VOLL +17,9 KB, ENG +2,1 KB, LITE +96 B. fenix5x steht am Limit von 253 Mitgliedern in SessionRecorder.
+- **🔲 Vor der Einreichung:** fenix7xpro im Simulator geprueft (1.0.107-td, 27.12.); fr245 + instinct2 mit `1.0.107-te`. Dance auf echter Uhr testet Jan in Ruhe.
 
 ### 27.12.2026 — Sensoren je Sportart auf der Uhr (Garmin s. Eintrag darueber; andere Uhren nur angedacht)
 Jan: bei Seilspringen GPS aus und nicht darauf warten, bei Tanzen den Kreisel dazu; „scheint der naechste logische schritt zu werden".

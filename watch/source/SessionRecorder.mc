@@ -2423,7 +2423,13 @@ class SessionRecorder {
                 if (_accelCount == 0) { _accelBufT0 = ar[k][0]; }
                 _accelBuf.addAll(ar[k][1]);
                 _accelCount += ar[k][2];
-                if (_accelCount >= _accelChunkTarget()) { _flushAccel(false); }
+                var bis = ar[k][0] + ar[k][2] * 1000 / _accelHz;   // Ende DIESES Pakets; _flushAccel stempelt sonst „jetzt"
+                ar[k] = null;   // gleich freigeben: addAll braucht kurz alten UND neuen Puffer am Stueck (FR245: OOM bei 9 KB frei, 27.12.2026)
+                if (_accelCount >= _accelChunkTarget() || (_accelTgt == 750 && _accelCount >= 375)) {
+                    var ci = _accelChunkIndex;
+                    _flushAccel(true);
+                    if (_gZ[10].hasKey(ci)) { _gZ[10][ci] = bis; }
+                }
             }
             z[8] = [];
         }
@@ -2562,7 +2568,13 @@ class SessionRecorder {
                     if (_accelCount == 0) { _accelBufT0 = ar[k][0]; }
                     _accelBuf.addAll(ar[k][1]);
                     _accelCount += ar[k][2];
-                    if (_accelCount >= _accelChunkTarget()) { _flushAccel(false); }
+                    var bis = ar[k][0] + ar[k][2] * 1000 / _accelHz;   // Ende DIESES Pakets; _flushAccel stempelt sonst „jetzt"
+                    ar[k] = null;   // gleich freigeben: addAll braucht kurz alten UND neuen Puffer am Stueck (FR245: OOM bei 9 KB frei, 27.12.2026)
+                    if (_accelCount >= _accelChunkTarget() || (_accelTgt == 750 && _accelCount >= 375)) {
+                        var ci = _accelChunkIndex;
+                        _flushAccel(true);
+                        if (_gZ[10].hasKey(ci)) { _gZ[10][ci] = bis; }
+                    }
                 }
                 z[8] = [];
             }
