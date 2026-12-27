@@ -387,7 +387,11 @@ _APP_META: dict[str, dict[str, str]] = {
     "garmin": {
         # NUR auf eine im Connect-IQ-Store FREIGEGEBENE Version setzen (Pruefung durch)!
         # Die Garmin-App vergleicht das selbst mit Config.VERSION (SessionRecorder.mc:638).
-        "latest": "1.0.106",   # LIVE 2026-12-02: am Tag der Einreichung freigegeben (Jans Meldung, aus dem IQ Store auf die echte
+        "latest": "1.0.107",   # LIVE 2026-12-27: am Tag der Einreichung freigegeben (Jans Meldung, aus dem IQ Store auf die echte fenix 7X Pro
+        # geholt; Aufnahmen #26437 Pumpfoil und #26439 Tanzen mit 1.0.107 ohne Testkennung). Inhalt: Datenfelder fuer Garmin Connect +
+        # Lauf-Strecke wie der Server (nur VOLL), Instinct-2-Nebendisplay, Vorgabe-Seite ohne Verbindung, Speicher-Fix 128 KB, Tanzen (nur
+        # Admins). .iq aus 270d05ced. Changelog-Punkte + Ereignis.
+        # ALT: "latest": "1.0.106",   # LIVE 2026-12-02: am Tag der Einreichung freigegeben (Jans Meldung, aus dem IQ Store auf die echte
         # fenix 7X Pro geholt, Session #23825 mit 1.0.106 ohne Testkennung, zeit_v=2; Store-Webseite zeigte da noch 1.0.105).
         # Inhalt: Zeitachse in ms + Accel-t0 auf erste Probe (eb110d68), Ersatz-Server fuer Uploads (fe21cf76, inaktiv bis `fb`).
         # .iq aus b449964d. Tests #23818-#23822. Changelog-Punkt + Ereignis.
@@ -1262,14 +1266,6 @@ IN_REVIEW: list[dict] = [
 # „Coming next" = gebaut und inhaltlich fertig, aber noch NICHT hochgeladen. Sobald Jan
 # einreicht, wandert der Eintrag unveraendert nach IN_REVIEW (Regel 1 oben).
 NAECHSTES: list[dict] = [
-    {"name": "Garmin", "version": "1.0.107",
-     # Gebumpt 27.12.2026. FitFelder.mc (09.12.), LaufRand.mc (27.12.). Tanzen (Sensoren.mc) nur fuer Admins -> hier nicht genannt.
-     "items": [
-         "Garmin Connect shows your runs: one lap per run, plus number of runs, foil distance, foil time, longest run and top speed on foil (not on watches with little memory such as Forerunner 55/245, fēnix 5/6 or Instinct 2).",
-         "Run distance on the watch now starts when you leave the dock, so it matches pumpfoil.org much more closely (same watches).",
-         "Instinct 2 and Descent G1: the upper value is no longer hidden behind the small round display.",
-         "A watch that is not linked yet shows speed, time and distance during a run.",
-     ]},
     {"name": "Huawei Watch GT / Fit / D", "version": "",
      # 1.0.11 am 23.12. abgelehnt (s. ABGELEHNT) — Punkt wandert mit der naechsten GT-Fassung weiter.
      "items": [
