@@ -67,7 +67,10 @@ module FitFelder {
         } catch (e) {}
     }
 
-    // Vor save(): Summen setzen; offenNr = Nummer des noch laufenden Laufs (0 = keiner) fuer die letzte Runde.
+    // VOR save(): Summen setzen. Die Felder muessen dabei am Leben bleiben — Garmin schreibt Summen und letzte Runde erst beim
+    // Speichern, und ein freigegebenes Feld-Objekt ist weg. Bis 27.12.2026 stand hier weg(): alle fuenf Summen fehlten in der FIT
+    // (Simulator-Datei). weg() ruft der Recorder NACH save().
+    // Summen: offenNr = Nummer des noch laufenden Laufs (0 = keiner) fuer die letzte Runde.
     // offenM = Laenge dieses noch laufenden Laufs.
     function abschluss(laeufe, distM, durMs, vmaxMps, offenNr, offenM) {
         if (offenM > _laengster) { _laengster = offenM; }
@@ -77,11 +80,10 @@ module FitFelder {
                 (_f[2] as FitContributor.Field).setData(laeufe);
                 (_f[3] as FitContributor.Field).setData(distM / 1000.0);
                 (_f[4] as FitContributor.Field).setData(durMs / 60000.0);
-                (_f[5] as FitContributor.Field).setData(_laengster.toNumber());
+                (_f[5] as FitContributor.Field).setData((_laengster < 65535.0) ? _laengster.toNumber() : 65535);   // UINT16
                 (_f[6] as FitContributor.Field).setData(vmaxMps * 3.6);
             } catch (e) {}
         }
-        weg();
     }
 
     function weg() { _s = null; _f = null; }

@@ -1626,6 +1626,7 @@ class SessionRecorder {
             FitFelder.abschluss(gilt ? offen : _runCount, gilt ? allRunsDistanceM() : _sumRunDistM,
                 gilt ? allRunsDurationMs() : _sumRunDurMs, maxSpeed(), offen, gilt ? runDistanceM() : 0.0);
             try { _fitSession.stop(); _fitSession.save(); } catch (e) {}
+            FitFelder.weg();   // erst jetzt, s. FitFelder.abschluss
             _fitSession = null;
         }
         // BEWUSST KEIN Upload direkt beim Stopp: ein makeWebRequest im Stopp-Moment

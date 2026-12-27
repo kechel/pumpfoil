@@ -105,3 +105,12 @@ test('Sensoren je Sportart: Vertrag mit dem Server', () => {
   assert.match(sen, /\(:nolayouts, :full\)\nmodule Sensoren/);
   assert.match(sen, /\(:nolayouts, :full\)\nclass SensorJob extends SessionSyncJob/);
 });
+
+test('Garmin-Datenfelder leben bis nach dem Speichern', () => {
+  const f = lies('FitFelder.mc');
+  const abschluss = f.slice(f.indexOf('function abschluss('), f.indexOf('function weg()'));
+  assert.doesNotMatch(abschluss, /\bweg\(\);/);
+  const stop = rec.slice(rec.indexOf('(:full) function stop() {'), rec.indexOf('(:full) function discard()'));
+  const a = stop.indexOf('FitFelder.abschluss('), b = stop.indexOf('_fitSession.save()'), c = stop.indexOf('FitFelder.weg()');
+  assert.ok(a > 0 && a < b && b < c);
+});
