@@ -117,7 +117,7 @@ class SessionRecorder {
     // Config (aus Settings)
     // Mehrere konfigurierbare Ansichten (Screens), je bis zu 3 Felder. Während der
     // Aufzeichnung mit UP/DOWN umschaltbar. Leere Screens (alle Felder aus) entfallen.
-    var screens = [[Config.FIELD_SPEED3S, Config.FIELD_HR, Config.FIELD_NONE]];
+    var screens = [[Config.FIELD_SPEED3S, Config.FIELD_RUN_DURATION, Config.FIELD_RUN_DISTANCE]];   // Vorgabe wie in _buildScreens
     var colorByValue = false;   // Speed/Puls je nach Wert einfärben
     var autoStart = true;       // Aufnahme automatisch starten, wenn man losfährt (GPS)
     // "hold" (Default) = 2 s halten, "press" = ein kurzer Druck genuegt. Kommt aus dem PROFIL
@@ -475,20 +475,10 @@ class SessionRecorder {
             // Puffer laengst hochgeladen war. Ist der Store wirklich noch voll, scheitert gleich der
             // naechste Schreibversuch (Boot-Marke) und setzt die Meldung neu.
         }
-        // Bevorzugt die zuletzt von der Website geladene Konfiguration (Cache),
-        // sonst die nativen Garmin-App-Settings (Offline-Fallback).
+        // Die zuletzt von der Website geladene Konfiguration (Cache), sonst die Vorgabe aus _buildScreens. Bis 27.12.2026
+        // kam sie aus den Properties field1..6 (Tempo + Puls), fuer die es seit Juli keine Einstellseite mehr gibt.
         var cached = Storage.getValue("views_config");
-        if (cached instanceof Lang.Array && cached.size() > 0) {
-            screens = _buildScreens(cached);
-        } else {
-            screens = _buildScreens([
-                [Config.getNumber("field1", Config.FIELD_SPEED3S),
-                 Config.getNumber("field2", Config.FIELD_HR),
-                 Config.getNumber("field3", Config.FIELD_NONE)],
-                [Config.getNumber("field4", Config.FIELD_NONE),
-                 Config.getNumber("field5", Config.FIELD_NONE),
-                 Config.getNumber("field6", Config.FIELD_NONE)]]);
-        }
+        screens = _buildScreens((cached instanceof Lang.Array) ? cached : []);
         // Bevorzugt der von der Website gecachte Wert (Storage), sonst native Property (Fallback).
         var cbv = Storage.getValue("colorByValue");
         colorByValue = (cbv != null) ? cbv : Config.getBool("colorByValue", false);
@@ -1353,7 +1343,8 @@ class SessionRecorder {
                 sc.add(f);
             }
         }
-        if (sc.size() == 0) { sc.add([Config.FIELD_SPEED3S, Config.FIELD_HR, Config.FIELD_NONE]); }
+        // Uhr ohne Verbindung (nie Seiten geladen): Tempo, Dauer und Strecke des Laufs (Meldung eines Nutzers, 18.12.2026).
+        if (sc.size() == 0) { sc.add([Config.FIELD_SPEED3S, Config.FIELD_RUN_DURATION, Config.FIELD_RUN_DISTANCE]); }
         return sc;
     }
 

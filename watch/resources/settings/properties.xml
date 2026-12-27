@@ -4,7 +4,7 @@
   <!-- Nach erfolgreichem Pairing speichert die App hier den Device-Token. -->
   <property id="deviceToken" type="string"></property>
 
-  <!-- Datenfelder: 0=aus 1=Speed3s 2=Puls 3=Zeit 4=Distanz -->
+  <!-- field1..6 liest seit 1.0.107 niemand mehr (Vorgabe-Seite steht in SessionRecorder._buildScreens). -->
   <!-- Ansicht 1 -->
   <property id="field1" type="number">1</property>
   <property id="field2" type="number">2</property>

@@ -1265,8 +1265,10 @@ NAECHSTES: list[dict] = [
     {"name": "Garmin", "version": "1.0.107",
      # Gebumpt 27.12.2026. FitFelder.mc (09.12.), LaufRand.mc (27.12.). Tanzen (Sensoren.mc) nur fuer Admins -> hier nicht genannt.
      "items": [
-         "Garmin Connect shows your runs: one lap per run, plus number of runs, foil distance, foil time, longest run and top speed on foil.",
-         "Run distance on the watch now starts when you leave the dock, so it matches pumpfoil.org much more closely.",
+         "Garmin Connect shows your runs: one lap per run, plus number of runs, foil distance, foil time, longest run and top speed on foil (not on watches with little memory such as Forerunner 55/245, fēnix 5/6 or Instinct 2).",
+         "Run distance on the watch now starts when you leave the dock, so it matches pumpfoil.org much more closely (same watches).",
+         "Instinct 2 and Descent G1: the upper value is no longer hidden behind the small round display.",
+         "A watch that is not linked yet shows speed, time and distance during a run.",
      ]},
     {"name": "Huawei Watch GT / Fit / D", "version": "",
      # 1.0.11 am 23.12. abgelehnt (s. ABGELEHNT) — Punkt wandert mit der naechsten GT-Fassung weiter.
