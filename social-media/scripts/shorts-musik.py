@@ -182,41 +182,13 @@ def save_captions_cache(name: str, caps: dict):
     CAPTIONS_CACHE_FILE.write_text(json.dumps(cache, ensure_ascii=False))
 
 
-def bilibili_text(caps: dict) -> dict:
-    """Titel + Beschreibung für bilibili.tv (ein Feld, keine Lokalisierungen).
-    Englisch führt (Verkehrssprache der internationalen Plattform), danach
-    Indonesisch und Thai — die beiden SEA-Kernmärkte von bilibili.tv.
-    Die laufende Nummer fliegt raus, die ist nur unsere interne Buchführung."""
-    t = (caps.get("titles") or {})
-    d = (caps.get("descriptions") or {})
-    titel = re.sub(r"^-?\d{1,3}\s+[Pp]umpfoil\s+\d{4}\s*", "", t.get("en") or t.get("de") or "")
-    # 无动力水翼板 = "antriebsloses Hydrofoil-Board", der Fachbegriff, den die
-    # dortigen Foiler selbst benutzen — und er enthaelt 水翼, deckt den
-    # Oberbegriff also mit ab. Im Titel wiegt das schwerer als in der Beschreibung.
-    titel = (titel[:60].rstrip() + " | Pumpfoil | 无动力水翼板") if titel \
-        else "Pumpfoil | 无动力水翼板"
-    boiler = _load_json(YT_BOILERPLATE_FILE, {}).get("en", "")
-    # Die Foil-Nische ist auf bilibili praktisch leer (3 Treffer fuer 水翼).
-    # Ohne die grossen Nachbarbegriffe findet die Suche uns gar nicht und die
-    # Empfehlung hat kein Cluster, in das sie uns stecken koennte.
-    nachbarn = ("无动力水翼板 · 水翼 · 冲浪 · 极限运动 · 户外运动 · dockstart · "
-                "surfing · hydrofoil · watersports · lake")
-    teile = [d.get("en"), d.get("id"), d.get("th"),
-             str(caps.get("hashtags", "")).strip(), nachbarn, boiler]
-    text = "\n\n".join(x.strip() for x in teile if x and x.strip())
-    if len(text) > 2000:                      # hartes Limit des Upload-Formulars
-        ohne = "\n\n".join(x.strip() for x in teile[:-1] if x and x.strip())
-        text = ohne if len(ohne) <= 2000 else ohne[:1997] + "…"
-    return {"title": titel, "description": text, "chars": len(text)}
-
-
 # Xiaohongshu/RedNote: Titel max. 20 Zeichen, Text bis 1000. Anders als TikTok
 # ist die Plattform SUCH-getrieben — Leute tippen "无动力水翼板" ein und finden
 # auch zwei Jahre alte Beitraege. Deshalb wiegen Titel und Schlagworte dort mehr
 # als anderswo, und der Text darf ruhig erklaerend sein statt nur witzig.
 XHS_TITEL_MAX = 20
 XHS_TEXT_MAX = 1000
-# Dieselben Fachbegriffe wie auf bilibili (dort geprueft), erweitert um die
+# Dieselben Fachbegriffe wie in der chinesischen Bio, erweitert um die
 # Schlagworte, die auf RedNote selbst ueblich sind: 小众运动 ("Nischensport")
 # ist dort eine eigene Rubrik, 装备 ("Ausruestung") und 运动手表 treffen genau
 # das Kaufinteresse, das die Plattform ausmacht.
@@ -226,7 +198,7 @@ XHS_TAGS = ["无动力水翼板", "水翼", "冲浪", "极限运动", "户外运
 
 # Das Modell erfindet fuer Pumpfoil gelegentlich 泵翼 / 泵翼板 / 泵翼水翼板. Die
 # Woerter gibt es nicht, danach sucht niemand — der etablierte Begriff, den auch
-# unsere Bio und die bilibili-Titel benutzen, ist 无动力水翼板. Betrifft nicht nur
+# unsere chinesische Bio benutzt, ist 无动力水翼板. Betrifft nicht nur
 # RedNote: die zh-Fassung geht auch als chinesische YouTube-Lokalisierung raus,
 # deshalb wird hier korrigiert, wo die Captions gelesen werden.
 ZH_ERSATZ = [("泵翼水翼板", "无动力水翼板"), ("泵翼水翼", "无动力水翼板"),
@@ -345,7 +317,6 @@ def cached_captions(name: str) -> dict:
     if name in cache:
         korr = zh_begriffe(cache[name])
         return {"cached": korr, "source": "ui",
-                "bilibili": bilibili_text(korr),
                 "rednote": rednote_text(korr),
                 "instagram_long": instagram_long(korr)}
     m = NUM_RE.match(name)
@@ -357,7 +328,6 @@ def cached_captions(name: str) -> dict:
                 korr = zh_begriffe(batch[vid])
                 return {"cached": korr, "source": "yt-batch",
                         "yt_title": entry["title"],
-                        "bilibili": bilibili_text(korr),
                         "rednote": rednote_text(korr),
                         "instagram_long": instagram_long(korr)}
     return {"cached": None}
@@ -1929,27 +1899,6 @@ def coverage(force: bool = False) -> dict:
     return data
 
 
-def cover_image(path: Path, t: float, mode: str = "blur") -> Path:
-    """Cover fuer Plattformen, die Querformat verlangen (bilibili: min. 1152x648).
-    Immer 1920x1080, zwei Varianten:
-      blur = ganzes Hochkant-Bild mittig, Raender mit unscharfem Frame gefuellt
-      crop = 16:9-Ausschnitt aus der Bildmitte, randlos (dafuer beschnitten)"""
-    key = f"{path.name}-{t:.1f}-{mode}".replace("/", "_")
-    out = Path(tempfile.gettempdir()) / f"cover-{abs(hash(key))}.jpg"
-    if not out.exists():
-        if mode == "crop":
-            vf = "crop=iw:iw*9/16,scale=1920:1080"
-        else:
-            vf = ("[0:v]split=2[bg][fg];"
-                  "[bg]scale=1920:1080:force_original_aspect_ratio=increase,"
-                  "crop=1920:1080,boxblur=30:4,eq=brightness=-0.06[b];"
-                  "[fg]scale=-2:1080[f];[b][f]overlay=(W-w)/2:0")
-        flag = "-vf" if mode == "crop" else "-filter_complex"
-        subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", f"{t:.2f}", "-i", str(path),
-                        "-frames:v", "1", flag, vf, "-q:v", "2", str(out)], check=True)
-    return out
-
-
 def rezept_speichern(studio: dict) -> dict:
     """Den aktuellen Studio-Zustand als ENTWURF ablegen, ohne zu rendern.
 
@@ -2314,18 +2263,6 @@ class Handler(BaseHTTPRequestHandler):
                 if query.get("zh", [""])[0] == "1":
                     ecp = zh_variante(ecp)
                 self._file(ecp)
-            elif path.startswith("/cover/"):
-                name = Path(path[len("/cover/"):]).name
-                pf = (query.get("base", ["instagram"])[0] or "instagram")
-                src = export_file(pf if pf in EXPORT_PLATFORMS else "instagram", name)
-                if src is None:
-                    raise FileNotFoundError(name)
-                t = float(query.get("t", ["1"])[0])
-                mode = query.get("mode", ["blur"])[0]
-                # Dateiname fuer den Download: Videotitel + Zeitpunkt (+ Variante)
-                dl = (f"{export_key(name)}-cover-{t:.0f}s"
-                      f"{'-crop' if mode == 'crop' else ''}.jpg")
-                self._file(cover_image(src, t, mode), download_name=dl)
             elif path.startswith("/thumb/"):
                 name = path[len("/thumb/"):]
                 base_q = query.get("base", [""])[0]
@@ -2414,7 +2351,7 @@ class Handler(BaseHTTPRequestHandler):
                 return self._json({"error": str(e)}, 500)
             return self._json({"ok": True})
         if self.path == "/api/upload/manual":
-            # Plattformen ohne API (bilibili …) von Hand vermerken
+            # Plattformen ohne API von Hand vermerken, Eintraege auch zuruecksetzen
             name = Path(str(req.get("name", ""))).name
             pf = str(req.get("platform", "")).strip().lower()
             status = str(req.get("status", "")).strip()
@@ -2553,7 +2490,7 @@ class Handler(BaseHTTPRequestHandler):
                 if name:
                     save_captions_cache(name, caps)
                 caps = zh_begriffe(caps)
-                return self._json({**caps, "bilibili": bilibili_text(caps),
+                return self._json({**caps,
                                    "rednote": rednote_text(caps),
                                    "instagram_long": instagram_long(caps)})
             except (RuntimeError, ValueError, subprocess.TimeoutExpired) as e:

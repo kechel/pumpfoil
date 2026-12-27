@@ -1,6 +1,6 @@
 /* Kategorial-Palette der Plattformen — EINE Quelle fuer den Auswertungs-Tab
    (Diagramme) und die Textblock-Ueberschriften im Studio. Die ersten vier sind
-   gegen Farbfehlsichtigkeit geprueft; rednote und bilibili sind danach fuer
+   gegen Farbfehlsichtigkeit geprueft; rednote ist danach fuer
    Abstand ergaenzt, aber nicht erneut geprueft. Die dunklen Werte sind fuer den
    dunklen Grund eigens gewaehlt, nicht die hellen aufgehellt. */
 :root {
@@ -10,17 +10,16 @@
   --s-ig: #1baf7a;    /* aqua    */
   --s-tt: #4a3aa7;    /* violett */
   --s-rn: #c2185b;    /* karmin  */
-  --s-bili: #8a6d1f;  /* ocker   */
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --s-yt: #3987e5; --s-fb: #d95926; --s-ig: #199e70; --s-tt: #9085e9;
-    --s-rn: #ef7aa8; --s-bili: #c7a94a;
+    --s-rn: #ef7aa8;
   }
 }
 :root[data-theme="dark"] {
   --s-yt: #3987e5; --s-fb: #d95926; --s-ig: #199e70; --s-tt: #9085e9;
-  --s-rn: #ef7aa8; --s-bili: #c7a94a;
+  --s-rn: #ef7aa8;
 }
 * { box-sizing: border-box; }
 /* Das Browser-Standardblatt setzt [hidden] auf display:none — jede eigene
@@ -259,7 +258,6 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; gap: 5
 .caprow[data-pf="instagram"]{ --pf: var(--s-ig); }
 .caprow[data-pf="tiktok"]   { --pf: var(--s-tt); }
 .caprow[data-pf="rednote"]  { --pf: var(--s-rn); }
-.caprow[data-pf="bilibili"] { --pf: var(--s-bili); }
 
 .capcell { position: relative; min-width: 0; cursor: pointer; border-radius: 6px;
   padding: 6px 8px; font-size: 12px; }
@@ -296,11 +294,6 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; gap: 5
   padding: 6px 8px; max-height: 150px; overflow-y: auto; resize: vertical; line-height: 1.5; }
 .spin { display: inline-block; width: 14px; height: 14px; border: 2px solid #8886; border-top-color: #3b82f6; border-radius: 50%; animation: spin 0.8s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
-.covers { display: flex; gap: 8px; flex-wrap: wrap; }
-.covers a { display: block; text-decoration: none; color: inherit; text-align: center; }
-.covers img { width: 210px; aspect-ratio: 16/9; object-fit: cover; border-radius: 6px; background: #0003; display: block; }
-.covers span { font-size: 11px; opacity: .6; }
-.covers a:hover img { outline: 2px solid #3b82f6; }
 
 /* ===================================================== Auswertungs-Tab === */
 /* Die Plattformfarben stehen auf :root (siehe ganz oben) — hier nur noch die

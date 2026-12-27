@@ -25,19 +25,6 @@ const LANG_LABELS: Record<string, string> = {
   th: "🇹🇭 Thai",
 };
 
-function CoverPic({ exp, t, mode, eigen }: {
-  exp: ExportItem; t: number; mode: "blur" | "crop"; eigen?: boolean;
-}) {
-  const src = `/cover/${encodeURIComponent(exp.files?.instagram ?? exp.name)}` +
-    `?t=${t.toFixed(1)}&base=instagram&mode=${mode}`;
-  return (
-    <a href={src} download title={`bei ${t.toFixed(1)} s`}>
-      <img src={src} alt={`Cover bei ${t.toFixed(1)} s`} loading="lazy" />
-      <span>{t.toFixed(1)} s{eigen ? " (eigen)" : ""}</span>
-    </a>
-  );
-}
-
 function CopyBtn({ text, onCopied }: { text: string; onCopied?: (t: string) => void }) {
   const [ok, setOk] = useState(false);
   return (
@@ -158,10 +145,8 @@ function ExportCard({ exp, ytReady, showTexts }: {
       .replace(/-/g, " "),
   );
   const [caps, setCaps] = useState<Captions | null>(null);
-  const [bili, setBili] = useState<{ title: string; description: string; chars: number } | null>(null);
   const [xhs, setXhs] = useState<{ title: string; title_full: string; description: string; chars: number } | null>(null);
   const [igLong, setIgLong] = useState<{ text: string; chars: number; limit: number } | null>(null);
-  const [coverT, setCoverT] = useState("");   // eigener Zeitpunkt fürs Cover
   const [capsSource, setCapsSource] = useState("");
   // Ob die Cache-Abfrage schon durch ist. Vorher ist "keine Texte" nicht zu
   // unterscheiden von "noch nicht nachgesehen" — und genau daran haing der
@@ -200,14 +185,12 @@ function ExportCard({ exp, ytReady, showTexts }: {
     void fetch(`/api/captions_cache?name=${encodeURIComponent(exp.name)}`)
       .then(async (r) => r.json() as Promise<{
         cached: Captions | null; source?: string;
-        bilibili?: { title: string; description: string; chars: number };
         rednote?: { title: string; title_full: string; description: string; chars: number };
         instagram_long?: { text: string; chars: number; limit: number };
       }>)
       .then((d) => {
         if (d.cached) {
           setCaps(d.cached);
-          setBili(d.bilibili ?? null);
           setXhs(d.rednote ?? null);
           setIgLong(d.instagram_long?.text ? d.instagram_long : null);
           setCapsSource(d.source === "yt-batch" ? "YouTube-Batch-Cache" : "früher generiert");
@@ -236,14 +219,13 @@ function ExportCard({ exp, ytReady, showTexts }: {
     setCapsSource("");
     try {
       const d = await api.post<Captions & {
-        error?: string; bilibili?: { title: string; description: string; chars: number };
+        error?: string;
         rednote?: { title: string; title_full: string; description: string; chars: number };
         instagram_long?: { text: string; chars: number; limit: number };
       }>("/api/captions", { title, name: exp.name });
       if (d.error) setErr(d.error);
       else {
         setCaps(d);
-        setBili(d.bilibili ?? null);
         setXhs(d.rednote ?? null);
         setIgLong(d.instagram_long?.text ? d.instagram_long : null);
       }
@@ -423,59 +405,7 @@ function ExportCard({ exp, ytReady, showTexts }: {
                         </>
                       } />
                   ))}
-                  {bili && (
-                    <CapRow pf="bilibili" onCopied={merken("bilibili")} name="Bilibili" title={bili.title} desc={bili.description}
-                      descFull={
-                        <>
-                          <pre>{bili.description}</pre>
-                          <div className="note">
-                            {bili.chars}/2000 Zeichen · Englisch, Indonesisch, Thai
-                          </div>
-                        </>
-                      } />
-                  )}
                 </div>
-                {bili && (
-                  <div className="capblock">
-                      <div className="caphead">
-                        Cover-Vorschläge (1920×1080) — anklicken zum Herunterladen
-                      </div>
-                      {([
-                        ["blur", "ganzes Bild, unscharfe Ränder"],
-                        ["crop", "Bildmitte, randlos beschnitten"],
-                      ] as const).map(([mode, label]) => (
-                        <div key={mode} style={{ marginBottom: 8 }}>
-                          <div style={{ fontSize: 11, opacity: 0.6, marginBottom: 3 }}>{label}</div>
-                          <div className="covers">
-                            {[0.2, 0.5, 0.8].map((f) => {
-                              const t = Math.max(0.5, (exp.duration ?? 20) * f);
-                              return <CoverPic key={f} exp={exp} t={t} mode={mode} />;
-                            })}
-                            {(() => {
-                              const t = parseFloat(coverT.replace(",", "."));
-                              if (!isFinite(t) || t < 0) return null;
-                              const tt = Math.min(Math.max(t, 0), Math.max(0, (exp.duration ?? 1e9) - 0.1));
-                              return <CoverPic exp={exp} t={tt} mode={mode} eigen />;
-                            })()}
-                          </div>
-                        </div>
-                      ))}
-                      <div className="genrow" style={{ alignItems: "center" }}>
-                        <label style={{ fontSize: 12, whiteSpace: "nowrap" }}>
-                          eigener Zeitpunkt{" "}
-                          <input
-                            type="number" min={0} max={exp.duration ?? undefined} step={0.5}
-                            style={{ width: 72 }} value={coverT} placeholder="Sek."
-                            onChange={(e) => setCoverT(e.target.value)}
-                          />{" "}
-                          s{exp.duration ? ` (Video: ${exp.duration.toFixed(1)} s)` : ""}
-                        </label>
-                        {coverT && (
-                          <button className="mini" onClick={() => setCoverT("")}>zurücksetzen</button>
-                        )}
-                      </div>
-                    </div>
-                )}
               </>
             )}
         </div>
