@@ -394,6 +394,7 @@ module Uploader {
                 if (st["gps_chunks"] instanceof Lang.Number) { ng = st["gps_chunks"]; }
             }
             for (var k = 0; k < na; k++) { Storage.deleteValue("ca_" + u + "_" + k); Sensoren.loeschen(u, k); }
+            Sensoren.allesWeg(u);
             for (var k = 0; k < ng; k++) { Storage.deleteValue("cg_" + u + "_" + k); }
             Storage.deleteValue("state_" + u);
             Storage.deleteValue("meta_" + u);

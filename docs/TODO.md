@@ -1675,13 +1675,17 @@ das es auch die gleichen daten wie die serverseitige erkennung nutzt".
 - **Tanzen:** Server schickt an Uhren mit `sp=2` je Sportart `gps`/`gyro` (`server/app/uhrsensoren.py`), „Dance" nur Admins (Einstellung
   `uhr_sport_extra`, Web: Einstellungen › Sportarten). Uhr: `watch/source/Sensoren.mc` (nur VOLL-Build) — kein GPS, kein Warten, kein
   Auto-Start, 25 Hz + Kreisel, Puls/Kompass/Kadenz/Schritte je Sekunde als Kanal `hr`, FIT als Cardio „Dance". Server macht daraus
-  `sport = "dance"` wie bei der Tanz-App. Keine Tanz-Erkennung und keine Marker auf der Uhr.
+  `sport = "dance"` wie bei der Tanz-App. **Nachtrag selber Tag (Jan: „nur in der garmin max-variante die volle funktionalitaet der
+  dance-app"):** Erkennung, Auswahl, Marker (`Tanz.mc`, woertliche Kopie) und GPS-Fix alle 30 min sind drin.
+- **Offen: Sensorpakete.** Erste Dance-Aufnahme (Simulator auf Jans Mac) kam ohne jedes Paket an, die Pumpfoil-Aufnahme davor hatte welche.
+  Ob der Simulator bei angefordertem Kreisel schweigt, ist ungeklaert. Seitdem Selbstueberwachung: nach 4 s Stille andere Anmeldung
+  (Kreisel -> synchron -> nur Accel), Ergebnis in `messweg_json.sensor` (Stufe, Pakete, leere, mit Kreisel, Fehler). Auf echter Uhr pruefen.
 - **Datenfelder:** Strecke war je Lauf im Median 17,3 m zu kurz (Zeit wurde zurueckdatiert, Strecke nicht; Losfahren fehlte). Jetzt
   `watch/source/LaufRand.mc` (VOLL + ENG, gilt auch fuer die Anzeige auf der Uhr und die Strecken-Marken): 0,2 m; Foil-Strecke je Session
   12,2 % -> 3,0 % daneben (199 Aufnahmen, `scripts/uhr-laeufe-messen.py`). Lauf, der beim Stopp noch laeuft, zaehlt ganz oder gar nicht.
   Laufzahl weicht weiter ab (nur 53 % gleich): der Server hat die Bewegungsdaten. Kurve und Runden beginnen ~4 s spaet (FIT ist nicht aenderbar).
-- **Groesse:** VOLL +5,0 KB, ENG +2,2 KB, LITE +64 B. fenix5x steht am Limit von 253 Mitgliedern in SessionRecorder.
-- **🔲 Vor der Einreichung:** Test auf Jans fenix 7X Pro (Testbau `1.0.107-ta`), Heap der 128-KB-Stufe im Simulator, dann bumpen.
+- **Groesse:** VOLL +17,7 KB, ENG +2,5 KB, LITE +96 B. fenix5x steht am Limit von 253 Mitgliedern in SessionRecorder.
+- **🔲 Vor der Einreichung:** Test auf Jans fenix 7X Pro (Testbau `1.0.107-tb`), Heap der 128-KB-Stufe im Simulator, dann bumpen.
 
 ### 27.12.2026 — Sensoren je Sportart auf der Uhr (Garmin s. Eintrag darueber; andere Uhren nur angedacht)
 Jan: bei Seilspringen GPS aus und nicht darauf warten, bei Tanzen den Kreisel dazu; „scheint der naechste logische schritt zu werden".

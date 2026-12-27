@@ -1475,7 +1475,7 @@ class SessionRecorder {
         // FRISCH ist, sagt hasGpsFix() (s. gpsPoor) — sonst „GPS suchen" mitten in der Aufnahme.
         _syncTickCounter = 0;
         Wege.beiStart();
-        Sensoren.wege();
+        Sensoren.wege(_sessionUuid);
         _registerSession();
         _saveState(false);
         // Object-Store voll: trotzdem aufnehmen, mit und ohne Garmin-Verknuepfung (1.0.101, Jan 06.11.2026). Bis 1.0.100
@@ -1553,8 +1553,8 @@ class SessionRecorder {
         }
         if (ohneFoil == null) { FitFelder.anlegen(_fitSession); }   // eigene Felder in Garmin Connect (nur VOLL-Build, s. FitFelder.mc)
 
-        // GPS kontinuierlich.
-        startGps();
+        // GPS kontinuierlich. Ohne GPS ist es seit der Wahl der Sportart aus — hier nichts mehr anfassen.
+        if (!Sensoren.ohneGps()) { startGps(); }
 
         // Roh-Accel-Stream (falls das Gerät es bietet + nicht GPS-only). period<=4 s.
         // Rate je Modus (full=25, lite=10). Kann ein Gerät es nicht, bleibt es GPS-only.
@@ -1600,6 +1600,7 @@ class SessionRecorder {
             try { Sensor.unregisterSensorDataListener(); } catch (e) {}
             _flushAccel(true);
         }
+        Sensoren.stopp(_sessionUuid, _elapsedMs());
         // Speicher sparen: den GPS-Vorlauf (bis 33 s) zum Schluss immer mitnehmen — sonst endet eine
         // Aufnahme, in der man nie 3 s ueber 6 km/h war, ganz ohne Daten (kein Ort, keine Endzeit).
         var vl = _gZ[0];
@@ -1669,6 +1670,7 @@ class SessionRecorder {
         _paused = true;
         _pauseStartedMs = System.getTimer();
         _pauseBeiMs = _elapsedMs();   // Position der Pause auf der Sample-Achse (s. _pauseListe)
+        TanzWeg.pause();
         try { Position.enableLocationEvents(Position.LOCATION_DISABLE, method(:onPosition)); } catch (e) {}
         if (_accelOn) {
             try { Sensor.unregisterSensorDataListener(); } catch (e) {}
@@ -1729,6 +1731,7 @@ class SessionRecorder {
     (:full) hidden function _purgeCurrent() as Void {
         if (_sessionUuid == null) { return; }
         for (var i = 0; i <= _accelChunkIndex; i++) { Storage.deleteValue("ca_" + _sessionUuid + "_" + i); Sensoren.loeschen(_sessionUuid, i); }
+        Sensoren.allesWeg(_sessionUuid);
         for (var i = 0; i <= _gpsChunkIndex; i++) { Storage.deleteValue("cg_" + _sessionUuid + "_" + i); }
         Storage.deleteValue("state_" + _sessionUuid);
         Storage.deleteValue("meta_" + _sessionUuid);
@@ -2481,6 +2484,7 @@ class SessionRecorder {
         // Abgesichert: ein fehlerhaftes Accel-Paket darf die Aufnahme nicht beenden.
         try {
             if (_paused) { return; }   // pausiert: keine Rohdaten sammeln (Sicherung; Listener ist eh ab)
+            Sensoren.ankunft(sensorData);
             if (sensorData == null || sensorData.accelerometerData == null) { return; }
             var a = sensorData.accelerometerData;
             var roh = a.x.size();
@@ -2562,7 +2566,7 @@ class SessionRecorder {
                 z[8] = [];
             }
             if (_accelCount == 0 && roh > 0) { _accelBufT0 = t0p; }
-            Sensoren.paket(sensorData, roh);       // Kreisel im selben Takt (nur Sportarten, die ihn wollen)
+            Sensoren.paket(sensorData, roh, jetzt);       // Kreisel im selben Takt (nur Sportarten, die ihn wollen)
             var zl = Sensoren.zeile(jetzt);        // ohne GPS: Puls & Co. als eigene Zeile in den GPS-Bloecken
             if (zl != null) { _gpsBuf.add(zl); _flushGps(false); }
             for (var i = 0; i < roh; i++) {
@@ -2578,6 +2582,7 @@ class SessionRecorder {
             if (_accelCount >= _accelChunkTarget()) { _flushAccel(false); }
         } catch (e) {
             // Dieses Paket verwerfen, Aufnahme läuft weiter.
+            Sensoren.fehler(e);
         }
     }
 

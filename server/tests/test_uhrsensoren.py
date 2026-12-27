@@ -70,12 +70,17 @@ def test_aufnahme_wie_sie_die_uhr_schickt(client):
             assert client.post(ch, headers=uhr, json={"index": i, "kind": art, "encoding": "int16-b64", "t0_ms": i * 60000,
                                                       "data": roh}).status_code == 200
     r = client.post(f"/api/ingest/session/{uuid}/complete", headers=uhr,
-                    json={"total_chunks": 1, "pauses": [], "ended_at": 1798350120})
+                    json={"total_chunks": 1, "pauses": [], "ended_at": 1798350120,
+                          "tanz": [[10000, 90000, "samba", "boogie", 2, 97, 5], [95000, 95000, None, "boogie", 5, 0, 0]],
+                          "tanz_fenster": {"t0": 0, "w": [97 + (40 << 8) + (77 << 15) + (16 << 23)]},
+                          "tanz_orte": [[6000, 47.85, 9.28, 3]], "messweg": {"sensor": "s0 p120 l0 g120", "quatsch": 1}})
     assert r.status_code == 200, r.text
     with SessionLocal() as db:
         s = db.query(models.Session).filter_by(session_uuid=uuid).one()
         assert (s.sport, s.sport_class, s.sport_source) == ("dance", "other", "owner")
         assert s.status == "analyzed" and s.spot_id is None and s.ended_at is not None
-        assert client.get(f"/api/sessions/{s.id}/tanz", headers=auth).status_code == 200
+        t = client.get(f"/api/sessions/{s.id}/tanz", headers=auth).json()["abschnitte"]
+        assert [x["gewaehlt"] for x in t] == ["boogie", "boogie"]
+        assert s.messweg_json == '{"sensor": "s0 p120 l0 g120"}'
     assert len(storage.load_gyro(uuid)) == len(storage.load_accel(uuid)) == 3000
     assert storage.load_gyro_t0(uuid) == {0: 0, 1: 60000}

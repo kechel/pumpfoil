@@ -686,7 +686,7 @@ def complete_session(
         # Sekunden) — Befund 08.12.2026, Uhr mit Zweit-Prozessor setzt den normalen Sensor trotz WakeLock aus.
         mw = {k: body.messweg[k] for k in ("gps", "gps_neu", "gps_wechsel", "accel", "puls_neu", "puls_ende", "wach",
                                            "gps_aus_s", "gps_aus_max_s", "gps_spar", "gps_neustart", "gps_modus",
-                                           "accel_neu", "accel_still_s", "display_an",
+                                           "accel_neu", "accel_still_s", "display_an", "sensor",
                                            "accel_fifo", "ambient_n", "ambient_s", "geweckt", *ZEPP_TAKT)
               if k in body.messweg}
         # display_an: Wear ab 1.2.54 — Display waehrend der Aufnahme angelassen, weil der Sensor bei Display aus pausierte.
@@ -700,6 +700,9 @@ def complete_session(
                 del mw[k]
         if isinstance(mw.get("gps_wechsel"), str):
             mw["gps_wechsel"] = mw["gps_wechsel"][:60]
+        # sensor: Garmin, Sportarten mit eigenen Sensoren (Sensoren.mc bericht()): Stufe, Pakete, leere, mit Kreisel, erster Fehler.
+        if "sensor" in mw:
+            mw["sensor"] = str(mw["sensor"])[:80]
         if isinstance(mw.get("puls_ende"), str):
             mw["puls_ende"] = mw["puls_ende"][:40]
         s.messweg_json = _json_mod.dumps(mw)

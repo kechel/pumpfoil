@@ -58,9 +58,10 @@ class FoilApp extends Application.AppBase {
         try { _recorder.fetchConfig(); } catch (e) {}       // Web-Config laden (mit Cache-Fallback)
         try { Uploader.syncAll(); } catch (e) {}            // ausstehende Sessions nachholen
         var view = new RecordView(_recorder);
-        var delegate = new RecordDelegate(_recorder, view);
-        return [view, delegate];
+        return [view, _delegate(view)];
     }
+    (:layouts) hidden function _delegate(view) { return new TanzDelegate(_recorder, view); }   // = RecordDelegate + Tanz-Tasten
+    (:nolayouts) hidden function _delegate(view) { return new RecordDelegate(_recorder, view); }
 
     // On-Device-Settings: vom Vorab-Menü an der Aktivitäten-Auswahl geöffnet
     // ("Pumpfoil markieren -> MENU halten -> Pumpfoil Einstellungen") — OHNE die

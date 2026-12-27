@@ -140,6 +140,7 @@ class RecordView extends WatchUi.View {
         // Datenfelder werden komplett ausgeblendet (auf schwarzem Grund), auch wenn die
         // Uhr gerade noch „on-foil" denkt — sonst blitzen sie hinter dem Ring durch.
         var spHold = _rec.stopHoldProgress();
+        if (TanzWeg.zeichnen(dc, spHold * _rec.STOP_HOLD_MS, _rec.isPaused())) { _drawDataLossWarn(dc, dc.getWidth(), dc.getHeight()); return; }
         if (spHold > 0.0) {
             _drawStopHold(dc, dc.getWidth(), dc.getHeight(), spHold);
             return;

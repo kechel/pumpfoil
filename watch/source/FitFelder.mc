@@ -48,8 +48,10 @@ module FitFelder {
         }
     }
 
-    // 1 Hz aus dem Tick: Wert fuer den naechsten Record.
+    // 1 Hz aus dem Tick: Wert fuer den naechsten Record. Der Tick ist fuer alle Builds derselbe, diese Stelle gibt es nur im
+    // VOLL-Build — deshalb haengt hier auch die Selbstueberwachung der Sensoren (Sensoren.mc).
     function sekunde(foil as Lang.Boolean) {
+        Sensoren.wache();
         if (_f == null) { return; }
         try { (_f[0] as FitContributor.Field).setData(foil ? 1 : 0); } catch (e) {}
     }
