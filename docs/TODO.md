@@ -1689,7 +1689,11 @@ das es auch die gleichen daten wie die serverseitige erkennung nutzt".
   nicht in ENG, Pakete gleich freigeben, dort Bloecke zu 375 statt 750 Werten, Endzeit = Ende des letzten Pakets.
 - **Summenfelder fehlten in der FIT** (Feld-Objekte vor `save()` freigegeben), behoben in 1.0.107-td und an Simulator-Dateien geprueft.
 - **Groesse:** VOLL +17,9 KB, ENG +2,1 KB, LITE +96 B. fenix5x steht am Limit von 253 Mitgliedern in SessionRecorder.
-- **🔲 Vor der Einreichung:** fenix7xpro im Simulator geprueft (1.0.107-td, 27.12.); fr245 + instinct2 mit `1.0.107-te`. Dance auf echter Uhr testet Jan in Ruhe.
+- **fr245 im Simulator geprueft (1.0.107-te, 27.12.):** Lauf, zwei Pausen, Zwischen-Upload, zweite Aufnahme — kein Absturz mehr. GPS-Luecke + ueberzaehlige
+  Accel-Werte am Ende kommen vom Dateiende der FIT-Wiedergabe (alle Geraete, gleiche Stelle), nicht von der App.
+- **Min-Variante (96 KB): oberes Feld lag unter dem runden Nebendisplay** (Jan im Simulator, 27.12.). Die Aussparung vom 26.09. gab es nur in der
+  128-KB-Klasse, Lite hatte sie nie. Jetzt eigene `(:lite)`-Fassung von `_drawFieldPage`: oberes Feld + REC links daneben. 48 Byte kleiner, andere Klassen byte-gleich.
+- **🔲 Vor der Einreichung:** instinct2 mit `1.0.107-tf` (Anzeige, speichern, hochladen). Dance auf echter Uhr testet Jan in Ruhe.
 
 ### 27.12.2026 — Sensoren je Sportart auf der Uhr (Garmin s. Eintrag darueber; andere Uhren nur angedacht)
 Jan: bei Seilspringen GPS aus und nicht darauf warten, bei Tanzen den Kreisel dazu; „scheint der naechste logische schritt zu werden".

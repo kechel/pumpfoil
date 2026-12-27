@@ -88,7 +88,6 @@ class RecordView extends WatchUi.View {
         if (screenIdx >= 3) { screenIdx = 0; }
         _drawFieldPage(dc, _ring(state)[screenIdx], w, h);
         _drawPageDots(dc, w, h, screenIdx, Graphics.COLOR_WHITE, Graphics.COLOR_DK_GRAY);
-        _drawRec(dc, w / 2, h * 0.085, FARBE_ROT);
         _drawDataLossWarn(dc, w, h);
     }
 
@@ -325,10 +324,24 @@ class RecordView extends WatchUi.View {
     (:nolayouts) hidden function _hasPausedHint(entry) { return false; }
 
     // Klassische Seite: bis zu 3 Felder gleichmäßig in einem sicheren Band gestapelt.
-    // ZWEI Fassungen: `(:nichtklassik)` = Lite + grosse Uhren, unveraendert; `(:klassik)` = die
-    // 128-KB-Mittelklasse, die das Instinct-NEBENDISPLAY ausspart (s. unten). So waechst die Lite-
-    // Stufe nicht (Jan, 25.09.2026: „die lite-fassung darf nicht groesser werden").
-    (:nichtklassik) hidden function _drawFieldPage(dc, fields, w, h) {
+    // DREI Fassungen: `(:nichtklassik, :full)` = grosse Uhren; `(:klassik)` = die 128-KB-Mittelklasse, die das
+    // Instinct-NEBENDISPLAY ausspart (s. unten); `(:lite)` = immer zwei Felder. In Lite rueckt das obere Feld
+    // samt REC links neben das Nebendisplay (oben rechts, 62 px; Instinct 2/2S/2X, Descent G1) — bis 27.12.2026
+    // stand es mittig und war angeschnitten. Instinct Crossover hat keines (null) -> mittig.
+    (:lite) hidden function _drawFieldPage(dc, fields, w, h) {
+        var cx = w / 2;
+        var recX = cx;
+        var sub = (WatchUi has :getSubscreen) ? WatchUi.getSubscreen() : null;
+        if (sub != null && sub.x > w * 0.4) {
+            cx = sub.x / 2;
+            recX = cx + 8;   // REC steht hoeher: dort ist links die Ecke des Displays abgeschraegt
+        }
+        _drawRec(dc, recX, h * 0.085, FARBE_ROT);
+        _drawField(dc, fields[0], cx, h * 0.315, 2);
+        _drawField(dc, fields[1], w / 2, h * 0.685, 2);
+    }
+
+    (:nichtklassik, :full) hidden function _drawFieldPage(dc, fields, w, h) {
         var active = [];
         for (var i = 0; i < 3; i++) {
             if (fields[i] != Config.FIELD_NONE) { active.add(fields[i]); }
