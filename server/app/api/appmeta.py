@@ -1068,6 +1068,19 @@ IN_REVIEW: list[dict] = [
      "items": [
          "OPPO Watch X2 and OnePlus Watch 3 now keep the screen awake from the start of a recording, so motion data should no longer drop out early on.",
      ]},
+    {"name": "iPhone + Apple Watch", "version": "1.1.75",
+     # Build 87, am 27.12.2026 08:00 im App Store eingereicht (Jans Meldung, „Warten auf Prüfung", Übermittlung e22a4ed1). Im Simulator durchgeklickt.
+     "eingereicht": "2026-12-27",
+     "items": [
+         "Compare your runs side by side: the longest, fastest or calmest ones, by foil, and against other riders on the same foil.",
+         "Play a session back on the map with live speed, distance and heart rate.",
+         "Tap a carve or a glide in the lists below the map to see where it happened.",
+         "Split a recording into parts with their own sport, and cut the start or end of a single run.",
+         "A new track colour compares your speed with the optimal speed of your foil, and you can set the speed scale yourself.",
+         "Hide your weight from other riders and see how it changed over time.",
+         "Export all raw data as CSV or the original file, and finish a recording whose upload got stuck.",
+         "Foil statistics show the lowest speed each foil can hold, and the watch statistics can be searched.",
+     ]},
     # iPhone + Apple Watch 1.1.74 (Build 86) am 25.12. 07:23 eingereicht, am 26.12. FREIGEGEBEN (Apple-Mail + Store-Lookup; s. _APP_META["ios"]); Punkte + Ereignis im Changelog.
     # Android 1.1.56 / Wear 1.2.56 (71 / 1067) am 22.12. eingereicht, am 24.12. LIVE (Play-Mail; s. _APP_META["android"]/["wear"]); Punkte im Changelog mit android 1.1.56.
     # iPhone + Apple Watch 1.1.73 (Build 85) am 22.12. 16:46 eingereicht, am 22.12. FREIGEGEBEN (Apple-Mail; s. _APP_META["ios"]); Punkte + Ereignis im Changelog.
@@ -1255,7 +1268,7 @@ NAECHSTES: list[dict] = [
          "New: HUAWEI WATCH GT, Fit and D record pump foiling sessions and upload them through the Pumpfoil app for Android.",
      ]},
     # Gebumpt 25.12.2026: Android 1.1.59 (74) / Wear 1.2.59 (1070, ohne Aenderung, geht mit) / iOS 1.1.75 (87) — alle bis dahin nur im Web
-    # vorhandenen Fahrer-Funktionen in EINEM Release. iOS 1.1.74 seit 26.12. live -> 1.1.75 darf raus; Android 1.1.59 erst, wenn 1.1.58 durch ist.
+    # vorhandenen Fahrer-Funktionen in EINEM Release. iOS 1.1.75 am 27.12. eingereicht; Android 1.1.59 erst, wenn 1.1.58 durch ist.
     {"name": "Android phone", "version": "1.1.59",
      "items": [
          "Compare your runs side by side: the longest, fastest or calmest ones, by foil, and against other riders on the same foil.",
@@ -1271,17 +1284,7 @@ NAECHSTES: list[dict] = [
      "items": [
          "No changes on the watch; released together with the phone app.",
      ]},
-    {"name": "iPhone + Apple Watch", "version": "1.1.75",
-     "items": [
-         "Compare your runs side by side: the longest, fastest or calmest ones, by foil, and against other riders on the same foil.",
-         "Play a session back on the map with live speed, distance and heart rate.",
-         "Tap a carve or a glide in the lists below the map to see where it happened.",
-         "Split a recording into parts with their own sport, and cut the start or end of a single run.",
-         "A new track colour compares your speed with the optimal speed of your foil, and you can set the speed scale yourself.",
-         "Hide your weight from other riders and see how it changed over time.",
-         "Export all raw data as CSV or the original file, and finish a recording whose upload got stuck.",
-         "Foil statistics show the lowest speed each foil can hold, and the watch statistics can be searched.",
-     ]},
+    # iPhone + Apple Watch 1.1.75 (Build 87) am 27.12. eingereicht -> IN_REVIEW.
     # Gebumpt 23.12.2026: Android 1.1.57 (72) / Wear 1.2.57 (1068) — Protokoll der HUAWEI-Strecke, Anmeldefehler
     # lesbar, richtiger Fingerabdruck der Uhren-App (bis 1.1.56 der von Huaweis Stammzertifikat). Muss in der AppGallery live sein, BEVOR Pumpfoil GT 1.0.12 eingereicht wird.
     # 25.12.2026: Performance in der Community, Home-Zeile, Punkte je Session, Sperr-Hinweis, Garmin-Limit (wie Web 24.12.) → neu gebumpt auf
