@@ -47,6 +47,7 @@ EXTRA = ["sd.avgHrFoil", "leader.totalDistance", "leader.totalTime", "sd.eventZa
          "longest.colEff", "longest.effHint", "longest.withOthers", "longest.othersHint", "longest.byCalm", "longest.byGlide",
          "longest.byHr", "longest.byFoilChange", "longest.similarFoil", "longest.stab", "longest.allStabs", "longest.noStab",
          "longest.calmHint", "longest.glideHint", "longest.hrHint", "longest.foilChangeHint",
+         "perf.tagInfo", "perf.tagHint", "perf.tagZuWenig", "land.prev", "land.next",      # Tageswertung (28.12.2026)
          "tab.compare", "board.zoomReset", "power.estimated", "foils.estimated", "profile.weightHint", "profile.weightHide", "profile.weightHistory"]
 
 def lies(code):

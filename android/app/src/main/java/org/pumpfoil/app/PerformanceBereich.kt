@@ -130,7 +130,7 @@ data class PerfAntwort(val sport: String = "pumpfoil", @SerialName("min_feld") v
 
 // Zwei Tempo-, zwei Ausdauer-Kategorien (Vorschlag eines Fahrers 19.11.2026, Jan 20.11.): Zeit auf dem Foil am Tag statt
 // laengster Laufzeit (die war dem laengsten Lauf zu aehnlich). Der Server liefert `run_time` fuer aeltere Apps weiter.
-private val KATS = listOf("sprint_100m", "sprint_60s", "run_distance", "foil_time_day")
+internal val KATS = listOf("sprint_100m", "sprint_60s", "run_distance", "foil_time_day")
 internal val PerfCyan = Color(0xFF22D3EE)   // Markenfarbe (brand-design)
 private val BandGruen = Color(0xFF10B981)
 private val BandGelb = Color(0xFFF59E0B)
@@ -138,7 +138,7 @@ private val VorlGelb = Color(0xFFFCD34D)   // Hinterlegung des laufenden (vorlae
 
 /** Legende fuer den gelb hinterlegten laufenden Tag (wie Web, Jan 20.11.2026: „Preliminary Results"). */
 @Composable
-private fun VorlHinweis() {
+internal fun VorlHinweis() {
     Row(Modifier.padding(top = 6.dp), verticalAlignment = Alignment.CenterVertically) {
         Box(Modifier.size(width = 18.dp, height = 10.dp).clip(RoundedCornerShape(3.dp)).background(VorlGelb.copy(alpha = 0.6f)))
         Spacer(Modifier.width(6.dp))
@@ -310,7 +310,7 @@ private fun PerformanceInhalt(onOpenSession: (Int) -> Unit, rand: androidx.compo
                     onSaison = d.saison?.takeIf { it.gestartet && zeitraum != "s${it.jahr}" }?.let { sz -> { zeitraum = "s${sz.jahr}" } },
                     onRangliste = if (d.saison?.rangliste != null) ({ unter = "saison" }) else null,
                     onRegeln = { unter = "punkte" })
-                VerlaufTeil(je, alle, tage, onOpenSession, d.saison?.regel)
+                VerlaufTeil(je, alle, tage, onOpenSession, d.saison?.regel, sport)
                 Text(I18n.t("perf.hinweis"), style = MaterialTheme.typography.bodySmall, color = grau, modifier = Modifier.padding(bottom = 12.dp))
             }
         }
@@ -518,7 +518,7 @@ private fun tagesPunkte(je: Map<String, List<PerfZeile>>, tag: String, r: PerfRe
 
 @Composable
 private fun VerlaufTeil(je: Map<String, List<PerfZeile>>, alle: List<PerfZeile>, tage: List<String>, onOpenSession: (Int) -> Unit,
-                        regel: PerfRegel? = null) {
+                        regel: PerfRegel? = null, sport: String = "pumpfoil") {
     val grau = MaterialTheme.colorScheme.onSurfaceVariant
     var kat by rememberSaveable { mutableStateOf("sprint_100m") }
     val oeffnen = rememberOeffnen(onOpenSession)
@@ -606,7 +606,9 @@ private fun VerlaufTeil(je: Map<String, List<PerfZeile>>, alle: List<PerfZeile>,
             fun Spalte(tag: String, kopf: @Composable () -> Unit, vorl: Boolean, punkteFarbe: Color) {
                 Column(Modifier.clip(RoundedCornerShape(4.dp)).background(if (vorl) VorlGelb.copy(alpha = 0.35f) else Color.Transparent),
                     horizontalAlignment = Alignment.CenterHorizontally) {
-                    Box(Modifier.height(if (best != null) 30.dp else 18.dp), contentAlignment = Alignment.BottomCenter) { kopf() }
+                    // Datum und Tagespunkte oeffnen die Tageswertung im Reiter Ranglisten (Web 28.12.2026)
+                    val zumTag = if (tag.startsWith("leer")) Modifier else Modifier.clickable { PerfTagWahl.vomRaster(tag, sport) }
+                    Box(Modifier.height(if (best != null) 30.dp else 26.dp).then(zumTag), contentAlignment = Alignment.BottomCenter) { kopf() }
                     KATS.forEach { k ->
                         val z = je[k]?.firstOrNull { it.tag == tag }
                         Box(Modifier.padding(2.dp).size(width = 30.dp, height = 28.dp).clip(RoundedCornerShape(4.dp))
@@ -616,14 +618,14 @@ private fun VerlaufTeil(je: Map<String, List<PerfZeile>>, alle: List<PerfZeile>,
                             if (z != null) Text("${z.platz}", fontWeight = FontWeight.SemiBold, fontSize = 12.sp)
                         }
                     }
-                    if (punkte.isNotEmpty()) Box(Modifier.height(26.dp).padding(top = 4.dp), contentAlignment = Alignment.Center) {
+                    if (punkte.isNotEmpty()) Box(Modifier.width(34.dp).height(26.dp).then(zumTag).padding(top = 4.dp), contentAlignment = Alignment.Center) {
                         Text(punkte[tag]?.toString() ?: "", fontWeight = FontWeight.Bold, fontSize = 13.sp, color = punkteFarbe)
                     }
                 }
             }
             Row {
                 Column {
-                    Spacer(Modifier.height(if (best != null) 30.dp else 18.dp))
+                    Spacer(Modifier.height(if (best != null) 30.dp else 26.dp))
                     KATS.forEach { k ->
                         Row(Modifier.height(32.dp).widthIn(max = 120.dp), verticalAlignment = Alignment.CenterVertically) {
                             PerfIcon(KAT_ICON.getValue(k), 16.dp); Spacer(Modifier.width(4.dp))
@@ -646,7 +648,8 @@ private fun VerlaufTeil(je: Map<String, List<PerfZeile>>, alle: List<PerfZeile>,
                     Row(Modifier.horizontalScroll(rasterRoll)) {
                         tage.reversed().forEach { tag ->
                             Spalte(tag, {
-                                Text(tagKurz(tag), style = MaterialTheme.typography.labelSmall, color = grau, fontSize = 10.sp)
+                                Text(tagKurz(tag), style = MaterialTheme.typography.labelSmall, color = akzent, fontSize = 10.sp,
+                                    textDecoration = androidx.compose.ui.text.style.TextDecoration.Underline, maxLines = 1, softWrap = false)
                             }, alle.any { it.tag == tag && it.vorlaeufig }, MaterialTheme.colorScheme.onSurface)
                         }
                         // ohne gewertete Tage leere Zellen als Rahmen (Web RASTER_LEER)
@@ -670,12 +673,14 @@ private fun VerlaufTeil(je: Map<String, List<PerfZeile>>, alle: List<PerfZeile>,
                             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                                 Text(I18n.t("perf.best").uppercase(), fontSize = 9.sp, fontWeight = FontWeight.SemiBold, color = akzent,
                                     lineHeight = 10.sp)
-                                Text(tagKurz(best), style = MaterialTheme.typography.labelSmall, color = grau, fontSize = 10.sp)
+                                Text(tagKurz(best), style = MaterialTheme.typography.labelSmall, color = akzent, fontSize = 10.sp,
+                                    textDecoration = androidx.compose.ui.text.style.TextDecoration.Underline, maxLines = 1, softWrap = false)
                             }
                         }, false, akzent)
                     }
                 }
             }
+            if (tage.isNotEmpty()) Text(I18n.t("perf.tagHint"), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 6.dp))
             if (punkte.isNotEmpty()) Text(I18n.t("perf.punkteHint"), style = MaterialTheme.typography.bodySmall, color = grau,
                 modifier = Modifier.padding(top = 4.dp))
             Row(Modifier.padding(top = 6.dp), verticalAlignment = Alignment.CenterVertically) {

@@ -1126,7 +1126,7 @@ struct PerfAntwort: Codable {
 
 // Zwei Tempo-, zwei Ausdauer-Kategorien (Vorschlag eines Fahrers 19.11.2026, Jan 20.11.): Zeit auf dem Foil am Tag statt
 // laengster Laufzeit. Der Server liefert `run_time` fuer aeltere Apps weiter.
-private let perfKats: [String] = ["sprint_100m", "sprint_60s", "run_distance", "foil_time_day"]
+let perfKats: [String] = ["sprint_100m", "sprint_60s", "run_distance", "foil_time_day"]
 let perfCyan = Color(red: 34 / 255, green: 211 / 255, blue: 238 / 255)   // Markenfarbe (brand-design)
 // Akzent wie Web text-brand-700 / dark:text-brand-400
 let perfAkzent = Color(UIColor { $0.userInterfaceStyle == .dark
@@ -1166,6 +1166,8 @@ private func perfFarbe(_ perz: Double) -> Color {
 struct PerformanceBereich: View {
     let lang: String
     var meineId: Int? = nil      // eigene Zeile in der Saison-Rangliste hervorheben
+    /// Datum oder Tagespunkte im Raster angetippt: Tageswertung im Reiter Ranglisten (web 28.12.2026) — (Tag, Sportart)
+    var zumTag: (String, String) -> Void = { _, _ in }
     // Vorgabe nach der eigenen Standard-Sportart (Web 21.11.2026): Foil-Scoot-Fahrer sehen die Mischung
     @State private var sport: String = perfStandardSport()
     // s<Jahr> | 30 | 25; Vorgabe die Saison des laufenden Jahres (Jan 18.12.2026: „Season 2026 und Season 2027 und standard
@@ -1287,12 +1289,7 @@ struct PerformanceBereich: View {
     }
 
     // Legende fuer den gelb hinterlegten laufenden Tag (wie Web, Jan 20.11.2026: „Preliminary Results")
-    private var vorlHinweis: some View {
-        HStack(spacing: 6) {
-            RoundedRectangle(cornerRadius: 3).fill(perfVorlGelb.opacity(0.6)).frame(width: 18, height: 10)
-            Text(Loc.t("perf.vorlaeufigLegende", lang)).font(.caption2).foregroundStyle(.secondary)
-        }
-    }
+    private var vorlHinweis: some View { PerfVorlHinweis(lang: lang) }
 
     // Saison mit Punkten (wie Web, Jan 20.11.2026): kompakt rechtsbuendig, (i) zeigt Punktetabelle und Regeln.
     private func saisonZeile(_ s: PerfSaison) -> String {
@@ -1701,6 +1698,9 @@ struct PerformanceBereich: View {
                 // Feste Spalte „best" rechts neben dem Rollbereich (web: sticky right) — der Tag mit den meisten Punkten.
                 if let best { besteSpalte(best, punkte: punkte) }
             }
+            if !tage.isEmpty {
+                Text(Loc.t("perf.tagHint", lang)).font(.subheadline).fixedSize(horizontal: false, vertical: true)
+            }
             if !punkte.isEmpty {
                 Text(Loc.t("perf.punkteHint", lang)).font(.caption).foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
@@ -1746,6 +1746,18 @@ struct PerformanceBereich: View {
             .frame(width: 30, height: 22)
     }
 
+    /// Datum im Raster: Tippen oeffnet die Tageswertung dieses Tages.
+    private func tagKnopf(_ t: String) -> some View {
+        Button { zumTag(t, sport) } label: {
+            Text(tagKurz(t)).font(.caption2).underline().foregroundStyle(perfAkzent).lineLimit(1).fixedSize()
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+    }
+    private func punkteKnopf(_ t: String, _ p: Int?, hervor: Bool = false) -> some View {
+        Button { zumTag(t, sport) } label: { punkteZelle(p, hervor: hervor).contentShape(Rectangle()) }.buttonStyle(.plain)
+    }
+
     private func besteSpalte(_ t: String, punkte: [String: Int]) -> some View {
         HStack(spacing: 4) {
             Rectangle().fill(perfAkzent).frame(width: 2)
@@ -1753,10 +1765,10 @@ struct PerformanceBereich: View {
                 // Kopf in EINER Zeile (gleiche Hoehe wie die Datumskoepfe, sonst stehen die Zellen versetzt)
                 HStack(spacing: 3) {
                     Text(Loc.t("perf.best", lang)).font(.caption2).fontWeight(.semibold).foregroundStyle(perfAkzent)
-                    Text(tagKurz(t)).font(.caption2).foregroundStyle(.secondary)
+                    tagKnopf(t)
                 }.lineLimit(1)
                 ForEach(perfKats, id: \.self) { k in rasterZelle(k, je(k).first { $0.tag == t }) }
-                punkteZelle(punkte[t], hervor: true)
+                punkteKnopf(t, punkte[t], hervor: true)
             }
         }
         .fixedSize()
@@ -1773,9 +1785,9 @@ struct PerformanceBereich: View {
     private func rasterSpalte(_ t: String, punkte: [String: Int]) -> some View {
         let vorl: Bool = istVorl(t)
         return VStack(spacing: 4) {
-            Text(tagKurz(t)).font(.caption2).foregroundStyle(.secondary)
+            tagKnopf(t)
             ForEach(perfKats, id: \.self) { k in rasterZelle(k, je(k).first { $0.tag == t }) }
-            if !punkte.isEmpty { punkteZelle(punkte[t]) }
+            if !punkte.isEmpty { punkteKnopf(t, punkte[t]) }
         }
         .padding(2)
         .background(vorl ? perfVorlGelb.opacity(0.35) : Color.clear)

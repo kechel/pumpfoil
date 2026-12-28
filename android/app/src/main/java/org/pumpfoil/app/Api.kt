@@ -1808,8 +1808,12 @@ object Api {
     }
 
     // Performance ausserhalb des Reiters (Web 24.12.2026, PerfPunkte.kt): Zeile auf Home, Punkte je eigener Session.
-    private fun perfGet(pfad: String, sport: String): String =
-        http("GET", "/api/community/performance/$pfad?sport=" + java.net.URLEncoder.encode(sport, "UTF-8"), null, auth = true)
+    private fun perfGet(pfad: String, sport: String, dazu: String = ""): String =
+        http("GET", "/api/community/performance/$pfad?sport=" + java.net.URLEncoder.encode(sport, "UTF-8") + dazu, null, auth = true)
+    /** Tageswertung (28.12.2026, PerformanceTag.kt): die vier Kategorien eines Kalendertags (UTC, JJJJ-MM-TT). */
+    suspend fun performanceTag(tag: String, sport: String): PerfTagAntwort = withContext(Dispatchers.IO) {
+        json.decodeFromString(PerfTagAntwort.serializer(), perfGet("tag", sport, "&tag=$tag"))
+    }
     suspend fun performanceKurz(sport: String): PerfKurz = withContext(Dispatchers.IO) {
         json.decodeFromString(PerfKurz.serializer(), perfGet("kurz", sport))
     }

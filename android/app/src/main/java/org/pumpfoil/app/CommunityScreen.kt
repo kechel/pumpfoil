@@ -23,6 +23,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.FilterAlt
 import androidx.compose.material.icons.filled.Flag
 import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.Surfing
@@ -136,6 +137,15 @@ fun CommunityScreen(onOpen: (Int) -> Unit, onFoilStats: () -> Unit = {}, onWatch
                         ReiterDef("teams", I18n.t("land.teamsTitle"),
                             badge = if (evAbz.live || evAbz.bald > 0) ({ EventAbzeichen(evAbz.live, evAbz.bald) }) else null))
     var tab by rememberReiter("community", reiter.map { it.id }, "bestenliste")
+    // „Filter wie im Performance-Board" (Web 28.12.2026, PerformanceTag.kt): Schalter + Kalendertag statt Zeitraum, Filtern, Teams
+    // und Kacheln. Die gemerkten Filter bleiben dabei unveraendert.
+    val perfTag = PerfTagWahl.tag.value?.takeIf { tab == "bestenliste" }
+    var perfNeu by remember { mutableStateOf(0) }
+    val liste = androidx.compose.foundation.lazy.rememberLazyListState()
+    LaunchedEffect(PerfTagWahl.vomBoard.value) { if (PerfTagWahl.vomBoard.value) liste.scrollToItem(0) }
+    androidx.activity.compose.BackHandler(enabled = perfTag != null && PerfTagWahl.vomBoard.value) {
+        PerfTagWahl.vomBoard.value = false; PerfTagWahl.tag.value = null; tab = "performance"
+    }
     var records by remember { mutableStateOf<Map<String, PeriodRecords>?>(null) }
     var leaders by remember { mutableStateOf<Leaders?>(null) }
     var media by remember { mutableStateOf<List<MediaItem>>(emptyList()) }
@@ -270,11 +280,11 @@ fun CommunityScreen(onOpen: (Int) -> Unit, onFoilStats: () -> Unit = {}, onWatch
     ) { pad ->
       Box(Modifier.fillMaxSize()) {
         Box(Modifier.padding(pad)) {
-            Refreshable(refreshing = loading, onRefresh = { scope.launch { loadBase() } }) {
+            Refreshable(refreshing = loading, onRefresh = { perfNeu++; scope.launch { loadBase() } }) {
                 if (loading && records == null && tab != "performance") {
                     CircularProgressIndicator(Modifier.align(Alignment.Center))
                 } else {
-                    LazyColumn(Modifier.fillMaxSize(), contentPadding = androidx.compose.foundation.layout.PaddingValues(bottom = 16.dp)) {
+                    LazyColumn(Modifier.fillMaxSize(), state = liste, contentPadding = androidx.compose.foundation.layout.PaddingValues(bottom = 16.dp)) {
                         error?.let { e -> item { Text(e, Modifier.padding(16.dp), color = MaterialTheme.colorScheme.error) } }
 
                         // Dauerhafte Community-Stats-Leiste (Foiler/Spots/Sessions/Pumps).
@@ -289,7 +299,7 @@ fun CommunityScreen(onOpen: (Int) -> Unit, onFoilStats: () -> Unit = {}, onWatch
                             }
                         }
 
-                        item { Reiterleiste(reiter, tab, { tab = it }, Modifier.padding(bottom = if (tab == "performance") 0.dp else 4.dp), unter = tab == "performance") }
+                        item { Reiterleiste(reiter, tab, { PerfTagWahl.vomBoard.value = false; tab = it }, Modifier.padding(bottom = if (tab == "performance") 0.dp else 4.dp), unter = tab == "performance") }
 
                         if (tab == "performance") item(key = "performance") { PerformanceBereich(onOpen, rand = 12.dp) }
 
@@ -297,12 +307,26 @@ fun CommunityScreen(onOpen: (Int) -> Unit, onFoilStats: () -> Unit = {}, onWatch
                         // darunter die Bestenliste der Mitglieder mit ihren eigenen Auswahlfeldern (Kennzahl, accel/alle/Freunde,
                         // Foil), dann die der Teams (Kennzahl, Beste N), zuletzt die Rekord-Kacheln. Auf dem Handy untereinander
                         // wie das Web schmal. Im Reiter Medien nur der Zeitraum (Best bewertet / Meist kommentiert).
-                        if (tab != "teams" && tab != "performance") item {
+                        if (perfTag != null) item(key = "perftag") {
+                            Column(Modifier.padding(horizontal = 12.dp)) {
+                                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                    PerfFilterChip(true) { PerfTagWahl.vomBoard.value = false; PerfTagWahl.tag.value = null }
+                                    Dropdown(perfSportWahl(), PerfTagWahl.sport.value, { PerfTagWahl.sport.value = it }, Modifier.weight(1f))
+                                }
+                                PerfTagLeiste(perfTag, { PerfTagWahl.tag.value = it }, Modifier.fillMaxWidth().padding(top = 2.dp, bottom = 8.dp))
+                                PerformanceTag(perfTag, PerfTagWahl.sport.value, perfNeu, onOpen)
+                            }
+                        }
+                        if (perfTag == null && tab != "teams" && tab != "performance") item {
                             Row(
                                 Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp, vertical = 2.dp),
                                 horizontalArrangement = Arrangement.spacedBy(6.dp),
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
+                                if (tab == "bestenliste") PerfFilterChip(false) {
+                                    PerfTagWahl.sport.value = perfSport(sportart)
+                                    PerfTagWahl.tag.value = PerfTagWahl.heute().minusDays(if (period == "today") 0 else 1)
+                                }
                                 PERIODS.forEach { (id, key) ->
                                     FilterChip(selected = period == id, onClick = { period = id; periodGewaehlt = true }, label = { Text(periodeText(id)) }, colors = cyanChipColors())
                                 }
@@ -310,6 +334,7 @@ fun CommunityScreen(onOpen: (Int) -> Unit, onFoilStats: () -> Unit = {}, onWatch
                         }
                         // Sportart: gilt fuer beide Bestenlisten und die Kacheln (Jan: „es soll halt jeweils immer nur die gleiche
                         // sportart verglichen werden"). Die gewaehlte und Pumpfoil stehen immer zur Wahl.
+                        val listenAn = tab == "bestenliste" && perfTag == null
                         val sportWahl = (sportListe + listOf("pumpfoil", sportart)).distinct()
                         // Region: Global, Kontinente und Laender mit genug Fahrern/Teams; die gewaehlte steht immer zur Wahl.
                         // Global, Kontinente (fest vom Server), das eigene Land (immer), dann die uebrigen Laender alphabetisch nach
@@ -325,7 +350,7 @@ fun CommunityScreen(onOpen: (Int) -> Unit, onFoilStats: () -> Unit = {}, onWatch
                             k.startsWith("k:") -> I18n.t("region.${k.removePrefix("k:")}")
                             else -> landName(k)
                         }
-                        if (tab == "bestenliste" && (sportWahl.size > 1 || regionWahl.size > 1)) item {
+                        if (listenAn && (sportWahl.size > 1 || regionWahl.size > 1)) item {
                             Row(Modifier.padding(horizontal = 12.dp, vertical = 4.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                                 if (regionWahl.size > 1) RegionDropdown(regionWahl, region, ::regionName,
                                     { region = it; merken("foil_komm_region", it) }, Modifier.weight(1f))
@@ -344,7 +369,7 @@ fun CommunityScreen(onOpen: (Int) -> Unit, onFoilStats: () -> Unit = {}, onWatch
                             }
                         }
 
-                        if (tab == "bestenliste") item {
+                        if (listenAn) item {
                             SectionHeader("${I18n.t("home.leaderboards")} – ${I18n.t("team.mitglieder")}")
                             Column(Modifier.padding(horizontal = 12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -374,12 +399,12 @@ fun CommunityScreen(onOpen: (Int) -> Unit, onFoilStats: () -> Unit = {}, onWatch
                             }
                         }
                         // Team-Bestenlisten: seit 05.11.2026 hier statt im Reiter Teams & Events (Entwurf eines Nutzers).
-                        if (tab == "bestenliste") item {
+                        if (listenAn) item {
                             TeamBestenlisten(period, sportart, "${I18n.t("home.leaderboards")} – ${I18n.t("team.community")}", onOpenTeam,
                                 Modifier.padding(horizontal = 12.dp, vertical = 8.dp), region = region)
                         }
                         // Rekord-Kacheln (mit Nutzer/Spot), klickbar -> Session; das gewaehlte Band gehoert in die Ueberschrift.
-                        if (tab == "bestenliste") item {
+                        if (listenAn) item {
                             SectionHeader(I18n.t("side.records") + (band?.takeIf { it.art != "alle" }?.let { " · ${bandLabel(it)}" } ?: ""))
                             RecordGrid(records?.get(period), showSpot = true, onOpen = onOpen, modifier = Modifier.padding(horizontal = 12.dp), sport = sportart)
                             QuellenZeile(records?.get(period)?.quellen, Modifier.padding(horizontal = 12.dp))
@@ -534,6 +559,13 @@ internal fun AccelSeg(accelOnly: Boolean, brett: Boolean = false, onBrett: (() -
 }
 
 /** Regionsauswahl mit Flagge bzw. Kontinent-Umriss vor dem Namen (Jan, 05.11.2026), Global mit dem Erd-Umriss. */
+/** Schalter „Filter wie im Performance-Board": Trichter + „Performance" (Web 28.12.2026). */
+@Composable
+private fun PerfFilterChip(an: Boolean, onClick: () -> Unit) {
+    FilterChip(selected = an, onClick = onClick, colors = cyanChipColors(), label = { Text(I18n.t("tab.performance")) },
+        leadingIcon = { Icon(Icons.Filled.FilterAlt, contentDescription = null, modifier = Modifier.size(18.dp)) })
+}
+
 @Composable
 private fun RegionDropdown(keys: List<String>, selected: String, name: (String) -> String, onSelect: (String) -> Unit,
                            modifier: Modifier = Modifier) {

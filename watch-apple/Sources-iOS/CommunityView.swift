@@ -33,6 +33,11 @@ struct CommunityView: View {
     // Zahl der bald beginnenden (dieselbe Liste wie der Abschnitt „Globale Events").
     @State private var eventAbzeichen: ReiterAbzeichen? = nil
     @State private var error: String?
+    // „Filter wie im Performance-Board" (web 28.12.2026, PerformanceTag.swift): gewaehlter Kalendertag, nil = normale Rangliste.
+    // Gilt fuer die App-Sitzung; die gemerkten Filter bleiben unveraendert.
+    @State private var perfTag: String?
+    @State private var perfTagSport: String = "pumpfoil"
+    @State private var perfNeu: Int = 0
     @State private var period = "10d"
     // Foil-Band („vergleichbare Foils") fuer Rekorde UND Bestenlisten — NICHT fuer Spots und
     // „Am besten bewertet" (Jans Vorgabe): dort geht es nicht um Vergleichbarkeit der Ausruestung.
@@ -117,7 +122,7 @@ struct CommunityView: View {
             .brandToolbar(Loc.t("nav.community", lang), feedbackUrl: "/community")
             .toolbar { communityToolbar }
             .overlay { if loading && records == nil && tab != "performance" { ProgressView() } }
-            .refreshable { await reloadAll() }
+            .refreshable { perfNeu += 1; await reloadAll() }
             .task { if records == nil { await reloadAll() } }
             .task { await heuteVorwaehlen() }
             .task { await eventAbzeichenLaden() }
@@ -148,7 +153,7 @@ struct CommunityView: View {
     // Performance scrollt als eigene Seite statt in der Liste: das Board hat viele Verweise nebeneinander, in EINER List-Zeile
     // loeste ein Tipp mehrere davon aus (Memory swiftui-listenzeile-mehrere-knoepfe).
     @ViewBuilder private var seite: some View {
-        if tab == "performance" { performanceSeite } else { listenSeite }
+        if tab == "performance" { performanceSeite } else if tab == "bestenliste" && perfTag != nil { perfTagSeite } else { listenSeite }
     }
 
     private var listenSeite: some View {
@@ -167,13 +172,34 @@ struct CommunityView: View {
         .listStyle(.plain)   // .insetGrouped hatte großen Top-Inset -> zu viel Padding oben
     }
 
+    private var perfTagSeite: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 12) {
+                if let cs = cstats { CommunityStatsText(stats: cs, lang: lang).font(.caption) }
+                communityReiterleiste
+                FedPerformanceTor(lang: lang) {
+                    PerfTagSeite(lang: lang, tag: $perfTag, sport: $perfTagSport, neu: perfNeu) { ziel in navPath.append(ziel) }
+                }
+            }
+            .padding(.horizontal).padding(.bottom).padding(.top, 6)
+        }
+    }
+
+    /// Aus dem Raster im Board: Reiter Ranglisten an diesem Tag, gleiche Sportart.
+    private func perfTagOeffnen(_ tag: String, _ sport: String) {
+        perfTagSport = perfSport(sport)
+        perfTag = tag
+        tab = "bestenliste"
+        ReiterSpeicher.setze("community", "bestenliste")
+    }
+
     private var performanceSeite: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 12) {
                 if let cs = cstats { CommunityStatsText(stats: cs, lang: lang).font(.caption) }
                 communityReiterleiste
                 // Federation (07.12.2026, web FedPerformanceTor): ohne „Ja … weltweite Ranglisten" statt des Boards die Beitrittsanfrage
-                FedPerformanceTor(lang: lang) { PerformanceBereich(lang: lang, meineId: session.profile?.id) }
+                FedPerformanceTor(lang: lang) { PerformanceBereich(lang: lang, meineId: session.profile?.id, zumTag: perfTagOeffnen) }
             }
             .padding(.horizontal).padding(.bottom).padding(.top, 6)
         }
@@ -231,6 +257,12 @@ struct CommunityView: View {
     private var zeitChips: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 6) {
+                if tab == "bestenliste" {
+                    PerfFilterKnopf(an: false, lang: lang) {
+                        perfTagSport = perfSport(sportart)
+                        perfTag = PerfTage.plus(PerfTage.heute, period == "today" ? 0 : -1)
+                    }
+                }
                 ForEach(periods, id: \.0) { id, _ in chip(periodeText(id, lang), period == id) { periodeGewaehlt = true; period = id } }
             }
         }

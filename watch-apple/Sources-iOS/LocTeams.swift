@@ -236,14 +236,16 @@ enum LocTeam {
         "imp.yt2": "Erst wenn du ein Video <b>anklickst</b>, wird der YouTube-Player im Modus „erweiterter Datenschutz“ (youtube-nocookie.com) geladen — das gilt für die Startseite und für den Community-Feed. Dann erhält Google/YouTube deine IP-Adresse und kann Cookies setzen. Mit dem Klick willigst du darin ein.",
         "imp.ytNote": "Anbieter: Google Ireland Ltd. Näheres in der <a href=\"https://policies.google.com/privacy\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-400 hover:underline\">Datenschutzerklärung von Google</a>.",
         "imp.ytTitle": "Eingebettete YouTube-Videos",
+        "land.next": "Weiter",
+        "land.prev": "Zurück",
         "leader.totalDistance": "On-Foil-Strecke gesamt",
         "leader.totalTime": "On-Foil-Zeit gesamt",
         "longest.allFoils": "Alle Foils",
-        "longest.allStabs": "Alle Stäbe",
-        "longest.by": "Auswahl",
     ]
 
     private static let _de4: [String: String] = [
+        "longest.allStabs": "Alle Stäbe",
+        "longest.by": "Auswahl",
         "longest.by100m": "Schnellste 100 m",
         "longest.byCalm": "Ruhigstes Pumpen",
         "longest.byDuration": "Längste",
@@ -275,6 +277,9 @@ enum LocTeam {
         "longest.top": "Top {n}",
         "longest.unmark": "Auswahl aufheben ({n})",
         "longest.withOthers": "Mit anderen Fahrern vergleichen",
+        "perf.tagHint": "Tipp auf ein Datum, um die Ranglisten dieses Tages zu sehen.",
+        "perf.tagInfo": "Regeln wie im Performance-Board: alle Fahrer, ein Kalendertag (UTC), mit Punkten.",
+        "perf.tagZuWenig": "Weniger als {n} Fahrer – noch keine Punkte.",
         "phome.emptyBody": "Verbinde deine Uhr und nimm eine Session auf — sie lädt automatisch hoch und wird hier ausgewertet. Eine vorhandene Aufnahme (FIT-Datei) kannst du auch direkt importieren.",
         "phome.emptyCtaImport": "Datei importieren",
         "phome.emptyCtaWatch": "Uhr einrichten",
@@ -284,14 +289,14 @@ enum LocTeam {
         "profile.weightHint": "Optional — damit rechnen wir die Leistung (Watt). Jede neue Session merkt sich das Gewicht von damals, und in der Session kannst du es einzeln ändern. Andere sehen es in deinen Sessions, außer du blendest es unten aus.",
         "profile.weightHistory": "Verlauf aus deinen Sessions:",
         "ref.ablehnen": "Ablehnen",
+    ]
+
+    private static let _de5: [String: String] = [
         "ref.alsEntwurf": "Als Entwurf speichern",
         "ref.anlegen": "Korrektur vorbereiten",
         "ref.aufheben": "Aufheben",
         "ref.aufhebenFrage": "Korrektur aufheben? {lauf} von {fahrer} zählt dann wieder, und der Fahrer wird benachrichtigt.",
         "ref.bearbeiten": "Bearbeiten",
-    ]
-
-    private static let _de5: [String: String] = [
         "ref.bearbeitetAm": "bearbeitet am {am}",
         "ref.bestaetigen": "Damit wird {lauf} von {fahrer} aus der Wertung genommen, Grund und öffentlicher Kommentar erscheinen auf der Eventseite, und der Fahrer wird benachrichtigt.",
         "ref.bestaetigtVon": "veröffentlicht von {von}",
@@ -332,14 +337,14 @@ enum LocTeam {
         "ref.kandidatenHinweis": "Die besten Plätze jeder Bestenliste mit dem Lauf, der zählt. Hinweise zeigen, wo sich ein Blick lohnen kann.",
         "ref.kommentarPlatzhalter": "Kommentar für die anderen Referees…",
         "ref.korrekturen": "Korrekturen",
+    ]
+
+    private static let _de6: [String: String] = [
         "ref.lauf": "Lauf {n}",
         "ref.leer": "Hier ist noch nichts.",
         "ref.meldenHinweis": "Die Referees schauen sich das an. Nur eine Meldung je Lauf, bis der Endstand festgeschrieben ist (4 h nach dem Ende).",
         "ref.meldenSenden": "Meldung senden",
         "ref.meldenText": "Optionaler Hinweis für die Referees…",
-    ]
-
-    private static let _de6: [String: String] = [
         "ref.meldenTitel": "Diesen Lauf den Referees zur Prüfung melden",
         "ref.oeffentlichTitel": "Korrekturen des Referees",
         "ref.referees": "Referees: {namen}",
@@ -380,14 +385,14 @@ enum LocTeam {
         "sd.maxTurnsRun": "Meiste am Stück: {n} in einem Lauf",
         "sd.optimalLegend": "Optimal {v} km/h",
         "sd.pause": "Pause",
+    ]
+
+    private static let _de7: [String: String] = [
         "sd.play": "Abspielen",
         "sd.playPos": "Position in der Wiedergabe",
         "sd.playRun": "nur Lauf",
         "sd.playSpeed": "Tempo",
         "sd.playWhole": "ganze Session",
-    ]
-
-    private static let _de7: [String: String] = [
         "sd.roDist": "Strecke",
         "sd.roLoad": "Last",
         "sd.roRadius": "Schwungradius",
@@ -428,14 +433,14 @@ enum LocTeam {
         "team.adresse": "Adresse",
         "team.adresseAendernHinweis": "Alte Adressen leiten weiter, geteilte Links bleiben gültig.",
         "team.adresseHinweis": "Nur Kleinbuchstaben, Ziffern und Bindestriche.",
+    ]
+
+    private static let _de8: [String: String] = [
         "team.adresseTeilen.intern": "Die Bestenlisten sind nicht öffentlich. Unter dieser Adresse sehen nur Mitglieder etwas. Öffentlich schaltest du sie in den Team-Einstellungen.",
         "team.adresseTeilen.oeffentlich": "Diese Adresse kannst du überall teilen und veröffentlichen, auch mit Leuten ohne Konto bei pumpfoil.org: Sie sehen dort die Bestenlisten (Platz, Name, Wert).",
         "team.adresseTeilen.titel": "Teamadresse zum Teilen",
         "team.adresseTeilen.wartet": "Die Bestenlisten sind auf öffentlich gestellt, aber der Auftritt ist noch nicht freigegeben. Bis dahin sehen Leute ohne Konto unter dieser Adresse nichts.",
         "team.aktivste": "Aktivste Teams",
-    ]
-
-    private static let _de8: [String: String] = [
         "team.alle": "Alle Teams",
         "team.alleEvents": "Alle Events",
         "team.alleEventsLeer": "Noch keine Events.",
@@ -476,14 +481,14 @@ enum LocTeam {
         "team.communityLeer": "Noch keine öffentlichen Teams. Gründe das erste!",
         "team.entfernen": "Entfernen",
         "team.entfernenFrage": "{name} aus dem Team entfernen?",
+    ]
+
+    private static let _de9: [String: String] = [
         "team.err.anmeldungen_aus": "Dieses Team nimmt gerade keine Anmeldungen an.",
         "team.err.bild_zu_hoch": "Das Bild ist zu hoch: es muss mindestens anderthalbmal so breit wie hoch sein.",
         "team.err.bild_zu_klein": "Das Bild ist zu klein: mindestens 800 px breit.",
         "team.err.event_eingefroren": "Das Ergebnis steht schon fest, das Event lässt sich nicht mehr ändern.",
         "team.err.event_leer": "Wähle mindestens eine Bestenliste oder eine Gesamtsumme.",
-    ]
-
-    private static let _de9: [String: String] = [
         "team.err.event_vorbei": "Das Event ist schon vorbei.",
         "team.err.event_zeitraum": "Das Ende muss nach dem Beginn liegen, höchstens 62 Tage später.",
         "team.err.event_zeitzone": "Beginn und Ende brauchen eine Zeitzone.",
@@ -524,14 +529,14 @@ enum LocTeam {
         "team.event.einladungAblehnen": "Ablehnen",
         "team.event.einladungAnnehmen": "Annehmen",
         "team.event.einladungText": "{team} lädt euer Team zum Event „{titel}“ ein.",
+    ]
+
+    private static let _de10: [String: String] = [
         "team.event.ende": "Ende",
         "team.event.endetIn": "Endet in",
         "team.event.endstand": "Endstand",
         "team.event.ergebnis": "Ergebnis",
         "team.event.gemessen": "Gemessen",
-    ]
-
-    private static let _de10: [String: String] = [
         "team.event.global": "Global",
         "team.event.globalHaken": "Globales Event – alle nehmen automatisch teil, ohne Beitritt",
         "team.event.globalHinweis": "Alle nehmen automatisch teil – du musst dich nirgends anmelden.",
@@ -572,14 +577,14 @@ enum LocTeam {
         "team.event.stand.regelnDamals": "Regeln vom {datum} (wie festgehalten, Englisch)",
         "team.event.stand.server": "Server {c}",
         "team.event.stand.sprints": "Sprints {v}",
+    ]
+
+    private static let _de11: [String: String] = [
         "team.event.stand.titel": "Ausgewertet mit",
         "team.event.stand.titelVorschau": "Wird ausgewertet mit",
         "team.event.stand.vorschau": "Wird beim Festschreiben gespeichert.",
         "team.event.standUm": "Stand {zeit}",
         "team.event.start": "Beginn",
-    ]
-
-    private static let _de11: [String: String] = [
         "team.event.startIn": "Startet in",
         "team.event.status.auswertung": "Auswertung",
         "team.event.status.beendet": "beendet",
@@ -620,14 +625,14 @@ enum LocTeam {
         "team.eventbild.entfernen": "Eventbild entfernen",
         "team.eventbild.hinweis": "Breites Bild oben auf der Event-Seite, am besten 1600 × 500 px (mindestens 800 px breit).",
         "team.eventbild.hochladen": "Eventbild hochladen",
+    ]
+
+    private static let _de12: [String: String] = [
         "team.eventbild.titel": "Eventbild",
         "team.events": "Events",
         "team.eventsGlobal": "Globale Events",
         "team.eventsMeineTeams": "Events deiner Teams",
         "team.farbe": "Teamfarbe",
-    ]
-
-    private static let _de12: [String: String] = [
         "team.finden": "Team finden",
         "team.findenPlatzhalter": "Teamname suchen …",
         "team.freigabe.abgelehnt": "abgelehnt",
@@ -668,14 +673,14 @@ enum LocTeam {
         "team.k.best": "Bester Wert",
         "team.k.sprint_100m": "Schnellste fliegende 100 m",
         "team.k.sprint_200m": "Schnellste fliegende 200 m",
+    ]
+
+    private static let _de13: [String: String] = [
         "team.k.sprint_300m": "Schnellste fliegende 300 m",
         "team.k.sprint_60s": "Schnellste fliegende Minute",
         "team.k.sum_distance": "On-Foil-Strecke gesamt",
         "team.k.sum_pumps": "Pumps gesamt",
         "team.k.sum_runs": "Läufe gesamt",
-    ]
-
-    private static let _de13: [String: String] = [
         "team.k.sum_sessions": "Sessions",
         "team.k.sum_spots": "Spots",
         "team.k.sum_time": "On-Foil-Zeit gesamt",
@@ -716,14 +721,14 @@ enum LocTeam {
         "team.platz1": "1. Platz",
         "team.platz2": "2. Platz",
         "team.platz3": "3. Platz",
+    ]
+
+    private static let _de14: [String: String] = [
         "team.podest.fahrer": "Fahrer",
         "team.podest.stumm": "Stumm",
         "team.podest.ton": "Siegerton abspielen",
         "team.primaer": "Primäres Team",
         "team.primaerHinweis": "In globalen Events zählst du nur für ein Team: dein primäres, außer du wählst auf der Eventseite ein anderes.",
-    ]
-
-    private static let _de14: [String: String] = [
         "team.primaerSetzen": "Als primäres Team festlegen",
         "team.profilHinweis": "Teams gründen, beitreten und eigene Bestenlisten führen.",
         "team.profilKnopf": "Team",
@@ -764,14 +769,14 @@ enum LocTeam {
         "team.rolle.mitglied": "Mitglied",
         "team.rolle.moderator": "Moderator",
         "team.rolleUebergeben": "Leitung übergeben",
+    ]
+
+    private static let _de15: [String: String] = [
         "team.sessions30": "Sessions in 30 Tagen",
         "team.sichtbar.angemeldete": "Alle angemeldeten Nutzer",
         "team.sichtbar.mitglieder": "Nur Mitglieder",
         "team.sichtbarkeit": "Sichtbarkeit",
         "team.spotHinzu": "Hinzufügen",
-    ]
-
-    private static let _de15: [String: String] = [
         "team.spotWaehlen": "Spot wählen …",
         "team.spots": "Teamspots",
         "team.spotsHinweis": "Bestenlisten mit „nur Teamspots“ zählen nur Sessions an diesen Spots.",
@@ -812,14 +817,14 @@ enum LocTeam {
         "team.zurueckziehenFrage": "Anfrage zurückziehen?",
         "upload.markFinished": "Als abgeschlossen markieren",
         "upload.supersededOwn": "Diese Aufnahme ist nie vollständig angekommen, und seither sind neuere Sessions übertragen worden — sie liegt also nicht mehr auf der Uhr. Es kommen keine Daten mehr: markiere sie als abgeschlossen, dann bleibt sie mit dem, was da ist, oder lösche sie weiter unten.",
+    ]
+
+    private static let _de16: [String: String] = [
         "watchStats.noMatch": "Nichts gefunden.",
         "watchStats.search": "Uhr suchen…",
         "wk.alle": "Alle",
         "wk.filter": "Wertung",
         "wk.hint": "Freiwillig und nur für den Filter in Event-Bestenlisten (z. B. Frauen-Wertung). Wer eine Klasse wählt, steht sichtbar in der gefilterten Liste; mit „Keine Angabe“ nur in der Gesamtwertung.",
-    ]
-
-    private static let _de16: [String: String] = [
         "wk.m": "Männer",
         "wk.nb": "Nicht-binär / divers",
         "wk.none": "Keine Angabe",
@@ -1012,14 +1017,16 @@ enum LocTeam {
         "imp.yt2": "Erscht wenn du es Video <b>aaklicksch</b>, wird de YouTube-Player (Modus „erwytertete Dateschutz“, youtube-nocookie.com) glade. Denn überchunnt Google/YouTube dini IP-Adrässe und cha Cookies setze. Mit em Klick willigsch da y.",
         "imp.ytNote": "Aabieter: Google Ireland Ltd. Näheres i de <a href=\"https://policies.google.com/privacy\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-400 hover:underline\">Dateschutzerklärig vo Google</a>.",
         "imp.ytTitle": "Yybetteti YouTube-Videos",
+        "land.next": "Wiiter",
+        "land.prev": "Zrugg",
         "leader.totalDistance": "On-Foil-Strecki total",
         "leader.totalTime": "On-Foil-Ziit total",
         "longest.allFoils": "Alli Foils",
-        "longest.allStabs": "Alli Stäb",
-        "longest.by": "Uswahl",
     ]
 
     private static let _gsw4: [String: String] = [
+        "longest.allStabs": "Alli Stäb",
+        "longest.by": "Uswahl",
         "longest.by100m": "Schnällschti 100 m",
         "longest.byCalm": "Ruigschts Pumpe",
         "longest.byDuration": "Längschti",
@@ -1051,6 +1058,9 @@ enum LocTeam {
         "longest.top": "Top {n}",
         "longest.unmark": "Uswahl ufhebe ({n})",
         "longest.withOthers": "Mit andere Fahrer vergliiche",
+        "perf.tagHint": "Tipp uf es Datum, zum d Ranglischte vo dem Tag z gseh.",
+        "perf.tagInfo": "Regle wie im Performance-Board: alli Fahrer, ein Kalendertag (UTC), mit Pünkt.",
+        "perf.tagZuWenig": "Weniger als {n} Fahrer – no kei Pünkt.",
         "phome.emptyBody": "Verbind dini Uhr und nimm e Session uf — si ladt automatisch ufe und wird da usgwertet. E bestehendi Ufnahm (FIT-Datei) chasch au direkt importiere.",
         "phome.emptyCtaImport": "Datei importiere",
         "phome.emptyCtaWatch": "Uhr iirichte",
@@ -1060,14 +1070,14 @@ enum LocTeam {
         "profile.weightHint": "Optional — demit rächned mir d Leistig (Watt). Jedi nöii Session merkt sich s Gwicht vo dazumal, und i de Session chasch es einzeln ändere. Anderi gsehnd s i dine Sessions, ussert du blendisch es une uus.",
         "profile.weightHistory": "Verlauf us dine Sessions:",
         "ref.ablehnen": "Ablehnen",
+    ]
+
+    private static let _gsw5: [String: String] = [
         "ref.alsEntwurf": "Als Entwurf speichern",
         "ref.anlegen": "Korrektur vorbereiten",
         "ref.aufheben": "Aufheben",
         "ref.aufhebenFrage": "Korrektur aufheben? {lauf} von {fahrer} zählt dann wieder, und der Fahrer wird benachrichtigt.",
         "ref.bearbeiten": "Bearbeiten",
-    ]
-
-    private static let _gsw5: [String: String] = [
         "ref.bearbeitetAm": "bearbeitet am {am}",
         "ref.bestaetigen": "Damit wird {lauf} von {fahrer} aus der Wertung genommen, Grund und öffentlicher Kommentar erscheinen auf der Eventseite, und der Fahrer wird benachrichtigt.",
         "ref.bestaetigtVon": "veröffentlicht von {von}",
@@ -1108,14 +1118,14 @@ enum LocTeam {
         "ref.kandidatenHinweis": "Die besten Plätze jeder Bestenliste mit dem Lauf, der zählt. Hinweise zeigen, wo sich ein Blick lohnen kann.",
         "ref.kommentarPlatzhalter": "Kommentar für die anderen Referees…",
         "ref.korrekturen": "Korrekturen",
+    ]
+
+    private static let _gsw6: [String: String] = [
         "ref.lauf": "Lauf {n}",
         "ref.leer": "Do isch no nüt.",
         "ref.meldenHinweis": "Die Referees schauen sich das an. Nur eine Meldung je Lauf, bis der Endstand festgeschrieben ist (4 h nach dem Ende).",
         "ref.meldenSenden": "Meldung senden",
         "ref.meldenText": "Optionaler Hinweis für die Referees…",
-    ]
-
-    private static let _gsw6: [String: String] = [
         "ref.meldenTitel": "Diesen Lauf den Referees zur Prüfung melden",
         "ref.oeffentlichTitel": "Korrekturen des Referees",
         "ref.referees": "Referees: {namen}",
@@ -1156,14 +1166,14 @@ enum LocTeam {
         "sd.maxTurnsRun": "Am meischte am Stück: {n} i eim Lauf",
         "sd.optimalLegend": "Optimal {v} km/h",
         "sd.pause": "Pause",
+    ]
+
+    private static let _gsw7: [String: String] = [
         "sd.play": "Abspiele",
         "sd.playPos": "Position i de Wiedergab",
         "sd.playRun": "nur Lauf",
         "sd.playSpeed": "Tempo",
         "sd.playWhole": "ganzi Session",
-    ]
-
-    private static let _gsw7: [String: String] = [
         "sd.roDist": "Strecki",
         "sd.roLoad": "Lascht",
         "sd.roRadius": "Schwungradius",
@@ -1204,14 +1214,14 @@ enum LocTeam {
         "team.adresse": "Adrässe",
         "team.adresseAendernHinweis": "Alti Adrässe leited wiiter, teilti Links blibed gültig.",
         "team.adresseHinweis": "Nume Chliibuechstabe, Ziffere und Bindestrich.",
+    ]
+
+    private static let _gsw8: [String: String] = [
         "team.adresseTeilen.intern": "D Bestelischte sind nöd öffentlich. Under dere Adrässe gsehnd nume Mitglieder öppis. Öffentlich schaltisch sie i de Team-Iistellige.",
         "team.adresseTeilen.oeffentlich": "Die Adrässe chasch überall teile und veröffentliche, au mit Lüüt ohni Konto bi pumpfoil.org: Sie gsehnd det d Bestelischte (Platz, Name, Wert).",
         "team.adresseTeilen.titel": "Teamadrässe zum Teile",
         "team.adresseTeilen.wartet": "D Bestelischte sind uf öffentlich gstellt, aber de Uftritt isch no nöd freigä. Bis denn gsehnd Lüüt ohni Konto under dere Adrässe nüt.",
         "team.aktivste": "Aktivschti Teams",
-    ]
-
-    private static let _gsw8: [String: String] = [
         "team.alle": "Alli Teams",
         "team.alleEvents": "Alli Events",
         "team.alleEventsLeer": "No kei Events.",
@@ -1252,14 +1262,14 @@ enum LocTeam {
         "team.communityLeer": "No kei öffentlichi Teams. Gründ s erschte!",
         "team.entfernen": "Usenäh",
         "team.entfernenFrage": "{name} us em Team usenäh?",
+    ]
+
+    private static let _gsw9: [String: String] = [
         "team.err.anmeldungen_aus": "Das Team nimmt grad kei Aamäldige aa.",
         "team.err.bild_zu_hoch": "S Bild isch z höch: es mues mindeschtens anderthalbmal so breit wie höch sii.",
         "team.err.bild_zu_klein": "S Bild isch z chli: mindeschtens 800 px breit.",
         "team.err.event_eingefroren": "S Resultat staht scho fescht, s Event lat sich nüm ändere.",
         "team.err.event_leer": "Wähl mindestens e Bestelischte oder e Gsamtsumme.",
-    ]
-
-    private static let _gsw9: [String: String] = [
         "team.err.event_vorbei": "S Event isch scho verbii.",
         "team.err.event_zeitraum": "S Änd mues nach em Aafang sii, höchschtens 62 Täg spöter.",
         "team.err.event_zeitzone": "Aafang und Änd bruuched e Ziitzone.",
@@ -1300,14 +1310,14 @@ enum LocTeam {
         "team.event.einladungAblehnen": "Ablehne",
         "team.event.einladungAnnehmen": "Aanäh",
         "team.event.einladungText": "{team} ladt eues Team zum Event «{titel}» ii.",
+    ]
+
+    private static let _gsw10: [String: String] = [
         "team.event.ende": "Änd",
         "team.event.endetIn": "Hört uf in",
         "team.event.endstand": "Schlussstand",
         "team.event.ergebnis": "Ergebnis",
         "team.event.gemessen": "Gmässe",
-    ]
-
-    private static let _gsw10: [String: String] = [
         "team.event.global": "Global",
         "team.event.globalHaken": "Globals Event – alli mached automatisch mit, ohni Biitritt",
         "team.event.globalHinweis": "Alli mached automatisch mit – du muesch di niene aamälde.",
@@ -1348,14 +1358,14 @@ enum LocTeam {
         "team.event.stand.regelnDamals": "Regeln vom {datum} (wie festgehalten, Englisch)",
         "team.event.stand.server": "Server {c}",
         "team.event.stand.sprints": "Sprints {v}",
+    ]
+
+    private static let _gsw11: [String: String] = [
         "team.event.stand.titel": "Ausgewertet mit",
         "team.event.stand.titelVorschau": "Wird ausgewertet mit",
         "team.event.stand.vorschau": "Wird beim Festschreiben gespeichert.",
         "team.event.standUm": "Stand {zeit}",
         "team.event.start": "Aafang",
-    ]
-
-    private static let _gsw11: [String: String] = [
         "team.event.startIn": "Startet in",
         "team.event.status.auswertung": "Uswärtig",
         "team.event.status.beendet": "fertig",
@@ -1396,14 +1406,14 @@ enum LocTeam {
         "team.eventbild.entfernen": "Eventbild useneh",
         "team.eventbild.hinweis": "Breits Bild obe uf de Event-Siite, am beschte 1600 × 500 px (mindeschtens 800 px breit).",
         "team.eventbild.hochladen": "Eventbild ufelade",
+    ]
+
+    private static let _gsw12: [String: String] = [
         "team.eventbild.titel": "Eventbild",
         "team.events": "Events",
         "team.eventsGlobal": "Globali Events",
         "team.eventsMeineTeams": "Events vo dine Teams",
         "team.farbe": "Teamfarb",
-    ]
-
-    private static let _gsw12: [String: String] = [
         "team.finden": "Team finde",
         "team.findenPlatzhalter": "Teamname sueche …",
         "team.freigabe.abgelehnt": "abglehnt",
@@ -1444,14 +1454,14 @@ enum LocTeam {
         "team.k.best": "Beschte Wert",
         "team.k.sprint_100m": "Schnällschti flügendi 100 m",
         "team.k.sprint_200m": "Schnällschti flügendi 200 m",
+    ]
+
+    private static let _gsw13: [String: String] = [
         "team.k.sprint_300m": "Schnällschti flügendi 300 m",
         "team.k.sprint_60s": "Schnällschti flügendi Minute",
         "team.k.sum_distance": "On-Foil-Strecki total",
         "team.k.sum_pumps": "Pumps total",
         "team.k.sum_runs": "Läuf total",
-    ]
-
-    private static let _gsw13: [String: String] = [
         "team.k.sum_sessions": "Sessions",
         "team.k.sum_spots": "Spots",
         "team.k.sum_time": "On-Foil-Ziit total",
@@ -1492,14 +1502,14 @@ enum LocTeam {
         "team.platz1": "1. Platz",
         "team.platz2": "2. Platz",
         "team.platz3": "3. Platz",
+    ]
+
+    private static let _gsw14: [String: String] = [
         "team.podest.fahrer": "Fahrer",
         "team.podest.stumm": "Stumm",
         "team.podest.ton": "Siegerton abspiele",
         "team.primaer": "Primärs Team",
         "team.primaerHinweis": "I globale Events zellsch du nur für eis Team: dis primäre, usser du wählsch uf de Eventsiite es anders.",
-    ]
-
-    private static let _gsw14: [String: String] = [
         "team.primaerSetzen": "Als primärs Team feschtlegge",
         "team.profilHinweis": "Teams gründe, biitrete und eigeni Bestelischte füehre.",
         "team.profilKnopf": "Team",
@@ -1540,14 +1550,14 @@ enum LocTeam {
         "team.rolle.mitglied": "Mitglied",
         "team.rolle.moderator": "Moderator",
         "team.rolleUebergeben": "Leitig übergä",
+    ]
+
+    private static let _gsw15: [String: String] = [
         "team.sessions30": "Sessions i 30 Täg",
         "team.sichtbar.angemeldete": "Alli Aagmeldete",
         "team.sichtbar.mitglieder": "Nume Mitglieder",
         "team.sichtbarkeit": "Sichtbarkeit",
         "team.spotHinzu": "Dezuefüege",
-    ]
-
-    private static let _gsw15: [String: String] = [
         "team.spotWaehlen": "Spot wähle …",
         "team.spots": "Teamspots",
         "team.spotsHinweis": "Bestelischte mit „nume Teamspots“ zähled nume Sessions a dene Spots.",
@@ -1588,14 +1598,14 @@ enum LocTeam {
         "team.zurueckziehenFrage": "Aafrog zruggzieh?",
         "upload.markFinished": "As abgschlosse markiere",
         "upload.supersededOwn": "Die Ufnahm isch nie ganz acho, und sitdäm sind neui Sessions übertreit worde — si liegt also nid meh uf de Uhr. Es chunnt kei Date meh: markier si as abgschlosse, denn bliibt si mit däm, wo da isch, oder lösch si wiiter unde.",
+    ]
+
+    private static let _gsw16: [String: String] = [
         "watchStats.noMatch": "Nuet gfunde.",
         "watchStats.search": "Uhr sueche…",
         "wk.alle": "Alli",
         "wk.filter": "Wertig",
         "wk.hint": "Freiwillig und nur für de Filter i de Event-Bestelischte (z. B. Fraue-Wertig). Wer e Klass wählt, staht sichtbar i de gfilterete Lischte; mit „Kei Aagab“ nur i de Gsamtwertig.",
-    ]
-
-    private static let _gsw16: [String: String] = [
         "wk.m": "Manne",
         "wk.nb": "Nöd-binär / divers",
         "wk.none": "Kei Aagab",
@@ -1788,14 +1798,16 @@ enum LocTeam {
         "imp.yt2": "Erst wenn du ein Video <b>anklickst</b>, wird der YouTube-Player im Modus „erweiterter Datenschutz“ (youtube-nocookie.com) geladen — das gilt für die Startseite und für den Community-Feed. Dann erhält Google/YouTube deine IP-Adresse und kann Cookies setzen. Mit dem Klick willigst du darin ein.",
         "imp.ytNote": "Anbieter: Google Ireland Ltd. Näheres in der <a href=\"https://policies.google.com/privacy\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-400 hover:underline\">Datenschutzerklärung von Google</a>.",
         "imp.ytTitle": "Eingebettete YouTube-Videos",
+        "land.next": "Weiter",
+        "land.prev": "Zruck",
         "leader.totalDistance": "On-Foil-Strecke gesamt",
         "leader.totalTime": "On-Foil-Zeit gesamt",
         "longest.allFoils": "Alle Foils",
-        "longest.allStabs": "Alle Stäbe",
-        "longest.by": "Auswahl",
     ]
 
     private static let _de_AT4: [String: String] = [
+        "longest.allStabs": "Alle Stäbe",
+        "longest.by": "Auswahl",
         "longest.by100m": "Schnellste 100 m",
         "longest.byCalm": "Ruhigstes Pumpen",
         "longest.byDuration": "Längste",
@@ -1827,6 +1839,9 @@ enum LocTeam {
         "longest.top": "Top {n}",
         "longest.unmark": "Auswahl aufheben ({n})",
         "longest.withOthers": "Mit anderen Fahrern vergleichen",
+        "perf.tagHint": "Tipp auf ein Datum, um die Ranglisten dieses Tages zu sehen.",
+        "perf.tagInfo": "Regeln wie im Performance-Board: alle Fahrer, ein Kalendertag (UTC), mit Punkten.",
+        "perf.tagZuWenig": "Weniger als {n} Fahrer – noch keine Punkte.",
         "phome.emptyBody": "Verbinde deine Uhr und nimm eine Session auf — sie lädt automatisch hoch und wird hier ausgewertet. Eine vorhandene Aufnahme (FIT-Datei) kannst du auch direkt importieren.",
         "phome.emptyCtaImport": "Datei importieren",
         "phome.emptyCtaWatch": "Uhr einrichten",
@@ -1836,14 +1851,14 @@ enum LocTeam {
         "profile.weightHint": "Optional — damit rechnen wir die Leistung (Watt). Jede neue Session merkt sich das Gewicht von damals, und in der Session kannst du es einzeln ändern. Andere sehen es in deinen Sessions, außer du blendest es unten aus.",
         "profile.weightHistory": "Verlauf aus deinen Sessions:",
         "ref.ablehnen": "Ablehnen",
+    ]
+
+    private static let _de_AT5: [String: String] = [
         "ref.alsEntwurf": "Als Entwurf speichern",
         "ref.anlegen": "Korrektur vorbereiten",
         "ref.aufheben": "Aufheben",
         "ref.aufhebenFrage": "Korrektur aufheben? {lauf} von {fahrer} zählt dann wieder, und der Fahrer wird benachrichtigt.",
         "ref.bearbeiten": "Bearbeiten",
-    ]
-
-    private static let _de_AT5: [String: String] = [
         "ref.bearbeitetAm": "bearbeitet am {am}",
         "ref.bestaetigen": "Damit wird {lauf} von {fahrer} aus der Wertung genommen, Grund und öffentlicher Kommentar erscheinen auf der Eventseite, und der Fahrer wird benachrichtigt.",
         "ref.bestaetigtVon": "veröffentlicht von {von}",
@@ -1884,14 +1899,14 @@ enum LocTeam {
         "ref.kandidatenHinweis": "Die besten Plätze jeder Bestenliste mit dem Lauf, der zählt. Hinweise zeigen, wo sich ein Blick lohnen kann.",
         "ref.kommentarPlatzhalter": "Kommentar für die anderen Referees…",
         "ref.korrekturen": "Korrekturen",
+    ]
+
+    private static let _de_AT6: [String: String] = [
         "ref.lauf": "Lauf {n}",
         "ref.leer": "Hier ist noch nichts.",
         "ref.meldenHinweis": "Die Referees schauen sich das an. Nur eine Meldung je Lauf, bis der Endstand festgeschrieben ist (4 h nach dem Ende).",
         "ref.meldenSenden": "Meldung senden",
         "ref.meldenText": "Optionaler Hinweis für die Referees…",
-    ]
-
-    private static let _de_AT6: [String: String] = [
         "ref.meldenTitel": "Diesen Lauf den Referees zur Prüfung melden",
         "ref.oeffentlichTitel": "Korrekturen des Referees",
         "ref.referees": "Referees: {namen}",
@@ -1932,14 +1947,14 @@ enum LocTeam {
         "sd.maxTurnsRun": "Meiste am Stück: {n} in einem Lauf",
         "sd.optimalLegend": "Optimal {v} km/h",
         "sd.pause": "Pause",
+    ]
+
+    private static let _de_AT7: [String: String] = [
         "sd.play": "Abspielen",
         "sd.playPos": "Position in der Wiedergabe",
         "sd.playRun": "nur Lauf",
         "sd.playSpeed": "Tempo",
         "sd.playWhole": "ganze Session",
-    ]
-
-    private static let _de_AT7: [String: String] = [
         "sd.roDist": "Strecke",
         "sd.roLoad": "Last",
         "sd.roRadius": "Schwungradius",
@@ -1980,14 +1995,14 @@ enum LocTeam {
         "team.adresse": "Adresse",
         "team.adresseAendernHinweis": "Alte Adressen leiten weiter, teilte Links bleiben gültig.",
         "team.adresseHinweis": "Nur Kleinbuchstaben, Ziffern und Bindestriche.",
+    ]
+
+    private static let _de_AT8: [String: String] = [
         "team.adresseTeilen.intern": "Die Bestenlisten san ned öffentlich. Unter der Adresse sehn nur Mitglieder was. Öffentlich schaltest es in die Team-Einstellungen.",
         "team.adresseTeilen.oeffentlich": "Die Adresse kannst überall teilen und veröffentlichen, a mit Leut ohne Konto bei pumpfoil.org: Die sehn dort die Bestenlisten (Platz, Nam, Wert).",
         "team.adresseTeilen.titel": "Teamadresse zum Teilen",
         "team.adresseTeilen.wartet": "Die Bestenlisten san auf öffentlich g'stellt, aber der Auftritt is no ned freigeben. Bis dahin sehn Leut ohne Konto unter der Adresse nix.",
         "team.aktivste": "Aktivste Teams",
-    ]
-
-    private static let _de_AT8: [String: String] = [
         "team.alle": "Alle Teams",
         "team.alleEvents": "Alle Events",
         "team.alleEventsLeer": "Noch keine Events.",
@@ -2028,14 +2043,14 @@ enum LocTeam {
         "team.communityLeer": "No ka öffentlichen Teams. Gründ des erste!",
         "team.entfernen": "Rausnehmen",
         "team.entfernenFrage": "{name} aus dem Team rausnehmen?",
+    ]
+
+    private static let _de_AT9: [String: String] = [
         "team.err.anmeldungen_aus": "Des Team nimmt grad ka Anmeldungen an.",
         "team.err.bild_zu_hoch": "Das Bild ist zu hoch: es muss mindestens eineinhalbmal so breit wie hoch sein.",
         "team.err.bild_zu_klein": "Das Bild ist zu klein: mindestens 800 px breit.",
         "team.err.event_eingefroren": "Des Ergebnis steht schon fest, des Event lasst si nimma ändern.",
         "team.err.event_leer": "Wähl mindestens eine Bestenliste oder eine Gesamtsumme.",
-    ]
-
-    private static let _de_AT9: [String: String] = [
         "team.err.event_vorbei": "Das Event ist schon vorbei.",
         "team.err.event_zeitraum": "Des Ende muss nachm Anfang sein, höchstens 62 Tag später.",
         "team.err.event_zeitzone": "Anfang und Ende brauchen a Zeitzone.",
@@ -2076,14 +2091,14 @@ enum LocTeam {
         "team.event.einladungAblehnen": "Ablehnen",
         "team.event.einladungAnnehmen": "Annehmen",
         "team.event.einladungText": "{team} lädt euer Team zum Event „{titel}“ ein.",
+    ]
+
+    private static let _de_AT10: [String: String] = [
         "team.event.ende": "Ende",
         "team.event.endetIn": "Endet in",
         "team.event.endstand": "Endstand",
         "team.event.ergebnis": "Ergebnis",
         "team.event.gemessen": "Gemessen",
-    ]
-
-    private static let _de_AT10: [String: String] = [
         "team.event.global": "Global",
         "team.event.globalHaken": "Globales Event – alle nehmen automatisch teil, ohne Beitritt",
         "team.event.globalHinweis": "Alle nehmen automatisch teil – du musst di nirgends anmelden.",
@@ -2124,14 +2139,14 @@ enum LocTeam {
         "team.event.stand.regelnDamals": "Regeln vom {datum} (wie festgehalten, Englisch)",
         "team.event.stand.server": "Server {c}",
         "team.event.stand.sprints": "Sprints {v}",
+    ]
+
+    private static let _de_AT11: [String: String] = [
         "team.event.stand.titel": "Ausgewertet mit",
         "team.event.stand.titelVorschau": "Wird ausgewertet mit",
         "team.event.stand.vorschau": "Wird beim Festschreiben gespeichert.",
         "team.event.standUm": "Stand {zeit}",
         "team.event.start": "Anfang",
-    ]
-
-    private static let _de_AT11: [String: String] = [
         "team.event.startIn": "Startet in",
         "team.event.status.auswertung": "Auswertung",
         "team.event.status.beendet": "aus",
@@ -2172,14 +2187,14 @@ enum LocTeam {
         "team.eventbild.entfernen": "Eventbild entfernen",
         "team.eventbild.hinweis": "Breites Bild oben auf der Event-Seite, am besten 1600 × 500 px (mindestens 800 px breit).",
         "team.eventbild.hochladen": "Eventbild hochladen",
+    ]
+
+    private static let _de_AT12: [String: String] = [
         "team.eventbild.titel": "Eventbild",
         "team.events": "Events",
         "team.eventsGlobal": "Globale Events",
         "team.eventsMeineTeams": "Events deiner Teams",
         "team.farbe": "Teamfarb",
-    ]
-
-    private static let _de_AT12: [String: String] = [
         "team.finden": "Team finden",
         "team.findenPlatzhalter": "Teamname suchen …",
         "team.freigabe.abgelehnt": "abg'lehnt",
@@ -2220,14 +2235,14 @@ enum LocTeam {
         "team.k.best": "Bester Wert",
         "team.k.sprint_100m": "Schnellste fliegende 100 m",
         "team.k.sprint_200m": "Schnellste fliegende 200 m",
+    ]
+
+    private static let _de_AT13: [String: String] = [
         "team.k.sprint_300m": "Schnellste fliegende 300 m",
         "team.k.sprint_60s": "Schnellste fliegende Minut'n",
         "team.k.sum_distance": "On-Foil-Strecke insgesamt",
         "team.k.sum_pumps": "Pumps insgesamt",
         "team.k.sum_runs": "Läufe insgesamt",
-    ]
-
-    private static let _de_AT13: [String: String] = [
         "team.k.sum_sessions": "Sessions",
         "team.k.sum_spots": "Spots",
         "team.k.sum_time": "On-Foil-Zeit insgesamt",
@@ -2268,14 +2283,14 @@ enum LocTeam {
         "team.platz1": "1. Platz",
         "team.platz2": "2. Platz",
         "team.platz3": "3. Platz",
+    ]
+
+    private static let _de_AT14: [String: String] = [
         "team.podest.fahrer": "Fahrer",
         "team.podest.stumm": "Stumm",
         "team.podest.ton": "Siegerton abspielen",
         "team.primaer": "Primäres Team",
         "team.primaerHinweis": "In globalen Events zählst du nur für ein Team: dein primäres, außer du wählst auf der Eventseite ein anderes.",
-    ]
-
-    private static let _de_AT14: [String: String] = [
         "team.primaerSetzen": "Als primäres Team festlegen",
         "team.profilHinweis": "Teams gründen, beitreten und eigene Bestenlisten führen.",
         "team.profilKnopf": "Team",
@@ -2316,14 +2331,14 @@ enum LocTeam {
         "team.rolle.mitglied": "Mitglied",
         "team.rolle.moderator": "Moderator",
         "team.rolleUebergeben": "Leitung übergeben",
+    ]
+
+    private static let _de_AT15: [String: String] = [
         "team.sessions30": "Sessions in 30 Tagen",
         "team.sichtbar.angemeldete": "Alle Ang'meldeten",
         "team.sichtbar.mitglieder": "Nur Mitglieder",
         "team.sichtbarkeit": "Sichtbarkeit",
         "team.spotHinzu": "Dazugeben",
-    ]
-
-    private static let _de_AT15: [String: String] = [
         "team.spotWaehlen": "Spot auswählen …",
         "team.spots": "Teamspots",
         "team.spotsHinweis": "Bestenlisten mit „nur Teamspots“ zählen nur Sessions an die Spots.",
@@ -2364,14 +2379,14 @@ enum LocTeam {
         "team.zurueckziehenFrage": "Anfrage zurückziehen?",
         "upload.markFinished": "Als abgeschlossen markieren",
         "upload.supersededOwn": "Diese Aufnahme ist nie vollständig angekommen, und seither sind neuere Sessions übertragen worden — sie liegt also nicht mehr auf der Uhr. Es kommen keine Daten mehr: markiere sie als abgeschlossen, dann bleibt sie mit dem, was da ist, oder lösche sie weiter unten.",
+    ]
+
+    private static let _de_AT16: [String: String] = [
         "watchStats.noMatch": "Nix gfundn.",
         "watchStats.search": "Uhr suachn…",
         "wk.alle": "Olle",
         "wk.filter": "Wertung",
         "wk.hint": "Freiwillig und nur fürn Filter in de Event-Bestenlistn (z. B. Fraun-Wertung). Wer a Klass wählt, steht sichtbar in da gfiltertn Listn; mit „Ka Angab“ nur in da Gesamtwertung.",
-    ]
-
-    private static let _de_AT16: [String: String] = [
         "wk.m": "Manna",
         "wk.nb": "Nicht-binär / divers",
         "wk.none": "Ka Angab",
@@ -2564,14 +2579,16 @@ enum LocTeam {
         "imp.yt2": "Only when you <b>click</b> a video does the YouTube player load, in privacy-enhanced mode (youtube-nocookie.com) — on the home page and in the community feed alike. Google/YouTube then receives your IP address and may set cookies. By clicking you consent to this.",
         "imp.ytNote": "Provider: Google Ireland Ltd. More in <a href=\"https://policies.google.com/privacy\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-400 hover:underline\">Google's privacy policy</a>.",
         "imp.ytTitle": "Embedded YouTube videos",
+        "land.next": "Next",
+        "land.prev": "Previous",
         "leader.totalDistance": "Total on-foil distance",
         "leader.totalTime": "Total on-foil time",
         "longest.allFoils": "All foils",
-        "longest.allStabs": "All masts",
-        "longest.by": "Selection",
     ]
 
     private static let _en4: [String: String] = [
+        "longest.allStabs": "All masts",
+        "longest.by": "Selection",
         "longest.by100m": "Fastest 100 m",
         "longest.byCalm": "Calmest pumping",
         "longest.byDuration": "Longest",
@@ -2603,6 +2620,9 @@ enum LocTeam {
         "longest.top": "Top {n}",
         "longest.unmark": "Clear selection ({n})",
         "longest.withOthers": "Compare with other riders",
+        "perf.tagHint": "Tap a date to see that day's leaderboards.",
+        "perf.tagInfo": "Same rules as the Performance board: all riders, one calendar day (UTC), with points.",
+        "perf.tagZuWenig": "Fewer than {n} riders – no points yet.",
         "phome.emptyBody": "Connect your watch and record a session — it uploads automatically and shows up here, fully analysed. You can also import an existing recording (FIT file) directly.",
         "phome.emptyCtaImport": "Import a file",
         "phome.emptyCtaWatch": "Set up your watch",
@@ -2612,14 +2632,14 @@ enum LocTeam {
         "profile.weightHint": "Optional — we use it for power (watts). Every new session keeps the weight from that day, and you can change it per session. Others see it in your sessions unless you hide it below.",
         "profile.weightHistory": "Over time, from your sessions:",
         "ref.ablehnen": "Reject",
+    ]
+
+    private static let _en5: [String: String] = [
         "ref.alsEntwurf": "Save as draft",
         "ref.anlegen": "Prepare correction",
         "ref.aufheben": "Withdraw",
         "ref.aufhebenFrage": "Withdraw this correction? {lauf} of {fahrer} counts again, and the rider is notified.",
         "ref.bearbeiten": "Edit",
-    ]
-
-    private static let _en5: [String: String] = [
         "ref.bearbeitetAm": "edited {am}",
         "ref.bestaetigen": "This removes {lauf} of {fahrer} from the ranking, shows the reason and the public comment on the event page and notifies the rider.",
         "ref.bestaetigtVon": "published by {von}",
@@ -2660,14 +2680,14 @@ enum LocTeam {
         "ref.kandidatenHinweis": "The best places of each ranking with the run that counts. Notes point out what might be worth a look.",
         "ref.kommentarPlatzhalter": "Comment for the other referees…",
         "ref.korrekturen": "Corrections",
+    ]
+
+    private static let _en6: [String: String] = [
         "ref.lauf": "Run {n}",
         "ref.leer": "Nothing here yet.",
         "ref.meldenHinweis": "The referees will take a look. Only one request per run, until the results are fixed (4 h after the end).",
         "ref.meldenSenden": "Send request",
         "ref.meldenText": "Optional note for the referees…",
-    ]
-
-    private static let _en6: [String: String] = [
         "ref.meldenTitel": "Ask the referees to review this run",
         "ref.oeffentlichTitel": "Referee corrections",
         "ref.referees": "Referees: {namen}",
@@ -2708,14 +2728,14 @@ enum LocTeam {
         "sd.maxTurnsRun": "Most in a row: {n} in one run",
         "sd.optimalLegend": "Optimal {v} km/h",
         "sd.pause": "Pause",
+    ]
+
+    private static let _en7: [String: String] = [
         "sd.play": "Play",
         "sd.playPos": "Playback position",
         "sd.playRun": "run only",
         "sd.playSpeed": "Speed",
         "sd.playWhole": "whole session",
-    ]
-
-    private static let _en7: [String: String] = [
         "sd.roDist": "Distance",
         "sd.roLoad": "Load",
         "sd.roRadius": "Turn radius",
@@ -2756,14 +2776,14 @@ enum LocTeam {
         "team.adresse": "Address",
         "team.adresseAendernHinweis": "Old addresses redirect, so shared links keep working.",
         "team.adresseHinweis": "Lowercase letters, digits and hyphens only.",
+    ]
+
+    private static let _en8: [String: String] = [
         "team.adresseTeilen.intern": "The leaderboards aren't public. Only members see something at this address. You can make them public in the team settings.",
         "team.adresseTeilen.oeffentlich": "You can share and publish this address anywhere, including with people who don't have a pumpfoil.org account: they'll see the leaderboards (rank, name, value).",
         "team.adresseTeilen.titel": "Team address to share",
         "team.adresseTeilen.wartet": "The leaderboards are set to public, but the appearance isn't approved yet. Until then, people without an account see nothing at this address.",
         "team.aktivste": "Most active teams",
-    ]
-
-    private static let _en8: [String: String] = [
         "team.alle": "All teams",
         "team.alleEvents": "All events",
         "team.alleEventsLeer": "No events yet.",
@@ -2804,14 +2824,14 @@ enum LocTeam {
         "team.communityLeer": "No public teams yet. Start the first one!",
         "team.entfernen": "Remove",
         "team.entfernenFrage": "Remove {name} from the team?",
+    ]
+
+    private static let _en9: [String: String] = [
         "team.err.anmeldungen_aus": "This team isn't accepting sign-ups right now.",
         "team.err.bild_zu_hoch": "The image is too tall: it must be at least one and a half times as wide as it is tall.",
         "team.err.bild_zu_klein": "The image is too small: at least 800 px wide.",
         "team.err.event_eingefroren": "The result is already final; the event can no longer be changed.",
         "team.err.event_leer": "Pick at least one leaderboard or one total.",
-    ]
-
-    private static let _en9: [String: String] = [
         "team.err.event_vorbei": "The event is already over.",
         "team.err.event_zeitraum": "The end must come after the start, at most 62 days later.",
         "team.err.event_zeitzone": "Start and end need a time zone.",
@@ -2852,14 +2872,14 @@ enum LocTeam {
         "team.event.einladungAblehnen": "Decline",
         "team.event.einladungAnnehmen": "Accept",
         "team.event.einladungText": "{team} invites your team to the event “{titel}”.",
+    ]
+
+    private static let _en10: [String: String] = [
         "team.event.ende": "End",
         "team.event.endetIn": "Ends in",
         "team.event.endstand": "Final standings",
         "team.event.ergebnis": "Results",
         "team.event.gemessen": "Measured",
-    ]
-
-    private static let _en10: [String: String] = [
         "team.event.global": "Global",
         "team.event.globalHaken": "Global event – everyone takes part automatically, no joining",
         "team.event.globalHinweis": "Everyone takes part automatically – you don't need to sign up anywhere.",
@@ -2900,14 +2920,14 @@ enum LocTeam {
         "team.event.stand.regelnDamals": "Rules as of {datum} (as recorded, English)",
         "team.event.stand.server": "server {c}",
         "team.event.stand.sprints": "sprints {v}",
+    ]
+
+    private static let _en11: [String: String] = [
         "team.event.stand.titel": "Evaluated with",
         "team.event.stand.titelVorschau": "Will be evaluated with",
         "team.event.stand.vorschau": "Saved when the result is frozen.",
         "team.event.standUm": "As of {zeit}",
         "team.event.start": "Start",
-    ]
-
-    private static let _en11: [String: String] = [
         "team.event.startIn": "Starts in",
         "team.event.status.auswertung": "results pending",
         "team.event.status.beendet": "finished",
@@ -2948,14 +2968,14 @@ enum LocTeam {
         "team.eventbild.entfernen": "Remove event banner",
         "team.eventbild.hinweis": "Wide image at the top of the event page, ideally 1600 × 500 px (at least 800 px wide).",
         "team.eventbild.hochladen": "Upload event banner",
+    ]
+
+    private static let _en12: [String: String] = [
         "team.eventbild.titel": "Event banner",
         "team.events": "Events",
         "team.eventsGlobal": "Global events",
         "team.eventsMeineTeams": "Your teams' events",
         "team.farbe": "Team colour",
-    ]
-
-    private static let _en12: [String: String] = [
         "team.finden": "Find a team",
         "team.findenPlatzhalter": "Search team name …",
         "team.freigabe.abgelehnt": "declined",
@@ -2996,14 +3016,14 @@ enum LocTeam {
         "team.k.best": "Best value",
         "team.k.sprint_100m": "Fastest flying 100 m",
         "team.k.sprint_200m": "Fastest flying 200 m",
+    ]
+
+    private static let _en13: [String: String] = [
         "team.k.sprint_300m": "Fastest flying 300 m",
         "team.k.sprint_60s": "Fastest flying minute",
         "team.k.sum_distance": "Total on-foil distance",
         "team.k.sum_pumps": "Total pumps",
         "team.k.sum_runs": "Total runs",
-    ]
-
-    private static let _en13: [String: String] = [
         "team.k.sum_sessions": "Sessions",
         "team.k.sum_spots": "Spots",
         "team.k.sum_time": "Total on-foil time",
@@ -3044,14 +3064,14 @@ enum LocTeam {
         "team.platz1": "1st place",
         "team.platz2": "2nd place",
         "team.platz3": "3rd place",
+    ]
+
+    private static let _en14: [String: String] = [
         "team.podest.fahrer": "Riders",
         "team.podest.stumm": "Mute",
         "team.podest.ton": "Play winner sound",
         "team.primaer": "Primary team",
         "team.primaerHinweis": "In global events you count for one team only: your primary team, unless you pick another one on the event page.",
-    ]
-
-    private static let _en14: [String: String] = [
         "team.primaerSetzen": "Make primary team",
         "team.profilHinweis": "Start or join teams with their own leaderboards.",
         "team.profilKnopf": "Team",
@@ -3092,14 +3112,14 @@ enum LocTeam {
         "team.rolle.mitglied": "Member",
         "team.rolle.moderator": "Moderator",
         "team.rolleUebergeben": "Hand over lead",
+    ]
+
+    private static let _en15: [String: String] = [
         "team.sessions30": "sessions in 30 days",
         "team.sichtbar.angemeldete": "All signed-in users",
         "team.sichtbar.mitglieder": "Members only",
         "team.sichtbarkeit": "Visibility",
         "team.spotHinzu": "Add",
-    ]
-
-    private static let _en15: [String: String] = [
         "team.spotWaehlen": "Choose a spot …",
         "team.spots": "Team spots",
         "team.spotsHinweis": "Leaderboards set to “team spots only” count only sessions at these spots.",
@@ -3140,14 +3160,14 @@ enum LocTeam {
         "team.zurueckziehenFrage": "Withdraw your request?",
         "upload.markFinished": "Mark as finished",
         "upload.supersededOwn": "This recording never arrived in full, and newer sessions have been transferred since — so it is no longer on the watch. No more data will come: mark it as finished to keep it with what we have, or delete it below.",
+    ]
+
+    private static let _en16: [String: String] = [
         "watchStats.noMatch": "Nothing found.",
         "watchStats.search": "Search watch…",
         "wk.alle": "All",
         "wk.filter": "Category",
         "wk.hint": "Optional, used only to filter event leaderboards (e.g. a women's ranking). If you pick a category, you appear in the filtered list; with “Not specified” you only appear in the overall ranking.",
-    ]
-
-    private static let _en16: [String: String] = [
         "wk.m": "Men",
         "wk.nb": "Non-binary",
         "wk.none": "Not specified",
@@ -3340,14 +3360,16 @@ enum LocTeam {
         "imp.yt2": "Ce n'est que lorsque tu <b>cliques</b> sur une vidéo que le lecteur YouTube (mode « confidentialité renforcée », youtube-nocookie.com) est chargé. Google/YouTube reçoit alors ton adresse IP et peut déposer des cookies. En cliquant, tu y consens.",
         "imp.ytNote": "Fournisseur : Google Ireland Ltd. Plus d'infos dans la <a href=\"https://policies.google.com/privacy\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-400 hover:underline\">politique de confidentialité de Google</a>.",
         "imp.ytTitle": "Vidéos YouTube intégrées",
+        "land.next": "Suivant",
+        "land.prev": "Précédent",
         "leader.totalDistance": "Distance on-foil totale",
         "leader.totalTime": "Temps on-foil total",
         "longest.allFoils": "Tous les foils",
-        "longest.allStabs": "Tous les mâts",
-        "longest.by": "Sélection",
     ]
 
     private static let _fr4: [String: String] = [
+        "longest.allStabs": "Tous les mâts",
+        "longest.by": "Sélection",
         "longest.by100m": "100 m les plus rapides",
         "longest.byCalm": "Pumping le plus calme",
         "longest.byDuration": "Plus longs",
@@ -3379,6 +3401,9 @@ enum LocTeam {
         "longest.top": "Top {n}",
         "longest.unmark": "Effacer la sélection ({n})",
         "longest.withOthers": "Comparer avec d'autres riders",
+        "perf.tagHint": "Touche une date pour voir les classements de ce jour.",
+        "perf.tagInfo": "Mêmes règles que le tableau Performance : tous les riders, un jour calendaire (UTC), avec les points.",
+        "perf.tagZuWenig": "Moins de {n} riders – pas encore de points.",
         "phome.emptyBody": "Connecte ta montre et enregistre une session — elle se télécharge automatiquement et apparaît ici, analysée. Tu peux aussi importer directement un enregistrement existant (fichier FIT).",
         "phome.emptyCtaImport": "Importer un fichier",
         "phome.emptyCtaWatch": "Configurer la montre",
@@ -3388,14 +3413,14 @@ enum LocTeam {
         "profile.weightHint": "Facultatif — sert au calcul de la puissance (watts). Chaque nouvelle session garde le poids du jour, et tu peux le modifier session par session. Les autres le voient dans tes sessions, sauf si tu le masques ci-dessous.",
         "profile.weightHistory": "Évolution, d’après tes sessions :",
         "ref.ablehnen": "Rejeter",
+    ]
+
+    private static let _fr5: [String: String] = [
         "ref.alsEntwurf": "Enregistrer en brouillon",
         "ref.anlegen": "Préparer une correction",
         "ref.aufheben": "Annuler",
         "ref.aufhebenFrage": "Annuler cette correction ? {lauf} de {fahrer} compte de nouveau, et le rider est prévenu.",
         "ref.bearbeiten": "Modifier",
-    ]
-
-    private static let _fr5: [String: String] = [
         "ref.bearbeitetAm": "modifiée le {am}",
         "ref.bestaetigen": "Cela retire {lauf} de {fahrer} du classement, affiche le motif et le commentaire public sur la page de l'événement et prévient le rider.",
         "ref.bestaetigtVon": "publiée par {von}",
@@ -3436,14 +3461,14 @@ enum LocTeam {
         "ref.kandidatenHinweis": "Les meilleures places de chaque classement avec le run qui compte. Les remarques signalent ce qui mérite un coup d'œil.",
         "ref.kommentarPlatzhalter": "Commentaire pour les autres referees…",
         "ref.korrekturen": "Corrections",
+    ]
+
+    private static let _fr6: [String: String] = [
         "ref.lauf": "Run {n}",
         "ref.leer": "Rien pour l'instant.",
         "ref.meldenHinweis": "Les referees vont regarder. Une seule demande par run, jusqu'à ce que le classement soit figé (4 h après la fin).",
         "ref.meldenSenden": "Envoyer",
         "ref.meldenText": "Note facultative pour les referees…",
-    ]
-
-    private static let _fr6: [String: String] = [
         "ref.meldenTitel": "Demander aux referees de vérifier ce run",
         "ref.oeffentlichTitel": "Corrections du referee",
         "ref.referees": "Referees : {namen}",
@@ -3484,14 +3509,14 @@ enum LocTeam {
         "sd.maxTurnsRun": "Le plus d'affilée : {n} en un run",
         "sd.optimalLegend": "Optimal {v} km/h",
         "sd.pause": "Pause",
+    ]
+
+    private static let _fr7: [String: String] = [
         "sd.play": "Lecture",
         "sd.playPos": "Position de lecture",
         "sd.playRun": "run seul",
         "sd.playSpeed": "Vitesse",
         "sd.playWhole": "session entière",
-    ]
-
-    private static let _fr7: [String: String] = [
         "sd.roDist": "Distance",
         "sd.roLoad": "Charge",
         "sd.roRadius": "Rayon du virage",
@@ -3532,14 +3557,14 @@ enum LocTeam {
         "team.adresse": "Adresse",
         "team.adresseAendernHinweis": "Les anciennes adresses redirigent, les liens partagés restent valables.",
         "team.adresseHinweis": "Lettres minuscules, chiffres et tirets uniquement.",
+    ]
+
+    private static let _fr8: [String: String] = [
         "team.adresseTeilen.intern": "Les classements ne sont pas publics. Seuls les membres voient quelque chose à cette adresse. Tu peux les rendre publics dans les paramètres de l'équipe.",
         "team.adresseTeilen.oeffentlich": "Tu peux partager et publier cette adresse partout, y compris avec des personnes sans compte pumpfoil.org : elles y verront les classements (rang, nom, valeur).",
         "team.adresseTeilen.titel": "Adresse de l'équipe à partager",
         "team.adresseTeilen.wartet": "Les classements sont réglés sur public, mais l'apparence n'est pas encore validée. D'ici là, les personnes sans compte ne voient rien à cette adresse.",
         "team.aktivste": "Équipes les plus actives",
-    ]
-
-    private static let _fr8: [String: String] = [
         "team.alle": "Toutes les équipes",
         "team.alleEvents": "Tous les événements",
         "team.alleEventsLeer": "Pas encore d'événements.",
@@ -3580,14 +3605,14 @@ enum LocTeam {
         "team.communityLeer": "Pas encore d'équipes publiques. Crée la première !",
         "team.entfernen": "Retirer",
         "team.entfernenFrage": "Retirer {name} de l'équipe ?",
+    ]
+
+    private static let _fr9: [String: String] = [
         "team.err.anmeldungen_aus": "Cette équipe n'accepte pas d'inscriptions pour le moment.",
         "team.err.bild_zu_hoch": "L'image est trop haute : elle doit être au moins une fois et demie plus large que haute.",
         "team.err.bild_zu_klein": "L'image est trop petite : au moins 800 px de large.",
         "team.err.event_eingefroren": "Le résultat est déjà définitif, l'événement ne peut plus être modifié.",
         "team.err.event_leer": "Choisis au moins un classement ou un total.",
-    ]
-
-    private static let _fr9: [String: String] = [
         "team.err.event_vorbei": "L'événement est déjà terminé.",
         "team.err.event_zeitraum": "La fin doit être après le début, au plus 62 jours plus tard.",
         "team.err.event_zeitzone": "Le début et la fin ont besoin d'un fuseau horaire.",
@@ -3628,14 +3653,14 @@ enum LocTeam {
         "team.event.einladungAblehnen": "Refuser",
         "team.event.einladungAnnehmen": "Accepter",
         "team.event.einladungText": "{team} invite ton équipe à l'événement « {titel} ».",
+    ]
+
+    private static let _fr10: [String: String] = [
         "team.event.ende": "Fin",
         "team.event.endetIn": "Se termine dans",
         "team.event.endstand": "Classement final",
         "team.event.ergebnis": "Résultats",
         "team.event.gemessen": "Mesuré",
-    ]
-
-    private static let _fr10: [String: String] = [
         "team.event.global": "Global",
         "team.event.globalHaken": "Événement global – tout le monde participe automatiquement, sans inscription",
         "team.event.globalHinweis": "Tout le monde participe automatiquement – tu n'as besoin de t'inscrire nulle part.",
@@ -3676,14 +3701,14 @@ enum LocTeam {
         "team.event.stand.regelnDamals": "Règles du {datum} (telles qu'enregistrées, en anglais)",
         "team.event.stand.server": "serveur {c}",
         "team.event.stand.sprints": "sprints {v}",
+    ]
+
+    private static let _fr11: [String: String] = [
         "team.event.stand.titel": "Évalué avec",
         "team.event.stand.titelVorschau": "Sera évalué avec",
         "team.event.stand.vorschau": "Enregistré quand le classement est figé.",
         "team.event.standUm": "État à {zeit}",
         "team.event.start": "Début",
-    ]
-
-    private static let _fr11: [String: String] = [
         "team.event.startIn": "Commence dans",
         "team.event.status.auswertung": "résultats en attente",
         "team.event.status.beendet": "terminé",
@@ -3724,14 +3749,14 @@ enum LocTeam {
         "team.eventbild.entfernen": "Retirer la bannière",
         "team.eventbild.hinweis": "Image large en haut de la page de l'événement, idéalement 1600 × 500 px (au moins 800 px de large).",
         "team.eventbild.hochladen": "Importer la bannière",
+    ]
+
+    private static let _fr12: [String: String] = [
         "team.eventbild.titel": "Bannière de l'événement",
         "team.events": "Événements",
         "team.eventsGlobal": "Événements globaux",
         "team.eventsMeineTeams": "Événements de tes équipes",
         "team.farbe": "Couleur de l'équipe",
-    ]
-
-    private static let _fr12: [String: String] = [
         "team.finden": "Trouver une équipe",
         "team.findenPlatzhalter": "Chercher une équipe …",
         "team.freigabe.abgelehnt": "refusée",
@@ -3772,14 +3797,14 @@ enum LocTeam {
         "team.k.best": "Meilleure valeur",
         "team.k.sprint_100m": "100 m lancés les plus rapides",
         "team.k.sprint_200m": "200 m lancés les plus rapides",
+    ]
+
+    private static let _fr13: [String: String] = [
         "team.k.sprint_300m": "300 m lancés les plus rapides",
         "team.k.sprint_60s": "Minute lancée la plus rapide",
         "team.k.sum_distance": "Distance on-foil totale",
         "team.k.sum_pumps": "Pumps au total",
         "team.k.sum_runs": "Runs au total",
-    ]
-
-    private static let _fr13: [String: String] = [
         "team.k.sum_sessions": "Sessions",
         "team.k.sum_spots": "Spots",
         "team.k.sum_time": "Temps on-foil total",
@@ -3820,14 +3845,14 @@ enum LocTeam {
         "team.platz1": "1re place",
         "team.platz2": "2e place",
         "team.platz3": "3e place",
+    ]
+
+    private static let _fr14: [String: String] = [
         "team.podest.fahrer": "Riders",
         "team.podest.stumm": "Muet",
         "team.podest.ton": "Jouer le son du vainqueur",
         "team.primaer": "Équipe principale",
         "team.primaerHinweis": "Dans les événements globaux, tu ne comptes que pour une équipe : ton équipe principale, sauf si tu en choisis une autre sur la page de l’événement.",
-    ]
-
-    private static let _fr14: [String: String] = [
         "team.primaerSetzen": "Définir comme équipe principale",
         "team.profilHinweis": "Crée ou rejoins des équipes avec leurs propres classements.",
         "team.profilKnopf": "Équipe",
@@ -3868,14 +3893,14 @@ enum LocTeam {
         "team.rolle.mitglied": "Membre",
         "team.rolle.moderator": "Modérateur",
         "team.rolleUebergeben": "Transmettre la responsabilité",
+    ]
+
+    private static let _fr15: [String: String] = [
         "team.sessions30": "sessions en 30 jours",
         "team.sichtbar.angemeldete": "Tous les utilisateurs connectés",
         "team.sichtbar.mitglieder": "Membres uniquement",
         "team.sichtbarkeit": "Visibilité",
         "team.spotHinzu": "Ajouter",
-    ]
-
-    private static let _fr15: [String: String] = [
         "team.spotWaehlen": "Choisir un spot …",
         "team.spots": "Spots de l'équipe",
         "team.spotsHinweis": "Les classements réglés sur « spots de l'équipe uniquement » ne comptent que les sessions sur ces spots.",
@@ -3916,14 +3941,14 @@ enum LocTeam {
         "team.zurueckziehenFrage": "Retirer ta demande ?",
         "upload.markFinished": "Marquer comme terminé",
         "upload.supersededOwn": "Cet enregistrement n'est jamais arrivé en entier, et des sessions plus récentes ont été transférées depuis — il n'est donc plus sur la montre. Il ne viendra plus de données : marque-le comme terminé pour le garder tel quel, ou supprime-le plus bas.",
+    ]
+
+    private static let _fr16: [String: String] = [
         "watchStats.noMatch": "Aucun résultat.",
         "watchStats.search": "Chercher une montre…",
         "wk.alle": "Tous",
         "wk.filter": "Catégorie",
         "wk.hint": "Facultatif, sert uniquement à filtrer les classements des événements (p. ex. classement féminin). Si tu choisis une catégorie, tu apparais dans la liste filtrée ; avec « Non précisé », seulement dans le classement général.",
-    ]
-
-    private static let _fr16: [String: String] = [
         "wk.m": "Hommes",
         "wk.nb": "Non-binaire",
         "wk.none": "Non précisé",
@@ -4116,14 +4141,16 @@ enum LocTeam {
         "imp.yt2": "Solo quando <b>clicchi</b> un video viene caricato il player YouTube (modalità « privacy avanzata », youtube-nocookie.com). Google/YouTube riceve allora il tuo indirizzo IP e può impostare cookie. Cliccando acconsenti a ciò.",
         "imp.ytNote": "Fornitore: Google Ireland Ltd. Maggiori dettagli nell'<a href=\"https://policies.google.com/privacy\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-400 hover:underline\">informativa sulla privacy di Google</a>.",
         "imp.ytTitle": "Video YouTube incorporati",
+        "land.next": "Avanti",
+        "land.prev": "Precedente",
         "leader.totalDistance": "Distanza on-foil totale",
         "leader.totalTime": "Tempo on-foil totale",
         "longest.allFoils": "Tutti i foil",
-        "longest.allStabs": "Tutti gli alberi",
-        "longest.by": "Selezione",
     ]
 
     private static let _it4: [String: String] = [
+        "longest.allStabs": "Tutti gli alberi",
+        "longest.by": "Selezione",
         "longest.by100m": "100 m più veloci",
         "longest.byCalm": "Pump più calmo",
         "longest.byDuration": "Più lunghi",
@@ -4155,6 +4182,9 @@ enum LocTeam {
         "longest.top": "Top {n}",
         "longest.unmark": "Annulla selezione ({n})",
         "longest.withOthers": "Confronta con altri rider",
+        "perf.tagHint": "Tocca una data per vedere le classifiche di quel giorno.",
+        "perf.tagInfo": "Stesse regole del tabellone Performance: tutti i rider, un giorno di calendario (UTC), con i punti.",
+        "perf.tagZuWenig": "Meno di {n} rider – ancora nessun punto.",
         "phome.emptyBody": "Collega il tuo orologio e registra una sessione — si carica automaticamente e appare qui, analizzata. Puoi anche importare direttamente una registrazione esistente (file FIT).",
         "phome.emptyCtaImport": "Importa un file",
         "phome.emptyCtaWatch": "Configura l'orologio",
@@ -4164,14 +4194,14 @@ enum LocTeam {
         "profile.weightHint": "Facoltativo: serve per la potenza (watt). Ogni nuova sessione tiene il peso di quel giorno e puoi cambiarlo sessione per sessione. Gli altri lo vedono nelle tue sessioni, a meno che tu non lo nasconda qui sotto.",
         "profile.weightHistory": "Andamento, dalle tue sessioni:",
         "ref.ablehnen": "Respingi",
+    ]
+
+    private static let _it5: [String: String] = [
         "ref.alsEntwurf": "Salva come bozza",
         "ref.anlegen": "Prepara correzione",
         "ref.aufheben": "Ritira",
         "ref.aufhebenFrage": "Ritirare questa correzione? {lauf} di {fahrer} torna a contare e il rider viene avvisato.",
         "ref.bearbeiten": "Modifica",
-    ]
-
-    private static let _it5: [String: String] = [
         "ref.bearbeitetAm": "modificata il {am}",
         "ref.bestaetigen": "Questo toglie {lauf} di {fahrer} dalla classifica, mostra motivo e commento pubblico nella pagina dell'evento e avvisa il rider.",
         "ref.bestaetigtVon": "pubblicata da {von}",
@@ -4212,14 +4242,14 @@ enum LocTeam {
         "ref.kandidatenHinweis": "I migliori posti di ogni classifica con il run che conta. Le note segnalano cosa vale la pena controllare.",
         "ref.kommentarPlatzhalter": "Commento per gli altri referee…",
         "ref.korrekturen": "Correzioni",
+    ]
+
+    private static let _it6: [String: String] = [
         "ref.lauf": "Run {n}",
         "ref.leer": "Ancora niente.",
         "ref.meldenHinweis": "I referee daranno un'occhiata. Una sola richiesta per run, finché la classifica non è definitiva (4 h dopo la fine).",
         "ref.meldenSenden": "Invia",
         "ref.meldenText": "Nota facoltativa per i referee…",
-    ]
-
-    private static let _it6: [String: String] = [
         "ref.meldenTitel": "Chiedi ai referee di controllare questo run",
         "ref.oeffentlichTitel": "Correzioni del referee",
         "ref.referees": "Referee: {namen}",
@@ -4260,14 +4290,14 @@ enum LocTeam {
         "sd.maxTurnsRun": "Il massimo di fila: {n} in un run",
         "sd.optimalLegend": "Ottimale {v} km/h",
         "sd.pause": "Pausa",
+    ]
+
+    private static let _it7: [String: String] = [
         "sd.play": "Riproduci",
         "sd.playPos": "Posizione di riproduzione",
         "sd.playRun": "solo run",
         "sd.playSpeed": "Velocità",
         "sd.playWhole": "intera sessione",
-    ]
-
-    private static let _it7: [String: String] = [
         "sd.roDist": "Distanza",
         "sd.roLoad": "Carico",
         "sd.roRadius": "Raggio di curva",
@@ -4308,14 +4338,14 @@ enum LocTeam {
         "team.adresse": "Indirizzo",
         "team.adresseAendernHinweis": "I vecchi indirizzi reindirizzano, i link condivisi restano validi.",
         "team.adresseHinweis": "Solo lettere minuscole, cifre e trattini.",
+    ]
+
+    private static let _it8: [String: String] = [
         "team.adresseTeilen.intern": "Le classifiche non sono pubbliche. A questo indirizzo vedono qualcosa solo i membri. Puoi renderle pubbliche nelle impostazioni del team.",
         "team.adresseTeilen.oeffentlich": "Puoi condividere e pubblicare questo indirizzo ovunque, anche con chi non ha un account pumpfoil.org: vedrà le classifiche (posizione, nome, valore).",
         "team.adresseTeilen.titel": "Indirizzo del team da condividere",
         "team.adresseTeilen.wartet": "Le classifiche sono impostate come pubbliche, ma l'aspetto non è ancora approvato. Fino ad allora chi non ha un account non vede nulla a questo indirizzo.",
         "team.aktivste": "Team più attivi",
-    ]
-
-    private static let _it8: [String: String] = [
         "team.alle": "Tutti i team",
         "team.alleEvents": "Tutti gli eventi",
         "team.alleEventsLeer": "Ancora nessun evento.",
@@ -4356,14 +4386,14 @@ enum LocTeam {
         "team.communityLeer": "Ancora nessun team pubblico. Crea il primo!",
         "team.entfernen": "Rimuovi",
         "team.entfernenFrage": "Rimuovere {name} dal team?",
+    ]
+
+    private static let _it9: [String: String] = [
         "team.err.anmeldungen_aus": "Questo team al momento non accetta iscrizioni.",
         "team.err.bild_zu_hoch": "L'immagine è troppo alta: deve essere larga almeno una volta e mezza l'altezza.",
         "team.err.bild_zu_klein": "L'immagine è troppo piccola: almeno 800 px di larghezza.",
         "team.err.event_eingefroren": "Il risultato è già definitivo, l'evento non si può più modificare.",
         "team.err.event_leer": "Scegli almeno una classifica o un totale.",
-    ]
-
-    private static let _it9: [String: String] = [
         "team.err.event_vorbei": "L'evento è già finito.",
         "team.err.event_zeitraum": "La fine deve essere dopo l'inizio, al massimo 62 giorni dopo.",
         "team.err.event_zeitzone": "Inizio e fine hanno bisogno di un fuso orario.",
@@ -4404,14 +4434,14 @@ enum LocTeam {
         "team.event.einladungAblehnen": "Rifiuta",
         "team.event.einladungAnnehmen": "Accetta",
         "team.event.einladungText": "{team} invita la tua squadra all'evento «{titel}».",
+    ]
+
+    private static let _it10: [String: String] = [
         "team.event.ende": "Fine",
         "team.event.endetIn": "Termina tra",
         "team.event.endstand": "Classifica finale",
         "team.event.ergebnis": "Risultati",
         "team.event.gemessen": "Misurato",
-    ]
-
-    private static let _it10: [String: String] = [
         "team.event.global": "Globale",
         "team.event.globalHaken": "Evento globale – partecipano tutti automaticamente, senza iscrizione",
         "team.event.globalHinweis": "Partecipano tutti automaticamente – non devi iscriverti da nessuna parte.",
@@ -4452,14 +4482,14 @@ enum LocTeam {
         "team.event.stand.regelnDamals": "Regole del {datum} (come salvate, in inglese)",
         "team.event.stand.server": "server {c}",
         "team.event.stand.sprints": "sprint {v}",
+    ]
+
+    private static let _it11: [String: String] = [
         "team.event.stand.titel": "Valutato con",
         "team.event.stand.titelVorschau": "Sarà valutato con",
         "team.event.stand.vorschau": "Salvato quando la classifica diventa definitiva.",
         "team.event.standUm": "Aggiornato alle {zeit}",
         "team.event.start": "Inizio",
-    ]
-
-    private static let _it11: [String: String] = [
         "team.event.startIn": "Inizia tra",
         "team.event.status.auswertung": "risultati in attesa",
         "team.event.status.beendet": "concluso",
@@ -4500,14 +4530,14 @@ enum LocTeam {
         "team.eventbild.entfernen": "Rimuovi immagine dell'evento",
         "team.eventbild.hinweis": "Immagine larga in cima alla pagina dell'evento, ideale 1600 × 500 px (almeno 800 px di larghezza).",
         "team.eventbild.hochladen": "Carica immagine dell'evento",
+    ]
+
+    private static let _it12: [String: String] = [
         "team.eventbild.titel": "Immagine dell'evento",
         "team.events": "Eventi",
         "team.eventsGlobal": "Eventi globali",
         "team.eventsMeineTeams": "Eventi dei tuoi team",
         "team.farbe": "Colore del team",
-    ]
-
-    private static let _it12: [String: String] = [
         "team.finden": "Trova un team",
         "team.findenPlatzhalter": "Cerca il nome del team …",
         "team.freigabe.abgelehnt": "rifiutato",
@@ -4548,14 +4578,14 @@ enum LocTeam {
         "team.k.best": "Miglior valore",
         "team.k.sprint_100m": "100 m lanciati più veloci",
         "team.k.sprint_200m": "200 m lanciati più veloci",
+    ]
+
+    private static let _it13: [String: String] = [
         "team.k.sprint_300m": "300 m lanciati più veloci",
         "team.k.sprint_60s": "Minuto lanciato più veloce",
         "team.k.sum_distance": "Distanza on-foil totale",
         "team.k.sum_pumps": "Pump totali",
         "team.k.sum_runs": "Run totali",
-    ]
-
-    private static let _it13: [String: String] = [
         "team.k.sum_sessions": "Sessioni",
         "team.k.sum_spots": "Spot",
         "team.k.sum_time": "Tempo on-foil totale",
@@ -4596,14 +4626,14 @@ enum LocTeam {
         "team.platz1": "1º posto",
         "team.platz2": "2º posto",
         "team.platz3": "3º posto",
+    ]
+
+    private static let _it14: [String: String] = [
         "team.podest.fahrer": "Rider",
         "team.podest.stumm": "Muto",
         "team.podest.ton": "Riproduci suono del vincitore",
         "team.primaer": "Team principale",
         "team.primaerHinweis": "Negli eventi globali conti per un solo team: il tuo team principale, a meno che tu non ne scelga un altro nella pagina dell’evento.",
-    ]
-
-    private static let _it14: [String: String] = [
         "team.primaerSetzen": "Imposta come team principale",
         "team.profilHinweis": "Crea team o unisciti, con classifiche proprie.",
         "team.profilKnopf": "Team",
@@ -4644,14 +4674,14 @@ enum LocTeam {
         "team.rolle.mitglied": "Membro",
         "team.rolle.moderator": "Moderatore",
         "team.rolleUebergeben": "Cedi la guida",
+    ]
+
+    private static let _it15: [String: String] = [
         "team.sessions30": "sessioni in 30 giorni",
         "team.sichtbar.angemeldete": "Tutti gli utenti con accesso",
         "team.sichtbar.mitglieder": "Solo i membri",
         "team.sichtbarkeit": "Visibilità",
         "team.spotHinzu": "Aggiungi",
-    ]
-
-    private static let _it15: [String: String] = [
         "team.spotWaehlen": "Scegli uno spot …",
         "team.spots": "Spot del team",
         "team.spotsHinweis": "Le classifiche impostate su «solo spot del team» contano solo le sessioni in questi spot.",
@@ -4692,14 +4722,14 @@ enum LocTeam {
         "team.zurueckziehenFrage": "Ritirare la richiesta?",
         "upload.markFinished": "Segna come conclusa",
         "upload.supersededOwn": "Questa registrazione non è mai arrivata per intero e da allora sono state trasferite sessioni più recenti: non è più sull'orologio. Non arriveranno altri dati: segnala come conclusa per tenerla così com'è, oppure eliminala qui sotto.",
+    ]
+
+    private static let _it16: [String: String] = [
         "watchStats.noMatch": "Nessun risultato.",
         "watchStats.search": "Cerca orologio…",
         "wk.alle": "Tutti",
         "wk.filter": "Categoria",
         "wk.hint": "Facoltativo, serve solo a filtrare le classifiche degli eventi (p. es. classifica femminile). Se scegli una categoria compari nella lista filtrata; con «Non specificato» solo nella classifica generale.",
-    ]
-
-    private static let _it16: [String: String] = [
         "wk.m": "Uomini",
         "wk.nb": "Non binario",
         "wk.none": "Non specificato",
@@ -4892,14 +4922,16 @@ enum LocTeam {
         "imp.yt2": "Solo cuando <b>haces clic</b> en un vídeo se carga el reproductor de YouTube (modo « privacidad mejorada », youtube-nocookie.com). Google/YouTube recibe entonces tu dirección IP y puede establecer cookies. Al hacer clic das tu consentimiento.",
         "imp.ytNote": "Proveedor: Google Ireland Ltd. Más detalles en la <a href=\"https://policies.google.com/privacy\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-400 hover:underline\">política de privacidad de Google</a>.",
         "imp.ytTitle": "Vídeos de YouTube incrustados",
+        "land.next": "Siguiente",
+        "land.prev": "Anterior",
         "leader.totalDistance": "Distancia on-foil total",
         "leader.totalTime": "Tiempo on-foil total",
         "longest.allFoils": "Todos los foils",
-        "longest.allStabs": "Todos los mástiles",
-        "longest.by": "Selección",
     ]
 
     private static let _es4: [String: String] = [
+        "longest.allStabs": "Todos los mástiles",
+        "longest.by": "Selección",
         "longest.by100m": "100 m más rápidos",
         "longest.byCalm": "Pump más tranquilo",
         "longest.byDuration": "Más largos",
@@ -4931,6 +4963,9 @@ enum LocTeam {
         "longest.top": "Top {n}",
         "longest.unmark": "Quitar selección ({n})",
         "longest.withOthers": "Comparar con otros riders",
+        "perf.tagHint": "Toca una fecha para ver las clasificaciones de ese día.",
+        "perf.tagInfo": "Mismas reglas que el tablero de Rendimiento: todos los riders, un día natural (UTC), con puntos.",
+        "perf.tagZuWenig": "Menos de {n} riders: todavía sin puntos.",
         "phome.emptyBody": "Conecta tu reloj y graba una sesión — se sube automáticamente y aparece aquí, analizada. También puedes importar directamente una grabación existente (archivo FIT).",
         "phome.emptyCtaImport": "Importar un archivo",
         "phome.emptyCtaWatch": "Configurar el reloj",
@@ -4940,14 +4975,14 @@ enum LocTeam {
         "profile.weightHint": "Opcional: lo usamos para la potencia (vatios). Cada sesión nueva guarda el peso de ese día y puedes cambiarlo en cada sesión. Los demás lo ven en tus sesiones, salvo que lo ocultes abajo.",
         "profile.weightHistory": "Evolución, según tus sesiones:",
         "ref.ablehnen": "Rechazar",
+    ]
+
+    private static let _es5: [String: String] = [
         "ref.alsEntwurf": "Guardar como borrador",
         "ref.anlegen": "Preparar corrección",
         "ref.aufheben": "Retirar",
         "ref.aufhebenFrage": "¿Retirar esta corrección? {lauf} de {fahrer} vuelve a contar y se avisa al rider.",
         "ref.bearbeiten": "Editar",
-    ]
-
-    private static let _es5: [String: String] = [
         "ref.bearbeitetAm": "editada el {am}",
         "ref.bestaetigen": "Esto quita {lauf} de {fahrer} de la clasificación, muestra el motivo y el comentario público en la página del evento y avisa al rider.",
         "ref.bestaetigtVon": "publicada por {von}",
@@ -4988,14 +5023,14 @@ enum LocTeam {
         "ref.kandidatenHinweis": "Los mejores puestos de cada clasificación con la vuelta que cuenta. Las notas señalan lo que merece un vistazo.",
         "ref.kommentarPlatzhalter": "Comentario para los otros referees…",
         "ref.korrekturen": "Correcciones",
+    ]
+
+    private static let _es6: [String: String] = [
         "ref.lauf": "Vuelta {n}",
         "ref.leer": "Aún no hay nada.",
         "ref.meldenHinweis": "Los referees lo revisarán. Una sola solicitud por vuelta, hasta que se fije la clasificación (4 h tras el final).",
         "ref.meldenSenden": "Enviar",
         "ref.meldenText": "Nota opcional para los referees…",
-    ]
-
-    private static let _es6: [String: String] = [
         "ref.meldenTitel": "Pedir a los referees que revisen esta vuelta",
         "ref.oeffentlichTitel": "Correcciones del referee",
         "ref.referees": "Referees: {namen}",
@@ -5036,14 +5071,14 @@ enum LocTeam {
         "sd.maxTurnsRun": "Más seguidas: {n} en un run",
         "sd.optimalLegend": "Óptimo {v} km/h",
         "sd.pause": "Pausa",
+    ]
+
+    private static let _es7: [String: String] = [
         "sd.play": "Reproducir",
         "sd.playPos": "Posición de reproducción",
         "sd.playRun": "solo tramo",
         "sd.playSpeed": "Velocidad",
         "sd.playWhole": "sesión completa",
-    ]
-
-    private static let _es7: [String: String] = [
         "sd.roDist": "Distancia",
         "sd.roLoad": "Carga",
         "sd.roRadius": "Radio de giro",
@@ -5084,14 +5119,14 @@ enum LocTeam {
         "team.adresse": "Dirección",
         "team.adresseAendernHinweis": "Las direcciones antiguas redirigen, así que los enlaces compartidos siguen funcionando.",
         "team.adresseHinweis": "Solo minúsculas, números y guiones.",
+    ]
+
+    private static let _es8: [String: String] = [
         "team.adresseTeilen.intern": "Las clasificaciones no son públicas. En esta dirección solo los miembros ven algo. Puedes hacerlas públicas en los ajustes del equipo.",
         "team.adresseTeilen.oeffentlich": "Puedes compartir y publicar esta dirección en cualquier sitio, también con personas sin cuenta en pumpfoil.org: verán las clasificaciones (puesto, nombre, valor).",
         "team.adresseTeilen.titel": "Dirección del equipo para compartir",
         "team.adresseTeilen.wartet": "Las clasificaciones están configuradas como públicas, pero la apariencia aún no está aprobada. Hasta entonces, quien no tenga cuenta no ve nada en esta dirección.",
         "team.aktivste": "Equipos más activos",
-    ]
-
-    private static let _es8: [String: String] = [
         "team.alle": "Todos los equipos",
         "team.alleEvents": "Todos los eventos",
         "team.alleEventsLeer": "Todavía no hay eventos.",
@@ -5132,14 +5167,14 @@ enum LocTeam {
         "team.communityLeer": "Aún no hay equipos públicos. ¡Crea el primero!",
         "team.entfernen": "Quitar",
         "team.entfernenFrage": "¿Quitar a {name} del equipo?",
+    ]
+
+    private static let _es9: [String: String] = [
         "team.err.anmeldungen_aus": "Este equipo no acepta solicitudes de ingreso en este momento.",
         "team.err.bild_zu_hoch": "La imagen es demasiado alta: debe ser al menos una vez y media más ancha que alta.",
         "team.err.bild_zu_klein": "La imagen es demasiado pequeña: al menos 800 px de ancho.",
         "team.err.event_eingefroren": "El resultado ya es definitivo; el evento ya no se puede cambiar.",
         "team.err.event_leer": "Elige al menos una clasificación o un total.",
-    ]
-
-    private static let _es9: [String: String] = [
         "team.err.event_vorbei": "El evento ya ha terminado.",
         "team.err.event_zeitraum": "El final debe ser posterior al inicio, como máximo 62 días después.",
         "team.err.event_zeitzone": "El inicio y el final necesitan una zona horaria.",
@@ -5180,14 +5215,14 @@ enum LocTeam {
         "team.event.einladungAblehnen": "Rechazar",
         "team.event.einladungAnnehmen": "Aceptar",
         "team.event.einladungText": "{team} invita a tu equipo al evento «{titel}».",
+    ]
+
+    private static let _es10: [String: String] = [
         "team.event.ende": "Fin",
         "team.event.endetIn": "Termina en",
         "team.event.endstand": "Clasificación final",
         "team.event.ergebnis": "Resultados",
         "team.event.gemessen": "Se mide",
-    ]
-
-    private static let _es10: [String: String] = [
         "team.event.global": "Global",
         "team.event.globalHaken": "Evento global – todos participan automáticamente, sin inscribirse",
         "team.event.globalHinweis": "Todos participan automáticamente – no tienes que inscribirte en ningún sitio.",
@@ -5228,14 +5263,14 @@ enum LocTeam {
         "team.event.stand.regelnDamals": "Reglas del {datum} (tal como se guardaron, en inglés)",
         "team.event.stand.server": "servidor {c}",
         "team.event.stand.sprints": "sprints {v}",
+    ]
+
+    private static let _es11: [String: String] = [
         "team.event.stand.titel": "Evaluado con",
         "team.event.stand.titelVorschau": "Se evaluará con",
         "team.event.stand.vorschau": "Se guarda al fijar la clasificación.",
         "team.event.standUm": "Actualizado a las {zeit}",
         "team.event.start": "Inicio",
-    ]
-
-    private static let _es11: [String: String] = [
         "team.event.startIn": "Empieza en",
         "team.event.status.auswertung": "resultados pendientes",
         "team.event.status.beendet": "terminado",
@@ -5276,14 +5311,14 @@ enum LocTeam {
         "team.eventbild.entfernen": "Quitar imagen del evento",
         "team.eventbild.hinweis": "Imagen ancha arriba en la página del evento, idealmente 1600 × 500 px (al menos 800 px de ancho).",
         "team.eventbild.hochladen": "Subir imagen del evento",
+    ]
+
+    private static let _es12: [String: String] = [
         "team.eventbild.titel": "Imagen del evento",
         "team.events": "Eventos",
         "team.eventsGlobal": "Eventos globales",
         "team.eventsMeineTeams": "Eventos de tus equipos",
         "team.farbe": "Color del equipo",
-    ]
-
-    private static let _es12: [String: String] = [
         "team.finden": "Buscar equipo",
         "team.findenPlatzhalter": "Buscar nombre del equipo …",
         "team.freigabe.abgelehnt": "rechazado",
@@ -5324,14 +5359,14 @@ enum LocTeam {
         "team.k.best": "Mejor valor",
         "team.k.sprint_100m": "100 m lanzados más rápidos",
         "team.k.sprint_200m": "200 m lanzados más rápidos",
+    ]
+
+    private static let _es13: [String: String] = [
         "team.k.sprint_300m": "300 m lanzados más rápidos",
         "team.k.sprint_60s": "Minuto lanzado más rápido",
         "team.k.sum_distance": "Distancia on-foil total",
         "team.k.sum_pumps": "Pumps en total",
         "team.k.sum_runs": "Runs en total",
-    ]
-
-    private static let _es13: [String: String] = [
         "team.k.sum_sessions": "Sesiones",
         "team.k.sum_spots": "Spots",
         "team.k.sum_time": "Tiempo on-foil total",
@@ -5372,14 +5407,14 @@ enum LocTeam {
         "team.platz1": "1.er puesto",
         "team.platz2": "2.º puesto",
         "team.platz3": "3.er puesto",
+    ]
+
+    private static let _es14: [String: String] = [
         "team.podest.fahrer": "Riders",
         "team.podest.stumm": "Silenciar",
         "team.podest.ton": "Reproducir sonido del ganador",
         "team.primaer": "Equipo principal",
         "team.primaerHinweis": "En los eventos globales solo cuentas para un equipo: tu equipo principal, salvo que elijas otro en la página del evento.",
-    ]
-
-    private static let _es14: [String: String] = [
         "team.primaerSetzen": "Fijar como equipo principal",
         "team.profilHinweis": "Crea equipos o únete a ellos, con sus propias clasificaciones.",
         "team.profilKnopf": "Equipo",
@@ -5420,14 +5455,14 @@ enum LocTeam {
         "team.rolle.mitglied": "Miembro",
         "team.rolle.moderator": "Moderador",
         "team.rolleUebergeben": "Ceder el liderazgo",
+    ]
+
+    private static let _es15: [String: String] = [
         "team.sessions30": "sesiones en 30 días",
         "team.sichtbar.angemeldete": "Todos los usuarios con sesión iniciada",
         "team.sichtbar.mitglieder": "Solo miembros",
         "team.sichtbarkeit": "Visibilidad",
         "team.spotHinzu": "Añadir",
-    ]
-
-    private static let _es15: [String: String] = [
         "team.spotWaehlen": "Elige un spot …",
         "team.spots": "Spots del equipo",
         "team.spotsHinweis": "Las clasificaciones con «solo spots del equipo» cuentan solo las sesiones en estos spots.",
@@ -5468,14 +5503,14 @@ enum LocTeam {
         "team.zurueckziehenFrage": "¿Retirar tu solicitud?",
         "upload.markFinished": "Marcar como terminada",
         "upload.supersededOwn": "Esta grabación nunca llegó completa, y desde entonces se han transferido sesiones más nuevas, así que ya no está en el reloj. No llegarán más datos: márcala como terminada para conservarla tal cual, o bórrala más abajo.",
+    ]
+
+    private static let _es16: [String: String] = [
         "watchStats.noMatch": "No se encontró nada.",
         "watchStats.search": "Buscar reloj…",
         "wk.alle": "Todos",
         "wk.filter": "Categoría",
         "wk.hint": "Opcional, solo para filtrar las clasificaciones de eventos (p. ej. clasificación femenina). Si eliges una categoría, apareces en la lista filtrada; con «Sin especificar», solo en la clasificación general.",
-    ]
-
-    private static let _es16: [String: String] = [
         "wk.m": "Hombres",
         "wk.nb": "No binario",
         "wk.none": "Sin especificar",
@@ -5668,14 +5703,16 @@ enum LocTeam {
         "imp.yt2": "Vasta kun <b>klikkaat</b> videota, ladataan YouTube-soitin (tila „laajennettu tietosuoja“, youtube-nocookie.com). Silloin Google/YouTube saa IP-osoitteesi ja voi asettaa evästeitä. Klikkauksella annat tähän suostumuksesi.",
         "imp.ytNote": "Tarjoaja: Google Ireland Ltd. Tarkemmin <a href=\"https://policies.google.com/privacy\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-400 hover:underline\">Googlen tietosuojaselosteessa</a>.",
         "imp.ytTitle": "Upotetut YouTube-videot",
+        "land.next": "Seuraava",
+        "land.prev": "Takaisin",
         "leader.totalDistance": "Foil-matka yhteensä",
         "leader.totalTime": "Foil-aika yhteensä",
         "longest.allFoils": "Kaikki foilit",
-        "longest.allStabs": "Kaikki mastot",
-        "longest.by": "Valinta",
     ]
 
     private static let _fi4: [String: String] = [
+        "longest.allStabs": "Kaikki mastot",
+        "longest.by": "Valinta",
         "longest.by100m": "Nopeimmat 100 m",
         "longest.byCalm": "Rauhallisin pumppaus",
         "longest.byDuration": "Pisimmät",
@@ -5707,6 +5744,9 @@ enum LocTeam {
         "longest.top": "Top {n}",
         "longest.unmark": "Poista valinta ({n})",
         "longest.withOthers": "Vertaa muihin ajajiin",
+        "perf.tagHint": "Napauta päivämäärää, niin näet sen päivän tulostaulut.",
+        "perf.tagInfo": "Samat säännöt kuin Suoritus-taululla: kaikki kuskit, yksi kalenteripäivä (UTC), pisteineen.",
+        "perf.tagZuWenig": "Alle {n} kuskia – ei vielä pisteitä.",
         "phome.emptyBody": "Yhdistä kellosi ja tallenna sessio — se latautuu automaattisesti ja näkyy täällä analysoituna. Voit myös tuoda olemassa olevan tallenteen (FIT-tiedosto) suoraan.",
         "phome.emptyCtaImport": "Tuo tiedosto",
         "phome.emptyCtaWatch": "Ota kello käyttöön",
@@ -5716,14 +5756,14 @@ enum LocTeam {
         "profile.weightHint": "Valinnainen — käytämme sitä tehon (watit) laskemiseen. Jokainen uusi sessio muistaa sen päivän painon, ja voit muuttaa sitä sessiokohtaisesti. Muut näkevät sen sessioissasi, ellet piilota sitä alta.",
         "profile.weightHistory": "Kehitys sessioidesi perusteella:",
         "ref.ablehnen": "Hylkää",
+    ]
+
+    private static let _fi5: [String: String] = [
         "ref.alsEntwurf": "Tallenna luonnoksena",
         "ref.anlegen": "Valmistele korjaus",
         "ref.aufheben": "Peru",
         "ref.aufhebenFrage": "Perutaanko korjaus? Ajajan {fahrer} ajo {lauf} lasketaan taas, ja ajajalle ilmoitetaan.",
         "ref.bearbeiten": "Muokkaa",
-    ]
-
-    private static let _fi5: [String: String] = [
         "ref.bearbeitetAm": "muokattu {am}",
         "ref.bestaetigen": "Tämä poistaa ajajan {fahrer} ajon {lauf} tuloslistalta, näyttää syyn ja julkisen kommentin tapahtumasivulla ja ilmoittaa ajajalle.",
         "ref.bestaetigtVon": "julkaissut {von}",
@@ -5764,14 +5804,14 @@ enum LocTeam {
         "ref.kandidatenHinweis": "Jokaisen listan parhaat sijat ja laskettu ajo. Huomautukset kertovat, mitä kannattaa katsoa.",
         "ref.kommentarPlatzhalter": "Kommentti muille refereille…",
         "ref.korrekturen": "Korjaukset",
+    ]
+
+    private static let _fi6: [String: String] = [
         "ref.lauf": "Ajo {n}",
         "ref.leer": "Ei vielä mitään.",
         "ref.meldenHinweis": "Referees katsovat asian. Yksi pyyntö per ajo, kunnes tulos lukitaan (4 h lopun jälkeen).",
         "ref.meldenSenden": "Lähetä",
         "ref.meldenText": "Vapaaehtoinen viesti refereille…",
-    ]
-
-    private static let _fi6: [String: String] = [
         "ref.meldenTitel": "Pyydä refereitä tarkistamaan tämä ajo",
         "ref.oeffentlichTitel": "Refereen korjaukset",
         "ref.referees": "Referees: {namen}",
@@ -5812,14 +5852,14 @@ enum LocTeam {
         "sd.maxTurnsRun": "Eniten peräkkäin: {n} yhdellä vedolla",
         "sd.optimalLegend": "Optimaalinen {v} km/h",
         "sd.pause": "Tauko",
+    ]
+
+    private static let _fi7: [String: String] = [
         "sd.play": "Toista",
         "sd.playPos": "Toistokohta",
         "sd.playRun": "vain lenkki",
         "sd.playSpeed": "Tempo",
         "sd.playWhole": "koko sessio",
-    ]
-
-    private static let _fi7: [String: String] = [
         "sd.roDist": "Matka",
         "sd.roLoad": "Kuormitus",
         "sd.roRadius": "Käännöksen säde",
@@ -5860,14 +5900,14 @@ enum LocTeam {
         "team.adresse": "Osoite",
         "team.adresseAendernHinweis": "Vanhat osoitteet ohjautuvat uuteen, joten jaetut linkit toimivat edelleen.",
         "team.adresseHinweis": "Vain pieniä kirjaimia, numeroita ja yhdysmerkkejä.",
+    ]
+
+    private static let _fi8: [String: String] = [
         "team.adresseTeilen.intern": "Tulostaulut eivät ole julkisia. Tässä osoitteessa näkevät jotain vain jäsenet. Voit tehdä ne julkisiksi tiimin asetuksissa.",
         "team.adresseTeilen.oeffentlich": "Voit jakaa ja julkaista tämän osoitteen missä tahansa, myös ihmisille, joilla ei ole pumpfoil.org-tiliä: he näkevät siellä tulostaulut (sija, nimi, arvo).",
         "team.adresseTeilen.titel": "Tiimin osoite jaettavaksi",
         "team.adresseTeilen.wartet": "Tulostaulut on asetettu julkisiksi, mutta tiimin ulkoasua ei ole vielä hyväksytty. Siihen asti ilman tiliä tässä osoitteessa ei näe mitään.",
         "team.aktivste": "Aktiivisimmat tiimit",
-    ]
-
-    private static let _fi8: [String: String] = [
         "team.alle": "Kaikki tiimit",
         "team.alleEvents": "Kaikki tapahtumat",
         "team.alleEventsLeer": "Ei vielä tapahtumia.",
@@ -5908,14 +5948,14 @@ enum LocTeam {
         "team.communityLeer": "Julkisia tiimejä ei vielä ole. Perusta ensimmäinen!",
         "team.entfernen": "Poista",
         "team.entfernenFrage": "Poistetaanko käyttäjä {name} tiimistä?",
+    ]
+
+    private static let _fi9: [String: String] = [
         "team.err.anmeldungen_aus": "Tämä tiimi ei ota juuri nyt vastaan liittymispyyntöjä.",
         "team.err.bild_zu_hoch": "Kuva on liian korkea: sen on oltava vähintään puolitoista kertaa niin leveä kuin korkea.",
         "team.err.bild_zu_klein": "Kuva on liian pieni: vähintään 800 px leveä.",
         "team.err.event_eingefroren": "Tulos on jo lopullinen, tapahtumaa ei voi enää muuttaa.",
         "team.err.event_leer": "Valitse vähintään yksi tulostaulukko tai yksi yhteissumma.",
-    ]
-
-    private static let _fi9: [String: String] = [
         "team.err.event_vorbei": "Tapahtuma on jo päättynyt.",
         "team.err.event_zeitraum": "Lopun on oltava alun jälkeen, enintään 62 päivää myöhemmin.",
         "team.err.event_zeitzone": "Alulle ja lopulle tarvitaan aikavyöhyke.",
@@ -5956,14 +5996,14 @@ enum LocTeam {
         "team.event.einladungAblehnen": "Hylkää",
         "team.event.einladungAnnehmen": "Hyväksy",
         "team.event.einladungText": "{team} kutsuu tiimisi tapahtumaan ”{titel}”.",
+    ]
+
+    private static let _fi10: [String: String] = [
         "team.event.ende": "Loppu",
         "team.event.endetIn": "Päättyy",
         "team.event.endstand": "Lopputulokset",
         "team.event.ergebnis": "Tulokset",
         "team.event.gemessen": "Mitataan",
-    ]
-
-    private static let _fi10: [String: String] = [
         "team.event.global": "Globaali",
         "team.event.globalHaken": "Globaali tapahtuma – kaikki osallistuvat automaattisesti, ilman liittymistä",
         "team.event.globalHinweis": "Kaikki osallistuvat automaattisesti – sinun ei tarvitse ilmoittautua mihinkään.",
@@ -6004,14 +6044,14 @@ enum LocTeam {
         "team.event.stand.regelnDamals": "Säännöt {datum} (tallennettuna, englanniksi)",
         "team.event.stand.server": "palvelin {c}",
         "team.event.stand.sprints": "sprintit {v}",
+    ]
+
+    private static let _fi11: [String: String] = [
         "team.event.stand.titel": "Arvioitu",
         "team.event.stand.titelVorschau": "Arvioidaan",
         "team.event.stand.vorschau": "Tallennetaan, kun tulos lukitaan.",
         "team.event.standUm": "Tilanne {zeit}",
         "team.event.start": "Alku",
-    ]
-
-    private static let _fi11: [String: String] = [
         "team.event.startIn": "Alkaa",
         "team.event.status.auswertung": "tulokset tulossa",
         "team.event.status.beendet": "päättynyt",
@@ -6052,14 +6092,14 @@ enum LocTeam {
         "team.eventbild.entfernen": "Poista tapahtuman banneri",
         "team.eventbild.hinweis": "Leveä kuva tapahtumasivun yläosassa, mieluiten 1600 × 500 px (vähintään 800 px leveä).",
         "team.eventbild.hochladen": "Lataa tapahtuman banneri",
+    ]
+
+    private static let _fi12: [String: String] = [
         "team.eventbild.titel": "Tapahtuman banneri",
         "team.events": "Tapahtumat",
         "team.eventsGlobal": "Globaalit tapahtumat",
         "team.eventsMeineTeams": "Joukkueidesi tapahtumat",
         "team.farbe": "Tiimin väri",
-    ]
-
-    private static let _fi12: [String: String] = [
         "team.finden": "Etsi tiimi",
         "team.findenPlatzhalter": "Hae tiimin nimeä …",
         "team.freigabe.abgelehnt": "hylätty",
@@ -6100,14 +6140,14 @@ enum LocTeam {
         "team.k.best": "Paras tulos",
         "team.k.sprint_100m": "Nopein lentävä 100 m",
         "team.k.sprint_200m": "Nopein lentävä 200 m",
+    ]
+
+    private static let _fi13: [String: String] = [
         "team.k.sprint_300m": "Nopein lentävä 300 m",
         "team.k.sprint_60s": "Nopein lentävä minuutti",
         "team.k.sum_distance": "Foil-matka yhteensä",
         "team.k.sum_pumps": "Pumppauksia yhteensä",
         "team.k.sum_runs": "Lenkkejä yhteensä",
-    ]
-
-    private static let _fi13: [String: String] = [
         "team.k.sum_sessions": "Sessiot",
         "team.k.sum_spots": "Spotit",
         "team.k.sum_time": "Foil-aika yhteensä",
@@ -6148,14 +6188,14 @@ enum LocTeam {
         "team.platz1": "1. sija",
         "team.platz2": "2. sija",
         "team.platz3": "3. sija",
+    ]
+
+    private static let _fi14: [String: String] = [
         "team.podest.fahrer": "Kuljettajat",
         "team.podest.stumm": "Mykistä",
         "team.podest.ton": "Soita voittoääni",
         "team.primaer": "Ensisijainen tiimi",
         "team.primaerHinweis": "Globaaleissa tapahtumissa lasket vain yhteen tiimiin: ensisijaiseen tiimiisi, ellet valitse toista tapahtuman sivulla.",
-    ]
-
-    private static let _fi14: [String: String] = [
         "team.primaerSetzen": "Aseta ensisijaiseksi tiimiksi",
         "team.profilHinweis": "Perusta tiimejä tai liity niihin, ja pidä omia tulostaulukoita.",
         "team.profilKnopf": "Tiimi",
@@ -6196,14 +6236,14 @@ enum LocTeam {
         "team.rolle.mitglied": "Jäsen",
         "team.rolle.moderator": "Moderaattori",
         "team.rolleUebergeben": "Luovuta vetovastuu",
+    ]
+
+    private static let _fi15: [String: String] = [
         "team.sessions30": "sessiota 30 päivässä",
         "team.sichtbar.angemeldete": "Kaikki kirjautuneet",
         "team.sichtbar.mitglieder": "Vain jäsenet",
         "team.sichtbarkeit": "Näkyvyys",
         "team.spotHinzu": "Lisää",
-    ]
-
-    private static let _fi15: [String: String] = [
         "team.spotWaehlen": "Valitse spotti …",
         "team.spots": "Tiimin spotit",
         "team.spotsHinweis": "Tulostaulukot, joissa on ”vain tiimin spotit”, laskevat vain näillä spoteilla ajetut sessiot.",
@@ -6244,14 +6284,14 @@ enum LocTeam {
         "team.zurueckziehenFrage": "Perutaanko pyyntösi?",
         "upload.markFinished": "Merkitse valmiiksi",
         "upload.supersededOwn": "Tämä tallennus ei koskaan saapunut kokonaan, ja sen jälkeen on siirretty uudempia sessioita — se ei siis ole enää kellossa. Lisää tietoja ei tule: merkitse se valmiiksi, niin se säilyy nykyisellään, tai poista se alempaa.",
+    ]
+
+    private static let _fi16: [String: String] = [
         "watchStats.noMatch": "Ei löytynyt mitään.",
         "watchStats.search": "Hae kello…",
         "wk.alle": "Kaikki",
         "wk.filter": "Sarja",
         "wk.hint": "Vapaaehtoinen, käytetään vain tapahtumien tulostaulukoiden suodattamiseen (esim. naisten sarja). Jos valitset sarjan, näyt suodatetussa listassa; valinnalla ”Ei ilmoitettu” vain yleisessä tulostaulukossa.",
-    ]
-
-    private static let _fi16: [String: String] = [
         "wk.m": "Miehet",
         "wk.nb": "Muunsukupuoliset",
         "wk.none": "Ei ilmoitettu",
@@ -6444,14 +6484,16 @@ enum LocTeam {
         "imp.yt2": "Pas wanneer je een video <b>aanklikt</b>, wordt de YouTube-player (modus ‘uitgebreide privacy', youtube-nocookie.com) geladen. Dan ontvangt Google/YouTube je IP-adres en kan het cookies plaatsen. Met de klik stem je daarmee in.",
         "imp.ytNote": "Aanbieder: Google Ireland Ltd. Meer in het <a href=\"https://policies.google.com/privacy\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-400 hover:underline\">privacybeleid van Google</a>.",
         "imp.ytTitle": "Ingesloten YouTube-video's",
+        "land.next": "Volgende",
+        "land.prev": "Vorige",
         "leader.totalDistance": "Totale on-foil-afstand",
         "leader.totalTime": "Totale on-foil-tijd",
         "longest.allFoils": "Alle foils",
-        "longest.allStabs": "Alle masten",
-        "longest.by": "Selectie",
     ]
 
     private static let _nl4: [String: String] = [
+        "longest.allStabs": "Alle masten",
+        "longest.by": "Selectie",
         "longest.by100m": "Snelste 100 m",
         "longest.byCalm": "Rustigste pumpen",
         "longest.byDuration": "Langste",
@@ -6483,6 +6525,9 @@ enum LocTeam {
         "longest.top": "Top {n}",
         "longest.unmark": "Selectie wissen ({n})",
         "longest.withOthers": "Vergelijken met andere riders",
+        "perf.tagHint": "Tik op een datum om de ranglijsten van die dag te zien.",
+        "perf.tagInfo": "Dezelfde regels als het prestatiebord: alle riders, één kalenderdag (UTC), met punten.",
+        "perf.tagZuWenig": "Minder dan {n} riders – nog geen punten.",
         "phome.emptyBody": "Verbind je horloge en neem een sessie op — hij wordt automatisch geüpload en verschijnt hier, geanalyseerd. Je kunt ook direct een bestaande opname (FIT-bestand) importeren.",
         "phome.emptyCtaImport": "Bestand importeren",
         "phome.emptyCtaWatch": "Horloge instellen",
@@ -6492,14 +6537,14 @@ enum LocTeam {
         "profile.weightHint": "Optioneel — we gebruiken het voor het vermogen (watt). Elke nieuwe sessie onthoudt het gewicht van die dag, en je kunt het per sessie aanpassen. Anderen zien het in je sessies, tenzij je het hieronder verbergt.",
         "profile.weightHistory": "Verloop, uit je sessies:",
         "ref.ablehnen": "Afwijzen",
+    ]
+
+    private static let _nl5: [String: String] = [
         "ref.alsEntwurf": "Opslaan als concept",
         "ref.anlegen": "Correctie voorbereiden",
         "ref.aufheben": "Intrekken",
         "ref.aufhebenFrage": "Correctie intrekken? {lauf} van {fahrer} telt weer mee en de rider krijgt een melding.",
         "ref.bearbeiten": "Bewerken",
-    ]
-
-    private static let _nl5: [String: String] = [
         "ref.bearbeitetAm": "bewerkt op {am}",
         "ref.bestaetigen": "Hiermee gaat {lauf} van {fahrer} uit de ranglijst, de reden en openbare opmerking verschijnen op de eventpagina en de rider krijgt een melding.",
         "ref.bestaetigtVon": "gepubliceerd door {von}",
@@ -6540,14 +6585,14 @@ enum LocTeam {
         "ref.kandidatenHinweis": "De beste plaatsen van elke ranglijst met de run die telt. Opmerkingen wijzen op wat een blik waard is.",
         "ref.kommentarPlatzhalter": "Opmerking voor de andere referees…",
         "ref.korrekturen": "Correcties",
+    ]
+
+    private static let _nl6: [String: String] = [
         "ref.lauf": "Run {n}",
         "ref.leer": "Nog niets.",
         "ref.meldenHinweis": "De referees kijken ernaar. Eén verzoek per run, tot de eindstand vastligt (4 u na het einde).",
         "ref.meldenSenden": "Versturen",
         "ref.meldenText": "Optionele opmerking voor de referees…",
-    ]
-
-    private static let _nl6: [String: String] = [
         "ref.meldenTitel": "Vraag de referees deze run te bekijken",
         "ref.oeffentlichTitel": "Correcties van de referee",
         "ref.referees": "Referees: {namen}",
@@ -6588,14 +6633,14 @@ enum LocTeam {
         "sd.maxTurnsRun": "Meeste achter elkaar: {n} in één run",
         "sd.optimalLegend": "Optimaal {v} km/h",
         "sd.pause": "Pauze",
+    ]
+
+    private static let _nl7: [String: String] = [
         "sd.play": "Afspelen",
         "sd.playPos": "Afspeelpositie",
         "sd.playRun": "alleen run",
         "sd.playSpeed": "Tempo",
         "sd.playWhole": "hele sessie",
-    ]
-
-    private static let _nl7: [String: String] = [
         "sd.roDist": "Afstand",
         "sd.roLoad": "Belasting",
         "sd.roRadius": "Bochtstraal",
@@ -6636,14 +6681,14 @@ enum LocTeam {
         "team.adresse": "Adres",
         "team.adresseAendernHinweis": "Oude adressen sturen door, gedeelde links blijven werken.",
         "team.adresseHinweis": "Alleen kleine letters, cijfers en koppeltekens.",
+    ]
+
+    private static let _nl8: [String: String] = [
         "team.adresseTeilen.intern": "De ranglijsten zijn niet openbaar. Op dit adres zien alleen leden iets. Je zet ze openbaar in de teaminstellingen.",
         "team.adresseTeilen.oeffentlich": "Dit adres kun je overal delen en publiceren, ook met mensen zonder account bij pumpfoil.org: zij zien daar de ranglijsten (plaats, naam, waarde).",
         "team.adresseTeilen.titel": "Teamadres om te delen",
         "team.adresseTeilen.wartet": "De ranglijsten staan op openbaar, maar de presentatie is nog niet goedgekeurd. Tot dan zien mensen zonder account niets op dit adres.",
         "team.aktivste": "Actiefste teams",
-    ]
-
-    private static let _nl8: [String: String] = [
         "team.alle": "Alle teams",
         "team.alleEvents": "Alle events",
         "team.alleEventsLeer": "Nog geen events.",
@@ -6684,14 +6729,14 @@ enum LocTeam {
         "team.communityLeer": "Nog geen openbare teams. Richt het eerste op!",
         "team.entfernen": "Verwijderen",
         "team.entfernenFrage": "{name} uit het team verwijderen?",
+    ]
+
+    private static let _nl9: [String: String] = [
         "team.err.anmeldungen_aus": "Dit team neemt op dit moment geen aanmeldingen aan.",
         "team.err.bild_zu_hoch": "De afbeelding is te hoog: hij moet minstens anderhalf keer zo breed als hoog zijn.",
         "team.err.bild_zu_klein": "De afbeelding is te klein: minstens 800 px breed.",
         "team.err.event_eingefroren": "De uitslag staat al vast, het event kan niet meer worden gewijzigd.",
         "team.err.event_leer": "Kies minstens één ranglijst of één totaal.",
-    ]
-
-    private static let _nl9: [String: String] = [
         "team.err.event_vorbei": "Het evenement is al voorbij.",
         "team.err.event_zeitraum": "Het einde moet na het begin liggen, hoogstens 62 dagen later.",
         "team.err.event_zeitzone": "Begin en einde hebben een tijdzone nodig.",
@@ -6732,14 +6777,14 @@ enum LocTeam {
         "team.event.einladungAblehnen": "Afwijzen",
         "team.event.einladungAnnehmen": "Accepteren",
         "team.event.einladungText": "{team} nodigt jullie team uit voor het evenement ‘{titel}’.",
+    ]
+
+    private static let _nl10: [String: String] = [
         "team.event.ende": "Einde",
         "team.event.endetIn": "Eindigt over",
         "team.event.endstand": "Eindstand",
         "team.event.ergebnis": "Uitslag",
         "team.event.gemessen": "Gemeten",
-    ]
-
-    private static let _nl10: [String: String] = [
         "team.event.global": "Globaal",
         "team.event.globalHaken": "Globaal event – iedereen doet automatisch mee, zonder aanmelden",
         "team.event.globalHinweis": "Iedereen doet automatisch mee – je hoeft je nergens aan te melden.",
@@ -6780,14 +6825,14 @@ enum LocTeam {
         "team.event.stand.regelnDamals": "Regels van {datum} (zoals vastgelegd, Engels)",
         "team.event.stand.server": "server {c}",
         "team.event.stand.sprints": "sprints {v}",
+    ]
+
+    private static let _nl11: [String: String] = [
         "team.event.stand.titel": "Beoordeeld met",
         "team.event.stand.titelVorschau": "Wordt beoordeeld met",
         "team.event.stand.vorschau": "Wordt opgeslagen als de eindstand vastligt.",
         "team.event.standUm": "Stand {zeit}",
         "team.event.start": "Begin",
-    ]
-
-    private static let _nl11: [String: String] = [
         "team.event.startIn": "Begint over",
         "team.event.status.auswertung": "uitslag volgt",
         "team.event.status.beendet": "afgelopen",
@@ -6828,14 +6873,14 @@ enum LocTeam {
         "team.eventbild.entfernen": "Eventbanner verwijderen",
         "team.eventbild.hinweis": "Brede afbeelding bovenaan de eventpagina, het liefst 1600 × 500 px (minstens 800 px breed).",
         "team.eventbild.hochladen": "Eventbanner uploaden",
+    ]
+
+    private static let _nl12: [String: String] = [
         "team.eventbild.titel": "Eventbanner",
         "team.events": "Events",
         "team.eventsGlobal": "Globale events",
         "team.eventsMeineTeams": "Events van je teams",
         "team.farbe": "Teamkleur",
-    ]
-
-    private static let _nl12: [String: String] = [
         "team.finden": "Team zoeken",
         "team.findenPlatzhalter": "Zoek teamnaam …",
         "team.freigabe.abgelehnt": "afgewezen",
@@ -6876,14 +6921,14 @@ enum LocTeam {
         "team.k.best": "Beste waarde",
         "team.k.sprint_100m": "Snelste vliegende 100 m",
         "team.k.sprint_200m": "Snelste vliegende 200 m",
+    ]
+
+    private static let _nl13: [String: String] = [
         "team.k.sprint_300m": "Snelste vliegende 300 m",
         "team.k.sprint_60s": "Snelste vliegende minuut",
         "team.k.sum_distance": "On-foil-afstand totaal",
         "team.k.sum_pumps": "Pumps totaal",
         "team.k.sum_runs": "Runs totaal",
-    ]
-
-    private static let _nl13: [String: String] = [
         "team.k.sum_sessions": "Sessies",
         "team.k.sum_spots": "Spots",
         "team.k.sum_time": "On-foil-tijd totaal",
@@ -6924,14 +6969,14 @@ enum LocTeam {
         "team.platz1": "1e plaats",
         "team.platz2": "2e plaats",
         "team.platz3": "3e plaats",
+    ]
+
+    private static let _nl14: [String: String] = [
         "team.podest.fahrer": "Riders",
         "team.podest.stumm": "Dempen",
         "team.podest.ton": "Winnaarsgeluid afspelen",
         "team.primaer": "Primair team",
         "team.primaerHinweis": "Bij globale events tel je maar voor één team: je primaire team, tenzij je op de eventpagina een ander kiest.",
-    ]
-
-    private static let _nl14: [String: String] = [
         "team.primaerSetzen": "Als primair team instellen",
         "team.profilHinweis": "Teams oprichten, lid worden en eigen ranglijsten bijhouden.",
         "team.profilKnopf": "Team",
@@ -6972,14 +7017,14 @@ enum LocTeam {
         "team.rolle.mitglied": "Lid",
         "team.rolle.moderator": "Moderator",
         "team.rolleUebergeben": "Leiding overdragen",
+    ]
+
+    private static let _nl15: [String: String] = [
         "team.sessions30": "sessies in 30 dagen",
         "team.sichtbar.angemeldete": "Alle ingelogde gebruikers",
         "team.sichtbar.mitglieder": "Alleen leden",
         "team.sichtbarkeit": "Zichtbaarheid",
         "team.spotHinzu": "Toevoegen",
-    ]
-
-    private static let _nl15: [String: String] = [
         "team.spotWaehlen": "Spot kiezen …",
         "team.spots": "Teamspots",
         "team.spotsHinweis": "Ranglijsten met „alleen teamspots” tellen alleen sessies op deze spots.",
@@ -7020,14 +7065,14 @@ enum LocTeam {
         "team.zurueckziehenFrage": "Je verzoek intrekken?",
         "upload.markFinished": "Als afgerond markeren",
         "upload.supersededOwn": "Deze opname is nooit volledig aangekomen en er zijn sindsdien nieuwere sessies overgezet — hij staat dus niet meer op de horloge. Er komen geen gegevens meer: markeer hem als afgerond om hem te houden zoals hij is, of verwijder hem hieronder.",
+    ]
+
+    private static let _nl16: [String: String] = [
         "watchStats.noMatch": "Niets gevonden.",
         "watchStats.search": "Horloge zoeken…",
         "wk.alle": "Alle",
         "wk.filter": "Categorie",
         "wk.hint": "Optioneel, alleen om eventklassementen te filteren (bijv. een vrouwenklassement). Kies je een categorie, dan sta je in de gefilterde lijst; met „Niet opgegeven” alleen in het algemeen klassement.",
-    ]
-
-    private static let _nl16: [String: String] = [
         "wk.m": "Mannen",
         "wk.nb": "Non-binair",
         "wk.none": "Niet opgegeven",
@@ -7220,14 +7265,16 @@ enum LocTeam {
         "imp.yt2": "Teprve když na video <b>klikneš</b>, načte se přehrávač YouTube (režim „rozšířená ochrana soukromí“, youtube-nocookie.com). Google/YouTube pak dostane tvoji IP adresu a může nastavit cookies. Kliknutím s tím souhlasíš.",
         "imp.ytNote": "Poskytovatel: Google Ireland Ltd. Podrobnosti v <a href=\"https://policies.google.com/privacy\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-400 hover:underline\">zásadách ochrany osobních údajů Google</a>.",
         "imp.ytTitle": "Vložená videa YouTube",
+        "land.next": "Dál",
+        "land.prev": "Zpět",
         "leader.totalDistance": "Celková vzdálenost na foilu",
         "leader.totalTime": "Celkový čas na foilu",
         "longest.allFoils": "Všechny foily",
-        "longest.allStabs": "Všechny stěžně",
-        "longest.by": "Výběr",
     ]
 
     private static let _cs4: [String: String] = [
+        "longest.allStabs": "Všechny stěžně",
+        "longest.by": "Výběr",
         "longest.by100m": "Nejrychlejších 100 m",
         "longest.byCalm": "Nejklidnější pumpování",
         "longest.byDuration": "Nejdelší",
@@ -7259,6 +7306,9 @@ enum LocTeam {
         "longest.top": "Top {n}",
         "longest.unmark": "Zrušit výběr ({n})",
         "longest.withOthers": "Porovnat s ostatními jezdci",
+        "perf.tagHint": "Klepnutím na datum zobrazíš žebříčky toho dne.",
+        "perf.tagInfo": "Stejná pravidla jako na tabuli Výkon: všichni jezdci, jeden kalendářní den (UTC), s body.",
+        "perf.tagZuWenig": "Méně než {n} jezdců – zatím bez bodů.",
         "phome.emptyBody": "Propoj hodinky a nahraj session — nahraje se automaticky a objeví se tady, vyhodnocená. Existující záznam (soubor FIT) můžeš také importovat přímo.",
         "phome.emptyCtaImport": "Importovat soubor",
         "phome.emptyCtaWatch": "Nastavit hodinky",
@@ -7268,14 +7318,14 @@ enum LocTeam {
         "profile.weightHint": "Volitelné — používáme ji pro výpočet výkonu (watty). Každá nová session si pamatuje tehdejší váhu a v session ji můžeš změnit. Ostatní ji vidí ve tvých sessions, pokud ji níže neskryješ.",
         "profile.weightHistory": "Vývoj podle tvých sessions:",
         "ref.ablehnen": "Zamítnout",
+    ]
+
+    private static let _cs5: [String: String] = [
         "ref.alsEntwurf": "Uložit jako koncept",
         "ref.anlegen": "Připravit opravu",
         "ref.aufheben": "Zrušit",
         "ref.aufhebenFrage": "Zrušit opravu? {lauf} jezdce {fahrer} se znovu počítá a jezdec dostane upozornění.",
         "ref.bearbeiten": "Upravit",
-    ]
-
-    private static let _cs5: [String: String] = [
         "ref.bearbeitetAm": "upraveno {am}",
         "ref.bestaetigen": "Tím se {lauf} jezdce {fahrer} vyřadí z pořadí, důvod a veřejný komentář se zobrazí na stránce akce a jezdec dostane upozornění.",
         "ref.bestaetigtVon": "zveřejnil(a) {von}",
@@ -7316,14 +7366,14 @@ enum LocTeam {
         "ref.kandidatenHinweis": "Nejlepší místa každého pořadí s jízdou, která se počítá. Poznámky ukazují, na co se vyplatí podívat.",
         "ref.kommentarPlatzhalter": "Komentář pro ostatní referees…",
         "ref.korrekturen": "Opravy",
+    ]
+
+    private static let _cs6: [String: String] = [
         "ref.lauf": "Jízda {n}",
         "ref.leer": "Zatím nic.",
         "ref.meldenHinweis": "Referees se na to podívají. Jen jedna žádost na jízdu, dokud se pořadí neuzavře (4 h po konci).",
         "ref.meldenSenden": "Odeslat",
         "ref.meldenText": "Volitelná poznámka pro referees…",
-    ]
-
-    private static let _cs6: [String: String] = [
         "ref.meldenTitel": "Požádat referees o kontrolu této jízdy",
         "ref.oeffentlichTitel": "Opravy referee",
         "ref.referees": "Referees: {namen}",
@@ -7364,14 +7414,14 @@ enum LocTeam {
         "sd.maxTurnsRun": "Nejvíc za sebou: {n} v jedné jízdě",
         "sd.optimalLegend": "Optimum {v} km/h",
         "sd.pause": "Pauza",
+    ]
+
+    private static let _cs7: [String: String] = [
         "sd.play": "Přehrát",
         "sd.playPos": "Pozice přehrávání",
         "sd.playRun": "jen jízda",
         "sd.playSpeed": "Tempo",
         "sd.playWhole": "celá vyjížďka",
-    ]
-
-    private static let _cs7: [String: String] = [
         "sd.roDist": "Vzdálenost",
         "sd.roLoad": "Zátěž",
         "sd.roRadius": "Poloměr oblouku",
@@ -7412,14 +7462,14 @@ enum LocTeam {
         "team.adresse": "Adresa",
         "team.adresseAendernHinweis": "Staré adresy přesměrují, sdílené odkazy dál fungují.",
         "team.adresseHinweis": "Jen malá písmena, číslice a pomlčky.",
+    ]
+
+    private static let _cs8: [String: String] = [
         "team.adresseTeilen.intern": "Žebříčky nejsou veřejné. Na této adrese něco vidí jen členové. Veřejné je nastavíš v nastavení týmu.",
         "team.adresseTeilen.oeffentlich": "Tuto adresu můžeš sdílet a zveřejnit kdekoli, i lidem bez účtu na pumpfoil.org: uvidí tam žebříčky (pořadí, jméno, hodnotu).",
         "team.adresseTeilen.titel": "Adresa týmu ke sdílení",
         "team.adresseTeilen.wartet": "Žebříčky jsou nastavené jako veřejné, ale vzhled týmu zatím není schválený. Do té doby lidé bez účtu na této adrese nic neuvidí.",
         "team.aktivste": "Nejaktivnější týmy",
-    ]
-
-    private static let _cs8: [String: String] = [
         "team.alle": "Všechny týmy",
         "team.alleEvents": "Všechny akce",
         "team.alleEventsLeer": "Zatím žádné akce.",
@@ -7460,14 +7510,14 @@ enum LocTeam {
         "team.communityLeer": "Zatím žádné veřejné týmy. Založ ten první!",
         "team.entfernen": "Odebrat",
         "team.entfernenFrage": "Odebrat {name} z týmu?",
+    ]
+
+    private static let _cs9: [String: String] = [
         "team.err.anmeldungen_aus": "Tento tým teď nepřijímá přihlášky.",
         "team.err.bild_zu_hoch": "Obrázek je moc vysoký: musí být aspoň jedenapůlkrát širší než vyšší.",
         "team.err.bild_zu_klein": "Obrázek je moc malý: aspoň 800 px na šířku.",
         "team.err.event_eingefroren": "Výsledek je už konečný, akci už nelze změnit.",
         "team.err.event_leer": "Vyber aspoň jeden žebříček nebo jeden součet.",
-    ]
-
-    private static let _cs9: [String: String] = [
         "team.err.event_vorbei": "Akce už skončila.",
         "team.err.event_zeitraum": "Konec musí být po začátku, nejvýše o 62 dní později.",
         "team.err.event_zeitzone": "Začátek a konec potřebují časové pásmo.",
@@ -7508,14 +7558,14 @@ enum LocTeam {
         "team.event.einladungAblehnen": "Odmítnout",
         "team.event.einladungAnnehmen": "Přijmout",
         "team.event.einladungText": "{team} zve váš tým na akci „{titel}“.",
+    ]
+
+    private static let _cs10: [String: String] = [
         "team.event.ende": "Konec",
         "team.event.endetIn": "Končí za",
         "team.event.endstand": "Konečné pořadí",
         "team.event.ergebnis": "Výsledky",
         "team.event.gemessen": "Měří se",
-    ]
-
-    private static let _cs10: [String: String] = [
         "team.event.global": "Globální",
         "team.event.globalHaken": "Globální event – účastní se automaticky všichni, bez přihlášení",
         "team.event.globalHinweis": "Účastní se automaticky všichni – nikde se nemusíš přihlašovat.",
@@ -7556,14 +7606,14 @@ enum LocTeam {
         "team.event.stand.regelnDamals": "Pravidla z {datum} (jak byla uložena, anglicky)",
         "team.event.stand.server": "server {c}",
         "team.event.stand.sprints": "sprinty {v}",
+    ]
+
+    private static let _cs11: [String: String] = [
         "team.event.stand.titel": "Vyhodnoceno s",
         "team.event.stand.titelVorschau": "Bude vyhodnoceno s",
         "team.event.stand.vorschau": "Uloží se při uzavření výsledku.",
         "team.event.standUm": "Stav v {zeit}",
         "team.event.start": "Začátek",
-    ]
-
-    private static let _cs11: [String: String] = [
         "team.event.startIn": "Začíná za",
         "team.event.status.auswertung": "vyhodnocování",
         "team.event.status.beendet": "skončeno",
@@ -7604,14 +7654,14 @@ enum LocTeam {
         "team.eventbild.entfernen": "Odebrat banner akce",
         "team.eventbild.hinweis": "Široký obrázek nahoře na stránce akce, ideálně 1600 × 500 px (aspoň 800 px na šířku).",
         "team.eventbild.hochladen": "Nahrát banner akce",
+    ]
+
+    private static let _cs12: [String: String] = [
         "team.eventbild.titel": "Banner akce",
         "team.events": "Akce",
         "team.eventsGlobal": "Globální eventy",
         "team.eventsMeineTeams": "Eventy tvých týmů",
         "team.farbe": "Barva týmu",
-    ]
-
-    private static let _cs12: [String: String] = [
         "team.finden": "Najít tým",
         "team.findenPlatzhalter": "Hledat název týmu …",
         "team.freigabe.abgelehnt": "zamítnuto",
@@ -7652,14 +7702,14 @@ enum LocTeam {
         "team.k.best": "Nejlepší hodnota",
         "team.k.sprint_100m": "Nejrychlejších 100 m letmo",
         "team.k.sprint_200m": "Nejrychlejších 200 m letmo",
+    ]
+
+    private static let _cs13: [String: String] = [
         "team.k.sprint_300m": "Nejrychlejších 300 m letmo",
         "team.k.sprint_60s": "Nejrychlejší minuta letmo",
         "team.k.sum_distance": "Vzdálenost na foilu celkem",
         "team.k.sum_pumps": "Pumpnutí celkem",
         "team.k.sum_runs": "Jízdy celkem",
-    ]
-
-    private static let _cs13: [String: String] = [
         "team.k.sum_sessions": "Vyjížďky",
         "team.k.sum_spots": "Spoty",
         "team.k.sum_time": "Čas na foilu celkem",
@@ -7700,14 +7750,14 @@ enum LocTeam {
         "team.platz1": "1. místo",
         "team.platz2": "2. místo",
         "team.platz3": "3. místo",
+    ]
+
+    private static let _cs14: [String: String] = [
         "team.podest.fahrer": "Jezdci",
         "team.podest.stumm": "Ztlumit",
         "team.podest.ton": "Přehrát vítěznou znělku",
         "team.primaer": "Primární tým",
         "team.primaerHinweis": "V globálních akcích se počítáš jen za jeden tým: svůj primární, pokud na stránce akce nevybereš jiný.",
-    ]
-
-    private static let _cs14: [String: String] = [
         "team.primaerSetzen": "Nastavit jako primární tým",
         "team.profilHinweis": "Zakládej týmy, přidávej se k nim a veď vlastní žebříčky.",
         "team.profilKnopf": "Tým",
@@ -7748,14 +7798,14 @@ enum LocTeam {
         "team.rolle.mitglied": "Člen",
         "team.rolle.moderator": "Moderátor",
         "team.rolleUebergeben": "Předat vedení",
+    ]
+
+    private static let _cs15: [String: String] = [
         "team.sessions30": "vyjížděk za 30 dní",
         "team.sichtbar.angemeldete": "Všichni přihlášení uživatelé",
         "team.sichtbar.mitglieder": "Jen členové",
         "team.sichtbarkeit": "Viditelnost",
         "team.spotHinzu": "Přidat",
-    ]
-
-    private static let _cs15: [String: String] = [
         "team.spotWaehlen": "Vyber spot …",
         "team.spots": "Týmové spoty",
         "team.spotsHinweis": "Žebříčky s volbou „jen týmové spoty“ počítají jen vyjížďky na těchto spotech.",
@@ -7796,14 +7846,14 @@ enum LocTeam {
         "team.zurueckziehenFrage": "Stáhnout žádost?",
         "upload.markFinished": "Označit jako dokončenou",
         "upload.supersededOwn": "Tato nahrávka nikdy nedorazila celá a od té doby se přenesly novější sesiony — v hodinkách už tedy není. Další data nepřijdou: označ ji jako dokončenou, ať zůstane s tím, co máme, nebo ji níže smaž.",
+    ]
+
+    private static let _cs16: [String: String] = [
         "watchStats.noMatch": "Nic nenalezeno.",
         "watchStats.search": "Hledat hodinky…",
         "wk.alle": "Vše",
         "wk.filter": "Kategorie",
         "wk.hint": "Nepovinné, slouží jen k filtrování žebříčků akcí (např. hodnocení žen). Když zvolíš kategorii, zobrazíš se ve filtrovaném seznamu; s „Neuvedeno“ jen v celkovém pořadí.",
-    ]
-
-    private static let _cs16: [String: String] = [
         "wk.m": "Muži",
         "wk.nb": "Nebinární",
         "wk.none": "Neuvedeno",
@@ -7996,14 +8046,16 @@ enum LocTeam {
         "imp.yt2": "Dopiero gdy <b>klikniesz</b> wideo, ładowany jest odtwarzacz YouTube (tryb rozszerzonej prywatności, youtube-nocookie.com). Google/YouTube otrzymuje wtedy Twój adres IP i może ustawić ciasteczka. Klikając, wyrażasz na to zgodę.",
         "imp.ytNote": "Dostawca: Google Ireland Ltd. Więcej w <a href=\"https://policies.google.com/privacy\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-400 hover:underline\">polityce prywatności Google</a>.",
         "imp.ytTitle": "Osadzone wideo z YouTube",
+        "land.next": "Następne",
+        "land.prev": "Poprzednie",
         "leader.totalDistance": "Łączny dystans na foilu",
         "leader.totalTime": "Łączny czas na foilu",
         "longest.allFoils": "Wszystkie foile",
-        "longest.allStabs": "Wszystkie maszty",
-        "longest.by": "Wybór",
     ]
 
     private static let _pl4: [String: String] = [
+        "longest.allStabs": "Wszystkie maszty",
+        "longest.by": "Wybór",
         "longest.by100m": "Najszybsze 100 m",
         "longest.byCalm": "Najspokojniejsze pompowanie",
         "longest.byDuration": "Najdłuższe",
@@ -8035,6 +8087,9 @@ enum LocTeam {
         "longest.top": "Top {n}",
         "longest.unmark": "Wyczyść wybór ({n})",
         "longest.withOthers": "Porównaj z innymi riderami",
+        "perf.tagHint": "Dotknij daty, aby zobaczyć rankingi z tego dnia.",
+        "perf.tagInfo": "Te same zasady co na tablicy Wyniki: wszyscy riderzy, jeden dzień kalendarzowy (UTC), z punktami.",
+        "perf.tagZuWenig": "Mniej niż {n} riderów – jeszcze bez punktów.",
         "phome.emptyBody": "Połącz zegarek i nagraj sesję — wyśle się automatycznie i pojawi tutaj, w pełni przeanalizowana. Możesz też zaimportować istniejące nagranie (plik FIT) bezpośrednio.",
         "phome.emptyCtaImport": "Importuj plik",
         "phome.emptyCtaWatch": "Skonfiguruj zegarek",
@@ -8044,14 +8099,14 @@ enum LocTeam {
         "profile.weightHint": "Opcjonalnie — używamy go do obliczania mocy (waty). Każda nowa sesja zapamiętuje wagę z tego dnia, a w sesji możesz ją zmienić. Inni widzą ją w twoich sesjach, chyba że ukryjesz ją poniżej.",
         "profile.weightHistory": "Zmiany, na podstawie twoich sesji:",
         "ref.ablehnen": "Odrzuć",
+    ]
+
+    private static let _pl5: [String: String] = [
         "ref.alsEntwurf": "Zapisz jako szkic",
         "ref.anlegen": "Przygotuj korektę",
         "ref.aufheben": "Wycofaj",
         "ref.aufhebenFrage": "Wycofać korektę? {lauf} ridera {fahrer} znów się liczy, a rider dostanie powiadomienie.",
         "ref.bearbeiten": "Edytuj",
-    ]
-
-    private static let _pl5: [String: String] = [
         "ref.bearbeitetAm": "edytowano {am}",
         "ref.bestaetigen": "To usunie {lauf} ridera {fahrer} z rankingu, pokaże powód i komentarz publiczny na stronie wydarzenia i powiadomi ridera.",
         "ref.bestaetigtVon": "opublikował(a) {von}",
@@ -8092,14 +8147,14 @@ enum LocTeam {
         "ref.kandidatenHinweis": "Najlepsze miejsca każdego rankingu z liczonym przejazdem. Uwagi wskazują, na co warto spojrzeć.",
         "ref.kommentarPlatzhalter": "Komentarz dla innych referees…",
         "ref.korrekturen": "Korekty",
+    ]
+
+    private static let _pl6: [String: String] = [
         "ref.lauf": "Przejazd {n}",
         "ref.leer": "Jeszcze nic.",
         "ref.meldenHinweis": "Referees to sprawdzą. Jedno zgłoszenie na przejazd, do ustalenia wyniku (4 h po końcu).",
         "ref.meldenSenden": "Wyślij",
         "ref.meldenText": "Opcjonalna uwaga dla referees…",
-    ]
-
-    private static let _pl6: [String: String] = [
         "ref.meldenTitel": "Poproś referees o sprawdzenie tego przejazdu",
         "ref.oeffentlichTitel": "Korekty referee",
         "ref.referees": "Referees: {namen}",
@@ -8140,14 +8195,14 @@ enum LocTeam {
         "sd.maxTurnsRun": "Najwięcej z rzędu: {n} w jednym przejeździe",
         "sd.optimalLegend": "Optymalnie {v} km/h",
         "sd.pause": "Pauza",
+    ]
+
+    private static let _pl7: [String: String] = [
         "sd.play": "Odtwórz",
         "sd.playPos": "Pozycja odtwarzania",
         "sd.playRun": "tylko przejazd",
         "sd.playSpeed": "Prędkość",
         "sd.playWhole": "cała sesja",
-    ]
-
-    private static let _pl7: [String: String] = [
         "sd.roDist": "Dystans",
         "sd.roLoad": "Obciążenie",
         "sd.roRadius": "Promień skrętu",
@@ -8188,14 +8243,14 @@ enum LocTeam {
         "team.adresse": "Adres",
         "team.adresseAendernHinweis": "Stare adresy przekierowują, udostępnione linki dalej działają.",
         "team.adresseHinweis": "Tylko małe litery, cyfry i myślniki.",
+    ]
+
+    private static let _pl8: [String: String] = [
         "team.adresseTeilen.intern": "Rankingi nie są publiczne. Pod tym adresem coś widzą tylko członkowie. Publiczne ustawisz je w ustawieniach drużyny.",
         "team.adresseTeilen.oeffentlich": "Ten adres możesz udostępniać i publikować wszędzie, także osobom bez konta w pumpfoil.org: zobaczą tam rankingi (miejsce, nazwę, wynik).",
         "team.adresseTeilen.titel": "Adres drużyny do udostępnienia",
         "team.adresseTeilen.wartet": "Rankingi są ustawione jako publiczne, ale wygląd drużyny nie został jeszcze zatwierdzony. Do tego czasu osoby bez konta nic pod tym adresem nie zobaczą.",
         "team.aktivste": "Najaktywniejsze drużyny",
-    ]
-
-    private static let _pl8: [String: String] = [
         "team.alle": "Wszystkie drużyny",
         "team.alleEvents": "Wszystkie wydarzenia",
         "team.alleEventsLeer": "Jeszcze brak wydarzeń.",
@@ -8236,14 +8291,14 @@ enum LocTeam {
         "team.communityLeer": "Nie ma jeszcze publicznych drużyn. Załóż pierwszą!",
         "team.entfernen": "Usuń",
         "team.entfernenFrage": "Usunąć {name} z drużyny?",
+    ]
+
+    private static let _pl9: [String: String] = [
         "team.err.anmeldungen_aus": "Ta drużyna nie przyjmuje teraz zgłoszeń.",
         "team.err.bild_zu_hoch": "Obraz jest za wysoki: musi być co najmniej półtora raza szerszy niż wyższy.",
         "team.err.bild_zu_klein": "Obraz jest za mały: co najmniej 800 px szerokości.",
         "team.err.event_eingefroren": "Wynik jest już ostateczny, wydarzenia nie można już zmienić.",
         "team.err.event_leer": "Wybierz co najmniej jeden ranking lub jedną sumę.",
-    ]
-
-    private static let _pl9: [String: String] = [
         "team.err.event_vorbei": "Wydarzenie już się skończyło.",
         "team.err.event_zeitraum": "Koniec musi być po początku, najwyżej 62 dni później.",
         "team.err.event_zeitzone": "Początek i koniec wymagają strefy czasowej.",
@@ -8284,14 +8339,14 @@ enum LocTeam {
         "team.event.einladungAblehnen": "Odrzuć",
         "team.event.einladungAnnehmen": "Przyjmij",
         "team.event.einladungText": "{team} zaprasza twoją drużynę na wydarzenie „{titel}”.",
+    ]
+
+    private static let _pl10: [String: String] = [
         "team.event.ende": "Koniec",
         "team.event.endetIn": "Koniec za",
         "team.event.endstand": "Wyniki końcowe",
         "team.event.ergebnis": "Wyniki",
         "team.event.gemessen": "Mierzone",
-    ]
-
-    private static let _pl10: [String: String] = [
         "team.event.global": "Globalny",
         "team.event.globalHaken": "Globalny event – wszyscy biorą udział automatycznie, bez dołączania",
         "team.event.globalHinweis": "Wszyscy biorą udział automatycznie – nigdzie nie musisz się zapisywać.",
@@ -8332,14 +8387,14 @@ enum LocTeam {
         "team.event.stand.regelnDamals": "Zasady z {datum} (jak zapisano, po angielsku)",
         "team.event.stand.server": "serwer {c}",
         "team.event.stand.sprints": "sprinty {v}",
+    ]
+
+    private static let _pl11: [String: String] = [
         "team.event.stand.titel": "Oceniono z",
         "team.event.stand.titelVorschau": "Zostanie ocenione z",
         "team.event.stand.vorschau": "Zapisywane przy ustaleniu wyniku.",
         "team.event.standUm": "Stan na {zeit}",
         "team.event.start": "Początek",
-    ]
-
-    private static let _pl11: [String: String] = [
         "team.event.startIn": "Start za",
         "team.event.status.auswertung": "liczenie wyników",
         "team.event.status.beendet": "zakończone",
@@ -8380,14 +8435,14 @@ enum LocTeam {
         "team.eventbild.entfernen": "Usuń baner wydarzenia",
         "team.eventbild.hinweis": "Szeroki obraz na górze strony wydarzenia, najlepiej 1600 × 500 px (co najmniej 800 px szerokości).",
         "team.eventbild.hochladen": "Prześlij baner wydarzenia",
+    ]
+
+    private static let _pl12: [String: String] = [
         "team.eventbild.titel": "Baner wydarzenia",
         "team.events": "Wydarzenia",
         "team.eventsGlobal": "Globalne eventy",
         "team.eventsMeineTeams": "Eventy twoich drużyn",
         "team.farbe": "Kolor drużyny",
-    ]
-
-    private static let _pl12: [String: String] = [
         "team.finden": "Znajdź drużynę",
         "team.findenPlatzhalter": "Szukaj nazwy drużyny …",
         "team.freigabe.abgelehnt": "odrzucone",
@@ -8428,14 +8483,14 @@ enum LocTeam {
         "team.k.best": "Najlepsza wartość",
         "team.k.sprint_100m": "Najszybsze 100 m lotne",
         "team.k.sprint_200m": "Najszybsze 200 m lotne",
+    ]
+
+    private static let _pl13: [String: String] = [
         "team.k.sprint_300m": "Najszybsze 300 m lotne",
         "team.k.sprint_60s": "Najszybsza minuta lotna",
         "team.k.sum_distance": "Dystans na foilu łącznie",
         "team.k.sum_pumps": "Pompy łącznie",
         "team.k.sum_runs": "Przejazdy łącznie",
-    ]
-
-    private static let _pl13: [String: String] = [
         "team.k.sum_sessions": "Sesje",
         "team.k.sum_spots": "Spoty",
         "team.k.sum_time": "Czas na foilu łącznie",
@@ -8476,14 +8531,14 @@ enum LocTeam {
         "team.platz1": "1. miejsce",
         "team.platz2": "2. miejsce",
         "team.platz3": "3. miejsce",
+    ]
+
+    private static let _pl14: [String: String] = [
         "team.podest.fahrer": "Zawodnicy",
         "team.podest.stumm": "Wycisz",
         "team.podest.ton": "Odtwórz dźwięk zwycięzcy",
         "team.primaer": "Główna drużyna",
         "team.primaerHinweis": "W wydarzeniach globalnych liczysz się tylko dla jednej drużyny: głównej, chyba że na stronie wydarzenia wybierzesz inną.",
-    ]
-
-    private static let _pl14: [String: String] = [
         "team.primaerSetzen": "Ustaw jako główną drużynę",
         "team.profilHinweis": "Zakładaj drużyny, dołączaj do nich i prowadź własne rankingi.",
         "team.profilKnopf": "Drużyna",
@@ -8524,14 +8579,14 @@ enum LocTeam {
         "team.rolle.mitglied": "Członek",
         "team.rolle.moderator": "Moderator",
         "team.rolleUebergeben": "Przekaż rolę lidera",
+    ]
+
+    private static let _pl15: [String: String] = [
         "team.sessions30": "sesji w 30 dni",
         "team.sichtbar.angemeldete": "Wszyscy zalogowani",
         "team.sichtbar.mitglieder": "Tylko członkowie",
         "team.sichtbarkeit": "Widoczność",
         "team.spotHinzu": "Dodaj",
-    ]
-
-    private static let _pl15: [String: String] = [
         "team.spotWaehlen": "Wybierz spot …",
         "team.spots": "Spoty drużyny",
         "team.spotsHinweis": "Rankingi z opcją „tylko spoty drużyny” liczą tylko sesje na tych spotach.",
@@ -8572,14 +8627,14 @@ enum LocTeam {
         "team.zurueckziehenFrage": "Wycofać prośbę?",
         "upload.markFinished": "Oznacz jako zakończone",
         "upload.supersededOwn": "To nagranie nigdy nie dotarło w całości, a od tego czasu przesłano nowsze sesje — nie ma go już w zegarku. Więcej danych nie przyjdzie: oznacz je jako zakończone, żeby zostało z tym, co mamy, albo usuń poniżej.",
+    ]
+
+    private static let _pl16: [String: String] = [
         "watchStats.noMatch": "Nic nie znaleziono.",
         "watchStats.search": "Szukaj zegarka…",
         "wk.alle": "Wszyscy",
         "wk.filter": "Kategoria",
         "wk.hint": "Opcjonalnie, tylko do filtrowania rankingów wydarzeń (np. klasyfikacja kobiet). Jeśli wybierzesz kategorię, pojawisz się na przefiltrowanej liście; przy „Nie podano” tylko w klasyfikacji ogólnej.",
-    ]
-
-    private static let _pl16: [String: String] = [
         "wk.m": "Mężczyźni",
         "wk.nb": "Osoby niebinarne",
         "wk.none": "Nie podano",
@@ -8772,14 +8827,16 @@ enum LocTeam {
         "imp.yt2": "Só quando você <b>clica</b> num vídeo é que o player do YouTube (modo de privacidade aprimorada, youtube-nocookie.com) é carregado. O Google/YouTube então recebe seu endereço IP e pode definir cookies. Ao clicar, você consente com isso.",
         "imp.ytNote": "Provedor: Google Ireland Ltd. Mais na <a href=\"https://policies.google.com/privacy\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-400 hover:underline\">política de privacidade do Google</a>.",
         "imp.ytTitle": "Vídeos do YouTube incorporados",
+        "land.next": "Próxima",
+        "land.prev": "Anterior",
         "leader.totalDistance": "Distância on-foil total",
         "leader.totalTime": "Tempo on-foil total",
         "longest.allFoils": "Todos os foils",
-        "longest.allStabs": "Todos os mastros",
-        "longest.by": "Seleção",
     ]
 
     private static let _pt4: [String: String] = [
+        "longest.allStabs": "Todos os mastros",
+        "longest.by": "Seleção",
         "longest.by100m": "100 m mais rápidos",
         "longest.byCalm": "Pump mais calmo",
         "longest.byDuration": "Mais longos",
@@ -8811,6 +8868,9 @@ enum LocTeam {
         "longest.top": "Top {n}",
         "longest.unmark": "Limpar seleção ({n})",
         "longest.withOthers": "Comparar com outros riders",
+        "perf.tagHint": "Toque em uma data para ver as classificações daquele dia.",
+        "perf.tagInfo": "Mesmas regras do quadro Desempenho: todos os riders, um dia do calendário (UTC), com pontos.",
+        "perf.tagZuWenig": "Menos de {n} riders – ainda sem pontos.",
         "phome.emptyBody": "Conecte o relógio e grave uma sessão — ela sobe automaticamente e aparece aqui, analisada. Também pode importar diretamente uma gravação existente (arquivo FIT).",
         "phome.emptyCtaImport": "Importar um arquivo",
         "phome.emptyCtaWatch": "Configurar o relógio",
@@ -8820,14 +8880,14 @@ enum LocTeam {
         "profile.weightHint": "Opcional — usamos para calcular a potência (watts). Cada nova sessão guarda o peso daquele dia, e você pode alterá-lo em cada sessão. Os outros veem nas suas sessões, a menos que você oculte abaixo.",
         "profile.weightHistory": "Evolução, a partir das suas sessões:",
         "ref.ablehnen": "Rejeitar",
+    ]
+
+    private static let _pt5: [String: String] = [
         "ref.alsEntwurf": "Salvar como rascunho",
         "ref.anlegen": "Preparar correção",
         "ref.aufheben": "Retirar",
         "ref.aufhebenFrage": "Retirar esta correção? {lauf} de {fahrer} volta a contar e o rider é avisado.",
         "ref.bearbeiten": "Editar",
-    ]
-
-    private static let _pt5: [String: String] = [
         "ref.bearbeitetAm": "editada em {am}",
         "ref.bestaetigen": "Isto tira {lauf} de {fahrer} do ranking, mostra o motivo e o comentário público na página do evento e avisa o rider.",
         "ref.bestaetigtVon": "publicada por {von}",
@@ -8868,14 +8928,14 @@ enum LocTeam {
         "ref.kandidatenHinweis": "Os melhores lugares de cada ranking com a volta que conta. As notas indicam o que vale olhar.",
         "ref.kommentarPlatzhalter": "Comentário para os outros referees…",
         "ref.korrekturen": "Correções",
+    ]
+
+    private static let _pt6: [String: String] = [
         "ref.lauf": "Volta {n}",
         "ref.leer": "Nada por aqui ainda.",
         "ref.meldenHinweis": "Os referees vão olhar. Só um pedido por volta, até o resultado ser fixado (4 h após o fim).",
         "ref.meldenSenden": "Enviar",
         "ref.meldenText": "Nota opcional para os referees…",
-    ]
-
-    private static let _pt6: [String: String] = [
         "ref.meldenTitel": "Pedir aos referees que revisem esta volta",
         "ref.oeffentlichTitel": "Correções do referee",
         "ref.referees": "Referees: {namen}",
@@ -8916,14 +8976,14 @@ enum LocTeam {
         "sd.maxTurnsRun": "Mais seguidas: {n} em um run",
         "sd.optimalLegend": "Ótimo {v} km/h",
         "sd.pause": "Pausar",
+    ]
+
+    private static let _pt7: [String: String] = [
         "sd.play": "Reproduzir",
         "sd.playPos": "Posição da reprodução",
         "sd.playRun": "só a volta",
         "sd.playSpeed": "Velocidade",
         "sd.playWhole": "sessão inteira",
-    ]
-
-    private static let _pt7: [String: String] = [
         "sd.roDist": "Distância",
         "sd.roLoad": "Carga",
         "sd.roRadius": "Raio da curva",
@@ -8964,14 +9024,14 @@ enum LocTeam {
         "team.adresse": "Endereço",
         "team.adresseAendernHinweis": "Endereços antigos redirecionam, então links compartilhados continuam funcionando.",
         "team.adresseHinweis": "Só letras minúsculas, números e hifens.",
+    ]
+
+    private static let _pt8: [String: String] = [
         "team.adresseTeilen.intern": "Os rankings não são públicos. Neste endereço só os membros veem algo. Você pode torná-los públicos nas configurações da equipe.",
         "team.adresseTeilen.oeffentlich": "Você pode compartilhar e publicar este endereço em qualquer lugar, inclusive com pessoas sem conta no pumpfoil.org: elas vão ver os rankings (posição, nome, valor).",
         "team.adresseTeilen.titel": "Endereço da equipe para compartilhar",
         "team.adresseTeilen.wartet": "Os rankings estão definidos como públicos, mas a aparência ainda não foi aprovada. Até lá, quem não tem conta não vê nada neste endereço.",
         "team.aktivste": "Equipes mais ativas",
-    ]
-
-    private static let _pt8: [String: String] = [
         "team.alle": "Todas as equipes",
         "team.alleEvents": "Todos os eventos",
         "team.alleEventsLeer": "Ainda não há eventos.",
@@ -9012,14 +9072,14 @@ enum LocTeam {
         "team.communityLeer": "Ainda não há equipes públicas. Crie a primeira!",
         "team.entfernen": "Remover",
         "team.entfernenFrage": "Remover {name} da equipe?",
+    ]
+
+    private static let _pt9: [String: String] = [
         "team.err.anmeldungen_aus": "Esta equipe não está aceitando inscrições agora.",
         "team.err.bild_zu_hoch": "A imagem é alta demais: precisa ser pelo menos uma vez e meia mais larga do que alta.",
         "team.err.bild_zu_klein": "A imagem é pequena demais: pelo menos 800 px de largura.",
         "team.err.event_eingefroren": "O resultado já é definitivo; o evento não pode mais ser alterado.",
         "team.err.event_leer": "Escolha pelo menos um ranking ou um total.",
-    ]
-
-    private static let _pt9: [String: String] = [
         "team.err.event_vorbei": "O evento já terminou.",
         "team.err.event_zeitraum": "O fim precisa vir depois do início, no máximo 62 dias depois.",
         "team.err.event_zeitzone": "Início e fim precisam de um fuso horário.",
@@ -9060,14 +9120,14 @@ enum LocTeam {
         "team.event.einladungAblehnen": "Recusar",
         "team.event.einladungAnnehmen": "Aceitar",
         "team.event.einladungText": "{team} convida seu time para o evento “{titel}”.",
+    ]
+
+    private static let _pt10: [String: String] = [
         "team.event.ende": "Fim",
         "team.event.endetIn": "Termina em",
         "team.event.endstand": "Classificação final",
         "team.event.ergebnis": "Resultado",
         "team.event.gemessen": "Medido",
-    ]
-
-    private static let _pt10: [String: String] = [
         "team.event.global": "Global",
         "team.event.globalHaken": "Evento global – todos participam automaticamente, sem inscrição",
         "team.event.globalHinweis": "Todos participam automaticamente – você não precisa se inscrever em lugar nenhum.",
@@ -9108,14 +9168,14 @@ enum LocTeam {
         "team.event.stand.regelnDamals": "Regras de {datum} (como registradas, em inglês)",
         "team.event.stand.server": "servidor {c}",
         "team.event.stand.sprints": "sprints {v}",
+    ]
+
+    private static let _pt11: [String: String] = [
         "team.event.stand.titel": "Avaliado com",
         "team.event.stand.titelVorschau": "Será avaliado com",
         "team.event.stand.vorschau": "Salvo quando o resultado é fixado.",
         "team.event.standUm": "Atualizado às {zeit}",
         "team.event.start": "Início",
-    ]
-
-    private static let _pt11: [String: String] = [
         "team.event.startIn": "Começa em",
         "team.event.status.auswertung": "apurando",
         "team.event.status.beendet": "encerrado",
@@ -9156,14 +9216,14 @@ enum LocTeam {
         "team.eventbild.entfernen": "Remover banner do evento",
         "team.eventbild.hinweis": "Imagem larga no topo da página do evento, de preferência 1600 × 500 px (pelo menos 800 px de largura).",
         "team.eventbild.hochladen": "Enviar banner do evento",
+    ]
+
+    private static let _pt12: [String: String] = [
         "team.eventbild.titel": "Banner do evento",
         "team.events": "Eventos",
         "team.eventsGlobal": "Eventos globais",
         "team.eventsMeineTeams": "Eventos das suas equipes",
         "team.farbe": "Cor da equipe",
-    ]
-
-    private static let _pt12: [String: String] = [
         "team.finden": "Encontrar equipe",
         "team.findenPlatzhalter": "Buscar nome da equipe …",
         "team.freigabe.abgelehnt": "recusada",
@@ -9204,14 +9264,14 @@ enum LocTeam {
         "team.k.best": "Melhor valor",
         "team.k.sprint_100m": "100 m lançados mais rápidos",
         "team.k.sprint_200m": "200 m lançados mais rápidos",
+    ]
+
+    private static let _pt13: [String: String] = [
         "team.k.sprint_300m": "300 m lançados mais rápidos",
         "team.k.sprint_60s": "Minuto lançado mais rápido",
         "team.k.sum_distance": "Distância on-foil total",
         "team.k.sum_pumps": "Total de pumps",
         "team.k.sum_runs": "Total de voltas",
-    ]
-
-    private static let _pt13: [String: String] = [
         "team.k.sum_sessions": "Sessões",
         "team.k.sum_spots": "Spots",
         "team.k.sum_time": "Tempo on-foil total",
@@ -9252,14 +9312,14 @@ enum LocTeam {
         "team.platz1": "1º lugar",
         "team.platz2": "2º lugar",
         "team.platz3": "3º lugar",
+    ]
+
+    private static let _pt14: [String: String] = [
         "team.podest.fahrer": "Atletas",
         "team.podest.stumm": "Mudo",
         "team.podest.ton": "Tocar som do vencedor",
         "team.primaer": "Equipe principal",
         "team.primaerHinweis": "Nos eventos globais você conta para uma equipe só: a sua equipe principal, a menos que escolha outra na página do evento.",
-    ]
-
-    private static let _pt14: [String: String] = [
         "team.primaerSetzen": "Definir como equipe principal",
         "team.profilHinweis": "Crie equipes ou participe delas, com rankings próprios.",
         "team.profilKnopf": "Equipe",
@@ -9300,14 +9360,14 @@ enum LocTeam {
         "team.rolle.mitglied": "Membro",
         "team.rolle.moderator": "Moderador",
         "team.rolleUebergeben": "Passar a liderança",
+    ]
+
+    private static let _pt15: [String: String] = [
         "team.sessions30": "sessões em 30 dias",
         "team.sichtbar.angemeldete": "Todos os usuários conectados",
         "team.sichtbar.mitglieder": "Só membros",
         "team.sichtbarkeit": "Visibilidade",
         "team.spotHinzu": "Adicionar",
-    ]
-
-    private static let _pt15: [String: String] = [
         "team.spotWaehlen": "Escolher spot …",
         "team.spots": "Spots da equipe",
         "team.spotsHinweis": "Rankings com “só spots da equipe” contam só sessões nesses spots.",
@@ -9348,14 +9408,14 @@ enum LocTeam {
         "team.zurueckziehenFrage": "Retirar seu pedido?",
         "upload.markFinished": "Marcar como concluída",
         "upload.supersededOwn": "Esta gravação nunca chegou completa e desde então foram transferidas sessões mais recentes — já não está no relógio. Não virão mais dados: marque-a como concluída para a manter como está, ou apague-a mais abaixo.",
+    ]
+
+    private static let _pt16: [String: String] = [
         "watchStats.noMatch": "Nada encontrado.",
         "watchStats.search": "Buscar relógio…",
         "wk.alle": "Todos",
         "wk.filter": "Categoria",
         "wk.hint": "Opcional, usado só para filtrar as classificações de eventos (p. ex. classificação feminina). Se escolher uma categoria, você aparece na lista filtrada; com “Não informado”, só na classificação geral.",
-    ]
-
-    private static let _pt16: [String: String] = [
         "wk.m": "Homens",
         "wk.nb": "Não binário",
         "wk.none": "Não informado",
@@ -9548,14 +9608,16 @@ enum LocTeam {
         "imp.yt2": "Só quando <b>clicas</b> num vídeo é que o leitor do YouTube (modo de privacidade melhorada, youtube-nocookie.com) é carregado. A Google/YouTube recebe então o teu endereço IP e pode definir cookies. Ao clicares, consentes com isso.",
         "imp.ytNote": "Provedor: Google Ireland Ltd. Mais na <a href=\"https://policies.google.com/privacy\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-400 hover:underline\">política de privacidade do Google</a>.",
         "imp.ytTitle": "Vídeos do YouTube incorporados",
+        "land.next": "Próxima",
+        "land.prev": "Anterior",
         "leader.totalDistance": "Distância on-foil total",
         "leader.totalTime": "Tempo on-foil total",
         "longest.allFoils": "Todos os foils",
-        "longest.allStabs": "Todos os mastros",
-        "longest.by": "Seleção",
     ]
 
     private static let _pt_PT4: [String: String] = [
+        "longest.allStabs": "Todos os mastros",
+        "longest.by": "Seleção",
         "longest.by100m": "100 m mais rápidos",
         "longest.byCalm": "Pump mais calmo",
         "longest.byDuration": "Mais longos",
@@ -9587,6 +9649,9 @@ enum LocTeam {
         "longest.top": "Top {n}",
         "longest.unmark": "Limpar seleção ({n})",
         "longest.withOthers": "Comparar com outros riders",
+        "perf.tagHint": "Toca numa data para ver as classificações desse dia.",
+        "perf.tagInfo": "As mesmas regras do quadro Desempenho: todos os riders, um dia de calendário (UTC), com pontos.",
+        "perf.tagZuWenig": "Menos de {n} riders – ainda sem pontos.",
         "phome.emptyBody": "Liga o relógio e grava uma sessão — sobe automaticamente e aparece aqui, analisada. Também podes importar diretamente uma gravação existente (ficheiro FIT).",
         "phome.emptyCtaImport": "Importar um ficheiro",
         "phome.emptyCtaWatch": "Configurar o relógio",
@@ -9596,14 +9661,14 @@ enum LocTeam {
         "profile.weightHint": "Opcional — usamo-lo para calcular a potência (watts). Cada nova sessão guarda o peso desse dia, e podes alterá-lo em cada sessão. Os outros veem-no nas tuas sessões, a não ser que o ocultes abaixo.",
         "profile.weightHistory": "Evolução, a partir das tuas sessões:",
         "ref.ablehnen": "Rejeitar",
+    ]
+
+    private static let _pt_PT5: [String: String] = [
         "ref.alsEntwurf": "Guardar como rascunho",
         "ref.anlegen": "Preparar correção",
         "ref.aufheben": "Retirar",
         "ref.aufhebenFrage": "Retirar esta correção? {lauf} de {fahrer} volta a contar e o rider é avisado.",
         "ref.bearbeiten": "Editar",
-    ]
-
-    private static let _pt_PT5: [String: String] = [
         "ref.bearbeitetAm": "editada em {am}",
         "ref.bestaetigen": "Isto tira {lauf} de {fahrer} do ranking, mostra o motivo e o comentário público na página do evento e avisa o rider.",
         "ref.bestaetigtVon": "publicada por {von}",
@@ -9644,14 +9709,14 @@ enum LocTeam {
         "ref.kandidatenHinweis": "Os melhores lugares de cada ranking com a volta que conta. As notas indicam o que vale olhar.",
         "ref.kommentarPlatzhalter": "Comentário para os outros referees…",
         "ref.korrekturen": "Correções",
+    ]
+
+    private static let _pt_PT6: [String: String] = [
         "ref.lauf": "Volta {n}",
         "ref.leer": "Nada por aqui ainda.",
         "ref.meldenHinweis": "Os referees vão olhar. Só um pedido por volta, até o resultado ser fixado (4 h após o fim).",
         "ref.meldenSenden": "Enviar",
         "ref.meldenText": "Nota opcional para os referees…",
-    ]
-
-    private static let _pt_PT6: [String: String] = [
         "ref.meldenTitel": "Pedir aos referees que revisem esta volta",
         "ref.oeffentlichTitel": "Correções do referee",
         "ref.referees": "Referees: {namen}",
@@ -9692,14 +9757,14 @@ enum LocTeam {
         "sd.maxTurnsRun": "Mais seguidas: {n} num run",
         "sd.optimalLegend": "Ótimo {v} km/h",
         "sd.pause": "Pausar",
+    ]
+
+    private static let _pt_PT7: [String: String] = [
         "sd.play": "Reproduzir",
         "sd.playPos": "Posição da reprodução",
         "sd.playRun": "só a volta",
         "sd.playSpeed": "Velocidade",
         "sd.playWhole": "sessão inteira",
-    ]
-
-    private static let _pt_PT7: [String: String] = [
         "sd.roDist": "Distância",
         "sd.roLoad": "Carga",
         "sd.roRadius": "Raio da curva",
@@ -9740,14 +9805,14 @@ enum LocTeam {
         "team.adresse": "Endereço",
         "team.adresseAendernHinweis": "Os endereços antigos redirecionam, por isso os links partilhados continuam a funcionar.",
         "team.adresseHinweis": "Só letras minúsculas, algarismos e hífenes.",
+    ]
+
+    private static let _pt_PT8: [String: String] = [
         "team.adresseTeilen.intern": "Os rankings não são públicos. Neste endereço só os membros veem algo. Podes torná-los públicos nas definições da equipa.",
         "team.adresseTeilen.oeffentlich": "Podes partilhar e publicar este endereço em qualquer lado, também com pessoas sem conta no pumpfoil.org: vão ver os rankings (posição, nome, valor).",
         "team.adresseTeilen.titel": "Endereço da equipa para partilhar",
         "team.adresseTeilen.wartet": "Os rankings estão definidos como públicos, mas a apresentação ainda não foi aprovada. Até lá, quem não tem conta não vê nada neste endereço.",
         "team.aktivste": "Equipas mais ativas",
-    ]
-
-    private static let _pt_PT8: [String: String] = [
         "team.alle": "Todas as equipas",
         "team.alleEvents": "Todos os eventos",
         "team.alleEventsLeer": "Ainda não há eventos.",
@@ -9788,14 +9853,14 @@ enum LocTeam {
         "team.communityLeer": "Ainda não há equipas públicas. Cria a primeira!",
         "team.entfernen": "Remover",
         "team.entfernenFrage": "Remover {name} da equipa?",
+    ]
+
+    private static let _pt_PT9: [String: String] = [
         "team.err.anmeldungen_aus": "Esta equipa não está a aceitar inscrições neste momento.",
         "team.err.bild_zu_hoch": "A imagem é demasiado alta: tem de ser pelo menos uma vez e meia mais larga do que alta.",
         "team.err.bild_zu_klein": "A imagem é demasiado pequena: pelo menos 800 px de largura.",
         "team.err.event_eingefroren": "O resultado já é definitivo; o evento já não pode ser alterado.",
         "team.err.event_leer": "Escolhe pelo menos um ranking ou um total.",
-    ]
-
-    private static let _pt_PT9: [String: String] = [
         "team.err.event_vorbei": "O evento já terminou.",
         "team.err.event_zeitraum": "O fim tem de ser depois do início, no máximo 62 dias depois.",
         "team.err.event_zeitzone": "O início e o fim precisam de um fuso horário.",
@@ -9836,14 +9901,14 @@ enum LocTeam {
         "team.event.einladungAblehnen": "Recusar",
         "team.event.einladungAnnehmen": "Aceitar",
         "team.event.einladungText": "{team} convida a tua equipa para o evento «{titel}».",
+    ]
+
+    private static let _pt_PT10: [String: String] = [
         "team.event.ende": "Fim",
         "team.event.endetIn": "Termina daqui a",
         "team.event.endstand": "Classificação final",
         "team.event.ergebnis": "Resultado",
         "team.event.gemessen": "Medido",
-    ]
-
-    private static let _pt_PT10: [String: String] = [
         "team.event.global": "Global",
         "team.event.globalHaken": "Evento global – todos participam automaticamente, sem inscrição",
         "team.event.globalHinweis": "Todos participam automaticamente – não precisas de te inscrever em lado nenhum.",
@@ -9884,14 +9949,14 @@ enum LocTeam {
         "team.event.stand.regelnDamals": "Regras de {datum} (como registradas, em inglês)",
         "team.event.stand.server": "servidor {c}",
         "team.event.stand.sprints": "sprints {v}",
+    ]
+
+    private static let _pt_PT11: [String: String] = [
         "team.event.stand.titel": "Avaliado com",
         "team.event.stand.titelVorschau": "Será avaliado com",
         "team.event.stand.vorschau": "Salvo quando o resultado é fixado.",
         "team.event.standUm": "Atualizado às {zeit}",
         "team.event.start": "Início",
-    ]
-
-    private static let _pt_PT11: [String: String] = [
         "team.event.startIn": "Começa daqui a",
         "team.event.status.auswertung": "a apurar",
         "team.event.status.beendet": "terminado",
@@ -9932,14 +9997,14 @@ enum LocTeam {
         "team.eventbild.entfernen": "Remover banner do evento",
         "team.eventbild.hinweis": "Imagem larga no topo da página do evento, de preferência 1600 × 500 px (pelo menos 800 px de largura).",
         "team.eventbild.hochladen": "Carregar banner do evento",
+    ]
+
+    private static let _pt_PT12: [String: String] = [
         "team.eventbild.titel": "Banner do evento",
         "team.events": "Eventos",
         "team.eventsGlobal": "Eventos globais",
         "team.eventsMeineTeams": "Eventos das tuas equipas",
         "team.farbe": "Cor da equipa",
-    ]
-
-    private static let _pt_PT12: [String: String] = [
         "team.finden": "Encontrar equipa",
         "team.findenPlatzhalter": "Procurar nome da equipa …",
         "team.freigabe.abgelehnt": "recusada",
@@ -9980,14 +10045,14 @@ enum LocTeam {
         "team.k.best": "Melhor valor",
         "team.k.sprint_100m": "100 m lançados mais rápidos",
         "team.k.sprint_200m": "200 m lançados mais rápidos",
+    ]
+
+    private static let _pt_PT13: [String: String] = [
         "team.k.sprint_300m": "300 m lançados mais rápidos",
         "team.k.sprint_60s": "Minuto lançado mais rápido",
         "team.k.sum_distance": "Distância on-foil total",
         "team.k.sum_pumps": "Total de pumps",
         "team.k.sum_runs": "Total de voltas",
-    ]
-
-    private static let _pt_PT13: [String: String] = [
         "team.k.sum_sessions": "Sessões",
         "team.k.sum_spots": "Spots",
         "team.k.sum_time": "Tempo on-foil total",
@@ -10028,14 +10093,14 @@ enum LocTeam {
         "team.platz1": "1.º lugar",
         "team.platz2": "2.º lugar",
         "team.platz3": "3.º lugar",
+    ]
+
+    private static let _pt_PT14: [String: String] = [
         "team.podest.fahrer": "Atletas",
         "team.podest.stumm": "Silenciar",
         "team.podest.ton": "Tocar som do vencedor",
         "team.primaer": "Equipa principal",
         "team.primaerHinweis": "Nos eventos globais contas para uma só equipa: a tua equipa principal, a não ser que escolhas outra na página do evento.",
-    ]
-
-    private static let _pt_PT14: [String: String] = [
         "team.primaerSetzen": "Definir como equipa principal",
         "team.profilHinweis": "Cria equipas ou junta-te a elas, com rankings próprios.",
         "team.profilKnopf": "Equipa",
@@ -10076,14 +10141,14 @@ enum LocTeam {
         "team.rolle.mitglied": "Membro",
         "team.rolle.moderator": "Moderador",
         "team.rolleUebergeben": "Passar a liderança",
+    ]
+
+    private static let _pt_PT15: [String: String] = [
         "team.sessions30": "sessões em 30 dias",
         "team.sichtbar.angemeldete": "Todos os utilizadores com sessão iniciada",
         "team.sichtbar.mitglieder": "Só membros",
         "team.sichtbarkeit": "Visibilidade",
         "team.spotHinzu": "Adicionar",
-    ]
-
-    private static let _pt_PT15: [String: String] = [
         "team.spotWaehlen": "Escolher spot …",
         "team.spots": "Spots da equipa",
         "team.spotsHinweis": "Os rankings com «só spots da equipa» contam só sessões nestes spots.",
@@ -10124,14 +10189,14 @@ enum LocTeam {
         "team.zurueckziehenFrage": "Retirar o teu pedido?",
         "upload.markFinished": "Marcar como concluída",
         "upload.supersededOwn": "Esta gravação nunca chegou completa e desde então foram transferidas sessões mais recentes — já não está no relógio. Não virão mais dados: marque-a como concluída para a manter como está, ou apague-a mais abaixo.",
+    ]
+
+    private static let _pt_PT16: [String: String] = [
         "watchStats.noMatch": "Nada encontrado.",
         "watchStats.search": "Buscar relógio…",
         "wk.alle": "Todos",
         "wk.filter": "Categoria",
         "wk.hint": "Opcional, serve apenas para filtrar as classificações de eventos (p. ex. classificação feminina). Se escolheres uma categoria, apareces na lista filtrada; com “Não indicado”, só na classificação geral.",
-    ]
-
-    private static let _pt_PT16: [String: String] = [
         "wk.m": "Homens",
         "wk.nb": "Não binário",
         "wk.none": "Não indicado",
@@ -10324,14 +10389,16 @@ enum LocTeam {
         "imp.yt2": "動画を<b>クリック</b>したときにのみ、YouTube プレーヤー（プライバシー強化モード、youtube-nocookie.com）が読み込まれます。その際 Google/YouTube はあなたの IP アドレスを受け取り、Cookie を設定する場合があります。クリックすることでこれに同意したことになります。",
         "imp.ytNote": "提供元：Google Ireland Ltd. 詳細は <a href=\"https://policies.google.com/privacy\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-400 hover:underline\">Google のプライバシーポリシー</a> をご覧ください。",
         "imp.ytTitle": "埋め込まれた YouTube 動画",
+        "land.next": "次へ",
+        "land.prev": "前へ",
         "leader.totalDistance": "オンフォイル距離（合計）",
         "leader.totalTime": "オンフォイル時間（合計）",
         "longest.allFoils": "すべてのフォイル",
-        "longest.allStabs": "すべてのマスト",
-        "longest.by": "選択",
     ]
 
     private static let _ja4: [String: String] = [
+        "longest.allStabs": "すべてのマスト",
+        "longest.by": "選択",
         "longest.by100m": "最速の100 m",
         "longest.byCalm": "最も落ち着いたパンプ",
         "longest.byDuration": "最長",
@@ -10363,6 +10430,9 @@ enum LocTeam {
         "longest.top": "トップ {n}",
         "longest.unmark": "選択を解除 ({n})",
         "longest.withOthers": "他のライダーと比較",
+        "perf.tagHint": "日付をタップすると、その日のランキングが表示されます。",
+        "perf.tagInfo": "パフォーマンスボードと同じルール：全ライダー、1暦日（UTC）、ポイント付き。",
+        "perf.tagZuWenig": "{n}人未満のため、まだポイントはありません。",
         "phome.emptyBody": "ウォッチを接続してセッションを記録すると、自動的にアップロードされ、解析されてここに表示されます。既存の記録（FITファイル）を直接インポートすることもできます。",
         "phome.emptyCtaImport": "ファイルをインポート",
         "phome.emptyCtaWatch": "ウォッチを設定",
@@ -10372,14 +10442,14 @@ enum LocTeam {
         "profile.weightHint": "任意 — パワー（ワット）の計算に使います。新しいセッションはその日の体重を記録し、セッションごとに変更できます。下で非表示にしない限り、あなたのセッションで他の人にも表示されます。",
         "profile.weightHistory": "セッションから見た推移：",
         "ref.ablehnen": "却下",
+    ]
+
+    private static let _ja5: [String: String] = [
         "ref.alsEntwurf": "下書きとして保存",
         "ref.anlegen": "修正を準備",
         "ref.aufheben": "取り消す",
         "ref.aufhebenFrage": "この修正を取り消しますか？ {fahrer} の {lauf} は再び計上され、ライダーに通知されます。",
         "ref.bearbeiten": "編集",
-    ]
-
-    private static let _ja5: [String: String] = [
         "ref.bearbeitetAm": "{am} に編集",
         "ref.bestaetigen": "{fahrer} の {lauf} をランキングから外し、理由と公開コメントをイベントページに表示して、ライダーに通知します。",
         "ref.bestaetigtVon": "公開: {von}",
@@ -10420,14 +10490,14 @@ enum LocTeam {
         "ref.kandidatenHinweis": "各ランキングの上位と計上されたラン。注記は確認する価値のある点を示します。",
         "ref.kommentarPlatzhalter": "他のrefereeへのコメント…",
         "ref.korrekturen": "修正",
+    ]
+
+    private static let _ja6: [String: String] = [
         "ref.lauf": "ラン {n}",
         "ref.leer": "まだありません。",
         "ref.meldenHinweis": "refereeが確認します。結果が確定するまで（終了後4時間）、1ランにつき1件のみ。",
         "ref.meldenSenden": "依頼を送信",
         "ref.meldenText": "refereeへの任意のメモ…",
-    ]
-
-    private static let _ja6: [String: String] = [
         "ref.meldenTitel": "このランの確認をrefereeに依頼",
         "ref.oeffentlichTitel": "refereeによる修正",
         "ref.referees": "Referees: {namen}",
@@ -10468,14 +10538,14 @@ enum LocTeam {
         "sd.maxTurnsRun": "連続最多：1回のランで{n}回",
         "sd.optimalLegend": "最適 {v} km/h",
         "sd.pause": "一時停止",
+    ]
+
+    private static let _ja7: [String: String] = [
         "sd.play": "再生",
         "sd.playPos": "再生位置",
         "sd.playRun": "ランのみ",
         "sd.playSpeed": "速度",
         "sd.playWhole": "セッション全体",
-    ]
-
-    private static let _ja7: [String: String] = [
         "sd.roDist": "距離",
         "sd.roLoad": "荷重",
         "sd.roRadius": "ターン半径",
@@ -10516,14 +10586,14 @@ enum LocTeam {
         "team.adresse": "アドレス",
         "team.adresseAendernHinweis": "古いアドレスは転送されるので、共有済みのリンクも引き続き使えます。",
         "team.adresseHinweis": "小文字の英字、数字、ハイフンのみ使用できます。",
+    ]
+
+    private static let _ja8: [String: String] = [
         "team.adresseTeilen.intern": "ランキングは公開されていません。このURLで内容を見られるのはメンバーだけです。チーム設定で公開にできます。",
         "team.adresseTeilen.oeffentlich": "このURLはどこでも共有・公開できます。pumpfoil.orgのアカウントがない人も、ランキング（順位・名前・記録）を見られます。",
         "team.adresseTeilen.titel": "共有用のチームURL",
         "team.adresseTeilen.wartet": "ランキングは公開に設定されていますが、チームの表示内容はまだ承認されていません。承認されるまで、アカウントのない人はこのURLで何も見られません。",
         "team.aktivste": "最もアクティブなチーム",
-    ]
-
-    private static let _ja8: [String: String] = [
         "team.alle": "すべてのチーム",
         "team.alleEvents": "すべてのイベント",
         "team.alleEventsLeer": "まだイベントはありません。",
@@ -10564,14 +10634,14 @@ enum LocTeam {
         "team.communityLeer": "公開チームはまだありません。最初のチームを作りましょう！",
         "team.entfernen": "削除",
         "team.entfernenFrage": "{name} をチームから削除しますか？",
+    ]
+
+    private static let _ja9: [String: String] = [
         "team.err.anmeldungen_aus": "このチームは現在、参加申し込みを受け付けていません。",
         "team.err.bild_zu_hoch": "画像が縦に長すぎます：幅は高さの 1.5 倍以上が必要です。",
         "team.err.bild_zu_klein": "画像が小さすぎます：幅 800 px 以上が必要です。",
         "team.err.event_eingefroren": "結果はすでに確定しているため、このイベントは変更できません。",
         "team.err.event_leer": "ランキングか合計を少なくとも1つ選んでください。",
-    ]
-
-    private static let _ja9: [String: String] = [
         "team.err.event_vorbei": "イベントはすでに終了しています。",
         "team.err.event_zeitraum": "終了は開始より後、かつ62日以内にしてください。",
         "team.err.event_zeitzone": "開始と終了にはタイムゾーンが必要です。",
@@ -10612,14 +10682,14 @@ enum LocTeam {
         "team.event.einladungAblehnen": "辞退する",
         "team.event.einladungAnnehmen": "承諾",
         "team.event.einladungText": "{team} があなたのチームをイベント「{titel}」に招待しています。",
+    ]
+
+    private static let _ja10: [String: String] = [
         "team.event.ende": "終了",
         "team.event.endetIn": "終了まで",
         "team.event.endstand": "最終結果",
         "team.event.ergebnis": "結果",
         "team.event.gemessen": "計測項目",
-    ]
-
-    private static let _ja10: [String: String] = [
         "team.event.global": "グローバル",
         "team.event.globalHaken": "グローバルイベント – 参加登録なしで全員が自動的に参加",
         "team.event.globalHinweis": "全員が自動的に参加します。どこにも登録する必要はありません。",
@@ -10660,14 +10730,14 @@ enum LocTeam {
         "team.event.stand.regelnDamals": "{datum} 版ルール（保存時のもの・英語）",
         "team.event.stand.server": "サーバー {c}",
         "team.event.stand.sprints": "スプリント {v}",
+    ]
+
+    private static let _ja11: [String: String] = [
         "team.event.stand.titel": "評価条件",
         "team.event.stand.titelVorschau": "評価予定",
         "team.event.stand.vorschau": "結果の確定時に保存されます。",
         "team.event.standUm": "{zeit} 時点",
         "team.event.start": "開始",
-    ]
-
-    private static let _ja11: [String: String] = [
         "team.event.startIn": "開始まで",
         "team.event.status.auswertung": "集計中",
         "team.event.status.beendet": "終了",
@@ -10708,14 +10778,14 @@ enum LocTeam {
         "team.eventbild.entfernen": "イベントバナーを削除",
         "team.eventbild.hinweis": "イベントページ上部の横長画像。1600 × 500 px が理想です（幅 800 px 以上）。",
         "team.eventbild.hochladen": "イベントバナーをアップロード",
+    ]
+
+    private static let _ja12: [String: String] = [
         "team.eventbild.titel": "イベントバナー",
         "team.events": "イベント",
         "team.eventsGlobal": "グローバルイベント",
         "team.eventsMeineTeams": "あなたのチームのイベント",
         "team.farbe": "チームカラー",
-    ]
-
-    private static let _ja12: [String: String] = [
         "team.finden": "チームを探す",
         "team.findenPlatzhalter": "チーム名で検索 …",
         "team.freigabe.abgelehnt": "却下",
@@ -10756,14 +10826,14 @@ enum LocTeam {
         "team.k.best": "ベスト値",
         "team.k.sprint_100m": "最速フライング100 m",
         "team.k.sprint_200m": "最速フライング200 m",
+    ]
+
+    private static let _ja13: [String: String] = [
         "team.k.sprint_300m": "最速フライング300 m",
         "team.k.sprint_60s": "最速フライング1分",
         "team.k.sum_distance": "オンフォイル距離の合計",
         "team.k.sum_pumps": "ポンプ合計",
         "team.k.sum_runs": "ラン合計",
-    ]
-
-    private static let _ja13: [String: String] = [
         "team.k.sum_sessions": "セッション",
         "team.k.sum_spots": "スポット",
         "team.k.sum_time": "オンフォイル時間の合計",
@@ -10804,14 +10874,14 @@ enum LocTeam {
         "team.platz1": "1位",
         "team.platz2": "2位",
         "team.platz3": "3位",
+    ]
+
+    private static let _ja14: [String: String] = [
         "team.podest.fahrer": "ライダー",
         "team.podest.stumm": "ミュート",
         "team.podest.ton": "勝者のサウンドを再生",
         "team.primaer": "メインチーム",
         "team.primaerHinweis": "グローバルイベントでは1つのチームにのみカウントされます。イベントページで別のチームを選ばない限り、メインチームです。",
-    ]
-
-    private static let _ja14: [String: String] = [
         "team.primaerSetzen": "メインチームに設定",
         "team.profilHinweis": "チームを作成・参加して、独自のランキングを運営できます。",
         "team.profilKnopf": "チーム",
@@ -10852,14 +10922,14 @@ enum LocTeam {
         "team.rolle.mitglied": "メンバー",
         "team.rolle.moderator": "モデレーター",
         "team.rolleUebergeben": "リーダーを引き継ぐ",
+    ]
+
+    private static let _ja15: [String: String] = [
         "team.sessions30": "30日間のセッション",
         "team.sichtbar.angemeldete": "ログイン中のすべてのユーザー",
         "team.sichtbar.mitglieder": "メンバーのみ",
         "team.sichtbarkeit": "公開範囲",
         "team.spotHinzu": "追加",
-    ]
-
-    private static let _ja15: [String: String] = [
         "team.spotWaehlen": "スポットを選択…",
         "team.spots": "チームスポット",
         "team.spotsHinweis": "「チームスポットのみ」のランキングでは、これらのスポットでのセッションだけが集計されます。",
@@ -10900,14 +10970,14 @@ enum LocTeam {
         "team.zurueckziehenFrage": "申請を取り消しますか？",
         "upload.markFinished": "完了にする",
         "upload.supersededOwn": "この記録は最後まで届かず、その後に新しいセッションが転送されました。つまり、もう時計には残っていません。これ以上データは届きません。完了として記録するか、下から削除してください。",
+    ]
+
+    private static let _ja16: [String: String] = [
         "watchStats.noMatch": "何も見つかりません。",
         "watchStats.search": "時計を検索…",
         "wk.alle": "すべて",
         "wk.filter": "区分",
         "wk.hint": "任意。イベントのランキングを絞り込むためだけに使います（例：女子ランキング）。区分を選ぶと絞り込み後のリストに表示され、「未設定」の場合は総合ランキングにのみ表示されます。",
-    ]
-
-    private static let _ja16: [String: String] = [
         "wk.m": "男性",
         "wk.nb": "ノンバイナリー",
         "wk.none": "未設定",
@@ -11100,14 +11170,16 @@ enum LocTeam {
         "imp.yt2": "只有当你<b>点击</b>某个视频时，才会加载 YouTube 播放器（隐私增强模式，youtube-nocookie.com）。届时 Google/YouTube 会收到你的 IP 地址并可能设置 Cookie。点击即表示你同意这一点。",
         "imp.ytNote": "提供方：Google Ireland Ltd。详见 <a href=\"https://policies.google.com/privacy\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-400 hover:underline\">Google 的隐私政策</a>。",
         "imp.ytTitle": "嵌入的 YouTube 视频",
+        "land.next": "下一个",
+        "land.prev": "上一个",
         "leader.totalDistance": "上翼总距离",
         "leader.totalTime": "上翼总时长",
         "longest.allFoils": "所有水翼",
-        "longest.allStabs": "所有桅杆",
-        "longest.by": "选择",
     ]
 
     private static let _zh4: [String: String] = [
+        "longest.allStabs": "所有桅杆",
+        "longest.by": "选择",
         "longest.by100m": "最快 100 米",
         "longest.byCalm": "最平稳的 pump",
         "longest.byDuration": "最长",
@@ -11139,6 +11211,9 @@ enum LocTeam {
         "longest.top": "前 {n}",
         "longest.unmark": "取消选择 ({n})",
         "longest.withOthers": "与其他骑手比较",
+        "perf.tagHint": "点按日期即可查看当天的排行榜。",
+        "perf.tagInfo": "规则与表现榜相同：所有骑手、一个自然日（UTC），并显示积分。",
+        "perf.tagZuWenig": "少于 {n} 位骑手，暂无积分。",
         "phome.emptyBody": "连接手表并记录一次 session——它会自动上传并在此显示分析结果。也可以直接导入已有的记录（FIT 文件）。",
         "phome.emptyCtaImport": "导入文件",
         "phome.emptyCtaWatch": "设置手表",
@@ -11148,14 +11223,14 @@ enum LocTeam {
         "profile.weightHint": "可选 — 用于计算功率（瓦）。每个新会话会记下当天的体重，你也可以在会话中单独修改。除非你在下方隐藏，其他人会在你的会话中看到它。",
         "profile.weightHistory": "来自你会话的变化：",
         "ref.ablehnen": "驳回",
+    ]
+
+    private static let _zh5: [String: String] = [
         "ref.alsEntwurf": "保存为草稿",
         "ref.anlegen": "准备修正",
         "ref.aufheben": "撤销",
         "ref.aufhebenFrage": "撤销这条修正？{fahrer} 的{lauf}将重新计入，并通知该滑手。",
         "ref.bearbeiten": "编辑",
-    ]
-
-    private static let _zh5: [String: String] = [
         "ref.bearbeitetAm": "编辑于 {am}",
         "ref.bestaetigen": "这会把 {fahrer} 的{lauf}移出排名，在赛事页面显示原因和公开备注，并通知该滑手。",
         "ref.bestaetigtVon": "发布人：{von}",
@@ -11196,14 +11271,14 @@ enum LocTeam {
         "ref.kandidatenHinweis": "每个排名的前列名次及其计入的滑行。提示标出值得查看的地方。",
         "ref.kommentarPlatzhalter": "给其他裁判的备注…",
         "ref.korrekturen": "修正",
+    ]
+
+    private static let _zh6: [String: String] = [
         "ref.lauf": "第 {n} 次滑行",
         "ref.leer": "暂无内容。",
         "ref.meldenHinweis": "裁判会查看。每次滑行只能提交一次，截止到成绩锁定（结束后4小时）。",
         "ref.meldenSenden": "提交",
         "ref.meldenText": "给裁判的备注（可选）…",
-    ]
-
-    private static let _zh6: [String: String] = [
         "ref.meldenTitel": "请裁判审核这次滑行",
         "ref.oeffentlichTitel": "裁判修正",
         "ref.referees": "裁判：{namen}",
@@ -11244,14 +11319,14 @@ enum LocTeam {
         "sd.maxTurnsRun": "最多连续：一个航段内 {n} 次",
         "sd.optimalLegend": "最优 {v} km/h",
         "sd.pause": "暂停",
+    ]
+
+    private static let _zh7: [String: String] = [
         "sd.play": "播放",
         "sd.playPos": "播放位置",
         "sd.playRun": "仅此航段",
         "sd.playSpeed": "速度",
         "sd.playWhole": "整条记录",
-    ]
-
-    private static let _zh7: [String: String] = [
         "sd.roDist": "距离",
         "sd.roLoad": "负荷",
         "sd.roRadius": "转弯半径",
@@ -11292,14 +11367,14 @@ enum LocTeam {
         "team.adresse": "地址",
         "team.adresseAendernHinweis": "旧地址会自动跳转，已分享的链接仍然有效。",
         "team.adresseHinweis": "只能使用小写字母、数字和连字符。",
+    ]
+
+    private static let _zh8: [String: String] = [
         "team.adresseTeilen.intern": "排行榜未公开。打开这个链接只有成员能看到内容。可以在团队设置中把它设为公开。",
         "team.adresseTeilen.oeffentlich": "这个链接可以在任何地方分享和公开，没有 pumpfoil.org 账号的人也能打开：他们会看到排行榜（名次、名字、成绩）。",
         "team.adresseTeilen.titel": "可分享的团队链接",
         "team.adresseTeilen.wartet": "排行榜已设为公开，但团队展示信息尚未通过审核。在此之前，没有账号的人打开这个链接什么也看不到。",
         "team.aktivste": "最活跃的团队",
-    ]
-
-    private static let _zh8: [String: String] = [
         "team.alle": "所有团队",
         "team.alleEvents": "所有活动",
         "team.alleEventsLeer": "暂无活动。",
@@ -11340,14 +11415,14 @@ enum LocTeam {
         "team.communityLeer": "暂无公开团队。来创建第一个吧！",
         "team.entfernen": "移除",
         "team.entfernenFrage": "将 {name} 移出团队？",
+    ]
+
+    private static let _zh9: [String: String] = [
         "team.err.anmeldungen_aus": "该团队目前不接受加入申请。",
         "team.err.bild_zu_hoch": "图片太高：宽度至少要是高度的 1.5 倍。",
         "team.err.bild_zu_klein": "图片太小：宽度至少 800 px。",
         "team.err.event_eingefroren": "结果已确定，活动无法再修改。",
         "team.err.event_leer": "请至少选择一个排行榜或一项总计。",
-    ]
-
-    private static let _zh9: [String: String] = [
         "team.err.event_vorbei": "活动已经结束。",
         "team.err.event_zeitraum": "结束时间必须晚于开始时间，且最多晚 62 天。",
         "team.err.event_zeitzone": "开始和结束时间需要设置时区。",
@@ -11388,14 +11463,14 @@ enum LocTeam {
         "team.event.einladungAblehnen": "拒绝",
         "team.event.einladungAnnehmen": "接受",
         "team.event.einladungText": "{team} 邀请你的队伍参加活动“{titel}”。",
+    ]
+
+    private static let _zh10: [String: String] = [
         "team.event.ende": "结束",
         "team.event.endetIn": "距离结束",
         "team.event.endstand": "最终排名",
         "team.event.ergebnis": "结果",
         "team.event.gemessen": "计量项目",
-    ]
-
-    private static let _zh10: [String: String] = [
         "team.event.global": "全球",
         "team.event.globalHaken": "全球活动 – 所有人自动参加，无需加入",
         "team.event.globalHinweis": "所有人自动参加 – 你不需要在任何地方报名。",
@@ -11436,14 +11511,14 @@ enum LocTeam {
         "team.event.stand.regelnDamals": "{datum} 版规则（存档原文，英文）",
         "team.event.stand.server": "服务器 {c}",
         "team.event.stand.sprints": "冲刺 {v}",
+    ]
+
+    private static let _zh11: [String: String] = [
         "team.event.stand.titel": "评估依据",
         "team.event.stand.titelVorschau": "将依据",
         "team.event.stand.vorschau": "成绩锁定时保存。",
         "team.event.standUm": "截至 {zeit}",
         "team.event.start": "开始",
-    ]
-
-    private static let _zh11: [String: String] = [
         "team.event.startIn": "距离开始",
         "team.event.status.auswertung": "结果统计中",
         "team.event.status.beendet": "已结束",
@@ -11484,14 +11559,14 @@ enum LocTeam {
         "team.eventbild.entfernen": "移除活动横幅",
         "team.eventbild.hinweis": "活动页面顶部的宽幅图片，最好是 1600 × 500 px（宽度至少 800 px）。",
         "team.eventbild.hochladen": "上传活动横幅",
+    ]
+
+    private static let _zh12: [String: String] = [
         "team.eventbild.titel": "活动横幅",
         "team.events": "活动",
         "team.eventsGlobal": "全球活动",
         "team.eventsMeineTeams": "你的团队活动",
         "team.farbe": "团队颜色",
-    ]
-
-    private static let _zh12: [String: String] = [
         "team.finden": "查找团队",
         "team.findenPlatzhalter": "搜索团队名称 …",
         "team.freigabe.abgelehnt": "未通过",
@@ -11532,14 +11607,14 @@ enum LocTeam {
         "team.k.best": "最佳数值",
         "team.k.sprint_100m": "最快飞行100米",
         "team.k.sprint_200m": "最快飞行200米",
+    ]
+
+    private static let _zh13: [String: String] = [
         "team.k.sprint_300m": "最快飞行300米",
         "team.k.sprint_60s": "最快飞行1分钟",
         "team.k.sum_distance": "上翼总距离",
         "team.k.sum_pumps": "泵动总数",
         "team.k.sum_runs": "航段总数",
-    ]
-
-    private static let _zh13: [String: String] = [
         "team.k.sum_sessions": "记录数",
         "team.k.sum_spots": "地点",
         "team.k.sum_time": "上翼总时长",
@@ -11580,14 +11655,14 @@ enum LocTeam {
         "team.platz1": "第 1 名",
         "team.platz2": "第 2 名",
         "team.platz3": "第 3 名",
+    ]
+
+    private static let _zh14: [String: String] = [
         "team.podest.fahrer": "选手",
         "team.podest.stumm": "静音",
         "team.podest.ton": "播放获胜音效",
         "team.primaer": "主队",
         "team.primaerHinweis": "在全球活动中你只为一个队伍计分：你的主队，除非你在活动页面选择其他队伍。",
-    ]
-
-    private static let _zh14: [String: String] = [
         "team.primaerSetzen": "设为主队",
         "team.profilHinweis": "创建或加入团队，拥有自己的排行榜。",
         "team.profilKnopf": "团队",
@@ -11628,14 +11703,14 @@ enum LocTeam {
         "team.rolle.mitglied": "成员",
         "team.rolle.moderator": "管理员",
         "team.rolleUebergeben": "移交负责人",
+    ]
+
+    private static let _zh15: [String: String] = [
         "team.sessions30": "30天内的次数",
         "team.sichtbar.angemeldete": "所有已登录用户",
         "team.sichtbar.mitglieder": "仅成员",
         "team.sichtbarkeit": "可见性",
         "team.spotHinzu": "添加",
-    ]
-
-    private static let _zh15: [String: String] = [
         "team.spotWaehlen": "选择地点…",
         "team.spots": "团队地点",
         "team.spotsHinweis": "设为“仅团队地点”的排行榜只计入在这些地点的记录。",
@@ -11676,14 +11751,14 @@ enum LocTeam {
         "team.zurueckziehenFrage": "撤回你的申请？",
         "upload.markFinished": "标记为已完成",
         "upload.supersededOwn": "这条记录从未完整上传，之后又传输了更新的活动，因此手表上已经没有它了。不会再有数据传来：可以标记为已完成，按现有数据保留，或在下方删除。",
+    ]
+
+    private static let _zh16: [String: String] = [
         "watchStats.noMatch": "未找到内容。",
         "watchStats.search": "搜索手表…",
         "wk.alle": "全部",
         "wk.filter": "组别",
         "wk.hint": "可选，仅用于筛选活动排行榜（例如女子榜）。选择组别后你会出现在筛选后的列表中；选择“未填写”则只出现在总榜。",
-    ]
-
-    private static let _zh16: [String: String] = [
         "wk.m": "男子",
         "wk.nb": "非二元",
         "wk.none": "未填写",
@@ -11876,14 +11951,16 @@ enum LocTeam {
         "imp.yt2": "Только когда вы <b>кликаете</b> видео, загружается плеер YouTube (режим повышенной конфиденциальности, youtube-nocookie.com). Google/YouTube тогда получает ваш IP-адрес и может ставить cookies. Кликая, вы даёте на это согласие.",
         "imp.ytNote": "Провайдер: Google Ireland Ltd. Подробнее в <a href=\"https://policies.google.com/privacy\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-400 hover:underline\">политике конфиденциальности Google</a>.",
         "imp.ytTitle": "Встроенные видео YouTube",
+        "land.next": "Вперёд",
+        "land.prev": "Назад",
         "leader.totalDistance": "Общая дистанция на фойле",
         "leader.totalTime": "Общее время на фойле",
         "longest.allFoils": "Все фойлы",
-        "longest.allStabs": "Все мачты",
-        "longest.by": "Выбор",
     ]
 
     private static let _ru4: [String: String] = [
+        "longest.allStabs": "Все мачты",
+        "longest.by": "Выбор",
         "longest.by100m": "Самые быстрые 100 м",
         "longest.byCalm": "Самый спокойный памп",
         "longest.byDuration": "Самые длинные",
@@ -11915,6 +11992,9 @@ enum LocTeam {
         "longest.top": "Топ {n}",
         "longest.unmark": "Снять выбор ({n})",
         "longest.withOthers": "Сравнить с другими райдерами",
+        "perf.tagHint": "Нажми на дату, чтобы увидеть рейтинги за этот день.",
+        "perf.tagInfo": "Те же правила, что и на табло «Результаты»: все райдеры, один календарный день (UTC), с очками.",
+        "perf.tagZuWenig": "Райдеров меньше {n} — очков пока нет.",
         "phome.emptyBody": "Подключите часы и запишите сессию — она загрузится автоматически и появится здесь с полным анализом. Существующую запись (файл FIT) можно импортировать напрямую.",
         "phome.emptyCtaImport": "Импортировать файл",
         "phome.emptyCtaWatch": "Настроить часы",
@@ -11924,14 +12004,14 @@ enum LocTeam {
         "profile.weightHint": "Необязательно — используем для расчёта мощности (ватты). Каждая новая сессия запоминает вес на тот день, и его можно изменить в каждой сессии. Другие видят его в твоих сессиях, если ты не скроешь его ниже.",
         "profile.weightHistory": "Динамика по твоим сессиям:",
         "ref.ablehnen": "Отклонить",
+    ]
+
+    private static let _ru5: [String: String] = [
         "ref.alsEntwurf": "Сохранить черновик",
         "ref.anlegen": "Подготовить исправление",
         "ref.aufheben": "Отменить",
         "ref.aufhebenFrage": "Отменить исправление? {lauf} райдера {fahrer} снова засчитывается, райдер получит уведомление.",
         "ref.bearbeiten": "Изменить",
-    ]
-
-    private static let _ru5: [String: String] = [
         "ref.bearbeitetAm": "изменено {am}",
         "ref.bestaetigen": "{lauf} райдера {fahrer} будет убран из рейтинга, причина и публичный комментарий появятся на странице события, райдер получит уведомление.",
         "ref.bestaetigtVon": "опубликовал(а) {von}",
@@ -11972,14 +12052,14 @@ enum LocTeam {
         "ref.kandidatenHinweis": "Лучшие места каждого рейтинга с засчитанным заездом. Пометки показывают, на что стоит посмотреть.",
         "ref.kommentarPlatzhalter": "Комментарий для других referees…",
         "ref.korrekturen": "Исправления",
+    ]
+
+    private static let _ru6: [String: String] = [
         "ref.lauf": "Заезд {n}",
         "ref.leer": "Пока ничего.",
         "ref.meldenHinweis": "Referees посмотрят. Один запрос на заезд, пока итоги не закреплены (4 ч после конца).",
         "ref.meldenSenden": "Отправить",
         "ref.meldenText": "Необязательная заметка для referees…",
-    ]
-
-    private static let _ru6: [String: String] = [
         "ref.meldenTitel": "Попросить referees проверить этот заезд",
         "ref.oeffentlichTitel": "Исправления referee",
         "ref.referees": "Referees: {namen}",
@@ -12020,14 +12100,14 @@ enum LocTeam {
         "sd.maxTurnsRun": "Больше всего подряд: {n} за один заезд",
         "sd.optimalLegend": "Оптимум {v} км/ч",
         "sd.pause": "Пауза",
+    ]
+
+    private static let _ru7: [String: String] = [
         "sd.play": "Воспроизвести",
         "sd.playPos": "Позиция воспроизведения",
         "sd.playRun": "только заезд",
         "sd.playSpeed": "Скорость",
         "sd.playWhole": "вся сессия",
-    ]
-
-    private static let _ru7: [String: String] = [
         "sd.roDist": "Дистанция",
         "sd.roLoad": "Нагрузка",
         "sd.roRadius": "Радиус поворота",
@@ -12068,14 +12148,14 @@ enum LocTeam {
         "team.adresse": "Адрес",
         "team.adresseAendernHinweis": "Старые адреса перенаправляют, отправленные ссылки продолжают работать.",
         "team.adresseHinweis": "Только строчные латинские буквы, цифры и дефисы.",
+    ]
+
+    private static let _ru8: [String: String] = [
         "team.adresseTeilen.intern": "Рейтинги не публичны. По этому адресу что-то видят только участники. Сделать их публичными можно в настройках команды.",
         "team.adresseTeilen.oeffentlich": "Этим адресом можно делиться и публиковать его где угодно, в том числе для людей без аккаунта на pumpfoil.org: они увидят рейтинги (место, имя, значение).",
         "team.adresseTeilen.titel": "Адрес команды для публикации",
         "team.adresseTeilen.wartet": "Рейтинги переключены в публичный режим, но оформление команды ещё не одобрено. До этого люди без аккаунта ничего по этому адресу не увидят.",
         "team.aktivste": "Самые активные команды",
-    ]
-
-    private static let _ru8: [String: String] = [
         "team.alle": "Все команды",
         "team.alleEvents": "Все события",
         "team.alleEventsLeer": "Пока нет событий.",
@@ -12116,14 +12196,14 @@ enum LocTeam {
         "team.communityLeer": "Публичных команд пока нет. Создай первую!",
         "team.entfernen": "Убрать",
         "team.entfernenFrage": "Убрать {name} из команды?",
+    ]
+
+    private static let _ru9: [String: String] = [
         "team.err.anmeldungen_aus": "Эта команда сейчас не принимает заявки.",
         "team.err.bild_zu_hoch": "Изображение слишком высокое: ширина должна быть хотя бы в полтора раза больше высоты.",
         "team.err.bild_zu_klein": "Изображение слишком маленькое: нужно не меньше 800 px в ширину.",
         "team.err.event_eingefroren": "Результат уже окончательный, событие больше нельзя изменить.",
         "team.err.event_leer": "Выбери хотя бы одну таблицу или одну сумму.",
-    ]
-
-    private static let _ru9: [String: String] = [
         "team.err.event_vorbei": "Событие уже закончилось.",
         "team.err.event_zeitraum": "Конец должен быть после начала, не позднее чем через 62 дня.",
         "team.err.event_zeitzone": "Для начала и конца нужен часовой пояс.",
@@ -12164,14 +12244,14 @@ enum LocTeam {
         "team.event.einladungAblehnen": "Отклонить",
         "team.event.einladungAnnehmen": "Принять",
         "team.event.einladungText": "{team} приглашает вашу команду на событие «{titel}».",
+    ]
+
+    private static let _ru10: [String: String] = [
         "team.event.ende": "Конец",
         "team.event.endetIn": "До конца",
         "team.event.endstand": "Итоговые результаты",
         "team.event.ergebnis": "Итоги",
         "team.event.gemessen": "Измеряется",
-    ]
-
-    private static let _ru10: [String: String] = [
         "team.event.global": "Глобальное",
         "team.event.globalHaken": "Глобальное событие – участвуют все автоматически, без вступления",
         "team.event.globalHinweis": "Участвуют все автоматически – нигде не нужно регистрироваться.",
@@ -12212,14 +12292,14 @@ enum LocTeam {
         "team.event.stand.regelnDamals": "Правила от {datum} (как сохранены, на английском)",
         "team.event.stand.server": "сервер {c}",
         "team.event.stand.sprints": "спринты {v}",
+    ]
+
+    private static let _ru11: [String: String] = [
         "team.event.stand.titel": "Оценено с",
         "team.event.stand.titelVorschau": "Будет оценено с",
         "team.event.stand.vorschau": "Сохраняется при закреплении итогов.",
         "team.event.standUm": "По состоянию на {zeit}",
         "team.event.start": "Начало",
-    ]
-
-    private static let _ru11: [String: String] = [
         "team.event.startIn": "Начало через",
         "team.event.status.auswertung": "подведение итогов",
         "team.event.status.beendet": "завершено",
@@ -12260,14 +12340,14 @@ enum LocTeam {
         "team.eventbild.entfernen": "Удалить баннер события",
         "team.eventbild.hinweis": "Широкое изображение вверху страницы события, лучше всего 1600 × 500 px (не меньше 800 px в ширину).",
         "team.eventbild.hochladen": "Загрузить баннер события",
+    ]
+
+    private static let _ru12: [String: String] = [
         "team.eventbild.titel": "Баннер события",
         "team.events": "События",
         "team.eventsGlobal": "Глобальные события",
         "team.eventsMeineTeams": "События твоих команд",
         "team.farbe": "Цвет команды",
-    ]
-
-    private static let _ru12: [String: String] = [
         "team.finden": "Найти команду",
         "team.findenPlatzhalter": "Искать по названию …",
         "team.freigabe.abgelehnt": "отклонено",
@@ -12308,14 +12388,14 @@ enum LocTeam {
         "team.k.best": "Лучшее значение",
         "team.k.sprint_100m": "Самые быстрые 100 м с ходу",
         "team.k.sprint_200m": "Самые быстрые 200 м с ходу",
+    ]
+
+    private static let _ru13: [String: String] = [
         "team.k.sprint_300m": "Самые быстрые 300 м с ходу",
         "team.k.sprint_60s": "Самая быстрая минута с ходу",
         "team.k.sum_distance": "Дистанция на фойле всего",
         "team.k.sum_pumps": "Помпинг всего",
         "team.k.sum_runs": "Заезды всего",
-    ]
-
-    private static let _ru13: [String: String] = [
         "team.k.sum_sessions": "Сессии",
         "team.k.sum_spots": "Споты",
         "team.k.sum_time": "Время на фойле всего",
@@ -12356,14 +12436,14 @@ enum LocTeam {
         "team.platz1": "1-е место",
         "team.platz2": "2-е место",
         "team.platz3": "3-е место",
+    ]
+
+    private static let _ru14: [String: String] = [
         "team.podest.fahrer": "Райдеры",
         "team.podest.stumm": "Без звука",
         "team.podest.ton": "Включить звук победителя",
         "team.primaer": "Основная команда",
         "team.primaerHinweis": "В глобальных событиях ты засчитываешься только за одну команду: основную, если на странице события не выберешь другую.",
-    ]
-
-    private static let _ru14: [String: String] = [
         "team.primaerSetzen": "Сделать основной командой",
         "team.profilHinweis": "Создавай команды, вступай в них и веди свои таблицы лидеров.",
         "team.profilKnopf": "Команда",
@@ -12404,14 +12484,14 @@ enum LocTeam {
         "team.rolle.mitglied": "Участник",
         "team.rolle.moderator": "Модератор",
         "team.rolleUebergeben": "Передать руководство",
+    ]
+
+    private static let _ru15: [String: String] = [
         "team.sessions30": "сессий за 30 дней",
         "team.sichtbar.angemeldete": "Все вошедшие пользователи",
         "team.sichtbar.mitglieder": "Только участники",
         "team.sichtbarkeit": "Видимость",
         "team.spotHinzu": "Добавить",
-    ]
-
-    private static let _ru15: [String: String] = [
         "team.spotWaehlen": "Выбери спот …",
         "team.spots": "Споты команды",
         "team.spotsHinweis": "Таблицы лидеров с опцией «только споты команды» учитывают только сессии на этих спотах.",
@@ -12452,14 +12532,14 @@ enum LocTeam {
         "team.zurueckziehenFrage": "Отозвать заявку?",
         "upload.markFinished": "Отметить как завершённую",
         "upload.supersededOwn": "Эта запись так и не пришла полностью, а с тех пор передались более новые сессии — значит, на часах её больше нет. Данных больше не будет: отметьте её как завершённую, чтобы сохранить как есть, или удалите ниже.",
+    ]
+
+    private static let _ru16: [String: String] = [
         "watchStats.noMatch": "Ничего не найдено.",
         "watchStats.search": "Найти часы…",
         "wk.alle": "Все",
         "wk.filter": "Зачёт",
         "wk.hint": "Необязательно, используется только для фильтра таблиц событий (например, женский зачёт). Если выберешь категорию, ты появишься в отфильтрованном списке; с «Не указано» — только в общем зачёте.",
-    ]
-
-    private static let _ru16: [String: String] = [
         "wk.m": "Мужчины",
         "wk.nb": "Небинарные",
         "wk.none": "Не указано",
@@ -12652,14 +12732,16 @@ enum LocTeam {
         "imp.yt2": "Hanya saat kamu <b>mengklik</b> sebuah video, pemutar YouTube (mode privasi ditingkatkan, youtube-nocookie.com) dimuat. Google/YouTube lalu menerima alamat IP-mu dan mungkin menyetel cookie. Dengan mengklik kamu menyetujui hal ini.",
         "imp.ytNote": "Penyedia: Google Ireland Ltd. Selengkapnya di <a href=\"https://policies.google.com/privacy\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-400 hover:underline\">kebijakan privasi Google</a>.",
         "imp.ytTitle": "Video YouTube tersemat",
+        "land.next": "Berikutnya",
+        "land.prev": "Sebelumnya",
         "leader.totalDistance": "Total jarak on-foil",
         "leader.totalTime": "Total waktu on-foil",
         "longest.allFoils": "Semua foil",
-        "longest.allStabs": "Semua mast",
-        "longest.by": "Pilihan",
     ]
 
     private static let _id4: [String: String] = [
+        "longest.allStabs": "Semua mast",
+        "longest.by": "Pilihan",
         "longest.by100m": "100 m tercepat",
         "longest.byCalm": "Pump paling tenang",
         "longest.byDuration": "Terpanjang",
@@ -12691,6 +12773,9 @@ enum LocTeam {
         "longest.top": "Top {n}",
         "longest.unmark": "Hapus pilihan ({n})",
         "longest.withOthers": "Bandingkan dengan rider lain",
+        "perf.tagHint": "Ketuk tanggal untuk melihat peringkat hari itu.",
+        "perf.tagInfo": "Aturan sama seperti papan Performa: semua rider, satu hari kalender (UTC), dengan poin.",
+        "perf.tagZuWenig": "Kurang dari {n} rider – belum ada poin.",
         "phome.emptyBody": "Hubungkan jam tanganmu dan rekam satu sesi — terunggah otomatis dan muncul di sini, sudah dianalisis. Rekaman yang sudah ada (file FIT) juga bisa diimpor langsung.",
         "phome.emptyCtaImport": "Impor file",
         "phome.emptyCtaWatch": "Siapkan jam",
@@ -12700,14 +12785,14 @@ enum LocTeam {
         "profile.weightHint": "Opsional — kami pakai untuk menghitung daya (watt). Setiap sesi baru menyimpan berat hari itu, dan kamu bisa mengubahnya per sesi. Orang lain melihatnya di sesimu, kecuali kamu menyembunyikannya di bawah.",
         "profile.weightHistory": "Perkembangan dari sesimu:",
         "ref.ablehnen": "Tolak",
+    ]
+
+    private static let _id5: [String: String] = [
         "ref.alsEntwurf": "Simpan sebagai draf",
         "ref.anlegen": "Siapkan koreksi",
         "ref.aufheben": "Batalkan",
         "ref.aufhebenFrage": "Batalkan koreksi ini? {lauf} milik {fahrer} dihitung lagi dan rider diberi tahu.",
         "ref.bearbeiten": "Ubah",
-    ]
-
-    private static let _id5: [String: String] = [
         "ref.bearbeitetAm": "diubah {am}",
         "ref.bestaetigen": "Ini mengeluarkan {lauf} milik {fahrer} dari peringkat, menampilkan alasan dan komentar publik di halaman event, dan memberi tahu rider.",
         "ref.bestaetigtVon": "diterbitkan oleh {von}",
@@ -12748,14 +12833,14 @@ enum LocTeam {
         "ref.kandidatenHinweis": "Posisi terbaik tiap peringkat beserta run yang dihitung. Catatan menunjukkan hal yang layak dicek.",
         "ref.kommentarPlatzhalter": "Komentar untuk referee lain…",
         "ref.korrekturen": "Koreksi",
+    ]
+
+    private static let _id6: [String: String] = [
         "ref.lauf": "Run {n}",
         "ref.leer": "Belum ada apa-apa.",
         "ref.meldenHinweis": "Referee akan memeriksa. Satu permintaan per run, sampai hasil dikunci (4 jam setelah selesai).",
         "ref.meldenSenden": "Kirim",
         "ref.meldenText": "Catatan opsional untuk referee…",
-    ]
-
-    private static let _id6: [String: String] = [
         "ref.meldenTitel": "Minta referee meninjau run ini",
         "ref.oeffentlichTitel": "Koreksi referee",
         "ref.referees": "Referee: {namen}",
@@ -12796,14 +12881,14 @@ enum LocTeam {
         "sd.maxTurnsRun": "Terbanyak beruntun: {n} dalam satu run",
         "sd.optimalLegend": "Optimal {v} km/h",
         "sd.pause": "Jeda",
+    ]
+
+    private static let _id7: [String: String] = [
         "sd.play": "Putar",
         "sd.playPos": "Posisi pemutaran",
         "sd.playRun": "run saja",
         "sd.playSpeed": "Kecepatan",
         "sd.playWhole": "seluruh sesi",
-    ]
-
-    private static let _id7: [String: String] = [
         "sd.roDist": "Jarak",
         "sd.roLoad": "Beban",
         "sd.roRadius": "Radius belokan",
@@ -12844,14 +12929,14 @@ enum LocTeam {
         "team.adresse": "Alamat",
         "team.adresseAendernHinweis": "Alamat lama dialihkan, jadi tautan yang sudah dibagikan tetap berfungsi.",
         "team.adresseHinweis": "Hanya huruf kecil, angka, dan tanda hubung.",
+    ]
+
+    private static let _id8: [String: String] = [
         "team.adresseTeilen.intern": "Papan peringkat tidak publik. Di alamat ini hanya anggota yang melihat sesuatu. Kamu bisa membuatnya publik di pengaturan tim.",
         "team.adresseTeilen.oeffentlich": "Alamat ini bisa kamu bagikan dan publikasikan di mana saja, juga ke orang yang tidak punya akun pumpfoil.org: mereka akan melihat papan peringkat (peringkat, nama, nilai).",
         "team.adresseTeilen.titel": "Alamat tim untuk dibagikan",
         "team.adresseTeilen.wartet": "Papan peringkat sudah diatur publik, tetapi tampilan tim belum disetujui. Sampai saat itu, orang tanpa akun tidak melihat apa pun di alamat ini.",
         "team.aktivste": "Tim paling aktif",
-    ]
-
-    private static let _id8: [String: String] = [
         "team.alle": "Semua tim",
         "team.alleEvents": "Semua event",
         "team.alleEventsLeer": "Belum ada event.",
@@ -12892,14 +12977,14 @@ enum LocTeam {
         "team.communityLeer": "Belum ada tim publik. Buat yang pertama!",
         "team.entfernen": "Keluarkan",
         "team.entfernenFrage": "Keluarkan {name} dari tim?",
+    ]
+
+    private static let _id9: [String: String] = [
         "team.err.anmeldungen_aus": "Tim ini sedang tidak menerima pendaftaran.",
         "team.err.bild_zu_hoch": "Gambar terlalu tinggi: lebarnya harus minimal satu setengah kali tingginya.",
         "team.err.bild_zu_klein": "Gambar terlalu kecil: minimal lebar 800 px.",
         "team.err.event_eingefroren": "Hasilnya sudah final, event tidak bisa diubah lagi.",
         "team.err.event_leer": "Pilih minimal satu papan peringkat atau satu total.",
-    ]
-
-    private static let _id9: [String: String] = [
         "team.err.event_vorbei": "Acara sudah selesai.",
         "team.err.event_zeitraum": "Waktu selesai harus setelah waktu mulai, paling lama 62 hari kemudian.",
         "team.err.event_zeitzone": "Waktu mulai dan selesai memerlukan zona waktu.",
@@ -12940,14 +13025,14 @@ enum LocTeam {
         "team.event.einladungAblehnen": "Tolak",
         "team.event.einladungAnnehmen": "Terima",
         "team.event.einladungText": "{team} mengundang timmu ke acara “{titel}”.",
+    ]
+
+    private static let _id10: [String: String] = [
         "team.event.ende": "Selesai",
         "team.event.endetIn": "Berakhir dalam",
         "team.event.endstand": "Klasemen akhir",
         "team.event.ergebnis": "Hasil",
         "team.event.gemessen": "Diukur",
-    ]
-
-    private static let _id10: [String: String] = [
         "team.event.global": "Global",
         "team.event.globalHaken": "Event global – semua orang otomatis ikut, tanpa bergabung",
         "team.event.globalHinweis": "Semua orang otomatis ikut – kamu tidak perlu mendaftar di mana pun.",
@@ -12988,14 +13073,14 @@ enum LocTeam {
         "team.event.stand.regelnDamals": "Aturan per {datum} (seperti disimpan, bahasa Inggris)",
         "team.event.stand.server": "server {c}",
         "team.event.stand.sprints": "sprint {v}",
+    ]
+
+    private static let _id11: [String: String] = [
         "team.event.stand.titel": "Dinilai dengan",
         "team.event.stand.titelVorschau": "Akan dinilai dengan",
         "team.event.stand.vorschau": "Disimpan saat hasil dikunci.",
         "team.event.standUm": "Per {zeit}",
         "team.event.start": "Mulai",
-    ]
-
-    private static let _id11: [String: String] = [
         "team.event.startIn": "Mulai dalam",
         "team.event.status.auswertung": "menunggu hasil",
         "team.event.status.beendet": "selesai",
@@ -13036,14 +13121,14 @@ enum LocTeam {
         "team.eventbild.entfernen": "Hapus banner event",
         "team.eventbild.hinweis": "Gambar lebar di bagian atas halaman event, idealnya 1600 × 500 px (minimal lebar 800 px).",
         "team.eventbild.hochladen": "Unggah banner event",
+    ]
+
+    private static let _id12: [String: String] = [
         "team.eventbild.titel": "Banner event",
         "team.events": "Event",
         "team.eventsGlobal": "Event global",
         "team.eventsMeineTeams": "Event tim kamu",
         "team.farbe": "Warna tim",
-    ]
-
-    private static let _id12: [String: String] = [
         "team.finden": "Cari tim",
         "team.findenPlatzhalter": "Cari nama tim …",
         "team.freigabe.abgelehnt": "ditolak",
@@ -13084,14 +13169,14 @@ enum LocTeam {
         "team.k.best": "Nilai terbaik",
         "team.k.sprint_100m": "100 m terbang tercepat",
         "team.k.sprint_200m": "200 m terbang tercepat",
+    ]
+
+    private static let _id13: [String: String] = [
         "team.k.sprint_300m": "300 m terbang tercepat",
         "team.k.sprint_60s": "Menit terbang tercepat",
         "team.k.sum_distance": "Total jarak on-foil",
         "team.k.sum_pumps": "Total pump",
         "team.k.sum_runs": "Total run",
-    ]
-
-    private static let _id13: [String: String] = [
         "team.k.sum_sessions": "Sesi",
         "team.k.sum_spots": "Spot",
         "team.k.sum_time": "Total waktu on-foil",
@@ -13132,14 +13217,14 @@ enum LocTeam {
         "team.platz1": "Juara 1",
         "team.platz2": "Juara 2",
         "team.platz3": "Juara 3",
+    ]
+
+    private static let _id14: [String: String] = [
         "team.podest.fahrer": "Pengendara",
         "team.podest.stumm": "Bisukan",
         "team.podest.ton": "Putar suara pemenang",
         "team.primaer": "Tim utama",
         "team.primaerHinweis": "Di event global kamu hanya dihitung untuk satu tim: tim utamamu, kecuali kamu memilih tim lain di halaman event.",
-    ]
-
-    private static let _id14: [String: String] = [
         "team.primaerSetzen": "Jadikan tim utama",
         "team.profilHinweis": "Buat tim atau gabung ke tim dengan papan peringkat sendiri.",
         "team.profilKnopf": "Tim",
@@ -13180,14 +13265,14 @@ enum LocTeam {
         "team.rolle.mitglied": "Anggota",
         "team.rolle.moderator": "Moderator",
         "team.rolleUebergeben": "Serahkan posisi ketua",
+    ]
+
+    private static let _id15: [String: String] = [
         "team.sessions30": "sesi dalam 30 hari",
         "team.sichtbar.angemeldete": "Semua pengguna yang sudah masuk",
         "team.sichtbar.mitglieder": "Hanya anggota",
         "team.sichtbarkeit": "Visibilitas",
         "team.spotHinzu": "Tambah",
-    ]
-
-    private static let _id15: [String: String] = [
         "team.spotWaehlen": "Pilih spot …",
         "team.spots": "Spot tim",
         "team.spotsHinweis": "Papan peringkat dengan “hanya spot tim” hanya menghitung sesi di spot-spot ini.",
@@ -13228,14 +13313,14 @@ enum LocTeam {
         "team.zurueckziehenFrage": "Tarik permintaanmu?",
         "upload.markFinished": "Tandai selesai",
         "upload.supersededOwn": "Rekaman ini tidak pernah tiba utuh, dan sejak itu sesi yang lebih baru sudah dikirim — jadi rekaman ini tidak ada lagi di jam. Tidak akan ada data lagi: tandai selesai agar tersimpan apa adanya, atau hapus di bawah.",
+    ]
+
+    private static let _id16: [String: String] = [
         "watchStats.noMatch": "Tidak ada ditemukan.",
         "watchStats.search": "Cari jam tangan…",
         "wk.alle": "Semua",
         "wk.filter": "Kategori",
         "wk.hint": "Opsional, hanya untuk memfilter papan peringkat acara (mis. peringkat wanita). Jika memilih kategori, kamu tampil di daftar yang difilter; dengan “Tidak diisi” hanya di peringkat keseluruhan.",
-    ]
-
-    private static let _id16: [String: String] = [
         "wk.m": "Pria",
         "wk.nb": "Non-biner",
         "wk.none": "Tidak diisi",
@@ -13428,14 +13513,16 @@ enum LocTeam {
         "imp.yt2": "Først når du <b>klikker</b> på en video, lastes YouTube-spilleren (personvernmodus, youtube-nocookie.com). Google/YouTube får da IP-adressen din og kan sette cookies. Ved å klikke samtykker du til dette.",
         "imp.ytNote": "Leverandør: Google Ireland Ltd. Mer i <a href=\"https://policies.google.com/privacy\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-400 hover:underline\">Googles personvernerklæring</a>.",
         "imp.ytTitle": "Innebygde YouTube-videoer",
+        "land.next": "Neste",
+        "land.prev": "Forrige",
         "leader.totalDistance": "Total distanse på foil",
         "leader.totalTime": "Total tid på foil",
         "longest.allFoils": "Alle foiler",
-        "longest.allStabs": "Alle master",
-        "longest.by": "Utvalg",
     ]
 
     private static let _nb4: [String: String] = [
+        "longest.allStabs": "Alle master",
+        "longest.by": "Utvalg",
         "longest.by100m": "Raskeste 100 m",
         "longest.byCalm": "Roligste pumping",
         "longest.byDuration": "Lengste",
@@ -13467,6 +13554,9 @@ enum LocTeam {
         "longest.top": "Topp {n}",
         "longest.unmark": "Fjern valg ({n})",
         "longest.withOthers": "Sammenlign med andre ryttere",
+        "perf.tagHint": "Trykk på en dato for å se topplistene for den dagen.",
+        "perf.tagInfo": "Samme regler som Prestasjon-tavlen: alle ryttere, én kalenderdag (UTC), med poeng.",
+        "perf.tagZuWenig": "Færre enn {n} ryttere – ingen poeng ennå.",
         "phome.emptyBody": "Koble til klokka og ta opp en økt — den lastes opp automatisk og dukker opp her, ferdig analysert. Du kan også importere et opptak du har fra før (FIT-fil) direkte.",
         "phome.emptyCtaImport": "Importer en fil",
         "phome.emptyCtaWatch": "Sett opp klokka",
@@ -13476,14 +13566,14 @@ enum LocTeam {
         "profile.weightHint": "Valgfritt — vi bruker den til å regne ut effekt (watt). Hver ny økt husker vekten fra den dagen, og du kan endre den per økt. Andre ser den i øktene dine, med mindre du skjuler den nedenfor.",
         "profile.weightHistory": "Utvikling, fra øktene dine:",
         "ref.ablehnen": "Avvis",
+    ]
+
+    private static let _nb5: [String: String] = [
         "ref.alsEntwurf": "Lagre som utkast",
         "ref.anlegen": "Forbered korrigering",
         "ref.aufheben": "Trekk tilbake",
         "ref.aufhebenFrage": "Trekke tilbake korrigeringen? {lauf} fra {fahrer} teller igjen, og rideren får beskjed.",
         "ref.bearbeiten": "Rediger",
-    ]
-
-    private static let _nb5: [String: String] = [
         "ref.bearbeitetAm": "redigert {am}",
         "ref.bestaetigen": "Dette tar {lauf} fra {fahrer} ut av resultatlisten, viser grunnen og den offentlige kommentaren på eventsiden og gir rideren beskjed.",
         "ref.bestaetigtVon": "publisert av {von}",
@@ -13524,14 +13614,14 @@ enum LocTeam {
         "ref.kandidatenHinweis": "De beste plassene i hver liste med turen som teller. Merknader viser hva som kan være verdt et blikk.",
         "ref.kommentarPlatzhalter": "Kommentar til de andre referees…",
         "ref.korrekturen": "Korrigeringer",
+    ]
+
+    private static let _nb6: [String: String] = [
         "ref.lauf": "Tur {n}",
         "ref.leer": "Ingenting her ennå.",
         "ref.meldenHinweis": "Refereene ser på det. Én forespørsel per tur, til resultatet er låst (4 t etter slutt).",
         "ref.meldenSenden": "Send",
         "ref.meldenText": "Valgfri merknad til refereene…",
-    ]
-
-    private static let _nb6: [String: String] = [
         "ref.meldenTitel": "Be refereene vurdere denne turen",
         "ref.oeffentlichTitel": "Referee-korrigeringer",
         "ref.referees": "Referees: {namen}",
@@ -13572,14 +13662,14 @@ enum LocTeam {
         "sd.maxTurnsRun": "Flest på rad: {n} i én run",
         "sd.optimalLegend": "Optimal {v} km/h",
         "sd.pause": "Pause",
+    ]
+
+    private static let _nb7: [String: String] = [
         "sd.play": "Spill",
         "sd.playPos": "Avspillingsposisjon",
         "sd.playRun": "bare run",
         "sd.playSpeed": "Hastighet",
         "sd.playWhole": "hele økta",
-    ]
-
-    private static let _nb7: [String: String] = [
         "sd.roDist": "Distanse",
         "sd.roLoad": "Belastning",
         "sd.roRadius": "Svingradius",
@@ -13620,14 +13710,14 @@ enum LocTeam {
         "team.adresse": "Adresse",
         "team.adresseAendernHinweis": "Gamle adresser videresendes, så delte lenker fortsetter å virke.",
         "team.adresseHinweis": "Bare små bokstaver, sifre og bindestreker.",
+    ]
+
+    private static let _nb8: [String: String] = [
         "team.adresseTeilen.intern": "Resultatlistene er ikke offentlige. På denne adressen ser bare medlemmer noe. Du gjør dem offentlige i lagets innstillinger.",
         "team.adresseTeilen.oeffentlich": "Denne adressen kan du dele og publisere hvor som helst, også med folk uten konto på pumpfoil.org: de ser resultatlistene der (plass, navn, verdi).",
         "team.adresseTeilen.titel": "Lagadresse til deling",
         "team.adresseTeilen.wartet": "Resultatlistene er satt til offentlige, men profilen til laget er ikke godkjent ennå. Til da ser folk uten konto ingenting på denne adressen.",
         "team.aktivste": "Mest aktive lag",
-    ]
-
-    private static let _nb8: [String: String] = [
         "team.alle": "Alle lag",
         "team.alleEvents": "Alle arrangementer",
         "team.alleEventsLeer": "Ingen arrangementer ennå.",
@@ -13668,14 +13758,14 @@ enum LocTeam {
         "team.communityLeer": "Ingen offentlige lag ennå. Start det første!",
         "team.entfernen": "Fjern",
         "team.entfernenFrage": "Fjerne {name} fra laget?",
+    ]
+
+    private static let _nb9: [String: String] = [
         "team.err.anmeldungen_aus": "Dette laget tar ikke imot innmeldinger akkurat nå.",
         "team.err.bild_zu_hoch": "Bildet er for høyt: det må være minst halvannen gang så bredt som høyt.",
         "team.err.bild_zu_klein": "Bildet er for lite: minst 800 px bredt.",
         "team.err.event_eingefroren": "Resultatet er allerede endelig; arrangementet kan ikke endres lenger.",
         "team.err.event_leer": "Velg minst én toppliste eller én total.",
-    ]
-
-    private static let _nb9: [String: String] = [
         "team.err.event_vorbei": "Arrangementet er allerede over.",
         "team.err.event_zeitraum": "Slutten må komme etter starten, høyst 62 dager senere.",
         "team.err.event_zeitzone": "Start og slutt trenger en tidssone.",
@@ -13716,14 +13806,14 @@ enum LocTeam {
         "team.event.einladungAblehnen": "Takk nei",
         "team.event.einladungAnnehmen": "Takk ja",
         "team.event.einladungText": "{team} inviterer laget ditt til arrangementet «{titel}».",
+    ]
+
+    private static let _nb10: [String: String] = [
         "team.event.ende": "Slutt",
         "team.event.endetIn": "Slutter om",
         "team.event.endstand": "Sluttstilling",
         "team.event.ergebnis": "Resultat",
         "team.event.gemessen": "Måles",
-    ]
-
-    private static let _nb10: [String: String] = [
         "team.event.global": "Global",
         "team.event.globalHaken": "Globalt event – alle deltar automatisk, uten å bli med",
         "team.event.globalHinweis": "Alle deltar automatisk – du trenger ikke melde deg på noe sted.",
@@ -13764,14 +13854,14 @@ enum LocTeam {
         "team.event.stand.regelnDamals": "Regler fra {datum} (slik de ble lagret, engelsk)",
         "team.event.stand.server": "server {c}",
         "team.event.stand.sprints": "sprinter {v}",
+    ]
+
+    private static let _nb11: [String: String] = [
         "team.event.stand.titel": "Vurdert med",
         "team.event.stand.titelVorschau": "Vurderes med",
         "team.event.stand.vorschau": "Lagres når resultatet låses.",
         "team.event.standUm": "Per {zeit}",
         "team.event.start": "Start",
-    ]
-
-    private static let _nb11: [String: String] = [
         "team.event.startIn": "Starter om",
         "team.event.status.auswertung": "resultat ventes",
         "team.event.status.beendet": "avsluttet",
@@ -13812,14 +13902,14 @@ enum LocTeam {
         "team.eventbild.entfernen": "Fjern arrangementsbanner",
         "team.eventbild.hinweis": "Bredt bilde øverst på arrangementssiden, helst 1600 × 500 px (minst 800 px bredt).",
         "team.eventbild.hochladen": "Last opp arrangementsbanner",
+    ]
+
+    private static let _nb12: [String: String] = [
         "team.eventbild.titel": "Arrangementsbanner",
         "team.events": "Arrangementer",
         "team.eventsGlobal": "Globale eventer",
         "team.eventsMeineTeams": "Eventer i lagene dine",
         "team.farbe": "Lagfarge",
-    ]
-
-    private static let _nb12: [String: String] = [
         "team.finden": "Finn et lag",
         "team.findenPlatzhalter": "Søk etter lagnavn …",
         "team.freigabe.abgelehnt": "avslått",
@@ -13860,14 +13950,14 @@ enum LocTeam {
         "team.k.best": "Beste verdi",
         "team.k.sprint_100m": "Raskeste flygende 100 m",
         "team.k.sprint_200m": "Raskeste flygende 200 m",
+    ]
+
+    private static let _nb13: [String: String] = [
         "team.k.sprint_300m": "Raskeste flygende 300 m",
         "team.k.sprint_60s": "Raskeste flygende minutt",
         "team.k.sum_distance": "Distanse på foil totalt",
         "team.k.sum_pumps": "Pumper totalt",
         "team.k.sum_runs": "Runs totalt",
-    ]
-
-    private static let _nb13: [String: String] = [
         "team.k.sum_sessions": "Økter",
         "team.k.sum_spots": "Spots",
         "team.k.sum_time": "Tid på foil totalt",
@@ -13908,14 +13998,14 @@ enum LocTeam {
         "team.platz1": "1. plass",
         "team.platz2": "2. plass",
         "team.platz3": "3. plass",
+    ]
+
+    private static let _nb14: [String: String] = [
         "team.podest.fahrer": "Utøvere",
         "team.podest.stumm": "Lydløs",
         "team.podest.ton": "Spill vinnerlyd",
         "team.primaer": "Primærlag",
         "team.primaerHinweis": "I globale eventer teller du bare for ett lag: primærlaget ditt, med mindre du velger et annet på eventsiden.",
-    ]
-
-    private static let _nb14: [String: String] = [
         "team.primaerSetzen": "Sett som primærlag",
         "team.profilHinweis": "Start eller bli med i lag med egne topplister.",
         "team.profilKnopf": "Lag",
@@ -13956,14 +14046,14 @@ enum LocTeam {
         "team.rolle.mitglied": "Medlem",
         "team.rolle.moderator": "Moderator",
         "team.rolleUebergeben": "Overlat lederrollen",
+    ]
+
+    private static let _nb15: [String: String] = [
         "team.sessions30": "økter på 30 dager",
         "team.sichtbar.angemeldete": "Alle innloggede brukere",
         "team.sichtbar.mitglieder": "Bare medlemmer",
         "team.sichtbarkeit": "Synlighet",
         "team.spotHinzu": "Legg til",
-    ]
-
-    private static let _nb15: [String: String] = [
         "team.spotWaehlen": "Velg spot …",
         "team.spots": "Lagspots",
         "team.spotsHinweis": "Topplister med «bare lagspots» teller bare økter på disse spotsene.",
@@ -14004,14 +14094,14 @@ enum LocTeam {
         "team.zurueckziehenFrage": "Trekke tilbake forespørselen din?",
         "upload.markFinished": "Merk som ferdig",
         "upload.supersededOwn": "Dette opptaket kom aldri helt frem, og nyere sesjoner er overført siden — det ligger altså ikke på klokka lenger. Det kommer ikke mer data: merk det som ferdig for å beholde det som det er, eller slett det lenger ned.",
+    ]
+
+    private static let _nb16: [String: String] = [
         "watchStats.noMatch": "Ingenting funnet.",
         "watchStats.search": "Søk klokke…",
         "wk.alle": "Alle",
         "wk.filter": "Klasse",
         "wk.hint": "Valgfritt, brukes bare til å filtrere resultatlister for arrangementer (f.eks. kvinneklasse). Velger du en klasse, vises du i den filtrerte listen; med «Ikke oppgitt» bare i totalen.",
-    ]
-
-    private static let _nb16: [String: String] = [
         "wk.m": "Menn",
         "wk.nb": "Ikke-binær",
         "wk.none": "Ikke oppgitt",
@@ -14204,14 +14294,16 @@ enum LocTeam {
         "imp.yt2": "Tek kad <b>klikneš</b> video, učitava se YouTube player, u načinu poboljšane privatnosti (youtube-nocookie.com) — i na početnoj stranici i u feedu zajednice. Google/YouTube tada prima tvoju IP adresu i može postaviti kolačiće. Klikom pristaješ na to.",
         "imp.ytNote": "Pružatelj: Google Ireland Ltd. Više u <a href=\"https://policies.google.com/privacy\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-400 hover:underline\">Googleovim pravilima privatnosti</a>.",
         "imp.ytTitle": "Ugrađeni YouTube videozapisi",
+        "land.next": "Sljedeće",
+        "land.prev": "Prethodno",
         "leader.totalDistance": "Ukupna udaljenost na foilu",
         "leader.totalTime": "Ukupno vrijeme na foilu",
         "longest.allFoils": "Svi foilovi",
-        "longest.allStabs": "Svi jarboli",
-        "longest.by": "Odabir",
     ]
 
     private static let _hr4: [String: String] = [
+        "longest.allStabs": "Svi jarboli",
+        "longest.by": "Odabir",
         "longest.by100m": "Najbržih 100 m",
         "longest.byCalm": "Najmirnije pumpanje",
         "longest.byDuration": "Najduže",
@@ -14243,6 +14335,9 @@ enum LocTeam {
         "longest.top": "Top {n}",
         "longest.unmark": "Poništi odabir ({n})",
         "longest.withOthers": "Usporedi s drugim vozačima",
+        "perf.tagHint": "Dodirni datum za ljestvice tog dana.",
+        "perf.tagInfo": "Ista pravila kao na ploči Izvedba: svi vozači, jedan kalendarski dan (UTC), s bodovima.",
+        "perf.tagZuWenig": "Manje od {n} vozača – još nema bodova.",
         "phome.emptyBody": "Poveži sat i snimi sesiju — automatski se prenosi i pojavljuje ovdje, potpuno analizirana. Možeš i izravno uvesti postojeću snimku (FIT datoteku).",
         "phome.emptyCtaImport": "Uvezi datoteku",
         "phome.emptyCtaWatch": "Postavi sat",
@@ -14252,14 +14347,14 @@ enum LocTeam {
         "profile.weightHint": "Neobavezno — koristimo je za snagu (vati). Svaka nova sesija zadržava težinu od tog dana, a možeš je promijeniti za svaku sesiju. Drugi je vide u tvojim sesijama, osim ako je sakriješ ispod.",
         "profile.weightHistory": "Kroz vrijeme, iz tvojih sesija:",
         "ref.ablehnen": "Odbij",
+    ]
+
+    private static let _hr5: [String: String] = [
         "ref.alsEntwurf": "Spremi kao nacrt",
         "ref.anlegen": "Pripremi ispravak",
         "ref.aufheben": "Povuci",
         "ref.aufhebenFrage": "Povući ovaj ispravak? {lauf} vozača {fahrer} ponovno se računa, a vozač dobiva obavijest.",
         "ref.bearbeiten": "Uredi",
-    ]
-
-    private static let _hr5: [String: String] = [
         "ref.bearbeitetAm": "uređeno {am}",
         "ref.bestaetigen": "Ovo uklanja {lauf} vozača {fahrer} s ljestvice, prikazuje razlog i javni komentar na stranici događaja i obavještava vozača.",
         "ref.bestaetigtVon": "objavio/la {von}",
@@ -14300,14 +14395,14 @@ enum LocTeam {
         "ref.kandidatenHinweis": "Najbolja mjesta svake ljestvice s vožnjom koja se računa. Napomene ukazuju na ono što bi moglo biti vrijedno pogleda.",
         "ref.kommentarPlatzhalter": "Komentar za ostale suce…",
         "ref.korrekturen": "Ispravci",
+    ]
+
+    private static let _hr6: [String: String] = [
         "ref.lauf": "Vožnja {n}",
         "ref.leer": "Ovdje još nema ničega.",
         "ref.meldenHinweis": "Suci će pogledati. Samo jedan zahtjev po vožnji, dok se rezultati ne utvrde (4 h nakon kraja).",
         "ref.meldenSenden": "Pošalji zahtjev",
         "ref.meldenText": "Neobavezna napomena za suce…",
-    ]
-
-    private static let _hr6: [String: String] = [
         "ref.meldenTitel": "Zamoli suce da pregledaju ovu vožnju",
         "ref.oeffentlichTitel": "Sudački ispravci",
         "ref.referees": "Suci: {namen}",
@@ -14348,14 +14443,14 @@ enum LocTeam {
         "sd.maxTurnsRun": "Najviše zaredom: {n} u jednoj vožnji",
         "sd.optimalLegend": "Optimalno {v} km/h",
         "sd.pause": "Pauza",
+    ]
+
+    private static let _hr7: [String: String] = [
         "sd.play": "Reproduciraj",
         "sd.playPos": "Položaj reprodukcije",
         "sd.playRun": "samo vožnja",
         "sd.playSpeed": "Brzina",
         "sd.playWhole": "cijela sesija",
-    ]
-
-    private static let _hr7: [String: String] = [
         "sd.roDist": "Udaljenost",
         "sd.roLoad": "Opterećenje",
         "sd.roRadius": "Radijus zavoja",
@@ -14396,14 +14491,14 @@ enum LocTeam {
         "team.adresse": "Adresa",
         "team.adresseAendernHinweis": "Stare adrese preusmjeravaju, pa podijeljene poveznice i dalje rade.",
         "team.adresseHinweis": "Samo mala slova, znamenke i crtice.",
+    ]
+
+    private static let _hr8: [String: String] = [
         "team.adresseTeilen.intern": "Ljestvice nisu javne. Samo članovi vide nešto na ovoj adresi. Možeš ih učiniti javnima u postavkama tima.",
         "team.adresseTeilen.oeffentlich": "Ovu adresu možeš dijeliti i objaviti bilo gdje, i ljudima bez pumpfoil.org računa: vidjet će ljestvice (mjesto, ime, vrijednost).",
         "team.adresseTeilen.titel": "Adresa tima za dijeljenje",
         "team.adresseTeilen.wartet": "Ljestvice su postavljene kao javne, ali izgled još nije odobren. Do tada ljudi bez računa na ovoj adresi ne vide ništa.",
         "team.aktivste": "Najaktivniji timovi",
-    ]
-
-    private static let _hr8: [String: String] = [
         "team.alle": "Svi timovi",
         "team.alleEvents": "Svi događaji",
         "team.alleEventsLeer": "Još nema događaja.",
@@ -14444,14 +14539,14 @@ enum LocTeam {
         "team.communityLeer": "Još nema javnih timova. Osnuj prvi!",
         "team.entfernen": "Ukloni",
         "team.entfernenFrage": "Ukloniti {name} iz tima?",
+    ]
+
+    private static let _hr9: [String: String] = [
         "team.err.anmeldungen_aus": "Ovaj tim trenutačno ne prima prijave.",
         "team.err.bild_zu_hoch": "Slika je previsoka: mora biti barem jedan i pol puta šira nego viša.",
         "team.err.bild_zu_klein": "Slika je premala: najmanje 800 px širine.",
         "team.err.event_eingefroren": "Rezultat je već konačan; događaj se više ne može mijenjati.",
         "team.err.event_leer": "Odaberi barem jednu ljestvicu ili jedan zbroj.",
-    ]
-
-    private static let _hr9: [String: String] = [
         "team.err.event_vorbei": "Događaj je već završio.",
         "team.err.event_zeitraum": "Kraj mora biti nakon početka, najviše 62 dana kasnije.",
         "team.err.event_zeitzone": "Početak i kraj trebaju vremensku zonu.",
@@ -14492,14 +14587,14 @@ enum LocTeam {
         "team.event.einladungAblehnen": "Odbij",
         "team.event.einladungAnnehmen": "Prihvati",
         "team.event.einladungText": "{team} poziva tvoj tim na događaj „{titel}“.",
+    ]
+
+    private static let _hr10: [String: String] = [
         "team.event.ende": "Kraj",
         "team.event.endetIn": "Završava za",
         "team.event.endstand": "Konačni poredak",
         "team.event.ergebnis": "Rezultati",
         "team.event.gemessen": "Mjereno",
-    ]
-
-    private static let _hr10: [String: String] = [
         "team.event.global": "Globalno",
         "team.event.globalHaken": "Globalni događaj – svi sudjeluju automatski, bez pridruživanja",
         "team.event.globalHinweis": "Svi sudjeluju automatski – ne trebaš se nigdje prijavljivati.",
@@ -14540,14 +14635,14 @@ enum LocTeam {
         "team.event.stand.regelnDamals": "Pravila na dan {datum} (kako su zabilježena, na engleskom)",
         "team.event.stand.server": "poslužitelj {c}",
         "team.event.stand.sprints": "sprintovi {v}",
+    ]
+
+    private static let _hr11: [String: String] = [
         "team.event.stand.titel": "Vrednovano s",
         "team.event.stand.titelVorschau": "Bit će vrednovano s",
         "team.event.stand.vorschau": "Sprema se kad se rezultat zamrzne.",
         "team.event.standUm": "Stanje u {zeit}",
         "team.event.start": "Početak",
-    ]
-
-    private static let _hr11: [String: String] = [
         "team.event.startIn": "Počinje za",
         "team.event.status.auswertung": "rezultati na čekanju",
         "team.event.status.beendet": "završen",
@@ -14588,14 +14683,14 @@ enum LocTeam {
         "team.eventbild.entfernen": "Ukloni banner događaja",
         "team.eventbild.hinweis": "Široka slika na vrhu stranice događaja, idealno 1600 × 500 px (najmanje 800 px široka).",
         "team.eventbild.hochladen": "Prenesi banner događaja",
+    ]
+
+    private static let _hr12: [String: String] = [
         "team.eventbild.titel": "Banner događaja",
         "team.events": "Događaji",
         "team.eventsGlobal": "Globalni događaji",
         "team.eventsMeineTeams": "Događaji tvojih timova",
         "team.farbe": "Boja tima",
-    ]
-
-    private static let _hr12: [String: String] = [
         "team.finden": "Pronađi tim",
         "team.findenPlatzhalter": "Traži naziv tima …",
         "team.freigabe.abgelehnt": "odbijeno",
@@ -14636,14 +14731,14 @@ enum LocTeam {
         "team.k.best": "Najbolja vrijednost",
         "team.k.sprint_100m": "Najbrži leteći 100 m",
         "team.k.sprint_200m": "Najbrži leteći 200 m",
+    ]
+
+    private static let _hr13: [String: String] = [
         "team.k.sprint_300m": "Najbrži leteći 300 m",
         "team.k.sprint_60s": "Najbrža leteća minuta",
         "team.k.sum_distance": "Ukupna udaljenost na foilu",
         "team.k.sum_pumps": "Ukupno pumpova",
         "team.k.sum_runs": "Ukupno vožnji",
-    ]
-
-    private static let _hr13: [String: String] = [
         "team.k.sum_sessions": "Sesije",
         "team.k.sum_spots": "Spotovi",
         "team.k.sum_time": "Ukupno vrijeme na foilu",
@@ -14684,14 +14779,14 @@ enum LocTeam {
         "team.platz1": "1. mjesto",
         "team.platz2": "2. mjesto",
         "team.platz3": "3. mjesto",
+    ]
+
+    private static let _hr14: [String: String] = [
         "team.podest.fahrer": "Vozači",
         "team.podest.stumm": "Isključi zvuk",
         "team.podest.ton": "Pusti zvuk pobjednika",
         "team.primaer": "Primarni tim",
         "team.primaerHinweis": "U globalnim događajima brojiš se samo za jedan tim: svoj primarni tim, osim ako na stranici događaja odabereš drugi.",
-    ]
-
-    private static let _hr14: [String: String] = [
         "team.primaerSetzen": "Postavi kao primarni tim",
         "team.profilHinweis": "Osnuj timove s vlastitim ljestvicama ili im se pridruži.",
         "team.profilKnopf": "Tim",
@@ -14732,14 +14827,14 @@ enum LocTeam {
         "team.rolle.mitglied": "Član",
         "team.rolle.moderator": "Moderator",
         "team.rolleUebergeben": "Predaj vodstvo",
+    ]
+
+    private static let _hr15: [String: String] = [
         "team.sessions30": "sesija u 30 dana",
         "team.sichtbar.angemeldete": "Svi prijavljeni korisnici",
         "team.sichtbar.mitglieder": "Samo članovi",
         "team.sichtbarkeit": "Vidljivost",
         "team.spotHinzu": "Dodaj",
-    ]
-
-    private static let _hr15: [String: String] = [
         "team.spotWaehlen": "Odaberi spot …",
         "team.spots": "Spotovi tima",
         "team.spotsHinweis": "Ljestvice postavljene na „samo spotovi tima“ računaju samo sesije na ovim spotovima.",
@@ -14780,14 +14875,14 @@ enum LocTeam {
         "team.zurueckziehenFrage": "Povući svoj zahtjev?",
         "upload.markFinished": "Označi kao završeno",
         "upload.supersededOwn": "Ova snimka nikad nije stigla u cijelosti, a u međuvremenu su prenesene novije sesije — zato je više nema na satu. Više podataka neće stići: označi je kao završenu da je zadržiš s onim što imamo ili je izbriši ispod.",
+    ]
+
+    private static let _hr16: [String: String] = [
         "watchStats.noMatch": "Ništa nije pronađeno.",
         "watchStats.search": "Traži sat…",
         "wk.alle": "Svi",
         "wk.filter": "Kategorija",
         "wk.hint": "Neobavezno, koristi se samo za filtriranje ljestvica događaja (npr. ženski poredak). Ako odabereš kategoriju, pojavljuješ se na filtriranom popisu; uz „Nije navedeno“ pojavljuješ se samo u ukupnom poretku.",
-    ]
-
-    private static let _hr16: [String: String] = [
         "wk.m": "Muškarci",
         "wk.nb": "Nebinarno",
         "wk.none": "Nije navedeno",
@@ -14980,14 +15075,16 @@ enum LocTeam {
         "imp.yt2": "Først når du <b>klikker</b> på en video, indlæses YouTube-afspilleren i privatlivsforbedret tilstand (youtube-nocookie.com) — både på forsiden og i fællesskabets feed. Google/YouTube modtager så din IP-adresse og kan sætte cookies. Ved at klikke giver du samtykke til dette.",
         "imp.ytNote": "Udbyder: Google Ireland Ltd. Mere i <a href=\"https://policies.google.com/privacy\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-400 hover:underline\">Googles privatlivspolitik</a>.",
         "imp.ytTitle": "Indlejrede YouTube-videoer",
+        "land.next": "Næste",
+        "land.prev": "Forrige",
         "leader.totalDistance": "Samlet distance på foilen",
         "leader.totalTime": "Samlet tid på foilen",
         "longest.allFoils": "Alle foils",
-        "longest.allStabs": "Alle master",
-        "longest.by": "Udvalg",
     ]
 
     private static let _da4: [String: String] = [
+        "longest.allStabs": "Alle master",
+        "longest.by": "Udvalg",
         "longest.by100m": "Hurtigste 100 m",
         "longest.byCalm": "Roligste pumping",
         "longest.byDuration": "Længste",
@@ -15019,6 +15116,9 @@ enum LocTeam {
         "longest.top": "Top {n}",
         "longest.unmark": "Ryd udvalg ({n})",
         "longest.withOthers": "Sammenlign med andre ryttere",
+        "perf.tagHint": "Tryk på en dato for at se ranglisterne for den dag.",
+        "perf.tagInfo": "Samme regler som Præstation-tavlen: alle ryttere, én kalenderdag (UTC), med point.",
+        "perf.tagZuWenig": "Færre end {n} ryttere – ingen point endnu.",
         "phome.emptyBody": "Forbind dit ur og optag en session — den uploades automatisk og dukker op her, fuldt analyseret. Du kan også importere en eksisterende optagelse (FIT-fil) direkte.",
         "phome.emptyCtaImport": "Importér en fil",
         "phome.emptyCtaWatch": "Opsæt dit ur",
@@ -15028,14 +15128,14 @@ enum LocTeam {
         "profile.weightHint": "Valgfrit — vi bruger den til effekt (watt). Hver ny session beholder vægten fra den dag, og du kan ændre den pr. session. Andre ser den i dine sessioner, medmindre du skjuler den nedenfor.",
         "profile.weightHistory": "Over tid, fra dine sessioner:",
         "ref.ablehnen": "Afvis",
+    ]
+
+    private static let _da5: [String: String] = [
         "ref.alsEntwurf": "Gem som kladde",
         "ref.anlegen": "Forbered korrektion",
         "ref.aufheben": "Træk tilbage",
         "ref.aufhebenFrage": "Trække denne korrektion tilbage? {lauf} af {fahrer} tæller igen, og rytteren får besked.",
         "ref.bearbeiten": "Redigér",
-    ]
-
-    private static let _da5: [String: String] = [
         "ref.bearbeitetAm": "redigeret {am}",
         "ref.bestaetigen": "Dette fjerner {lauf} af {fahrer} fra ranglisten, viser begrundelsen og den offentlige kommentar på eventsiden og giver rytteren besked.",
         "ref.bestaetigtVon": "offentliggjort af {von}",
@@ -15076,14 +15176,14 @@ enum LocTeam {
         "ref.kandidatenHinweis": "De bedste pladser i hver rangliste med den tur, der tæller. Noter peger på det, der kan være værd at kigge på.",
         "ref.kommentarPlatzhalter": "Kommentar til de andre dommere…",
         "ref.korrekturen": "Korrektioner",
+    ]
+
+    private static let _da6: [String: String] = [
         "ref.lauf": "Tur {n}",
         "ref.leer": "Intet her endnu.",
         "ref.meldenHinweis": "Dommerne kigger på det. Kun én anmodning pr. tur, indtil resultaterne ligger fast (4 t efter slut).",
         "ref.meldenSenden": "Send anmodning",
         "ref.meldenText": "Valgfri note til dommerne…",
-    ]
-
-    private static let _da6: [String: String] = [
         "ref.meldenTitel": "Bed dommerne om at gennemse denne tur",
         "ref.oeffentlichTitel": "Dommerkorrektioner",
         "ref.referees": "Dommere: {namen}",
@@ -15124,14 +15224,14 @@ enum LocTeam {
         "sd.maxTurnsRun": "Flest i træk: {n} i én tur",
         "sd.optimalLegend": "Optimal {v} km/h",
         "sd.pause": "Pause",
+    ]
+
+    private static let _da7: [String: String] = [
         "sd.play": "Afspil",
         "sd.playPos": "Afspilningsposition",
         "sd.playRun": "kun turen",
         "sd.playSpeed": "Fart",
         "sd.playWhole": "hele sessionen",
-    ]
-
-    private static let _da7: [String: String] = [
         "sd.roDist": "Distance",
         "sd.roLoad": "Belastning",
         "sd.roRadius": "Svingradius",
@@ -15172,14 +15272,14 @@ enum LocTeam {
         "team.adresse": "Adresse",
         "team.adresseAendernHinweis": "Gamle adresser viderestiller, så delte links bliver ved med at virke.",
         "team.adresseHinweis": "Kun små bogstaver, cifre og bindestreger.",
+    ]
+
+    private static let _da8: [String: String] = [
         "team.adresseTeilen.intern": "Ranglisterne er ikke offentlige. Kun medlemmer ser noget på denne adresse. Du kan gøre dem offentlige i holdindstillingerne.",
         "team.adresseTeilen.oeffentlich": "Du kan dele og offentliggøre denne adresse hvor som helst, også med folk uden en pumpfoil.org-konto: de ser ranglisterne (placering, navn, værdi).",
         "team.adresseTeilen.titel": "Holdadresse til deling",
         "team.adresseTeilen.wartet": "Ranglisterne er sat til offentlige, men udseendet er ikke godkendt endnu. Indtil da ser folk uden konto intet på denne adresse.",
         "team.aktivste": "Mest aktive hold",
-    ]
-
-    private static let _da8: [String: String] = [
         "team.alle": "Alle hold",
         "team.alleEvents": "Alle events",
         "team.alleEventsLeer": "Ingen events endnu.",
@@ -15220,14 +15320,14 @@ enum LocTeam {
         "team.communityLeer": "Ingen offentlige hold endnu. Start det første!",
         "team.entfernen": "Fjern",
         "team.entfernenFrage": "Fjern {name} fra holdet?",
+    ]
+
+    private static let _da9: [String: String] = [
         "team.err.anmeldungen_aus": "Dette hold tager ikke imod tilmeldinger lige nu.",
         "team.err.bild_zu_hoch": "Billedet er for højt: det skal være mindst halvanden gang så bredt, som det er højt.",
         "team.err.bild_zu_klein": "Billedet er for lille: mindst 800 px bredt.",
         "team.err.event_eingefroren": "Resultatet er allerede endeligt; eventet kan ikke længere ændres.",
         "team.err.event_leer": "Vælg mindst én rangliste eller én sum.",
-    ]
-
-    private static let _da9: [String: String] = [
         "team.err.event_vorbei": "Eventet er allerede slut.",
         "team.err.event_zeitraum": "Slutningen skal ligge efter starten, højst 62 dage senere.",
         "team.err.event_zeitzone": "Start og slut skal have en tidszone.",
@@ -15268,14 +15368,14 @@ enum LocTeam {
         "team.event.einladungAblehnen": "Afvis",
         "team.event.einladungAnnehmen": "Acceptér",
         "team.event.einladungText": "{team} inviterer dit hold til eventet »{titel}«.",
+    ]
+
+    private static let _da10: [String: String] = [
         "team.event.ende": "Slut",
         "team.event.endetIn": "Slutter om",
         "team.event.endstand": "Slutstilling",
         "team.event.ergebnis": "Resultater",
         "team.event.gemessen": "Målt",
-    ]
-
-    private static let _da10: [String: String] = [
         "team.event.global": "Globalt",
         "team.event.globalHaken": "Globalt event – alle deltager automatisk, ingen tilmelding",
         "team.event.globalHinweis": "Alle deltager automatisk – du behøver ikke tilmelde dig nogen steder.",
@@ -15316,14 +15416,14 @@ enum LocTeam {
         "team.event.stand.regelnDamals": "Regler pr. {datum} (som registreret, engelsk)",
         "team.event.stand.server": "server {c}",
         "team.event.stand.sprints": "sprints {v}",
+    ]
+
+    private static let _da11: [String: String] = [
         "team.event.stand.titel": "Evalueret med",
         "team.event.stand.titelVorschau": "Evalueres med",
         "team.event.stand.vorschau": "Gemmes, når resultatet fryses.",
         "team.event.standUm": "Status {zeit}",
         "team.event.start": "Start",
-    ]
-
-    private static let _da11: [String: String] = [
         "team.event.startIn": "Starter om",
         "team.event.status.auswertung": "resultater afventer",
         "team.event.status.beendet": "afsluttet",
@@ -15364,14 +15464,14 @@ enum LocTeam {
         "team.eventbild.entfernen": "Fjern eventbanner",
         "team.eventbild.hinweis": "Bredt billede øverst på eventsiden, ideelt 1600 × 500 px (mindst 800 px bredt).",
         "team.eventbild.hochladen": "Upload eventbanner",
+    ]
+
+    private static let _da12: [String: String] = [
         "team.eventbild.titel": "Eventbanner",
         "team.events": "Events",
         "team.eventsGlobal": "Globale events",
         "team.eventsMeineTeams": "Dine holds events",
         "team.farbe": "Holdfarve",
-    ]
-
-    private static let _da12: [String: String] = [
         "team.finden": "Find et hold",
         "team.findenPlatzhalter": "Søg holdnavn …",
         "team.freigabe.abgelehnt": "afvist",
@@ -15412,14 +15512,14 @@ enum LocTeam {
         "team.k.best": "Bedste værdi",
         "team.k.sprint_100m": "Hurtigste flyvende 100 m",
         "team.k.sprint_200m": "Hurtigste flyvende 200 m",
+    ]
+
+    private static let _da13: [String: String] = [
         "team.k.sprint_300m": "Hurtigste flyvende 300 m",
         "team.k.sprint_60s": "Hurtigste flyvende minut",
         "team.k.sum_distance": "Samlet distance på foilen",
         "team.k.sum_pumps": "Pumps i alt",
         "team.k.sum_runs": "Ture i alt",
-    ]
-
-    private static let _da13: [String: String] = [
         "team.k.sum_sessions": "Sessioner",
         "team.k.sum_spots": "Spots",
         "team.k.sum_time": "Samlet tid på foilen",
@@ -15460,14 +15560,14 @@ enum LocTeam {
         "team.platz1": "1. plads",
         "team.platz2": "2. plads",
         "team.platz3": "3. plads",
+    ]
+
+    private static let _da14: [String: String] = [
         "team.podest.fahrer": "Ryttere",
         "team.podest.stumm": "Lyd fra",
         "team.podest.ton": "Afspil vinderlyd",
         "team.primaer": "Primært hold",
         "team.primaerHinweis": "I globale events tæller du kun for ét hold: dit primære hold, medmindre du vælger et andet på eventsiden.",
-    ]
-
-    private static let _da14: [String: String] = [
         "team.primaerSetzen": "Gør til primært hold",
         "team.profilHinweis": "Start eller bliv medlem af hold med egne ranglister.",
         "team.profilKnopf": "Hold",
@@ -15508,14 +15608,14 @@ enum LocTeam {
         "team.rolle.mitglied": "Medlem",
         "team.rolle.moderator": "Moderator",
         "team.rolleUebergeben": "Overdrag ledelsen",
+    ]
+
+    private static let _da15: [String: String] = [
         "team.sessions30": "sessioner på 30 dage",
         "team.sichtbar.angemeldete": "Alle indloggede brugere",
         "team.sichtbar.mitglieder": "Kun medlemmer",
         "team.sichtbarkeit": "Synlighed",
         "team.spotHinzu": "Tilføj",
-    ]
-
-    private static let _da15: [String: String] = [
         "team.spotWaehlen": "Vælg et spot …",
         "team.spots": "Holdets spots",
         "team.spotsHinweis": "Ranglister sat til »kun holdets spots« tæller kun sessioner på disse spots.",
@@ -15556,14 +15656,14 @@ enum LocTeam {
         "team.zurueckziehenFrage": "Trække din anmodning tilbage?",
         "upload.markFinished": "Markér som færdig",
         "upload.supersededOwn": "Denne optagelse kom aldrig helt frem, og nyere sessioner er overført siden — så den er ikke længere på uret. Der kommer ikke flere data: markér den som færdig for at beholde den med det, vi har, eller slet den nedenfor.",
+    ]
+
+    private static let _da16: [String: String] = [
         "watchStats.noMatch": "Intet fundet.",
         "watchStats.search": "Søg ur…",
         "wk.alle": "Alle",
         "wk.filter": "Klasse",
         "wk.hint": "Valgfrit, bruges kun til at filtrere event-ranglister (f.eks. en kvinderangliste). Vælger du en klasse, kommer du med i den filtrerede liste; med »Ikke angivet« kommer du kun med i den samlede rangliste.",
-    ]
-
-    private static let _da16: [String: String] = [
         "wk.m": "Mænd",
         "wk.nb": "Ikke-binær",
         "wk.none": "Ikke angivet",
@@ -15756,14 +15856,16 @@ enum LocTeam {
         "imp.yt2": "Först när du <b>klickar</b> på en video läses YouTube-spelaren in, i integritetsförbättrat läge (youtube-nocookie.com) — på startsidan och i gemenskapens flöde likaså. Google/YouTube får då din IP-adress och kan sätta cookies. Genom att klicka samtycker du till detta.",
         "imp.ytNote": "Leverantör: Google Ireland Ltd. Mer i <a href=\"https://policies.google.com/privacy\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-400 hover:underline\">Googles integritetspolicy</a>.",
         "imp.ytTitle": "Inbäddade YouTube-videor",
+        "land.next": "Nästa",
+        "land.prev": "Föregående",
         "leader.totalDistance": "Total sträcka på foilen",
         "leader.totalTime": "Total tid på foilen",
         "longest.allFoils": "Alla foils",
-        "longest.allStabs": "Alla master",
-        "longest.by": "Urval",
     ]
 
     private static let _sv4: [String: String] = [
+        "longest.allStabs": "Alla master",
+        "longest.by": "Urval",
         "longest.by100m": "Snabbaste 100 m",
         "longest.byCalm": "Lugnaste pumpningen",
         "longest.byDuration": "Längsta",
@@ -15795,6 +15897,9 @@ enum LocTeam {
         "longest.top": "Topp {n}",
         "longest.unmark": "Rensa urval ({n})",
         "longest.withOthers": "Jämför med andra åkare",
+        "perf.tagHint": "Tryck på ett datum för att se topplistorna för den dagen.",
+        "perf.tagInfo": "Samma regler som Prestation-tavlan: alla åkare, en kalenderdag (UTC), med poäng.",
+        "perf.tagZuWenig": "Färre än {n} åkare – inga poäng än.",
         "phome.emptyBody": "Anslut din klocka och spela in ett pass — det laddas upp automatiskt och dyker upp här, färdiganalyserat. Du kan också importera en befintlig inspelning (FIT-fil) direkt.",
         "phome.emptyCtaImport": "Importera en fil",
         "phome.emptyCtaWatch": "Konfigurera klockan",
@@ -15804,14 +15909,14 @@ enum LocTeam {
         "profile.weightHint": "Valfritt — vi använder den för effekt (watt). Varje nytt pass behåller vikten från den dagen, och du kan ändra den per pass. Andra ser den i dina pass om du inte döljer den nedan.",
         "profile.weightHistory": "Över tid, från dina pass:",
         "ref.ablehnen": "Avvisa",
+    ]
+
+    private static let _sv5: [String: String] = [
         "ref.alsEntwurf": "Spara som utkast",
         "ref.anlegen": "Förbered rättelse",
         "ref.aufheben": "Dra tillbaka",
         "ref.aufhebenFrage": "Dra tillbaka den här rättelsen? {lauf} av {fahrer} räknas igen, och åkaren meddelas.",
         "ref.bearbeiten": "Redigera",
-    ]
-
-    private static let _sv5: [String: String] = [
         "ref.bearbeitetAm": "redigerad {am}",
         "ref.bestaetigen": "Detta tar bort {lauf} av {fahrer} från rankingen, visar orsaken och den offentliga kommentaren på eventsidan och meddelar åkaren.",
         "ref.bestaetigtVon": "publicerad av {von}",
@@ -15852,14 +15957,14 @@ enum LocTeam {
         "ref.kandidatenHinweis": "De bästa placeringarna i varje ranking med åket som räknas. Anteckningar visar vad som kan vara värt en titt.",
         "ref.kommentarPlatzhalter": "Kommentar till de andra domarna…",
         "ref.korrekturen": "Rättelser",
+    ]
+
+    private static let _sv6: [String: String] = [
         "ref.lauf": "Åk {n}",
         "ref.leer": "Inget här än.",
         "ref.meldenHinweis": "Domarna tittar på det. Bara en förfrågan per åk, tills resultaten är fastställda (4 h efter slutet).",
         "ref.meldenSenden": "Skicka förfrågan",
         "ref.meldenText": "Valfri anteckning till domarna…",
-    ]
-
-    private static let _sv6: [String: String] = [
         "ref.meldenTitel": "Be domarna granska det här åket",
         "ref.oeffentlichTitel": "Domarrättelser",
         "ref.referees": "Domare: {namen}",
@@ -15900,14 +16005,14 @@ enum LocTeam {
         "sd.maxTurnsRun": "Flest i rad: {n} på ett åk",
         "sd.optimalLegend": "Optimal {v} km/h",
         "sd.pause": "Paus",
+    ]
+
+    private static let _sv7: [String: String] = [
         "sd.play": "Spela",
         "sd.playPos": "Uppspelningsposition",
         "sd.playRun": "bara åket",
         "sd.playSpeed": "Fart",
         "sd.playWhole": "hela passet",
-    ]
-
-    private static let _sv7: [String: String] = [
         "sd.roDist": "Sträcka",
         "sd.roLoad": "Belastning",
         "sd.roRadius": "Svängradie",
@@ -15948,14 +16053,14 @@ enum LocTeam {
         "team.adresse": "Adress",
         "team.adresseAendernHinweis": "Gamla adresser vidarebefordras, så delade länkar fortsätter att fungera.",
         "team.adresseHinweis": "Endast gemener, siffror och bindestreck.",
+    ]
+
+    private static let _sv8: [String: String] = [
         "team.adresseTeilen.intern": "Topplistorna är inte offentliga. Bara medlemmar ser något på den här adressen. Du kan göra dem offentliga i laginställningarna.",
         "team.adresseTeilen.oeffentlich": "Du kan dela och publicera den här adressen var som helst, även med folk som inte har ett pumpfoil.org-konto: de ser topplistorna (placering, namn, värde).",
         "team.adresseTeilen.titel": "Lagadress att dela",
         "team.adresseTeilen.wartet": "Topplistorna är inställda som offentliga, men utseendet är inte godkänt än. Tills dess ser folk utan konto ingenting på den här adressen.",
         "team.aktivste": "Mest aktiva lag",
-    ]
-
-    private static let _sv8: [String: String] = [
         "team.alle": "Alla lag",
         "team.alleEvents": "Alla event",
         "team.alleEventsLeer": "Inga event än.",
@@ -15996,14 +16101,14 @@ enum LocTeam {
         "team.communityLeer": "Inga offentliga lag än. Starta det första!",
         "team.entfernen": "Ta bort",
         "team.entfernenFrage": "Ta bort {name} från laget?",
+    ]
+
+    private static let _sv9: [String: String] = [
         "team.err.anmeldungen_aus": "Det här laget tar inte emot anmälningar just nu.",
         "team.err.bild_zu_hoch": "Bilden är för hög: den måste vara minst en och en halv gång så bred som den är hög.",
         "team.err.bild_zu_klein": "Bilden är för liten: minst 800 px bred.",
         "team.err.event_eingefroren": "Resultatet är redan slutgiltigt; eventet kan inte längre ändras.",
         "team.err.event_leer": "Välj minst en topplista eller en summa.",
-    ]
-
-    private static let _sv9: [String: String] = [
         "team.err.event_vorbei": "Eventet är redan över.",
         "team.err.event_zeitraum": "Slutet måste komma efter starten, högst 62 dagar senare.",
         "team.err.event_zeitzone": "Start och slut behöver en tidszon.",
@@ -16044,14 +16149,14 @@ enum LocTeam {
         "team.event.einladungAblehnen": "Tacka nej",
         "team.event.einladungAnnehmen": "Tacka ja",
         "team.event.einladungText": "{team} bjuder in ditt lag till eventet ”{titel}”.",
+    ]
+
+    private static let _sv10: [String: String] = [
         "team.event.ende": "Slut",
         "team.event.endetIn": "Slutar om",
         "team.event.endstand": "Slutställning",
         "team.event.ergebnis": "Resultat",
         "team.event.gemessen": "Mäts",
-    ]
-
-    private static let _sv10: [String: String] = [
         "team.event.global": "Globalt",
         "team.event.globalHaken": "Globalt event – alla deltar automatiskt, ingen anmälan",
         "team.event.globalHinweis": "Alla deltar automatiskt – du behöver inte anmäla dig någonstans.",
@@ -16092,14 +16197,14 @@ enum LocTeam {
         "team.event.stand.regelnDamals": "Regler per {datum} (som de sparades, på engelska)",
         "team.event.stand.server": "server {c}",
         "team.event.stand.sprints": "sprinter {v}",
+    ]
+
+    private static let _sv11: [String: String] = [
         "team.event.stand.titel": "Utvärderat med",
         "team.event.stand.titelVorschau": "Utvärderas med",
         "team.event.stand.vorschau": "Sparas när resultatet fryses.",
         "team.event.standUm": "Läge {zeit}",
         "team.event.start": "Start",
-    ]
-
-    private static let _sv11: [String: String] = [
         "team.event.startIn": "Startar om",
         "team.event.status.auswertung": "resultat väntar",
         "team.event.status.beendet": "avslutat",
@@ -16140,14 +16245,14 @@ enum LocTeam {
         "team.eventbild.entfernen": "Ta bort eventbanner",
         "team.eventbild.hinweis": "Bred bild överst på eventsidan, helst 1600 × 500 px (minst 800 px bred).",
         "team.eventbild.hochladen": "Ladda upp eventbanner",
+    ]
+
+    private static let _sv12: [String: String] = [
         "team.eventbild.titel": "Eventbanner",
         "team.events": "Event",
         "team.eventsGlobal": "Globala event",
         "team.eventsMeineTeams": "Dina lags event",
         "team.farbe": "Lagfärg",
-    ]
-
-    private static let _sv12: [String: String] = [
         "team.finden": "Hitta ett lag",
         "team.findenPlatzhalter": "Sök lagnamn …",
         "team.freigabe.abgelehnt": "avslaget",
@@ -16188,14 +16293,14 @@ enum LocTeam {
         "team.k.best": "Bästa värde",
         "team.k.sprint_100m": "Snabbaste flygande 100 m",
         "team.k.sprint_200m": "Snabbaste flygande 200 m",
+    ]
+
+    private static let _sv13: [String: String] = [
         "team.k.sprint_300m": "Snabbaste flygande 300 m",
         "team.k.sprint_60s": "Snabbaste flygande minuten",
         "team.k.sum_distance": "Total sträcka på foilen",
         "team.k.sum_pumps": "Totalt antal pumpar",
         "team.k.sum_runs": "Totalt antal åk",
-    ]
-
-    private static let _sv13: [String: String] = [
         "team.k.sum_sessions": "Pass",
         "team.k.sum_spots": "Spots",
         "team.k.sum_time": "Total tid på foilen",
@@ -16236,14 +16341,14 @@ enum LocTeam {
         "team.platz1": "1:a plats",
         "team.platz2": "2:a plats",
         "team.platz3": "3:e plats",
+    ]
+
+    private static let _sv14: [String: String] = [
         "team.podest.fahrer": "Åkare",
         "team.podest.stumm": "Ljud av",
         "team.podest.ton": "Spela vinnarljud",
         "team.primaer": "Primärt lag",
         "team.primaerHinweis": "I globala event räknas du bara för ett lag: ditt primära lag, om du inte väljer ett annat på eventsidan.",
-    ]
-
-    private static let _sv14: [String: String] = [
         "team.primaerSetzen": "Gör till primärt lag",
         "team.profilHinweis": "Starta eller gå med i lag med egna topplistor.",
         "team.profilKnopf": "Lag",
@@ -16284,14 +16389,14 @@ enum LocTeam {
         "team.rolle.mitglied": "Medlem",
         "team.rolle.moderator": "Moderator",
         "team.rolleUebergeben": "Lämna över ledarskapet",
+    ]
+
+    private static let _sv15: [String: String] = [
         "team.sessions30": "pass på 30 dagar",
         "team.sichtbar.angemeldete": "Alla inloggade",
         "team.sichtbar.mitglieder": "Bara medlemmar",
         "team.sichtbarkeit": "Synlighet",
         "team.spotHinzu": "Lägg till",
-    ]
-
-    private static let _sv15: [String: String] = [
         "team.spotWaehlen": "Välj en spot …",
         "team.spots": "Lagspots",
         "team.spotsHinweis": "Topplistor inställda på ”bara lagspots” räknar bara pass på de här spotsen.",
@@ -16332,14 +16437,14 @@ enum LocTeam {
         "team.zurueckziehenFrage": "Dra tillbaka din förfrågan?",
         "upload.markFinished": "Markera som klar",
         "upload.supersededOwn": "Den här inspelningen kom aldrig fram helt, och nyare pass har överförts sedan dess — så den finns inte längre på klockan. Inga mer data kommer: markera den som klar för att behålla den med det vi har, eller radera den nedan.",
+    ]
+
+    private static let _sv16: [String: String] = [
         "watchStats.noMatch": "Inget hittades.",
         "watchStats.search": "Sök klocka…",
         "wk.alle": "Alla",
         "wk.filter": "Klass",
         "wk.hint": "Valfritt, används bara för att filtrera eventens topplistor (t.ex. en damranking). Väljer du en klass syns du i den filtrerade listan; med ”Ej angivet” syns du bara i totalrankingen.",
-    ]
-
-    private static let _sv16: [String: String] = [
         "wk.m": "Herrar",
         "wk.nb": "Icke-binär",
         "wk.none": "Ej angivet",
@@ -16532,14 +16637,16 @@ enum LocTeam {
         "imp.yt2": "Csak amikor egy videóra <b>kattintasz</b>, töltődik be a YouTube-lejátszó, adatvédelmi módban (youtube-nocookie.com) — a kezdőlapon és a közösségi hírfolyamban egyaránt. A Google/YouTube ekkor megkapja az IP-címedet, és sütiket állíthat be. A kattintással ehhez hozzájárulsz.",
         "imp.ytNote": "Szolgáltató: Google Ireland Ltd. Bővebben a <a href=\"https://policies.google.com/privacy\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-400 hover:underline\">Google adatvédelmi irányelveiben</a>.",
         "imp.ytTitle": "Beágyazott YouTube-videók",
+        "land.next": "Következő",
+        "land.prev": "Előző",
         "leader.totalDistance": "Teljes foilon megtett táv",
         "leader.totalTime": "Teljes foilon töltött idő",
         "longest.allFoils": "Minden foil",
-        "longest.allStabs": "Minden árboc",
-        "longest.by": "Kiválasztás",
     ]
 
     private static let _hu4: [String: String] = [
+        "longest.allStabs": "Minden árboc",
+        "longest.by": "Kiválasztás",
         "longest.by100m": "Leggyorsabb 100 m",
         "longest.byCalm": "Legnyugodtabb pumpálás",
         "longest.byDuration": "Leghosszabb",
@@ -16571,6 +16678,9 @@ enum LocTeam {
         "longest.top": "Top {n}",
         "longest.unmark": "Kijelölés törlése ({n})",
         "longest.withOthers": "Összehasonlítás más riderekkel",
+        "perf.tagHint": "Koppints egy dátumra az aznapi ranglistákhoz.",
+        "perf.tagInfo": "Ugyanazok a szabályok, mint a Teljesítmény táblán: minden rider, egy naptári nap (UTC), pontokkal.",
+        "perf.tagZuWenig": "{n} ridernél kevesebb – még nincs pont.",
         "phome.emptyBody": "Csatlakoztasd az órádat, és rögzíts egy edzést – automatikusan feltöltődik, és teljesen kielemezve itt jelenik meg. Meglévő felvételt (FIT-fájlt) közvetlenül is importálhatsz.",
         "phome.emptyCtaImport": "Fájl importálása",
         "phome.emptyCtaWatch": "Óra beállítása",
@@ -16580,14 +16690,14 @@ enum LocTeam {
         "profile.weightHint": "Opcionális — a teljesítményhez (watt) használjuk. Minden új edzés megtartja az aznapi testsúlyt, és edzésenként módosíthatod. Mások látják az edzéseidben, hacsak lent el nem rejted.",
         "profile.weightHistory": "Idővel, az edzéseidből:",
         "ref.ablehnen": "Elutasítás",
+    ]
+
+    private static let _hu5: [String: String] = [
         "ref.alsEntwurf": "Mentés piszkozatként",
         "ref.anlegen": "Korrekció előkészítése",
         "ref.aufheben": "Visszavonás",
         "ref.aufhebenFrage": "Visszavonod ezt a korrekciót? {fahrer} {lauf} futama újra számít, és a foilos értesítést kap.",
         "ref.bearbeiten": "Szerkesztés",
-    ]
-
-    private static let _hu5: [String: String] = [
         "ref.bearbeitetAm": "szerkesztve: {am}",
         "ref.bestaetigen": "Ezzel {fahrer} {lauf} futama kikerül a rangsorból, az indok és a nyilvános megjegyzés megjelenik az esemény oldalán, és a foilos értesítést kap.",
         "ref.bestaetigtVon": "közzétette: {von}",
@@ -16628,14 +16738,14 @@ enum LocTeam {
         "ref.kandidatenHinweis": "Minden rangsor legjobb helyezései a számító futammal. A megjegyzések jelzik, mit érdemes lehet megnézni.",
         "ref.kommentarPlatzhalter": "Megjegyzés a többi bírónak…",
         "ref.korrekturen": "Korrekciók",
+    ]
+
+    private static let _hu6: [String: String] = [
         "ref.lauf": "{n}. futam",
         "ref.leer": "Itt még nincs semmi.",
         "ref.meldenHinweis": "A bírók megnézik. Futamonként csak egy kérés, amíg az eredmények rögzítésre nem kerülnek (4 órával a vége után).",
         "ref.meldenSenden": "Kérés küldése",
         "ref.meldenText": "Opcionális megjegyzés a bíróknak…",
-    ]
-
-    private static let _hu6: [String: String] = [
         "ref.meldenTitel": "Kérd meg a bírókat, hogy nézzék át ezt a futamot",
         "ref.oeffentlichTitel": "Bírói korrekciók",
         "ref.referees": "Bírók: {namen}",
@@ -16676,14 +16786,14 @@ enum LocTeam {
         "sd.maxTurnsRun": "Legtöbb egymás után: {n} egy futamban",
         "sd.optimalLegend": "Optimális {v} km/h",
         "sd.pause": "Szünet",
+    ]
+
+    private static let _hu7: [String: String] = [
         "sd.play": "Lejátszás",
         "sd.playPos": "Lejátszási pozíció",
         "sd.playRun": "csak futam",
         "sd.playSpeed": "Sebesség",
         "sd.playWhole": "teljes edzés",
-    ]
-
-    private static let _hu7: [String: String] = [
         "sd.roDist": "Táv",
         "sd.roLoad": "Terhelés",
         "sd.roRadius": "Kanyarsugár",
@@ -16724,14 +16834,14 @@ enum LocTeam {
         "team.adresse": "Cím",
         "team.adresseAendernHinweis": "A régi címek átirányítanak, így a megosztott linkek tovább működnek.",
         "team.adresseHinweis": "Csak kisbetűk, számjegyek és kötőjelek.",
+    ]
+
+    private static let _hu8: [String: String] = [
         "team.adresseTeilen.intern": "A ranglisták nem nyilvánosak. Ezen a címen csak a tagok látnak valamit. A csapatbeállításokban nyilvánossá teheted őket.",
         "team.adresseTeilen.oeffentlich": "Ezt a címet bárhol megoszthatod és közzéteheted, pumpfoil.org-fiók nélküli embereknek is: ők a ranglistákat látják (helyezés, név, érték).",
         "team.adresseTeilen.titel": "Megosztható csapatcím",
         "team.adresseTeilen.wartet": "A ranglisták nyilvánosra vannak állítva, de a megjelenés még nincs jóváhagyva. Addig a fiók nélküliek semmit sem látnak ezen a címen.",
         "team.aktivste": "Legaktívabb csapatok",
-    ]
-
-    private static let _hu8: [String: String] = [
         "team.alle": "Minden csapat",
         "team.alleEvents": "Minden esemény",
         "team.alleEventsLeer": "Még nincs esemény.",
@@ -16772,14 +16882,14 @@ enum LocTeam {
         "team.communityLeer": "Még nincs nyilvános csapat. Alapítsd meg az elsőt!",
         "team.entfernen": "Eltávolítás",
         "team.entfernenFrage": "Eltávolítod {name} tagot a csapatból?",
+    ]
+
+    private static let _hu9: [String: String] = [
         "team.err.anmeldungen_aus": "Ez a csapat jelenleg nem fogad jelentkezéseket.",
         "team.err.bild_zu_hoch": "A kép túl magas: legalább másfélszer olyan szélesnek kell lennie, mint amilyen magas.",
         "team.err.bild_zu_klein": "A kép túl kicsi: legalább 800 px széles legyen.",
         "team.err.event_eingefroren": "Az eredmény már végleges; az esemény nem módosítható.",
         "team.err.event_leer": "Válassz legalább egy ranglistát vagy egy összesítést.",
-    ]
-
-    private static let _hu9: [String: String] = [
         "team.err.event_vorbei": "Az esemény már véget ért.",
         "team.err.event_zeitraum": "A végnek a kezdés után kell lennie, legfeljebb 62 nappal később.",
         "team.err.event_zeitzone": "A kezdéshez és a véghez időzóna kell.",
@@ -16820,14 +16930,14 @@ enum LocTeam {
         "team.event.einladungAblehnen": "Elutasítás",
         "team.event.einladungAnnehmen": "Elfogadás",
         "team.event.einladungText": "{team} meghívja a csapatodat a(z) „{titel}” eseményre.",
+    ]
+
+    private static let _hu10: [String: String] = [
         "team.event.ende": "Vége",
         "team.event.endetIn": "Végéig",
         "team.event.endstand": "Végeredmény",
         "team.event.ergebnis": "Eredmények",
         "team.event.gemessen": "Mérve",
-    ]
-
-    private static let _hu10: [String: String] = [
         "team.event.global": "Globális",
         "team.event.globalHaken": "Globális esemény – mindenki automatikusan részt vesz, csatlakozás nélkül",
         "team.event.globalHinweis": "Mindenki automatikusan részt vesz – sehol sem kell jelentkezned.",
@@ -16868,14 +16978,14 @@ enum LocTeam {
         "team.event.stand.regelnDamals": "Szabályok {datum} szerint (ahogy rögzítve, angolul)",
         "team.event.stand.server": "szerver: {c}",
         "team.event.stand.sprints": "sprintek: {v}",
+    ]
+
+    private static let _hu11: [String: String] = [
         "team.event.stand.titel": "Értékelés alapja",
         "team.event.stand.titelVorschau": "Az értékelés alapja lesz",
         "team.event.stand.vorschau": "Az eredmény rögzítésekor mentjük.",
         "team.event.standUm": "Állás: {zeit}",
         "team.event.start": "Kezdés",
-    ]
-
-    private static let _hu11: [String: String] = [
         "team.event.startIn": "Kezdésig",
         "team.event.status.auswertung": "értékelés folyamatban",
         "team.event.status.beendet": "befejeződött",
@@ -16916,14 +17026,14 @@ enum LocTeam {
         "team.eventbild.entfernen": "Eseménybanner eltávolítása",
         "team.eventbild.hinweis": "Széles kép az eseményoldal tetején, ideálisan 1600 × 500 px (legalább 800 px széles).",
         "team.eventbild.hochladen": "Eseménybanner feltöltése",
+    ]
+
+    private static let _hu12: [String: String] = [
         "team.eventbild.titel": "Eseménybanner",
         "team.events": "Események",
         "team.eventsGlobal": "Globális események",
         "team.eventsMeineTeams": "Csapataid eseményei",
         "team.farbe": "Csapatszín",
-    ]
-
-    private static let _hu12: [String: String] = [
         "team.finden": "Csapat keresése",
         "team.findenPlatzhalter": "Csapatnév keresése …",
         "team.freigabe.abgelehnt": "elutasítva",
@@ -16964,14 +17074,14 @@ enum LocTeam {
         "team.k.best": "Legjobb érték",
         "team.k.sprint_100m": "Leggyorsabb repülő 100 m",
         "team.k.sprint_200m": "Leggyorsabb repülő 200 m",
+    ]
+
+    private static let _hu13: [String: String] = [
         "team.k.sprint_300m": "Leggyorsabb repülő 300 m",
         "team.k.sprint_60s": "Leggyorsabb repülő perc",
         "team.k.sum_distance": "Teljes táv foilon",
         "team.k.sum_pumps": "Összes pump",
         "team.k.sum_runs": "Összes futam",
-    ]
-
-    private static let _hu13: [String: String] = [
         "team.k.sum_sessions": "Edzések",
         "team.k.sum_spots": "Spotok",
         "team.k.sum_time": "Teljes idő foilon",
@@ -17012,14 +17122,14 @@ enum LocTeam {
         "team.platz1": "1. helyezés",
         "team.platz2": "2. helyezés",
         "team.platz3": "3. helyezés",
+    ]
+
+    private static let _hu14: [String: String] = [
         "team.podest.fahrer": "Foilosok",
         "team.podest.stumm": "Némítás",
         "team.podest.ton": "Győztes hang lejátszása",
         "team.primaer": "Elsődleges csapat",
         "team.primaerHinweis": "Globális eseményeken csak egy csapatnál számítasz: az elsődleges csapatodnál, hacsak nem választasz másikat az eseményoldalon.",
-    ]
-
-    private static let _hu14: [String: String] = [
         "team.primaerSetzen": "Legyen az elsődleges csapat",
         "team.profilHinweis": "Alapíts csapatot vagy csatlakozz egyhez saját ranglistákkal.",
         "team.profilKnopf": "Csapat",
@@ -17060,14 +17170,14 @@ enum LocTeam {
         "team.rolle.mitglied": "Tag",
         "team.rolle.moderator": "Moderátor",
         "team.rolleUebergeben": "Vezetés átadása",
+    ]
+
+    private static let _hu15: [String: String] = [
         "team.sessions30": "edzés 30 nap alatt",
         "team.sichtbar.angemeldete": "Minden bejelentkezett felhasználó",
         "team.sichtbar.mitglieder": "Csak a tagok",
         "team.sichtbarkeit": "Láthatóság",
         "team.spotHinzu": "Hozzáadás",
-    ]
-
-    private static let _hu15: [String: String] = [
         "team.spotWaehlen": "Válassz spotot …",
         "team.spots": "Csapatspotok",
         "team.spotsHinweis": "A „csak csapatspotok” beállítású ranglisták csak az ezeken a spotokon tartott edzéseket számolják.",
@@ -17108,14 +17218,14 @@ enum LocTeam {
         "team.zurueckziehenFrage": "Visszavonod a kérésedet?",
         "upload.markFinished": "Megjelölés befejezettként",
         "upload.supersededOwn": "Ez a felvétel sosem érkezett meg teljesen, és azóta újabb edzések kerültek át — így már nincs az órán. Több adat nem jön: jelöld befejezettnek, hogy a meglévővel megtartsd, vagy töröld lent.",
+    ]
+
+    private static let _hu16: [String: String] = [
         "watchStats.noMatch": "Nincs találat.",
         "watchStats.search": "Óra keresése…",
         "wk.alle": "Mind",
         "wk.filter": "Kategória",
         "wk.hint": "Opcionális, csak az esemény ranglisták szűrésére szolgál (pl. női rangsor). Ha választasz kategóriát, megjelensz a szűrt listán; „Nincs megadva” esetén csak az összesített rangsorban szerepelsz.",
-    ]
-
-    private static let _hu16: [String: String] = [
         "wk.m": "Férfiak",
         "wk.nb": "Nem bináris",
         "wk.none": "Nincs megadva",

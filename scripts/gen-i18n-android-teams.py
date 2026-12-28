@@ -30,6 +30,7 @@ WEITERE = ["sd.eventZaehlt", "sd.eventKategorieHinweis", "sd.taktUhr", "garmin.l
            "split.hint", "split.tooShort", "split.at", "split.removeCut", "split.addCut", "split.busy", "split.do", "split.confirm", "split.fail",
            "sd.trimRun", "sd.trimRunTitle", "sd.trimRunHint", "sd.trimRunNoHr", "sd.trimRunContext", "sd.trimRunStart", "sd.trimRunEnd",
            "sd.trimRunReset", "sd.trimRunApply", "tab.compare",
+           "perf.tagInfo", "perf.tagHint", "perf.tagZuWenig", "land.prev", "land.next",      # Tageswertung (28.12.2026)
            "longest.allFoils", "longest.allStabs", "longest.by100m", "longest.byCalm", "longest.byDuration", "longest.byEfficiency", "longest.byFoilChange", "longest.byGlide", "longest.byHr", "longest.byMinute", "longest.bySpeed", "longest.calmHint", "longest.col100m", "longest.col3s", "longest.colEff", "longest.colMinute", "longest.effHint", "longest.foil", "longest.foilChangeHint", "longest.glideHint", "longest.hrHint", "longest.markHint", "longest.max", "longest.noFoil", "longest.noStab", "longest.none", "longest.othersHint", "longest.session", "longest.similarFoil", "longest.top", "longest.unmark", "longest.withOthers"]
 
 
