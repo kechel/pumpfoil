@@ -54,7 +54,8 @@ def news_banner(db: Session = Depends(get_db)) -> dict:
 _APP_META: dict[str, dict[str, str]] = {
     # --- Handy-Apps ---
     "ios": {
-        "latest": "1.1.74",   # FREIGEGEBEN 2026-12-26 (Apple-Mail eligible for distribution, Jans Meldung 26.12.), Build 86, Submission e50222af; Store-Lookup de/us 1.1.74 (released 2026-12-26T16:28:15Z)
+        "latest": "1.1.75",   # FREIGEGEBEN 2026-12-28 (Apple-Mail eligible for distribution, Jans Meldung 28.12.), Build 87, Submission e22a4ed1; Store-Lookup de/us/gb 1.1.75 (released 2026-12-28T00:39:46Z)
+        # ALT: "latest": "1.1.74",   # FREIGEGEBEN 2026-12-26 (Apple-Mail eligible for distribution, Jans Meldung 26.12.), Build 86, Submission e50222af; Store-Lookup de/us 1.1.74 (released 2026-12-26T16:28:15Z)
         # ALT: "latest": "1.1.73",   # FREIGEGEBEN 2026-12-22 (Apple-Mail eligible for distribution, Jans Meldung 23.12.), Build 85, Submission 2cb9a637; Store-Lookup de/us 1.1.73 (released 2026-12-22T21:30:38Z)
         # ALT: "latest": "1.1.72",   # FREIGEGEBEN 2026-12-19 (Apple-Mail eligible for distribution, Jans Meldung 19.12.), Build 84, Submission 03cb3c0c; Store-Lookup de/us 1.1.72 (released 2026-12-19T20:11:00Z)
         # ALT: "latest": "1.1.71",   # FREIGEGEBEN 2026-12-08 (Apple-Mail eligible for distribution, Jans Meldung 08.12.), Build 83, Submission 2b9bdf9e
@@ -573,7 +574,8 @@ _APP_META: dict[str, dict[str, str]] = {
     },
     "apple": {
         # Die Watch-App steckt IM iOS-Bundle und traegt dieselbe MARKETING_VERSION (project.yml).
-        "latest": "1.1.74",   # FREIGEGEBEN 2026-12-26 — dieselbe Einreichung wie "ios" (ein Bundle).
+        "latest": "1.1.75",   # FREIGEGEBEN 2026-12-28 — dieselbe Einreichung wie "ios" (ein Bundle).
+        # ALT: "latest": "1.1.74",   # FREIGEGEBEN 2026-12-26 — dieselbe Einreichung wie "ios" (ein Bundle).
         # ALT: "latest": "1.1.73",   # FREIGEGEBEN 2026-12-22 — dieselbe Einreichung wie "ios" (ein Bundle).
         # ALT: "latest": "1.1.72",   # FREIGEGEBEN 2026-12-19 — dieselbe Einreichung wie "ios" (ein Bundle).
         # ALT: "latest": "1.1.71",   # FREIGEGEBEN 2026-12-08 — dieselbe Einreichung wie "ios" (ein Bundle).
@@ -1072,19 +1074,7 @@ IN_REVIEW: list[dict] = [
      "items": [
          "OPPO Watch X2 and OnePlus Watch 3 now keep the screen awake from the start of a recording, so motion data should no longer drop out early on.",
      ]},
-    {"name": "iPhone + Apple Watch", "version": "1.1.75",
-     # Build 87, am 27.12.2026 08:00 im App Store eingereicht (Jans Meldung, „Warten auf Prüfung", Übermittlung e22a4ed1). Im Simulator durchgeklickt.
-     "eingereicht": "2026-12-27",
-     "items": [
-         "Compare your runs side by side: the longest, fastest or calmest ones, by foil, and against other riders on the same foil.",
-         "Play a session back on the map with live speed, distance and heart rate.",
-         "Tap a carve or a glide in the lists below the map to see where it happened.",
-         "Split a recording into parts with their own sport, and cut the start or end of a single run.",
-         "A new track colour compares your speed with the optimal speed of your foil, and you can set the speed scale yourself.",
-         "Hide your weight from other riders and see how it changed over time.",
-         "Export all raw data as CSV or the original file, and finish a recording whose upload got stuck.",
-         "Foil statistics show the lowest speed each foil can hold, and the watch statistics can be searched.",
-     ]},
+    # iPhone + Apple Watch 1.1.75 (Build 87) am 27.12. 08:00 eingereicht, am 28.12. FREIGEGEBEN (Apple-Mail + Store-Lookup; s. _APP_META["ios"]); 8 Punkte + Ereignis im Changelog mit ios 1.1.75 (Android 1.1.59 dort spaeter ergaenzen).
     # iPhone + Apple Watch 1.1.74 (Build 86) am 25.12. 07:23 eingereicht, am 26.12. FREIGEGEBEN (Apple-Mail + Store-Lookup; s. _APP_META["ios"]); Punkte + Ereignis im Changelog.
     # Android 1.1.56 / Wear 1.2.56 (71 / 1067) am 22.12. eingereicht, am 24.12. LIVE (Play-Mail; s. _APP_META["android"]/["wear"]); Punkte im Changelog mit android 1.1.56.
     # iPhone + Apple Watch 1.1.73 (Build 85) am 22.12. 16:46 eingereicht, am 22.12. FREIGEGEBEN (Apple-Mail; s. _APP_META["ios"]); Punkte + Ereignis im Changelog.
