@@ -1913,7 +1913,7 @@ Nebenbei gefragt (kein Fehler): Uhr zeigt 2–3 Laeufe, Server 5+ — Uhr zaehlt
   (`?tab=bestenliste&ptag=JJJJ-MM-TT[&psport=mix]`), gemerkte Filter bleiben. Im Board fuehren Datum und Tagespunkte des Rasters dorthin.
   Server `GET /api/community/performance/tag` aus denselben Tageswerten wie Raster und Saison (nicht `leaders`: keine Sperren, Frist, Punkte);
   an echten Daten 280 von 280 Plaetzen gleich dem Raster. `friends=`/`region=` wirken auf `/performance*` nicht mehr (haetten den gemeinsamen
-  10-min-Cache eingeengt). Web `PerformanceTag.tsx`. **🔲 Apps erst, wenn es im Web gut ist (Jan 28.12.)**, 🔲 dann Changelog-Punkt.
+  10-min-Cache eingeengt). Web `PerformanceTag.tsx`. **🔲 Apps erst, wenn es im Web gut ist (Jan 28.12.)**, ✅ Changelog-Punkt (web) + Antwort an den Fahrer 28.12.; beim App-Release android/ios an diesem Punkt ergaenzen.
   Mitmach-Punkt (+1) steht nur bei „Zeit auf dem Foil“ (Jan 28.12.), dort bei jedem Fahrer: einmal je Tag, in vier Listen saehe er wie +4 aus.
   🔲 Eigener Chat fuer die Saison (selber Fahrer): offen, Vorschlag abwarten, ob es im Januar Bedarf gibt.
 - 📝 **PLAN sichtbarer machen:** (1) Abzeichen am Reiter („Saison 2027“, ab 1.1.), (2) Streifen „Sieger von gestern“ (vier Kategorien)
