@@ -89,6 +89,7 @@
   "analysis/bausteine/laufstart_002.py": "613a8ba5fe26371f",
   "analysis/bausteine/pumpgleit_002.py": "edc065c3fd42747d",
   "analysis/bausteine/pumpgleit_003.py": "0baeee2bd49eeeb5",
+  "analysis/bausteine/pumpgleit_004.py": "15b753839bf7b4f5",
   "analysis/bausteine/schwung_002.py": "8b89f48fb6c57b5f",
   "analysis/bausteine/schwung_003.py": "e731747156096109",
   "analysis/bausteine/schwung_004.py": "671f4460a7adaaff",
@@ -313,6 +314,14 @@
    "neu": [
     "analysis/bausteine/pumpgleit_003.py",
     "data/sportarten.json:jump_rope"
+   ],
+   "rueckwirkend_alle": [],
+   "grund": null
+  },
+  {
+   "am": "2026-12-28T19:44:30Z",
+   "neu": [
+    "analysis/bausteine/pumpgleit_004.py"
    ],
    "rueckwirkend_alle": [],
    "grund": null

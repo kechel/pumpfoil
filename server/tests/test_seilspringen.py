@@ -6,7 +6,8 @@ import json
 import numpy as np
 import pytest
 
-from app.analysis.bausteine import pumpgleit_003 as P
+from app.analysis.bausteine import pumpgleit_003 as P3
+from app.analysis.bausteine import pumpgleit_004 as P
 from app.analysis.rechenwege import datei_fuer
 
 
@@ -30,13 +31,14 @@ PLAN = [(5, None), (20, 120), (5, None), (42, 130), (6, None), (2, 110), (5, Non
 
 
 def test_rechenweg():
-    assert datei_fuer("jump_rope", "pumpgleit", None) == "pumpgleit_003"
-    assert datei_fuer("pumpfoil", "pumpgleit", None) != "pumpgleit_003"
+    assert datei_fuer("jump_rope", "pumpgleit", None) == "pumpgleit_004"
+    assert datei_fuer("pumpfoil", "pumpgleit", None) not in ("pumpgleit_003", "pumpgleit_004")
     assert datei_fuer("ski_alpin", "pumpgleit", None) == "pumpgleit_002"
 
 
+@pytest.mark.parametrize("P", [P3, P])
 @pytest.mark.parametrize("hz", [25.0, 50.0, 100.0])
-def test_zaehlt_spruenge(hz):
+def test_zaehlt_spruenge(hz, P):
     s, versuche = P.serien(*_signal(PLAN, hz))
     assert [abs(a["spruenge"] - n) <= 1 for a, n in zip(s, (20, 42, 8))] == [True] * 3 and len(s) == 3
     assert versuche == 1                                                     # die zwei Spruenge
@@ -51,6 +53,25 @@ def test_ruhe_und_unrhythmisches_zaehlt_nicht():
     wild = np.concatenate([x, x[:1] + wild - wild.mean(0), x])
     s, _ = P.serien(np.arange(len(wild)) / 25.0, wild)
     assert sum(a["spruenge"] for a in s) <= 6
+
+
+def test_an_und_ausschwingen_ist_kein_sprung():
+    """Fassung 004: halb so starke Bewegungen direkt vor und nach der Serie zaehlen nicht, in 003 zaehlten sie mit."""
+    def schwung(t):
+        w = 2 * np.pi * 2.0 * t
+        return np.stack([0.9 * np.sin(w), 0.5 * np.cos(w) + 0.2 * np.sin(2 * w), -0.9 * np.cos(w)], 1)
+    ruhe = np.tile([0.0, 0.0, 1.0], (100, 1))
+    klein = np.arange(12) / 25.0
+    serie = schwung(np.arange(int(15 / 2.0 * 25)) / 25.0) + [0, 0, 1.6]
+    x = np.concatenate([ruhe, 0.38 * schwung(klein) + [0, 0, 1.45], serie, 0.38 * schwung(klein) + [0, 0, 1.45], ruhe])
+    x = x + np.random.default_rng(2).normal(0, 0.03, x.shape)
+    t = np.arange(len(x)) / 25.0
+    alt, neu = P3.serien(t, x)[0], P.serien(t, x)[0]
+    assert len(neu) == 1 and abs(neu[0]["spruenge"] - 15) <= 1 and alt[0]["spruenge"] > neu[0]["spruenge"]
+
+
+def test_gebunden_an_fassung_004():
+    assert P.zusammenfassung([], 0)["v"] == "seil-2" and P3.zusammenfassung([], 0)["v"] == "seil-1"
 
 
 def test_gedehnter_blockanfang():
@@ -105,7 +126,7 @@ def test_ganze_auswertung(client, monkeypatch, gps):
         sid = s.id
     a = client.get(f"/api/sessions/{sid}", headers=auth).json()["analysis"]
     seil = a["metrics"]["seil"]
-    assert seil["serien"] == 3 and seil["versuche"] == 1 and abs(seil["max_spruenge"] - 42) <= 1 and seil["max_lauf"] == 1
+    assert seil["v"] == "seil-2" and seil["serien"] == 3 and seil["versuche"] == 1 and abs(seil["max_spruenge"] - 42) <= 1 and seil["max_lauf"] == 1
     laeufe = a["segments"] or seil["liste"]
     assert len(laeufe) == 3 and laeufe[1]["t_start_clock_ms"] is not None
     assert (laeufe[1]["hr_avg"] is not None) == gps

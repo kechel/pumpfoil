@@ -61,11 +61,15 @@ Sonder-Einstellungen der Tester stehen dabei, damit sie keinen Versionsvergleich
 - **🟡 23.12. — Android 1.1.57 (72) in der HUAWEI AppGallery EINGEREICHT** (Jans Meldung; ohne Festland-China): Protokoll der
   HUAWEI-Strecke, lesbare Anmeldefehler, richtiger Fingerabdruck der Uhren-App. **Nach der Freigabe:** Pumpfoil GT 1.0.12 bauen und
   einreichen. Google Play: statt 1.1.57 gleich 1.1.58 (s. oben).
+- **🟢 28.12. — Seilspringen Fassung `pumpgleit_004` (Jans OK, rueckwirkend, 2 Sessions):** Abgleich mit einer mitgezaehlten Aufnahme
+  (28 Serien, Reihenfolge passt durchgehend). 003 zaehlte An-/Ausschwingen mit: 22 vergleichbare Serien 299 statt 257, jetzt 265 (mittlerer
+  Fehler 1,9 → 0,6). Gipfel zaehlt ab der halben Median-Hoehe der Serie; Rhythmus notfalls ohne die Raender gemessen (`MIN_R` 0,28 stattdessen verdoppelte die Fehlserien). Nicht behebbar: eine Serie fehlt, eine ist
+  gekuerzt, weil der Accel schwieg (OPPO Watch X2; Luecke am Anfang ab Wear 1.2.57 behoben, der zweite Aussetzer nach 221 s nicht geklaert).
 - **🟢 26.12. — Neue Sportart Seilspringen (`jump_rope`, Wunsch eines Nutzers, Jans OK), Server + Web.** Gruppe `fitness`, eigener Rechenweg:
   letzte Stufe `pumpgleit_003` ersetzt die Laeufe durch Serien nur aus der Beschleunigung (auch ohne GPS), `metrics.seil` + Lauf-Form in
   `segments_json` (nur mit Spur). Unter 3 Spruengen = Versuch, Doppelsprung = ein Sprung. `app/training.py`: Ort beim Anlegen/Umstellen
   verborgen, kein Spot; zaehlt nicht als Foilen. Tests `test_seilspringen.py`. An der einzigen Aufnahme aendern andere Aktiv-Schwellen
-  (0,25-0,55 g) die Summe um hoechstens 10 %, die laengste Serie (42) gar nicht. **🔲 Offen:** mitgezaehlte Serien des Melders zum Abgleich;
+  (0,25-0,55 g) die Summe um hoechstens 10 %, die laengste Serie (42) gar nicht. **✅ 28.12.** Abgleich mit mitgezaehlten Serien. **🔲 Offen:**
   Puls drinnen (Wear schickt ihn nur mit Positionen). **✅ 28.12. in beiden Apps (Android 1.1.59, iOS 1.1.76; `LaufArt.kt` / `LaufArt.swift`):** Kacheln und Tabelle mit Spruengen/Takt
   statt Strecke/Tempo, keine Karte (Web: `istSeil` in `SessionDetail.tsx`, `SessionStats` in `Sessions.tsx`), ohne Spur `metrics.seil.liste`.
 - **🟢 25.12. — Neue Sportart Skitour (`ski_touring`, Wunsch eines Nutzers, Jans OK), Server + Web.** Eigener Rechenweg: Abfahrt erst ab 6 Hm

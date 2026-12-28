@@ -1973,12 +1973,12 @@
       "merkmale": {
         "erkennung": {
           "status": "live",
-          "en": "Streaks, jumps and rhythm come from the acceleration at the wrist, so it also works indoors without GPS. Fewer than 3 jumps is an attempt; a double-under counts as one jump.",
+          "en": "Streaks, jumps and rhythm come from the acceleration at the wrist, so it also works indoors without GPS. Fewer than 3 jumps is an attempt; a double-under counts as one jump. Swinging in and out does not count.",
           "seit": "2026-12-26",
           "wo": [
             "server"
           ],
-          "notiz": "Baustein pumpgleit_003 (Rechenweg jump_rope). Schwellen an EINER Aufnahme gewaehlt, keine mitgezaehlte Wahrheit."
+          "notiz": "Baustein pumpgleit_004 (Rechenweg jump_rope). Abgleich 28.12. mit einer mitgezaehlten Aufnahme (ein Fahrer): 22 Serien, mittlerer Fehler 0,6 Spruenge je Serie (Fassung 003: 1,9)."
         },
         "kennzahlen": {
           "status": "live",
