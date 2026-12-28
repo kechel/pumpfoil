@@ -104,8 +104,9 @@ function Inhalt({ tag, sport, onTag }: { tag: string; sport: PerfSport; onTag: (
               </h4>
               {!x || x.top.length === 0 ? <p className="text-xs text-slate-400">—</p> : (
                 <div className="space-y-1.5">
-                  {x.top.map((z, i) => <Reihe key={z.user_id ?? `${i}-${z.name}`} z={z} kat={k} />)}
-                  <Darunter ich={x.ich} freunde={x.freunde} kat={k} />
+                  {x.top.map((z, i) => <Reihe key={z.user_id ?? `${i}-${z.name}`} z={z} kat={k} plus={x.mitmachen} />)}
+                  <Darunter ich={x.ich} freunde={x.freunde} kat={k} plus={x.mitmachen} />
+                  {x.mitmachen > 0 && <p className="text-xs text-slate-400">{t("perf.saison.mitmachen", { n: x.mitmachen })}</p>}
                   {!x.gewertet && <p className="text-xs text-slate-400">{t("perf.tagZuWenig", { n: d.min_feld })}</p>}
                 </div>
               )}
@@ -119,19 +120,19 @@ function Inhalt({ tag, sport, onTag }: { tag: string; sport: PerfSport; onTag: (
 }
 
 /** Unter Platz 10: die eigene Zeile und die Freunde, nach Platz — wie bei den Ranglisten. */
-function Darunter({ ich, freunde, kat }: { ich: PerfTagZeile | null; freunde: PerfTagZeile[]; kat: Kat }) {
+function Darunter({ ich, freunde, kat, plus }: { ich: PerfTagZeile | null; freunde: PerfTagZeile[]; kat: Kat; plus: number }) {
   const unten = [...(ich ? [{ z: ich, ich: true }] : []), ...freunde.map((z) => ({ z, ich: false }))]
     .sort((a, b) => a.z.platz - b.z.platz || Number(b.ich) - Number(a.ich));
   if (unten.length === 0) return null;
   return (
     <>
       <div className="text-center text-xs leading-none text-slate-400" aria-hidden>⋮</div>
-      {unten.map((u, i) => <Reihe key={u.z.user_id ?? `u${i}`} z={u.z} kat={kat} ich={u.ich} />)}
+      {unten.map((u, i) => <Reihe key={u.z.user_id ?? `u${i}`} z={u.z} kat={kat} ich={u.ich} plus={plus} />)}
     </>
   );
 }
 
-function Reihe({ z, kat, ich = false }: { z: PerfTagZeile; kat: Kat; ich?: boolean }) {
+function Reihe({ z, kat, ich = false, plus = 0 }: { z: PerfTagZeile; kat: Kat; ich?: boolean; plus?: number }) {
   const t = useT();
   const inhalt = (
     <>
@@ -141,6 +142,7 @@ function Reihe({ z, kat, ich = false }: { z: PerfTagZeile; kat: Kat; ich?: boole
       {/* feste Breite, damit die Werte untereinander stehen; ohne Punkte bleibt die Stelle leer */}
       <span className="w-8 shrink-0 text-right text-sm font-semibold tabular-nums text-brand-700 dark:text-brand-300"
         title={z.punkte ? `${z.punkte} ${t("perf.saison.punkte")}` : undefined}>{z.punkte ? `+${z.punkte}` : ""}</span>
+      {plus > 0 && <span className="shrink-0 text-xs tabular-nums text-slate-400" title={t("perf.saison.mitmachen", { n: plus })}>+{plus}</span>}
     </>
   );
   return (

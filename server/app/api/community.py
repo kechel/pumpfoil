@@ -4412,11 +4412,14 @@ def performance_tag(tag: str, sport: str = "pumpfoil", user: models.User = Depen
             if u in extra:
                 z.update(heimat=extra[u].get("heimat"), land=extra[u].get("land"))
             return z
-        top = reihe[:10]
-        unten = [u for u in reihe[10:] if u != user.id and ist_freund(u)][:FREUNDE_MAX]
+        # Gleichstand auf Platz 10: alle zeigen, die ihn teilen — sie bekommen auch alle die Punkte
+        top = [u for u in reihe if sum(1 for x in sortiert if x > werte[u]) < 10]
+        unten = [u for u in reihe[len(top):] if u != user.id and ist_freund(u)][:FREUNDE_MAX]
         ich = user.id if user.id in werte and user.id not in top else None
         gezeigt |= set(top) | set(unten) | ({ich} if ich else set())
-        out["kategorien"][kat] = {"feld": len(werte), "gewertet": gewertet, "top": [zeile(u) for u in top],
+        # Der Mitmach-Punkt (einmal je Tag) steht nur bei der Zeit auf dem Foil (Jan 28.12.2026): dort ist jeder mit einem Lauf genau
+        # einmal dabei (an allen Tagen geprueft); in jeder Liste saehe er wie vier Punkte aus.
+        out["kategorien"][kat] = {"feld": len(werte), "gewertet": gewertet, "mitmachen": int(kat == "foil_time_day"), "top": [zeile(u) for u in top],
                                   "ich": zeile(ich) if ich else None, "freunde": [zeile(u) for u in unten]}
     # Session, Lauf und Flagge erst fuer die gezeigten Fahrer
     uids = [u for u in gezeigt if isinstance(u, int)]

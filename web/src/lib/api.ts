@@ -878,7 +878,8 @@ export interface PerfTagZeile {
 }
 export interface PerfTag {
   sport: string; tag: string; ab: string; heute: string; vorlaeufig: boolean; min_feld: number; quellen: string[];
-  kategorien: Record<string, { feld: number; gewertet: boolean; top: PerfTagZeile[]; ich: PerfTagZeile | null; freunde: PerfTagZeile[] }>;
+  // mitmachen: 1 Punkt fuer jede Zeile dieser Liste (nur Zeit auf dem Foil; einmal je Tag)
+  kategorien: Record<string, { feld: number; gewertet: boolean; mitmachen: number; top: PerfTagZeile[]; ich: PerfTagZeile | null; freunde: PerfTagZeile[] }>;
 }
 export interface LeaderRow {
   user_id?: number | null;   // fuer den Online-Punkt am Profilbild (Server additiv seit 01.10.2026)

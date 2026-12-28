@@ -312,7 +312,7 @@ def test_tageswertung(client):
     assert (lauf["top"][0]["user_id"], lauf["top"][0]["run_idx"], lauf["ich"]) == (ich, 2, None)
     zeit = d["kategorien"]["foil_time_day"]["top"][0]
     assert (zeit["user_id"], zeit["wert"], zeit["session_id"], "run_idx" in zeit) == (ich, 800.0, zweite, False)
-    assert d["kategorien"]["sprint_60s"] == {"feld": 0, "gewertet": False, "top": [], "ich": None, "freunde": []}
+    assert d["kategorien"]["sprint_60s"] == {"feld": 0, "gewertet": False, "mitmachen": 0, "top": [], "ich": None, "freunde": []}
     # dieselben Plaetze wie im eigenen Raster
     raster = client.get("/api/community/performance", headers=kopf).json()["kategorien"]
     for kat, x in d["kategorien"].items():
@@ -322,6 +322,22 @@ def test_tageswertung(client):
     # der mitgeschickte Filter hat die gemeinsamen Tageswerte nicht eingeengt
     assert len(community._perf_tageswerte(SessionLocal(), "pumpfoil", "sprint_100m",
                                           community._perf_kategorien()["sprint_100m"])["2026-09-14"]) == 14
+    # Alles, was zu einem Fahrer dasteht, ergibt seine Tagespunkte der Saison: Platzpunkte + ein Mitmach-Punkt (bei der Foil-Zeit)
+    assert {kat: x["mitmachen"] for kat, x in d["kategorien"].items() if x["mitmachen"]} == {"foil_time_day": 1}
+    summe = sum(z["punkte"] + x["mitmachen"] for x in d["kategorien"].values()
+                for z in x["top"] + ([x["ich"]] if x["ich"] else []) if z["user_id"] == ich)
+    community._SAISON_CACHE.clear()
+    db = SessionLocal()
+    try:
+        assert community._saison_tabelle(db, "pumpfoil", "2026-09-14", "2026-09-14")[ich]["punkte"] == summe
+    finally:
+        db.close()
+    # Gleichstand auf Platz 10: beide stehen in der Liste (beide bekommen die Punkte)
+    _session(andere[10], tag + timedelta(hours=3), 8.0 - 9 / 10, 100.0)
+    community._PERF_CACHE.clear()
+    s = client.get("/api/community/performance/tag?tag=2026-09-14", headers=kopf).json()["kategorien"]["sprint_100m"]
+    assert [(z["platz"], z["punkte"]) for z in s["top"][-2:]] == [(10, 2), (10, 2)] and len(s["top"]) == 11
+    assert s["ich"]["platz"] == 14 and [z["platz"] for z in s["freunde"]] == [12]
     # ausserhalb der Daten: auf den Rand gesetzt; Unsinn: 422
     assert client.get("/api/community/performance/tag?tag=2020-01-01", headers=kopf).json()["tag"] == "2026-08-01"
     zukunft = client.get("/api/community/performance/tag?tag=2099-01-01", headers=kopf).json()
