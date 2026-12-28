@@ -76,7 +76,7 @@ fun OptimalLegende(opt: Double, modifier: Modifier = Modifier) {
 /** Auto-Skala: kleinstes bis groesstes Tempo der Laeufe bzw. des gewaehlten Laufs (Web computeAutoRange); null ohne Laeufe. */
 internal fun autoTempoSkala(track: Track, segs: List<Segment>, lauf: Int?, win: Int): Pair<Double, Double>? {
     val sp = track.speedsFor(win)
-    val bereiche = lauf?.let { segs.getOrNull(it) }?.let { listOf(it) } ?: segs
+    val bereiche = lauf?.let { segs.getOrNull(it) }?.let { listOf(it) } ?: segs.filterNot { it.istAufstieg }
     var lo = Double.MAX_VALUE; var hi = -1.0
     for (g in bereiche) for (i in g.iStart..g.iEnd) { val v = (sp.getOrNull(i) ?: continue) * 3.6; if (v < lo) lo = v; if (v > hi) hi = v }
     if (hi < 0) return null
@@ -169,7 +169,7 @@ fun CarveListe(carve: CarveData, segs: List<Segment>, lauf: Int?, gewaehlt: Int?
         (if (auf) liste else liste.take(KURZ)).forEach { c ->
             val an = gewaehlt == c.ci
             Knopf(an, { if (an) onWahl(null, null) else onWahl(c.ci, c.lauf.takeIf { it >= 0 }) },
-                (if (c.lauf >= 0) "#${c.lauf + 1} · " else "") + (if (c.links) "↺" else "↻") + " ${Math.round(c.rot)}° · ", "%.2f g".format(c.last))
+                (if (c.lauf >= 0) "#${segs.laufNr(c.lauf)} · " else "") + (if (c.links) "↺" else "↻") + " ${Math.round(c.rot)}° · ", "%.2f g".format(c.last))
         }
     }
 }

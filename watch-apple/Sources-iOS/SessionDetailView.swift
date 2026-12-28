@@ -34,6 +34,9 @@ struct SessionDetailView: View {
         let g: String = session?.sport_profil?.gruppe ?? Sportarten.gruppe(session?.sport_class)
         return g == "schnee"
     }
+    private var istTour: Bool { session?.sport_class == "ski_touring" }
+    /// Seilspringen (web istSeil, 26.12.2026): auf der Stelle — Serien mit Spruengen statt Karte, Strecke, Tempo, Abspielen.
+    private var istSeil: Bool { session?.sport_class == "jump_rope" }
     /// Tempo-Faerbung (km/h): bisher fest 8-25, Wind 10-40 aus dem Profil.
     private var tempoSkala: (Double, Double) {
         let t: [Double] = session?.sport_profil?.tempo_skala ?? []
@@ -842,7 +845,7 @@ struct SessionDetailView: View {
         let ohneLaeufe = (s.analysis?.segments ?? []).isEmpty
         if let m = s.analysis?.metrics,
            // Am Brett KEIN Nur-GPS-Hinweis (Jan, 03.10.2026) — dort ist die GPS-Erkennung gewollt.
-           (m.detection == "gps_only" && m.model_skipped != "board") || (m.gps_frozen == true && ohneLaeufe),
+           (m.detection == "gps_only" && !istSeil && m.model_skipped != "board") || (m.gps_frozen == true && ohneLaeufe),
            s.status != "live" {
             Text(nurGpsText(m, ohneLaeufe: ohneLaeufe))
                 .font(.subheadline)
@@ -1255,6 +1258,7 @@ struct SessionDetailView: View {
     // AnyView -> der Type-Checker sieht die lets als normale Statements (nicht im Result-Builder).
     // Die Werte stecken zusaetzlich in EINEM typisierten Wert, die Zeilen in eigenen Teil-Views.
     private func trackSection(_ s: SessionDetail) -> some View {
+        if istSeil { return AnyView(EmptyView()) }   // Seilspringen: keine Karte, die Tabelle reicht
         // Karte auch OHNE erkannte Laeufe: die PWA zeichnet dann die komplette Spur, Android und
         // iOS blendeten sie ganz aus. Wer prueft, ob seine Uhr ueberhaupt ortet, sah damit NICHTS
         // und hielt die App fuer kaputt (Meldung 04.09.: „Karte sehe ich keine noch").
@@ -1349,7 +1353,7 @@ struct SessionDetailView: View {
         let segs: [Segment] = session?.analysis?.segments ?? []
         var lo: Double = .greatestFiniteMagnitude
         var hi: Double = -1
-        for (r, g) in segs.enumerated() where selectedRun == nil || selectedRun == r {
+        for (r, g) in segs.enumerated() where selectedRun == nil ? !g.istAufstieg : selectedRun == r {
             let a: Int = max(0, g.i_start)
             let b: Int = min(g.i_end, tempo.count - 1)
             if a > b { continue }
@@ -1399,7 +1403,11 @@ struct SessionDetailView: View {
             if a <= b { idx.append(contentsOf: a...b) }
         }
         if let r = selectedRun, segs.indices.contains(r) { dazu(segs[r]) }
-        else if !segs.isEmpty { segs.forEach { dazu($0) } }
+        else if !segs.isEmpty {
+            segs.zeitfolge().forEach { dazu(segs[$0]) }
+            // Aufstieg und Abfahrt teilen sich am Gipfel Punkte: keinen zweimal
+            if segs.contains(where: { $0.istAufstieg }) { idx = Array(Set(idx)).sorted() }
+        }
         else { idx = Array(0..<n) }
         abspieler.setze(AbspielBahn(idx: idx, zeiten: punktZeiten(s, n), punkte: track.geometry.coordinates))
     }
@@ -1470,8 +1478,9 @@ struct SessionDetailView: View {
     }
 
     private func carveListe(_ alle: [CarveEintrag]) -> some View {
+        let segs: [Segment] = session?.analysis?.segments ?? []
         let zeilen: [KartenListenEintrag] = alle.map { (c: CarveEintrag) -> KartenListenEintrag in
-            let lauf: String = c.lauf.map { "#\($0 + 1) · " } ?? ""
+            let lauf: String = c.lauf.map { "#" + segs.laufNr($0) + " · " } ?? ""
             return KartenListenEintrag(id: c.id, text: lauf + (c.links ? "↺ " : "↻ ") + "\(Int(c.grad.rounded()))°",
                                        wert: String(format: "%.2f g", c.last))
         }
@@ -2151,7 +2160,7 @@ struct SessionDetailView: View {
     }
 
     private func runLabel(_ idx: Int) -> String {
-        Loc.t("home.runs", lang) + " #\(idx + 1)"
+        Loc.t("home.runs", lang) + " #" + (session?.analysis?.segments ?? []).laufNr(idx)
     }
 
     // Farb-Legende (min→max Verlauf) für den gewählten Modus — wie PWA/Android.
@@ -2382,6 +2391,11 @@ struct SessionDetailView: View {
 
     @ViewBuilder private func statsRaster(_ a: Analysis, _ s: SessionDetail) -> some View {
         welleOhneRichtungHinweis(a, s)
+        if istSeil && s.status != "live" && a.metrics?.seil == nil {
+            Text(Loc.t("sd.seilNoData", lang)).font(.subheadline).foregroundStyle(.secondary)
+                .frame(maxWidth: .infinity, alignment: .leading).padding(12)
+                .background(RoundedRectangle(cornerRadius: 12).fill(Color.secondary.opacity(0.1)))
+        }
         let stats = buildStats(a, s)
         LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 12) {
             ForEach(stats) { st in
@@ -2516,6 +2530,7 @@ struct SessionDetailView: View {
                   onKuerzen: { kuerzenOeffnen($0) },
                   zugeklappt: s.sport_profil?.gruppe == "wind" && !ohneFoil,
                   schnee: istSchnee,
+                  seil: istSeil,
                   // Sprint-Fassung (Jan 18.11.2026, wie Web/Android): „100 m · V7" im Spaltenkopf, nur bei aktiver Ebene.
                   sprintKopf: sprintKopfText(s),
                   sprintTexte: sprintEbeneTexte,
@@ -2860,6 +2875,7 @@ struct SessionDetailView: View {
     }
 
     private func buildStats(_ a: Analysis, _ s: SessionDetail) -> [StatItem] {
+        if istSeil { return seilStats(a, s) }
         if istSchnee { return schneeStats(a, s) }
         let segs = a.segments ?? []
         let m = a.metrics
@@ -2950,28 +2966,76 @@ struct SessionDetailView: View {
         let segs: [Segment] = a.segments ?? []
         let m: Metrics? = a.metrics
         var out: [StatItem] = []
-        if let v = a.total_distance_m { out.append(StatItem(Loc.t("compare.distance", lang), schneeDist(v))) }
-        if let d = s.duration_ms {
-            let ms: Int = (s.trim_end_ms ?? d) - (s.trim_start_ms ?? 0)
-            out.append(StatItem(Loc.t("sd.duration", lang), fmtLaufDauer(Double(ms) / 1000)))
+        // Ski/Snowboard alpin (web, 07.12.2026): zuerst die Strecke auf Ski/Board ohne Lifte, dann die Gesamtstrecke MIT Lift
+        if !istTour, let v = a.foiling_distance_m {
+            out.append(StatItem(Loc.t(s.sport_class == "ski_alpin" ? "sd.snowDistSki" : "sd.snowDistBoard", lang), schneeDist(v)))
         }
-        let abf: Int = m?.abfahrten ?? segs.count
+        if let v = a.total_distance_m { out.append(StatItem(Loc.t(istTour ? "compare.distance" : "sd.totalDistanceLift", lang), schneeDist(v))) }
+        if let d = sessionDauer(s) { out.append(StatItem(Loc.t("sd.duration", lang), d)) }
+        if istTour { out += tourKacheln(a, m) }
+        let erkannt: [Int] = segs.erkannt      // laengste/weiteste/schnellste = Abfahrten
+        let abf: Int = m?.abfahrten ?? erkannt.count
         out.append(StatItem(Loc.t("schnee.abfahrten", lang), String(abf)))
         if let lf = m?.lifte, !lf.isEmpty { out.append(StatItem(Loc.t("schnee.lift", lang), liftText(lf))) }
         out += schwungKacheln(m?.schwuenge)
         out += hoehenKacheln(m?.hoehe)
         if let v = m?.avg_speed_mps { out.append(StatItem(Loc.t("sd.avgSpeed", lang), String(format: "%.1f km/h", v * 3.6))) }
-        let bestSpeedIdx: Int? = segs.indices.max { (segs[$0].max_speed_mps ?? 0) < (segs[$1].max_speed_mps ?? 0) }
+        let bestSpeedIdx: Int? = erkannt.max { (segs[$0].max_speed_mps ?? 0) < (segs[$1].max_speed_mps ?? 0) }
         if let v = a.max_speed_mps { out.append(StatItem(Loc.t("home.topSpeed", lang), String(format: "%.1f km/h", v * 3.6), runIdx: bestSpeedIdx)) }
         if let hf = m?.avg_hr_foil, hf > 0 {
             let gesamt: (String, String)? = m?.avg_hr.map { (Loc.t("sd.avgHrTotal", lang), String(format: "%.0f", $0)) }
             out.append(StatItem(Loc.t("schnee.pulsFahrten", lang), String(format: "%.0f", hf), wechsel: gesamt))
         } else if let v = m?.avg_hr, v > 0 { out.append(StatItem(Loc.t("sd.avgHr", lang), String(format: "%.0f", v))) }
         if let v = m?.max_hr, v > 0 { out.append(StatItem(Loc.t("sd.maxHr", lang), String(format: "%.0f", v))) }
-        let longestIdx: Int? = segs.indices.max { (segs[$0].duration_s ?? 0) < (segs[$1].duration_s ?? 0) }
-        let farthestIdx: Int? = segs.indices.max { (segs[$0].distance_m ?? 0) < (segs[$1].distance_m ?? 0) }
+        let longestIdx: Int? = erkannt.max { (segs[$0].duration_s ?? 0) < (segs[$1].duration_s ?? 0) }
+        let farthestIdx: Int? = erkannt.max { (segs[$0].distance_m ?? 0) < (segs[$1].distance_m ?? 0) }
         if let i = longestIdx, let v = segs[i].duration_s { out.append(StatItem(Loc.t("home.longestRun", lang), fmtLaufDauer(v), runIdx: i)) }
         if let i = farthestIdx, let v = segs[i].distance_m { out.append(StatItem(Loc.t("home.farthestRun", lang), schneeDist(v), runIdx: i)) }
+        return out
+    }
+
+    /// Aktive Zeit im Zuschnitt (duration_ms), nie ended_at - started_at.
+    private func sessionDauer(_ s: SessionDetail) -> String? {
+        guard let d = s.duration_ms else { return nil }
+        let ms: Int = (s.trim_end_ms ?? d) - (s.trim_start_ms ?? 0)
+        return fmtLaufDauer(Double(ms) / 1000)
+    }
+
+    /// Skitour (web, 25.12.2026): Aufstieg ohne Pausen, dann Hoehenmeter bergab und Strecke der Abfahrten.
+    private func tourKacheln(_ a: Analysis, _ m: Metrics?) -> [StatItem] {
+        var out: [StatItem] = []
+        if let w = m?.aufstieg {
+            if let v = w.hm { out.append(StatItem(Loc.t("sd.elevUphill", lang), String(Int(v.rounded())) + " m")) }
+            if let v = w.zeit_s, v > 0 { out.append(StatItem(Loc.t("sd.climbTime", lang), fmtLaufDauer(v))) }
+            if let v = w.hm_h { out.append(StatItem(Loc.t("sd.climbRate", lang), String(Int(v.rounded())) + " m/h")) }
+        }
+        if let v = m?.hoehe?.ab { out.append(StatItem(Loc.t("sd.elevDownhill", lang), String(v) + " m")) }
+        if let v = a.foiling_distance_m { out.append(StatItem(Loc.t("sd.descentDist", lang), schneeDist(v))) }
+        return out
+    }
+
+    /// Seilspringen (web, 26.12.2026): Spruenge und Serien statt Strecke und Tempo.
+    private func seilStats(_ a: Analysis, _ s: SessionDetail) -> [StatItem] {
+        let segs: [Segment] = a.segments ?? []
+        let m: Metrics? = a.metrics
+        var out: [StatItem] = []
+        if let w = m?.seil {
+            let beste: Int? = w.max_lauf.flatMap { segs.indices.contains($0) ? $0 : nil }
+            out.append(StatItem(Loc.t("sd.seilLongest", lang), w.max_spruenge.map { String($0) } ?? "–", runIdx: beste,
+                                sub: Loc.t("sd.seilJumps", lang)))
+            let laengste: Int? = segs.indices.max { (segs[$0].duration_s ?? 0) < (segs[$1].duration_s ?? 0) }
+            if let i = laengste, let v = segs[i].duration_s {
+                out.append(StatItem(Loc.t("sd.seilLongestTime", lang), fmtLaufDauer(v), runIdx: i))
+            }
+            out.append(StatItem(Loc.t("sd.seilJumps", lang), String(w.spruenge ?? 0)))
+            out.append(StatItem(Loc.t("sd.seilStreaks", lang), String(w.serien ?? 0)))
+            out.append(StatItem(Loc.t("sd.seilAttempts", lang), String(w.versuche ?? 0)))
+            out.append(StatItem(Loc.t("sd.swRhythm", lang), w.takt_min.map { String(Int($0.rounded())) + " /min" } ?? "–"))
+            if let z = w.zeit_s { out.append(StatItem(Loc.t("sd.seilTime", lang), fmtLaufDauer(z))) }
+        }
+        if let d = sessionDauer(s) { out.append(StatItem(Loc.t("sd.duration", lang), d)) }
+        if let v = m?.avg_hr, v > 0 { out.append(StatItem(Loc.t("sd.avgHr", lang), String(format: "%.0f", v))) }
+        if let v = m?.max_hr, v > 0 { out.append(StatItem(Loc.t("sd.maxHr", lang), String(format: "%.0f", v))) }
         return out
     }
 
@@ -2987,7 +3051,7 @@ struct SessionDetailView: View {
     private func hoehenKacheln(_ h: HoehenZahlen?) -> [StatItem] {
         guard let h = h else { return [] }
         var out: [StatItem] = []
-        if let ab = h.ab {
+        if !istTour, let ab = h.ab {
             out.append(StatItem(Loc.t("schnee.hm", lang), String(ab) + " m", sub: Loc.t("schnee.bergab", lang)))
         }
         if let hi = h.max, let lo = h.min {
@@ -4431,6 +4495,8 @@ private struct RunsTable: View {
     /// Ski/Snowboard alpin (05.12.2026, web RunsTable `schnee`): Schwung-Spalten statt Min-Tempo, Pump-, Takt-, Watt-, Puls-
     /// verlaufs- und Gleitspalten.
     var schnee: Bool = false
+    /// Seilspringen (26.12.2026): Spruenge und Takt statt Strecke und Tempo.
+    var seil: Bool = false
     @State private var offenGesetzt: Bool? = nil
     /// Sprint-Ebene (17.11.2026, web cae0d4c8): Kopf „1 min"/„100 m" und Wert je Lauf; leer = Spalte aus.
     var sprintKopf: String = ""
@@ -4462,7 +4528,7 @@ private struct RunsTable: View {
 
     /// Lauf-Indizes in Anzeige-Reihenfolge (PWA `order`). Ohne Sortierung die Laufreihenfolge.
     private func reihenfolge(_ sp: [Spalte]) -> [Int] {
-        let alle = Array(segments.indices)
+        let alle: [Int] = segments.zeitfolge()
         guard let key = sortKey, let spalte = sp.first(where: { $0.key == key }) else { return alle }
         let werte: [Double?] = segments.map { spalte.sort($0) }
         let auf = sortAsc
@@ -4602,6 +4668,50 @@ private struct RunsTable: View {
 
     private static func gText(_ v: Double?) -> String { v.map { String(format: "%.2f g", $0) } ?? "–" }
 
+    // Skitour mit Vorzeichen: bergauf +, bergab − (web tour)
+    private static func tourHm(_ g: Segment) -> Double? { g.hm ?? g.sw_hm_ab.map { -Double($0) } }
+    private static func tourPct(_ g: Segment) -> Double? { g.steigung_pct ?? g.sw_gefaelle_pct.map { -$0 } }
+    private static func vzText(_ v: Double?) -> String {
+        guard let v = v else { return "–" }
+        let r: Int = Int(v.rounded())
+        let z: String = r > 0 ? "+" : (r < 0 ? "−" : "")
+        return z + String(abs(r))
+    }
+
+    private func tourSpalten() -> [Spalte] {
+        var s: [Spalte] = []
+        s.append(Spalte(key: "swHm", kopf: Loc.t("sd.colElev", lang) + " (m)", breite: 66, sort: { Self.tourHm($0) }) { _, seg in
+            Self.vzText(Self.tourHm(seg))
+        })
+        s.append(Spalte(key: "swGef", kopf: Loc.t("sd.colGrade", lang) + " (%)", breite: 66, sort: { Self.tourPct($0) }) { _, seg in
+            Self.vzText(Self.tourPct(seg))
+        })
+        s.append(Spalte(key: "hmh", kopf: "m/h", breite: 50, sort: { $0.hm_h }) { _, seg in
+            seg.hm_h.map { String(Int($0.rounded())) } ?? "–"
+        })
+        return s
+    }
+
+    private func seilSpalten() -> [Spalte] {
+        var s: [Spalte] = []
+        s.append(Spalte(key: "start", kopf: Loc.t("sd.colStart", lang), breite: 66, sort: { $0.t_start_ms }) { _, seg in self.startUhr(seg) })
+        s.append(Spalte(key: "spruenge", kopf: Loc.t("sd.seilJumps", lang), breite: 64,
+                          sort: { seg in seg.spruenge.map { Double($0) } }) { _, seg in seg.spruenge.map { String($0) } ?? "–" })
+        s.append(Spalte(key: "duration", kopf: Loc.t("sd.colDuration", lang), breite: 58, sort: { $0.duration_s }) { _, seg in
+            seg.duration_s.map { Self.mmss($0) } ?? "–"
+        })
+        s.append(Spalte(key: "takt", kopf: Loc.t("sd.swRhythm", lang) + " (/min)", breite: 72, sort: { $0.takt_min }) { _, seg in
+            seg.takt_min.map { String(Int($0.rounded())) } ?? "–"
+        })
+        s.append(Spalte(key: "seilHr", kopf: Loc.t("sd.colHrAvg", lang), breite: 64, sort: { $0.hr_avg }) { _, seg in
+            Self.bpm(seg.hr_avg.map { Int($0.rounded()) })
+        })
+        s.append(Spalte(key: "seilHrMax", kopf: Loc.t("sd.colMaxHr", lang), breite: 64, sort: { $0.hr_max }) { _, seg in
+            Self.bpm(seg.hr_max.map { Int($0.rounded()) })
+        })
+        return s
+    }
+
     private func schneeSpalten() -> [Spalte] {
         func k(_ key: String) -> String { Loc.t(key, lang).replacingOccurrences(of: "{win}", with: "\(win)") }
         var s: [Spalte] = []
@@ -4643,7 +4753,9 @@ private struct RunsTable: View {
                 seg.sw_pro_min.map { String(format: "%.1f", $0) } ?? "–"
             })
         }
-        if segments.contains(where: { $0.sw_hm_ab != nil }) {
+        if segments.contains(where: { $0.istAufstieg }) {
+            s += tourSpalten()
+        } else if segments.contains(where: { $0.sw_hm_ab != nil }) {
             s.append(Spalte(key: "swHm", kopf: k("schnee.hmSpalte"), breite: 58,
                               sort: { seg in seg.sw_hm_ab.map { Double($0) } }) { _, seg in
                 seg.sw_hm_ab.map { String($0) } ?? "–"
@@ -4662,11 +4774,17 @@ private struct RunsTable: View {
 
     /// „Läufe (4)" bzw. bei Ski/Snowboard „Abfahrten (4)".
     private var titelText: String {
-        let key: String = schnee ? "schnee.abfahrten" : "home.runs"
+        let auf: Int = segments.filter { $0.istAufstieg }.count
+        if auf > 0 {
+            let ab: String = Loc.t("schnee.abfahrten", lang) + " (" + String(segments.count - auf) + ")"
+            return ab + " · " + Loc.t("sd.climbs", lang) + " (" + String(auf) + ")"
+        }
+        let key: String = seil ? "sd.seilStreaks" : (schnee ? "schnee.abfahrten" : "home.runs")
         return Loc.t(key, lang) + " (" + String(segments.count) + ")"
     }
 
     private var spalten: [Spalte] {
+        if seil { return seilSpalten() }
         if schnee { return schneeSpalten() }
         let einheit = PumpUnit.unitLabel(lang)
         // Die PWA-Keys tragen Platzhalter ({win}, {unit}); Loc.t kennt keine Interpolation.
@@ -4804,7 +4922,7 @@ private struct RunsTable: View {
             // Tipp auf "#" stellt die Laufreihenfolge wieder her.
             Button { sortBy(nil) } label: {
                 Text("#").font(.caption2).foregroundStyle(.secondary)
-                    .frame(width: 22, alignment: .leading)
+                    .frame(width: 28, alignment: .leading)
             }
             .buttonStyle(.borderless)
             if !sprintKopf.isEmpty {
@@ -4846,9 +4964,9 @@ private struct RunsTable: View {
         let sel = selected == i
         return HStack(spacing: 8) {
             compareButton(i)
-            Text("\(i + 1)").font(.caption).monospacedDigit()
+            Text(segments.laufNr(i)).font(.caption).monospacedDigit().lineLimit(1).fixedSize()
                 .foregroundStyle(sel ? Color.accentColor : Color.primary)
-                .frame(width: 22, alignment: .leading)
+                .frame(width: 28, alignment: .leading)
             if !sprintKopf.isEmpty { sprintZelle(i, sel) }
             ForEach(Array(sp.enumerated()), id: \.offset) { _, s in
                 Text(s.wert(i, seg))
@@ -4898,7 +5016,9 @@ private struct RunsTable: View {
 
     // Eigene Zelle statt Zeilen-Tap: der Knopf schluckt den Tap, die Zeilen-Auswahl bleibt.
     @ViewBuilder private func excludeButton(_ i: Int) -> some View {
-        if canEdit {
+        if canEdit && segments.indices.contains(i) && segments[i].istAufstieg {
+            Spacer().frame(width: 30)   // Aufstiege sind gerechnet, nicht erkannt: kein Aussortieren/Kuerzen (web)
+        } else if canEdit {
             Menu {
                 if segments.indices.contains(i), segments[i].t_start_session_ms != nil {
                     Button { onKuerzen?(i) } label: { Label(Loc.t("sd.trimRun", lang), systemImage: "scissors") }
@@ -5217,7 +5337,11 @@ struct PulsStreifenKarte: View {
 
     private var zeilen: [Zeile] {
         var out: [Zeile] = []
-        for (k, g) in segments.enumerated() { if let z = zeile(k, g) { out.append(z) } }
+        for k in segments.zeitfolge() {
+            let g: Segment = segments[k]
+            if g.art == "seil" && g.hr_avg == nil { continue }   // Serie vor der ersten Position: die Spur hat dafuer keinen Puls
+            if let z = zeile(k, g) { out.append(z) }
+        }
         return out
     }
 
@@ -5268,7 +5392,7 @@ struct PulsStreifenKarte: View {
             HStack(alignment: .top, spacing: 6) {
                 VStack(alignment: .trailing, spacing: Self.luecke) {
                     ForEach(zs) { z in
-                        Text("#" + String(z.id + 1)).font(.caption2).monospacedDigit().foregroundStyle(.secondary)
+                        Text("#" + segments.laufNr(z.id)).font(.caption2).monospacedDigit().foregroundStyle(.secondary)
                             .frame(height: Self.zeileH)
                     }
                 }

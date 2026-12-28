@@ -31,6 +31,10 @@ WEITERE = ["sd.eventZaehlt", "sd.eventKategorieHinweis", "sd.taktUhr", "garmin.l
            "sd.trimRun", "sd.trimRunTitle", "sd.trimRunHint", "sd.trimRunNoHr", "sd.trimRunContext", "sd.trimRunStart", "sd.trimRunEnd",
            "sd.trimRunReset", "sd.trimRunApply", "tab.compare",
            "perf.tagInfo", "perf.tagHint", "perf.tagZuWenig", "land.prev", "land.next",      # Tageswertung (28.12.2026)
+           # Skitour, Seilspringen, Strecke auf Ski/Board (28.12.2026)
+           "sd.elevUphill", "sd.climbs", "sd.climbTime", "sd.climbRate", "sd.descentDist", "sd.elevDownhill", "sd.colElev", "sd.colGrade",
+           "sd.snowDistSki", "sd.snowDistBoard", "sd.totalDistanceLift",
+           "sd.seilLongest", "sd.seilLongestTime", "sd.seilJumps", "sd.seilStreaks", "sd.seilAttempts", "sd.seilTime", "sd.seilNoData",
            "longest.allFoils", "longest.allStabs", "longest.by100m", "longest.byCalm", "longest.byDuration", "longest.byEfficiency", "longest.byFoilChange", "longest.byGlide", "longest.byHr", "longest.byMinute", "longest.bySpeed", "longest.calmHint", "longest.col100m", "longest.col3s", "longest.colEff", "longest.colMinute", "longest.effHint", "longest.foil", "longest.foilChangeHint", "longest.glideHint", "longest.hrHint", "longest.markHint", "longest.max", "longest.noFoil", "longest.noStab", "longest.none", "longest.othersHint", "longest.session", "longest.similarFoil", "longest.top", "longest.unmark", "longest.withOthers"]
 
 

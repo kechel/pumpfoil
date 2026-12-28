@@ -1895,7 +1895,10 @@ enum Api {
             }
             throw ApiError.http(code, String(data: data, encoding: .utf8) ?? "")
         }
-        return try decoder.decode(T.self, from: data)
+        let antwort: T = try decoder.decode(T.self, from: data)
+        // JEDE Session-Antwort: Aufstiege und Seil-Serien werden zu Laeufen (LaufArt.swift)
+        if let s = antwort as? SessionDetail, let neu = s.mitAufstiegen() as? T { return neu }
+        return antwort
     }
 }
 

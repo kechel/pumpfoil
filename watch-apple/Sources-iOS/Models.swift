@@ -1070,6 +1070,15 @@ struct Segment: Codable {
     var sw_gefaelle_pct: Double? = nil
     var sw_hoehe_oben: Int? = nil
     var sw_hoehe_unten: Int? = nil
+    /// Art des Laufs (LaufArt.swift): "auf" = Aufstieg einer Skitour, "seil" = Serie beim Seilspringen, sonst nil.
+    var art: String? = nil
+    var hm: Double? = nil              // Aufstieg: Hoehenmeter, je Stunde, Steigung in %
+    var hm_h: Double? = nil
+    var steigung_pct: Double? = nil
+    var spruenge: Int? = nil           // Serie: Spruenge, Takt (1/min), Puls
+    var takt_min: Double? = nil
+    var hr_avg: Double? = nil
+    var hr_max: Double? = nil
 
     /// Last je Fahrt: Beschleunigung vor GPS (web/Server-Vorgabe 05.12.2026).
     var swLastMax: Double? { sw_acc_max ?? sw_last_max }
@@ -1388,7 +1397,7 @@ struct Analysis: Codable {
     let avg_cadence_hz: Double?
     let metrics: Metrics?
     let track_geojson: TrackGeo?
-    let segments: [Segment]?
+    var segments: [Segment]?     // var: Aufstiege/Serien kommen beim Laden dazu (LaufArt.swift)
     // Zahl der Startversuche (attempts-Preset, reines GPS: >= 2 s ueber ~8 km/h). nil = keine
     // Daten -> die Kachel zeigt dann wie frueher nur die Laufzahl.
     let start_attempts: Int?
@@ -1518,6 +1527,9 @@ struct Metrics: Codable {
     var schwuenge: SchwungZahlen? = nil
     /// Hoehenmeter der Session (metrics.hoehe, schwung_003) — fehlt ganz, wenn die Datei keine Hoehe traegt.
     var hoehe: HoehenZahlen? = nil
+    /// Skitour (25.12.2026) und Seilspringen (26.12.2026), s. LaufArt.swift
+    var aufstieg: AufstiegZahlen? = nil
+    var seil: SeilZahlen? = nil
 }
 
 /// metrics.hoehe: `ab` = Hoehenmeter bergab auf den Abfahrten, `ab_gesamt` = bergab insgesamt, `auf` = bergauf (Lift),
@@ -1685,7 +1697,7 @@ struct SessionDetail: Codable, Identifiable {
     // Besitzer-ID: Online-Punkt am Profilbild + Tipp auf seine Foiler-Seite (Server seit 08.09.;
     // nil bei geteilten Links ohne Anmeldung).
     let owner_id: Int?
-    let analysis: Analysis?
+    var analysis: Analysis?
     let merged_count: Int?   // >0 -> aus mehreren Sessions zusammengeführt
     let device_label: String?  // Aufzeichnungs-Uhr (Kurzform) für das Badge
     let tz: String?            // IANA-Zeitzone des Spots — Uhrzeiten in Ortszeit anzeigen

@@ -373,10 +373,21 @@ enum LocTeam {
         "sd.auto": "Auto",
         "sd.autoScaleTitle": "Skala automatisch an die Session anpassen",
         "sd.avgHrFoil": "Ø Puls auf dem Foil",
+        "sd.climbRate": "Tempo im Aufstieg",
+        "sd.climbTime": "Zeit im Aufstieg",
+        "sd.climbs": "Aufstiege",
+        "sd.colElev": "Hm",
+        "sd.colGrade": "Steigung",
         "sd.colorOptimal": "vs. Optimal",
+        "sd.descentDist": "Strecke Abfahrten",
+        "sd.elevDownhill": "Höhenmeter bergab",
+        "sd.elevUphill": "Höhenmeter bergauf",
         "sd.eventKategorieHinweis": "Hebt je Lauf das Stück hervor, das für diese Event-Kategorie zählt",
         "sd.eventZaehlt": "Zählt für {titel} · {n} Läufe",
         "sd.exportCsv": "Alle Rohdaten als CSV-Dateien in einem ZIP: GPS, Beschleunigung und bei Handy-Aufnahmen Kreisel und Magnetfeld — die ganze Aufnahme, ungeschnitten",
+    ]
+
+    private static let _de7: [String: String] = [
         "sd.exportFail": "Download fehlgeschlagen",
         "sd.exportOriginal": "Die Originaldaten unverändert herunterladen: die importierte Datei oder die Daten genau so, wie Uhr oder Handy sie geschickt haben",
         "sd.exportOriginalLabel": "Original",
@@ -385,9 +396,6 @@ enum LocTeam {
         "sd.maxTurnsRun": "Meiste am Stück: {n} in einem Lauf",
         "sd.optimalLegend": "Optimal {v} km/h",
         "sd.pause": "Pause",
-    ]
-
-    private static let _de7: [String: String] = [
         "sd.play": "Abspielen",
         "sd.playPos": "Position in der Wiedergabe",
         "sd.playRun": "nur Lauf",
@@ -399,9 +407,20 @@ enum LocTeam {
         "sd.roSpeed": "Tempo",
         "sd.roToggle": "Werte einblenden",
         "sd.scale": "Skala",
+        "sd.seilAttempts": "Versuche (< 3 Sprünge)",
+        "sd.seilJumps": "Sprünge",
+        "sd.seilLongest": "Längste Serie",
+        "sd.seilLongestTime": "Längste Serie (Zeit)",
+        "sd.seilNoData": "Diese Aufnahme hat keine brauchbaren Bewegungsdaten, deshalb lassen sich die Sprünge nicht zählen.",
+        "sd.seilStreaks": "Serien",
+        "sd.seilTime": "Zeit am Springen",
+        "sd.snowDistBoard": "Strecke auf dem Board",
+        "sd.snowDistSki": "Strecke auf Ski",
         "sd.stop": "Stopp",
+        "sd.swRhythm": "Rhythmus",
         "sd.swTop": "Nur die 10 härtesten",
         "sd.taktUhr": "Takt (Uhr)",
+        "sd.totalDistanceLift": "Gesamtstrecke mit Lift",
         "sd.trimRun": "Anfang/Ende kürzen",
         "sd.trimRunApply": "Übernehmen",
         "sd.trimRunContext": "grau: 30 s vor und nach dem Lauf",
@@ -414,6 +433,9 @@ enum LocTeam {
         "split.addCut": "Weitere Trennstelle",
         "split.at": "Trennen bei",
         "split.busy": "Wird getrennt …",
+    ]
+
+    private static let _de8: [String: String] = [
         "split.button": "Trennen",
         "split.confirm": "Session bei {at} trennen?",
         "split.do": "Jetzt trennen",
@@ -433,9 +455,6 @@ enum LocTeam {
         "team.adresse": "Adresse",
         "team.adresseAendernHinweis": "Alte Adressen leiten weiter, geteilte Links bleiben gültig.",
         "team.adresseHinweis": "Nur Kleinbuchstaben, Ziffern und Bindestriche.",
-    ]
-
-    private static let _de8: [String: String] = [
         "team.adresseTeilen.intern": "Die Bestenlisten sind nicht öffentlich. Unter dieser Adresse sehen nur Mitglieder etwas. Öffentlich schaltest du sie in den Team-Einstellungen.",
         "team.adresseTeilen.oeffentlich": "Diese Adresse kannst du überall teilen und veröffentlichen, auch mit Leuten ohne Konto bei pumpfoil.org: Sie sehen dort die Bestenlisten (Platz, Name, Wert).",
         "team.adresseTeilen.titel": "Teamadresse zum Teilen",
@@ -462,6 +481,9 @@ enum LocTeam {
         "team.automatischAkzeptieren": "Anmeldungen automatisch akzeptieren",
         "team.automatischAkzeptierenText": "Sonst entscheidest du oder ein Moderator über jede Anfrage.",
         "team.banner.entfernen": "Teambild entfernen",
+    ]
+
+    private static let _de9: [String: String] = [
         "team.banner.fokusHinweis": "Klicke oder tippe ins Bild auf die Stelle, die bei jeder Bildschirmbreite sichtbar bleiben soll. Darunter siehst du, wie es auf Handy und Computer aussieht.",
         "team.banner.handy": "Handy",
         "team.banner.hinweis": "Breites Bild über dem Teamkopf, am besten 1600 × 500 px (mindestens 800 px breit, deutlich breiter als hoch).",
@@ -481,9 +503,6 @@ enum LocTeam {
         "team.communityLeer": "Noch keine öffentlichen Teams. Gründe das erste!",
         "team.entfernen": "Entfernen",
         "team.entfernenFrage": "{name} aus dem Team entfernen?",
-    ]
-
-    private static let _de9: [String: String] = [
         "team.err.anmeldungen_aus": "Dieses Team nimmt gerade keine Anmeldungen an.",
         "team.err.bild_zu_hoch": "Das Bild ist zu hoch: es muss mindestens anderthalbmal so breit wie hoch sein.",
         "team.err.bild_zu_klein": "Das Bild ist zu klein: mindestens 800 px breit.",
@@ -510,6 +529,9 @@ enum LocTeam {
         "team.err.slug_zeichen": "Nur Kleinbuchstaben, Ziffern und Bindestriche, nicht am Anfang oder Ende.",
         "team.err.tafel": "Diese Bestenliste lässt sich so nicht anlegen.",
         "team.err.team_nicht_frei": "Vorschlagen können nur freigegebene Teams.",
+    ]
+
+    private static let _de10: [String: String] = [
         "team.err.unbekannt": "Das hat nicht geklappt. Bitte später noch einmal versuchen.",
         "team.err.vorschlag_vorlauf": "Vorschlagen geht nur bis 3 Tage vor dem Start.",
         "team.err.zu_viele_events": "Höchstens 20 laufende oder kommende Events.",
@@ -529,9 +551,6 @@ enum LocTeam {
         "team.event.einladungAblehnen": "Ablehnen",
         "team.event.einladungAnnehmen": "Annehmen",
         "team.event.einladungText": "{team} lädt euer Team zum Event „{titel}“ ein.",
-    ]
-
-    private static let _de10: [String: String] = [
         "team.event.ende": "Ende",
         "team.event.endetIn": "Endet in",
         "team.event.endstand": "Endstand",
@@ -558,6 +577,9 @@ enum LocTeam {
         "team.event.neu": "Event anlegen",
         "team.event.neuLaden": "Aktualisieren",
         "team.event.nochKeine": "Dieses Team hat noch keine Events.",
+    ]
+
+    private static let _de11: [String: String] = [
         "team.event.nochNichts": "Die Bestenlisten erscheinen, sobald das Event läuft.",
         "team.event.ohneDateien": "Nur Aufnahmen von Uhr, App oder Kontoverknüpfung werten (keine von Hand hochgeladenen FIT-, GPX- oder TCX-Dateien)",
         "team.event.ohneDateienKurz": "Es zählen nur Aufnahmen von Uhr, App oder Kontoverknüpfung, keine hochgeladenen Dateien.",
@@ -577,9 +599,6 @@ enum LocTeam {
         "team.event.stand.regelnDamals": "Regeln vom {datum} (wie festgehalten, Englisch)",
         "team.event.stand.server": "Server {c}",
         "team.event.stand.sprints": "Sprints {v}",
-    ]
-
-    private static let _de11: [String: String] = [
         "team.event.stand.titel": "Ausgewertet mit",
         "team.event.stand.titelVorschau": "Wird ausgewertet mit",
         "team.event.stand.vorschau": "Wird beim Festschreiben gespeichert.",
@@ -606,6 +625,9 @@ enum LocTeam {
         "team.event.uebersichtWahl": "Im Bild zeigen:",
         "team.event.ungewertet": "Nicht gewertet: weniger als {n} Fahrer mit Sprint",
         "team.event.uploadsBis": "Sessions aus dem Zeitraum können bis {bis} hochgeladen werden, dann steht das Ergebnis fest.",
+    ]
+
+    private static let _de12: [String: String] = [
         "team.event.vergangen": "Vergangene Events",
         "team.event.vorlage": "Vorlage",
         "team.event.vorschlag.abgelehnt": "Abgelehnt.",
@@ -625,9 +647,6 @@ enum LocTeam {
         "team.eventbild.entfernen": "Eventbild entfernen",
         "team.eventbild.hinweis": "Breites Bild oben auf der Event-Seite, am besten 1600 × 500 px (mindestens 800 px breit).",
         "team.eventbild.hochladen": "Eventbild hochladen",
-    ]
-
-    private static let _de12: [String: String] = [
         "team.eventbild.titel": "Eventbild",
         "team.events": "Events",
         "team.eventsGlobal": "Globale Events",
@@ -654,6 +673,9 @@ enum LocTeam {
         "team.ics.abo": "In Kalender eintragen",
         "team.ics.google": "Google Kalender",
         "team.ics.kopieren": "Kalender-Link kopieren",
+    ]
+
+    private static let _de13: [String: String] = [
         "team.ics.kopiert": "Kopiert",
         "team.ics.titel": "Alle globalen Events im Kalender abonnieren – neue und geänderte Events erscheinen von selbst",
         "team.join.anfrage": "Deine Anfrage geht an die Teamleitung, sie entscheidet.",
@@ -673,9 +695,6 @@ enum LocTeam {
         "team.k.best": "Bester Wert",
         "team.k.sprint_100m": "Schnellste fliegende 100 m",
         "team.k.sprint_200m": "Schnellste fliegende 200 m",
-    ]
-
-    private static let _de13: [String: String] = [
         "team.k.sprint_300m": "Schnellste fliegende 300 m",
         "team.k.sprint_60s": "Schnellste fliegende Minute",
         "team.k.sum_distance": "On-Foil-Strecke gesamt",
@@ -702,6 +721,9 @@ enum LocTeam {
         "team.loeschenText": "Das Team verschwindet sofort für alle, mit Bestenlisten, Events und Team-Chat. Wir heben die Daten vorerst auf, damit sich ein versehentlich gelöschtes Team wiederherstellen lässt. Zur Bestätigung den Teamnamen „{name}“ eintippen.",
         "team.logbuch": "Logbuch",
         "team.logbuch.gebrochen": "{name} bricht „{was}“ mit {wert} (vorher {vorher}, {vorherWert})",
+    ]
+
+    private static let _de14: [String: String] = [
         "team.logbuch.start": "{name} hält „{was}“ mit {wert}",
         "team.logbuchHinweis": "Wer wann welchen Teamrekord gebrochen hat. Wird jede Nacht nachgeführt.",
         "team.logbuchLeer": "Noch keine Einträge. Der erste Stand kommt in der Nacht nach dem Anlegen der Bestenlisten.",
@@ -721,9 +743,6 @@ enum LocTeam {
         "team.platz1": "1. Platz",
         "team.platz2": "2. Platz",
         "team.platz3": "3. Platz",
-    ]
-
-    private static let _de14: [String: String] = [
         "team.podest.fahrer": "Fahrer",
         "team.podest.stumm": "Stumm",
         "team.podest.ton": "Siegerton abspielen",
@@ -750,6 +769,9 @@ enum LocTeam {
         "team.regeln.konto.text": "Die Person verschwindet aus allen Teams, Bestenlisten und auch aus eingefrorenen Event-Ergebnissen. Die Plätze darunter rücken auf.\nLeitete sie ein Team, übernimmt der dienstälteste Moderator, sonst das dienstälteste Mitglied. Ist niemand mehr da, wird das Team gelöscht.",
         "team.regeln.konto.titel": "Wenn ein Konto gelöscht wird",
         "team.regeln.link": "Team-Regeln",
+    ]
+
+    private static let _de15: [String: String] = [
         "team.regeln.loeschen.text": "Löschen kann nur die Teamleitung, und nur wenn sie den Teamnamen zur Bestätigung eintippt.\nDann ist das Team für alle verschwunden: Mitgliedschaften, Bestenlisten, Logbuch, Events und der Team-Chat. Die Daten heben wir vorerst auf, damit sich ein versehentlich gelöschtes Team wiederherstellen lässt.\nDie Adresse des Teams bleibt gesperrt und wird nie an ein anderes Team vergeben.",
         "team.regeln.loeschen.titel": "Team löschen",
         "team.regeln.logbuch.text": "Das Logbuch hält fest, wer wann welchen Teamrekord gebrochen hat. Es wird jede Nacht nachgeführt.\nDer erste Eintrag einer Bestenliste ist der Stand in der ersten Nacht nach dem Anlegen.\nBei Bestwerten zählt jede Steigerung, auch die eigene. Bei Summen zählt nur, wenn jemand die Spitze übernimmt.\nSinkt ein Rekord, weil eine Session gelöscht wurde oder jemand ausgetreten ist, wird das still nachgezogen, ohne Eintrag.",
@@ -769,9 +791,6 @@ enum LocTeam {
         "team.rolle.mitglied": "Mitglied",
         "team.rolle.moderator": "Moderator",
         "team.rolleUebergeben": "Leitung übergeben",
-    ]
-
-    private static let _de15: [String: String] = [
         "team.sessions30": "Sessions in 30 Tagen",
         "team.sichtbar.angemeldete": "Alle angemeldeten Nutzer",
         "team.sichtbar.mitglieder": "Nur Mitglieder",
@@ -798,6 +817,9 @@ enum LocTeam {
         "team.tafel.strittigHinweis": "{n} Sessions in Klärung",
         "team.tafel.strittigHinweis1": "1 Session in Klärung",
         "team.tafel.strittigTitel": "Eine Meldung gegen diese Session ist noch nicht entschieden. Sie zählt, bis entschieden ist.",
+    ]
+
+    private static let _de16: [String: String] = [
         "team.teilen": "Teilen",
         "team.uebergebenFrage": "Die Leitung an {name} übergeben? Du wirst dann Moderator.",
         "team.vergleich.ausFahrern": "aus {n} Fahrern",
@@ -817,9 +839,6 @@ enum LocTeam {
         "team.zurueckziehenFrage": "Anfrage zurückziehen?",
         "upload.markFinished": "Als abgeschlossen markieren",
         "upload.supersededOwn": "Diese Aufnahme ist nie vollständig angekommen, und seither sind neuere Sessions übertragen worden — sie liegt also nicht mehr auf der Uhr. Es kommen keine Daten mehr: markiere sie als abgeschlossen, dann bleibt sie mit dem, was da ist, oder lösche sie weiter unten.",
-    ]
-
-    private static let _de16: [String: String] = [
         "watchStats.noMatch": "Nichts gefunden.",
         "watchStats.search": "Uhr suchen…",
         "wk.alle": "Alle",
@@ -1154,10 +1173,21 @@ enum LocTeam {
         "sd.auto": "Auto",
         "sd.autoScaleTitle": "Skala automatisch a d Session aapasse",
         "sd.avgHrFoil": "Ø Puls uf em Foil",
+        "sd.climbRate": "Tempo im Ufstieg",
+        "sd.climbTime": "Ziit im Ufstieg",
+        "sd.climbs": "Ufstieg",
+        "sd.colElev": "Hm",
+        "sd.colGrade": "Stiigig",
         "sd.colorOptimal": "vs. Optimal",
+        "sd.descentDist": "Strecki Abfahrte",
+        "sd.elevDownhill": "Höhemeter abwärts",
+        "sd.elevUphill": "Höhemeter ufwärts",
         "sd.eventKategorieHinweis": "Zeigt pro Lauf s Stück, wo für die Event-Kategorii zellt",
         "sd.eventZaehlt": "Zellt für {titel} · {n} Läuf",
         "sd.exportCsv": "Alli Rohdate als CSV-Dateie imne ZIP: GPS, Beschleunigung und bi Händy-Ufnahme Kreisel und Magnetfäld — di ganz Ufnahm, ungschnitte",
+    ]
+
+    private static let _gsw7: [String: String] = [
         "sd.exportFail": "Download fehlgschlage",
         "sd.exportOriginal": "D Originaldate unveränderet abelade: di importiert Datei oder d Date genau so, wie Uhr oder Händy si gschickt händ",
         "sd.exportOriginalLabel": "Original",
@@ -1166,9 +1196,6 @@ enum LocTeam {
         "sd.maxTurnsRun": "Am meischte am Stück: {n} i eim Lauf",
         "sd.optimalLegend": "Optimal {v} km/h",
         "sd.pause": "Pause",
-    ]
-
-    private static let _gsw7: [String: String] = [
         "sd.play": "Abspiele",
         "sd.playPos": "Position i de Wiedergab",
         "sd.playRun": "nur Lauf",
@@ -1180,9 +1207,20 @@ enum LocTeam {
         "sd.roSpeed": "Tempo",
         "sd.roToggle": "Wärt izeige",
         "sd.scale": "Skala",
+        "sd.seilAttempts": "Versüech (< 3 Sprüng)",
+        "sd.seilJumps": "Sprüng",
+        "sd.seilLongest": "Längschti Serie",
+        "sd.seilLongestTime": "Längschti Serie (Ziit)",
+        "sd.seilNoData": "Die Ufnahm het kei bruuchbari Bewegigsdate, drum chönd d Sprüng nöd zellt werde.",
+        "sd.seilStreaks": "Serie",
+        "sd.seilTime": "Ziit am Gumpe",
+        "sd.snowDistBoard": "Strecki ufem Board",
+        "sd.snowDistSki": "Strecki uf de Ski",
         "sd.stop": "Stopp",
+        "sd.swRhythm": "Rhythmus",
         "sd.swTop": "Nume di 10 häärteschte",
         "sd.taktUhr": "Takt (Uhr)",
+        "sd.totalDistanceLift": "Gsamtstrecki mit Lift",
         "sd.trimRun": "Aafang/Änd chürze",
         "sd.trimRunApply": "Übernäh",
         "sd.trimRunContext": "grau: 30 s vor und nach em Lauf",
@@ -1195,6 +1233,9 @@ enum LocTeam {
         "split.addCut": "No e Trennstell",
         "split.at": "Trenne bi",
         "split.busy": "Wird trennt …",
+    ]
+
+    private static let _gsw8: [String: String] = [
         "split.button": "Trenne",
         "split.confirm": "Session bi {at} trenne?",
         "split.do": "Jetz trenne",
@@ -1214,9 +1255,6 @@ enum LocTeam {
         "team.adresse": "Adrässe",
         "team.adresseAendernHinweis": "Alti Adrässe leited wiiter, teilti Links blibed gültig.",
         "team.adresseHinweis": "Nume Chliibuechstabe, Ziffere und Bindestrich.",
-    ]
-
-    private static let _gsw8: [String: String] = [
         "team.adresseTeilen.intern": "D Bestelischte sind nöd öffentlich. Under dere Adrässe gsehnd nume Mitglieder öppis. Öffentlich schaltisch sie i de Team-Iistellige.",
         "team.adresseTeilen.oeffentlich": "Die Adrässe chasch überall teile und veröffentliche, au mit Lüüt ohni Konto bi pumpfoil.org: Sie gsehnd det d Bestelischte (Platz, Name, Wert).",
         "team.adresseTeilen.titel": "Teamadrässe zum Teile",
@@ -1243,6 +1281,9 @@ enum LocTeam {
         "team.automatischAkzeptieren": "Aamäldige automatisch akzeptiere",
         "team.automatischAkzeptierenText": "Susch entscheidisch du oder en Moderator über jedi Aafrog.",
         "team.banner.entfernen": "Teambild useneh",
+    ]
+
+    private static let _gsw9: [String: String] = [
         "team.banner.fokusHinweis": "Klick oder tipp is Bild uf d Stell, wo bi jedere Bildschirmbreiti sichtbar blibe söll. Drunder gsehsch, wies uf Handy und Computer usgseht.",
         "team.banner.handy": "Handy",
         "team.banner.hinweis": "Breits Bild überem Teamchopf, am beschte 1600 × 500 px (mindeschtens 800 px breit, viel breiter als höch).",
@@ -1262,9 +1303,6 @@ enum LocTeam {
         "team.communityLeer": "No kei öffentlichi Teams. Gründ s erschte!",
         "team.entfernen": "Usenäh",
         "team.entfernenFrage": "{name} us em Team usenäh?",
-    ]
-
-    private static let _gsw9: [String: String] = [
         "team.err.anmeldungen_aus": "Das Team nimmt grad kei Aamäldige aa.",
         "team.err.bild_zu_hoch": "S Bild isch z höch: es mues mindeschtens anderthalbmal so breit wie höch sii.",
         "team.err.bild_zu_klein": "S Bild isch z chli: mindeschtens 800 px breit.",
@@ -1291,6 +1329,9 @@ enum LocTeam {
         "team.err.slug_zeichen": "Nume Chliibuechstabe, Ziffere und Bindestrich, nöd am Aafang oder Änd.",
         "team.err.tafel": "Die Bestelischte lat sich so nöd aalege.",
         "team.err.team_nicht_frei": "Vorschlaa chönd nume freigäbni Teams.",
+    ]
+
+    private static let _gsw10: [String: String] = [
         "team.err.unbekannt": "Das hät nöd klappt. Bitte spöter nomal probiere.",
         "team.err.vorschlag_vorlauf": "Vorschlaa gaht nume bis 3 Täg vor em Start.",
         "team.err.zu_viele_events": "Höchschtens 20 laufendi oder chömendi Events.",
@@ -1310,9 +1351,6 @@ enum LocTeam {
         "team.event.einladungAblehnen": "Ablehne",
         "team.event.einladungAnnehmen": "Aanäh",
         "team.event.einladungText": "{team} ladt eues Team zum Event «{titel}» ii.",
-    ]
-
-    private static let _gsw10: [String: String] = [
         "team.event.ende": "Änd",
         "team.event.endetIn": "Hört uf in",
         "team.event.endstand": "Schlussstand",
@@ -1339,6 +1377,9 @@ enum LocTeam {
         "team.event.neu": "Event aalege",
         "team.event.neuLaden": "Aktualisiere",
         "team.event.nochKeine": "Das Team het no kei Events.",
+    ]
+
+    private static let _gsw11: [String: String] = [
         "team.event.nochNichts": "D Bestelischte chömed, sobald s Event lauft.",
         "team.event.ohneDateien": "Nur Ufnahme vo Uhr, App oder Kontoverchnüpfig werte (kei vo Hand uegladeni FIT-, GPX- oder TCX-Dateie)",
         "team.event.ohneDateienKurz": "Es zelled nur Ufnahme vo Uhr, App oder Kontoverchnüpfig, kei uegladeni Dateie.",
@@ -1358,9 +1399,6 @@ enum LocTeam {
         "team.event.stand.regelnDamals": "Regeln vom {datum} (wie festgehalten, Englisch)",
         "team.event.stand.server": "Server {c}",
         "team.event.stand.sprints": "Sprints {v}",
-    ]
-
-    private static let _gsw11: [String: String] = [
         "team.event.stand.titel": "Ausgewertet mit",
         "team.event.stand.titelVorschau": "Wird ausgewertet mit",
         "team.event.stand.vorschau": "Wird beim Festschreiben gespeichert.",
@@ -1387,6 +1425,9 @@ enum LocTeam {
         "team.event.uebersichtWahl": "Im Bild zeige:",
         "team.event.ungewertet": "Nöd gwärtet: weniger als {n} Fahrer mit Sprint",
         "team.event.uploadsBis": "Sessions us em Ziitruum chönd bis {bis} uegladet werde, denn staht s Ergebnis fescht.",
+    ]
+
+    private static let _gsw12: [String: String] = [
         "team.event.vergangen": "Vergangeni Events",
         "team.event.vorlage": "Vorlag",
         "team.event.vorschlag.abgelehnt": "Abglehnt.",
@@ -1406,9 +1447,6 @@ enum LocTeam {
         "team.eventbild.entfernen": "Eventbild useneh",
         "team.eventbild.hinweis": "Breits Bild obe uf de Event-Siite, am beschte 1600 × 500 px (mindeschtens 800 px breit).",
         "team.eventbild.hochladen": "Eventbild ufelade",
-    ]
-
-    private static let _gsw12: [String: String] = [
         "team.eventbild.titel": "Eventbild",
         "team.events": "Events",
         "team.eventsGlobal": "Globali Events",
@@ -1435,6 +1473,9 @@ enum LocTeam {
         "team.ics.abo": "In Kaländer iträge",
         "team.ics.google": "Google Kaländer",
         "team.ics.kopieren": "Kaländer-Link kopiere",
+    ]
+
+    private static let _gsw13: [String: String] = [
         "team.ics.kopiert": "Kopiert",
         "team.ics.titel": "Alli globale Events im Kaländer abonniere – neui und gänderti Events chömed vo sälber",
         "team.join.anfrage": "Dini Aafrog gaht a d Teamleitig, die entscheidet.",
@@ -1454,9 +1495,6 @@ enum LocTeam {
         "team.k.best": "Beschte Wert",
         "team.k.sprint_100m": "Schnällschti flügendi 100 m",
         "team.k.sprint_200m": "Schnällschti flügendi 200 m",
-    ]
-
-    private static let _gsw13: [String: String] = [
         "team.k.sprint_300m": "Schnällschti flügendi 300 m",
         "team.k.sprint_60s": "Schnällschti flügendi Minute",
         "team.k.sum_distance": "On-Foil-Strecki total",
@@ -1483,6 +1521,9 @@ enum LocTeam {
         "team.loeschenText": "S Team isch sofort für alli wäg, mit Bestelischte, Events und Team-Chat. Mir bhalted d Date vorläufig, demit mer es us Versehe glöschts Team wieder härestelle chönd. Zur Bestätigung de Teamname „{name}“ iitippe.",
         "team.logbuch": "Logbuech",
         "team.logbuch.gebrochen": "{name} bricht „{was}“ mit {wert} (vorher {vorher}, {vorherWert})",
+    ]
+
+    private static let _gsw14: [String: String] = [
         "team.logbuch.start": "{name} hät „{was}“ mit {wert}",
         "team.logbuchHinweis": "Wer wänn welle Teamrekord broche het. Wird jedi Nacht nachgfüehrt.",
         "team.logbuchLeer": "No kei Iiträg. De erscht Stand chunnt i de Nacht nach em Aalege vo de Bestelischte.",
@@ -1502,9 +1543,6 @@ enum LocTeam {
         "team.platz1": "1. Platz",
         "team.platz2": "2. Platz",
         "team.platz3": "3. Platz",
-    ]
-
-    private static let _gsw14: [String: String] = [
         "team.podest.fahrer": "Fahrer",
         "team.podest.stumm": "Stumm",
         "team.podest.ton": "Siegerton abspiele",
@@ -1531,6 +1569,9 @@ enum LocTeam {
         "team.regeln.konto.text": "D Person verschwindet us allne Teams, Bestelischte und au us iigfrorene Event-Resultat. D Plätz drunder rucked uf.\nHet sie es Team gleitet, übernimmt de dienschtältischt Moderator, susch s dienschtältischt Mitglied. Isch niemer meh da, wird s Team glöscht.",
         "team.regeln.konto.titel": "Wenn es Konto glöscht wird",
         "team.regeln.link": "Team-Regle",
+    ]
+
+    private static let _gsw15: [String: String] = [
         "team.regeln.loeschen.text": "Lösche cha nume d Teamleitig, und nume wenn sie de Teamname zum Bestätige iitippt.\nDenn isch s Team für alli wäg: Mitgliedschafte, Bestelischte, Logbuech, Events und de Team-Chat. D Date bhalted mir vorläufig, demit mer es us Versehe glöschts Team wieder härestelle chönd.\nD Adrässe vom Team blibt gsperrt und wird nie amne andere Team vergä.",
         "team.regeln.loeschen.titel": "Team lösche",
         "team.regeln.logbuch.text": "S Logbuech hebt fescht, wer wänn welle Teamrekord broche het. Es wird jedi Nacht nachgfüehrt.\nDe erscht Iitrag vo einere Bestelischte isch de Stand i de erschte Nacht nach em Aalege.\nBi Beschtwärt zählt jedi Steigerig, au di eige. Bi Summe zählt's nume, wenn öpper d Spitze übernimmt.\nSinkt en Rekord, will e Session glöscht worde isch oder öpper uustrete isch, wird das still nachzoge, ohni Iitrag.",
@@ -1550,9 +1591,6 @@ enum LocTeam {
         "team.rolle.mitglied": "Mitglied",
         "team.rolle.moderator": "Moderator",
         "team.rolleUebergeben": "Leitig übergä",
-    ]
-
-    private static let _gsw15: [String: String] = [
         "team.sessions30": "Sessions i 30 Täg",
         "team.sichtbar.angemeldete": "Alli Aagmeldete",
         "team.sichtbar.mitglieder": "Nume Mitglieder",
@@ -1579,6 +1617,9 @@ enum LocTeam {
         "team.tafel.strittigHinweis": "{n} Sessions in Abklärig",
         "team.tafel.strittigHinweis1": "1 Session in Abklärig",
         "team.tafel.strittigTitel": "E Mäldig gäge die Session isch no nöd entschiede. Si zellt, bis entschiede isch.",
+    ]
+
+    private static let _gsw16: [String: String] = [
         "team.teilen": "Teile",
         "team.uebergebenFrage": "D Leitig a {name} übergä? Du wirsch denn Moderator.",
         "team.vergleich.ausFahrern": "us {n} Fahrer",
@@ -1598,9 +1639,6 @@ enum LocTeam {
         "team.zurueckziehenFrage": "Aafrog zruggzieh?",
         "upload.markFinished": "As abgschlosse markiere",
         "upload.supersededOwn": "Die Ufnahm isch nie ganz acho, und sitdäm sind neui Sessions übertreit worde — si liegt also nid meh uf de Uhr. Es chunnt kei Date meh: markier si as abgschlosse, denn bliibt si mit däm, wo da isch, oder lösch si wiiter unde.",
-    ]
-
-    private static let _gsw16: [String: String] = [
         "watchStats.noMatch": "Nuet gfunde.",
         "watchStats.search": "Uhr sueche…",
         "wk.alle": "Alli",
@@ -1935,10 +1973,21 @@ enum LocTeam {
         "sd.auto": "Auto",
         "sd.autoScaleTitle": "Skala automatisch an die Session anpassen",
         "sd.avgHrFoil": "Ø Puls auf dem Foil",
+        "sd.climbRate": "Tempo im Aufstieg",
+        "sd.climbTime": "Zeit im Aufstieg",
+        "sd.climbs": "Aufstiege",
+        "sd.colElev": "Hm",
+        "sd.colGrade": "Steigung",
         "sd.colorOptimal": "vs. Optimal",
+        "sd.descentDist": "Strecke Abfahrten",
+        "sd.elevDownhill": "Höhenmeter bergab",
+        "sd.elevUphill": "Höhenmeter bergauf",
         "sd.eventKategorieHinweis": "Hebt je Lauf das Stück hervor, das für diese Event-Kategorie zählt",
         "sd.eventZaehlt": "Zählt für {titel} · {n} Läufe",
         "sd.exportCsv": "Alle Rohdaten als CSV-Dateien in einem ZIP: GPS, Beschleunigung und bei Handy-Aufnahmen Kreisel und Magnetfeld — die ganze Aufnahme, ungeschnitten",
+    ]
+
+    private static let _de_AT7: [String: String] = [
         "sd.exportFail": "Download ist schiefgegangen",
         "sd.exportOriginal": "Die Originaldaten unverändert herunterladen: die importierte Datei oder die Daten genau so, wie Uhr oder Handy sie geschickt haben",
         "sd.exportOriginalLabel": "Original",
@@ -1947,9 +1996,6 @@ enum LocTeam {
         "sd.maxTurnsRun": "Meiste am Stück: {n} in einem Lauf",
         "sd.optimalLegend": "Optimal {v} km/h",
         "sd.pause": "Pause",
-    ]
-
-    private static let _de_AT7: [String: String] = [
         "sd.play": "Abspielen",
         "sd.playPos": "Position in der Wiedergabe",
         "sd.playRun": "nur Lauf",
@@ -1961,9 +2007,20 @@ enum LocTeam {
         "sd.roSpeed": "Tempo",
         "sd.roToggle": "Werte einblenden",
         "sd.scale": "Skala",
+        "sd.seilAttempts": "Versuche (< 3 Sprünge)",
+        "sd.seilJumps": "Sprünge",
+        "sd.seilLongest": "Längste Serie",
+        "sd.seilLongestTime": "Längste Serie (Zeit)",
+        "sd.seilNoData": "Diese Aufnahme hat keine brauchbaren Bewegungsdaten, deshalb lassen sich die Sprünge nicht zählen.",
+        "sd.seilStreaks": "Serien",
+        "sd.seilTime": "Zeit am Springen",
+        "sd.snowDistBoard": "Strecke auf dem Board",
+        "sd.snowDistSki": "Strecke auf Ski",
         "sd.stop": "Stopp",
+        "sd.swRhythm": "Rhythmus",
         "sd.swTop": "Nur die 10 härtesten",
         "sd.taktUhr": "Takt (Uhr)",
+        "sd.totalDistanceLift": "Gesamtstrecke mit Lift",
         "sd.trimRun": "Anfang/Ende kürzen",
         "sd.trimRunApply": "Übernehmen",
         "sd.trimRunContext": "grau: 30 s vor und nach dem Lauf",
@@ -1976,6 +2033,9 @@ enum LocTeam {
         "split.addCut": "Weitere Trennstelle",
         "split.at": "Trennen bei",
         "split.busy": "Wird getrennt …",
+    ]
+
+    private static let _de_AT8: [String: String] = [
         "split.button": "Trennen",
         "split.confirm": "Session bei {at} trennen?",
         "split.do": "Jetzt trennen",
@@ -1995,9 +2055,6 @@ enum LocTeam {
         "team.adresse": "Adresse",
         "team.adresseAendernHinweis": "Alte Adressen leiten weiter, teilte Links bleiben gültig.",
         "team.adresseHinweis": "Nur Kleinbuchstaben, Ziffern und Bindestriche.",
-    ]
-
-    private static let _de_AT8: [String: String] = [
         "team.adresseTeilen.intern": "Die Bestenlisten san ned öffentlich. Unter der Adresse sehn nur Mitglieder was. Öffentlich schaltest es in die Team-Einstellungen.",
         "team.adresseTeilen.oeffentlich": "Die Adresse kannst überall teilen und veröffentlichen, a mit Leut ohne Konto bei pumpfoil.org: Die sehn dort die Bestenlisten (Platz, Nam, Wert).",
         "team.adresseTeilen.titel": "Teamadresse zum Teilen",
@@ -2024,6 +2081,9 @@ enum LocTeam {
         "team.automatischAkzeptieren": "Anmeldungen automatisch annehmen",
         "team.automatischAkzeptierenText": "Sonst entscheidest du oder a Moderator über jede Anfrage.",
         "team.banner.entfernen": "Teambild entfernen",
+    ]
+
+    private static let _de_AT9: [String: String] = [
         "team.banner.fokusHinweis": "Klick oder tipp ins Bild auf die Stelle, die bei jeder Bildschirmbreite sichtbar bleiben soll. Darunter siehst du, wie es auf Handy und Computer ausschaut.",
         "team.banner.handy": "Handy",
         "team.banner.hinweis": "Breites Bild über dem Teamkopf, am besten 1600 × 500 px (mindestens 800 px breit, deutlich breiter als hoch).",
@@ -2043,9 +2103,6 @@ enum LocTeam {
         "team.communityLeer": "No ka öffentlichen Teams. Gründ des erste!",
         "team.entfernen": "Rausnehmen",
         "team.entfernenFrage": "{name} aus dem Team rausnehmen?",
-    ]
-
-    private static let _de_AT9: [String: String] = [
         "team.err.anmeldungen_aus": "Des Team nimmt grad ka Anmeldungen an.",
         "team.err.bild_zu_hoch": "Das Bild ist zu hoch: es muss mindestens eineinhalbmal so breit wie hoch sein.",
         "team.err.bild_zu_klein": "Das Bild ist zu klein: mindestens 800 px breit.",
@@ -2072,6 +2129,9 @@ enum LocTeam {
         "team.err.slug_zeichen": "Nur Kleinbuchstaben, Ziffern und Bindestriche, ned am Anfang oder Ende.",
         "team.err.tafel": "Die Bestenliste lasst si so ned anlegen.",
         "team.err.team_nicht_frei": "Vorschlagen können nur freigegebene Teams.",
+    ]
+
+    private static let _de_AT10: [String: String] = [
         "team.err.unbekannt": "Des hat ned klappt. Bitte später nochamal probieren.",
         "team.err.vorschlag_vorlauf": "Vorschlagen geht nur bis 3 Tage vor dem Start.",
         "team.err.zu_viele_events": "Höchstens 20 laufende oder kommende Events.",
@@ -2091,9 +2151,6 @@ enum LocTeam {
         "team.event.einladungAblehnen": "Ablehnen",
         "team.event.einladungAnnehmen": "Annehmen",
         "team.event.einladungText": "{team} lädt euer Team zum Event „{titel}“ ein.",
-    ]
-
-    private static let _de_AT10: [String: String] = [
         "team.event.ende": "Ende",
         "team.event.endetIn": "Endet in",
         "team.event.endstand": "Endstand",
@@ -2120,6 +2177,9 @@ enum LocTeam {
         "team.event.neu": "Event anlegen",
         "team.event.neuLaden": "Aktualisieren",
         "team.event.nochKeine": "Dieses Team hat noch keine Events.",
+    ]
+
+    private static let _de_AT11: [String: String] = [
         "team.event.nochNichts": "Die Bestenlisten tauchen auf, sobald das Event läuft.",
         "team.event.ohneDateien": "Nur Aufnahmen von Uhr, App oder Kontoverknüpfung werten (keine von Hand hochgeladenen FIT-, GPX- oder TCX-Dateien)",
         "team.event.ohneDateienKurz": "Es zählen nur Aufnahmen von Uhr, App oder Kontoverknüpfung, keine hochgeladenen Dateien.",
@@ -2139,9 +2199,6 @@ enum LocTeam {
         "team.event.stand.regelnDamals": "Regeln vom {datum} (wie festgehalten, Englisch)",
         "team.event.stand.server": "Server {c}",
         "team.event.stand.sprints": "Sprints {v}",
-    ]
-
-    private static let _de_AT11: [String: String] = [
         "team.event.stand.titel": "Ausgewertet mit",
         "team.event.stand.titelVorschau": "Wird ausgewertet mit",
         "team.event.stand.vorschau": "Wird beim Festschreiben gespeichert.",
@@ -2168,6 +2225,9 @@ enum LocTeam {
         "team.event.uebersichtWahl": "Im Bild zeigen:",
         "team.event.ungewertet": "Nicht gewertet: weniger als {n} Fahrer mit Sprint",
         "team.event.uploadsBis": "Sessions aus dem Zeitraum können bis {bis} hochgeladen werden, dann steht das Ergebnis fest.",
+    ]
+
+    private static let _de_AT12: [String: String] = [
         "team.event.vergangen": "Vergangene Events",
         "team.event.vorlage": "Vorlage",
         "team.event.vorschlag.abgelehnt": "Abgelehnt.",
@@ -2187,9 +2247,6 @@ enum LocTeam {
         "team.eventbild.entfernen": "Eventbild entfernen",
         "team.eventbild.hinweis": "Breites Bild oben auf der Event-Seite, am besten 1600 × 500 px (mindestens 800 px breit).",
         "team.eventbild.hochladen": "Eventbild hochladen",
-    ]
-
-    private static let _de_AT12: [String: String] = [
         "team.eventbild.titel": "Eventbild",
         "team.events": "Events",
         "team.eventsGlobal": "Globale Events",
@@ -2216,6 +2273,9 @@ enum LocTeam {
         "team.ics.abo": "In Kalender eintragen",
         "team.ics.google": "Google Kalender",
         "team.ics.kopieren": "Kalender-Link kopieren",
+    ]
+
+    private static let _de_AT13: [String: String] = [
         "team.ics.kopiert": "Kopiert",
         "team.ics.titel": "Alle globalen Events im Kalender abonnieren – neue und geänderte Events erscheinen von selbst",
         "team.join.anfrage": "Deine Anfrage geht an die Teamleitung, die entscheidet.",
@@ -2235,9 +2295,6 @@ enum LocTeam {
         "team.k.best": "Bester Wert",
         "team.k.sprint_100m": "Schnellste fliegende 100 m",
         "team.k.sprint_200m": "Schnellste fliegende 200 m",
-    ]
-
-    private static let _de_AT13: [String: String] = [
         "team.k.sprint_300m": "Schnellste fliegende 300 m",
         "team.k.sprint_60s": "Schnellste fliegende Minut'n",
         "team.k.sum_distance": "On-Foil-Strecke insgesamt",
@@ -2264,6 +2321,9 @@ enum LocTeam {
         "team.loeschenText": "Das Team ist sofort für alle weg, mit Bestenlisten, Events und Team-Chat. Wir heben die Daten vorerst auf, damit sich ein versehentlich gelöschtes Team wiederherstellen lässt. Zur Bestätigung den Teamnamen „{name}“ eintippen.",
         "team.logbuch": "Logbuch",
         "team.logbuch.gebrochen": "{name} bricht „{was}“ mit {wert} (vorher {vorher}, {vorherWert})",
+    ]
+
+    private static let _de_AT14: [String: String] = [
         "team.logbuch.start": "{name} hält „{was}“ mit {wert}",
         "team.logbuchHinweis": "Wer wann welchen Teamrekord brochen hat. Wird jede Nacht nachtragen.",
         "team.logbuchLeer": "No ka Einträge. Der erste Stand kommt in der Nacht nachm Anlegen der Bestenlisten.",
@@ -2283,9 +2343,6 @@ enum LocTeam {
         "team.platz1": "1. Platz",
         "team.platz2": "2. Platz",
         "team.platz3": "3. Platz",
-    ]
-
-    private static let _de_AT14: [String: String] = [
         "team.podest.fahrer": "Fahrer",
         "team.podest.stumm": "Stumm",
         "team.podest.ton": "Siegerton abspielen",
@@ -2312,6 +2369,9 @@ enum LocTeam {
         "team.regeln.konto.text": "Die Person verschwindet aus allen Teams, Bestenlisten und a aus eing'frorenen Event-Ergebnissen. Die Plätze drunter rücken auf.\nHat s' a Team g'leitet, übernimmt der dienstälteste Moderator, sonst des dienstälteste Mitglied. Is niemand mehr da, wird des Team g'löscht.",
         "team.regeln.konto.titel": "Wenn a Konto g'löscht wird",
         "team.regeln.link": "Team-Regeln",
+    ]
+
+    private static let _de_AT15: [String: String] = [
         "team.regeln.loeschen.text": "Löschen kann nur die Teamleitung, und nur wenn s' den Teamnam zum Bestätigen eintippt.\nDann ist das Team für alle weg: Mitgliedschaften, Bestenlisten, Logbuch, Events und der Team-Chat. Die Daten heben wir vorerst auf, damit sich ein versehentlich gelöschtes Team wiederherstellen lässt.\nDie Adresse vom Team bleibt g'sperrt und wird nie an a anderes Team vergeben.",
         "team.regeln.loeschen.titel": "Team löschen",
         "team.regeln.logbuch.text": "Des Logbuch hält fest, wer wann welchen Teamrekord brochen hat. Es wird jede Nacht nachtragen.\nDer erste Eintrag von aner Bestenliste is der Stand in der ersten Nacht nachm Anlegen.\nBei Bestwerten zählt jede Steigerung, a die eigene. Bei Summen zählt's nur, wenn wer die Spitze übernimmt.\nSinkt a Rekord, weil a Session g'löscht worden oder wer ausgetreten is, wird des still nachzogen, ohne Eintrag.",
@@ -2331,9 +2391,6 @@ enum LocTeam {
         "team.rolle.mitglied": "Mitglied",
         "team.rolle.moderator": "Moderator",
         "team.rolleUebergeben": "Leitung übergeben",
-    ]
-
-    private static let _de_AT15: [String: String] = [
         "team.sessions30": "Sessions in 30 Tagen",
         "team.sichtbar.angemeldete": "Alle Ang'meldeten",
         "team.sichtbar.mitglieder": "Nur Mitglieder",
@@ -2360,6 +2417,9 @@ enum LocTeam {
         "team.tafel.strittigHinweis": "{n} Sessions in Klärung",
         "team.tafel.strittigHinweis1": "1 Session in Klärung",
         "team.tafel.strittigTitel": "Eine Meldung gegen diese Session ist noch nicht entschieden. Sie zählt, bis entschieden ist.",
+    ]
+
+    private static let _de_AT16: [String: String] = [
         "team.teilen": "Teilen",
         "team.uebergebenFrage": "Die Leitung an {name} übergeben? Du wirst dann Moderator.",
         "team.vergleich.ausFahrern": "aus {n} Fahrern",
@@ -2379,9 +2439,6 @@ enum LocTeam {
         "team.zurueckziehenFrage": "Anfrage zurückziehen?",
         "upload.markFinished": "Als abgeschlossen markieren",
         "upload.supersededOwn": "Diese Aufnahme ist nie vollständig angekommen, und seither sind neuere Sessions übertragen worden — sie liegt also nicht mehr auf der Uhr. Es kommen keine Daten mehr: markiere sie als abgeschlossen, dann bleibt sie mit dem, was da ist, oder lösche sie weiter unten.",
-    ]
-
-    private static let _de_AT16: [String: String] = [
         "watchStats.noMatch": "Nix gfundn.",
         "watchStats.search": "Uhr suachn…",
         "wk.alle": "Olle",
@@ -2716,10 +2773,21 @@ enum LocTeam {
         "sd.auto": "Auto",
         "sd.autoScaleTitle": "Scale automatically to the session",
         "sd.avgHrFoil": "Ø heart rate on foil",
+        "sd.climbRate": "Climbing rate",
+        "sd.climbTime": "Climbing time",
+        "sd.climbs": "Climbs",
+        "sd.colElev": "Vert",
+        "sd.colGrade": "Gradient",
         "sd.colorOptimal": "vs optimal",
+        "sd.descentDist": "Descent distance",
+        "sd.elevDownhill": "Vertical downhill",
+        "sd.elevUphill": "Vertical uphill",
         "sd.eventKategorieHinweis": "Highlight the part of each run that counts for this event category",
         "sd.eventZaehlt": "Counts for {titel} · {n} runs",
         "sd.exportCsv": "Download all raw data as CSV files in a ZIP: GPS, acceleration and, for phone recordings, gyroscope and magnetometer — the whole recording, untrimmed",
+    ]
+
+    private static let _en7: [String: String] = [
         "sd.exportFail": "Download failed",
         "sd.exportOriginal": "Download the original data unchanged: the imported file, or the data exactly as the watch or phone sent it",
         "sd.exportOriginalLabel": "Original",
@@ -2728,9 +2796,6 @@ enum LocTeam {
         "sd.maxTurnsRun": "Most in a row: {n} in one run",
         "sd.optimalLegend": "Optimal {v} km/h",
         "sd.pause": "Pause",
-    ]
-
-    private static let _en7: [String: String] = [
         "sd.play": "Play",
         "sd.playPos": "Playback position",
         "sd.playRun": "run only",
@@ -2742,9 +2807,20 @@ enum LocTeam {
         "sd.roSpeed": "Speed",
         "sd.roToggle": "Show values",
         "sd.scale": "Scale",
+        "sd.seilAttempts": "Attempts (< 3 jumps)",
+        "sd.seilJumps": "jumps",
+        "sd.seilLongest": "Longest streak",
+        "sd.seilLongestTime": "Longest streak (time)",
+        "sd.seilNoData": "No usable motion data in this recording, so the jumps cannot be counted.",
+        "sd.seilStreaks": "Streaks",
+        "sd.seilTime": "Jumping time",
+        "sd.snowDistBoard": "Distance on the board",
+        "sd.snowDistSki": "Distance on skis",
         "sd.stop": "Stop",
+        "sd.swRhythm": "Rhythm",
         "sd.swTop": "Only the 10 hardest",
         "sd.taktUhr": "Cadence (watch)",
+        "sd.totalDistanceLift": "Total distance incl. lifts",
         "sd.trimRun": "Trim start/end",
         "sd.trimRunApply": "Apply",
         "sd.trimRunContext": "grey: 30 s before and after the run",
@@ -2757,6 +2833,9 @@ enum LocTeam {
         "split.addCut": "Add split point",
         "split.at": "Split at",
         "split.busy": "Splitting …",
+    ]
+
+    private static let _en8: [String: String] = [
         "split.button": "Split",
         "split.confirm": "Split the session at {at}?",
         "split.do": "Split now",
@@ -2776,9 +2855,6 @@ enum LocTeam {
         "team.adresse": "Address",
         "team.adresseAendernHinweis": "Old addresses redirect, so shared links keep working.",
         "team.adresseHinweis": "Lowercase letters, digits and hyphens only.",
-    ]
-
-    private static let _en8: [String: String] = [
         "team.adresseTeilen.intern": "The leaderboards aren't public. Only members see something at this address. You can make them public in the team settings.",
         "team.adresseTeilen.oeffentlich": "You can share and publish this address anywhere, including with people who don't have a pumpfoil.org account: they'll see the leaderboards (rank, name, value).",
         "team.adresseTeilen.titel": "Team address to share",
@@ -2805,6 +2881,9 @@ enum LocTeam {
         "team.automatischAkzeptieren": "Accept sign-ups automatically",
         "team.automatischAkzeptierenText": "Otherwise you or a moderator decide on each request.",
         "team.banner.entfernen": "Remove team banner",
+    ]
+
+    private static let _en9: [String: String] = [
         "team.banner.fokusHinweis": "Click or tap the part of the image that should stay visible on every screen width. Below you can see how it looks on a phone and a computer.",
         "team.banner.handy": "Phone",
         "team.banner.hinweis": "Wide image above the team header, ideally 1600 × 500 px (at least 800 px wide, clearly wider than tall).",
@@ -2824,9 +2903,6 @@ enum LocTeam {
         "team.communityLeer": "No public teams yet. Start the first one!",
         "team.entfernen": "Remove",
         "team.entfernenFrage": "Remove {name} from the team?",
-    ]
-
-    private static let _en9: [String: String] = [
         "team.err.anmeldungen_aus": "This team isn't accepting sign-ups right now.",
         "team.err.bild_zu_hoch": "The image is too tall: it must be at least one and a half times as wide as it is tall.",
         "team.err.bild_zu_klein": "The image is too small: at least 800 px wide.",
@@ -2853,6 +2929,9 @@ enum LocTeam {
         "team.err.slug_zeichen": "Lowercase letters, digits and hyphens only, not at the start or end.",
         "team.err.tafel": "This leaderboard can't be set up like that.",
         "team.err.team_nicht_frei": "Only approved teams can propose events.",
+    ]
+
+    private static let _en10: [String: String] = [
         "team.err.unbekannt": "That didn't work. Please try again later.",
         "team.err.vorschlag_vorlauf": "Events can only be proposed until 3 days before the start.",
         "team.err.zu_viele_events": "At most 20 live or upcoming events.",
@@ -2872,9 +2951,6 @@ enum LocTeam {
         "team.event.einladungAblehnen": "Decline",
         "team.event.einladungAnnehmen": "Accept",
         "team.event.einladungText": "{team} invites your team to the event “{titel}”.",
-    ]
-
-    private static let _en10: [String: String] = [
         "team.event.ende": "End",
         "team.event.endetIn": "Ends in",
         "team.event.endstand": "Final standings",
@@ -2901,6 +2977,9 @@ enum LocTeam {
         "team.event.neu": "Create event",
         "team.event.neuLaden": "Refresh",
         "team.event.nochKeine": "This team has no events yet.",
+    ]
+
+    private static let _en11: [String: String] = [
         "team.event.nochNichts": "The leaderboards appear once the event is running.",
         "team.event.ohneDateien": "Only count recordings from a watch, the app or a linked account (no manually uploaded FIT, GPX or TCX files)",
         "team.event.ohneDateienKurz": "Only recordings from a watch, the app or a linked account count, no uploaded files.",
@@ -2920,9 +2999,6 @@ enum LocTeam {
         "team.event.stand.regelnDamals": "Rules as of {datum} (as recorded, English)",
         "team.event.stand.server": "server {c}",
         "team.event.stand.sprints": "sprints {v}",
-    ]
-
-    private static let _en11: [String: String] = [
         "team.event.stand.titel": "Evaluated with",
         "team.event.stand.titelVorschau": "Will be evaluated with",
         "team.event.stand.vorschau": "Saved when the result is frozen.",
@@ -2949,6 +3025,9 @@ enum LocTeam {
         "team.event.uebersichtWahl": "Show in the image:",
         "team.event.ungewertet": "Not ranked: fewer than {n} riders with a sprint",
         "team.event.uploadsBis": "Sessions from the window can be uploaded until {bis}, then the result is final.",
+    ]
+
+    private static let _en12: [String: String] = [
         "team.event.vergangen": "Past events",
         "team.event.vorlage": "Template",
         "team.event.vorschlag.abgelehnt": "Declined.",
@@ -2968,9 +3047,6 @@ enum LocTeam {
         "team.eventbild.entfernen": "Remove event banner",
         "team.eventbild.hinweis": "Wide image at the top of the event page, ideally 1600 × 500 px (at least 800 px wide).",
         "team.eventbild.hochladen": "Upload event banner",
-    ]
-
-    private static let _en12: [String: String] = [
         "team.eventbild.titel": "Event banner",
         "team.events": "Events",
         "team.eventsGlobal": "Global events",
@@ -2997,6 +3073,9 @@ enum LocTeam {
         "team.ics.abo": "Add to calendar",
         "team.ics.google": "Google Calendar",
         "team.ics.kopieren": "Copy calendar link",
+    ]
+
+    private static let _en13: [String: String] = [
         "team.ics.kopiert": "Copied",
         "team.ics.titel": "Subscribe to all global events in your calendar - new and changed events appear automatically",
         "team.join.anfrage": "Your request goes to the team lead, who decides.",
@@ -3016,9 +3095,6 @@ enum LocTeam {
         "team.k.best": "Best value",
         "team.k.sprint_100m": "Fastest flying 100 m",
         "team.k.sprint_200m": "Fastest flying 200 m",
-    ]
-
-    private static let _en13: [String: String] = [
         "team.k.sprint_300m": "Fastest flying 300 m",
         "team.k.sprint_60s": "Fastest flying minute",
         "team.k.sum_distance": "Total on-foil distance",
@@ -3045,6 +3121,9 @@ enum LocTeam {
         "team.loeschenText": "The team disappears for everyone right away, with its leaderboards, events and team chat. We keep the data for now so a team deleted by mistake can be restored. To confirm, type the team name “{name}”.",
         "team.logbuch": "Logbook",
         "team.logbuch.gebrochen": "{name} breaks “{was}” with {wert} (before: {vorher}, {vorherWert})",
+    ]
+
+    private static let _en14: [String: String] = [
         "team.logbuch.start": "{name} holds “{was}” with {wert}",
         "team.logbuchHinweis": "Who broke which team record, and when. Updated every night.",
         "team.logbuchLeer": "No entries yet. The first standings appear the night after the leaderboards are set up.",
@@ -3064,9 +3143,6 @@ enum LocTeam {
         "team.platz1": "1st place",
         "team.platz2": "2nd place",
         "team.platz3": "3rd place",
-    ]
-
-    private static let _en14: [String: String] = [
         "team.podest.fahrer": "Riders",
         "team.podest.stumm": "Mute",
         "team.podest.ton": "Play winner sound",
@@ -3093,6 +3169,9 @@ enum LocTeam {
         "team.regeln.konto.text": "The person disappears from all teams and leaderboards, and from frozen event results too. Those below move up.\nIf they led a team, the longest-serving moderator takes over, otherwise the longest-serving member. If nobody is left, the team is deleted.",
         "team.regeln.konto.titel": "When an account is deleted",
         "team.regeln.link": "Team rules",
+    ]
+
+    private static let _en15: [String: String] = [
         "team.regeln.loeschen.text": "Only the team lead can delete a team, and only by typing the team name to confirm.\nThe team is then gone for everyone: memberships, leaderboards, logbook, events and the team chat. We keep the data for now so a team deleted by mistake can be restored.\nThe team's address stays blocked and is never given to another team.",
         "team.regeln.loeschen.titel": "Deleting a team",
         "team.regeln.logbuch.text": "The logbook records who broke which team record, and when. It's updated every night.\nThe first entry of a leaderboard is the standing on the first night after it was set up.\nFor best values every improvement counts, including your own. For totals it only counts when someone takes the lead.\nIf a record drops because a session was deleted or someone left, it's adjusted quietly, without an entry.",
@@ -3112,9 +3191,6 @@ enum LocTeam {
         "team.rolle.mitglied": "Member",
         "team.rolle.moderator": "Moderator",
         "team.rolleUebergeben": "Hand over lead",
-    ]
-
-    private static let _en15: [String: String] = [
         "team.sessions30": "sessions in 30 days",
         "team.sichtbar.angemeldete": "All signed-in users",
         "team.sichtbar.mitglieder": "Members only",
@@ -3141,6 +3217,9 @@ enum LocTeam {
         "team.tafel.strittigHinweis": "{n} sessions currently in dispute",
         "team.tafel.strittigHinweis1": "1 session currently in dispute",
         "team.tafel.strittigTitel": "A report against this session hasn't been decided yet. It counts until it is.",
+    ]
+
+    private static let _en16: [String: String] = [
         "team.teilen": "Share",
         "team.uebergebenFrage": "Hand the lead over to {name}? You'll become a moderator.",
         "team.vergleich.ausFahrern": "from {n} riders",
@@ -3160,9 +3239,6 @@ enum LocTeam {
         "team.zurueckziehenFrage": "Withdraw your request?",
         "upload.markFinished": "Mark as finished",
         "upload.supersededOwn": "This recording never arrived in full, and newer sessions have been transferred since — so it is no longer on the watch. No more data will come: mark it as finished to keep it with what we have, or delete it below.",
-    ]
-
-    private static let _en16: [String: String] = [
         "watchStats.noMatch": "Nothing found.",
         "watchStats.search": "Search watch…",
         "wk.alle": "All",
@@ -3497,10 +3573,21 @@ enum LocTeam {
         "sd.auto": "Auto",
         "sd.autoScaleTitle": "Échelle automatique sur la session",
         "sd.avgHrFoil": "Ø fréq. card. sur le foil",
+        "sd.climbRate": "Vitesse ascensionnelle",
+        "sd.climbTime": "Temps de montée",
+        "sd.climbs": "Montées",
+        "sd.colElev": "Dén.",
+        "sd.colGrade": "Pente",
         "sd.colorOptimal": "vs. optimal",
+        "sd.descentDist": "Distance des descentes",
+        "sd.elevDownhill": "Dénivelé en descente",
+        "sd.elevUphill": "Dénivelé en montée",
         "sd.eventKategorieHinweis": "Met en évidence, pour chaque run, la partie qui compte pour cette catégorie",
         "sd.eventZaehlt": "Compte pour {titel} · {n} runs",
         "sd.exportCsv": "Toutes les données brutes en fichiers CSV dans un ZIP : GPS, accélération et, pour les enregistrements téléphone, gyroscope et magnétomètre — tout l'enregistrement, non coupé",
+    ]
+
+    private static let _fr7: [String: String] = [
         "sd.exportFail": "Échec du téléchargement",
         "sd.exportOriginal": "Télécharger les données d'origine telles quelles : le fichier importé, ou les données exactement comme la montre ou le téléphone les a envoyées",
         "sd.exportOriginalLabel": "Original",
@@ -3509,9 +3596,6 @@ enum LocTeam {
         "sd.maxTurnsRun": "Le plus d'affilée : {n} en un run",
         "sd.optimalLegend": "Optimal {v} km/h",
         "sd.pause": "Pause",
-    ]
-
-    private static let _fr7: [String: String] = [
         "sd.play": "Lecture",
         "sd.playPos": "Position de lecture",
         "sd.playRun": "run seul",
@@ -3523,9 +3607,20 @@ enum LocTeam {
         "sd.roSpeed": "Vitesse",
         "sd.roToggle": "Afficher les valeurs",
         "sd.scale": "Échelle",
+        "sd.seilAttempts": "Essais (< 3 sauts)",
+        "sd.seilJumps": "sauts",
+        "sd.seilLongest": "Plus longue série",
+        "sd.seilLongestTime": "Plus longue série (temps)",
+        "sd.seilNoData": "Cet enregistrement n'a pas de données de mouvement exploitables, les sauts ne peuvent pas être comptés.",
+        "sd.seilStreaks": "Séries",
+        "sd.seilTime": "Temps de saut",
+        "sd.snowDistBoard": "Distance sur la planche",
+        "sd.snowDistSki": "Distance à ski",
         "sd.stop": "Stop",
+        "sd.swRhythm": "Rythme",
         "sd.swTop": "Seulement les 10 plus durs",
         "sd.taktUhr": "Cadence (montre)",
+        "sd.totalDistanceLift": "Distance totale avec remontées",
         "sd.trimRun": "Raccourcir début/fin",
         "sd.trimRunApply": "Appliquer",
         "sd.trimRunContext": "gris : 30 s avant et après le run",
@@ -3538,6 +3633,9 @@ enum LocTeam {
         "split.addCut": "Ajouter un point de séparation",
         "split.at": "Scinder à",
         "split.busy": "Séparation en cours …",
+    ]
+
+    private static let _fr8: [String: String] = [
         "split.button": "Scinder",
         "split.confirm": "Scinder la session à {at} ?",
         "split.do": "Scinder maintenant",
@@ -3557,9 +3655,6 @@ enum LocTeam {
         "team.adresse": "Adresse",
         "team.adresseAendernHinweis": "Les anciennes adresses redirigent, les liens partagés restent valables.",
         "team.adresseHinweis": "Lettres minuscules, chiffres et tirets uniquement.",
-    ]
-
-    private static let _fr8: [String: String] = [
         "team.adresseTeilen.intern": "Les classements ne sont pas publics. Seuls les membres voient quelque chose à cette adresse. Tu peux les rendre publics dans les paramètres de l'équipe.",
         "team.adresseTeilen.oeffentlich": "Tu peux partager et publier cette adresse partout, y compris avec des personnes sans compte pumpfoil.org : elles y verront les classements (rang, nom, valeur).",
         "team.adresseTeilen.titel": "Adresse de l'équipe à partager",
@@ -3586,6 +3681,9 @@ enum LocTeam {
         "team.automatischAkzeptieren": "Accepter les inscriptions automatiquement",
         "team.automatischAkzeptierenText": "Sinon, toi ou un modérateur décidez de chaque demande.",
         "team.banner.entfernen": "Retirer la bannière",
+    ]
+
+    private static let _fr9: [String: String] = [
         "team.banner.fokusHinweis": "Clique ou touche la partie de l'image qui doit rester visible sur toutes les largeurs d'écran. En dessous, tu vois le rendu sur téléphone et sur ordinateur.",
         "team.banner.handy": "Téléphone",
         "team.banner.hinweis": "Image large au-dessus de l'en-tête de l'équipe, idéalement 1600 × 500 px (au moins 800 px de large, nettement plus large que haute).",
@@ -3605,9 +3703,6 @@ enum LocTeam {
         "team.communityLeer": "Pas encore d'équipes publiques. Crée la première !",
         "team.entfernen": "Retirer",
         "team.entfernenFrage": "Retirer {name} de l'équipe ?",
-    ]
-
-    private static let _fr9: [String: String] = [
         "team.err.anmeldungen_aus": "Cette équipe n'accepte pas d'inscriptions pour le moment.",
         "team.err.bild_zu_hoch": "L'image est trop haute : elle doit être au moins une fois et demie plus large que haute.",
         "team.err.bild_zu_klein": "L'image est trop petite : au moins 800 px de large.",
@@ -3634,6 +3729,9 @@ enum LocTeam {
         "team.err.slug_zeichen": "Lettres minuscules, chiffres et tirets uniquement, pas au début ni à la fin.",
         "team.err.tafel": "Impossible de créer ce classement ainsi.",
         "team.err.team_nicht_frei": "Seules les équipes approuvées peuvent proposer des événements.",
+    ]
+
+    private static let _fr10: [String: String] = [
         "team.err.unbekannt": "Ça n'a pas marché. Réessaie plus tard.",
         "team.err.vorschlag_vorlauf": "On ne peut proposer que jusqu'à 3 jours avant le début.",
         "team.err.zu_viele_events": "20 événements en cours ou à venir maximum.",
@@ -3653,9 +3751,6 @@ enum LocTeam {
         "team.event.einladungAblehnen": "Refuser",
         "team.event.einladungAnnehmen": "Accepter",
         "team.event.einladungText": "{team} invite ton équipe à l'événement « {titel} ».",
-    ]
-
-    private static let _fr10: [String: String] = [
         "team.event.ende": "Fin",
         "team.event.endetIn": "Se termine dans",
         "team.event.endstand": "Classement final",
@@ -3682,6 +3777,9 @@ enum LocTeam {
         "team.event.neu": "Créer un événement",
         "team.event.neuLaden": "Actualiser",
         "team.event.nochKeine": "Cette équipe n’a pas encore d’événement.",
+    ]
+
+    private static let _fr11: [String: String] = [
         "team.event.nochNichts": "Les classements apparaissent dès que l'événement a commencé.",
         "team.event.ohneDateien": "Ne compter que les enregistrements de montre, de l'app ou d'un compte lié (pas de fichiers FIT, GPX ou TCX importés à la main)",
         "team.event.ohneDateienKurz": "Seuls comptent les enregistrements de montre, de l'app ou d'un compte lié, pas les fichiers importés.",
@@ -3701,9 +3799,6 @@ enum LocTeam {
         "team.event.stand.regelnDamals": "Règles du {datum} (telles qu'enregistrées, en anglais)",
         "team.event.stand.server": "serveur {c}",
         "team.event.stand.sprints": "sprints {v}",
-    ]
-
-    private static let _fr11: [String: String] = [
         "team.event.stand.titel": "Évalué avec",
         "team.event.stand.titelVorschau": "Sera évalué avec",
         "team.event.stand.vorschau": "Enregistré quand le classement est figé.",
@@ -3730,6 +3825,9 @@ enum LocTeam {
         "team.event.uebersichtWahl": "Afficher dans l'image :",
         "team.event.ungewertet": "Non classé : moins de {n} riders avec un sprint",
         "team.event.uploadsBis": "Les sessions de la période peuvent être importées jusqu'au {bis}, ensuite le résultat est définitif.",
+    ]
+
+    private static let _fr12: [String: String] = [
         "team.event.vergangen": "Événements passés",
         "team.event.vorlage": "Modèle",
         "team.event.vorschlag.abgelehnt": "Refusé.",
@@ -3749,9 +3847,6 @@ enum LocTeam {
         "team.eventbild.entfernen": "Retirer la bannière",
         "team.eventbild.hinweis": "Image large en haut de la page de l'événement, idéalement 1600 × 500 px (au moins 800 px de large).",
         "team.eventbild.hochladen": "Importer la bannière",
-    ]
-
-    private static let _fr12: [String: String] = [
         "team.eventbild.titel": "Bannière de l'événement",
         "team.events": "Événements",
         "team.eventsGlobal": "Événements globaux",
@@ -3778,6 +3873,9 @@ enum LocTeam {
         "team.ics.abo": "Ajouter au calendrier",
         "team.ics.google": "Google Agenda",
         "team.ics.kopieren": "Copier le lien du calendrier",
+    ]
+
+    private static let _fr13: [String: String] = [
         "team.ics.kopiert": "Copié",
         "team.ics.titel": "S'abonner à tous les événements globaux dans votre calendrier – les nouveautés et changements apparaissent automatiquement",
         "team.join.anfrage": "Ta demande est envoyée au responsable de l'équipe, qui décide.",
@@ -3797,9 +3895,6 @@ enum LocTeam {
         "team.k.best": "Meilleure valeur",
         "team.k.sprint_100m": "100 m lancés les plus rapides",
         "team.k.sprint_200m": "200 m lancés les plus rapides",
-    ]
-
-    private static let _fr13: [String: String] = [
         "team.k.sprint_300m": "300 m lancés les plus rapides",
         "team.k.sprint_60s": "Minute lancée la plus rapide",
         "team.k.sum_distance": "Distance on-foil totale",
@@ -3826,6 +3921,9 @@ enum LocTeam {
         "team.loeschenText": "L'équipe disparaît aussitôt pour tout le monde, avec ses classements, ses événements et son chat. Nous gardons les données pour l'instant afin de pouvoir restaurer une équipe supprimée par erreur. Pour confirmer, tape le nom de l'équipe « {name} ».",
         "team.logbuch": "Journal",
         "team.logbuch.gebrochen": "{name} bat « {was} » avec {wert} (avant : {vorher}, {vorherWert})",
+    ]
+
+    private static let _fr14: [String: String] = [
         "team.logbuch.start": "{name} détient « {was} » avec {wert}",
         "team.logbuchHinweis": "Qui a battu quel record de l'équipe, et quand. Mis à jour chaque nuit.",
         "team.logbuchLeer": "Aucune entrée pour l'instant. Le premier état arrive la nuit qui suit la création des classements.",
@@ -3845,9 +3943,6 @@ enum LocTeam {
         "team.platz1": "1re place",
         "team.platz2": "2e place",
         "team.platz3": "3e place",
-    ]
-
-    private static let _fr14: [String: String] = [
         "team.podest.fahrer": "Riders",
         "team.podest.stumm": "Muet",
         "team.podest.ton": "Jouer le son du vainqueur",
@@ -3874,6 +3969,9 @@ enum LocTeam {
         "team.regeln.konto.text": "La personne disparaît de toutes les équipes et de tous les classements, y compris des résultats d'événements figés. Les suivants remontent d'une place.\nSi elle dirigeait une équipe, le modérateur le plus ancien prend le relais, sinon le membre le plus ancien. S'il ne reste plus personne, l'équipe est supprimée.",
         "team.regeln.konto.titel": "Quand un compte est supprimé",
         "team.regeln.link": "Règles des équipes",
+    ]
+
+    private static let _fr15: [String: String] = [
         "team.regeln.loeschen.text": "Seul le responsable peut supprimer une équipe, et seulement en tapant le nom de l'équipe pour confirmer.\nL'équipe disparaît alors pour tout le monde : adhésions, classements, journal, événements et chat d'équipe. Nous gardons les données pour l'instant afin de pouvoir restaurer une équipe supprimée par erreur.\nL'adresse de l'équipe reste bloquée et n'est jamais attribuée à une autre équipe.",
         "team.regeln.loeschen.titel": "Supprimer une équipe",
         "team.regeln.logbuch.text": "Le journal note qui a battu quel record de l'équipe, et quand. Il est mis à jour chaque nuit.\nLa première entrée d'un classement est l'état lors de la première nuit après sa création.\nPour les meilleures valeurs, chaque amélioration compte, même la sienne propre. Pour les totaux, cela ne compte que lorsque quelqu'un prend la tête.\nSi un record baisse parce qu'une session a été supprimée ou que quelqu'un a quitté l'équipe, il est ajusté discrètement, sans entrée.",
@@ -3893,9 +3991,6 @@ enum LocTeam {
         "team.rolle.mitglied": "Membre",
         "team.rolle.moderator": "Modérateur",
         "team.rolleUebergeben": "Transmettre la responsabilité",
-    ]
-
-    private static let _fr15: [String: String] = [
         "team.sessions30": "sessions en 30 jours",
         "team.sichtbar.angemeldete": "Tous les utilisateurs connectés",
         "team.sichtbar.mitglieder": "Membres uniquement",
@@ -3922,6 +4017,9 @@ enum LocTeam {
         "team.tafel.strittigHinweis": "{n} sessions contestées",
         "team.tafel.strittigHinweis1": "1 session contestée",
         "team.tafel.strittigTitel": "Un signalement contre cette session n'est pas encore tranché. Elle compte en attendant.",
+    ]
+
+    private static let _fr16: [String: String] = [
         "team.teilen": "Partager",
         "team.uebergebenFrage": "Transmettre la responsabilité à {name} ? Tu deviendras modérateur.",
         "team.vergleich.ausFahrern": "sur {n} riders",
@@ -3941,9 +4039,6 @@ enum LocTeam {
         "team.zurueckziehenFrage": "Retirer ta demande ?",
         "upload.markFinished": "Marquer comme terminé",
         "upload.supersededOwn": "Cet enregistrement n'est jamais arrivé en entier, et des sessions plus récentes ont été transférées depuis — il n'est donc plus sur la montre. Il ne viendra plus de données : marque-le comme terminé pour le garder tel quel, ou supprime-le plus bas.",
-    ]
-
-    private static let _fr16: [String: String] = [
         "watchStats.noMatch": "Aucun résultat.",
         "watchStats.search": "Chercher une montre…",
         "wk.alle": "Tous",
@@ -4278,10 +4373,21 @@ enum LocTeam {
         "sd.auto": "Auto",
         "sd.autoScaleTitle": "Scala automatica sulla sessione",
         "sd.avgHrFoil": "Ø battito sul foil",
+        "sd.climbRate": "Velocità di salita",
+        "sd.climbTime": "Tempo di salita",
+        "sd.climbs": "Salite",
+        "sd.colElev": "Disl.",
+        "sd.colGrade": "Pendenza",
         "sd.colorOptimal": "vs. ottimale",
+        "sd.descentDist": "Distanza in discesa",
+        "sd.elevDownhill": "Dislivello in discesa",
+        "sd.elevUphill": "Dislivello in salita",
         "sd.eventKategorieHinweis": "Evidenzia in ogni run il tratto che conta per questa categoria",
         "sd.eventZaehlt": "Conta per {titel} · {n} run",
         "sd.exportCsv": "Tutti i dati grezzi come file CSV in uno ZIP: GPS, accelerazione e, per le registrazioni da telefono, giroscopio e magnetometro — l'intera registrazione, senza tagli",
+    ]
+
+    private static let _it7: [String: String] = [
         "sd.exportFail": "Download non riuscito",
         "sd.exportOriginal": "Scarica i dati originali invariati: il file importato, oppure i dati esattamente come li ha inviati l'orologio o il telefono",
         "sd.exportOriginalLabel": "Originale",
@@ -4290,9 +4396,6 @@ enum LocTeam {
         "sd.maxTurnsRun": "Il massimo di fila: {n} in un run",
         "sd.optimalLegend": "Ottimale {v} km/h",
         "sd.pause": "Pausa",
-    ]
-
-    private static let _it7: [String: String] = [
         "sd.play": "Riproduci",
         "sd.playPos": "Posizione di riproduzione",
         "sd.playRun": "solo run",
@@ -4304,9 +4407,20 @@ enum LocTeam {
         "sd.roSpeed": "Velocità",
         "sd.roToggle": "Mostra valori",
         "sd.scale": "Scala",
+        "sd.seilAttempts": "Tentativi (< 3 salti)",
+        "sd.seilJumps": "salti",
+        "sd.seilLongest": "Serie più lunga",
+        "sd.seilLongestTime": "Serie più lunga (tempo)",
+        "sd.seilNoData": "Questa registrazione non ha dati di movimento utilizzabili, quindi i salti non si possono contare.",
+        "sd.seilStreaks": "Serie",
+        "sd.seilTime": "Tempo di salto",
+        "sd.snowDistBoard": "Distanza sulla tavola",
+        "sd.snowDistSki": "Distanza sugli sci",
         "sd.stop": "Stop",
+        "sd.swRhythm": "Ritmo",
         "sd.swTop": "Solo le 10 più dure",
         "sd.taktUhr": "Cadenza (orologio)",
+        "sd.totalDistanceLift": "Distanza totale con impianti",
         "sd.trimRun": "Accorcia inizio/fine",
         "sd.trimRunApply": "Applica",
         "sd.trimRunContext": "grigio: 30 s prima e dopo il run",
@@ -4319,6 +4433,9 @@ enum LocTeam {
         "split.addCut": "Aggiungi punto di divisione",
         "split.at": "Dividi a",
         "split.busy": "Divisione in corso …",
+    ]
+
+    private static let _it8: [String: String] = [
         "split.button": "Dividi",
         "split.confirm": "Dividere la sessione alle {at}?",
         "split.do": "Dividi ora",
@@ -4338,9 +4455,6 @@ enum LocTeam {
         "team.adresse": "Indirizzo",
         "team.adresseAendernHinweis": "I vecchi indirizzi reindirizzano, i link condivisi restano validi.",
         "team.adresseHinweis": "Solo lettere minuscole, cifre e trattini.",
-    ]
-
-    private static let _it8: [String: String] = [
         "team.adresseTeilen.intern": "Le classifiche non sono pubbliche. A questo indirizzo vedono qualcosa solo i membri. Puoi renderle pubbliche nelle impostazioni del team.",
         "team.adresseTeilen.oeffentlich": "Puoi condividere e pubblicare questo indirizzo ovunque, anche con chi non ha un account pumpfoil.org: vedrà le classifiche (posizione, nome, valore).",
         "team.adresseTeilen.titel": "Indirizzo del team da condividere",
@@ -4367,6 +4481,9 @@ enum LocTeam {
         "team.automatischAkzeptieren": "Accetta le iscrizioni automaticamente",
         "team.automatischAkzeptierenText": "Altrimenti decidi tu o un moderatore su ogni richiesta.",
         "team.banner.entfernen": "Rimuovi immagine del team",
+    ]
+
+    private static let _it9: [String: String] = [
         "team.banner.fokusHinweis": "Clicca o tocca la parte dell'immagine che deve restare visibile su ogni larghezza di schermo. Sotto vedi come appare su telefono e computer.",
         "team.banner.handy": "Telefono",
         "team.banner.hinweis": "Immagine larga sopra l'intestazione del team, ideale 1600 × 500 px (almeno 800 px di larghezza, molto più larga che alta).",
@@ -4386,9 +4503,6 @@ enum LocTeam {
         "team.communityLeer": "Ancora nessun team pubblico. Crea il primo!",
         "team.entfernen": "Rimuovi",
         "team.entfernenFrage": "Rimuovere {name} dal team?",
-    ]
-
-    private static let _it9: [String: String] = [
         "team.err.anmeldungen_aus": "Questo team al momento non accetta iscrizioni.",
         "team.err.bild_zu_hoch": "L'immagine è troppo alta: deve essere larga almeno una volta e mezza l'altezza.",
         "team.err.bild_zu_klein": "L'immagine è troppo piccola: almeno 800 px di larghezza.",
@@ -4415,6 +4529,9 @@ enum LocTeam {
         "team.err.slug_zeichen": "Solo lettere minuscole, cifre e trattini, non all'inizio o alla fine.",
         "team.err.tafel": "Questa classifica non si può creare così.",
         "team.err.team_nicht_frei": "Solo i team approvati possono proporre eventi.",
+    ]
+
+    private static let _it10: [String: String] = [
         "team.err.unbekannt": "Non ha funzionato. Riprova più tardi.",
         "team.err.vorschlag_vorlauf": "Si può proporre solo fino a 3 giorni prima dell'inizio.",
         "team.err.zu_viele_events": "Al massimo 20 eventi in corso o in arrivo.",
@@ -4434,9 +4551,6 @@ enum LocTeam {
         "team.event.einladungAblehnen": "Rifiuta",
         "team.event.einladungAnnehmen": "Accetta",
         "team.event.einladungText": "{team} invita la tua squadra all'evento «{titel}».",
-    ]
-
-    private static let _it10: [String: String] = [
         "team.event.ende": "Fine",
         "team.event.endetIn": "Termina tra",
         "team.event.endstand": "Classifica finale",
@@ -4463,6 +4577,9 @@ enum LocTeam {
         "team.event.neu": "Crea evento",
         "team.event.neuLaden": "Aggiorna",
         "team.event.nochKeine": "Questa squadra non ha ancora eventi.",
+    ]
+
+    private static let _it11: [String: String] = [
         "team.event.nochNichts": "Le classifiche compaiono non appena l'evento è in corso.",
         "team.event.ohneDateien": "Conta solo registrazioni da orologio, app o account collegato (niente file FIT, GPX o TCX caricati a mano)",
         "team.event.ohneDateienKurz": "Contano solo registrazioni da orologio, app o account collegato, nessun file caricato.",
@@ -4482,9 +4599,6 @@ enum LocTeam {
         "team.event.stand.regelnDamals": "Regole del {datum} (come salvate, in inglese)",
         "team.event.stand.server": "server {c}",
         "team.event.stand.sprints": "sprint {v}",
-    ]
-
-    private static let _it11: [String: String] = [
         "team.event.stand.titel": "Valutato con",
         "team.event.stand.titelVorschau": "Sarà valutato con",
         "team.event.stand.vorschau": "Salvato quando la classifica diventa definitiva.",
@@ -4511,6 +4625,9 @@ enum LocTeam {
         "team.event.uebersichtWahl": "Mostra nell'immagine:",
         "team.event.ungewertet": "Non in classifica: meno di {n} rider con uno sprint",
         "team.event.uploadsBis": "Le sessioni del periodo si possono caricare fino a {bis}, poi il risultato è definitivo.",
+    ]
+
+    private static let _it12: [String: String] = [
         "team.event.vergangen": "Eventi passati",
         "team.event.vorlage": "Modello",
         "team.event.vorschlag.abgelehnt": "Rifiutato.",
@@ -4530,9 +4647,6 @@ enum LocTeam {
         "team.eventbild.entfernen": "Rimuovi immagine dell'evento",
         "team.eventbild.hinweis": "Immagine larga in cima alla pagina dell'evento, ideale 1600 × 500 px (almeno 800 px di larghezza).",
         "team.eventbild.hochladen": "Carica immagine dell'evento",
-    ]
-
-    private static let _it12: [String: String] = [
         "team.eventbild.titel": "Immagine dell'evento",
         "team.events": "Eventi",
         "team.eventsGlobal": "Eventi globali",
@@ -4559,6 +4673,9 @@ enum LocTeam {
         "team.ics.abo": "Aggiungi al calendario",
         "team.ics.google": "Google Calendar",
         "team.ics.kopieren": "Copia link del calendario",
+    ]
+
+    private static let _it13: [String: String] = [
         "team.ics.kopiert": "Copiato",
         "team.ics.titel": "Iscriviti a tutti gli eventi globali nel tuo calendario – quelli nuovi e modificati compaiono da soli",
         "team.join.anfrage": "La tua richiesta va al responsabile del team, che decide.",
@@ -4578,9 +4695,6 @@ enum LocTeam {
         "team.k.best": "Miglior valore",
         "team.k.sprint_100m": "100 m lanciati più veloci",
         "team.k.sprint_200m": "200 m lanciati più veloci",
-    ]
-
-    private static let _it13: [String: String] = [
         "team.k.sprint_300m": "300 m lanciati più veloci",
         "team.k.sprint_60s": "Minuto lanciato più veloce",
         "team.k.sum_distance": "Distanza on-foil totale",
@@ -4607,6 +4721,9 @@ enum LocTeam {
         "team.loeschenText": "Il team scompare subito per tutti, con classifiche, eventi e chat del team. Per ora conserviamo i dati, così un team cancellato per errore si può ripristinare. Per confermare, digita il nome del team «{name}».",
         "team.logbuch": "Diario di bordo",
         "team.logbuch.gebrochen": "{name} batte «{was}» con {wert} (prima: {vorher}, {vorherWert})",
+    ]
+
+    private static let _it14: [String: String] = [
         "team.logbuch.start": "{name} detiene «{was}» con {wert}",
         "team.logbuchHinweis": "Chi ha battuto quale record del team, e quando. Aggiornato ogni notte.",
         "team.logbuchLeer": "Ancora nessuna voce. Il primo stato arriva la notte dopo la creazione delle classifiche.",
@@ -4626,9 +4743,6 @@ enum LocTeam {
         "team.platz1": "1º posto",
         "team.platz2": "2º posto",
         "team.platz3": "3º posto",
-    ]
-
-    private static let _it14: [String: String] = [
         "team.podest.fahrer": "Rider",
         "team.podest.stumm": "Muto",
         "team.podest.ton": "Riproduci suono del vincitore",
@@ -4655,6 +4769,9 @@ enum LocTeam {
         "team.regeln.konto.text": "La persona scompare da tutti i team e da tutte le classifiche, anche dai risultati degli eventi congelati. Chi sta sotto sale di posizione.\nSe guidava un team, subentra il moderatore con più anzianità, altrimenti il membro con più anzianità. Se non resta nessuno, il team viene eliminato.",
         "team.regeln.konto.titel": "Quando un account viene eliminato",
         "team.regeln.link": "Regole dei team",
+    ]
+
+    private static let _it15: [String: String] = [
         "team.regeln.loeschen.text": "Solo il responsabile può eliminare un team, e solo digitando il nome del team per conferma.\nIl team sparisce allora per tutti: iscrizioni, classifiche, diario di bordo, eventi e chat del team. Per ora conserviamo i dati, così un team cancellato per errore si può ripristinare.\nL'indirizzo del team resta bloccato e non viene mai assegnato a un altro team.",
         "team.regeln.loeschen.titel": "Eliminare un team",
         "team.regeln.logbuch.text": "Il diario di bordo registra chi ha battuto quale record del team, e quando. Viene aggiornato ogni notte.\nLa prima voce di una classifica è la situazione nella prima notte dopo la sua creazione.\nPer i migliori valori conta ogni miglioramento, anche il proprio. Per i totali conta solo quando qualcuno passa in testa.\nSe un record scende perché è stata eliminata una sessione o qualcuno è uscito, viene adeguato in silenzio, senza una voce.",
@@ -4674,9 +4791,6 @@ enum LocTeam {
         "team.rolle.mitglied": "Membro",
         "team.rolle.moderator": "Moderatore",
         "team.rolleUebergeben": "Cedi la guida",
-    ]
-
-    private static let _it15: [String: String] = [
         "team.sessions30": "sessioni in 30 giorni",
         "team.sichtbar.angemeldete": "Tutti gli utenti con accesso",
         "team.sichtbar.mitglieder": "Solo i membri",
@@ -4703,6 +4817,9 @@ enum LocTeam {
         "team.tafel.strittigHinweis": "{n} sessioni contestate",
         "team.tafel.strittigHinweis1": "1 sessione contestata",
         "team.tafel.strittigTitel": "Una segnalazione su questa sessione non è ancora decisa. Conta fino alla decisione.",
+    ]
+
+    private static let _it16: [String: String] = [
         "team.teilen": "Condividi",
         "team.uebergebenFrage": "Cedere la guida a {name}? Diventerai moderatore.",
         "team.vergleich.ausFahrern": "da {n} rider",
@@ -4722,9 +4839,6 @@ enum LocTeam {
         "team.zurueckziehenFrage": "Ritirare la richiesta?",
         "upload.markFinished": "Segna come conclusa",
         "upload.supersededOwn": "Questa registrazione non è mai arrivata per intero e da allora sono state trasferite sessioni più recenti: non è più sull'orologio. Non arriveranno altri dati: segnala come conclusa per tenerla così com'è, oppure eliminala qui sotto.",
-    ]
-
-    private static let _it16: [String: String] = [
         "watchStats.noMatch": "Nessun risultato.",
         "watchStats.search": "Cerca orologio…",
         "wk.alle": "Tutti",
@@ -5059,10 +5173,21 @@ enum LocTeam {
         "sd.auto": "Auto",
         "sd.autoScaleTitle": "Escala automática a la sesión",
         "sd.avgHrFoil": "Ø pulso en el foil",
+        "sd.climbRate": "Ritmo de subida",
+        "sd.climbTime": "Tiempo de subida",
+        "sd.climbs": "Subidas",
+        "sd.colElev": "Desn.",
+        "sd.colGrade": "Pendiente",
         "sd.colorOptimal": "vs. óptimo",
+        "sd.descentDist": "Distancia de descenso",
+        "sd.elevDownhill": "Desnivel en bajada",
+        "sd.elevUphill": "Desnivel en subida",
         "sd.eventKategorieHinweis": "Resalta en cada vuelta el tramo que cuenta para esta categoría",
         "sd.eventZaehlt": "Cuenta para {titel} · {n} vueltas",
         "sd.exportCsv": "Todos los datos en bruto como archivos CSV en un ZIP: GPS, aceleración y, en grabaciones con móvil, giroscopio y magnetómetro — la grabación completa, sin recortar",
+    ]
+
+    private static let _es7: [String: String] = [
         "sd.exportFail": "La descarga falló",
         "sd.exportOriginal": "Descargar los datos originales sin cambios: el archivo importado, o los datos tal como los envió el reloj o el móvil",
         "sd.exportOriginalLabel": "Original",
@@ -5071,9 +5196,6 @@ enum LocTeam {
         "sd.maxTurnsRun": "Más seguidas: {n} en un run",
         "sd.optimalLegend": "Óptimo {v} km/h",
         "sd.pause": "Pausa",
-    ]
-
-    private static let _es7: [String: String] = [
         "sd.play": "Reproducir",
         "sd.playPos": "Posición de reproducción",
         "sd.playRun": "solo tramo",
@@ -5085,9 +5207,20 @@ enum LocTeam {
         "sd.roSpeed": "Velocidad",
         "sd.roToggle": "Mostrar valores",
         "sd.scale": "Escala",
+        "sd.seilAttempts": "Intentos (< 3 saltos)",
+        "sd.seilJumps": "saltos",
+        "sd.seilLongest": "Serie más larga",
+        "sd.seilLongestTime": "Serie más larga (tiempo)",
+        "sd.seilNoData": "Esta grabación no tiene datos de movimiento utilizables, por lo que no se pueden contar los saltos.",
+        "sd.seilStreaks": "Series",
+        "sd.seilTime": "Tiempo saltando",
+        "sd.snowDistBoard": "Distancia en la tabla",
+        "sd.snowDistSki": "Distancia esquiando",
         "sd.stop": "Parar",
+        "sd.swRhythm": "Ritmo",
         "sd.swTop": "Solo los 10 más duros",
         "sd.taktUhr": "Cadencia (reloj)",
+        "sd.totalDistanceLift": "Distancia total con remontes",
         "sd.trimRun": "Recortar inicio/fin",
         "sd.trimRunApply": "Aplicar",
         "sd.trimRunContext": "gris: 30 s antes y después del run",
@@ -5100,6 +5233,9 @@ enum LocTeam {
         "split.addCut": "Añadir punto de división",
         "split.at": "Dividir en",
         "split.busy": "Dividiendo …",
+    ]
+
+    private static let _es8: [String: String] = [
         "split.button": "Dividir",
         "split.confirm": "¿Dividir la sesión a las {at}?",
         "split.do": "Dividir ahora",
@@ -5119,9 +5255,6 @@ enum LocTeam {
         "team.adresse": "Dirección",
         "team.adresseAendernHinweis": "Las direcciones antiguas redirigen, así que los enlaces compartidos siguen funcionando.",
         "team.adresseHinweis": "Solo minúsculas, números y guiones.",
-    ]
-
-    private static let _es8: [String: String] = [
         "team.adresseTeilen.intern": "Las clasificaciones no son públicas. En esta dirección solo los miembros ven algo. Puedes hacerlas públicas en los ajustes del equipo.",
         "team.adresseTeilen.oeffentlich": "Puedes compartir y publicar esta dirección en cualquier sitio, también con personas sin cuenta en pumpfoil.org: verán las clasificaciones (puesto, nombre, valor).",
         "team.adresseTeilen.titel": "Dirección del equipo para compartir",
@@ -5148,6 +5281,9 @@ enum LocTeam {
         "team.automatischAkzeptieren": "Aceptar solicitudes automáticamente",
         "team.automatischAkzeptierenText": "Si no, cada solicitud la decides tú o un moderador.",
         "team.banner.entfernen": "Quitar imagen del equipo",
+    ]
+
+    private static let _es9: [String: String] = [
         "team.banner.fokusHinweis": "Haz clic o toca la parte de la imagen que debe verse en cualquier ancho de pantalla. Debajo ves cómo queda en el móvil y en el ordenador.",
         "team.banner.handy": "Móvil",
         "team.banner.hinweis": "Imagen ancha sobre la cabecera del equipo, idealmente 1600 × 500 px (al menos 800 px de ancho, bastante más ancha que alta).",
@@ -5167,9 +5303,6 @@ enum LocTeam {
         "team.communityLeer": "Aún no hay equipos públicos. ¡Crea el primero!",
         "team.entfernen": "Quitar",
         "team.entfernenFrage": "¿Quitar a {name} del equipo?",
-    ]
-
-    private static let _es9: [String: String] = [
         "team.err.anmeldungen_aus": "Este equipo no acepta solicitudes de ingreso en este momento.",
         "team.err.bild_zu_hoch": "La imagen es demasiado alta: debe ser al menos una vez y media más ancha que alta.",
         "team.err.bild_zu_klein": "La imagen es demasiado pequeña: al menos 800 px de ancho.",
@@ -5196,6 +5329,9 @@ enum LocTeam {
         "team.err.slug_zeichen": "Solo minúsculas, números y guiones, no al principio ni al final.",
         "team.err.tafel": "Esta clasificación no se puede crear así.",
         "team.err.team_nicht_frei": "Solo los equipos aprobados pueden proponer eventos.",
+    ]
+
+    private static let _es10: [String: String] = [
         "team.err.unbekannt": "No ha funcionado. Vuelve a intentarlo más tarde.",
         "team.err.vorschlag_vorlauf": "Solo se puede proponer hasta 3 días antes del inicio.",
         "team.err.zu_viele_events": "Como máximo 20 eventos en curso o próximos.",
@@ -5215,9 +5351,6 @@ enum LocTeam {
         "team.event.einladungAblehnen": "Rechazar",
         "team.event.einladungAnnehmen": "Aceptar",
         "team.event.einladungText": "{team} invita a tu equipo al evento «{titel}».",
-    ]
-
-    private static let _es10: [String: String] = [
         "team.event.ende": "Fin",
         "team.event.endetIn": "Termina en",
         "team.event.endstand": "Clasificación final",
@@ -5244,6 +5377,9 @@ enum LocTeam {
         "team.event.neu": "Crear evento",
         "team.event.neuLaden": "Actualizar",
         "team.event.nochKeine": "Este equipo aún no tiene eventos.",
+    ]
+
+    private static let _es11: [String: String] = [
         "team.event.nochNichts": "Las clasificaciones aparecen en cuanto empieza el evento.",
         "team.event.ohneDateien": "Contar solo grabaciones del reloj, la app o una cuenta vinculada (sin archivos FIT, GPX o TCX subidos a mano)",
         "team.event.ohneDateienKurz": "Solo cuentan grabaciones del reloj, la app o una cuenta vinculada, no archivos subidos.",
@@ -5263,9 +5399,6 @@ enum LocTeam {
         "team.event.stand.regelnDamals": "Reglas del {datum} (tal como se guardaron, en inglés)",
         "team.event.stand.server": "servidor {c}",
         "team.event.stand.sprints": "sprints {v}",
-    ]
-
-    private static let _es11: [String: String] = [
         "team.event.stand.titel": "Evaluado con",
         "team.event.stand.titelVorschau": "Se evaluará con",
         "team.event.stand.vorschau": "Se guarda al fijar la clasificación.",
@@ -5292,6 +5425,9 @@ enum LocTeam {
         "team.event.uebersichtWahl": "Mostrar en la imagen:",
         "team.event.ungewertet": "Sin clasificar: menos de {n} riders con sprint",
         "team.event.uploadsBis": "Las sesiones del periodo se pueden subir hasta {bis}; después el resultado es definitivo.",
+    ]
+
+    private static let _es12: [String: String] = [
         "team.event.vergangen": "Eventos pasados",
         "team.event.vorlage": "Plantilla",
         "team.event.vorschlag.abgelehnt": "Rechazado.",
@@ -5311,9 +5447,6 @@ enum LocTeam {
         "team.eventbild.entfernen": "Quitar imagen del evento",
         "team.eventbild.hinweis": "Imagen ancha arriba en la página del evento, idealmente 1600 × 500 px (al menos 800 px de ancho).",
         "team.eventbild.hochladen": "Subir imagen del evento",
-    ]
-
-    private static let _es12: [String: String] = [
         "team.eventbild.titel": "Imagen del evento",
         "team.events": "Eventos",
         "team.eventsGlobal": "Eventos globales",
@@ -5340,6 +5473,9 @@ enum LocTeam {
         "team.ics.abo": "Añadir al calendario",
         "team.ics.google": "Google Calendar",
         "team.ics.kopieren": "Copiar enlace del calendario",
+    ]
+
+    private static let _es13: [String: String] = [
         "team.ics.kopiert": "Copiado",
         "team.ics.titel": "Suscríbete a todos los eventos globales en tu calendario: los nuevos y los cambios aparecen solos",
         "team.join.anfrage": "Tu solicitud llega al líder del equipo, que decide.",
@@ -5359,9 +5495,6 @@ enum LocTeam {
         "team.k.best": "Mejor valor",
         "team.k.sprint_100m": "100 m lanzados más rápidos",
         "team.k.sprint_200m": "200 m lanzados más rápidos",
-    ]
-
-    private static let _es13: [String: String] = [
         "team.k.sprint_300m": "300 m lanzados más rápidos",
         "team.k.sprint_60s": "Minuto lanzado más rápido",
         "team.k.sum_distance": "Distancia on-foil total",
@@ -5388,6 +5521,9 @@ enum LocTeam {
         "team.loeschenText": "El equipo desaparece al instante para todos, con sus clasificaciones, eventos y chat del equipo. De momento guardamos los datos para poder restaurar un equipo borrado por error. Para confirmar, escribe el nombre del equipo «{name}».",
         "team.logbuch": "Bitácora",
         "team.logbuch.gebrochen": "{name} bate «{was}» con {wert} (antes: {vorher}, {vorherWert})",
+    ]
+
+    private static let _es14: [String: String] = [
         "team.logbuch.start": "{name} tiene «{was}» con {wert}",
         "team.logbuchHinweis": "Quién batió qué récord del equipo y cuándo. Se actualiza cada noche.",
         "team.logbuchLeer": "Aún no hay entradas. El primer estado aparece la noche después de crear las clasificaciones.",
@@ -5407,9 +5543,6 @@ enum LocTeam {
         "team.platz1": "1.er puesto",
         "team.platz2": "2.º puesto",
         "team.platz3": "3.er puesto",
-    ]
-
-    private static let _es14: [String: String] = [
         "team.podest.fahrer": "Riders",
         "team.podest.stumm": "Silenciar",
         "team.podest.ton": "Reproducir sonido del ganador",
@@ -5436,6 +5569,9 @@ enum LocTeam {
         "team.regeln.konto.text": "La persona desaparece de todos los equipos y clasificaciones, y también de los resultados de eventos congelados. Los puestos de debajo suben.\nSi lideraba un equipo, toma el relevo el moderador más antiguo y, si no hay, el miembro más antiguo. Si no queda nadie, el equipo se elimina.",
         "team.regeln.konto.titel": "Cuando se elimina una cuenta",
         "team.regeln.link": "Reglas de los equipos",
+    ]
+
+    private static let _es15: [String: String] = [
         "team.regeln.loeschen.text": "Solo el líder puede eliminar un equipo, y solo escribiendo el nombre del equipo para confirmar.\nEntonces el equipo desaparece para todos: membresías, clasificaciones, bitácora, eventos y chat del equipo. De momento guardamos los datos para poder restaurar un equipo borrado por error.\nLa dirección del equipo queda bloqueada y nunca se asigna a otro equipo.",
         "team.regeln.loeschen.titel": "Eliminar un equipo",
         "team.regeln.logbuch.text": "La bitácora registra quién batió qué récord del equipo y cuándo. Se actualiza cada noche.\nLa primera entrada de una clasificación es el estado de la primera noche después de crearla.\nEn los mejores valores cuenta cada mejora, también la propia. En los totales solo cuenta cuando alguien pasa a liderar.\nSi un récord baja porque se eliminó una sesión o alguien salió, se ajusta en silencio, sin entrada.",
@@ -5455,9 +5591,6 @@ enum LocTeam {
         "team.rolle.mitglied": "Miembro",
         "team.rolle.moderator": "Moderador",
         "team.rolleUebergeben": "Ceder el liderazgo",
-    ]
-
-    private static let _es15: [String: String] = [
         "team.sessions30": "sesiones en 30 días",
         "team.sichtbar.angemeldete": "Todos los usuarios con sesión iniciada",
         "team.sichtbar.mitglieder": "Solo miembros",
@@ -5484,6 +5617,9 @@ enum LocTeam {
         "team.tafel.strittigHinweis": "{n} sesiones en revisión",
         "team.tafel.strittigHinweis1": "1 sesión en revisión",
         "team.tafel.strittigTitel": "Hay una denuncia sobre esta sesión sin resolver. Cuenta hasta que se decida.",
+    ]
+
+    private static let _es16: [String: String] = [
         "team.teilen": "Compartir",
         "team.uebergebenFrage": "¿Ceder el liderazgo a {name}? Tú pasarás a ser moderador.",
         "team.vergleich.ausFahrern": "de {n} riders",
@@ -5503,9 +5639,6 @@ enum LocTeam {
         "team.zurueckziehenFrage": "¿Retirar tu solicitud?",
         "upload.markFinished": "Marcar como terminada",
         "upload.supersededOwn": "Esta grabación nunca llegó completa, y desde entonces se han transferido sesiones más nuevas, así que ya no está en el reloj. No llegarán más datos: márcala como terminada para conservarla tal cual, o bórrala más abajo.",
-    ]
-
-    private static let _es16: [String: String] = [
         "watchStats.noMatch": "No se encontró nada.",
         "watchStats.search": "Buscar reloj…",
         "wk.alle": "Todos",
@@ -5840,10 +5973,21 @@ enum LocTeam {
         "sd.auto": "Auto",
         "sd.autoScaleTitle": "Mukauta asteikko automaattisesti sessioon",
         "sd.avgHrFoil": "Ø syke foililla",
+        "sd.climbRate": "Nousunopeus",
+        "sd.climbTime": "Nousuaika",
+        "sd.climbs": "Nousut",
+        "sd.colElev": "Korkeus",
+        "sd.colGrade": "Jyrkkyys",
         "sd.colorOptimal": "vs. optimaalinen",
+        "sd.descentDist": "Laskujen matka",
+        "sd.elevDownhill": "Laskumetrit alas",
+        "sd.elevUphill": "Nousumetrit",
         "sd.eventKategorieHinweis": "Korostaa jokaisesta ajosta osuuden, joka lasketaan tähän sarjaan",
         "sd.eventZaehlt": "Lasketaan: {titel} · {n} ajoa",
         "sd.exportCsv": "Kaikki raakadata CSV-tiedostoina ZIP-paketissa: GPS, kiihtyvyys sekä puhelintallennuksissa gyroskooppi ja magnetometri — koko tallennus rajaamattomana",
+    ]
+
+    private static let _fi7: [String: String] = [
         "sd.exportFail": "Lataus epäonnistui",
         "sd.exportOriginal": "Lataa alkuperäinen data muuttamattomana: tuotu tiedosto tai data juuri sellaisena kuin kello tai puhelin sen lähetti",
         "sd.exportOriginalLabel": "Alkuperäinen",
@@ -5852,9 +5996,6 @@ enum LocTeam {
         "sd.maxTurnsRun": "Eniten peräkkäin: {n} yhdellä vedolla",
         "sd.optimalLegend": "Optimaalinen {v} km/h",
         "sd.pause": "Tauko",
-    ]
-
-    private static let _fi7: [String: String] = [
         "sd.play": "Toista",
         "sd.playPos": "Toistokohta",
         "sd.playRun": "vain lenkki",
@@ -5866,9 +6007,20 @@ enum LocTeam {
         "sd.roSpeed": "Vauhti",
         "sd.roToggle": "Näytä arvot",
         "sd.scale": "Asteikko",
+        "sd.seilAttempts": "Yritykset (< 3 hyppyä)",
+        "sd.seilJumps": "hyppyä",
+        "sd.seilLongest": "Pisin sarja",
+        "sd.seilLongestTime": "Pisin sarja (aika)",
+        "sd.seilNoData": "Tässä tallenteessa ei ole käyttökelpoista liikedataa, joten hyppyjä ei voi laskea.",
+        "sd.seilStreaks": "Sarjat",
+        "sd.seilTime": "Hyppyaika",
+        "sd.snowDistBoard": "Matka laudalla",
+        "sd.snowDistSki": "Matka suksilla",
         "sd.stop": "Pysäytä",
+        "sd.swRhythm": "Rytmi",
         "sd.swTop": "Vain 10 kovinta",
         "sd.taktUhr": "Tahti (kello)",
+        "sd.totalDistanceLift": "Kokonaismatka hissit mukaan lukien",
         "sd.trimRun": "Lyhennä alkua/loppua",
         "sd.trimRunApply": "Käytä",
         "sd.trimRunContext": "harmaa: 30 s ennen ajoa ja sen jälkeen",
@@ -5881,6 +6033,9 @@ enum LocTeam {
         "split.addCut": "Lisää jakokohta",
         "split.at": "Jaa kohdasta",
         "split.busy": "Jaetaan …",
+    ]
+
+    private static let _fi8: [String: String] = [
         "split.button": "Jaa",
         "split.confirm": "Jaetaanko sessio kohdassa {at}?",
         "split.do": "Jaa nyt",
@@ -5900,9 +6055,6 @@ enum LocTeam {
         "team.adresse": "Osoite",
         "team.adresseAendernHinweis": "Vanhat osoitteet ohjautuvat uuteen, joten jaetut linkit toimivat edelleen.",
         "team.adresseHinweis": "Vain pieniä kirjaimia, numeroita ja yhdysmerkkejä.",
-    ]
-
-    private static let _fi8: [String: String] = [
         "team.adresseTeilen.intern": "Tulostaulut eivät ole julkisia. Tässä osoitteessa näkevät jotain vain jäsenet. Voit tehdä ne julkisiksi tiimin asetuksissa.",
         "team.adresseTeilen.oeffentlich": "Voit jakaa ja julkaista tämän osoitteen missä tahansa, myös ihmisille, joilla ei ole pumpfoil.org-tiliä: he näkevät siellä tulostaulut (sija, nimi, arvo).",
         "team.adresseTeilen.titel": "Tiimin osoite jaettavaksi",
@@ -5929,6 +6081,9 @@ enum LocTeam {
         "team.automatischAkzeptieren": "Hyväksy liittymispyynnöt automaattisesti",
         "team.automatischAkzeptierenText": "Muuten sinä tai moderaattori päätätte jokaisesta pyynnöstä.",
         "team.banner.entfernen": "Poista tiimin banneri",
+    ]
+
+    private static let _fi9: [String: String] = [
         "team.banner.fokusHinweis": "Napsauta tai napauta kuvan kohtaa, jonka pitää näkyä kaikilla näytön leveyksillä. Alla näet, miltä se näyttää puhelimessa ja tietokoneella.",
         "team.banner.handy": "Puhelin",
         "team.banner.hinweis": "Leveä kuva tiimin otsikon yläpuolella, mieluiten 1600 × 500 px (vähintään 800 px leveä, selvästi leveämpi kuin korkea).",
@@ -5948,9 +6103,6 @@ enum LocTeam {
         "team.communityLeer": "Julkisia tiimejä ei vielä ole. Perusta ensimmäinen!",
         "team.entfernen": "Poista",
         "team.entfernenFrage": "Poistetaanko käyttäjä {name} tiimistä?",
-    ]
-
-    private static let _fi9: [String: String] = [
         "team.err.anmeldungen_aus": "Tämä tiimi ei ota juuri nyt vastaan liittymispyyntöjä.",
         "team.err.bild_zu_hoch": "Kuva on liian korkea: sen on oltava vähintään puolitoista kertaa niin leveä kuin korkea.",
         "team.err.bild_zu_klein": "Kuva on liian pieni: vähintään 800 px leveä.",
@@ -5977,6 +6129,9 @@ enum LocTeam {
         "team.err.slug_zeichen": "Vain pieniä kirjaimia, numeroita ja yhdysmerkkejä, ei alussa eikä lopussa.",
         "team.err.tafel": "Tätä tulostaulukkoa ei voi luoda näin.",
         "team.err.team_nicht_frei": "Vain hyväksytyt tiimit voivat ehdottaa tapahtumia.",
+    ]
+
+    private static let _fi10: [String: String] = [
         "team.err.unbekannt": "Se ei onnistunut. Yritä myöhemmin uudelleen.",
         "team.err.vorschlag_vorlauf": "Ehdottaa voi vain 3 päivää ennen alkua asti.",
         "team.err.zu_viele_events": "Enintään 20 käynnissä olevaa tai tulevaa tapahtumaa.",
@@ -5996,9 +6151,6 @@ enum LocTeam {
         "team.event.einladungAblehnen": "Hylkää",
         "team.event.einladungAnnehmen": "Hyväksy",
         "team.event.einladungText": "{team} kutsuu tiimisi tapahtumaan ”{titel}”.",
-    ]
-
-    private static let _fi10: [String: String] = [
         "team.event.ende": "Loppu",
         "team.event.endetIn": "Päättyy",
         "team.event.endstand": "Lopputulokset",
@@ -6025,6 +6177,9 @@ enum LocTeam {
         "team.event.neu": "Luo tapahtuma",
         "team.event.neuLaden": "Päivitä",
         "team.event.nochKeine": "Tällä tiimillä ei ole vielä tapahtumia.",
+    ]
+
+    private static let _fi11: [String: String] = [
         "team.event.nochNichts": "Tulostaulukot näkyvät, kun tapahtuma on käynnissä.",
         "team.event.ohneDateien": "Laske vain kellon, sovelluksen tai yhdistetyn tilin tallenteet (ei käsin ladattuja FIT-, GPX- tai TCX-tiedostoja)",
         "team.event.ohneDateienKurz": "Vain kellon, sovelluksen tai yhdistetyn tilin tallenteet lasketaan, ei ladattuja tiedostoja.",
@@ -6044,9 +6199,6 @@ enum LocTeam {
         "team.event.stand.regelnDamals": "Säännöt {datum} (tallennettuna, englanniksi)",
         "team.event.stand.server": "palvelin {c}",
         "team.event.stand.sprints": "sprintit {v}",
-    ]
-
-    private static let _fi11: [String: String] = [
         "team.event.stand.titel": "Arvioitu",
         "team.event.stand.titelVorschau": "Arvioidaan",
         "team.event.stand.vorschau": "Tallennetaan, kun tulos lukitaan.",
@@ -6073,6 +6225,9 @@ enum LocTeam {
         "team.event.uebersichtWahl": "Näytä kuvassa:",
         "team.event.ungewertet": "Ei sijoitusta: alle {n} kuskia, joilla on spurtti",
         "team.event.uploadsBis": "Ajanjakson sessiot voi ladata {bis} asti, sen jälkeen tulos on lopullinen.",
+    ]
+
+    private static let _fi12: [String: String] = [
         "team.event.vergangen": "Menneet tapahtumat",
         "team.event.vorlage": "Pohja",
         "team.event.vorschlag.abgelehnt": "Hylätty.",
@@ -6092,9 +6247,6 @@ enum LocTeam {
         "team.eventbild.entfernen": "Poista tapahtuman banneri",
         "team.eventbild.hinweis": "Leveä kuva tapahtumasivun yläosassa, mieluiten 1600 × 500 px (vähintään 800 px leveä).",
         "team.eventbild.hochladen": "Lataa tapahtuman banneri",
-    ]
-
-    private static let _fi12: [String: String] = [
         "team.eventbild.titel": "Tapahtuman banneri",
         "team.events": "Tapahtumat",
         "team.eventsGlobal": "Globaalit tapahtumat",
@@ -6121,6 +6273,9 @@ enum LocTeam {
         "team.ics.abo": "Lisää kalenteriin",
         "team.ics.google": "Google-kalenteri",
         "team.ics.kopieren": "Kopioi kalenterilinkki",
+    ]
+
+    private static let _fi13: [String: String] = [
         "team.ics.kopiert": "Kopioitu",
         "team.ics.titel": "Tilaa kaikki globaalit tapahtumat kalenteriisi – uudet ja muuttuneet näkyvät automaattisesti",
         "team.join.anfrage": "Pyyntösi menee tiimin vetäjälle, joka päättää.",
@@ -6140,9 +6295,6 @@ enum LocTeam {
         "team.k.best": "Paras tulos",
         "team.k.sprint_100m": "Nopein lentävä 100 m",
         "team.k.sprint_200m": "Nopein lentävä 200 m",
-    ]
-
-    private static let _fi13: [String: String] = [
         "team.k.sprint_300m": "Nopein lentävä 300 m",
         "team.k.sprint_60s": "Nopein lentävä minuutti",
         "team.k.sum_distance": "Foil-matka yhteensä",
@@ -6169,6 +6321,9 @@ enum LocTeam {
         "team.loeschenText": "Tiimi katoaa heti kaikilta, tulostaulukoineen, tapahtumineen ja tiimichatteineen. Säilytämme tiedot toistaiseksi, jotta vahingossa poistettu tiimi voidaan palauttaa. Vahvista kirjoittamalla tiimin nimi ”{name}”.",
         "team.logbuch": "Lokikirja",
         "team.logbuch.gebrochen": "{name} rikkoo ennätyksen ”{was}” tuloksella {wert} (aiemmin: {vorher}, {vorherWert})",
+    ]
+
+    private static let _fi14: [String: String] = [
         "team.logbuch.start": "{name} pitää ennätystä ”{was}” tuloksella {wert}",
         "team.logbuchHinweis": "Kuka rikkoi minkäkin tiimiennätyksen ja milloin. Päivittyy joka yö.",
         "team.logbuchLeer": "Ei vielä merkintöjä. Ensimmäinen tilanne tulee tulostaulukoiden luomista seuraavana yönä.",
@@ -6188,9 +6343,6 @@ enum LocTeam {
         "team.platz1": "1. sija",
         "team.platz2": "2. sija",
         "team.platz3": "3. sija",
-    ]
-
-    private static let _fi14: [String: String] = [
         "team.podest.fahrer": "Kuljettajat",
         "team.podest.stumm": "Mykistä",
         "team.podest.ton": "Soita voittoääni",
@@ -6217,6 +6369,9 @@ enum LocTeam {
         "team.regeln.konto.text": "Henkilö katoaa kaikista tiimeistä ja tulostaulukoista, myös jäädytetyistä tapahtumatuloksista. Alempana olevat nousevat sijan ylöspäin.\nJos hän veti tiimiä, vetovastuun ottaa pisimpään toiminut moderaattori, muuten pisimpään mukana ollut jäsen. Jos ketään ei ole jäljellä, tiimi poistetaan.",
         "team.regeln.konto.titel": "Kun tili poistetaan",
         "team.regeln.link": "Tiimien säännöt",
+    ]
+
+    private static let _fi15: [String: String] = [
         "team.regeln.loeschen.text": "Tiimin voi poistaa vain vetäjä, ja vain kirjoittamalla vahvistukseksi tiimin nimen.\nSilloin tiimi katoaa kaikilta: jäsenyydet, tulostaulukot, lokikirja, tapahtumat ja tiimichat. Säilytämme tiedot toistaiseksi, jotta vahingossa poistettu tiimi voidaan palauttaa.\nTiimin osoite pysyy varattuna eikä sitä koskaan anneta toiselle tiimille.",
         "team.regeln.loeschen.titel": "Tiimin poistaminen",
         "team.regeln.logbuch.text": "Lokikirja kirjaa, kuka rikkoi minkäkin tiimiennätyksen ja milloin. Se päivittyy joka yö.\nTulostaulukon ensimmäinen merkintä on tilanne ensimmäisenä yönä sen luomisen jälkeen.\nParhaissa tuloksissa lasketaan jokainen parannus, myös oma. Summissa lasketaan vain se, kun joku nousee kärkeen.\nJos ennätys laskee siksi, että sessio poistettiin tai joku erosi, se korjataan hiljaa ilman merkintää.",
@@ -6236,9 +6391,6 @@ enum LocTeam {
         "team.rolle.mitglied": "Jäsen",
         "team.rolle.moderator": "Moderaattori",
         "team.rolleUebergeben": "Luovuta vetovastuu",
-    ]
-
-    private static let _fi15: [String: String] = [
         "team.sessions30": "sessiota 30 päivässä",
         "team.sichtbar.angemeldete": "Kaikki kirjautuneet",
         "team.sichtbar.mitglieder": "Vain jäsenet",
@@ -6265,6 +6417,9 @@ enum LocTeam {
         "team.tafel.strittigHinweis": "{n} kiistanalaista sessiota",
         "team.tafel.strittigHinweis1": "1 kiistanalainen sessio",
         "team.tafel.strittigTitel": "Ilmoitusta tästä sessiosta ei ole vielä ratkaistu. Se lasketaan ratkaisuun asti.",
+    ]
+
+    private static let _fi16: [String: String] = [
         "team.teilen": "Jaa",
         "team.uebergebenFrage": "Luovutetaanko vetovastuu käyttäjälle {name}? Sinusta tulee moderaattori.",
         "team.vergleich.ausFahrern": "{n} kuskista",
@@ -6284,9 +6439,6 @@ enum LocTeam {
         "team.zurueckziehenFrage": "Perutaanko pyyntösi?",
         "upload.markFinished": "Merkitse valmiiksi",
         "upload.supersededOwn": "Tämä tallennus ei koskaan saapunut kokonaan, ja sen jälkeen on siirretty uudempia sessioita — se ei siis ole enää kellossa. Lisää tietoja ei tule: merkitse se valmiiksi, niin se säilyy nykyisellään, tai poista se alempaa.",
-    ]
-
-    private static let _fi16: [String: String] = [
         "watchStats.noMatch": "Ei löytynyt mitään.",
         "watchStats.search": "Hae kello…",
         "wk.alle": "Kaikki",
@@ -6621,10 +6773,21 @@ enum LocTeam {
         "sd.auto": "Auto",
         "sd.autoScaleTitle": "Schaal automatisch aan de sessie aanpassen",
         "sd.avgHrFoil": "Ø hartslag op de foil",
+        "sd.climbRate": "Klimsnelheid",
+        "sd.climbTime": "Klimtijd",
+        "sd.climbs": "Beklimmingen",
+        "sd.colElev": "Hm",
+        "sd.colGrade": "Helling",
         "sd.colorOptimal": "vs. optimaal",
+        "sd.descentDist": "Afstand afdalingen",
+        "sd.elevDownhill": "Hoogtemeters omlaag",
+        "sd.elevUphill": "Hoogtemeters omhoog",
         "sd.eventKategorieHinweis": "Markeert per run het stuk dat telt voor deze categorie",
         "sd.eventZaehlt": "Telt voor {titel} · {n} runs",
         "sd.exportCsv": "Alle ruwe data als CSV-bestanden in een ZIP: GPS, versnelling en bij telefoonopnames gyroscoop en magnetometer — de hele opname, ongeknipt",
+    ]
+
+    private static let _nl7: [String: String] = [
         "sd.exportFail": "Download mislukt",
         "sd.exportOriginal": "De originele data ongewijzigd downloaden: het geïmporteerde bestand, of de data precies zoals horloge of telefoon ze stuurde",
         "sd.exportOriginalLabel": "Origineel",
@@ -6633,9 +6796,6 @@ enum LocTeam {
         "sd.maxTurnsRun": "Meeste achter elkaar: {n} in één run",
         "sd.optimalLegend": "Optimaal {v} km/h",
         "sd.pause": "Pauze",
-    ]
-
-    private static let _nl7: [String: String] = [
         "sd.play": "Afspelen",
         "sd.playPos": "Afspeelpositie",
         "sd.playRun": "alleen run",
@@ -6647,9 +6807,20 @@ enum LocTeam {
         "sd.roSpeed": "Snelheid",
         "sd.roToggle": "Waarden tonen",
         "sd.scale": "Schaal",
+        "sd.seilAttempts": "Pogingen (< 3 sprongen)",
+        "sd.seilJumps": "sprongen",
+        "sd.seilLongest": "Langste serie",
+        "sd.seilLongestTime": "Langste serie (tijd)",
+        "sd.seilNoData": "Deze opname heeft geen bruikbare bewegingsgegevens, dus de sprongen kunnen niet worden geteld.",
+        "sd.seilStreaks": "Series",
+        "sd.seilTime": "Springtijd",
+        "sd.snowDistBoard": "Afstand op het board",
+        "sd.snowDistSki": "Afstand op ski's",
         "sd.stop": "Stop",
+        "sd.swRhythm": "Ritme",
         "sd.swTop": "Alleen de 10 hardste",
         "sd.taktUhr": "Cadans (horloge)",
+        "sd.totalDistanceLift": "Totale afstand incl. liften",
         "sd.trimRun": "Begin/einde inkorten",
         "sd.trimRunApply": "Toepassen",
         "sd.trimRunContext": "grijs: 30 s voor en na de run",
@@ -6662,6 +6833,9 @@ enum LocTeam {
         "split.addCut": "Splitspunt toevoegen",
         "split.at": "Splitsen op",
         "split.busy": "Bezig met splitsen …",
+    ]
+
+    private static let _nl8: [String: String] = [
         "split.button": "Splitsen",
         "split.confirm": "Sessie splitsen bij {at}?",
         "split.do": "Nu splitsen",
@@ -6681,9 +6855,6 @@ enum LocTeam {
         "team.adresse": "Adres",
         "team.adresseAendernHinweis": "Oude adressen sturen door, gedeelde links blijven werken.",
         "team.adresseHinweis": "Alleen kleine letters, cijfers en koppeltekens.",
-    ]
-
-    private static let _nl8: [String: String] = [
         "team.adresseTeilen.intern": "De ranglijsten zijn niet openbaar. Op dit adres zien alleen leden iets. Je zet ze openbaar in de teaminstellingen.",
         "team.adresseTeilen.oeffentlich": "Dit adres kun je overal delen en publiceren, ook met mensen zonder account bij pumpfoil.org: zij zien daar de ranglijsten (plaats, naam, waarde).",
         "team.adresseTeilen.titel": "Teamadres om te delen",
@@ -6710,6 +6881,9 @@ enum LocTeam {
         "team.automatischAkzeptieren": "Aanmeldingen automatisch accepteren",
         "team.automatischAkzeptierenText": "Anders beslis jij of een moderator over elk verzoek.",
         "team.banner.entfernen": "Teambanner verwijderen",
+    ]
+
+    private static let _nl9: [String: String] = [
         "team.banner.fokusHinweis": "Klik of tik op het deel van de afbeelding dat op elke schermbreedte zichtbaar moet blijven. Eronder zie je hoe het eruitziet op telefoon en computer.",
         "team.banner.handy": "Telefoon",
         "team.banner.hinweis": "Brede afbeelding boven de teamkop, het liefst 1600 × 500 px (minstens 800 px breed, duidelijk breder dan hoog).",
@@ -6729,9 +6903,6 @@ enum LocTeam {
         "team.communityLeer": "Nog geen openbare teams. Richt het eerste op!",
         "team.entfernen": "Verwijderen",
         "team.entfernenFrage": "{name} uit het team verwijderen?",
-    ]
-
-    private static let _nl9: [String: String] = [
         "team.err.anmeldungen_aus": "Dit team neemt op dit moment geen aanmeldingen aan.",
         "team.err.bild_zu_hoch": "De afbeelding is te hoog: hij moet minstens anderhalf keer zo breed als hoog zijn.",
         "team.err.bild_zu_klein": "De afbeelding is te klein: minstens 800 px breed.",
@@ -6758,6 +6929,9 @@ enum LocTeam {
         "team.err.slug_zeichen": "Alleen kleine letters, cijfers en koppeltekens, niet aan het begin of einde.",
         "team.err.tafel": "Deze ranglijst kan zo niet worden ingesteld.",
         "team.err.team_nicht_frei": "Alleen goedgekeurde teams kunnen events voorstellen.",
+    ]
+
+    private static let _nl10: [String: String] = [
         "team.err.unbekannt": "Dat is niet gelukt. Probeer het later opnieuw.",
         "team.err.vorschlag_vorlauf": "Voorstellen kan alleen tot 3 dagen voor de start.",
         "team.err.zu_viele_events": "Maximaal 20 lopende of komende events.",
@@ -6777,9 +6951,6 @@ enum LocTeam {
         "team.event.einladungAblehnen": "Afwijzen",
         "team.event.einladungAnnehmen": "Accepteren",
         "team.event.einladungText": "{team} nodigt jullie team uit voor het evenement ‘{titel}’.",
-    ]
-
-    private static let _nl10: [String: String] = [
         "team.event.ende": "Einde",
         "team.event.endetIn": "Eindigt over",
         "team.event.endstand": "Eindstand",
@@ -6806,6 +6977,9 @@ enum LocTeam {
         "team.event.neu": "Event aanmaken",
         "team.event.neuLaden": "Vernieuwen",
         "team.event.nochKeine": "Dit team heeft nog geen events.",
+    ]
+
+    private static let _nl11: [String: String] = [
         "team.event.nochNichts": "De ranglijsten verschijnen zodra het event loopt.",
         "team.event.ohneDateien": "Alleen opnames van horloge, app of gekoppeld account tellen (geen handmatig geüploade FIT-, GPX- of TCX-bestanden)",
         "team.event.ohneDateienKurz": "Alleen opnames van horloge, app of gekoppeld account tellen, geen geüploade bestanden.",
@@ -6825,9 +6999,6 @@ enum LocTeam {
         "team.event.stand.regelnDamals": "Regels van {datum} (zoals vastgelegd, Engels)",
         "team.event.stand.server": "server {c}",
         "team.event.stand.sprints": "sprints {v}",
-    ]
-
-    private static let _nl11: [String: String] = [
         "team.event.stand.titel": "Beoordeeld met",
         "team.event.stand.titelVorschau": "Wordt beoordeeld met",
         "team.event.stand.vorschau": "Wordt opgeslagen als de eindstand vastligt.",
@@ -6854,6 +7025,9 @@ enum LocTeam {
         "team.event.uebersichtWahl": "Tonen in de afbeelding:",
         "team.event.ungewertet": "Niet gerangschikt: minder dan {n} riders met een sprint",
         "team.event.uploadsBis": "Sessies uit de periode kunnen tot {bis} worden geüpload, daarna staat de uitslag vast.",
+    ]
+
+    private static let _nl12: [String: String] = [
         "team.event.vergangen": "Afgelopen events",
         "team.event.vorlage": "Sjabloon",
         "team.event.vorschlag.abgelehnt": "Afgewezen.",
@@ -6873,9 +7047,6 @@ enum LocTeam {
         "team.eventbild.entfernen": "Eventbanner verwijderen",
         "team.eventbild.hinweis": "Brede afbeelding bovenaan de eventpagina, het liefst 1600 × 500 px (minstens 800 px breed).",
         "team.eventbild.hochladen": "Eventbanner uploaden",
-    ]
-
-    private static let _nl12: [String: String] = [
         "team.eventbild.titel": "Eventbanner",
         "team.events": "Events",
         "team.eventsGlobal": "Globale events",
@@ -6902,6 +7073,9 @@ enum LocTeam {
         "team.ics.abo": "Toevoegen aan agenda",
         "team.ics.google": "Google Agenda",
         "team.ics.kopieren": "Agendalink kopiëren",
+    ]
+
+    private static let _nl13: [String: String] = [
         "team.ics.kopiert": "Gekopieerd",
         "team.ics.titel": "Abonneer je op alle globale events in je agenda – nieuwe en gewijzigde events verschijnen vanzelf",
         "team.join.anfrage": "Je verzoek gaat naar de teamleiding, die beslist.",
@@ -6921,9 +7095,6 @@ enum LocTeam {
         "team.k.best": "Beste waarde",
         "team.k.sprint_100m": "Snelste vliegende 100 m",
         "team.k.sprint_200m": "Snelste vliegende 200 m",
-    ]
-
-    private static let _nl13: [String: String] = [
         "team.k.sprint_300m": "Snelste vliegende 300 m",
         "team.k.sprint_60s": "Snelste vliegende minuut",
         "team.k.sum_distance": "On-foil-afstand totaal",
@@ -6950,6 +7121,9 @@ enum LocTeam {
         "team.loeschenText": "Het team verdwijnt meteen voor iedereen, met ranglijsten, events en teamchat. We bewaren de gegevens voorlopig, zodat een per ongeluk verwijderd team terug te halen is. Typ ter bevestiging de teamnaam „{name}”.",
         "team.logbuch": "Logboek",
         "team.logbuch.gebrochen": "{name} breekt „{was}” met {wert} (eerder: {vorher}, {vorherWert})",
+    ]
+
+    private static let _nl14: [String: String] = [
         "team.logbuch.start": "{name} houdt „{was}” met {wert}",
         "team.logbuchHinweis": "Wie wanneer welk teamrecord heeft gebroken. Wordt elke nacht bijgewerkt.",
         "team.logbuchLeer": "Nog geen vermeldingen. De eerste stand komt in de nacht nadat de ranglijsten zijn ingesteld.",
@@ -6969,9 +7143,6 @@ enum LocTeam {
         "team.platz1": "1e plaats",
         "team.platz2": "2e plaats",
         "team.platz3": "3e plaats",
-    ]
-
-    private static let _nl14: [String: String] = [
         "team.podest.fahrer": "Riders",
         "team.podest.stumm": "Dempen",
         "team.podest.ton": "Winnaarsgeluid afspelen",
@@ -6998,6 +7169,9 @@ enum LocTeam {
         "team.regeln.konto.text": "De persoon verdwijnt uit alle teams en ranglijsten, en ook uit bevroren event-uitslagen. De plaatsen eronder schuiven op.\nLeidde die persoon een team, dan neemt de moderator die het langst lid is het over, anders het lid dat het langst lid is. Is er niemand meer, dan wordt het team verwijderd.",
         "team.regeln.konto.titel": "Als een account wordt verwijderd",
         "team.regeln.link": "Teamregels",
+    ]
+
+    private static let _nl15: [String: String] = [
         "team.regeln.loeschen.text": "Alleen de leiding kan een team verwijderen, en alleen door ter bevestiging de teamnaam in te typen.\nDan is het team voor iedereen weg: lidmaatschappen, ranglijsten, logboek, events en de teamchat. We bewaren de gegevens voorlopig, zodat een per ongeluk verwijderd team terug te halen is.\nHet adres van het team blijft geblokkeerd en wordt nooit aan een ander team gegeven.",
         "team.regeln.loeschen.titel": "Team verwijderen",
         "team.regeln.logbuch.text": "Het logboek houdt bij wie wanneer welk teamrecord heeft gebroken. Het wordt elke nacht bijgewerkt.\nDe eerste vermelding van een ranglijst is de stand in de eerste nacht na het aanmaken.\nBij beste waarden telt elke verbetering, ook die van jezelf. Bij totalen telt het alleen als iemand de leiding overneemt.\nDaalt een record omdat een sessie is verwijderd of iemand is vertrokken, dan wordt dat stil bijgewerkt, zonder vermelding.",
@@ -7017,9 +7191,6 @@ enum LocTeam {
         "team.rolle.mitglied": "Lid",
         "team.rolle.moderator": "Moderator",
         "team.rolleUebergeben": "Leiding overdragen",
-    ]
-
-    private static let _nl15: [String: String] = [
         "team.sessions30": "sessies in 30 dagen",
         "team.sichtbar.angemeldete": "Alle ingelogde gebruikers",
         "team.sichtbar.mitglieder": "Alleen leden",
@@ -7046,6 +7217,9 @@ enum LocTeam {
         "team.tafel.strittigHinweis": "{n} sessies in behandeling",
         "team.tafel.strittigHinweis1": "1 sessie in behandeling",
         "team.tafel.strittigTitel": "Een melding over deze sessie is nog niet beslist. Ze telt tot er beslist is.",
+    ]
+
+    private static let _nl16: [String: String] = [
         "team.teilen": "Delen",
         "team.uebergebenFrage": "De leiding aan {name} overdragen? Je wordt dan moderator.",
         "team.vergleich.ausFahrern": "van {n} riders",
@@ -7065,9 +7239,6 @@ enum LocTeam {
         "team.zurueckziehenFrage": "Je verzoek intrekken?",
         "upload.markFinished": "Als afgerond markeren",
         "upload.supersededOwn": "Deze opname is nooit volledig aangekomen en er zijn sindsdien nieuwere sessies overgezet — hij staat dus niet meer op de horloge. Er komen geen gegevens meer: markeer hem als afgerond om hem te houden zoals hij is, of verwijder hem hieronder.",
-    ]
-
-    private static let _nl16: [String: String] = [
         "watchStats.noMatch": "Niets gevonden.",
         "watchStats.search": "Horloge zoeken…",
         "wk.alle": "Alle",
@@ -7402,10 +7573,21 @@ enum LocTeam {
         "sd.auto": "Auto",
         "sd.autoScaleTitle": "Automaticky přizpůsobit škálu vyjížďce",
         "sd.avgHrFoil": "Ø tep na foilu",
+        "sd.climbRate": "Rychlost stoupání",
+        "sd.climbTime": "Čas stoupání",
+        "sd.climbs": "Výstupy",
+        "sd.colElev": "Převýš.",
+        "sd.colGrade": "Sklon",
         "sd.colorOptimal": "vs. optimum",
+        "sd.descentDist": "Vzdálenost sjezdů",
+        "sd.elevDownhill": "Převýšení dolů",
+        "sd.elevUphill": "Převýšení nahoru",
         "sd.eventKategorieHinweis": "Zvýrazní v každé jízdě úsek, který se počítá do této kategorie",
         "sd.eventZaehlt": "Počítá se do {titel} · {n} jízd",
         "sd.exportCsv": "Všechna surová data jako soubory CSV v ZIPu: GPS, zrychlení a u nahrávek z telefonu gyroskop a magnetometr — celá nahrávka, neořezaná",
+    ]
+
+    private static let _cs7: [String: String] = [
         "sd.exportFail": "Stažení se nezdařilo",
         "sd.exportOriginal": "Stáhnout původní data beze změny: importovaný soubor, nebo data přesně tak, jak je hodinky či telefon poslaly",
         "sd.exportOriginalLabel": "Originál",
@@ -7414,9 +7596,6 @@ enum LocTeam {
         "sd.maxTurnsRun": "Nejvíc za sebou: {n} v jedné jízdě",
         "sd.optimalLegend": "Optimum {v} km/h",
         "sd.pause": "Pauza",
-    ]
-
-    private static let _cs7: [String: String] = [
         "sd.play": "Přehrát",
         "sd.playPos": "Pozice přehrávání",
         "sd.playRun": "jen jízda",
@@ -7428,9 +7607,20 @@ enum LocTeam {
         "sd.roSpeed": "Tempo",
         "sd.roToggle": "Zobrazit hodnoty",
         "sd.scale": "Škála",
+        "sd.seilAttempts": "Pokusy (< 3 skoky)",
+        "sd.seilJumps": "skoků",
+        "sd.seilLongest": "Nejdelší série",
+        "sd.seilLongestTime": "Nejdelší série (čas)",
+        "sd.seilNoData": "Tento záznam nemá použitelná pohybová data, skoky proto nelze spočítat.",
+        "sd.seilStreaks": "Série",
+        "sd.seilTime": "Čas skákání",
+        "sd.snowDistBoard": "Vzdálenost na prkně",
+        "sd.snowDistSki": "Vzdálenost na lyžích",
         "sd.stop": "Stop",
+        "sd.swRhythm": "Rytmus",
         "sd.swTop": "Jen 10 nejtvrdších",
         "sd.taktUhr": "Kadence (hodinky)",
+        "sd.totalDistanceLift": "Celková vzdálenost vč. vleků",
         "sd.trimRun": "Zkrátit začátek/konec",
         "sd.trimRunApply": "Použít",
         "sd.trimRunContext": "šedě: 30 s před jízdou a po ní",
@@ -7443,6 +7633,9 @@ enum LocTeam {
         "split.addCut": "Přidat místo rozdělení",
         "split.at": "Rozdělit v",
         "split.busy": "Rozděluji …",
+    ]
+
+    private static let _cs8: [String: String] = [
         "split.button": "Rozdělit",
         "split.confirm": "Rozdělit session v {at}?",
         "split.do": "Rozdělit teď",
@@ -7462,9 +7655,6 @@ enum LocTeam {
         "team.adresse": "Adresa",
         "team.adresseAendernHinweis": "Staré adresy přesměrují, sdílené odkazy dál fungují.",
         "team.adresseHinweis": "Jen malá písmena, číslice a pomlčky.",
-    ]
-
-    private static let _cs8: [String: String] = [
         "team.adresseTeilen.intern": "Žebříčky nejsou veřejné. Na této adrese něco vidí jen členové. Veřejné je nastavíš v nastavení týmu.",
         "team.adresseTeilen.oeffentlich": "Tuto adresu můžeš sdílet a zveřejnit kdekoli, i lidem bez účtu na pumpfoil.org: uvidí tam žebříčky (pořadí, jméno, hodnotu).",
         "team.adresseTeilen.titel": "Adresa týmu ke sdílení",
@@ -7491,6 +7681,9 @@ enum LocTeam {
         "team.automatischAkzeptieren": "Přijímat přihlášky automaticky",
         "team.automatischAkzeptierenText": "Jinak o každé žádosti rozhoduješ ty nebo moderátor.",
         "team.banner.entfernen": "Odebrat banner týmu",
+    ]
+
+    private static let _cs9: [String: String] = [
         "team.banner.fokusHinweis": "Klikni nebo klepni na část obrázku, která má zůstat vidět při každé šířce obrazovky. Pod tím uvidíš, jak to vypadá na telefonu a počítači.",
         "team.banner.handy": "Telefon",
         "team.banner.hinweis": "Široký obrázek nad hlavičkou týmu, ideálně 1600 × 500 px (aspoň 800 px na šířku, výrazně širší než vyšší).",
@@ -7510,9 +7703,6 @@ enum LocTeam {
         "team.communityLeer": "Zatím žádné veřejné týmy. Založ ten první!",
         "team.entfernen": "Odebrat",
         "team.entfernenFrage": "Odebrat {name} z týmu?",
-    ]
-
-    private static let _cs9: [String: String] = [
         "team.err.anmeldungen_aus": "Tento tým teď nepřijímá přihlášky.",
         "team.err.bild_zu_hoch": "Obrázek je moc vysoký: musí být aspoň jedenapůlkrát širší než vyšší.",
         "team.err.bild_zu_klein": "Obrázek je moc malý: aspoň 800 px na šířku.",
@@ -7539,6 +7729,9 @@ enum LocTeam {
         "team.err.slug_zeichen": "Jen malá písmena, číslice a pomlčky, ne na začátku ani na konci.",
         "team.err.tafel": "Tento žebříček takto nelze vytvořit.",
         "team.err.team_nicht_frei": "Navrhovat mohou jen schválené týmy.",
+    ]
+
+    private static let _cs10: [String: String] = [
         "team.err.unbekannt": "To se nepovedlo. Zkus to prosím později znovu.",
         "team.err.vorschlag_vorlauf": "Navrhnout lze jen do 3 dnů před začátkem.",
         "team.err.zu_viele_events": "Nejvýše 20 probíhajících nebo nadcházejících akcí.",
@@ -7558,9 +7751,6 @@ enum LocTeam {
         "team.event.einladungAblehnen": "Odmítnout",
         "team.event.einladungAnnehmen": "Přijmout",
         "team.event.einladungText": "{team} zve váš tým na akci „{titel}“.",
-    ]
-
-    private static let _cs10: [String: String] = [
         "team.event.ende": "Konec",
         "team.event.endetIn": "Končí za",
         "team.event.endstand": "Konečné pořadí",
@@ -7587,6 +7777,9 @@ enum LocTeam {
         "team.event.neu": "Vytvořit akci",
         "team.event.neuLaden": "Obnovit",
         "team.event.nochKeine": "Tento tým zatím nemá žádné akce.",
+    ]
+
+    private static let _cs11: [String: String] = [
         "team.event.nochNichts": "Žebříčky se objeví, jakmile akce začne.",
         "team.event.ohneDateien": "Počítat jen záznamy z hodinek, aplikace nebo propojeného účtu (žádné ručně nahrané soubory FIT, GPX, TCX)",
         "team.event.ohneDateienKurz": "Počítají se jen záznamy z hodinek, aplikace nebo propojeného účtu, žádné nahrané soubory.",
@@ -7606,9 +7799,6 @@ enum LocTeam {
         "team.event.stand.regelnDamals": "Pravidla z {datum} (jak byla uložena, anglicky)",
         "team.event.stand.server": "server {c}",
         "team.event.stand.sprints": "sprinty {v}",
-    ]
-
-    private static let _cs11: [String: String] = [
         "team.event.stand.titel": "Vyhodnoceno s",
         "team.event.stand.titelVorschau": "Bude vyhodnoceno s",
         "team.event.stand.vorschau": "Uloží se při uzavření výsledku.",
@@ -7635,6 +7825,9 @@ enum LocTeam {
         "team.event.uebersichtWahl": "Zobrazit na obrázku:",
         "team.event.ungewertet": "Nehodnoceno: méně než {n} jezdců se sprintem",
         "team.event.uploadsBis": "Sessions z tohoto období lze nahrát do {bis}, pak je výsledek konečný.",
+    ]
+
+    private static let _cs12: [String: String] = [
         "team.event.vergangen": "Minulé akce",
         "team.event.vorlage": "Šablona",
         "team.event.vorschlag.abgelehnt": "Zamítnuto.",
@@ -7654,9 +7847,6 @@ enum LocTeam {
         "team.eventbild.entfernen": "Odebrat banner akce",
         "team.eventbild.hinweis": "Široký obrázek nahoře na stránce akce, ideálně 1600 × 500 px (aspoň 800 px na šířku).",
         "team.eventbild.hochladen": "Nahrát banner akce",
-    ]
-
-    private static let _cs12: [String: String] = [
         "team.eventbild.titel": "Banner akce",
         "team.events": "Akce",
         "team.eventsGlobal": "Globální eventy",
@@ -7683,6 +7873,9 @@ enum LocTeam {
         "team.ics.abo": "Přidat do kalendáře",
         "team.ics.google": "Kalendář Google",
         "team.ics.kopieren": "Kopírovat odkaz na kalendář",
+    ]
+
+    private static let _cs13: [String: String] = [
         "team.ics.kopiert": "Zkopírováno",
         "team.ics.titel": "Odebírat všechny globální eventy v kalendáři – nové a změněné se objeví samy",
         "team.join.anfrage": "Tvoje žádost půjde vedení týmu, které rozhodne.",
@@ -7702,9 +7895,6 @@ enum LocTeam {
         "team.k.best": "Nejlepší hodnota",
         "team.k.sprint_100m": "Nejrychlejších 100 m letmo",
         "team.k.sprint_200m": "Nejrychlejších 200 m letmo",
-    ]
-
-    private static let _cs13: [String: String] = [
         "team.k.sprint_300m": "Nejrychlejších 300 m letmo",
         "team.k.sprint_60s": "Nejrychlejší minuta letmo",
         "team.k.sum_distance": "Vzdálenost na foilu celkem",
@@ -7731,6 +7921,9 @@ enum LocTeam {
         "team.loeschenText": "Tým hned zmizí pro všechny, i se žebříčky, akcemi a týmovým chatem. Data zatím uchováváme, aby šel omylem smazaný tým obnovit. Pro potvrzení napiš název týmu „{name}“.",
         "team.logbuch": "Deník",
         "team.logbuch.gebrochen": "{name} překonává „{was}“ s hodnotou {wert} (předtím: {vorher}, {vorherWert})",
+    ]
+
+    private static let _cs14: [String: String] = [
         "team.logbuch.start": "{name} drží „{was}“ s hodnotou {wert}",
         "team.logbuchHinweis": "Kdo kdy překonal který týmový rekord. Aktualizuje se každou noc.",
         "team.logbuchLeer": "Zatím žádné záznamy. První stav přibude v noci po vytvoření žebříčků.",
@@ -7750,9 +7943,6 @@ enum LocTeam {
         "team.platz1": "1. místo",
         "team.platz2": "2. místo",
         "team.platz3": "3. místo",
-    ]
-
-    private static let _cs14: [String: String] = [
         "team.podest.fahrer": "Jezdci",
         "team.podest.stumm": "Ztlumit",
         "team.podest.ton": "Přehrát vítěznou znělku",
@@ -7779,6 +7969,9 @@ enum LocTeam {
         "team.regeln.konto.text": "Člověk zmizí ze všech týmů a žebříčků a také ze zmrazených výsledků akcí. Ti pod ním se posunou nahoru.\nPokud vedl tým, převezme ho nejdéle sloužící moderátor, jinak nejdéle sloužící člen. Pokud už nikdo nezbyl, tým se smaže.",
         "team.regeln.konto.titel": "Když se smaže účet",
         "team.regeln.link": "Pravidla týmů",
+    ]
+
+    private static let _cs15: [String: String] = [
         "team.regeln.loeschen.text": "Smazat tým může jen vedoucí, a jen když pro potvrzení napíše název týmu.\nTým pak zmizí pro všechny: členství, žebříčky, deník, akce i týmový chat. Data zatím uchováváme, aby šel omylem smazaný tým obnovit.\nAdresa týmu zůstane zablokovaná a nikdy se nepřidělí jinému týmu.",
         "team.regeln.loeschen.titel": "Smazání týmu",
         "team.regeln.logbuch.text": "Deník zaznamenává, kdo kdy překonal který týmový rekord. Aktualizuje se každou noc.\nPrvní záznam žebříčku je stav v první noci po jeho založení.\nU nejlepších hodnot se počítá každé zlepšení, i vlastní. U součtů se počítá jen to, když se někdo dostane do čela.\nKdyž rekord klesne, protože byla smazána vyjížďka nebo někdo odešel, upraví se to potichu, bez záznamu.",
@@ -7798,9 +7991,6 @@ enum LocTeam {
         "team.rolle.mitglied": "Člen",
         "team.rolle.moderator": "Moderátor",
         "team.rolleUebergeben": "Předat vedení",
-    ]
-
-    private static let _cs15: [String: String] = [
         "team.sessions30": "vyjížděk za 30 dní",
         "team.sichtbar.angemeldete": "Všichni přihlášení uživatelé",
         "team.sichtbar.mitglieder": "Jen členové",
@@ -7827,6 +8017,9 @@ enum LocTeam {
         "team.tafel.strittigHinweis": "Sporné sessions: {n}",
         "team.tafel.strittigHinweis1": "1 sporná session",
         "team.tafel.strittigTitel": "Hlášení k této session zatím není rozhodnuté. Do rozhodnutí se počítá.",
+    ]
+
+    private static let _cs16: [String: String] = [
         "team.teilen": "Sdílet",
         "team.uebergebenFrage": "Předat vedení týmu {name}? Ty se pak staneš moderátorem.",
         "team.vergleich.ausFahrern": "z {n} jezdců",
@@ -7846,9 +8039,6 @@ enum LocTeam {
         "team.zurueckziehenFrage": "Stáhnout žádost?",
         "upload.markFinished": "Označit jako dokončenou",
         "upload.supersededOwn": "Tato nahrávka nikdy nedorazila celá a od té doby se přenesly novější sesiony — v hodinkách už tedy není. Další data nepřijdou: označ ji jako dokončenou, ať zůstane s tím, co máme, nebo ji níže smaž.",
-    ]
-
-    private static let _cs16: [String: String] = [
         "watchStats.noMatch": "Nic nenalezeno.",
         "watchStats.search": "Hledat hodinky…",
         "wk.alle": "Vše",
@@ -8183,10 +8373,21 @@ enum LocTeam {
         "sd.auto": "Auto",
         "sd.autoScaleTitle": "Skaluj automatycznie do sesji",
         "sd.avgHrFoil": "Ø tętno na foilu",
+        "sd.climbRate": "Tempo podejścia",
+        "sd.climbTime": "Czas podejścia",
+        "sd.climbs": "Podejścia",
+        "sd.colElev": "Przew.",
+        "sd.colGrade": "Nachylenie",
         "sd.colorOptimal": "wobec optymalnej",
+        "sd.descentDist": "Dystans zjazdów",
+        "sd.elevDownhill": "Przewyższenie w dół",
+        "sd.elevUphill": "Przewyższenie w górę",
         "sd.eventKategorieHinweis": "Wyróżnia w każdym przejeździe odcinek liczony do tej kategorii",
         "sd.eventZaehlt": "Liczy się do {titel} · {n} przejazdów",
         "sd.exportCsv": "Wszystkie surowe dane jako pliki CSV w ZIP-ie: GPS, przyspieszenie, a przy nagraniach z telefonu żyroskop i magnetometr — całe nagranie, bez przycinania",
+    ]
+
+    private static let _pl7: [String: String] = [
         "sd.exportFail": "Pobieranie nie powiodło się",
         "sd.exportOriginal": "Pobierz oryginalne dane bez zmian: zaimportowany plik albo dane dokładnie tak, jak wysłał je zegarek lub telefon",
         "sd.exportOriginalLabel": "Oryginał",
@@ -8195,9 +8396,6 @@ enum LocTeam {
         "sd.maxTurnsRun": "Najwięcej z rzędu: {n} w jednym przejeździe",
         "sd.optimalLegend": "Optymalnie {v} km/h",
         "sd.pause": "Pauza",
-    ]
-
-    private static let _pl7: [String: String] = [
         "sd.play": "Odtwórz",
         "sd.playPos": "Pozycja odtwarzania",
         "sd.playRun": "tylko przejazd",
@@ -8209,9 +8407,20 @@ enum LocTeam {
         "sd.roSpeed": "Prędkość",
         "sd.roToggle": "Pokaż wartości",
         "sd.scale": "Skala",
+        "sd.seilAttempts": "Próby (< 3 skoki)",
+        "sd.seilJumps": "skoków",
+        "sd.seilLongest": "Najdłuższa seria",
+        "sd.seilLongestTime": "Najdłuższa seria (czas)",
+        "sd.seilNoData": "To nagranie nie ma użytecznych danych ruchu, więc skoków nie da się policzyć.",
+        "sd.seilStreaks": "Serie",
+        "sd.seilTime": "Czas skakania",
+        "sd.snowDistBoard": "Dystans na desce",
+        "sd.snowDistSki": "Dystans na nartach",
         "sd.stop": "Stop",
+        "sd.swRhythm": "Rytm",
         "sd.swTop": "Tylko 10 najmocniejszych",
         "sd.taktUhr": "Kadencja (zegarek)",
+        "sd.totalDistanceLift": "Dystans całkowity z wyciągami",
         "sd.trimRun": "Przytnij początek/koniec",
         "sd.trimRunApply": "Zastosuj",
         "sd.trimRunContext": "szare: 30 s przed i po przejeździe",
@@ -8224,6 +8433,9 @@ enum LocTeam {
         "split.addCut": "Dodaj miejsce podziału",
         "split.at": "Podziel w",
         "split.busy": "Dzielenie …",
+    ]
+
+    private static let _pl8: [String: String] = [
         "split.button": "Podziel",
         "split.confirm": "Podzielić sesję o {at}?",
         "split.do": "Podziel teraz",
@@ -8243,9 +8455,6 @@ enum LocTeam {
         "team.adresse": "Adres",
         "team.adresseAendernHinweis": "Stare adresy przekierowują, udostępnione linki dalej działają.",
         "team.adresseHinweis": "Tylko małe litery, cyfry i myślniki.",
-    ]
-
-    private static let _pl8: [String: String] = [
         "team.adresseTeilen.intern": "Rankingi nie są publiczne. Pod tym adresem coś widzą tylko członkowie. Publiczne ustawisz je w ustawieniach drużyny.",
         "team.adresseTeilen.oeffentlich": "Ten adres możesz udostępniać i publikować wszędzie, także osobom bez konta w pumpfoil.org: zobaczą tam rankingi (miejsce, nazwę, wynik).",
         "team.adresseTeilen.titel": "Adres drużyny do udostępnienia",
@@ -8272,6 +8481,9 @@ enum LocTeam {
         "team.automatischAkzeptieren": "Akceptuj zgłoszenia automatycznie",
         "team.automatischAkzeptierenText": "W przeciwnym razie o każdej prośbie decydujesz ty albo moderator.",
         "team.banner.entfernen": "Usuń baner drużyny",
+    ]
+
+    private static let _pl9: [String: String] = [
         "team.banner.fokusHinweis": "Kliknij lub dotknij tej części obrazu, która ma być widoczna przy każdej szerokości ekranu. Poniżej widać, jak to wygląda na telefonie i komputerze.",
         "team.banner.handy": "Telefon",
         "team.banner.hinweis": "Szeroki obraz nad nagłówkiem drużyny, najlepiej 1600 × 500 px (co najmniej 800 px szerokości, wyraźnie szerszy niż wyższy).",
@@ -8291,9 +8503,6 @@ enum LocTeam {
         "team.communityLeer": "Nie ma jeszcze publicznych drużyn. Załóż pierwszą!",
         "team.entfernen": "Usuń",
         "team.entfernenFrage": "Usunąć {name} z drużyny?",
-    ]
-
-    private static let _pl9: [String: String] = [
         "team.err.anmeldungen_aus": "Ta drużyna nie przyjmuje teraz zgłoszeń.",
         "team.err.bild_zu_hoch": "Obraz jest za wysoki: musi być co najmniej półtora raza szerszy niż wyższy.",
         "team.err.bild_zu_klein": "Obraz jest za mały: co najmniej 800 px szerokości.",
@@ -8320,6 +8529,9 @@ enum LocTeam {
         "team.err.slug_zeichen": "Tylko małe litery, cyfry i myślniki, nie na początku ani na końcu.",
         "team.err.tafel": "Tego rankingu nie da się tak utworzyć.",
         "team.err.team_nicht_frei": "Wydarzenia mogą proponować tylko zatwierdzone drużyny.",
+    ]
+
+    private static let _pl10: [String: String] = [
         "team.err.unbekannt": "Nie udało się. Spróbuj ponownie później.",
         "team.err.vorschlag_vorlauf": "Proponować można tylko do 3 dni przed startem.",
         "team.err.zu_viele_events": "Maksymalnie 20 trwających lub nadchodzących wydarzeń.",
@@ -8339,9 +8551,6 @@ enum LocTeam {
         "team.event.einladungAblehnen": "Odrzuć",
         "team.event.einladungAnnehmen": "Przyjmij",
         "team.event.einladungText": "{team} zaprasza twoją drużynę na wydarzenie „{titel}”.",
-    ]
-
-    private static let _pl10: [String: String] = [
         "team.event.ende": "Koniec",
         "team.event.endetIn": "Koniec za",
         "team.event.endstand": "Wyniki końcowe",
@@ -8368,6 +8577,9 @@ enum LocTeam {
         "team.event.neu": "Utwórz wydarzenie",
         "team.event.neuLaden": "Odśwież",
         "team.event.nochKeine": "Ta drużyna nie ma jeszcze wydarzeń.",
+    ]
+
+    private static let _pl11: [String: String] = [
         "team.event.nochNichts": "Rankingi pojawią się, gdy wydarzenie się rozpocznie.",
         "team.event.ohneDateien": "Licz tylko nagrania z zegarka, aplikacji lub połączonego konta (bez ręcznie przesłanych plików FIT, GPX, TCX)",
         "team.event.ohneDateienKurz": "Liczą się tylko nagrania z zegarka, aplikacji lub połączonego konta, bez przesłanych plików.",
@@ -8387,9 +8599,6 @@ enum LocTeam {
         "team.event.stand.regelnDamals": "Zasady z {datum} (jak zapisano, po angielsku)",
         "team.event.stand.server": "serwer {c}",
         "team.event.stand.sprints": "sprinty {v}",
-    ]
-
-    private static let _pl11: [String: String] = [
         "team.event.stand.titel": "Oceniono z",
         "team.event.stand.titelVorschau": "Zostanie ocenione z",
         "team.event.stand.vorschau": "Zapisywane przy ustaleniu wyniku.",
@@ -8416,6 +8625,9 @@ enum LocTeam {
         "team.event.uebersichtWahl": "Pokaż na obrazku:",
         "team.event.ungewertet": "Bez klasyfikacji: mniej niż {n} riderów ze sprintem",
         "team.event.uploadsBis": "Sesje z tego okresu można przesłać do {bis}, potem wynik jest ostateczny.",
+    ]
+
+    private static let _pl12: [String: String] = [
         "team.event.vergangen": "Minione wydarzenia",
         "team.event.vorlage": "Szablon",
         "team.event.vorschlag.abgelehnt": "Odrzucono.",
@@ -8435,9 +8647,6 @@ enum LocTeam {
         "team.eventbild.entfernen": "Usuń baner wydarzenia",
         "team.eventbild.hinweis": "Szeroki obraz na górze strony wydarzenia, najlepiej 1600 × 500 px (co najmniej 800 px szerokości).",
         "team.eventbild.hochladen": "Prześlij baner wydarzenia",
-    ]
-
-    private static let _pl12: [String: String] = [
         "team.eventbild.titel": "Baner wydarzenia",
         "team.events": "Wydarzenia",
         "team.eventsGlobal": "Globalne eventy",
@@ -8464,6 +8673,9 @@ enum LocTeam {
         "team.ics.abo": "Dodaj do kalendarza",
         "team.ics.google": "Kalendarz Google",
         "team.ics.kopieren": "Kopiuj link do kalendarza",
+    ]
+
+    private static let _pl13: [String: String] = [
         "team.ics.kopiert": "Skopiowano",
         "team.ics.titel": "Subskrybuj wszystkie globalne eventy w kalendarzu – nowe i zmienione pojawią się same",
         "team.join.anfrage": "Twoja prośba trafi do lidera drużyny, który podejmie decyzję.",
@@ -8483,9 +8695,6 @@ enum LocTeam {
         "team.k.best": "Najlepsza wartość",
         "team.k.sprint_100m": "Najszybsze 100 m lotne",
         "team.k.sprint_200m": "Najszybsze 200 m lotne",
-    ]
-
-    private static let _pl13: [String: String] = [
         "team.k.sprint_300m": "Najszybsze 300 m lotne",
         "team.k.sprint_60s": "Najszybsza minuta lotna",
         "team.k.sum_distance": "Dystans na foilu łącznie",
@@ -8512,6 +8721,9 @@ enum LocTeam {
         "team.loeschenText": "Drużyna od razu znika dla wszystkich, razem z rankingami, wydarzeniami i czatem. Na razie przechowujemy dane, aby dało się przywrócić drużynę usuniętą przez pomyłkę. Aby potwierdzić, wpisz nazwę drużyny „{name}”.",
         "team.logbuch": "Dziennik",
         "team.logbuch.gebrochen": "{name} bije „{was}” wynikiem {wert} (wcześniej: {vorher}, {vorherWert})",
+    ]
+
+    private static let _pl14: [String: String] = [
         "team.logbuch.start": "{name} prowadzi w „{was}” z wynikiem {wert}",
         "team.logbuchHinweis": "Kto i kiedy pobił który rekord drużyny. Aktualizowane co noc.",
         "team.logbuchLeer": "Brak wpisów. Pierwszy stan pojawi się w nocy po utworzeniu rankingów.",
@@ -8531,9 +8743,6 @@ enum LocTeam {
         "team.platz1": "1. miejsce",
         "team.platz2": "2. miejsce",
         "team.platz3": "3. miejsce",
-    ]
-
-    private static let _pl14: [String: String] = [
         "team.podest.fahrer": "Zawodnicy",
         "team.podest.stumm": "Wycisz",
         "team.podest.ton": "Odtwórz dźwięk zwycięzcy",
@@ -8560,6 +8769,9 @@ enum LocTeam {
         "team.regeln.konto.text": "Osoba znika ze wszystkich drużyn i rankingów, a także z zamrożonych wyników wydarzeń. Osoby poniżej przesuwają się w górę.\nJeśli prowadziła drużynę, przejmuje ją najdłużej działający moderator, a jeśli go nie ma, najdłużej należący członek. Jeśli nikt nie zostanie, drużyna jest usuwana.",
         "team.regeln.konto.titel": "Gdy konto zostaje usunięte",
         "team.regeln.link": "Zasady drużyny",
+    ]
+
+    private static let _pl15: [String: String] = [
         "team.regeln.loeschen.text": "Drużynę może usunąć tylko lider i tylko po wpisaniu nazwy drużyny dla potwierdzenia.\nWtedy drużyna znika dla wszystkich: członkostwa, rankingi, dziennik, wydarzenia i czat drużyny. Na razie przechowujemy dane, aby dało się przywrócić drużynę usuniętą przez pomyłkę.\nAdres drużyny pozostaje zablokowany i nigdy nie zostanie przydzielony innej drużynie.",
         "team.regeln.loeschen.titel": "Usuwanie drużyny",
         "team.regeln.logbuch.text": "Dziennik zapisuje, kto i kiedy pobił który rekord drużyny. Jest aktualizowany co noc.\nPierwszy wpis rankingu to stan z pierwszej nocy po jego utworzeniu.\nPrzy najlepszych wartościach liczy się każda poprawa, także własna. Przy sumach liczy się tylko objęcie prowadzenia.\nJeśli rekord spada, bo usunięto sesję albo ktoś opuścił drużynę, jest to po cichu korygowane, bez wpisu.",
@@ -8579,9 +8791,6 @@ enum LocTeam {
         "team.rolle.mitglied": "Członek",
         "team.rolle.moderator": "Moderator",
         "team.rolleUebergeben": "Przekaż rolę lidera",
-    ]
-
-    private static let _pl15: [String: String] = [
         "team.sessions30": "sesji w 30 dni",
         "team.sichtbar.angemeldete": "Wszyscy zalogowani",
         "team.sichtbar.mitglieder": "Tylko członkowie",
@@ -8608,6 +8817,9 @@ enum LocTeam {
         "team.tafel.strittigHinweis": "Sporne sesje: {n}",
         "team.tafel.strittigHinweis1": "1 sesja sporna",
         "team.tafel.strittigTitel": "Zgłoszenie dotyczące tej sesji nie zostało jeszcze rozstrzygnięte. Liczy się do czasu decyzji.",
+    ]
+
+    private static let _pl16: [String: String] = [
         "team.teilen": "Udostępnij",
         "team.uebergebenFrage": "Przekazać rolę lidera {name}? Zostaniesz wtedy moderatorem.",
         "team.vergleich.ausFahrern": "z {n} riderów",
@@ -8627,9 +8839,6 @@ enum LocTeam {
         "team.zurueckziehenFrage": "Wycofać prośbę?",
         "upload.markFinished": "Oznacz jako zakończone",
         "upload.supersededOwn": "To nagranie nigdy nie dotarło w całości, a od tego czasu przesłano nowsze sesje — nie ma go już w zegarku. Więcej danych nie przyjdzie: oznacz je jako zakończone, żeby zostało z tym, co mamy, albo usuń poniżej.",
-    ]
-
-    private static let _pl16: [String: String] = [
         "watchStats.noMatch": "Nic nie znaleziono.",
         "watchStats.search": "Szukaj zegarka…",
         "wk.alle": "Wszyscy",
@@ -8964,10 +9173,21 @@ enum LocTeam {
         "sd.auto": "Auto",
         "sd.autoScaleTitle": "Escalar automaticamente para a sessão",
         "sd.avgHrFoil": "FC Ø no foil",
+        "sd.climbRate": "Ritmo de subida",
+        "sd.climbTime": "Tempo de subida",
+        "sd.climbs": "Subidas",
+        "sd.colElev": "Desn.",
+        "sd.colGrade": "Inclinação",
         "sd.colorOptimal": "vs ótimo",
+        "sd.descentDist": "Distância de descida",
+        "sd.elevDownhill": "Desnível em descida",
+        "sd.elevUphill": "Desnível em subida",
         "sd.eventKategorieHinweis": "Destaca em cada volta o trecho que conta para esta categoria",
         "sd.eventZaehlt": "Conta para {titel} · {n} voltas",
         "sd.exportCsv": "Todos os dados brutos como arquivos CSV em um ZIP: GPS, aceleração e, em gravações pelo celular, giroscópio e magnetômetro — a gravação inteira, sem cortes",
+    ]
+
+    private static let _pt7: [String: String] = [
         "sd.exportFail": "O download falhou",
         "sd.exportOriginal": "Baixar os dados originais sem alterações: o arquivo importado, ou os dados exatamente como o relógio ou o celular os enviou",
         "sd.exportOriginalLabel": "Original",
@@ -8976,9 +9196,6 @@ enum LocTeam {
         "sd.maxTurnsRun": "Mais seguidas: {n} em um run",
         "sd.optimalLegend": "Ótimo {v} km/h",
         "sd.pause": "Pausar",
-    ]
-
-    private static let _pt7: [String: String] = [
         "sd.play": "Reproduzir",
         "sd.playPos": "Posição da reprodução",
         "sd.playRun": "só a volta",
@@ -8990,9 +9207,20 @@ enum LocTeam {
         "sd.roSpeed": "Velocidade",
         "sd.roToggle": "Mostrar valores",
         "sd.scale": "Escala",
+        "sd.seilAttempts": "Tentativas (< 3 saltos)",
+        "sd.seilJumps": "saltos",
+        "sd.seilLongest": "Maior série",
+        "sd.seilLongestTime": "Maior série (tempo)",
+        "sd.seilNoData": "Esta gravação não tem dados de movimento utilizáveis, por isso não dá para contar os saltos.",
+        "sd.seilStreaks": "Séries",
+        "sd.seilTime": "Tempo pulando",
+        "sd.snowDistBoard": "Distância na prancha",
+        "sd.snowDistSki": "Distância de esqui",
         "sd.stop": "Parar",
+        "sd.swRhythm": "Ritmo",
         "sd.swTop": "Só as 10 mais fortes",
         "sd.taktUhr": "Cadência (relógio)",
+        "sd.totalDistanceLift": "Distância total com teleféricos",
         "sd.trimRun": "Cortar início/fim",
         "sd.trimRunApply": "Aplicar",
         "sd.trimRunContext": "cinza: 30 s antes e depois da volta",
@@ -9005,6 +9233,9 @@ enum LocTeam {
         "split.addCut": "Adicionar ponto de divisão",
         "split.at": "Dividir em",
         "split.busy": "Dividindo …",
+    ]
+
+    private static let _pt8: [String: String] = [
         "split.button": "Dividir",
         "split.confirm": "Dividir a sessão às {at}?",
         "split.do": "Dividir agora",
@@ -9024,9 +9255,6 @@ enum LocTeam {
         "team.adresse": "Endereço",
         "team.adresseAendernHinweis": "Endereços antigos redirecionam, então links compartilhados continuam funcionando.",
         "team.adresseHinweis": "Só letras minúsculas, números e hifens.",
-    ]
-
-    private static let _pt8: [String: String] = [
         "team.adresseTeilen.intern": "Os rankings não são públicos. Neste endereço só os membros veem algo. Você pode torná-los públicos nas configurações da equipe.",
         "team.adresseTeilen.oeffentlich": "Você pode compartilhar e publicar este endereço em qualquer lugar, inclusive com pessoas sem conta no pumpfoil.org: elas vão ver os rankings (posição, nome, valor).",
         "team.adresseTeilen.titel": "Endereço da equipe para compartilhar",
@@ -9053,6 +9281,9 @@ enum LocTeam {
         "team.automatischAkzeptieren": "Aceitar inscrições automaticamente",
         "team.automatischAkzeptierenText": "Caso contrário, você ou um moderador decide cada pedido.",
         "team.banner.entfernen": "Remover banner da equipe",
+    ]
+
+    private static let _pt9: [String: String] = [
         "team.banner.fokusHinweis": "Clique ou toque na parte da imagem que deve ficar visível em qualquer largura de tela. Abaixo você vê como fica no celular e no computador.",
         "team.banner.handy": "Celular",
         "team.banner.hinweis": "Imagem larga acima do cabeçalho da equipe, de preferência 1600 × 500 px (pelo menos 800 px de largura, bem mais larga do que alta).",
@@ -9072,9 +9303,6 @@ enum LocTeam {
         "team.communityLeer": "Ainda não há equipes públicas. Crie a primeira!",
         "team.entfernen": "Remover",
         "team.entfernenFrage": "Remover {name} da equipe?",
-    ]
-
-    private static let _pt9: [String: String] = [
         "team.err.anmeldungen_aus": "Esta equipe não está aceitando inscrições agora.",
         "team.err.bild_zu_hoch": "A imagem é alta demais: precisa ser pelo menos uma vez e meia mais larga do que alta.",
         "team.err.bild_zu_klein": "A imagem é pequena demais: pelo menos 800 px de largura.",
@@ -9101,6 +9329,9 @@ enum LocTeam {
         "team.err.slug_zeichen": "Só letras minúsculas, números e hifens, e não no início nem no fim.",
         "team.err.tafel": "Não é possível criar este ranking assim.",
         "team.err.team_nicht_frei": "Só times aprovados podem propor eventos.",
+    ]
+
+    private static let _pt10: [String: String] = [
         "team.err.unbekannt": "Não deu certo. Tente de novo mais tarde.",
         "team.err.vorschlag_vorlauf": "Só é possível propor até 3 dias antes do início.",
         "team.err.zu_viele_events": "No máximo 20 eventos ao vivo ou em breve.",
@@ -9120,9 +9351,6 @@ enum LocTeam {
         "team.event.einladungAblehnen": "Recusar",
         "team.event.einladungAnnehmen": "Aceitar",
         "team.event.einladungText": "{team} convida seu time para o evento “{titel}”.",
-    ]
-
-    private static let _pt10: [String: String] = [
         "team.event.ende": "Fim",
         "team.event.endetIn": "Termina em",
         "team.event.endstand": "Classificação final",
@@ -9149,6 +9377,9 @@ enum LocTeam {
         "team.event.neu": "Criar evento",
         "team.event.neuLaden": "Atualizar",
         "team.event.nochKeine": "Esta equipe ainda não tem eventos.",
+    ]
+
+    private static let _pt11: [String: String] = [
         "team.event.nochNichts": "As classificações aparecem assim que o evento começar.",
         "team.event.ohneDateien": "Contar só gravações do relógio, do app ou de conta vinculada (sem arquivos FIT, GPX ou TCX enviados à mão)",
         "team.event.ohneDateienKurz": "Só contam gravações do relógio, do app ou de conta vinculada, sem arquivos enviados.",
@@ -9168,9 +9399,6 @@ enum LocTeam {
         "team.event.stand.regelnDamals": "Regras de {datum} (como registradas, em inglês)",
         "team.event.stand.server": "servidor {c}",
         "team.event.stand.sprints": "sprints {v}",
-    ]
-
-    private static let _pt11: [String: String] = [
         "team.event.stand.titel": "Avaliado com",
         "team.event.stand.titelVorschau": "Será avaliado com",
         "team.event.stand.vorschau": "Salvo quando o resultado é fixado.",
@@ -9197,6 +9425,9 @@ enum LocTeam {
         "team.event.uebersichtWahl": "Mostrar na imagem:",
         "team.event.ungewertet": "Sem classificação: menos de {n} riders com sprint",
         "team.event.uploadsBis": "Sessões do período podem ser enviadas até {bis}; depois o resultado é definitivo.",
+    ]
+
+    private static let _pt12: [String: String] = [
         "team.event.vergangen": "Eventos anteriores",
         "team.event.vorlage": "Modelo",
         "team.event.vorschlag.abgelehnt": "Recusado.",
@@ -9216,9 +9447,6 @@ enum LocTeam {
         "team.eventbild.entfernen": "Remover banner do evento",
         "team.eventbild.hinweis": "Imagem larga no topo da página do evento, de preferência 1600 × 500 px (pelo menos 800 px de largura).",
         "team.eventbild.hochladen": "Enviar banner do evento",
-    ]
-
-    private static let _pt12: [String: String] = [
         "team.eventbild.titel": "Banner do evento",
         "team.events": "Eventos",
         "team.eventsGlobal": "Eventos globais",
@@ -9245,6 +9473,9 @@ enum LocTeam {
         "team.ics.abo": "Adicionar ao calendário",
         "team.ics.google": "Google Agenda",
         "team.ics.kopieren": "Copiar link do calendário",
+    ]
+
+    private static let _pt13: [String: String] = [
         "team.ics.kopiert": "Copiado",
         "team.ics.titel": "Assine todos os eventos globais no seu calendário – eventos novos e alterados aparecem sozinhos",
         "team.join.anfrage": "Seu pedido vai para a liderança da equipe, que decide.",
@@ -9264,9 +9495,6 @@ enum LocTeam {
         "team.k.best": "Melhor valor",
         "team.k.sprint_100m": "100 m lançados mais rápidos",
         "team.k.sprint_200m": "200 m lançados mais rápidos",
-    ]
-
-    private static let _pt13: [String: String] = [
         "team.k.sprint_300m": "300 m lançados mais rápidos",
         "team.k.sprint_60s": "Minuto lançado mais rápido",
         "team.k.sum_distance": "Distância on-foil total",
@@ -9293,6 +9521,9 @@ enum LocTeam {
         "team.loeschenText": "A equipe some na hora para todos, com classificações, eventos e chat da equipe. Por enquanto guardamos os dados para poder restaurar uma equipe excluída por engano. Para confirmar, digite o nome da equipe “{name}”.",
         "team.logbuch": "Diário de bordo",
         "team.logbuch.gebrochen": "{name} bate “{was}” com {wert} (antes: {vorher}, {vorherWert})",
+    ]
+
+    private static let _pt14: [String: String] = [
         "team.logbuch.start": "{name} tem “{was}” com {wert}",
         "team.logbuchHinweis": "Quem bateu qual recorde da equipe, e quando. Atualizado toda noite.",
         "team.logbuchLeer": "Ainda sem registros. A primeira classificação aparece na noite depois de os rankings serem criados.",
@@ -9312,9 +9543,6 @@ enum LocTeam {
         "team.platz1": "1º lugar",
         "team.platz2": "2º lugar",
         "team.platz3": "3º lugar",
-    ]
-
-    private static let _pt14: [String: String] = [
         "team.podest.fahrer": "Atletas",
         "team.podest.stumm": "Mudo",
         "team.podest.ton": "Tocar som do vencedor",
@@ -9341,6 +9569,9 @@ enum LocTeam {
         "team.regeln.konto.text": "A pessoa some de todas as equipes e rankings, e também dos resultados congelados de eventos. Quem está abaixo sobe.\nSe ela liderava uma equipe, assume o moderador mais antigo, senão o membro mais antigo. Se não sobrar ninguém, a equipe é excluída.",
         "team.regeln.konto.titel": "Quando uma conta é excluída",
         "team.regeln.link": "Regras das equipes",
+    ]
+
+    private static let _pt15: [String: String] = [
         "team.regeln.loeschen.text": "Só o líder pode excluir uma equipe, e só digitando o nome da equipe para confirmar.\nAí a equipe some para todos: participações, classificações, diário de bordo, eventos e o chat da equipe. Por enquanto guardamos os dados para poder restaurar uma equipe excluída por engano.\nO endereço da equipe fica bloqueado e nunca é passado para outra equipe.",
         "team.regeln.loeschen.titel": "Excluir uma equipe",
         "team.regeln.logbuch.text": "O diário de bordo registra quem bateu qual recorde da equipe, e quando. Ele é atualizado toda noite.\nA primeira entrada de um ranking é a situação na primeira noite depois de ele ser criado.\nNos melhores valores, toda melhora conta, inclusive a própria. Nos totais, só conta quando alguém assume a liderança.\nSe um recorde cai porque uma sessão foi excluída ou alguém saiu, ele é ajustado em silêncio, sem entrada.",
@@ -9360,9 +9591,6 @@ enum LocTeam {
         "team.rolle.mitglied": "Membro",
         "team.rolle.moderator": "Moderador",
         "team.rolleUebergeben": "Passar a liderança",
-    ]
-
-    private static let _pt15: [String: String] = [
         "team.sessions30": "sessões em 30 dias",
         "team.sichtbar.angemeldete": "Todos os usuários conectados",
         "team.sichtbar.mitglieder": "Só membros",
@@ -9389,6 +9617,9 @@ enum LocTeam {
         "team.tafel.strittigHinweis": "{n} sessões em análise",
         "team.tafel.strittigHinweis1": "1 sessão em análise",
         "team.tafel.strittigTitel": "Uma denúncia sobre esta sessão ainda não foi decidida. Ela conta até a decisão.",
+    ]
+
+    private static let _pt16: [String: String] = [
         "team.teilen": "Compartilhar",
         "team.uebergebenFrage": "Passar a liderança para {name}? Você vira moderador.",
         "team.vergleich.ausFahrern": "de {n} riders",
@@ -9408,9 +9639,6 @@ enum LocTeam {
         "team.zurueckziehenFrage": "Retirar seu pedido?",
         "upload.markFinished": "Marcar como concluída",
         "upload.supersededOwn": "Esta gravação nunca chegou completa e desde então foram transferidas sessões mais recentes — já não está no relógio. Não virão mais dados: marque-a como concluída para a manter como está, ou apague-a mais abaixo.",
-    ]
-
-    private static let _pt16: [String: String] = [
         "watchStats.noMatch": "Nada encontrado.",
         "watchStats.search": "Buscar relógio…",
         "wk.alle": "Todos",
@@ -9745,10 +9973,21 @@ enum LocTeam {
         "sd.auto": "Auto",
         "sd.autoScaleTitle": "Escalar automaticamente para a sessão",
         "sd.avgHrFoil": "FC Ø no foil",
+        "sd.climbRate": "Ritmo de subida",
+        "sd.climbTime": "Tempo de subida",
+        "sd.climbs": "Subidas",
+        "sd.colElev": "Desn.",
+        "sd.colGrade": "Inclinação",
         "sd.colorOptimal": "vs ótimo",
+        "sd.descentDist": "Distância de descida",
+        "sd.elevDownhill": "Desnível em descida",
+        "sd.elevUphill": "Desnível em subida",
         "sd.eventKategorieHinweis": "Destaca em cada volta o troço que conta para esta categoria",
         "sd.eventZaehlt": "Conta para {titel} · {n} voltas",
         "sd.exportCsv": "Todos os dados em bruto como ficheiros CSV num ZIP: GPS, aceleração e, em gravações pelo telemóvel, giroscópio e magnetómetro — a gravação inteira, sem cortes",
+    ]
+
+    private static let _pt_PT7: [String: String] = [
         "sd.exportFail": "O download falhou",
         "sd.exportOriginal": "Descarregar os dados originais sem alterações: o ficheiro importado, ou os dados exatamente como o relógio ou o telemóvel os enviou",
         "sd.exportOriginalLabel": "Original",
@@ -9757,9 +9996,6 @@ enum LocTeam {
         "sd.maxTurnsRun": "Mais seguidas: {n} num run",
         "sd.optimalLegend": "Ótimo {v} km/h",
         "sd.pause": "Pausar",
-    ]
-
-    private static let _pt_PT7: [String: String] = [
         "sd.play": "Reproduzir",
         "sd.playPos": "Posição da reprodução",
         "sd.playRun": "só a volta",
@@ -9771,9 +10007,20 @@ enum LocTeam {
         "sd.roSpeed": "Velocidade",
         "sd.roToggle": "Mostrar valores",
         "sd.scale": "Escala",
+        "sd.seilAttempts": "Tentativas (< 3 saltos)",
+        "sd.seilJumps": "saltos",
+        "sd.seilLongest": "Maior série",
+        "sd.seilLongestTime": "Maior série (tempo)",
+        "sd.seilNoData": "Esta gravação não tem dados de movimento utilizáveis, por isso não é possível contar os saltos.",
+        "sd.seilStreaks": "Séries",
+        "sd.seilTime": "Tempo a saltar",
+        "sd.snowDistBoard": "Distância na prancha",
+        "sd.snowDistSki": "Distância de esqui",
         "sd.stop": "Parar",
+        "sd.swRhythm": "Ritmo",
         "sd.swTop": "Apenas as 10 mais fortes",
         "sd.taktUhr": "Cadência (relógio)",
+        "sd.totalDistanceLift": "Distância total com teleféricos",
         "sd.trimRun": "Cortar início/fim",
         "sd.trimRunApply": "Aplicar",
         "sd.trimRunContext": "cinzento: 30 s antes e depois da volta",
@@ -9786,6 +10033,9 @@ enum LocTeam {
         "split.addCut": "Adicionar ponto de divisão",
         "split.at": "Dividir em",
         "split.busy": "A dividir …",
+    ]
+
+    private static let _pt_PT8: [String: String] = [
         "split.button": "Dividir",
         "split.confirm": "Dividir a sessão às {at}?",
         "split.do": "Dividir agora",
@@ -9805,9 +10055,6 @@ enum LocTeam {
         "team.adresse": "Endereço",
         "team.adresseAendernHinweis": "Os endereços antigos redirecionam, por isso os links partilhados continuam a funcionar.",
         "team.adresseHinweis": "Só letras minúsculas, algarismos e hífenes.",
-    ]
-
-    private static let _pt_PT8: [String: String] = [
         "team.adresseTeilen.intern": "Os rankings não são públicos. Neste endereço só os membros veem algo. Podes torná-los públicos nas definições da equipa.",
         "team.adresseTeilen.oeffentlich": "Podes partilhar e publicar este endereço em qualquer lado, também com pessoas sem conta no pumpfoil.org: vão ver os rankings (posição, nome, valor).",
         "team.adresseTeilen.titel": "Endereço da equipa para partilhar",
@@ -9834,6 +10081,9 @@ enum LocTeam {
         "team.automatischAkzeptieren": "Aceitar inscrições automaticamente",
         "team.automatischAkzeptierenText": "Caso contrário, és tu ou um moderador quem decide cada pedido.",
         "team.banner.entfernen": "Remover banner da equipa",
+    ]
+
+    private static let _pt_PT9: [String: String] = [
         "team.banner.fokusHinweis": "Clica ou toca na parte da imagem que deve ficar visível em qualquer largura de ecrã. Abaixo vês como fica no telemóvel e no computador.",
         "team.banner.handy": "Telemóvel",
         "team.banner.hinweis": "Imagem larga por cima do cabeçalho da equipa, de preferência 1600 × 500 px (pelo menos 800 px de largura, bem mais larga do que alta).",
@@ -9853,9 +10103,6 @@ enum LocTeam {
         "team.communityLeer": "Ainda não há equipas públicas. Cria a primeira!",
         "team.entfernen": "Remover",
         "team.entfernenFrage": "Remover {name} da equipa?",
-    ]
-
-    private static let _pt_PT9: [String: String] = [
         "team.err.anmeldungen_aus": "Esta equipa não está a aceitar inscrições neste momento.",
         "team.err.bild_zu_hoch": "A imagem é demasiado alta: tem de ser pelo menos uma vez e meia mais larga do que alta.",
         "team.err.bild_zu_klein": "A imagem é demasiado pequena: pelo menos 800 px de largura.",
@@ -9882,6 +10129,9 @@ enum LocTeam {
         "team.err.slug_zeichen": "Só letras minúsculas, algarismos e hífenes, e não no início nem no fim.",
         "team.err.tafel": "Não é possível criar este ranking assim.",
         "team.err.team_nicht_frei": "Só equipas aprovadas podem propor eventos.",
+    ]
+
+    private static let _pt_PT10: [String: String] = [
         "team.err.unbekannt": "Não funcionou. Tenta novamente mais tarde.",
         "team.err.vorschlag_vorlauf": "Só é possível propor até 3 dias antes do início.",
         "team.err.zu_viele_events": "No máximo 20 eventos a decorrer ou em breve.",
@@ -9901,9 +10151,6 @@ enum LocTeam {
         "team.event.einladungAblehnen": "Recusar",
         "team.event.einladungAnnehmen": "Aceitar",
         "team.event.einladungText": "{team} convida a tua equipa para o evento «{titel}».",
-    ]
-
-    private static let _pt_PT10: [String: String] = [
         "team.event.ende": "Fim",
         "team.event.endetIn": "Termina daqui a",
         "team.event.endstand": "Classificação final",
@@ -9930,6 +10177,9 @@ enum LocTeam {
         "team.event.neu": "Criar evento",
         "team.event.neuLaden": "Atualizar",
         "team.event.nochKeine": "Esta equipa ainda não tem eventos.",
+    ]
+
+    private static let _pt_PT11: [String: String] = [
         "team.event.nochNichts": "As classificações aparecem assim que o evento começar.",
         "team.event.ohneDateien": "Contar só gravações do relógio, da app ou de conta ligada (sem ficheiros FIT, GPX ou TCX carregados à mão)",
         "team.event.ohneDateienKurz": "Só contam gravações do relógio, da app ou de conta ligada, sem ficheiros carregados.",
@@ -9949,9 +10199,6 @@ enum LocTeam {
         "team.event.stand.regelnDamals": "Regras de {datum} (como registradas, em inglês)",
         "team.event.stand.server": "servidor {c}",
         "team.event.stand.sprints": "sprints {v}",
-    ]
-
-    private static let _pt_PT11: [String: String] = [
         "team.event.stand.titel": "Avaliado com",
         "team.event.stand.titelVorschau": "Será avaliado com",
         "team.event.stand.vorschau": "Salvo quando o resultado é fixado.",
@@ -9978,6 +10225,9 @@ enum LocTeam {
         "team.event.uebersichtWahl": "Mostrar na imagem:",
         "team.event.ungewertet": "Sem classificação: menos de {n} riders com sprint",
         "team.event.uploadsBis": "Sessões do período podem ser carregadas até {bis}; depois o resultado é definitivo.",
+    ]
+
+    private static let _pt_PT12: [String: String] = [
         "team.event.vergangen": "Eventos anteriores",
         "team.event.vorlage": "Modelo",
         "team.event.vorschlag.abgelehnt": "Recusado.",
@@ -9997,9 +10247,6 @@ enum LocTeam {
         "team.eventbild.entfernen": "Remover banner do evento",
         "team.eventbild.hinweis": "Imagem larga no topo da página do evento, de preferência 1600 × 500 px (pelo menos 800 px de largura).",
         "team.eventbild.hochladen": "Carregar banner do evento",
-    ]
-
-    private static let _pt_PT12: [String: String] = [
         "team.eventbild.titel": "Banner do evento",
         "team.events": "Eventos",
         "team.eventsGlobal": "Eventos globais",
@@ -10026,6 +10273,9 @@ enum LocTeam {
         "team.ics.abo": "Adicionar ao calendário",
         "team.ics.google": "Google Calendar",
         "team.ics.kopieren": "Copiar ligação do calendário",
+    ]
+
+    private static let _pt_PT13: [String: String] = [
         "team.ics.kopiert": "Copiado",
         "team.ics.titel": "Subscreva todos os eventos globais no seu calendário – eventos novos e alterados aparecem sozinhos",
         "team.join.anfrage": "O teu pedido vai para a liderança da equipa, que decide.",
@@ -10045,9 +10295,6 @@ enum LocTeam {
         "team.k.best": "Melhor valor",
         "team.k.sprint_100m": "100 m lançados mais rápidos",
         "team.k.sprint_200m": "200 m lançados mais rápidos",
-    ]
-
-    private static let _pt_PT13: [String: String] = [
         "team.k.sprint_300m": "300 m lançados mais rápidos",
         "team.k.sprint_60s": "Minuto lançado mais rápido",
         "team.k.sum_distance": "Distância on-foil total",
@@ -10074,6 +10321,9 @@ enum LocTeam {
         "team.loeschenText": "A equipa desaparece de imediato para todos, com classificações, eventos e chat da equipa. Por agora guardamos os dados para se poder restaurar uma equipa apagada por engano. Para confirmar, escreve o nome da equipa “{name}”.",
         "team.logbuch": "Diário de bordo",
         "team.logbuch.gebrochen": "{name} bate «{was}» com {wert} (antes: {vorher}, {vorherWert})",
+    ]
+
+    private static let _pt_PT14: [String: String] = [
         "team.logbuch.start": "{name} detém «{was}» com {wert}",
         "team.logbuchHinweis": "Quem bateu qual recorde da equipa, e quando. Atualizado todas as noites.",
         "team.logbuchLeer": "Ainda sem registos. A primeira classificação aparece na noite a seguir à criação dos rankings.",
@@ -10093,9 +10343,6 @@ enum LocTeam {
         "team.platz1": "1.º lugar",
         "team.platz2": "2.º lugar",
         "team.platz3": "3.º lugar",
-    ]
-
-    private static let _pt_PT14: [String: String] = [
         "team.podest.fahrer": "Atletas",
         "team.podest.stumm": "Silenciar",
         "team.podest.ton": "Tocar som do vencedor",
@@ -10122,6 +10369,9 @@ enum LocTeam {
         "team.regeln.konto.text": "A pessoa desaparece de todas as equipas e rankings, e também dos resultados congelados de eventos. Quem está abaixo sobe.\nSe liderava uma equipa, assume o moderador mais antigo, caso contrário o membro mais antigo. Se não restar ninguém, a equipa é eliminada.",
         "team.regeln.konto.titel": "Quando uma conta é eliminada",
         "team.regeln.link": "Regras das equipas",
+    ]
+
+    private static let _pt_PT15: [String: String] = [
         "team.regeln.loeschen.text": "Só o líder pode eliminar uma equipa, e só escrevendo o nome da equipa para confirmar.\nA equipa desaparece então para todos: inscrições, classificações, diário de bordo, eventos e o chat da equipa. Por agora guardamos os dados para se poder restaurar uma equipa apagada por engano.\nO endereço da equipa fica bloqueado e nunca é atribuído a outra equipa.",
         "team.regeln.loeschen.titel": "Eliminar uma equipa",
         "team.regeln.logbuch.text": "O diário de bordo regista quem bateu qual recorde da equipa, e quando. É atualizado todas as noites.\nA primeira entrada de um ranking é a situação na primeira noite depois de ter sido criado.\nNos melhores valores conta cada melhoria, incluindo a própria. Nos totais só conta quando alguém passa para a frente.\nSe um recorde desce porque uma sessão foi eliminada ou alguém saiu, é ajustado discretamente, sem entrada.",
@@ -10141,9 +10391,6 @@ enum LocTeam {
         "team.rolle.mitglied": "Membro",
         "team.rolle.moderator": "Moderador",
         "team.rolleUebergeben": "Passar a liderança",
-    ]
-
-    private static let _pt_PT15: [String: String] = [
         "team.sessions30": "sessões em 30 dias",
         "team.sichtbar.angemeldete": "Todos os utilizadores com sessão iniciada",
         "team.sichtbar.mitglieder": "Só membros",
@@ -10170,6 +10417,9 @@ enum LocTeam {
         "team.tafel.strittigHinweis": "{n} sessões em análise",
         "team.tafel.strittigHinweis1": "1 sessão em análise",
         "team.tafel.strittigTitel": "Uma denúncia sobre esta sessão ainda não foi decidida. Conta até haver decisão.",
+    ]
+
+    private static let _pt_PT16: [String: String] = [
         "team.teilen": "Partilhar",
         "team.uebergebenFrage": "Passar a liderança a {name}? Passas a ser moderador.",
         "team.vergleich.ausFahrern": "de {n} riders",
@@ -10189,9 +10439,6 @@ enum LocTeam {
         "team.zurueckziehenFrage": "Retirar o teu pedido?",
         "upload.markFinished": "Marcar como concluída",
         "upload.supersededOwn": "Esta gravação nunca chegou completa e desde então foram transferidas sessões mais recentes — já não está no relógio. Não virão mais dados: marque-a como concluída para a manter como está, ou apague-a mais abaixo.",
-    ]
-
-    private static let _pt_PT16: [String: String] = [
         "watchStats.noMatch": "Nada encontrado.",
         "watchStats.search": "Buscar relógio…",
         "wk.alle": "Todos",
@@ -10526,10 +10773,21 @@ enum LocTeam {
         "sd.auto": "自動",
         "sd.autoScaleTitle": "セッションに合わせて自動スケール",
         "sd.avgHrFoil": "Ø 心拍数（フォイル上）",
+        "sd.climbRate": "登りのペース",
+        "sd.climbTime": "登りの時間",
+        "sd.climbs": "登り",
+        "sd.colElev": "標高差",
+        "sd.colGrade": "勾配",
         "sd.colorOptimal": "最適との比較",
+        "sd.descentDist": "滑降距離",
+        "sd.elevDownhill": "滑降標高差",
+        "sd.elevUphill": "登り標高差",
         "sd.eventKategorieHinweis": "各ランでこの部門に計上される区間を強調表示します",
         "sd.eventZaehlt": "{titel} に計上 · {n} ラン",
         "sd.exportCsv": "すべての生データをZIP内のCSVファイルで：GPS、加速度、スマホ記録ではジャイロと磁気センサーも — 記録全体、トリミングなし",
+    ]
+
+    private static let _ja7: [String: String] = [
         "sd.exportFail": "ダウンロードに失敗しました",
         "sd.exportOriginal": "元データをそのままダウンロード：インポートしたファイル、または時計やスマホが送ったままのデータ",
         "sd.exportOriginalLabel": "オリジナル",
@@ -10538,9 +10796,6 @@ enum LocTeam {
         "sd.maxTurnsRun": "連続最多：1回のランで{n}回",
         "sd.optimalLegend": "最適 {v} km/h",
         "sd.pause": "一時停止",
-    ]
-
-    private static let _ja7: [String: String] = [
         "sd.play": "再生",
         "sd.playPos": "再生位置",
         "sd.playRun": "ランのみ",
@@ -10552,9 +10807,20 @@ enum LocTeam {
         "sd.roSpeed": "速度",
         "sd.roToggle": "値を表示",
         "sd.scale": "スケール",
+        "sd.seilAttempts": "失敗(3回未満)",
+        "sd.seilJumps": "回",
+        "sd.seilLongest": "最長連続",
+        "sd.seilLongestTime": "最長連続(時間)",
+        "sd.seilNoData": "この記録には使える動作データがないため、ジャンプ数を数えられません。",
+        "sd.seilStreaks": "セット",
+        "sd.seilTime": "跳んだ時間",
+        "sd.snowDistBoard": "ボードでの距離",
+        "sd.snowDistSki": "スキーでの距離",
         "sd.stop": "停止",
+        "sd.swRhythm": "リズム",
         "sd.swTop": "強い順に10件のみ",
         "sd.taktUhr": "ケイデンス（ウォッチ）",
+        "sd.totalDistanceLift": "リフト込みの総距離",
         "sd.trimRun": "開始/終了を短縮",
         "sd.trimRunApply": "適用",
         "sd.trimRunContext": "グレー：ランの前後30秒",
@@ -10567,6 +10833,9 @@ enum LocTeam {
         "split.addCut": "分割位置を追加",
         "split.at": "分割位置",
         "split.busy": "分割中 …",
+    ]
+
+    private static let _ja8: [String: String] = [
         "split.button": "分割",
         "split.confirm": "{at} でセッションを分割しますか？",
         "split.do": "今すぐ分割",
@@ -10586,9 +10855,6 @@ enum LocTeam {
         "team.adresse": "アドレス",
         "team.adresseAendernHinweis": "古いアドレスは転送されるので、共有済みのリンクも引き続き使えます。",
         "team.adresseHinweis": "小文字の英字、数字、ハイフンのみ使用できます。",
-    ]
-
-    private static let _ja8: [String: String] = [
         "team.adresseTeilen.intern": "ランキングは公開されていません。このURLで内容を見られるのはメンバーだけです。チーム設定で公開にできます。",
         "team.adresseTeilen.oeffentlich": "このURLはどこでも共有・公開できます。pumpfoil.orgのアカウントがない人も、ランキング（順位・名前・記録）を見られます。",
         "team.adresseTeilen.titel": "共有用のチームURL",
@@ -10615,6 +10881,9 @@ enum LocTeam {
         "team.automatischAkzeptieren": "参加申し込みを自動で承認",
         "team.automatischAkzeptierenText": "オフの場合は、あなたかモデレーターが申請ごとに判断します。",
         "team.banner.entfernen": "チームバナーを削除",
+    ]
+
+    private static let _ja9: [String: String] = [
         "team.banner.fokusHinweis": "どの画面幅でも見えていてほしい部分を画像の上でクリックまたはタップしてください。下にスマホとパソコンでの見え方が表示されます。",
         "team.banner.handy": "スマホ",
         "team.banner.hinweis": "チームの見出しの上に表示する横長の画像。1600 × 500 px が理想です（幅 800 px 以上、高さより十分に横長）。",
@@ -10634,9 +10903,6 @@ enum LocTeam {
         "team.communityLeer": "公開チームはまだありません。最初のチームを作りましょう！",
         "team.entfernen": "削除",
         "team.entfernenFrage": "{name} をチームから削除しますか？",
-    ]
-
-    private static let _ja9: [String: String] = [
         "team.err.anmeldungen_aus": "このチームは現在、参加申し込みを受け付けていません。",
         "team.err.bild_zu_hoch": "画像が縦に長すぎます：幅は高さの 1.5 倍以上が必要です。",
         "team.err.bild_zu_klein": "画像が小さすぎます：幅 800 px 以上が必要です。",
@@ -10663,6 +10929,9 @@ enum LocTeam {
         "team.err.slug_zeichen": "小文字の英字、数字、ハイフンのみ使用でき、先頭と末尾にハイフンは使えません。",
         "team.err.tafel": "このランキングはこの設定では作成できません。",
         "team.err.team_nicht_frei": "承認されたチームだけがイベントを提案できます。",
+    ]
+
+    private static let _ja10: [String: String] = [
         "team.err.unbekannt": "うまくいきませんでした。しばらくしてからもう一度お試しください。",
         "team.err.vorschlag_vorlauf": "提案は開始の3日前までです。",
         "team.err.zu_viele_events": "開催中または開催予定のイベントは最大20件までです。",
@@ -10682,9 +10951,6 @@ enum LocTeam {
         "team.event.einladungAblehnen": "辞退する",
         "team.event.einladungAnnehmen": "承諾",
         "team.event.einladungText": "{team} があなたのチームをイベント「{titel}」に招待しています。",
-    ]
-
-    private static let _ja10: [String: String] = [
         "team.event.ende": "終了",
         "team.event.endetIn": "終了まで",
         "team.event.endstand": "最終結果",
@@ -10711,6 +10977,9 @@ enum LocTeam {
         "team.event.neu": "イベントを作成",
         "team.event.neuLaden": "更新",
         "team.event.nochKeine": "このチームにはまだイベントがありません。",
+    ]
+
+    private static let _ja11: [String: String] = [
         "team.event.nochNichts": "イベントが始まるとランキングが表示されます。",
         "team.event.ohneDateien": "ウォッチ、アプリ、連携アカウントの記録のみを集計（手動でアップロードした FIT・GPX・TCX ファイルは除外）",
         "team.event.ohneDateienKurz": "ウォッチ、アプリ、連携アカウントの記録のみ集計され、アップロードしたファイルは含まれません。",
@@ -10730,9 +10999,6 @@ enum LocTeam {
         "team.event.stand.regelnDamals": "{datum} 版ルール（保存時のもの・英語）",
         "team.event.stand.server": "サーバー {c}",
         "team.event.stand.sprints": "スプリント {v}",
-    ]
-
-    private static let _ja11: [String: String] = [
         "team.event.stand.titel": "評価条件",
         "team.event.stand.titelVorschau": "評価予定",
         "team.event.stand.vorschau": "結果の確定時に保存されます。",
@@ -10759,6 +11025,9 @@ enum LocTeam {
         "team.event.uebersichtWahl": "画像に表示：",
         "team.event.ungewertet": "順位なし：スプリントのあるライダーが{n}人未満",
         "team.event.uploadsBis": "期間中のセッションは {bis} までアップロードでき、その後結果が確定します。",
+    ]
+
+    private static let _ja12: [String: String] = [
         "team.event.vergangen": "過去のイベント",
         "team.event.vorlage": "テンプレート",
         "team.event.vorschlag.abgelehnt": "却下されました。",
@@ -10778,9 +11047,6 @@ enum LocTeam {
         "team.eventbild.entfernen": "イベントバナーを削除",
         "team.eventbild.hinweis": "イベントページ上部の横長画像。1600 × 500 px が理想です（幅 800 px 以上）。",
         "team.eventbild.hochladen": "イベントバナーをアップロード",
-    ]
-
-    private static let _ja12: [String: String] = [
         "team.eventbild.titel": "イベントバナー",
         "team.events": "イベント",
         "team.eventsGlobal": "グローバルイベント",
@@ -10807,6 +11073,9 @@ enum LocTeam {
         "team.ics.abo": "カレンダーに追加",
         "team.ics.google": "Google カレンダー",
         "team.ics.kopieren": "カレンダーのリンクをコピー",
+    ]
+
+    private static let _ja13: [String: String] = [
         "team.ics.kopiert": "コピーしました",
         "team.ics.titel": "すべてのグローバルイベントをカレンダーで購読——新しいイベントや変更は自動で反映されます",
         "team.join.anfrage": "申請はチームリーダーに届き、リーダーが判断します。",
@@ -10826,9 +11095,6 @@ enum LocTeam {
         "team.k.best": "ベスト値",
         "team.k.sprint_100m": "最速フライング100 m",
         "team.k.sprint_200m": "最速フライング200 m",
-    ]
-
-    private static let _ja13: [String: String] = [
         "team.k.sprint_300m": "最速フライング300 m",
         "team.k.sprint_60s": "最速フライング1分",
         "team.k.sum_distance": "オンフォイル距離の合計",
@@ -10855,6 +11121,9 @@ enum LocTeam {
         "team.loeschenText": "チームはランキング、イベント、チームチャットとともに、すぐに全員から見えなくなります。誤って削除したチームを復元できるよう、データは当面保管します。確認のため、チーム名「{name}」を入力してください。",
         "team.logbuch": "ログブック",
         "team.logbuch.gebrochen": "{name} が「{was}」を {wert} で更新（以前: {vorher}、{vorherWert}）",
+    ]
+
+    private static let _ja14: [String: String] = [
         "team.logbuch.start": "{name} が「{was}」を {wert} で保持",
         "team.logbuchHinweis": "誰が、いつ、どのチーム記録を更新したか。毎晩更新されます。",
         "team.logbuchLeer": "まだ記録はありません。最初の順位は、ランキングを設定した日の夜に表示されます。",
@@ -10874,9 +11143,6 @@ enum LocTeam {
         "team.platz1": "1位",
         "team.platz2": "2位",
         "team.platz3": "3位",
-    ]
-
-    private static let _ja14: [String: String] = [
         "team.podest.fahrer": "ライダー",
         "team.podest.stumm": "ミュート",
         "team.podest.ton": "勝者のサウンドを再生",
@@ -10903,6 +11169,9 @@ enum LocTeam {
         "team.regeln.konto.text": "その人はすべてのチームとランキングから消え、確定済みのイベント結果からも消えます。下の順位の人が繰り上がります。\nその人がチームのリーダーだった場合は、最も古くからいるモデレーターが引き継ぎ、いなければ最も古くからいるメンバーが引き継ぎます。誰も残っていなければ、チームは削除されます。",
         "team.regeln.konto.titel": "アカウントが削除されたとき",
         "team.regeln.link": "チームのルール",
+    ]
+
+    private static let _ja15: [String: String] = [
         "team.regeln.loeschen.text": "チームを削除できるのはリーダーだけで、確認のためにチーム名を入力する必要があります。\n削除するとチームは全員から見えなくなります：メンバー、ランキング、ログブック、イベント、チームチャット。誤って削除したチームを復元できるよう、データは当面保管します。\nチームのアドレスはロックされたままで、他のチームに割り当てられることはありません。",
         "team.regeln.loeschen.titel": "チームの削除",
         "team.regeln.logbuch.text": "ログブックには、誰が、いつ、どのチーム記録を更新したかが残ります。毎晩更新されます。\nランキングの最初の記録は、作成後最初の夜の時点の状況です。\nベスト値では、自分の記録の更新も含めて、すべての向上が記録されます。合計では、誰かがトップに立ったときだけ記録されます。\nセッションが削除されたり誰かが退出したりして記録が下がった場合は、記録を残さずに静かに修正されます。",
@@ -10922,9 +11191,6 @@ enum LocTeam {
         "team.rolle.mitglied": "メンバー",
         "team.rolle.moderator": "モデレーター",
         "team.rolleUebergeben": "リーダーを引き継ぐ",
-    ]
-
-    private static let _ja15: [String: String] = [
         "team.sessions30": "30日間のセッション",
         "team.sichtbar.angemeldete": "ログイン中のすべてのユーザー",
         "team.sichtbar.mitglieder": "メンバーのみ",
@@ -10951,6 +11217,9 @@ enum LocTeam {
         "team.tafel.strittigHinweis": "確認中のセッション {n} 件",
         "team.tafel.strittigHinweis1": "確認中のセッション 1 件",
         "team.tafel.strittigTitel": "このセッションへの報告はまだ判断されていません。判断されるまでは集計に含まれます。",
+    ]
+
+    private static let _ja16: [String: String] = [
         "team.teilen": "共有",
         "team.uebergebenFrage": "リーダーを {name} に引き継ぎますか？あなたはモデレーターになります。",
         "team.vergleich.ausFahrern": "{n}人の合計",
@@ -10970,9 +11239,6 @@ enum LocTeam {
         "team.zurueckziehenFrage": "申請を取り消しますか？",
         "upload.markFinished": "完了にする",
         "upload.supersededOwn": "この記録は最後まで届かず、その後に新しいセッションが転送されました。つまり、もう時計には残っていません。これ以上データは届きません。完了として記録するか、下から削除してください。",
-    ]
-
-    private static let _ja16: [String: String] = [
         "watchStats.noMatch": "何も見つかりません。",
         "watchStats.search": "時計を検索…",
         "wk.alle": "すべて",
@@ -11307,10 +11573,21 @@ enum LocTeam {
         "sd.auto": "自动",
         "sd.autoScaleTitle": "自动缩放至该记录",
         "sd.avgHrFoil": "Ø 心率（水翼上）",
+        "sd.climbRate": "爬升速度",
+        "sd.climbTime": "爬升时间",
+        "sd.climbs": "爬升段",
+        "sd.colElev": "落差",
+        "sd.colGrade": "坡度",
         "sd.colorOptimal": "对比最优",
+        "sd.descentDist": "下滑距离",
+        "sd.elevDownhill": "下降落差",
+        "sd.elevUphill": "爬升高度",
         "sd.eventKategorieHinweis": "在每次滑行中高亮计入该类别的片段",
         "sd.eventZaehlt": "计入 {titel} · {n} 次滑行",
         "sd.exportCsv": "所有原始数据以 CSV 文件打包为 ZIP：GPS、加速度，手机记录还包括陀螺仪和磁力计 — 完整记录，未裁剪",
+    ]
+
+    private static let _zh7: [String: String] = [
         "sd.exportFail": "下载失败",
         "sd.exportOriginal": "原样下载原始数据：导入的文件，或手表/手机发送时的原始数据",
         "sd.exportOriginalLabel": "原始数据",
@@ -11319,9 +11596,6 @@ enum LocTeam {
         "sd.maxTurnsRun": "最多连续：一个航段内 {n} 次",
         "sd.optimalLegend": "最优 {v} km/h",
         "sd.pause": "暂停",
-    ]
-
-    private static let _zh7: [String: String] = [
         "sd.play": "播放",
         "sd.playPos": "播放位置",
         "sd.playRun": "仅此航段",
@@ -11333,9 +11607,20 @@ enum LocTeam {
         "sd.roSpeed": "速度",
         "sd.roToggle": "显示数值",
         "sd.scale": "缩放",
+        "sd.seilAttempts": "尝试(少于 3 次)",
+        "sd.seilJumps": "次跳跃",
+        "sd.seilLongest": "最长连跳",
+        "sd.seilLongestTime": "最长连跳(时间)",
+        "sd.seilNoData": "此记录没有可用的动作数据,无法统计跳跃次数。",
+        "sd.seilStreaks": "连跳组数",
+        "sd.seilTime": "跳绳时间",
+        "sd.snowDistBoard": "单板距离",
+        "sd.snowDistSki": "滑雪距离",
         "sd.stop": "停止",
+        "sd.swRhythm": "节奏",
         "sd.swTop": "只显示最强的 10 个",
         "sd.taktUhr": "频率（手表）",
+        "sd.totalDistanceLift": "含缆车的总距离",
         "sd.trimRun": "缩短开始/结束",
         "sd.trimRunApply": "应用",
         "sd.trimRunContext": "灰色：这一段前后各 30 秒",
@@ -11348,6 +11633,9 @@ enum LocTeam {
         "split.addCut": "添加拆分点",
         "split.at": "拆分位置",
         "split.busy": "正在拆分 …",
+    ]
+
+    private static let _zh8: [String: String] = [
         "split.button": "拆分",
         "split.confirm": "在 {at} 拆分这条记录？",
         "split.do": "立即拆分",
@@ -11367,9 +11655,6 @@ enum LocTeam {
         "team.adresse": "地址",
         "team.adresseAendernHinweis": "旧地址会自动跳转，已分享的链接仍然有效。",
         "team.adresseHinweis": "只能使用小写字母、数字和连字符。",
-    ]
-
-    private static let _zh8: [String: String] = [
         "team.adresseTeilen.intern": "排行榜未公开。打开这个链接只有成员能看到内容。可以在团队设置中把它设为公开。",
         "team.adresseTeilen.oeffentlich": "这个链接可以在任何地方分享和公开，没有 pumpfoil.org 账号的人也能打开：他们会看到排行榜（名次、名字、成绩）。",
         "team.adresseTeilen.titel": "可分享的团队链接",
@@ -11396,6 +11681,9 @@ enum LocTeam {
         "team.automatischAkzeptieren": "自动接受加入申请",
         "team.automatischAkzeptierenText": "否则由你或管理员逐一决定每个申请。",
         "team.banner.entfernen": "移除团队横幅",
+    ]
+
+    private static let _zh9: [String: String] = [
         "team.banner.fokusHinweis": "点击图片中在任何屏幕宽度下都要保持可见的部分。下方可预览在手机和电脑上的效果。",
         "team.banner.handy": "手机",
         "team.banner.hinweis": "显示在团队标题上方的宽幅图片，最好是 1600 × 500 px（宽度至少 800 px，明显宽于高）。",
@@ -11415,9 +11703,6 @@ enum LocTeam {
         "team.communityLeer": "暂无公开团队。来创建第一个吧！",
         "team.entfernen": "移除",
         "team.entfernenFrage": "将 {name} 移出团队？",
-    ]
-
-    private static let _zh9: [String: String] = [
         "team.err.anmeldungen_aus": "该团队目前不接受加入申请。",
         "team.err.bild_zu_hoch": "图片太高：宽度至少要是高度的 1.5 倍。",
         "team.err.bild_zu_klein": "图片太小：宽度至少 800 px。",
@@ -11444,6 +11729,9 @@ enum LocTeam {
         "team.err.slug_zeichen": "只能使用小写字母、数字和连字符，且不能位于开头或结尾。",
         "team.err.tafel": "无法按此方式创建该排行榜。",
         "team.err.team_nicht_frei": "只有已获批准的队伍才能提议活动。",
+    ]
+
+    private static let _zh10: [String: String] = [
         "team.err.unbekannt": "操作未成功。请稍后再试。",
         "team.err.vorschlag_vorlauf": "只能在开始前 3 天之前提议。",
         "team.err.zu_viele_events": "进行中或即将开始的活动最多 20 个。",
@@ -11463,9 +11751,6 @@ enum LocTeam {
         "team.event.einladungAblehnen": "拒绝",
         "team.event.einladungAnnehmen": "接受",
         "team.event.einladungText": "{team} 邀请你的队伍参加活动“{titel}”。",
-    ]
-
-    private static let _zh10: [String: String] = [
         "team.event.ende": "结束",
         "team.event.endetIn": "距离结束",
         "team.event.endstand": "最终排名",
@@ -11492,6 +11777,9 @@ enum LocTeam {
         "team.event.neu": "创建活动",
         "team.event.neuLaden": "刷新",
         "team.event.nochKeine": "该团队还没有活动。",
+    ]
+
+    private static let _zh11: [String: String] = [
         "team.event.nochNichts": "活动开始后将显示排行榜。",
         "team.event.ohneDateien": "仅统计手表、App 或已关联账户的记录（不含手动上传的 FIT、GPX 或 TCX 文件）",
         "team.event.ohneDateienKurz": "仅统计手表、App 或已关联账户的记录，不含上传的文件。",
@@ -11511,9 +11799,6 @@ enum LocTeam {
         "team.event.stand.regelnDamals": "{datum} 版规则（存档原文，英文）",
         "team.event.stand.server": "服务器 {c}",
         "team.event.stand.sprints": "冲刺 {v}",
-    ]
-
-    private static let _zh11: [String: String] = [
         "team.event.stand.titel": "评估依据",
         "team.event.stand.titelVorschau": "将依据",
         "team.event.stand.vorschau": "成绩锁定时保存。",
@@ -11540,6 +11825,9 @@ enum LocTeam {
         "team.event.uebersichtWahl": "在图片中显示：",
         "team.event.ungewertet": "未排名：有冲刺成绩的骑手少于 {n} 人",
         "team.event.uploadsBis": "该时段的记录可在 {bis} 前上传，之后结果确定。",
+    ]
+
+    private static let _zh12: [String: String] = [
         "team.event.vergangen": "往期活动",
         "team.event.vorlage": "模板",
         "team.event.vorschlag.abgelehnt": "已拒绝。",
@@ -11559,9 +11847,6 @@ enum LocTeam {
         "team.eventbild.entfernen": "移除活动横幅",
         "team.eventbild.hinweis": "活动页面顶部的宽幅图片，最好是 1600 × 500 px（宽度至少 800 px）。",
         "team.eventbild.hochladen": "上传活动横幅",
-    ]
-
-    private static let _zh12: [String: String] = [
         "team.eventbild.titel": "活动横幅",
         "team.events": "活动",
         "team.eventsGlobal": "全球活动",
@@ -11588,6 +11873,9 @@ enum LocTeam {
         "team.ics.abo": "添加到日历",
         "team.ics.google": "Google 日历",
         "team.ics.kopieren": "复制日历链接",
+    ]
+
+    private static let _zh13: [String: String] = [
         "team.ics.kopiert": "已复制",
         "team.ics.titel": "在日历中订阅所有全球活动——新增和变更的活动会自动出现",
         "team.join.anfrage": "你的申请将发送给团队负责人，由其决定。",
@@ -11607,9 +11895,6 @@ enum LocTeam {
         "team.k.best": "最佳数值",
         "team.k.sprint_100m": "最快飞行100米",
         "team.k.sprint_200m": "最快飞行200米",
-    ]
-
-    private static let _zh13: [String: String] = [
         "team.k.sprint_300m": "最快飞行300米",
         "team.k.sprint_60s": "最快飞行1分钟",
         "team.k.sum_distance": "上翼总距离",
@@ -11636,6 +11921,9 @@ enum LocTeam {
         "team.loeschenText": "团队会立即对所有人消失，包括排行榜、活动和团队聊天。我们暂时保留数据，以便恢复误删的团队。请输入团队名称“{name}”以确认。",
         "team.logbuch": "日志",
         "team.logbuch.gebrochen": "{name} 以 {wert} 打破“{was}”（此前：{vorher}，{vorherWert}）",
+    ]
+
+    private static let _zh14: [String: String] = [
         "team.logbuch.start": "{name} 以 {wert} 保持“{was}”",
         "team.logbuchHinweis": "谁在何时打破了哪项团队纪录。每晚更新。",
         "team.logbuchLeer": "暂无记录。设置排行榜后的当晚会出现第一份排名。",
@@ -11655,9 +11943,6 @@ enum LocTeam {
         "team.platz1": "第 1 名",
         "team.platz2": "第 2 名",
         "team.platz3": "第 3 名",
-    ]
-
-    private static let _zh14: [String: String] = [
         "team.podest.fahrer": "选手",
         "team.podest.stumm": "静音",
         "team.podest.ton": "播放获胜音效",
@@ -11684,6 +11969,9 @@ enum LocTeam {
         "team.regeln.konto.text": "此人会从所有团队和排行榜中消失，也会从已冻结的活动结果中消失。排在其后的人依次上移。\n如果此人是某个团队的负责人，由资历最久的管理员接任，否则由资历最久的成员接任。如果已经没有人了，团队就会被删除。",
         "team.regeln.konto.titel": "账号被删除时",
         "team.regeln.link": "团队规则",
+    ]
+
+    private static let _zh15: [String: String] = [
         "team.regeln.loeschen.text": "只有负责人可以删除团队，而且必须输入团队名称进行确认。\n之后团队对所有人消失：成员、排行榜、日志、活动和团队聊天。我们暂时保留数据，以便恢复误删的团队。\n团队的地址会保持锁定，永远不会分配给其他团队。",
         "team.regeln.loeschen.titel": "删除团队",
         "team.regeln.logbuch.text": "日志记录谁在何时打破了哪项团队纪录。每晚更新。\n排行榜的第一条日志是创建后第一个夜晚的状态。\n对于最佳值，每一次提升都会记录，包括刷新自己的纪录。对于总计，只有当有人登上榜首时才会记录。\n如果因为某条记录被删除或有人退出而导致纪录下降，会悄悄调整，不留日志。",
@@ -11703,9 +11991,6 @@ enum LocTeam {
         "team.rolle.mitglied": "成员",
         "team.rolle.moderator": "管理员",
         "team.rolleUebergeben": "移交负责人",
-    ]
-
-    private static let _zh15: [String: String] = [
         "team.sessions30": "30天内的次数",
         "team.sichtbar.angemeldete": "所有已登录用户",
         "team.sichtbar.mitglieder": "仅成员",
@@ -11732,6 +12017,9 @@ enum LocTeam {
         "team.tafel.strittigHinweis": "{n} 个会话审核中",
         "team.tafel.strittigHinweis1": "1 个会话审核中",
         "team.tafel.strittigTitel": "针对此会话的举报尚未处理，在处理前仍计入排名。",
+    ]
+
+    private static let _zh16: [String: String] = [
         "team.teilen": "分享",
         "team.uebergebenFrage": "将负责人移交给 {name}？你将成为管理员。",
         "team.vergleich.ausFahrern": "来自 {n} 名骑手",
@@ -11751,9 +12039,6 @@ enum LocTeam {
         "team.zurueckziehenFrage": "撤回你的申请？",
         "upload.markFinished": "标记为已完成",
         "upload.supersededOwn": "这条记录从未完整上传，之后又传输了更新的活动，因此手表上已经没有它了。不会再有数据传来：可以标记为已完成，按现有数据保留，或在下方删除。",
-    ]
-
-    private static let _zh16: [String: String] = [
         "watchStats.noMatch": "未找到内容。",
         "watchStats.search": "搜索手表…",
         "wk.alle": "全部",
@@ -12088,10 +12373,21 @@ enum LocTeam {
         "sd.auto": "Авто",
         "sd.autoScaleTitle": "Масштабировать автоматически под сессию",
         "sd.avgHrFoil": "Ø пульс на фойле",
+        "sd.climbRate": "Скорость подъёма",
+        "sd.climbTime": "Время подъёма",
+        "sd.climbs": "Подъёмы",
+        "sd.colElev": "Перепад",
+        "sd.colGrade": "Уклон",
         "sd.colorOptimal": "относительно оптимума",
+        "sd.descentDist": "Дистанция спусков",
+        "sd.elevDownhill": "Перепад высот вниз",
+        "sd.elevUphill": "Набор высоты",
         "sd.eventKategorieHinweis": "Выделяет в каждом заезде участок, который засчитывается в эту категорию",
         "sd.eventZaehlt": "Засчитано в {titel} · заездов: {n}",
         "sd.exportCsv": "Все сырые данные как CSV-файлы в ZIP: GPS, ускорение, а для записей с телефона — гироскоп и магнитометр. Вся запись, без обрезки",
+    ]
+
+    private static let _ru7: [String: String] = [
         "sd.exportFail": "Загрузка не удалась",
         "sd.exportOriginal": "Скачать исходные данные без изменений: импортированный файл или данные ровно так, как их прислали часы или телефон",
         "sd.exportOriginalLabel": "Оригинал",
@@ -12100,9 +12396,6 @@ enum LocTeam {
         "sd.maxTurnsRun": "Больше всего подряд: {n} за один заезд",
         "sd.optimalLegend": "Оптимум {v} км/ч",
         "sd.pause": "Пауза",
-    ]
-
-    private static let _ru7: [String: String] = [
         "sd.play": "Воспроизвести",
         "sd.playPos": "Позиция воспроизведения",
         "sd.playRun": "только заезд",
@@ -12114,9 +12407,20 @@ enum LocTeam {
         "sd.roSpeed": "Скорость",
         "sd.roToggle": "Показать значения",
         "sd.scale": "Масштаб",
+        "sd.seilAttempts": "Попытки (< 3 прыжков)",
+        "sd.seilJumps": "прыжков",
+        "sd.seilLongest": "Самая длинная серия",
+        "sd.seilLongestTime": "Самая длинная серия (время)",
+        "sd.seilNoData": "В этой записи нет пригодных данных о движении, поэтому прыжки нельзя посчитать.",
+        "sd.seilStreaks": "Серии",
+        "sd.seilTime": "Время прыжков",
+        "sd.snowDistBoard": "Дистанция на доске",
+        "sd.snowDistSki": "Дистанция на лыжах",
         "sd.stop": "Стоп",
+        "sd.swRhythm": "Ритм",
         "sd.swTop": "Только 10 самых жёстких",
         "sd.taktUhr": "Темп (часы)",
+        "sd.totalDistanceLift": "Общая дистанция с подъёмниками",
         "sd.trimRun": "Обрезать начало/конец",
         "sd.trimRunApply": "Применить",
         "sd.trimRunContext": "серым: 30 с до и после заезда",
@@ -12129,6 +12433,9 @@ enum LocTeam {
         "split.addCut": "Добавить точку разделения",
         "split.at": "Разделить в",
         "split.busy": "Разделение …",
+    ]
+
+    private static let _ru8: [String: String] = [
         "split.button": "Разделить",
         "split.confirm": "Разделить сессию в {at}?",
         "split.do": "Разделить сейчас",
@@ -12148,9 +12455,6 @@ enum LocTeam {
         "team.adresse": "Адрес",
         "team.adresseAendernHinweis": "Старые адреса перенаправляют, отправленные ссылки продолжают работать.",
         "team.adresseHinweis": "Только строчные латинские буквы, цифры и дефисы.",
-    ]
-
-    private static let _ru8: [String: String] = [
         "team.adresseTeilen.intern": "Рейтинги не публичны. По этому адресу что-то видят только участники. Сделать их публичными можно в настройках команды.",
         "team.adresseTeilen.oeffentlich": "Этим адресом можно делиться и публиковать его где угодно, в том числе для людей без аккаунта на pumpfoil.org: они увидят рейтинги (место, имя, значение).",
         "team.adresseTeilen.titel": "Адрес команды для публикации",
@@ -12177,6 +12481,9 @@ enum LocTeam {
         "team.automatischAkzeptieren": "Принимать заявки автоматически",
         "team.automatischAkzeptierenText": "Иначе по каждой заявке решаешь ты или модератор.",
         "team.banner.entfernen": "Удалить баннер команды",
+    ]
+
+    private static let _ru9: [String: String] = [
         "team.banner.fokusHinweis": "Нажми на ту часть изображения, которая должна оставаться видимой при любой ширине экрана. Ниже видно, как это выглядит на телефоне и компьютере.",
         "team.banner.handy": "Телефон",
         "team.banner.hinweis": "Широкое изображение над шапкой команды, лучше всего 1600 × 500 px (не меньше 800 px в ширину, заметно шире, чем в высоту).",
@@ -12196,9 +12503,6 @@ enum LocTeam {
         "team.communityLeer": "Публичных команд пока нет. Создай первую!",
         "team.entfernen": "Убрать",
         "team.entfernenFrage": "Убрать {name} из команды?",
-    ]
-
-    private static let _ru9: [String: String] = [
         "team.err.anmeldungen_aus": "Эта команда сейчас не принимает заявки.",
         "team.err.bild_zu_hoch": "Изображение слишком высокое: ширина должна быть хотя бы в полтора раза больше высоты.",
         "team.err.bild_zu_klein": "Изображение слишком маленькое: нужно не меньше 800 px в ширину.",
@@ -12225,6 +12529,9 @@ enum LocTeam {
         "team.err.slug_zeichen": "Только строчные латинские буквы, цифры и дефисы, не в начале и не в конце.",
         "team.err.tafel": "Такую таблицу лидеров создать нельзя.",
         "team.err.team_nicht_frei": "Предлагать события могут только одобренные команды.",
+    ]
+
+    private static let _ru10: [String: String] = [
         "team.err.unbekannt": "Не получилось. Попробуй ещё раз позже.",
         "team.err.vorschlag_vorlauf": "Предложить можно не позднее чем за 3 дня до начала.",
         "team.err.zu_viele_events": "Не больше 20 текущих или предстоящих событий.",
@@ -12244,9 +12551,6 @@ enum LocTeam {
         "team.event.einladungAblehnen": "Отклонить",
         "team.event.einladungAnnehmen": "Принять",
         "team.event.einladungText": "{team} приглашает вашу команду на событие «{titel}».",
-    ]
-
-    private static let _ru10: [String: String] = [
         "team.event.ende": "Конец",
         "team.event.endetIn": "До конца",
         "team.event.endstand": "Итоговые результаты",
@@ -12273,6 +12577,9 @@ enum LocTeam {
         "team.event.neu": "Создать событие",
         "team.event.neuLaden": "Обновить",
         "team.event.nochKeine": "У этой команды пока нет событий.",
+    ]
+
+    private static let _ru11: [String: String] = [
         "team.event.nochNichts": "Таблицы появятся, как только событие начнётся.",
         "team.event.ohneDateien": "Учитывать только записи с часов, из приложения или привязанного аккаунта (без вручную загруженных файлов FIT, GPX, TCX)",
         "team.event.ohneDateienKurz": "Учитываются только записи с часов, из приложения или привязанного аккаунта, без загруженных файлов.",
@@ -12292,9 +12599,6 @@ enum LocTeam {
         "team.event.stand.regelnDamals": "Правила от {datum} (как сохранены, на английском)",
         "team.event.stand.server": "сервер {c}",
         "team.event.stand.sprints": "спринты {v}",
-    ]
-
-    private static let _ru11: [String: String] = [
         "team.event.stand.titel": "Оценено с",
         "team.event.stand.titelVorschau": "Будет оценено с",
         "team.event.stand.vorschau": "Сохраняется при закреплении итогов.",
@@ -12321,6 +12625,9 @@ enum LocTeam {
         "team.event.uebersichtWahl": "Показать на картинке:",
         "team.event.ungewertet": "Без места: меньше {n} райдеров со спринтом",
         "team.event.uploadsBis": "Сессии за этот период можно загрузить до {bis}, после этого итог окончательный.",
+    ]
+
+    private static let _ru12: [String: String] = [
         "team.event.vergangen": "Прошедшие события",
         "team.event.vorlage": "Шаблон",
         "team.event.vorschlag.abgelehnt": "Отклонено.",
@@ -12340,9 +12647,6 @@ enum LocTeam {
         "team.eventbild.entfernen": "Удалить баннер события",
         "team.eventbild.hinweis": "Широкое изображение вверху страницы события, лучше всего 1600 × 500 px (не меньше 800 px в ширину).",
         "team.eventbild.hochladen": "Загрузить баннер события",
-    ]
-
-    private static let _ru12: [String: String] = [
         "team.eventbild.titel": "Баннер события",
         "team.events": "События",
         "team.eventsGlobal": "Глобальные события",
@@ -12369,6 +12673,9 @@ enum LocTeam {
         "team.ics.abo": "Добавить в календарь",
         "team.ics.google": "Google Календарь",
         "team.ics.kopieren": "Скопировать ссылку на календарь",
+    ]
+
+    private static let _ru13: [String: String] = [
         "team.ics.kopiert": "Скопировано",
         "team.ics.titel": "Подписаться на все глобальные события в календаре — новые и изменённые появятся сами",
         "team.join.anfrage": "Твоя заявка уйдёт руководителю команды, он и решит.",
@@ -12388,9 +12695,6 @@ enum LocTeam {
         "team.k.best": "Лучшее значение",
         "team.k.sprint_100m": "Самые быстрые 100 м с ходу",
         "team.k.sprint_200m": "Самые быстрые 200 м с ходу",
-    ]
-
-    private static let _ru13: [String: String] = [
         "team.k.sprint_300m": "Самые быстрые 300 м с ходу",
         "team.k.sprint_60s": "Самая быстрая минута с ходу",
         "team.k.sum_distance": "Дистанция на фойле всего",
@@ -12417,6 +12721,9 @@ enum LocTeam {
         "team.loeschenText": "Команда сразу пропадёт для всех вместе с таблицами, событиями и чатом. Данные мы пока сохраняем, чтобы случайно удалённую команду можно было восстановить. Для подтверждения введи название команды «{name}».",
         "team.logbuch": "Журнал",
         "team.logbuch.gebrochen": "{name} бьёт «{was}» с результатом {wert} (раньше: {vorher}, {vorherWert})",
+    ]
+
+    private static let _ru14: [String: String] = [
         "team.logbuch.start": "{name} держит «{was}» с результатом {wert}",
         "team.logbuchHinweis": "Кто и когда побил какой рекорд команды. Обновляется каждую ночь.",
         "team.logbuchLeer": "Записей пока нет. Первые результаты появятся в ночь после создания таблиц лидеров.",
@@ -12436,9 +12743,6 @@ enum LocTeam {
         "team.platz1": "1-е место",
         "team.platz2": "2-е место",
         "team.platz3": "3-е место",
-    ]
-
-    private static let _ru14: [String: String] = [
         "team.podest.fahrer": "Райдеры",
         "team.podest.stumm": "Без звука",
         "team.podest.ton": "Включить звук победителя",
@@ -12465,6 +12769,9 @@ enum LocTeam {
         "team.regeln.konto.text": "Человек исчезает из всех команд и таблиц лидеров, а также из замороженных результатов событий. Те, кто ниже, поднимаются на место выше.\nЕсли он руководил командой, руководство переходит к модератору с самым большим стажем, иначе к участнику с самым большим стажем. Если никого не осталось, команда удаляется.",
         "team.regeln.konto.titel": "Когда удаляется аккаунт",
         "team.regeln.link": "Правила команд",
+    ]
+
+    private static let _ru15: [String: String] = [
         "team.regeln.loeschen.text": "Удалить команду может только руководитель, и только введя для подтверждения название команды.\nПосле этого команда пропадает для всех: участие, таблицы, журнал, события и чат команды. Данные мы пока сохраняем, чтобы случайно удалённую команду можно было восстановить.\nАдрес команды остаётся заблокированным и никогда не передаётся другой команде.",
         "team.regeln.loeschen.titel": "Удаление команды",
         "team.regeln.logbuch.text": "Журнал фиксирует, кто и когда побил какой рекорд команды. Он обновляется каждую ночь.\nПервая запись таблицы лидеров — это положение в первую ночь после её создания.\nДля лучших значений считается каждое улучшение, в том числе собственное. Для сумм — только когда кто-то выходит в лидеры.\nЕсли рекорд снижается, потому что сессию удалили или кто-то вышел из команды, это тихо исправляется, без записи.",
@@ -12484,9 +12791,6 @@ enum LocTeam {
         "team.rolle.mitglied": "Участник",
         "team.rolle.moderator": "Модератор",
         "team.rolleUebergeben": "Передать руководство",
-    ]
-
-    private static let _ru15: [String: String] = [
         "team.sessions30": "сессий за 30 дней",
         "team.sichtbar.angemeldete": "Все вошедшие пользователи",
         "team.sichtbar.mitglieder": "Только участники",
@@ -12513,6 +12817,9 @@ enum LocTeam {
         "team.tafel.strittigHinweis": "Сессий на проверке: {n}",
         "team.tafel.strittigHinweis1": "1 сессия на проверке",
         "team.tafel.strittigTitel": "Жалоба на эту сессию ещё не рассмотрена. До решения она засчитывается.",
+    ]
+
+    private static let _ru16: [String: String] = [
         "team.teilen": "Поделиться",
         "team.uebergebenFrage": "Передать руководство участнику {name}? Ты станешь модератором.",
         "team.vergleich.ausFahrern": "из {n} райдеров",
@@ -12532,9 +12839,6 @@ enum LocTeam {
         "team.zurueckziehenFrage": "Отозвать заявку?",
         "upload.markFinished": "Отметить как завершённую",
         "upload.supersededOwn": "Эта запись так и не пришла полностью, а с тех пор передались более новые сессии — значит, на часах её больше нет. Данных больше не будет: отметьте её как завершённую, чтобы сохранить как есть, или удалите ниже.",
-    ]
-
-    private static let _ru16: [String: String] = [
         "watchStats.noMatch": "Ничего не найдено.",
         "watchStats.search": "Найти часы…",
         "wk.alle": "Все",
@@ -12869,10 +13173,21 @@ enum LocTeam {
         "sd.auto": "Otomatis",
         "sd.autoScaleTitle": "Skala otomatis ke sesi",
         "sd.avgHrFoil": "Ø detak jantung di foil",
+        "sd.climbRate": "Laju menanjak",
+        "sd.climbTime": "Waktu menanjak",
+        "sd.climbs": "Tanjakan",
+        "sd.colElev": "Selisih",
+        "sd.colGrade": "Kemiringan",
         "sd.colorOptimal": "vs optimal",
+        "sd.descentDist": "Jarak turunan",
+        "sd.elevDownhill": "Ketinggian menurun",
+        "sd.elevUphill": "Ketinggian menanjak",
         "sd.eventKategorieHinweis": "Menyorot bagian tiap run yang dihitung untuk kategori ini",
         "sd.eventZaehlt": "Dihitung untuk {titel} · {n} run",
         "sd.exportCsv": "Semua data mentah sebagai file CSV dalam ZIP: GPS, akselerasi, dan untuk rekaman ponsel giroskop serta magnetometer — seluruh rekaman, tanpa dipotong",
+    ]
+
+    private static let _id7: [String: String] = [
         "sd.exportFail": "Unduhan gagal",
         "sd.exportOriginal": "Unduh data asli tanpa diubah: file yang diimpor, atau data persis seperti dikirim jam atau ponsel",
         "sd.exportOriginalLabel": "Asli",
@@ -12881,9 +13196,6 @@ enum LocTeam {
         "sd.maxTurnsRun": "Terbanyak beruntun: {n} dalam satu run",
         "sd.optimalLegend": "Optimal {v} km/h",
         "sd.pause": "Jeda",
-    ]
-
-    private static let _id7: [String: String] = [
         "sd.play": "Putar",
         "sd.playPos": "Posisi pemutaran",
         "sd.playRun": "run saja",
@@ -12895,9 +13207,20 @@ enum LocTeam {
         "sd.roSpeed": "Kecepatan",
         "sd.roToggle": "Tampilkan nilai",
         "sd.scale": "Skala",
+        "sd.seilAttempts": "Percobaan (< 3 lompatan)",
+        "sd.seilJumps": "lompatan",
+        "sd.seilLongest": "Rangkaian terpanjang",
+        "sd.seilLongestTime": "Rangkaian terpanjang (waktu)",
+        "sd.seilNoData": "Rekaman ini tidak memiliki data gerakan yang bisa dipakai, jadi lompatan tidak bisa dihitung.",
+        "sd.seilStreaks": "Rangkaian",
+        "sd.seilTime": "Waktu melompat",
+        "sd.snowDistBoard": "Jarak di papan",
+        "sd.snowDistSki": "Jarak dengan ski",
         "sd.stop": "Stop",
+        "sd.swRhythm": "Ritme",
         "sd.swTop": "Hanya 10 terkeras",
         "sd.taktUhr": "Kadens (jam)",
+        "sd.totalDistanceLift": "Jarak total termasuk lift",
         "sd.trimRun": "Potong awal/akhir",
         "sd.trimRunApply": "Terapkan",
         "sd.trimRunContext": "abu-abu: 30 dtk sebelum dan sesudah run",
@@ -12910,6 +13233,9 @@ enum LocTeam {
         "split.addCut": "Tambah titik pembagian",
         "split.at": "Pisahkan di",
         "split.busy": "Memisahkan …",
+    ]
+
+    private static let _id8: [String: String] = [
         "split.button": "Pisahkan",
         "split.confirm": "Bagi sesi pada {at}?",
         "split.do": "Pisahkan sekarang",
@@ -12929,9 +13255,6 @@ enum LocTeam {
         "team.adresse": "Alamat",
         "team.adresseAendernHinweis": "Alamat lama dialihkan, jadi tautan yang sudah dibagikan tetap berfungsi.",
         "team.adresseHinweis": "Hanya huruf kecil, angka, dan tanda hubung.",
-    ]
-
-    private static let _id8: [String: String] = [
         "team.adresseTeilen.intern": "Papan peringkat tidak publik. Di alamat ini hanya anggota yang melihat sesuatu. Kamu bisa membuatnya publik di pengaturan tim.",
         "team.adresseTeilen.oeffentlich": "Alamat ini bisa kamu bagikan dan publikasikan di mana saja, juga ke orang yang tidak punya akun pumpfoil.org: mereka akan melihat papan peringkat (peringkat, nama, nilai).",
         "team.adresseTeilen.titel": "Alamat tim untuk dibagikan",
@@ -12958,6 +13281,9 @@ enum LocTeam {
         "team.automatischAkzeptieren": "Terima pendaftaran otomatis",
         "team.automatischAkzeptierenText": "Jika tidak, kamu atau moderator yang memutuskan setiap permintaan.",
         "team.banner.entfernen": "Hapus banner tim",
+    ]
+
+    private static let _id9: [String: String] = [
         "team.banner.fokusHinweis": "Klik atau ketuk bagian gambar yang harus tetap terlihat di semua lebar layar. Di bawahnya terlihat tampilannya di ponsel dan komputer.",
         "team.banner.handy": "Ponsel",
         "team.banner.hinweis": "Gambar lebar di atas kepala halaman tim, idealnya 1600 × 500 px (minimal lebar 800 px, jelas lebih lebar daripada tinggi).",
@@ -12977,9 +13303,6 @@ enum LocTeam {
         "team.communityLeer": "Belum ada tim publik. Buat yang pertama!",
         "team.entfernen": "Keluarkan",
         "team.entfernenFrage": "Keluarkan {name} dari tim?",
-    ]
-
-    private static let _id9: [String: String] = [
         "team.err.anmeldungen_aus": "Tim ini sedang tidak menerima pendaftaran.",
         "team.err.bild_zu_hoch": "Gambar terlalu tinggi: lebarnya harus minimal satu setengah kali tingginya.",
         "team.err.bild_zu_klein": "Gambar terlalu kecil: minimal lebar 800 px.",
@@ -13006,6 +13329,9 @@ enum LocTeam {
         "team.err.slug_zeichen": "Hanya huruf kecil, angka, dan tanda hubung, tidak di awal atau akhir.",
         "team.err.tafel": "Papan peringkat ini tidak bisa dibuat seperti itu.",
         "team.err.team_nicht_frei": "Hanya tim yang disetujui yang bisa mengusulkan event.",
+    ]
+
+    private static let _id10: [String: String] = [
         "team.err.unbekannt": "Gagal. Silakan coba lagi nanti.",
         "team.err.vorschlag_vorlauf": "Usulan hanya bisa sampai 3 hari sebelum mulai.",
         "team.err.zu_viele_events": "Maksimal 20 event yang berlangsung atau akan datang.",
@@ -13025,9 +13351,6 @@ enum LocTeam {
         "team.event.einladungAblehnen": "Tolak",
         "team.event.einladungAnnehmen": "Terima",
         "team.event.einladungText": "{team} mengundang timmu ke acara “{titel}”.",
-    ]
-
-    private static let _id10: [String: String] = [
         "team.event.ende": "Selesai",
         "team.event.endetIn": "Berakhir dalam",
         "team.event.endstand": "Klasemen akhir",
@@ -13054,6 +13377,9 @@ enum LocTeam {
         "team.event.neu": "Buat event",
         "team.event.neuLaden": "Muat ulang",
         "team.event.nochKeine": "Tim ini belum punya event.",
+    ]
+
+    private static let _id11: [String: String] = [
         "team.event.nochNichts": "Papan peringkat muncul begitu event berlangsung.",
         "team.event.ohneDateien": "Hanya hitung rekaman dari jam, aplikasi, atau akun tertaut (tanpa file FIT, GPX, atau TCX yang diunggah manual)",
         "team.event.ohneDateienKurz": "Hanya rekaman dari jam, aplikasi, atau akun tertaut yang dihitung, tanpa file unggahan.",
@@ -13073,9 +13399,6 @@ enum LocTeam {
         "team.event.stand.regelnDamals": "Aturan per {datum} (seperti disimpan, bahasa Inggris)",
         "team.event.stand.server": "server {c}",
         "team.event.stand.sprints": "sprint {v}",
-    ]
-
-    private static let _id11: [String: String] = [
         "team.event.stand.titel": "Dinilai dengan",
         "team.event.stand.titelVorschau": "Akan dinilai dengan",
         "team.event.stand.vorschau": "Disimpan saat hasil dikunci.",
@@ -13102,6 +13425,9 @@ enum LocTeam {
         "team.event.uebersichtWahl": "Tampilkan di gambar:",
         "team.event.ungewertet": "Tidak diperingkat: kurang dari {n} rider dengan sprint",
         "team.event.uploadsBis": "Sesi dari periode ini bisa diunggah sampai {bis}, setelah itu hasilnya final.",
+    ]
+
+    private static let _id12: [String: String] = [
         "team.event.vergangen": "Event sebelumnya",
         "team.event.vorlage": "Templat",
         "team.event.vorschlag.abgelehnt": "Ditolak.",
@@ -13121,9 +13447,6 @@ enum LocTeam {
         "team.eventbild.entfernen": "Hapus banner event",
         "team.eventbild.hinweis": "Gambar lebar di bagian atas halaman event, idealnya 1600 × 500 px (minimal lebar 800 px).",
         "team.eventbild.hochladen": "Unggah banner event",
-    ]
-
-    private static let _id12: [String: String] = [
         "team.eventbild.titel": "Banner event",
         "team.events": "Event",
         "team.eventsGlobal": "Event global",
@@ -13150,6 +13473,9 @@ enum LocTeam {
         "team.ics.abo": "Tambahkan ke kalender",
         "team.ics.google": "Google Kalender",
         "team.ics.kopieren": "Salin tautan kalender",
+    ]
+
+    private static let _id13: [String: String] = [
         "team.ics.kopiert": "Disalin",
         "team.ics.titel": "Langganan semua event global di kalender – event baru dan yang berubah muncul otomatis",
         "team.join.anfrage": "Permintaanmu dikirim ke ketua tim, yang akan memutuskan.",
@@ -13169,9 +13495,6 @@ enum LocTeam {
         "team.k.best": "Nilai terbaik",
         "team.k.sprint_100m": "100 m terbang tercepat",
         "team.k.sprint_200m": "200 m terbang tercepat",
-    ]
-
-    private static let _id13: [String: String] = [
         "team.k.sprint_300m": "300 m terbang tercepat",
         "team.k.sprint_60s": "Menit terbang tercepat",
         "team.k.sum_distance": "Total jarak on-foil",
@@ -13198,6 +13521,9 @@ enum LocTeam {
         "team.loeschenText": "Tim langsung hilang untuk semua orang, beserta papan peringkat, event, dan chat tim. Untuk sementara kami menyimpan datanya agar tim yang terhapus tanpa sengaja bisa dipulihkan. Untuk konfirmasi, ketik nama tim “{name}”.",
         "team.logbuch": "Buku log",
         "team.logbuch.gebrochen": "{name} memecahkan “{was}” dengan {wert} (sebelumnya: {vorher}, {vorherWert})",
+    ]
+
+    private static let _id14: [String: String] = [
         "team.logbuch.start": "{name} memegang “{was}” dengan {wert}",
         "team.logbuchHinweis": "Siapa memecahkan rekor tim yang mana, dan kapan. Diperbarui setiap malam.",
         "team.logbuchLeer": "Belum ada entri. Klasemen pertama muncul pada malam setelah papan peringkat dibuat.",
@@ -13217,9 +13543,6 @@ enum LocTeam {
         "team.platz1": "Juara 1",
         "team.platz2": "Juara 2",
         "team.platz3": "Juara 3",
-    ]
-
-    private static let _id14: [String: String] = [
         "team.podest.fahrer": "Pengendara",
         "team.podest.stumm": "Bisukan",
         "team.podest.ton": "Putar suara pemenang",
@@ -13246,6 +13569,9 @@ enum LocTeam {
         "team.regeln.konto.text": "Orang itu hilang dari semua tim dan papan peringkat, juga dari hasil event yang sudah dibekukan. Yang di bawahnya naik peringkat.\nJika ia memimpin tim, moderator paling lama mengambil alih, jika tidak ada maka anggota paling lama. Jika tidak ada siapa pun lagi, tim dihapus.",
         "team.regeln.konto.titel": "Saat akun dihapus",
         "team.regeln.link": "Aturan tim",
+    ]
+
+    private static let _id15: [String: String] = [
         "team.regeln.loeschen.text": "Hanya ketua tim yang bisa menghapus tim, dan hanya dengan mengetik nama tim sebagai konfirmasi.\nSetelah itu tim hilang untuk semua orang: keanggotaan, papan peringkat, buku log, event, dan chat tim. Untuk sementara kami menyimpan datanya agar tim yang terhapus tanpa sengaja bisa dipulihkan.\nAlamat tim tetap diblokir dan tidak pernah diberikan ke tim lain.",
         "team.regeln.loeschen.titel": "Menghapus tim",
         "team.regeln.logbuch.text": "Buku log mencatat siapa memecahkan rekor tim yang mana, dan kapan. Diperbarui setiap malam.\nEntri pertama sebuah papan peringkat adalah posisi pada malam pertama setelah papan itu dibuat.\nUntuk nilai terbaik, setiap peningkatan dihitung, termasuk milik sendiri. Untuk total, hanya dihitung saat seseorang mengambil alih posisi teratas.\nJika sebuah rekor turun karena sesi dihapus atau seseorang keluar, rekor itu disesuaikan diam-diam, tanpa entri.",
@@ -13265,9 +13591,6 @@ enum LocTeam {
         "team.rolle.mitglied": "Anggota",
         "team.rolle.moderator": "Moderator",
         "team.rolleUebergeben": "Serahkan posisi ketua",
-    ]
-
-    private static let _id15: [String: String] = [
         "team.sessions30": "sesi dalam 30 hari",
         "team.sichtbar.angemeldete": "Semua pengguna yang sudah masuk",
         "team.sichtbar.mitglieder": "Hanya anggota",
@@ -13294,6 +13617,9 @@ enum LocTeam {
         "team.tafel.strittigHinweis": "{n} sesi dipersoalkan",
         "team.tafel.strittigHinweis1": "1 sesi dipersoalkan",
         "team.tafel.strittigTitel": "Laporan tentang sesi ini belum diputuskan. Sesi tetap dihitung sampai ada keputusan.",
+    ]
+
+    private static let _id16: [String: String] = [
         "team.teilen": "Bagikan",
         "team.uebergebenFrage": "Serahkan posisi ketua kepada {name}? Kamu akan menjadi moderator.",
         "team.vergleich.ausFahrern": "dari {n} rider",
@@ -13313,9 +13639,6 @@ enum LocTeam {
         "team.zurueckziehenFrage": "Tarik permintaanmu?",
         "upload.markFinished": "Tandai selesai",
         "upload.supersededOwn": "Rekaman ini tidak pernah tiba utuh, dan sejak itu sesi yang lebih baru sudah dikirim — jadi rekaman ini tidak ada lagi di jam. Tidak akan ada data lagi: tandai selesai agar tersimpan apa adanya, atau hapus di bawah.",
-    ]
-
-    private static let _id16: [String: String] = [
         "watchStats.noMatch": "Tidak ada ditemukan.",
         "watchStats.search": "Cari jam tangan…",
         "wk.alle": "Semua",
@@ -13650,10 +13973,21 @@ enum LocTeam {
         "sd.auto": "Auto",
         "sd.autoScaleTitle": "Skaler automatisk til økta",
         "sd.avgHrFoil": "Ø puls på foilen",
+        "sd.climbRate": "Stigningstempo",
+        "sd.climbTime": "Tid i oppstigning",
+        "sd.climbs": "Oppstigninger",
+        "sd.colElev": "Hm",
+        "sd.colGrade": "Stigning",
         "sd.colorOptimal": "mot optimal",
+        "sd.descentDist": "Distanse nedkjøringer",
+        "sd.elevDownhill": "Høydemeter ned",
+        "sd.elevUphill": "Høydemeter opp",
         "sd.eventKategorieHinweis": "Fremhever delen av hver tur som teller for denne kategorien",
         "sd.eventZaehlt": "Teller for {titel} · {n} turer",
         "sd.exportCsv": "Alle rådata som CSV-filer i en ZIP: GPS, akselerasjon og for telefonopptak gyroskop og magnetometer — hele opptaket, ubeskåret",
+    ]
+
+    private static let _nb7: [String: String] = [
         "sd.exportFail": "Nedlastingen mislyktes",
         "sd.exportOriginal": "Last ned originaldataene uendret: den importerte filen, eller dataene akkurat slik klokken eller telefonen sendte dem",
         "sd.exportOriginalLabel": "Original",
@@ -13662,9 +13996,6 @@ enum LocTeam {
         "sd.maxTurnsRun": "Flest på rad: {n} i én run",
         "sd.optimalLegend": "Optimal {v} km/h",
         "sd.pause": "Pause",
-    ]
-
-    private static let _nb7: [String: String] = [
         "sd.play": "Spill",
         "sd.playPos": "Avspillingsposisjon",
         "sd.playRun": "bare run",
@@ -13676,9 +14007,20 @@ enum LocTeam {
         "sd.roSpeed": "Fart",
         "sd.roToggle": "Vis verdier",
         "sd.scale": "Skala",
+        "sd.seilAttempts": "Forsøk (< 3 hopp)",
+        "sd.seilJumps": "hopp",
+        "sd.seilLongest": "Lengste serie",
+        "sd.seilLongestTime": "Lengste serie (tid)",
+        "sd.seilNoData": "Dette opptaket har ingen brukbare bevegelsesdata, så hoppene kan ikke telles.",
+        "sd.seilStreaks": "Serier",
+        "sd.seilTime": "Hoppetid",
+        "sd.snowDistBoard": "Distanse på brettet",
+        "sd.snowDistSki": "Distanse på ski",
         "sd.stop": "Stopp",
+        "sd.swRhythm": "Rytme",
         "sd.swTop": "Bare de 10 hardeste",
         "sd.taktUhr": "Takt (klokke)",
+        "sd.totalDistanceLift": "Total distanse inkl. heis",
         "sd.trimRun": "Kort ned start/slutt",
         "sd.trimRunApply": "Bruk",
         "sd.trimRunContext": "grått: 30 s før og etter runet",
@@ -13691,6 +14033,9 @@ enum LocTeam {
         "split.addCut": "Legg til delingspunkt",
         "split.at": "Del ved",
         "split.busy": "Deler …",
+    ]
+
+    private static let _nb8: [String: String] = [
         "split.button": "Del",
         "split.confirm": "Dele økta ved {at}?",
         "split.do": "Del nå",
@@ -13710,9 +14055,6 @@ enum LocTeam {
         "team.adresse": "Adresse",
         "team.adresseAendernHinweis": "Gamle adresser videresendes, så delte lenker fortsetter å virke.",
         "team.adresseHinweis": "Bare små bokstaver, sifre og bindestreker.",
-    ]
-
-    private static let _nb8: [String: String] = [
         "team.adresseTeilen.intern": "Resultatlistene er ikke offentlige. På denne adressen ser bare medlemmer noe. Du gjør dem offentlige i lagets innstillinger.",
         "team.adresseTeilen.oeffentlich": "Denne adressen kan du dele og publisere hvor som helst, også med folk uten konto på pumpfoil.org: de ser resultatlistene der (plass, navn, verdi).",
         "team.adresseTeilen.titel": "Lagadresse til deling",
@@ -13739,6 +14081,9 @@ enum LocTeam {
         "team.automatischAkzeptieren": "Godta innmeldinger automatisk",
         "team.automatischAkzeptierenText": "Ellers bestemmer du eller en moderator over hver forespørsel.",
         "team.banner.entfernen": "Fjern lagbanner",
+    ]
+
+    private static let _nb9: [String: String] = [
         "team.banner.fokusHinweis": "Klikk eller trykk på den delen av bildet som skal være synlig på alle skjermbredder. Under ser du hvordan det ser ut på mobil og datamaskin.",
         "team.banner.handy": "Mobil",
         "team.banner.hinweis": "Bredt bilde over laghodet, helst 1600 × 500 px (minst 800 px bredt, tydelig bredere enn høyt).",
@@ -13758,9 +14103,6 @@ enum LocTeam {
         "team.communityLeer": "Ingen offentlige lag ennå. Start det første!",
         "team.entfernen": "Fjern",
         "team.entfernenFrage": "Fjerne {name} fra laget?",
-    ]
-
-    private static let _nb9: [String: String] = [
         "team.err.anmeldungen_aus": "Dette laget tar ikke imot innmeldinger akkurat nå.",
         "team.err.bild_zu_hoch": "Bildet er for høyt: det må være minst halvannen gang så bredt som høyt.",
         "team.err.bild_zu_klein": "Bildet er for lite: minst 800 px bredt.",
@@ -13787,6 +14129,9 @@ enum LocTeam {
         "team.err.slug_zeichen": "Bare små bokstaver, sifre og bindestreker, ikke først eller sist.",
         "team.err.tafel": "Denne topplisten kan ikke settes opp slik.",
         "team.err.team_nicht_frei": "Bare godkjente lag kan foreslå arrangementer.",
+    ]
+
+    private static let _nb10: [String: String] = [
         "team.err.unbekannt": "Det gikk ikke. Prøv igjen senere.",
         "team.err.vorschlag_vorlauf": "Forslag går bare til 3 dager før start.",
         "team.err.zu_viele_events": "Maks 20 pågående eller kommende arrangementer.",
@@ -13806,9 +14151,6 @@ enum LocTeam {
         "team.event.einladungAblehnen": "Takk nei",
         "team.event.einladungAnnehmen": "Takk ja",
         "team.event.einladungText": "{team} inviterer laget ditt til arrangementet «{titel}».",
-    ]
-
-    private static let _nb10: [String: String] = [
         "team.event.ende": "Slutt",
         "team.event.endetIn": "Slutter om",
         "team.event.endstand": "Sluttstilling",
@@ -13835,6 +14177,9 @@ enum LocTeam {
         "team.event.neu": "Opprett arrangement",
         "team.event.neuLaden": "Oppdater",
         "team.event.nochKeine": "Dette teamet har ingen arrangementer ennå.",
+    ]
+
+    private static let _nb11: [String: String] = [
         "team.event.nochNichts": "Listene vises når arrangementet er i gang.",
         "team.event.ohneDateien": "Tell bare opptak fra klokke, app eller koblet konto (ingen manuelt opplastede FIT-, GPX- eller TCX-filer)",
         "team.event.ohneDateienKurz": "Bare opptak fra klokke, app eller koblet konto teller, ingen opplastede filer.",
@@ -13854,9 +14199,6 @@ enum LocTeam {
         "team.event.stand.regelnDamals": "Regler fra {datum} (slik de ble lagret, engelsk)",
         "team.event.stand.server": "server {c}",
         "team.event.stand.sprints": "sprinter {v}",
-    ]
-
-    private static let _nb11: [String: String] = [
         "team.event.stand.titel": "Vurdert med",
         "team.event.stand.titelVorschau": "Vurderes med",
         "team.event.stand.vorschau": "Lagres når resultatet låses.",
@@ -13883,6 +14225,9 @@ enum LocTeam {
         "team.event.uebersichtWahl": "Vis i bildet:",
         "team.event.ungewertet": "Ikke rangert: færre enn {n} ryttere med sprint",
         "team.event.uploadsBis": "Økter fra perioden kan lastes opp til {bis}, deretter er resultatet endelig.",
+    ]
+
+    private static let _nb12: [String: String] = [
         "team.event.vergangen": "Tidligere arrangementer",
         "team.event.vorlage": "Mal",
         "team.event.vorschlag.abgelehnt": "Avslått.",
@@ -13902,9 +14247,6 @@ enum LocTeam {
         "team.eventbild.entfernen": "Fjern arrangementsbanner",
         "team.eventbild.hinweis": "Bredt bilde øverst på arrangementssiden, helst 1600 × 500 px (minst 800 px bredt).",
         "team.eventbild.hochladen": "Last opp arrangementsbanner",
-    ]
-
-    private static let _nb12: [String: String] = [
         "team.eventbild.titel": "Arrangementsbanner",
         "team.events": "Arrangementer",
         "team.eventsGlobal": "Globale eventer",
@@ -13931,6 +14273,9 @@ enum LocTeam {
         "team.ics.abo": "Legg til i kalender",
         "team.ics.google": "Google Kalender",
         "team.ics.kopieren": "Kopier kalenderlenke",
+    ]
+
+    private static let _nb13: [String: String] = [
         "team.ics.kopiert": "Kopiert",
         "team.ics.titel": "Abonner på alle globale eventer i kalenderen – nye og endrede eventer dukker opp av seg selv",
         "team.join.anfrage": "Forespørselen din går til lagets leder, som bestemmer.",
@@ -13950,9 +14295,6 @@ enum LocTeam {
         "team.k.best": "Beste verdi",
         "team.k.sprint_100m": "Raskeste flygende 100 m",
         "team.k.sprint_200m": "Raskeste flygende 200 m",
-    ]
-
-    private static let _nb13: [String: String] = [
         "team.k.sprint_300m": "Raskeste flygende 300 m",
         "team.k.sprint_60s": "Raskeste flygende minutt",
         "team.k.sum_distance": "Distanse på foil totalt",
@@ -13979,6 +14321,9 @@ enum LocTeam {
         "team.loeschenText": "Laget forsvinner straks for alle, med lister, arrangementer og lagchat. Vi tar vare på dataene inntil videre, så et lag som er slettet ved en feil kan gjenopprettes. Skriv lagnavnet «{name}» for å bekrefte.",
         "team.logbuch": "Loggbok",
         "team.logbuch.gebrochen": "{name} slår «{was}» med {wert} (før: {vorher}, {vorherWert})",
+    ]
+
+    private static let _nb14: [String: String] = [
         "team.logbuch.start": "{name} har «{was}» med {wert}",
         "team.logbuchHinweis": "Hvem som slo hvilken lagrekord, og når. Oppdateres hver natt.",
         "team.logbuchLeer": "Ingen oppføringer ennå. Den første stillingen kommer natten etter at topplistene er satt opp.",
@@ -13998,9 +14343,6 @@ enum LocTeam {
         "team.platz1": "1. plass",
         "team.platz2": "2. plass",
         "team.platz3": "3. plass",
-    ]
-
-    private static let _nb14: [String: String] = [
         "team.podest.fahrer": "Utøvere",
         "team.podest.stumm": "Lydløs",
         "team.podest.ton": "Spill vinnerlyd",
@@ -14027,6 +14369,9 @@ enum LocTeam {
         "team.regeln.konto.text": "Personen forsvinner fra alle lag og topplister, også fra frosne arrangementsresultater. De nedenfor rykker opp.\nLedet personen et lag, tar moderatoren med lengst fartstid over, ellers medlemmet med lengst fartstid. Er det ingen igjen, slettes laget.",
         "team.regeln.konto.titel": "Når en konto slettes",
         "team.regeln.link": "Lagregler",
+    ]
+
+    private static let _nb15: [String: String] = [
         "team.regeln.loeschen.text": "Bare lederen kan slette laget, og bare ved å skrive inn lagnavnet som bekreftelse.\nDa er laget borte for alle: medlemskap, lister, loggbok, arrangementer og lagchatten. Vi tar vare på dataene inntil videre, så et lag som er slettet ved en feil kan gjenopprettes.\nAdressen til laget forblir sperret og gis aldri til et annet lag.",
         "team.regeln.loeschen.titel": "Slette laget",
         "team.regeln.logbuch.text": "Loggboken holder rede på hvem som slo hvilken lagrekord, og når. Den oppdateres hver natt.\nDen første oppføringen i en toppliste er stillingen den første natten etter at den ble opprettet.\nFor beste verdier teller hver forbedring, også din egen. For summer teller det bare når noen tar ledelsen.\nSynker en rekord fordi en økt ble slettet eller noen meldte seg ut, rettes det stille, uten oppføring.",
@@ -14046,9 +14391,6 @@ enum LocTeam {
         "team.rolle.mitglied": "Medlem",
         "team.rolle.moderator": "Moderator",
         "team.rolleUebergeben": "Overlat lederrollen",
-    ]
-
-    private static let _nb15: [String: String] = [
         "team.sessions30": "økter på 30 dager",
         "team.sichtbar.angemeldete": "Alle innloggede brukere",
         "team.sichtbar.mitglieder": "Bare medlemmer",
@@ -14075,6 +14417,9 @@ enum LocTeam {
         "team.tafel.strittigHinweis": "{n} omstridte økter",
         "team.tafel.strittigHinweis1": "1 omstridt økt",
         "team.tafel.strittigTitel": "En melding om denne økten er ikke avgjort ennå. Den teller til det er avgjort.",
+    ]
+
+    private static let _nb16: [String: String] = [
         "team.teilen": "Del",
         "team.uebergebenFrage": "Overlate lederrollen til {name}? Du blir da moderator.",
         "team.vergleich.ausFahrern": "fra {n} ryttere",
@@ -14094,9 +14439,6 @@ enum LocTeam {
         "team.zurueckziehenFrage": "Trekke tilbake forespørselen din?",
         "upload.markFinished": "Merk som ferdig",
         "upload.supersededOwn": "Dette opptaket kom aldri helt frem, og nyere sesjoner er overført siden — det ligger altså ikke på klokka lenger. Det kommer ikke mer data: merk det som ferdig for å beholde det som det er, eller slett det lenger ned.",
-    ]
-
-    private static let _nb16: [String: String] = [
         "watchStats.noMatch": "Ingenting funnet.",
         "watchStats.search": "Søk klokke…",
         "wk.alle": "Alle",
@@ -14431,10 +14773,21 @@ enum LocTeam {
         "sd.auto": "Auto",
         "sd.autoScaleTitle": "Automatski prilagodi mjerilo sesiji",
         "sd.avgHrFoil": "Ø puls na foilu",
+        "sd.climbRate": "Brzina uspona",
+        "sd.climbTime": "Vrijeme uspona",
+        "sd.climbs": "Usponi",
+        "sd.colElev": "Vis. r.",
+        "sd.colGrade": "Nagib",
         "sd.colorOptimal": "naspram optimalnog",
+        "sd.descentDist": "Udaljenost spustova",
+        "sd.elevDownhill": "Visinski metri spusta",
+        "sd.elevUphill": "Visinski metri uspona",
         "sd.eventKategorieHinweis": "Istakni dio svake vožnje koji se računa za ovu kategoriju događaja",
         "sd.eventZaehlt": "Računa se za {titel} · {n} vožnji",
         "sd.exportCsv": "Preuzmi sve sirove podatke kao CSV datoteke u ZIP-u: GPS, ubrzanje i, za snimke mobitelom, žiroskop i magnetometar — cijela snimka, neobrezana",
+    ]
+
+    private static let _hr7: [String: String] = [
         "sd.exportFail": "Preuzimanje nije uspjelo",
         "sd.exportOriginal": "Preuzmi izvorne podatke nepromijenjene: uvezenu datoteku ili podatke točno onako kako ih je poslao sat ili mobitel",
         "sd.exportOriginalLabel": "Izvornik",
@@ -14443,9 +14796,6 @@ enum LocTeam {
         "sd.maxTurnsRun": "Najviše zaredom: {n} u jednoj vožnji",
         "sd.optimalLegend": "Optimalno {v} km/h",
         "sd.pause": "Pauza",
-    ]
-
-    private static let _hr7: [String: String] = [
         "sd.play": "Reproduciraj",
         "sd.playPos": "Položaj reprodukcije",
         "sd.playRun": "samo vožnja",
@@ -14457,9 +14807,20 @@ enum LocTeam {
         "sd.roSpeed": "Brzina",
         "sd.roToggle": "Prikaži vrijednosti",
         "sd.scale": "Mjerilo",
+        "sd.seilAttempts": "Pokušaji (< 3 skoka)",
+        "sd.seilJumps": "skokova",
+        "sd.seilLongest": "Najduža serija",
+        "sd.seilLongestTime": "Najduža serija (vrijeme)",
+        "sd.seilNoData": "Ova snimka nema upotrebljive podatke o kretanju pa se skokovi ne mogu brojati.",
+        "sd.seilStreaks": "Serije",
+        "sd.seilTime": "Vrijeme skakanja",
+        "sd.snowDistBoard": "Udaljenost na dasci",
+        "sd.snowDistSki": "Udaljenost na skijama",
         "sd.stop": "Zaustavi",
+        "sd.swRhythm": "Ritam",
         "sd.swTop": "Samo 10 najjačih",
         "sd.taktUhr": "Učestalost (sat)",
+        "sd.totalDistanceLift": "Ukupna udaljenost s žičarama",
         "sd.trimRun": "Skrati početak/kraj",
         "sd.trimRunApply": "Primijeni",
         "sd.trimRunContext": "sivo: 30 s prije i poslije vožnje",
@@ -14472,6 +14833,9 @@ enum LocTeam {
         "split.addCut": "Dodaj točku podjele",
         "split.at": "Podijeli na",
         "split.busy": "Dijelim …",
+    ]
+
+    private static let _hr8: [String: String] = [
         "split.button": "Podijeli",
         "split.confirm": "Podijeliti sesiju na {at}?",
         "split.do": "Podijeli sada",
@@ -14491,9 +14855,6 @@ enum LocTeam {
         "team.adresse": "Adresa",
         "team.adresseAendernHinweis": "Stare adrese preusmjeravaju, pa podijeljene poveznice i dalje rade.",
         "team.adresseHinweis": "Samo mala slova, znamenke i crtice.",
-    ]
-
-    private static let _hr8: [String: String] = [
         "team.adresseTeilen.intern": "Ljestvice nisu javne. Samo članovi vide nešto na ovoj adresi. Možeš ih učiniti javnima u postavkama tima.",
         "team.adresseTeilen.oeffentlich": "Ovu adresu možeš dijeliti i objaviti bilo gdje, i ljudima bez pumpfoil.org računa: vidjet će ljestvice (mjesto, ime, vrijednost).",
         "team.adresseTeilen.titel": "Adresa tima za dijeljenje",
@@ -14520,6 +14881,9 @@ enum LocTeam {
         "team.automatischAkzeptieren": "Automatski prihvati prijave",
         "team.automatischAkzeptierenText": "Inače ti ili moderator odlučujete o svakom zahtjevu.",
         "team.banner.entfernen": "Ukloni banner tima",
+    ]
+
+    private static let _hr9: [String: String] = [
         "team.banner.fokusHinweis": "Klikni ili dodirni dio slike koji treba ostati vidljiv na svakoj širini zaslona. Ispod vidiš kako izgleda na mobitelu i računalu.",
         "team.banner.handy": "Mobitel",
         "team.banner.hinweis": "Široka slika iznad zaglavlja tima, idealno 1600 × 500 px (najmanje 800 px široka, jasno šira nego viša).",
@@ -14539,9 +14903,6 @@ enum LocTeam {
         "team.communityLeer": "Još nema javnih timova. Osnuj prvi!",
         "team.entfernen": "Ukloni",
         "team.entfernenFrage": "Ukloniti {name} iz tima?",
-    ]
-
-    private static let _hr9: [String: String] = [
         "team.err.anmeldungen_aus": "Ovaj tim trenutačno ne prima prijave.",
         "team.err.bild_zu_hoch": "Slika je previsoka: mora biti barem jedan i pol puta šira nego viša.",
         "team.err.bild_zu_klein": "Slika je premala: najmanje 800 px širine.",
@@ -14568,6 +14929,9 @@ enum LocTeam {
         "team.err.slug_zeichen": "Samo mala slova, znamenke i crtice, ne na početku ni na kraju.",
         "team.err.tafel": "Ova ljestvica se ne može tako postaviti.",
         "team.err.team_nicht_frei": "Samo odobreni timovi mogu predlagati događaje.",
+    ]
+
+    private static let _hr10: [String: String] = [
         "team.err.unbekannt": "Nije uspjelo. Pokušaj ponovno kasnije.",
         "team.err.vorschlag_vorlauf": "Događaji se mogu predložiti samo do 3 dana prije početka.",
         "team.err.zu_viele_events": "Najviše 20 aktivnih ili nadolazećih događaja.",
@@ -14587,9 +14951,6 @@ enum LocTeam {
         "team.event.einladungAblehnen": "Odbij",
         "team.event.einladungAnnehmen": "Prihvati",
         "team.event.einladungText": "{team} poziva tvoj tim na događaj „{titel}“.",
-    ]
-
-    private static let _hr10: [String: String] = [
         "team.event.ende": "Kraj",
         "team.event.endetIn": "Završava za",
         "team.event.endstand": "Konačni poredak",
@@ -14616,6 +14977,9 @@ enum LocTeam {
         "team.event.neu": "Izradi događaj",
         "team.event.neuLaden": "Osvježi",
         "team.event.nochKeine": "Ovaj tim još nema događaja.",
+    ]
+
+    private static let _hr11: [String: String] = [
         "team.event.nochNichts": "Ljestvice se pojavljuju kad događaj počne.",
         "team.event.ohneDateien": "Računaj samo snimke sa sata, iz aplikacije ili s povezanog računa (bez ručno prenesenih FIT, GPX ili TCX datoteka)",
         "team.event.ohneDateienKurz": "Računaju se samo snimke sa sata, iz aplikacije ili s povezanog računa, bez prenesenih datoteka.",
@@ -14635,9 +14999,6 @@ enum LocTeam {
         "team.event.stand.regelnDamals": "Pravila na dan {datum} (kako su zabilježena, na engleskom)",
         "team.event.stand.server": "poslužitelj {c}",
         "team.event.stand.sprints": "sprintovi {v}",
-    ]
-
-    private static let _hr11: [String: String] = [
         "team.event.stand.titel": "Vrednovano s",
         "team.event.stand.titelVorschau": "Bit će vrednovano s",
         "team.event.stand.vorschau": "Sprema se kad se rezultat zamrzne.",
@@ -14664,6 +15025,9 @@ enum LocTeam {
         "team.event.uebersichtWahl": "Prikaži na slici:",
         "team.event.ungewertet": "Nije rangirano: manje od {n} vozača sa sprintom",
         "team.event.uploadsBis": "Sesije iz okvira mogu se prenijeti do {bis}, zatim je rezultat konačan.",
+    ]
+
+    private static let _hr12: [String: String] = [
         "team.event.vergangen": "Prošli događaji",
         "team.event.vorlage": "Predložak",
         "team.event.vorschlag.abgelehnt": "Odbijeno.",
@@ -14683,9 +15047,6 @@ enum LocTeam {
         "team.eventbild.entfernen": "Ukloni banner događaja",
         "team.eventbild.hinweis": "Široka slika na vrhu stranice događaja, idealno 1600 × 500 px (najmanje 800 px široka).",
         "team.eventbild.hochladen": "Prenesi banner događaja",
-    ]
-
-    private static let _hr12: [String: String] = [
         "team.eventbild.titel": "Banner događaja",
         "team.events": "Događaji",
         "team.eventsGlobal": "Globalni događaji",
@@ -14712,6 +15073,9 @@ enum LocTeam {
         "team.ics.abo": "Dodaj u kalendar",
         "team.ics.google": "Google kalendar",
         "team.ics.kopieren": "Kopiraj poveznicu kalendara",
+    ]
+
+    private static let _hr13: [String: String] = [
         "team.ics.kopiert": "Kopirano",
         "team.ics.titel": "Pretplati se na sve globalne događaje u svom kalendaru - novi i promijenjeni događaji pojavljuju se automatski",
         "team.join.anfrage": "Tvoj zahtjev ide voditelju tima, koji odlučuje.",
@@ -14731,9 +15095,6 @@ enum LocTeam {
         "team.k.best": "Najbolja vrijednost",
         "team.k.sprint_100m": "Najbrži leteći 100 m",
         "team.k.sprint_200m": "Najbrži leteći 200 m",
-    ]
-
-    private static let _hr13: [String: String] = [
         "team.k.sprint_300m": "Najbrži leteći 300 m",
         "team.k.sprint_60s": "Najbrža leteća minuta",
         "team.k.sum_distance": "Ukupna udaljenost na foilu",
@@ -14760,6 +15121,9 @@ enum LocTeam {
         "team.loeschenText": "Tim odmah nestaje za sve, zajedno s ljestvicama, događajima i chatom tima. Podatke zasad čuvamo kako bi se greškom izbrisan tim mogao vratiti. Za potvrdu upiši naziv tima „{name}“.",
         "team.logbuch": "Dnevnik",
         "team.logbuch.gebrochen": "{name} obara „{was}“ s {wert} (prije: {vorher}, {vorherWert})",
+    ]
+
+    private static let _hr14: [String: String] = [
         "team.logbuch.start": "{name} drži „{was}“ s {wert}",
         "team.logbuchHinweis": "Tko je i kada oborio koji rekord tima. Ažurira se svake noći.",
         "team.logbuchLeer": "Još nema unosa. Prvo stanje pojavljuje se noć nakon postavljanja ljestvica.",
@@ -14779,9 +15143,6 @@ enum LocTeam {
         "team.platz1": "1. mjesto",
         "team.platz2": "2. mjesto",
         "team.platz3": "3. mjesto",
-    ]
-
-    private static let _hr14: [String: String] = [
         "team.podest.fahrer": "Vozači",
         "team.podest.stumm": "Isključi zvuk",
         "team.podest.ton": "Pusti zvuk pobjednika",
@@ -14808,6 +15169,9 @@ enum LocTeam {
         "team.regeln.konto.text": "Osoba nestaje iz svih timova i ljestvica, i iz zamrznutih rezultata događaja. Oni ispod pomiču se prema gore.\nAko je vodila tim, preuzima najdugovječniji moderator, inače najdugovječniji član. Ako nitko ne ostane, tim se briše.",
         "team.regeln.konto.titel": "Kad se račun izbriše",
         "team.regeln.link": "Pravila tima",
+    ]
+
+    private static let _hr15: [String: String] = [
         "team.regeln.loeschen.text": "Samo voditelj tima može izbrisati tim, i to samo upisivanjem imena tima kao potvrde.\nTim tada nestaje za sve: članstva, ljestvice, dnevnik, događaji i timski chat. Podatke zasad čuvamo kako bi se greškom izbrisan tim mogao vratiti.\nAdresa tima ostaje blokirana i nikad se ne dodjeljuje drugom timu.",
         "team.regeln.loeschen.titel": "Brisanje tima",
         "team.regeln.logbuch.text": "Dnevnik bilježi tko je i kada srušio koji timski rekord. Ažurira se svake noći.\nPrvi unos ljestvice je stanje prve noći nakon njezina postavljanja.\nZa najbolje vrijednosti broji se svako poboljšanje, i vlastito. Za zbrojeve se broji samo kad netko preuzme vodstvo.\nAko rekord padne jer je sesija izbrisana ili je netko izašao, ispravlja se tiho, bez unosa.",
@@ -14827,9 +15191,6 @@ enum LocTeam {
         "team.rolle.mitglied": "Član",
         "team.rolle.moderator": "Moderator",
         "team.rolleUebergeben": "Predaj vodstvo",
-    ]
-
-    private static let _hr15: [String: String] = [
         "team.sessions30": "sesija u 30 dana",
         "team.sichtbar.angemeldete": "Svi prijavljeni korisnici",
         "team.sichtbar.mitglieder": "Samo članovi",
@@ -14856,6 +15217,9 @@ enum LocTeam {
         "team.tafel.strittigHinweis": "Spornih sesija trenutačno: {n}",
         "team.tafel.strittigHinweis1": "1 sesija je trenutačno sporna",
         "team.tafel.strittigTitel": "O prijavi protiv ove sesije još nije odlučeno. Računa se dok se ne odluči.",
+    ]
+
+    private static let _hr16: [String: String] = [
         "team.teilen": "Podijeli",
         "team.uebergebenFrage": "Predati vodstvo korisniku {name}? Ti postaješ moderator.",
         "team.vergleich.ausFahrern": "od {n} vozača",
@@ -14875,9 +15239,6 @@ enum LocTeam {
         "team.zurueckziehenFrage": "Povući svoj zahtjev?",
         "upload.markFinished": "Označi kao završeno",
         "upload.supersededOwn": "Ova snimka nikad nije stigla u cijelosti, a u međuvremenu su prenesene novije sesije — zato je više nema na satu. Više podataka neće stići: označi je kao završenu da je zadržiš s onim što imamo ili je izbriši ispod.",
-    ]
-
-    private static let _hr16: [String: String] = [
         "watchStats.noMatch": "Ništa nije pronađeno.",
         "watchStats.search": "Traži sat…",
         "wk.alle": "Svi",
@@ -15212,10 +15573,21 @@ enum LocTeam {
         "sd.auto": "Auto",
         "sd.autoScaleTitle": "Skalér automatisk til sessionen",
         "sd.avgHrFoil": "Ø puls på foilen",
+        "sd.climbRate": "Stigningstempo",
+        "sd.climbTime": "Tid i opstigning",
+        "sd.climbs": "Opstigninger",
+        "sd.colElev": "Hm",
+        "sd.colGrade": "Stigning",
         "sd.colorOptimal": "vs. optimal",
+        "sd.descentDist": "Distance nedkørsler",
+        "sd.elevDownhill": "Højdemeter ned",
+        "sd.elevUphill": "Højdemeter op",
         "sd.eventKategorieHinweis": "Fremhæv den del af hver tur, der tæller for denne eventkategori",
         "sd.eventZaehlt": "Tæller for {titel} · {n} ture",
         "sd.exportCsv": "Download alle rådata som CSV-filer i en ZIP: GPS, acceleration og, ved telefonoptagelser, gyroskop og magnetometer — hele optagelsen, ubeskåret",
+    ]
+
+    private static let _da7: [String: String] = [
         "sd.exportFail": "Download mislykkedes",
         "sd.exportOriginal": "Download de originale data uændret: den importerede fil eller dataene præcis, som uret eller telefonen sendte dem",
         "sd.exportOriginalLabel": "Original",
@@ -15224,9 +15596,6 @@ enum LocTeam {
         "sd.maxTurnsRun": "Flest i træk: {n} i én tur",
         "sd.optimalLegend": "Optimal {v} km/h",
         "sd.pause": "Pause",
-    ]
-
-    private static let _da7: [String: String] = [
         "sd.play": "Afspil",
         "sd.playPos": "Afspilningsposition",
         "sd.playRun": "kun turen",
@@ -15238,9 +15607,20 @@ enum LocTeam {
         "sd.roSpeed": "Fart",
         "sd.roToggle": "Vis værdier",
         "sd.scale": "Skala",
+        "sd.seilAttempts": "Forsøg (< 3 hop)",
+        "sd.seilJumps": "hop",
+        "sd.seilLongest": "Længste serie",
+        "sd.seilLongestTime": "Længste serie (tid)",
+        "sd.seilNoData": "Denne optagelse har ingen brugbare bevægelsesdata, så hoppene kan ikke tælles.",
+        "sd.seilStreaks": "Serier",
+        "sd.seilTime": "Hoppetid",
+        "sd.snowDistBoard": "Distance på boardet",
+        "sd.snowDistSki": "Distance på ski",
         "sd.stop": "Stop",
+        "sd.swRhythm": "Rytme",
         "sd.swTop": "Kun de 10 hårdeste",
         "sd.taktUhr": "Kadence (ur)",
+        "sd.totalDistanceLift": "Samlet distance inkl. lift",
         "sd.trimRun": "Beskær start/slut",
         "sd.trimRunApply": "Anvend",
         "sd.trimRunContext": "grå: 30 s før og efter turen",
@@ -15253,6 +15633,9 @@ enum LocTeam {
         "split.addCut": "Tilføj delepunkt",
         "split.at": "Del op ved",
         "split.busy": "Deler op …",
+    ]
+
+    private static let _da8: [String: String] = [
         "split.button": "Del op",
         "split.confirm": "Dele sessionen op ved {at}?",
         "split.do": "Del op nu",
@@ -15272,9 +15655,6 @@ enum LocTeam {
         "team.adresse": "Adresse",
         "team.adresseAendernHinweis": "Gamle adresser viderestiller, så delte links bliver ved med at virke.",
         "team.adresseHinweis": "Kun små bogstaver, cifre og bindestreger.",
-    ]
-
-    private static let _da8: [String: String] = [
         "team.adresseTeilen.intern": "Ranglisterne er ikke offentlige. Kun medlemmer ser noget på denne adresse. Du kan gøre dem offentlige i holdindstillingerne.",
         "team.adresseTeilen.oeffentlich": "Du kan dele og offentliggøre denne adresse hvor som helst, også med folk uden en pumpfoil.org-konto: de ser ranglisterne (placering, navn, værdi).",
         "team.adresseTeilen.titel": "Holdadresse til deling",
@@ -15301,6 +15681,9 @@ enum LocTeam {
         "team.automatischAkzeptieren": "Acceptér tilmeldinger automatisk",
         "team.automatischAkzeptierenText": "Ellers beslutter du eller en moderator for hver anmodning.",
         "team.banner.entfernen": "Fjern holdbanner",
+    ]
+
+    private static let _da9: [String: String] = [
         "team.banner.fokusHinweis": "Klik eller tryk på den del af billedet, der skal forblive synlig på alle skærmbredder. Nedenfor kan du se, hvordan det ser ud på en telefon og en computer.",
         "team.banner.handy": "Telefon",
         "team.banner.hinweis": "Bredt billede over holdets topsektion, ideelt 1600 × 500 px (mindst 800 px bredt, tydeligt bredere end højt).",
@@ -15320,9 +15703,6 @@ enum LocTeam {
         "team.communityLeer": "Ingen offentlige hold endnu. Start det første!",
         "team.entfernen": "Fjern",
         "team.entfernenFrage": "Fjern {name} fra holdet?",
-    ]
-
-    private static let _da9: [String: String] = [
         "team.err.anmeldungen_aus": "Dette hold tager ikke imod tilmeldinger lige nu.",
         "team.err.bild_zu_hoch": "Billedet er for højt: det skal være mindst halvanden gang så bredt, som det er højt.",
         "team.err.bild_zu_klein": "Billedet er for lille: mindst 800 px bredt.",
@@ -15349,6 +15729,9 @@ enum LocTeam {
         "team.err.slug_zeichen": "Kun små bogstaver, cifre og bindestreger, ikke i starten eller slutningen.",
         "team.err.tafel": "Denne rangliste kan ikke opsættes sådan.",
         "team.err.team_nicht_frei": "Kun godkendte hold kan foreslå events.",
+    ]
+
+    private static let _da10: [String: String] = [
         "team.err.unbekannt": "Det virkede ikke. Prøv igen senere.",
         "team.err.vorschlag_vorlauf": "Events kan kun foreslås indtil 3 dage før start.",
         "team.err.zu_viele_events": "Højst 20 live eller kommende events.",
@@ -15368,9 +15751,6 @@ enum LocTeam {
         "team.event.einladungAblehnen": "Afvis",
         "team.event.einladungAnnehmen": "Acceptér",
         "team.event.einladungText": "{team} inviterer dit hold til eventet »{titel}«.",
-    ]
-
-    private static let _da10: [String: String] = [
         "team.event.ende": "Slut",
         "team.event.endetIn": "Slutter om",
         "team.event.endstand": "Slutstilling",
@@ -15397,6 +15777,9 @@ enum LocTeam {
         "team.event.neu": "Opret event",
         "team.event.neuLaden": "Opdater",
         "team.event.nochKeine": "Dette team har endnu ingen events.",
+    ]
+
+    private static let _da11: [String: String] = [
         "team.event.nochNichts": "Ranglisterne vises, når eventet kører.",
         "team.event.ohneDateien": "Tæl kun optagelser fra et ur, appen eller en forbundet konto (ingen manuelt uploadede FIT-, GPX- eller TCX-filer)",
         "team.event.ohneDateienKurz": "Kun optagelser fra et ur, appen eller en forbundet konto tæller, ingen uploadede filer.",
@@ -15416,9 +15799,6 @@ enum LocTeam {
         "team.event.stand.regelnDamals": "Regler pr. {datum} (som registreret, engelsk)",
         "team.event.stand.server": "server {c}",
         "team.event.stand.sprints": "sprints {v}",
-    ]
-
-    private static let _da11: [String: String] = [
         "team.event.stand.titel": "Evalueret med",
         "team.event.stand.titelVorschau": "Evalueres med",
         "team.event.stand.vorschau": "Gemmes, når resultatet fryses.",
@@ -15445,6 +15825,9 @@ enum LocTeam {
         "team.event.uebersichtWahl": "Vis i billedet:",
         "team.event.ungewertet": "Ikke rangeret: færre end {n} ryttere med en sprint",
         "team.event.uploadsBis": "Sessioner fra vinduet kan uploades indtil {bis}, derefter er resultatet endeligt.",
+    ]
+
+    private static let _da12: [String: String] = [
         "team.event.vergangen": "Tidligere events",
         "team.event.vorlage": "Skabelon",
         "team.event.vorschlag.abgelehnt": "Afvist.",
@@ -15464,9 +15847,6 @@ enum LocTeam {
         "team.eventbild.entfernen": "Fjern eventbanner",
         "team.eventbild.hinweis": "Bredt billede øverst på eventsiden, ideelt 1600 × 500 px (mindst 800 px bredt).",
         "team.eventbild.hochladen": "Upload eventbanner",
-    ]
-
-    private static let _da12: [String: String] = [
         "team.eventbild.titel": "Eventbanner",
         "team.events": "Events",
         "team.eventsGlobal": "Globale events",
@@ -15493,6 +15873,9 @@ enum LocTeam {
         "team.ics.abo": "Føj til kalender",
         "team.ics.google": "Google Kalender",
         "team.ics.kopieren": "Kopiér kalenderlink",
+    ]
+
+    private static let _da13: [String: String] = [
         "team.ics.kopiert": "Kopieret",
         "team.ics.titel": "Abonnér på alle globale events i din kalender - nye og ændrede events vises automatisk",
         "team.join.anfrage": "Din anmodning går til holdlederen, som beslutter.",
@@ -15512,9 +15895,6 @@ enum LocTeam {
         "team.k.best": "Bedste værdi",
         "team.k.sprint_100m": "Hurtigste flyvende 100 m",
         "team.k.sprint_200m": "Hurtigste flyvende 200 m",
-    ]
-
-    private static let _da13: [String: String] = [
         "team.k.sprint_300m": "Hurtigste flyvende 300 m",
         "team.k.sprint_60s": "Hurtigste flyvende minut",
         "team.k.sum_distance": "Samlet distance på foilen",
@@ -15541,6 +15921,9 @@ enum LocTeam {
         "team.loeschenText": "Holdet forsvinder med det samme for alle, med dets ranglister, events og holdchat. Vi beholder dataene indtil videre, så et hold slettet ved en fejl kan gendannes. Bekræft ved at skrive holdnavnet »{name}«.",
         "team.logbuch": "Logbog",
         "team.logbuch.gebrochen": "{name} slår »{was}« med {wert} (før: {vorher}, {vorherWert})",
+    ]
+
+    private static let _da14: [String: String] = [
         "team.logbuch.start": "{name} har »{was}« med {wert}",
         "team.logbuchHinweis": "Hvem slog hvilken holdrekord, og hvornår. Opdateres hver nat.",
         "team.logbuchLeer": "Ingen poster endnu. De første stillinger vises natten efter, at ranglisterne er oprettet.",
@@ -15560,9 +15943,6 @@ enum LocTeam {
         "team.platz1": "1. plads",
         "team.platz2": "2. plads",
         "team.platz3": "3. plads",
-    ]
-
-    private static let _da14: [String: String] = [
         "team.podest.fahrer": "Ryttere",
         "team.podest.stumm": "Lyd fra",
         "team.podest.ton": "Afspil vinderlyd",
@@ -15589,6 +15969,9 @@ enum LocTeam {
         "team.regeln.konto.text": "Personen forsvinder fra alle hold og ranglister, også fra frosne eventresultater. De nedenunder rykker op.\nHvis vedkommende ledte et hold, overtager den moderator, der har været med længst, ellers det medlem, der har været med længst. Hvis der ikke er nogen tilbage, slettes holdet.",
         "team.regeln.konto.titel": "Når en konto slettes",
         "team.regeln.link": "Holdregler",
+    ]
+
+    private static let _da15: [String: String] = [
         "team.regeln.loeschen.text": "Kun holdlederen kan slette et hold, og kun ved at skrive holdnavnet som bekræftelse.\nHoldet er så væk for alle: medlemskaber, ranglister, logbog, events og holdchatten. Vi beholder dataene indtil videre, så et hold slettet ved en fejl kan gendannes.\nHoldets adresse forbliver blokeret og gives aldrig til et andet hold.",
         "team.regeln.loeschen.titel": "Sletning af et hold",
         "team.regeln.logbuch.text": "Logbogen registrerer, hvem der slog hvilken holdrekord, og hvornår. Den opdateres hver nat.\nDen første post på en rangliste er stillingen den første nat efter, at den blev oprettet.\nFor bedste værdier tæller enhver forbedring, også din egen. For summer tæller det kun, når nogen overtager føringen.\nHvis en rekord falder væk, fordi en session blev slettet eller nogen forlod holdet, justeres det stille, uden en post.",
@@ -15608,9 +15991,6 @@ enum LocTeam {
         "team.rolle.mitglied": "Medlem",
         "team.rolle.moderator": "Moderator",
         "team.rolleUebergeben": "Overdrag ledelsen",
-    ]
-
-    private static let _da15: [String: String] = [
         "team.sessions30": "sessioner på 30 dage",
         "team.sichtbar.angemeldete": "Alle indloggede brugere",
         "team.sichtbar.mitglieder": "Kun medlemmer",
@@ -15637,6 +16017,9 @@ enum LocTeam {
         "team.tafel.strittigHinweis": "{n} sessioner er omstridte lige nu",
         "team.tafel.strittigHinweis1": "1 session er omstridt lige nu",
         "team.tafel.strittigTitel": "En indberetning mod denne session er ikke afgjort endnu. Den tæller, indtil den er.",
+    ]
+
+    private static let _da16: [String: String] = [
         "team.teilen": "Del",
         "team.uebergebenFrage": "Overdrag ledelsen til {name}? Du bliver moderator.",
         "team.vergleich.ausFahrern": "fra {n} ryttere",
@@ -15656,9 +16039,6 @@ enum LocTeam {
         "team.zurueckziehenFrage": "Trække din anmodning tilbage?",
         "upload.markFinished": "Markér som færdig",
         "upload.supersededOwn": "Denne optagelse kom aldrig helt frem, og nyere sessioner er overført siden — så den er ikke længere på uret. Der kommer ikke flere data: markér den som færdig for at beholde den med det, vi har, eller slet den nedenfor.",
-    ]
-
-    private static let _da16: [String: String] = [
         "watchStats.noMatch": "Intet fundet.",
         "watchStats.search": "Søg ur…",
         "wk.alle": "Alle",
@@ -15993,10 +16373,21 @@ enum LocTeam {
         "sd.auto": "Auto",
         "sd.autoScaleTitle": "Skala automatiskt efter passet",
         "sd.avgHrFoil": "Ø puls på foilen",
+        "sd.climbRate": "Stigtakt",
+        "sd.climbTime": "Tid i stigning",
+        "sd.climbs": "Stigningar",
+        "sd.colElev": "Fallh.",
+        "sd.colGrade": "Lutning",
         "sd.colorOptimal": "jämfört med optimal",
+        "sd.descentDist": "Sträcka utförsåk",
+        "sd.elevDownhill": "Höjdmeter nedför",
+        "sd.elevUphill": "Höjdmeter uppför",
         "sd.eventKategorieHinweis": "Markera den del av varje åk som räknas för den här eventkategorin",
         "sd.eventZaehlt": "Räknas för {titel} · {n} åk",
         "sd.exportCsv": "Ladda ned alla rådata som CSV-filer i en ZIP: GPS, acceleration och, för telefoninspelningar, gyroskop och magnetometer — hela inspelningen, obeskuren",
+    ]
+
+    private static let _sv7: [String: String] = [
         "sd.exportFail": "Nedladdningen misslyckades",
         "sd.exportOriginal": "Ladda ned originaldata oförändrade: den importerade filen, eller datan exakt som klockan eller telefonen skickade den",
         "sd.exportOriginalLabel": "Original",
@@ -16005,9 +16396,6 @@ enum LocTeam {
         "sd.maxTurnsRun": "Flest i rad: {n} på ett åk",
         "sd.optimalLegend": "Optimal {v} km/h",
         "sd.pause": "Paus",
-    ]
-
-    private static let _sv7: [String: String] = [
         "sd.play": "Spela",
         "sd.playPos": "Uppspelningsposition",
         "sd.playRun": "bara åket",
@@ -16019,9 +16407,20 @@ enum LocTeam {
         "sd.roSpeed": "Fart",
         "sd.roToggle": "Visa värden",
         "sd.scale": "Skala",
+        "sd.seilAttempts": "Försök (< 3 hopp)",
+        "sd.seilJumps": "hopp",
+        "sd.seilLongest": "Längsta serien",
+        "sd.seilLongestTime": "Längsta serien (tid)",
+        "sd.seilNoData": "Den här inspelningen saknar användbara rörelsedata, så hoppen kan inte räknas.",
+        "sd.seilStreaks": "Serier",
+        "sd.seilTime": "Hopptid",
+        "sd.snowDistBoard": "Sträcka på brädan",
+        "sd.snowDistSki": "Sträcka på skidor",
         "sd.stop": "Stopp",
+        "sd.swRhythm": "Rytm",
         "sd.swTop": "Bara de 10 hårdaste",
         "sd.taktUhr": "Kadens (klocka)",
+        "sd.totalDistanceLift": "Total sträcka inkl. lift",
         "sd.trimRun": "Kapa start/slut",
         "sd.trimRunApply": "Använd",
         "sd.trimRunContext": "grått: 30 s före och efter åket",
@@ -16034,6 +16433,9 @@ enum LocTeam {
         "split.addCut": "Lägg till delningspunkt",
         "split.at": "Dela vid",
         "split.busy": "Delar upp …",
+    ]
+
+    private static let _sv8: [String: String] = [
         "split.button": "Dela upp",
         "split.confirm": "Dela upp passet vid {at}?",
         "split.do": "Dela upp nu",
@@ -16053,9 +16455,6 @@ enum LocTeam {
         "team.adresse": "Adress",
         "team.adresseAendernHinweis": "Gamla adresser vidarebefordras, så delade länkar fortsätter att fungera.",
         "team.adresseHinweis": "Endast gemener, siffror och bindestreck.",
-    ]
-
-    private static let _sv8: [String: String] = [
         "team.adresseTeilen.intern": "Topplistorna är inte offentliga. Bara medlemmar ser något på den här adressen. Du kan göra dem offentliga i laginställningarna.",
         "team.adresseTeilen.oeffentlich": "Du kan dela och publicera den här adressen var som helst, även med folk som inte har ett pumpfoil.org-konto: de ser topplistorna (placering, namn, värde).",
         "team.adresseTeilen.titel": "Lagadress att dela",
@@ -16082,6 +16481,9 @@ enum LocTeam {
         "team.automatischAkzeptieren": "Godkänn anmälningar automatiskt",
         "team.automatischAkzeptierenText": "Annars bestämmer du eller en moderator om varje förfrågan.",
         "team.banner.entfernen": "Ta bort lagbanner",
+    ]
+
+    private static let _sv9: [String: String] = [
         "team.banner.fokusHinweis": "Klicka eller tryck på den del av bilden som ska synas på alla skärmbredder. Nedan ser du hur det ser ut på en telefon och en dator.",
         "team.banner.handy": "Telefon",
         "team.banner.hinweis": "Bred bild ovanför laghuvudet, helst 1600 × 500 px (minst 800 px bred, tydligt bredare än hög).",
@@ -16101,9 +16503,6 @@ enum LocTeam {
         "team.communityLeer": "Inga offentliga lag än. Starta det första!",
         "team.entfernen": "Ta bort",
         "team.entfernenFrage": "Ta bort {name} från laget?",
-    ]
-
-    private static let _sv9: [String: String] = [
         "team.err.anmeldungen_aus": "Det här laget tar inte emot anmälningar just nu.",
         "team.err.bild_zu_hoch": "Bilden är för hög: den måste vara minst en och en halv gång så bred som den är hög.",
         "team.err.bild_zu_klein": "Bilden är för liten: minst 800 px bred.",
@@ -16130,6 +16529,9 @@ enum LocTeam {
         "team.err.slug_zeichen": "Endast gemener, siffror och bindestreck, inte i början eller slutet.",
         "team.err.tafel": "Den här topplistan kan inte ställas in så.",
         "team.err.team_nicht_frei": "Bara godkända lag kan föreslå event.",
+    ]
+
+    private static let _sv10: [String: String] = [
         "team.err.unbekannt": "Det gick inte. Försök igen senare.",
         "team.err.vorschlag_vorlauf": "Event kan bara föreslås till 3 dagar före start.",
         "team.err.zu_viele_events": "Högst 20 pågående eller kommande event.",
@@ -16149,9 +16551,6 @@ enum LocTeam {
         "team.event.einladungAblehnen": "Tacka nej",
         "team.event.einladungAnnehmen": "Tacka ja",
         "team.event.einladungText": "{team} bjuder in ditt lag till eventet ”{titel}”.",
-    ]
-
-    private static let _sv10: [String: String] = [
         "team.event.ende": "Slut",
         "team.event.endetIn": "Slutar om",
         "team.event.endstand": "Slutställning",
@@ -16178,6 +16577,9 @@ enum LocTeam {
         "team.event.neu": "Skapa event",
         "team.event.neuLaden": "Uppdatera",
         "team.event.nochKeine": "Det här teamet har inga event ännu.",
+    ]
+
+    private static let _sv11: [String: String] = [
         "team.event.nochNichts": "Topplistorna visas när eventet pågår.",
         "team.event.ohneDateien": "Räkna bara inspelningar från en klocka, appen eller ett länkat konto (inga manuellt uppladdade FIT-, GPX- eller TCX-filer)",
         "team.event.ohneDateienKurz": "Bara inspelningar från en klocka, appen eller ett länkat konto räknas, inga uppladdade filer.",
@@ -16197,9 +16599,6 @@ enum LocTeam {
         "team.event.stand.regelnDamals": "Regler per {datum} (som de sparades, på engelska)",
         "team.event.stand.server": "server {c}",
         "team.event.stand.sprints": "sprinter {v}",
-    ]
-
-    private static let _sv11: [String: String] = [
         "team.event.stand.titel": "Utvärderat med",
         "team.event.stand.titelVorschau": "Utvärderas med",
         "team.event.stand.vorschau": "Sparas när resultatet fryses.",
@@ -16226,6 +16625,9 @@ enum LocTeam {
         "team.event.uebersichtWahl": "Visa i bilden:",
         "team.event.ungewertet": "Ej rankad: färre än {n} åkare med en sprint",
         "team.event.uploadsBis": "Pass från fönstret kan laddas upp till {bis}, sedan är resultatet slutgiltigt.",
+    ]
+
+    private static let _sv12: [String: String] = [
         "team.event.vergangen": "Tidigare event",
         "team.event.vorlage": "Mall",
         "team.event.vorschlag.abgelehnt": "Avslaget.",
@@ -16245,9 +16647,6 @@ enum LocTeam {
         "team.eventbild.entfernen": "Ta bort eventbanner",
         "team.eventbild.hinweis": "Bred bild överst på eventsidan, helst 1600 × 500 px (minst 800 px bred).",
         "team.eventbild.hochladen": "Ladda upp eventbanner",
-    ]
-
-    private static let _sv12: [String: String] = [
         "team.eventbild.titel": "Eventbanner",
         "team.events": "Event",
         "team.eventsGlobal": "Globala event",
@@ -16274,6 +16673,9 @@ enum LocTeam {
         "team.ics.abo": "Lägg till i kalendern",
         "team.ics.google": "Google Kalender",
         "team.ics.kopieren": "Kopiera kalenderlänk",
+    ]
+
+    private static let _sv13: [String: String] = [
         "team.ics.kopiert": "Kopierad",
         "team.ics.titel": "Prenumerera på alla globala event i din kalender - nya och ändrade event dyker upp automatiskt",
         "team.join.anfrage": "Din förfrågan går till lagledaren, som bestämmer.",
@@ -16293,9 +16695,6 @@ enum LocTeam {
         "team.k.best": "Bästa värde",
         "team.k.sprint_100m": "Snabbaste flygande 100 m",
         "team.k.sprint_200m": "Snabbaste flygande 200 m",
-    ]
-
-    private static let _sv13: [String: String] = [
         "team.k.sprint_300m": "Snabbaste flygande 300 m",
         "team.k.sprint_60s": "Snabbaste flygande minuten",
         "team.k.sum_distance": "Total sträcka på foilen",
@@ -16322,6 +16721,9 @@ enum LocTeam {
         "team.loeschenText": "Laget försvinner direkt för alla, med sina topplistor, event och lagchatt. Vi behåller datan tills vidare så att ett lag som raderats av misstag kan återställas. Bekräfta genom att skriva lagnamnet ”{name}”.",
         "team.logbuch": "Loggbok",
         "team.logbuch.gebrochen": "{name} slår ”{was}” med {wert} (tidigare: {vorher}, {vorherWert})",
+    ]
+
+    private static let _sv14: [String: String] = [
         "team.logbuch.start": "{name} har ”{was}” med {wert}",
         "team.logbuchHinweis": "Vem som slog vilket lagrekord, och när. Uppdateras varje natt.",
         "team.logbuchLeer": "Inga poster än. Första ställningen visas natten efter att topplistorna satts upp.",
@@ -16341,9 +16743,6 @@ enum LocTeam {
         "team.platz1": "1:a plats",
         "team.platz2": "2:a plats",
         "team.platz3": "3:e plats",
-    ]
-
-    private static let _sv14: [String: String] = [
         "team.podest.fahrer": "Åkare",
         "team.podest.stumm": "Ljud av",
         "team.podest.ton": "Spela vinnarljud",
@@ -16370,6 +16769,9 @@ enum LocTeam {
         "team.regeln.konto.text": "Personen försvinner från alla lag och topplistor, och även från frysta eventresultat. De som ligger under flyttar upp.\nOm hen ledde ett lag tar den moderator över som varit med längst, annars den medlem som varit med längst. Om ingen finns kvar raderas laget.",
         "team.regeln.konto.titel": "När ett konto raderas",
         "team.regeln.link": "Lagregler",
+    ]
+
+    private static let _sv15: [String: String] = [
         "team.regeln.loeschen.text": "Bara lagledaren kan radera ett lag, och bara genom att skriva lagnamnet som bekräftelse.\nLaget är då borta för alla: medlemskap, topplistor, loggbok, event och lagchatt. Vi behåller datan tills vidare så att ett lag som raderats av misstag kan återställas.\nLagets adress förblir spärrad och ges aldrig till ett annat lag.",
         "team.regeln.loeschen.titel": "Radera ett lag",
         "team.regeln.logbuch.text": "Loggboken visar vem som slog vilket lagrekord, och när. Den uppdateras varje natt.\nFörsta posten i en topplista är ställningen den första natten efter att den sattes upp.\nFör bästa värden räknas varje förbättring, även dina egna. För summor räknas det bara när någon tar ledningen.\nOm ett rekord faller bort för att ett pass raderats eller någon lämnat justeras det i tysthet, utan post.",
@@ -16389,9 +16791,6 @@ enum LocTeam {
         "team.rolle.mitglied": "Medlem",
         "team.rolle.moderator": "Moderator",
         "team.rolleUebergeben": "Lämna över ledarskapet",
-    ]
-
-    private static let _sv15: [String: String] = [
         "team.sessions30": "pass på 30 dagar",
         "team.sichtbar.angemeldete": "Alla inloggade",
         "team.sichtbar.mitglieder": "Bara medlemmar",
@@ -16418,6 +16817,9 @@ enum LocTeam {
         "team.tafel.strittigHinweis": "{n} pass omtvistade just nu",
         "team.tafel.strittigHinweis1": "1 pass omtvistat just nu",
         "team.tafel.strittigTitel": "En anmälan mot det här passet är inte avgjord än. Det räknas tills den är det.",
+    ]
+
+    private static let _sv16: [String: String] = [
         "team.teilen": "Dela",
         "team.uebergebenFrage": "Lämna över ledarskapet till {name}? Du blir moderator.",
         "team.vergleich.ausFahrern": "från {n} åkare",
@@ -16437,9 +16839,6 @@ enum LocTeam {
         "team.zurueckziehenFrage": "Dra tillbaka din förfrågan?",
         "upload.markFinished": "Markera som klar",
         "upload.supersededOwn": "Den här inspelningen kom aldrig fram helt, och nyare pass har överförts sedan dess — så den finns inte längre på klockan. Inga mer data kommer: markera den som klar för att behålla den med det vi har, eller radera den nedan.",
-    ]
-
-    private static let _sv16: [String: String] = [
         "watchStats.noMatch": "Inget hittades.",
         "watchStats.search": "Sök klocka…",
         "wk.alle": "Alla",
@@ -16774,10 +17173,21 @@ enum LocTeam {
         "sd.auto": "Auto",
         "sd.autoScaleTitle": "Automatikus méretezés az edzéshez",
         "sd.avgHrFoil": "Ø pulzus foilon",
+        "sd.climbRate": "Emelkedési tempó",
+        "sd.climbTime": "Emelkedés ideje",
+        "sd.climbs": "Emelkedők",
+        "sd.colElev": "Szint",
+        "sd.colGrade": "Meredekség",
         "sd.colorOptimal": "vs. optimális",
+        "sd.descentDist": "Lesiklások távja",
+        "sd.elevDownhill": "Szintkülönbség lefelé",
+        "sd.elevUphill": "Szintkülönbség felfelé",
         "sd.eventKategorieHinweis": "Minden futamnak azt a részét emeli ki, amely ebben az esemény kategóriában számít",
         "sd.eventZaehlt": "Számít ide: {titel} · {n} futam",
         "sd.exportCsv": "Az összes nyers adat letöltése CSV fájlokként ZIP-ben: GPS, gyorsulás, telefonos felvételeknél giroszkóp és magnetométer is — a teljes felvétel, vágatlanul",
+    ]
+
+    private static let _hu7: [String: String] = [
         "sd.exportFail": "A letöltés nem sikerült",
         "sd.exportOriginal": "Az eredeti adatok letöltése változatlanul: az importált fájl, vagy az adatok pontosan úgy, ahogy az óra vagy a telefon küldte",
         "sd.exportOriginalLabel": "Eredeti",
@@ -16786,9 +17196,6 @@ enum LocTeam {
         "sd.maxTurnsRun": "Legtöbb egymás után: {n} egy futamban",
         "sd.optimalLegend": "Optimális {v} km/h",
         "sd.pause": "Szünet",
-    ]
-
-    private static let _hu7: [String: String] = [
         "sd.play": "Lejátszás",
         "sd.playPos": "Lejátszási pozíció",
         "sd.playRun": "csak futam",
@@ -16800,9 +17207,20 @@ enum LocTeam {
         "sd.roSpeed": "Sebesség",
         "sd.roToggle": "Értékek mutatása",
         "sd.scale": "Skála",
+        "sd.seilAttempts": "Próbálkozások (< 3 ugrás)",
+        "sd.seilJumps": "ugrás",
+        "sd.seilLongest": "Leghosszabb sorozat",
+        "sd.seilLongestTime": "Leghosszabb sorozat (idő)",
+        "sd.seilNoData": "Ennek a felvételnek nincsenek használható mozgásadatai, ezért az ugrások nem számolhatók.",
+        "sd.seilStreaks": "Sorozatok",
+        "sd.seilTime": "Ugrálási idő",
+        "sd.snowDistBoard": "Táv a deszkán",
+        "sd.snowDistSki": "Táv sílécen",
         "sd.stop": "Leállítás",
+        "sd.swRhythm": "Ritmus",
         "sd.swTop": "Csak a 10 legkeményebb",
         "sd.taktUhr": "Ütem (óra)",
+        "sd.totalDistanceLift": "Teljes táv felvonókkal",
         "sd.trimRun": "Eleje/vége levágása",
         "sd.trimRunApply": "Alkalmaz",
         "sd.trimRunContext": "szürke: 30 s a futam előtt és után",
@@ -16815,6 +17233,9 @@ enum LocTeam {
         "split.addCut": "Osztópont hozzáadása",
         "split.at": "Felosztás itt:",
         "split.busy": "Felosztás …",
+    ]
+
+    private static let _hu8: [String: String] = [
         "split.button": "Felosztás",
         "split.confirm": "Felosztod az edzést itt: {at}?",
         "split.do": "Felosztás most",
@@ -16834,9 +17255,6 @@ enum LocTeam {
         "team.adresse": "Cím",
         "team.adresseAendernHinweis": "A régi címek átirányítanak, így a megosztott linkek tovább működnek.",
         "team.adresseHinweis": "Csak kisbetűk, számjegyek és kötőjelek.",
-    ]
-
-    private static let _hu8: [String: String] = [
         "team.adresseTeilen.intern": "A ranglisták nem nyilvánosak. Ezen a címen csak a tagok látnak valamit. A csapatbeállításokban nyilvánossá teheted őket.",
         "team.adresseTeilen.oeffentlich": "Ezt a címet bárhol megoszthatod és közzéteheted, pumpfoil.org-fiók nélküli embereknek is: ők a ranglistákat látják (helyezés, név, érték).",
         "team.adresseTeilen.titel": "Megosztható csapatcím",
@@ -16863,6 +17281,9 @@ enum LocTeam {
         "team.automatischAkzeptieren": "Jelentkezések automatikus elfogadása",
         "team.automatischAkzeptierenText": "Különben te vagy egy moderátor döntesz minden kérésről.",
         "team.banner.entfernen": "Csapatbanner eltávolítása",
+    ]
+
+    private static let _hu9: [String: String] = [
         "team.banner.fokusHinweis": "Kattints vagy koppints a kép azon részére, amelynek minden képernyőszélességen látszania kell. Lent láthatod, hogyan mutat telefonon és számítógépen.",
         "team.banner.handy": "Telefon",
         "team.banner.hinweis": "Széles kép a csapat fejléce fölött, ideálisan 1600 × 500 px (legalább 800 px széles, jóval szélesebb, mint magas).",
@@ -16882,9 +17303,6 @@ enum LocTeam {
         "team.communityLeer": "Még nincs nyilvános csapat. Alapítsd meg az elsőt!",
         "team.entfernen": "Eltávolítás",
         "team.entfernenFrage": "Eltávolítod {name} tagot a csapatból?",
-    ]
-
-    private static let _hu9: [String: String] = [
         "team.err.anmeldungen_aus": "Ez a csapat jelenleg nem fogad jelentkezéseket.",
         "team.err.bild_zu_hoch": "A kép túl magas: legalább másfélszer olyan szélesnek kell lennie, mint amilyen magas.",
         "team.err.bild_zu_klein": "A kép túl kicsi: legalább 800 px széles legyen.",
@@ -16911,6 +17329,9 @@ enum LocTeam {
         "team.err.slug_zeichen": "Csak kisbetűk, számjegyek és kötőjelek, de az elején és a végén nem.",
         "team.err.tafel": "Ez a ranglista így nem állítható be.",
         "team.err.team_nicht_frei": "Csak jóváhagyott csapatok javasolhatnak eseményt.",
+    ]
+
+    private static let _hu10: [String: String] = [
         "team.err.unbekannt": "Ez nem sikerült. Kérjük, próbáld újra később.",
         "team.err.vorschlag_vorlauf": "Eseményt csak a kezdés előtt 3 napig lehet javasolni.",
         "team.err.zu_viele_events": "Legfeljebb 20 élő vagy közelgő esemény.",
@@ -16930,9 +17351,6 @@ enum LocTeam {
         "team.event.einladungAblehnen": "Elutasítás",
         "team.event.einladungAnnehmen": "Elfogadás",
         "team.event.einladungText": "{team} meghívja a csapatodat a(z) „{titel}” eseményre.",
-    ]
-
-    private static let _hu10: [String: String] = [
         "team.event.ende": "Vége",
         "team.event.endetIn": "Végéig",
         "team.event.endstand": "Végeredmény",
@@ -16959,6 +17377,9 @@ enum LocTeam {
         "team.event.neu": "Esemény létrehozása",
         "team.event.neuLaden": "Frissítés",
         "team.event.nochKeine": "Ennek a csapatnak még nincs eseménye.",
+    ]
+
+    private static let _hu11: [String: String] = [
         "team.event.nochNichts": "A ranglisták az esemény indulásakor jelennek meg.",
         "team.event.ohneDateien": "Csak órával, az appal vagy összekapcsolt fiókkal készült felvételek számítanak (kézzel feltöltött FIT-, GPX- vagy TCX-fájlok nem)",
         "team.event.ohneDateienKurz": "Csak órával, az appal vagy összekapcsolt fiókkal készült felvételek számítanak, feltöltött fájlok nem.",
@@ -16978,9 +17399,6 @@ enum LocTeam {
         "team.event.stand.regelnDamals": "Szabályok {datum} szerint (ahogy rögzítve, angolul)",
         "team.event.stand.server": "szerver: {c}",
         "team.event.stand.sprints": "sprintek: {v}",
-    ]
-
-    private static let _hu11: [String: String] = [
         "team.event.stand.titel": "Értékelés alapja",
         "team.event.stand.titelVorschau": "Az értékelés alapja lesz",
         "team.event.stand.vorschau": "Az eredmény rögzítésekor mentjük.",
@@ -17007,6 +17425,9 @@ enum LocTeam {
         "team.event.uebersichtWahl": "Megjelenjen a képen:",
         "team.event.ungewertet": "Nem értékelt: kevesebb mint {n} foilos sprinttel",
         "team.event.uploadsBis": "Az ablakba eső edzések {bis}-ig tölthetők fel, utána az eredmény végleges.",
+    ]
+
+    private static let _hu12: [String: String] = [
         "team.event.vergangen": "Korábbi események",
         "team.event.vorlage": "Sablon",
         "team.event.vorschlag.abgelehnt": "Elutasítva.",
@@ -17026,9 +17447,6 @@ enum LocTeam {
         "team.eventbild.entfernen": "Eseménybanner eltávolítása",
         "team.eventbild.hinweis": "Széles kép az eseményoldal tetején, ideálisan 1600 × 500 px (legalább 800 px széles).",
         "team.eventbild.hochladen": "Eseménybanner feltöltése",
-    ]
-
-    private static let _hu12: [String: String] = [
         "team.eventbild.titel": "Eseménybanner",
         "team.events": "Események",
         "team.eventsGlobal": "Globális események",
@@ -17055,6 +17473,9 @@ enum LocTeam {
         "team.ics.abo": "Hozzáadás a naptárhoz",
         "team.ics.google": "Google Naptár",
         "team.ics.kopieren": "Naptárlink másolása",
+    ]
+
+    private static let _hu13: [String: String] = [
         "team.ics.kopiert": "Másolva",
         "team.ics.titel": "Iratkozz fel az összes globális eseményre a naptáradban - az új és módosított események automatikusan megjelennek",
         "team.join.anfrage": "A kérésed a csapatvezetőhöz kerül, aki dönt.",
@@ -17074,9 +17495,6 @@ enum LocTeam {
         "team.k.best": "Legjobb érték",
         "team.k.sprint_100m": "Leggyorsabb repülő 100 m",
         "team.k.sprint_200m": "Leggyorsabb repülő 200 m",
-    ]
-
-    private static let _hu13: [String: String] = [
         "team.k.sprint_300m": "Leggyorsabb repülő 300 m",
         "team.k.sprint_60s": "Leggyorsabb repülő perc",
         "team.k.sum_distance": "Teljes táv foilon",
@@ -17103,6 +17521,9 @@ enum LocTeam {
         "team.loeschenText": "A csapat azonnal eltűnik mindenki számára, a ranglistáival, eseményeivel és csapatchatjével együtt. Az adatokat egyelőre megőrizzük, hogy a véletlenül törölt csapat visszaállítható legyen. A megerősítéshez írd be a csapat nevét: „{name}”.",
         "team.logbuch": "Napló",
         "team.logbuch.gebrochen": "{name} megdönti a(z) „{was}” rekordot: {wert} (előtte: {vorher}, {vorherWert})",
+    ]
+
+    private static let _hu14: [String: String] = [
         "team.logbuch.start": "{name} tartja a(z) „{was}” rekordot: {wert}",
         "team.logbuchHinweis": "Ki és mikor döntötte meg az egyes csapatrekordokat. Minden éjjel frissül.",
         "team.logbuchLeer": "Még nincs bejegyzés. Az első állás a ranglisták beállítása utáni éjjelen jelenik meg.",
@@ -17122,9 +17543,6 @@ enum LocTeam {
         "team.platz1": "1. helyezés",
         "team.platz2": "2. helyezés",
         "team.platz3": "3. helyezés",
-    ]
-
-    private static let _hu14: [String: String] = [
         "team.podest.fahrer": "Foilosok",
         "team.podest.stumm": "Némítás",
         "team.podest.ton": "Győztes hang lejátszása",
@@ -17151,6 +17569,9 @@ enum LocTeam {
         "team.regeln.konto.text": "Az illető eltűnik minden csapatból és ranglistáról, a rögzített eseményeredményekből is. Az alatta állók feljebb lépnek.\nHa csapatot vezetett, a legrégebbi moderátor veszi át, különben a legrégebbi tag. Ha senki sem marad, a csapatot töröljük.",
         "team.regeln.konto.titel": "Ha egy fiókot törölnek",
         "team.regeln.link": "Csapatszabályok",
+    ]
+
+    private static let _hu15: [String: String] = [
         "team.regeln.loeschen.text": "Csapatot csak a csapatvezető törölhet, és csak a csapatnév beírásával megerősítve.\nEzután a csapat mindenki számára eltűnik: tagságok, ranglisták, napló, események és a csapatchat. Az adatokat egyelőre megőrizzük, hogy a véletlenül törölt csapat visszaállítható legyen.\nA csapat címe zárolva marad, és soha nem kapja meg más csapat.",
         "team.regeln.loeschen.titel": "Csapat törlése",
         "team.regeln.logbuch.text": "A napló rögzíti, ki és mikor döntötte meg az egyes csapatrekordokat. Minden éjjel frissül.\nEgy ranglista első bejegyzése a beállítás utáni első éjjel érvényes állás.\nLegjobb értékeknél minden javulás számít, a sajátod is. Összesítéseknél csak akkor, ha valaki átveszi a vezetést.\nHa egy rekord azért esik vissza, mert egy edzést töröltek vagy valaki kilépett, csendben, bejegyzés nélkül igazítjuk.",
@@ -17170,9 +17591,6 @@ enum LocTeam {
         "team.rolle.mitglied": "Tag",
         "team.rolle.moderator": "Moderátor",
         "team.rolleUebergeben": "Vezetés átadása",
-    ]
-
-    private static let _hu15: [String: String] = [
         "team.sessions30": "edzés 30 nap alatt",
         "team.sichtbar.angemeldete": "Minden bejelentkezett felhasználó",
         "team.sichtbar.mitglieder": "Csak a tagok",
@@ -17199,6 +17617,9 @@ enum LocTeam {
         "team.tafel.strittigHinweis": "Jelenleg {n} edzés vitatott",
         "team.tafel.strittigHinweis1": "Jelenleg 1 edzés vitatott",
         "team.tafel.strittigTitel": "Az edzés elleni bejelentésről még nem született döntés. Addig beleszámít.",
+    ]
+
+    private static let _hu16: [String: String] = [
         "team.teilen": "Megosztás",
         "team.uebergebenFrage": "Átadod a vezetést neki: {name}? Te moderátor leszel.",
         "team.vergleich.ausFahrern": "{n} foilosból",
@@ -17218,9 +17639,6 @@ enum LocTeam {
         "team.zurueckziehenFrage": "Visszavonod a kérésedet?",
         "upload.markFinished": "Megjelölés befejezettként",
         "upload.supersededOwn": "Ez a felvétel sosem érkezett meg teljesen, és azóta újabb edzések kerültek át — így már nincs az órán. Több adat nem jön: jelöld befejezettnek, hogy a meglévővel megtartsd, vagy töröld lent.",
-    ]
-
-    private static let _hu16: [String: String] = [
         "watchStats.noMatch": "Nincs találat.",
         "watchStats.search": "Óra keresése…",
         "wk.alle": "Mind",

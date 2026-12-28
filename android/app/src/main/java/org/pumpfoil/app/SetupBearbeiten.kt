@@ -71,7 +71,8 @@ internal fun shimText(v: Double): String {
 
 @Composable
 internal fun SetupZeile(s: SessionDetail, kannBearbeiten: Boolean, onEdit: () -> Unit) {
-    val teile = setupTeile(s)
+    // Seilspringen: kein Foil (Web istSeil) — der Stift bleibt fuer Titel und Gewicht
+    val teile = if (s.sportClass == "jump_rope") emptyList() else setupTeile(s)
     if (teile.isEmpty() && !kannBearbeiten) return
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Text(

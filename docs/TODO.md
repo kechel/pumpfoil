@@ -66,11 +66,12 @@ Sonder-Einstellungen der Tester stehen dabei, damit sie keinen Versionsvergleich
   `segments_json` (nur mit Spur). Unter 3 Spruengen = Versuch, Doppelsprung = ein Sprung. `app/training.py`: Ort beim Anlegen/Umstellen
   verborgen, kein Spot; zaehlt nicht als Foilen. Tests `test_seilspringen.py`. An der einzigen Aufnahme aendern andere Aktiv-Schwellen
   (0,25-0,55 g) die Summe um hoechstens 10 %, die laengste Serie (42) gar nicht. **🔲 Offen:** mitgezaehlte Serien des Melders zum Abgleich;
-  Puls drinnen (Wear schickt ihn nur mit Positionen). **🔲 Naechstes App-Release nach 1.1.59 / 1.1.75 (Android + iOS):** Kacheln und Tabelle mit Spruengen/Takt
+  Puls drinnen (Wear schickt ihn nur mit Positionen). **✅ 28.12. in beiden Apps (Android 1.1.59, iOS 1.1.76; `LaufArt.kt` / `LaufArt.swift`):** Kacheln und Tabelle mit Spruengen/Takt
   statt Strecke/Tempo, keine Karte (Web: `istSeil` in `SessionDetail.tsx`, `SessionStats` in `Sessions.tsx`), ohne Spur `metrics.seil.liste`.
 - **🟢 25.12. — Neue Sportart Skitour (`ski_touring`, Wunsch eines Nutzers, Jans OK), Server + Web.** Eigener Rechenweg: Abfahrt erst ab 6 Hm
   Verlust (`detect_v2_006`), Aufstieg ist kein Lift, `metrics.aufstieg` mit Hoehenmetern, Gehzeit, Hm/h (`schwung_007`). Tests `test_skitour.py`.
-  Waehlbar ist sie auch in den Apps und auf den Uhren (Liste vom Server). **🔲 Naechstes App-Release nach 1.1.59 / 1.1.75 (Android + iOS):**
+  Waehlbar ist sie auch in den Apps und auf den Uhren (Liste vom Server). **✅ 28.12. in beiden Apps (Android 1.1.59, iOS 1.1.76; Aufstiege/Serien werden zentral beim Laden zu Laeufen: `LaufArt.kt` / `LaufArt.swift`,
+  Android im Emulator an echten Aufnahmen verglichen, iOS nur Syntax + Modelle unter Linux):**
   Kacheln „Hoehenmeter bergauf", „Zeit im Aufstieg", „Tempo im Aufstieg", „Strecke Abfahrten" (Web: `SessionDetail.tsx`, `sd.elevUphill`/`sd.climbTime`/
   `sd.climbRate`/`sd.descentDist`) und
   Aufstiege als Laeufe „↑n" in Lauf-Tabelle, Puls, Karte (`metrics.aufstieg.liste` in Lauf-Form, wie `web/src/lib/laufArt.ts`). Der Eintrag in der eingebauten Rueckfall-Liste ist drin; ein schon gebautes 1.1.75 ohne ihn holt die Liste vom Server.

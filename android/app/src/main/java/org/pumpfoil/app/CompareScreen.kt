@@ -134,7 +134,7 @@ fun CompareScreen(onBack: () -> Unit, onOpen: (Int) -> Unit = {}) {
         // innerhalb iStart..iEnd je Segment, damit erscheint bei einem Lauf-Eintrag nur er.
         val laeufe = if (ref.runIdx != null) {
             alle.getOrNull(ref.runIdx)?.let { listOf(ref.runIdx to it) } ?: return@mapIndexedNotNull null
-        } else alle.mapIndexed { idx, seg -> idx to seg }
+        } else alle.zeitfolge().map { it to alle[it] }
         val t = parseTrack(tg)
         if (t.points.size < 2) return@mapIndexedNotNull null
         CmpTrack(ref, s, t, compareColor(i), riderColor(s.ownerName), laeufe)
@@ -548,7 +548,7 @@ private fun AllRuns(tracks: List<CmpTrack>, mode: CompareMode) {
                 Column(Modifier.weight(1f)) {
                     Row {
                         s.ownerName?.takeIf { it.isNotBlank() }?.let { Text(it, style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.SemiBold); Spacer(Modifier.width(4.dp)) }
-                        Text("#${idx + 1} · ${prettyDate(s.startedAt, s.tz)}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text("#${s.analysis?.segments.orEmpty().laufNr(idx)} · ${prettyDate(s.startedAt, s.tz)}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                     s.placeName?.takeIf { it.isNotBlank() }?.let { Text(it, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
                 }
@@ -880,7 +880,7 @@ private fun BrettLageVergleich(tracks: List<CmpTrack>, mode: CompareMode, onOpen
                                         s.ownerName?.takeIf { it.isNotBlank() }?.let {
                                             Text(it, style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.SemiBold, maxLines = 1)
                                         }
-                                        Text("#${l.idx + 1} · ${prettyDate(s.startedAt, s.tz)}", style = MaterialTheme.typography.labelSmall,
+                                        Text("#${s.analysis?.segments.orEmpty().laufNr(l.idx)} · ${prettyDate(s.startedAt, s.tz)}", style = MaterialTheme.typography.labelSmall,
                                             color = grau, maxLines = 1)
                                     }
                                 }

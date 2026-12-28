@@ -48,6 +48,10 @@ EXTRA = ["sd.avgHrFoil", "leader.totalDistance", "leader.totalTime", "sd.eventZa
          "longest.byHr", "longest.byFoilChange", "longest.similarFoil", "longest.stab", "longest.allStabs", "longest.noStab",
          "longest.calmHint", "longest.glideHint", "longest.hrHint", "longest.foilChangeHint",
          "perf.tagInfo", "perf.tagHint", "perf.tagZuWenig", "land.prev", "land.next",      # Tageswertung (28.12.2026)
+         # Skitour, Seilspringen, Strecke auf Ski/Board (28.12.2026)
+         "sd.elevUphill", "sd.climbs", "sd.climbTime", "sd.climbRate", "sd.descentDist", "sd.elevDownhill", "sd.colElev", "sd.colGrade",
+         "sd.snowDistSki", "sd.snowDistBoard", "sd.totalDistanceLift", "sd.swRhythm",
+         "sd.seilLongest", "sd.seilLongestTime", "sd.seilJumps", "sd.seilStreaks", "sd.seilAttempts", "sd.seilTime", "sd.seilNoData",
          "tab.compare", "board.zoomReset", "power.estimated", "foils.estimated", "profile.weightHint", "profile.weightHide", "profile.weightHistory"]
 
 def lies(code):

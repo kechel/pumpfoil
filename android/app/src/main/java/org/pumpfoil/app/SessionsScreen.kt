@@ -842,6 +842,14 @@ private fun SessionStatsRow(a: Analysis, m: Metrics?, p: SportProfil?) {
 // Wie Web SessionStats (04.11.2026): bei „gesamt" (Wind, Paddeln) die Gesamtstrecke zuerst; ohne Foil (Kitesurfen,
 // Kite-ATB, Snowkite …) keine On-Foil-Strecke/-Zeit; ohne Pump-Zahlen keine Pumps. Wind MIT Foil behaelt On-Foil.
 internal fun sessionStatsTeile(a: Analysis, m: Metrics?, p: SportProfil? = null): List<String> {
+    // Seilspringen (Web SessionStats): Spruenge, laengste Serie, Zeit und Takt statt Strecke und Tempo
+    m?.seil?.let { w -> return buildList {
+        add("${w.spruenge} " + I18n.t("sd.seilJumps"))
+        w.maxSpruenge?.let { add(I18n.t("sd.seilLongest") + " $it") }
+        add(fmtDur(w.zeitS))
+        w.taktMin?.let { add("Ø ${Math.round(it)}/min") }
+        m.avgHr?.let { if (it > 0) add("$it" + (m.maxHr?.let { mx -> "/$mx" } ?: "") + " bpm") }
+    } }
     return buildList {
         if (p?.hauptzahl == "gesamt") a.totalDistanceM?.let { add("%.2f km".format(it / 1000.0)) }
         if (p?.foil != false) {

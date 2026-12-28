@@ -166,8 +166,8 @@ fun ShareDialog(session: SessionDetail, initialHighlight: Int = -1, onDismiss: (
     var title by remember { mutableStateOf("") }
     var dim by remember { mutableStateOf(0.55f) }
     var loaded by remember { mutableStateOf(false) }
-    val segments = session.analysis?.segments ?: emptyList()
-    var highlight by remember { mutableStateOf(initialHighlight) }   // -1 = alle Läufe, sonst 0-basiert (#37: Vorauswahl aus Detailansicht)
+    val segments = session.analysis?.segments.orEmpty().filterNot { it.istAufstieg }   // Bild kommt vom Server: nur Abfahrten
+    var highlight by remember { mutableStateOf(initialHighlight.takeIf { it < segments.size } ?: -1) }   // -1 = alle Läufe, sonst 0-basiert (#37: Vorauswahl aus Detailansicht)
     var hlOpen by remember { mutableStateOf(false) }
 
     // Foto-Hintergrund (optional, wie die PWA): darunter komponiert, Card kommt dann transparent.

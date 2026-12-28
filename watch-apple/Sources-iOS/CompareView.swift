@@ -434,7 +434,7 @@ struct CompareView: View {
                     if let o = s.owner_name, !o.isEmpty { Text(o).font(.caption).bold() }
                     // Bei einem Lauf-Eintrag steht die Lauf-Nummer vor dem Datum (PWA: itemLabel).
                     if let ri = ref.runIdx {
-                        Text(Loc.t("compare.run", lang).replacingOccurrences(of: "{n}", with: String(ri + 1)))
+                        Text(Loc.t("compare.run", lang).replacingOccurrences(of: "{n}", with: (s.analysis?.segments ?? []).laufNr(ri)))
                             .font(.caption).bold().foregroundStyle(Color.accentColor)
                     }
                     Text(dateStr(s))
@@ -504,7 +504,7 @@ struct CompareView: View {
                 guard segs.indices.contains(ri) else { return [] }
                 return [(k, it.s, ri, segs[ri])]
             }
-            return segs.enumerated().map { (k, it.s, $0.offset, $0.element) }
+            return segs.zeitfolge().map { (k, it.s, $0, segs[$0]) }
         }
         if !runs.isEmpty {
             VStack(alignment: .leading, spacing: 0) {

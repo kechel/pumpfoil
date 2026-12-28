@@ -330,6 +330,9 @@ object Api {
         )
     }
 
+    /** JEDE Session-Antwort geht hier durch: Aufstiege und Seil-Serien werden zu Laeufen (LaufArt.kt). */
+    private fun sessionLesen(text: String): SessionDetail = json.decodeFromString(SessionDetail.serializer(), text).mitAufstiegen()
+
     suspend fun session(id: Int): SessionDetail = sessionPruefen(id, null).first
         ?: throw RuntimeException("Serverfehler (304)")
 
@@ -350,7 +353,7 @@ object Api {
         if (code !in 200..299) {
             conn.disconnect()
             // Fehler/401 wie gewohnt ueber den normalen Weg (Abmelden usw.).
-            return@withContext json.decodeFromString(SessionDetail.serializer(),
+            return@withContext sessionLesen(
                 http("GET", "/api/sessions/$id", null, auth = true)) to null
         }
         conn.getHeaderField("X-Refresh-Token")?.takeIf { it.isNotBlank() }?.let { rt ->
@@ -358,7 +361,7 @@ object Api {
             appContext?.let { c -> prefs(c).edit().putString("token", rt).apply() }
         }
         val text = conn.inputStream.bufferedReader().readText()
-        json.decodeFromString(SessionDetail.serializer(), text) to conn.getHeaderField("ETag")
+        sessionLesen( text) to conn.getHeaderField("ETag")
     }
 
     /**
@@ -968,21 +971,21 @@ object Api {
      *  die DIESER Nutzer sieht. */
     suspend fun excludeRun(id: Int, runIndex: Int): SessionDetail = withContext(Dispatchers.IO) {
         val body = buildJsonObject { put("run_index", runIndex) }.toString()
-        json.decodeFromString(SessionDetail.serializer(),
+        sessionLesen(
             http("POST", "/api/sessions/$id/runs/exclude", body, auth = true))
     }
 
     /** Freies Zeitfenster aussortieren; startMs/endMs sind ms ab Session-Start (wie trim_*). */
     suspend fun excludeRange(id: Int, startMs: Long, endMs: Long): SessionDetail = withContext(Dispatchers.IO) {
         val body = buildJsonObject { put("start_ms", startMs); put("end_ms", endMs) }.toString()
-        json.decodeFromString(SessionDetail.serializer(),
+        sessionLesen(
             http("POST", "/api/sessions/$id/runs/exclude", body, auth = true))
     }
 
     /** Aussortiertes Fenster wieder aufnehmen; rangeIndex = Position in excluded_ranges. */
     suspend fun includeRange(id: Int, rangeIndex: Int): SessionDetail = withContext(Dispatchers.IO) {
         val body = buildJsonObject { put("range_index", rangeIndex) }.toString()
-        json.decodeFromString(SessionDetail.serializer(),
+        sessionLesen(
             http("POST", "/api/sessions/$id/runs/include", body, auth = true))
     }
 
@@ -991,7 +994,7 @@ object Api {
     suspend fun keepPoweredRun(id: Int, startMs: Long, endMs: Long, keep: Boolean): SessionDetail =
         withContext(Dispatchers.IO) {
             val body = buildJsonObject { put("start_ms", startMs); put("end_ms", endMs); put("keep", keep) }.toString()
-            json.decodeFromString(SessionDetail.serializer(),
+            sessionLesen(
                 http("POST", "/api/sessions/$id/powered-runs/keep", body, auth = true))
         }
 
@@ -1563,7 +1566,7 @@ object Api {
     }
     /** Garmin-Connect-Session mit der Auswertung der eigenen Aufnahme derselben Fahrt (Web ?quelle=app). */
     suspend fun sessionQuelleApp(id: Int): SessionDetail = withContext(Dispatchers.IO) {
-        json.decodeFromString(SessionDetail.serializer(), http("GET", "/api/sessions/$id?quelle=app", null, auth = true))
+        sessionLesen( http("GET", "/api/sessions/$id?quelle=app", null, auth = true))
     }
 
     // Zusammenführung wieder auflösen.

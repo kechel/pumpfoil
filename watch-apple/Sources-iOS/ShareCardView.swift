@@ -295,7 +295,8 @@ struct ShareCardView: View {
         .disabled(composited == nil)
     }
 
-    private var segs: [Segment] { session.analysis?.segments ?? [] }
+    /// Bild kommt vom Server: nur Abfahrten, keine Aufstiege (LaufArt.swift)
+    private var segs: [Segment] { (session.analysis?.segments ?? []).filter { !$0.istAufstieg } }
 
     // Texte vorab typisiert: Ternary, Verkettung und Interpolation sind im ViewBuilder die teuersten
     // Konstrukte (jede + -Ueberladung muss geprueft werden). Ergebnis-Strings unveraendert.

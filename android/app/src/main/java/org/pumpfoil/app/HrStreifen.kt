@@ -73,7 +73,9 @@ private const val ZEILE_LUECKE = 8
 
 @Composable
 fun HrStreifenKarte(track: Track, segs: List<Segment>, zugeklappt: Boolean = false) {
-    val zeilen = remember(track, segs) { segs.mapIndexedNotNull { ri, s -> hrZeile("#${ri + 1}", track.hr, s) } }
+    val zeilen = remember(track, segs) { segs.zeitfolge().mapNotNull { ri ->
+        // Seil-Serie vor der ersten Position: die Spur hat dafuer keinen Puls
+        segs[ri].takeUnless { it.art == "seil" && it.hrAvg == null }?.let { hrZeile("#${segs.laufNr(ri)}", track.hr, it) } } }
     // Rampe ueber den GANZEN Track wie die Karte (Web hrRange: Rueckfall 100…170).
     HrStreifenAnsicht(zeilen, remember(track) { pulsBereich(track.hr) }, zugeklappt)
 }

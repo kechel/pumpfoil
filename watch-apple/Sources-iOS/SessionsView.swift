@@ -1023,9 +1023,20 @@ struct SessionRow: View {
         return Loc.t(classLabelKey(sportClass: sc, dataQuality: nil), lang)
     }
 
+    /// Seilspringen (web SessionStats): Spruenge, laengste Serie, Zeit und Takt statt Strecke und Tempo.
+    private func seilText(_ w: SeilZahlen, _ m: Metrics?) -> String {
+        var t: [String] = [String(w.spruenge ?? 0) + " " + Loc.t("sd.seilJumps", lang)]
+        if let x = w.max_spruenge { t.append(Loc.t("sd.seilLongest", lang) + " " + String(x)) }
+        if let z = w.zeit_s { t.append(fmtDur(z)) }
+        if let k = w.takt_min { t.append("Ø " + String(Int(k.rounded())) + "/min") }
+        if let hr = m?.avg_hr, hr > 0 { t.append(String(Int(hr.rounded())) + " bpm") }
+        return t.joined(separator: " · ")
+    }
+
     private var statsText: String? {
         guard let a = session.analysis else { return nil }
         let m = a.metrics
+        if let w = m?.seil { return seilText(w, m) }
         var parts: [String] = []
         // Wie PWA SessionStats (04.11.2026): bei „gesamt" (Wind, Paddeln) die Gesamtstrecke zuerst; ohne Foil keine
         // On-Foil-Strecke/-Zeit; ohne Pump-Zahlen keine Pumps. Wind MIT Foil behaelt On-Foil.

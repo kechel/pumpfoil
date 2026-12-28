@@ -469,6 +469,30 @@ data class Metrics(
     val schwuenge: Schwuenge? = null,
     // Hoehenmeter (Ski/Snowboard alpin, schwung_003.py, 05.12.2026) — fehlt ganz, wenn die Aufnahme keine Hoehe hat.
     val hoehe: HoehenSumme? = null,
+    // Skitour (25.12.2026): Aufstieg ohne Pausen und Lifte. Seilspringen (26.12.2026): Serien aus der Beschleunigung.
+    val aufstieg: Aufstieg? = null,
+    val seil: SeilZahlen? = null,
+)
+
+/** Skitour (metrics.aufstieg): Hoehenmeter, Gehzeit, Strecke; `hm_h` erst ab 5 min Gehzeit. `liste` = Aufstiege in Lauf-Form (LaufArt.kt). */
+@Serializable
+data class Aufstieg(
+    val hm: Double = 0.0,
+    @SerialName("zeit_s") val zeitS: Double = 0.0,
+    @SerialName("weg_m") val wegM: Double = 0.0,
+    @SerialName("hm_h") val hmH: Double? = null,
+    val liste: kotlinx.serialization.json.JsonArray? = null,
+)
+
+/** Seilspringen (metrics.seil). `versuche` = Serien unter 3 Spruengen, `max_lauf` = Index der Serie mit den meisten Spruengen. */
+@Serializable
+data class SeilZahlen(
+    val serien: Int = 0, val versuche: Int = 0, val spruenge: Int = 0,
+    @SerialName("zeit_s") val zeitS: Double = 0.0,
+    @SerialName("takt_min") val taktMin: Double? = null,
+    @SerialName("max_spruenge") val maxSpruenge: Int? = null,
+    @SerialName("max_lauf") val maxLauf: Int? = null,
+    val liste: kotlinx.serialization.json.JsonArray? = null,
 )
 
 /** Hoehen-Summen einer Schnee-Session (metrics.hoehe, Meter): `ab` = bergab auf den Abfahrten, `auf` = bergauf (Lift). */
@@ -593,6 +617,15 @@ data class Segment(
     @SerialName("sw_gefaelle_pct") val swGefaellePct: Double? = null,
     @SerialName("sw_hoehe_oben") val swHoeheOben: Double? = null,
     @SerialName("sw_hoehe_unten") val swHoeheUnten: Double? = null,
+    // Art des Laufs (LaufArt.kt): "auf" = Aufstieg einer Skitour, "seil" = Serie beim Seilspringen, sonst null.
+    val art: String? = null,
+    val hm: Double? = null,                                              // Aufstieg: Hoehenmeter, je Stunde, Steigung in %
+    @SerialName("hm_h") val hmH: Double? = null,
+    @SerialName("steigung_pct") val steigungPct: Double? = null,
+    val spruenge: Int? = null,                                           // Serie: Spruenge, Takt (1/min), Puls
+    @SerialName("takt_min") val taktMin: Double? = null,
+    @SerialName("hr_avg") val hrAvg: Double? = null,
+    @SerialName("hr_max") val hrMax: Double? = null,
 ) {
     /** Hoechste Last im Lauf (g mit Schwerkraft): Beschleunigung vor GPS, aeltere Auswertung aus sqrt(1 + g_quer²) (wie Web). */
     fun swLastMaxWert(): Double? = swAccMax ?: swLastMax ?: swGMax?.let { kotlin.math.sqrt(1.0 + it * it) }

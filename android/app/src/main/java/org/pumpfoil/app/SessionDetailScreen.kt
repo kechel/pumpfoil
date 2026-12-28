@@ -643,6 +643,9 @@ private fun DetailContent(s: SessionDetail, neighbors: Neighbors? = null, onOpen
     // Ski/Snowboard alpin (Gruppe schnee, Web istSchnee 05.12.2026): Abfahrten, Lifte und Schwuenge statt Foil-/Pump-Zahlen in
     // Kacheln, Lauf-Tabelle und Carve-Legende. Ohne Profil (alter Cache-Eintrag) aus der Sportarten-Liste.
     val istSchnee = (s.sportProfil?.gruppe ?: Sportarten.gruppe(s.sportClass)) == "schnee"
+    val istTour = s.sportClass == "ski_touring"
+    // Seilspringen (Web istSeil, 26.12.2026): auf der Stelle — Serien mit Spruengen statt Karte, Strecke, Tempo und Abspielen.
+    val istSeil = s.sportClass == "jump_rope"
     val pumpzahlen = s.sportProfil?.pumpzahlen != false && !istSchnee
     val karteGanzMoeglich = s.sportProfil?.karte == "ganz"
     val hauptGesamt = s.sportProfil?.hauptzahl == "gesamt"
@@ -783,7 +786,7 @@ private fun DetailContent(s: SessionDetail, neighbors: Neighbors? = null, onOpen
         BrettFrage(s, onReload)
         // Am Brett KEIN Hinweis (Jan, 03.10.2026: „einfach ganz weg bei Phone on Board") — dort ist
         // die GPS-Erkennung gewollt; „nur ~47 Hz, braucht 15 Hz" stand so bei einem Nutzer am 07.10.
-        if (mdet?.detection == "gps_only" && mdet.modelSkipped != "board" && !zeigeEingefroren && s.status != "live") {
+        if (mdet?.detection == "gps_only" && !istSeil && mdet.modelSkipped != "board" && !zeigeEingefroren && s.status != "live") {
             val hzEff = mdet.accelHzEffective
             // Sensor pausiert (Rate ok, aber zu wenig Foil-Zeit abgedeckt) — wie PWA lowCoverageWarning.
             val abd = mdet.accelAbdeckung
@@ -1104,7 +1107,7 @@ private fun DetailContent(s: SessionDetail, neighbors: Neighbors? = null, onOpen
         // Am 07.09.2026 nachgezaehlt: 199 solche Sessions bei 82 Nutzern, und 11 Nutzer haben
         // AUSSCHLIESSLICH solche — sechs davon nach einem einzigen Versuch. Fuer die entscheidet
         // genau diese Seite, ob sie es nochmal probieren. Gleiche Anzeige wie in PWA und iOS.
-        if (a != null && (trackForRuns?.points?.size ?: 0) == 0) {
+        if (a != null && !istSeil && (trackForRuns?.points?.size ?: 0) == 0) {
             Card(
                 Modifier.fillMaxWidth().padding(vertical = 8.dp),
                 colors = CardDefaults.cardColors(
@@ -1117,7 +1120,7 @@ private fun DetailContent(s: SessionDetail, neighbors: Neighbors? = null, onOpen
                 }
             }
         }
-        trackForRuns?.let { track ->
+        trackForRuns?.takeUnless { istSeil }?.let { track ->
             val segs = a?.segments.orEmpty()
             // Gewerteter Sprint-Abschnitt (s. sprintHL): die Spurpunkte im Fenster (±0,5 s, wie Web), Schild „100 m"/„60 s".
             val sprintIdx = remember(track, sprintHL, zeitenFuerLaeufe) {
@@ -1168,7 +1171,8 @@ private fun DetailContent(s: SessionDetail, neighbors: Neighbors? = null, onOpen
                     val liste = when {
                         g != null -> (g.iStart..minOf(g.iEnd, n - 1)).toList()
                         v != null -> (0 until n).filter { idxMs(it) >= v.tStartMs - 20000 && idxMs(it) <= v.tStartMs + v.durationS * 1000 + 20000 }
-                        segs.isNotEmpty() -> segs.flatMap { x -> (x.iStart..minOf(x.iEnd, n - 1)).toList() }
+                        segs.isNotEmpty() -> segs.zeitfolge().flatMap { k -> (segs[k].iStart..minOf(segs[k].iEnd, n - 1)).toList() }
+                            .let { l -> if (segs.any { it.istAufstieg }) l.distinct().sorted() else l }   // Aufstieg und Abfahrt teilen sich am Gipfel Punkte
                         else -> (0 until n).toList()
                     }
                     Wiedergabe(liste.toIntArray(), DoubleArray(liste.size) { idxMs(liste[it]) }, track.points.map { GeoPoint(it.second, it.first) })
@@ -1385,16 +1389,16 @@ private fun DetailContent(s: SessionDetail, neighbors: Neighbors? = null, onOpen
                             // Sprint-Ebene an: Wert des Fensters hinter der Nummer, wie in der Event-Wertung (100 m = Zeit + km/h,
                             // 1 min = km/h + Strecke), in der Sprint-Farbe — ausser auf dem gewaehlten Knopf.
                             val ebeneFarbe = if (MaterialTheme.colorScheme.background.luminance() < 0.5f) Color(0xFFF0ABFC) else Color(0xFFA21CAF)
-                            segs.indices.forEach { i ->
+                            segs.zeitfolge().forEach { i ->
                                 val aktiv = selectedRun == i
                                 val ebeneWert = sprintEbeneDaten?.get(i)?.let { kennzahlWert(it.kz, it.wert) }
                                 FilterChip(
                                     selected = aktiv,
                                     onClick = { selectedRun = if (aktiv) null else i },
                                     label = {
-                                        if (ebeneWert == null) Text("${i + 1}")
+                                        if (ebeneWert == null) Text(segs.laufNr(i))
                                         else Row {
-                                            Text("${i + 1}")
+                                            Text(segs.laufNr(i))
                                             Spacer(Modifier.width(6.dp))
                                             Text(ebeneWert, fontWeight = FontWeight.SemiBold,
                                                 color = if (aktiv) Color.Unspecified else ebeneFarbe)
@@ -1475,16 +1479,44 @@ private fun DetailContent(s: SessionDetail, neighbors: Neighbors? = null, onOpen
             fun dist(x: Double) = if (x < 1000) "%.0f m".format(x) else "%.2f km".format(x / 1000)
             fun mmssD(x: Double) = fmtLaufDauer(x)
             // Rekord-Läufe (für anklickbare Kacheln -> Lauf auswählen).
-            val bestSpeedIdx = segList.indices.maxByOrNull { segList[it].maxSpeedMps }
-            val longestRunIdx = segList.indices.maxByOrNull { segList[it].durationS }
-            val farthestRunIdx = segList.indices.maxByOrNull { segList[it].distanceM }
+            val erkannt = segList.indices.filterNot { segList[it].istAufstieg }   // laengste/weiteste/schnellste = Abfahrten
+            val bestSpeedIdx = erkannt.maxByOrNull { segList[it].maxSpeedMps }
+            val longestRunIdx = erkannt.maxByOrNull { segList[it].durationS }
+            val farthestRunIdx = erkannt.maxByOrNull { segList[it].distanceM }
             val bestGlideIdx = segList.indices.filter { segList[it].longestGlideS != null }.maxByOrNull { segList[it].longestGlideS ?: 0.0 }
-            val stats = buildList {
-                a.totalDistanceM?.let { add(StatItem(I18n.t("compare.distance"), dist(it))) }
+            val stats = if (istSeil) buildList {
+                // Seilspringen (Web, 26.12.2026): Spruenge und Serien statt Strecke und Tempo
+                m?.seil?.let { w ->
+                    add(StatItem(I18n.t("sd.seilLongest"), w.maxSpruenge?.toString() ?: "–", w.maxLauf?.takeIf { it in segList.indices }, sub = I18n.t("sd.seilJumps")))
+                    longestRunIdx?.let { add(StatItem(I18n.t("sd.seilLongestTime"), mmssD(segList[it].durationS), it)) }
+                    add(StatItem(I18n.t("sd.seilJumps"), "${w.spruenge}"))
+                    add(StatItem(I18n.t("sd.seilStreaks"), "${w.serien}"))
+                    add(StatItem(I18n.t("sd.seilAttempts"), "${w.versuche}"))
+                    add(StatItem(I18n.t("sd.swRhythm"), w.taktMin?.let { "${Math.round(it)} /min" } ?: "–"))
+                    add(StatItem(I18n.t("sd.seilTime"), mmssD(w.zeitS)))
+                }
+                s.durationMs?.let { d -> add(StatItem(I18n.t("sd.duration"), mmssD(((s.trimEndMs ?: d) - (s.trimStartMs ?: 0L)) / 1000.0))) }
+                m?.avgHr?.takeIf { it > 0 }?.let { add(StatItem(I18n.t("sd.avgHr"), "$it")) }
+                m?.maxHr?.takeIf { it > 0 }?.let { add(StatItem(I18n.t("sd.maxHr"), "$it")) }
+            } else buildList {
+                // Ski/Snowboard alpin (Web, 07.12.2026): zuerst die Strecke auf Ski/Board ohne Lifte, dann die Gesamtstrecke MIT Lift
+                if (istSchnee && !istTour) a.foilingDistanceM?.let {
+                    add(StatItem(I18n.t(if (s.sportClass == "ski_alpin") "sd.snowDistSki" else "sd.snowDistBoard"), dist(it))) }
+                a.totalDistanceM?.let { add(StatItem(I18n.t(if (istSchnee && !istTour) "sd.totalDistanceLift" else "compare.distance"), dist(it))) }
                 // Wind (hauptzahl="gesamt"): Dauer der ganzen Fahrt direkt nach der Gesamtstrecke —
                 // aktive Zeit im Zuschnitt (durationMs), nie endedAt - startedAt (Pausen).
                 if (hauptGesamt) s.durationMs?.let { d ->
                     add(StatItem(I18n.t("sd.duration"), mmssD(((s.trimEndMs ?: d) - (s.trimStartMs ?: 0L)) / 1000.0)))
+                }
+                // Skitour (Web, 25.12.2026): nach der ganzen Tour der Aufstieg (ohne Pausen) und die Abfahrten
+                if (istTour) {
+                    m?.aufstieg?.let { w ->
+                        add(StatItem(I18n.t("sd.elevUphill"), "${Math.round(w.hm)} m"))
+                        if (w.zeitS > 0) add(StatItem(I18n.t("sd.climbTime"), mmssD(w.zeitS)))
+                        w.hmH?.let { add(StatItem(I18n.t("sd.climbRate"), "${Math.round(it)} m/h")) }
+                    }
+                    m?.hoehe?.ab?.let { add(StatItem(I18n.t("sd.elevDownhill"), "${Math.round(it)} m")) }
+                    a.foilingDistanceM?.let { add(StatItem(I18n.t("sd.descentDist"), dist(it))) }
                 }
                 // Zusatzzahlen je Sportart (19.10.2026): Fahrten, Fahrzeit, Tempo ganze Fahrt, On-Foil-Anteil.
                 a.sportZahlen?.let { z ->
@@ -1538,13 +1570,13 @@ private fun DetailContent(s: SessionDetail, neighbors: Neighbors? = null, onOpen
                 // 15 von 2265 Sessions) zeigen wir nur die Laufzahl statt eines unsinnigen 12/9.
                 // Schnee: Abfahrten statt Laeufe/Starts (Liftfahrten zaehlen nicht), dazu die Lifte mit Gesamtzeit (Web).
                 if (istSchnee) {
-                    add(StatItem(I18n.t("sd.descents"), "${m?.abfahrten ?: segList.size}"))
+                    add(StatItem(I18n.t("sd.descents"), "${m?.abfahrten ?: erkannt.size}"))
                     m?.lifte?.takeIf { it.isNotEmpty() }?.let { lf ->
                         add(StatItem(I18n.t("sd.lift"), "${lf.size}", sub = mmssD(lf.sumOf { it.dauerS ?: 0.0 })))
                     }
                     // Hoehenmeter bergab auf den Abfahrten und hoechster/tiefster Punkt (schwung_003, 05.12.2026) — nur mit Hoehe.
                     m?.hoehe?.let { h ->
-                        h.ab?.let { add(StatItem(I18n.t("sd.hmDown"), "${Math.round(it)} m", sub = I18n.t("sd.hmDownSub"))) }
+                        if (!istTour) h.ab?.let { add(StatItem(I18n.t("sd.hmDown"), "${Math.round(it)} m", sub = I18n.t("sd.hmDownSub"))) }
                         if (h.max != null && h.min != null)
                             add(StatItem(I18n.t("sd.altitude"), "${Math.round(h.max)} / ${Math.round(h.min)} m"))
                     }
@@ -1590,6 +1622,10 @@ private fun DetailContent(s: SessionDetail, neighbors: Neighbors? = null, onOpen
                         style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(12.dp))
                 }
+            }
+            if (istSeil && s.status != "live" && m?.seil == null) Card(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
+                Text(I18n.t("sd.seilNoData"), style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(12.dp))
             }
             // Lage des Bretts (Handy am Brett) — Zeichnung, Kurven, Kennzahlen; folgt dem gewaehlten Lauf.
             if (s.placement == "board" && !attempts.isNullOrEmpty()) VersuchWahl(attempts.orEmpty(), versuchSel) { i ->
@@ -1638,7 +1674,7 @@ private fun DetailContent(s: SessionDetail, neighbors: Neighbors? = null, onOpen
                 trimStartMs = s.trimStartMs, pausen = s.pauseWindows.orEmpty(),
                 tempo = trackForRuns?.speedsFor(win).orEmpty(),
                 win = win, wattFuer = FoilPhysics.wattRechner(s.foil, weightKg, ohneGrundlast = istWind),
-                zugeklappt = istWind && !ohneFoil, schnee = istSchnee,
+                zugeklappt = istWind && !ohneFoil, schnee = istSchnee, seil = istSeil,
                 onSaved = { fresh -> selectedRun = null; SessionCache.store(fresh); onReload() },
             ) { selectedRun = if (selectedRun == it) null else it }
             // Tempo-Verteilung dieser Session bzw. des gewaehlten Laufs (Web bc91dd51d, docs/TEMPO-VERTEILUNG.md) — nicht bei
@@ -2504,6 +2540,7 @@ private fun RunsTable(
     zugeklappt: Boolean = false,
     // Ski/Snowboard alpin (Web RunsTable schnee, 05.12.2026): Schwung-Spalten statt Pump-/Gleit-/Foil-Spalten.
     schnee: Boolean = false,
+    seil: Boolean = false,   // Seilspringen: Spruenge und Takt statt Strecke und Tempo
     onSaved: (SessionDetail) -> Unit = {},
     onSelect: (Int) -> Unit,
 ) {
@@ -2729,7 +2766,9 @@ private fun RunsTable(
                     modifier = Modifier.clickable { offen = !offen }.padding(vertical = 4.dp))
                 if (!offen) return@Column
             } else {
-                Text("${I18n.t(if (schnee) "sd.descents" else "home.runs")} (${segments.size})", style = MaterialTheme.typography.labelMedium,
+                val auf = segments.count { it.istAufstieg }
+                Text(if (auf > 0) "${I18n.t("sd.descents")} (${segments.size - auf}) · ${I18n.t("sd.climbs")} ($auf)"
+                     else "${I18n.t(if (seil) "sd.seilStreaks" else if (schnee) "sd.descents" else "home.runs")} (${segments.size})", style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             Spacer(Modifier.height(6.dp))
@@ -2739,7 +2778,7 @@ private fun RunsTable(
             // Inhalt ist dann breiter als der Container, und Kopf und Zellen muessen exakt
             // dieselbe Breite haben, sonst laufen sie auseinander.
             val spalten = laufSpalten(segments, win, wattFuer, maxHrImLauf, hrWerteImLauf, hrAbfall, startedAt, tz,
-                                      trimStartMs, pausen, zeitVerborgen, schnee)
+                                      trimStartMs, pausen, zeitVerborgen, schnee, seil)
                 .map { if (zugeklappt && it.key == "power") it.copy(kopf = I18n.t("sd.colFoilDrag")) else it }
             // Sortieren per Tipp auf die Spaltenueberschrift, wie die PWA (Wunsch eines Fahrers,
             // 10.10.2026): erster Tipp aufsteigend, zweiter absteigend; „#" stellt die
@@ -2749,7 +2788,7 @@ private fun RunsTable(
             var sortKey by remember { mutableStateOf<String?>(null) }
             var sortAsc by remember { mutableStateOf(true) }
             val sortSpalte = spalten.firstOrNull { it.key == sortKey }
-            val order = if (sortSpalte == null) segments.indices.toList() else {
+            val order = if (sortSpalte == null) segments.zeitfolge() else {
                 val werte = segments.map { sortSpalte.sortWert(it) }
                 segments.indices.sortedWith { a, b ->
                     val va = werte[a]
@@ -2776,7 +2815,7 @@ private fun RunsTable(
                         modifier = Modifier.width(32.dp).size(16.dp))
                     Text("#", style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.width(24.dp).clickable { sortBy(null) })
+                        modifier = Modifier.width(28.dp).clickable { sortBy(null) })
                     spalten.forEach { sp ->
                         val aktiv = sp.key == sortKey
                         Text(if (aktiv) sp.kopf + (if (sortAsc) " ▲" else " ▼") else sp.kopf,
@@ -2809,21 +2848,22 @@ private fun RunsTable(
                                 tint = if (drin) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.size(16.dp))
                         }
-                        Text("${i + 1}", style = MaterialTheme.typography.bodySmall,
-                            color = if (sel) MaterialTheme.colorScheme.primary else Color.Unspecified,
-                            modifier = Modifier.width(24.dp))
+                        Text(segments.laufNr(i), style = MaterialTheme.typography.bodySmall,
+                            color = if (sel) MaterialTheme.colorScheme.primary else Color.Unspecified, maxLines = 1, softWrap = false,
+                            modifier = Modifier.width(28.dp))
                         spalten.forEach { sp ->
                             Text(sp.wert(seg), style = MaterialTheme.typography.bodySmall, maxLines = 1,
                                 color = if (sel) MaterialTheme.colorScheme.primary else Color.Unspecified,
                                 modifier = Modifier.width(sp.breite.dp).padding(end = 6.dp))
                         }
-                        if (canEdit && zeiten != null) {
+                        // Aufstiege sind gerechnet, nicht erkannt: kein Aussortieren/Kuerzen (Web)
+                        if (canEdit && !seg.istAufstieg && zeiten != null) {
                             IconButton(enabled = !busy, onClick = { kuerzen = i }, modifier = Modifier.size(36.dp)) {
                                 Icon(Icons.Filled.ContentCut, contentDescription = I18n.t("sd.trimRun"),
                                     tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(16.dp))
                             }
                         }
-                        if (canEdit) {
+                        if (canEdit && !seg.istAufstieg) {
                             IconButton(enabled = !busy, onClick = { askExclude = i }, modifier = Modifier.size(36.dp)) {
                                 Icon(Icons.Filled.RemoveCircleOutline, contentDescription = I18n.t("sd.excludeRun"),
                                     tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(18.dp))
@@ -2867,6 +2907,7 @@ private fun laufSpalten(
     pausen: List<List<Long>>,
     zeitVerborgen: Boolean = false,
     schnee: Boolean = false,
+    seil: Boolean = false,
 ): List<LaufSpalte> {
     val einheit = PumpUnit.unitLabel()
     // Die PWA-Keys tragen Platzhalter ({win}, {unit}); I18n.t kennt keine Interpolation.
@@ -2879,6 +2920,16 @@ private fun laufSpalten(
     fun abfall(v: Int?) = if (v == null) "–" else "${if (v > 0) "−" else if (v < 0) "+" else ""}${kotlin.math.abs(v)} bpm"
     val zeigeWatt = wattFuer != null && segments.any { wattFuer(it.avgSpeedMps, it.avgPumpHz) != null }
     fun eine(v: Double?) = if (v == null) "–" else "%.1f".format(v)
+    if (seil) return buildList {
+        fun puls(v: Double?) = v?.let { "${Math.round(it)} bpm" } ?: "–"
+        add(LaufSpalte("start", k("sd.colStart"), 68, { it.tStartMs }) { seg ->
+            Clockmap.laufUhrzeitMs(seg, trimStartMs, pausen)?.let { clockAt(startedAt, tz, it, zeitVerborgen) } ?: "–" })
+        add(LaufSpalte("spruenge", k("sd.seilJumps"), 66, { it.spruenge?.toDouble() }) { seg -> seg.spruenge?.toString() ?: "–" })
+        add(LaufSpalte("duration", k("sd.colDuration"), 56, { it.durationS }) { seg -> fmtLaufDauer(seg.durationS) })
+        add(LaufSpalte("takt", k("sd.swRhythm") + " (/min)", 72, { it.taktMin }) { seg -> seg.taktMin?.let { "${Math.round(it)}" } ?: "–" })
+        add(LaufSpalte("seilHr", k("sd.colHrAvg"), 62, { it.hrAvg }) { seg -> puls(seg.hrAvg) })
+        add(LaufSpalte("seilHrMax", k("sd.colMaxHr"), 62, { it.hrMax }) { seg -> puls(seg.hrMax) })
+    }
     if (schnee) return schneeSpalten(segments, win, hrWerte, startedAt, tz, trimStartMs, pausen, zeitVerborgen)
     return buildList {
         add(LaufSpalte("start", k("sd.colStart"), 68, { it.tStartMs }) { seg ->
@@ -2979,7 +3030,15 @@ private fun schneeSpalten(
             { it.swLastMaxWert() }) { seg -> g2(seg.swLastMaxWert()) })
         if (segments.any { it.swLastMittelWert() != null }) add(LaufSpalte("swLastMittel", I18n.t("sd.swMeanLoad"), 66,
             { it.swLastMittelWert() }) { seg -> g2(seg.swLastMittelWert()) })
-        if (segments.any { it.swHmAb != null }) {
+        if (segments.any { it.istAufstieg }) {
+            // Skitour mit Vorzeichen: bergauf +, bergab −; dazu Hoehenmeter je Stunde (Web tour)
+            fun vz(v: Double?): String = v?.let { x -> Math.round(x).let { r -> (if (r > 0) "+" else if (r < 0) "−" else "") + kotlin.math.abs(r) } } ?: "–"
+            val hm: (Segment) -> Double? = { it.hm ?: it.swHmAb?.let { v -> -v } }
+            val pct: (Segment) -> Double? = { it.steigungPct ?: it.swGefaellePct?.let { v -> -v } }
+            add(LaufSpalte("swHm", I18n.t("sd.colElev") + " (m)", 66, hm) { seg -> vz(hm(seg)) })
+            add(LaufSpalte("swGef", I18n.t("sd.colGrade") + " (%)", 66, pct) { seg -> vz(pct(seg)) })
+            add(LaufSpalte("hmh", "m/h", 50, { it.hmH }) { seg -> seg.hmH?.let { "${Math.round(it)}" } ?: "–" })
+        } else if (segments.any { it.swHmAb != null }) {
             add(LaufSpalte("swHm", I18n.t("sd.colHm"), 58, { it.swHmAb }) { seg -> seg.swHmAb?.let { "${Math.round(it)} m" } ?: "–" })
             add(LaufSpalte("swGef", I18n.t("sd.colSlope"), 66, { it.swGefaellePct }) { seg -> seg.swGefaellePct?.let { "%.1f".format(it) } ?: "–" })
         }

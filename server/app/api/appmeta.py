@@ -1274,11 +1274,17 @@ NAECHSTES: list[dict] = [
          "Export all raw data as CSV or the original file, and finish a recording whose upload got stuck.",
          "Foil statistics show the lowest speed each foil can hold, and the watch statistics can be searched.",
          "See the Performance leaderboards of any day with their points: tap a date on the Performance board, or the Performance button under Records & leaderboard.",   # 28.12.2026, PerformanceTag.kt
+         "Ski touring shows your climbs as runs of their own, with vertical metres, climbing time and climbing rate.",
+         "Jump rope shows jumps, streaks and rhythm instead of distance and speed.",
+         "Ski and snowboard show the distance on skis or board without the lift.",
      ]},
     # 28.12.2026: Tageswertung (PerformanceTag.swift, neue Datei -> xcodegen). Version erst beim Release bumpen (project.yml steht auf 1.1.75).
     {"name": "iPhone + Apple Watch", "version": "1.1.76",
      "items": [
          "See the Performance leaderboards of any day with their points: tap a date on the Performance board, or the Performance button under Records & leaderboard.",
+         "Ski touring shows your climbs as runs of their own, with vertical metres, climbing time and climbing rate.",
+         "Jump rope shows jumps, streaks and rhythm instead of distance and speed.",
+         "Ski and snowboard show the distance on skis or board without the lift.",
      ]},
     {"name": "Wear OS", "version": "1.2.59",
      "items": [
