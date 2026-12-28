@@ -1907,6 +1907,14 @@ Nebenbei gefragt (kein Fehler): Uhr zeigt 2–3 Laeufe, Server 5+ — Uhr zaehlt
   Kategorie, Klick hebt Sprint bzw. laengsten Lauf auf der Karte hervor. Punkte gibt es je Tag: eine Kategorie gehoert der Session mit
   dem besten Wert, die Tageszeit der mit dem groessten Anteil, der Mitmach-Punkt der laengsten — Summe = Punktzahl der Rangliste
   (geprueft an 60 Fahrern). Vor dem 1.1.2027 sind es die Punkte des Probelaufs. ✅ 25.12. Apps (`PerfPunkte.kt` / `PerfPunkte.swift`).
+- ✅ 28.12. Web: **Tageswertung im Ranglisten-Reiter** (Vorschlag eines Fahrers 27.12., Jan 28.12.: Umschalter „filter wie im performance-board"
+  + Kalendertag): Knopf Trichter + „Performance" schaltet Zeitraum, Region, Accel/Freunde, Foil, Teams und Rekord-Kacheln weg und zeigt die vier
+  Board-Kategorien eines Tages (UTC, ab 1.8.2026) hintereinander, je Top 10 mit Punkten, darunter ich + Freunde. Steht nur in der Adresse
+  (`?tab=bestenliste&ptag=JJJJ-MM-TT[&psport=mix]`), gemerkte Filter bleiben. Im Board fuehren Datum und Tagespunkte des Rasters dorthin.
+  Server `GET /api/community/performance/tag` aus denselben Tageswerten wie Raster und Saison (nicht `leaders`: keine Sperren, Frist, Punkte);
+  an echten Daten 280 von 280 Plaetzen gleich dem Raster. `friends=`/`region=` wirken auf `/performance*` nicht mehr (haetten den gemeinsamen
+  10-min-Cache eingeengt). Web `PerformanceTag.tsx`. **🔲 Apps erst, wenn es im Web gut ist (Jan 28.12.)**, 🔲 dann Changelog-Punkt.
+  🔲 Eigener Chat fuer die Saison (selber Fahrer): offen, Vorschlag abwarten, ob es im Januar Bedarf gibt.
 - 📝 **PLAN sichtbarer machen:** (1) Abzeichen am Reiter („Saison 2027“, ab 1.1.), (2) Streifen „Sieger von gestern“ (vier Kategorien)
   oben im Reiter Rekorde mit Verweis aufs Board, (3) Community oeffnet mit Performance statt Rekorden — erst nach (1)/(2) entscheiden.
 - ✅ 24.12. **Sperren im Performance-Board** (`server/app/perf_sperre.py`, Tabelle `perf_sperren`, Test test_perf_sperre.py): nur ein Admin,

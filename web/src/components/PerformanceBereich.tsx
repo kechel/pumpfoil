@@ -9,7 +9,7 @@ import { Avatar, Card, Spinner } from "./ui";
 import { Flagge } from "./Flagge";
 import { openDmOverlay } from "./DmWidget";
 import { Reiterleiste } from "./Reiter";
-import { KATS, KatIcon, wertText, type Kat } from "./perfKats";
+import { KATS, KatIcon, tagUrl, wertText, zielUrl, type Kat } from "./perfKats";
 import { sportLabel, standardSportart } from "../lib/sportClass";
 import { BeatIcon, CalendarCheckIcon, DailyAverageIcon, PlaceLineIcon, PlacingGridIcon, MedalIcon, PodiumIcon, SeasonCupIcon, TrophyIcon } from "./Icons";
 
@@ -24,12 +24,6 @@ import { BeatIcon, CalendarCheckIcon, DailyAverageIcon, PlaceLineIcon, PlacingGr
 type Zeile = { tag: string; wert: number; platz: number; feld: number; perzentil: number; session_id: number; run_idx?: number;
   // laufender Tag (UTC): Platz und Feld aendern sich noch, Server rechnet alle ~10 min neu -> gelb hinterlegt
   vorlaeufig?: boolean };
-// Ziel eines Verweises: direkt der Lauf (?run=), bei Sprints mit eingeschalteter Sprint-Anzeige (&sprint=) — wie die
-// Bestenlisten (Jan 20.11.2026). Tagessumme (foil_time_day) hat keinen Lauf -> nur die Session.
-function zielUrl(k: string, z: { session_id: number; run_idx?: number }): string {
-  if (z.run_idx == null) return `/sessions/${z.session_id}`;
-  return `/sessions/${z.session_id}?run=${z.run_idx}${k.startsWith("sprint_") ? `&sprint=${k}` : ""}`;
-}
 const BUCKETS: [string, (p: number) => boolean][] = [
   ["1", (p) => p === 1], ["2", (p) => p === 2], ["3", (p) => p === 3],
   ["4–5", (p) => p >= 4 && p <= 5], ["6–10", (p) => p >= 6 && p <= 10],
@@ -154,7 +148,7 @@ function PerformanceInhalt() {
             <UebersichtTab je={je} alle={alle} tage={tage} saison={daten?.saison}
               nachSchnitt={nachSchnitt} onSchnitt={schnittSetzen}
               onRangliste={daten?.saison?.rangliste ? () => { saisonZeigen(true); window.scrollTo({ top: 0 }); } : undefined} />
-            <VerlaufTab je={je} alle={alle} tage={tage} regel={daten?.saison?.regel} />
+            <VerlaufTab je={je} alle={alle} tage={tage} regel={daten?.saison?.regel} sport={sport} />
             <p className="text-xs text-slate-400">{t("perf.hinweis")}</p>
           </>
         )}
@@ -577,7 +571,7 @@ function tagesPunkte(je: Record<Kat, Zeile[]>, tag: string, r: Saison["regel"]):
   return da ? p + r.mitmachen : null;
 }
 
-function VerlaufTab({ je, alle, tage, regel }: { je: Record<Kat, Zeile[]>; alle: Zeile[]; tage: string[]; regel?: Saison["regel"] }) {
+function VerlaufTab({ je, alle, tage, regel, sport }: { je: Record<Kat, Zeile[]>; alle: Zeile[]; tage: string[]; regel?: Saison["regel"]; sport: string }) {
   const t = useT();
   // Punkte je Tag + bester Tag (Vorschlag eines Fahrers, 21.11.2026: Punkte-Zeile unter dem Raster, feste Spalte „best").
   // Bester Tag bei Gleichstand: der fruehere (wer zuerst).
@@ -629,13 +623,15 @@ function VerlaufTab({ je, alle, tage, regel }: { je: Record<Kat, Zeile[]>; alle:
               <tr>
                 <th className="sticky left-0 z-10 perf-fest" />
                 {[...tage].reverse().map((d) => (
-                  <th key={d} className={`px-0.5 pb-1 font-normal ${vorl.has(d) ? "rounded-t bg-amber-300/40 text-amber-800 dark:bg-amber-400/25 dark:text-amber-200" : "text-slate-400"}`}
-                    title={vorl.has(d) ? `${d} · ${t("perf.vorlaeufig")}` : d}>{tagKurz(d)}</th>
+                  // Datum und Tagespunkte oeffnen die Tageswertung im Reiter Ranglisten (Vorschlag eines Fahrers 27.12., Jan 28.12.2026)
+                  <th key={d} className={`p-0 font-normal ${vorl.has(d) ? "rounded-t bg-amber-300/40 text-amber-800 dark:bg-amber-400/25 dark:text-amber-200" : "text-brand-700 dark:text-brand-300"}`}>
+                    <Link to={tagUrl(d, sport)} title={vorl.has(d) ? `${d} · ${t("perf.vorlaeufig")}` : d}
+                      className="block px-0.5 pb-1.5 pt-2 underline decoration-dotted underline-offset-2 hover:decoration-solid">{tagKurz(d)}</Link></th>
                 ))}
                 {leerSpalten.map((i) => <th key={`leer${i}`} className="px-0.5 pb-1 font-normal text-slate-400">–</th>)}
                 {best && <th className={`sticky right-0 z-10 border-l-2 border-brand-500 pb-1 pl-1.5 font-normal ${stickyBg}`}>
                   <div className="text-[10px] font-semibold uppercase leading-none text-brand-700 dark:text-brand-300">{t("perf.best")}</div>
-                  <div className="text-slate-400">{tagKurz(best)}</div></th>}
+                  <Link to={tagUrl(best, sport)} title={best} className="block text-brand-700 underline decoration-dotted underline-offset-2 hover:decoration-solid dark:text-brand-300">{tagKurz(best)}</Link></th>}
               </tr>
             </thead>
             <tbody>
@@ -674,7 +670,8 @@ function VerlaufTab({ je, alle, tage, regel }: { je: Record<Kat, Zeile[]>; alle:
                       <span className="hidden sm:inline">{t("perf.punkteTag")}</span></span></th>
                   {[...tage].reverse().map((d) => (
                     <td key={d} className={`pt-1 text-center text-sm font-bold tabular-nums text-slate-100 ${vorl.has(d) ? "bg-amber-300/40 dark:bg-amber-400/25" : ""}`}
-                      title={`${d} · ${t("perf.punkteTag")}`}>{punkte.get(d) ?? ""}</td>
+                      title={`${d} · ${t("perf.punkteTag")}`}>
+                      {punkte.has(d) && <Link to={tagUrl(d, sport)} className="block py-1 hover:text-brand-700 hover:underline dark:hover:text-brand-300">{punkte.get(d)}</Link>}</td>
                   ))}
                   {best && <td className={`sticky right-0 z-10 border-l-2 border-brand-500 pl-1.5 pt-1 text-center text-sm font-bold tabular-nums text-brand-700 dark:text-brand-300 ${stickyBg}`}>
                     {punkte.get(best)}</td>}
@@ -684,6 +681,7 @@ function VerlaufTab({ je, alle, tage, regel }: { je: Record<Kat, Zeile[]>; alle:
           </table>
           </div>
         </div>
+        {tage.length > 0 && <p className="mt-2 text-sm text-slate-300">{t("perf.tagHint")}</p>}
         {punkte.size > 0 && <p className="mt-1 text-xs text-slate-400">{t("perf.punkteHint")}</p>}
         <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-slate-400">
           <span>{t("perf.legende")}</span>
@@ -770,7 +768,7 @@ function PlatzLinie({ reihe, kat }: { reihe: Zeile[]; kat: string }) {
 }
 
 // Legende fuer den gelb hinterlegten laufenden Tag (Jan 20.11.2026: „drunter in der Legende … Preliminary Results")
-function VorlHinweis() {
+export function VorlHinweis() {
   const t = useT();
   return (
     <div className="mt-1 flex items-center gap-2 text-xs text-slate-400">

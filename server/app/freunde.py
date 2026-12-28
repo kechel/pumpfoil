@@ -66,6 +66,10 @@ class FreundeFilter:
             from urllib.parse import parse_qs
             from . import regionen
             region = (parse_qs(qs).get("region") or ["all"])[0]
+            # Das Performance-Board kennt keine Filter: seine Tageswerte sind fuer alle dieselben und 10 min gecacht — ein
+            # mitgeschickter Filter (die Community-Seite haengt `friends=1` an alles) darf sie nie einengen (28.12.2026).
+            if scope["path"].startswith("/api/community/performance"):
+                an, region = False, "all"
             token = _NUR_FREUNDE.set(an)
             token_r = regionen.setzen(region)
             try:

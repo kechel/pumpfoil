@@ -13,7 +13,7 @@ import json
 import logging
 import threading
 import time
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 
 from fastapi import APIRouter, Body, Depends, HTTPException, Query, Request, status
 from sqlalchemy import Float, Integer, Numeric, and_, case, cast, false, func, literal, not_, or_, true
@@ -4326,6 +4326,117 @@ def performance_kurz(sport: str = "pumpfoil", user: models.User = Depends(curren
         if mein["punkte"] > 0:
             saison["rang"] = 1 + sum(1 for e in tab.values() if e["punkte"] > mein["punkte"])
     return {"sport": sport, **beste[1], "vorlaeufig": beste[1]["tag"] >= jetzt.date().isoformat(), "saison": saison}
+
+
+@router.get("/performance/tag")
+def performance_tag(tag: str, sport: str = "pumpfoil", user: models.User = Depends(current_user), db: Session = Depends(get_db)) -> dict:
+    """Tageswertung (Vorschlag eines Fahrers 27.12.2026, Jan 28.12.: im Ranglisten-Tab, „filter wie im performance-board"): die vier
+    Kategorien eines Kalendertags (UTC), je Kategorie Top 10, darunter die eigene Zeile und die Freunde mit echtem Platz.
+
+    Gerechnet aus denselben Tageswerten wie das Raster und die Saison (`_perf_tageswerte`), nicht aus `leaders`: nur so passen
+    Platz und Punkte in jedem Fall zusammen (Sperren, Einreichfrist, Gleichstand). Ein Tag ausserhalb der Daten wird auf den
+    ersten bzw. den laufenden Tag gesetzt; die Antwort nennt den gezeigten Tag."""
+    sport = "pumpfoil+foil_scoot" if "foil_scoot" in sport else "pumpfoil"
+    try:
+        d = date.fromisoformat(tag)
+    except ValueError:
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, "tag: YYYY-MM-DD") from None
+    ab, heute = PERF_AB.date(), datetime.now(timezone.utc).date()
+    d = min(max(d, ab), heute)
+    iso = d.isoformat()
+    out: dict = {"sport": sport, "tag": iso, "ab": ab.isoformat(), "heute": heute.isoformat(), "vorlaeufig": d >= heute,
+                 "min_feld": PERF_MIN_FELD, "kategorien": {}, "quellen": []}
+    if not _perf_offen(user):
+        return out
+    try:   # Federation: solange nicht jeder Partner seinen Stand gemeldet hat, ist der Tag vorlaeufig (wie im Raster)
+        from ..federation.bestenlisten import performance_vorlaeufig_ab
+        fed_ab = performance_vorlaeufig_ab(db)
+        out["vorlaeufig"] = out["vorlaeufig"] or (fed_ab is not None and iso >= fed_ab)
+    except Exception:
+        log.exception("performance federation vorlaeufig")
+    spalten = _perf_kategorien()
+    beginn = datetime(d.year, d.month, d.day, tzinfo=timezone.utc)
+
+    def sessions(viewer_id: int | None, uids: list[int]) -> dict:
+        """{(kategorie, user_id): (session_id, bester Wert, Tagessumme)} — bei Gleichstand die fruehere Session."""
+        aus: dict = {}
+        zeilen = (_community(db.query(S.user_id, S.id, *[spalten[k] for k in SAISON_KATS]), viewer_id, False, sport)
+                  .filter(S.user_id.in_(uids or [-1]), S.started_at >= beginn, S.started_at < beginn + timedelta(days=1),
+                          perf_frist.bedingung()).order_by(S.started_at, S.id).all())
+        for z in zeilen:
+            for i, kat in enumerate(SAISON_KATS):
+                v = float(z[2 + i] or 0)
+                if v <= 0:
+                    continue
+                alt = aus.get((kat, z[0]))
+                aus[(kat, z[0])] = (z[1], v, v) if alt is None else (*((z[1], v) if v > alt[1] else alt[:2]), alt[2] + v)
+        return aus
+
+    # Die eigenen Werte frisch dazu (wie im Raster): die gemeinsamen Tageswerte sind bis zu 10 min alt und lassen ein
+    # verstecktes Konto weg — sein Besitzer sieht sich trotzdem.
+    eigene = {} if perf_sperre.gesperrt(perf_sperre.alle(db), user.id, iso) else sessions(user.id, [user.id])
+    fids = freund_ids(db, user.id) - {user.id}
+    felder: dict[str, dict] = {}
+    for kat in SAISON_KATS:
+        werte = dict(_perf_tageswerte(db, sport, kat, spalten[kat]).get(iso, {}))
+        if (kat, user.id) in eigene:
+            _sid, bester, summe = eigene[(kat, user.id)]
+            werte[user.id] = max(summe if kat in _PERF_SUMME else bester, werte.get(user.id, 0.0))
+        felder[kat] = werte
+    alle = {u for w in felder.values() for u in w}
+    ints = [u for u in alle if isinstance(u, int)]
+    info = {i: (n, av) for i, n, av in db.query(U.id, NAME, U.avatar_url).filter(U.id.in_(ints or [-1]))}
+    extra: dict = {}
+    try:   # Federation: Partner-Fahrer („fed:<partner>:<kennung>") mit Namen und Heimat
+        from ..federation.bestenlisten import saison_partner
+        extra = saison_partner(db, [u for u in alle if isinstance(u, str)])
+    except Exception:
+        log.exception("performance tag: Partner nicht benannt")
+    for k, x in extra.items():
+        info[k] = (x["name"], x.get("avatar_url"))
+
+    def ist_freund(u) -> bool:
+        return (u in fids) if isinstance(u, int) else (extra.get(u, {}).get("schatten") in fids)
+
+    gezeigt: set = set()
+    for kat, werte in felder.items():
+        reihe = sorted(werte, key=lambda u: (-werte[u], ((info.get(u) or ("",))[0] or "").casefold(), str(u)))
+        sortiert = sorted(werte.values(), reverse=True)
+        gewertet = len(werte) >= PERF_MIN_FELD
+
+        def zeile(u) -> dict:
+            platz = 1 + sum(1 for x in sortiert if x > werte[u])
+            n, av = info.get(u) or (None, None)
+            z = {"user_id": u if isinstance(u, int) else None, "name": n or "—", "avatar_url": av, "wert": round(werte[u], 3),
+                 "platz": platz, "punkte": SAISON_PUNKTE[platz - 1] if gewertet and platz <= len(SAISON_PUNKTE) else 0, "_u": u}
+            if u in extra:
+                z.update(heimat=extra[u].get("heimat"), land=extra[u].get("land"))
+            return z
+        top = reihe[:10]
+        unten = [u for u in reihe[10:] if u != user.id and ist_freund(u)][:FREUNDE_MAX]
+        ich = user.id if user.id in werte and user.id not in top else None
+        gezeigt |= set(top) | set(unten) | ({ich} if ich else set())
+        out["kategorien"][kat] = {"feld": len(werte), "gewertet": gewertet, "top": [zeile(u) for u in top],
+                                  "ich": zeile(ich) if ich else None, "freunde": [zeile(u) for u in unten]}
+    # Session, Lauf und Flagge erst fuer die gezeigten Fahrer
+    uids = [u for u in gezeigt if isinstance(u, int)]
+    je = {**sessions(None, uids), **eigene}
+    laender = _laender(db, set(uids))
+    from ..teams import lauf_dazu
+    alle_zeilen: list[dict] = []
+    for kat, x in out["kategorien"].items():
+        zeilen = x["top"] + x["freunde"] + ([x["ich"]] if x["ich"] else [])
+        for z in zeilen:
+            u = z.pop("_u")
+            z["session_id"] = je[(kat, u)][0] if (kat, u) in je else None
+            if isinstance(u, int):
+                z["land"] = laender.get(u)
+        if kat not in _PERF_SUMME:
+            lauf_dazu(db, {"run_distance": "distance"}.get(kat, kat), zeilen)
+        alle_zeilen += zeilen
+    mix_abzeichen(db, sport, alle_zeilen)
+    out["quellen"] = quellen(db, session_ids={z["session_id"] for z in alle_zeilen if z["session_id"]})
+    return out
 
 
 def _punkte_je_session(db: Session, sport: str, user: models.User) -> dict[int, dict]:

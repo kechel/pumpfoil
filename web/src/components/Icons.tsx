@@ -115,6 +115,13 @@ export const LogoutIcon = ({ className = base }: P) => (
   </svg>
 );
 
+/** Trichter: Filter. */
+export const FilterIcon = ({ className = base }: P) => (
+  <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M3 5h18l-7 8.5V19l-4 2v-7.5z" />
+  </svg>
+);
+
 export const ChevronIcon = ({ className = base }: P) => (
   <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
     <polyline points="9 18 15 12 9 6" />

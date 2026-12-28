@@ -15,6 +15,8 @@ import { Flagge } from "../components/Flagge";
 import { SocialFeed } from "../components/SocialFeed";
 import { Reiterleiste, useReiter, type ReiterDef } from "../components/Reiter";
 import { PerformanceBereich } from "../components/PerformanceBereich";
+import { PerformanceTag, PerfSportWahl, TagWahl, gesternUtc, heuteUtc, tagAusAdresse } from "../components/PerformanceTag";
+import { perfSport, type PerfSport } from "../components/perfKats";
 import BestenlisteBildDialog from "../components/BestenlisteBildDialog";
 import TeamListenKachel from "../components/TeamListenKachel";
 import TeamWappen, { teamInitialen } from "../components/TeamWappen";
@@ -26,7 +28,7 @@ import { SessionRow } from "../components/SessionRow";
 import { Lightbox } from "../components/Lightbox";
 import { VideoModal, ytId } from "../components/VideoModal";
 import { TrackPreview } from "../components/TrackPreview";
-import { CommunityIcon, PlayIcon, HeartIcon, LocationIcon, FoilIcon, WatchIcon, FlagIcon, ShareIcon, TeamIcon } from "../components/Icons";
+import { CommunityIcon, PlayIcon, HeartIcon, LocationIcon, FilterIcon, FoilIcon, WatchIcon, FlagIcon, ShareIcon, TeamIcon } from "../components/Icons";
 import { CommunityStats } from "../components/CommunityStats";
 import { useAccelDefault } from "../lib/useAccelDefault";
 import { useI18n, useT } from "../i18n";
@@ -929,6 +931,24 @@ function CommunitySection() {
   const regionAuswahl = regionKeys.length > 1 && (
     <RegionAuswahl keys={regionKeys} wert={region} onWahl={setRegion} name={regionName} titel={t("region.basis")} />
   );
+  // „Filter wie im Performance-Board" (Jan 28.12.2026): Umschalter + Kalendertag. Steht nur in der Adresse (`ptag`, `psport`), damit
+  // die gemerkten Filter der Rangliste unberuehrt bleiben und nach dem Ausschalten wieder gelten.
+  const ptag = tagAusAdresse(sp.get("ptag"));
+  const psport = perfSport(sp.get("psport") === "mix" ? "pumpfoil+foil_scoot" : "pumpfoil");
+  const perfZeigen = (tag: string | null, s: PerfSport = psport) => setSp((alt) => {
+    const n = new URLSearchParams(alt);
+    n.set("tab", "bestenliste");
+    if (tag) n.set("ptag", tag); else n.delete("ptag");
+    if (tag && s !== "pumpfoil") n.set("psport", "mix"); else n.delete("psport");
+    return n;
+  }, { replace: true });
+  const perfKnopf = (
+    <button type="button" aria-pressed={!!ptag} title={t("perf.tagInfo")}
+      onClick={() => (ptag ? perfZeigen(null) : perfZeigen(period === "today" ? heuteUtc() : gesternUtc(), perfSport(sport)))}
+      className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-sm ${ptag ? "bg-brand-500 font-semibold text-slate-950" : "bg-slate-800 font-medium text-slate-200 hover:bg-slate-700"}`}>
+      <FilterIcon className="h-4 w-4" />{t("tab.performance")}
+    </button>
+  );
   const sportAuswahl = (sportListe.length > 1) && (
     <select value={sport} onChange={(e) => setSport(e.target.value)}
       className="max-w-[14rem] truncate rounded-lg border border-slate-700 bg-slate-900 px-2 py-1 text-sm font-medium text-slate-100">
@@ -989,9 +1009,13 @@ function CommunitySection() {
           Kacheln. Eine Gruppierung nach Region kommt spaeter. */}
       {tab === "bestenliste" && <>
         <div className="mb-4 flex flex-wrap items-center gap-1">
-          {zeitKnoepfe}
-          <span className="ml-auto flex flex-wrap gap-1">{regionAuswahl}{sportAuswahl}</span>
+          {ptag ? <TagWahl tag={ptag} onTag={(x) => perfZeigen(x)} /> : zeitKnoepfe}
+          <span className="ml-auto flex flex-wrap gap-1">
+            {perfKnopf}
+            {ptag ? <PerfSportWahl sport={psport} onSport={(s) => perfZeigen(ptag, s)} /> : <>{regionAuswahl}{sportAuswahl}</>}
+          </span>
         </div>
+        {ptag ? <PerformanceTag tag={ptag} sport={psport} onTag={(x) => perfZeigen(x)} /> : <>
         {/* Grundlage der Region und, wer keine Nationalitaet hat, warum er fehlt — mit dem Weg zur Einstellung. */}
         {region !== "all" && (
           <p className="-mt-2 mb-4 text-sm text-slate-400">
@@ -1019,6 +1043,7 @@ function CommunitySection() {
         )}
         <RecordGrid rec={data?.[period as keyof CommunityRecords]} showSpot sport={sport} />
         <Quellen quellen={(data?.[period as keyof CommunityRecords] as { quellen?: string[] } | undefined)?.quellen} />
+        </>}
       </>}
       {tab === "performance" && <PerformanceBereich />}
       {tab === "medien" && <>

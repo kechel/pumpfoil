@@ -871,6 +871,15 @@ export interface SaisonZeile { user_id: number | null; fid?: number | null; heim
   platzpunkte: number; tage: number; rank: number | null;   // null nur in der Ø-Liste: noch zu wenige Tage
   kats?: Record<string, number>; schnitt?: number }   // Platzpunkte je Kategorie (04.12.2026, aeltere Server ohne)
 
+/** Zeile der Tageswertung (/performance/tag): Platz mit Gleichstand, `punkte` nach der Saison-Regel (0 = keine). */
+export interface PerfTagZeile {
+  user_id: number | null; name: string; avatar_url: string | null; land?: string | null; heimat?: string | null;
+  wert: number; platz: number; punkte: number; session_id: number | null; run_idx?: number; sportarten?: string[];
+}
+export interface PerfTag {
+  sport: string; tag: string; ab: string; heute: string; vorlaeufig: boolean; min_feld: number; quellen: string[];
+  kategorien: Record<string, { feld: number; gewertet: boolean; top: PerfTagZeile[]; ich: PerfTagZeile | null; freunde: PerfTagZeile[] }>;
+}
 export interface LeaderRow {
   user_id?: number | null;   // fuer den Online-Punkt am Profilbild (Server additiv seit 01.10.2026)
   name: string;
@@ -2143,6 +2152,9 @@ export const api = {
     wert?: number; vorlaeufig?: boolean;
     saison?: { jahr: number; gestartet: boolean; punkte: number; tage: number; rang: number | null; fahrer: number } }>(
     `/api/community/performance/kurz?sport=${encodeURIComponent(sport)}`),
+  // Tageswertung im Ranglisten-Reiter (28.12.2026): die vier Board-Kategorien eines Kalendertags (UTC)
+  performanceTag: (tag: string, sport = "pumpfoil") => req<PerfTag>(
+    `/api/community/performance/tag?tag=${tag}&sport=${encodeURIComponent(sport)}`),
   // Performance-Reiter (18.11.2026): eigene Tagesplatzierungen je Kategorie, weltweit je Sportart.
   performance: (sport = "pumpfoil", jahr?: number) => req<{ sport: string; min_feld: number; ab: string;
     kategorien: Record<string, { tag: string; wert: number; platz: number; feld: number; perzentil: number; session_id: number }[]>;

@@ -274,3 +274,56 @@ def test_punkte_je_session(client):
     assert meine and meine[0]["punkte"] == sum(p.values())
     _, fremd = _konto(client, f"perf-pkt-fremd-{k}@t.de")
     assert client.get(f"/api/community/performance/session/{lang}", headers=fremd).json()["kategorien"] == []
+
+
+def test_tageswertung(client):
+    """/performance/tag (28.12.2026): Top 10 je Kategorie eines Tages, darunter ich und Freunde mit echtem Platz; Plaetze und Punkte wie
+    im Raster und in der Saison-Regel, Verweis auf den Lauf, Filter der Community-Seite wirken nicht."""
+    from app import models
+    from app.api import community
+    from app.db import SessionLocal
+    community._PERF_CACHE.clear()
+    k = secrets.token_hex(3)
+    tag = datetime(2026, 9, 14, 10, tzinfo=timezone.utc)
+    ich, kopf = _konto(client, f"perf-tag-{k}@t.de")
+    andere = [_nutzer(f"perf-tag-{i}-{k}@t.de") for i in range(13)]
+    for i, uid in enumerate(andere):                                  # Sprint 8.0, 7.9, ... — die ersten zwei gleichauf
+        _session(uid, tag, 8.0 if i < 2 else 8.0 - i / 10, 900.0 - 10 * i, 600.0)
+    mein = _session(ich, tag, 5.0, 2000.0, 100.0)                     # Sprint: letzter (14.), laengster Lauf: 1.
+    zweite = _session(ich, tag + timedelta(hours=2), 4.0, 100.0, 700.0)   # Tageszeit 800 s: 1., groesster Anteil hier
+    db = SessionLocal()
+    try:
+        a, b = sorted((ich, andere[11]))
+        db.add(models.Friendship(user_lo=a, user_hi=b, status="accepted", requester_id=ich))
+        db.commit()
+    finally:
+        db.close()
+    community._PERF_CACHE.clear()
+    d = client.get("/api/community/performance/tag?tag=2026-09-14&friends=1&region=PL", headers=kopf).json()
+    assert (d["tag"], d["vorlaeufig"], d["ab"]) == ("2026-09-14", False, "2026-08-01")
+    assert list(d["kategorien"]) == list(community.SAISON_KATS)
+    s = d["kategorien"]["sprint_100m"]
+    assert s["feld"] == 14 and s["gewertet"] and len(s["top"]) == 10
+    assert [(z["platz"], z["punkte"]) for z in s["top"][:3]] == [(1, 25), (1, 25), (3, 16)]
+    assert s["top"][0]["run_idx"] == 1 and s["top"][0]["session_id"] and "_u" not in s["top"][0]
+    assert (s["ich"]["user_id"], s["ich"]["platz"], s["ich"]["punkte"], s["ich"]["session_id"]) == (ich, 14, 0, mein)
+    assert [(z["user_id"], z["platz"]) for z in s["freunde"]] == [(andere[11], 12)]
+    lauf = d["kategorien"]["run_distance"]
+    assert (lauf["top"][0]["user_id"], lauf["top"][0]["run_idx"], lauf["ich"]) == (ich, 2, None)
+    zeit = d["kategorien"]["foil_time_day"]["top"][0]
+    assert (zeit["user_id"], zeit["wert"], zeit["session_id"], "run_idx" in zeit) == (ich, 800.0, zweite, False)
+    assert d["kategorien"]["sprint_60s"] == {"feld": 0, "gewertet": False, "top": [], "ich": None, "freunde": []}
+    # dieselben Plaetze wie im eigenen Raster
+    raster = client.get("/api/community/performance", headers=kopf).json()["kategorien"]
+    for kat, x in d["kategorien"].items():
+        z = [r for r in raster[kat] if r["tag"] == "2026-09-14"]
+        meine = x["ich"] or next((r for r in x["top"] if r["user_id"] == ich), None)
+        assert [(r["platz"], r["feld"]) for r in z] == ([(meine["platz"], x["feld"])] if meine else [])
+    # der mitgeschickte Filter hat die gemeinsamen Tageswerte nicht eingeengt
+    assert len(community._perf_tageswerte(SessionLocal(), "pumpfoil", "sprint_100m",
+                                          community._perf_kategorien()["sprint_100m"])["2026-09-14"]) == 14
+    # ausserhalb der Daten: auf den Rand gesetzt; Unsinn: 422
+    assert client.get("/api/community/performance/tag?tag=2020-01-01", headers=kopf).json()["tag"] == "2026-08-01"
+    zukunft = client.get("/api/community/performance/tag?tag=2099-01-01", headers=kopf).json()
+    assert zukunft["tag"] == zukunft["heute"] and zukunft["vorlaeufig"]
+    assert client.get("/api/community/performance/tag?tag=gestern", headers=kopf).status_code == 422
