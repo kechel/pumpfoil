@@ -57,11 +57,10 @@ object OnlineStatus {
     private val _online = MutableStateFlow<Set<Int>>(emptySet())
     val online: StateFlow<Set<Int>> = _online
 
-    // Supporter-Badge (Web lib/supporter.ts, 23.10.2026): gleiche angemeldete IDs, aber seltener abgefragt —
-    // die Stufe aendert sich hoechstens taeglich. Neue IDs sofort mit dem naechsten Abruf, sonst alle 10 min.
-    private const val SUPPORTER_MS = 10 * 60_000L
-    private var supporterGefragt: Set<Int> = emptySet()
-    private var supporterZeit = 0L
+    // Supporter-Badge (Web lib/supporter.ts, 23.10.2026): gleiche angemeldete IDs, aber gemerkt und selten abgefragt
+    // (SupporterMerker, 29.12.2026) — die Stufe aendert sich hoechstens taeglich.
+    private val merker = SupporterMerker(System.currentTimeMillis())
+    private var gelesen = false
     private val _stufen = MutableStateFlow<Map<Int, Int>>(emptyMap())
     val stufen: StateFlow<Map<Int, Int>> = _stufen
 
@@ -77,6 +76,7 @@ object OnlineStatus {
         if (vordergrund == an) return
         vordergrund = an
         if (an) {
+            gemerkteLesen()
             planen(sofort = true)
             if (takt?.isActive != true) takt = scope.launch {
                 while (isActive) { delay(TAKT_MS); abfragen() }
@@ -96,13 +96,30 @@ object OnlineStatus {
             _online.value = r.toSet()
         } catch (_: Exception) { /* offline oder abgemeldet: Punkte bleiben, wie sie sind */ }
         val jetzt = System.currentTimeMillis()
-        if (!supporterGefragt.containsAll(ids) || jetzt - supporterZeit > SUPPORTER_MS) {
+        val ich = SupporterMerker.idAusToken(Api.token)
+        val faellig = angemeldet.keys.filter { merker.faellig(it, ich, jetzt) }.take(200)
+        if (faellig.isNotEmpty()) {
             try {
-                _stufen.value = Api.supporterStufen(ids)
-                supporterGefragt = ids.toSet()
-                supporterZeit = jetzt
+                merker.uebernehmen(faellig, Api.supporterStufen(faellig), jetzt)
+                _stufen.value = merker.stufen()
+                prefs()?.edit()?.putString("supporter", merker.alsText())?.apply()
             } catch (_: Exception) { /* Badges bleiben, wie sie sind */ }
         }
+    }
+
+    private fun prefs() = Api.kontext()?.getSharedPreferences("pumpfoil", android.content.Context.MODE_PRIVATE)
+
+    private fun gemerkteLesen() {
+        if (gelesen) return
+        val p = prefs() ?: return
+        gelesen = true
+        merker.lesen(p.getString("supporter", null), System.currentTimeMillis())
+        _stufen.value = merker.stufen()
+    }
+
+    /** Nach Feedback oder Bewertung: die eigene Stufe gleich neu holen (darf von jedem Thread kommen). */
+    fun supporterNeu() {
+        scope.launch { merker.eigeneNeu(System.currentTimeMillis()); if (vordergrund) planen() }
     }
 
     private fun planen(sofort: Boolean = false) {
@@ -115,8 +132,9 @@ object OnlineStatus {
 
     // Aufrufe kommen aus DisposableEffect, also immer vom Main-Thread — keine Sperre noetig.
     fun anmelden(id: Int) {
+        gemerkteLesen()
         angemeldet[id] = (angemeldet[id] ?: 0) + 1
-        if ((id !in gefragt || id !in supporterGefragt) && vordergrund) planen()
+        if ((id !in gefragt || merker.faellig(id, null, System.currentTimeMillis())) && vordergrund) planen()
     }
 
     fun abmelden(id: Int) {

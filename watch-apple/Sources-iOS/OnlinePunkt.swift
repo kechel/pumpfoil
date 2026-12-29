@@ -26,11 +26,55 @@ final class OnlineStore: ObservableObject {
 
     /// IDs, die der letzte Abruf als online gemeldet hat.
     @Published private(set) var online: Set<Int> = []
-    /// Supporter-Stufe 1-3 je sichtbarem Supporter (Web lib/supporter.ts, 23.10.2026) — seltener gefragt:
-    /// neue IDs mit dem naechsten Abruf, sonst alle 10 min (die Stufe aendert sich hoechstens taeglich).
+    /// Supporter-Stufe 1-3 (Web lib/supporter.ts, Jan 29.12.2026): eine bekannte Stufe steht sofort da, auch nach einem Neustart.
+    /// Andere Fahrer werden nach 6 h neu gefragt, die eigene Stufe bei jedem Start, nach dem Absenden von Feedback und alle 10 min.
     @Published private(set) var stufen: [Int: Int] = [:]
-    private var supporterGefragt: Set<Int> = []
-    private var supporterZeit: Date = .distantPast
+    /// id -> [Stufe 0-3, zuletzt gefragt (Sekunden seit 1970)]; auch „kein Badge" (0) ist gemerkt.
+    private var gemerkt: [Int: [Double]] = [:]
+    private var eigeneAb: Double = Date().timeIntervalSince1970
+    private static let merkSchluessel = "supporterStufen"
+    private static let eigeneS: Double = 599
+    private static let frischS: Double = 6 * 3600
+    private static let vergessenS: Double = 7 * 24 * 3600   // aelter: lieber kein Badge als ein laengst abgelaufenes
+
+    private init() {
+        let jetzt: Double = Date().timeIntervalSince1970
+        let roh: [String: [Double]] = (UserDefaults.standard.dictionary(forKey: Self.merkSchluessel) as? [String: [Double]]) ?? [:]
+        for (k, v) in roh {
+            guard let id = Int(k), v.count == 2, v[1] <= jetzt, jetzt - v[1] < Self.vergessenS else { continue }
+            gemerkt[id] = v
+        }
+        stufen = Self.mitBadge(gemerkt)
+    }
+
+    private static func mitBadge(_ g: [Int: [Double]]) -> [Int: Int] {
+        var out: [Int: Int] = [:]
+        for (id, v) in g where v[0] > 0 { out[id] = Int(v[0]) }
+        return out
+    }
+
+    private func faellig(_ id: Int, _ ich: Int?, _ jetzt: Double) -> Bool {
+        guard let g = gemerkt[id] else { return true }
+        if id == ich { return g[1] < eigeneAb || jetzt - g[1] >= Self.eigeneS }
+        return jetzt - g[1] >= Self.frischS
+    }
+
+    /// Nach Feedback oder Bewertung: die eigene Stufe gleich neu holen.
+    func supporterNeu() {
+        eigeneAb = Date().timeIntervalSince1970
+        planen(sofort: false)
+    }
+
+    /// Eigene User-ID aus dem Anmelde-Token (Feld `sub`).
+    private static func eigeneId() -> Int? {
+        guard let teile = Api.token?.split(separator: "."), teile.count == 3 else { return nil }
+        var b: String = teile[1].replacingOccurrences(of: "-", with: "+").replacingOccurrences(of: "_", with: "/")
+        while b.count % 4 != 0 { b += "=" }
+        guard let d = Data(base64Encoded: b),
+              let o = try? JSONSerialization.jsonObject(with: d) as? [String: Any] else { return nil }
+        if let s = o["sub"] as? String { return Int(s) }
+        return o["sub"] as? Int
+    }
 
     private var angemeldet: [Int: Int] = [:]   // id -> Zahl der sichtbaren Profilbilder
     private var gefragt: Set<Int> = []          // was der letzte Abruf schon enthielt
@@ -54,7 +98,7 @@ final class OnlineStore: ObservableObject {
     func anmelden(_ id: Int) {
         angemeldet[id, default: 0] += 1
         // Neue ID -> bald fragen; eine schon bekannte wartet auf den naechsten Takt.
-        if !gefragt.contains(id) || !supporterGefragt.contains(id) { planen(sofort: false) }
+        if !gefragt.contains(id) || faellig(id, nil, Date().timeIntervalSince1970) { planen(sofort: false) }
     }
 
     func abmelden(_ id: Int) {
@@ -110,12 +154,16 @@ final class OnlineStore: ObservableObject {
             // Netz weg oder abgemeldet: die Punkte bleiben, wie sie sind (wie die PWA). Der naechste
             // Takt fragt wieder — ein fehlender gruener Punkt ist kein Datenverlust.
         }
-        if !Set(ids).isSubset(of: supporterGefragt) || Date().timeIntervalSince(supporterZeit) > 600 {
-            if let s: [Int: Int] = try? await Api.supporterStufen(ids: ids) {
-                supporterGefragt = Set(ids)
-                supporterZeit = Date()
-                if s != stufen { stufen = s }
-            }
+        let jetzt: Double = Date().timeIntervalSince1970   // Stand vor dem Aufruf: Feedback waehrenddessen fragt noch einmal
+        let ich: Int? = Self.eigeneId()
+        let offen: [Int] = Array(angemeldet.keys.filter { faellig($0, ich, jetzt) }.prefix(200))
+        if !offen.isEmpty, let s: [Int: Int] = try? await Api.supporterStufen(ids: offen) {
+            for id in offen { gemerkt[id] = [Double(s[id] ?? 0), jetzt] }
+            let neu: [Int: Int] = Self.mitBadge(gemerkt)
+            if neu != stufen { stufen = neu }
+            var roh: [String: [Double]] = [:]
+            for (id, v) in gemerkt { roh[String(id)] = v }
+            UserDefaults.standard.set(roh, forKey: Self.merkSchluessel)
         }
     }
 }

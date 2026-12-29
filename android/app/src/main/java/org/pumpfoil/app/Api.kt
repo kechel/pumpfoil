@@ -126,6 +126,7 @@ object Api {
     // haengen danach an GENAU dieser Meldung (und nur innerhalb der Serverfrist von 30 min).
     suspend fun submitFeedback(text: String, url: String = "android-app"): Int = withContext(Dispatchers.IO) {
         val r = http("POST", "/api/feedback", buildJsonObject { put("text", text); put("url", url) }.toString(), auth = true)
+        OnlineStatus.supporterNeu()
         json.parseToJsonElement(r).jsonObject["id"]?.jsonPrimitive?.intOrNull ?: 0
     }
 
@@ -1846,7 +1847,7 @@ object Api {
 
     suspend fun bewertungSpeichern(sessionId: Int, antworten: JsonObject, kommentar: String): JsonObject = withContext(Dispatchers.IO) {
         val body = buildJsonObject { put("antworten", antworten); put("kommentar", kommentar) }
-        json.parseToJsonElement(http("PUT", "/api/sessions/$sessionId/bewertung", body.toString(), auth = true)).jsonObject
+        json.parseToJsonElement(http("PUT", "/api/sessions/$sessionId/bewertung", body.toString(), auth = true)).jsonObject.also { OnlineStatus.supporterNeu() }
     }
 
     // Settings sind ein freies Key/Value-Objekt -> als JsonObject zurückgeben, der

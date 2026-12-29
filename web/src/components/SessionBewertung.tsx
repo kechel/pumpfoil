@@ -1,3 +1,4 @@
+import { supporterNeu } from "../lib/supporter";
 import { useEffect, useState } from "react";
 import { api, Bewertung, BewertungAntworten } from "../lib/api";
 import { CheckIcon, CloseIcon, StarIcon } from "./Icons";
@@ -91,6 +92,7 @@ function BewertungDialog({ sessionId, alt, laeufeJetzt, onClose, onSaved }: {
     try {
       const r = await api.bewertungSpeichern(sessionId, antworten, kommentar.trim());
       onSaved(r.bewertung);
+      supporterNeu();
     } catch {
       setFehler(true);
     } finally {

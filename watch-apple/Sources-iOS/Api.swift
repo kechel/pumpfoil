@@ -51,6 +51,7 @@ enum Api {
     static func submitFeedback(_ text: String, url: String = "ios-app") async throws -> Int {
         struct Ok: Decodable { let ok: Bool?; let id: Int? }
         let r: Ok = try await request("/api/feedback", method: "POST", body: ["text": text, "url": url], auth: true)
+        await OnlineStore.shared.supporterNeu()
         return r.id ?? 0
     }
 
@@ -1746,6 +1747,7 @@ enum Api {
         let (_, resp) = try await Lesekopie.daten(for: req)
         let code = (resp as? HTTPURLResponse)?.statusCode ?? -1
         guard (200..<300).contains(code) else { throw ApiError.http(code, "") }
+        await OnlineStore.shared.supporterNeu()
     }
 
     // Settings sind freies Key/Value -> als Dictionary; der Aufrufer pickt weight_kg / my_foils.

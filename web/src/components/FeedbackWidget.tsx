@@ -1,3 +1,4 @@
+import { supporterNeu } from "../lib/supporter";
 import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { api } from "../lib/api";
@@ -53,6 +54,7 @@ export function FeedbackWidget() {
     setFehler("");
     api.submitFeedback(v.slice(0, MAX), loc.pathname + loc.search)
       .then(async (r) => {
+        supporterNeu();
         for (const f of dateien.slice(0, MAX_DATEIEN)) {
           try { await api.feedbackAttachment(r.id, f); }
           catch (e: any) { setFehler(e?.message?.replace(/^\d+:\s*/, "") || t("feedback.attachFailed")); }
