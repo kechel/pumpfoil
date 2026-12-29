@@ -499,7 +499,7 @@ struct SessionsView: View {
     private func monthLabel(_ m: String) -> String {
         let f = DateFormatter(); f.dateFormat = "yyyy-MM"
         guard let d = f.date(from: m) else { return m }
-        let out = DateFormatter(); out.dateFormat = "LLLL yyyy"
+        let out = DateFormatter(); out.locale = teamLocale(lang); out.dateFormat = "LLLL yyyy"
         return out.string(from: d).capitalized
     }
 
@@ -1597,7 +1597,7 @@ struct IncomingTransferRow: View {
         let f = ISO8601DateFormatter(); f.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
         let d = f.date(from: iso) ?? { f.formatOptions = [.withInternetDateTime]; return f.date(from: iso) }()
         guard let d else { return "" }
-        return d.formatted(date: .abbreviated, time: .shortened)
+        return d.formatted(Date.FormatStyle(date: .abbreviated, time: .shortened, locale: TimeFmt.sprache))
     }
 }
 

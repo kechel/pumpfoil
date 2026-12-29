@@ -1,3 +1,4 @@
+import { uiLocale } from "../lib/time";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link } from "react-router-dom";
@@ -151,7 +152,7 @@ function normiere(punkte: [number, number, number][], drehung: number, laeufe: [
 
 // Rundenzeitraum kurz („15.–18.11."), Ende als letzter Tag der Runde (das Ende selbst ist 0:00 des Folgetags).
 const zeitraum = (a: string, z: string) => {
-  const f = (d: Date) => d.toLocaleDateString(undefined, { day: "numeric", month: "numeric" });
+  const f = (d: Date) => d.toLocaleDateString(uiLocale(), { day: "numeric", month: "numeric" });
   return `${f(new Date(a))}–${f(new Date(new Date(z).getTime() - 1))}`;
 };
 // Naechster Schritt einer Runde: kommt -> Start, einreichen -> Einreichschluss, abstimmen -> Aufloesung; fertig -> keiner.
@@ -165,7 +166,7 @@ function restText(iso: string, jetzt: number): string {
   if (h > 0) return `${h}h ${m}m`;
   return `${m}m ${String(sek).padStart(2, "0")}s`;
 }
-const datum = (iso: string) => new Date(iso).toLocaleString(undefined, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+const datum = (iso: string) => new Date(iso).toLocaleString(uiLocale(), { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
 
 export default function KunstBereich({ eventId }: { eventId: number }) {
   const t = useT();
@@ -944,7 +945,7 @@ function Editor({ eventId, runde, onZu, onFertig }: { eventId: number; runde: Ku
             return (
               <div className="mb-3 flex flex-wrap items-center gap-2 text-sm text-slate-300">
                 <span className="min-w-0 flex-1 truncate">
-                  {k ? new Date(k.started_at).toLocaleString(undefined, { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : ""}
+                  {k ? new Date(k.started_at).toLocaleString(uiLocale(), { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : ""}
                   {k?.sport_class ? ` · ${t(`cls.sport.${k.sport_class}`)}` : ""}
                 </span>
                 <button type="button" onClick={() => { setSid(null); setSpur(null); }}
@@ -958,7 +959,7 @@ function Editor({ eventId, runde, onZu, onFertig }: { eventId: number; runde: Ku
                 className={`rounded-lg border-2 p-1 text-left ${sid === k.id ? "border-brand-500" : "border-transparent hover:border-slate-600"}`}>
                 <KunstLinie linie={k.vorschau} saat={k.id} klein />
                 <div className="mt-1 truncate text-xs text-slate-300">
-                  {new Date(k.started_at).toLocaleString(undefined, { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}
+                  {new Date(k.started_at).toLocaleString(uiLocale(), { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}
                 </div>
                 <div className="truncate text-xs text-slate-400">{k.sport_class ? t(`cls.sport.${k.sport_class}`) : ""}{k.caption ? ` · ${k.caption}` : ""}</div>
               </button>

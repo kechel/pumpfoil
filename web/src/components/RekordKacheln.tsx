@@ -1,6 +1,7 @@
 // Rekorde + Summen der letzten 12 Monate als Kacheln — EINE Darstellung fuer die lokale Profilseite (Foiler.tsx) und
 // die Seite eines Fahrers auf einem anderen Knoten (FedFoiler.tsx). Jan, 02.12.2026: „warum haben wir immer eigene
 // ansichten fuer fed-daten ueberhaupt?" — driftet die Darstellung auseinander, wirken es zwei verschiedene Zahlen.
+import { uiLocale } from "../lib/time";
 import { Link } from "react-router-dom";
 import { Card } from "./ui";
 import { useI18n, useNumberFormat } from "../i18n";
@@ -17,15 +18,15 @@ export function fmtDur(min: number): string {
 }
 
 export function RekordKacheln({ rekorde, summen }: { rekorde: Record<string, RekordWert | undefined>; summen?: RekordSummen | null }) {
-  const { t, lang } = useI18n();
+  const { t } = useI18n();
   const nf = useNumberFormat();
   // Datum in der PROFILSPRACHE und in Spot-Zeit, wo bekannt (Jan, 08.09.2026)
   const datum = (iso: string, tz?: string | null) => {
     const opts: Intl.DateTimeFormatOptions = { day: "2-digit", month: "2-digit", year: "2-digit" };
     try {
-      return new Intl.DateTimeFormat(lang, { ...opts, timeZone: tz ?? undefined }).format(new Date(iso));
+      return new Intl.DateTimeFormat(uiLocale(), { ...opts, timeZone: tz ?? undefined }).format(new Date(iso));
     } catch {
-      return new Date(iso).toLocaleDateString(undefined, opts);
+      return new Date(iso).toLocaleDateString(uiLocale(), opts);
     }
   };
   const zeilen: { label: string; x?: RekordWert; fmt: (v: number) => string }[] = [

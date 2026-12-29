@@ -1,3 +1,4 @@
+import { uiLocale } from "../lib/time";
 import { useEffect, useRef, useState } from "react";
 import { GarminBeidesHinweis } from "../components/GarminBeides";
 import { ZurueckPfeil } from "../components/ZurueckPfeil";
@@ -188,7 +189,7 @@ function GenerateCode() {
     try {
       const r = await api.pairingCode();
       setCode(r.code);
-      setUntil(new Date(r.expires_at).toLocaleTimeString());
+      setUntil(new Date(r.expires_at).toLocaleTimeString(uiLocale()));
     } catch (e) {
       setErr((e as Error).message);
     }
@@ -296,7 +297,7 @@ export function PairedDevices({ onDownload }: { onDownload?: () => void }) {
     setDevices((ds) => (ds ? ds.map((x) => (x.id === id ? { ...x, water_lock: mode } : x)) : ds));
     speichern(`${id}:water`, api.setDeviceWaterLock(id, mode));
   };
-  const fmt = (s: string | null) => (s ? new Date(s).toLocaleString() : "–");
+  const fmt = (s: string | null) => (s ? new Date(s).toLocaleString(uiLocale()) : "–");
 
   if (!devices) return null;
 

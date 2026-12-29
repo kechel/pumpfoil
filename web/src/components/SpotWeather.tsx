@@ -1,3 +1,4 @@
+import { uiLocale } from "../lib/time";
 import { useEffect, useState } from "react";
 import { api, SpotWeather as SpotWeatherData, SpotWeatherDay } from "../lib/api";
 import { Card } from "./ui";
@@ -60,7 +61,7 @@ export function SpotWeather({ spot, showSpot = false }: { spot: string; showSpot
   const dayLabel = (d: SpotWeatherDay, i: number): string => {
     if (i === 0) return t("wx.today");
     if (i === 1) return t("wx.tomorrow");
-    return d.date ? new Date(d.date).toLocaleDateString(undefined, { weekday: "short" }) : "";
+    return d.date ? new Date(d.date).toLocaleDateString(uiLocale(), { weekday: "short" }) : "";
   };
   const cur = w?.current;
 

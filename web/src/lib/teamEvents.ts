@@ -1,5 +1,6 @@
 // Team-Events (Stufe 3, docs/TEAMS.md): Vorlagen fuers Anlegen und Datumsanzeige in der Zeitzone des Events.
 // Vorlagen nutzen nur Kennzahlen, die es schon gibt (Jan: neue wie „schnellster km" kommen spaeter).
+import { uiLocale } from "./time";
 import type { TeamEventTafel } from "./api";
 
 const tafel = (kennzahl: string): TeamEventTafel => ({ kennzahl, sportart: "pumpfoil", accel_only: false, nur_brett: false, foil_band: "all" });
@@ -70,7 +71,7 @@ export function eventZeitraum(start: string, ende: string, zeitzone: string | nu
     const f = new Intl.DateTimeFormat(lang, { weekday: "short", day: "numeric", month: "short", year: jahr, hour: "2-digit", minute: "2-digit", timeZone: tz });
     return `${f.format(a)} – ${f.format(b)}`;
   } catch {
-    return `${a.toLocaleString()} – ${b.toLocaleString()}`;
+    return `${a.toLocaleString(uiLocale())} – ${b.toLocaleString(uiLocale())}`;
   }
 }
 
@@ -112,7 +113,7 @@ export function eventZeitraumGenau(start: string, ende: string, zeitzone: string
     }
     return [f.format(new Date(start)), f.format(b)];
   } catch {
-    return [new Date(start).toLocaleString(), new Date(ende).toLocaleString()];
+    return [new Date(start).toLocaleString(uiLocale()), new Date(ende).toLocaleString(uiLocale())];
   }
 }
 
@@ -120,6 +121,6 @@ export function eventZeit(iso: string, zeitzone: string | null, lang: string): s
   try {
     return new Intl.DateTimeFormat(lang, { dateStyle: "medium", timeStyle: "short", timeZone: zeitzone || undefined }).format(new Date(iso));
   } catch {
-    return new Date(iso).toLocaleString();
+    return new Date(iso).toLocaleString(uiLocale());
   }
 }

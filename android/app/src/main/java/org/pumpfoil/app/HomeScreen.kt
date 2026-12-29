@@ -1055,7 +1055,7 @@ private fun dayLabel(i: Int, date: String): String = when (i) {
     0 -> I18n.t("wx.today")
     1 -> I18n.t("wx.tomorrow")
     else -> try {
-        java.time.LocalDate.parse(date).format(java.time.format.DateTimeFormatter.ofPattern("EE"))
+        java.time.LocalDate.parse(date).format(java.time.format.DateTimeFormatter.ofPattern("EE", sprachLocale()))
     } catch (_: Exception) { "" }
 }
 

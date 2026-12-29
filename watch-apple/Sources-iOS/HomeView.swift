@@ -1028,7 +1028,7 @@ private func dayLabel(_ i: Int, _ date: String?, _ lang: String) -> String {
     guard let date else { return "" }
     let f = DateFormatter(); f.dateFormat = "yyyy-MM-dd"
     guard let d = f.date(from: date) else { return "" }
-    let wf = DateFormatter(); wf.dateFormat = "EE"
+    let wf = DateFormatter(); wf.locale = teamLocale(lang); wf.dateFormat = "EE"
     return wf.string(from: d)
 }
 

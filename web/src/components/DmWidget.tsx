@@ -1,3 +1,4 @@
+import { uiLocale } from "../lib/time";
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { passtZu } from "../lib/suche";
@@ -539,7 +540,7 @@ export function DmWidget() {
                               m.is_bot ? "bg-brand-500/20 text-slate-100" : "bg-slate-800 text-slate-200"}`}>
                               <div className="mb-0.5 flex items-center gap-2 text-[11px] text-slate-400">
                                 <span className="pf-name truncate font-medium">{m.name}</span>
-                                <span className="shrink-0">{m.created_at ? new Date(m.created_at).toLocaleString() : ""}</span>
+                                <span className="shrink-0">{m.created_at ? new Date(m.created_at).toLocaleString(uiLocale()) : ""}</span>
                                 {m.hidden && <span className="shrink-0 rounded bg-slate-700/60 px-1">{t("adm.chat.hidden")}</span>}
                                 {m.read !== undefined && (m.read
                                   ? <span role="img" aria-label={t("chat.read")} title={t("chat.read")} className="shrink-0 text-brand-600 dark:text-brand-300"><DoubleCheckIcon className="h-4 w-4" /></span>

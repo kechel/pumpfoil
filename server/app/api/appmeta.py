@@ -1286,8 +1286,14 @@ NAECHSTES: list[dict] = [
          "Ski touring shows your climbs as runs of their own, with vertical metres, climbing time and climbing rate.",
          "Jump rope shows jumps, streaks and rhythm instead of distance and speed.",
          "Ski and snowboard show the distance on skis or board without the lift.",
+         "Month and weekday names follow the language of the app, not the language of the phone.",
      ]},
     # iPhone + Apple Watch 1.1.76 (Build 88) am 29.12. eingereicht -> IN_REVIEW.
+    {"name": "iPhone + Apple Watch", "version": "1.1.77",
+     # 29.12.2026: TimeFmt.sprache; project.yml steht noch auf 1.1.76 (88), solange die geprueft wird.
+     "items": [
+         "Month and weekday names follow the language of the app, not the language of the phone.",
+     ]},
     {"name": "Wear OS", "version": "1.2.59",
      "items": [
          "No changes on the watch; released together with the phone app.",

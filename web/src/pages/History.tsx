@@ -1,3 +1,4 @@
+import { uiLocale } from "../lib/time";
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { api, HistoryPoint } from "../lib/api";
@@ -364,7 +365,7 @@ export function LineChart({ pts, color, fmt, onPick, domain, vmin: vminProp }: {
   // Tick-Granularität an die Zeitspanne anpassen: liegen alle Daten in wenigen Wochen/Monaten,
   // würde "Monat kurz + Jahr" mehrfach identisch ("Jun. 26") erscheinen -> dann Tag + Monat.
   const spanDays = (tmax - tmin) / 86400000;
-  const fmtDate = (t: number) => new Date(t).toLocaleDateString(undefined, spanDays <= 120 ? { day: "2-digit", month: "short" } : { month: "short", year: "2-digit" });
+  const fmtDate = (t: number) => new Date(t).toLocaleDateString(uiLocale(), spanDays <= 120 ? { day: "2-digit", month: "short" } : { month: "short", year: "2-digit" });
 
   const [hov, setHov] = useState<Pt | null>(null);
   const nearest = (e: React.MouseEvent<SVGSVGElement>) => {
@@ -378,7 +379,7 @@ export function LineChart({ pts, color, fmt, onPick, domain, vmin: vminProp }: {
     return best;
   };
   const hovPct = hov ? Math.min(90, Math.max(10, (x(hov.t) / W) * 100)) : 0;
-  const hovDate = (tk: number) => new Date(tk).toLocaleDateString(undefined, { day: "2-digit", month: "short", year: "2-digit" });
+  const hovDate = (tk: number) => new Date(tk).toLocaleDateString(uiLocale(), { day: "2-digit", month: "short", year: "2-digit" });
 
   return (
     // Beschriftungen als HTML-Overlay (nicht im SVG) — das SVG wird per

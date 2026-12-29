@@ -15,6 +15,15 @@ enum TimeFmt {
         return f.date(from: s)
     }
 
+    // Sprache fuer ausgeschriebene Tage und Monate = Sprache der APP, nicht des Geraets (Web 29.12.2026: „Montag" auf der
+    // englischen Seite). Passt das Geraet dazu, gelten seine Region und die 12-/24-Stunden-Einstellung.
+    static var sprache: Locale {
+        let app: String = UserDefaults.standard.string(forKey: "appLang") ?? Loc.systemLang()
+        let geraet: Locale = .autoupdatingCurrent
+        if !app.contains("-"), geraet.language.languageCode?.identifier == app { return geraet }
+        return app == "en" ? Locale(identifier: "en_GB") : teamLocale(app)
+    }
+
     // IANA-Name -> TimeZone; Fallback Geräte-Zeitzone.
     static func zone(_ tz: String?) -> TimeZone {
         guard let tz, let z = TimeZone(identifier: tz) else { return .current }
@@ -24,7 +33,7 @@ enum TimeFmt {
     // Datum + Uhrzeit wie `.formatted(date: .abbreviated, time: .shortened)`, nur in Spot-Zeit.
     static func dateTime(_ iso: String?, _ tz: String?) -> String? {
         guard let iso, let d = parseISO(iso) else { return nil }
-        let style = Date.FormatStyle(date: .abbreviated, time: .shortened, timeZone: zone(tz))
+        let style = Date.FormatStyle(date: .abbreviated, time: .shortened, locale: sprache, timeZone: zone(tz))
         return d.formatted(style)
     }
 
@@ -32,7 +41,7 @@ enum TimeFmt {
     // (`zeit_verborgen`, 17.11.2026): der Server hat Start/Ende auf 12:00 Ortszeit geschoben, nur der Tag stimmt.
     static func dateOnly(_ iso: String?, _ tz: String?) -> String? {
         guard let iso, let d = parseISO(iso) else { return nil }
-        let style = Date.FormatStyle(date: .abbreviated, time: .omitted, timeZone: zone(tz))
+        let style = Date.FormatStyle(date: .abbreviated, time: .omitted, locale: sprache, timeZone: zone(tz))
         return d.formatted(style)
     }
 
@@ -49,14 +58,14 @@ enum TimeFmt {
     // Nur Uhrzeit wie `.formatted(date: .omitted, time: .shortened)` (End-Zeit in Listen).
     static func timeOnly(_ iso: String?, _ tz: String?) -> String? {
         guard let iso, let d = parseISO(iso) else { return nil }
-        let style = Date.FormatStyle(date: .omitted, time: .shortened, timeZone: zone(tz))
+        let style = Date.FormatStyle(date: .omitted, time: .shortened, locale: sprache, timeZone: zone(tz))
         return d.formatted(style)
     }
 
     // Nur Datum wie `.formatted(date: .numeric, time: .omitted)` (Rekord-Kacheln Home).
     static func dateNumeric(_ iso: String?, _ tz: String?) -> String? {
         guard let iso, let d = parseISO(iso) else { return nil }
-        let style = Date.FormatStyle(date: .numeric, time: .omitted, timeZone: zone(tz))
+        let style = Date.FormatStyle(date: .numeric, time: .omitted, locale: sprache, timeZone: zone(tz))
         return d.formatted(style)
     }
 
@@ -81,7 +90,7 @@ enum TimeFmt {
     // dasselbe Format, damit die Datumsspalte nicht springt (Einzel- und Gruppenzeilen).
     static func kurzDatum(_ iso: String?, _ tz: String?) -> String? {
         guard let iso, !iso.isEmpty, let d = parseISO(iso) else { return nil }
-        let style = Date.FormatStyle(timeZone: zone(tz))
+        let style = Date.FormatStyle(locale: sprache, timeZone: zone(tz))
             .weekday(.abbreviated).day(.twoDigits).month(.abbreviated).year(.twoDigits)
         return d.formatted(style)
     }

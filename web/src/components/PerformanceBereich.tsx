@@ -1,3 +1,4 @@
+import { uiLocale } from "../lib/time";
 import { FedPerfNachtrag } from "../federation/FedGlobalEtikett";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -35,7 +36,7 @@ const BUCKETS: [string, (p: number) => boolean][] = [
 type Zeitraum = "alle" | "30" | "25" | `s${number}`;
 
 const schnitt = (xs: number[]) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : 0);
-const tagKurz = (d: string) => new Date(d + "T12:00:00Z").toLocaleDateString(undefined, { day: "numeric", month: "numeric" });
+const tagKurz = (d: string) => new Date(d + "T12:00:00Z").toLocaleDateString(uiLocale(), { day: "numeric", month: "numeric" });
 
 // Eine Farbe (Marken-Cyan), Deckkraft nach Perzentil: je dunkler, desto mehr Fahrer geschlagen. Die Zahl steht immer
 // in der Zelle — die Farbe allein traegt keine Information.
@@ -293,7 +294,7 @@ function UmschaltSymbol({ className = "" }: { className?: string }) {
   );
 }
 
-const zahl1 = (v?: number | null) => (v == null ? "—" : v.toLocaleString(undefined, { minimumFractionDigits: 1, maximumFractionDigits: 1 }));
+const zahl1 = (v?: number | null) => (v == null ? "—" : v.toLocaleString(uiLocale(), { minimumFractionDigits: 1, maximumFractionDigits: 1 }));
 const SCHNITT_LS = "pf.saison.schnitt";
 /** Saisons der Zeitraum-Auswahl, neueste zuerst: 2026 (Daten seit 1.8.2026) bis zum laufenden Jahr, mindestens bis 2027. */
 const saisonListe = (): number[] => {
@@ -396,7 +397,7 @@ function SaisonRangliste({ s, nachSchnitt, onSchnitt }: { s: Saison; nachSchnitt
         {hatVerteilung && <Schalter an={verteilungAn} onClick={umschalten} label={t("perf.rangliste.verteilung")} />}
       </div>
       {s.rangliste!.probe_ab && <p className="mb-2 rounded-lg bg-amber-300/40 px-3 py-1.5 text-xs text-amber-900 dark:bg-amber-400/15 dark:text-amber-200">
-        {t("perf.rangliste.probe", { ab: new Date(s.rangliste!.probe_ab).toLocaleDateString(), jahr: String(Math.max(s.jahr, 2027)) })}</p>}
+        {t("perf.rangliste.probe", { ab: new Date(s.rangliste!.probe_ab).toLocaleDateString(uiLocale()), jahr: String(Math.max(s.jahr, 2027)) })}</p>}
       {jeTag && <p className="mb-2 text-xs text-slate-400">{t("perf.rangliste.schnittInfo", { n: String(minTage) })}</p>}
       {r.top.length === 0 && !r.ich ? <p className="text-sm text-slate-400">{t("perf.rangliste.leer")}</p> : (
         <div className="space-y-1.5">

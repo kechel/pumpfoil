@@ -1,3 +1,4 @@
+import { uiLocale } from "../lib/time";
 import { useEffect, useRef, useState } from "react";
 import { ZurueckPfeil } from "../components/ZurueckPfeil";
 import { useParams } from "react-router-dom";
@@ -87,7 +88,7 @@ export default function FoilDetail() {
       </h2>
       {kopf && (
         <p className="mb-4 text-sm text-slate-400">
-          {kopf.ar != null ? `AR ${kopf.ar.toLocaleString()} · ` : ""}
+          {kopf.ar != null ? `AR ${kopf.ar.toLocaleString(uiLocale())} · ` : ""}
           {t("foilDetail.community", { sessions: String(kopf.sessions), users: String(kopf.users) })}
         </p>
       )}

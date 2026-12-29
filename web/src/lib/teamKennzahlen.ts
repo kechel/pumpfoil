@@ -1,11 +1,12 @@
 // Kennzahlen der Team-Bestenlisten (31.10.2026): Beschriftung und Format an EINER Stelle. Die
 // Bestwert-Kennzahlen heissen und rechnen wie die Community-Rekorde (`REC_ITEMS` in pages/Home.tsx),
 // die Summen sind neu. Schluessel = server/app/teams.py KENNZAHLEN.
+import { uiLocale } from "./time";
 import { fmtLaufDauer } from "./dauer";
 import { sportLabel } from "./sportClass";
 
 const km = (v: number) => (v < 1000 ? `${Math.round(v)} m` : `${(v / 1000).toFixed(v < 100000 ? 1 : 0)} km`);
-const ganz = (v: number) => Math.round(v).toLocaleString();
+const ganz = (v: number) => Math.round(v).toLocaleString(uiLocale());
 const stunden = (v: number) => (v < 3600 ? `${Math.round(v / 60)} min` : `${(v / 3600).toFixed(1)} h`);
 
 export const TEAM_KENNZAHLEN: { key: string; labelKey: string; fmt: (v: number) => string; summe?: boolean }[] = [
@@ -78,13 +79,13 @@ const kmGesamt = (m: number) => (m < 1000 ? `${Math.round(m)} m` : `${(m / 1000)
 const zeitGesamt = (s: number) => (s < 3600 ? `${Math.round(s / 60)} min` : `${(s / 3600).toFixed(1)} h`);
 /** `labelKey1`: Einzahl fuer den Wert 1 („1 Teilnehmer“ statt „1 Participants“). */
 export const EVENT_SUMMEN: { key: string; labelKey: string; labelKey1?: string; fmt: (v: number) => string }[] = [
-  { key: "pumps", labelKey: "team.stat.pumps", fmt: (v) => v.toLocaleString() },
+  { key: "pumps", labelKey: "team.stat.pumps", fmt: (v) => v.toLocaleString(uiLocale()) },
   { key: "distance_m", labelKey: "team.stat.strecke", fmt: kmGesamt },
   { key: "time_s", labelKey: "team.stat.zeit", fmt: zeitGesamt },
-  { key: "sessions", labelKey: "team.stat.sessions", fmt: (v) => v.toLocaleString() },
-  { key: "runs", labelKey: "team.stat.laeufe", fmt: (v) => v.toLocaleString() },
-  { key: "spots", labelKey: "team.k.sum_spots", fmt: (v) => v.toLocaleString() },
-  { key: "aktive", labelKey: "team.event.teilnehmer", labelKey1: "team.event.teilnehmer1", fmt: (v) => v.toLocaleString() },
+  { key: "sessions", labelKey: "team.stat.sessions", fmt: (v) => v.toLocaleString(uiLocale()) },
+  { key: "runs", labelKey: "team.stat.laeufe", fmt: (v) => v.toLocaleString(uiLocale()) },
+  { key: "spots", labelKey: "team.k.sum_spots", fmt: (v) => v.toLocaleString(uiLocale()) },
+  { key: "aktive", labelKey: "team.event.teilnehmer", labelKey1: "team.event.teilnehmer1", fmt: (v) => v.toLocaleString(uiLocale()) },
 ];
 
 type EventKurz = { tafeln: { kennzahl: string; sportart: string }[]; summen_auswahl?: string[]; summen?: Partial<Record<string, number>> };

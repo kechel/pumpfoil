@@ -1113,7 +1113,7 @@ internal fun SportDropdown(sports: List<SportRuns>, selected: String, modifier: 
 
 private fun monthLabel(m: String): String = try {
     val ym = java.time.YearMonth.parse(m)
-    ym.month.getDisplayName(java.time.format.TextStyle.FULL, java.util.Locale.getDefault())
+    ym.month.getDisplayName(java.time.format.TextStyle.FULL_STANDALONE, sprachLocale())
         .replaceFirstChar { it.uppercase() } + " " + ym.year
 } catch (_: Exception) { m }
 

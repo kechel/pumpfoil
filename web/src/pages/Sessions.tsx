@@ -11,7 +11,7 @@ import { useAccelDefault } from "../lib/useAccelDefault";
 import { UploadIcon, WaveIcon, SessionsIcon, RunsIcon, FoilIcon, TimerIcon, HeartPulseIcon, LocationIcon, ChatBubbleIcon, CompareIcon, SendIcon, ChevronIcon, PlayIcon, InstagramIcon, TikTokIcon } from "../components/Icons";
 import { StartHelp } from "../components/StartHelp";
 import { useCompare } from "../lib/compare";
-import { fmtTime } from "../lib/time";
+import { fmtTime, uiLocale } from "../lib/time";
 import { usePumpFmt } from "../lib/pumpRate";
 // Rekord-Kacheln und Zeitfenster kommen aus der Community-Seite — eine Quelle, damit
 // die Spot-Rekorde nicht anders aussehen als dieselben Rekorde eine Seite weiter.
@@ -55,7 +55,7 @@ function MergeHint() {
   const [sugs, setSugs] = useState<MergeSug[]>([]);
   useEffect(() => { api.mergeSuggestions().then(setSugs).catch(() => {}); }, []);
   if (!sugs.length) return null;
-  const dateStr = (d: string) => new Date(d + "T00:00:00").toLocaleDateString([], { day: "2-digit", month: "2-digit", year: "numeric" });
+  const dateStr = (d: string) => new Date(d + "T00:00:00").toLocaleDateString(uiLocale(), { day: "2-digit", month: "2-digit", year: "numeric" });
   // Klick -> genau diese Sessions in den Vergleichskorb (bestehende Auswahl ersetzen) und
   // die Vergleichen-&-Mergen-Ansicht oeffnen (dort Vorschau + Zusammenfuehren).
   function review(s: MergeSug) {
@@ -91,7 +91,7 @@ function IncomingTransfers({ onAccepted }: { onAccepted: () => void }) {
   const [busy, setBusy] = useState<number | null>(null);
   useEffect(() => { api.transfersIncoming().then(setRows).catch(() => {}); }, []);
   if (!rows.length) return null;
-  const dateStr = (iso: string | null) => iso ? new Date(iso).toLocaleDateString([], { day: "2-digit", month: "2-digit", year: "numeric" }) : "";
+  const dateStr = (iso: string | null) => iso ? new Date(iso).toLocaleDateString(uiLocale(), { day: "2-digit", month: "2-digit", year: "numeric" }) : "";
   function accept(tr: Transfer) {
     setBusy(tr.id);
     api.transferAccept(tr.id)
@@ -203,7 +203,7 @@ export function updateCachedSession(fresh: SessionSummary) {
 }
 
 function monthLabel(m: string) {
-  return new Date(m + "-01T00:00:00").toLocaleDateString(undefined, { month: "long", year: "numeric" });
+  return new Date(m + "-01T00:00:00").toLocaleDateString(uiLocale(), { month: "long", year: "numeric" });
 }
 
 // Vereinheitlichte Sessions-Seite: Umschalter Meine / Freunde / Alle; mit ?spot= die Spot-Seite (Reiter in SpotBereich).
@@ -1033,7 +1033,7 @@ function durHM(s: number) {
 function DayGroupCard({ g, t, lastViewed }: { g: CommunityGroup; t: (k: string) => string; lastViewed: number | null }) {
   const kompakt = useKompakteListe();   // Kacheln oder Zeilen (ListenAnsicht)
   const [open, setOpen] = useState(false);
-  const dateStr = g.date ? new Date(g.date + "T00:00:00").toLocaleDateString([], { day: "2-digit", month: "2-digit", year: "numeric" }) : "";
+  const dateStr = g.date ? new Date(g.date + "T00:00:00").toLocaleDateString(uiLocale(), { day: "2-digit", month: "2-digit", year: "numeric" }) : "";
   const kmh = g.max_speed_mps != null ? (g.max_speed_mps * 3.6).toFixed(1) : null;
   // Medien des Tages. In der EINGEKLAPPTEN Gruppe waren Fotos/Videos bisher unsichtbar — und
   // gruppiert wird oft (jeder Nutzer, jeder Tag ab 2 Sessions), also blieben viele Bilder

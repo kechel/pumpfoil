@@ -440,7 +440,7 @@ struct MetricChartCard: View {
     }
 
     private func axisDate(_ s: Double, _ shortSpan: Bool) -> String {
-        let f = DateFormatter(); f.dateFormat = shortSpan ? "dd. MMM" : "MMM yy"
+        let f = DateFormatter(); f.locale = TimeFmt.sprache; f.dateFormat = shortSpan ? "dd. MMM" : "MMM yy"
         return f.string(from: Date(timeIntervalSince1970: s))
     }
 }

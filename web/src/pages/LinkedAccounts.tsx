@@ -1,3 +1,4 @@
+import { uiLocale } from "../lib/time";
 import { useEffect, useRef, useState } from "react";
 import { GarminBeidesHinweis } from "../components/GarminBeides";
 import { useNavigate, useSearchParams } from "react-router-dom";
@@ -734,8 +735,8 @@ export function McpCard() {
             <div key={v.client_id} className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-slate-800 px-3 py-2">
               <span className="font-medium text-slate-200">{v.name}</span>
               <span className="text-xs text-slate-400">
-                {t("mcp.since", { d: new Date(v.seit).toLocaleDateString() })}
-                {v.zuletzt ? ` · ${t("mcp.last", { d: new Date(v.zuletzt).toLocaleDateString() })}` : ""}
+                {t("mcp.since", { d: new Date(v.seit).toLocaleDateString(uiLocale()) })}
+                {v.zuletzt ? ` · ${t("mcp.last", { d: new Date(v.zuletzt).toLocaleDateString(uiLocale()) })}` : ""}
               </span>
               <button
                 type="button" disabled={busy === v.client_id}

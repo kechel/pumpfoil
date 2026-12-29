@@ -9,6 +9,7 @@ import { api, getToken } from "../lib/api";
 // in index.js, das riss am 23.10.2026 die Precache-Grenze von 5 MiB (CI-Web-Build rot).
 import de from "./locales/de";
 import en from "./locales/en";
+import { setzeSeitensprache } from "../lib/time";
 
 export type Lang = "de" | "gsw" | "de-AT" | "en" | "fr" | "it" | "es" | "fi" | "nl" | "cs"
   | "pl" | "pt" | "pt-PT" | "ja" | "zh" | "ru" | "id" | "nb" | "hr" | "da" | "sv" | "hu";
@@ -150,6 +151,7 @@ const Ctx = createContext<I18nCtx | null>(null);
 
 export function I18nProvider({ children }: { children: React.ReactNode }) {
   const [lang, setLangState] = useState<Lang>(detectInitialLang);
+  setzeSeitensprache(htmlLang(lang));   // schon beim Rendern, damit die Kinder das Datum gleich in der neuen Sprache schreiben
   // Zaehler, damit t() nach dem Nachladen einer Sprache neu gebaut wird.
   const [geladen, setGeladen] = useState(0);
   useEffect(() => {

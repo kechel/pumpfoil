@@ -33,6 +33,10 @@ Sonder-Einstellungen der Tester stehen dabei, damit sie keinen Versionsvergleich
 ## 🚀 App-Release-Stand
 
 - **🟢 27.12. — Garmin 1.0.107 im Connect IQ Store EINGEREICHT + FREIGEGEBEN** (aus dem Store auf Jans echter fēnix 7X Pro). Inhalt s. Protokoll-Zeile.
+- **🟢 29.12. — Datum/Uhrzeit/Zahlen in der Sprache der Seite statt des Browsers (Jans Meldung: „Montag" auf der englischen Seite):** Web live,
+  `lib/time.ts` `uiLocale()` (nie `toLocale…String(undefined)` schreiben); passt der Browser zur Seitensprache, gilt seine Region, sonst Englisch mit
+  Tag vor Monat. Apps: Monats-/Wochentagsnamen in Sessions, Verlauf, Wetter — Android geht mit 1.1.59 raus, iOS (`TimeFmt.sprache`) war fuer 1.1.76
+  zu spaet → 1.1.77. Das Datumsfeld selbst (`<input type="date">`) formatiert immer der Browser.
 - **🟡 29.12. 06:28 — iOS + Apple Watch 1.1.76 (88) im App Store EINGEREICHT** (Übermittlung `9c4d4e70`). Tageswertung (Performance je Kalendertag), Skitour-Aufstiege,
   Seilspringen, Ski/Snowboard-Strecke ohne Lift. Dieselben Punkte gehen bei Android mit 1.1.59 raus.
 - **🟢 28.12. — iOS + Apple Watch 1.1.75 (87) im App Store LIVE** (Store-Lookup de/us/gb, 01:39; eingereicht 27.12. 08:00) (Übermittlung `e22a4ed1`). Inhalt s. Eintrag 25.12. „GEBUMPT" unten.

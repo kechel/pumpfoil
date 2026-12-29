@@ -4,6 +4,7 @@
 //    Bestenlisten nur bei oeffentlichem Team.
 //  * Gaeste (ohne Login): nur die oeffentliche Bestenliste — Rang, Name, Initialen, Wert. Keine Links.
 // Die Regeln setzt der Server (server/app/teams.py); hier wird nur gezeigt, was er liefert.
+import { uiLocale } from "../lib/time";
 import { Heimat } from "../federation/Heimat";
 import { useFedEvents } from "../federation/fed";
 import { FedTeamNetzHinweis, FedTeamNetzKlein, fedTeamNetzZustimmen } from "../federation/FedTeamNetz";
@@ -105,11 +106,11 @@ function Statistik({ s, t }: { s: TeamStatistik; t: (k: string, p?: Record<strin
   const km = (m: number) => (m < 1000 ? `${Math.round(m)} m` : `${(m / 1000).toFixed(m < 100000 ? 1 : 0)} km`);
   const zeit = (sek: number) => (sek < 3600 ? `${Math.round(sek / 60)} min` : `${(sek / 3600).toFixed(1)} h`);
   const kacheln: [string, string][] = [
-    [t("team.stat.pumps"), s.pumps.toLocaleString()],
+    [t("team.stat.pumps"), s.pumps.toLocaleString(uiLocale())],
     [t("team.stat.strecke"), km(s.distance_m)],
     [t("team.stat.zeit"), zeit(s.time_s)],
-    [t("team.stat.sessions"), s.sessions.toLocaleString()],
-    [t("team.stat.laeufe"), s.runs.toLocaleString()],
+    [t("team.stat.sessions"), s.sessions.toLocaleString(uiLocale())],
+    [t("team.stat.laeufe"), s.runs.toLocaleString(uiLocale())],
     [t("team.stat.aktiv"), `${s.aktive} / ${s.mitglieder}`],
   ];
   return (
@@ -145,7 +146,7 @@ function EventEinladungen({ slug, onGeaendert }: { slug: string; onGeaendert: ()
           <TeamWappen name={x.team.name} logo={x.team.logo_url} farbe={x.team.farbe} size={32} />
           <p className="min-w-0 flex-1 text-sm text-slate-200">
             {t("team.event.einladungText", { team: x.team.name, titel: x.titel })}
-            <span className="block text-xs text-slate-400">{new Date(x.start).toLocaleDateString()} – {new Date(x.ende).toLocaleDateString()}</span>
+            <span className="block text-xs text-slate-400">{new Date(x.start).toLocaleDateString(uiLocale())} – {new Date(x.ende).toLocaleDateString(uiLocale())}</span>
           </p>
           <button onClick={() => antworten(x.event_id, true)}
             className="rounded-lg bg-brand-500 px-3 py-1.5 text-sm font-semibold text-slate-950 hover:bg-brand-400">{t("team.event.einladungAnnehmen")}</button>
@@ -209,7 +210,7 @@ function Logbuch({ eintraege, t, zurueck }: { eintraege: TeamLogbuchEintrag[]; t
             const datum = e.gefahren_am ?? e.erfasst_am;
             return (
               <li key={i} className="flex items-start gap-2 border-t border-slate-800 py-2 text-sm first:border-t-0">
-                <span className="w-20 shrink-0 text-xs text-slate-400">{datum ? new Date(datum).toLocaleDateString() : ""}</span>
+                <span className="w-20 shrink-0 text-xs text-slate-400">{datum ? new Date(datum).toLocaleDateString(uiLocale()) : ""}</span>
                 <span className="min-w-0 flex-1 text-slate-200">
                   {e.session_id ? <Link to={`/sessions/${e.session_id}`} state={zurueck} className="hover:underline">{text}</Link> : text}
                 </span>
@@ -309,7 +310,7 @@ export function Tafel({ tf, gast, t, onBild, ohneFilter = false, zurueck, sportZ
                   )}
                   {!gast && z.started_at && (
                     <span className="block truncate text-xs text-slate-400">
-                      {new Date(z.started_at).toLocaleDateString()}{z.spot ? ` · ${z.spot}` : ""}
+                      {new Date(z.started_at).toLocaleDateString(uiLocale())}{z.spot ? ` · ${z.spot}` : ""}
                     </span>
                   )}
                 </span>

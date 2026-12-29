@@ -1,3 +1,4 @@
+import { uiLocale } from "../lib/time";
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { api, ChatMsg } from "../lib/api";
@@ -19,7 +20,7 @@ function linkify(text: string) {
 }
 
 function hhmm(s: string | null) {
-  return s ? new Date(s).toLocaleString(undefined, { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) : "";
+  return s ? new Date(s).toLocaleString(uiLocale(), { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) : "";
 }
 
 // Gemeinsame Chat-/Diskussions-Komponente. scope = "session:<id>" | "spot:<name>".

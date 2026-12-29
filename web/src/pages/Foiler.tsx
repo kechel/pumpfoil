@@ -9,6 +9,7 @@
 //
 // Welche Bloecke erscheinen, entscheidet der SERVER anhand der Schalter des Nutzers. Diese Seite
 // prueft nichts nachtraeglich: fehlt ein Feld, wird es nicht gezeigt.
+import { uiLocale } from "../lib/time";
 import { ZurueckPfeil } from "../components/ZurueckPfeil";
 import { Fragment, useEffect, useRef, useState } from "react";
 import { Link, useLocation, useParams } from "react-router-dom";
@@ -100,9 +101,9 @@ export default function Foiler({ userId, eingebettet = false, als }:
                  opts: Intl.DateTimeFormatOptions = { day: "2-digit", month: "2-digit", year: "2-digit" }) => {
     if (!iso) return "";
     try {
-      return new Intl.DateTimeFormat(lang, { ...opts, timeZone: tz ?? undefined }).format(new Date(iso));
+      return new Intl.DateTimeFormat(uiLocale(), { ...opts, timeZone: tz ?? undefined }).format(new Date(iso));
     } catch {
-      return new Date(iso).toLocaleDateString(undefined, opts);
+      return new Date(iso).toLocaleDateString(uiLocale(), opts);
     }
   };
   const [d, setD] = useState<Awaited<ReturnType<typeof api.foilerProfil>> | null>(null);

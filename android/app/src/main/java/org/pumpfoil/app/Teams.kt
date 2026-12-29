@@ -586,7 +586,7 @@ internal val TEAM_FARB_SCHLUESSEL: List<String> get() = TEAM_FARBEN.keys.toList(
 // ---------------------------------------------------------------------------- Kennzahlen ----
 // Wie web/src/lib/teamKennzahlen.ts: Beschriftung und Format an EINER Stelle (Schluessel = server teams.KENNZAHLEN).
 
-private fun sprachLocale(): Locale = when (I18n.lang) {
+internal fun sprachLocale(): Locale = when (I18n.lang) {
     "gsw" -> Locale.forLanguageTag("de-CH")
     else -> Locale.forLanguageTag(I18n.lang)
 }

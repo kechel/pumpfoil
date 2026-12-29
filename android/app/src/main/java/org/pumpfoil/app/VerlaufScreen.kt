@@ -617,7 +617,7 @@ private fun epochMsIso(iso: String): Long? = try {
 
 private fun histDate(ms: Long, shortSpan: Boolean): String =
     java.time.Instant.ofEpochMilli(ms).atZone(java.time.ZoneId.systemDefault())
-        .format(java.time.format.DateTimeFormatter.ofPattern(if (shortSpan) "dd. MMM" else "MMM yy"))
+        .format(java.time.format.DateTimeFormatter.ofPattern(if (shortSpan) "dd. MMM" else "MMM yy", sprachLocale()))
 
 private fun spotDate(iso: String?): String = iso?.let { epochMsIso(it) }?.let {
     java.time.Instant.ofEpochMilli(it).atZone(java.time.ZoneId.systemDefault())

@@ -7,7 +7,7 @@ import { Link } from "react-router-dom";
 import { SettingsIcon, WatchIcon, ChevronIcon, FoilIcon, CalculatorIcon, UploadIcon, CheckIcon, CommunityIcon, TeamIcon } from "../components/Icons";
 import { useI18n, useT } from "../i18n";
 import { APP_BUILD } from "../buildInfo";
-import { fmtDate } from "../lib/time";
+import { fmtDate, uiLocale } from "../lib/time";
 import { LanguageSelect } from "../components/LanguageSelect";
 import { Reiterleiste, useReiter } from "../components/Reiter";
 import { LandWahl } from "../components/LandWahl";
@@ -988,7 +988,7 @@ function GewichtExtras() {
     api.weightHistory().then(setVerlauf).catch(() => {});
   }, []);
   if (versteckt === null) return null;
-  const datum = (iso: string) => new Date(iso).toLocaleDateString(undefined, { day: "2-digit", month: "2-digit", year: "2-digit" });
+  const datum = (iso: string) => new Date(iso).toLocaleDateString(uiLocale(), { day: "2-digit", month: "2-digit", year: "2-digit" });
   return (
     <>
       <label className="mt-3 inline-flex cursor-pointer items-center gap-2 text-sm text-slate-200">

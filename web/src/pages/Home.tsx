@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Heimat } from "../federation/Heimat";
 import { KalenderAbo } from "../components/KalenderAbo";
-import { fmtDate } from "../lib/time";
+import { fmtDate, uiLocale } from "../lib/time";
 import { Link, useSearchParams } from "react-router-dom";
 import { kennzahl } from "../lib/teamKennzahlen";
 import { api, setFreundeAnsicht, CommunityRecords, RecordSet, CommunitySession, Leaders, LeaderRow, CommunityPhoto, WatchLayout, FoilBand, TeamEventKurz, TeamListenEintrag, TeamVergleich, TeamVergleichKennzahl, TeamVergleichZeile } from "../lib/api";
@@ -545,7 +545,7 @@ export function bandInfo(b: FoilBand, t: (k: string, p?: Record<string, string>)
   else if (b.art !== "ar" && b.von != null) teile.push(`> ${b.von} cm²`);
   // Dezimaltrennzeichen NICHT hart setzen: „10,2" ist deutsch, „10.2" englisch. toLocaleString
   // nimmt die Sprache des Browsers — dieselbe Zahl, richtig geschrieben.
-  const zahl = (v: number | null | undefined) => (v == null ? "" : v.toLocaleString());
+  const zahl = (v: number | null | undefined) => (v == null ? "" : v.toLocaleString(uiLocale()));
   if (b.ar_von != null && b.ar_bis != null) {
     teile.push(t("cr.bandAspect", { a: zahl(b.ar_von), b: zahl(b.ar_bis) }));
   } else if (b.art === "ar") {
@@ -1162,7 +1162,7 @@ function TeamBestenlisten({ period, sport, region, titel }: { period: string; sp
   }, [period, top, sport, region]);
   const km = (m: number) => (m < 1000 ? `${Math.round(m)} m` : `${(m / 1000).toFixed(m < 100000 ? 1 : 0)} km`);
   const zeit = (sek: number) => (sek < 3600 ? `${Math.round(sek / 60)} min` : `${(sek / 3600).toFixed(1)} h`);
-  const wert = (z: TeamVergleichZeile) => (art === "distance_m" ? km(z[art]) : art === "time_s" ? zeit(z[art]) : z[art].toLocaleString());
+  const wert = (z: TeamVergleichZeile) => (art === "distance_m" ? km(z[art]) : art === "time_s" ? zeit(z[art]) : z[art].toLocaleString(uiLocale()));
   // Zahl und Einheit getrennt, damit die Zeile aussieht wie bei den Mitgliedern (Einheit klein dahinter).
   const einheit = (z: TeamVergleichZeile) => (art === "distance_m" ? (z[art] < 1000 ? "m" : "km") : art === "time_s" ? (z[art] < 3600 ? "min" : "h")
     : t(art === "pumps" ? "unit.pumps" : art === "runs" ? "unit.runs" : "unit.sessions"));

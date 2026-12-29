@@ -5,7 +5,7 @@ import { setLastSessionsFilter } from "../lib/lastSession";
 import { useWiederAufwachen } from "../lib/useWiederAufwachen";
 import { useAppUpdate } from "../lib/appUpdate";
 import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from "react";
-import { fmtDate } from "../lib/time";
+import { fmtDate, uiLocale } from "../lib/time";
 import { foilLabel } from "../lib/foilLabel";
 import { Link, Navigate, useSearchParams } from "react-router-dom";
 import { api, Aktivitaet, CommunitySession, FoilStatsGroup, MeinSpot, OverallStats, Profile, SessionSummary, TeamKurz } from "../lib/api";
@@ -881,17 +881,17 @@ function MeineSpots({ liste, homespotId, onWahl }: { liste: MeinSpot[]; homespot
   if (!liste.length) return <p className="text-sm text-slate-400">{t("mySpots.empty")}</p>;
   const km = (m: number) => (m < 1000 ? `${Math.round(m)} m` : `${(m / 1000).toFixed(m < 100000 ? 1 : 0)} km`);
   const zeit = (sek: number) => (sek < 3600 ? `${Math.round(sek / 60)} min` : `${(sek / 3600).toFixed(1)} h`);
-  const tag = (iso: string | null) => (iso ? new Date(iso).toLocaleDateString() : "—");
+  const tag = (iso: string | null) => (iso ? new Date(iso).toLocaleDateString(uiLocale()) : "—");
   // Kacheln je Spot, ab sm zwei-, ab xl dreispaltig (Jan, 03.11.2026: die Zeilen ueber volle Breite waren zu gross).
   return (
     <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
       {liste.map((sp) => {
         const zahlen: [string, string][] = [
-          [t("team.stat.sessions"), sp.sessions.toLocaleString()],
+          [t("team.stat.sessions"), sp.sessions.toLocaleString(uiLocale())],
           // On-Foil-Zahlen nur, wenn es am Spot Sessions MIT Foil gibt (04.11.2026; Pumps zaehlt der Server nur dort).
           ...(sp.foil_sessions > 0 ? [[t("team.stat.zeit"), zeit(sp.time_s)], [t("team.stat.strecke"), km(sp.distance_m)]] as [string, string][] : []),
-          [t("team.stat.laeufe"), sp.runs.toLocaleString()],
-          ...(sp.pumps > 0 ? [[t("team.stat.pumps"), sp.pumps.toLocaleString()] as [string, string]] : []),
+          [t("team.stat.laeufe"), sp.runs.toLocaleString(uiLocale())],
+          ...(sp.pumps > 0 ? [[t("team.stat.pumps"), sp.pumps.toLocaleString(uiLocale())] as [string, string]] : []),
         ];
         // Sportarten als letztes Feld, nur wenn sie vom eigenen Standard abweichen (Jan, 03.11.2026).
         const sportText = sp.sports.some((x) => x !== standardSportart())
@@ -940,14 +940,14 @@ function NeuBeiMir() {
   const [liste, setListe] = useState<Aktivitaet[] | null>(null);
   useEffect(() => { api.myActivity().then(setListe).catch(() => setListe([])); }, []);
   if (!liste || liste.length === 0) return null;
-  const wann = (iso: string) => new Date(iso).toLocaleString(undefined, { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+  const wann = (iso: string) => new Date(iso).toLocaleString(uiLocale(), { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
   return (
     <div className="mb-6">
       <h3 className="mb-2 text-sm font-semibold uppercase tracking-wide text-slate-400">{t("act.title")}</h3>
       <div className="space-y-1.5">
         {liste.map((e) => {
           const ziel = e.typ === "comment" ? `/sessions/${e.session_id}#kommentare` : `/sessions/${e.session_id}`;
-          const session = [e.started_at ? t("act.session", { d: new Date(e.started_at).toLocaleDateString() }) : null, e.spot]
+          const session = [e.started_at ? t("act.session", { d: new Date(e.started_at).toLocaleDateString(uiLocale()) }) : null, e.spot]
             .filter(Boolean).join(" · ");
           return (
             <div key={`${e.typ}-${e.message_id ?? e.session_id}`} className="flex items-start gap-2.5 rounded-lg bg-slate-900 px-2.5 py-2">

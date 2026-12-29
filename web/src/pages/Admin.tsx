@@ -1,3 +1,4 @@
+import { uiLocale } from "../lib/time";
 import FedVorschlagAnnehmen from "../federation/FedVorschlagAnnehmen";
 import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
 import { SupporterBadge } from "../components/SupporterBadge";
@@ -141,7 +142,7 @@ function EventVorschlaegeAdmin() {
             <div className="min-w-0 flex-1">
               <Link to={`/teams/${r.team.slug}/events/${r.id}`} className="font-semibold text-brand-700 underline dark:text-brand-300">{r.titel}</Link>
               <p className="text-xs text-slate-400">
-                {r.team.name} · {new Date(r.start).toLocaleString()} – {new Date(r.ende).toLocaleString()}
+                {r.team.name} · {new Date(r.start).toLocaleString(uiLocale())} – {new Date(r.ende).toLocaleString(uiLocale())}
                 {r.von && <> · {t("adm.x.vorgeschlagenVon")} <Link to={`/foiler/${r.von.user_id}`} className="underline">{r.von.name ?? r.von.user_id}</Link></>}
               </p>
             </div>
@@ -304,7 +305,7 @@ function useAsync<T>(fn: () => Promise<T>, deps: unknown[] = []) {
 }
 
 function fmtDate(s: string | null) {
-  return s ? new Date(s).toLocaleDateString(undefined, { day: "2-digit", month: "short", year: "2-digit" }) : "";
+  return s ? new Date(s).toLocaleDateString(uiLocale(), { day: "2-digit", month: "short", year: "2-digit" }) : "";
 }
 
 // ---------------------------------------------------------------- Overview ----
@@ -613,7 +614,7 @@ function StatsSection() {
   const now = Date.now();
   const domain: [number, number] = [now - tage * DAY_MS, now];
   const ticks = Array.from({ length: 5 }, (_, i) => domain[0] + ((domain[1] - domain[0]) * i) / 4);
-  const fmtTick = (ms: number) => new Date(ms).toLocaleDateString(undefined,
+  const fmtTick = (ms: number) => new Date(ms).toLocaleDateString(uiLocale(),
     tage <= 120 ? { day: "2-digit", month: "short" } : { month: "short", year: "2-digit" });
   const zusatz = fensterZusatz(fenster);
   // Reihen, die PERSONEN zaehlen, kommen fertig je Fenster vom Server: die Summe der Tageswerte
@@ -1021,7 +1022,7 @@ function AbstuerzeTab() {
           <table className="w-full min-w-[640px] text-sm">
             <tbody>{d.letzte.map((z, i) => (
               <tr key={i} className="border-t border-slate-800">
-                <td className="px-3 py-1.5 tabular-nums text-slate-400">{new Date(z.at).toLocaleString()}</td>
+                <td className="px-3 py-1.5 tabular-nums text-slate-400">{new Date(z.at).toLocaleString(uiLocale())}</td>
                 <td className="px-3 py-1.5">{z.modell}</td>
                 <td className="px-3 py-1.5">{art(z.art)}{z.phase != null ? ` · ${phase(z.phase)}` : ""}{z.kb ? ` · ${z.kb} KB` : ""}</td>
                 <td className="px-3 py-1.5 text-slate-400">{z.app_version ?? ""}</td>
@@ -1705,7 +1706,7 @@ function UserRow({ u, upd, onRemove }: { u: AdminUser; upd: (p: Partial<AdminUse
           </div>
           <div className="truncate text-[11px] text-slate-400">{u.email} · {t("adm.sessionsSince", { sessions: u.sessions, date: fmtDate(u.created_at) })}</div>
           <div className="truncate text-[11px] text-slate-500">
-            {t("adm.lastSeen")}: {u.last_seen_at ? new Date(u.last_seen_at).toLocaleString() : "–"}
+            {t("adm.lastSeen")}: {u.last_seen_at ? new Date(u.last_seen_at).toLocaleString(uiLocale()) : "–"}
           </div>
           {((u.watches?.length ?? 0) + (u.oauth?.length ?? 0) + (u.links?.length ?? 0)) > 0 && (
             <div className="mt-1 flex flex-wrap gap-1">
@@ -1987,8 +1988,8 @@ function BewertungenTab() {
               <span className="font-medium text-brand-600 dark:text-brand-300">{b.name ?? `u${b.user_id}`}</span>
               <span>u{b.user_id}{b.sprache ? ` · ${b.sprache}` : ""}</span>
               <a href={`/sessions/${b.session_id}`} className="underline hover:text-slate-200">#{b.session_id}</a>
-              <span>{b.gefahren ? new Date(b.gefahren).toLocaleDateString() : ""}</span>
-              <span>{b.aktualisiert ? new Date(b.aktualisiert).toLocaleString() : ""}</span>
+              <span>{b.gefahren ? new Date(b.gefahren).toLocaleDateString(uiLocale()) : ""}</span>
+              <span>{b.aktualisiert ? new Date(b.aktualisiert).toLocaleString(uiLocale()) : ""}</span>
               <span>{[s.geraet, s.app, s.algo].filter(Boolean).join(" · ")}</span>
               {b.status !== "offen" && (
                 <span className="rounded bg-slate-800 px-1.5 py-0.5 font-medium text-amber-700 dark:text-amber-300">{t(`adm.bewStatus.${b.status}`)}</span>
@@ -2081,7 +2082,7 @@ function SupporterTab() {
                 <td className="px-3 py-2"><a href={`/foiler/${r.user_id}`} onClick={(e) => e.stopPropagation()} className="underline">{r.name ?? "?"}</a> <span className="text-slate-500">u{r.user_id}</span></td>
                 <td className="px-3 py-2 tabular-nums">{r.tage_jahr}</td>
                 <td className="px-3 py-2 tabular-nums">{r.beitraege}</td>
-                <td className="px-3 py-2 tabular-nums">{r.zuletzt ? new Date(r.zuletzt).toLocaleDateString() : "–"}</td>
+                <td className="px-3 py-2 tabular-nums">{r.zuletzt ? new Date(r.zuletzt).toLocaleDateString(uiLocale()) : "–"}</td>
                 <td className="px-3 py-2 text-xs text-slate-400">{Object.entries(r.quellen).map(([q, n]) => `${q} ${n}`).join(" · ")}</td>
               </tr>
               {offen === r.user_id && (
@@ -2091,7 +2092,7 @@ function SupporterTab() {
                       <ul className="space-y-1 text-xs text-slate-300">
                         {details.map((d) => (
                           <li key={d.id} className="flex items-start gap-2">
-                            <span className="w-20 shrink-0 tabular-nums">{new Date(d.at).toLocaleDateString()}</span>
+                            <span className="w-20 shrink-0 tabular-nums">{new Date(d.at).toLocaleDateString(uiLocale())}</span>
                             <span className="w-20 shrink-0 font-medium text-slate-200">{d.quelle}</span>
                             <span className="min-w-0 flex-1 truncate">{d.notiz}</span>
                             <Act tone="red" confirm={t("adm.x.beitragLoeschen")} onClick={() => api.adminSupporterWeg(d.id)
@@ -2130,7 +2131,7 @@ function FeedbackTab() {
           <div className="min-w-0 flex-1">
             <div className="mb-1 flex flex-wrap items-baseline gap-2 text-xs text-slate-400">
               <span className="font-medium text-brand-600 dark:text-brand-300">{f.name}</span>
-              <span>{f.at ? new Date(f.at).toLocaleString() : ""}</span>
+              <span>{f.at ? new Date(f.at).toLocaleString(uiLocale()) : ""}</span>
               {f.url && <a href={f.url} className="truncate text-slate-400 underline hover:text-slate-200">{f.url}</a>}
             </div>
             <div className="whitespace-pre-wrap text-sm text-slate-100">{f.text}</div>
@@ -2188,7 +2189,7 @@ function ChatModTab() {
             <span>· {m.scope}</span>
             <span className="inline-flex items-center gap-1 text-amber-400"><FlagIcon className="h-3.5 w-3.5" /> {m.report_count}</span>
             {m.hidden && <span className="rounded bg-slate-700/50 px-1.5 text-slate-300">{t("adm.chat.hidden")}</span>}
-            <span className="ml-auto">{m.created_at ? new Date(m.created_at).toLocaleString() : ""}</span>
+            <span className="ml-auto">{m.created_at ? new Date(m.created_at).toLocaleString(uiLocale()) : ""}</span>
           </div>
           <p className="mb-2 whitespace-pre-wrap break-words text-sm text-slate-100">{m.text}</p>
           <div className="flex flex-wrap gap-2 text-xs">
@@ -2217,7 +2218,7 @@ function AuditTab() {
     <div className="space-y-1">
       {data.map((a) => (
         <div key={a.id} className="flex items-baseline gap-2 rounded-lg bg-slate-900 px-3 py-1.5 text-xs">
-          <span className="shrink-0 text-slate-400">{a.at ? new Date(a.at).toLocaleString() : ""}</span>
+          <span className="shrink-0 text-slate-400">{a.at ? new Date(a.at).toLocaleString(uiLocale()) : ""}</span>
           <span className="shrink-0 font-medium text-brand-600 dark:text-brand-300">{a.admin}</span>
           <span className="text-slate-200">{a.action}</span>
           <span className="text-slate-400">{a.target_type}#{a.target_id}{a.detail ? ` (${a.detail})` : ""}</span>
@@ -2256,7 +2257,7 @@ function SpotNotesModeration() {
             <div className="flex flex-wrap items-center gap-2 text-xs text-slate-400">
               <span className="text-slate-200">{n.spot ?? n.spot_id}</span>
               <span>· {n.name ?? n.user_id}</span>
-              {n.updated_at && <span>· {new Date(n.updated_at).toLocaleDateString()}</span>}
+              {n.updated_at && <span>· {new Date(n.updated_at).toLocaleDateString(uiLocale())}</span>}
               {n.reports > 0 && <span className="text-red-600 dark:text-red-300">· {n.reports}× {t("adm.spotnote.reported")}</span>}
               {n.hidden && <span className="text-amber-700 dark:text-amber-300">· {t("adm.spotnote.hidden")}</span>}
               {n.mod_ok && <span className="text-emerald-700 dark:text-emerald-300">· {t("adm.spotnote.checked")}</span>}
