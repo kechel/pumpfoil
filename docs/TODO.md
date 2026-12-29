@@ -35,7 +35,7 @@ Sonder-Einstellungen der Tester stehen dabei, damit sie keinen Versionsvergleich
 - **🟢 27.12. — Garmin 1.0.107 im Connect IQ Store EINGEREICHT + FREIGEGEBEN** (aus dem Store auf Jans echter fēnix 7X Pro). Inhalt s. Protokoll-Zeile.
 - **🟢 29.12. — Supporter-Badges sofort da (Jans Beobachtung):** Stufen lagen nur im Arbeitsspeicher und jede Abfrage verwarf die gerade nicht sichtbaren.
   Jetzt je Geraet gemerkt (auch „kein Badge"): andere Fahrer 6 h, eigene Stufe bei jedem Start, nach Feedback/Bewertung und alle 10 min, nach 7 Tagen
-  vergessen. Web live (`lib/supporter.ts`), Android mit 1.1.59 (`SupporterMerker.kt` + Test; im Emulator noch nicht angesehen), iOS mit 1.1.77 (`OnlinePunkt.swift`).
+  vergessen. Web live (`lib/supporter.ts`), Android mit 1.1.59 (`SupporterMerker.kt` + Test; 29.12. R8-Fassung im Emulator: nach Neustart gemerkt, keine neue Abfrage; Monatsnamen englisch auf deutschem Geraet), iOS mit 1.1.77 (`OnlinePunkt.swift`).
 - **🟢 29.12. — Datum/Uhrzeit/Zahlen in der Sprache der Seite statt des Browsers (Jans Meldung: „Montag" auf der englischen Seite):** Web live,
   `lib/time.ts` `uiLocale()` (nie `toLocale…String(undefined)` schreiben); passt der Browser zur Seitensprache, gilt seine Region, sonst Englisch mit
   Tag vor Monat. Apps: Monats-/Wochentagsnamen in Sessions, Verlauf, Wetter — Android geht mit 1.1.59 raus, iOS (`TimeFmt.sprache`) war fuer 1.1.76
