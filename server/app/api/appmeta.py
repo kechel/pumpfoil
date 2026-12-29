@@ -1278,7 +1278,7 @@ NAECHSTES: list[dict] = [
          "Jump rope shows jumps, streaks and rhythm instead of distance and speed.",
          "Ski and snowboard show the distance on skis or board without the lift.",
      ]},
-    # 28.12.2026: Tageswertung (PerformanceTag.swift, neue Datei -> xcodegen). Version erst beim Release bumpen (project.yml steht auf 1.1.75).
+    # 28.12.2026: Tageswertung (PerformanceTag.swift, LaufArt.swift: neue Dateien -> xcodegen). Gebumpt 29.12.2026: 1.1.76 (88), noch nicht eingereicht.
     {"name": "iPhone + Apple Watch", "version": "1.1.76",
      "items": [
          "See the Performance leaderboards of any day with their points: tap a date on the Performance board, or the Performance button under Records & leaderboard.",
