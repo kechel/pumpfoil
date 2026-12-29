@@ -26,3 +26,9 @@ How to test on the watch:
 - Turn the crown or swipe up on the start screen: settings. Swipe right: back to the start screen; once more closes the app.
 - Tap START to record. Turn the crown or swipe up/down for the data pages. Swipe right jumps to the STOP page.
 - Without the phone app the watch keeps every recording and shows "open app on phone".
+
+## Submitted text (29 December 2026)
+
+The "Remarks" field takes 300 characters at most, so this short version was submitted:
+
+> Fixed: watch now pairs with the AppGallery phone app (Pumpfoil 1.1.57+ required, not offered in mainland China). Crown uses system direction, pages are faster. Connect: pair HUAWEI Health, sign in with test account, open watch page, tap Connect HUAWEI watch, keep watch app open.

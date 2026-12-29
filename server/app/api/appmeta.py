@@ -1051,6 +1051,13 @@ ABGELEHNT: list[dict] = [
 # Changelog-Tabelle (`changelog_items`) uebernommen, mit `versionen = {"garmin": "1.0.86"}` —
 # genau der Weg, den der Kommentar unter `items` beschreibt.
 IN_REVIEW: list[dict] = [
+    {"name": "Huawei Watch GT / Fit / D", "version": "1.0.12",
+     # Code 1000012, am 29.12.2026 als „Pumpfoil GT" eingereicht (Jans Meldung, „Under pre-review", Upload 20:05:19), ohne Festland-China.
+     # Voraussetzung Android 1.1.57 seit 29.12. in der AppGallery. Protokoll: scripts/huawei-protokoll.py 881 --tage 14.
+     "eingereicht": "2026-12-29",
+     "items": [
+         "New: HUAWEI WATCH GT, Fit and D record pump foiling sessions and upload them through the Pumpfoil app for Android.",
+     ]},
     # Android phone (AppGallery) 1.1.57 (72) am 23.12. eingereicht, am 29.12. FREIGEGEBEN (s. _APP_META["android-appgallery"]); Punkte im Changelog. Damit ist Pumpfoil GT 1.0.12 dran.
     # Amazfit 1.0.19 am 23.12. eingereicht, am 25.12. FREIGEGEBEN (s. _APP_META["zepp"]); Punkte im Changelog mit zepp 1.0.19.
     # Android 1.1.58 / Wear 1.2.58 (73 / 1069) am 25.12. eingereicht, am 29.12. LIVE (Play-Mail; s. _APP_META["android"]/["wear"]); Punkte im Changelog mit android 1.1.58 bzw. wear 1.2.58.
@@ -1237,11 +1244,7 @@ IN_REVIEW: list[dict] = [
 # „Coming next" = gebaut und inhaltlich fertig, aber noch NICHT hochgeladen. Sobald Jan
 # einreicht, wandert der Eintrag unveraendert nach IN_REVIEW (Regel 1 oben).
 NAECHSTES: list[dict] = [
-    {"name": "Huawei Watch GT / Fit / D", "version": "",
-     # 1.0.11 am 23.12. abgelehnt (s. ABGELEHNT) — Punkt wandert mit der naechsten GT-Fassung weiter.
-     "items": [
-         "New: HUAWEI WATCH GT, Fit and D record pump foiling sessions and upload them through the Pumpfoil app for Android.",
-     ]},
+    # Huawei Watch GT / Fit / D 1.0.12 am 29.12. eingereicht -> IN_REVIEW.
     # Gebumpt 25.12.2026: Android 1.1.59 (74) / Wear 1.2.59 (1070, ohne Aenderung, geht mit) / iOS 1.1.75 (87) — alle bis dahin nur im Web
     # vorhandenen Fahrer-Funktionen in EINEM Release. iOS 1.1.75 am 27.12. eingereicht; Android 1.1.58 ist seit 29.12. durch, 1.1.59 kann eingereicht werden (Play UND AppGallery).
     {"name": "Android phone", "version": "1.1.59",
