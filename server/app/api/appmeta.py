@@ -1074,6 +1074,15 @@ IN_REVIEW: list[dict] = [
      "items": [
          "OPPO Watch X2 and OnePlus Watch 3 now keep the screen awake from the start of a recording, so motion data should no longer drop out early on.",
      ]},
+    {"name": "iPhone + Apple Watch", "version": "1.1.76",
+     # Build 88, am 29.12.2026 06:28 im App Store eingereicht (Jans Meldung, „Warten auf Prüfung", Übermittlung 9c4d4e70).
+     "eingereicht": "2026-12-29",
+     "items": [
+         "See the Performance leaderboards of any day with their points: tap a date on the Performance board, or the Performance button under Records & leaderboard.",
+         "Ski touring shows your climbs as runs of their own, with vertical metres, climbing time and climbing rate.",
+         "Jump rope shows jumps, streaks and rhythm instead of distance and speed.",
+         "Ski and snowboard show the distance on skis or board without the lift.",
+     ]},
     # iPhone + Apple Watch 1.1.75 (Build 87) am 27.12. 08:00 eingereicht, am 28.12. FREIGEGEBEN (Apple-Mail + Store-Lookup; s. _APP_META["ios"]); 8 Punkte + Ereignis im Changelog mit ios 1.1.75 (Android 1.1.59 dort spaeter ergaenzen).
     # iPhone + Apple Watch 1.1.74 (Build 86) am 25.12. 07:23 eingereicht, am 26.12. FREIGEGEBEN (Apple-Mail + Store-Lookup; s. _APP_META["ios"]); Punkte + Ereignis im Changelog.
     # Android 1.1.56 / Wear 1.2.56 (71 / 1067) am 22.12. eingereicht, am 24.12. LIVE (Play-Mail; s. _APP_META["android"]/["wear"]); Punkte im Changelog mit android 1.1.56.
@@ -1278,14 +1287,7 @@ NAECHSTES: list[dict] = [
          "Jump rope shows jumps, streaks and rhythm instead of distance and speed.",
          "Ski and snowboard show the distance on skis or board without the lift.",
      ]},
-    # 28.12.2026: Tageswertung (PerformanceTag.swift, LaufArt.swift: neue Dateien -> xcodegen). Gebumpt 29.12.2026: 1.1.76 (88), noch nicht eingereicht.
-    {"name": "iPhone + Apple Watch", "version": "1.1.76",
-     "items": [
-         "See the Performance leaderboards of any day with their points: tap a date on the Performance board, or the Performance button under Records & leaderboard.",
-         "Ski touring shows your climbs as runs of their own, with vertical metres, climbing time and climbing rate.",
-         "Jump rope shows jumps, streaks and rhythm instead of distance and speed.",
-         "Ski and snowboard show the distance on skis or board without the lift.",
-     ]},
+    # iPhone + Apple Watch 1.1.76 (Build 88) am 29.12. eingereicht -> IN_REVIEW.
     {"name": "Wear OS", "version": "1.2.59",
      "items": [
          "No changes on the watch; released together with the phone app.",
