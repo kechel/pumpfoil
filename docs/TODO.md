@@ -42,6 +42,8 @@ Sonder-Einstellungen der Tester stehen dabei, damit sie keinen Versionsvergleich
   zu spaet → 1.1.77. Das Datumsfeld selbst (`<input type="date">`) formatiert immer der Browser.
 - **🟢 29.12. — Android 1.1.58 (73) / Wear 1.2.58 (1069) bei Google Play LIVE und Android 1.1.57 (72) in der HUAWEI AppGallery FREIGEGEBEN** (Mails, Jans Meldung).
   Android 1.1.59 (74) / Wear 1.2.59 (1070) seit 29.12. abends bei Google Play UND (APK) in der AppGallery eingereicht; Pumpfoil GT 1.0.12 ist seit 29.12. 20:05 eingereicht.
+- **⏸️ 29.12. — iOS + Apple Watch 1.1.77 (89) gebumpt, aber NICHT eigens einreichen** (Jan: „warten wir ab"): nur Monatsnamen in App-Sprache und gemerkte
+  Supporter-Badges. Geht mit der naechsten groesseren Funktion oder einem wichtigen Fix raus; Neues einfach unter 1.1.77 dazulegen.
 - **🟢 29.12. — iOS + Apple Watch 1.1.76 (88) im App Store LIVE** (Store-Lookup 2026-12-29T15:04:50Z; eingereicht 06:28) (Übermittlung `9c4d4e70`). Tageswertung (Performance je Kalendertag), Skitour-Aufstiege,
   Seilspringen, Ski/Snowboard-Strecke ohne Lift. Dieselben Punkte gehen bei Android mit 1.1.59 raus.
 - **🟢 28.12. — iOS + Apple Watch 1.1.75 (87) im App Store LIVE** (Store-Lookup de/us/gb, 01:39; eingereicht 27.12. 08:00) (Übermittlung `e22a4ed1`). Inhalt s. Eintrag 25.12. „GEBUMPT" unten.
