@@ -279,7 +279,8 @@ _APP_META: dict[str, dict[str, str]] = {
         # Ein Nutzer mit 1.1.14 bekam dadurch einen Update-Hinweis, den Play nicht einloesen konnte
         # ("update button just opens google play and does not offer nor start update"). Deshalb: erst
         # eintragen, wenn Freigabe DA und Roll-out bei 100 % — "eingereicht" genuegt nie.
-        "latest": "1.1.56",   # LIVE 2026-12-24: Play-Mail „Your update to Pumpfoil, created on Dec 22, 2026 at 3:39 PM GMT,
+        "latest": "1.1.58",   # LIVE 2026-12-29: Play-Mail „Your update to Pumpfoil, created on Dec 25, 2026 at 5:57 AM GMT, is live in the store" (Jans Meldung), Code 73. 1.1.57 nie bei Play veroeffentlicht.
+        # ALT: "latest": "1.1.56",   # LIVE 2026-12-24: Play-Mail „Your update to Pumpfoil, created on Dec 22, 2026 at 3:39 PM GMT,
         # is live in the store" (Jans Meldung), Code 71. Performance-Board 2027: Einladung, Frist-Hinweis, Kasten „Netz ruht".
         # ALT: "latest": "1.1.55",   # LIVE 2026-12-22: Play-Mail „Your update to Pumpfoil, created on Dec 19, 2026 at 6:50 AM GMT,
         # is live in the store" (Jans Meldung), Code 70. Paddle-up-Versuche in SUP-Rekorden, Bestenlisten Jahr/Vorjahr, Performance Saisons, Verlauf je Sportart, Liker am Herz, Aufnahmen-Hinweis.
@@ -516,7 +517,8 @@ _APP_META: dict[str, dict[str, str]] = {
         # 05.08. 15:06 GMT). Eingereicht war 1.2.20/1030 zusammen mit Phone 1.1.20/34.
         # Der gebaute Nachzug 1.2.21/1031 (Token-Heilung bei Config-401) ist NOCH NICHT
         # eingereicht — hier also nicht eintragen. Vorher: 1.2.18/1028, live seit 04.08.
-        "latest": "1.2.56",   # LIVE 2026-12-24, dieselbe Play-Mail wie android (1.1.56), Code 1067. Uhr ohne Aenderung gegenueber 1.2.55.
+        "latest": "1.2.58",   # LIVE 2026-12-29, dieselbe Play-Mail wie android (1.1.58), Code 1069. Bildschirm-Wecken ab Aufnahmestart (OPPO Watch X2, OnePlus Watch 3).
+        # ALT: "latest": "1.2.56",   # LIVE 2026-12-24, dieselbe Play-Mail wie android (1.1.56), Code 1067. Uhr ohne Aenderung gegenueber 1.2.55.
         # ALT: "latest": "1.2.55",   # LIVE 2026-12-22, dieselbe Play-Mail wie android (1.1.55), Code 1066. Uhr: Accel gebuendelt + flush, Ambient-Messweg, Rueckfall wecken (OPPO Watch X2).
         # ALT: "latest": "1.2.54",   # LIVE 2026-12-18, dieselbe Play-Mail wie android (1.1.54), Code 1065. Uhr: Accel-Waechter + Display anlassen (OPPO X2 / OnePlus Watch 3).
         # ALT: "latest": "1.2.53",   # LIVE 2026-12-12, dieselbe Play-Mail wie android (1.1.53), Code 1064. Uhr: runde Uhren (Aktionsseite, Seitenpunkte, Menue).
@@ -717,7 +719,8 @@ _APP_META: dict[str, dict[str, str]] = {
     # Android-Handy-App in der Huawei AppGallery (Jan 08.12.2026: „im Changelog eine eigene Section … getrenntes In Review
     # und Released"). Gleicher Code wie Play (docs/ANDROID-STORES.md), eigene Einreichung und eigener Freigabe-Stand.
     "android-appgallery": {
-        "latest": "1.1.53",  # FREIGEGEBEN 2026-12-16: AppGallery-Mail „approved … successfully released" (Jans Meldung), Code 68,
+        "latest": "1.1.57",  # FREIGEGEBEN 2026-12-29: AppGallery-Mail „approved … successfully released" (Jans Meldung), Code 72, eingereicht 23.12. ohne Festland-China.
+        # ALT: "latest": "1.1.53",  # FREIGEGEBEN 2026-12-16: AppGallery-Mail „approved … successfully released" (Jans Meldung), Code 68,
         # Einreichung vom 14.12. ohne Festland-China. Erste AppGallery-Fassung der Handy-App.
         "min_supported": "",
         "store_url": "https://appgallery.huawei.com/app/detail?id=org.pumpfoil.app",  # Muster wie Watch 5 (ueber den Paketnamen)
@@ -1046,37 +1049,13 @@ ABGELEHNT: list[dict] = [
 # Changelog-Tabelle (`changelog_items`) uebernommen, mit `versionen = {"garmin": "1.0.86"}` —
 # genau der Weg, den der Kommentar unter `items` beschreibt.
 IN_REVIEW: list[dict] = [
-    {"name": "Android phone (AppGallery)", "version": "1.1.57",
-     # Code 72, am 23.12.2026 eingereicht (Jans Meldung, „New version - Reviewing", Upload 14:26:07). Erste Einreichung 13:43 lief
-     # wieder MIT Festland-China und wurde zurueckgezogen; diese Laenderliste ist ohne. Google Play 1.1.57 / Wear 1.2.57 noch nicht
-     # eingereicht (1.1.56 in Pruefung) -> NAECHSTES. Nach der Freigabe: _APP_META["android-appgallery"], dann Pumpfoil GT 1.0.12.
-     "eingereicht": "2026-12-23",
-     "items": [
-         "Sign-in problems are explained in plain words with a short code, and a dropped connection is retried once.",
-         "The HUAWEI watch card shows step by step what is still missing before recordings can arrive.",
-     ]},
+    # Android phone (AppGallery) 1.1.57 (72) am 23.12. eingereicht, am 29.12. FREIGEGEBEN (s. _APP_META["android-appgallery"]); Punkte im Changelog. Damit ist Pumpfoil GT 1.0.12 dran.
     # Amazfit 1.0.19 am 23.12. eingereicht, am 25.12. FREIGEGEBEN (s. _APP_META["zepp"]); Punkte im Changelog mit zepp 1.0.19.
-    {"name": "Android phone", "version": "1.1.58",
-     # Code 73, am 25.12.2026 bei Google Play eingereicht (Jans Meldung, Vorabpruefungen laufen). 1.1.57 (72) nie veroeffentlicht, Inhalt mit drin.
-     "eingereicht": "2026-12-25",
-     "items": [
-         "The Performance board has moved from Home to Community, right next to the records.",
-         "Home shows your best placing from your last ranked day and your season standing in one line, with a link to the board.",
-         "Your sessions show how many Performance points they earned, and the session page lists them per category and highlights them on the map.",
-         "The Garmin Connect card says when Garmin may not accept new connections.",
-         "Sign-in problems are explained in plain words with a short code, and a dropped connection is retried once.",
-         "The HUAWEI watch card shows step by step what is still missing before recordings can arrive.",
-     ]},
-    {"name": "Wear OS", "version": "1.2.58",
-     # Code 1069, zusammen mit Android 1.1.58 am 25.12.2026 eingereicht.
-     "eingereicht": "2026-12-25",
-     # 24.12.2026: Bildschirm-Wecken (Server displayAn = "wecken", nur OWWE251/OPWWE251) ab dem Start der Aufnahme.
-     "items": [
-         "OPPO Watch X2 and OnePlus Watch 3 now keep the screen awake from the start of a recording, so motion data should no longer drop out early on.",
-     ]},
+    # Android 1.1.58 / Wear 1.2.58 (73 / 1069) am 25.12. eingereicht, am 29.12. LIVE (Play-Mail; s. _APP_META["android"]/["wear"]); Punkte im Changelog mit android 1.1.58 bzw. wear 1.2.58.
     {"name": "iPhone + Apple Watch", "version": "1.1.76",
      # Build 88, am 29.12.2026 06:28 im App Store eingereicht (Jans Meldung, „Warten auf Prüfung", Übermittlung 9c4d4e70).
      "eingereicht": "2026-12-29",
+     "freigegeben": "2026-12-29",   # Apple-Mail da, Store-Lookup zeigt noch 1.1.75 -> _APP_META erst, wenn 1.1.76 ausgeliefert wird
      "items": [
          "See the Performance leaderboards of any day with their points: tap a date on the Performance board, or the Performance button under Records & leaderboard.",
          "Ski touring shows your climbs as runs of their own, with vertical metres, climbing time and climbing rate.",
@@ -1271,7 +1250,7 @@ NAECHSTES: list[dict] = [
          "New: HUAWEI WATCH GT, Fit and D record pump foiling sessions and upload them through the Pumpfoil app for Android.",
      ]},
     # Gebumpt 25.12.2026: Android 1.1.59 (74) / Wear 1.2.59 (1070, ohne Aenderung, geht mit) / iOS 1.1.75 (87) — alle bis dahin nur im Web
-    # vorhandenen Fahrer-Funktionen in EINEM Release. iOS 1.1.75 am 27.12. eingereicht; Android 1.1.59 erst, wenn 1.1.58 durch ist.
+    # vorhandenen Fahrer-Funktionen in EINEM Release. iOS 1.1.75 am 27.12. eingereicht; Android 1.1.58 ist seit 29.12. durch, 1.1.59 kann eingereicht werden (Play UND AppGallery).
     {"name": "Android phone", "version": "1.1.59",
      "items": [
          "Compare your runs side by side: the longest, fastest or calmest ones, by foil, and against other riders on the same foil.",
@@ -1290,7 +1269,7 @@ NAECHSTES: list[dict] = [
      ]},
     # iPhone + Apple Watch 1.1.76 (Build 88) am 29.12. eingereicht -> IN_REVIEW.
     {"name": "iPhone + Apple Watch", "version": "1.1.77",
-     # 29.12.2026: TimeFmt.sprache; project.yml steht noch auf 1.1.76 (88), solange die geprueft wird.
+     # Gebumpt 29.12.2026 (Build 89), nachdem 1.1.76 freigegeben war: TimeFmt.sprache, Supporter-Badges gemerkt (OnlinePunkt.swift).
      "items": [
          "Month and weekday names follow the language of the app, not the language of the phone.",
      ]},
