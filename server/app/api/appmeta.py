@@ -1051,6 +1051,30 @@ ABGELEHNT: list[dict] = [
 # Changelog-Tabelle (`changelog_items`) uebernommen, mit `versionen = {"garmin": "1.0.86"}` —
 # genau der Weg, den der Kommentar unter `items` beschreibt.
 IN_REVIEW: list[dict] = [
+    {"name": "Android phone", "version": "1.1.59",
+     # Code 74, am 29.12.2026 bei Google Play eingereicht (Jans Meldung, Vorabpruefungen laufen). Bau aus 461de594a.
+     "eingereicht": "2026-12-29",
+     "items": [
+         "Compare your runs side by side: the longest, fastest or calmest ones, by foil, and against other riders on the same foil.",
+         "Play a session back on the map with live speed, distance and heart rate.",
+         "Tap a carve or a glide in the lists below the map to see where it happened.",
+         "Split a recording into parts with their own sport, and cut the start or end of a single run.",
+         "A new track colour compares your speed with the optimal speed of your foil, and you can set the speed scale yourself.",
+         "Hide your weight from other riders and see how it changed over time.",
+         "Export all raw data as CSV or the original file, and finish a recording whose upload got stuck.",
+         "Foil statistics show the lowest speed each foil can hold, and the watch statistics can be searched.",
+         "See the Performance leaderboards of any day with their points: tap a date on the Performance board, or the Performance button under Records & leaderboard.",   # 28.12.2026, PerformanceTag.kt
+         "Ski touring shows your climbs as runs of their own, with vertical metres, climbing time and climbing rate.",
+         "Jump rope shows jumps, streaks and rhythm instead of distance and speed.",
+         "Ski and snowboard show the distance on skis or board without the lift.",
+         "Month and weekday names follow the language of the app, not the language of the phone.",
+     ]},
+    {"name": "Wear OS", "version": "1.2.59",
+     # Code 1070, zusammen mit Android 1.1.59 am 29.12.2026 eingereicht.
+     "eingereicht": "2026-12-29",
+     "items": [
+         "No changes on the watch; released together with the phone app.",
+     ]},
     {"name": "Huawei Watch GT / Fit / D", "version": "1.0.12",
      # Code 1000012, am 29.12.2026 als „Pumpfoil GT" eingereicht (Jans Meldung, „Under pre-review", Upload 20:05:19), ohne Festland-China.
      # Voraussetzung Android 1.1.57 seit 29.12. in der AppGallery. Protokoll: scripts/huawei-protokoll.py 881 --tage 14.
@@ -1247,31 +1271,12 @@ NAECHSTES: list[dict] = [
     # Huawei Watch GT / Fit / D 1.0.12 am 29.12. eingereicht -> IN_REVIEW.
     # Gebumpt 25.12.2026: Android 1.1.59 (74) / Wear 1.2.59 (1070, ohne Aenderung, geht mit) / iOS 1.1.75 (87) — alle bis dahin nur im Web
     # vorhandenen Fahrer-Funktionen in EINEM Release. iOS 1.1.75 am 27.12. eingereicht; Android 1.1.58 ist seit 29.12. durch, 1.1.59 kann eingereicht werden (Play UND AppGallery).
-    {"name": "Android phone", "version": "1.1.59",
-     "items": [
-         "Compare your runs side by side: the longest, fastest or calmest ones, by foil, and against other riders on the same foil.",
-         "Play a session back on the map with live speed, distance and heart rate.",
-         "Tap a carve or a glide in the lists below the map to see where it happened.",
-         "Split a recording into parts with their own sport, and cut the start or end of a single run.",
-         "A new track colour compares your speed with the optimal speed of your foil, and you can set the speed scale yourself.",
-         "Hide your weight from other riders and see how it changed over time.",
-         "Export all raw data as CSV or the original file, and finish a recording whose upload got stuck.",
-         "Foil statistics show the lowest speed each foil can hold, and the watch statistics can be searched.",
-         "See the Performance leaderboards of any day with their points: tap a date on the Performance board, or the Performance button under Records & leaderboard.",   # 28.12.2026, PerformanceTag.kt
-         "Ski touring shows your climbs as runs of their own, with vertical metres, climbing time and climbing rate.",
-         "Jump rope shows jumps, streaks and rhythm instead of distance and speed.",
-         "Ski and snowboard show the distance on skis or board without the lift.",
-         "Month and weekday names follow the language of the app, not the language of the phone.",
-     ]},
+    # Android 1.1.59 / Wear 1.2.59 (74 / 1070) am 29.12. bei Google Play eingereicht -> IN_REVIEW. AppGallery: APK 1.1.59 noch nicht eingereicht.
     # iPhone + Apple Watch 1.1.76 (Build 88) am 29.12. eingereicht -> IN_REVIEW.
     {"name": "iPhone + Apple Watch", "version": "1.1.77",
      # Gebumpt 29.12.2026 (Build 89), nachdem 1.1.76 freigegeben war: TimeFmt.sprache, Supporter-Badges gemerkt (OnlinePunkt.swift).
      "items": [
          "Month and weekday names follow the language of the app, not the language of the phone.",
-     ]},
-    {"name": "Wear OS", "version": "1.2.59",
-     "items": [
-         "No changes on the watch; released together with the phone app.",
      ]},
     # iPhone + Apple Watch 1.1.75 (Build 87) am 27.12. eingereicht -> IN_REVIEW.
     # Gebumpt 23.12.2026: Android 1.1.57 (72) / Wear 1.2.57 (1068) — Protokoll der HUAWEI-Strecke, Anmeldefehler
