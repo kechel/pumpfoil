@@ -54,7 +54,8 @@ def news_banner(db: Session = Depends(get_db)) -> dict:
 _APP_META: dict[str, dict[str, str]] = {
     # --- Handy-Apps ---
     "ios": {
-        "latest": "1.1.75",   # FREIGEGEBEN 2026-12-28 (Apple-Mail eligible for distribution, Jans Meldung 28.12.), Build 87, Submission e22a4ed1; Store-Lookup de/us/gb 1.1.75 (released 2026-12-28T00:39:46Z)
+        "latest": "1.1.76",   # FREIGEGEBEN 2026-12-29 (Apple-Mail eligible for distribution, Jans Meldung 29.12.), Build 88, Submission 9c4d4e70; Store-Lookup 1.1.76 (released 2026-12-29T15:04:50Z)
+        # ALT: "latest": "1.1.75",   # FREIGEGEBEN 2026-12-28 (Apple-Mail eligible for distribution, Jans Meldung 28.12.), Build 87, Submission e22a4ed1; Store-Lookup de/us/gb 1.1.75 (released 2026-12-28T00:39:46Z)
         # ALT: "latest": "1.1.74",   # FREIGEGEBEN 2026-12-26 (Apple-Mail eligible for distribution, Jans Meldung 26.12.), Build 86, Submission e50222af; Store-Lookup de/us 1.1.74 (released 2026-12-26T16:28:15Z)
         # ALT: "latest": "1.1.73",   # FREIGEGEBEN 2026-12-22 (Apple-Mail eligible for distribution, Jans Meldung 23.12.), Build 85, Submission 2cb9a637; Store-Lookup de/us 1.1.73 (released 2026-12-22T21:30:38Z)
         # ALT: "latest": "1.1.72",   # FREIGEGEBEN 2026-12-19 (Apple-Mail eligible for distribution, Jans Meldung 19.12.), Build 84, Submission 03cb3c0c; Store-Lookup de/us 1.1.72 (released 2026-12-19T20:11:00Z)
@@ -576,7 +577,8 @@ _APP_META: dict[str, dict[str, str]] = {
     },
     "apple": {
         # Die Watch-App steckt IM iOS-Bundle und traegt dieselbe MARKETING_VERSION (project.yml).
-        "latest": "1.1.75",   # FREIGEGEBEN 2026-12-28 — dieselbe Einreichung wie "ios" (ein Bundle).
+        "latest": "1.1.76",   # FREIGEGEBEN 2026-12-29 — dieselbe Einreichung wie "ios" (ein Bundle).
+        # ALT: "latest": "1.1.75",   # FREIGEGEBEN 2026-12-28 — dieselbe Einreichung wie "ios" (ein Bundle).
         # ALT: "latest": "1.1.74",   # FREIGEGEBEN 2026-12-26 — dieselbe Einreichung wie "ios" (ein Bundle).
         # ALT: "latest": "1.1.73",   # FREIGEGEBEN 2026-12-22 — dieselbe Einreichung wie "ios" (ein Bundle).
         # ALT: "latest": "1.1.72",   # FREIGEGEBEN 2026-12-19 — dieselbe Einreichung wie "ios" (ein Bundle).
@@ -1052,16 +1054,7 @@ IN_REVIEW: list[dict] = [
     # Android phone (AppGallery) 1.1.57 (72) am 23.12. eingereicht, am 29.12. FREIGEGEBEN (s. _APP_META["android-appgallery"]); Punkte im Changelog. Damit ist Pumpfoil GT 1.0.12 dran.
     # Amazfit 1.0.19 am 23.12. eingereicht, am 25.12. FREIGEGEBEN (s. _APP_META["zepp"]); Punkte im Changelog mit zepp 1.0.19.
     # Android 1.1.58 / Wear 1.2.58 (73 / 1069) am 25.12. eingereicht, am 29.12. LIVE (Play-Mail; s. _APP_META["android"]/["wear"]); Punkte im Changelog mit android 1.1.58 bzw. wear 1.2.58.
-    {"name": "iPhone + Apple Watch", "version": "1.1.76",
-     # Build 88, am 29.12.2026 06:28 im App Store eingereicht (Jans Meldung, „Warten auf Prüfung", Übermittlung 9c4d4e70).
-     "eingereicht": "2026-12-29",
-     "freigegeben": "2026-12-29",   # Apple-Mail da, Store-Lookup zeigt noch 1.1.75 -> _APP_META erst, wenn 1.1.76 ausgeliefert wird
-     "items": [
-         "See the Performance leaderboards of any day with their points: tap a date on the Performance board, or the Performance button under Records & leaderboard.",
-         "Ski touring shows your climbs as runs of their own, with vertical metres, climbing time and climbing rate.",
-         "Jump rope shows jumps, streaks and rhythm instead of distance and speed.",
-         "Ski and snowboard show the distance on skis or board without the lift.",
-     ]},
+    # iPhone + Apple Watch 1.1.76 (Build 88) am 29.12. 06:28 eingereicht, am 29.12. FREIGEGEBEN (Apple-Mail + Store-Lookup; s. _APP_META["ios"]); Punkte + Ereignis im Changelog mit ios 1.1.76 (Android 1.1.59 dort spaeter ergaenzen).
     # iPhone + Apple Watch 1.1.75 (Build 87) am 27.12. 08:00 eingereicht, am 28.12. FREIGEGEBEN (Apple-Mail + Store-Lookup; s. _APP_META["ios"]); 8 Punkte + Ereignis im Changelog mit ios 1.1.75 (Android 1.1.59 dort spaeter ergaenzen).
     # iPhone + Apple Watch 1.1.74 (Build 86) am 25.12. 07:23 eingereicht, am 26.12. FREIGEGEBEN (Apple-Mail + Store-Lookup; s. _APP_META["ios"]); Punkte + Ereignis im Changelog.
     # Android 1.1.56 / Wear 1.2.56 (71 / 1067) am 22.12. eingereicht, am 24.12. LIVE (Play-Mail; s. _APP_META["android"]/["wear"]); Punkte im Changelog mit android 1.1.56.
