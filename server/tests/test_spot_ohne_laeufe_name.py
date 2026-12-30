@@ -62,3 +62,33 @@ def test_ohne_laeufe_im_spot_traegt_dessen_namen_und_marker_von_hand(client, mon
     e = eintrag()
     assert (e["lat"], e["lon"]) == (54.7679, 17.5437)
     db.close()
+
+
+def test_umbenennen_nimmt_lose_sessions_im_gebiet_mit(client):
+    """30.12.2026: Sessions ohne spot_id mit dem alten Namen blieben beim Umbenennen zurueck (zweiter Marker)."""
+    db = SessionLocal()
+    u = models.User(email="lose@spot.example.com", password_hash="x")
+    db.add(u); db.flush()
+    la, lo = 47.10000, 9.20000
+    sp = models.Spot(name="Altdorf Lose", name_source="town", lat=la, lon=lo,
+                     poly_wkt=f"POLYGON(({lo-.01} {la-.01}, {lo+.01} {la-.01}, {lo+.01} {la+.01}, {lo-.01} {la+.01}, {lo-.01} {la-.01}))")
+    db.add(sp); db.flush()
+
+    def neu(start, name, spot_id=None):
+        s = _session(db, u.id, start, 0)
+        s.place_name, s.spot_id = name, spot_id
+        db.flush()
+        return s
+
+    fest = neu((la, lo), "Altdorf Lose", sp.id)
+    drin = neu((la + 0.005, lo), "Altdorf Lose")
+    draussen = neu((la + 0.05, lo), "Altdorf Lose")         # im Ort, nicht am Spot
+    anderer = neu((la, lo + 0.005), "Woanders")              # anderer Name im Gebiet: nicht anfassen
+    spots.rename_spot_row(db, sp, "Neuer Steg")
+    db.commit()
+    for s in (fest, drin, draussen, anderer):
+        db.refresh(s)
+    assert (fest.place_name, drin.place_name) == ("Neuer Steg", "Neuer Steg")
+    assert drin.spot_id is None
+    assert (draussen.place_name, anderer.place_name) == ("Altdorf Lose", "Woanders")
+    db.close()

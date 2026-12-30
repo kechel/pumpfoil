@@ -270,9 +270,27 @@ def rebuild_all(db, apply: bool = False):
     return {"spots": len(spots), "multi_spot_sessions": n_multi, "detail": report}
 
 
+def _lose_mitziehen(db, sp, old: str, new: str) -> int:
+    """Sessions OHNE spot_id (keine Laeufe, andere Sportart), die den alten Namen tragen und im Gebiet des Spots liegen,
+    bekommen den neuen Namen — sonst bilden sie auf der Karte einen zweiten Marker mit dem alten (30.12.2026).
+    Ausserhalb des Gebiets ist der alte Name meist der Ortsname und bleibt. Kein Commit."""
+    from shapely.geometry import Point
+    from . import models
+    if not sp.poly_wkt:
+        return 0
+    S = models.Session
+    poly = _wkt.loads(sp.poly_wkt)
+    ids = [i for i, la, lo in db.query(S.id, S.place_lat, S.place_lon).filter(
+        S.spot_id.is_(None), S.place_name == old, S.place_lat.isnot(None), S.place_lon.isnot(None))
+        if poly.contains(Point(lo, la))]
+    if ids:
+        db.query(S).filter(S.id.in_(ids)).update({S.place_name: new}, synchronize_session="fetch")
+    return len(ids)
+
+
 def rename_spot_row(db, sp, new_name: str, source: str = "manual") -> str:
-    """Spot umbenennen und den Namen überall mitziehen: `place_name` aller Sessions,
-    Chat-Scope (`spot:<name>`) und Homespot-Einstellungen. Der NAME ist kanonisch (bestehende
+    """Spot umbenennen und den Namen überall mitziehen: `place_name` aller Sessions (auch loser im Gebiet, s.
+    `_lose_mitziehen`), Chat-Scope (`spot:<name>`) und Homespot-Einstellungen. Der NAME ist kanonisch (bestehende
     Daten sind namensbasiert), deshalb muss ein Rename immer alle drei Stellen anfassen.
     Kein Commit — der Aufrufer entscheidet."""
     from . import models
@@ -283,6 +301,7 @@ def rename_spot_row(db, sp, new_name: str, source: str = "manual") -> str:
     (db.query(models.Session).filter(models.Session.spot_id == sp.id)
      .update({models.Session.place_name: new}))
     if old:
+        _lose_mitziehen(db, sp, old, new)
         old_scope, new_scope = f"spot:{old}", f"spot:{new}"
         db.query(models.ChatMessage).filter_by(scope=old_scope).update({models.ChatMessage.scope: new_scope})
         # ChatRoomState ist pro (user, scope) EINDEUTIG -> beim Umziehen können zwei Zeilen
