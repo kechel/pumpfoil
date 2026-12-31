@@ -11,6 +11,8 @@ PFLICHT in jeder Bausteindatei (tests/test_rechenwege.py prueft es), waehrend de
 
 # Kurzbeschreibung der Module in Fassung 001 (die ueber rechenwege.modul() je Sportart ersetzbar sind).
 MODULE_001: dict[str, dict[str, str]] = {
+    "gpsverlust": {"de": "Rechnet das Gerät im Wasser ohne GPS weiter, zählen diese Punkte nicht: kein Höchsttempo daraus, der Lauf endet am letzten belegten Punkt",
+                   "en": "When the device keeps extrapolating without GPS in the water, those points do not count: no top speed from them, the run ends at the last proven point"},
     "autofahrt": {"de": "Autofahrten aus den rohen Punkten erkennen (Schwelle je Sportart)",
                   "en": "Detect car rides from the raw points (threshold per sport)"},
     "timebase": {"de": "Zeitachse der Beschleunigung (Blockzeiten, gemessene Rate, Garmin-Versatz)",

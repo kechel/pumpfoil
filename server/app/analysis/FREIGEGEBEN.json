@@ -1,7 +1,7 @@
 {
  "fassung_001": {
   "__init__.py": "517d107868ae2d3b",
-  "analysis/__init__.py": "8f6803378b519210",
+  "analysis/__init__.py": "a921766505eef3d5",
   "analysis/autofahrt.py": "815fc7e0a9d8360d",
   "analysis/brett_anwenden.py": "b84978514cb463b5",
   "analysis/brett_regeln.py": "ff59ea47ace03983",
@@ -12,6 +12,7 @@
   "analysis/foil_rf.pkl": "3663529331f19787",
   "analysis/geo.py": "0e6dbe49d30db01f",
   "analysis/gps.py": "02b855f4ed379d87",
+  "analysis/gpsverlust.py": "398ae17cf26c8088",
   "analysis/lage.py": "f7632fe8e01fc690",
   "analysis/lage_cache.py": "97918ecbb68d27ec",
   "analysis/laufstart.py": "03a82a4a5ec0183a",
@@ -325,6 +326,17 @@
    ],
    "rueckwirkend_alle": [],
    "grund": null
+  },
+  {
+   "am": "2026-12-31T21:40:44Z",
+   "neu": [
+    "analysis/gpsverlust.py"
+   ],
+   "rueckwirkend_alle": [
+    "analysis/__init__.py"
+   ],
+   "grund": "GPS-Verlust im Wasser: weitergerechnete Punkte setzen kein Höchsttempo mehr, der Lauf endet am letzten belegten Punkt",
+   "grund_en": "GPS loss in the water: extrapolated points no longer set a top speed, the run ends at the last proven point"
   }
  ]
 }

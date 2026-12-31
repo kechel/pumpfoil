@@ -34,6 +34,7 @@ Ergänzt [`DATA-PIPELINE.md`](DATA-PIPELINE.md) (Datenweg) und [`DETECTION-V3.md
 | 6 | Erkennung v2 (`detect_v2`) | jede | Läufe, Foil-Zeit/-Strecke, Max-Tempo, Fremdkraft (nur pumpfoil). Brett + GPS-only: GPS-Heuristik |
 | 6w | Wind-Weg (`windlauf.py`) | wingfoil/kitefoil/parawing | eigene Schwellen, **kein v3** |
 | 7 | **Erkennung v3** (`v3/nachbearbeitung.anwenden`) | **nur final**, Accel nutzbar, nicht Wind, nicht Brett | s. unten |
+| 9 | GPS-Verlust (`gpsverlust.py`, 31.12.2026) | jede, alle Sportarten, nur Geraete mit echter hAcc | weggebrochene GPS-Guete setzt kein Hoechsttempo; Laufende am letzten belegten Punkt, wenn das Geraet im Wasser nur weiterrechnet |
 | 10 | is_pumpfoil | jede | Läufe > 0 (GPS-only ≤ 30 km/h) + Prüfung mit „attempts" (rechnet v3 mit); `pumpfoil_override` gewinnt |
 | 11 | Pumps + Pumppausen je Lauf | Accel ≥ 8 Hz | innerhalb der (v3-)Laufgrenzen: `pumps`, Kadenz, `longest_glide_s` (≤ 15 s), `seg.glides` |
 | 12 | Ergebnis schreiben | jede | Summen, Track, Segmente, `start_attempts_json` (nur pumpfoil) |

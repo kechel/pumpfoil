@@ -998,6 +998,10 @@ def _run_analysis_001(db: DbSession, session: "models.Session", final: bool = Tr
             _m_laufstart = modul("laufstart")
             _laufstart = _m_laufstart.verlaengern
             res = _laufstart(res, session)
+        # GPS VERLOREN, Geraet rechnet weiter (31.12.2026, analysis/gpsverlust.py): solche Punkte setzen kein Hoechsttempo,
+        # und ein Lauf, der so im Wasser endet, endet am letzten gemessenen Punkt. Alle Sportarten; als Letztes, damit
+        # keine Stufe das Stueck wieder anhaengt.
+        res = modul("gpsverlust").anwenden(res, session, gps_samples, accel, accel_hz, accel_echt)
         if _wind_sw is not None:
             res.setdefault("metrics", {})["paddel_erkennung" if _paddel else "wind_erkennung"] = _wind_sw
         res.pop("windows", None)

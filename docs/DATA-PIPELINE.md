@@ -420,6 +420,22 @@ Lesende Regression vorher: gegen Garmin-FIT Pumps +2,7 -> +1,6 %, Laufende exakt
 13,6 %, laufstart-1 mittlerer Fehler 0,97 -> 0,68 s; Bestand Laeufe −1,4 % (meist Laufende ~0,15 s frueher).
 Modelle noch auf der alten Achse trainiert — Neutraining ist ein eigener spaeterer Schritt.
 
+### 6.0a GPS verloren, Geraet rechnet weiter (gpsverlust-1, 31.12.2026)
+
+Faellt der Fahrer ins Wasser, verlieren Handy und Uhr den Empfang. iPhone, Apple Watch und Android liefern dann oft noch
+einige Sekunden Punkte: gleiches Tempo, gleicher Kurs, stark steigende Ungenauigkeit (hAcc), danach Ruecksprung. Die
+Lauf-Verlaengerung sah nur das Tempo und nahm das Stueck mit — im ausloesenden Fall 45 statt 25 km/h Hoechsttempo.
+`analysis/gpsverlust.py` laeuft als letzte Stufe ueber die fertigen Laeufe (Regeln und Messwerte im Kopf der Datei):
+
+* **Tempo:** Punkte mit weggebrochener Guete (im Vergleich zum selben Lauf, nie absolut) setzen kein Hoechsttempo.
+* **Laufende:** gekuerzt nur mit zweitem Beleg — Beschleunigung wird im selben Moment ruhig, oder (iPhone) mindestens drei
+  gleiche Schritte bei weggebrochener Tempo-Guete. Bleiben unter 5 s uebrig, war es ein Startversuch, kein Lauf.
+* Je Lauf steht `gps_verlust_s`, je Session `metrics.gps_verlust` (gekuerzt / entfallen / tempo / minus_s).
+
+Nicht betroffen: Garmin (meldet nur Guetestufen, haelt das letzte echte Tempo — von 363 geprueften Laufenden 2 mit mehr
+als 2 km/h darueber; das Laufende kann dort einige Sekunden zu spaet liegen), Suunto und Importe (gleiche Schritte dort durch Glaettung mitten in echter
+Fahrt). Offen: Tempospruenge, bei denen das Geraet weiter gute Genauigkeit meldet.
+
 ### 6.1 Wann der Beschleunigungssensor überhaupt benutzt wird
 
 `analysis/__init__.py`: `accel_usable = accel.shape[0] > 0 and accel_hz >= MODEL_MIN_ACCEL_HZ`
