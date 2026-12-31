@@ -721,7 +721,8 @@ _APP_META: dict[str, dict[str, str]] = {
     # Android-Handy-App in der Huawei AppGallery (Jan 08.12.2026: „im Changelog eine eigene Section … getrenntes In Review
     # und Released"). Gleicher Code wie Play (docs/ANDROID-STORES.md), eigene Einreichung und eigener Freigabe-Stand.
     "android-appgallery": {
-        "latest": "1.1.57",  # FREIGEGEBEN 2026-12-29: AppGallery-Mail „approved … successfully released" (Jans Meldung), Code 72, eingereicht 23.12. ohne Festland-China.
+        "latest": "1.1.59",  # FREIGEGEBEN 2026-12-31: AppGallery-Mail „approved … successfully released" (Jans Meldung), Code 74, eingereicht 29.12. ohne Festland-China.
+        # ALT: "latest": "1.1.57",  # FREIGEGEBEN 2026-12-29: AppGallery-Mail „approved … successfully released" (Jans Meldung), Code 72, eingereicht 23.12. ohne Festland-China.
         # ALT: "latest": "1.1.53",  # FREIGEGEBEN 2026-12-16: AppGallery-Mail „approved … successfully released" (Jans Meldung), Code 68,
         # Einreichung vom 14.12. ohne Festland-China. Erste AppGallery-Fassung der Handy-App.
         "min_supported": "",
@@ -1069,28 +1070,6 @@ IN_REVIEW: list[dict] = [
          "Ski and snowboard show the distance on skis or board without the lift.",
          "Month and weekday names follow the language of the app, not the language of the phone.",
      ]},
-    {"name": "Android phone (AppGallery)", "version": "1.1.59",
-     # Code 74, APK, am 29.12.2026 in der AppGallery eingereicht (Jans Meldung, „Reviewing", Upload 20:25:09), ohne Festland-China.
-     "eingereicht": "2026-12-29",
-     "items": [
-         "The Performance board has moved from Home to Community, right next to the records.",
-         "Home shows your best placing from your last ranked day and your season standing in one line, with a link to the board.",
-         "Your sessions show how many Performance points they earned, and the session page lists them per category and highlights them on the map.",
-         "The Garmin Connect card says when Garmin may not accept new connections.",
-         "Compare your runs side by side: the longest, fastest or calmest ones, by foil, and against other riders on the same foil.",
-         "Play a session back on the map with live speed, distance and heart rate.",
-         "Tap a carve or a glide in the lists below the map to see where it happened.",
-         "Split a recording into parts with their own sport, and cut the start or end of a single run.",
-         "A new track colour compares your speed with the optimal speed of your foil, and you can set the speed scale yourself.",
-         "Hide your weight from other riders and see how it changed over time.",
-         "Export all raw data as CSV or the original file, and finish a recording whose upload got stuck.",
-         "Foil statistics show the lowest speed each foil can hold, and the watch statistics can be searched.",
-         "See the Performance leaderboards of any day with their points: tap a date on the Performance board, or the Performance button under Records & leaderboard.",   # 28.12.2026, PerformanceTag.kt
-         "Ski touring shows your climbs as runs of their own, with vertical metres, climbing time and climbing rate.",
-         "Jump rope shows jumps, streaks and rhythm instead of distance and speed.",
-         "Ski and snowboard show the distance on skis or board without the lift.",
-         "Month and weekday names follow the language of the app, not the language of the phone.",
-     ]},
     {"name": "Wear OS", "version": "1.2.59",
      # Code 1070, zusammen mit Android 1.1.59 am 29.12.2026 eingereicht.
      "eingereicht": "2026-12-29",
@@ -1104,6 +1083,7 @@ IN_REVIEW: list[dict] = [
      "items": [
          "New: HUAWEI WATCH GT, Fit and D record pump foiling sessions and upload them through the Pumpfoil app for Android.",
      ]},
+    # Android phone (AppGallery) 1.1.59 (74) am 29.12. eingereicht, am 31.12. FREIGEGEBEN (s. _APP_META["android-appgallery"]); Punkte + Ereignis im Changelog mit android-appgallery 1.1.59 (android 1.1.59 dort nach der Play-Freigabe ergaenzen).
     # Android phone (AppGallery) 1.1.57 (72) am 23.12. eingereicht, am 29.12. FREIGEGEBEN (s. _APP_META["android-appgallery"]); Punkte im Changelog. Damit ist Pumpfoil GT 1.0.12 dran.
     # Amazfit 1.0.19 am 23.12. eingereicht, am 25.12. FREIGEGEBEN (s. _APP_META["zepp"]); Punkte im Changelog mit zepp 1.0.19.
     # Android 1.1.58 / Wear 1.2.58 (73 / 1069) am 25.12. eingereicht, am 29.12. LIVE (Play-Mail; s. _APP_META["android"]/["wear"]); Punkte im Changelog mit android 1.1.58 bzw. wear 1.2.58.
