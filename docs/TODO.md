@@ -44,6 +44,12 @@ Sonder-Einstellungen der Tester stehen dabei, damit sie keinen Versionsvergleich
   Android 1.1.59 (74) / Wear 1.2.59 (1070) seit 29.12. abends bei Google Play UND (APK) in der AppGallery eingereicht; Pumpfoil GT 1.0.12 ist seit 29.12. 20:05 eingereicht.
 - **⏸️ 29.12. — iOS + Apple Watch 1.1.77 (89) gebumpt, aber NICHT eigens einreichen** (Jan: „warten wir ab"): nur Monatsnamen in App-Sprache und gemerkte
   Supporter-Badges. Geht mit der naechsten groesseren Funktion oder einem wichtigen Fix raus; Neues einfach unter 1.1.77 dazulegen.
+  **Dazu seit 31.12.:** Handy-Aufnahme wird nur noch EINMAL gleichzeitig hochgeladen (`PhoneRecorder.drain`, Befund s. naechste Zeile).
+- **🟢 31.12. — Eine Aufnahme, eine Auswertung (Befund 30.12. 19:56, DB-Pool 30 s leer, 4x 500 beim Upload, nichts verloren):** ein iPhone lud
+  dieselbe Aufnahme fuenfmal gleichzeitig hoch (26.266 statt 5.265 Chunk-Anfragen), jede Anfrage nach dem letzten Chunk stiess eine eigene Auswertung an.
+  Server: `app/analyse_lauf.py` (Sperre je Aufnahme, der laufende Durchgang rechnet nach, falls `/complete` oder Chunks dazukamen; `tests/test_analyse_lauf.py`),
+  wirkt auch fuer alle alten App-Fassungen. iOS: ein Upload in eigenem Task, weitere Anstoesse haengen sich an. Android, Wear, Apple Watch und die
+  Uhren-Bruecken hatten die Sperre schon.
 - **🟢 29.12. — iOS + Apple Watch 1.1.76 (88) im App Store LIVE** (Store-Lookup 2026-12-29T15:04:50Z; eingereicht 06:28) (Übermittlung `9c4d4e70`). Tageswertung (Performance je Kalendertag), Skitour-Aufstiege,
   Seilspringen, Ski/Snowboard-Strecke ohne Lift. Dieselben Punkte gehen bei Android mit 1.1.59 raus.
 - **🟢 28.12. — iOS + Apple Watch 1.1.75 (87) im App Store LIVE** (Store-Lookup de/us/gb, 01:39; eingereicht 27.12. 08:00) (Übermittlung `e22a4ed1`). Inhalt s. Eintrag 25.12. „GEBUMPT" unten.

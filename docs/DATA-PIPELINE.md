@@ -136,6 +136,11 @@ Nur Garmin kann pausieren; bei allen anderen Plattformen sind Session-ms und Wan
 
 Idempotent: gleiche `(session, kind, index)` überschreibt → Resume kostet keine Daten.
 
+**Auswertung im Hintergrund** (`_analyze_in_background`, seit 31.12.2026 über `app/analyse_lauf.py`): je Session höchstens
+**eine** zugleich, über alle Worker (Beratungssperre in Postgres auf der Rechen-Verbindung). Wer dazukommt, geht wieder;
+der laufende Durchgang schaut nach dem Freigeben nach, ob `/complete` oder die letzten Chunks inzwischen kamen, und rechnet
+dann noch einmal. Neue Anstöße müssen deshalb ihren Grund **vorher** in die DB schreiben — sonst sieht ihn niemand.
+
 ---
 
 ## 3. Was die Plattformen wirklich schicken

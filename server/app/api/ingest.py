@@ -17,7 +17,7 @@ from sqlalchemy.orm import Session
 from .. import models, storage
 from ..analysis import abschliessend_auswerten, maybe_auto_trim, run_analysis
 from ..clockmap import gesamt_pause_ms
-from ..db import SessionLocal, get_db
+from ..db import get_db
 from ..naming import ist_gattung, modell_aus_session
 from ..schemas import (
     ChunkIn,
@@ -473,26 +473,25 @@ def haenger_faellig(s: "models.Session", jetzt=None, letzter_chunk=None) -> bool
     return stand <= jetzt - timedelta(minutes=HAENGER_RUHE_MIN)
 
 
-def _analyze_in_background(session_id: int, final: bool = True) -> None:
-    """Analyse in eigener DB-Session (die Request-Session ist nach Antwort geschlossen)."""
-    db = SessionLocal()
-    try:
-        s = db.get(models.Session, session_id)
-        if s is not None:
-            if final:
-                # Samt Zuschnitt, und ein automatischer wird dabei NEU bestimmt (s. Funktion).
-                abschliessend_auswerten(db, s)
-            else:
-                run_analysis(db, s, final=False)
-            if final:
-                # Ski/Snowboard mit Uhr + Handy gleichzeitig: die schwaechere Aufnahme zaehlt nicht doppelt (05.12.2026)
-                from ..doppelaufnahme import markieren
-                markieren(db, s)
-                from ..notify import notify_session_analyzed
-                notify_session_analyzed(db, s)
-    finally:
-        db.close()
+def _auswerten(db: Session, s: "models.Session", final: bool) -> None:
+    """Ein Durchgang der Hintergrund-Auswertung (aufgerufen unter der Sperre in app/analyse_lauf.py)."""
     if not final:
+        run_analysis(db, s, final=False)
+        return
+    # Samt Zuschnitt, und ein automatischer wird dabei NEU bestimmt (s. Funktion).
+    abschliessend_auswerten(db, s)
+    # Ski/Snowboard mit Uhr + Handy gleichzeitig: die schwaechere Aufnahme zaehlt nicht doppelt (05.12.2026)
+    from ..doppelaufnahme import markieren
+    markieren(db, s)
+    from ..notify import notify_session_analyzed
+    notify_session_analyzed(db, s)
+
+
+def _analyze_in_background(session_id: int, final: bool = True) -> None:
+    """Analyse in eigener DB-Session (die Request-Session ist nach Antwort geschlossen). Je Aufnahme laeuft hoechstens
+    eine; wer dazukommt, geht wieder, und die laufende rechnet nach, falls noetig (app/analyse_lauf.py)."""
+    from ..analyse_lauf import einzeln
+    if not einzeln(session_id, final, _auswerten):
         return
     # Ort + Spot direkt nach der Analyse bestimmen — NICHT erst, wenn jemand die
     # Detailansicht oeffnet. Bis 26.08. hing das ausschliesslich am Aufruf von

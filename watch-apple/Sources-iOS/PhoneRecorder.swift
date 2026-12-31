@@ -680,14 +680,36 @@ final class PhoneRecorder: NSObject, ObservableObject, CLLocationManagerDelegate
         }
     }
 
+    /// Offene Aufnahmen hochladen. Angestossen von mehreren Stellen (App-Start, Rueckkehr, Aufnahme-Bildschirm, Leiste,
+    /// Stopp, Takt) — geladen wird trotzdem nur EINMAL: laeuft schon ein Upload, haengt sich der Aufrufer an.
+    /// Bis 1.1.76 fehlte das; ein iPhone schickte eine Aufnahme fuenffach (30.12.2026).
+    /// Eigener Task statt im Aufrufer: `.task` einer Ansicht wird abgebrochen, wenn sie verschwindet — das haette sonst
+    /// den einzigen Upload mitgerissen (frueher ueberdeckten das die doppelten).
+    private var drainTask: Task<Void, Never>?
+
     func drain() async {
+        if let laufend = drainTask { await laufend.value; return }
+        let neu = Task { [weak self] in
+            guard let self else { return }
+            await self.drainLauf()
+            self.drainTask = nil
+        }
+        drainTask = neu
+        await neu.value
+    }
+
+    private func drainLauf() async {
         Store.recoverInterrupted(active: recording ? uuid : nil)
         pendingCount = Store.pendingCount()
         guard pendingCount > 0 else { return }
         guard let _ = await PhoneIngest.ensureToken() else { uploadError = "offline"; nachfassen(); return }
         await PhoneIngest.reportVersion()   // Version/Plattform am Device-Token melden (einmal pro Lauf)
         uploadError = ""
-        for dir in Store.completedSessions() {
+        // Jede Aufnahme einmal je Durchgang. Die Liste wird nach jeder neu gelesen: eine Aufnahme, die waehrend des
+        // Uploads gestoppt wurde, kommt so noch dran (ihr eigener Anstoss haengt sich nur an).
+        var versucht = Set<String>()
+        while let dir = Store.completedSessions().first(where: { !versucht.contains($0.lastPathComponent) }) {
+            versucht.insert(dir.lastPathComponent)
             do { try await uploadSession(dir) }
             catch let e as PhoneIngest.IngestError where e.status == 401 {
                 PhoneIngest.clearToken(); uploadError = "auth"; break

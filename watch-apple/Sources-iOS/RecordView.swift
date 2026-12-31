@@ -86,7 +86,9 @@ struct RecordView: View {
     // kostet den Type-Checker im ViewBuilder unnoetig viel.
     private func loadFoils() async {
         rec.refreshPending()
-        await rec.drain()   // offen gebliebene Uploads gleich versuchen (falls jetzt Netz da)
+        // Offen gebliebene Uploads gleich versuchen (falls jetzt Netz da) — nicht darauf warten, sonst kaeme die
+        // Foil-Liste erst nach dem ganzen Upload.
+        Task { await rec.drain() }
         foils = (try? await Api.foils()) ?? []
         let s = (try? await Api.settings()) ?? [:]
         let favIds = (s["my_foils"] as? [Any])?.compactMap { ($0 as? NSNumber)?.intValue ?? ($0 as? Int) } ?? []
