@@ -30,5 +30,6 @@ Scheitert irgendetwas, bleibt die Aufnahme, wie sie war, und der Lauf meldet sie
 **Ersatzserver:** löscht beim täglichen Vollvergleich einzelne Blöcke nur, wenn sein eigenes `roh.zip` denselben Inhalt (Größe und
 CRC32) enthält; solche Löschungen zählen nicht für den Löschschutz.
 
-**Zurück:** `scripts/rohdaten-packen.py --entpacken <id>` (oder alle). Sicherung von vor dem ersten Lauf:
-`/opt/foil/backups/pumpfoil.org/manuell-20261222-vor-paketen` (Hardlinks) — erst nach Jans OK löschen.
+**Zurück:** `scripts/rohdaten-packen.py --entpacken <id>` (oder alle). Die Sicherung von vor dem ersten Lauf
+(`manuell-20261222-vor-paketen`) ist seit dem 31.12.2026 mit Jans OK gelöscht. Vorher verglichen: alle 5,5 Mio. Dateien der
+Aufnahmen stimmen mit den Paketen überein.
