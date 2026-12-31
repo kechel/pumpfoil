@@ -132,7 +132,7 @@ Aktive Timer (`systemctl list-timers | grep foil`):
 - **foil-server.service** — die App selbst (uvicorn :8090, 4 Worker), kein Timer.
 - **foil-backup-latest.timer** (täglich 03:30) → `backup-latest.sh`: voller `pg_dump` (custom) +
   `rsync` von `data/` und `media/` als Hardlinks nach `$BACKUP_BASE/latest-backup`.
-- **foil-backup-snapshot.timer** (Mi 04:00) → permanenter Hardlink-Snapshot.
+- **foil-backup-snapshot.timer** → seit 31.12.2026 abgeschaltet: Monatsstände macht der externe Backup-Server selbst.
 - **foil-db-backup.timer** → zusätzlicher rotierender `pg_dump` (`scripts.backup_db`).
 - **foil-events-einfrieren.timer** (alle **5 min**) → `events_einfrieren.py`: friert Team-Events ein, sobald
   `ende + 24 h` vorbei ist (Endstand in `ergebnis_json`), statt erst beim ersten Abruf (09.11.2026).

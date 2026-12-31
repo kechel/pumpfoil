@@ -37,13 +37,13 @@ etc.). Einfach die Code-Änderung liefern und sagen, was noch auf Jans Seite zu 
 
 ## Backups
 
-Zwei systemd-Timer (User `jan`, oneshot), Skripte in `deploy/`:
+Ein systemd-Timer (User `jan`, oneshot), Skripte in `deploy/`:
 - `foil-backup-latest.timer` → täglich 03:30 → `backup-latest.sh`: `pg_dump` (custom, atomar) +
   `server/data` + `server/media` als Hardlinks nach `/opt/foil/backups/pumpfoil.org/latest-backup/`
   (Pull-Quelle für externen Backup-Server). `BASE` per `BACKUP_BASE` überschreibbar.
-- `foil-backup-snapshot.timer` → **monatlich am 1., 04:00** (`OnCalendar=*-*-01`, am 21.09.2026
-  gegen die Unit geprueft; hier stand vorher „Mi 04:00", das war nie so) → `backup-snapshot.sh`: `cp -al` → permanenter
-  Hardlink-Snapshot unter `…/hardlink-snapshots/<stamp>`.
+- `foil-backup-snapshot.timer` (Monatsstand per `cp -al`) ist **seit 31.12.2026 abgeschaltet**, die Monatsstände auf der App-VM
+  sind gelöscht (Jan). host17 zieht täglich ohne `--delete` und legt am 15. jedes Monats eigene Stände an
+  (`~/hardlink-snapshots/<JJJJMMTT>`); ältere Fassungen dort holen.
 - **Nur `jan` darf die Sicherungen lesen** (29.10.2026): `/opt/foil` steht auf 700, die Skripte setzen
   `umask 077` und ziehen die Rechte bei jedem Lauf nach. Auf der VM gibt es weitere Nutzer (andere
   Projekte); vorher waren alle DB-Dumps fuer sie lesbar. Der Pull von host17 laeuft als `jan`.

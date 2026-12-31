@@ -50,8 +50,7 @@ SAMPLE_BEHALTEN_TAGE = 14
 # (s. CLAUDE.md). Lokal waere er dauerhaft „inactive" — eine Warnlampe, die nie etwas bedeutet,
 # ist schlimmer als keine.
 DIENSTE = ["foil-server", "postgresql"]
-TIMER = ["foil-backup-latest.timer", "foil-backup-snapshot.timer", "srv-backup-latest.timer",
-         "foil-records.timer"]
+TIMER = ["foil-backup-latest.timer", "srv-backup-latest.timer", "foil-records.timer"]
 BACKUP_PFAD = "/opt/foil/backups/pumpfoil.org/latest-backup"
 
 
