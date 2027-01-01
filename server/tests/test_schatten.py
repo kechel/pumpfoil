@@ -91,3 +91,28 @@ def test_stichtage_liste_konsistent_und_sprint_weiche():
     assert sprint.version_fuer(datetime(2026, 11, 18, 7, 0)) == 7          # naiv = UTC
     assert stichtage.neue_seit([{"id": "sprint_v7", "ab": "2026-11-18T07:00:00Z"}]) == []
     assert [e["id"] for e in stichtage.neue_seit([])] == ["sprint_v7"]
+
+
+def test_schatten_holt_keine_uferlinie_nach(client, monkeypatch):
+    """31.12.2026: ohne Uferlinie im Cache rechnete der Hintergrund-Arbeiter die Session mit eigener Sitzung neu und schrieb."""
+    from app import analysis, models, places
+    from app.analysis import schatten
+    from app.db import SessionLocal
+    sid = _session_mit_daten(client, "schatten-wasser")
+    analysis._wasser_arbeiter().submit(lambda: None).result(timeout=20)     # Nachholen vom Anlegen abwarten
+    db = SessionLocal()
+    try:
+        db.query(models.WaterPolygon).delete()
+        db.commit()
+    finally:
+        db.close()
+    abrufe, gefragt = [], []
+    monkeypatch.setattr(places, "lookup_water_rings",
+                        lambda *a, **k: abrufe.append(a) or [[[0.0, 0.0], [0.0, 1.0], [1.0, 1.0]]])
+    echt = analysis._water_rings_cached
+    monkeypatch.setattr(analysis, "_water_rings_cached", lambda *a, **k: gefragt.append(1) or echt(*a, **k))
+    vorher = _zeilen(sid)
+    assert schatten.rechnen(sid)
+    analysis._wasser_arbeiter().submit(lambda: None).result(timeout=20)
+    assert gefragt and not abrufe                                           # gefragt, aber nichts nachgeholt
+    assert _zeilen(sid) == vorher

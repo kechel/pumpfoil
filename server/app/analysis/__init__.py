@@ -290,6 +290,8 @@ def _water_rings_cached(db: DbSession, gps_samples: list, session_id: int | None
     treffer, rings = _water_cache_lesen(db, key)
     if treffer:
         return rings
+    if db.info.get("nur_rechnen"):
+        return None                # schatten.rechnen: das Nachholen rechnet mit eigener Sitzung neu und SCHRIEBE (31.12.2026)
     with _WASSER_LOCK:
         neu = key not in _WASSER_OFFEN
         _WASSER_OFFEN.setdefault(key, set())
