@@ -6,7 +6,6 @@ import json
 from datetime import datetime, timezone
 
 import logging
-import threading
 
 import numpy as np
 from sqlalchemy.orm import Session as DbSession
@@ -124,21 +123,6 @@ def _mensch_sagt_pumpfoil(session) -> bool:
             and (getattr(session, "sport_class", None) or "") == "pumpfoil")
 
 
-# Bis zu diesem Zeitpunkt wurde ein FEHLGESCHLAGENER Overpass-Abruf als rings_json="" gecacht und
-# hiess damit dauerhaft „hier ist kein Wasser" (Fix in 8b6e38f, 2026-08-01 08:34 +02). Solche
-# Zeilen sind keine Aussage, sondern Narben einer Stoerung — sie werden EINMAL neu nachgeschlagen
-# und dann ueberschrieben. Nichts wird geloescht: die Zeile wird aktualisiert und traegt danach ein
-# frisches Datum, wird also nicht wieder angefasst. Stand 11.08.: 384 solche Zeilen, dazu 28 echte
-# „kein Wasser" von nach dem Fix und 120 mit Ringen.
-_CACHE_NARBEN_BIS = datetime(2026, 8, 1, 6, 34, tzinfo=timezone.utc)
-
-# Nachschlagepunkt: nur Samples in Foil-/Paddel-Geschwindigkeit zaehlen. Darunter steht die Uhr
-# (Pause, Auto-Parkplatz, Zuhause), darueber faehrt sie (Auto/Zug auf dem Heimweg).
-WATER_POINT_SPEED_MPS = (1.0, 8.0)
-WATER_POINT_MIN_SAMPLES = 20
-WATER_POINT_AUTO_PUFFER_MS = 300_000   # 5 min um jede erkannte Autofahrt gehoeren nicht zum Suchpunkt (17.11.2026)
-
-
 def ds_ueber_laeufe(segments: list) -> float | None:
     """Ø Speed (m/s) ueber die Punkte der fertigen Laeufe: Lauf-Schnitt (`avg_speed_mps` = Mittel der 3-s-Werte
     ueber track-Index i_start..i_end) gewichtet mit der Punktzahl — dasselbe Mittel wie frueher ueber die Maske,
@@ -155,151 +139,6 @@ def ds_ueber_laeufe(segments: list) -> float | None:
         summe += w * float(v)
         gewicht += w
     return round(summe / gewicht, 2) if gewicht else None
-
-
-def _water_lookup_point(gps_samples: list) -> tuple[float, float] | None:
-    """Ort fuer die Wasser-Abfrage. Median NUR der bewegten Samples statt aller.
-
-    Warum: der Median ALLER Punkte wandert dorthin, wo die Uhr am laengsten lag — nach der Session
-    also nach Hause oder auf den Parkplatz. Befund Session A: Polygon bei 47.531,9.743 abgefragt, der (Fall 2026-08-11-d)
-    Spot lag bei 47.510,9.752 -> 0 % Wasseranteil fuer ALLE sechs Laeufe, auch die echten. Die
-    Korrektur `_clip_ends_to_water` lief damit ins Leere, ohne Schaden anzurichten, aber auch ohne
-    Wirkung. Ein Geschwindigkeitsband trifft den Ort, an dem wirklich gefoilt/gepaddelt wurde, und
-    braucht die Segmente noch nicht (die entstehen erst spaeter — Henne-Ei).
-    """
-    if not gps_samples:
-        return None
-    lo, hi = WATER_POINT_SPEED_MPS
-    bewegt = [g for g in gps_samples
-              if len(g) > 3 and g[3] is not None and lo <= float(g[3]) <= hi]
-    quelle = bewegt if len(bewegt) >= WATER_POINT_MIN_SAMPLES else gps_samples
-    return (float(np.median([g[1] for g in quelle])),
-            float(np.median([g[2] for g in quelle])))
-
-
-# Uferlinie ASYNCHRON (Jan, 19.11.2026: „es sollte halt nachgeliefert werden, aber nicht den ganzen prozess ausbremsen
-# wenn die wasserlinie nicht bekannt ist, also async halt per update spaeter"). Anlass: Knoten ohne Overpass-Zugang warteten
-# bis ~90 s je Upload auf die Abfrage (alle Instanzen x Wiederholungen); auch hier hing die iOS-App schon daran (14.10.).
-# Die Uferlinie korrigiert nur Start/Ende der Laeufe (_clip_ends_to_water) — ohne sie ist die Auswertung gueltig, nur ohne
-# diese Feinkorrektur. Deshalb: nicht im Cache -> sofort ohne rechnen, im Hintergrund holen, bei gefundenem Wasser die
-# Session(s) einmal neu rechnen. Fehlschlag/kein Wasser -> nichts neu zu rechnen.
-_WASSER_LOCK = threading.Lock()
-_WASSER_OFFEN: dict[str, set[int]] = {}     # Raster-Schluessel -> Sessions, die nach dem Abruf neu gerechnet werden
-
-
-def _water_lookup_key(gps_samples: list) -> tuple[str, float, float] | None:
-    punkt = _water_lookup_point(gps_samples)
-    if punkt is None:
-        return None
-    lat, lon = punkt
-    return f"{round(lat, 3)},{round(lon, 3)}", lat, lon
-
-
-def _water_cache_lesen(db: DbSession, key: str) -> tuple[bool, list | None]:
-    """(Treffer?, Ringe). Treffer = es gibt eine gueltige Aussage im Cache (auch „kein Wasser")."""
-    row = db.query(models.WaterPolygon).filter_by(grid_key=key).first()
-    if row is None:
-        return False, None
-    if row.rings_json:
-        return True, json.loads(row.rings_json)
-    erstellt = row.created_at
-    if erstellt is not None and erstellt.tzinfo is None:
-        erstellt = erstellt.replace(tzinfo=timezone.utc)
-    if erstellt is None or erstellt >= _CACHE_NARBEN_BIS:
-        return True, None          # echtes „nachgeschaut, kein Wasser"
-    return False, None             # Narbe aus der Stoerungszeit -> neu nachschlagen (s. _CACHE_NARBEN_BIS)
-
-
-def _water_abfrage(lat: float, lon: float):
-    """Nur die Netzabfrage (OHNE DB-Verbindung — Lauf 10). -> Ringe, [] (kein Wasser) oder None (fehlgeschlagen)."""
-    from ..places import OverpassUnavailable, lookup_water_rings
-    try:
-        return lookup_water_rings(lat, lon) or []
-    except OverpassUnavailable:
-        return None
-
-
-def _water_speichern(db: DbSession, key: str, rings: list) -> None:
-    row = db.query(models.WaterPolygon).filter_by(grid_key=key).first()
-    if row is not None:
-        row.rings_json = json.dumps(rings) if rings else ""
-        row.created_at = datetime.now(timezone.utc)   # frisches Datum -> gilt ab jetzt als Aussage
-        db.commit()
-    else:
-        # ON CONFLICT DO NOTHING statt db.add (25.11.2026, oeffentlich): gleichzeitige Auswertungen am selben, noch nicht
-        # gecachten Ort scheiterten sonst am Unique-Index. Hier (Knoten) schreibt nur der Wasser-Arbeiter, trotzdem gleich.
-        from sqlalchemy.dialects.postgresql import insert as pg_insert
-        t = models.WaterPolygon.__table__
-        db.execute(pg_insert(t).values(grid_key=key, rings_json=json.dumps(rings) if rings else "",
-                                       created_at=datetime.now(timezone.utc))
-                   .on_conflict_do_nothing(index_elements=["grid_key"]))
-        db.commit()
-
-
-def _water_nachholen(key: str, lat: float, lon: float) -> None:
-    """Hintergrund: Uferlinie holen (ohne DB), dann cachen und bei Wasser die wartenden Sessions neu rechnen."""
-    from ..db import SessionLocal
-    try:
-        rings = _water_abfrage(lat, lon)
-    except Exception:  # noqa: BLE001
-        logging.getLogger(__name__).exception("Uferlinie abfragen %s", key)
-        rings = None
-    with _WASSER_LOCK:
-        sids = _WASSER_OFFEN.pop(key, set())
-    if rings is None:
-        return                     # NICHT cachen: ein fehlgeschlagener Abruf ist keine Aussage ueber Wasser
-    db = SessionLocal()
-    try:
-        _water_speichern(db, key, rings)
-        if not rings:
-            return
-        for sid in sorted(sids):
-            s = db.get(models.Session, sid)
-            if s is None or s.deleted:
-                continue
-            try:
-                run_analysis(db, s, final=True)
-            except Exception:  # noqa: BLE001 - die Nachlieferung darf nichts kaputt machen
-                logging.getLogger(__name__).exception("Uferlinie nachgeliefert, Neuberechnung Session %s", sid)
-                db.rollback()
-    finally:
-        db.close()
-
-
-_WASSER_ARBEITER = None
-
-
-def _wasser_arbeiter():
-    """EIN Arbeiter fuer alle Uferlinien-Abrufe (Lauf 10: keine Faden-Flut). Arbeiter-Faeden des Executors werden beim
-    Prozessende abgewartet — Skripte verlieren die Korrektur nicht."""
-    global _WASSER_ARBEITER
-    if _WASSER_ARBEITER is None:
-        from concurrent.futures import ThreadPoolExecutor
-        _WASSER_ARBEITER = ThreadPoolExecutor(max_workers=1, thread_name_prefix="wasser")
-    return _WASSER_ARBEITER
-
-
-def _water_rings_cached(db: DbSession, gps_samples: list, session_id: int | None = None):
-    """OSM-Wasserfläche (Polygon-Ringe) am Ort der Session, gecacht je ~111-m-Raster.
-    Nicht im Cache: None zurueck und im Hintergrund holen (s. oben); `session_id` wird danach neu gerechnet, wenn Wasser
-    gefunden wurde. Ohne `session_id` (Aufrufer ohne Session) wird nur der Cache gefuellt."""
-    k = _water_lookup_key(gps_samples)
-    if k is None:
-        return None
-    key, lat, lon = k
-    treffer, rings = _water_cache_lesen(db, key)
-    if treffer:
-        return rings
-    if db.info.get("nur_rechnen"):
-        return None                # schatten.rechnen: das Nachholen rechnet mit eigener Sitzung neu und SCHRIEBE (31.12.2026)
-    with _WASSER_LOCK:
-        neu = key not in _WASSER_OFFEN
-        _WASSER_OFFEN.setdefault(key, set())
-        if session_id is not None:
-            _WASSER_OFFEN[key].add(session_id)
-    if neu:
-        _wasser_arbeiter().submit(_water_nachholen, key, lat, lon)
-    return None
 
 
 def _foiling_mask_for_accel(segments: list[dict], n_samples: int, accel_hz: int) -> np.ndarray:
@@ -901,22 +740,6 @@ def _run_analysis_001(db: DbSession, session: "models.Session", final: bool = Tr
         mask_override = _np.zeros(len(gps_samples), dtype=bool)
         impulses = None
         detection = "none"
-    # OSM-Wasserfläche (gecacht je Ort) für die End-/Start-Marker-Korrektur. Nur in der
-    # finalen Analyse (kein Netz im Live-Pfad); Fehler/kein Treffer -> None (keine Korrektur).
-    # Land-Sportarten (Snowkite, Kite-ATB, Kitebuggy; sportarten.LAND, 25.10.2026): kein Wasser zu suchen.
-    from ..sportarten import LAND as _LAND
-    # Suchpunkt mit PUFFER um die erkannten Autofahrten (17.11.2026, Befund Session A): die Fahrten selbst sind oben schon (Fall 2026-11-17-i)
-    # raus (analyse_ausschluss), aber die Erkennung findet nur den schnellen Teil — der Stadtverkehr davor/danach liegt im
-    # Tempo-Band des Suchpunkts (1-8 m/s) und zog ihn auf die Strasse (gemessen: 11 von 166 Sessions mit Autofahrt, bis
-    # 28 km). Nur fuer den Suchpunkt; gps_samples ist hier ggf. auf den Zuschnitt re-based (_off wie oben).
-    _fahrt = auto_fahrt_fenster(session)
-    _woff = (ts0 or 0) if (ts0 is not None or ts1 is not None) else 0
-    _wasser_gps = ([g for g in gps_samples
-                    if not any(a - WATER_POINT_AUTO_PUFFER_MS <= g[0] + _woff <= b + WATER_POINT_AUTO_PUFFER_MS
-                               for a, b, _ in _fahrt)] or gps_samples) if _fahrt else gps_samples
-    water_rings = (_water_rings_cached(db, _wasser_gps, session.id)
-                   if final and (session.sport_class or "pumpfoil") not in _LAND else None)
-
     # Die vom Besitzer gewählte Empfindlichkeit IST seine maßgebliche Analyse — überall gleich,
     # öffentlich wie privat (Community/Rekorde/Bestenlisten/Listen inklusive). normal =
     # Standardlimits; light/attempts = gelockert (kurze/langsame Startversuche zählen mit).
@@ -1019,7 +842,7 @@ def _run_analysis_001(db: DbSession, session: "models.Session", final: bool = Tr
         res = analyze_gps(
             gps_samples, gps_hz=session.gps_hz,
             mask_override=mask_override, impulse_times_ms=impulses,
-            water_rings=water_rings, **(_preset_kw or {}),
+            **(_preset_kw or {}),
         )
     # ACCEL JE LAUF statt je Session (06.12.2026, Jans OK; Anlass: Wear-Uhr, die den Sensor minutenlang pausiert).
     # Nur bei Aufnahmen mit Sensor-Pausen (timebase.PAUSE_*): ein Lauf zaehlt als „mit Beschleunigung", wenn mindestens
@@ -1103,7 +926,7 @@ def _run_analysis_001(db: DbSession, session: "models.Session", final: bool = Tr
                     res_l = _v3_anwenden(res_l, session, True, ERKENNUNG_STUFE)
             else:
                 res_l = analyze_gps(gps_samples, gps_hz=session.gps_hz, mask_override=mask_override,
-                                    impulse_times_ms=impulses, water_rings=water_rings, **_light_kw)
+                                    impulse_times_ms=impulses, **_light_kw)
             ok_l, grund_l = pumpfoil_per_light(res_l.get("segments") or [], detection)
             if detection == "gps_only" and (res_l.get("max_speed_mps") or 0.0) > PUMPFOIL_GPS_MAX_MPS:
                 ok_l, grund_l = False, "zu schnell fuer Pumpfoil"

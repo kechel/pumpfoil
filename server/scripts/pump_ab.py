@@ -28,7 +28,7 @@ def pumps_for(session, k):
     mask = predict_foiling_mask(gps, accel, fs, session.accel_scale)
     impulses = detect_jumps(accel, fs, session.accel_scale)
     res = analyze_gps(gps, gps_hz=session.gps_hz, mask_override=mask,
-                      impulse_times_ms=impulses, water_rings=None)
+                      impulse_times_ms=impulses)
     vsig = bandpass_fft(vertical_against_gravity(accel, session.accel_scale, fs), fs, *FILTER_BAND)
     total = 0
     for seg in res.get("segments") or []:

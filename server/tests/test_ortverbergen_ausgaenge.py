@@ -193,8 +193,8 @@ def test_teilen_karte_zeichnet_point_nemo(client, monkeypatch):
     from app import sharecard
     gesehen = {}
 
-    def fake(session, ar, rings, **kw):
-        gesehen.update(name=session.place_name, gj=json.loads(ar.track_geojson), rings=rings)
+    def fake(session, ar, **kw):
+        gesehen.update(name=session.place_name, gj=json.loads(ar.track_geojson))
         return b"png"
     monkeypatch.setattr(sharecard, "render_share_png", fake)
     kopf, uid = _konto(client, "ort-teilen@b.de")
@@ -204,7 +204,6 @@ def test_teilen_karte_zeichnet_point_nemo(client, monkeypatch):
     assert gesehen["name"] == "Point Nemo"
     lon, lat = gesehen["gj"]["coordinates"][0]
     assert lat < -40 and lon < -100, (lat, lon)
-    assert not gesehen["rings"], "die Uferform waere der Ort"
 
 
 def test_mcp_uebersicht_und_filter_kennen_nur_point_nemo(client):

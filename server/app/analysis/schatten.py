@@ -11,12 +11,10 @@ dieser Transaktion, nie die Datenbank. Seiteneffekte von run_analysis (Stand 02.
 zurueckgerollt): AnalysisResult + Session-Felder (auto_fahrten, sport_auto_json/sport_source/sport_class/
 needs_classification, status, updated_at), Brett-Regeln (Spalten des Ergebnisses), Brett-Lage-Cache (lage_cache), Lauf-
 Zeitpunkte, Sprints, Schwuenge, pg-1 (alles Spalten).
-Uferlinie: fehlt sie im Cache, holt run_analysis sie sonst im Hintergrund und rechnet die Session mit EIGENER Sitzung neu —
-das schrieb am Rollback vorbei (31.12.2026: 71 Sessions bei einem Vergleichslauf). Deshalb `db.info["nur_rechnen"]`: kein
-Abruf, kein Nachrechnen; gerechnet wird dann ohne Uferlinie, wie bei jeder ersten Auswertung an einem neuen Ort.
 run_analysis verschickt KEINE Pushes/Benachrichtigungen und leert keine Prozess-Caches; skala.quelle liest mit eigener
-Sitzung nur. Schreibt run_analysis kuenftig ausserhalb der Datenbank (Dateien, Pushes), muss das hier abgeklemmt werden —
-test_schatten.py prueft den DB-Zustand vorher/nachher.
+Sitzung nur. Schreibt run_analysis kuenftig ausserhalb dieser Verbindung (Dateien, Pushes, Hintergrund-Arbeit mit eigener
+Sitzung), muss das hier abgeklemmt werden — test_schatten.py prueft den DB-Zustand vorher/nachher und dass kein Netzabruf
+entsteht (bis 01.01.2027 holte die Analyse Uferlinien im Hintergrund und rechnete die Session dann am Rollback vorbei neu).
 
 Schnappschuss (JSON-faehig): {"v": 1, "ergebnis": {spalte: wert}, "session": {spalte: wert}, "marke": iso, "algo": …}
   * ergebnis: alle Spalten von AnalysisResult ausser id/session_id/created_at;
@@ -71,7 +69,6 @@ def rechnen(session_id: int) -> dict | None:
     conn = engine.connect()
     trans = conn.begin()
     db = OrmSession(bind=conn, join_transaction_mode="create_savepoint", autoflush=False, expire_on_commit=False)
-    db.info["nur_rechnen"] = True                 # keine Hintergrund-Arbeit mit eigener Sitzung (s. Kopf)
     try:
         s = db.get(models.Session, session_id)
         if s is None:

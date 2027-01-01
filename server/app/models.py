@@ -1115,18 +1115,6 @@ class AdminAudit(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow)
 
 
-class WaterPolygon(Base):
-    """Gecachte OSM-Wasserfläche je Ort (Raster ~111 m). Für Land/Wasser-Prüfung
-    der Lauf-Endpunkte. rings_json="" = nachgeschlagen, kein Wasser gefunden."""
-
-    __tablename__ = "water_polygons"
-
-    id: Mapped[int] = mapped_column(primary_key=True)
-    grid_key: Mapped[str] = mapped_column(String(32), unique=True, index=True)
-    rings_json: Mapped[str | None] = mapped_column(Text)
-    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow)
-
-
 class Spot(Base):
     """Spot = Cluster sich überschneidender Foiling-Tracks (siehe app/spots.py).
     Der Name hängt hier (einmal geocodet / admin-korrigierbar), nicht an jeder Session.

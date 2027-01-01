@@ -734,45 +734,24 @@ sind je Spur gleich dem Original. Die Teile werden im Hintergrund ausgewertet (S
 in jeder zusammengeführten Session** (die Brett-Lage einer zusammengeführten Handy-Aufnahme ist damit weg).
 Die Quellen sind archiviert, nichts ist verloren; reparierbar wie §9.5.
 
-### 9.6 Wasserflächen: große Seen fehlen — **bewusst** so (Entscheidung 2026-08-11)
+### 9.6 Wasserflächen: **ausgebaut** (01.01.2027)
 
-Zwei Stellen benutzen eine OSM-Wasserfläche: `_clip_ends_to_water` (`gps.py`, setzt ein an Land
-gedriftetes Lauf-Ende auf das letzte Sample im Wasser zurück) und das **Teilen-Bild**
-(`sharecard.py`, zeichnet den See hinter dem Track). Geholt wird sie über
-`places.lookup_water_rings` und gecacht in `water_polygons` (Rasterschlüssel ~111 m).
+Bis dahin holte die Analyse je Ort die OSM-Uferlinie (Overpass, Cache `water_polygons`), um Anfang und Ende eines Laufs aufs
+Wasser zu kürzen (`_clip_ends_to_water`). Aussortiert hat sie nie einen Lauf, und seit Erkennung v2 (01.08.2026) war sie ganz
+wirkungslos: nur der abgeschaltete v1-Zweig bekam sie. Trotzdem wurde jede Session an einem neuen Ort danach noch einmal
+gerechnet — im Hintergrund mit eigener Sitzung, was am Nur-Rechnen-Modus vorbei schrieb (31.12.2026).
 
-**Große Seen kommen dort nie an.** Die Abfrage sucht `way(around:R)["natural"="water"]` — OSM führt
-große Seen aber als **Relation** (Multipolygon), weil ein einzelner Umriss mit Inseln und
-Flussmündungen nicht abbildbar ist. Belegt an einem Lauf-Punkt von Session A (Bregenz): `is_in` liefert (Fall 2026-08-11-a)
-genau eine Fläche, die den Punkt enthält — **Relation 1156846 „Bodensee"**, `natural=water`,
-`water=lake`. Die Way-Abfrage kann sie nicht finden und liefert stattdessen den nächsten kleinen
-Way: zurück kam ein Ring von **65 × 280 m** (ein Hafenbecken), in dem **0 von 82** Lauf-Samples
-liegen — nicht einmal der Abfragepunkt selbst.
+Gemessen vor dem Ausbau (ohne Garmin-Connect-Aufnahmen anderer Fahrer):
+- 68 Sessions / 964 Läufe mit und ohne Uferlinie gerechnet: kein einziger Unterschied.
+- Hätte sie gewirkt: bei 1776 von 4155 Sessions mit Uferlinie lag sie daneben (OSM führt große Seen als Relation, die
+  Way-Abfrage fand nur das nächste Hafenbecken). Wo sie passte, wären 9 % der Läufe gekürzt worden, im Median um 2 s.
 
-**Warum das so bleibt:** die Relation hat 84 Mitglieder (43 outer, 41 inner) mit 16.396
-Geometriepunkten, der Abruf dauerte **über zwei Minuten**. Aus 84 unsortierten Teilstücken
-geschlossene Ringe zu nähen (Enden zusammenpassen, Inseln als Löcher, unvollständige Relationen)
-ist Geometriearbeit mit vielen Sonderfällen — für einen Gewinn von Sekundenbruchteilen an
-Lauf-Enden (das machen `_trim_fall_tail` und `_extend_ends_forward` heute schon heuristisch) plus
-einer Silhouette auf dem Teilen-Bild. Wenn die Silhouette an den großen Seen je wichtig wird, ist
-der ehrlichere Weg nicht Overpass, sondern eine fertige vereinfachte Seen-Geometrie für die ~20
-Seen, an denen wirklich Sessions entstehen.
+Die **Heatmap** taugt ebenso wenig zum Aussortieren: 53 % der gezählten Pumpfoil-Läufe liegen, wo kein anderer Fahrer fährt
+(ab 4 min: 85 %). Als Gegenbeweis FÜR einen Lauf ist sie gut (`revier.py`): von 232 Autofahrten lag keine überwiegend auf
+Zellen anderer Fahrer.
 
-**Was dagegen behoben ist** (2026-08-10/11):
-- Der **Nachschlagepunkt** kam aus dem Median ALLER GPS-Punkte und wanderte dorthin, wo die Uhr nach
-  der Session lag (Heimweg, Parkplatz). Jetzt Median nur der Samples im Band 1–8 m/s
-  (`_water_lookup_point`). Bei Session A: alter Punkt 2290 m vom Spot, neuer 458 m; bei 13 weiteren (Fall 2026-08-11-b)
-  Sessions wandert er nur 0–50 m, bleibt also in derselben Rasterzelle.
-- **Cache-Narben**: bis zum 01.08. wurde ein *fehlgeschlagener* Abruf als „kein Wasser" gecacht
-  (384 Zeilen). Die werden jetzt einmal neu nachgeschlagen und überschrieben, echte „kein
-  Wasser"-Einträge bleiben respektiert. Es wird nichts gelöscht.
-- **Teilen-Bild**: die Silhouette wird nicht mehr geraten, sondern **geprüft** — beide
-  Punkt-Kandidaten werden gegen den Track gehalten, der bessere gewinnt, unter 20 % Überdeckung
-  wird nichts gezeichnet (`_wasser_silhouette`, `WASSER_MIN_UEBERDECKUNG`). Vorher lag bei **122 von
-  509** Bildern der Track zu praktisch 0 % im blauen Bereich. Jetzt 371 Bilder, jedes belegt.
-
-Overpass selbst ist übrigens wieder erreichbar (über die Spiegel in `places.OVERPASS_URLS`,
-17–27 s je Abruf) — die frühere IP-Sperre ist kein Thema mehr.
+Das Teilen-Bild zeichnet keinen See mehr hinter die Spur (nur beim einfarbigen Hintergrund, bei rund 20 % der Sessions möglich);
+Wasser zeigen dort Karte und Satellit. Die Tabelle `water_polygons` liegt in bestehenden Datenbanken noch, benutzt wird sie nicht.
 
 ### 9.7 v2 hatte die Geschwindigkeits-Säuberung nachgebaut — zwei Regeln fehlten  🟢 behoben 2026-09-03
 

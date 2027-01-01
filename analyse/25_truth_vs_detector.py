@@ -60,7 +60,7 @@ def detector_pts(s: models.Session) -> np.ndarray:
     fs = float(s.accel_hz)
     res = analyze_gps(gps, gps_hz=s.gps_hz,
                       mask_override=predict_foiling_mask(gps, accel, fs, s.accel_scale),
-                      impulse_times_ms=detect_jumps(accel, fs, s.accel_scale), water_rings=None)
+                      impulse_times_ms=detect_jumps(accel, fs, s.accel_scale))
     vsig = bandpass_fft(vertical_against_gravity(accel, s.accel_scale, fs), fs, *FILTER_BAND)
     det = []
     for seg in res["segments"]:

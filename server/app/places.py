@@ -70,7 +70,7 @@ def _overpass(q: str, timeout: float, tries: int = 2):
     # Timeouts und Pausen ueber eine Minute, und die Analyse wartet synchron darauf. Belegt am
     # 14.10.2026: Sportart umstellen rechnete neu, 69 von 72 s gingen in die Wasser-Abfrage, die
     # iOS-App gab nach 20 s mit „Konnte nicht gespeichert werden" auf. Rueckgabe None = derselbe
-    # Weg wie ein Fehlschlag (wird nicht als „kein Wasser" gecacht, s. _water_rings_cached).
+    # Weg wie ein Fehlschlag.
     if time.monotonic() < _alle_weg_bis:
         return None
     urls = list(OVERPASS_URLS)
@@ -90,36 +90,6 @@ def _overpass(q: str, timeout: float, tries: int = 2):
                 if attempt < tries - 1:
                     time.sleep(2 * (attempt + 1))
     _alle_weg_bis = time.monotonic() + OVERPASS_PAUSE_S
-    return None
-
-
-class OverpassUnavailable(RuntimeError):
-    """Abruf fehlgeschlagen (Netz/Instanz) — NICHT „kein Wasser gefunden"."""
-
-
-def lookup_water_rings(lat: float, lon: float, timeout: float = 12.0) -> list | None:
-    """Polygon-Ringe (Liste von [[lat,lon],...]) der umgebenden Wasserfläche, oder None.
-    Für Point-in-Polygon (Land/Wasser). Nimmt den nächstgelegenen benannten Wasser-Way."""
-    for radius in (60, 200, 600):
-        q = (
-            "[out:json][timeout:20];("
-            f'way(around:{radius},{lat},{lon})["natural"="water"];'
-            ");out geom;"
-        )
-        payload = _overpass(q, timeout)
-        if payload is None:
-            # Unterschied zu „nichts gefunden" ist wichtig: der Aufrufer darf einen FEHLSCHLAG
-            # nicht als „hier ist kein Wasser" in den Cache schreiben (siehe _water_rings_cached).
-            raise OverpassUnavailable("Overpass nicht erreichbar")
-        ways = [e for e in payload.get("elements", []) if e.get("type") == "way" and e.get("geometry")]
-        if not ways:
-            if not payload.get("_global", True):
-                # Regionale Instanz kennt die Gegend evtl. gar nicht -> kein Beweis fuer "kein Wasser"
-                raise OverpassUnavailable("nur regionale Instanz erreichbar, Ergebnis nicht belastbar")
-            continue
-        # größten Ring (meiste Punkte) nehmen — der See, nicht ein kleiner Tümpel.
-        ways.sort(key=lambda w: len(w["geometry"]), reverse=True)
-        return [[[p["lat"], p["lon"]] for p in ways[0]["geometry"]]]
     return None
 
 

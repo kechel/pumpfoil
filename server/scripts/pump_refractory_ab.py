@@ -18,7 +18,7 @@ def counts(session):
     fs = float(session.accel_hz)
     mask = predict_foiling_mask(gps, accel, fs, session.accel_scale)
     jumps_ms = detect_jumps(accel, fs, session.accel_scale)
-    res = analyze_gps(gps, gps_hz=session.gps_hz, mask_override=mask, impulse_times_ms=jumps_ms, water_rings=None)
+    res = analyze_gps(gps, gps_hz=session.gps_hz, mask_override=mask, impulse_times_ms=jumps_ms)
     vs = bandpass_fft(vertical_against_gravity(accel, session.accel_scale, fs), fs, *FILTER_BAND)
     jt = np.asarray(jumps_ms, dtype=float)
     base = kept = 0

@@ -93,26 +93,22 @@ def test_stichtage_liste_konsistent_und_sprint_weiche():
     assert [e["id"] for e in stichtage.neue_seit([])] == ["sprint_v7"]
 
 
-def test_schatten_holt_keine_uferlinie_nach(client, monkeypatch):
-    """31.12.2026: ohne Uferlinie im Cache rechnete der Hintergrund-Arbeiter die Session mit eigener Sitzung neu und schrieb."""
-    from app import analysis, models, places
-    from app.analysis import schatten
+def test_auswertung_fragt_kein_netz_und_schatten_schreibt_nichts(client, monkeypatch):
+    """Bis 01.01.2027 holte die Analyse Uferlinien bei OpenStreetMap und rechnete die Session danach mit eigener Sitzung neu —
+    am Rollback von schatten.rechnen vorbei (31.12.2026). Die Auswertung darf keinen Ort nach aussen geben und nichts nachholen."""
+    from app import models, places
+    from app.analysis import run_analysis, schatten
     from app.db import SessionLocal
-    sid = _session_mit_daten(client, "schatten-wasser")
-    analysis._wasser_arbeiter().submit(lambda: None).result(timeout=20)     # Nachholen vom Anlegen abwarten
-    db = SessionLocal()
-    try:
-        db.query(models.WaterPolygon).delete()
-        db.commit()
-    finally:
-        db.close()
-    abrufe, gefragt = [], []
-    monkeypatch.setattr(places, "lookup_water_rings",
-                        lambda *a, **k: abrufe.append(a) or [[[0.0, 0.0], [0.0, 1.0], [1.0, 1.0]]])
-    echt = analysis._water_rings_cached
-    monkeypatch.setattr(analysis, "_water_rings_cached", lambda *a, **k: gefragt.append(1) or echt(*a, **k))
+    sid = _session_mit_daten(client, "schatten-netz")
+    abrufe = []
+    monkeypatch.setattr(places, "_overpass", lambda *a, **k: abrufe.append("overpass"))
+    monkeypatch.setattr(places, "_nominatim", lambda *a, **k: abrufe.append("nominatim"))
     vorher = _zeilen(sid)
     assert schatten.rechnen(sid)
-    analysis._wasser_arbeiter().submit(lambda: None).result(timeout=20)
-    assert gefragt and not abrufe                                           # gefragt, aber nichts nachgeholt
     assert _zeilen(sid) == vorher
+    db = SessionLocal()
+    try:
+        run_analysis(db, db.get(models.Session, sid), final=True)
+    finally:
+        db.close()
+    assert not abrufe

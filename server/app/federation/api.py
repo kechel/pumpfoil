@@ -2929,7 +2929,7 @@ def netz_privat_admin_setzen(body: dict = Body(...), admin: models.User = Depend
 def _threads_begrenzen() -> None:
     """Nie mehr gleichzeitige synchrone Anfragen als Verbindungen im Pool (Vorgabe von anyio: 40 Faeden, Pool 5+10 ->
     unter Last warteten Anfragen 30 s auf eine Verbindung und endeten mit 500). FED_THREADS, sonst Pool − 4 (Platz fuer die
-    Hintergrund-Arbeiter: REST 2, Ort 1, Uferlinie 1).
+    Hintergrund-Arbeiter: REST 2, Ort 1).
     06.12.2026: nur mit aktiver Federation (FED_INSTANZ) — ohne sie bleibt der Server beim Verhalten wie vorher (anyio-
     Vorgabe), damit das Einspielen dieses Codes auf pumpfoil.org ohne Federation nichts an der Last aendert."""
     import os

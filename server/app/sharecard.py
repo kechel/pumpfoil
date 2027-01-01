@@ -1,7 +1,7 @@
 """Teilbare Session-Card (PNG) fuer Social Media — server-generiert, konfigurierbar.
 
 Track-Farbmodus (cyan | speed | hr), auswaehlbare Stats (leere werden ausgelassen),
-Wasser-Silhouette + Logo. bg='navy' = fertige Card; bg='transparent' = nur Elemente
+Logo. bg='navy' = fertige Card; bg='transparent' = nur Elemente
 (fuers Foto-Compositing im Client). Aus Session-/Analyse-Daten, reproduzierbar.
 """
 from __future__ import annotations
@@ -33,7 +33,6 @@ _FONT_CJK = "/usr/share/fonts/opentype/noto/NotoSansCJK%s.ttc"
 _CJK_INDEX = {"ja": 0, "zh": 2}
 
 NAVY = (2, 6, 23)
-WATER = (12, 20, 38)
 CYAN = (34, 211, 238)     # helles Brand-Cyan (#22d3ee) — fuer dunkle Hintergruende
 DCYAN = (14, 116, 144)    # dunkles Cyan (#0e7490) — fuer helle Hintergruende
 GREY = (148, 163, 184)
@@ -173,7 +172,7 @@ def _schleier(karte, S: float) -> float:
     return max(0.25, min(0.8, d))
 
 
-def render_share_png(session, ar, water_rings, *, color="cyan", stats=None,
+def render_share_png(session, ar, *, color="cyan", stats=None,
                      bg="navy", size=1080, track=True, title=None, shade="light",
                      highlight=None, lang: str | None = None, dim: float | None = None,
                      info: dict | None = None) -> bytes:
@@ -267,14 +266,6 @@ def render_share_png(session, ar, water_rings, *, color="cyan", stats=None,
                 if info is not None:
                     info["dim"] = round(schleier, 3)
 
-        # Die gemalte Wasser-Silhouette entfaellt ueber einer echten Karte — dort IST das Wasser.
-        # `track` gehoert hier mit in die Bedingung: wer den Track abwaehlt, hatte auch vorher
-        # schon keine Silhouette (die stand im selben Block).
-        if track and water_rings and bg != "transparent" and not karte_da:
-            for ring in water_rings:
-                pts = [toXY(p[1] * mx, p[0] * my) for p in ring]
-                if len(pts) >= 3:
-                    d.polygon(pts, fill=WATER)
         lw = max(px(10), 3)
         dimw = max(px(6), 2)
         hlw = lw + max(px(4), 2)

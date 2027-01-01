@@ -53,7 +53,7 @@ FOIL: dict[str, bool] = {e["id"]: bool(e.get("foil", True)) for e in EINTRAEGE}
 AUSRUESTUNG: dict[str, list[str]] = {e["id"]: list(e.get("ausruestung") or []) + ["sonstiges"] for e in EINTRAEGE}
 
 # An Land / auf Schnee (Snowkite, Kite-ATB, Kitebuggy — Jan, 25.10.2026: „bei landsportarten … ist eine gewaessersuche nicht
-# angebracht"): Spot-Namen ohne Gewaesser/Ufer-Venue, keine Wasserflaechen fuer die Start-/End-Marker.
+# angebracht"): Spot-Namen ohne Gewaesser/Ufer-Venue.
 LAND: frozenset[str] = frozenset(e["id"] for e in EINTRAEGE if e.get("land"))
 
 

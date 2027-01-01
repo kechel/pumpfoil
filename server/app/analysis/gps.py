@@ -524,7 +524,7 @@ def clean_speed_series(speed: np.ndarray, gps_hz: int, despike_roh: bool = False
 
 
 def analyze_gps(samples: list, gps_hz: int = 1, mask_override=None, impulse_times_ms=None,
-                water_rings=None, enter_speed: float = ENTER_SPEED, exit_speed: float = EXIT_SPEED,
+                enter_speed: float = ENTER_SPEED, exit_speed: float = EXIT_SPEED,
                 min_segment_s: float = MIN_SEGMENT_S, min_seg_avg_speed: float = MIN_SEG_AVG_SPEED) -> dict:
     """samples: Liste von [t_ms, lat, lon, speed_mps, hr_bpm, h_acc_m].
 
@@ -663,11 +663,6 @@ def analyze_gps(samples: list, gps_hz: int = 1, mask_override=None, impulse_time
     # Dead-Reckoning-Drift am Ende verwerfen (Uhr untergetaucht) -> echtes Ende.
     segments = _repair_deadreckoning(segments, lat, lon, t_ms, step, speeds, gps_hz)
     segments = _trim_fall_tail(segments, lat, lon, t_ms, step, speeds, gps_hz)
-    # Ground Truth: End-/Start-Marker müssen im Wasser liegen (OSM-Wasserfläche). Fängt
-    # Drift ab, die der ortsunabhängige Prior nicht erwischt (Drift schräg zur Start-Achse).
-    if water_rings:
-        segments = _clip_ends_to_water(segments, lat, lon, water_rings, t_ms, step, speeds)
-
     # Physik-Gate: Läufe schneller als Pumpfoilen physikalisch hergibt, sind keine
     # (Motor/Auto/Kite/GPS-Sprung) — schnellster je gemessener echter Lauf: 28,6 km/h,
     # Grenze 40 mit Sicherheitsabstand (schnelle Mini-Foil-Experimente bleiben drin).
@@ -1079,54 +1074,6 @@ def _trim_fall_tail(segments, lat, lon, t_ms, step, speeds, gps_hz) -> list[dict
             out.append(neu)
         else:
             out.append(seg)
-    return out
-
-
-def _in_water(la: float, lo: float, rings: list) -> bool:
-    """Point-in-Polygon (Ray-Casting) gegen die OSM-Wasserfläche. Mehrere Ringe
-    werden ge-XOR-t (Inseln als Löcher)."""
-    inside = False
-    for ring in rings:
-        n = len(ring)
-        if n < 3:
-            continue
-        c = False
-        j = n - 1
-        for i in range(n):
-            yi, xi = ring[i]
-            yj, xj = ring[j]
-            if ((yi > la) != (yj > la)) and (lo < (xj - xi) * (la - yi) / (yj - yi + 1e-12) + xi):
-                c = not c
-            j = i
-        inside ^= c
-    return inside
-
-
-def _clip_ends_to_water(segments, lat, lon, rings, t_ms, step, speeds) -> list[dict]:
-    """Ground-Truth-Korrektur (kein Heuristik-Faken): ein Foil-Lauf endet/startet im
-    Wasser. Dead-Reckoning-Drift an Land wird auf das letzte echte Wasser-Sample
-    zurückgesetzt; ein an Land gedrifteter Start auf das erste Wasser-Sample. Liegt der
-    GANZE Lauf außerhalb (Polygon versetzt/zu klein), wird NICHT angefasst."""
-    if not rings:
-        return segments
-    out = []
-    for seg in segments:
-        i0, i1 = seg["i_start"], seg["i_end"]
-        ie = i1
-        while ie > i0 and not _in_water(lat[ie], lon[ie], rings):
-            ie -= 1
-        if ie == i0 and not _in_water(lat[i0], lon[i0], rings):
-            out.append(seg)            # kein Sample im Wasser -> Polygon misaligned, nicht clippen
-            continue
-        i_s = i0
-        while i_s < ie and not _in_water(lat[i_s], lon[i_s], rings):
-            i_s += 1
-        if i_s != i0 or ie != i1:
-            exact = seg.get("_start_t_exact")
-            seg = _seg_fields(i_s, ie + 1, t_ms, step, speeds)
-            if i_s == i0 and exact is not None:
-                seg["_start_t_exact"] = exact   # Start unverändert -> exakte Aufsprung-Zeit behalten
-        out.append(seg)
     return out
 
 

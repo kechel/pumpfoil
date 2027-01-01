@@ -119,7 +119,7 @@ def _kein_netz():
     `_overpass (places.py:74) < lookup_water_name < name_for < assign_one < _geocode_place`.
 
     Deshalb sind hier die zwei Engstellen abgeklemmt. `None` ist genau das, was die Aufrufer
-    ohnehin sehen, wenn eine Instanz nicht antwortet (`OverpassUnavailable` bzw. „Ort kommt
+    ohnehin sehen, wenn eine Instanz nicht antwortet („Ort kommt
     spaeter") — der Testpfad bleibt also der echte Fehlerpfad, nur ohne die Wartezeit.
 
     Ausserdem ein Riegel auf Socket-Ebene: localhost (Postgres) ja, alles andere fliegt sofort

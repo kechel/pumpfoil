@@ -46,7 +46,7 @@ def _bild(png: bytes) -> Image.Image:
 
 
 def test_ohne_karte_bleibt_alles_wie_bisher():
-    a = sharecard.render_share_png(_S(), _AR(), None, bg="navy")
+    a = sharecard.render_share_png(_S(), _AR(), bg="navy")
     assert _bild(a).format == "PNG"
 
 
@@ -60,7 +60,7 @@ def test_karte_landet_im_bild_und_wird_genannt(monkeypatch, ebene):
 
     monkeypatch.setattr(maptiles, "hintergrund", fake)
     info: dict = {}
-    png = sharecard.render_share_png(_S(), _AR(), None, bg=ebene, info=info)
+    png = sharecard.render_share_png(_S(), _AR(), bg=ebene, info=info)
 
     assert gerufen["ebene"] == ebene
     # Der Ausschnitt muss das GANZE Bild abdecken, also oben noerdlicher als unten und
@@ -77,7 +77,7 @@ def test_dunkler_grund_bekommt_nur_den_mindestschleier(monkeypatch):
     monkeypatch.setattr(maptiles, "hintergrund",
                         lambda *a, **k: Image.new("RGB", (a[4], a[5]), (10, 14, 22)))
     info: dict = {}
-    sharecard.render_share_png(_S(), _AR(), None, bg="satellit", info=info)
+    sharecard.render_share_png(_S(), _AR(), bg="satellit", info=info)
     assert info["dim"] == pytest.approx(0.25)
 
 
@@ -85,7 +85,7 @@ def test_fester_dim_schlaegt_die_messung(monkeypatch):
     monkeypatch.setattr(maptiles, "hintergrund",
                         lambda *a, **k: Image.new("RGB", (a[4], a[5]), (240, 240, 240)))
     info: dict = {}
-    sharecard.render_share_png(_S(), _AR(), None, bg="satellit", dim=0.3, info=info)
+    sharecard.render_share_png(_S(), _AR(), bg="satellit", dim=0.3, info=info)
     assert info["dim"] == pytest.approx(0.3)
 
 
@@ -93,7 +93,7 @@ def test_kachelserver_weg_ergibt_trotzdem_ein_bild(monkeypatch):
     """Der wichtigste Test: ein fremder Server darf das Teilen nie kaputtmachen."""
     monkeypatch.setattr(maptiles, "hintergrund", lambda *a, **k: None)
     info: dict = {}
-    png = sharecard.render_share_png(_S(), _AR(), None, bg="satellit", info=info)
+    png = sharecard.render_share_png(_S(), _AR(), bg="satellit", info=info)
     assert _bild(png).format == "PNG"        # faellt auf den navy-Weg zurueck
     assert "dim" not in info                 # kein Schleier ohne Karte
     assert _bild(png).size == (1080, 1080)

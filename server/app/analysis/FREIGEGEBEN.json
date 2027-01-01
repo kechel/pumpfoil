@@ -1,7 +1,7 @@
 {
  "fassung_001": {
   "__init__.py": "517d107868ae2d3b",
-  "analysis/__init__.py": "c5a5c817bc8b1ce2",
+  "analysis/__init__.py": "1bc8f15747c8cc71",
   "analysis/autofahrt.py": "815fc7e0a9d8360d",
   "analysis/brett_anwenden.py": "b84978514cb463b5",
   "analysis/brett_regeln.py": "ff59ea47ace03983",
@@ -11,7 +11,7 @@
   "analysis/foil_model.py": "8591785c5676db63",
   "analysis/foil_rf.pkl": "3663529331f19787",
   "analysis/geo.py": "0e6dbe49d30db01f",
-  "analysis/gps.py": "02b855f4ed379d87",
+  "analysis/gps.py": "cfae7386bee85138",
   "analysis/gpsverlust.py": "398ae17cf26c8088",
   "analysis/lage.py": "f7632fe8e01fc690",
   "analysis/lage_cache.py": "97918ecbb68d27ec",
@@ -25,7 +25,7 @@
   "analysis/pumpgleit/takt.py": "4115c949bd4b90ea",
   "analysis/pumpgleit_scoot.py": "6d793f94205d147a",
   "analysis/revier.py": "44c0e2bfdd8e6071",
-  "analysis/schatten.py": "2d5376fb7d5e9a42",
+  "analysis/schatten.py": "006650217136bf2a",
   "analysis/schwung.py": "943a32f6ff0968ed",
   "analysis/skala.py": "70a199631f5a353d",
   "analysis/sportauto.py": "d09a06988349d810",
@@ -77,8 +77,7 @@
   "laufzeiten.py": "e754b2ad199278c5",
   "ml/features.py": "699d7037ea877cb9",
   "ml/pumps.py": "8cfe1d3bb08a3dba",
-  "places.py": "e6eca20f17594699",
-  "sportarten.py": "3c987a64210d6151",
+  "sportarten.py": "249afdb9d2293b80",
   "sportprofil.py": "eb13b5ff202749fa"
  },
  "bausteine": {
@@ -347,6 +346,20 @@
    ],
    "grund": "Nur-Rechnen-Modus holt keine Uferlinien mehr nach (schrieb am Rollback vorbei); Ergebnisse unveraendert",
    "grund_en": "Compute-only mode no longer fetches shorelines (it wrote past the rollback); results unchanged",
+   "intern": true
+  },
+  {
+   "am": "2027-01-01T08:57:27Z",
+   "neu": [],
+   "rueckwirkend_alle": [
+    "analysis/__init__.py",
+    "analysis/gps.py",
+    "analysis/schatten.py",
+    "places.py",
+    "sportarten.py"
+   ],
+   "grund": "Wirkungslosen Uferabgleich entfernt (seit Erkennung v2 ohne Einfluss), kein Nachrechnen an neuen Orten mehr; Ergebnisse unveraendert",
+   "grund_en": "Removed the shoreline check, which had no effect since detection v2, and the recalculation at new places; results unchanged",
    "intern": true
   }
  ]
