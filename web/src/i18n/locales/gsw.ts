@@ -3171,7 +3171,7 @@ const gsw: Record<string, string> = {
   "tab.performance": "Performance",
   "perf.kat.sprint_100m": "Fliegendi 100 m",
   "perf.kat.sprint_60s": "Fliegendi Minute",
-  "perf.kat.run_distance": "Längschte Lauf",
+  "perf.kat.run_distance": "Wytischte Lauf",
   "perf.kat.run_time": "Längschti Laufziit",
   "perf.seit": "Sit {datum}",
   "perf.tage30": "Letschti 30 Täg",

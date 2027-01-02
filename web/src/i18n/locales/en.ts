@@ -3420,7 +3420,7 @@ const en: Record<string, string> = {
   "tab.performance": "Performance",
   "perf.kat.sprint_100m": "Flying 100 m",
   "perf.kat.sprint_60s": "Flying minute",
-  "perf.kat.run_distance": "Longest run",
+  "perf.kat.run_distance": "Farthest run",
   "perf.kat.run_time": "Longest run time",
   "perf.seit": "Since {datum}",
   "perf.tage30": "Last 30 days",

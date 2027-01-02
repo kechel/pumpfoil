@@ -3259,7 +3259,7 @@ const pl: Record<string, string> = {
   "tab.performance": "Wyniki",
   "perf.kat.sprint_100m": "Lotne 100 m",
   "perf.kat.sprint_60s": "Lotna minuta",
-  "perf.kat.run_distance": "Najdłuższy przejazd",
+  "perf.kat.run_distance": "Najdalszy przejazd",
   "perf.kat.run_time": "Najdłuższy czas przejazdu",
   "perf.seit": "Od {datum}",
   "perf.tage30": "Ostatnie 30 dni",

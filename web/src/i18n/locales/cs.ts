@@ -3333,7 +3333,7 @@ const cs: Record<string, string> = {
   "tab.performance": "Výkon",
   "perf.kat.sprint_100m": "Letmých 100 m",
   "perf.kat.sprint_60s": "Letmá minuta",
-  "perf.kat.run_distance": "Nejdelší jízda",
+  "perf.kat.run_distance": "Nejdelší jízda (vzdálenost)",
   "perf.kat.run_time": "Nejdelší čas jízdy",
   "perf.seit": "Od {datum}",
   "perf.tage30": "Posledních 30 dní",

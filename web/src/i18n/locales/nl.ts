@@ -3335,7 +3335,7 @@ const nl: Record<string, string> = {
   "tab.performance": "Prestaties",
   "perf.kat.sprint_100m": "Vliegende 100 m",
   "perf.kat.sprint_60s": "Vliegende minuut",
-  "perf.kat.run_distance": "Langste run",
+  "perf.kat.run_distance": "Verste run",
   "perf.kat.run_time": "Langste runtijd",
   "perf.seit": "Sinds {datum}",
   "perf.tage30": "Laatste 30 dagen",

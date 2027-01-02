@@ -3313,7 +3313,7 @@ const fi: Record<string, string> = {
   "tab.performance": "Suoritus",
   "perf.kat.sprint_100m": "Lentävä 100 m",
   "perf.kat.sprint_60s": "Lentävä minuutti",
-  "perf.kat.run_distance": "Pisin lasku",
+  "perf.kat.run_distance": "Pisin matka",
   "perf.kat.run_time": "Pisin laskuaika",
   "perf.seit": "Alkaen {datum}",
   "perf.tage30": "Viimeiset 30 päivää",

@@ -3280,7 +3280,7 @@ const ru: Record<string, string> = {
   "tab.performance": "Результаты",
   "perf.kat.sprint_100m": "Летящие 100 м",
   "perf.kat.sprint_60s": "Летящая минута",
-  "perf.kat.run_distance": "Самый длинный заезд",
+  "perf.kat.run_distance": "Самый дальний заезд",
   "perf.kat.run_time": "Самое долгое время заезда",
   "perf.seit": "С {datum}",
   "perf.tage30": "Последние 30 дней",

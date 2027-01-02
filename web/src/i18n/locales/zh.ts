@@ -3277,7 +3277,7 @@ const zh: Record<string, string> = {
   "tab.performance": "表现",
   "perf.kat.sprint_100m": "飞行 100 米",
   "perf.kat.sprint_60s": "飞行 1 分钟",
-  "perf.kat.run_distance": "最长滑行",
+  "perf.kat.run_distance": "最远滑行",
   "perf.kat.run_time": "最长滑行时间",
   "perf.seit": "自 {datum} 起",
   "perf.tage30": "最近 30 天",

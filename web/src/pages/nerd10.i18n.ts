@@ -48,7 +48,7 @@ const en: N10 = {
     h: "The Performance board",
     p: "Everyone rides against everyone else in the same sport on pumpfoil.org — every calendar day is its own race, no matter which watch or app recorded it.",
     li: [
-      "**Four categories:** flying 100 m, flying minute, longest run and time on foil per day.",
+      "**Four categories:** flying 100 m, flying minute, farthest run and time on foil per day.",
       "**Points per day and category:** places 1–10 score 25, 20, 16, 13, 11, 9, 7, 5, 3, 2 — on days with at least 5 riders. Plus **1 point for every day on the water** (at least one detected run).",
       "**Season 2027 starts January 1.** Everyone starts at zero; the season is the sum of all days.",
       "The running day is provisional and is recomputed about every ten minutes. Besides your place you see how many riders you beat.",
@@ -75,7 +75,7 @@ const en: N10 = {
       p: "All riders of the season, sorted by points. Two switches change the view:",
       li: [
         "**Avg per day** sorts by points per day instead of the total — so someone who rides rarely but strongly moves up. It needs at least 10 days, otherwise one great day would beat everyone.",
-        "**Points breakdown** shows where the points come from, as a coloured bar per rider: the sprints, the longest run and time on foil, and the points for showing up.",
+        "**Points breakdown** shows where the points come from, as a coloured bar per rider: the sprints, the farthest run and time on foil, and the points for showing up.",
       ],
     },
     verlauf: {

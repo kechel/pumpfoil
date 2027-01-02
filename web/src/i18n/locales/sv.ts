@@ -3338,7 +3338,7 @@ const sv: Record<string, string> = {
   "tab.performance": "Prestation",
   "perf.kat.sprint_100m": "Flygande 100 m",
   "perf.kat.sprint_60s": "Flygande minut",
-  "perf.kat.run_distance": "Längsta åk",
+  "perf.kat.run_distance": "Längsta åk (sträcka)",
   "perf.kat.run_time": "Längsta åktid",
   "perf.seit": "Sedan {datum}",
   "perf.tage30": "Senaste 30 dagarna",

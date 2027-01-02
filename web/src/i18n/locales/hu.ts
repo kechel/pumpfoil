@@ -3338,7 +3338,7 @@ const hu: Record<string, string> = {
   "tab.performance": "Teljesítmény",
   "perf.kat.sprint_100m": "Repülő 100 m",
   "perf.kat.sprint_60s": "Repülő perc",
-  "perf.kat.run_distance": "Leghosszabb futam",
+  "perf.kat.run_distance": "Leghosszabb távú futam",
   "perf.kat.run_time": "Leghosszabb futamidő",
   "perf.seit": "{datum} óta",
   "perf.tage30": "Elmúlt 30 nap",

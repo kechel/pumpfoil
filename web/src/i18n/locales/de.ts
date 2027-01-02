@@ -3474,7 +3474,7 @@ const de: Record<string, string> = {
   "tab.performance": "Performance",
   "perf.kat.sprint_100m": "Fliegende 100 m",
   "perf.kat.sprint_60s": "Fliegende Minute",
-  "perf.kat.run_distance": "Längster Lauf",
+  "perf.kat.run_distance": "Weitester Lauf",
   "perf.kat.run_time": "Längste Laufzeit",
   "perf.seit": "Seit {datum}",
   "perf.tage30": "Letzte 30 Tage",

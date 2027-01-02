@@ -3276,7 +3276,7 @@ const ja: Record<string, string> = {
   "tab.performance": "パフォーマンス",
   "perf.kat.sprint_100m": "フライング100 m",
   "perf.kat.sprint_60s": "フライング1分",
-  "perf.kat.run_distance": "最長ラン",
+  "perf.kat.run_distance": "最遠ラン",
   "perf.kat.run_time": "最長ラン時間",
   "perf.seit": "{datum} 以降",
   "perf.tage30": "過去30日",

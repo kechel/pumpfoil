@@ -20,26 +20,29 @@ export function zielUrl(k: string, z: { session_id: number; run_idx?: number }):
   if (z.run_idx == null) return `/sessions/${z.session_id}`;
   return `/sessions/${z.session_id}?run=${z.run_idx}${k.startsWith("sprint_") ? `&sprint=${k}` : ""}`;
 }
+// Hauptwert (fett): bei 100 m die Zeit, bei der Minute die Strecke, das Tempo steht dahinter (Jan 02.01.2027) — fuer den Platz
+// sind beide gleichwertig. Beim laengsten Lauf die Strecke, nach ihr wird gewertet.
 export function wertText(k: Kat, v: number): string {
-  if (k === "sprint_100m" || k === "sprint_60s") return `${(v * 3.6).toFixed(1)} km/h`;
-  // ab 1000 m in km (Hinweis eines Fahrers, 20.11.2026: „13199 m" -> „13.2 km")
-  if (k === "run_distance") return v >= 1000 ? `${(v / 1000).toFixed(1)} km` : `${Math.round(v)} m`;
+  if (k === "sprint_100m") return v > 0 ? `${(100 / v).toFixed(1)} s` : "–";
+  if (k === "sprint_60s") return `${Math.round(v * 60)} m`;
+  // ab 1000 m in km (Hinweis eines Fahrers, 20.11.2026: „13199 m" -> „13.20 km"); zwei Stellen, sonst sehen Nachbarplaetze gleich aus (Jan 02.01.2027)
+  if (k === "run_distance") return v >= 1000 ? `${(v / 1000).toFixed(2)} km` : `${Math.round(v)} m`;
   return dauerText(v);
 }
 function dauerText(v: number): string {
   const s = Math.round(v);
-  if (s >= 3600) return `${Math.floor(s / 3600)}:${String(Math.floor((s % 3600) / 60)).padStart(2, "0")} h`;
+  // ab 60 min mit Sekunden: „1:34 h" ueber „14:55 min" las sich wie weniger (Jan 02.01.2027)
+  if (s >= 3600) return `${Math.floor(s / 3600)}:${String(Math.floor((s % 3600) / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")} h`;
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")} min`;
 }
-/** Der zweite Wert zu `wertText` (Jan 02.01.2027: „beide werte anzeigen"): 100 m -> Sekunden, Minute -> Meter, laengster Lauf ->
+/** Der zweite Wert zu `wertText` (Jan 02.01.2027: „beide werte anzeigen"): Sprints -> km/h, laengster Lauf ->
  *  Dauer desselben Laufs (`dauer_s` vom Server). Zeit auf dem Foil hat keinen, ebenso Zeilen ohne `dauer_s` -> null. */
 export function zweitText(k: Kat, z: { wert: number; dauer_s?: number }): string | null {
-  if (k === "sprint_100m") return z.wert > 0 ? `${(100 / z.wert).toFixed(1)} s` : null;
-  if (k === "sprint_60s") return `${Math.round(z.wert * 60)} m`;
+  if (k === "sprint_100m" || k === "sprint_60s") return `${(z.wert * 3.6).toFixed(1)} km/h`;
   if (k === "run_distance") return z.dauer_s ? dauerText(z.dauer_s) : null;
   return null;
 }
-/** Beide Werte in einem Satzteil: „20.0 km/h · 18.0 s". */
+/** Beide Werte in einem Satzteil: „18.0 s · 20.0 km/h". */
 export const beideText = (k: Kat, z: { wert: number; dauer_s?: number }): string =>
   [wertText(k, z.wert), zweitText(k, z)].filter(Boolean).join(" · ");
 // Foil Scoot nur zusammen mit Pumpfoil, wie im Board

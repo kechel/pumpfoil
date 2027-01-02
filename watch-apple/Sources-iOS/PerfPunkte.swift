@@ -133,7 +133,7 @@ struct PerfHomeZeile: View {
         .contentShape(Rectangle())
     }
 
-    /// „23. Dez. · 100 m: Platz 4 von 31 (21.3 km/h)"
+    /// „23. Dez. · 100 m: Platz 4 von 31 (16.9 s · 21.3 km/h)"
     private func tagText(_ tag: String, _ k: String) -> String {
         var t: String = datum(tag)
         if d.vorlaeufig == true { t += " (" + Loc.t("perf.vorlaeufig", lang) + ")" }

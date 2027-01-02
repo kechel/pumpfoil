@@ -159,7 +159,7 @@ const gsw: Partial<Record<FedKey, string>> = {
   "transparenz.bild2.titel": "Stuefe 2 — zuesätzlich d Details",
   "transparenz.bild2.unter": "Zu Stuefe 1 dezue: Spur uf de Charte, nach Tempo gfärbt, mit de erkannte Pumps (wiissi Pünkt) und de Sprint-Fänschter pro Lauf — zeigt isch de bescht 100-m-Sprint, übertreit wärded alli (100/200/300 m, schnellschti Minute). D Charte cha mer au nach Pump-Takt färbe (nach Puls, wänn „Puls“ aaghääggt isch). Jede Lauf einzeln mit Ziit, Strecki, Tempo und Pumps. Nöd im Bild, chömed aber mit: Föteli vo de Session (verchlineret, ohni Metadate) und Links zu dine Videos.",
   "transparenz.nutzen1.titel": "Was es dir bringt: Performance im ganze Netz",
-  "transparenz.nutzen1.unter": "Dini Tagesplätz (100 m, schnellschti Minute, längschte Lauf, Ziit uf em Foil) zelled gäge d Fahrer vo allne Partner — und du zellsch bi ihne im Fäld mit, ohni Name. Biispil: Jans Übersicht.",
+  "transparenz.nutzen1.unter": "Dini Tagesplätz (100 m, schnellschti Minute, wytischte Lauf, Ziit uf em Foil) zelled gäge d Fahrer vo allne Partner — und du zellsch bi ihne im Fäld mit, ohni Name. Biispil: Jans Übersicht.",
   "transparenz.nutzen2.titel": "Was es dir bringt: Events im ganze Netz",
   "transparenz.nutzen2.unter": "Bi jedem federationswiite Event bisch du ab em Start automatisch debi: dini Session mit Spur und Läuf zellt, und du stahsch i de Event-Beschtelischte näbe Fahrer vo andere Server. Biispil mit erfundene Näme.",
   "transparenz.dieserServer": "dä Server",

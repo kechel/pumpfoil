@@ -3338,7 +3338,7 @@ const hr: Record<string, string> = {
   "tab.performance": "Izvedba",
   "perf.kat.sprint_100m": "Leteći 100 m",
   "perf.kat.sprint_60s": "Leteća minuta",
-  "perf.kat.run_distance": "Najduža vožnja",
+  "perf.kat.run_distance": "Najduža vožnja (udaljenost)",
   "perf.kat.run_time": "Najdulje trajanje vožnje",
   "perf.seit": "Od {datum}",
   "perf.tage30": "Zadnjih 30 dana",

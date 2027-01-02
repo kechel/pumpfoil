@@ -153,25 +153,26 @@ private val BUCKETS: List<Pair<String, (Int) -> Boolean>> = listOf(
     // Weitere Stufen (Jan 18.11.2026): die Felder haben 15 bis 80 Fahrer, „11+" sagte zu wenig.
     "11–20" to { p -> p in 11..20 }, "21–30" to { p -> p in 21..30 }, "31–50" to { p -> p in 31..50 }, "51+" to { p -> p > 50 })
 
+/** Hauptwert (fett): 100 m -> Zeit, Minute -> Strecke, laengster Lauf -> Strecke (Web wertText, Jan 02.01.2027). */
 internal fun perfWertText(k: String, v: Double): String = when (k) {
-    "sprint_100m", "sprint_60s" -> "%.1f km/h".format(v * 3.6)
-    "run_distance" -> if (v >= 1000) String.format(java.util.Locale.ROOT, "%.1f km", v / 1000) else "${Math.round(v)} m"   // ab 1000 m in km (Web 21.11.2026)
+    "sprint_100m" -> if (v > 0) "%.1f s".format(100 / v) else "–"
+    "sprint_60s" -> "${Math.round(v * 60)} m"
+    "run_distance" -> if (v >= 1000) String.format(java.util.Locale.ROOT, "%.2f km", v / 1000) else "${Math.round(v)} m"   // ab 1000 m in km, zwei Stellen (Web 02.01.2027)
     else -> perfDauerText(v)
 }
 
 private fun perfDauerText(v: Double): String { val s = Math.round(v).toInt()
-    return if (s >= 3600) "%d:%02d h".format(s / 3600, (s % 3600) / 60) else "%d:%02d min".format(s / 60, s % 60) }
+    return if (s >= 3600) "%d:%02d:%02d h".format(s / 3600, (s % 3600) / 60, s % 60) else "%d:%02d min".format(s / 60, s % 60) }
 
-/** Zweiter Wert zu [perfWertText] (Web zweitText, Jan 02.01.2027): 100 m -> Sekunden, Minute -> Meter, laengster Lauf -> Dauer
+/** Zweiter Wert zu [perfWertText] (Web zweitText, Jan 02.01.2027): Sprints -> km/h, laengster Lauf -> Dauer
  *  desselben Laufs; Zeit auf dem Foil hat keinen. */
 internal fun perfZweitText(k: String, v: Double, dauerS: Double?): String? = when (k) {
-    "sprint_100m" -> if (v > 0) "%.1f s".format(100 / v) else null
-    "sprint_60s" -> "${Math.round(v * 60)} m"
+    "sprint_100m", "sprint_60s" -> "%.1f km/h".format(v * 3.6)
     "run_distance" -> dauerS?.takeIf { it > 0 }?.let { perfDauerText(it) }
     else -> null
 }
 
-/** Beide Werte in einem Satzteil: „20.0 km/h · 18.0 s". */
+/** Beide Werte in einem Satzteil: „18.0 s · 20.0 km/h". */
 internal fun perfBeideText(k: String, v: Double, dauerS: Double?): String =
     listOfNotNull(perfWertText(k, v), perfZweitText(k, v, dauerS)).joinToString(" · ")
 

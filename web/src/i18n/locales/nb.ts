@@ -3251,7 +3251,7 @@ const nb: Record<string, string> = {
   "tab.performance": "Prestasjon",
   "perf.kat.sprint_100m": "Flygende 100 m",
   "perf.kat.sprint_60s": "Flygende minutt",
-  "perf.kat.run_distance": "Lengste tur",
+  "perf.kat.run_distance": "Lengste tur (distanse)",
   "perf.kat.run_time": "Lengste turtid",
   "perf.seit": "Siden {datum}",
   "perf.tage30": "Siste 30 dager",

@@ -1151,25 +1151,26 @@ private let perfBuckets: [(String, (Int) -> Bool)] = [
     ("11–20", { $0 >= 11 && $0 <= 20 }), ("21–30", { $0 >= 21 && $0 <= 30 }), ("31–50", { $0 >= 31 && $0 <= 50 }),
     ("51+", { $0 > 50 })]
 
+/// Hauptwert (fett): 100 m -> Zeit, Minute -> Strecke, laengster Lauf -> Strecke (web wertText, Jan 02.01.2027).
 func perfWertText(_ k: String, _ v: Double) -> String {
-    if k == "sprint_100m" || k == "sprint_60s" { return String(format: "%.1f km/h", v * 3.6) }
-    if k == "run_distance" { return v >= 1000 ? String(format: "%.1f km", v / 1000) : "\(Int(v.rounded())) m" }   // ab 1000 m in km (Web 21.11.2026)
+    if k == "sprint_100m" { return v > 0 ? String(format: "%.1f s", 100 / v) : "–" }
+    if k == "sprint_60s" { return "\(Int((v * 60).rounded())) m" }
+    if k == "run_distance" { return v >= 1000 ? String(format: "%.2f km", v / 1000) : "\(Int(v.rounded())) m" }   // ab 1000 m in km, zwei Stellen (Web 02.01.2027)
     return perfDauerText(v)
 }
 private func perfDauerText(_ v: Double) -> String {
     let s: Int = Int(v.rounded())
-    if s >= 3600 { return String(format: "%d:%02d h", s / 3600, (s % 3600) / 60) }
+    if s >= 3600 { return String(format: "%d:%02d:%02d h", s / 3600, (s % 3600) / 60, s % 60) }
     return String(format: "%d:%02d min", s / 60, s % 60)
 }
-/// Zweiter Wert zu `perfWertText` (web zweitText, Jan 02.01.2027): 100 m -> Sekunden, Minute -> Meter, laengster Lauf -> Dauer
+/// Zweiter Wert zu `perfWertText` (web zweitText, Jan 02.01.2027): Sprints -> km/h, laengster Lauf -> Dauer
 /// desselben Laufs; Zeit auf dem Foil hat keinen.
 func perfZweitText(_ k: String, _ v: Double, _ dauer: Double?) -> String? {
-    if k == "sprint_100m" { return v > 0 ? String(format: "%.1f s", 100 / v) : nil }
-    if k == "sprint_60s" { return "\(Int((v * 60).rounded())) m" }
+    if k == "sprint_100m" || k == "sprint_60s" { return String(format: "%.1f km/h", v * 3.6) }
     if k == "run_distance", let d = dauer, d > 0 { return perfDauerText(d) }
     return nil
 }
-/// Beide Werte in einem Satzteil: „20.0 km/h · 18.0 s".
+/// Beide Werte in einem Satzteil: „18.0 s · 20.0 km/h".
 func perfBeideText(_ k: String, _ v: Double, _ dauer: Double?) -> String {
     let erster: String = perfWertText(k, v)
     guard let zweiter = perfZweitText(k, v, dauer) else { return erster }
