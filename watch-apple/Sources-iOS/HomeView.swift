@@ -1050,6 +1050,7 @@ struct PerfZeile: Codable {
     let session_id: Int
     let run_idx: Int?      // Lauf in der Session (Server seit 20.11.2026, nur Einzel-Lauf-Kategorien) -> direkt dorthin
     let vorlaeufig: Bool?  // laufender Tag (UTC): noch vorlaeufig, Server rechnet alle ~10 min neu -> gelb hinterlegt
+    let dauer_s: Double?   // nur laengster Lauf: Dauer desselben Laufs (Server seit 02.01.2027)
 }
 
 let perfVorlGelb = Color(red: 0.99, green: 0.83, blue: 0.30)   // Hinterlegung des laufenden Tags (Web amber-300)
@@ -1153,9 +1154,26 @@ private let perfBuckets: [(String, (Int) -> Bool)] = [
 func perfWertText(_ k: String, _ v: Double) -> String {
     if k == "sprint_100m" || k == "sprint_60s" { return String(format: "%.1f km/h", v * 3.6) }
     if k == "run_distance" { return v >= 1000 ? String(format: "%.1f km", v / 1000) : "\(Int(v.rounded())) m" }   // ab 1000 m in km (Web 21.11.2026)
+    return perfDauerText(v)
+}
+private func perfDauerText(_ v: Double) -> String {
     let s: Int = Int(v.rounded())
     if s >= 3600 { return String(format: "%d:%02d h", s / 3600, (s % 3600) / 60) }
     return String(format: "%d:%02d min", s / 60, s % 60)
+}
+/// Zweiter Wert zu `perfWertText` (web zweitText, Jan 02.01.2027): 100 m -> Sekunden, Minute -> Meter, laengster Lauf -> Dauer
+/// desselben Laufs; Zeit auf dem Foil hat keinen.
+func perfZweitText(_ k: String, _ v: Double, _ dauer: Double?) -> String? {
+    if k == "sprint_100m" { return v > 0 ? String(format: "%.1f s", 100 / v) : nil }
+    if k == "sprint_60s" { return "\(Int((v * 60).rounded())) m" }
+    if k == "run_distance", let d = dauer, d > 0 { return perfDauerText(d) }
+    return nil
+}
+/// Beide Werte in einem Satzteil: „20.0 km/h · 18.0 s".
+func perfBeideText(_ k: String, _ v: Double, _ dauer: Double?) -> String {
+    let erster: String = perfWertText(k, v)
+    guard let zweiter = perfZweitText(k, v, dauer) else { return erster }
+    return erster + " · " + zweiter
 }
 
 private func perfFarbe(_ perz: Double) -> Color {
@@ -1549,6 +1567,9 @@ struct PerformanceBereich: View {
             VStack(spacing: 1) {
                 Text(b.map { perfWertText(k, $0.wert) } ?? "–").font(.headline).monospacedDigit().lineLimit(1).minimumScaleFactor(0.7)
                     .foregroundStyle(b == nil ? Color.secondary : Color.primary)
+                if let b, let zweiter = perfZweitText(k, b.wert, b.dauer_s) {
+                    Text(zweiter).font(.subheadline).monospacedDigit().lineLimit(1)
+                }
                 Text(Loc.t("perf.kat." + k, lang)).font(.caption2).foregroundStyle(.secondary).lineLimit(1)
                 if let b {
                     Text(tagKurz(b.tag) + " · " + Loc.t("perf.platzVon", lang).replacingOccurrences(of: "{platz}", with: String(b.platz))

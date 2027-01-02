@@ -59,7 +59,7 @@ data class PerfSperre(val jahr: Int = 2027, val grund: String? = null, val von: 
 /** GET /performance/kurz: bester eigener Platz am letzten gewerteten Tag + Saisonstand; `tag` null = nichts zeigen. */
 @Serializable
 data class PerfKurz(val tag: String? = null, val kategorie: String? = null, val platz: Int = 0, val feld: Int = 0, val wert: Double = 0.0,
-                    val vorlaeufig: Boolean = false, val saison: PerfKurzSaison? = null)
+                    @SerialName("dauer_s") val dauerS: Double? = null, val vorlaeufig: Boolean = false, val saison: PerfKurzSaison? = null)
 
 @Serializable
 data class PerfKurzSaison(val jahr: Int = 2027, val gestartet: Boolean = false, val punkte: Int = 0, val tage: Int = 0,
@@ -75,7 +75,8 @@ data class PerfSession(val tag: String? = null, val punkte: Int = 0, val mitmach
                        val kategorien: List<PerfSessionKat> = emptyList())
 
 @Serializable
-data class PerfSessionKat(val kategorie: String, val wert: Double = 0.0, val platz: Int = 0, val feld: Int = 0, val punkte: Int = 0)
+data class PerfSessionKat(val kategorie: String, val wert: Double = 0.0, val platz: Int = 0, val feld: Int = 0, val punkte: Int = 0,
+                          @SerialName("dauer_s") val dauerS: Double? = null)
 
 /**
  * Punkte je EIGENER Session fuer die Kacheln (Web lib/perfPunkte.ts). Eine Abfrage fuer alle Kacheln, 10 Minuten gueltig (so lange
@@ -163,7 +164,7 @@ fun PerformanceZeile(tick: Int, sport: String, modifier: Modifier = Modifier) {
                 if (zeile.vorlaeufig) append(" (${I18n.t("perf.vorlaeufig")})")
                 append(" · ${I18n.t("perf.kat.$kat")}: ")
                 withStyle(fett) { append(I18n.t("perf.platzVon").replace("{platz}", "${zeile.platz}").replace("{feld}", "${zeile.feld}")) }
-                append(" (${perfWertText(kat, zeile.wert)})")
+                append(" (${perfBeideText(kat, zeile.wert, zeile.dauerS)})")
             }, style = MaterialTheme.typography.bodyMedium)
             Text(buildAnnotatedString {
                 append(I18n.t("perf.saisonTitel").replace("2027", "${s.jahr}") + ": ")
@@ -224,7 +225,7 @@ fun PerfSessionAbschnitt(sessionId: Int, aktiv: String?, zeigbar: (String) -> Bo
                     Spacer(Modifier.width(8.dp))
                     Column(Modifier.weight(1f)) {
                         Text(I18n.t("perf.kat.${k.kategorie}"), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
-                        Text(perfWertText(k.kategorie, k.wert) + " · " +
+                        Text(perfBeideText(k.kategorie, k.wert, k.dauerS) + " · " +
                             I18n.t("perf.platzVon").replace("{platz}", "${k.platz}").replace("{feld}", "${k.feld}"),
                             style = MaterialTheme.typography.bodySmall, color = grau)
                     }

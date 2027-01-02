@@ -7,7 +7,7 @@ import { api, type PerfTag, type PerfTagZeile } from "../lib/api";
 import { fmtDate } from "../lib/time";
 import { Flagge } from "./Flagge";
 import { ChevronIcon } from "./Icons";
-import { KATS, KatIcon, wertText, zielUrl, type Kat, type PerfSport } from "./perfKats";
+import { KATS, KatIcon, wertText, zielUrl, zweitText, type Kat, type PerfSport } from "./perfKats";
 import { VorlHinweis } from "./PerformanceBereich";
 import { Quellen } from "./Quellen";
 import { sportLabel } from "../lib/sportClass";
@@ -138,7 +138,11 @@ function Reihe({ z, kat, ich = false, plus = 0 }: { z: PerfTagZeile; kat: Kat; i
     <>
       <span className="pf-name min-w-0 flex-1 truncate text-sm text-slate-200">{z.name}<Heimat h={z.heimat} /></span>
       <SportAbzeichen sportarten={z.sportarten} klein />
-      <span className="shrink-0 text-sm font-semibold tabular-nums text-slate-100">{wertText(kat, z.wert)}</span>
+      {/* beide Werte (Jan 02.01.2027): am Handy untereinander, damit der Name Platz behaelt, sonst nebeneinander in festen Spalten */}
+      <span className="flex shrink-0 flex-col items-end leading-tight tabular-nums sm:flex-row sm:items-baseline">
+        <span className="text-sm font-semibold text-slate-100">{wertText(kat, z.wert)}</span>
+        {kat !== "foil_time_day" && <span className="text-xs text-slate-300 sm:w-[5.25rem] sm:text-right sm:text-sm">{zweitText(kat, z)}</span>}
+      </span>
       {/* feste Breite, damit die Werte untereinander stehen; ohne Punkte bleibt die Stelle leer */}
       <span className="w-8 shrink-0 text-right text-sm font-semibold tabular-nums text-brand-700 dark:text-brand-300"
         title={z.punkte ? `${z.punkte} ${t("perf.saison.punkte")}` : undefined}>{z.punkte ? `+${z.punkte}` : ""}</span>

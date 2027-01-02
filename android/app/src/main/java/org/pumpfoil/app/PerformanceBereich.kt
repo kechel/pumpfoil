@@ -81,7 +81,9 @@ data class PerfZeile(val tag: String, val wert: Double, val platz: Int, val feld
                      // Lauf in der Session (Server seit 20.11.2026, nur Einzel-Lauf-Kategorien) -> direkt dorthin
                      @SerialName("run_idx") val runIdx: Int? = null,
                      // laufender Tag (UTC): noch vorlaeufig, Server rechnet alle ~10 min neu -> gelb hinterlegt (20.11.2026)
-                     val vorlaeufig: Boolean = false)
+                     val vorlaeufig: Boolean = false,
+                     // nur laengster Lauf: Dauer desselben Laufs (Server seit 02.01.2027)
+                     @SerialName("dauer_s") val dauerS: Double? = null)
 
 @Serializable
 data class PerfRegel(val platz: List<Int> = emptyList(), val mitmachen: Int = 1, @SerialName("min_feld") val minFeld: Int = 5,
@@ -154,9 +156,24 @@ private val BUCKETS: List<Pair<String, (Int) -> Boolean>> = listOf(
 internal fun perfWertText(k: String, v: Double): String = when (k) {
     "sprint_100m", "sprint_60s" -> "%.1f km/h".format(v * 3.6)
     "run_distance" -> if (v >= 1000) String.format(java.util.Locale.ROOT, "%.1f km", v / 1000) else "${Math.round(v)} m"   // ab 1000 m in km (Web 21.11.2026)
-    else -> { val s = Math.round(v).toInt()
-        if (s >= 3600) "%d:%02d h".format(s / 3600, (s % 3600) / 60) else "%d:%02d min".format(s / 60, s % 60) }
+    else -> perfDauerText(v)
 }
+
+private fun perfDauerText(v: Double): String { val s = Math.round(v).toInt()
+    return if (s >= 3600) "%d:%02d h".format(s / 3600, (s % 3600) / 60) else "%d:%02d min".format(s / 60, s % 60) }
+
+/** Zweiter Wert zu [perfWertText] (Web zweitText, Jan 02.01.2027): 100 m -> Sekunden, Minute -> Meter, laengster Lauf -> Dauer
+ *  desselben Laufs; Zeit auf dem Foil hat keinen. */
+internal fun perfZweitText(k: String, v: Double, dauerS: Double?): String? = when (k) {
+    "sprint_100m" -> if (v > 0) "%.1f s".format(100 / v) else null
+    "sprint_60s" -> "${Math.round(v * 60)} m"
+    "run_distance" -> dauerS?.takeIf { it > 0 }?.let { perfDauerText(it) }
+    else -> null
+}
+
+/** Beide Werte in einem Satzteil: „20.0 km/h · 18.0 s". */
+internal fun perfBeideText(k: String, v: Double, dauerS: Double?): String =
+    listOfNotNull(perfWertText(k, v), perfZweitText(k, v, dauerS)).joinToString(" · ")
 
 private fun tagKurz(tag: String) = tag.substring(8, 10).trimStart('0') + "." + tag.substring(5, 7).trimStart('0') + "."
 private fun schnitt(xs: List<Double>) = if (xs.isEmpty()) 0.0 else xs.sum() / xs.size
@@ -445,6 +462,7 @@ private fun UebersichtTeil(je: Map<String, List<PerfZeile>>, alle: List<PerfZeil
                             Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
                                 Text(b?.let { perfWertText(k, it.wert) } ?: "–", style = MaterialTheme.typography.titleMedium,
                                     fontWeight = FontWeight.SemiBold, maxLines = 1)
+                                b?.let { perfZweitText(k, it.wert, it.dauerS) }?.let { Text(it, style = MaterialTheme.typography.bodyMedium, maxLines = 1) }
                                 Text(I18n.t("perf.kat.$k"), style = MaterialTheme.typography.labelSmall, color = grau, maxLines = 1,
                                     overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center)
                                 if (b != null) Text(tagKurz(b.tag) + " · " + I18n.t("perf.platzVon").replace("{platz}", "${b.platz}")

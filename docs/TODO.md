@@ -44,6 +44,9 @@ Sonder-Einstellungen der Tester stehen dabei, damit sie keinen Versionsvergleich
   zu spaet → 1.1.77. Das Datumsfeld selbst (`<input type="date">`) formatiert immer der Browser.
 - **🟢 29.12. — Android 1.1.58 (73) / Wear 1.2.58 (1069) bei Google Play LIVE und Android 1.1.57 (72) in der HUAWEI AppGallery FREIGEGEBEN** (Mails, Jans Meldung).
   Android 1.1.59 (74) / Wear 1.2.59 (1070) seit 29.12. abends bei Google Play UND (APK) in der AppGallery eingereicht (AppGallery seit 31.12. frei); Pumpfoil GT 1.0.12 ist seit 29.12. 20:05 eingereicht.
+- **🟢 02.01.2027 — Performance-Board zeigt beide Werte (Jan):** 100 m = km/h + Sekunden, Minute = km/h + Meter, laengster Lauf = Strecke + Dauer
+  desselben Laufs (`dauer_s` vom Server, `_lauf_dauer_dazu`), Zeit auf dem Foil nur Zeit. Tageswertung, Bestleistungen, Home-Zeile, Session-Abschnitt.
+  Web live; iOS mit 1.1.77, Android mit der Fassung NACH 1.1.59 (1.1.59 ist schon eingereicht, Version noch nicht gebumpt).
 - **⏸️ 29.12. — iOS + Apple Watch 1.1.77 (89) gebumpt, aber NICHT eigens einreichen** (Jan: „warten wir ab"): nur Monatsnamen in App-Sprache und gemerkte
   Supporter-Badges. Geht mit der naechsten groesseren Funktion oder einem wichtigen Fix raus; Neues einfach unter 1.1.77 dazulegen.
   **Dazu seit 31.12.:** Handy-Aufnahme wird nur noch EINMAL gleichzeitig hochgeladen (`PhoneRecorder.drain`, Befund s. naechste Zeile).

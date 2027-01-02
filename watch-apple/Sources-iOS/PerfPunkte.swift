@@ -47,6 +47,7 @@ struct PerfKurz: Decodable {
     let platz: Int?
     let feld: Int?
     let wert: Double?
+    let dauer_s: Double?     // nur laengster Lauf (Server seit 02.01.2027)
     let vorlaeufig: Bool?
     let saison: Saison?
 }
@@ -59,6 +60,7 @@ struct PerfSessionsAntwort: Decodable {
 struct PerfSessionKat: Decodable, Identifiable {
     let kategorie: String
     let wert: Double
+    let dauer_s: Double?     // nur laengster Lauf (Server seit 02.01.2027)
     let platz: Int
     let feld: Int
     let punkte: Int
@@ -139,7 +141,7 @@ struct PerfHomeZeile: View {
             .replacingOccurrences(of: "{platz}", with: String(d.platz ?? 0))
             .replacingOccurrences(of: "{feld}", with: String(d.feld ?? 0))
         t += " · " + Loc.t("perf.kat." + k, lang) + ": " + platz
-        t += " (" + perfWertText(k, d.wert ?? 0) + ")"
+        t += " (" + perfBeideText(k, d.wert ?? 0, d.dauer_s) + ")"
         return t
     }
 
@@ -332,7 +334,7 @@ struct PerfSessionPunkte: View {
             perfIcon(perfKatIcon[k.kategorie] ?? "", 20)
             VStack(alignment: .leading, spacing: 1) {
                 Text(Loc.t("perf.kat." + k.kategorie, lang)).font(.subheadline.weight(.semibold))
-                Text(perfWertText(k.kategorie, k.wert)).font(.caption).monospacedDigit().foregroundStyle(.secondary)
+                Text(perfBeideText(k.kategorie, k.wert, k.dauer_s)).font(.caption).monospacedDigit().foregroundStyle(.secondary)
             }
             Spacer(minLength: 4)
             Text(platzText(k)).font(.caption).foregroundStyle(.secondary)

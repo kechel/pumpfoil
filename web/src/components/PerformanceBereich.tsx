@@ -10,7 +10,7 @@ import { Avatar, Card, Spinner } from "./ui";
 import { Flagge } from "./Flagge";
 import { openDmOverlay } from "./DmWidget";
 import { Reiterleiste } from "./Reiter";
-import { KATS, KatIcon, tagUrl, wertText, zielUrl, type Kat } from "./perfKats";
+import { KATS, KatIcon, beideText, tagUrl, wertText, zielUrl, zweitText, type Kat } from "./perfKats";
 import { sportLabel, standardSportart } from "../lib/sportClass";
 import { BeatIcon, CalendarCheckIcon, DailyAverageIcon, PlaceLineIcon, PlacingGridIcon, MedalIcon, PodiumIcon, SeasonCupIcon, TrophyIcon } from "./Icons";
 
@@ -23,6 +23,7 @@ import { BeatIcon, CalendarCheckIcon, DailyAverageIcon, PlaceLineIcon, PlacingGr
  * Bestleistungen, Platzverlauf je Kategorie, Zeitraum „letzte 25 Tage", aufgeteilt in Uebersicht | Verlauf.
  */
 type Zeile = { tag: string; wert: number; platz: number; feld: number; perzentil: number; session_id: number; run_idx?: number;
+  dauer_s?: number;   // nur laengster Lauf: Dauer desselben Laufs (02.01.2027)
   // laufender Tag (UTC): Platz und Feld aendern sich noch, Server rechnet alle ~10 min neu -> gelb hinterlegt
   vorlaeufig?: boolean };
 const BUCKETS: [string, (p: number) => boolean][] = [
@@ -513,7 +514,8 @@ function UebersichtTab({ je, alle, tage, saison, nachSchnitt, onSchnitt, onRangl
                   <KatIcon k={k} className="h-8 w-8 shrink-0 text-brand-700 dark:text-brand-400" />
                   <div className="min-w-0 flex-1">
                     {b ? (
-                      <Link to={zielUrl(k, b)} className="block whitespace-nowrap text-center text-lg font-semibold leading-tight tabular-nums text-slate-100 hover:text-brand-700 dark:hover:text-brand-300">{wertText(k, b.wert)}</Link>
+                      <Link to={zielUrl(k, b)} className="block whitespace-nowrap text-center text-lg font-semibold leading-tight tabular-nums text-slate-100 hover:text-brand-700 dark:hover:text-brand-300">{wertText(k, b.wert)}
+                        {zweitText(k, b) && <span className="block text-sm font-medium leading-tight text-slate-300">{zweitText(k, b)}</span>}</Link>
                     ) : <div className="text-center text-lg leading-tight text-slate-400">–</div>}
                     <div className="truncate text-center text-[11px] leading-tight text-slate-400">{katName(k)}</div>
                     {b && <div className="truncate text-center text-[11px] leading-tight text-slate-400">{tagKurz(b.tag)} · {t("perf.platzVon", { platz: b.platz, feld: b.feld })}</div>}
@@ -651,7 +653,7 @@ function VerlaufTab({ je, alle, tage, regel, sport }: { je: Record<Kat, Zeile[]>
                           : `p-0.5 ${vorl.has(d) ? "bg-amber-300/40 dark:bg-amber-400/25" : ""}`}>
                           {z ? (
                             <Link to={zielUrl(k, z)}
-                              title={`${d} · ${t("perf.platzVon", { platz: z.platz, feld: z.feld })} · ${wertText(k, z.wert)}${z.vorlaeufig ? ` · ${t("perf.vorlaeufig")}` : ""}`}
+                              title={`${d} · ${t("perf.platzVon", { platz: z.platz, feld: z.feld })} · ${beideText(k, z)}${z.vorlaeufig ? ` · ${t("perf.vorlaeufig")}` : ""}`}
                               className="flex h-7 w-8 items-center justify-center rounded font-semibold tabular-nums text-slate-50"
                               style={{ background: zellFarbe(z.perzentil) }}>
                               {z.platz}

@@ -865,7 +865,7 @@ export interface CommunityPhoto {
 }
 
 export interface PerfSession { tag: string | null; punkte: number; mitmachen: number; vorlaeufig?: boolean; zaehlt?: boolean;
-  kategorien: { kategorie: string; wert: number; platz: number; feld: number; punkte: number }[] }
+  kategorien: { kategorie: string; wert: number; dauer_s?: number; platz: number; feld: number; punkte: number }[] }
 
 export interface SaisonZeile { user_id: number | null; fid?: number | null; heimat?: string | null; name: string; avatar_url?: string | null; land?: string | null; punkte: number;
   platzpunkte: number; tage: number; rank: number | null;   // null nur in der Ø-Liste: noch zu wenige Tage
@@ -874,7 +874,8 @@ export interface SaisonZeile { user_id: number | null; fid?: number | null; heim
 /** Zeile der Tageswertung (/performance/tag): Platz mit Gleichstand, `punkte` nach der Saison-Regel (0 = keine). */
 export interface PerfTagZeile {
   user_id: number | null; name: string; avatar_url: string | null; land?: string | null; heimat?: string | null;
-  wert: number; platz: number; punkte: number; session_id: number | null; run_idx?: number; sportarten?: string[];
+  wert: number; dauer_s?: number;   // dauer_s nur beim laengsten Lauf (Server seit 02.01.2027)
+  platz: number; punkte: number; session_id: number | null; run_idx?: number; sportarten?: string[];
 }
 export interface PerfTag {
   sport: string; tag: string; ab: string; heute: string; vorlaeufig: boolean; min_feld: number; quellen: string[];
@@ -2150,7 +2151,7 @@ export const api = {
     `/api/community/performance/session/${id}?sport=${encodeURIComponent(sport)}`),
   // Zeile auf Home (24.12.2026): bester eigener Platz am letzten gewerteten Tag + Saisonstand; tag null = nichts zeigen
   performanceKurz: (sport = "pumpfoil") => req<{ sport: string; tag: string | null; kategorie?: string; platz?: number; feld?: number;
-    wert?: number; vorlaeufig?: boolean;
+    wert?: number; dauer_s?: number; vorlaeufig?: boolean;
     saison?: { jahr: number; gestartet: boolean; punkte: number; tage: number; rang: number | null; fahrer: number } }>(
     `/api/community/performance/kurz?sport=${encodeURIComponent(sport)}`),
   // Tageswertung im Ranglisten-Reiter (28.12.2026): die vier Board-Kategorien eines Kalendertags (UTC)

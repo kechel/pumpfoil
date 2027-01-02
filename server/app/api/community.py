@@ -16,7 +16,7 @@ import time
 from datetime import date, datetime, timedelta, timezone
 
 from fastapi import APIRouter, Body, Depends, HTTPException, Query, Request, status
-from sqlalchemy import Float, Integer, Numeric, and_, case, cast, false, func, literal, not_, or_, true
+from sqlalchemy import Float, Integer, Numeric, String, and_, case, cast, false, func, literal, not_, or_, true
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Session, joinedload
 
@@ -4019,6 +4019,21 @@ def _perf_kategorien() -> dict:
 _PERF_SUMME = {"foil_time_day"}
 
 
+def _lauf_dauer_dazu(db: Session, zeilen: list[dict]) -> None:
+    """`dauer_s` zum laengsten Lauf (Jan 02.01.2027: „beide werte anzeigen"): Dauer DESSELBEN Laufs, nicht der laengsten
+    Laufzeit der Session (`best_duration_s` gehoert bei jeder elften zu einem anderen Lauf). Bei den Sprints rechnet die
+    Anzeige den zweiten Wert selbst (100 m / Tempo bzw. Tempo x 60 s). Ohne Auswertung des Laufs fehlt das Feld."""
+    sids = {z["session_id"] for z in zeilen if z.get("session_id")}
+    if not sids:
+        return
+    dauer = func.jsonb_extract_path_text(cast(func.nullif(AR.segments_json, ""), JSONB), cast(AR.best_distance_idx, String), "duration_s")
+    je = {sid: float(v) for sid, v in db.query(AR.session_id, dauer)
+          .filter(AR.session_id.in_(list(sids)), AR.best_distance_idx >= 0).all() if v}
+    for z in zeilen:
+        if z.get("session_id") in je:
+            z["dauer_s"] = round(je[z["session_id"]], 1)
+
+
 def _perf_tageswerte(db: Session, sport: str, kat: str, col) -> dict:
     """{tag: {user_id: bester Wert}} fuer alle community-sichtbaren Sessions ab PERF_AB (10 min gecacht, fuer alle gleich)."""
     schluessel = (sport, kat)
@@ -4271,6 +4286,8 @@ def performance(
         if kat not in _PERF_SUMME:
             from ..teams import lauf_dazu
             lauf_dazu(db, lk, zeilen)
+        if kat == "run_distance":
+            _lauf_dauer_dazu(db, zeilen)
         out["kategorien"][kat] = zeilen
     # Saison = laufendes Kalenderjahr ab SAISON_JAHR; `saison_jahre` = alle schon begonnenen Saisons (Jan 21.11.2026:
     # Zeitraum-Auswahl „Seit 1.1.2027" je Saison, generisch fuer weitere Jahre)
@@ -4316,6 +4333,15 @@ def performance_kurz(sport: str = "pumpfoil", user: models.User = Depends(curren
                 beste = (rang, {"tag": tag_, "kategorie": kat, "platz": platz, "feld": len(werte), "wert": round(mein, 3)})
     if beste is None:
         return leer
+    if beste[1]["kategorie"] == "run_distance":      # zweiter Wert wie im Board: Dauer dieses Laufs
+        d0 = datetime.fromisoformat(beste[1]["tag"]).replace(tzinfo=timezone.utc)
+        sid = (_community(db.query(S.id), user.id, False, sport)
+               .filter(S.user_id == user.id, S.started_at >= d0, S.started_at < d0 + timedelta(days=1), perf_frist.bedingung())
+               .order_by(AR.best_distance_m.desc().nullslast(), S.started_at, S.id).limit(1).scalar())
+        z = {"session_id": sid}
+        _lauf_dauer_dazu(db, [z])
+        if "dauer_s" in z:
+            beste[1]["dauer_s"] = z["dauer_s"]
     jetzt = datetime.now(timezone.utc)
     jahr = max(SAISON_JAHR, jetzt.year)
     saison = {"jahr": jahr, "gestartet": jetzt.year >= jahr, "punkte": 0, "tage": 0, "rang": None, "fahrer": 0}
@@ -4436,6 +4462,8 @@ def performance_tag(tag: str, sport: str = "pumpfoil", user: models.User = Depen
                 z["land"] = laender.get(u)
         if kat not in _PERF_SUMME:
             lauf_dazu(db, {"run_distance": "distance"}.get(kat, kat), zeilen)
+        if kat == "run_distance":
+            _lauf_dauer_dazu(db, zeilen)
         alle_zeilen += zeilen
     mix_abzeichen(db, sport, alle_zeilen)
     out["quellen"] = quellen(db, session_ids={z["session_id"] for z in alle_zeilen if z["session_id"]})
@@ -4508,6 +4536,12 @@ def performance_session(session_id: int, sport: str = "pumpfoil", user: models.U
     f = _punkte_je_session(db, sport, user).get(session_id) if _perf_offen(user) else None
     if f is None:
         return {"sport": sport, "tag": None, "punkte": 0, "mitmachen": 0, "kategorien": []}
+    for k in f["kategorien"]:
+        if k["kategorie"] == "run_distance":
+            z = {"session_id": session_id}
+            _lauf_dauer_dazu(db, [z])
+            if "dauer_s" in z:
+                k["dauer_s"] = z["dauer_s"]
     return {"sport": sport, **f, "vorlaeufig": f["tag"] >= datetime.now(timezone.utc).date().isoformat(),
             # vor der ersten Saison nur Probelauf (zaehlt nicht), wie im Board
             "zaehlt": int(f["tag"][:4]) >= SAISON_JAHR}

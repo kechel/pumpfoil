@@ -34,6 +34,9 @@ def _session(uid, tag, sprint_mps, dist_m, foil_s=None):
         db.add(models.AnalysisResult(session_id=s.id, algo_version="test", detection="model", num_runs=3,
                                      best_distance_m=dist_m, best_duration_s=dist_m / 4, best_speed_mps=sprint_mps + 1,
                                      foiling_time_s=foil_s, best_distance_idx=2,
+                                     # der laengste Lauf (Index 2) dauert dist/5 s, die laengste Laufzeit gehoert zu einem anderen
+                                     segments_json=json.dumps([{"distance_m": 1, "duration_s": 1}, {"distance_m": 2, "duration_s": dist_m / 4},
+                                                               {"distance_m": dist_m, "duration_s": dist_m / 5}]),
                                      sprint_100m_mps=sprint_mps, sprint_60s_mps=None,
                                      sprint_json=json.dumps({"v": 7, "best": {"sprint_100m": sprint_mps},
                                                              "lauf": {"sprint_100m": 1}})))
@@ -63,6 +66,8 @@ def test_platz_feld_und_mindestfeld(client):
     assert ld["platz"] == 1 and ld["perzentil"] == 100.0
     # Einzel-Lauf-Kategorien verweisen auf den Lauf, die Tagessumme nicht
     assert sp[0]["run_idx"] == 1 and ld["run_idx"] == 2
+    # zweiter Wert (02.01.2027): Dauer desselben Laufs, nur beim laengsten Lauf
+    assert ld["dauer_s"] == 60.0 and "dauer_s" not in sp[0]
 
 
 def test_performance_foil_scoot_nur_mit_pumpfoil(client):
@@ -238,6 +243,7 @@ def test_kurzzeile_fuer_die_startseite(client, monkeypatch):
     community._PERF_CACHE.clear(); community._SAISON_CACHE.clear()
     d = client.get("/api/community/performance/kurz?sport=pumpfoil", headers=kopf).json()
     assert (d["tag"], d["kategorie"], d["platz"], d["wert"], d["vorlaeufig"]) == ("2026-09-22", "run_distance", 1, 300.0, False)
+    assert d["dauer_s"] == 60.0
     assert d["feld"] >= 6 and d["saison"]["jahr"] >= 2027
     # Saison laeuft: Punkte und Rang wie im Board
     monkeypatch.setattr(community, "SAISON_JAHR", 2026)
@@ -269,6 +275,7 @@ def test_punkte_je_session(client):
     assert [(x["kategorie"], x["platz"], x["punkte"]) for x in d["kategorien"]] == [("sprint_100m", 2, 20)] and d["kategorien"][0]["feld"] == 6
     d = client.get(f"/api/community/performance/session/{lang}", headers=kopf).json()
     assert {x["kategorie"]: (x["platz"], x["wert"]) for x in d["kategorien"]} == {"run_distance": (1, 800.0), "foil_time_day": (1, 1200.0)}
+    assert {x["kategorie"]: x.get("dauer_s") for x in d["kategorien"]} == {"run_distance": 160.0, "foil_time_day": None}
     z = client.get("/api/community/performance?jahr=2026", headers=kopf).json()["saison"]["rangliste"]
     meine = [x for x in z["top"] + ([z["ich"]] if z["ich"] else []) if x["user_id"] == ich]
     assert meine and meine[0]["punkte"] == sum(p.values())
@@ -310,6 +317,7 @@ def test_tageswertung(client):
     assert [(z["user_id"], z["platz"]) for z in s["freunde"]] == [(andere[11], 12)]
     lauf = d["kategorien"]["run_distance"]
     assert (lauf["top"][0]["user_id"], lauf["top"][0]["run_idx"], lauf["ich"]) == (ich, 2, None)
+    assert lauf["top"][0]["dauer_s"] == 400.0 and all("dauer_s" in z for z in lauf["top"]) and "dauer_s" not in s["top"][0]
     zeit = d["kategorien"]["foil_time_day"]["top"][0]
     assert (zeit["user_id"], zeit["wert"], zeit["session_id"], "run_idx" in zeit) == (ich, 800.0, zweite, False)
     assert d["kategorien"]["sprint_60s"] == {"feld": 0, "gewertet": False, "mitmachen": 0, "top": [], "ich": None, "freunde": []}

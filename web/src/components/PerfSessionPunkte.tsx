@@ -4,7 +4,7 @@ import { useT } from "../i18n";
 import { api, type PerfSession } from "../lib/api";
 import { standardSportart } from "../lib/sportClass";
 import { ChevronIcon, PodiumIcon } from "./Icons";
-import { KatIcon, wertText, type Kat } from "./perfKats";
+import { KatIcon, beideText, type Kat } from "./perfKats";
 
 /** Punkte an der Session-Kachel: „+46". */
 export function PerfPunkteMarke({ punkte, className = "" }: { punkte?: number; className?: string }) {
@@ -53,7 +53,7 @@ export function PerfSessionPunkte({ sessionId, aktiv, zeigbar, onZeigen }: {
               <KatIcon k={k.kategorie} className="h-5 w-5 text-brand-600 dark:text-brand-300" />
               <span className="min-w-0 flex-1">
                 <span className="font-semibold text-slate-100">{t(`perf.kat.${k.kategorie}`)}</span>
-                <span className="ml-2 whitespace-nowrap text-slate-300">{wertText(k.kategorie as Kat, k.wert)}</span>
+                <span className="ml-2 whitespace-nowrap text-slate-300">{beideText(k.kategorie as Kat, k)}</span>
               </span>
               <span className="whitespace-nowrap text-slate-300">{t("perf.platzVon", { platz: k.platz, feld: k.feld })}</span>
               <span className="w-10 text-right font-bold tabular-nums text-slate-100">+{k.punkte}</span>

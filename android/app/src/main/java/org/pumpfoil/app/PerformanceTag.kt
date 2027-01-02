@@ -60,7 +60,7 @@ data class PerfTagZeile(@SerialName("user_id") val userId: Int? = null, val name
                         @SerialName("avatar_url") val avatarUrl: String? = null, val land: String? = null,
                         val wert: Double = 0.0, val platz: Int = 0, val punkte: Int = 0,
                         @SerialName("session_id") val sessionId: Int? = null, @SerialName("run_idx") val runIdx: Int? = null,
-                        val sportarten: List<String>? = null)
+                        val sportarten: List<String>? = null, @SerialName("dauer_s") val dauerS: Double? = null)
 
 /** `mitmachen`: 1 Punkt fuer jede Zeile dieser Liste (nur Zeit auf dem Foil, einmal je Tag). */
 @Serializable
@@ -208,7 +208,13 @@ private fun Reihe(z: PerfTagZeile, kat: String, plus: Int, ich: Boolean, onOpenS
         Spacer(Modifier.width(6.dp))
         Text(z.name, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
         if (!z.sportarten.isNullOrEmpty()) { SportAbzeichen(z.sportarten); Spacer(Modifier.width(4.dp)) }
-        Text(perfWertText(kat, z.wert), fontWeight = FontWeight.SemiBold, style = MaterialTheme.typography.bodyMedium, maxLines = 1, softWrap = false)
+        // beide Werte untereinander, damit der Name Platz behaelt (Web 02.01.2027)
+        Column(horizontalAlignment = Alignment.End) {
+            Text(perfWertText(kat, z.wert), fontWeight = FontWeight.SemiBold, style = MaterialTheme.typography.bodyMedium, maxLines = 1, softWrap = false)
+            perfZweitText(kat, z.wert, z.dauerS)?.let {
+                Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, softWrap = false)
+            }
+        }
         // feste Breite, damit die Werte untereinander stehen; ohne Punkte bleibt die Stelle leer
         Text(if (z.punkte > 0) "+${z.punkte}" else "", Modifier.width(36.dp), textAlign = TextAlign.End, color = perfAkzent(),
             fontWeight = FontWeight.SemiBold, style = MaterialTheme.typography.bodyMedium, maxLines = 1, softWrap = false)

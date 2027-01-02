@@ -5,7 +5,7 @@ import { api } from "../lib/api";
 import { standardSportart } from "../lib/sportClass";
 import { fmtDate } from "../lib/time";
 import { PodiumIcon } from "./Icons";
-import { KatIcon, wertText, type Kat } from "./perfKats";
+import { KatIcon, beideText, type Kat } from "./perfKats";
 
 /**
  * Eine Zeile auf Home zwischen den letzten Sessions und den neuen Kommentaren (Jan 24.12.2026; das Board selbst steht seitdem
@@ -33,7 +33,7 @@ export function PerformanceZeile() {
         <span>
           {tag}{d.vorlaeufig ? ` (${t("perf.vorlaeufig")})` : ""} · <KatIcon k={d.kategorie} className="inline h-4 w-4 align-[-0.2em]" />{" "}
           {t(`perf.kat.${d.kategorie}`)}: <b className="text-slate-100">{t("perf.platzVon", { platz: d.platz ?? 0, feld: d.feld ?? 0 })}</b>
-          {" "}({wertText(d.kategorie as Kat, d.wert ?? 0)})
+          {" "}({beideText(d.kategorie as Kat, { wert: d.wert ?? 0, dauer_s: d.dauer_s })})
         </span>
         <span className="text-slate-300">
           {t("perf.saisonTitel").replace("2027", String(s.jahr))}:{" "}

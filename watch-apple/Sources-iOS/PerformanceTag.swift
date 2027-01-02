@@ -11,6 +11,7 @@ struct PerfTagZeile: Decodable {
     let avatar_url: String?
     let land: String?
     let wert: Double
+    let dauer_s: Double?     // nur laengster Lauf (Server seit 02.01.2027)
     let platz: Int
     let punkte: Int
     let session_id: Int?
@@ -278,7 +279,13 @@ struct PerfTagSeite: View {
             Text(z.name ?? "—").font(.subheadline).lineLimit(1)
             Spacer(minLength: 4)
             SportAbzeichen(sportarten: z.sportarten, lang: lang)
-            Text(perfWertText(k, z.wert)).font(.subheadline).fontWeight(.semibold).monospacedDigit().lineLimit(1).fixedSize()
+            // beide Werte untereinander, damit der Name Platz behaelt (web 02.01.2027)
+            VStack(alignment: .trailing, spacing: 0) {
+                Text(perfWertText(k, z.wert)).font(.subheadline).fontWeight(.semibold)
+                if let zweiter = perfZweitText(k, z.wert, z.dauer_s) {
+                    Text(zweiter).font(.caption).foregroundStyle(.secondary)
+                }
+            }.monospacedDigit().lineLimit(1).fixedSize()
             // feste Breite, damit die Werte untereinander stehen; ohne Punkte bleibt die Stelle leer
             Text(z.punkte > 0 ? "+\(z.punkte)" : "").font(.subheadline).fontWeight(.semibold).monospacedDigit()
                 .foregroundStyle(perfAkzent).frame(width: 32, alignment: .trailing)
